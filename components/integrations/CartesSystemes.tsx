@@ -4,7 +4,6 @@ import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/cn";
-import { SystemLogo } from "@/components/logos";
 import { nomPaquet } from "@/lib/content";
 import { Chevron } from "@/components/offres/MediaMoteurs";
 import "./CartesSystemes.css";
@@ -142,8 +141,9 @@ export default function CartesSystemes({
               data-actif={allume ? "true" : "false"}
               className="o-card-soft csy-carte flex h-full flex-col p-7"
             >
+              {/* 29/11/2026 — Teo : « les logos, enlève-les ». La carte
+                  s'ouvre sur le nom de l'agent seul. */}
               <div className="csy-tete flex items-center gap-3">
-                <SystemLogo system={m.slug} />
                 <span className="text-[16px] font-semibold tracking-[-0.02em] text-[#09090b]">
                   {nomPaquet(m.slug)}
                 </span>
