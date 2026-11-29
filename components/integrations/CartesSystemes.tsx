@@ -63,7 +63,9 @@ import "./CartesSystemes.css";
 /* Un outil aplati en title/hex/path : un composant client ne reçoit que du
    sérialisable, jamais le module simple-icons, que la page aplatit déjà
    pour <FamilleOutils> / <GrilleOutils>. Rien n'est recopié ici. */
-export type PastilleOutil = { title: string; hex: string; path: string };
+/* 29/11/2026 — `sigle` à la place du tracé quand la marque n'est pas dans
+   simple-icons (Outlook, Pennylane, Qonto…), comme dans le catalogue. */
+export type PastilleOutil = { title: string; hex?: string; path?: string; sigle?: string };
 
 export type Systeme = {
   slug: string;
@@ -164,15 +166,21 @@ export default function CartesSystemes({
                       aria-label={o.title}
                       className="csy-pastille"
                     >
-                      <svg
-                        viewBox="0 0 24 24"
-                        width="16"
-                        height="16"
-                        fill={`#${o.hex}`}
-                        aria-hidden
-                      >
-                        <path d={o.path} />
-                      </svg>
+                      {o.path ? (
+                        <svg
+                          viewBox="0 0 24 24"
+                          width="16"
+                          height="16"
+                          fill={`#${o.hex}`}
+                          aria-hidden
+                        >
+                          <path d={o.path} />
+                        </svg>
+                      ) : (
+                        <span aria-hidden className="csy-sigle">
+                          {o.sigle}
+                        </span>
+                      )}
                     </span>
                   ))}
                 </div>

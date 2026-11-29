@@ -3,7 +3,7 @@
    (docs/charte-accueil.md, § 4.2, ligne 8)
 
    La page garde la racine `.offres` pour le dessin de ses composants
-   (orbite, grille, frise, cartes par agent). Le monde `.offres` et ses
+   (mur, annuaire, frise, cartes par agent). Le monde `.offres` et ses
    boutons `o-btn` servent aussi /blog et /tarifs/site : TOUT ce qui suit
    est sous `.charte .it-page`, rien ne touche `.offres` ailleurs.
    ══════════════════════════════════════════════════════════════════════ */
@@ -41,97 +41,497 @@
   }
 }
 
-/* ─── 1 · l'orbite des outils, dans une scène ──────────────────────── */
-.charte .it-page .it-orbite {
-  min-height: 0;
-  padding: 48px 24px;
-}
-@media (max-width: 760px) {
-  .charte .it-page .it-orbite {
-    padding: 24px 0;
-  }
-  /* la scène est plus étroite que la colonne d'avant : l'orbite descend
-     d'un cran pour que les satellites du grand anneau restent dedans */
-  .charte .it-page .it-orbite .orb-bloc {
-    --orb-carre: 260px;
-    --orb-pastille: 30px;
-    --orb-rayon-int: 70px;
-    --orb-rayon-ext: 112px;
-    --orb-noyau: 48px;
-    --orb-marque: 24px;
-    --orb-logo: 14px;
-  }
-}
-.charte .it-page .it-legende {
-  margin-top: 14px;
-  color: #777c76;
-  font-size: 13px;
-  line-height: 1.45;
+
+/* 29/11/2026 — REFONTE « tous les connecteurs » (Teo). L'orbite et la
+   grille filtrée des 28 outils (<OrbiteOutils>, <GrilleOutils>) quittent
+   la page, leurs règles avec elles. Viennent : le mur de connecteurs
+   (bande à cellules de l'accueil), l'annuaire (recherche + familles),
+   les quatre portes du sur-mesure et les trois engagements d'accès. La
+   frise et les cartes par agent restent, leurs règles plus bas aussi. */
+
+.charte .it-page #catalogue {
+  scroll-margin-top: 72px;
 }
 
-/* ─── 2 · la grille des outils ─────────────────────────────────────── */
-.charte .it-page .it-grille {
-  padding-top: 48px;
+/* ─── 1 · le mur de connecteurs : la bande à cellules ──────────────── */
+/* Le cadre rogne le filet droit de la dernière colonne et le filet bas
+   de la dernière rangée : la marge hachurée et le filet de la section
+   les portent déjà, on ne les double pas. */
+.charte .it-page .it-mur-cadre {
+  overflow: hidden;
 }
-@media (max-width: 760px) {
-  .charte .it-page .it-grille {
-    padding-top: 32px;
+.charte .it-page .it-mur {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 -1px -1px 0;
+  padding: 0;
+  list-style: none;
+}
+.charte .it-page .it-mur-case {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 64px;
+  border-right: 1px solid var(--ch-filet);
+  border-bottom: 1px solid var(--ch-filet);
+  color: var(--ch-encre-section);
+}
+/* 16 cases sous 768, 32 de 768 à 1279, 36 au-delà */
+.charte .it-page .it-mur-case:nth-child(n + 17) {
+  display: none;
+}
+@media (min-width: 768px) {
+  .charte .it-page .it-mur {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  .charte .it-page .it-mur-case {
+    height: 76px;
+  }
+  .charte .it-page .it-mur-case:nth-child(n + 17) {
+    display: grid;
+  }
+  .charte .it-page .it-mur-case:nth-child(n + 33) {
+    display: none;
   }
 }
-/* les puces de filtre : la pastille de l'accueil, l'active en blanc */
-.charte .it-page .go-puce {
-  min-height: 34px;
-  border-color: var(--ch-pastille-bord);
-  border-radius: 5px;
-  background: var(--ch-pastille);
-  box-shadow: none;
-  color: var(--ch-encre-section);
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 400;
-  letter-spacing: 0;
+@media (min-width: 1280px) {
+  .charte .it-page .it-mur {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .charte .it-page .it-mur-case {
+    height: 92px;
+  }
+  .charte .it-page .it-mur-case:nth-child(n + 33) {
+    display: grid;
+  }
+}
+/* la case allumée blanchit un peu, le logo prend sa couleur */
+.charte .it-page .it-mur-case::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  animation: it-eclaire 36s var(--it-retard, 0s) infinite both;
+}
+.charte .it-page .it-mur-logo {
+  position: relative;
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+.charte .it-page .it-mur-logo svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.charte .it-page .it-mur-encre {
+  opacity: 0.45;
+}
+.charte .it-page .it-mur-couleur {
+  opacity: 0;
+  animation: it-allume 36s var(--it-retard, 0s) infinite both;
+}
+/* un sigle seul pèse moins qu'un logo plein : il prend un cadre arrondi
+   au trait, de la taille d'une icône, pour tenir la rangée */
+.charte .it-page .it-mur-sigle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 4px;
+  border: 1.5px solid currentColor;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  opacity: 0.45;
+}
+@keyframes it-allume {
+  0%, 9%, 100% { opacity: 0; }
+  2%, 6% { opacity: 1; }
+}
+@keyframes it-eclaire {
+  0%, 9%, 100% { opacity: 0; }
+  2%, 6% { opacity: 0.7; }
+}
+
+/* ─── 2 · l'annuaire : recherche et familles à gauche, grille à droite ── */
+.charte .it-page .it-annuaire {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.charte .it-page .it-filtres {
+  padding: 24px 20px 16px;
+  border-bottom: 1px solid var(--ch-filet);
+}
+@media (min-width: 761px) {
+  .charte .it-page .it-filtres {
+    padding: 32px clamp(24px, 4vw, 64px) 20px;
+  }
+}
+
+/* le champ : blanc, rayon 10, l'anneau des boutons secondaires */
+.charte .it-page .it-recherche {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 46px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 200ms ease-out;
+}
+.charte .it-page .it-recherche:focus-within {
+  box-shadow: 0 0 0 2px var(--ch-encre);
+}
+.charte .it-page .it-recherche-loupe {
+  position: absolute;
+  left: 14px;
+  color: var(--ch-gris);
+  pointer-events: none;
+}
+.charte .it-page .it-recherche input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 40px 0 42px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ch-encre);
+  font: inherit;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  outline: none;
+}
+.charte .it-page .it-recherche input::placeholder {
+  color: #a3a69e;
+}
+.charte .it-page .it-recherche input::-webkit-search-cancel-button {
+  appearance: none;
+}
+.charte .it-page .it-recherche-vider {
+  position: absolute;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  color: var(--ch-gris);
+  cursor: pointer;
 }
 @media (hover: hover) {
-  .charte .it-page .go-puce:hover {
-    border-color: #c9c8bf;
-    color: var(--ch-encre-section);
+  .charte .it-page .it-recherche-vider:hover {
+    background: var(--ch-pastille);
+    color: var(--ch-encre);
   }
 }
-.charte .it-page .go-puce[aria-checked="true"] {
+.charte .it-page .it-recherche-vider:focus-visible {
+  outline: 2px solid var(--ch-encre);
+  outline-offset: 1px;
+}
+
+/* les familles : un rail de pastilles sous 1024, une colonne au-delà */
+.charte .it-page .it-familles {
+  display: flex;
+  gap: 8px;
+  margin: 14px -20px 0;
+  padding: 2px 20px 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.charte .it-page .it-familles::-webkit-scrollbar {
+  display: none;
+}
+@media (min-width: 761px) {
+  .charte .it-page .it-familles {
+    margin-inline: calc(-1 * clamp(24px, 4vw, 64px));
+    padding-inline: clamp(24px, 4vw, 64px);
+  }
+}
+.charte .it-page .it-famille {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--ch-pastille-bord);
+  border-radius: 8px;
+  background: var(--ch-pastille);
+  color: var(--ch-encre-section);
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 200ms ease-out, box-shadow 200ms ease-out;
+}
+.charte .it-page .it-famille-nb {
+  color: #777c76;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.charte .it-page .it-famille[aria-checked="true"] {
   border-color: rgba(0, 0, 0, 0.1);
   background: #fff;
   color: var(--ch-encre);
-  font-weight: 700;
+  font-weight: 600;
   box-shadow: 0 0 0 1px var(--ch-encre-section);
 }
-.charte .it-page .go-compte {
+.charte .it-page .it-famille:focus-visible {
+  outline: 2px solid var(--ch-encre);
+  outline-offset: 2px;
+}
+
+@media (min-width: 1024px) {
+  .charte .it-page .it-annuaire {
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+  /* la colonne suit le défilement ; le filet vertical est porté par la
+     grille, pour descendre jusqu'en bas même quand la colonne colle */
+  .charte .it-page .it-filtres {
+    position: sticky;
+    top: 88px;
+    align-self: start;
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+    padding: 32px 24px 40px clamp(24px, 4vw, 64px);
+    border-bottom: 0;
+    scrollbar-width: thin;
+  }
+  .charte .it-page .it-resultats {
+    border-left: 1px solid var(--ch-filet);
+  }
+  .charte .it-page .it-familles {
+    flex-direction: column;
+    gap: 2px;
+    margin: 20px 0 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .charte .it-page .it-famille {
+    justify-content: space-between;
+    width: 100%;
+    height: 36px;
+    padding: 0 10px;
+    border-color: transparent;
+    background: transparent;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+  }
+  .charte .it-page .it-famille[aria-checked="true"] {
+    border-color: transparent;
+    background: #fff;
+    font-weight: 500;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+  }
+}
+@media (min-width: 1024px) and (hover: hover) {
+  .charte .it-page .it-famille:hover {
+    background: var(--ch-pastille);
+  }
+  .charte .it-page .it-famille[aria-checked="true"]:hover {
+    background: #fff;
+  }
+}
+@media (min-width: 1280px) {
+  .charte .it-page .it-annuaire {
+    grid-template-columns: max(280px, calc(var(--ch-retrait) + 256px)) minmax(0, 1fr);
+  }
+  .charte .it-page .it-filtres {
+    padding-left: max(24px, var(--ch-retrait));
+  }
+}
+
+/* la grille : des cases jointives à filets, comme les cartes de l'accueil.
+   Les filets sont à DROITE et EN BAS de chaque case, et le cadre rogne le
+   dernier de chaque sens : le filtrage retire des cases n'importe où, une
+   règle en nth-child se tromperait à chaque changement. */
+.charte .it-page .it-resultats {
+  min-width: 0;
+}
+.charte .it-page .it-compte {
+  margin: 0;
+  padding: 16px 20px 14px;
+  border-bottom: 1px solid var(--ch-filet);
   color: #777c76;
-  font-family: inherit;
-  letter-spacing: 0;
+  font-size: 13px;
+  line-height: 1.4;
 }
-/* les cartes d'outils : la scène de l'accueil, rayon 12 */
-.charte .it-page .go-grille {
-  gap: 12px;
+@media (min-width: 761px) {
+  .charte .it-page .it-compte {
+    padding: 20px 28px 16px;
+  }
 }
-.charte .it-page .go-carte {
-  border-color: var(--ch-scene-bord);
-  border-radius: 12px;
-  background: var(--ch-scene);
+.charte .it-page .it-liste-cadre {
+  overflow: hidden;
 }
-.charte .it-page .go-logo {
-  border-color: var(--ch-scene-bord);
+/* le filet BAS de la dernière rangée, lui, reste : quand la colonne des
+   familles est plus haute que la grille, il ferme les cases. L'annuaire
+   descend d'un pixel sur le filet de la section, pour que les deux se
+   confondent quand c'est la grille la plus haute. */
+.charte .it-page .it-annuaire {
+  margin-bottom: -1px;
 }
-.charte .it-page .go-nom {
-  font-family: inherit;
-  font-size: 18px;
-  font-weight: 450;
-  letter-spacing: -0.02em;
+.charte .it-page .it-liste {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0 -1px 0 0;
+  padding: 0;
+  list-style: none;
 }
-.charte .it-page .go-role {
-  font-family: inherit;
+@media (min-width: 640px) {
+  .charte .it-page .it-liste {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1280px) {
+  .charte .it-page .it-liste {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1600px) {
+  .charte .it-page .it-liste {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.charte .it-page .it-fiche {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 22px 20px 26px;
+  border-right: 1px solid var(--ch-filet);
+  border-bottom: 1px solid var(--ch-filet);
+  animation: it-apparait 350ms var(--ch-ease) both;
+}
+.charte .it-page .it-fiche[hidden] {
+  display: none;
+}
+@media (min-width: 761px) {
+  .charte .it-page .it-fiche {
+    padding: 26px 28px 30px;
+  }
+}
+.charte .it-page .it-fiche-tete {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+/* la tuile du logo : le blanc et l'ombre des écrans d'exemple de l'accueil */
+.charte .it-page .it-logo {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 1px 2px rgba(44, 52, 32, 0.06),
+    0 8px 16px -10px rgba(40, 54, 32, 0.3);
+}
+.charte .it-page .it-sigle {
+  color: var(--ch-encre-section);
   font-size: 15px;
-  line-height: 1.45;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.charte .it-page .it-nom {
+  margin: 0;
+  color: var(--ch-encre-section);
+  font-size: 17px;
+  font-weight: 450;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.charte .it-page .it-fiche-famille {
+  margin: 3px 0 0;
+  color: #777c76;
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+.charte .it-page .it-role {
+  margin: 0;
+  color: var(--ch-gris);
+  font-size: 14.5px;
+  line-height: 1.5;
   letter-spacing: -0.01em;
+}
+@keyframes it-apparait {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.charte .it-page .it-vide {
+  padding: 40px 20px 56px;
+}
+@media (min-width: 761px) {
+  .charte .it-page .it-vide {
+    padding: 48px 28px 64px;
+  }
+}
+.charte .it-page .it-vide-titre {
+  margin: 0;
+  color: var(--ch-encre-section);
+  font-size: 22px;
+  font-weight: 450;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+.charte .it-page .it-vide-texte {
+  max-width: 520px;
+  margin: 10px 0 18px;
+  color: var(--ch-gris);
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+/* ─── 3 · les quatre portes du sur-mesure : un pictogramme par scène ── */
+.charte .it-page .it-scene-icone {
+  min-height: 190px;
+  color: var(--ch-encre-section);
+}
+@media (max-width: 760px) {
+  .charte .it-page .it-scene-icone {
+    min-height: 150px;
+  }
+}
+
+/* ─── 6 · les trois engagements d'accès ────────────────────────────── */
+/* <Carte> pose ses enfants APRÈS le titre et le texte : la colonne passe
+   en flex pour remonter le pictogramme en tête sans toucher au kit. */
+.charte .it-page .ch-carte-texte:has(> .it-acces-icone) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.charte .it-page .it-acces-icone {
+  order: -1;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 18px;
+  border: 1px solid var(--ch-scene-bord);
+  border-radius: 10px;
+  background: var(--ch-scene);
+  color: var(--ch-encre-section);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .charte .it-page .it-mur-case::before,
+  .charte .it-page .it-mur-couleur,
+  .charte .it-page .it-fiche {
+    animation: none;
+  }
 }
 
 /* ─── 3 · la frise du raccordement, pleine d'emblée ────────────────── */
@@ -229,4 +629,11 @@
     text-decoration: underline;
     text-underline-offset: 4px;
   }
+}
+/* le sigle d'une marque absente de simple-icons, dans la pastille ronde */
+.charte .it-page .it-agents .csy-sigle {
+  color: var(--ch-encre-section);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
