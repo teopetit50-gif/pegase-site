@@ -265,7 +265,7 @@ export default function GabaritHome({
           }
           chapo={
             fiche.sections?.marcheChapo ??
-            "Un événement de votre activité déclenche la chaîne : une facture qui dépasse son échéance, un message qui arrive. Chaque étape est lisible, et la dernière vous attend."
+            "Un événement de votre activité déclenche la chaîne\u00a0: une facture qui dépasse son échéance, un message qui arrive. Chaque étape est lisible, et la dernière vous attend."
           }
         />
         <div className="mt-20 grid grid-cols-1 gap-10 lg:grid-cols-3">
@@ -309,7 +309,7 @@ export default function GabaritHome({
           titre="Le fonctionnement dans le détail."
           chapo={
             fiche.sections?.detailChapo ??
-            `Le fonctionnement de ${nomPaquet(m.system)}, sans raccourci : ce qu'il lit, ce qu'il décide, et ce qu'il vous laisse trancher.`
+            `Le fonctionnement de ${nomPaquet(m.system)}, sans raccourci\u00a0: ce qu'il lit, ce qu'il décide, et ce qu'il vous laisse trancher.`
           }
         />
         <div className="mx-auto mt-20 grid max-w-[1040px] grid-cols-1 gap-8 lg:grid-cols-2">

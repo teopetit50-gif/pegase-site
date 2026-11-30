@@ -107,7 +107,7 @@ import "@/components/charte/pages/secteurs.css";
 export const metadata: Metadata = {
   alternates: { canonical: "/secteurs" },
   title: "Secteurs | Omega.AI",
-  description: `Un logiciel par métier : ${SECTEURS.map(
+  description: `Un logiciel par métier\u00a0: ${SECTEURS.map(
     (s) => `${s.saas} pour ${s.metier === "BTP" ? "le BTP" : `les ${s.metier.toLowerCase()}`}`
   ).join(", ")}.`,
 };
@@ -146,7 +146,7 @@ const PILIERS: { Icone: LucideIcon; fond: string; titre: string; texte: string }
   {
     Icone: CircleCheck,
     fond: "#839cb2",
-    titre: "Rien ne part sans votre validation",
+    titre: "Vous décidez de ce qui part",
     texte:
       "Le logiciel prépare l'avenant, la note d'anomalies ou la facture, puis la soumet à la personne habilitée. Aucun document ne part sans sa validation, et le journal garde la trace de chaque décision.",
   },
@@ -271,7 +271,7 @@ export default function SecteursPage() {
                   <div className="sc-capture">
                     <Image
                       src="/apercus-secteurs/btp-essentiel.png"
-                      alt="Daliro : l'essentiel d'un chantier — résumé de la semaine, bons de livraison reçus, rendez-vous à venir, planning et activité de l'équipe."
+                      alt="Daliro&nbsp;: l'essentiel d'un chantier — résumé de la semaine, bons de livraison reçus, rendez-vous à venir, planning et activité de l'équipe."
                       width={1748}
                       height={1068}
                       sizes="(min-width: 1001px) 45vw, 90vw"
@@ -300,7 +300,7 @@ export default function SecteursPage() {
             pastille="Audit"
             titre="Jugez sur un dossier que vous connaissez"
             chapo={
-              "L'audit dure trente minutes : nous examinons vos pièces et vos processus, puis nous vous indiquons lequel de ces logiciels s'applique à votre organisation, ou ce qu'il faudrait construire."
+              "L'audit dure trente minutes\u00a0: nous examinons vos pièces et vos processus, puis nous vous indiquons lequel de ces logiciels s'applique à votre organisation, ou ce qu'il faudrait construire."
             }
             actions={
               <Bouton href="/reserver-un-audit" icone="calendrier">

@@ -65,7 +65,7 @@ export default function Produit() {
                       src="/secteurs-architectes/ecrans/dashboard-vue-d-ensemble.png"
                       width={2880}
                       height={1800}
-                      alt="La vue d'ensemble de Lorani : les permis d'une agence, avec leur santé, leur chef de projet, leur prochaine date et leur avancement."
+                      alt="La vue d'ensemble de Lorani&nbsp;: les permis d'une agence, avec leur santé, leur chef de projet, leur prochaine date et leur avancement."
                       sizes="(max-width: 768px) 100vw, 50vw"
                     />
                   </div>
@@ -76,11 +76,11 @@ export default function Produit() {
                       01 — Le produit
                     </span>
                     <h2 className="text-balance text-4xl font-semibold text-[#0a0a0a]">
-                      <span className="block">Une incohérence entre deux pièces</span>
+                      <span className="block">Une incohérence entre deux pièces</span>{" "}
                       <span className="block text-[#737373]">ne se voit qu&apos;en les lisant ensemble.</span>
                     </h2>
                     <p className="mt-6 text-balance text-lg text-[#737373]">
-                      Lorani lit toutes les pièces de l&apos;opération, les unes contre les autres : planches, CCTP, DPGF, offres, fiches techniques, situations et PV. Du dépôt du permis à la réception, vous arbitrez sur un dossier vérifié, et chaque décision reste datée.
+                      Lorani lit toutes les pièces de l&apos;opération, les unes contre les autres&nbsp;: planches, CCTP, DPGF, offres, fiches techniques, situations et PV. Du dépôt du permis à la réception, vous arbitrez sur un dossier vérifié, et chaque décision reste datée.
                     </p>
                     <div className="mt-8">
                       <StarButton href={CONTACT.audit}>Réserver un audit</StarButton>
@@ -149,7 +149,7 @@ export default function Produit() {
                   <span className="text-[14px] tabular-nums text-[#0a0a0a]/25">02</span>
                   <h3 className="mt-2 text-[18px] font-medium tracking-tight text-[#0a0a0a]">Les règles opposables sont citées</h3>
                   <p className="mt-1.5 text-[14px] leading-relaxed text-[#0a0a0a]/45">
-                    Chaque point cite l&apos;article qu&apos;il met en défaut : règlement du plan local d&apos;urbanisme (PLU), accessibilité, sécurité incendie des établissements recevant du public (ERP), RE2020, DTU ou Avis Technique.
+                    Chaque point cite l&apos;article qu&apos;il met en défaut&nbsp;: règlement du plan local d&apos;urbanisme (PLU), accessibilité, sécurité incendie des établissements recevant du public (ERP), RE2020, DTU ou Avis Technique.
                   </p>
                 </div>
               </div>
@@ -212,7 +212,7 @@ export default function Produit() {
                     L&apos;architecte décide, et la décision reste
                   </h3>
                   <p className="mt-1.5 text-[14px] leading-relaxed text-[#0a0a0a]/45">
-                    Lorani ne modifie aucun fichier : il remet une liste de points à arbitrer, chacun avec la pièce et la page. Ce que vous en décidez est daté et versé au journal de l&apos;opération.
+                    Lorani ne modifie aucun fichier&nbsp;: il remet une liste de points à arbitrer, chacun avec la pièce et la page. Ce que vous en décidez est daté et versé au journal de l&apos;opération.
                   </p>
                 </div>
               </div>

@@ -54,7 +54,7 @@ export const CATALOGUE: Catalogue = {
       lignes: [
         { t: "La réponse est tirée de la base de connaissances construite avec vos équipes.", atteste: true },
         { t: "Hors de cette base, l'agent ne formule aucune hypothèse et transfère.", atteste: true },
-        { t: "La base est versionnée : chaque règle porte sa date et son auteur.", atteste: false },
+        { t: "La base est versionnée\u00a0: chaque règle porte sa date et son auteur.", atteste: false },
         { t: "Une modification de tarif ou d'horaire s'applique à la réponse suivante.", atteste: false },
         { t: "Le ton, la signature et les formules se règlent entité par entité.", atteste: false },
         { t: "Les réponses se font en plusieurs langues, avec le même périmètre de contenu.", atteste: false },

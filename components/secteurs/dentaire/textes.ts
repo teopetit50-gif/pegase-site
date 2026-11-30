@@ -146,7 +146,7 @@ export const ETAPES = [
   {
     titre: "La demande arrive, le rappel part",
     texte:
-      "Un patient demande un rendez-vous le dimanche soir, un autre n'a pas été revu depuis quatorze mois. Tiroma lit les demandes, l'intervalle de contrôle et la liste d'attente, et chaque patient entre dans l'agenda avec le créneau qui convient à son soin : la durée, le fauteuil, le praticien.",
+      "Un patient demande un rendez-vous le dimanche soir, un autre n'a pas été revu depuis quatorze mois. Tiroma lit les demandes, l'intervalle de contrôle et la liste d'attente, et chaque patient entre dans l'agenda avec le créneau qui convient à son soin\u00a0: la durée, le fauteuil, le praticien.",
   },
   {
     titre: "Tiroma lit l'agenda et les plans",
@@ -156,12 +156,12 @@ export const ETAPES = [
   {
     titre: "Le créneau libéré est repris",
     texte:
-      "Quand un patient annule la veille, Tiroma indique qui peut prendre sa place : d'abord un patient dont le plan est accepté, puis la liste d'attente, puis un contrôle dû. L'assistante n'a plus qu'à appeler, et le fauteuil reste occupé.",
+      "Quand un patient annule la veille, Tiroma indique qui peut prendre sa place\u00a0: d'abord un patient dont le plan est accepté, puis la liste d'attente, puis un contrôle dû. L'assistante n'a plus qu'à appeler, et le fauteuil reste occupé.",
   },
   {
     titre: "Le plan signé va jusqu'à sa dernière séance",
     texte:
-      "Les devis signés sans rendez-vous remontent chaque matin, du plus ancien au plus récent, avec le créneau qui leur convient. Puis chaque séance restante, l'accord de la mutuelle et le reste à charge sont suivis jusqu'au dernier règlement : un plan ne s'interrompt plus sans que le cabinet le sache.",
+      "Les devis signés sans rendez-vous remontent chaque matin, du plus ancien au plus récent, avec le créneau qui leur convient. Puis chaque séance restante, l'accord de la mutuelle et le reste à charge sont suivis jusqu'au dernier règlement\u00a0: un plan ne s'interrompt plus sans que le cabinet le sache.",
   },
   {
     titre: "Chaque fauteuil reste occupé",
@@ -176,7 +176,7 @@ export const SANS_TIROMA = [
   "La demande de rendez-vous du dimanche soir attend le lundi 9 h, et le contrôle dû attend qu'on sorte la liste",
   "L'annulation se découvre en ouvrant l'agenda",
   "Le créneau libre reste vide ou part au premier qui appelle",
-  "Le devis signé reste en attente : le patient attendait l'accord de sa mutuelle, puis personne ne l'a rappelé",
+  "Le devis signé reste en attente\u00a0: le patient attendait l'accord de sa mutuelle, puis personne ne l'a rappelé",
   "Une prothèse encore au laboratoire se découvre le jour de la pose",
   "La troisième séance n'est jamais posée et le reste à charge n'est jamais réglé",
 ];
@@ -219,7 +219,7 @@ export const CABINETS = [
     Icone: Stethoscope,
     titre: "Cabinet de 2 à 3 fauteuils",
     texte:
-      "Le titulaire soigne toute la journée. Chaque matin, Tiroma prépare ce qu'il n'a pas le temps de regarder : les créneaux vides, les plans signés sans rendez-vous et les contrôles dus.",
+      "Le titulaire soigne toute la journée. Chaque matin, Tiroma prépare ce qu'il n'a pas le temps de regarder\u00a0: les créneaux vides, les plans signés sans rendez-vous et les contrôles dus.",
     points: [
       "Demandes et contrôles dus placés sur le bon créneau",
       "Créneaux libérés avec leurs patients",
@@ -239,7 +239,7 @@ export const CABINETS = [
       "Avec plusieurs praticiens et plusieurs assistantes, l'agenda change toute la journée. Tiroma indique quel fauteuil tourne à vide et quels soins déplacer.",
     points: [
       "Charge par fauteuil et par demi-journée",
-      "Assistante absente : soins à basculer",
+      "Assistante absente\u00a0: soins à basculer",
       "Demi-journées vides des collaborateurs",
       "Une liste d'attente commune",
       "Implants des chirurgies rapprochés du stock",
@@ -446,7 +446,7 @@ export const FORMULES: Formule[] = [
       "Demi-journées vides",
       "Liste d'attente commune",
       "Implants des chirurgies de la semaine",
-      "Orthodontie : accords et semestres",
+      "Orthodontie\u00a0: accords et semestres",
       "Absences probables",
       "Droits par rôle",
     ],
@@ -455,7 +455,7 @@ export const FORMULES: Formule[] = [
       { libelle: "Charge des fauteuils", inclus: true },
       { libelle: "Liste d'attente commune", inclus: true },
       { libelle: "Implants des chirurgies", inclus: true },
-      { libelle: "Orthodontie : accords et semestres", inclus: true },
+      { libelle: "Orthodontie\u00a0: accords et semestres", inclus: true },
       { libelle: "Synthèse de la semaine", inclus: false, indice: "dès Centre" },
     ],
   },
@@ -504,51 +504,51 @@ export const FORMULES: Formule[] = [
 
 export const QUESTIONS = [
   {
-    q: "Faut-il changer de logiciel de cabinet ?",
-    r: "Non. Tiroma se branche sur le logiciel que vous utilisez déjà et le lit, sans y écrire. Vos assistantes continuent de travailler comme aujourd'hui ; seul le point du matin s'ajoute.",
+    q: "Faut-il changer de logiciel de cabinet\u00a0?",
+    r: "Non. Tiroma se branche sur le logiciel que vous utilisez déjà et le lit, sans y écrire. Vos assistantes continuent de travailler comme aujourd'hui\u00a0; seul le point du matin s'ajoute.",
   },
   {
-    q: "Que fait Tiroma des données des patients ?",
+    q: "Que fait Tiroma des données des patients\u00a0?",
     r: "Il les lit pour préparer le point du matin, rien de plus. Les accès sont journalisés, les droits se donnent par rôle, et vous pouvez tout exporter ou tout effacer à tout moment. Les conditions d'hébergement sont écrites dans le contrat.",
   },
   {
-    q: "Qui appelle les patients ?",
-    r: "Votre assistante. Tiroma dit qui appeler en premier et pourquoi ; il ne contacte un patient qu'avec un message que vous avez validé.",
+    q: "Qui appelle les patients\u00a0?",
+    r: "Votre assistante. Tiroma dit qui appeler en premier et pourquoi\u00a0; il ne contacte un patient qu'avec un message que vous avez validé.",
   },
   {
-    q: "Comment Tiroma choisit-il le patient pour un créneau ?",
-    r: "Avec les règles de votre cabinet, fixées ensemble au départ : par défaut, un plan de traitement accepté passe avant la liste d'attente, qui passe avant un contrôle dû. La durée du soin et les préférences connues du patient sont prises en compte.",
+    q: "Comment Tiroma choisit-il le patient pour un créneau\u00a0?",
+    r: "Avec les règles de votre cabinet, fixées ensemble au départ\u00a0: par défaut, un plan de traitement accepté passe avant la liste d'attente, qui passe avant un contrôle dû. La durée du soin et les préférences connues du patient sont prises en compte.",
   },
   {
-    q: "Et si la prothèse n'est pas revenue du laboratoire ?",
-    r: "Tiroma rapproche chaque travail confié au laboratoire de sa date de pose. S'il n'est pas revenu deux jours avant, l'assistante le sait le matin même : elle relance le laboratoire ou décale la pose, et le créneau libéré est proposé à un autre patient.",
+    q: "Et si la prothèse n'est pas revenue du laboratoire\u00a0?",
+    r: "Tiroma rapproche chaque travail confié au laboratoire de sa date de pose. S'il n'est pas revenu deux jours avant, l'assistante le sait le matin même\u00a0: elle relance le laboratoire ou décale la pose, et le créneau libéré est proposé à un autre patient.",
   },
   {
-    q: "Tiroma suit-il les accords des mutuelles ?",
+    q: "Tiroma suit-il les accords des mutuelles\u00a0?",
     r: "Oui. Quand la mutuelle a donné son accord, Tiroma vérifie qu'un rendez-vous a suivi. Il signale aussi le devis qui arrive à échéance, avant qu'il faille le refaire et redemander l'accord.",
   },
   {
-    q: "Une annulation du matin attend-elle le lendemain ?",
-    r: "Non. Tiroma lit l'agenda tout au long de la journée : une annulation saisie à 8 h remonte avec les patients qui peuvent la reprendre dans les minutes qui suivent, sans attendre le point du lendemain.",
+    q: "Une annulation du matin attend-elle le lendemain\u00a0?",
+    r: "Non. Tiroma lit l'agenda tout au long de la journée\u00a0: une annulation saisie à 8 h remonte avec les patients qui peuvent la reprendre dans les minutes qui suivent, sans attendre le point du lendemain.",
   },
   {
-    q: "Tiroma suit-il l'orthodontie et les implants ?",
+    q: "Tiroma suit-il l'orthodontie et les implants\u00a0?",
     r: "Tiroma signale l'accord de l'Assurance maladie dont le traitement n'a pas commencé, alors que l'accord ne vaut que six mois, et le semestre suivant qui n'a pas été posé. Pour chaque chirurgie de la semaine, il vérifie que l'implant prévu est en stock, dans la bonne référence.",
   },
   {
-    q: "Tiroma remplace-t-il Doctolib ou mon agenda en ligne ?",
-    r: "Non. Tiroma lit les demandes et les rendez-vous là où ils arrivent, et place chaque demande sur un créneau compatible avec le soin : la durée, le fauteuil, le praticien, le matériel. Il ne prend pas le rendez-vous à votre place.",
+    q: "Tiroma remplace-t-il Doctolib ou mon agenda en ligne\u00a0?",
+    r: "Non. Tiroma lit les demandes et les rendez-vous là où ils arrivent, et place chaque demande sur un créneau compatible avec le soin\u00a0: la durée, le fauteuil, le praticien, le matériel. Il ne prend pas le rendez-vous à votre place.",
   },
   {
-    q: "Que suit Tiroma après la première séance ?",
-    r: "Tout le plan, jusqu'au bout : les séances restantes, l'accord de la mutuelle, le reste à charge et les règlements reçus et dus. Un plan qui s'interrompt remonte avec sa dernière séance honorée et ce qui manque pour le reprendre.",
+    q: "Que suit Tiroma après la première séance\u00a0?",
+    r: "Tout le plan, jusqu'au bout\u00a0: les séances restantes, l'accord de la mutuelle, le reste à charge et les règlements reçus et dus. Un plan qui s'interrompt remonte avec sa dernière séance honorée et ce qui manque pour le reprendre.",
   },
   {
-    q: "Combien coûte Tiroma ?",
+    q: "Combien coûte Tiroma\u00a0?",
     r: "Le prix dépend du nombre de fauteuils et de sites. Il se fixe à l'audit, en une demi-heure, avant tout engagement.",
   },
   {
-    q: "Tiroma évalue-t-il le travail de l'équipe ?",
+    q: "Tiroma évalue-t-il le travail de l'équipe\u00a0?",
     r: "Non. La charge se lit par fauteuil et par demi-journée, jamais par personne, et la vue « charge des fauteuils » est réservée au titulaire.",
   },
 ];

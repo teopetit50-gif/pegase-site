@@ -354,7 +354,7 @@ export default function GabaritIntegration({
             « {fiche.controle} »
           </blockquote>
           <p className="o-lead mt-8 max-w-[760px]">
-            Cet engagement ne se négocie pas à l&apos;installation : il
+            Cet engagement ne se négocie pas à l&apos;installation&nbsp;: il
             conditionne le fonctionnement de l&apos;agent. Les premières semaines,
             tout vous est soumis avant envoi. Ensuite, vous décidez poste par
             poste ce qui part seul et ce qui attend votre accord.
@@ -438,11 +438,11 @@ export default function GabaritIntegration({
           />
 
           <h2 className="o-h2 relative mx-auto max-w-[1040px]">
-            {nomPaquet(m.system)} est-il le bon pour vous ?
+            {nomPaquet(m.system)} est-il le bon pour vous&nbsp;?
           </h2>
           <p className="o-lead relative mx-auto mt-4 max-w-[610px]">
             {fiche.sections?.clotureChapo ??
-              "L'audit gratuit chiffre ce que votre difficulté principale vous coûte et désigne l'agent au meilleur retour : celui-ci, ou un autre."}
+              "L'audit gratuit chiffre ce que votre difficulté principale vous coûte et désigne l'agent au meilleur retour\u00a0: celui-ci, ou un autre."}
           </p>
           <div className="relative mt-8">
             <Link href="/reserver-un-audit" className="o-btn o-btn--primary">

@@ -42,7 +42,7 @@ import SeCombine from "@/components/secteurs/SeCombine";
 /* 11/11/2026 — brief ostelo-v2 : le séjour suivi de la demande au dernier euro encaissé */
 const TITRE = "Ostelo · chaque séjour suivi de la demande au dernier euro encaissé";
 const DESCRIPTION =
-  "Ostelo suit chaque séjour de la demande au dernier euro encaissé : la demande traitée à toute heure dans la langue du client, la réservation lue d'où qu'elle vienne, l'avant-séjour préparé, les extras sur la note, puis la commission vérifiée, la carte virtuelle débitée, l'avis suivi. Conçu par Omega pour les hôtels.";
+  "Ostelo suit chaque séjour de la demande au dernier euro encaissé\u00a0: la demande traitée à toute heure dans la langue du client, la réservation lue d'où qu'elle vienne, l'avant-séjour préparé, les extras sur la note, puis la commission vérifiée, la carte virtuelle débitée, l'avis suivi. Conçu par Omega pour les hôtels.";
 
 export const metadata: Metadata = {
   title: `${TITRE} | Omega.AI`,

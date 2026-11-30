@@ -119,7 +119,7 @@ function TitreSection({
         <div className="lg:col-span-7">
           <Apparition>
             <h2 className="font-display text-[28px] leading-[0.98] tracking-[-0.025em] sm:text-[37px] sm:leading-[0.95] lg:text-[48px]">
-              <span className="block text-[#171717]">{titre1}</span>
+              <span className="block text-[#171717]">{titre1}</span>{" "}
               <span className="mt-1 block text-[#737373] lg:mt-3">{titre2}</span>
             </h2>
           </Apparition>
@@ -200,7 +200,7 @@ export default function PageFactures() {
               <div className="mb-6">
                 <Apparition>
                   <h1 className="relative z-10 max-w-[22rem] text-balance text-center font-display text-[clamp(2rem,9vw,2.5rem)] leading-[0.96] tracking-[-0.025em] text-[#171717] sm:max-w-[46rem] sm:text-[clamp(2rem,4.6vw,4.5rem)] sm:leading-[0.92]">
-                    <span className="block">{HERO.titre1}</span>
+                    <span className="block">{HERO.titre1}</span>{" "}
                     <span className="block bg-gradient-to-b from-[#171717] via-[#3f3f46] to-[#71717b] bg-clip-text text-transparent">
                       {HERO.titre2}
                     </span>
@@ -210,7 +210,7 @@ export default function PageFactures() {
 
               <Apparition delai={150}>
                 <p className="relative z-0 mb-8 max-w-[22rem] text-balance text-center text-sm leading-relaxed text-[#2b2b2b] sm:mb-10 sm:max-w-[42rem] sm:text-base lg:text-lg">
-                  <span className="block">{HERO.para1}</span>
+                  <span className="block">{HERO.para1}</span>{" "}
                   <span className="block">{HERO.para2}</span>
                 </p>
               </Apparition>
@@ -459,7 +459,7 @@ export default function PageFactures() {
             <div className="mx-0 flex flex-col items-center text-center lg:mx-5">
               <Apparition>
                 <h2 className="max-w-[24rem] text-balance font-display text-[32px] leading-[0.95] tracking-[-0.025em] sm:max-w-none sm:text-[37px] lg:text-[48px]">
-                  <span className="block text-[#171717]">{FINAL.titre1}</span>
+                  <span className="block text-[#171717]">{FINAL.titre1}</span>{" "}
                   <span className="mt-1 block text-[#737373] lg:mt-3">{FINAL.titre2}</span>
                 </h2>
               </Apparition>

@@ -166,7 +166,7 @@ export default function ReserverUnAuditPage() {
                 <Scene className="rdv-scene">
                   <blockquote className="rdv-citation">
                     <p>
-                      Un agent ne se justifie que s&apos;il coûte moins cher que le problème qu&apos;il règle. Nous chiffrons avant de recommander. Jamais l&apos;inverse.
+                      Un agent ne se justifie que s&apos;il coûte moins cher que le problème qu&apos;il règle. C&apos;est pourquoi nous chiffrons avant de recommander.
                     </p>
                     <footer className="rdv-signature">
                       <span>{NOM_SITE}</span>

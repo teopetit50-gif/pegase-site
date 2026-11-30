@@ -416,7 +416,7 @@ export function EcranDevis() {
       </div>
       <div className="flex items-center gap-2 rounded-md bg-black/[0.04] px-2 py-1.5">
         <Package className={`h-3.5 w-3.5 shrink-0 ${ENCRE}`} strokeWidth={1.7} />
-        <span className={`min-w-0 flex-1 text-[11px] leading-snug ${ENCRE}`}>Cartouche d&apos;encre noire : 12 en stock, 24 demandés</span>
+        <span className={`min-w-0 flex-1 text-[11px] leading-snug ${ENCRE}`}>Cartouche d&apos;encre noire&nbsp;: 12 en stock, 24 demandés</span>
         <Pastille pleine>À commander</Pastille>
       </div>
       <Totaux ht="1 153,60 €" tva="230,72 €" ttc="1 384,32 €" />
@@ -996,7 +996,7 @@ export function EcranPlanning() {
       </div>
       <div className="flex items-center gap-2 rounded-md bg-black/[0.04] px-2 py-1.5">
         <Settings2 className={`h-3.5 w-3.5 shrink-0 ${ENCRE}`} strokeWidth={1.7} />
-        <span className={`min-w-0 flex-1 text-[11px] leading-snug ${ENCRE}`}>Jeudi : 2 personnes pour recevoir BC-0119</span>
+        <span className={`min-w-0 flex-1 text-[11px] leading-snug ${ENCRE}`}>Jeudi&nbsp;: 2 personnes pour recevoir BC-0119</span>
         <Bouton plein>Publier</Bouton>
       </div>
     </Fenetre>

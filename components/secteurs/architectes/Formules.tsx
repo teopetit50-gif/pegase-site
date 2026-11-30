@@ -116,7 +116,7 @@ export default function Formules() {
             </h2>
             <p className="mt-4 text-[15px] leading-[1.55] text-[#737373]">
               Chaque formule contient la précédente. Le prix se fixe à l&apos;audit, sur le nombre d&apos;opérations et la taille de
-              l&apos;agence : rien de public, rien de surprenant.
+              l&apos;agence&nbsp;: rien de public, rien de surprenant.
             </p>
           </div>
 

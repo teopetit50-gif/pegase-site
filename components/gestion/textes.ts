@@ -76,7 +76,7 @@ export const META = {
 /* ── le héros ── réf. h1 en deux lignes de 23 et 12 signes ; chapô 157
    signes (4 lignes de 430 px à 1440) ; boutons de 19 et 13 signes. */
 export const HERO = {
-  titre: ["Un seul système", "pour toute la gestion."],
+  titre: ["Un seul logiciel", "pour toute la gestion."],
   chapo:
     "Ventes, achats, stock, banque, comptabilité et documents, dans un seul ERP. Les modules partagent les mêmes données : une pièce saisie une fois est à jour partout.",
   principal: { libelle: "Réserver un audit offert", href: AUDIT, plein: true } as Bouton,
@@ -134,7 +134,7 @@ export const METIERS = {
   titre: ["Six modules et des agents.", "Un seul ERP."],
   pari: {
     titre: "Notre pari",
-    texte: "Un ERP doit s'adapter à votre façon de travailler. Pas l'inverse.",
+    texte: "Un ERP doit s'adapter à votre façon de travailler.",
   },
   cases: [
     { cle: "ventes", nom: "Ventes" },
@@ -329,7 +329,7 @@ export const QUESTIONS = {
     {
       id: "erp",
       q: "En quoi est-ce différent d'un ERP classique ?",
-      r: "Sur trois points. Il remplace votre logiciel de gestion et les outils autour par un seul système. Il est déployé par nos modèles d'IA : vous décrivez votre activité, l'IA paramètre les modules, la TVA et le plan comptable, et votre expert-comptable vérifie. Et des agents y font le travail répétitif, sous votre validation.",
+      r: "Sur trois points. Il remplace votre logiciel de gestion et les outils autour par un seul ERP. Il est déployé par nos modèles d'IA : vous décrivez votre activité, l'IA paramètre les modules, la TVA et le plan comptable, et votre expert-comptable vérifie. Et des agents y font le travail répétitif, sous votre validation.",
     },
     {
       id: "outils",

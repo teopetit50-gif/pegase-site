@@ -33,7 +33,7 @@ export const HERO = {
   pastille: "Pour les hôtels déjà équipés, du boutique-hôtel au groupe",
   titre: "Chaque séjour suivi de la demande au dernier euro encaissé",
   texte:
-    "Ostelo répond à la demande à toute heure dans la langue du client, lit la réservation d'où qu'elle vienne, prépare l'avant-séjour, tient les extras sur la note, vérifie le départ, puis l'après : la commission de la plateforme contrôlée, la carte virtuelle débitée, l'avis suivi, l'ancien client revu. Vos outils restent en place, en lecture seule.",
+    "Ostelo répond à la demande à toute heure dans la langue du client, lit la réservation d'où qu'elle vienne, prépare l'avant-séjour, tient les extras sur la note, vérifie le départ, puis l'après\u00a0: la commission de la plateforme contrôlée, la carte virtuelle débitée, l'avis suivi, l'ancien client revu. Vos outils restent en place, en lecture seule.",
   audit: "Réserver un audit",
   demo: "Voir la démo",
   signature: "Conçu par",
@@ -157,10 +157,10 @@ export const FORMULES = {
   ],
   groupes: [
     { title: "Argent récupéré", description: "Ce que vos logiciels ne vérifient pas, parce que chacun ne voit que sa part.", features: [
-      { name: "Commissions des plateformes vérifiées", description: "Chaque facture de Booking ou d'Expedia est rapprochée des séjours réels : une commission facturée sur une annulation, un no-show ou un séjour écourté remonte avec sa contestation prête.", values: { demarrage: true, chantiers: true, entreprise: true } },
-      { name: "Cartes virtuelles jamais débitées", description: "Les cartes virtuelles des plateformes restées sans débit sont signalées avant leur expiration. Le séjour est payé : il reste à encaisser.", values: { demarrage: true, chantiers: true, entreprise: true } },
-      { name: "Contestations de paiement défendues", description: "Quand un client conteste auprès de sa banque, le dossier se monte seul : réservation, conditions acceptées, échanges, extras signés.", values: { demarrage: false, chantiers: true, entreprise: true } },
-      { name: "Factures fournisseurs contrôlées", description: "Cuisine, bar, spa : prix facturé contre prix convenu, quantités contre bon de livraison, fret et octroi de mer vérifiés.", values: { demarrage: false, chantiers: true, entreprise: true } },
+      { name: "Commissions des plateformes vérifiées", description: "Chaque facture de Booking ou d'Expedia est rapprochée des séjours réels\u00a0: une commission facturée sur une annulation, un no-show ou un séjour écourté remonte avec sa contestation prête.", values: { demarrage: true, chantiers: true, entreprise: true } },
+      { name: "Cartes virtuelles jamais débitées", description: "Les cartes virtuelles des plateformes restées sans débit sont signalées avant leur expiration. Le séjour est payé\u00a0: il reste à encaisser.", values: { demarrage: true, chantiers: true, entreprise: true } },
+      { name: "Contestations de paiement défendues", description: "Quand un client conteste auprès de sa banque, le dossier se monte seul\u00a0: réservation, conditions acceptées, échanges, extras signés.", values: { demarrage: false, chantiers: true, entreprise: true } },
+      { name: "Factures fournisseurs contrôlées", description: "Cuisine, bar, spa\u00a0: prix facturé contre prix convenu, quantités contre bon de livraison, fret et octroi de mer vérifiés.", values: { demarrage: false, chantiers: true, entreprise: true } },
       { name: "Parité des prix surveillée", description: "Chaque matin, le prix de votre site est comparé à celui des plateformes sur 90 jours. Vous êtes prévenu quand une plateforme vend moins cher que vous.", values: { demarrage: false, chantiers: true, entreprise: true } },
     ] },
     { title: "Restaurants et spa", description: "L'hôtel, les tables et le spa travaillent enfin ensemble.", features: [
@@ -202,10 +202,10 @@ export const FORMULES = {
     ] },
     { title: "Équipe et accès", description: "La direction et la réception voient les mêmes informations.", features: [
       { name: "Comptes", description: "Accès pour la direction, la réception et le service commercial.", values: { demarrage: "2", chantiers: "5", entreprise: "Sur mesure" } },
-      { name: "Le point du matin", description: "Chaque matin : arrivées, chambres libérées, demandes de la nuit, extras à vérifier.", values: { demarrage: true, chantiers: true, entreprise: true } },
-      { name: "Questions posées sur WhatsApp", description: "« Combien a rapporté le spa en octobre ? » La direction pose sa question et reçoit le chiffre, avec sa source.", values: { demarrage: false, chantiers: true, entreprise: true } },
-      { name: "Signalements par message vocal", description: "« La climatisation de la 14 fuit » : le vocal d'une femme de chambre devient une demande d'intervention, et la chambre est bloquée si besoin.", values: { demarrage: false, chantiers: true, entreprise: true } },
-      { name: "Rien ne part sans votre accord", description: "Vous décidez ce qui part seul et ce qui attend votre validation.", values: { demarrage: true, chantiers: true, entreprise: true } },
+      { name: "Le point du matin", description: "Chaque matin\u00a0: arrivées, chambres libérées, demandes de la nuit, extras à vérifier.", values: { demarrage: true, chantiers: true, entreprise: true } },
+      { name: "Questions posées sur WhatsApp", description: "« Combien a rapporté le spa en octobre\u00a0? » La direction pose sa question et reçoit le chiffre, avec sa source.", values: { demarrage: false, chantiers: true, entreprise: true } },
+      { name: "Signalements par message vocal", description: "« La climatisation de la 14 fuit »\u00a0: le vocal d'une femme de chambre devient une demande d'intervention, et la chambre est bloquée si besoin.", values: { demarrage: false, chantiers: true, entreprise: true } },
+      { name: "Vous décidez de ce qui part", description: "Vous choisissez ce qui part seul et ce qui attend votre validation.", values: { demarrage: true, chantiers: true, entreprise: true } },
       { name: "Plusieurs établissements", description: "Un seul tableau pour tous vos hôtels, une page par établissement.", values: { demarrage: false, chantiers: false, entreprise: true } },
       { name: "Données dans l'Union européenne", description: "Vos données sont hébergées dans l'Union européenne.", values: { demarrage: true, chantiers: true, entreprise: true } },
     ] },
@@ -225,9 +225,9 @@ export const FAQ = {
   aria: "Catégories de questions",
   categories: [
     { id: "general", label: "Général", items: [
-      { question: "Qu'est-ce qu'Ostelo ?", answer: "Ostelo suit chaque séjour de la demande au dernier euro encaissé : la demande traitée à toute heure dans la langue du client, la réservation lue d'où qu'elle vienne, l'avant-séjour préparé, les extras tenus sur la note, le départ sans oubli, puis la commission de la plateforme vérifiée, la carte virtuelle débitée, l'avis suivi et l'ancien client revu. Chaque matin, la réception reçoit ce que la nuit a laissé." },
+      { question: "Qu'est-ce qu'Ostelo ?", answer: "Ostelo suit chaque séjour de la demande au dernier euro encaissé\u00a0: la demande traitée à toute heure dans la langue du client, la réservation lue d'où qu'elle vienne, l'avant-séjour préparé, les extras tenus sur la note, le départ sans oubli, puis la commission de la plateforme vérifiée, la carte virtuelle débitée, l'avis suivi et l'ancien client revu. Chaque matin, la réception reçoit ce que la nuit a laissé." },
       { question: "Faut-il changer de logiciel de réservation ?", answer: "Non. Ostelo lit votre logiciel de réservation en lecture seule, ou ses exports, et travaille à côté. Il ne remplace ni votre logiciel, ni votre gestionnaire de canaux, ni votre caisse." },
-      { question: "J'ai déjà des outils d'IA et des automatisations. Est-ce utile ?", answer: "C'est le cas de la plupart des hôtels que nous rencontrons. Votre moteur de réservation, votre logiciel de restaurant et votre appli client font bien leur travail, chacun de son côté. Ostelo travaille entre eux : il vérifie ce qu'aucun ne vérifie, comme une commission facturée sur une annulation ou un soin absent de la note. L'audit commence par la liste de ce qui tourne chez vous, et dit aussi ce qu'il ne faut pas toucher." },
+      { question: "J'ai déjà des outils d'IA et des automatisations. Est-ce utile ?", answer: "C'est le cas de la plupart des hôtels que nous rencontrons. Votre moteur de réservation, votre logiciel de restaurant et votre appli client font bien leur travail, chacun de son côté. Ostelo travaille entre eux\u00a0: il vérifie ce qu'aucun ne vérifie, comme une commission facturée sur une annulation ou un soin absent de la note. L'audit commence par la liste de ce qui tourne chez vous, et dit aussi ce qu'il ne faut pas toucher." },
       { question: "Qu'est-ce qu'Ostelo ne fait pas ?", answer: "Ostelo n'invente aucun prix et n'accorde aucune exception : il applique votre grille et vos règles, et passe le reste à la réception. Il ne modifie jamais une réservation sans validation." },
     ] },
     { id: "hotel", label: "Hôtel", items: [
@@ -235,13 +235,13 @@ export const FAQ = {
       { question: "Comment une chambre annulée est-elle revendue ?", answer: "Chaque demande refusée faute de place entre dans une liste d'attente. Quand une chambre se libère pour ces dates, Ostelo la propose aux clients en attente ; le premier qui confirme la prend, et la réception valide." },
       { question: "Que propose-t-il avant l'arrivée ?", answer: "Deux jours avant, chaque client donne son heure d'arrivée et ses demandes particulières. Ostelo lui propose ce qui reste à vendre ce jour-là (surclassement, petit-déjeuner, parking, départ tardif), aux prix que vous avez fixés." },
       { question: "Comment les extras oubliés sont-ils repérés ?", answer: "Avant chaque départ, Ostelo compare ce qui a été demandé et consommé pendant le séjour (parking, petit-déjeuner, minibar, départ tardif) avec la note. Un écart remonte à la réception avant que le client ne règle." },
-      { question: "Comment les commissions des plateformes sont-elles vérifiées ?", answer: "Chaque mois, Ostelo rapproche les factures de Booking et d'Expedia de vos séjours réels. Une commission facturée sur une annulation, un no-show ou un séjour plus court que prévu remonte avec le motif et la contestation prête. Vous la relisez, puis vous l'envoyez." },
-      { question: "Ostelo travaille-t-il aussi avec mes restaurants et mon spa ?", answer: "Oui. Il lit vos réservations de tables et de soins, rapproche ce qui est mis sur la chambre de la note, et propose les créneaux libres aux clients présents à l'hôtel. Si vos restaurants ou votre spa sont portés par une autre société, vous les retrouvez quand même sur la même page." },
-      { question: "Et si un client ne veut plus recevoir de message ?", answer: "Chaque message permet de ne plus en recevoir. La demande d'arrêt est définitive et vaut sur tous les canaux." },
+      { question: "Comment les commissions des plateformes sont-elles vérifiées\u00a0?", answer: "Chaque mois, Ostelo rapproche les factures de Booking et d'Expedia de vos séjours réels. Une commission facturée sur une annulation, un no-show ou un séjour plus court que prévu remonte avec le motif et la contestation prête. Vous la relisez, puis vous l'envoyez." },
+      { question: "Ostelo travaille-t-il aussi avec mes restaurants et mon spa\u00a0?", answer: "Oui. Il lit vos réservations de tables et de soins, rapproche ce qui est mis sur la chambre de la note, et propose les créneaux libres aux clients présents à l'hôtel. Si vos restaurants ou votre spa sont portés par une autre société, vous les retrouvez quand même sur la même page." },
+      { question: "Et si un client ne veut plus recevoir de message\u00a0?", answer: "Chaque message permet de ne plus en recevoir. La demande d'arrêt est définitive et vaut sur tous les canaux." },
     ] },
     { id: "formules", label: "Formules", items: [
       { question: "Quel est le prix ?", answer: "Le prix dépend du nombre de chambres, des canaux suivis et des fonctions retenues. Il est fixé pendant l'audit, sur vos réservations réelles, avant tout engagement." },
-      { question: "Comment se passe l'audit ?", answer: "Nous examinons un mois de vos demandes, de vos annulations, de vos notes et de vos factures de plateformes. Vous repartez avec ce que nous y avons relevé : commissions facturées à tort, demandes restées sans réponse, chambres non revendues, extras absents des notes, que vous poursuiviez ou non." },
+      { question: "Comment se passe l'audit ?", answer: "Nous examinons un mois de vos demandes, de vos annulations, de vos notes et de vos factures de plateformes. Vous repartez avec ce que nous y avons relevé\u00a0: commissions facturées à tort, demandes restées sans réponse, chambres non revendues, extras absents des notes, que vous poursuiviez ou non." },
       { question: "Où sont hébergées les données ?", answer: "Vos données sont hébergées dans l'Union européenne. Ostelo lit votre logiciel de réservation sans jamais rien y modifier sans validation." },
       { question: "Qui édite Ostelo ?", answer: "Ostelo est conçu et développé en France par Omega, qui déploie des systèmes d'automatisation dans les entreprises et les groupes." },
     ] },

@@ -149,7 +149,7 @@ export default function FormulaireFormat() {
       email: d.email,
       entreprise: d.entreprise,
       secteur: d.secteur,
-      message: [`Fonction : ${d.fonction}`, `Pays : ${d.pays}`, `Connu de ${EDITEUR} par : ${d.origine}`]
+      message: [`Fonction\u00a0: ${d.fonction}`, `Pays\u00a0: ${d.pays}`, `Connu de ${EDITEUR} par\u00a0: ${d.origine}`]
         .filter((l) => !l.endsWith(" : "))
         .join("\n"),
       creneau: avecCreneau ? Number(horaire) : undefined,
@@ -212,7 +212,7 @@ export default function FormulaireFormat() {
         />
         <MenuSobre
           nom="secteur"
-          libelle="Quelle description correspond à votre entreprise ?"
+          libelle="Quelle description correspond à votre entreprise&nbsp;?"
           pleine
           erreur={erreur("secteur")}
           options={SECTEURS.map((s) => ({ valeur: s.valeur, libelle: s.libelle }))}
@@ -277,7 +277,7 @@ export default function FormulaireFormat() {
 
       {envoi === "ok" && confirmation ? (
         <p className="rdv-confirmation" role="status">
-          {confirmation.quand ? `Votre créneau est réservé : ${confirmation.quand}. ` : "Votre demande de devis est enregistrée. "}
+          {confirmation.quand ? `Votre créneau est réservé\u00a0: ${confirmation.quand}. ` : "Votre demande de devis est enregistrée. "}
           Nous vous confirmons avoir envoyé un mail à <strong>{confirmation.email}</strong>.
         </p>
       ) : null}

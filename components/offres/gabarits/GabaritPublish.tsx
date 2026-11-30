@@ -217,7 +217,7 @@ export default function GabaritPublish({
             titre={fiche.sections?.integrationsTitre ?? "Branché sur ce que vous avez."}
             chapo={
               fiche.sections?.integrationsChapo ??
-              "Messagerie, tableur, stockage, comptabilité : l'agent lit et écrit dans le logiciel Omega ou là où vous travaillez déjà."
+              "Messagerie, tableur, stockage, comptabilité\u00a0: l'agent lit et écrit dans le logiciel Omega ou là où vous travaillez déjà."
             }
           />
         </div>
@@ -241,7 +241,7 @@ export default function GabaritPublish({
           <CarteMedia
             badge="Cadré avec vous"
             titre="Des règles, pas des devinettes"
-            texte="L'agent classe selon les règles fixées à l'installation, et selon elles seules. Une pièce qui sort du cadre est mise de côté : jamais rangée au jugé."
+            texte="L'agent classe selon les règles fixées à l'installation, et selon elles seules. Une pièce qui sort du cadre est mise de côté&nbsp;: jamais rangée au jugé."
             lien={{ label: "Comment se passe l'installation", href: "/tarifs#grille" }}
           >
             <MaqRegleClassement fiche={fiche} />
@@ -314,7 +314,7 @@ export default function GabaritPublish({
           ))}
           <div data-reveal className="o-formule o-formule--phare">
             <span className="o-pill o-pill--xs w-fit">Avant tout</span>
-            <h3 className="o-h5 mt-6">L&apos;audit : 30 min</h3>
+            <h3 className="o-h5 mt-6">L&apos;audit&nbsp;: 30 min</h3>
             <p className="o-body mt-3 !text-[15px]">
               Nous chiffrons ce que le problème vous coûte, vérifions que{" "}
               {nomPaquet(m.system)} est bien le bon agent, et regardons votre éligibilité
@@ -369,11 +369,11 @@ export default function GabaritPublish({
             className="o-dots o-dots-fade-up pointer-events-none absolute inset-x-0 bottom-0 top-1/2"
           />
           <h2 className="o-h2 relative mx-auto max-w-[1040px]">
-            {nomPaquet(m.system)} est-il le bon pour vous ?
+            {nomPaquet(m.system)} est-il le bon pour vous&nbsp;?
           </h2>
           <p className="o-lead relative mx-auto mt-4 max-w-[610px]">
             {fiche.sections?.clotureChapo ??
-              "L'audit gratuit chiffre ce que votre difficulté principale vous coûte et désigne l'agent au meilleur retour : celui-ci, ou un autre."}
+              "L'audit gratuit chiffre ce que votre difficulté principale vous coûte et désigne l'agent au meilleur retour\u00a0: celui-ci, ou un autre."}
           </p>
           <div className="relative mt-8">
             <Link href="/reserver-un-audit" className="o-btn o-btn--primary">

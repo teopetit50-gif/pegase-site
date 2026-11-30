@@ -97,7 +97,7 @@ const SECTIONS: SectionLegale[] = [
   {
     id: "marques-de-tiers",
     h: "Marques de tiers",
-    p: "Les noms de logiciels, de sociétés et les marques cités sur ce site, notamment ceux des outils auxquels nos moteurs se connectent, appartiennent à leurs détenteurs respectifs. Ils ne sont mentionnés qu'à titre descriptif et n'impliquent ni affiliation, ni approbation, ni partenariat.",
+    p: "Les noms de logiciels, de sociétés et les marques cités sur ce site, notamment ceux des outils auxquels nos agents se connectent, appartiennent à leurs détenteurs respectifs. Ils ne sont mentionnés qu'à titre descriptif et n'impliquent ni affiliation, ni approbation, ni partenariat.",
   },
   {
     id: "modeles-et-liens-sortants",

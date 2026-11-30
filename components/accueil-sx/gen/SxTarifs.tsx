@@ -437,7 +437,7 @@ export default function SxTarifs() {
               <p className={"pr-total"}>
                 {"Une automatisation ou un agent, "}
                 <b>
-                  {"chiffré après diagnostic"}
+                  {"chiffré après l'audit"}
                 </b>
               </p>
             </div>

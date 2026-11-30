@@ -302,7 +302,7 @@ export function PanneauPointDuMatin() {
                                   <span className="font-medium text-[#232529] text-[7px] leading-[10px] lg:text-[14px] lg:leading-5 dark:text-tir-foreground">{"1"}{"."}<span className="font-semibold">{"Couronne 46 de M. L., rendez-vous à 14 h"}</span>{" · La pièce n'est pas encore revenue du laboratoire. Appeler le labo avant 9 h"}</span>
                                 </li>
                                 <li className="flex flex-col">
-                                  <span className="font-medium text-[#232529] text-[7px] leading-[10px] lg:text-[14px] lg:leading-5 dark:text-tir-foreground">{"2"}{"."}<span className="font-semibold">{"Accord de mutuelle reçu pour Mme B."}</span>{" · Bridge 45-47 : le plan peut entrer à l'agenda. Planifier les deux séances"}</span>
+                                  <span className="font-medium text-[#232529] text-[7px] leading-[10px] lg:text-[14px] lg:leading-5 dark:text-tir-foreground">{"2"}{"."}<span className="font-semibold">{"Accord de mutuelle reçu pour Mme B."}</span>{" · Bridge 45-47\u00a0: le plan peut entrer à l'agenda. Planifier les deux séances"}</span>
                                 </li>
                                 <li className="flex flex-col">
                                   <span className="font-medium text-[#232529] text-[7px] leading-[10px] lg:text-[14px] lg:leading-5 dark:text-tir-foreground">{"3"}{"."}<span className="font-semibold">{"2 patients de l'après-midi"}</span>{" · Questionnaire médical de plus d'un an. À faire remplir à l'accueil"}</span>
@@ -313,16 +313,16 @@ export function PanneauPointDuMatin() {
                               <span className="font-semibold text-[#232529] text-[7px] leading-[10px] lg:text-[14px] lg:leading-5 dark:text-tir-foreground">{"Plans signés sans rendez-vous"}</span>
                               <ol className="flex flex-col">
                                 <li className="flex flex-col">
-                                  <span className="font-medium text-[#232529] text-[7px] leading-[10px] lg:text-[14px] lg:leading-5 dark:text-tir-foreground">{"1"}{"."}<span className="font-semibold">{"Mme R."}</span>{" · Couronne 26 · Signé il y a 41 jours · Devis 540 € · Reste à charge 120 € · 1 séance · Mutuelle : non requise · Proposée pour le créneau libéré"}</span>
+                                  <span className="font-medium text-[#232529] text-[7px] leading-[10px] lg:text-[14px] lg:leading-5 dark:text-tir-foreground">{"1"}{"."}<span className="font-semibold">{"Mme R."}</span>{" · Couronne 26 · Signé il y a 41 jours · Devis 540 € · Reste à charge 120 € · 1 séance · Mutuelle\u00a0: non requise · Proposée pour le créneau libéré"}</span>
                                 </li>
                                 <li className="flex flex-col">
-                                  <span className="font-medium text-[#232529] text-[7px] leading-[10px] lg:text-[14px] lg:leading-5 dark:text-tir-foreground">{"2"}{"."}<span className="font-semibold">{"M. L."}</span>{" · Implant 24 et couronne · Signé il y a 34 jours · Devis 1 850 € · Reste à charge 1 120 € · 3 séances · Mutuelle : en attente, 12 jours · Relancer la mutuelle"}</span>
+                                  <span className="font-medium text-[#232529] text-[7px] leading-[10px] lg:text-[14px] lg:leading-5 dark:text-tir-foreground">{"2"}{"."}<span className="font-semibold">{"M. L."}</span>{" · Implant 24 et couronne · Signé il y a 34 jours · Devis 1 850 € · Reste à charge 1 120 € · 3 séances · Mutuelle\u00a0: en attente, 12 jours · Relancer la mutuelle"}</span>
                                 </li>
                                 <li className="flex flex-col">
-                                  <span className="font-medium text-[#232529] text-[7px] leading-[10px] lg:text-[14px] lg:leading-5 dark:text-tir-foreground">{"3"}{"."}<span className="font-semibold">{"Mme B."}</span>{" · Bridge 45-47 · Signé il y a 31 jours · Devis 1 280 € · Reste à charge 410 € · 2 séances · Mutuelle : accord reçu · Planifier 2 × 60 min, fauteuil 1"}</span>
+                                  <span className="font-medium text-[#232529] text-[7px] leading-[10px] lg:text-[14px] lg:leading-5 dark:text-tir-foreground">{"3"}{"."}<span className="font-semibold">{"Mme B."}</span>{" · Bridge 45-47 · Signé il y a 31 jours · Devis 1 280 € · Reste à charge 410 € · 2 séances · Mutuelle\u00a0: accord reçu · Planifier 2 × 60 min, fauteuil 1"}</span>
                                 </li>
                                 <li className="flex flex-col">
-                                  <span className="font-medium text-[#232529] text-[7px] leading-[10px] lg:text-[14px] lg:leading-5 dark:text-tir-foreground">{"4"}{"."}<span className="font-semibold">{"M. D."}</span>{" · Couronne céramo-métallique 14 · Signé il y a 19 jours · Devis 500 € · Reste à charge 0 €, panier 100 % Santé · 1 séance · Mutuelle : accord reçu hier · Proposée en rang 2"}</span>
+                                  <span className="font-medium text-[#232529] text-[7px] leading-[10px] lg:text-[14px] lg:leading-5 dark:text-tir-foreground">{"4"}{"."}<span className="font-semibold">{"M. D."}</span>{" · Couronne céramo-métallique 14 · Signé il y a 19 jours · Devis 500 € · Reste à charge 0 €, panier 100 % Santé · 1 séance · Mutuelle\u00a0: accord reçu hier · Proposée en rang 2"}</span>
                                 </li>
                               </ol>
                             </div>
@@ -355,7 +355,7 @@ export function PanneauPointDuMatin() {
                               </ol>
                             </div>
                             <span className="font-medium text-[#232529] text-[7px] leading-[10px] lg:text-[14px] lg:leading-5 dark:text-tir-foreground">{"34 rendez-vous aujourd'hui · sur 3 fauteuils · 2 créneaux libérés · 1 h 15 à reprendre · 12 plans signés sans rendez-vous · dont 3 depuis plus de 30 jours · 41 contrôles dus · 18 rappels prêts"}</span>
-                            <span className="font-medium text-[#232529] text-[7px] leading-[10px] lg:text-[14px] lg:leading-5 dark:text-tir-foreground">{"Annulation reçue · la veille, 19 h 04 · 10 h 30, fauteuil 2 : trois patients peuvent venir · Mme R. rappelée par l'assistante à 8 h 12"}</span>
+                            <span className="font-medium text-[#232529] text-[7px] leading-[10px] lg:text-[14px] lg:leading-5 dark:text-tir-foreground">{"Annulation reçue · la veille, 19 h 04 · 10 h 30, fauteuil 2\u00a0: trois patients peuvent venir · Mme R. rappelée par l'assistante à 8 h 12"}</span>
                   <div className="flex items-center gap-1.5 px-0.5 lg:gap-3 lg:px-1">
                     <button type="button" className="text-tir-muted-foreground/70 transition-colors hover:text-tir-muted-foreground">
                       <svg width={14} height={14} viewBox="0 0 14 14" fill="none" className="size-1.5 lg:size-3" aria-hidden="true">
@@ -499,7 +499,7 @@ export function PanneauPointDuMatin() {
                         <div className="size-1 rounded-full bg-[#00D17E] lg:size-2" />
                       </div>
                       <span className="font-medium text-[#242629] text-[7px] leading-[10px] tracking-[-0.07px] lg:text-[14px] lg:leading-5 lg:tracking-[-0.14px] dark:text-tir-foreground">
-                        {"Après-midi sans assistante : 2 h 30 vides"}
+                        {"Après-midi sans assistante\u00a0: 2 h 30 vides"}
                       </span>
                     </div>
                     <span className="font-medium text-[6px] text-tir-muted-foreground/70 leading-[8px] lg:text-[12px] lg:leading-4">

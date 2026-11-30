@@ -47,7 +47,7 @@ export default function Heros() {
             <div className="absolute bottom-0 left-8 right-0 top-8 overflow-hidden rounded-tl-xl bg-gradient-to-br from-white/60 via-white/20 to-white/40 p-[1.5px] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3),0_0_0_1px_rgba(255,255,255,0.4)_inset] ring-1 ring-white/40 backdrop-blur-xl sm:left-12 sm:top-12 lg:left-20">
               <div className="relative h-full w-full overflow-hidden rounded-tl-[10px] bg-white/10">
                 <Image
-                  alt="Le tableau de bord Tamila : les dossiers du cabinet, leurs délais à confirmer et les actes attendus sous quinze jours (exemple)"
+                  alt="Le tableau de bord Tamila&nbsp;: les dossiers du cabinet, leurs délais à confirmer et les actes attendus sous quinze jours (exemple)"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 640px"

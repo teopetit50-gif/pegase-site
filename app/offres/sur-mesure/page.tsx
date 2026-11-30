@@ -169,7 +169,7 @@ const FICHE: Fiche = {
     detailChapo:
       "Ce que nous cadrons avant d'écrire une ligne, ce que nous construisons, et ce qui reste sous votre décision.",
     cibleChapo:
-      "Aucune entreprise n'est exclue : un système sur mesure se justifie dès qu'une tâche se répète selon des règles qui peuvent s'écrire.",
+      "Aucune entreprise n'est exclue\u00a0: un système sur mesure se justifie dès qu'une tâche se répète selon des règles qui peuvent s'écrire.",
     faqChapo: "Les questions qu'une direction pose avant de lancer un projet sur mesure.",
   },
 
@@ -180,10 +180,10 @@ const FICHE: Fiche = {
   ],
 
   points: [
-    "Applications sur mesure : une application avec son interface, sa base et ses droits, quand aucun outil du marché ne suit le fonctionnement de vos services",
-    "Ponts entre outils : deux logiciels qui ne communiquent pas, une double saisie quotidienne ou un export repris à la main chaque semaine",
-    "Traitement de documents : lecture, contrôle, extraction et classement de pièces reçues dans n'importe quel format",
-    "Contrôles et calculs répétitifs : vérifications de cohérence, alertes sur seuils, états produits à date fixe sans intervention de vos équipes",
+    "Applications sur mesure\u00a0: une application avec son interface, sa base et ses droits, quand aucun outil du marché ne suit le fonctionnement de vos services",
+    "Ponts entre outils\u00a0: deux logiciels qui ne communiquent pas, une double saisie quotidienne ou un export repris à la main chaque semaine",
+    "Traitement de documents\u00a0: lecture, contrôle, extraction et classement de pièces reçues dans n'importe quel format",
+    "Contrôles et calculs répétitifs\u00a0: vérifications de cohérence, alertes sur seuils, états produits à date fixe sans intervention de vos équipes",
   ],
 
   controle:
@@ -230,20 +230,20 @@ const FICHE: Fiche = {
   /* Conservée bien que non rendue — voir « ce qui quitte la page ». */
   faq: [
     {
-      q: "Y a-t-il des besoins que vous refusez ?",
-      a: "Oui, deux cas. Ceux dont les règles ne peuvent pas s'écrire : si chaque situation demande un jugement humain, l'automatisation n'apporte rien de fiable. Et ceux dont le gain ne couvre pas le coût de construction : nous le disons au cadrage, avant tout devis.",
+      q: "Y a-t-il des besoins que vous refusez\u00a0?",
+      a: "Oui, deux cas. Ceux dont les règles ne peuvent pas s'écrire\u00a0: si chaque situation demande un jugement humain, l'automatisation n'apporte rien de fiable. Et ceux dont le gain ne couvre pas le coût de construction\u00a0: nous le disons au cadrage, avant tout devis.",
     },
     {
-      q: "Notre fonctionnement est-il trop particulier ?",
-      a: "La question porte moins sur votre activité que sur le processus. Une extraction de données depuis des documents fonctionne de la même façon dans une société de dix personnes et dans un groupe : seuls les règles et le vocabulaire changent, et c'est précisément ce que le cadrage écrit avec vos équipes.",
+      q: "Notre fonctionnement est-il trop particulier\u00a0?",
+      a: "La question porte moins sur votre activité que sur le processus. Une extraction de données depuis des documents fonctionne de la même façon dans une société de dix personnes et dans un groupe\u00a0: seuls les règles et le vocabulaire changent, et c'est précisément ce que le cadrage écrit avec vos équipes.",
     },
     {
-      q: "Quels sont les délais et le coût ?",
+      q: "Quels sont les délais et le coût\u00a0?",
       a: "Ils dépendent entièrement du périmètre, et c'est la raison pour laquelle le cadrage précède le devis. Un pont entre deux outils se compte en jours, une application complète en semaines. Vous recevez un montant ferme et un périmètre écrit avant de vous engager.",
     },
     {
-      q: "À qui appartient ce qui est construit ?",
-      a: "Les données restent les vôtres dans tous les cas, comme pour les systèmes du catalogue : hébergement dans l'Union européenne, export et suppression sur demande. Les conditions de propriété et de reprise du système lui-même sont fixées au devis, avant la construction.",
+      q: "À qui appartient ce qui est construit\u00a0?",
+      a: "Les données restent les vôtres dans tous les cas, comme pour les systèmes du catalogue\u00a0: hébergement dans l'Union européenne, export et suppression sur demande. Les conditions de propriété et de reprise du système lui-même sont fixées au devis, avant la construction.",
     },
   ],
 
@@ -383,7 +383,7 @@ const EXEMPLES: Cas[] = [
     visuel: <CroquisPont />,
     titre: FICHE.demo.type === "list" ? FICHE.demo.items[0].text : "",
     texte:
-      "Deux logiciels qui ne se parlent pas : la donnée passe de l'un à l'autre sans que personne la retape.",
+      "Deux logiciels qui ne se parlent pas\u00a0: la donnée passe de l'un à l'autre sans que personne la retape.",
     legende: "Pont entre outils",
     sousLegende: "Règles et prix écrits avant de commencer",
     mesures: [

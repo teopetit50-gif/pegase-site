@@ -150,7 +150,7 @@ export const PALIERS = [
     periode: "/ mois",
     pitch: "Pour une entreprise qui reçoit ses factures de partout.",
     cta: "Commencer",
-    entete: "Tout Découverte, plus :",
+    entete: "Tout Découverte, plus\u00a0:",
     lignes: [
       "100 factures par mois",
       "Deux boîtes mail connectées",
@@ -166,7 +166,7 @@ export const PALIERS = [
     periode: "/ mois",
     pitch: "Pour une comptabilité qui ne peut pas attendre le trimestre.",
     cta: "Commencer",
-    entete: "Tout Standard, plus :",
+    entete: "Tout Standard, plus\u00a0:",
     lignes: [
       "500 factures par mois",
       "Boîtes mail illimitées",
@@ -183,7 +183,7 @@ export const PALIERS = [
     periode: "",
     pitch: "Pour un groupe qui range les pièces de toutes ses sociétés.",
     cta: "Nous écrire",
-    entete: "Tout Entreprise, plus :",
+    entete: "Tout Entreprise, plus\u00a0:",
     lignes: [
       "Un espace par société",
       "Vue d'ensemble sur toutes les sociétés",
@@ -247,7 +247,7 @@ export const GARDE_FOUS = {
 export const CONFORMITE = {
   titre: "Facturation électronique",
   texte:
-    "Depuis le 1ᵉʳ septembre 2026, toute entreprise établie en France doit pouvoir recevoir des factures électroniques. Nous ne vendons pas cette mise en conformité : le raccordement relève de votre outil de facturation.",
+    "Depuis le 1ᵉʳ septembre 2026, toute entreprise établie en France doit pouvoir recevoir des factures électroniques. Nous ne vendons pas cette mise en conformité\u00a0: le raccordement relève de votre outil de facturation.",
 };
 
 /* La FAQ. Chaque réponse est vérifiable sur le produit — aucune ne
@@ -264,8 +264,8 @@ export const FAQ = {
       r: "Rien. Vous connectez une messagerie, c'est tout. Pas de logiciel à brancher, pas de fichier à importer, pas d'extension à installer.",
     },
     {
-      q: "Et si mon fournisseur envoie une photo prise de travers ?",
-      r: "Elle est lue quand même. PDF, scan, photo, pièce jointe, ou montant écrit directement dans le corps du mail : le format ne vous concerne plus.",
+      q: "Et si mon fournisseur envoie une photo prise de travers\u00a0?",
+      r: "Elle est lue quand même. PDF, scan, photo, pièce jointe, ou montant écrit directement dans le corps du mail\u00a0: le format ne vous concerne plus.",
     },
     {
       /* Ajoutée le 11/09. C'est l'objection la plus fréquente et elle
@@ -279,11 +279,11 @@ export const FAQ = {
       r: "Jamais. Il lit, recoupe, classe et transmet à votre comptabilité. Il n'envoie aucun message en votre nom et n'a accès à aucun moyen de paiement.",
     },
     {
-      q: "Que se passe-t-il s'il se trompe sur un montant ?",
-      r: "Il ne classe pas. HT, TVA et TTC sont recoupés entre eux ; si les trois ne tombent pas juste, la pièce est mise de côté et vous est signalée. Rien n'entre en silence dans votre comptabilité.",
+      q: "Que se passe-t-il s'il se trompe sur un montant\u00a0?",
+      r: "Il ne classe pas. HT, TVA et TTC sont recoupés entre eux\u00a0; si les trois ne tombent pas juste, la pièce est mise de côté et vous est signalée. Rien n'entre en silence dans votre comptabilité.",
     },
     {
-      q: "Où sont mes factures ?",
+      q: "Où sont mes factures\u00a0?",
       r: "Sur des serveurs situés dans l'Union européenne. Vos fichiers d'origine sont conservés tels quels, vous pouvez les récupérer ou tout effacer à tout moment.",
     },
     {

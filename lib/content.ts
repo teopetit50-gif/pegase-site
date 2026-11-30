@@ -214,7 +214,7 @@ export const FAMILLES: Famille[] = [
     proof: {
       type: "quote",
       text: "Un système qui écrit à vos clients doit d'abord prouver ce qu'il refuse d'envoyer.",
-      sub: "Un client qui a réglé, un client qui a dit stop, un dimanche soir à 23 h : trois envois qu'aucun réglage ne peut autoriser.",
+      sub: "Un client qui a réglé, un client qui a dit stop, un dimanche soir à 23 h\u00a0: trois envois qu'aucun réglage ne peut autoriser.",
     },
     moteurs: [
       {
@@ -266,28 +266,28 @@ export const POSTS: Post[] = [
     date: "1 sept. 2026",
     cat: "Conformité",
     cover: "/photos/billd.jpg",
-    title: "Facturation électronique : ce qui change au 1ᵉʳ septembre 2026",
+    title: "Facturation électronique\u00a0: ce qui change au 1ᵉʳ septembre 2026",
     excerpt:
       "Toutes les entreprises devront recevoir des factures électroniques. Ce que la loi impose, le calendrier réel, et pourquoi attendre décembre coûtera plus cher que s'y mettre maintenant.",
     body: [
       {
-        p: "La réforme de la facturation électronique n'est plus un horizon lointain : au 1ᵉʳ septembre 2026, toutes les entreprises établies en France, quelle que soit leur taille, doivent être en mesure de recevoir des factures électroniques au format structuré. Les grandes entreprises et les ETI devront également en émettre à cette date ; les PME, TPE et micro-entreprises suivront pour l'émission au 1ᵉʳ septembre 2027.",
+        p: "La réforme de la facturation électronique n'est plus un horizon lointain\u00a0: au 1ᵉʳ septembre 2026, toutes les entreprises établies en France, quelle que soit leur taille, doivent être en mesure de recevoir des factures électroniques au format structuré. Les grandes entreprises et les ETI devront également en émettre à cette date\u00a0; les PME, TPE et micro-entreprises suivront pour l'émission au 1ᵉʳ septembre 2027.",
       },
       {
         h: "Ce que la loi impose concrètement",
-        p: "Une facture électronique au sens de la réforme n'est pas un PDF envoyé par mail. C'est un fichier structuré (Factur-X, UBL ou CII) qui transite par une plateforme agréée et dont les données sont transmises à l'administration fiscale. Chaque entreprise devra être raccordée au portail public de facturation ou à une plateforme partenaire immatriculée, et ses factures devront comporter des mentions supplémentaires : numéro SIREN du client, adresse de livraison si elle diffère, nature de l'opération.",
+        p: "Une facture électronique au sens de la réforme n'est pas un PDF envoyé par mail. C'est un fichier structuré (Factur-X, UBL ou CII) qui transite par une plateforme agréée et dont les données sont transmises à l'administration fiscale. Chaque entreprise devra être raccordée au portail public de facturation ou à une plateforme partenaire immatriculée, et ses factures devront comporter des mentions supplémentaires\u00a0: numéro SIREN du client, adresse de livraison si elle diffère, nature de l'opération.",
       },
       {
         h: "Ce que cela change pour votre entreprise",
-        p: "Dès septembre 2026, vos fournisseurs peuvent basculer leurs envois vers le circuit électronique. Une entreprise qui n'est pas raccordée ne recevra plus certaines factures par les canaux habituels : avec les retards de traitement et les pénalités que cela implique. Côté émission, attendre l'échéance de 2027 pour s'équiper, c'est concentrer la migration, la formation et les corrections de données sur les mêmes semaines que des milliers d'autres entreprises.",
+        p: "Dès septembre 2026, vos fournisseurs peuvent basculer leurs envois vers le circuit électronique. Une entreprise qui n'est pas raccordée ne recevra plus certaines factures par les canaux habituels\u00a0: avec les retards de traitement et les pénalités que cela implique. Côté émission, attendre l'échéance de 2027 pour s'équiper, c'est concentrer la migration, la formation et les corrections de données sur les mêmes semaines que des milliers d'autres entreprises.",
       },
       {
-        h: "Le vrai risque : les données, pas l'outil",
-        p: "L'expérience des pays déjà passés à la facture électronique le montre : le blocage vient rarement du logiciel, presque toujours de la qualité des données. Fichiers clients sans SIREN, adresses incomplètes, taux de TVA approximatifs : chaque anomalie devient une facture rejetée par la plateforme. Nettoyer sa base en amont, à froid, coûte quelques heures. Le faire en urgence, facture par facture rejetée, coûte des semaines.",
+        h: "Le vrai risque\u00a0: les données, pas l'outil",
+        p: "L'expérience des pays déjà passés à la facture électronique le montre\u00a0: le blocage vient rarement du logiciel, presque toujours de la qualité des données. Fichiers clients sans SIREN, adresses incomplètes, taux de TVA approximatifs\u00a0: chaque anomalie devient une facture rejetée par la plateforme. Nettoyer sa base en amont, à froid, coûte quelques heures. Le faire en urgence, facture par facture rejetée, coûte des semaines.",
       },
       {
         h: "Ce qu'Omega.AI fait, et ce qu'il ne fait pas",
-        p: "Nous ne vendons pas de mise en conformité : le raccordement à une plateforme immatriculée et la conversion au format Factur-X relèvent de votre outil de facturation et de votre comptable, et c'est très bien ainsi. Ce que l'audit apporte, c'est le point de départ que personne ne fait : l'état réel de votre fichier client, SIREN par SIREN, adresse par adresse. C'est là que se logent les factures rejetées, et c'est un travail qui coûte quelques heures à froid contre des semaines dans l'urgence.",
+        p: "Nous ne vendons pas de mise en conformité\u00a0: le raccordement à une plateforme immatriculée et la conversion au format Factur-X relèvent de votre outil de facturation et de votre comptable, et c'est très bien ainsi. Ce que l'audit apporte, c'est le point de départ que personne ne fait\u00a0: l'état réel de votre fichier client, SIREN par SIREN, adresse par adresse. C'est là que se logent les factures rejetées, et c'est un travail qui coûte quelques heures à froid contre des semaines dans l'urgence.",
       },
       {
         p: "Le calendrier est connu, les textes sont publiés, les plateformes sont immatriculées. Ce qui reste ouvert, c'est l'ordre dans lequel les entreprises s'y mettront, et les dernières paieront leur retard en heures de correction. Un audit de trente minutes suffit à mesurer où vous en êtes.",
@@ -306,15 +306,15 @@ export const POSTS: Post[] = [
       "Un client satisfait reviendra, chez vous ou chez un concurrent. Comment une PME fait revenir ses clients au bon moment, sans embaucher personne pour les rappeler.",
     body: [
       {
-        p: "Une PME n'a pas un problème de clients : elle en voit passer toute l'année. Son problème, c'est ce qui se passe après la dernière facture. Le dossier se ferme, et plus personne n'y pense, jusqu'à ce que le client revienne de lui-même, dans un an, plus tard ou jamais. Pourtant la date de son prochain besoin est souvent écrite d'avance : un entretien se refait à l'année, un contrat arrive à échéance, un stock s'épuise au même rythme. Ce besoin-là, quelqu'un y répondra. La seule question est de savoir qui.",
+        p: "Une PME n'a pas un problème de clients\u00a0: elle en voit passer toute l'année. Son problème, c'est ce qui se passe après la dernière facture. Le dossier se ferme, et plus personne n'y pense, jusqu'à ce que le client revienne de lui-même, dans un an, plus tard ou jamais. Pourtant la date de son prochain besoin est souvent écrite d'avance\u00a0: un entretien se refait à l'année, un contrat arrive à échéance, un stock s'épuise au même rythme. Ce besoin-là, quelqu'un y répondra. La seule question est de savoir qui.",
       },
       {
         h: "Le fichier dort, l'équipe déborde",
-        p: "La plupart des entreprises ont ce fichier : des années de clients, avec la date du dernier achat et ce qui a été vendu. Personne n'a le temps de l'exploiter, parce que les journées passent à servir les clients du jour. Rappeler chaque client au moment où son besoin revient serait le travail le plus rentable de la semaine, et c'est précisément celui qui saute toujours.",
+        p: "La plupart des entreprises ont ce fichier\u00a0: des années de clients, avec la date du dernier achat et ce qui a été vendu. Personne n'a le temps de l'exploiter, parce que les journées passent à servir les clients du jour. Rappeler chaque client au moment où son besoin revient serait le travail le plus rentable de la semaine, et c'est précisément celui qui saute toujours.",
       },
       {
         h: "Ce que fait l'agent des clients inactifs",
-        p: "L'agent lit le fichier et repère les clients dont le prochain besoin approche, ou qui n'ont plus commandé depuis le délai que vous fixez. Chacun reçoit un message personnel (le dernier achat, la prestation réalisée, une proposition de faire le point), jamais une campagne de masse, à la cadence que vous fixez, et celui qui répond STOP ne sera plus jamais contacté. Le client a le sentiment d'une entreprise qui suit son dossier ; vous remplissez votre carnet avec des affaires que vous auriez perdues.",
+        p: "L'agent lit le fichier et repère les clients dont le prochain besoin approche, ou qui n'ont plus commandé depuis le délai que vous fixez. Chacun reçoit un message personnel (le dernier achat, la prestation réalisée, une proposition de faire le point), jamais une campagne de masse, à la cadence que vous fixez, et celui qui répond STOP ne sera plus jamais contacté. Le client a le sentiment d'une entreprise qui suit son dossier\u00a0; vous remplissez votre carnet avec des affaires que vous auriez perdues.",
       },
       {
         h: "Pendant ce temps, les demandes trouvent une réponse",
@@ -322,10 +322,10 @@ export const POSTS: Post[] = [
       },
       {
         h: "Et les factures suivent le même chemin",
-        p: "Pour les clients qui règlent à réception, l'agent de relance écrit aux bonnes dates, avec des messages que vous validez, en proposant le virement ou un règlement en plusieurs fois. Le point du matin pose l'état en deux minutes : les commandes à livrer, les devis en attente, les relances parties.",
+        p: "Pour les clients qui règlent à réception, l'agent de relance écrit aux bonnes dates, avec des messages que vous validez, en proposant le virement ou un règlement en plusieurs fois. Le point du matin pose l'état en deux minutes\u00a0: les commandes à livrer, les devis en attente, les relances parties.",
       },
       {
-        p: "Les agents travaillent dans Omega, avec vos ventes et votre comptabilité ; si vous préférez commencer par eux, ils se branchent d'abord sur votre fichier clients, votre messagerie et WhatsApp. Et l'installation commence par une mesure : l'audit offert compte les clients dormants exploitables du fichier et les demandes restées sans réponse. Si le chiffre ne justifie pas un agent, la recommandation est de ne rien installer.",
+        p: "Les agents travaillent dans Omega, avec vos ventes et votre comptabilité\u00a0; si vous préférez commencer par eux, ils se branchent d'abord sur votre fichier clients, votre messagerie et WhatsApp. Et l'installation commence par une mesure\u00a0: l'audit offert compte les clients dormants exploitables du fichier et les demandes restées sans réponse. Si le chiffre ne justifie pas un agent, la recommandation est de ne rien installer.",
       },
     ],
   },
@@ -338,29 +338,29 @@ export const POSTS: Post[] = [
     cover: "/photos/document-administratif.jpg",
     title: "Les devis qu'on ne relance jamais",
     excerpt:
-      "Des heures à chiffrer, puis plus rien : le devis part et le suivi s'arrête, parce que le travail du jour passe d'abord. Ce qu'une relance organisée change pour une PME, sans y passer ses soirées.",
+      "Des heures à chiffrer, puis plus rien\u00a0: le devis part et le suivi s'arrête, parce que le travail du jour passe d'abord. Ce qu'une relance organisée change pour une PME, sans y passer ses soirées.",
     body: [
       {
-        p: "Un devis coûte cher à produire : comprendre le besoin, chiffrer, vérifier les prix fournisseurs, mettre en page, souvent une heure ou deux par proposition. Et puis il part, et il ne se passe plus rien. Le travail du jour prend le dessus, la relance se fait « quand on y pense », c'est-à-dire tard, ou jamais. Le client, lui, a souvent demandé plusieurs devis : il signe fréquemment avec l'entreprise qui a rappelé la première, pas avec la moins chère.",
+        p: "Un devis coûte cher à produire\u00a0: comprendre le besoin, chiffrer, vérifier les prix fournisseurs, mettre en page, souvent une heure ou deux par proposition. Et puis il part, et il ne se passe plus rien. Le travail du jour prend le dessus, la relance se fait « quand on y pense », c'est-à-dire tard, ou jamais. Le client, lui, a souvent demandé plusieurs devis\u00a0: il signe fréquemment avec l'entreprise qui a rappelé la première, pas avec la moins chère.",
       },
       {
         h: "Pourquoi le suivi saute toujours",
-        p: "Ce n'est pas de la négligence, c'est une question de journées : on ne relance pas un prospect à 19 heures entre deux urgences, et le lundi il y a plus pressé. Le suivi des devis est un travail de bureau régulier, que personne n'a le temps de faire régulièrement. C'est exactement le genre de tâche qui se confie à un agent.",
+        p: "Ce n'est pas de la négligence, c'est une question de journées\u00a0: on ne relance pas un prospect à 19 heures entre deux urgences, et le lundi il y a plus pressé. Le suivi des devis est un travail de bureau régulier, que personne n'a le temps de faire régulièrement. C'est exactement le genre de tâche qui se confie à un agent.",
       },
       {
         h: "Ce que fait l'agent de relance sur les devis",
-        p: "L'agent reprend chaque devis envoyé et le suit : quelques jours sans réponse, et un message de suivi part, formulation cordiale, jamais le mot « relance », en proposant d'en parler ou de fixer un rendez-vous. Deux relances suivent si besoin, à J+7 et à J+21, puis l'agent s'arrête : il n'insiste jamais au point d'abîmer la relation. Chaque message est rédigé dans votre vocabulaire, et vous validez chaque matin la liste des messages qui partent.",
+        p: "L'agent reprend chaque devis envoyé et le suit\u00a0: quelques jours sans réponse, et un message de suivi part, formulation cordiale, jamais le mot « relance », en proposant d'en parler ou de fixer un rendez-vous. Deux relances suivent si besoin, à J+7 et à J+21, puis l'agent s'arrête\u00a0: il n'insiste jamais au point d'abîmer la relation. Chaque message est rédigé dans votre vocabulaire, et vous validez chaque matin la liste des messages qui partent.",
       },
       {
         h: "Côté factures, la même discipline",
-        p: "Une fois la prestation livrée, les factures suivent le même chemin : rappel à l'échéance, relances progressives, proposition d'échelonnement pour les gros montants, et mise en demeure uniquement sur votre validation expresse. Le détail de ce circuit, et de ce qu'il change pour la trésorerie, est dans notre article consacré au coût des impayés.",
+        p: "Une fois la prestation livrée, les factures suivent le même chemin\u00a0: rappel à l'échéance, relances progressives, proposition d'échelonnement pour les gros montants, et mise en demeure uniquement sur votre validation expresse. Le détail de ce circuit, et de ce qu'il change pour la trésorerie, est dans notre article consacré au coût des impayés.",
       },
       {
         h: "Les demandes entrantes et les pièces fournisseurs suivent",
         p: "L'agent des demandes clients accueille les demandes de devis qui arrivent par mail et WhatsApp (le besoin, la quantité, le délai, les pièces jointes), et vous signale immédiatement tout ce qui ressemble à une urgence. L'agent des factures fournisseurs lit celles qui arrivent par mail et les range au journal d'achats après les avoir contrôlées, prêtes pour votre expert-comptable.",
       },
       {
-        p: "Les agents travaillent dans Omega, avec vos ventes et votre comptabilité ; si vous préférez commencer par eux, ils se branchent d'abord sur vos outils actuels. L'installation commence par une mesure, pas par une promesse : l'audit offert compte les devis restés sans relance sur les trois derniers mois et leur montant cumulé. C'est souvent le chiffre le plus surprenant de l'entretien, et si le calcul ne justifie rien, la recommandation est de ne rien installer.",
+        p: "Les agents travaillent dans Omega, avec vos ventes et votre comptabilité\u00a0; si vous préférez commencer par eux, ils se branchent d'abord sur vos outils actuels. L'installation commence par une mesure, pas par une promesse\u00a0: l'audit offert compte les devis restés sans relance sur les trois derniers mois et leur montant cumulé. C'est souvent le chiffre le plus surprenant de l'entretien, et si le calcul ne justifie rien, la recommandation est de ne rien installer.",
       },
     ],
   },
@@ -376,30 +376,30 @@ export const POSTS: Post[] = [
       "Les demandes arrivent par le site, WhatsApp, le mail et le téléphone, pendant que les journées se passent ailleurs. Comment une PME répond à chaque demande écrite sans embaucher, et ce qu'on mesure avant d'installer quoi que ce soit.",
     body: [
       {
-        p: "Un client qui cherche ne contacte jamais une seule entreprise : il écrit à toutes celles qui semblent répondre à son besoin, souvent le soir même de sa recherche. Et il juge d'abord une chose : la vitesse et la tenue de la première réponse. L'entreprise qui répond en premier prend l'avantage, et c'est rarement une question de compétence, presque toujours une question de disponibilité.",
+        p: "Un client qui cherche ne contacte jamais une seule entreprise\u00a0: il écrit à toutes celles qui semblent répondre à son besoin, souvent le soir même de sa recherche. Et il juge d'abord une chose\u00a0: la vitesse et la tenue de la première réponse. L'entreprise qui répond en premier prend l'avantage, et c'est rarement une question de compétence, presque toujours une question de disponibilité.",
       },
       {
         h: "D'où viennent les demandes, et où elles se perdent",
-        p: "Une PME reçoit ses demandes par le formulaire du site, le mail, WhatsApp et le téléphone, y compris pendant les rendez-vous, précisément quand personne ne peut répondre. Chaque canal vit sa vie : rien ne rassemble les demandes au même endroit, rien ne trace celles qui sont restées sans réponse. Les messages du soir et du week-end attendent le lundi ; le prospect, lui, n'attend pas : il a déjà écrit à l'entreprise suivante de sa liste.",
+        p: "Une PME reçoit ses demandes par le formulaire du site, le mail, WhatsApp et le téléphone, y compris pendant les rendez-vous, précisément quand personne ne peut répondre. Chaque canal vit sa vie\u00a0: rien ne rassemble les demandes au même endroit, rien ne trace celles qui sont restées sans réponse. Les messages du soir et du week-end attendent le lundi\u00a0; le prospect, lui, n'attend pas\u00a0: il a déjà écrit à l'entreprise suivante de sa liste.",
       },
       {
         h: "Ce qu'une réponse tardive coûte vraiment",
-        p: "Le coût ne se limite pas à l'affaire manquée. Une demande mal qualifiée fait perdre du temps à tout le monde : rendez-vous pris sans connaître le besoin, budget jamais posé, allers-retours pour des informations qui tenaient en trois questions. Et pendant que les demandes débordent, le fichier dort : les prospects dont le projet n'a pas abouti, ceux qui « attendaient de voir », les devis restés sans suite. Personne n'a le temps de les rappeler, alors que ce sont les affaires les moins chères à conclure.",
+        p: "Le coût ne se limite pas à l'affaire manquée. Une demande mal qualifiée fait perdre du temps à tout le monde\u00a0: rendez-vous pris sans connaître le besoin, budget jamais posé, allers-retours pour des informations qui tenaient en trois questions. Et pendant que les demandes débordent, le fichier dort\u00a0: les prospects dont le projet n'a pas abouti, ceux qui « attendaient de voir », les devis restés sans suite. Personne n'a le temps de les rappeler, alors que ce sont les affaires les moins chères à conclure.",
       },
       {
         h: "Ce que fait l'agent des demandes clients",
-        p: "L'agent des demandes clients rassemble les demandes entrantes (mail, WhatsApp) dans une seule file. Il rédige aussitôt la réponse, qui part seule si vous l'avez autorisé, et pose les questions qui évitent les rendez-vous pour rien : le besoin, le calendrier, le budget. Il répond à partir de la base construite avec vous, tarifs et créneaux compris ; tout ce qui n'y figure pas vous est transmis avec le résumé de l'échange. Chaque demande a sa réponse rédigée dès son arrivée, et chaque conversation reste journalisée.",
+        p: "L'agent des demandes clients rassemble les demandes entrantes (mail, WhatsApp) dans une seule file. Il rédige aussitôt la réponse, qui part seule si vous l'avez autorisé, et pose les questions qui évitent les rendez-vous pour rien\u00a0: le besoin, le calendrier, le budget. Il répond à partir de la base construite avec vous, tarifs et créneaux compris\u00a0; tout ce qui n'y figure pas vous est transmis avec le résumé de l'échange. Chaque demande a sa réponse rédigée dès son arrivée, et chaque conversation reste journalisée.",
       },
       {
-        h: "Clients inactifs : la base dormante vaut de l'or",
-        p: "Chaque entreprise possède un fichier de contacts qui n'ont pas abouti, et qui n'ont jamais été recontactés. L'agent des clients inactifs reprend cette base à cadence maîtrisée : un message personnel, adapté à l'historique du contact, jamais une campagne de masse. Celui qui répond sort du circuit automatique et revient vers vous ; celui qui demande à ne plus être contacté ne l'est plus jamais. Le travail que personne n'a le temps de faire se fait, proprement.",
+        h: "Clients inactifs\u00a0: la base dormante vaut de l'or",
+        p: "Chaque entreprise possède un fichier de contacts qui n'ont pas abouti, et qui n'ont jamais été recontactés. L'agent des clients inactifs reprend cette base à cadence maîtrisée\u00a0: un message personnel, adapté à l'historique du contact, jamais une campagne de masse. Celui qui répond sort du circuit automatique et revient vers vous\u00a0; celui qui demande à ne plus être contacté ne l'est plus jamais. Le travail que personne n'a le temps de faire se fait, proprement.",
       },
       {
         h: "Le matin, deux minutes pour tout voir",
-        p: "Le point du matin pose l'état de la veille : les demandes arrivées, celles qui attendent une décision, les reprises de contact parties. Il se lit en deux minutes avant le premier rendez-vous. Notre règle s'applique ici comme partout : les messages types sont validés par vous avant la mise en route, et tout ce qui sort du cadre remonte à un humain au lieu de partir sans contrôle.",
+        p: "Le point du matin pose l'état de la veille\u00a0: les demandes arrivées, celles qui attendent une décision, les reprises de contact parties. Il se lit en deux minutes avant le premier rendez-vous. Notre règle s'applique ici comme partout\u00a0: les messages types sont validés par vous avant la mise en route, et tout ce qui sort du cadre remonte à un humain au lieu de partir sans contrôle.",
       },
       {
-        p: "Les agents travaillent dans Omega, avec vos ventes et votre comptabilité ; si vous préférez commencer par eux, ils se branchent d'abord sur votre messagerie, WhatsApp et votre tableur de contacts. Et l'installation commence par une mesure, pas par une promesse : l'audit offert compte les demandes restées sans réponse sous vingt-quatre heures et les contacts dormants exploitables. Si le chiffre ne justifie pas un agent, la recommandation est de ne rien installer.",
+        p: "Les agents travaillent dans Omega, avec vos ventes et votre comptabilité\u00a0; si vous préférez commencer par eux, ils se branchent d'abord sur votre messagerie, WhatsApp et votre tableur de contacts. Et l'installation commence par une mesure, pas par une promesse\u00a0: l'audit offert compte les demandes restées sans réponse sous vingt-quatre heures et les contacts dormants exploitables. Si le chiffre ne justifie pas un agent, la recommandation est de ne rien installer.",
       },
     ],
   },
@@ -410,27 +410,27 @@ export const POSTS: Post[] = [
     date: "15 juil. 2026",
     cat: "Financement",
     cover: "/photos/paiement-terminal.jpg",
-    title: "Chèque TIC : jusqu'à 10 000 € pour votre installation",
+    title: "Chèque TIC\u00a0: jusqu'à 10 000 € pour votre installation",
     excerpt:
       "Le dispositif régional couvre l'essentiel du coût d'une automatisation pour les entreprises de Guadeloupe. Qui est éligible, quels montants, et comment on monte le dossier avec vous.",
     body: [
       {
-        p: "La Région Guadeloupe soutient la transformation numérique des entreprises à travers le dispositif Chèque TIC : une subvention plafonnée à 10 000 €, qui couvre de 40 à 80 % du coût d'un projet numérique selon la nature des dépenses, 80 % sur la présence web et la sécurité, 40 % sur les logiciels de gestion et le matériel. Un projet d'automatisation Omega.AI (installation d'un agent, raccordement aux outils, formation) entre précisément dans le champ de ce dispositif.",
+        p: "La Région Guadeloupe soutient la transformation numérique des entreprises à travers le dispositif Chèque TIC\u00a0: une subvention plafonnée à 10 000 €, qui couvre de 40 à 80 % du coût d'un projet numérique selon la nature des dépenses, 80 % sur la présence web et la sécurité, 40 % sur les logiciels de gestion et le matériel. Un projet d'automatisation Omega.AI (installation d'un agent, raccordement aux outils, formation) entre précisément dans le champ de ce dispositif.",
       },
       {
         h: "Qui est éligible",
-        p: "Le dispositif s'adresse aux très petites entreprises immatriculées en Guadeloupe depuis au moins un an, à jour de leurs obligations sociales et fiscales. Les critères précis (effectif, chiffre d'affaires, secteurs prioritaires, plafonds) sont fixés par la Région et évoluent selon les enveloppes votées. C'est la première chose que nous vérifions lors de l'audit : votre éligibilité est confirmée avant tout engagement, pas après.",
+        p: "Le dispositif s'adresse aux très petites entreprises immatriculées en Guadeloupe depuis au moins un an, à jour de leurs obligations sociales et fiscales. Les critères précis (effectif, chiffre d'affaires, secteurs prioritaires, plafonds) sont fixés par la Région et évoluent selon les enveloppes votées. C'est la première chose que nous vérifions lors de l'audit\u00a0: votre éligibilité est confirmée avant tout engagement, pas après.",
       },
       {
         h: "Ce que le dispositif couvre",
-        p: "La subvention porte sur les dépenses du projet numérique : la prestation d'installation, le réglage des outils, l'accompagnement à la prise en main. Concrètement, sur une installation devisée, la part restant à la charge de l'entreprise peut être ramenée à une fraction du montant total : ce qui change complètement le calcul de retour sur investissement d'un agent de relance ou d'un accueil automatisé.",
+        p: "La subvention porte sur les dépenses du projet numérique\u00a0: la prestation d'installation, le réglage des outils, l'accompagnement à la prise en main. Concrètement, sur une installation devisée, la part restant à la charge de l'entreprise peut être ramenée à une fraction du montant total\u00a0: ce qui change complètement le calcul de retour sur investissement d'un agent de relance ou d'un accueil automatisé.",
       },
       {
         h: "Comment le dossier se monte",
-        p: "Un dossier de subvention demande des pièces administratives, un devis détaillé, une description du projet et de son impact. C'est un travail que la plupart des dirigeants repoussent, et c'est exactement pour cela que nous le prenons en charge. Omega.AI constitue le dossier avec vous : nous rédigeons la description technique, préparons le devis au format attendu, et suivons l'instruction jusqu'à la décision.",
+        p: "Un dossier de subvention demande des pièces administratives, un devis détaillé, une description du projet et de son impact. C'est un travail que la plupart des dirigeants repoussent, et c'est exactement pour cela que nous le prenons en charge. Omega.AI constitue le dossier avec vous\u00a0: nous rédigeons la description technique, préparons le devis au format attendu, et suivons l'instruction jusqu'à la décision.",
       },
       {
-        p: "Le calendrier joue un rôle : les enveloppes régionales sont votées puis consommées, et les dossiers déposés tôt dans l'exercice sont instruits plus vite. Si votre entreprise est éligible, chaque mois d'attente est un mois de subvention potentiellement perdue et de problème non traité. L'audit gratuit inclut la vérification d'éligibilité : c'est le point de départ.",
+        p: "Le calendrier joue un rôle\u00a0: les enveloppes régionales sont votées puis consommées, et les dossiers déposés tôt dans l'exercice sont instruits plus vite. Si votre entreprise est éligible, chaque mois d'attente est un mois de subvention potentiellement perdue et de problème non traité. L'audit gratuit inclut la vérification d'éligibilité\u00a0: c'est le point de départ.",
       },
     ],
   },
@@ -443,10 +443,10 @@ export const POSTS: Post[] = [
     cover: "/photos/processeur.jpg",
     title: "RGPD : où sont hébergées vos données chez Omega.AI",
     excerpt:
-      "Un espace dédié par client : chiffré, hébergé dans l'Union européenne, jamais mélangé, jamais revendu, effaçable sur demande. Ce que cela change pour une entreprise responsable de son fichier clients.",
+      "Un espace dédié par client\u00a0: chiffré, hébergé dans l'Union européenne, jamais mélangé, jamais revendu, effaçable sur demande. Ce que cela change pour une entreprise responsable de son fichier clients.",
     body: [
       {
-        p: "Automatiser son entreprise, c'est confier à des machines l'accès à ce qu'elle a de plus sensible : le fichier clients, les factures, les échanges commerciaux. La question de savoir où ces données transitent et qui peut y accéder n'est pas un détail technique : c'est une obligation légale et un choix stratégique.",
+        p: "Automatiser son entreprise, c'est confier à des machines l'accès à ce qu'elle a de plus sensible\u00a0: le fichier clients, les factures, les échanges commerciaux. La question de savoir où ces données transitent et qui peut y accéder n'est pas un détail technique\u00a0: c'est une obligation légale et un choix stratégique.",
       },
       {
         h: "Ce que le RGPD exige d'une entreprise",
@@ -457,12 +457,12 @@ export const POSTS: Post[] = [
         p: "La plupart des outils d'automatisation grand public mélangent vos données avec celles de milliers d'autres comptes, dans une base dont vous ne savez ni où elle est, ni qui y accède, ni ce qu'il en reste après résiliation. Pour un fichier de clients avec noms, téléphones et historiques d'achats, c'est une exposition que rien n'oblige à accepter.",
       },
       {
-        h: "Le choix Omega.AI : un espace dédié par client",
-        p: "Chez Omega.AI, chaque entreprise a son espace de données propre : chiffré, hébergé dans l'Union européenne, strictement séparé de celui des autres clients. Vous gardez vos outils de tous les jours (messagerie, tableur, WhatsApp), et c'est là que les agents travaillent. Les modèles d'intelligence artificielle utilisés reçoivent le strict nécessaire à chaque tâche, jamais l'intégralité d'un fichier, et rien n'est réutilisé à d'autres fins.",
+        h: "Le choix Omega.AI\u00a0: un espace dédié par client",
+        p: "Chez Omega.AI, chaque entreprise a son espace de données propre\u00a0: chiffré, hébergé dans l'Union européenne, strictement séparé de celui des autres clients. Vous gardez vos outils de tous les jours (messagerie, tableur, WhatsApp), et c'est là que les agents travaillent. Les modèles d'intelligence artificielle utilisés reçoivent le strict nécessaire à chaque tâche, jamais l'intégralité d'un fichier, et rien n'est réutilisé à d'autres fins.",
       },
       {
         h: "Ce que cela change concrètement",
-        p: "En cas de contrôle ou de demande d'un client, vous savez répondre : les données sont dans votre espace dédié, traitées par cet agent, pour cette finalité. Le registre des traitements est documenté à l'installation. Et le jour où vous arrêtez, l'export complet vous est remis et l'espace est effacé : c'est contractuel, pas une promesse orale.",
+        p: "En cas de contrôle ou de demande d'un client, vous savez répondre\u00a0: les données sont dans votre espace dédié, traitées par cet agent, pour cette finalité. Le registre des traitements est documenté à l'installation. Et le jour où vous arrêtez, l'export complet vous est remis et l'espace est effacé\u00a0: c'est contractuel, pas une promesse orale.",
       },
     ],
   },
@@ -478,11 +478,11 @@ export const POSTS: Post[] = [
       "Les retards de paiement immobilisent une part de votre trésorerie chez vos clients. Combien votre entreprise laisse dormir, et comment une relance systématique le récupère.",
     body: [
       {
-        p: "Le retard de paiement est un mal structurel : un délai contractuel à trente jours qui se règle à soixante, une facture échue que personne ne rappelle, un devis resté sans réponse. Derrière le constat général, une réalité par entreprise : des dizaines de milliers d'euros de travail déjà livré, déjà facturé, et toujours pas payé.",
+        p: "Le retard de paiement est un mal structurel\u00a0: un délai contractuel à trente jours qui se règle à soixante, une facture échue que personne ne rappelle, un devis resté sans réponse. Derrière le constat général, une réalité par entreprise\u00a0: des dizaines de milliers d'euros de travail déjà livré, déjà facturé, et toujours pas payé.",
       },
       {
         h: "Ce qu'un impayé coûte vraiment",
-        p: "Le montant de la facture n'est que la partie visible. Un encours qui gonfle, c'est de la trésorerie qu'il faut compenser : par un découvert facturé par la banque, un fournisseur qu'on fait attendre à son tour, un investissement repoussé. C'est aussi du temps de dirigeant : chaque relance manuelle demande de retrouver le dossier, vérifier ce qui a été dit, choisir le ton. À dix relances par semaine, c'est une demi-journée perdue.",
+        p: "Le montant de la facture n'est que la partie visible. Un encours qui gonfle, c'est de la trésorerie qu'il faut compenser\u00a0: par un découvert facturé par la banque, un fournisseur qu'on fait attendre à son tour, un investissement repoussé. C'est aussi du temps de dirigeant\u00a0: chaque relance manuelle demande de retrouver le dossier, vérifier ce qui a été dit, choisir le ton. À dix relances par semaine, c'est une demi-journée perdue.",
       },
       {
         h: "Pourquoi la relance manuelle échoue",
@@ -490,10 +490,10 @@ export const POSTS: Post[] = [
       },
       {
         h: "Ce qu'une relance systématique change",
-        p: "Un agent de relance ne se fatigue pas et n'oublie rien : devis relancé à J+3 puis J+7, facture échue relancée à J+7 puis J+21, mise en demeure préparée au-delà, chaque message adapté à l'ancienneté du retard, chaque envoi soumis à votre validation. Les entreprises qui passent à la relance systématique constatent le même phénomène : les clients paient d'abord les fournisseurs qui relancent avec régularité.",
+        p: "Un agent de relance ne se fatigue pas et n'oublie rien\u00a0: devis relancé à J+3 puis J+7, facture échue relancée à J+7 puis J+21, mise en demeure préparée au-delà, chaque message adapté à l'ancienneté du retard, chaque envoi soumis à votre validation. Les entreprises qui passent à la relance systématique constatent le même phénomène\u00a0: les clients paient d'abord les fournisseurs qui relancent avec régularité.",
       },
       {
-        p: "Le calcul à faire est simple : additionnez vos factures échues de plus de trente jours, ajoutez les devis restés sans réponse le mois dernier, et comparez au coût d'un agent de relance, financé en partie par le Chèque TIC, jusqu'à 10 000 €, pour les entreprises éligibles. C'est précisément le chiffre que l'audit gratuit établit en trente minutes.",
+        p: "Le calcul à faire est simple\u00a0: additionnez vos factures échues de plus de trente jours, ajoutez les devis restés sans réponse le mois dernier, et comparez au coût d'un agent de relance, financé en partie par le Chèque TIC, jusqu'à 10 000 €, pour les entreprises éligibles. C'est précisément le chiffre que l'audit gratuit établit en trente minutes.",
       },
     ],
   },

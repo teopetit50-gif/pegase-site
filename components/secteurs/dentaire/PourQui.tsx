@@ -17,10 +17,10 @@ export default function PourQui() {
           </Apparition>
           <div className="mt-6 grid items-end gap-6 md:grid-cols-2 md:gap-12">
             <h2 className="text-balance font-bold text-3xl text-tir-foreground tracking-tight sm:text-4xl md:text-5xl">
-              <MotsApparition texte="Pour quels cabinets ?" depart={80} />
+              <MotsApparition texte="Pour quels cabinets&nbsp;?" depart={80} />
             </h2>
             <Apparition as="p" delai={450} className="max-w-md text-base text-tir-muted-foreground leading-relaxed">
-              {"Tiroma lit ce que votre logiciel de cabinet sait déjà, et suit chaque patient de sa demande au dernier soin : trois décisions par matin, et rien qui s'arrête en route."}
+              {"Tiroma lit ce que votre logiciel de cabinet sait déjà, et suit chaque patient de sa demande au dernier soin\u00a0: trois décisions par matin, et rien qui s'arrête en route."}
             </Apparition>
           </div>
         </GroupeApparition>
@@ -117,7 +117,7 @@ export default function PourQui() {
                   {"Cabinet de 2 à 3 fauteuils"}
                 </h3>
                 <p className="mt-3 text-balance text-tir-muted-foreground">
-                  {"Le titulaire soigne toute la journée. Chaque matin, Tiroma prépare ce qu'il n'a pas le temps de regarder : les créneaux vides, les plans signés sans rendez-vous et les contrôles dus."}
+                  {"Le titulaire soigne toute la journée. Chaque matin, Tiroma prépare ce qu'il n'a pas le temps de regarder\u00a0: les créneaux vides, les plans signés sans rendez-vous et les contrôles dus."}
                 </p>
               </div>
             </div>
@@ -148,7 +148,7 @@ export default function PourQui() {
                         {"Charge par fauteuil et par demi-journée"}
                       </p>
                       <p className="mt-0.5 text-[9.5px] text-tir-muted-foreground leading-snug">
-                        {"Assistante absente : soins à basculer"}
+                        {"Assistante absente\u00a0: soins à basculer"}
                       </p>
                       <div className="mt-2 flex w-full items-center justify-center gap-1 rounded-md border border-tir-border/60 px-2 py-1 font-medium text-[10px] text-tir-foreground">
                         <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-settings size-2.5" aria-hidden="true">

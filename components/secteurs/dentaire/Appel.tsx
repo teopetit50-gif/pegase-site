@@ -19,7 +19,7 @@ export default function Appel() {
       </div>
       <GroupeApparition retard={700} className="relative px-6 pt-24 pb-32 text-center md:pt-32 md:pb-40 lg:px-8">
         <h2 className="mx-auto max-w-3xl text-balance font-bold text-5xl text-tir-foreground tracking-tight md:text-6xl lg:text-7xl">
-          <MotsApparition texte="Votre premier point du matin, demain à 7 h ?" depart={80} />
+          <MotsApparition texte="Votre premier point du matin, demain à 7 h&nbsp;?" depart={80} />
         </h2>
         <Apparition as="p" delai={450} className="mx-auto mt-6 max-w-xl text-balance text-base text-tir-muted-foreground md:text-lg">
           {"Une démonstration sur un agenda d'exemple, puis l'audit qui fixe le prix. Sans engagement."}

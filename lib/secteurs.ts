@@ -65,7 +65,7 @@ export const SECTEURS: Secteur[] = [
     detail:
       "Daliro prend l'appel et dicte le devis, vérifie le marché ligne à ligne, confirme les passages à J-2, lit ce que le terrain envoie déjà (photos, vocaux, mails), chiffre chaque travail hors marché et le fait signer avant l'ouvrage, cale les livraisons sur la pose, prépare la situation de fin de mois et suit la réception.",
     apercu:
-      "Chaque matin, le conducteur de travaux, le chef d'équipe et le bureau reçoivent chacun leur liste : l'avenant à faire signer, le sous-traitant à relancer, la livraison à décaler, la situation à relire.",
+      "Chaque matin, le conducteur de travaux, le chef d'équipe et le bureau reçoivent chacun leur liste\u00a0: l'avenant à faire signer, le sous-traitant à relancer, la livraison à décaler, la situation à relire.",
     combine: [
       { offre: "CASHD", raison: "Les situations et les factures échues relancées selon vos règles, après votre validation." },
       { offre: "FILED", raison: "Les factures des fournisseurs et des sous-traitants lues, contrôlées, transmises à la comptabilité." },
@@ -95,7 +95,7 @@ export const SECTEURS: Secteur[] = [
     detail:
       "Lorani croise chaque planche avec les autres planches, le cahier des clauses techniques (CCTP) et la décomposition des prix (DPGF), puis relève chaque incohérence avec la planche et l'article concernés. L'architecte arbitre avant le dépôt du permis ou la consultation des entreprises.",
     apercu:
-      "Quatre contrôles suivent la mission de maîtrise d'œuvre, du permis à la réception : le permis et le DCE, l'analyse des offres, le visa des documents d'exécution et les situations de travaux.",
+      "Quatre contrôles suivent la mission de maîtrise d'œuvre, du permis à la réception\u00a0: le permis et le DCE, l'analyse des offres, le visa des documents d'exécution et les situations de travaux.",
     combine: [
       { offre: "CASHD", raison: "Les honoraires de chaque phase suivis et relancés à l'échéance, après votre validation." },
       { offre: "REPUT", raison: "Les demandes de projet qualifiées avant le premier rendez-vous, à toute heure." },
@@ -109,9 +109,9 @@ export const SECTEURS: Secteur[] = [
     texte: "Chaque véhicule suivi du départ au retour, et jusqu'à la sortie de flotte.",
     ligne: "Du départ au retour, jusqu'à la sortie de flotte",
     detail:
-      "Tavaro suit chaque véhicule du départ au retour et jusqu'à la sortie de flotte : l'état des lieux de départ qui fait foi, le retour comparé photo par photo et chiffré sur votre barème, la facture suivie jusqu'au règlement, les amendes désignées dans le délai, l'entretien et la revente décidés sur le dossier du véhicule.",
+      "Tavaro suit chaque véhicule du départ au retour et jusqu'à la sortie de flotte\u00a0: l'état des lieux de départ qui fait foi, le retour comparé photo par photo et chiffré sur votre barème, la facture suivie jusqu'au règlement, les amendes désignées dans le délai, l'entretien et la revente décidés sur le dossier du véhicule.",
     apercu:
-      "Avant l'ouverture du comptoir, chaque agence reçoit sa page : les restitutions à facturer, les véhicules à remettre en location avant le prochain départ et l'entretien placé hors des réservations.",
+      "Avant l'ouverture du comptoir, chaque agence reçoit sa page\u00a0: les restitutions à facturer, les véhicules à remettre en location avant le prochain départ et l'entretien placé hors des réservations.",
     combine: [
       { offre: "REPUT", raison: "Les demandes de réservation traitées à toute heure, y compris agence fermée." },
       { offre: "CASHD", raison: "Les factures de restitution échues relancées selon vos règles, après votre validation." },
@@ -132,9 +132,9 @@ export const SECTEURS: Secteur[] = [
     texte: "Chaque patient suivi de sa demande de rendez-vous au dernier soin de son plan.",
     ligne: "De la demande de rendez-vous au dernier soin",
     detail:
-      "Tiroma lit l'agenda, les plans de traitement et les devis signés de votre logiciel, en lecture seule, et suit chaque patient de sa demande au dernier soin : le rappel, le créneau et son remplaçant, la veille du rendez-vous, le plan signé jusqu'au dernier règlement.",
+      "Tiroma lit l'agenda, les plans de traitement et les devis signés de votre logiciel, en lecture seule, et suit chaque patient de sa demande au dernier soin\u00a0: le rappel, le créneau et son remplaçant, la veille du rendez-vous, le plan signé jusqu'au dernier règlement.",
     apercu:
-      "Avant le premier patient, le titulaire reçoit trois listes : les créneaux libérés avec leurs patients, les plans signés sans rendez-vous et les fauteuils qui tournent à vide.",
+      "Avant le premier patient, le titulaire reçoit trois listes\u00a0: les créneaux libérés avec leurs patients, les plans signés sans rendez-vous et les fauteuils qui tournent à vide.",
     combine: [
       { offre: "REPUT", raison: "Les demandes de rendez-vous des patients traitées à toute heure, hors des heures du secrétariat." },
       { offre: "CASHD", raison: "Les devis de soins restés sans réponse relancés, chaque envoi validé par le cabinet." },
@@ -155,7 +155,7 @@ export const SECTEURS: Secteur[] = [
     detail:
       "Ostelo répond à la demande à toute heure dans la langue du client, lit la réservation d'où qu'elle vienne, prépare l'avant-séjour, tient les extras sur la note, vérifie le départ, puis contrôle la commission de la plateforme, la carte virtuelle, l'avis et le retour de l'ancien client.",
     apercu:
-      "Chaque matin, la réception trouve le travail de la nuit fait : les demandes traitées, les chambres annulées reprises, les extras à vérifier avant les départs.",
+      "Chaque matin, la réception trouve le travail de la nuit fait\u00a0: les demandes traitées, les chambres annulées reprises, les extras à vérifier avant les départs.",
     combine: [
       { offre: "CASHD", raison: "Les acomptes et les factures des séminaires et des entreprises relancés à l'échéance, après votre validation." },
       { offre: "FILED", raison: "Les factures de la blanchisserie, des fournisseurs et de l'énergie lues, contrôlées, transmises à la comptabilité." },
@@ -178,9 +178,9 @@ export const SECTEURS: Secteur[] = [
     texte: "Le plan de tout le groupe, rempli en lecture seule, et des agents qui proposent une action que vous validez.",
     ligne: "Le plan du groupe et ses agents",
     detail:
-      "Varelo dessine le plan du groupe, une fiche par société, client, fournisseur, contrat et site, avec les liens entre elles et les codes de chaque logiciel rattachés ; il le remplit en lecture seule depuis les logiciels et les tableurs de chaque société, et des agents le lisent en continu pour proposer une action, avec la fiche, le calcul et la pièce, que la direction concernée accepte, corrige ou refuse. En trois jours sur les vraies données, un premier cas d'usage tourne.",
+      "Varelo dessine le plan du groupe, une fiche par société, client, fournisseur, contrat et site, avec les liens entre elles et les codes de chaque logiciel rattachés\u00a0; il le remplit en lecture seule depuis les logiciels et les tableurs de chaque société, et des agents le lisent en continu pour proposer une action, avec la fiche, le calcul et la pièce, que la direction concernée accepte, corrige ou refuse. En trois jours sur les vraies données, un premier cas d'usage tourne.",
     apercu:
-      "Un ingénieur vient trois jours sur un pôle de trois ou quatre sociétés : le plan se remplit, la direction valide les rapprochements, et le troisième soir un cas d'usage tourne sur les vraies données.",
+      "Un ingénieur vient trois jours sur un pôle de trois ou quatre sociétés\u00a0: le plan se remplit, la direction valide les rapprochements, et le troisième soir un cas d'usage tourne sur les vraies données.",
     combine: [
       { offre: "FILED", raison: "Les factures fournisseurs de chaque société lues, contrôlées, transmises à sa comptabilité." },
       { offre: "CASHD", raison: "Les encours clients de chaque société suivis et relancés selon les règles du groupe." },

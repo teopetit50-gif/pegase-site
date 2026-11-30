@@ -42,7 +42,7 @@ export default function Metiers() {
               <span className="mb-5 block font-mono text-[11px] uppercase tracking-[0.22em] text-[#0a0a0a]/40">
                 05 — Métiers
               </span>
-              <p className="font-sans text-4xl font-medium tracking-tight text-[#0a0a0a]">Où le dossier se perd-il ?</p>
+              <p className="font-sans text-4xl font-medium tracking-tight text-[#0a0a0a]">Où le dossier se perd-il&nbsp;?</p>
               <h2 className="mt-1 font-sans text-4xl font-medium tracking-tight text-[#737373] lg:whitespace-nowrap">
                 Cinq étapes où une incohérence coûte cher.
               </h2>

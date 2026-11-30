@@ -22,8 +22,8 @@ const DUREE = 16000;
    captures de TIROMA (/espace2/tiroma, /creneaux, /fauteuils, /plans ; thème clair, données
    d'exemple, 2880 × 1800), dans le même cadre de fenêtre que la référence. */
 const CAPTURES = [
-  { src: "/secteurs-dentaire/ecrans/dashboard-point-du-matin.png", alt: "Le point du matin de Tiroma : trois décisions, les créneaux à sauver et les plans sans rendez-vous." },
-  { src: "/secteurs-dentaire/ecrans/dashboard-creneaux.png", alt: "Les créneaux et appels de Tiroma : chaque créneau libéré avec les patients à appeler, dans l'ordre." },
+  { src: "/secteurs-dentaire/ecrans/dashboard-point-du-matin.png", alt: "Le point du matin de Tiroma\u00a0: trois décisions, les créneaux à sauver et les plans sans rendez-vous." },
+  { src: "/secteurs-dentaire/ecrans/dashboard-creneaux.png", alt: "Les créneaux et appels de Tiroma\u00a0: chaque créneau libéré avec les patients à appeler, dans l'ordre." },
   { src: "/secteurs-dentaire/ecrans/dashboard-fauteuils.png", alt: "La charge des fauteuils de Tiroma, jour par jour." },
   { src: "/secteurs-dentaire/ecrans/dashboard-plans.png", alt: "Les plans de traitement signés sans rendez-vous, avec leur montant et leur ancienneté." },
 ];
@@ -79,7 +79,7 @@ export default function Onglets() {
             <MotsApparition texte="Votre cabinet tient sur une seule page" depart={80} />
           </h2>
           <Apparition as="p" delai={450} className="max-w-md text-base text-tir-muted-foreground leading-relaxed">
-            Décrivez une annulation : voici le point du matin que Tiroma préparerait
+            Décrivez une annulation&nbsp;: voici le point du matin que Tiroma préparerait
           </Apparition>
         </GroupeApparition>
         <Apparition delai={150}>

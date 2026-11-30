@@ -119,7 +119,7 @@ export function BlogCta() {
      lien va droit à l'audit (/commencer y redirigeait). */
   return (
     <Appel
-      titre="Et pour votre entreprise ?"
+      titre="Et pour votre entreprise&nbsp;?"
       chapo="Un article parle en général. L'audit parle de vous : en trente minutes, nous chiffrons ce que vous coûte votre processus le plus lourd."
       actions={
         <Bouton href="/reserver-un-audit" icone="chevron">

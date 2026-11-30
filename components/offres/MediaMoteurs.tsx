@@ -230,7 +230,7 @@ export function HeroPile() {
           </div>
           <p className="mt-2 text-[14px] leading-[1.7] text-[#71717a]">
             Bonjour, votre facture FA-2402 arrive à échéance.
-            Souhaitez-vous que je vous renvoie le lien de paiement ?
+            Souhaitez-vous que je vous renvoie le lien de paiement&nbsp;?
           </p>
           <div className="mt-4 flex items-center gap-2">
             <span className="rounded-[7px] bg-[#18181b] px-3 py-1.5 text-[12px] font-semibold text-white">
@@ -267,7 +267,7 @@ export function HeroPile() {
           </div>
           <p className="mt-2 text-[15px] leading-[1.7] text-[#71717a]">
             Défensifs, offensifs, sectoriels. On installe celui qui a le
-            meilleur retour chez vous : jamais les douze.
+            meilleur retour chez vous&nbsp;: jamais les douze.
           </p>
         </div>
       </Carte>
@@ -285,11 +285,11 @@ export function HeroPile() {
         </div>
         <div className="space-y-2.5 px-5 py-4">
           <div className="max-w-[80%] rounded-[12px] rounded-tl-[4px] bg-[#f4f4f5] px-3 py-2.5 text-[13px] leading-[1.6] text-[#3f3f46]">
-            Bonsoir, vous faites les vidanges le samedi ?
+            Bonsoir, vous faites les vidanges le samedi&nbsp;?
           </div>
           <div className="ml-auto max-w-[88%] rounded-[12px] rounded-tr-[4px] bg-[#18181b] px-3 py-2.5 text-[13px] leading-[1.6] text-white">
-            Bonsoir ! Oui, de 8 h à 13 h. Il me reste deux créneaux samedi
-            prochain : je vous en réserve un ?
+            Bonsoir&nbsp;! Oui, de 8 h à 13 h. Il me reste deux créneaux samedi
+            prochain&nbsp;: je vous en réserve un&nbsp;?
           </div>
         </div>
       </Carte>
@@ -331,10 +331,10 @@ export function IllustrationAnswr() {
     <Carte className="w-full">
       <div className="space-y-2.5 px-4 py-5">
         <div className="max-w-[80%] rounded-[12px] rounded-tl-[4px] bg-[#f4f4f5] px-3 py-2.5 text-[12.5px] leading-[1.6] text-[#3f3f46]">
-          Vous êtes ouverts demain matin ?
+          Vous êtes ouverts demain matin&nbsp;?
         </div>
         <div className="ml-auto max-w-[88%] rounded-[12px] rounded-tr-[4px] bg-[#18181b] px-3 py-2.5 text-[12.5px] leading-[1.6] text-white">
-          Oui, dès 7 h 30. Je vous réserve un créneau ?
+          Oui, dès 7 h 30. Je vous réserve un créneau&nbsp;?
         </div>
         <div className="text-right text-[11px] text-[#a1a1aa]">Répondu en 40 s</div>
       </div>
@@ -469,35 +469,35 @@ const MESSAGES = [
     canal: "E-mail",
     teinte: "#18181b",
     texte:
-      "Bonjour Monsieur Lémard, votre facture FA-2418 est arrivée à échéance vendredi. Je vous remets le lien de paiement : dites-moi si un échelonnement vous arrange.",
+      "Bonjour Monsieur Lémard, votre facture FA-2418 est arrivée à échéance vendredi. Je vous remets le lien de paiement\u00a0: dites-moi si un échelonnement vous arrange.",
   },
   {
     moteur: "ANSWR",
     canal: "WhatsApp",
     teinte: "#25d366",
     texte:
-      "Bonsoir ! Oui, nous sommes ouverts samedi de 8 h à 13 h. Il me reste deux créneaux : je vous en réserve un à votre nom ?",
+      "Bonsoir\u00a0! Oui, nous sommes ouverts samedi de 8 h à 13 h. Il me reste deux créneaux\u00a0: je vous en réserve un à votre nom\u00a0?",
   },
   {
     moteur: "REVIVE",
     canal: "E-mail",
     teinte: "#7c3aed",
     texte:
-      "Bonjour Madame Nadeau, cela fait huit mois depuis votre dernière commande. Nous avons rentré la finition que vous cherchiez : je vous mets de côté un échantillon ?",
+      "Bonjour Madame Nadeau, cela fait huit mois depuis votre dernière commande. Nous avons rentré la finition que vous cherchiez\u00a0: je vous mets de côté un échantillon\u00a0?",
   },
   {
     moteur: "BRIEF",
     canal: "Message du matin",
     teinte: "#0ea5e9",
     texte:
-      "7 h. Encaissé hier : 2 140 €. Trois relances parties. Un retard critique : Sogexal, 3 780 €, J+21. Deux clients à rappeler.",
+      "7 h. Encaissé hier\u00a0: 2 140 €. Trois relances parties. Un retard critique\u00a0: Sogexal, 3 780 €, J+21. Deux clients à rappeler.",
   },
   {
     moteur: "REACH",
     canal: "E-mail",
     teinte: "#f59e0b",
     texte:
-      "Bonjour, je vois que vous équipez les cuisines professionnelles de la région. Nous fournissons la pièce détachée en 48 h depuis notre entrepôt : cela vous intéresse d'en parler ?",
+      "Bonjour, je vois que vous équipez les cuisines professionnelles de la région. Nous fournissons la pièce détachée en 48 h depuis notre entrepôt\u00a0: cela vous intéresse d'en parler\u00a0?",
   },
 ];
 
@@ -546,7 +546,7 @@ export function MaqValidation() {
   return (
     <Carte className="w-full">
       <div className="border-b border-black/[0.06] bg-[#fbfbfb] px-4 py-2.5 text-[11.5px] font-semibold text-[#52525b]">
-        File de validation : 3 messages en attente
+        File de validation&nbsp;: 3 messages en attente
       </div>
       <div className="space-y-1.5 px-4 py-3.5">
         {[
@@ -574,7 +574,7 @@ export function MaqJournal() {
     <Carte className="w-full">
       <div className="px-4 py-4">
         <div className="mb-3 text-[11.5px] font-semibold text-[#52525b]">
-          Journal : tout ce qui est parti
+          Journal&nbsp;: tout ce qui est parti
         </div>
         <div className="space-y-2">
           {[

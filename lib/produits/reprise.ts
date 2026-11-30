@@ -238,7 +238,7 @@ export const FONCTIONNALITES = {
     phrase: "Bonjour Martin, je retrouve votre",
     phraseCitee: "passage du 14 mars 2025, réf. 4821, 615 €",
     nbSources: 3,
-    fin: " : l'entretien annuel qui va avec est à refaire. Je vous garde un créneau ?",
+    fin: " : l'entretien annuel qui va avec est à refaire. Je vous garde un créneau\u00a0?",
   },
 };
 
@@ -367,32 +367,32 @@ export const QUESTIONS = {
      et c'est aussi l'unique question rhétorique que la doctrine autorise :
      elle amorce le lien « Écrivez-nous », elle ne cherche pas un effet. Ne
      rien ajouter du même ordre ailleurs sans retirer celle-ci. */
-  suite: "Il en manque une ?",
+  suite: "Il en manque une\u00a0?",
   lienTexte: "Écrivez-nous",
   lien: "/contact",
   items: [
     {
-      q: "Que fait cet agent, concrètement ?",
+      q: "Que fait cet agent, concrètement\u00a0?",
       r: "Chaque matin, l'agent lit votre base clients et en sort trois listes : les comptes qui ne commandent plus depuis votre délai, les entretiens redevenus dus, et les affaires restées en plan. Pour chacun, il rédige un message fondé sur son dernier achat, qui part de votre adresse une fois validé. L'agent fonctionne avec vos outils actuels, ou dans l'ERP Omega si vous le choisissez.",
     },
     {
-      q: "Nos clients vont-ils se sentir sollicités de trop près ?",
+      q: "Nos clients vont-ils se sentir sollicités de trop près\u00a0?",
       r: "Non. Un message par compte et par trimestre, sur un seul canal. Dès qu'une réponse arrive, même négative, la séquence s'arrête et la conversation revient à votre commercial. Un compte qui ne répond pas sort du cycle.",
     },
     {
-      q: "Combien de comptes faut-il dans la base pour que cela se justifie ?",
+      q: "Combien de comptes faut-il dans la base pour que cela se justifie\u00a0?",
       r: "Tout dépend de ce que vaut un compte réactivé : deux cents gros clients ne pèsent pas comme deux mille petits. Nous faisons le calcul avec vos chiffres pendant l'audit. Si la relance à la main reste plus simple chez vous, nous vous le disons.",
     },
     {
-      q: "Nos données sont réparties entre un CRM, un ERP et des dossiers papier. Est-ce exploitable ?",
+      q: "Nos données sont réparties entre un CRM, un ERP et des dossiers papier. Est-ce exploitable\u00a0?",
       r: "Oui. Un export CSV de votre CRM ou de votre ERP suffit, un tableur aussi. Il faut sur chaque ligne un identifiant de compte, une date et un montant. Le papier n'entre pas tout seul : nous décidons ensemble ce qui vaut la peine d'être saisi.",
     },
     {
-      q: "L'agent peut-il écrire n'importe quoi à nos clients ?",
+      q: "L'agent peut-il écrire n'importe quoi à nos clients\u00a0?",
       r: "Non. Vous écrivez les règles en français : ton, sujets interdits, remises, longueur. Elles s'appliquent à chaque message. Jamais un prix ni un délai inventé. Vos équipes relisent la première vague nom par nom. Ensuite, un message ne part sans relecture que si vous l'avez autorisé.",
     },
     {
-      q: "Que se passe-t-il si quelque chose déraille ?",
+      q: "Que se passe-t-il si quelque chose déraille\u00a0?",
       r: "L'agent s'arrête au premier doute. Un compte reçoit un seul message par vague, et un nom retiré ne revient pas. Chaque envoi est horodaté dans un journal.",
     },
   ],

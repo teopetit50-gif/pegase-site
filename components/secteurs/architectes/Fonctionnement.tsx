@@ -190,7 +190,7 @@ export default function Fonctionnement() {
                           <path d="m3 17 2 2 4-4"></path>
                           <path d="m3 7 2 2 4-4"></path>
                         </svg>
-                        Pièces du Cerfa : complétude et cohérence entre planches
+                        Pièces du Cerfa&nbsp;: complétude et cohérence entre planches
                       </li>
                       <li>
                         <svg
@@ -475,7 +475,7 @@ export default function Fonctionnement() {
                     <div className="md:pr-6 lg:pr-0">
                       <h3 className="text-[#737373] mb-6 text-sm font-medium">DCE et offres</h3>
                       <p className="text-[#737373] text-balance text-lg font-medium">
-                        <span className="text-[#0a0a0a]">Aucune planche n&apos;est lue seule.</span> Lorani croise les plans avec le CCTP et la DPGF, puis chaque offre reçue avec la DPGF, ligne par ligne : les incohérences et les postes non chiffrés ressortent avant l&apos;attribution.
+                        <span className="text-[#0a0a0a]">Aucune planche n&apos;est lue seule.</span> Lorani croise les plans avec le CCTP et la DPGF, puis chaque offre reçue avec la DPGF, ligne par ligne&nbsp;: les incohérences et les postes non chiffrés ressortent avant l&apos;attribution.
                       </p>
                     </div>
                     <ul className="text-[#737373] mt-8 divide-y *:flex *:items-center *:gap-3 *:py-3">
@@ -515,7 +515,7 @@ export default function Fonctionnement() {
                           <circle cx="12" cy="12" r="10"></circle>
                           <path d="M12 6v6l4 2"></path>
                         </svg>
-                        Offres contre DPGF : postes non chiffrés, écarts
+                        Offres contre DPGF&nbsp;: postes non chiffrés, écarts
                       </li>
                       <li>
                         <svg
@@ -1078,7 +1078,7 @@ export default function Fonctionnement() {
                     <div className="md:pr-6 lg:pr-0">
                       <h3 className="text-[#737373] mb-6 text-sm font-medium">Visa des fiches techniques</h3>
                       <p className="text-[#737373] text-balance text-lg font-medium">
-                        <span className="text-[#0a0a0a]">Chaque fiche technique est confrontée au CCTP.</span> Lorani vérifie le classement au feu, l&apos;Avis Technique et les PV d&apos;essai de chaque document d&apos;exécution, puis prépare le bordereau de visa avec les observations en regard : visa sans observation (VSO), visa avec observations (VAO) ou refus.
+                        <span className="text-[#0a0a0a]">Chaque fiche technique est confrontée au CCTP.</span> Lorani vérifie le classement au feu, l&apos;Avis Technique et les PV d&apos;essai de chaque document d&apos;exécution, puis prépare le bordereau de visa avec les observations en regard&nbsp;: visa sans observation (VSO), visa avec observations (VAO) ou refus.
                       </p>
                     </div>
                     <ul className="text-[#737373] mt-8 divide-y *:flex *:items-center *:gap-3 *:py-3">
@@ -1416,7 +1416,7 @@ export default function Fonctionnement() {
                                     <span className="text-[#737373] shrink-0 text-[10px]">PC2</span>
                                   </div>
                                   <p className="text-[#737373] mt-0.5 truncate text-[11px] leading-4">
-                                    La notice PC4 annonce deux places PMR ; le plan de masse en montre une.
+                                    La notice PC4 annonce deux places PMR&nbsp;; le plan de masse en montre une.
                                   </p>
                                 </div>
                               </div>
@@ -1430,7 +1430,7 @@ export default function Fonctionnement() {
                                     <span className="text-[#737373] shrink-0 text-[10px]">lot 10</span>
                                   </div>
                                   <p className="text-[#737373] mt-0.5 truncate text-[11px] leading-4">
-                                    Le PV fourni classe la porte EI 30 ; le CCTP demande EI 60.
+                                    Le PV fourni classe la porte EI 30&nbsp;; le CCTP demande EI 60.
                                   </p>
                                 </div>
                               </div>

@@ -712,7 +712,7 @@ Sur mesure
 Nous construisons le module ou l'agent qui n'existe que chez vous.
 Sur devis
 Une automatisation ou un agent,
-chiffré après diagnostic
+chiffré après l'audit
 Découvrir le sur-mesure
 Construit pour vous
 Votre organisation, étudiée avec vous

@@ -70,7 +70,7 @@ const LIEUX = [
   },
   {
     maquette: MaquetteMoteur,
-    titre: "Le système",
+    titre: "L'agent",
     soustitre: "Il traite la donnée sans en conserver de copie",
   },
   {

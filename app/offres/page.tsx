@@ -237,7 +237,7 @@ const ARGUMENTS = [
     teinte: "#79648c",
     titre: "Intégration",
     texte:
-      "Branché sur vos outils. Les données de votre ancien logiciel, reprises.",
+      "Omega se branche sur vos outils et reprend les données de votre ancien logiciel.",
   },
   {
     teinte: "#a8927c",
@@ -249,7 +249,7 @@ const ARGUMENTS = [
     teinte: "#273252",
     titre: "Sécurité",
     texte:
-      "Un espace isolé par client. Des données chiffrées. Des accès tracés.",
+      "Chaque client dispose d'un espace isolé, dont les données sont chiffrées et les accès tracés.",
   },
   {
     teinte: "#193a29",
@@ -274,7 +274,7 @@ const ARGUMENTS = [
    54 à 58 pour chaque proposition. Les nôtres tiennent dedans ; deux mots
    de plus et la pastille passe sur deux lignes dans le cadre de 649. */
 const VALIDATION = {
-  question: "Pouvez-vous me confirmer l'échéance de la facture FA-2402 ?",
+  question: "Pouvez-vous me confirmer l'échéance de la facture FA-2402\u00a0?",
   libelle: "Votre validation",
   propositions: [
     { texte: "Facture FA-2402 en retard, règlement attendu sous 24 h." },

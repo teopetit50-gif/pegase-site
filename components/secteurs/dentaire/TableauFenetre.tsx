@@ -79,8 +79,8 @@ export const TABLEAU_PATIENTS: Tableau = {
     ligne(8, "M. C.", "Implant 24", ["1 séance"], "accord reçu", "1 380 €", "1 120 €"),
     ligne(9, "Fauteuil 1", "Dr Martin", ["Complet jusqu'à 18 h"], "Agenda", "92 %", "prêt"),
     ligne(10, "Fauteuil 2", "Dr Lebrun", ["Creux de 11 h 30 à 12 h 15"], "Présences", "74 %", "Créneau de 10 h 30 repris"),
-    ligne(11, "Fauteuil 3", "Collaborateur", ["Après-midi sans assistante : 2 h 30 vides", "Deux soins à basculer sur le fauteuil 1", "sans assistante à 14 h"], "Objectif", "51 %", "Fauteuil 3 · cet après-midi"),
-    ligne(12, "M. T.", "Contrôle dû", ["Second créneau libéré : aujourd'hui 16 h, fauteuil 3, 30 min. Premier proposé : M. T., contrôle dû."], "Lecture seule", "30 min", "Liste d'attente"),
+    ligne(11, "Fauteuil 3", "Collaborateur", ["Après-midi sans assistante\u00a0: 2 h 30 vides", "Deux soins à basculer sur le fauteuil 1", "sans assistante à 14 h"], "Objectif", "51 %", "Fauteuil 3 · cet après-midi"),
+    ligne(12, "M. T.", "Contrôle dû", ["Second créneau libéré\u00a0: aujourd'hui 16 h, fauteuil 3, 30 min. Premier proposé\u00a0: M. T., contrôle dû."], "Lecture seule", "30 min", "Liste d'attente"),
   ],
   pied: ["4 sur 12, du plus ancien", "Exemple", "Lecture seule", "Point du matin à 7 h", "Taux d'occupation", "3 points"],
 };
@@ -89,7 +89,7 @@ const cas = (v: Case) => (v === true ? "oui" : v === false ? "–" : v);
 export const TABLEAU_COMPARATIF: Tableau = {
   titre: "Un logiciel de cabinet garde l'agenda sans dire qui appeler",
   boutons: ["Pourquoi Tiroma", "Avant / après"],
-  filtres: ["Comparaison par catégories d'outils, sans viser un éditeur en particulier.", "Tiroma ne remplace pas votre logiciel de cabinet : il le lit."],
+  filtres: ["Comparaison par catégories d'outils, sans viser un éditeur en particulier.", "Tiroma ne remplace pas votre logiciel de cabinet\u00a0: il le lit."],
   colonnes: ["Critère", COMPARATIF_COLONNES[0], COMPARATIF_COLONNES[1], COMPARATIF_COLONNES[2], COMPARATIF_COLONNES[3], "Pourquoi Tiroma"],
   badge: "Tiroma",
   lignes: [

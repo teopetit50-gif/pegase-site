@@ -90,7 +90,7 @@ export default function Formules() {
             <MotsApparition texte="Le prix dépend du nombre de fauteuils" depart={80} />
           </h2>
           <Apparition as="p" delai={450} className="max-w-md text-base text-tir-muted-foreground leading-relaxed">
-            Le prix dépend du nombre de fauteuils : il se fixe à l&apos;audit, pas sur une grille.
+            Le prix dépend du nombre de fauteuils&nbsp;: il se fixe à l&apos;audit, pas sur une grille.
           </Apparition>
         </GroupeApparition>
         <Apparition delai={150} className="mt-14 grid grid-cols-1 gap-5 lg:grid-cols-3">

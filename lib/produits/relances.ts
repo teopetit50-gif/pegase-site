@@ -175,7 +175,7 @@ export const PRINCIPE = {
       cle: "arrete",
       titre: "Vous gardez la main",
       texte:
-        "Rien ne part sans votre accord. Rien ne sort par un autre chemin.",
+        "Vous décidez de ce qui part\u00a0: aucune relance ne sort sans passer par vous.",
       /* PASSE CORRECTRICE — « Approuver, corriger ou suspendre » était un
          ternaire d'infinitifs ; la bande de chiffres porte déjà ces trois
          gestes en phrase, donc la puce dit ici la règle et non la liste.
@@ -301,28 +301,28 @@ export const ECRANS = {
       titre: "Débiteurs",
       sous: "Vous voyez qui vous doit de l'argent, depuis quand, et où en est la relance.",
       apercu: "encours",
-      alt: "L'écran Débiteurs : une ligne par client, avec son état — en retard, en pause, ne plus contacter —, où en est la relance et l'encours dû.",
+      alt: "L'écran Débiteurs\u00a0: une ligne par client, avec son état — en retard, en pause, ne plus contacter —, où en est la relance et l'encours dû.",
     },
     {
       cle: "brouillon",
       titre: "Relances",
       sous: "Vous suivez ce qui vient d'échoir, ce qui est parti et ce qui attend votre décision.",
       apercu: "brouillon",
-      alt: "L'écran Relances : les créances rangées en colonnes par état de relance, de la facture qui vient d'échoir au dossier de mise en demeure.",
+      alt: "L'écran Relances\u00a0: les créances rangées en colonnes par état de relance, de la facture qui vient d'échoir au dossier de mise en demeure.",
     },
     {
       cle: "journal",
       titre: "Envois",
       sous: "Vous retrouvez chaque relance partie, son canal et son objet.",
       apercu: "journal",
-      alt: "L'écran Envois : le journal des relances envoyées, avec le destinataire, l'heure, l'objet, le canal et le statut.",
+      alt: "L'écran Envois\u00a0: le journal des relances envoyées, avec le destinataire, l'heure, l'objet, le canal et le statut.",
     },
     {
       cle: "suivi",
       titre: "Trésorerie",
       sous: "Votre encours est classé par ancienneté, avec le délai moyen de règlement.",
       apercu: "suivi",
-      alt: "L'écran Trésorerie : la balance âgée de l'encours, par tranche d'ancienneté, avec le délai moyen de règlement.",
+      alt: "L'écran Trésorerie\u00a0: la balance âgée de l'encours, par tranche d'ancienneté, avec le délai moyen de règlement.",
     },
   ],
   preuves: ["Aucun outil à remplacer", "Rien ne part sans vous", "Données hébergées dans l'UE"],
@@ -472,7 +472,7 @@ export const QUESTIONS = {
 export const CLOTURE = {
   titre: "L'argent qui vous est dû ne rentrera pas seul.",
   chapo:
-    "Connectez le tableur que vous tenez déjà. Vos équipes relisent chaque relance avant qu'elle parte. C'est tout.",
+    "Connectez le tableur que vous tenez déjà. Vos équipes relisent chaque relance avant qu'elle parte.",
   /* Même reroutage que le bouton du héros. */
   bouton: "Réserver un audit",
 } as const;

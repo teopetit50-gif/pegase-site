@@ -52,7 +52,7 @@ export function Hero() {
               className="f-onest flex max-w-[72rem] flex-col items-center font-normal leading-[0.98] tracking-[-0.055em]"
               style={{ fontSize: "clamp(36px, 6.1vw, 88px)" }}
             >
-              <span className="block max-w-[18rem] text-balance md:max-w-full">{HERO.ligne1}</span>
+              <span className="block max-w-[18rem] text-balance md:max-w-full">{HERO.ligne1}</span>{" "}
               <span className="block max-w-[22rem] text-balance md:max-w-full">
                 {HERO.ligne2} <span className="text-[#1E3A8A]">{HERO.accent}</span>
               </span>

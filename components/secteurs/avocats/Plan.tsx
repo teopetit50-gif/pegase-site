@@ -119,7 +119,7 @@ export default function Plan() {
         </div>
       </Conteneur>
       <ul className="sr-only">
-        <li>Demande : {PLAN.demande}</li>
+        <li>Demande&nbsp;: {PLAN.demande}</li>
         {PLAN.etapes.map((e) => (
           <li key={e.titre}>
             {e.titre} : {e.texte}

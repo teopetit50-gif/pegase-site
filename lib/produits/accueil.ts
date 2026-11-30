@@ -103,11 +103,11 @@ export const HERO = {
 export const BANDEAU = {
   intro: ["Ce qui arrive", "le soir et le week-end", ", exemples"],
   items: [
-    "« Vous livrez sur la zone industrielle ? »",
-    "« Votre prix pour 40 palettes ? »",
-    "« Vous avez un créneau cette semaine ? »",
-    "« Ce modèle est encore en stock ? »",
-    "« C'est urgent, vous répondez quand ? »",
+    "« Vous livrez sur la zone industrielle\u00a0? »",
+    "« Votre prix pour 40 palettes\u00a0? »",
+    "« Vous avez un créneau cette semaine\u00a0? »",
+    "« Ce modèle est encore en stock\u00a0? »",
+    "« C'est urgent, vous répondez quand\u00a0? »",
   ],
 };
 
@@ -313,7 +313,7 @@ export const METIERS = {
       nom: "Rendez-vous",
       icone: "cle",
       heure: "Samedi 21 h 47",
-      demande: "Pouvez-vous nous présenter votre offre samedi ?",
+      demande: "Pouvez-vous nous présenter votre offre samedi\u00a0?",
       issue: "Créneau réservé, rappel la veille",
       transfert: false,
     },
@@ -322,7 +322,7 @@ export const METIERS = {
       nom: "Commande",
       icone: "industrie",
       heure: "Dimanche 10 h",
-      demande: "Vous pouvez livrer 40 palettes la semaine prochaine ?",
+      demande: "Vous pouvez livrer 40 palettes la semaine prochaine\u00a0?",
       issue: "Demande qualifiée, transmise au commercial",
       transfert: false,
     },
@@ -331,7 +331,7 @@ export const METIERS = {
       nom: "Tarifs",
       icone: "mallette",
       heure: "Mardi 6 h 30",
-      demande: "Vos tarifs pour un premier rendez-vous ?",
+      demande: "Vos tarifs pour un premier rendez-vous\u00a0?",
       issue: "Répondu depuis la base construite avec vous",
       transfert: false,
     },
@@ -340,8 +340,8 @@ export const METIERS = {
       nom: "Stock",
       icone: "boutique",
       heure: "Jeudi 23 h 05",
-      demande: "Vous avez ce modèle en stock à l'entrepôt ?",
-      issue: "Transféré : la réponse n'est pas dans sa base",
+      demande: "Vous avez ce modèle en stock à l'entrepôt\u00a0?",
+      issue: "Transféré\u00a0: la réponse n'est pas dans sa base",
       transfert: true,
     },
   ],
@@ -365,7 +365,7 @@ export const JOURNEE = {
     {
       heure: "6 h 30",
       canal: "Mail",
-      texte: "Quel délai de livraison pour 200 cartons ?",
+      texte: "Quel délai de livraison pour 200 cartons\u00a0?",
       issue: "Répondu à 6 h 31",
       dehors: true,
       transfert: false,
@@ -373,7 +373,7 @@ export const JOURNEE = {
     {
       heure: "21 h 47",
       canal: "WhatsApp",
-      texte: "Pouvez-vous nous présenter votre offre samedi ?",
+      texte: "Pouvez-vous nous présenter votre offre samedi\u00a0?",
       issue: `Rendez-vous posé samedi 9 h 30`,
       dehors: true,
       transfert: false,
@@ -389,7 +389,7 @@ export const JOURNEE = {
     {
       heure: "Dimanche",
       canal: "Mail",
-      texte: `Je peux passer lundi à 18 h ?`,
+      texte: `Je peux passer lundi à 18 h\u00a0?`,
       issue: "Créneau réservé, rappel la veille",
       dehors: true,
       transfert: false,
@@ -414,7 +414,7 @@ export const QUESTIONS = {
   titre: "Questions fréquentes",
   items: [
     {
-      q: "Le client comprend-il qu'il ne parle pas à un humain ?",
+      q: "Le client comprend-il qu'il ne parle pas à un humain\u00a0?",
       r: "Oui. La mention figure dans la première réponse, dans les termes que vous choisissez. Un client accepte de parler à une machine. Ce qui l'agace, c'est d'attendre lundi.",
     },
     {
@@ -422,7 +422,7 @@ export const QUESTIONS = {
       r: "Il ne répond qu'à partir de la base construite avec vous. Hors de cette base, il ne suppose rien : il transfère la demande à vos équipes, avec le résumé de l'échange.",
     },
     {
-      q: "Que se passe-t-il si deux clients demandent le même créneau ?",
+      q: "Que se passe-t-il si deux clients demandent le même créneau\u00a0?",
       r: "La réservation s'écrit dans votre agenda en temps réel. Le créneau disparaît, et le second client se voit proposer les suivants.",
     },
     {
@@ -430,7 +430,7 @@ export const QUESTIONS = {
       r: "Vous. Vous validez d'abord la base, et l'agent ne dit rien qui n'y figure. Les premières semaines, chaque réponse vous est soumise avant envoi. Ensuite, vous choisissez ce qui attend votre accord. Chaque échange reste archivé.",
     },
     {
-      q: "Et les avis, comment sont-ils demandés ?",
+      q: "Et les avis, comment sont-ils demandés\u00a0?",
       r: "Dans les trois jours après le règlement, avec deux relances au maximum et six mois de pause par personne. Le même message pour tout le monde : aucun tri des mécontents. C'est interdit, et cela finit par se voir.",
     },
   ],
@@ -520,20 +520,20 @@ export const CONVERSATION = {
     {
       de: "client",
       heure: "21:47",
-      texte: "Bonsoir, nous équipons de nouveaux bureaux. Pouvons-nous en parler samedi ?",
+      texte: "Bonsoir, nous équipons de nouveaux bureaux. Pouvons-nous en parler samedi\u00a0?",
     },
     {
       de: "moteur",
       heure: "21:47",
       texte:
-        "Bonsoir. Notre équipe commerciale reçoit le samedi de 9 h à 12 h, pour un premier rendez-vous de 30 minutes. Puis-je vous réserver samedi à 9 h 30 ?",
+        "Bonsoir. Notre équipe commerciale reçoit le samedi de 9 h à 12 h, pour un premier rendez-vous de 30 minutes. Puis-je vous réserver samedi à 9 h 30\u00a0?",
     },
     { de: "client", heure: "21:52", texte: "Parfait pour 9h30 👍" },
     {
       de: "moteur",
       heure: "21:52",
       texte:
-        "C'est réservé, samedi 9 h 30. Vous recevrez un rappel vendredi soir. Bonne soirée !",
+        "C'est réservé, samedi 9 h 30. Vous recevrez un rappel vendredi soir. Bonne soirée\u00a0!",
     },
   ],
   issue: "Rendez-vous créé dans l'agenda du service · client confirmé",

@@ -204,8 +204,8 @@ const RECOIT: { point: string; nom: string; role: string; jetons: string[] }[] =
   {
     point: "#5b8def",
     nom: "Nos automatisations",
-    role: "orchestration des systèmes",
-    jetons: ["Les systèmes", "Les identifiants de connexion", "Aucune archive de contenu"],
+    role: "orchestration des agents",
+    jetons: ["Les agents", "Les identifiants de connexion", "Aucune archive de contenu"],
   },
   {
     point: "#d97757",
@@ -262,7 +262,7 @@ const OPTIONS: Option[] = [
     onglet: "Installation locale · vos serveurs",
     titre: "Une installation sur vos propres serveurs",
     resume:
-      "Ce dispositif s'adresse aux organisations dont la politique interne interdit toute sortie de données. Nous installons les systèmes sur un serveur qui vous appartient, en conteneurs isolés et sur disque chiffré, à l'intérieur de votre réseau.",
+      "Ce dispositif s'adresse aux organisations dont la politique interne interdit toute sortie de données. Nous installons les agents sur un serveur qui vous appartient, en conteneurs isolés et sur disque chiffré, à l'intérieur de votre réseau.",
     image: "/photos/donnees-rack-local.jpg",
     alt: "Baie de brassage vue de près, câble orange lové",
     chiffres: [
@@ -273,7 +273,7 @@ const OPTIONS: Option[] = [
     principe:
       "Aucun appel sortant n'est émis sans votre autorisation. Si votre politique interdit tout appel externe, un modèle ouvert s'exécute sur la machine, avec une qualité de rédaction inférieure.",
     obtenez: [
-      "Les systèmes installés sur votre machine, en conteneurs",
+      "Les agents installés sur votre machine, en conteneurs",
       "Les sauvegardes chez vous, sur le support de votre choix",
       "Une installation qui continue de fonctionner si le contrat prend fin",
       "La documentation d'exploitation, pour reprendre la main",
@@ -369,7 +369,7 @@ export default function VosDonnees() {
               <div className="mx-auto max-w-[46rem] text-center">
                 <h2 className="vd-h2">Trois environnements. Pas un de plus.</h2>
                 <p className="vd-lead mt-5">
-                  Votre outil actuel, le système qui exécute la tâche, notre base à Francfort. Aucune copie de travail n&apos;est conservée ailleurs.
+                  Votre outil actuel, l&apos;agent qui exécute la tâche, notre base à Francfort. Aucune copie de travail n&apos;est conservée ailleurs.
                 </p>
               </div>
 
@@ -508,10 +508,10 @@ export default function VosDonnees() {
                 </div>
                 <div className="relative z-10 max-w-[38rem]">
                   <h2 className="vd-h4">
-                    Le cloud, ici, a une adresse
+                    Vos données sont hébergées à Francfort, en Allemagne
                   </h2>
                   <p className="vd-body mt-4">
-                    Votre région est Francfort, en Allemagne. Elle figure au contrat sous son identifiant exact&nbsp;:
+                    Cette région figure au contrat sous son identifiant exact&nbsp;:
                     <span className="whitespace-nowrap"> eu-central-1</span>.
                   </p>
                 </div>

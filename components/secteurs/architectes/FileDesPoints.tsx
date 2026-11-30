@@ -47,14 +47,14 @@ const FONCTIONS = [
     valeur: "planches",
     icone: Layers,
     titre: "Toutes les planches sont relues",
-    resume: "Chaque planche est croisée avec les autres et avec les pièces écrites : aucune n'est lue seule.",
+    resume: "Chaque planche est croisée avec les autres et avec les pièces écrites\u00a0: aucune n'est lue seule.",
   },
   {
     valeur: "lecteur",
     icone: FileSearch,
     titre: "Chaque type de pièce a sa lecture",
     resume:
-      "Un plan, une DPGF et une fiche technique ne se contrôlent pas de la même façon : Lorani applique à chacun sa propre lecture.",
+      "Un plan, une DPGF et une fiche technique ne se contrôlent pas de la même façon\u00a0: Lorani applique à chacun sa propre lecture.",
   },
   {
     valeur: "situations",
@@ -132,7 +132,7 @@ function PanneauPlanches() {
           </Ligne>
         ))}
       </Liste>
-      <Legende>{`Indice C reçu ce matin : 42${NB}planches, toutes relues avant l'envoi au client.`}</Legende>
+      <Legende>{`Indice C reçu ce matin\u00a0: 42${NB}planches, toutes relues avant l'envoi au client.`}</Legende>
     </div>
   );
 }
@@ -146,12 +146,12 @@ const LECTURES = [
   {
     code: "DPGF",
     titre: "Offre du lot 03",
-    texte: "Chaque poste contre le CCTP ; les postes non chiffrés ressortent avant l'attribution.",
+    texte: "Chaque poste contre le CCTP\u00a0; les postes non chiffrés ressortent avant l'attribution.",
   },
   {
     code: "FT",
     titre: "Fiche technique d'une porte",
-    texte: `Le classement au feu annoncé contre celui du CCTP : EI${NB}30 reçu, EI${NB}60 exigé.`,
+    texte: `Le classement au feu annoncé contre celui du CCTP\u00a0: EI${NB}30 reçu, EI${NB}60 exigé.`,
   },
 ];
 
@@ -196,7 +196,7 @@ function PanneauSituations() {
         ))}
       </Liste>
       <Legende>
-        {`Lot 03 : 62${NB}% facturés, 55${NB}% constatés sur le chantier. L'écart est chiffré poste par poste avant le visa de la situation.`}
+        {`Lot 03\u00a0: 62${NB}% facturés, 55${NB}% constatés sur le chantier. L'écart est chiffré poste par poste avant le visa de la situation.`}
       </Legende>
     </div>
   );

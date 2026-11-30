@@ -24,7 +24,7 @@ import { FORMULES, PIECES, POINT, SECRET } from "./textes";
 const TAMILA = secteur("avocats");
 
 export const AMORCES = {
-  pourquoi: "Pourquoi Tamila ?",
+  pourquoi: "Pourquoi Tamila\u00a0?",
   secret: "Secret professionnel",
   fonctionnalites: "Vérification",
   rapport: "Rapport de cohérence",
@@ -55,7 +55,7 @@ export const FIL_ARRIVEES = {
   titre: "arrivées · exemple",
   messages: [
     { de: "Confrère", heure: "9:14", texte: "Conclusions adverses déposées, avec la pièce n° 12 au bordereau." },
-    { de: "Tamila", heure: "9:14", texte: "Rapprochée du dossier de faits : la pièce n° 12 est citée, jamais communiquée. Sommation prête, page 7 des conclusions." },
+    { de: "Tamila", heure: "9:14", texte: "Rapprochée du dossier de faits\u00a0: la pièce n° 12 est citée, jamais communiquée. Sommation prête, page 7 des conclusions." },
     { de: "Cabinet", heure: "9:20", texte: "Sommation à envoyer avant l'audience du 18." },
   ],
 };
@@ -81,7 +81,7 @@ export const PLAN = {
     { titre: "Pièces lues", texte: "Conclusions, bordereaux, pièces adverses, expertise" },
     { titre: "Faits datés et sourcés", texte: "Chaque fait rattaché à la page de sa pièce" },
     { titre: "Bordereau contrôlé", texte: "Prétentions rapprochées des pièces (art. 768)" },
-    { titre: "Références vérifiées", texte: "Textes et arrêts cités : existence, version, portée" },
+    { titre: "Références vérifiées", texte: "Textes et arrêts cités\u00a0: existence, version, portée" },
     { titre: "Contradictions relevées", texte: "Deux pièces qui divergent, côte à côte" },
     { titre: "Journal d'audit daté", texte: "Relevés et décisions exportables en dossier scellé" },
   ],
@@ -93,13 +93,13 @@ export const RAPPORT = {
   titre: "Tamila · Rapport de cohérence",
   etiquette: "Relevé",
   extrait:
-    "Les conclusions adverses du 12 mars (p. 7) invoquent la pièce n° 12, qui ne figure à aucun bordereau communiqué. Le devis signé (pièce n° 4, p. 3) porte 12 000 € ; l'assignation (p. 2) retient 15 000 €. L'article L. 145-41 est cité dans sa version antérieure au 1er janvier 2024…",
+    "Les conclusions adverses du 12 mars (p. 7) invoquent la pièce n° 12, qui ne figure à aucun bordereau communiqué. Le devis signé (pièce n° 4, p. 3) porte 12 000 €\u00a0; l'assignation (p. 2) retient 15 000 €. L'article L. 145-41 est cité dans sa version antérieure au 1er janvier 2024…",
   sources: "Sources",
   journal: { titre: "Journal d'audit mis à jour", texte: "Trois points relevés, datés et rattachés à leur pièce" },
   /* les trois traits à droite : des phrases de FORMULES.inclut (Contentieux) */
   traits: [
     { titre: "Rapport de cohérence et tableau des références", texte: "Trous de la chronologie et faits contredits. Prétentions nouvelles et concentration en appel." },
-    { titre: "Textes et arrêts cités vérifiés", texte: "Textes cités : existence et version en vigueur. Arrêts cités : existence et portée." },
+    { titre: "Textes et arrêts cités vérifiés", texte: "Textes cités\u00a0: existence et version en vigueur. Arrêts cités\u00a0: existence et portée." },
     { titre: "Dossier de faits daté et sourcé", texte: "Index des personnes et faits classés par moyen. Export Word et PDF." },
   ],
 };
@@ -141,7 +141,7 @@ export const OUTILS = {
     titre: "point-du-matin · exemple",
     messages: [
       { de: "Tamila", heure: "7:00", texte: `${POINT.cartes[0].valeur}, ${POINT.cartes[1].valeur}, ${POINT.cartes[2].valeur} à corriger, ${POINT.cartes[3].valeur} de conformité.` },
-      { de: "Cabinet", heure: "7:12", texte: "quel acte pour le dossier Construction ?", mention: "@Tamila" },
+      { de: "Cabinet", heure: "7:12", texte: "quel acte pour le dossier Construction\u00a0?", mention: "@Tamila" },
       { de: "Tamila", heure: "7:12", texte: `${POINT.cartes[0].lignes[0][1]}, échéance le ${POINT.cartes[0].lignes[0][2]} (${POINT.cartes[0].lignes[0][3]}), lue dans l'avis RPVA.` },
     ],
   },

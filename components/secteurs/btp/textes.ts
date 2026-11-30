@@ -83,7 +83,7 @@ export const CHANTIERS: Chantier[] = [
     id: "sous-traitants", accentClass: "bg-emerald-500", name: "Groupe scolaire Jules-Ferry", role: "Lot gros œuvre · Angers",
     equipe: "Équipe Nicolas", location: "Angers (49)", company: "Commune", companyLocation: "Marché public · lot 02",
     lastInteraction: "il y a 12 h", glyphe: "/secteurs-btp/glyphes/casque.svg", fil: "5 confirmations sur 6",
-    summary: "Le plaquiste n'a pas confirmé son passage de lundi. Deux remplaçants sont libres ; l'ordre des lots est reproposé pour ne pas bloquer l'électricien.",
+    summary: "Le plaquiste n'a pas confirmé son passage de lundi. Deux remplaçants sont libres\u00a0; l'ordre des lots est reproposé pour ne pas bloquer l'électricien.",
     upcoming: { title: "Passage du plaquiste", dateLine: "Lun. 8 déc., 7 h 30", day: "LUN", date: "08" },
     outreach: { step: 5, label: "Doublages", total: 9 },
     activities: [
@@ -160,9 +160,9 @@ export const FORMULES = {
   ],
   groupes: [
     { title: "Appels, mails et devis", description: "Le chantier commence au téléphone.", features: [
-      { name: "Appels transcrits en tickets", description: "Chaque appel reçu devient un ticket : qui, pour quel chantier, ce qui a été dit, et les suites à donner.", values: { demarrage: true, chantiers: true, entreprise: true } },
+      { name: "Appels transcrits en tickets", description: "Chaque appel reçu devient un ticket\u00a0: qui, pour quel chantier, ce qui a été dit, et les suites à donner.", values: { demarrage: true, chantiers: true, entreprise: true } },
       { name: "Mails rangés par chantier", description: "Les mails de l'entreprise, fournisseurs et clients, sont rattachés au chantier et au lot qu'ils concernent.", values: { demarrage: false, chantiers: true, entreprise: true } },
-      { name: "Devis dicté sur place", description: "Vous dictez le devis sur le chantier ; il sort chiffré sur votre bibliothèque de prix, à relire avant l'envoi.", values: { demarrage: true, chantiers: true, entreprise: true } },
+      { name: "Devis dicté sur place", description: "Vous dictez le devis sur le chantier\u00a0; il sort chiffré sur votre bibliothèque de prix, à relire avant l'envoi.", values: { demarrage: true, chantiers: true, entreprise: true } },
       { name: "Marché vérifié ligne à ligne", description: "Le devis signé est importé, chaque ligne rattachée à un lot, chaque écart accepté avec un motif, puis le marché est figé.", values: { demarrage: true, chantiers: true, entreprise: true } },
       { name: "Point du matin par personne", description: "Le conducteur, le chef d'équipe, le bureau et le dirigeant reçoivent chacun leur liste de ce qu'ils ont à décider.", values: { demarrage: true, chantiers: true, entreprise: true } },
     ] },
@@ -190,7 +190,7 @@ export const FORMULES = {
     { title: "Situation, réception et argent", description: "Le chantier suivi jusqu'au décompte final.", features: [
       { name: "Situation de fin de mois préparée", description: "L'avancement constaté sur les photos de la semaine donne la situation, lot par lot, à relire avant l'envoi.", values: { demarrage: false, chantiers: true, entreprise: true } },
       { name: "Factures rattachées au chantier", description: "Chaque facture émise ou reçue est rattachée à son chantier et à son lot.", values: { demarrage: true, chantiers: true, entreprise: true } },
-      { name: "Réserves photographiées et suivies", description: "À la réception, chaque réserve est photographiée et datée ; celles hors marché sont chiffrées à part ; la levée est suivie jusqu'au décompte.", values: { demarrage: false, chantiers: true, entreprise: true } },
+      { name: "Réserves photographiées et suivies", description: "À la réception, chaque réserve est photographiée et datée\u00a0; celles hors marché sont chiffrées à part\u00a0; la levée est suivie jusqu'au décompte.", values: { demarrage: false, chantiers: true, entreprise: true } },
       { name: "Marge à date par lot", description: "Le facturé, le déboursé et les heures par lot, pour qui voit les prix.", values: { demarrage: false, chantiers: true, entreprise: true } },
       { name: "Résumé envoyé au maître d'ouvrage", description: "Le fil du chantier, résumé pour le client, à relire avant l'envoi.", values: { demarrage: false, chantiers: false, entreprise: true } },
     ] },
@@ -218,24 +218,24 @@ export const FAQ = {
   aria: "Catégories de questions",
   categories: [
     { id: "general", label: "Général", items: [
-      { question: "Qu'est-ce que Daliro ?", answer: "Daliro suit chaque chantier du premier appel au décompte final. Il prend l'appel et dicte le devis, vérifie le marché, confirme les passages à J-2, lit ce que vos équipes envoient déjà (photos, vocaux, mails), chiffre les travaux hors marché et les fait signer avant l'ouvrage, cale les livraisons, prépare la situation et suit la réception. Chaque matin, chaque personne reçoit ce qu'elle a à décider, sans avoir changé de logiciel de gestion." },
-      { question: "Comment un appel devient-il un chantier ?", answer: "Chaque appel reçu est transcrit en ticket : qui a appelé, pour quel chantier, ce qui a été dit, les suites à donner. Sur place, vous dictez le devis ; il sort chiffré sur votre bibliothèque de prix et vous le relisez avant de l'envoyer. Une fois signé, il devient le marché du chantier, vérifié ligne à ligne." },
-      { question: "Faut-il changer de logiciel de devis ?", answer: "Non. Daliro lit vos devis là où ils sont, depuis votre logiciel ou un export. Il ne remplace ni votre outil de devis, ni votre planning." },
-      { question: "Les chefs d'équipe doivent-ils installer une application ?", answer: "Non. Ils continuent d'envoyer leurs photos et leurs vocaux comme aujourd'hui, et Daliro lit ces messages là où ils arrivent : WhatsApp, SMS ou courriel." },
-      { question: "Qu'est-ce que Daliro ne fait pas ?", answer: "Daliro ne signe rien à votre place et n'envoie aucun avenant sans votre accord. La paie, la comptabilité et l'établissement des devis restent dans vos outils actuels." },
+      { question: "Qu'est-ce que Daliro\u00a0?", answer: "Daliro suit chaque chantier du premier appel au décompte final. Il prend l'appel et dicte le devis, vérifie le marché, confirme les passages à J-2, lit ce que vos équipes envoient déjà (photos, vocaux, mails), chiffre les travaux hors marché et les fait signer avant l'ouvrage, cale les livraisons, prépare la situation et suit la réception. Chaque matin, chaque personne reçoit ce qu'elle a à décider, sans avoir changé de logiciel de gestion." },
+      { question: "Comment un appel devient-il un chantier\u00a0?", answer: "Chaque appel reçu est transcrit en ticket\u00a0: qui a appelé, pour quel chantier, ce qui a été dit, les suites à donner. Sur place, vous dictez le devis\u00a0; il sort chiffré sur votre bibliothèque de prix et vous le relisez avant de l'envoyer. Une fois signé, il devient le marché du chantier, vérifié ligne à ligne." },
+      { question: "Faut-il changer de logiciel de devis\u00a0?", answer: "Non. Daliro lit vos devis là où ils sont, depuis votre logiciel ou un export. Il ne remplace ni votre outil de devis, ni votre planning." },
+      { question: "Les chefs d'équipe doivent-ils installer une application\u00a0?", answer: "Non. Ils continuent d'envoyer leurs photos et leurs vocaux comme aujourd'hui, et Daliro lit ces messages là où ils arrivent\u00a0: WhatsApp, SMS ou courriel." },
+      { question: "Qu'est-ce que Daliro ne fait pas\u00a0?", answer: "Daliro ne signe rien à votre place et n'envoie aucun avenant sans votre accord. La paie, la comptabilité et l'établissement des devis restent dans vos outils actuels." },
     ] },
     { id: "chantier", label: "Chantier", items: [
-      { question: "Comment un travail supplémentaire est-il repéré ?", answer: "Daliro compare chaque photo et chaque vocal au marché signé. Un ouvrage qui n'y figure pas remonte avec la photo, le lot concerné et un prix calculé sur vos prix unitaires, puis vous le validez avant tout envoi." },
-      { question: "Pourquoi faire signer l'avenant avant les travaux ?", answer: "Dans un marché à forfait, l'article 1793 du Code civil exclut toute augmentation de prix si les changements n'ont pas été autorisés par écrit et leur prix convenu avec le maître d'ouvrage. Un travail supplémentaire exécuté sans avenant signé se défend donc mal au moment du décompte." },
-      { question: "Comment les sous-traitants sont-ils confirmés ?", answer: "Deux jours avant son passage, chaque sous-traitant reçoit une demande de confirmation. S'il ne répond pas, vous êtes prévenu le soir même, avec les remplaçants disponibles dans votre annuaire." },
-      { question: "Que se passe-t-il quand la météo change ?", answer: "Quand de la pluie ou du gel est annoncé sur un chantier, Daliro propose un nouvel ordre d'intervention pour la semaine. Le conducteur de travaux le valide ou le modifie." },
-      { question: "Comment l'approvisionnement est-il cadencé ?", answer: "Daliro reprend les quantités du devis et les dates du planning. Chaque livraison est proposée pour le début de la pose, ce qui limite le stockage sur site." },
+      { question: "Comment un travail supplémentaire est-il repéré\u00a0?", answer: "Daliro compare chaque photo et chaque vocal au marché signé. Un ouvrage qui n'y figure pas remonte avec la photo, le lot concerné et un prix calculé sur vos prix unitaires, puis vous le validez avant tout envoi." },
+      { question: "Pourquoi faire signer l'avenant avant les travaux\u00a0?", answer: "Dans un marché à forfait, l'article 1793 du Code civil exclut toute augmentation de prix si les changements n'ont pas été autorisés par écrit et leur prix convenu avec le maître d'ouvrage. Un travail supplémentaire exécuté sans avenant signé se défend donc mal au moment du décompte." },
+      { question: "Comment les sous-traitants sont-ils confirmés\u00a0?", answer: "Deux jours avant son passage, chaque sous-traitant reçoit une demande de confirmation. S'il ne répond pas, vous êtes prévenu le soir même, avec les remplaçants disponibles dans votre annuaire." },
+      { question: "Que se passe-t-il quand la météo change\u00a0?", answer: "Quand de la pluie ou du gel est annoncé sur un chantier, Daliro propose un nouvel ordre d'intervention pour la semaine. Le conducteur de travaux le valide ou le modifie." },
+      { question: "Comment l'approvisionnement est-il cadencé\u00a0?", answer: "Daliro reprend les quantités du devis et les dates du planning. Chaque livraison est proposée pour le début de la pose, ce qui limite le stockage sur site." },
     ] },
     { id: "formules", label: "Formules", items: [
-      { question: "Quel est le prix ?", answer: "Le prix dépend du nombre de chantiers ouverts et des fonctions retenues. Il est fixé pendant l'audit, sur vos chantiers réels, avant tout engagement." },
-      { question: "Comment se passe l'audit ?", answer: "Nous examinons les devis, le planning et les échanges d'un ou deux chantiers en cours. Vous repartez avec ce que nous y avons relevé, que vous poursuiviez ou non." },
-      { question: "Où sont hébergées les données ?", answer: "Vos données sont hébergées dans l'Union européenne. Daliro lit vos fichiers sans jamais les modifier." },
-      { question: "Qui édite Daliro ?", answer: MARQUE_SITE ? "Daliro est conçu et développé en France, par une équipe qui déploie des systèmes d'automatisation dans les entreprises du bâtiment." : "Daliro est conçu et développé en France par Omega, qui déploie des systèmes d'automatisation dans les entreprises et les groupes." },
+      { question: "Quel est le prix\u00a0?", answer: "Le prix dépend du nombre de chantiers ouverts et des fonctions retenues. Il est fixé pendant l'audit, sur vos chantiers réels, avant tout engagement." },
+      { question: "Comment se passe l'audit\u00a0?", answer: "Nous examinons les devis, le planning et les échanges d'un ou deux chantiers en cours. Vous repartez avec ce que nous y avons relevé, que vous poursuiviez ou non." },
+      { question: "Où sont hébergées les données\u00a0?", answer: "Vos données sont hébergées dans l'Union européenne. Daliro lit vos fichiers sans jamais les modifier." },
+      { question: "Qui édite Daliro\u00a0?", answer: MARQUE_SITE ? "Daliro est conçu et développé en France, par une équipe qui déploie des systèmes d'automatisation dans les entreprises du bâtiment." : "Daliro est conçu et développé en France par Omega, qui déploie des systèmes d'automatisation dans les entreprises et les groupes." },
     ] },
   ],
 };

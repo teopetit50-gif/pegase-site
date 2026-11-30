@@ -124,7 +124,7 @@ export default function Formules() {
                 <p className="text-sm leading-relaxed text-[#524f49]">{cabinet.desc}</p>
               </div>
               <div>
-                <p className="text-sm font-medium text-[#0f0e0d]">Tout Découverte, sur tous vos dossiers, plus :</p>
+                <p className="text-sm font-medium text-[#0f0e0d]">Tout Découverte, sur tous vos dossiers, plus&nbsp;:</p>
                 <div className="mt-4">
                   <Liste lignes={ajoutsCabinet} />
                 </div>

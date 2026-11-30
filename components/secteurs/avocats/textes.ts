@@ -54,11 +54,11 @@ export const CONTACT = {
 
 export const HERO = {
   badge: "NOUVEAU",
-  annonce: "Textes et arrêts cités : désormais vérifiés",
+  annonce: "Textes et arrêts cités\u00a0: désormais vérifiés",
   titreAvant: "Le dossier entier,",
   titreMot: "vérifié",
   titreApres: "de la première pièce à l'audience",
-  texte: "Tamila lit tout ce que contient le dossier : vos conclusions et celles du confrère, les pièces des deux parties, les textes et les arrêts cités, le contrat, le rapport d'expertise. Elle rattache chaque fait à sa pièce et à sa page, vérifie que chaque référence existe, est en vigueur et dit ce qu'on lui fait dire, puis consigne ce qu'elle a relevé et ce que vous en avez décidé dans un journal daté.",
+  texte: "Tamila lit tout ce que contient le dossier\u00a0: vos conclusions et celles du confrère, les pièces des deux parties, les textes et les arrêts cités, le contrat, le rapport d'expertise. Elle rattache chaque fait à sa pièce et à sa page, vérifie que chaque référence existe, est en vigueur et dit ce qu'on lui fait dire, puis consigne ce qu'elle a relevé et ce que vous en avez décidé dans un journal daté.",
   bouton: "Réserver un audit",
   legende: "Palais de justice de Paris, boulevard du Palais. À l'écran, des conclusions et leur dossier de faits (exemple).",
 };
@@ -74,11 +74,11 @@ export const FONCTIONNALITES = {
   titreL1: "À l'audience, un fait vaut",
   titreL2: "ce que vaut",
   titreMot: "sa pièce",
-  texte: "Tamila reconstitue les faits à partir de chaque pièce, vérifie chaque référence citée et renvoie chaque point à la page qui le fonde. Un point sans preuve n'est pas affiché ; vous tranchez sur ce qui reste.",
+  texte: "Tamila reconstitue les faits à partir de chaque pièce, vérifie chaque référence citée et renvoie chaque point à la page qui le fonde. Un point sans preuve n'est pas affiché\u00a0; vous tranchez sur ce qui reste.",
   cartes: [
-    { titre: "Pièces adverses à l'arrivée", texte: "Chaque pièce reçue est rapprochée de votre dossier de faits le jour même : ce qu'elle confirme, ce qu'elle contredit, et ce qu'elle appelle comme réponse." },
+    { titre: "Pièces adverses à l'arrivée", texte: "Chaque pièce reçue est rapprochée de votre dossier de faits le jour même\u00a0: ce qu'elle confirme, ce qu'elle contredit, et ce qu'elle appelle comme réponse." },
     { titre: "Chronologie sourcée", texte: "Chaque fait est daté, résumé et rattaché à la page de sa pièce. Les trous de la chronologie et les faits contredits sont signalés." },
-    { titre: "Bordereau et références contrôlés", texte: "Chaque prétention est rapprochée des pièces invoquées (art. 768). Chaque texte et chaque arrêt cités sont vérifiés : ils existent, ils sont en vigueur, ils disent ce qu'on leur fait dire." },
+    { titre: "Bordereau et références contrôlés", texte: "Chaque prétention est rapprochée des pièces invoquées (art. 768). Chaque texte et chaque arrêt cités sont vérifiés\u00a0: ils existent, ils sont en vigueur, ils disent ce qu'on leur fait dire." },
     { titre: "Contradictions relevées, preuve à l'appui", texte: "Quand deux pièces divergent, ou quand les conclusions adverses contredisent une pièce du dossier, Tamila les présente côte à côte, avec la page, et vous laisse trancher." },
     { titre: "Journal d'audit et secret professionnel", texte: "Tout ce que Tamila relève et tout ce que vous en décidez est daté, rattaché à sa pièce et exportable en un dossier scellé. Vos pièces sont chiffrées sur votre poste et conservées en France." },
   ],
@@ -115,7 +115,7 @@ export const POINT = {
     },
     {
       titre: "Références à corriger",
-      texte: "Chaque texte et chaque arrêt cités dans les écritures sont vérifiés : existence, version en vigueur, portée.",
+      texte: "Chaque texte et chaque arrêt cités dans les écritures sont vérifiés\u00a0: existence, version en vigueur, portée.",
       valeur: "6 références",
       tendance: "2 dans des conclusions à déposer",
       colonnes: ["Dossier", "Référence", "État", "Action"],
@@ -127,7 +127,7 @@ export const POINT = {
     },
     {
       titre: "Conformité du dossier",
-      texte: "Bordereaux, pièces communiquées, accès aux pièces : les points de conformité de chaque dossier, et la piste d'audit prête à exporter.",
+      texte: "Bordereaux, pièces communiquées, accès aux pièces\u00a0: les points de conformité de chaque dossier, et la piste d'audit prête à exporter.",
       valeur: "3 points",
       tendance: "1 sommation prête",
       colonnes: ["Dossier", "Contrôle", "Pièces", "Action"],
@@ -169,7 +169,7 @@ export const SECRET = {
     { titre: "Effacement à la clôture", texte: "Lorsque vous clôturez un dossier, ses pièces et son dossier de faits sont effacés. Vous conservez le dossier de clôture et le journal que vous avez exportés." },
     { titre: "Stockées en France, lues en Europe", texte: "Les pièces sont chiffrées pendant leur transfert et pendant leur conservation. Elles sont conservées en France. Leur lecture se fait dans l'Union européenne, et aucune copie n'y est gardée." },
     { titre: "Chaque accès est journalisé", texte: "Le journal indique qui a consulté quel dossier, ce qui a été relevé et ce que vous en avez décidé, à quelle date. Vous pouvez l'exporter à tout moment." },
-    { titre: "Aucune écriture dans vos outils", texte: "Tamila dispose d'un accès en lecture seule : il n'envoie aucun message, ne communique aucune pièce, ne rédige aucun acte et ne modifie rien dans votre logiciel." },
+    { titre: "Aucune écriture dans vos outils", texte: "Tamila dispose d'un accès en lecture seule\u00a0: il n'envoie aucun message, ne communique aucune pièce, ne rédige aucun acte et ne modifie rien dans votre logiciel." },
   ],
   mention: "Loi n° 71-1130 du 31 décembre 1971, art. 66-5 · RIN, art. 2 · RGPD, art. 28",
 };
@@ -177,18 +177,18 @@ export const SECRET = {
 export const FORMULES = {
   titreAvant: "Un dossier pour juger,",
   titreMot: "puis tout le cabinet",
-  texte: "Le premier dossier est vérifié à prix fixe, sans abonnement : vous jugez sur pièces. Le tarif du cabinet est fixé ensuite, à l'issue de cet audit.",
+  texte: "Le premier dossier est vérifié à prix fixe, sans abonnement\u00a0: vous jugez sur pièces. Le tarif du cabinet est fixé ensuite, à l'issue de cet audit.",
   bascule: ["Contentieux", "Dommage corporel"],
   plans: [
     {
       id: "decouverte",
       titre: "Découverte",
-      desc: "Pour le cabinet qui veut juger Tamila sur un dossier déjà plaidé, vérifié de bout en bout : faits, pièces, références, conformité.",
+      desc: "Pour le cabinet qui veut juger Tamila sur un dossier déjà plaidé, vérifié de bout en bout\u00a0: faits, pièces, références, conformité.",
       prix: "Prix fixe",
       bouton: "Réserver un audit",
       note: { Contentieux: "Un dossier, sans abonnement, réalisé pendant l'audit", "Dommage corporel": "Un dossier, sans abonnement, réalisé pendant l'audit" },
       inclut: {
-        Contentieux: ["Dossier de faits daté et sourcé", "Contradictions entre pièces, côte à côte", "Bordereau contrôlé (art. 768)", "Dispositif contre motifs (art. 954)", "Textes cités : existence et version en vigueur", "Arrêts cités : existence et portée", "Prétentions nouvelles et concentration en appel", "Pièces citées jamais communiquées, sommation prête", "Conclusions adverses rapprochées des pièces", "Dires à l'expert préparés sur le pré-rapport", "Trous de la chronologie et faits contredits", "Index des personnes et faits classés par moyen", "Rapport de cohérence et tableau des références", "Journal d'audit du dossier, exportable", "Pièces scannées et manuscrites", "Export Word et PDF", "Remboursé si moins de trois points confirmés"],
+        Contentieux: ["Dossier de faits daté et sourcé", "Contradictions entre pièces, côte à côte", "Bordereau contrôlé (art. 768)", "Dispositif contre motifs (art. 954)", "Textes cités\u00a0: existence et version en vigueur", "Arrêts cités\u00a0: existence et portée", "Prétentions nouvelles et concentration en appel", "Pièces citées jamais communiquées, sommation prête", "Conclusions adverses rapprochées des pièces", "Dires à l'expert préparés sur le pré-rapport", "Trous de la chronologie et faits contredits", "Index des personnes et faits classés par moyen", "Rapport de cohérence et tableau des références", "Journal d'audit du dossier, exportable", "Pièces scannées et manuscrites", "Export Word et PDF", "Remboursé si moins de trois points confirmés"],
         "Dommage corporel": ["Chronologie des soins", "Interruptions de soins repérées", "Nomenclature Dintilhac pré-remplie", "Écarts entre rapports d'expertise", "Rapport d'expertise confronté à la mission", "Dires à l'expert préparés sur le pré-rapport", "Source de chaque poste de préjudice", "Textes et arrêts cités vérifiés", "Questions posées au dossier médical", "Journal d'audit du dossier, exportable", "Pièces médicales scannées", "Export Word et PDF", "Remboursé si moins de trois points confirmés"],
       },
     },

@@ -46,7 +46,7 @@ export default function Dossier() {
               03 — Le dossier
             </span>
             <h2 className="text-[#737373] relative z-10 max-w-4xl text-balance text-4xl font-medium tracking-tight">
-              <span className="text-[#0a0a0a]">Chaque point arrive avec sa preuve :</span> <br /> la planche,
+              <span className="text-[#0a0a0a]">Chaque point arrive avec sa preuve&nbsp;:</span> <br /> la planche,
               l&apos;extrait, l&apos;article et la correction proposée.
             </h2>
             <div inert className="relative -mx-6 overflow-hidden px-3 pt-3 md:-mx-8">
@@ -373,7 +373,7 @@ export default function Dossier() {
                               <span className="text-[#737373] shrink-0 text-[11px]">PC2</span>
                             </span>
                             <span className="text-[#737373] mt-0.5 block truncate text-xs">
-                              La notice PC4 annonce deux places PMR ; le plan de masse en montre une.
+                              La notice PC4 annonce deux places PMR&nbsp;; le plan de masse en montre une.
                             </span>
                           </span>
                         </button>
@@ -399,7 +399,7 @@ export default function Dossier() {
                               <span className="text-[#737373] shrink-0 text-[11px]">lot 10</span>
                             </span>
                             <span className="text-[#737373] mt-0.5 block truncate text-xs">
-                              Le PV fourni classe la porte EI 30 ; le CCTP demande EI 60.
+                              Le PV fourni classe la porte EI 30&nbsp;; le CCTP demande EI 60.
                             </span>
                           </span>
                         </button>
@@ -514,17 +514,17 @@ export default function Dossier() {
                             Plan de masse · indice C.pdf
                           </span>
                         </div>
-                        <p className="mt-5 whitespace-pre-line text-sm">Pièces concernées : PC2, coupe AA</p>
+                        <p className="mt-5 whitespace-pre-line text-sm">Pièces concernées&nbsp;: PC2, coupe AA</p>
                         <div className="mt-4 ml-auto flex max-w-[92%] items-start gap-2">
                           <TuileSigne className="mt-0.5 size-5" />
                           <div>
                             <div className="rounded-[14px] bg-[#f5f5f5] p-3">
                               <p className="text-[#737373] text-xs leading-5">
-                                Proposition : retenir 5,20 m sur le plan de masse et le plan RDC, puis vérifier la
+                                Proposition&nbsp;: retenir 5,20 m sur le plan de masse et le plan RDC, puis vérifier la
                                 surface de plancher qui en découle. Aucun fichier n&apos;a été modifié.
                               </p>
                             </div>
-                            <p className="text-[#737373] mt-1 px-1 text-[11px]">Pièces lues : 42 planches</p>
+                            <p className="text-[#737373] mt-1 px-1 text-[11px]">Pièces lues&nbsp;: 42 planches</p>
                           </div>
                         </div>
                       </div>

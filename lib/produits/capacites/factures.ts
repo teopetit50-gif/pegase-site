@@ -19,7 +19,7 @@ export const CATALOGUE: Catalogue = {
   chapo:
     "Une facture fournisseur traverse six étapes avant d'entrer en comptabilité. Voici ce que l'agent tient à chacune d'elles, y compris quand la pièce arrive mal.",
   mention:
-    "Le périmètre se règle à l'installation : une organisation n'active que ce dont ses services ont besoin, et les contrôles restent actifs quel que soit le réglage.",
+    "Le périmètre se règle à l'installation\u00a0: une organisation n'active que ce dont ses services ont besoin, et les contrôles restent actifs quel que soit le réglage.",
   familles: [
     {
       nom: "Réception et lecture",
@@ -39,8 +39,8 @@ export const CATALOGUE: Catalogue = {
       nom: "Ce qui est extrait",
       icone: "scan",
       lignes: [
-        { t: "L'en-tête : fournisseur, numéro de pièce, date d'émission et date d'échéance.", atteste: true },
-        { t: "Les lignes de détail : désignation, quantité, prix unitaire et remise.", atteste: false },
+        { t: "L'en-tête\u00a0: fournisseur, numéro de pièce, date d'émission et date d'échéance.", atteste: true },
+        { t: "Les lignes de détail\u00a0: désignation, quantité, prix unitaire et remise.", atteste: false },
         { t: "La TVA multi-taux, l'autoliquidation, l'exonération et la TVA sur les débits.", atteste: false },
         { t: "La devise, le taux de change et la contre-valeur en euros au jour d'émission.", atteste: false },
         { t: "Les références de commande, de bon de livraison et de contrat citées sur la pièce.", atteste: false },
@@ -121,7 +121,7 @@ export const CAS_LIMITES: BlocCasLimites = {
     },
     {
       q: "Le fournisseur envoie une photo au lieu d'un PDF.",
-      r: "La pièce part en anomalie plutôt que d'être devinée. Un montant lu de travers entre en comptabilité et ne se découvre qu'au bilan : c'est le risque que ce refus écarte.",
+      r: "La pièce part en anomalie plutôt que d'être devinée. Un montant lu de travers entre en comptabilité et ne se découvre qu'au bilan\u00a0: c'est le risque que ce refus écarte.",
     },
     {
       q: "Les totaux de la facture ne tombent pas juste.",
@@ -149,7 +149,7 @@ export const CAS_LIMITES: BlocCasLimites = {
     },
     {
       q: "Le fournisseur n'existe pas encore dans votre comptabilité.",
-      r: "La pièce est lue, puis mise en attente avec le nom lu sur la facture : une personne confirme ce fournisseur une fois, et ses factures suivantes passent seules. L'agent n'écrit rien dans votre plan comptable.",
+      r: "La pièce est lue, puis mise en attente avec le nom lu sur la facture\u00a0: une personne confirme ce fournisseur une fois, et ses factures suivantes passent seules. L'agent n'écrit rien dans votre plan comptable.",
     },
     {
       q: "La pièce arrive longtemps après sa date d'émission.",
@@ -180,7 +180,7 @@ export const ECHELLE: BlocEchelle = {
       icone: "scale",
       titre: "Des seuils de validation par montant",
       texte:
-        "Le montant décide du circuit : validation simple, double validation, accord de la direction. Le seuil est un réglage, et son historique reste lisible.",
+        "Le montant décide du circuit\u00a0: validation simple, double validation, accord de la direction. Le seuil est un réglage, et son historique reste lisible.",
     },
     {
       icone: "lock",

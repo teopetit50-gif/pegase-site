@@ -25,7 +25,7 @@ type P = { className?: string };
 export function SchemaTrajet({ className }: P) {
   const etapes = [
     { a: -90, l: ["Votre boîte", "mail"] },
-    { a: -18, l: ["Le système", "lit le champ"] },
+    { a: -18, l: ["L'agent", "lit le champ"] },
     { a: 54, l: ["Le modèle", "rédige"] },
     { a: 126, l: ["Vous", "validez"] },
     { a: 198, l: ["La base", "à Francfort"] },
@@ -200,9 +200,9 @@ export function MaquetteOutil() {
     ["Archivés", ""],
   ];
   const messages = [
-    ["Sogexal", "Facture 2026-0412 : toujours pas réglée", "09:14"],
+    ["Sogexal", "Facture 2026-0412\u00a0: toujours pas réglée", "09:14"],
     ["Novasud", "Demande de devis, chantier Rezé", "08:52"],
-    ["Métalco", "Relance n° 2 : échéance dépassée", "hier"],
+    ["Métalco", "Relance n° 2\u00a0: échéance dépassée", "hier"],
     ["Vallier", "Confirmation du rendez-vous de jeudi", "hier"],
   ];
   return (
@@ -278,7 +278,7 @@ export function MaquetteMoteur() {
   );
 
   return (
-    <Fenetre titre="système" cle="moteur">
+    <Fenetre titre="agent" cle="moteur">
       {/* les liaisons, tracées avant les nœuds pour passer dessous */}
       <g stroke="#dadada" strokeWidth="1.2" fill="none" strokeLinecap="round">
         {["M106 75h12", "M198 75h12", "M66 90v27a8 8 0 008 8h44", "M198 147h12"].map((d, i) => (

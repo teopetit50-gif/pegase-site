@@ -184,7 +184,7 @@ const FAQ_TARIFS: { q: string; r: string[] }[] = [
     q: "Plusieurs services valident chez nous : cette grille s'applique-t-elle ?",
     r: [
       "En partie. Les prix sont les mêmes\u00a0: 34,90\u00a0€ HT par utilisateur et par mois pour l'ERX, et des packs installés à partir de 1\u00a0750\u00a0€ HT. Ce qui change, c'est l'installation. Quand l'accueil, la comptabilité et les opérations valident chacun sur leur périmètre, il y a autant de jeux de règles à écrire que de services, et cette charge ne s'estime pas depuis une page.",
-      "Vous commencez par un diagnostic plus long : nous relevons vos volumes service par service, et le devis en découle. Il est gratuit dans ses deux premiers formats.",
+      "Vous commencez par un audit plus long : nous relevons vos volumes service par service, et le devis en découle. Il est gratuit dans ses deux premiers formats.",
     ],
   },
 ];

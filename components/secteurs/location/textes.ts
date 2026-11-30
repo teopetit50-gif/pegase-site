@@ -58,7 +58,7 @@ export const HERO = {
   /* 11/11/2026 — brief tavaro-v2 : du départ au retour, et jusqu’à la sortie de flotte */
   chapo:
     "Au départ, l’agent photographie le véhicule angle par angle et le client signe. Au retour, Tavaro compare chaque photo à celle du départ, chiffre le carburant, le retard et les dommages selon votre barème, puis suit la facture jusqu’à son règlement ou son recours. Le même dossier suit le véhicule jusqu’à sa sortie de flotte.",
-  chapoCourt: "Tavaro suit chaque véhicule du départ au retour : l’état des lieux qui fait foi, la facture chiffrée sur votre barème et suivie jusqu’au règlement, que l’agence valide avant envoi.",
+  chapoCourt: "Tavaro suit chaque véhicule du départ au retour\u00a0: l’état des lieux qui fait foi, la facture chiffrée sur votre barème et suivie jusqu’au règlement, que l’agence valide avant envoi.",
   boutonPrincipal: "Réserver un audit",
   boutonSecondaire: "Voir les modules",
 };
@@ -85,7 +85,7 @@ export const SOLUTIONS: { etiquette: string; kicker: string; panneaux: Panneau[]
       lienTexte: "Voir le point du matin",
       lienHref: "#top",
       resume:
-        "Tavaro lit ce que vos agences produisent déjà : les photos de retour, les contrats, le planning et la messagerie d’équipe. Avant l’ouverture du comptoir, chaque agence reçoit une page qui décrit l’état de son parking et les décisions qui l’attendent.",
+        "Tavaro lit ce que vos agences produisent déjà\u00a0: les photos de retour, les contrats, le planning et la messagerie d’équipe. Avant l’ouverture du comptoir, chaque agence reçoit une page qui décrit l’état de son parking et les décisions qui l’attendent.",
       points: [
         "Votre logiciel de réservation reste en place, et rien ne s’y branche.",
         "Chaque retour, facture, remise en état ou incident est attribué à une personne nommée.",
@@ -100,7 +100,7 @@ export const SOLUTIONS: { etiquette: string; kicker: string; panneaux: Panneau[]
       lienTexte: "Voir le module",
       lienHref: "#moteurs",
       resume:
-        "Au départ, l’agent est guidé angle par angle avec son téléphone, la photo floue est refusée et le client signe : cet état des lieux fait foi. Au retour, Tavaro compare chaque photo à celle du départ sur le même angle, relève le carburant, le kilométrage, le retard et les dommages nouveaux, puis prépare la facture avec les preuves jointes. La facture est ensuite suivie jusqu’au bout : franchise, dépôt de garantie, assurance du client, contestation et ses délais, encaissement ou recours.",
+        "Au départ, l’agent est guidé angle par angle avec son téléphone, la photo floue est refusée et le client signe\u00a0: cet état des lieux fait foi. Au retour, Tavaro compare chaque photo à celle du départ sur le même angle, relève le carburant, le kilométrage, le retard et les dommages nouveaux, puis prépare la facture avec les preuves jointes. La facture est ensuite suivie jusqu’au bout\u00a0: franchise, dépôt de garantie, assurance du client, contestation et ses délais, encaissement ou recours.",
       points: [
         "L’audit commence par vingt retours, pour mesurer ce qui a été facturé et ce qui ne l’a pas été.",
         "Chaque poste de frais est chiffré selon votre barème et la franchise du contrat, et chaque euro porte sa photo de départ et sa photo de retour.",
@@ -145,7 +145,7 @@ export const SOLUTIONS: { etiquette: string; kicker: string; panneaux: Panneau[]
       lienTexte: "Voir le module",
       lienHref: "#moteurs",
       resume:
-        "Tavaro tient le dossier de chaque véhicule du premier jour à la revente : kilométrage réel, entretiens, dommages et réparations, jours d’immobilisation, amendes, revenu et valeur de revente. Il désigne ceux qui coûtent plus qu’ils ne rapportent, puis propose le moment et le canal de revente.",
+        "Tavaro tient le dossier de chaque véhicule du premier jour à la revente\u00a0: kilométrage réel, entretiens, dommages et réparations, jours d’immobilisation, amendes, revenu et valeur de revente. Il désigne ceux qui coûtent plus qu’ils ne rapportent, puis propose le moment et le canal de revente.",
       points: [
         "Chaque véhicule est comparé à son prix de revente réel plutôt qu’à sa valeur comptable.",
         "La décision de vendre, de garder ou de renouveler se prend véhicule par véhicule, chiffres à l’appui.",
@@ -163,15 +163,15 @@ export type Moteur = { numero: string; nom: string; role: string; detail: string
 export const MOTEURS: { etiquette: string; liste: Moteur[] } = {
   etiquette: "01 / Modules",
   liste: [
-    { numero: "01", nom: "Du départ à la facture", role: "État des lieux, retour, règlement", detail: "L’état des lieux de départ fait foi. Au retour, chaque photo est comparée au même angle, puis chiffrée selon votre barème ; l’agence valide la facture, qui est suivie jusqu’à son règlement ou son recours.", chiffre: "302 €", chiffreLegende: "proposés sur un retour d’exemple" },
+    { numero: "01", nom: "Du départ à la facture", role: "État des lieux, retour, règlement", detail: "L’état des lieux de départ fait foi. Au retour, chaque photo est comparée au même angle, puis chiffrée selon votre barème\u00a0; l’agence valide la facture, qui est suivie jusqu’à son règlement ou son recours.", chiffre: "302 €", chiffreLegende: "proposés sur un retour d’exemple" },
     { numero: "02", nom: "Remise en location", role: "Inspection, nettoyage, recharge", detail: "La tâche d’inspection, de nettoyage et de recharge est créée dès le retour, et le responsable est alerté si le prochain départ est menacé.", chiffre: "2 h 48", chiffreLegende: "de remise en location, agence d’exemple" },
     { numero: "03", nom: "Entretien", role: "Révisions hors location", detail: "Tavaro place les révisions dans les creux du planning, hors des réservations, et prévient l’atelier à l’avance.", chiffre: "4", chiffreLegende: "entretiens placés cette semaine" },
     { numero: "04", nom: "Assistance", role: "Panne, accident, clé perdue", detail: "L’assistant répond à l’appel, ouvre le dossier, envoie la dépanneuse selon votre grille et prévient l’agence.", chiffre: "35 min", chiffreLegende: "d’arrivée de la dépanneuse, exemple" },
     { numero: "05", nom: "Sortie de flotte", role: "Revente au bon moment", detail: "Tavaro rapproche le revenu, l’entretien, l’immobilisation et la valeur de revente de chaque véhicule pour désigner ceux qui coûtent plus qu’ils ne rapportent.", chiffre: "12", chiffreLegende: "véhicules à sortir ce trimestre" },
-    { numero: "06", nom: "Questions", role: "Votre parking en questions", detail: "Posez une question en français : Tavaro répond chiffres à l’appui, avec la cause de l’écart et la décision proposée.", chiffre: "42", chiffreLegende: "retours relus en une question", vedette: true },
+    { numero: "06", nom: "Questions", role: "Votre parking en questions", detail: "Posez une question en français\u00a0: Tavaro répond chiffres à l’appui, avec la cause de l’écart et la décision proposée.", chiffre: "42", chiffreLegende: "retours relus en une question", vedette: true },
     { numero: "07", nom: "Réservations à risque", role: "Non-présentations anticipées", detail: "Les réservations exposées à une non-présentation sont repérées, avec la confirmation, l’acompte ou la relance à proposer avant le départ.", chiffre: "19", chiffreLegende: "réservations à risque ce matin" },
     { numero: "08", nom: "Montée en gamme", role: "L’offre au comptoir", detail: "La montée en gamme est proposée au comptoir lorsqu’un véhicule supérieur est libre et que le profil du client s’y prête.", chiffre: "34", chiffreLegende: "clients à qui proposer une offre" },
-    { numero: "09", nom: "Contrats à risque", role: "Un score par contrat", detail: "Chaque contrat reçoit un score établi à partir du conducteur, de l’historique et de la sinistralité ; la pièce d’identité et le permis sont contrôlés.", chiffre: "3", chiffreLegende: "contrats signalés à risque ce matin" },
+    { numero: "09", nom: "Contrats à risque", role: "Un score par contrat", detail: "Chaque contrat reçoit un score établi à partir du conducteur, de l’historique et de la sinistralité\u00a0; la pièce d’identité et le permis sont contrôlés.", chiffre: "3", chiffreLegende: "contrats signalés à risque ce matin" },
     { numero: "10", nom: "Véhicules inactifs", role: "Le risque d’inactivité à 72 h", detail: "La probabilité qu’un véhicule reste trois jours au parking est calculée chaque matin, avec l’action qui permet de l’éviter.", chiffre: "28", chiffreLegende: "véhicules à risque ce matin" },
     { numero: "11", nom: "Transferts", role: "Entre agences, avant le pic", detail: "Tavaro organise les transferts entre agences avant le pic de demande, en une seule tournée, selon les réservations de chaque site.", chiffre: "14", chiffreLegende: "transferts proposés pour samedi" },
     { numero: "12", nom: "État des lieux signé", role: "Photos guidées, signées au départ", detail: "L’agent est guidé angle par angle, la photo floue est refusée, puis le client signe l’état des lieux au départ comme au retour.", chiffre: "12", chiffreLegende: "photos par état des lieux, exemple" },
@@ -179,7 +179,7 @@ export const MOTEURS: { etiquette: string; liste: Moteur[] } = {
     { numero: "14", nom: "Amendes", role: "La désignation à l’ANTAI", detail: "Chaque avis de contravention est rapproché du contrat, et le locataire est désigné dans les 45 jours. Les frais de dossier lui sont refacturés.", chiffre: "9", chiffreLegende: "avis à désigner cette semaine" },
     { numero: "15", nom: "Rappels", role: "Rappels, contrôle technique, Crit’Air", detail: "Un véhicule rappelé par le constructeur, ou dont le contrôle technique arrive à échéance, sort des réservations. Sa vignette Crit’Air est rappelée au comptoir.", chiffre: "3", chiffreLegende: "véhicules rappelés, dont 2 réservés demain" },
     { numero: "16", nom: "Garage et carrosserie", role: "Le retour du véhicule immobilisé", detail: "Chaque véhicule chez le carrossier garde une date de retour. Si cette date manque ou tombe après le pic, Tavaro propose des transferts.", chiffre: "12 j", chiffreLegende: "chez le carrossier, sans date de retour" },
-    { numero: "17", nom: "Contestations bancaires", role: "Le dossier de preuve", detail: "Quand un client conteste auprès de sa banque le débit des dommages, le dossier part en un clic : état des lieux signé, photos datées, barème appliqué et contrat.", chiffre: "4", chiffreLegende: "pièces jointes à chaque dossier" },
+    { numero: "17", nom: "Contestations bancaires", role: "Le dossier de preuve", detail: "Quand un client conteste auprès de sa banque le débit des dommages, le dossier part en un clic\u00a0: état des lieux signé, photos datées, barème appliqué et contrat.", chiffre: "4", chiffreLegende: "pièces jointes à chaque dossier" },
     { numero: "18", nom: "Sinistres et recours", role: "Suivis jusqu’au règlement", detail: "Chaque accident est suivi du constat au règlement, et le recours contre l’assureur du client est préparé pour les jours d’immobilisation.", chiffre: "5", chiffreLegende: "dossiers ouverts ce mois-ci" },
     { numero: "19", nom: "Relevés constructeur", role: "Sans boîtier à installer", detail: "Le carburant, le kilométrage et la charge de la batterie sont lus auprès du constructeur au moment du retour, puis confirment ce que montrent les photos.", chiffre: "0", chiffreLegende: "boîtier à installer" },
     { numero: "20", nom: "Plan de flotte", role: "La flotte de l’an prochain", detail: "Le plan de flotte de l’an prochain indique, agence par agence, les véhicules à acheter, renouveler, vendre ou déplacer.", chiffre: "2027", chiffreLegende: "à venir", aVenir: true },
@@ -207,9 +207,9 @@ export const A_PROPOS = {
   ],
   construitTitre: "Ce que Tavaro prend en charge",
   construit:
-    "Tavaro ne remplace pas votre logiciel de réservation et ne s’y branche pas. Il suit chaque véhicule du départ au retour et jusqu’à la sortie de flotte : l’état des lieux de départ qui fait foi, la facturation du carburant et des dommages suivie jusqu’au règlement, la remise en location, l’entretien, le garage et les rappels, les péages et les amendes désignées dans le délai, la panne du dimanche et la revente. Chaque action qui engage de l’argent passe par la validation de vos équipes.",
+    "Tavaro ne remplace pas votre logiciel de réservation et ne s’y branche pas. Il suit chaque véhicule du départ au retour et jusqu’à la sortie de flotte\u00a0: l’état des lieux de départ qui fait foi, la facturation du carburant et des dommages suivie jusqu’au règlement, la remise en location, l’entretien, le garage et les rappels, les péages et les amendes désignées dans le délai, la panne du dimanche et la revente. Chaque action qui engage de l’argent passe par la validation de vos équipes.",
   liste: [
-    "Le départ est photographié et signé ; les retours sont comparés aux photos de départ, et la facture est proposée avec les preuves puis suivie jusqu’au règlement.",
+    "Le départ est photographié et signé\u00a0; les retours sont comparés aux photos de départ, et la facture est proposée avec les preuves puis suivie jusqu’au règlement.",
     "La remise en location et l’entretien sont placés dans les creux du planning, puis suivis par l’équipe.",
     "Les incidents et la sortie de flotte sont chiffrés, puis vous les validez.",
   ],
