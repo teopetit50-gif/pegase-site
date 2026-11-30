@@ -174,7 +174,7 @@ export const CAS_LIMITES: BlocCasLimites = {
 
 export const ECHELLE: BlocEchelle = {
   etiquette: "À l'échelle d'un groupe",
-  titre: "Plusieurs sociétés, plusieurs équipes, un seul encours.",
+  titre: "Plusieurs sociétés et plusieurs équipes suivent un seul encours.",
   chapo:
     "Quand le recouvrement est tenu par un service crédit, sur plusieurs sociétés et plusieurs marchés.",
   cartes: [

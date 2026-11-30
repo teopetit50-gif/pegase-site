@@ -29,7 +29,7 @@ import type { BlocCasLimites, BlocEchelle, Catalogue } from "./types";
 
 export const CATALOGUE: Catalogue = {
   etiquette: "Le périmètre",
-  titre: "Vos clients inactifs, repérés et relancés.",
+  titre: "Vos clients inactifs sont repérés, puis relancés.",
   chapo:
     "Le compte qui ne commande plus, l'échéance qui redevient due, l'affaire restée en plan. Ce que l'agent lit, ce qu'il écarte, ce qu'il vous laisse décider.",
   mention:
@@ -180,7 +180,7 @@ export const CAS_LIMITES: BlocCasLimites = {
 
 export const ECHELLE: BlocEchelle = {
   etiquette: "À l'échelle d'un groupe",
-  titre: "Plusieurs entités, plusieurs commerciaux, une seule règle du jeu.",
+  titre: "Plusieurs entités et plusieurs commerciaux suivent la même règle.",
   chapo:
     "Quand la réactivation dépend d'une direction commerciale, sur plusieurs sociétés et plusieurs territoires.",
   cartes: [

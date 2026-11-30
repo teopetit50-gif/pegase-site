@@ -95,14 +95,14 @@ export const HEROS = {
      pas un artisan. Les catégories d'outils se nomment (CRM, ERP, DMS) ;
      les MARQUES, jamais : une marque citée est une promesse d'intégration
      que rien n'appuie. */
-  titre: ["Votre base clients", "n'est jamais relue."],
+  titre: ["L'agent relit", "votre base clients."],
   /* LA scène de la page, et la seule que la doctrine autorise. Deux des trois
      relances y passent, chacune en une phrase conjuguée : le compte qui
      s'éteint sans que personne le voie, et la pièce que personne ne vient
      chercher. La troisième, l'échéance qui redevient due, est portée par la
      section des fonctionnalités et par la carte du message. */
   chapo:
-    "Un client qui commandait deux fois par an ne commande plus. Vous le voyez à la clôture, quand sa ligne a disparu du chiffre. L'agent relit votre base clients chaque matin et vous dit à qui écrire.",
+    "Un client qui commandait deux fois par an ne commande plus. Vous le voyez à la clôture, quand sa ligne a disparu du chiffre. Chaque matin, l'agent vous dit à qui écrire.",
   /* 15/09/2026 — LES DEUX BOUTONS DU HÉROS MENAIENT AU MÊME ENDROIT.
      Ils portaient tous les deux « /contact » : le principal et le
      secondaire d'un héros de page produit ouvraient le même formulaire,
@@ -285,7 +285,7 @@ export const METIERS = {
      on choisit son cas, on ne le regarde pas défiler. */
   titre: "Personne ne laisse partir un client par négligence.",
   suite:
-    "Cinq façons de perdre un client sans le voir. Ouvrez celle qui vous ressemble.",
+    "Il existe cinq façons de perdre un client sans le voir. Ouvrez celle qui vous ressemble.",
   /* Chaque secteur porte trois blocs, et le troisième — « ce qui reste chez
      vous » — n'est pas une précaution juridique : c'est ce qui rend les deux
      autres crédibles. Une grille toute verte ne se croit pas. Il dit aussi la

@@ -162,7 +162,7 @@ export const CAS_LIMITES: BlocCasLimites = {
 
 export const ECHELLE: BlocEchelle = {
   etiquette: "À l'échelle d'un groupe",
-  titre: "Plusieurs services, plusieurs sites, une seule porte d'entrée.",
+  titre: "Plusieurs services et plusieurs sites partagent une seule porte d'entrée.",
   chapo:
     "Quand les demandes arrivent à une organisation, avec ses horaires, ses astreintes et ses engagements de délai.",
   cartes: [
@@ -180,7 +180,7 @@ export const ECHELLE: BlocEchelle = {
     },
     {
       icone: "scale",
-      titre: "Des délais tenus, pas espérés",
+      titre: "Des délais suivis par type de demande",
       texte:
         "Chaque type de demande a son délai. Un dépassement fait remonter le dossier, et se mesure au lieu de se découvrir.",
     },

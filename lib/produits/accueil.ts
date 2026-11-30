@@ -210,7 +210,7 @@ export const CAPACITES = {
    ce sont des étiquettes de tuile, pas de la prose. */
 export const ETAPES = {
   etiquette: "Installation",
-  titre: "Mêmes numéros. Mêmes habitudes.",
+  titre: "Vos numéros et vos habitudes ne changent pas.",
   chapo:
     "Une heure d'entretien et le branchement de vos canaux. La première semaine, vos équipes relisent chaque réponse.",
   bouton: { libelle: "Réserver un audit", href: MARQUE.audit },
@@ -260,7 +260,7 @@ export const CANAUX = {
      Contrainte de gabarit : les quatre tuiles de Canaux.tsx sont posées en
      absolu à `top-39` et `top-82`, donc le bloc centré ne doit pas gagner
      de ligne — le chapô tient en deux lignes à `max-w-lg`. */
-  titre: "Aucun logiciel de plus à ouvrir.",
+  titre: "Aucun logiciel ne s'ajoute.",
   chapo:
     "L'agent travaille derrière vos canaux actuels et répond à partir de votre base.",
   bouton: { libelle: "Voir l'installation", href: "#etapes" },

@@ -76,7 +76,7 @@ export const HEROS = {
      §10. La pastille dit maintenant la même situation avec un sujet et un
      verbe, pour deux signes de plus. */
   pastille: "Agent de relance",
-  titre: "Quel montant attend d'être encaissé ?",
+  titre: "Chaque facture échue a sa relance prête.",
   /* L'espace avant le « ? » est une FINE insécable (U+202F), la même que
      celle des questions de la FAQ : sur un titre de 26 signes en
      `text-balance`, une espace ordinaire laissait le point
@@ -292,7 +292,7 @@ export const BENTO = {
    lecteur ou par l'état de la donnée. Les `alt`, eux, ne bougent pas :
    ils sont déjà au bon registre et servent de modèle interne. */
 export const ECRANS = {
-  titre: "Quatre écrans. Tout votre encours.",
+  titre: "Quatre écrans montrent tout votre encours.",
   chapo:
     "Qui vous doit de l'argent, où en est chaque relance, ce qui est parti hier, ce qui doit rentrer.",
   onglets: [

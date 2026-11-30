@@ -160,7 +160,7 @@ export const CAS_LIMITES: BlocCasLimites = {
 
 export const ECHELLE: BlocEchelle = {
   etiquette: "À l'échelle d'un groupe",
-  titre: "Plusieurs sociétés, plusieurs validateurs, un seul circuit.",
+  titre: "Plusieurs sociétés et plusieurs validateurs partagent un seul circuit.",
   chapo:
     "Ce qui change quand la comptabilité fournisseurs n'est plus tenue par une personne mais par un service, sur plusieurs entités.",
   cartes: [
