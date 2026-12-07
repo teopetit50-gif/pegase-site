@@ -71,7 +71,7 @@ export default function SxFaq() {
             <div className={"faq-panel"} id={"_R_ltavb_-a0"} role={"region"} aria-labelledby={"_R_ltavb_-q0"} inert={true}>
               <div>
                 <p>
-                  {"34,90 € HT par utilisateur et par mois pour l'ERP. Les automatisations se prennent par pack : l'installation se paie une fois, à partir de 1 750 € HT pour 3 automatisations, 2 900 € HT pour 6 et 4 000 € HT pour les 10. Ensuite, l'IA se paie à la pièce, au prix fixé lors de l'audit."}
+                  {"Le prix dépend de trois choses : le nombre de personnes qui utilisent l'ERP, les automatisations retenues et le volume que l'IA traite. L'ERP se paie au mois et par utilisateur, l'installation d'un pack une seule fois, puis l'IA à la pièce. Nous relevons ces trois chiffres pendant l'audit, qui est offert, puis vous recevez une proposition écrite, prix compris, avant tout engagement."}
                 </p>
               </div>
             </div>

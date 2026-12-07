@@ -3,6 +3,11 @@
 /* ══════════════════════════════════════════════════════════════════════
    Les quatre packs d'automatisations — 27/11/2026.
 
+   07/12/2026 — PLUS AUCUN MONTANT PUBLIC (Teo). Les paliers « à partir
+   de » ci-dessous ne s'affichent plus : la carte dit « Une fois,
+   l'installation, au prix fixé à l'audit ». Le montant est écrit dans la
+   proposition, après l'audit.
+
    CONTENU : le pitch deck « Omega — Pitch deck » du 27/11 (slide 9).
    Teo, le même jour : « tout remplacer ». Les agents à 199 € par mois et
    les recharges de pièces quittent le site.
@@ -40,7 +45,6 @@ type Palier = {
   id: "3" | "6" | "10";
   onglet: string;
   nom: string;
-  prix: string;
   /* la phrase entière, pour les lecteurs d'écran */
   lu: string;
   texte: string;
@@ -52,24 +56,21 @@ const PALIERS: Palier[] = [
     id: "3",
     onglet: "3 automatisations",
     nom: "3 automatisations au choix",
-    prix: "1 750",
-    lu: "À partir de 1 750 € HT, payés une seule fois",
+    lu: "Installation payée une seule fois, au prix fixé à l'audit",
     texte: "Pour commencer par l'essentiel. Vous choisissez trois automatisations parmi les dix du pack.",
   },
   {
     id: "6",
     onglet: "6 automatisations",
     nom: "6 automatisations au choix",
-    prix: "2 900",
-    lu: "À partir de 2 900 € HT, payés une seule fois",
+    lu: "Installation payée une seule fois, au prix fixé à l'audit",
     texte: "Pour couvrir la tâche presque entière. Vous choisissez six automatisations parmi les dix du pack.",
   },
   {
     id: "10",
     onglet: "Pack complet",
     nom: "Le pack complet",
-    prix: "4 000",
-    lu: "À partir de 4 000 € HT, payés une seule fois",
+    lu: "Installation payée une seule fois, au prix fixé à l'audit",
     texte: "Les dix automatisations du pack. Toute la tâche est prise en charge, vous ne gardez que la validation.",
   },
 ];
@@ -282,16 +283,15 @@ export default function Packs() {
                 <p className="pk-pack">{pack.nom}</p>
                 <h3 className="pk-nom">{palier.nom}</h3>
                 <p className="pk-texte">{palier.texte}</p>
+                {/* 07/12/2026 — plus aucun montant public (Teo) : le grand
+                    mot dit comment l'installation se paie, l'audit fixe le prix */}
                 <p className="pk-prix">
                   <span className="sr-only">{palier.lu}</span>
-                  <span aria-hidden className="pk-prix-des">
-                    dès
-                  </span>
                   <span aria-hidden className="pk-prix-montant">
-                    {palier.prix}&nbsp;€
+                    Une fois
                   </span>
                   <span aria-hidden className="pk-prix-unite">
-                    HT, une fois
+                    l&apos;installation, au prix fixé à l&apos;audit
                   </span>
                 </p>
                 <p className="pk-piece">

@@ -1,5 +1,5 @@
 import { MODELES } from "@/components/modeles/donnees";
-import { FORMULES_SITE, PRIX_MAX_SITE, PRIX_MIN_SITE, euros } from "@/lib/formules-site";
+import { FORMULES_SITE } from "@/lib/formules-site";
 /* ══════════════════════════════════════════════════════════════════════
    Contenu de /reserver-un-audit — source unique (26/07/2026)
 
@@ -266,7 +266,7 @@ export const PROFILS: [Profil, Profil] = [
           },
           {
             texte:
-              `Devis du système recommandé et du modèle de site associé (site catalogue\u00a0: de ${euros(PRIX_MIN_SITE)} à ${euros(PRIX_MAX_SITE)} selon la formule, prix publics), valables 30 jours`,
+              `Devis du système recommandé et du modèle de site associé (site catalogue\u00a0: trois formules, chiffrées à l'audit), valables 30 jours`,
             fort: "Devis",
           },
           {
@@ -574,7 +574,7 @@ export const FAQ: QuestionFaq[] = [
     q: "Le Chèque TIC, c'est automatique ?",
     theme: "Financement",
     liens: [
-      { label: "Estimer votre prix", href: "/tarifs" },
+      { label: "Comment se fixe le prix", href: "/tarifs" },
     ],
     r: [
       "Non. C'est un dispositif de la Région Guadeloupe qui finance de 40 à 80 % d'un projet numérique selon le poste, dans la limite de 10 000 €, pour une entreprise immatriculée en Guadeloupe depuis au moins un an et à jour de ses obligations sociales et fiscales. Les critères et les enveloppes évoluent.",
@@ -591,7 +591,7 @@ export const FAQ: QuestionFaq[] = [
     theme: "Périmètre",
     liens: [
       { label: "Voir les modèles", href: "/modeles" },
-      { label: "Prix du site", href: "/tarifs/site" },
+      { label: "Les formules de site", href: "/tarifs/site" },
     ],
     r: [
       /* Le compte n'est plus écrit à la main : il vient de MODELES.length
@@ -600,7 +600,7 @@ export const FAQ: QuestionFaq[] = [
          le 15/09 — et c'est cette réponse-là qui restait en arrière. */
       /* 01/09 — le prix devient public (voir /tarifs/site) : la réponse
          le donne plutôt que de le garder pour l'audit. */
-      `Oui, et vous pouvez déjà en visiter ${MODELES.length} : chaque modèle du catalogue est en ligne et se parcourt en vrai. Vous choisissez l'allure, nous réécrivons tout le contenu en français, pour votre métier. Les prix sont publics : ${FORMULES_SITE.map((f) => `${f.nom} ${euros(f.prix)}`).join(", ")}, selon le nombre de pages et d'allers-retours.`,
+      `Oui, et vous pouvez déjà en visiter ${MODELES.length} : chaque modèle du catalogue est en ligne et se parcourt en vrai. Vous choisissez l'allure, nous réécrivons tout le contenu en français, pour votre métier. Trois formules, ${FORMULES_SITE.map((f) => f.nom).join(", ")}, selon le nombre de pages et d'allers-retours\u00a0; le prix se fixe à l'audit.`,
       "L'audit sert à regarder ce qui se passe une fois qu'un visiteur a cliqué : où part la demande, qui la voit, en combien de temps il obtient une réponse, et ce que devient le devis. C'est cette partie que nous chiffrons d'abord, parce qu'elle décide de ce que le site rapporte, à trois demandes par semaine comme à trois cents.",
     ],
   },

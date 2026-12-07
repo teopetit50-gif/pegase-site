@@ -125,6 +125,20 @@
   line-height: 1.25;
   white-space: nowrap;
 }
+/* 07/12/2026 — plus de montant : le grand mot (Offert, Au mois, Une fois)
+   garde les cotes du grand chiffre, l'unité se pose sur sa ligne de base */
+.charte .tf-page .tf-chiffre--mot {
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+.charte .tf-page .tf-chiffre--mot .tf-chiffre-suite {
+  padding-top: 0;
+  padding-bottom: 3px;
+}
+.charte .tf-page .tf-chiffre--mot .tf-chiffre-unite {
+  margin-top: 0;
+}
 .charte .tf-page .tf-prix-sous {
   margin-top: 14px;
   color: var(--ch-gris);

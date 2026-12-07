@@ -17,39 +17,15 @@ export default function SxTarifs() {
               {"Tarifs"}
             </span>
             <h2>
-              {"Un prix par utilisateur."}
+              {"Un prix calculé sur votre activité."}
               <br />
               <span>
-                {"Ajoutez des automatisations quand vous le souhaitez."}
+                {"Fixé à l'audit, écrit avant de signer."}
               </span>
             </h2>
             <p className={"platform-lede"}>
-              {"L'ERP comprend tous les modules, à 34,90 € HT par utilisateur et par mois. Les automatisations se prennent par pack : l'installation se paie une fois, à partir de 1 750 € HT, puis l'IA se paie à la pièce, au prix fixé lors de l'audit."}
+              {"L'ERP comprend tous les modules et se paie au mois, par utilisateur. Les automatisations se prennent par pack : l'installation se paie une fois, puis l'IA se paie à la pièce. Chaque prix se fixe pendant l'audit, sur le nombre de personnes et sur vos volumes."}
             </p>
-          </div>
-          <div className={"pr-controls"}>
-            <div className={"pr-billing"} role={"group"} aria-label={"Type de prix"}>
-              <button type={"button"} aria-pressed={"true"}>
-                {"Chaque mois"}
-              </button>
-              <button type={"button"} aria-pressed={"false"}>
-                {"Installation "}
-                <em>
-                  {"Une seule fois"}
-                </em>
-              </button>
-            </div>
-            <label className={"pr-team"}>
-              <span className={"pr-team-row"}>
-                <span>
-                  {"Nombre de personnes"}
-                </span>
-                <b>
-                  {"10 personnes"}
-                </b>
-              </span>
-              <input type={"range"} className={"pr-range"} min={"1"} max={"50"} step={"1"} aria-valuetext={"10 personnes"} style={{ "--fill": "18.3673%" } as CSSProperties} defaultValue={"10"} />
-            </label>
           </div>
         </header>
         <div className={"pr-grid"}>
@@ -67,37 +43,37 @@ export default function SxTarifs() {
                 <strong>
                   <span style={{ "display": "inline-grid", "fontVariantNumeric": "tabular-nums" } as CSSProperties}>
                     <span aria-hidden={"true"} style={{ "gridArea": "1 / 1", "visibility": "hidden" } as CSSProperties}>
-                      {"0 €"}
+                      {"Offert"}
                     </span>
                     <span aria-hidden={"true"} style={{ "gridArea": "1 / 1" } as CSSProperties}>
-                      {"0 €"}
+                      {"Offert"}
                     </span>
                     <span className={"sr-only"}>
-                      {"0 €"}
+                      {"Offert"}
                     </span>
                   </span>
                 </strong>
                 <span>
-                  {"offert"}
-                  <br />
                   {"30 minutes"}
+                  <br />
+                  {"sans engagement"}
                 </span>
               </p>
               <p className={"pr-total"}>
                 <b>
                   <span style={{ "display": "inline-grid", "fontVariantNumeric": "tabular-nums" } as CSSProperties}>
                     <span aria-hidden={"true"} style={{ "gridArea": "1 / 1", "visibility": "hidden" } as CSSProperties}>
-                      {"Offert"}
+                      {"Votre prix"}
                     </span>
                     <span aria-hidden={"true"} style={{ "gridArea": "1 / 1" } as CSSProperties}>
-                      {"Offert"}
+                      {"Votre prix"}
                     </span>
                     <span className={"sr-only"}>
-                      {"Offert"}
+                      {"Votre prix"}
                     </span>
                   </span>
                 </b>
-                {" et sans engagement"}
+                {" écrit dans la proposition"}
               </p>
             </div>
             <div className={"pr-cta"} data-gutter-guide={"bottom"}>
@@ -191,37 +167,37 @@ export default function SxTarifs() {
                 <strong>
                   <span style={{ "display": "inline-grid", "fontVariantNumeric": "tabular-nums" } as CSSProperties}>
                     <span aria-hidden={"true"} style={{ "gridArea": "1 / 1", "visibility": "hidden" } as CSSProperties}>
-                      {"34,90 €"}
+                      {"Au mois"}
                     </span>
                     <span aria-hidden={"true"} style={{ "gridArea": "1 / 1" } as CSSProperties}>
-                      {"34,90 €"}
+                      {"Au mois"}
                     </span>
                     <span className={"sr-only"}>
-                      {"34,90 €"}
+                      {"Au mois"}
                     </span>
                   </span>
                 </strong>
                 <span>
-                  {"HT par personne"}
+                  {"par personne"}
                   <br />
-                  {"par mois"}
+                  {"sans minimum"}
                 </span>
               </p>
               <p className={"pr-total"}>
                 <b>
                   <span style={{ "display": "inline-grid", "fontVariantNumeric": "tabular-nums" } as CSSProperties}>
                     <span aria-hidden={"true"} style={{ "gridArea": "1 / 1", "visibility": "hidden" } as CSSProperties}>
-                      {"349,00 €"}
+                      {"Prix fixé"}
                     </span>
                     <span aria-hidden={"true"} style={{ "gridArea": "1 / 1" } as CSSProperties}>
-                      {"349,00 €"}
+                      {"Prix fixé"}
                     </span>
                     <span className={"sr-only"}>
-                      {"349,00 €"}
+                      {"Prix fixé"}
                     </span>
                   </span>
                 </b>
-                {" HT par mois pour 10 personnes"}
+                {" à l'audit, selon votre équipe"}
               </p>
             </div>
             <div className={"pr-cta"} data-gutter-guide={"bottom"}>
@@ -312,20 +288,20 @@ export default function SxTarifs() {
                 <strong>
                   <span style={{ "display": "inline-grid", "fontVariantNumeric": "tabular-nums" } as CSSProperties}>
                     <span aria-hidden={"true"} style={{ "gridArea": "1 / 1", "visibility": "hidden" } as CSSProperties}>
-                      {"À la pièce"}
+                      {"Une fois"}
                     </span>
                     <span aria-hidden={"true"} style={{ "gridArea": "1 / 1" } as CSSProperties}>
-                      {"À la pièce"}
+                      {"Une fois"}
                     </span>
                     <span className={"sr-only"}>
-                      {"À la pièce"}
+                      {"Une fois"}
                     </span>
                   </span>
                 </strong>
                 <span>
-                  {"l'IA, selon"}
+                  {"l'installation,"}
                   <br />
-                  {"le volume traité"}
+                  {"puis l'IA à la pièce"}
                 </span>
               </p>
               <p className={"pr-total"}>

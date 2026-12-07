@@ -57,9 +57,9 @@ export default function SxHero() {
                   {"Omega est l'ERP où des agents IA font le travail et où vous validez les décisions qui comptent."}
                 </p>
                 <p className={"font-tight -mt-[6px] text-[13px] leading-[20px] tracking-[-0.2px] text-[#121212] ipad:text-[15px] ipad:leading-[22px] ipad:tracking-[-0.3px]"}>
-                  {"À partir de "}
-                  <strong className={"font-bold"}>{"34,90 € HT"}</strong>
-                  {" par utilisateur et par mois."}
+                  {"Votre prix se fixe pendant un "}
+                  <strong className={"font-bold"}>{"audit offert"}</strong>
+                  {", sur vos chiffres."}
                 </p>
                 <div className={"flex flex-wrap items-center justify-center gap-[16px] desktop-sm:flex-nowrap desktop-sm:justify-start"}>
                   <Button asChild variant={"link"}>

@@ -10,6 +10,15 @@ import { MondeProvider } from "@/components/tarifs/monde";
 import "@/components/charte/pages/tarifs.css";
 
 /* ══════════════════════════════════════════════════════════════════════
+   /tarifs — 07/12/2026 : PLUS AUCUN PRIX PUBLIC (Teo : « il ne faut plus
+   qu'on affiche de prix publics, il faut qu'on fasse comme eux », à propos
+   des agences de la veille YouTube, qui donnent le prix en rendez-vous,
+   après l'audit, sur les chiffres du client). La page garde son dessin et
+   dit COMMENT on paie (l'ERX au mois par utilisateur, l'installation d'un
+   pack une fois, l'IA à la pièce) et QUAND le prix se fixe (à l'audit),
+   jamais COMBIEN. Aucun montant d'Omega nulle part : ni ERX, ni packs, ni
+   analyse préalable, ni stockage. Le montant vit dans la proposition.
+
    /tarifs — v4 « La grille publique » (28/08/2026)
 
    REMPLACE ENTIÈREMENT la v3 « Comment nous chiffrons » (clone
@@ -85,7 +94,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/tarifs" },
   title: "Tarifs | Omega.AI",
   description:
-    "L'ERX Omega coûte 34,90\u00a0€ HT par utilisateur et par mois, sans minimum. Quatre packs d'automatisations, installés à partir de 1\u00a0750\u00a0€ HT, puis l'IA à la pièce.",
+    "Le prix d'Omega se fixe à l'audit, sur vos chiffres\u00a0: l'ERX au mois et par utilisateur, l'installation d'un pack une seule fois, puis l'IA à la pièce. Audit de 30 minutes offert.",
 };
 
 /* 03/09 (relecture de la formule annuelle) — la page disait encore
@@ -128,8 +137,15 @@ const FAQ_TARIFS: { q: string; r: string[] }[] = [
   {
     q: "Combien coûte Omega\u00a0?",
     r: [
-      "L'ERX se paie au mois, l'installation d'un pack une seule fois, et l'IA à la pièce. L'ERX coûte 34,90\u00a0€ HT par utilisateur et par mois, dès le premier. Un pack d'automatisations s'installe à partir de 1\u00a0750\u00a0€ HT pour 3 automatisations, 2\u00a0900\u00a0€ HT pour 6 et 4\u00a0000\u00a0€ HT pour les 10.",
-      "Exemple\u00a0: une entreprise de 10 utilisateurs paie 349\u00a0€ HT par mois pour l'ERX. Si elle installe trois automatisations du pack Relances, elle paie à partir de 1\u00a0750\u00a0€ HT une seule fois, puis chaque relance envoyée, au prix écrit dans son devis.",
+      "L'ERX se paie au mois et par utilisateur, l'installation d'un pack une seule fois, et l'IA à la pièce. Le montant dépend de trois chiffres\u00a0: le nombre de personnes qui utilisent l'ERX, les automatisations retenues et le volume que l'IA traite chaque mois.",
+      "Nous relevons ces trois chiffres pendant l'audit, qui est offert. Vous recevez ensuite une proposition écrite, prix compris, avant tout engagement.",
+    ],
+  },
+  {
+    q: "Pourquoi aucun prix n'est-il affiché\u00a0?",
+    r: [
+      "Deux entreprises de même taille n'ont ni les mêmes tâches ni les mêmes volumes, si bien qu'un prix affiché ne serait juste pour aucune des deux.",
+      "Nous calculons donc votre prix sur vos chiffres, pendant l'audit, et vous le recevez par écrit, avant tout engagement.",
     ],
   },
   {
@@ -143,14 +159,14 @@ const FAQ_TARIFS: { q: string; r: string[] }[] = [
     q: "Comment se paie l'IA à la pièce\u00a0?",
     r: [
       "Une pièce, c'est une tâche faite par l'IA\u00a0: une relance envoyée, un message de reprise envoyé, une demande traitée, une facture lue. Vous ne payez que ce qui a été traité.",
-      "Le prix de la pièce se fixe pendant l'audit, sur vos volumes réels. Avant la signature, notre IA analyse vos fichiers et vos données. Cette analyse coûte 390\u00a0€ HT, remboursés si vous signez le devis dans les trois mois. Le prix de l'installation et celui de la pièce deviennent alors fermes.",
+      "Le prix de la pièce se fixe pendant l'audit, sur vos volumes réels. Avant la signature, notre IA peut analyser vos fichiers et vos données\u00a0: le prix de l'installation et celui de la pièce deviennent alors fermes. Le prix de cette analyse est écrit dans votre proposition, et il vous est remboursé si vous signez le devis dans les trois mois.",
     ],
   },
   {
     q: "Comment l'ERX est-il facturé\u00a0?",
     r: [
-      "34,90\u00a0€ HT par utilisateur et par mois, dès le premier et sans minimum. Les six modules sont inclus. Aucun pourcentage sur vos encaissements.",
-      "Chaque utilisateur a son propre compte, pour savoir qui a validé chaque facture. 50 Go de documents sont inclus\u00a0; au-delà, 15\u00a0€ HT par mois par tranche de 25 Go.",
+      "Il se facture au mois et par utilisateur, dès le premier et sans minimum. Les six modules sont inclus, et nous ne prenons aucun pourcentage sur vos encaissements.",
+      "Chaque utilisateur a son propre compte, pour savoir qui a validé chaque facture. 50 Go de documents sont inclus\u00a0; au-delà, le stockage se facture par tranche de 25 Go, au prix écrit dans votre proposition.",
     ],
   },
   {
@@ -181,9 +197,9 @@ const FAQ_TARIFS: { q: string; r: string[] }[] = [
     ],
   },
   {
-    q: "Plusieurs services valident chez nous : cette grille s'applique-t-elle ?",
+    q: "Plusieurs services valident chez nous : le prix se calcule-t-il de la même façon ?",
     r: [
-      "En partie. Les prix sont les mêmes\u00a0: 34,90\u00a0€ HT par utilisateur et par mois pour l'ERX, et des packs installés à partir de 1\u00a0750\u00a0€ HT. Ce qui change, c'est l'installation. Quand l'accueil, la comptabilité et les opérations valident chacun sur leur périmètre, il y a autant de jeux de règles à écrire que de services, et cette charge ne s'estime pas depuis une page.",
+      "Oui pour l'ERX et pour l'IA à la pièce, qui se paient de la même manière. Ce qui change, c'est l'installation des packs\u00a0: quand l'accueil, la comptabilité et les opérations valident chacun sur leur périmètre, il y a autant de jeux de règles à écrire que de services.",
       "Vous commencez par un audit plus long : nous relevons vos volumes service par service, et le devis en découle. Il est gratuit dans ses deux premiers formats.",
     ],
   },
@@ -208,7 +224,7 @@ const CHIFFRAGE: Regle[] = [
   {
     titre: "L'ERX se paie par utilisateur",
     texte:
-      "34,90\u00a0€ HT par utilisateur et par mois, dès le premier et sans minimum. Le même prix pour tout le monde.",
+      "Vous payez un abonnement mensuel par utilisateur, dès le premier et sans minimum. Son montant est écrit dans votre proposition.",
     points: [
       "Les six modules inclus",
       "Aucun pourcentage sur vos encaissements",
@@ -217,7 +233,7 @@ const CHIFFRAGE: Regle[] = [
   {
     titre: "Un pack s'installe une fois",
     texte:
-      "À partir de 1\u00a0750\u00a0€ HT pour 3 automatisations, 2\u00a0900\u00a0€ HT pour 6, 4\u00a0000\u00a0€ HT pour les 10. L'installation n'est débitée qu'à la mise en service.",
+      "L'installation se paie une seule fois, selon le nombre d'automatisations retenues\u00a0: 3, 6 ou les 10. Elle n'est débitée qu'à la mise en service.",
     points: [
       "Installé par nos agents constructeurs, en 2 à 4 semaines",
       "L'installation peut relever du Chèque TIC, porté par la Région Guadeloupe",
@@ -237,7 +253,7 @@ const CHIFFRAGE: Regle[] = [
     texte:
       "L'audit fixe le palier de vos packs et le prix de la pièce sur vos volumes. Notre IA analyse ensuite vos fichiers et vos données\u00a0: le devis devient ferme.",
     points: [
-      "Cette analyse coûte 390\u00a0€ HT, remboursés si vous signez dans les trois mois",
+      "Cette analyse est remboursée si vous signez dans les trois mois",
       "Le sur-mesure est chiffré au devis, avant tout engagement",
     ],
   },

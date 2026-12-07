@@ -1,19 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState, type KeyboardEvent } from "react";
 import Partage from "@/components/Partage";
-import {
-  FORMULES_SITE,
-  euros,
-  milliers,
-  pluriel,
-  resteChequeTic,
-  type FormuleSite,
-} from "@/lib/formules-site";
+import { FORMULES_SITE, pluriel } from "@/lib/formules-site";
 import "./GrilleSite.css";
 
 /* ══════════════════════════════════════════════════════════════════════
+   07/12/2026 — PLUS AUCUN PRIX PUBLIC (Teo). Les trois formules gardent
+   leur cadre, leurs pages et leurs allers-retours ; le montant, les
+   chiffres qui roulent et le sélecteur du Chèque TIC (qui recalculait un
+   reste à charge en euros) partent. Chaque carte dit « Une fois, au prix
+   fixé à l'audit » (relecture du 07/12 : « Sur devis » reste au
+   hors-catalogue) : le prix de la formule est écrit dans la proposition.
+
    <GrilleSite> — les trois formules du site catalogue (27/09/2026)
 
    ORIGINE. 21st.dev, @arihantcodes_1f7b8c4d/blueprint-tiers (registre
@@ -50,56 +49,6 @@ import "./GrilleSite.css";
    lib/formules-site.ts.
    ══════════════════════════════════════════════════════════════════════ */
 
-type Taux = { cle: string; puce: string; taux?: 40 | 80 };
-
-const TAUX: Taux[] = [
-  { cle: "sans", puce: "Sans aide" },
-  { cle: "t40", puce: "Aide à 40\u00a0%", taux: 40 },
-  { cle: "t80", puce: "Aide à 80\u00a0%", taux: 80 },
-];
-
-const CHIFFRES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
-
-/** Le montant, chiffre par chiffre, chacun sur son rouleau. La clé est
- *  le rang compté depuis la DROITE : un changement de montant fait rouler
- *  les unités vers les unités, les dizaines vers les dizaines.
- *
- *  La police du site ignore `tabular-nums` (mesuré le 27/09 : « 1 » fait
- *  15,5 px, « 0 » 28,8 px à 50 px) : un rouleau de 1ch, comme chez
- *  blueprint-tiers, isolait le « 1 » de 1 990 dans un trou. Chaque
- *  rouleau prend donc la largeur de SON chiffre, par un double invisible
- *  posé dans le flux (.gs-mesure) ; la bande roule par-dessus. */
-function Chiffre({ valeur }: { valeur: number }) {
-  const signes = milliers(valeur).split("");
-  return (
-    <span className="gs-chiffre">
-      <span aria-hidden className="gs-chiffre-corps">
-        {signes.map((c, i) => {
-          const rang = signes.length - 1 - i;
-          return /\d/.test(c) ? (
-            <span key={`c${rang}`} className="gs-rouleau">
-              <span className="gs-mesure">{c}</span>
-              <span className="gs-bande" style={{ transform: `translateY(-${Number(c) * 10}%)` }}>
-                {CHIFFRES.map((d) => (
-                  <span key={d} className="gs-case">
-                    {d}
-                  </span>
-                ))}
-              </span>
-            </span>
-          ) : (
-            <span key={`s${rang}`} className="gs-sep">
-              {c}
-            </span>
-          );
-        })}
-        <span className="gs-devise">{" €"}</span>
-      </span>
-      <span className="gs-lecture">{euros(valeur)}</span>
-    </span>
-  );
-}
-
 function Coche() {
   return (
     <span aria-hidden className="gs-coche">
@@ -111,70 +60,9 @@ function Coche() {
 }
 
 export default function GrilleSite({ compris }: { compris: string[] }) {
-  const [rang, setRang] = useState(0);
-  const puces = useRef<(HTMLButtonElement | null)[]>([]);
-  const actif = TAUX[rang];
-
-  const montant = (f: FormuleSite) => (actif.taux ? resteChequeTic(f.prix, actif.taux) : f.prix);
-
-  const choisir = (i: number) => {
-    setRang(i);
-    puces.current[i]?.focus();
-  };
-
-  const clavier = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
-    const n = TAUX.length;
-    let vise: number | null = null;
-    switch (e.key) {
-      case "ArrowRight":
-      case "ArrowDown":
-        vise = (i + 1) % n;
-        break;
-      case "ArrowLeft":
-      case "ArrowUp":
-        vise = (i - 1 + n) % n;
-        break;
-      case "Home":
-        vise = 0;
-        break;
-      case "End":
-        vise = n - 1;
-        break;
-    }
-    if (vise === null) return;
-    e.preventDefault();
-    choisir(vise);
-  };
-
-  /* le seul texte LU quand le taux change : stable, une phrase pour les trois */
-  const annonce = actif.taux
-    ? `Avec le Chèque TIC à ${actif.taux} %, restant à votre charge : ${FORMULES_SITE.map(
-        (f) => `${f.nom} ${euros(montant(f))}`,
-      ).join(", ")}.`
-    : `Prix sans aide : ${FORMULES_SITE.map((f) => `${f.nom} ${euros(f.prix)}`).join(", ")}.`;
-
   return (
     <>
       <div data-reveal className="gs-aide">
-        <div className="gs-selecteur" role="radiogroup" aria-label="Chèque TIC déduit">
-          {TAUX.map((t, i) => (
-            <button
-              key={t.cle}
-              ref={(el) => {
-                puces.current[i] = el;
-              }}
-              type="button"
-              role="radio"
-              aria-checked={i === rang}
-              tabIndex={i === rang ? 0 : -1}
-              onClick={() => choisir(i)}
-              onKeyDown={(e) => clavier(e, i)}
-              className="gs-puce"
-            >
-              {t.puce}
-            </button>
-          ))}
-        </div>
         <p className="gs-aide-note">
           Le Chèque TIC est un dispositif de la Région Guadeloupe, réservé aux entreprises qui y
           sont immatriculées. L&apos;éligibilité se vérifie à l&apos;audit.
@@ -207,12 +95,10 @@ export default function GrilleSite({ compris }: { compris: string[] }) {
 
               <div className="gs-prix">
                 <div className="gs-montant">
-                  <Chiffre valeur={montant(f)} />
-                  <span className="gs-unite">{actif.taux ? "restant à votre charge" : "TTC, une fois"}</span>
+                  <span className="gs-chiffre">Une fois</span>
+                  <span className="gs-unite">au prix fixé à l&apos;audit</span>
                 </div>
-                <p className="gs-sous">
-                  {actif.taux ? `sur ${euros(f.prix)}, si vous êtes éligible` : "Pas d'abonnement."}
-                </p>
+                <p className="gs-sous">Sans abonnement.</p>
                 <div className="gs-action">
                   {f.recommandee ? (
                     <>
@@ -263,10 +149,6 @@ export default function GrilleSite({ compris }: { compris: string[] }) {
 
         <div aria-hidden className="gs-hachures" />
       </Partage>
-
-      <p className="gs-lecture" aria-live="polite">
-        {annonce}
-      </p>
     </>
   );
 }

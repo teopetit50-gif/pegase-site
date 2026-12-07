@@ -1686,3 +1686,9 @@ html:has(.sx)::-webkit-scrollbar-thumb:hover{background:#5c5c5c}
 .sx .sxb-bulle-cachee{opacity:0}
 .sx .sxb-bulle-pale{color:var(--fg-disable)}
 .sx .sxb-bulle-blanc{color:var(--fg-white)}
+
+/* ═══ 9. TARIFS SANS PRIX PUBLIC (Teo, 07/12/2026) ═══
+   La bascule « chaque mois / installation » et le curseur du nombre de
+   personnes sont retirés de SxTarifs : il n'y a plus de montant à recalculer.
+   L'en-tête de la section passe donc sur une seule colonne. */
+:where(.sx) .pr-intro{grid-template-columns:minmax(0,1fr)}

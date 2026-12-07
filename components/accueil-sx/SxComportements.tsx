@@ -216,14 +216,6 @@ export default function SxComportements() {
       };
       c.image = requestAnimationFrame(pas);
     };
-    const fixer = (racineCompte: HTMLElement | null | undefined, texte: string) => {
-      const c = racineCompte && comptes.get(racineCompte);
-      if (!c || c.cible === texte) return;
-      c.cible = texte;
-      c.gabarit.textContent = texte;
-      c.lu.textContent = texte;
-      jouer(c);
-    };
     racine.querySelectorAll<HTMLElement>('span[style*="inline-grid"]').forEach((el) => {
       const [gabarit, visible, lu] = [...el.children] as HTMLElement[];
       if (!gabarit || !visible || !lu || !lu.classList.contains("sr-only")) return;
@@ -244,93 +236,10 @@ export default function SxComportements() {
       });
     });
 
-    /* 9. La grille de tarifs. La référence bascule « mensuel / annuel » ;
-          Omega n'a pas de prix à l'année (components/tarifs/TroisPrix.tsx).
-          La bascule oppose donc ce qui se paie CHAQUE MOIS à ce qui se paie
-          UNE SEULE FOIS, l'installation. Le curseur compte les personnes et
-          recalcule le total du logiciel. Les montants sont ceux de
-          TroisPrix.tsx : les changer là-bas, ici ET dans outils/sx/textes.py. */
-    const PRIX = {
-      logiciel: 34.9,
-      mois: {
-        logiciel: { montant: "34,90 €", unite: ["HT par personne", "par mois"] },
-        /* 27/11/2026 — la carte « Agents » devient « Packs d'automatisations »
-           (pitch deck du 27/11) : rien au mois, l'IA à la pièce au prix fixé
-           à l'audit ; l'installation d'un pack dès 1 750 € HT. */
-        agents: { montant: "À la pièce", unite: ["l'IA, selon", "le volume traité"], gras: "Prix fixé", suite: " à l'audit, sur vos volumes" },
-      },
-      installation: {
-        logiciel: { montant: "Sur devis", unite: ["après l'audit", "une seule fois"], gras: "Payée une fois", suite: ", à la mise en service du logiciel" },
-        agents: { montant: "dès 1 750 €", unite: ["HT par pack", "une seule fois"], gras: "Aucun débit", suite: " avant la fin de l'installation" },
-      },
-    };
-    const grille = racine.querySelector<HTMLElement>(".pr-grid");
-    const bascule = [...racine.querySelectorAll<HTMLButtonElement>(".pr-billing button")];
-    const curseur = racine.querySelector<HTMLInputElement>(".pr-range");
-    if (grille && bascule.length === 2 && curseur) {
-      const paliers = [...grille.querySelectorAll<HTMLElement>(".pr-tier")];
-      const pieces = (palier: HTMLElement | undefined) => ({
-        montant: palier?.querySelector<HTMLElement>(".pr-amount strong > span"),
-        unite: palier?.querySelector<HTMLElement>(".pr-amount > span"),
-        gras: palier?.querySelector<HTMLElement>(".pr-total b > span"),
-        total: palier?.querySelector<HTMLElement>(".pr-total"),
-      });
-      const logiciel = pieces(paliers[1]);
-      const agents = pieces(paliers[2]);
-      const libelle = racine.querySelector<HTMLElement>(".pr-team-row b");
-      let installation = false;
-      const ecrireUnite = (el: HTMLElement | null | undefined, [a, b]: string[]) => {
-        const textes = el ? [...el.childNodes].filter((n) => n.nodeType === 3) : [];
-        if (textes[0]) textes[0].nodeValue = a;
-        if (textes[1]) textes[1].nodeValue = b;
-      };
-      const ecrireSuite = (el: HTMLElement | null | undefined, t: string) => {
-        const dernier = el?.lastChild;
-        if (dernier && dernier.nodeType === 3) dernier.nodeValue = t;
-      };
-      const euros = (v: number) => v.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
-      const peindre = () => {
-        const n = Number(curseur.value) || 1;
-        const personnes = n + (n > 1 ? " personnes" : " personne");
-        if (libelle) libelle.textContent = personnes;
-        curseur.setAttribute("aria-valuetext", personnes);
-        const min = Number(curseur.min) || 1;
-        const max = Number(curseur.max) || 50;
-        curseur.style.setProperty("--fill", ((n - min) / (max - min)) * 100 + "%");
-        bascule[0].setAttribute("aria-pressed", String(!installation));
-        bascule[1].setAttribute("aria-pressed", String(installation));
-        const mode = installation ? PRIX.installation : PRIX.mois;
-        fixer(logiciel.montant, mode.logiciel.montant);
-        ecrireUnite(logiciel.unite, mode.logiciel.unite);
-        if (installation) {
-          fixer(logiciel.gras, PRIX.installation.logiciel.gras);
-          ecrireSuite(logiciel.total, PRIX.installation.logiciel.suite);
-        } else {
-          fixer(logiciel.gras, euros(n * PRIX.logiciel));
-          ecrireSuite(logiciel.total, " HT par mois pour " + personnes);
-        }
-        fixer(agents.montant, mode.agents.montant);
-        ecrireUnite(agents.unite, mode.agents.unite);
-        fixer(agents.gras, mode.agents.gras);
-        ecrireSuite(agents.total, mode.agents.suite);
-      };
-      const versMois = () => {
-        installation = false;
-        peindre();
-      };
-      const versInstallation = () => {
-        installation = true;
-        peindre();
-      };
-      bascule[0].addEventListener("click", versMois);
-      bascule[1].addEventListener("click", versInstallation);
-      curseur.addEventListener("input", peindre);
-      menage.push(() => {
-        bascule[0].removeEventListener("click", versMois);
-        bascule[1].removeEventListener("click", versInstallation);
-        curseur.removeEventListener("input", peindre);
-      });
-    }
+    /* 9. La grille de tarifs : plus rien ne bouge depuis le 07/12/2026.
+          Teo : plus aucun prix public, le prix se fixe à l'audit. La bascule
+          « chaque mois / installation » et le curseur du nombre de personnes,
+          qui recalculaient des montants, sont retirés de SxTarifs. */
 
     /* 10. Le menu mobile : le bouton « menu » de la barre (inerte chez la
            référence) ouvre le panneau de SxMenuMobile, calé sous la barre

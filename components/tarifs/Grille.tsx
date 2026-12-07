@@ -212,17 +212,18 @@ import TroisPrix from "@/components/tarifs/TroisPrix";
 export default function Grille() {
   return (
     /* 25/11/2026 — charte de l'accueil : le héros est l'en-tête de page
-       (h1 en deux tons), les trois prix publics tombent dessous, dans la
-       même section. 27/11 : l'ERP s'écrit « ERX », comme dans le deck. */
+       (h1 en deux tons), les trois colonnes tombent dessous, dans la
+       même section. 27/11 : l'ERP s'écrit « ERX », comme dans le deck.
+       07/12 : plus aucun montant public, le prix se fixe à l'audit. */
     <Section>
       <EnTeteSection
         niveau={1}
         haut
         disposition="pile"
         pastille="Tarifs"
-        titre="Un prix simple."
-        suite={"34,90 € par utilisateur et par mois."}
-        chapo={"Tout l'ERX est compris, des ventes à la comptabilité, dès le premier utilisateur. Les automatisations se prennent par pack\u00a0: l'installation se paie une fois, à partir de 1\u00a0750 €, puis l'IA se paie à la pièce. Prix hors taxes."}
+        titre="Votre prix se fixe à l'audit."
+        suite={"Sur vos chiffres, pas sur une grille."}
+        chapo={"L'ERX se paie au mois et par utilisateur, l'installation d'un pack une seule fois, puis l'IA à la pièce. Pendant l'audit, nous relevons le nombre de personnes, les automatisations utiles et vos volumes, puis vous recevez une proposition écrite, prix compris."}
         actions={
           <>
             <Bouton href="/reserver-un-audit" icone="calendrier">

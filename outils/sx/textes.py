@@ -8,8 +8,8 @@ retirés). « = » garde le texte d'origine (un chiffre, une initiale).
 D'où viennent ces phrases. Rien n'est inventé pour remplir une case :
   · titres, chapôs, situations, FAQ : components/accueil-v3/textes.ts
     (l'accueil précédent, validé par Teo) ;
-  · prix : components/tarifs/TroisPrix.tsx (34,90 € HT / personne / mois ;
-    packs installés dès 1 750 € HT, puis l'IA à la pièce) ;
+  · prix : aucun montant public depuis le 07/12/2026 (Teo) ; le prix se
+    fixe à l'audit, voir components/tarifs/TroisPrix.tsx ;
   · sécurité : app/vos-donnees/page.tsx — aucune certification n'est
     attribuée à Omega, jamais « hébergé en France » ;
   · noms d'agents : lib/content.ts (jamais les noms de code).
@@ -585,14 +585,14 @@ Votre proposition
 Ajouter
 Gestion
 Les six modules de gestion
-34,90 €
+Au mois
 par personne, par mois
 Pack relances
 Devis et factures relancés
-dès 1 750 €
+Une fois
 Pour Maison Laurent
-12 personnes × 34,90 €
-418,80 €
+12 personnes
+Sur devis
 Écrite à la fin de l'audit, prix hors taxes
 Envoyer
 Le prix est écrit avant de commencer.
@@ -658,9 +658,9 @@ Factures fournisseurs
 Agent · factures fournisseurs"""
 
 B["s8 Tarifs"] = """Tarifs
-Un prix par utilisateur.
-Ajoutez des automatisations quand vous le souhaitez.
-L'ERP comprend tous les modules, à 34,90 € HT par utilisateur et par mois. Les automatisations se prennent par pack : l'installation se paie une fois, à partir de 1 750 € HT, puis l'IA se paie à la pièce, au prix fixé lors de l'audit.
+Un prix calculé sur votre activité.
+Fixé à l'audit, écrit avant de signer.
+L'ERP comprend tous les modules et se paie au mois, par utilisateur. Les automatisations se prennent par pack : l'installation se paie une fois, puis l'IA se paie à la pièce. Chaque prix se fixe pendant l'audit, sur le nombre de personnes et sur vos volumes.
 Type de prix
 Chaque mois
 Installation
@@ -670,11 +670,11 @@ Nombre de personnes
 10 personnes
 Audit
 Nous voyons ce qu'Omega peut faire chez vous, et à quel prix.
-0 €
-offert
-30 minutes
 Offert
-et sans engagement
+30 minutes
+sans engagement
+Votre prix
+écrit dans la proposition
 Réserver l'audit
 Ce qui est compris
 Votre activité, passée en revue
@@ -686,8 +686,8 @@ Aucun engagement
 Gestion
 Dès la première personne
 Toute votre gestion dans un seul ERP, configuré pour votre activité.
-34,90 €
-349,00 €
+Au mois
+Prix fixé
 Parler à l'équipe
 Ce qui est compris
 Les six modules de gestion
@@ -698,7 +698,7 @@ Vérifié par votre expert-comptable
 Un interlocuteur dans notre équipe
 Packs d'automatisations
 Quatre packs de dix automatisations pour vos tâches répétitives.
-À la pièce
+Une fois
 Prix fixé
 Voir les tarifs
 Dans chaque pack
@@ -730,7 +730,7 @@ Ce qu'on nous demande avant de passer à Omega.
 Une question que nous n'avons pas abordée ? L'équipe qui construit Omega se fera un plaisir de vous répondre.
 Écrire à l'équipe
 Combien coûte Omega ?
-34,90 € HT par utilisateur et par mois pour l'ERP. Les automatisations se prennent par pack : l'installation se paie une fois, à partir de 1 750 € HT pour 3 automatisations, 2 900 € HT pour 6 et 4 000 € HT pour les 10. Ensuite, l'IA se paie à la pièce, au prix fixé lors de l'audit.
+Le prix dépend de trois choses : le nombre de personnes qui utilisent l'ERP, les automatisations retenues et le volume que l'IA traite. L'ERP se paie au mois et par utilisateur, l'installation d'un pack une seule fois, puis l'IA à la pièce. Nous relevons ces trois chiffres pendant l'audit, qui est offert, puis vous recevez une proposition écrite, prix compris, avant tout engagement.
 Peut-on changer d'offre plus tard ?
 Oui. Vous commencez par un pack, ou par trois automatisations, et vous en ajoutez quand vous voulez. L'IA se paie à la pièce : un mois sans activité ne coûte rien.
 Combien de temps faut-il pour passer sur Omega ?
@@ -788,9 +788,9 @@ PRECIS = {
     "s2 Fiche": {"Pay##2": "Prestation", "Payroll##2": "Envoi"},
     "s5 Marque": {"M##2": "M", "a person, monthly##2": "par pack, une fois"},
     "s8 Tarifs": {
-        "per employee##2": "HT par personne", "a month##2": "par mois",
-        "a month for 50 people, billed yearly##2": "HT par mois pour 10 personnes",
-        "per employee##3": "l'IA, selon", "a month##3": "le volume traité",
+        "per employee##2": "par personne", "a month##2": "sans minimum",
+        "a month for 50 people, billed yearly##2": "à l'audit, selon votre équipe",
+        "per employee##3": "l'installation,", "a month##3": "puis l'IA à la pièce",
         "a month for 50 people, billed yearly##3": "à l'audit, sur vos volumes",
     },
     "s11 Appel": {"Get started##2": "Réserver un audit offert"},
@@ -886,7 +886,9 @@ sortie["__curseur__"] = CURSEUR
 sortie["__mot_symbole__"] = "OMEGA"
 # Teo, 25/11 : le prix « dans la phrase, juste en dessous, en plus petit, mais
 # qu'il se voie ». Ligne ajoutée sous le chapô du héros (convertir.py).
-sortie["__prix_hero__"] = {"avant": typo("À partir de "), "prix": typo("34,90 € HT"), "apres": typo(" par utilisateur et par mois.")}
+# Teo, 07/12/2026 : plus aucun prix public (« il faut qu'on fasse comme eux ») ;
+# la ligne garde sa place et dit que le prix se fixe à l'audit.
+sortie["__prix_hero__"] = {"avant": typo("Votre prix se fixe pendant un "), "prix": typo("audit offert"), "apres": typo(", sur vos chiffres.")}
 if soucis:
     sys.exit("textes-fr.json NON écrit : %d bloc(s) décalé(s)" % soucis)
 json.dump(sortie, open(os.path.join(ICI, "textes-fr.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

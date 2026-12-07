@@ -6,16 +6,7 @@ import { Chevron } from "@/components/offres/MediaMoteurs";
 import MurModeles from "@/components/tarifs/site/MurModeles";
 import FaitsSite from "@/components/tarifs/site/FaitsSite";
 import { MODELES } from "@/components/modeles/donnees";
-import {
-  FORMULES_SITE,
-  MAINTENANCE_SITE_EUR,
-  PRIX_MAX_SITE,
-  PRIX_MIN_SITE,
-  SUPPLEMENT_SITE_EUR,
-  euros,
-  pluriel,
-  resteChequeTic,
-} from "@/lib/formules-site";
+import { FORMULES_SITE, pluriel } from "@/lib/formules-site";
 import GrilleSite from "@/components/tarifs/site/GrilleSite";
 import JournalDemandes from "@/components/tarifs/site/JournalDemandes";
 import EtapesDefilantes from "@/components/tarifs/site/EtapesDefilantes";
@@ -24,6 +15,13 @@ import FaqSite from "@/components/tarifs/site/FaqSite";
 import ClotureSite from "@/components/tarifs/site/ClotureSite";
 
 /* ══════════════════════════════════════════════════════════════════════
+   07/12/2026 — PLUS AUCUN PRIX PUBLIC (Teo : « il ne faut plus qu'on
+   affiche de prix publics »). La page garde ses formules, leurs pages et
+   leurs allers-retours ; tout montant part (formules, page ou aller-retour
+   de plus, maintenance sans abonnement, reste à charge Chèque TIC). Le
+   prix se fixe à l'audit et s'écrit dans la proposition. Les montants
+   restent, en interne, dans lib/formules-site.ts.
+
    /tarifs/site — l'offre site à prix public (01/09/2026)
 
    Jusqu'ici le site se vendait uniquement sur devis, à l'audit. Décision
@@ -114,9 +112,9 @@ import ClotureSite from "@/components/tarifs/site/ClotureSite";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/tarifs/site" },
-  title: "Votre site, à prix public | Omega.AI",
+  title: "Votre site, connecté à vos systèmes | Omega.AI",
   description:
-    `Trois formules de site catalogue, de ${euros(PRIX_MIN_SITE)} à ${euros(PRIX_MAX_SITE)}, payées une fois, sans abonnement, maintenance comprise tant qu'un poste Omega.AI est en service. ${MODELES.length} modèles en ligne.`,
+    `Trois formules de site catalogue, chiffrées à l'audit et payées une fois. La maintenance est comprise avec un abonnement Omega.AI actif. ${MODELES.length} modèles en ligne.`,
 };
 
 /* ——— les quatre modèles du mur : le premier de chaque famille du
@@ -140,13 +138,8 @@ const COMPRIS_SITE: string[] = [
   "Le relevé de ce que le site reçoit, chaque semaine",
 ];
 
-/** « 198 €, 398 € ou 698 € » */
-const enListe = (xs: string[]) =>
-  xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} ou ${xs[xs.length - 1]}`;
-const restes = (taux: 40 | 80) =>
-  enListe(FORMULES_SITE.map((f) => euros(resteChequeTic(f.prix, taux))));
-
-/* ——— la FAQ site — les questions qu'un prix affiché doit prendre de front ——— */
+/* ——— la FAQ site. 07/12/2026 : plus aucun montant public (Teo) ; le
+   prix d'une formule se fixe à l'audit et s'écrit dans la proposition. ——— */
 const FAQ_SITE: { q: string; a: string }[] = [
   {
     q: "À qui appartient le site ?",
@@ -154,7 +147,7 @@ const FAQ_SITE: { q: string; a: string }[] = [
   },
   {
     q: "Que comprend chaque formule\u00a0?",
-    a: `Les trois partent d'un modèle du catalogue, réécrit en français à votre métier et à votre marque, avec vos visuels et vos coordonnées, le nom de domaine la première année, la mise en ligne et le formulaire branché. Ce qui change, c'est l'ampleur\u00a0: ${FORMULES_SITE.map((f) => `${f.nom}, ${euros(f.prix)}, ${pluriel(f.pages, "page", "pages")} et ${pluriel(f.allersRetours, "aller-retour", "allers-retours")}`).join("\u00a0; ")}, avec en plus une mise en page adaptée pour le Complet. Les mentions légales ne comptent pas dans les pages. Au-delà, chaque page ou aller-retour de plus coûte ${euros(SUPPLEMENT_SITE_EUR)}\u00a0; un aller-retour, c'est une liste de corrections envoyée en une fois. Un besoin hors catalogue — boutique en ligne, espace membre, logiciel particulier, plusieurs enseignes sur un même socle — se chiffre sur devis, après diagnostic.`,
+    a: `Les trois partent d'un modèle du catalogue, réécrit en français à votre métier et à votre marque, avec vos visuels et vos coordonnées, le nom de domaine la première année, la mise en ligne et le formulaire branché. Ce qui change, c'est l'ampleur\u00a0: ${FORMULES_SITE.map((f) => `${f.nom}, ${pluriel(f.pages, "page", "pages")} et ${pluriel(f.allersRetours, "aller-retour", "allers-retours")}`).join("\u00a0; ")}, avec en plus une mise en page adaptée pour le Complet. Les mentions légales ne comptent pas dans les pages. Une page ou un aller-retour de plus se chiffre dans votre proposition\u00a0; un aller-retour, c'est une liste de corrections envoyée en une fois. Un besoin hors catalogue — boutique en ligne, espace membre, logiciel particulier, plusieurs enseignes sur un même socle — se chiffre sur devis, après diagnostic.`,
   },
   {
     q: "Que devient ce que le site enregistre ?",
@@ -166,11 +159,11 @@ const FAQ_SITE: { q: string; a: string }[] = [
   },
   {
     q: "Le Chèque TIC, concrètement ?",
-    a: `Le dispositif de la Région Guadeloupe finance de 40 à 80 % d'un projet numérique, jusqu'à 10 000 €, pour une entreprise éligible qui y est immatriculée. Il porte sur la création du site, un investissement sur facture, pas sur une mensualité. À 80 %, il reste ${restes(80)} à votre charge selon la formule\u00a0; à 40 %, ${restes(40)}. Votre éligibilité est vérifiée pendant l'audit, avant tout engagement, et si un dossier se justifie, nous le montons avec vous.`,
+    a: `Le dispositif de la Région Guadeloupe finance de 40 à 80 % d'un projet numérique, jusqu'à 10 000 €, pour une entreprise éligible qui y est immatriculée. Il porte sur la création du site, un investissement sur facture, pas sur une mensualité. Votre éligibilité est vérifiée pendant l'audit, avant tout engagement, et si un dossier se justifie, nous le montons avec vous.`,
   },
   {
     q: "Pourquoi la maintenance est-elle comprise avec l'abonnement ?",
-    a: `Parce qu'un site branché sur les systèmes vit avec eux : ce qu'il reçoit alimente la relance, les avis et le point du matin, et ce qu'il enregistre dit quoi corriger sur le site lui-même. Entretenir la vitrine fait partie du travail, et la facturer à part n'aurait pas de sens. Sans abonnement, elle reste disponible à ${euros(MAINTENANCE_SITE_EUR)} par mois, sans engagement.`,
+    a: `Parce qu'un site branché sur les systèmes vit avec eux : ce qu'il reçoit alimente la relance, les avis et le point du matin, et ce qu'il enregistre dit quoi corriger sur le site lui-même. Entretenir la vitrine fait partie du travail, et la facturer à part n'aurait pas de sens. Sans abonnement actif, elle reste disponible au mois, sans engagement, au prix écrit dans votre proposition.`,
   },
   {
     q: "Et si aucun modèle ne convient ?",
@@ -216,7 +209,7 @@ export default function TarifsSitePage() {
                 <span className="o-pill o-pill--xs">VOTRE SITE</span>
               </div>
               <h1 data-arrivee="titre" className="o-h1 mt-4 max-w-[760px]">
-                Un site vitrine à prix public, connecté à vos systèmes
+                Un site vitrine connecté à vos systèmes
               </h1>
               <p data-arrivee="chapo" className="o-lead mt-[15px] max-w-[650px]">
                 {MODELES.length} modèles, tous en ligne, tous consultables. Vous choisissez l&apos;allure, nous réécrivons tout le contenu à votre métier et à votre marque. Ce qui arrive ensuite — demandes, devis, relances, avis — entre directement dans vos systèmes.
@@ -232,7 +225,7 @@ export default function TarifsSitePage() {
                   </Link>
                 </div>
                 <span className="o-flux-sous">
-                  De {euros(PRIX_MIN_SITE)} à {euros(PRIX_MAX_SITE)}, une fois, pas d&apos;abonnement — plusieurs enseignes&nbsp;: sur devis, après diagnostic
+                  Payé une fois, sans abonnement, au prix fixé à l&apos;audit — plusieurs enseignes&nbsp;: sur devis, après diagnostic
                 </span>
               </div>
             </div>
@@ -265,16 +258,16 @@ export default function TarifsSitePage() {
         <section id="offre" data-monde="clair" className="scroll-mt-24 py-[110px]">
           <div className="o-wrap">
             <EnTete
-              pastille="LE PRIX"
-              titre="Trois formules à prix fixe"
-              chapo="La création se paie une fois. Chaque formule fixe son nombre de pages et d'allers-retours ; l'entretien, lui, est compris tant qu'un poste Omega.AI est en service chez vous."
+              pastille="LES FORMULES"
+              titre="Trois formules, chiffrées à l'audit"
+              chapo="La création se paie une fois. Chaque formule fixe son nombre de pages et d'allers-retours ; l'entretien, lui, est compris tant que vous avez un abonnement Omega.AI actif."
             />
 
             <GrilleSite compris={COMPRIS_SITE} />
 
             <p data-reveal className="o-small mx-auto mt-8 max-w-[760px] text-center !text-[14px] !leading-[22px]">
-              Pages comptées hors mentions légales. Au-delà de la formule&nbsp;:{" "}
-              {euros(SUPPLEMENT_SITE_EUR)} la page ou l&apos;aller-retour — un aller-retour, c&apos;est
+              Pages comptées hors mentions légales. Au-delà de la formule, une page ou un
+              aller-retour de plus se chiffre dans votre proposition — un aller-retour, c&apos;est
               une liste de corrections envoyée en une fois. Boutique, espace membre ou plusieurs
               enseignes&nbsp;: sur devis, après diagnostic.
             </p>
@@ -296,7 +289,7 @@ export default function TarifsSitePage() {
                   Modifications courantes, hébergement, domaine renouvelé, sauvegardes, tant qu&apos;un poste est en service chez vous. Un site branché sur vos systèmes vit avec eux&nbsp;: ce qu&apos;il reçoit alimente la relance, les avis et le point du matin, et ce qu&apos;il enregistre vous dit quoi corriger. Entretenir la vitrine fait partie du travail.
                 </p>
                 <p data-reveal className="o-body mt-4">
-                  Sans abonnement&nbsp;: {euros(MAINTENANCE_SITE_EUR)} par mois, sans engagement. Et le
+                  Sans abonnement actif, elle se prend au mois, sans engagement. Et le
                   site vous appartient quoi qu&apos;il arrive, domaine, accès et fichiers à votre nom.
                 </p>
                 <div data-reveal className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -313,9 +306,8 @@ export default function TarifsSitePage() {
             </div>
 
             <p data-reveal className="o-small mx-auto mt-14 max-w-[760px] text-center !text-[13px] !leading-[20px]">
-              Prix TTC, grille en vigueur au 27/09/2026. Le devis remis à l&apos;audit reprend le prix
-              de la formule tel quel — il n&apos;existe pas de version plus chère de la même chose. Le
-              Chèque TIC est un dispositif de la Région Guadeloupe, réservé aux entreprises
+              Le prix de la formule est fixé à l&apos;audit et écrit dans votre proposition, avant
+              tout engagement. Le Chèque TIC est un dispositif de la Région Guadeloupe, réservé aux entreprises
               éligibles&nbsp;; son taux est fixé par la Région, dossier par dossier.
             </p>
           </div>
@@ -374,7 +366,7 @@ export default function TarifsSitePage() {
             <EnTete
               pastille="QUESTIONS"
               titre="Questions sur le site."
-              chapo="Les questions qu'un prix affiché doit traiter clairement, avec les réponses que nous donnons."
+              chapo="Les questions que l'on nous pose sur les formules, avec les réponses que nous donnons."
             />
             <FaqSite questions={FAQ_SITE} />
           </div>

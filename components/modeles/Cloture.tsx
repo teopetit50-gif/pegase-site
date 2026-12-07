@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { PRIX_MAX_SITE, PRIX_MIN_SITE, euros } from "@/lib/formules-site";
 
 /* ══════════════════════════════════════════════════════════════════════
    <Cloture> — le dernier bloc de /modeles.
@@ -131,14 +130,14 @@ export default function Cloture() {
             clôture le mentionne sans vendre — la règle de la page tient,
             le lien porte la transaction ailleurs. */}
         <p className="mt-6 text-[13px] text-white/55">
-          Les prix sont publics&nbsp;:{" "}
+          Le prix se fixe à l&apos;audit&nbsp;:{" "}
           <Link
             href="/tarifs/site"
             className="text-white/80 underline underline-offset-4 hover:text-white"
           >
-            le site catalogue de {euros(PRIX_MIN_SITE)} à {euros(PRIX_MAX_SITE)}
-          </Link>{" "}
-          selon la formule.
+            trois formules de site catalogue
+          </Link>
+          , payées une fois.
         </p>
       </div>
     </div>

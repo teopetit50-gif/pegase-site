@@ -177,7 +177,7 @@ export default function AppelFinal() {
           ) : (
             <>
               En 30 minutes, nous passons en revue qui fait quoi, sur quels logiciels, et le volume
-              à traiter. Vous repartez avec le périmètre, le prix de vos agents et le calendrier de mise en service. L&apos;audit est offert, et aucune donnée n&apos;est enregistrée sur cette page.
+              à traiter. Vous recevez ensuite, par écrit, le périmètre, votre prix et le calendrier de mise en service. L&apos;audit est offert, et aucune donnée n&apos;est enregistrée sur cette page.
             </>
           )}
         </span>

@@ -1,6 +1,11 @@
 /* ══════════════════════════════════════════════════════════════════════
    Les trois formules du site catalogue — décision Teo du 27/09/2026
 
+   07/12/2026 — PLUS AUCUN PRIX PUBLIC (Teo). Les montants ci-dessous ne
+   s'affichent plus nulle part sur le site : ils restent ici comme barème
+   interne, pour écrire la proposition après l'audit. Ne plus les importer
+   dans une page.
+
    Jusqu'au 26/09, un seul prix : 990 € le site, sans borne. Rien ne
    limitait ni le nombre de pages ni les allers-retours, et 990 € ne
    paient que 6,6 h de travail sur notre propre règle (60 €/h, marge
@@ -107,5 +112,7 @@ export function pluriel(n: number, un: string, plusieurs: string): string {
 /** La phrase qui ouvre le message de réservation — le montant relu ici,
  *  jamais dans l'URL. */
 export function phraseFormuleSite(f: FormuleSite): string {
-  return `Formule de site retenue : ${f.nom} — ${euros(f.prix)}, ${pluriel(f.pages, "page", "pages")}, ${pluriel(f.allersRetours, "aller-retour", "allers-retours")}.`;
+  /* 07/12/2026 : plus aucun prix public (Teo) — la phrase ne porte plus
+     le montant ; il s'écrit dans la proposition, après l'audit. */
+  return `Formule de site retenue : ${f.nom}, ${pluriel(f.pages, "page", "pages")}, ${pluriel(f.allersRetours, "aller-retour", "allers-retours")}.`;
 }

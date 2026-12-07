@@ -247,6 +247,9 @@ def rendre(n, prof, dans_main=False, dans_defile=False, dans_facturation=None):
         # marque tierce, aucun « ils nous font confiance »).
         mot = DEFILE[etat["defile"] % len(DEFILE)]; etat["defile"] += 1
         return [ind + '<span className={"block font-sans text-[16.8px] leading-[16.8px] font-semibold tracking-[-0.04em] whitespace-nowrap text-[#121212] opacity-70 ipad:text-[19.6px] ipad:leading-[19.6px]"}>{' + json.dumps(mot, ensure_ascii=False) + "}</span>"]
+    # Teo, 07/12/2026 : plus aucun prix public. La bascule et le curseur des
+    # tarifs, qui recalculaient des montants, ne sont plus rendus.
+    if OMEGA and "pr-controls" in cls.split(): return []
     if tag == "img": besoins.add("img")
     dans_main = dans_main or tag == "main"
     sombre = OMEGA and est_sombre(n)

@@ -454,7 +454,7 @@ export const QUESTIONS = {
         },
         {
           q: "Quel est le tarif ?",
-          r: "L'installation du pack Relances d'impayés se paie une seule fois : à partir de 1 750 € HT pour 3 automatisations, 2 900 € HT pour 6, 4 000 € HT pour les 10. Ensuite, chaque relance envoyée se paie à la pièce, au prix fixé à l'audit sur vos volumes réels. Rien n'est débité avant la fin de l'installation.",
+          r: "L'installation du pack Relances d'impayés se paie une seule fois, selon le nombre d'automatisations retenues : 3, 6 ou les 10. Ensuite, chaque relance envoyée se paie à la pièce. Les deux prix se fixent pendant l'audit, sur vos volumes réels, et sont écrits dans votre proposition. L'installation n'est débitée qu'à la mise en service.",
         },
       ],
     },

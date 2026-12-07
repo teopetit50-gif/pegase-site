@@ -1,4 +1,13 @@
 /* ══════════════════════════════════════════════════════════════════════
+   07/12/2026 — PLUS AUCUN PRIX PUBLIC (Teo : « il ne faut plus qu'on
+   affiche de prix publics, il faut qu'on fasse comme eux », à propos des
+   agences de la veille YouTube : le prix se donne en rendez-vous, après
+   l'audit, sur les chiffres du client). Les trois colonnes restent ; le
+   grand chiffre devient un grand mot (Offert, Au mois, Une fois) qui dit
+   COMMENT on paie, jamais COMBIEN. Le montant vit dans la proposition
+   écrite après l'audit (skill proposition). L'historique ci-dessous décrit
+   la grille chiffrée qui a précédé.
+
    Les prix publics d'Omega — 25/11/2026 (Teo, d'après « Nos prix », v7,
    et « Ce qui change par rapport à la version 7 », 24/11).
 
@@ -22,12 +31,12 @@ import { Check } from "lucide-react";
 import { Scene } from "@/components/charte/Cartes";
 import { cn } from "@/lib/cn";
 
-type Chiffre = { avant: string | null; entier: string; centimes: string | null };
+/* le grand mot de la colonne et l'unité posée à côté, en petit */
+type Mot = { mot: string; unite: string | null };
 
-export type Prix = {
+export type Offre = {
   nom: string;
-  chiffre: Chiffre;
-  unite: string | null;
+  grand: Mot;
   /* la phrase entière, pour les lecteurs d'écran */
   lu: string;
   sous: string;
@@ -36,15 +45,14 @@ export type Prix = {
   fort?: boolean;
 };
 
-export const PRIX_PUBLICS: Prix[] = [
+export const OFFRES: Offre[] = [
   {
     nom: "Audit",
-    chiffre: { avant: null, entier: "0", centimes: null },
-    unite: null,
-    lu: "Audit offert",
-    sous: "30 minutes, offert et sans engagement",
+    grand: { mot: "Offert", unite: "30 minutes" },
+    lu: "Audit offert, 30 minutes",
+    sous: "Sans engagement",
     texte:
-      "Nous passons votre activité en revue. Vous repartez avec un prix écrit.",
+      "Nous passons votre activité en revue, puis vous recevez votre prix par écrit.",
     points: [
       "Les modules et les packs dont vous avez besoin",
       "Une proposition écrite, prix compris",
@@ -53,12 +61,11 @@ export const PRIX_PUBLICS: Prix[] = [
   },
   {
     nom: "ERX",
-    chiffre: { avant: null, entier: "34", centimes: ",90" },
-    unite: "HT / personne / mois",
-    lu: "34,90\u00a0€ HT par utilisateur et par mois",
+    grand: { mot: "Au mois", unite: "par utilisateur" },
+    lu: "L'ERX se paie au mois, par utilisateur",
     sous: "Dès le premier utilisateur, sans minimum",
     texte:
-      "Ventes, achats, stock, banque, comptabilité et documents, sur les mêmes données. Le même prix pour tout le monde.",
+      "Ventes, achats, stock, banque, comptabilité et documents, sur les mêmes données. Le prix est écrit dans votre proposition.",
     points: [
       "Les six modules inclus",
       "Un compte par utilisateur\u00a0: chaque validation est tracée",
@@ -67,18 +74,10 @@ export const PRIX_PUBLICS: Prix[] = [
     ],
     fort: true,
   },
-  /* 27/11/2026 — LES PACKS REMPLACENT LES AGENTS (pitch deck « Omega —
-     Pitch deck » du 27/11, slide 9 ; Teo : « tout remplacer »). Plus
-     d'agent à 199 € par mois ni de recharges : quatre packs de dix
-     automatisations, une installation « à partir de » par palier, puis
-     l'IA à la pièce. Le prix de la pièce n'est PAS écrit (Teo, 27/11 :
-     « on n'est pas sûr, c'est à l'audit qu'on verra ce que ça coûte
-     réellement au client »). */
   {
     nom: "Packs d'automatisations",
-    chiffre: { avant: "dès", entier: "1\u00a0750", centimes: null },
-    unite: "HT / pack, une fois",
-    lu: "Installation d'un pack à partir de 1\u00a0750\u00a0€ HT, payée une seule fois",
+    grand: { mot: "Une fois", unite: "par pack installé" },
+    lu: "L'installation d'un pack se paie une seule fois",
     sous: "Installation, puis l'IA à la pièce",
     texte:
       "Quatre packs de dix automatisations\u00a0: relances d'impayés, clients dormants, demandes entrantes, factures fournisseurs.",
@@ -86,38 +85,32 @@ export const PRIX_PUBLICS: Prix[] = [
       "3, 6 ou 10 automatisations au choix par pack",
       "Installées par nos agents constructeurs",
       "En place en 2 à 4 semaines",
-      "Le prix à la pièce est fixé à l'audit",
+      "Le prix de l'installation et de la pièce est fixé à l'audit",
     ],
   },
 ];
 
 export const NOTE_INSTALLATION =
-  "L'installation d'un pack se paie une seule fois\u00a0: à partir de 1\u00a0750\u00a0€ HT pour 3 automatisations, 2\u00a0900\u00a0€ HT pour 6, 4\u00a0000\u00a0€ HT pour les 10. Le prix ferme est écrit dans votre devis, après l'audit.";
+  "L'installation d'un pack se paie une seule fois. Son prix dépend du nombre d'automatisations retenues et de vos volumes\u00a0: il est écrit dans votre proposition, après l'audit.";
 
 export const NOTE_TVA =
-  "Prix hors taxes. La TVA s'y ajoute au taux qui s'applique à votre entreprise.";
+  "Les prix de votre proposition sont hors taxes. La TVA s'y ajoute au taux applicable.";
 
-/* le grand chiffre à la Odoo : « dès » en petit, l'entier en très gros,
-   les centimes et l'euro en exposant, l'unité sous les centimes.
-   25/11/2026 — charte de l'accueil : graisse 450 au lieu du gras, les
-   cotes du prix de la grille de l'accueil (tarifs.css, `.tf-chiffre`). */
-export function GrandChiffre({ p }: { p: Prix }) {
-  const c = p.chiffre;
+/* le grand mot (07/12/2026) : il prend la place et les cotes du grand
+   chiffre à la Odoo (tarifs.css, `.tf-chiffre`), l'unité en petit à côté,
+   posée sur la ligne de base. */
+export function GrandMot({ o }: { o: Offre }) {
   return (
-    <p className="tf-chiffre">
-      <span className="sr-only">{p.lu}</span>
-      {c.avant ? (
-        <span aria-hidden className="tf-chiffre-avant">
-          {c.avant}
+    <p className="tf-chiffre tf-chiffre--mot">
+      <span className="sr-only">{o.lu}</span>
+      <span aria-hidden className="tf-chiffre-entier">
+        {o.grand.mot}
+      </span>
+      {o.grand.unite ? (
+        <span aria-hidden className="tf-chiffre-suite">
+          <span className="tf-chiffre-unite">{o.grand.unite}</span>
         </span>
       ) : null}
-      <span aria-hidden className="tf-chiffre-entier">
-        {c.entier}
-      </span>
-      <span aria-hidden className="tf-chiffre-suite">
-        <span className="tf-chiffre-cts">{c.centimes ? `${c.centimes} €` : "€"}</span>
-        {p.unite ? <span className="tf-chiffre-unite">{p.unite}</span> : null}
-      </span>
     </p>
   );
 }
@@ -131,11 +124,11 @@ export default function TroisPrix() {
   return (
     <div className="tf-prix">
       <div className="tf-prix-grille">
-        {PRIX_PUBLICS.map((p) => (
+        {OFFRES.map((p) => (
           <article key={p.nom} className={cn("tf-prix-col", p.fort && "tf-prix-col--fort")}>
             <h3 className="tf-prix-nom">{p.nom}</h3>
             <Scene basse trame={p.fort} className="tf-prix-scene">
-              <GrandChiffre p={p} />
+              <GrandMot o={p} />
               <p className="tf-prix-sous">{p.sous}</p>
             </Scene>
             <p className="tf-prix-texte">{p.texte}</p>

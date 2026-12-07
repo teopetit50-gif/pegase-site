@@ -80,7 +80,15 @@ pseudo-éléments, les positions).
     tous blancs (fond blanc, liseré, rayon 10), et avant encore gris et
     sombres comme la référence. Les boutons des écrans d'exemple gardent
     leur dessin.
-11. **Le prix est sous la phrase du héros** (Teo, 25/11 : « dans la phrase,
+11. **07/12/2026 : plus aucun prix public** (Teo : « il ne faut plus qu'on
+    affiche de prix publics, il faut qu'on fasse comme eux »). La ligne sous
+    le héros dit « Votre prix se fixe pendant un **audit offert**, sur vos
+    chiffres. » ; les tarifs n'ont plus de montant (Offert, Au mois, À la
+    pièce, Sur devis) ; la bascule « chaque mois / installation » et le
+    curseur du nombre de personnes ne sont plus rendus (`convertir.py` saute
+    `.pr-controls`, `sx.css` § 9 passe l'en-tête sur une colonne, le § 9 de
+    `SxComportements.tsx` est vidé). Ce qui suit décrit l'état du 25/11.
+    **Le prix était sous la phrase du héros** (Teo, 25/11 : « dans la phrase,
     juste en dessous, en plus petit, mais qu'il se voie ») : « À partir de
     **34,90 € HT** par personne et par mois. », ligne ajoutée par
     `convertir.py` (clé `__prix_hero__` de `textes.py`), absente de la

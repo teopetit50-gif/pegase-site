@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { PRIX_MIN_SITE, euros } from "@/lib/formules-site";
 import "./ClotureAppel.css";
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -133,7 +132,9 @@ export default function ClotureAppel() {
             </span>
           </Link>
 
-          {/* 01/09 — le prix du site est public (/tarifs/site) : la clôture
+          {/* 07/12/2026 — plus aucun prix public (Teo) : le lien mène aux
+              trois formules, chiffrées à l'audit.
+              01/09 — le prix du site est public (/tarifs/site) : la clôture
               le mentionne sans vendre, le lien porte la transaction ailleurs.
               Contour léger du second bouton du hero (« Voir les N modèles »),
               pour que les deux contours ne pèsent pas le même poids. */}
@@ -141,11 +142,11 @@ export default function ClotureAppel() {
             href="/tarifs/site"
             className="ca-btn w-full justify-center border border-white/25 px-6 py-3 text-white/90 transition-colors hover:border-white/45 hover:text-white sm:w-auto"
           >
-            Site catalogue dès {euros(PRIX_MIN_SITE)}
+            Voir les trois formules
           </Link>
 
           <p className="text-[13px] leading-relaxed text-white/55 sm:basis-full lg:max-w-[30ch] lg:basis-auto">
-            Trois formules à prix public, les mêmes pour tous. Plusieurs enseignes ou un besoin hors catalogue&nbsp;: sur devis, après diagnostic.
+            Trois formules, chiffrées à l&apos;audit et payées une fois. Plusieurs enseignes ou un besoin hors catalogue&nbsp;: sur devis, après diagnostic.
           </p>
         </div>
       </div>

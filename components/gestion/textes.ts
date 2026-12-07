@@ -273,7 +273,7 @@ export const OFFRE: Colonne[] = [
     valeur: "6",
     suffixe: "modules",
     bouton: { libelle: "Voir les tarifs", href: TARIFS },
-    lignes: ["Une saisie, à jour partout", "34,90\u00a0€ HT par utilisateur et par mois"],
+    lignes: ["Une saisie, à jour partout", "Au mois, par utilisateur"],
     intertitre: "Vos six modules",
     points: ["Ventes", "Achats", "Stock", "Banque", "Comptabilité", "Documents"],
   },
@@ -292,8 +292,8 @@ export const OFFRE: Colonne[] = [
     nom: "Packs",
     valeur: "4",
     suffixe: "packs",
-    bouton: { libelle: "Voir les prix", href: "/tarifs#packs" },
-    lignes: ["Dès 1\u00a0750\u00a0€ HT d'installation", "L'IA payée à la pièce"],
+    bouton: { libelle: "Voir les packs", href: "/tarifs#packs" },
+    lignes: ["Installation payée une fois", "L'IA payée à la pièce"],
     intertitre: "Dix automatisations chacun",
     points: ["Relances d'impayés", "Clients dormants", "Demandes entrantes", "Factures fournisseurs"],
   },
@@ -349,7 +349,7 @@ export const QUESTIONS = {
     {
       id: "prix",
       q: "Combien coûte l'ERP\u00a0?",
-      r: "34,90\u00a0€ HT par utilisateur et par mois, dès le premier et sans minimum. Les six modules sont inclus. Aucun pourcentage sur vos encaissements. L'installation se paie une fois, au prix écrit au devis. Les automatisations se prennent par pack\u00a0: l'installation se paie une fois, à partir de 1\u00a0750\u00a0€ HT, puis l'IA se paie à la pièce, au prix fixé à l'audit.",
+      r: "L'ERP se paie au mois et par utilisateur, dès le premier et sans minimum. Les six modules sont inclus. Nous ne prenons aucun pourcentage sur vos encaissements. Les automatisations se prennent par pack\u00a0: l'installation se paie une fois, puis l'IA se paie à la pièce. Le prix se fixe pendant l'audit, sur le nombre de personnes et sur vos volumes, et il est écrit dans votre proposition.",
     },
   ],
 };
@@ -368,7 +368,7 @@ export const APPEL = {
     },
     {
       fort: "Ou par les tarifs.",
-      texte: "L'ERP coûte 34,90\u00a0€ HT par utilisateur et par mois, dès le premier.",
+      texte: "L'ERP se paie au mois et par utilisateur, dès le premier. Le prix se fixe à l'audit.",
       bouton: { libelle: "Voir les tarifs", href: TARIFS } as Bouton,
     },
   ],

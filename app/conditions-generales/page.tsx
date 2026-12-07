@@ -8,6 +8,12 @@ import { titreSite } from "@/components/espace2/portail";
 /* ══════════════════════════════════════════════════════════════════════
    /conditions-generales — conditions générales de vente et d'utilisation
 
+   07/12/2026 — PLUS AUCUN PRIX PUBLIC (Teo). L'article « Prix » ne cite
+   plus aucun montant : tous les prix (ERX, installation, pièce, stockage
+   au-delà de 50 Go, analyse préalable) sont fixés au Devis. L'analyse
+   préalable est facturée au prix annoncé dans la proposition. La version
+   passe au 7 décembre 2026.
+
    27/11/2026 — PREMIÈRE VERSION. Teo : « fais tout ça, choisis le mieux et
    mets sur le site ». Le site n'avait que des mentions légales ; un ERP
    qui traite les données de ses clients doit publier ses conditions, et
@@ -113,7 +119,7 @@ const SECTIONS: SectionLegale[] = [
   {
     id: "analyse-prealable",
     h: "Analyse préalable",
-    p: "Avant la signature, Omega peut analyser les fichiers et les données que le Client lui confie afin de fixer le prix de l'installation et celui de la pièce. Cette analyse est facturée 390 € HT. Elle est remboursée, par déduction sur la première facture, si le Client signe le Devis qui en découle dans les trois mois suivant la remise de ce Devis. La commande de l'analyse préalable emporte acceptation des présentes conditions générales et de l'accord de sous-traitance des données. Les fichiers confiés pour l'analyse sont traités dans les conditions de cet accord, puis effacés au terme de ces trois mois si aucun contrat n'est signé.",
+    p: "Avant la signature, Omega peut analyser les fichiers et les données que le Client lui confie afin d'arrêter le prix ferme de l'installation et celui de la pièce. Cette analyse est facturée au prix indiqué par Omega dans sa proposition, que le Client accepte avant qu'elle commence. Elle est remboursée, par déduction sur la première facture, si le Client signe le Devis qui en découle dans les trois mois suivant la remise de ce Devis. La commande de l'analyse préalable emporte acceptation des présentes conditions générales et de l'accord de sous-traitance des données. Les fichiers confiés pour l'analyse sont traités dans les conditions de cet accord, puis effacés au terme de ces trois mois si aucun contrat n'est signé.",
   },
   {
     id: "service",
@@ -137,8 +143,7 @@ const SECTIONS: SectionLegale[] = [
     id: "prix",
     h: "Prix",
     p: [
-      "L'ERX coûte 34,90 € HT par Utilisateur et par mois, dès le premier Utilisateur et sans minimum. Au-delà des 50\u00a0Go inclus, le stockage est facturé 15 € HT par mois et par tranche de 25\u00a0Go.",
-      "Le prix de l'installation de chaque pack et le prix de la pièce sont fixés au Devis. Les prix «\u00a0à partir de\u00a0» affichés sur le site sont indicatifs\u00a0; seul le Devis engage.",
+      "Omega ne publie pas de grille tarifaire. Le prix de l'ERX, par Utilisateur et par mois, sans minimum d'Utilisateurs, le prix de l'installation de chaque pack, le prix de la pièce et, le cas échéant, celui du stockage au-delà des 50\u00a0Go inclus, par tranche de 25\u00a0Go, sont fixés au Devis, après l'audit. Seul le Devis engage.",
       "Les prix s'entendent hors taxes\u00a0; la TVA est due en sus au taux applicable. Les prix fixés au Devis restent fermes pendant la durée qu'il prévoit. Pour le reste, Omega peut faire évoluer ses prix en prévenant le Client par e-mail au moins trente jours à l'avance. Le Client qui refuse la hausse peut résilier avant son entrée en vigueur, sans frais.",
     ],
   },
@@ -261,7 +266,7 @@ export default function ConditionsGeneralesPage() {
       <Cadre>
         <PageLegale
           titre="Conditions générales"
-          maj="Version du 27 novembre 2026."
+          maj="Version du 7 décembre 2026."
           sections={SECTIONS}
         />
       </Cadre>

@@ -22,7 +22,7 @@ import "./GarantiesAudit.css";
 
    CE QUI EST NÔTRE : les quatre mini-interfaces, dessinées pour dire
    chacune UN fait du bandeau d'avant, sans en ajouter —
-     · un reçu : les trois formats, 0 € pour les deux gratuits, « sur
+     · un reçu : les trois formats, « Offert » pour les deux gratuits (07/12 : plus de « 0 € »), « sur
        devis, déduit de l'installation » pour l'atelier (lus dans
        PROFILS : une carte qui change de prix change le reçu) ;
      · une jauge : le Chèque TIC finance de 40 à 80 % d'un projet selon
@@ -63,7 +63,7 @@ function Recu() {
               <span className="ga-recu-duree"> · {f.duree}</span>
             </span>
             {gratuit(f.conditions) ? (
-              <span className="num ga-recu-prix">0&nbsp;€</span>
+              <span className="ga-recu-prix">Offert</span>
             ) : (
               <span className="ga-recu-prix ga-recu-prix--devis">
                 Sur devis
@@ -75,7 +75,7 @@ function Recu() {
       </ul>
       <div className="ga-recu-total">
         <span>À la réservation</span>
-        <span className="num">0&nbsp;€</span>
+        <span>Rien à régler</span>
       </div>
     </div>
   );

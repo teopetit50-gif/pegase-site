@@ -1,10 +1,5 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import PageShell from "@/components/PageShell";
-import PageMotion from "@/components/PageMotion";
-import PriseDeCreneau from "@/components/reservation/PriseDeCreneau";
-import { lirePeriodicite, postesDepuisUrl } from "@/lib/paliers";
-import { utilisateurCourant } from "@/lib/supabase/server";
 
 /* ══════════════════════════════════════════════════════════════════════
    /installation — réserver la réunion d'installation (28/08/2026)
@@ -50,47 +45,12 @@ export const metadata: Metadata = {
     "Choisissez votre créneau : 45 minutes en visioconférence pour connecter vos postes à vos outils. Rien n'est débité avant la fin de l'installation.",
 };
 
-export default async function InstallationPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ postes?: string; periodicite?: string; pieces?: string }>;
-}) {
-  const sp = await searchParams;
-  const postes = postesDepuisUrl(sp.postes).map((p) => p.id);
-  if (!postes.length) redirect("/tarifs");
-  const periodicite = lirePeriodicite(sp.periodicite);
-  /* 15/09 — le volume de pièces, venu de la carte de /tarifs. Il ne sert PAS
-     à afficher un prix ici : il est transmis à la fonction SQL, qui
-     recalcule. Valeur absente ou aberrante : la SQL retombe sur son barème
-     par nombre de postes. */
-  const pieces = Number.parseInt(sp.pieces ?? "", 10);
-  const piecesValides = Number.isFinite(pieces) && pieces > 0 ? pieces : undefined;
-
-  const utilisateur = await utilisateurCourant();
-
-  return (
-    <PageShell>
-      <PageMotion />
-      <div className="resa">
-        <section data-monde="clair" className="r-wrap pb-16 pt-12 sm:pb-24 sm:pt-14">
-          <h1 className="r-h2 max-w-[20ch]">Réservez votre installation</h1>
-          <p className="r-lead mt-5 max-w-[58ch]">
-            45 minutes en visio, écran partagé : on branche vos postes sur vos outils, on règle le
-            ton et les délais avec vous, et le système démarre sous votre œil. Rien à préparer.
-            Vous enregistrez votre moyen de paiement — carte ou prélèvement SEPA — à la
-            réservation&nbsp;; rien n&apos;est débité avant la fin de l&apos;installation.
-          </p>
-          <div className="mt-10">
-            <PriseDeCreneau
-              parcours="installation"
-              postes={postes}
-              pieces={piecesValides}
-              periodicite={periodicite}
-              utilisateur={utilisateur}
-            />
-          </div>
-        </section>
-      </div>
-    </PageShell>
-  );
+/* 07/12/2026 — PLUS AUCUN PRIX PUBLIC (Teo). Cette page était
+   l'atterrissage de l'achat direct sur la grille publique d'août-septembre :
+   elle affichait l'abonnement en euros (lib/paliers.ts). Plus aucune page ne
+   la lie depuis le 27/11 et le prix se fixe désormais à l'audit : elle renvoie
+   vers la réservation de l'audit. Le parcours « installation » de
+   PriseDeCreneau reste au dépôt, sans point d'entrée public. */
+export default function InstallationPage(): never {
+  redirect("/reserver-un-audit");
 }
