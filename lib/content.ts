@@ -410,12 +410,12 @@ export const POSTS: Post[] = [
     date: "15 juil. 2026",
     cat: "Financement",
     cover: "/photos/paiement-terminal.jpg",
-    title: "Chèque TIC\u00a0: jusqu'à 10 000 € pour votre installation",
+    title: "Chèque TIC\u00a0: ce que la Région peut financer",
     excerpt:
-      "Le dispositif régional couvre l'essentiel du coût d'une automatisation pour les entreprises de Guadeloupe. Qui est éligible, quels montants, et comment on monte le dossier avec vous.",
+      "Le dispositif de la Région Guadeloupe peut financer une partie d'un projet d'automatisation, pour les entreprises éligibles qui y sont immatriculées. Nous détaillons qui peut en bénéficier, les dépenses couvertes et la façon dont nous montons le dossier avec vous.",
     body: [
       {
-        p: "La Région Guadeloupe soutient la transformation numérique des entreprises à travers le dispositif Chèque TIC\u00a0: une subvention plafonnée à 10 000 €, qui couvre de 40 à 80 % du coût d'un projet numérique selon la nature des dépenses, 80 % sur la présence web et la sécurité, 40 % sur les logiciels de gestion et le matériel. Un projet d'automatisation Omega.AI (installation d'un agent, raccordement aux outils, formation) entre précisément dans le champ de ce dispositif.",
+        p: "La Région Guadeloupe soutient la transformation numérique des entreprises à travers le dispositif Chèque TIC\u00a0: une subvention qui prend en charge une partie du coût d'un projet numérique, selon la nature des dépenses. La part financée et le plafond sont fixés par la Région, qui décide de chaque dossier\u00a0; nous vérifions votre éligibilité avec vous pendant l'audit. Un projet d'automatisation Omega.AI (installation d'un agent, raccordement aux outils, formation) peut relever de ce dispositif.",
       },
       {
         h: "Qui est éligible",
@@ -493,7 +493,7 @@ export const POSTS: Post[] = [
         p: "Un agent de relance ne se fatigue pas et n'oublie rien\u00a0: devis relancé à J+3 puis J+7, facture échue relancée à J+7 puis J+21, mise en demeure préparée au-delà, chaque message adapté à l'ancienneté du retard, chaque envoi soumis à votre validation. Les entreprises qui passent à la relance systématique constatent le même phénomène\u00a0: les clients paient d'abord les fournisseurs qui relancent avec régularité.",
       },
       {
-        p: "Le calcul à faire est simple\u00a0: additionnez vos factures échues de plus de trente jours, ajoutez les devis restés sans réponse le mois dernier, et comparez au coût d'un agent de relance, financé en partie par le Chèque TIC, jusqu'à 10 000 €, pour les entreprises éligibles. C'est précisément le chiffre que l'audit gratuit établit en trente minutes.",
+        p: "Le calcul à faire est simple\u00a0: additionnez vos factures échues de plus de trente jours, ajoutez les devis restés sans réponse le mois dernier, et comparez au coût d'un agent de relance. C'est précisément le chiffre que l'audit gratuit établit en trente minutes. Pour une entreprise immatriculée en Guadeloupe, l'audit vérifie aussi son éligibilité au Chèque TIC, porté par la Région, qui peut financer une partie de l'installation.",
       },
     ],
   },

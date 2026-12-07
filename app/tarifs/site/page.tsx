@@ -158,8 +158,8 @@ const FAQ_SITE: { q: string; a: string }[] = [
     a: "Le socle est le même, posé autant de fois qu'il y a d'enseignes : chacune garde son allure, son domaine et ses textes, et vous lisez l'ensemble au même endroit — demandes reçues, devis en cours, règlements, avis, par enseigne ou consolidés. Les règles de relance s'écrivent une fois et s'appliquent partout, avec les exceptions que vous posez. Ce périmètre-là ne se commande pas en ligne : il commence par une enseigne pilote et se chiffre après un diagnostic.",
   },
   {
-    q: "Le Chèque TIC, concrètement ?",
-    a: `Le dispositif de la Région Guadeloupe finance de 40 à 80 % d'un projet numérique, jusqu'à 10 000 €, pour une entreprise éligible qui y est immatriculée. Il porte sur la création du site, un investissement sur facture, pas sur une mensualité. Votre éligibilité est vérifiée pendant l'audit, avant tout engagement, et si un dossier se justifie, nous le montons avec vous.`,
+    q: "Le Chèque TIC, concrètement ?",
+    a: `Le dispositif de la Région Guadeloupe peut financer une partie d'un projet numérique, pour une entreprise éligible qui y est immatriculée. Il porte sur la création du site, un investissement sur facture, pas sur une mensualité. Votre éligibilité est vérifiée pendant l'audit, avant tout engagement, et si un dossier se justifie, nous le montons avec vous.`,
   },
   {
     q: "Pourquoi la maintenance est-elle comprise avec l'abonnement ?",

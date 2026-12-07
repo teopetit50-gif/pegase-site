@@ -670,12 +670,13 @@ export function comparatifPaliers(
            sur l'installation, et l'installation valait 0 €. La subvention
            n'avait aucune assiette. Elle en a une de nouveau. */
         libelle: "Chèque TIC",
-        aide: "Région Guadeloupe : le dispositif finance de 40 à 80 % de l'installation selon le poste, jamais l'abonnement. L'éligibilité se vérifie avant la réservation.",
+        aide: "Région Guadeloupe : le dispositif peut financer une partie de l'installation, jamais l'abonnement. L'éligibilité se vérifie avant la réservation.",
         /* 15/09, dernière passe — le reste à charge était calculé sur le prix
            d'installation : c'était le dernier montant du comparatif, et il
            part avec les autres. Le TAUX, lui, est un fait public du
-           dispositif régional et peut s'écrire. */
-        valeurs: meme("40 à 80 % de l'installation"),
+           dispositif régional et pouvait s'écrire ; Teo l'a retiré le
+           07/12/2026 (aucun chiffre du Chèque TIC sur le site). */
+        valeurs: meme("Une partie de l'installation"),
       },
     ],
   },

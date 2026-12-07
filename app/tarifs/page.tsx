@@ -193,7 +193,7 @@ const FAQ_TARIFS: { q: string; r: string[] }[] = [
   {
     q: "Le Chèque TIC s'applique-t-il ici ?",
     r: [
-      "Le Chèque TIC, porté par la Région Guadeloupe, finance de 40 à 80 % d'un projet numérique, jusqu'à 10 000 €, pour les entreprises qui y sont immatriculées. Il porte sur l'installation, pas sur l'abonnement. Nous vérifions votre éligibilité à l'audit et, si un dossier se justifie, nous le montons avec vous.",
+      "Le Chèque TIC, porté par la Région Guadeloupe, peut financer une partie d'un projet numérique pour les entreprises éligibles qui y sont immatriculées. Il porte sur l'installation, pas sur l'abonnement. Nous vérifions votre éligibilité à l'audit et, si un dossier se justifie, nous le montons avec vous.",
     ],
   },
   {
