@@ -149,6 +149,16 @@ pseudo-éléments, les positions).
     part du facturé » (la référence y met aussi le libellé de la ligne,
     que nos textes n'ont pas). Rien ne bouge si le visiteur a demandé moins
     d'animations.
+19. **Section ERP : un logo et cinq passages surlignés** (Yacer, 07/12/2026,
+    captures à l'appui : « un logo Omega là, pas affiché sur mobile », « un
+    fond derrière les VA des phrases qui expliquent le logiciel »). Le logo
+    (`/logo-pegase.png`) occupe la droite de l'en-tête de la section à partir
+    de 761 px, et le paragraphe d'introduction reste sous le titre à toutes
+    les largeurs (la référence le passait à droite dès 1400 px). Chaque
+    phrase d'un volet a un passage dans `<mark class="platform-va">`.
+    `sx.css`, « 12. ». Ces deux ajouts sont écrits à la main dans
+    `gen/SxPlateforme.tsx` : `convertir.py` ne les connaît pas, une
+    régénération les efface.
 
 ## Ce qui n'est pas porté
 

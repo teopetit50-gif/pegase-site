@@ -26,6 +26,7 @@ export default function SxPlateforme() {
           <p className={"platform-lede"}>
             {"Un seul espace pour les ventes, les achats, le stock, la banque et la comptabilité. Les agents préparent les relances, traitent les factures et signalent ce qui demande votre attention, et rien ne part sans votre accord."}
           </p>
+          <img src={"/logo-pegase.png"} alt={""} aria-hidden={"true"} width={512} height={512} loading={"lazy"} decoding={"async"} className={"platform-intro-logo"} />
         </header>
         <div className={"platform-layout"}>
           <nav className={"platform-nav"} aria-label={"Ce que fait l'ERP"} data-gutter-guide={"bottom"}>
@@ -50,7 +51,11 @@ export default function SxPlateforme() {
             <article data-platform-panel={"true"} data-gutter-guide={"bottom"} className={"platform-panel"} style={{ "zIndex": "1" } as CSSProperties}>
               <div className={"platform-panel-copy"}>
                 <p>
-                  {"Les agents repèrent les devis sans réponse et les factures en retard, rédigent les relances et signalent ce qui sort de l'ordinaire. Vous relisez une courte liste et validez en un clic."}
+                  {"Les agents repèrent les devis sans réponse et les factures en retard, rédigent les relances et signalent ce qui sort de l'ordinaire. Vous "}
+                  <mark className={"platform-va"}>
+                    {"relisez une courte liste"}
+                  </mark>
+                  {" et validez en un clic."}
                 </p>
               </div>
               <div className={"platform-illustration"} data-gutter-guide={"top"}>
@@ -658,7 +663,11 @@ export default function SxPlateforme() {
             <article data-platform-panel={"true"} data-gutter-guide={"bottom"} className={"platform-panel"} style={{ "zIndex": "2" } as CSSProperties}>
               <div className={"platform-panel-copy"} data-gutter-guide={"top"}>
                 <p>
-                  {"Les factures fournisseurs entrent en comptabilité sans rien recopier. Les agents les lisent, les rapprochent de la commande et préparent l'écriture."}
+                  {"Les factures fournisseurs entrent en comptabilité "}
+                  <mark className={"platform-va"}>
+                    {"sans rien recopier"}
+                  </mark>
+                  {". Les agents les lisent, les rapprochent de la commande et préparent l'écriture."}
                 </p>
               </div>
               <div className={"platform-illustration"} data-gutter-guide={"top"}>
@@ -937,7 +946,11 @@ export default function SxPlateforme() {
             <article data-platform-panel={"true"} data-gutter-guide={"bottom"} className={"platform-panel"} style={{ "zIndex": "3" } as CSSProperties}>
               <div className={"platform-panel-copy"} data-gutter-guide={"top"}>
                 <p>
-                  {"Les demandes arrivent par mail ou par WhatsApp et sont rapprochées de l'historique du client et de l'agenda de l'équipe. Vous validez la réponse avec tout le contexte sous les yeux."}
+                  {"Les demandes arrivent par mail ou par WhatsApp et sont rapprochées de l'historique du client et de l'agenda de l'équipe. Vous "}
+                  <mark className={"platform-va"}>
+                    {"validez la réponse avec tout le contexte sous les yeux"}
+                  </mark>
+                  {"."}
                 </p>
               </div>
               <div className={"platform-illustration"} data-gutter-guide={"top"}>
@@ -1213,7 +1226,11 @@ export default function SxPlateforme() {
             <article data-platform-panel={"true"} data-gutter-guide={"bottom"} className={"platform-panel"} style={{ "zIndex": "4" } as CSSProperties}>
               <div className={"platform-panel-copy"} data-gutter-guide={"top"}>
                 <p>
-                  {"Chaque paiement est comparé à la fiche du fournisseur et aux paiements passés avant de partir. Un RIB modifié ou une facture en double attend votre accord."}
+                  {"Chaque paiement est comparé à la fiche du fournisseur et aux paiements passés avant de partir. Un RIB modifié ou une facture en double "}
+                  <mark className={"platform-va"}>
+                    {"attend votre accord"}
+                  </mark>
+                  {"."}
                 </p>
               </div>
               <div className={"platform-illustration"} data-gutter-guide={"top"}>
@@ -1643,7 +1660,11 @@ export default function SxPlateforme() {
             <article data-platform-panel={"true"} data-gutter-guide={"bottom"} className={"platform-panel"} style={{ "zIndex": "5" } as CSSProperties}>
               <div className={"platform-panel-copy"} data-gutter-guide={"top"}>
                 <p>
-                  {"Posez vos questions sur la trésorerie, les ventes ou les marges en langage courant. Chaque réponse montre les chiffres et le calcul sur lesquels elle repose."}
+                  {"Posez vos questions sur la trésorerie, les ventes ou les marges en langage courant. Chaque réponse "}
+                  <mark className={"platform-va"}>
+                    {"montre les chiffres et le calcul"}
+                  </mark>
+                  {" sur lesquels elle repose."}
                 </p>
               </div>
               <div className={"platform-illustration"} data-gutter-guide={"top"}>
