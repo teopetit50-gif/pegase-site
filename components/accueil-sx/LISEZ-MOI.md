@@ -153,8 +153,9 @@ pseudo-éléments, les positions).
     captures à l'appui : « un logo Omega là, pas affiché sur mobile », « un
     fond derrière les VA des phrases qui expliquent le logiciel »). Le logo
     (`/logo-pegase.png`) occupe la droite de l'en-tête de la section à partir
-    de 761 px, et le paragraphe d'introduction reste sous le titre à toutes
-    les largeurs (la référence le passait à droite dès 1400 px). Chaque
+    de 1001 px, et le paragraphe d'introduction reste alors sous le titre (la
+    référence le passait à droite dès 1400 px) ; jusqu'à 1000 px, téléphone
+    et tablette, il n'est pas rendu. Chaque
     phrase d'un volet a un passage dans `<mark class="platform-va">`.
     `sx.css`, « 12. ». Ces deux ajouts sont écrits à la main dans
     `gen/SxPlateforme.tsx` : `convertir.py` ne les connaît pas, une

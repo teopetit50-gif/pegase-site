@@ -1696,15 +1696,16 @@ html:has(.sx)::-webkit-scrollbar-thumb:hover{background:#5c5c5c}
 /* ═══ 12. LE LOGO ET LES PASSAGES SURLIGNÉS DE LA SECTION ERP ═══
    (Yacer, 07/12/2026, captures à l'appui : « un logo Omega là, pas affiché
    sur mobile » et « un fond derrière les VA des phrases qui expliquent le
-   logiciel ».) Le logo occupe la droite de l'en-tête à partir de 761 px ; le
-   titre et son paragraphe restent alors empilés à gauche à toutes les
-   largeurs (la référence passait le paragraphe à droite dès 1400 px). Sous
-   761 px, il n'est pas rendu. Le surlignage reprend l'accent de la section,
+   logiciel ».) Le logo occupe la droite de l'en-tête à partir de 1001 px ;
+   le titre et son paragraphe restent alors empilés à gauche (la référence
+   passait le paragraphe à droite dès 1400 px). Jusqu'à 1000 px, il n'est pas
+   rendu : au téléphone comme demandé, et sur tablette où il faisait passer
+   le titre sur trois lignes. Le surlignage reprend l'accent de la section,
    pâli ; il suit le passage d'une ligne à l'autre. */
 :where(.sx) .platform-intro-logo{display:none}
-@media (min-width:761px){
+@media (min-width:1001px){
   :where(.sx) .platform-intro-split{grid-template-columns:minmax(0,1fr) auto;align-items:center}
   :where(.sx) .platform-intro-split>*{grid-column:1}
-  :where(.sx) .platform-intro-split>.platform-intro-logo{display:block;grid-column:2;grid-row:1/span 2;width:clamp(112px,14vw,176px);height:auto;margin-right:clamp(0px,3vw,48px)}
+  :where(.sx) .platform-intro-split>.platform-intro-logo{display:block;grid-column:2;grid-row:1/span 2;width:clamp(120px,12vw,176px);height:auto;margin-right:clamp(0px,3vw,48px)}
 }
 :where(.sx) .platform-va{background:color-mix(in srgb,var(--platform-accent) 20%,transparent);color:inherit;border-radius:5px;padding:.05em .2em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
