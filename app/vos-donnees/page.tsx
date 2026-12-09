@@ -36,12 +36,12 @@ import {
 
    Correspondance section par section avec la référence :
      hero plein cadre, titre 3 lignes en dégradé   → « Où / vont / vos données »
-     H2 à gauche + para à droite                   → « Elles dorment à Francfort »
+     H2 à gauche + para à droite                   → « Stockées à Paris »
      grande carte bleu ardoise + schéma au trait   → le trajet d'une donnée
      H2 centré + 3 vignettes dans un bloc gris     → les trois lieux de passage
      « How Scale Delivers Value » + 6 cartes       → les six garanties
      carte citation bleu ardoise                   → notre engagement contractuel
-     3 chiffres                                    → Francfort / 0 / 30 jours
+     3 chiffres                                    → Paris / 0 / 30 jours
      tableau « Solutions Portfolio »               → qui reçoit quoi
      bandeau vidéo                                 → bandeau photo
      « USE CASES » à onglets                       → les deux hébergements
@@ -64,9 +64,14 @@ import {
    contrat.
 
    ── CE QUI EST VÉRIFIÉ (interne — ne pas republier les noms) ────────────
-   • Francfort. Le projet de base `omega-core-eu` (ref noepmkkplxshjbmqqxft)
-     est en région `eu-central-1`, c'est-à-dire Francfort. Relevé le 07/08
-     via l'API de l'hébergeur, pas déduit d'un document.
+   • Le lieu de la base. Le 07/08, le projet de base `omega-core-eu` (ref
+     noepmkkplxshjbmqqxft) a été relevé en région `eu-central-1` (Francfort)
+     via l'API de l'hébergeur. Le 09/12/2026, Teo a dit que les données sont
+     désormais stockées à Paris, en France, et a validé ces phrases : la page
+     écrit Paris sur sa parole. Ce jour-là, l'adresse de ce projet répondait
+     encore depuis `eu-central-1` et le nouvel hébergement n'a pas pu être
+     relevé : à relever dès que son identifiant est connu, et ne remettre
+     aucun identifiant de région sur la page d'ici là.
    • Le fournisseur de modèles n'entraîne pas sur les produits commerciaux :
      c'est son réglage par défaut, documenté dans son centre de
      confidentialité (lien retiré de la page, conservé côté interne).
@@ -124,7 +129,7 @@ export const metadata: Metadata = {
   /* 10/11/2026 — « | DALIRO » sur un site dédié à un logiciel (components/espace2/portail.ts) */
   title: titreSite("Où vont vos données"),
   description:
-    "Hébergement dans l'Union européenne, à Francfort, ou sur vos propres serveurs. Sous-traitants, chiffrement, journalisation et réversibilité.",
+    "Vos données sont stockées à Paris, en France, ou sur vos propres serveurs. Sous-traitants, chiffrement, journalisation et réversibilité.",
 };
 
 
@@ -132,9 +137,9 @@ export const metadata: Metadata = {
 const GARANTIES = [
   {
     icone: IconeLieu,
-    titre: "Hébergement européen",
+    titre: "Hébergement en France",
     texte:
-      "Notre base est hébergée dans la région eu-central-1, à Francfort. Aucune réplication de la base hors de l'Union européenne.",
+      "Notre base est hébergée à Paris, en France. Aucune réplication de la base hors de l'Union européenne.",
   },
   {
     icone: IconeBarriere,
@@ -173,8 +178,8 @@ const CHIFFRES = [
   {
     icone: IconeServeur,
     etiquette: "HÉBERGEMENT",
-    valeur: "eu-central-1",
-    texte: "Francfort, Allemagne : aucune réplication hors de l'Union européenne",
+    valeur: "Paris",
+    texte: "En France, sans réplication hors de l'Union européenne",
   },
   {
     icone: IconeZero,
@@ -198,8 +203,8 @@ const RECOIT: { point: string; nom: string; role: string; jetons: string[] }[] =
   {
     point: "#7c6cf0",
     nom: "Notre base de données",
-    role: "hébergeur européen",
-    jetons: ["Francfort · eu-central-1", "Fiches clients", "Journal d'exécution", "Chiffré au repos"],
+    role: "hébergement en France",
+    jetons: ["Paris · France", "Fiches clients", "Journal d'exécution", "Chiffré au repos"],
   },
   {
     point: "#5b8def",
@@ -236,22 +241,22 @@ const RECOIT: { point: string; nom: string; role: string; jetons: string[] }[] =
 /* ——— les deux hébergements, pour la section à onglets ——— */
 const OPTIONS: Option[] = [
   {
-    cle: "francfort",
-    onglet: `Hébergement ${NOM_SITE} · Francfort`,
-    titre: "Votre base hébergée à Francfort",
+    cle: "paris",
+    onglet: `Hébergement ${NOM_SITE} · Paris`,
+    titre: "Votre base hébergée à Paris",
     resume:
-      "Aucune machine à administrer. Notre base tourne dans la région eu-central-1, nos automatisations font tourner les agents, et vos équipes valident ce qu'ils produisent.",
-    image: "/photos/donnees-francfort-datacenter.jpg",
+      "Aucune machine à administrer. Notre base tourne à Paris, nos automatisations font tourner les agents, et vos équipes valident ce qu'ils produisent.",
+    image: "/photos/donnees-hebergement-datacenter.jpg",
     alt: "Allée d'une salle de serveurs, baies métalliques alignées",
     chiffres: [
       { valeur: "48 h", libelle: "Mise en route" },
       { valeur: "0 €", libelle: "Matériel à acheter" },
-      { valeur: "UE", libelle: "Lieu de la base" },
+      { valeur: "Paris", libelle: "Lieu de la base" },
     ],
     principe:
       "Vos outils restent en place. Omega s'y connecte, lit ce dont il a besoin, écrit son résultat dans la base et vous le soumet.",
     obtenez: [
-      "Une base de données à Francfort, chiffrée au repos",
+      "Une base de données à Paris, chiffrée au repos",
       "Les sauvegardes et la supervision comprises",
       "Un export complet en un clic, à tout moment",
       "L'effacement de la base et des sauvegardes sur demande",
@@ -320,7 +325,7 @@ export default function VosDonnees() {
                   vos données
                 </h1>
                 <p className="vd-lead max-w-[42rem]">
-                  Dans l&apos;Union européenne, à Francfort, ou dans vos locaux si votre politique interne l&apos;exige. Voici les deux options, nos sous-traitants et ce que le contrat garantit.
+                  À Paris, en France, ou dans vos locaux si votre politique interne l&apos;exige. Voici les deux options, nos sous-traitants et ce que le contrat garantit.
                 </p>
                 <Link href={CTA.href} className="vd-cta w-fit">
                   {CTA.label}
@@ -339,7 +344,7 @@ export default function VosDonnees() {
                   référence pour cette section-là. Les autres sont centrées. */}
               <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2 lg:gap-20">
                 <h2 className="vd-h2">
-                  Hébergées à Francfort, sans réplication ailleurs.
+                  Stockées à Paris, sans réplication hors de l&apos;Union européenne.
                 </h2>
                 <p className="vd-body lg:pt-3">
                   Omega ne copie ni votre messagerie ni vos fichiers. Il lit les champs utiles à la tâche, écrit son résultat et laisse le reste à sa place. Voici le trajet d&apos;une donnée, de bout en bout.
@@ -355,7 +360,7 @@ export default function VosDonnees() {
                     Cinq étapes. Une seule conserve une donnée.
                   </h3>
                   <p className="mt-4 text-[15px] leading-[1.6] tracking-[-0.01em] text-white/85">
-                    Omega lit la donnée, le modèle rédige une proposition, vos équipes valident avant tout envoi. Seule la dernière étape écrit durablement, en Allemagne.
+                    Omega lit la donnée, le modèle rédige une proposition, vos équipes valident avant tout envoi. Seule la dernière étape écrit durablement, en France.
                   </p>
                 </div>
                 <SchemaTrajet className="h-auto w-full text-white/85" />
@@ -369,7 +374,7 @@ export default function VosDonnees() {
               <div className="mx-auto max-w-[46rem] text-center">
                 <h2 className="vd-h2">Trois environnements. Pas un de plus.</h2>
                 <p className="vd-lead mt-5">
-                  Votre outil actuel, l&apos;agent qui exécute la tâche, notre base à Francfort. Aucune copie de travail n&apos;est conservée ailleurs.
+                  Votre outil actuel, l&apos;agent qui exécute la tâche, notre base à Paris. Aucune copie de travail n&apos;est conservée ailleurs.
                 </p>
               </div>
 
@@ -508,11 +513,10 @@ export default function VosDonnees() {
                 </div>
                 <div className="relative z-10 max-w-[38rem]">
                   <h2 className="vd-h4">
-                    Vos données sont hébergées à Francfort, en Allemagne
+                    Vos données sont stockées à Paris, en France
                   </h2>
                   <p className="vd-body mt-4">
-                    Cette région figure au contrat sous son identifiant exact&nbsp;:
-                    <span className="whitespace-nowrap"> eu-central-1</span>.
+                    Ce lieu figure au contrat.
                   </p>
                 </div>
               </div>
@@ -533,7 +537,7 @@ export default function VosDonnees() {
                   le titre et le bouton restent à leur place */}
               <div className="vd-plaque">
                 <Image
-                  src="/photos/donnees-francfort-skyline.jpg"
+                  src="/photos/donnees-couloir.jpg"
                   alt=""
                   fill
                   sizes="100vw"

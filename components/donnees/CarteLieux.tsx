@@ -26,7 +26,8 @@ import "./CarteLieux.css";
        de l'instance qui fait tourner les moteurs « n'a pas pu être
        relevée ». Le poser sur une carte d'Europe, c'est répondre à la
        place de Teo à la seule question que la page laisse ouverte.
-     • « La base » en a un, vérifié le 07/08 : Francfort, eu-central-1.
+     • « La base » en a un : Paris, en France (Teo, 09/12/2026 ; le relevé
+       du 07/08 disait Francfort, eu-central-1).
    Une carte d'Europe portant trois marqueurs dirait donc deux choses
    fausses, et une carte à un seul marqueur répondrait à une question que
    la section ne pose pas : son titre compte des ÉTAPES (« les trois seuls
@@ -76,7 +77,7 @@ const LIEUX = [
   {
     maquette: MaquetteBase,
     titre: "La base",
-    soustitre: "Francfort, région eu-central-1",
+    soustitre: "Paris, France",
   },
 ];
 

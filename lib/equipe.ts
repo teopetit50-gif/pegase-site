@@ -110,8 +110,9 @@ export const MEMBRES: Membre[] = [
 
 /* ——— les textes de la section ———
    Le sourcil porte le drapeau (components/ui/drapeau.tsx) : conception en
-   France, assistance en français, droit français. Ce qu'elle ne dit PAS, et
-   ne doit pas dire : « hébergé en France » (nos données vivent à Francfort).
+   France, assistance en français, droit français. Elle ne parle pas du
+   lieu des données : depuis le 09/12/2026 (Teo), elles sont stockées à
+   Paris, en France, et c'est l'accueil et /vos-donnees qui le disent.
    Et on ne nomme JAMAIS la région : le produit se vend comme français, pas
    comme guadeloupéen (Teo, 15/09). */
 export const EQUIPE_SURTITRE = "ÉQUIPE FRANÇAISE";

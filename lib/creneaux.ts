@@ -1,7 +1,7 @@
 /* ══════════════════════════════════════════════════════════════════════
    Créneaux de rendez-vous — accès à l'armoire OMEGA-Core (27/08/2026)
 
-   Le site parle DIRECTEMENT à Supabase (base omega-core, Francfort) via
+   Le site parle DIRECTEMENT à Supabase (base omega-core) via
    deux fonctions RPC créées pour lui, avec la clé « publishable » — conçue
    pour être embarquée côté client, elle n'ouvre rien d'autre :
      · agenda_public(depuis, jusqua) : fenêtres d'ouverture hebdomadaires,

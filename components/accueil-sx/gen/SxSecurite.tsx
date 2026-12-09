@@ -29,7 +29,7 @@ export default function SxSecurite() {
             </h2>
           </div>
           <p className={"platform-lede"}>
-            {"Chaque donnée chiffrée, chaque modification enregistrée, et chaque action d'agent validée par une personne. Vos données sont hébergées dans l'Union européenne, à Francfort."}
+            {"Chaque donnée chiffrée, chaque modification enregistrée, et chaque action d'agent validée par une personne. Vos données sont stockées à Paris, en France."}
           </p>
         </header>
         <div className={"sec-grid"}>
@@ -42,7 +42,7 @@ export default function SxSecurite() {
                 {"Quatre engagements écrits"}
               </h3>
               <p>
-                {"Hébergées à Francfort, sans réplication hors de l'Union européenne. Jamais utilisées pour entraîner un modèle d'IA."}
+                {"Stockées à Paris, en France, sans réplication hors de l'Union européenne. Jamais utilisées pour entraîner un modèle d'IA."}
               </p>
             </div>
             <div className={"ft-actions"}>

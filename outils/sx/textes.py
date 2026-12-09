@@ -601,7 +601,7 @@ Après l'audit, vous recevez une proposition écrite, prix compris."""
 B["s6 Sécurité"] = """Sécurité et conformité
 Une sécurité à la hauteur de vos comptes.
 Conformité et contrôle intégrés.
-Chaque donnée chiffrée, chaque modification enregistrée, et chaque action d'agent validée par une personne. Vos données sont hébergées dans l'Union européenne, à Francfort.
+Chaque donnée chiffrée, chaque modification enregistrée, et chaque action d'agent validée par une personne. Vos données sont stockées à Paris, en France.
 Données chiffrées en transit et au repos
 TLS
 CHIFFRÉ
@@ -612,7 +612,7 @@ Hébergement dans l'Union européenne
 UE
 Journal des actions
 Quatre engagements écrits
-Hébergées à Francfort, sans réplication hors de l'Union européenne. Jamais utilisées pour entraîner un modèle d'IA.
+Stockées à Paris, en France, sans réplication hors de l'Union européenne. Jamais utilisées pour entraîner un modèle d'IA.
 Où vont vos données
 Où vont vos données
 Relances
@@ -738,7 +738,7 @@ Comptez deux semaines à un mois. Nos modèles d'IA paramètrent l'ERP et repren
 Les agents font-ils quelque chose sans demander ?
 Non. Les agents préparent les relances, les réponses et les écritures, mais tout ce qui part attend la validation d'une personne nommée. Chaque action est enregistrée, avec qui l'a validée et quand.
 Où sont stockées nos données ?
-Chiffrées au repos et en transit, dans un espace réservé à votre entreprise et hébergé à Francfort. Si votre politique interne l'exige, elles peuvent rester dans vos locaux.
+Chiffrées au repos et en transit, dans un espace réservé à votre entreprise, et stockées à Paris, en France. Si votre politique interne l'exige, elles peuvent rester dans vos locaux.
 Omega fonctionne-t-il avec nos outils ?
 Oui. Omega se branche sur Gmail, WhatsApp, Google Sheets, Google Drive, Sage, QuickBooks, HubSpot et d'autres. Vous pouvez aussi garder votre logiciel actuel et commencer par les agents.
 Pouvez-vous construire un module rien que pour nous ?

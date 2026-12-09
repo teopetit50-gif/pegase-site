@@ -17,8 +17,10 @@ import { Drapeau } from "@/components/produits/factures/ui/drapeau";
    · « Conçu en France » — vrai : la conception et le suivi sont faits
      en France. NE PAS nommer la région : le produit se vend comme
      français, pas comme guadeloupéen (Teo, 15/09).
-   · « Hébergé dans l'Union européenne » — vrai : la base est à
-     Francfort. NE PAS écrire « hébergé en France », c'est faux.
+   · « Hébergé dans l'Union européenne » — vrai. Depuis le 09/12/2026
+     (Teo), les données sont stockées à Paris, en France : omegaai.fr
+     l'écrit (accueil, /vos-donnees, mentions légales). Ce bloc garde
+     « Union européenne », qui reste exact.
    · Il n'est écrit NULLE PART que les données ne quittent jamais
      l'Europe : la lecture des pièces passe par un service qui n'est pas
      hébergé dans l'UE. Tant que ce point n'est pas réglé, ce bloc ne

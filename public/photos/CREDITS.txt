@@ -235,7 +235,8 @@ donnees-baie.jpg  (1600x2400)  — bande large « le trajet d'une donnée »
     Licence : Unsplash License — https://unsplash.com/license
     Sujet   : mur d'équipements électroniques, vert sombre
 
-donnees-francfort-datacenter.jpg  (1600x920)  — onglet « Hébergement Francfort »
+donnees-hebergement-datacenter.jpg  (1600x920)  — onglet « Hébergement Paris »
+    (fichier renommé le 09/12/2026)
     Auteur  : İsmail Enes Ayhan
     Profil  : https://unsplash.com/@ismailenesayhan
     Photo   : https://unsplash.com/photos/server-room-aisle-with-metal-equipment-racks-lVZjvw-u9V8
@@ -249,12 +250,10 @@ donnees-rack-local.jpg  (1600x1067)  — onglet « Installation locale »
     Licence : Unsplash License — https://unsplash.com/license
     Sujet   : baie de brassage, câble orange, gros plan
 
-donnees-francfort-skyline.jpg  (1600x1067)  — CTA final
-    Auteur  : Nick Andreas
-    Profil  : https://unsplash.com/@nick_jpeg
-    Photo   : https://unsplash.com/photos/a-city-skyline-at-night-lopPmvD3Ucs
-    Licence : Unsplash License — https://unsplash.com/license
-    Sujet   : skyline de Francfort de nuit, depuis le Main
+CTA final : depuis le 09/12/2026, il reprend donnees-couloir.jpg (la photo du
+    haut de page). La vue de nuit d'une ville allemande qui s'y trouvait
+    (Nick Andreas, Unsplash) a été retirée du dépôt : les données sont
+    désormais stockées à Paris.
 
 ==============================================================
 

@@ -5,7 +5,7 @@
 
    Le mécanisme (un dégradé masqué qui balaie le cadre de haut en bas) est
    celui du composant ; le contenu est le nôtre et ne dit que ce que la page
-   dit déjà : Francfort et l'UE, le chiffrement TLS en transit et au repos,
+   dit déjà : Paris, en France (Teo, 09/12/2026), le chiffrement TLS en transit et au repos,
    30 jours de rétention chez le fournisseur, aucun entraînement de modèle.
    Les trois couleurs du balayage sont celles des barres que la carte
    voisine portait (#2d00f7, #f06a00, #16a34a). Pas de shadcn Card / Badge /
@@ -15,7 +15,7 @@ import { Fingerprint, Lock, Server, ShieldCheck, Ban } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 const LIGNES: { Icone: LucideIcon; libelle: string; valeur: string }[] = [
-  { Icone: Server, libelle: "Hébergement", valeur: "Francfort, UE" },
+  { Icone: Server, libelle: "Hébergement", valeur: "Paris, France" },
   { Icone: Lock, libelle: "Chiffrement", valeur: "TLS, transit et repos" },
   { Icone: Fingerprint, libelle: "Rétention fournisseur", valeur: "30 jours maxi" },
   { Icone: Ban, libelle: "Entraînement d'IA", valeur: "Jamais" },

@@ -14,7 +14,7 @@ import { titreSite } from "@/components/espace2/portail";
    garantit » sans qu'aucun contrat ne soit publié.
 
    La trame suit la liste obligatoire de l'article 28.3 du RGPD. Les
-   garanties décrites (Francfort, cloisonnement, chiffrement, jetons
+   garanties décrites (Paris, cloisonnement, chiffrement, jetons
    nominatifs, journal, validation avant envoi, aucun entraînement,
    rétention de 30 jours au plus chez le fournisseur de modèles) sont
    celles que /vos-donnees publie déjà : rien de neuf n'est promis.
@@ -87,7 +87,7 @@ const SECTIONS: SectionLegale[] = [
     h: "Sécurité",
     p: [
       "Omega met en œuvre les mesures techniques et organisationnelles appropriées prévues par l'article 32 du RGPD, et notamment les suivantes.",
-      "Hébergement de la base de données dans l'Union européenne, à Francfort (Allemagne), sans réplication de la base hors de l'Union. Espace cloisonné pour chaque Client\u00a0: ses données ne sont jamais mélangées à celles d'un autre.",
+      "Hébergement de la base de données à Paris, en France, sans réplication de la base hors de l'Union européenne. Espace cloisonné pour chaque Client\u00a0: ses données ne sont jamais mélangées à celles d'un autre.",
       "Chiffrement des échanges en transit (TLS) et des données au repos. Accès par jetons nominatifs, révocables sur simple demande, et accès du personnel limité au besoin.",
       "Validation par un Utilisateur habilité avant tout envoi à un tiers. Journal de chaque action (date, agent, décision, destinataire), consultable et exportable par le Client.",
       "Sauvegardes régulières de la base. Fournisseurs de modèles d'IA engagés à ne pas entraîner leurs modèles sur les données et à ne pas les conserver plus de trente jours, sauf obligation légale.",

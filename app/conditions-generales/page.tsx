@@ -25,7 +25,7 @@ import { titreSite } from "@/components/espace2/portail";
    packs installés une fois, IA à la pièce, analyse préalable à 390 € HT
    remboursée si le client signe, 50 Go inclus puis 15 € HT par tranche de
    25 Go, carte ou SEPA, rien n'est débité avant la fin de l'installation)
-   et de /vos-donnees (Francfort, validation avant envoi, journal, export
+   et de /vos-donnees (Paris, validation avant envoi, journal, export
    sans frais, aucun entraînement). Si un prix change sur /tarifs, il
    change ici le même jour.
 

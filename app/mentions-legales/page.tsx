@@ -77,7 +77,7 @@ const SECTIONS: SectionLegale[] = [
   {
     id: "hebergement-des-donnees",
     h: "Hébergement des données de nos clients",
-    p: "Les données traitées dans le cadre de nos prestations (factures, documents de gestion, échanges avec les clients) sont hébergées sur une base de données située dans l'Union européenne (Francfort, Allemagne). Chaque entreprise cliente dispose d'un espace cloisonné : ses données ne sont ni mélangées à celles d'un autre client, ni revendues, ni utilisées pour entraîner un modèle. Le détail figure sur la page « Où vont vos données ».",
+    p: "Les données traitées dans le cadre de nos prestations (factures, documents de gestion, échanges avec les clients) sont hébergées sur une base de données située à Paris, en France. Chaque entreprise cliente dispose d'un espace cloisonné : ses données ne sont ni mélangées à celles d'un autre client, ni revendues, ni utilisées pour entraîner un modèle. Le détail figure sur la page « Où vont vos données ».",
   },
   {
     id: "mesure-audience",

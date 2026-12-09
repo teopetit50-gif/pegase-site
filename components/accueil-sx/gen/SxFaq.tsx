@@ -147,7 +147,7 @@ export default function SxFaq() {
             <div className={"faq-panel"} id={"_R_ltavb_-a4"} role={"region"} aria-labelledby={"_R_ltavb_-q4"} inert={true}>
               <div>
                 <p>
-                  {"Chiffrées au repos et en transit, dans un espace réservé à votre entreprise et hébergé à Francfort. Si votre politique interne l'exige, elles peuvent rester dans vos locaux."}
+                  {"Chiffrées au repos et en transit, dans un espace réservé à votre entreprise, et stockées à Paris, en France. Si votre politique interne l'exige, elles peuvent rester dans vos locaux."}
                 </p>
               </div>
             </div>
