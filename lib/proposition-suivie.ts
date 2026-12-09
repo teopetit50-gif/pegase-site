@@ -26,10 +26,22 @@ import { COURRIEL } from "@/lib/reservation";
 
 export const JETON = /^[0-9a-f]{32}$/;
 
+/* 09/12/2026 — le même habillage sert le récapitulatif d'un rendez-vous,
+   sur omegaai.fr/echange/<jeton> (app/echange/[jeton]/route.ts). La page vit
+   dans la table equipe_recapitulatifs de la base de l'app (source :
+   app-equipe/base/036_recapitulatifs.sql), se lit par recapitulatif_en_ligne,
+   et noter_lecture compte ses lectures comme celles d'une proposition. */
+export type Genre = "proposition" | "recapitulatif";
+
+const FONCTION_EN_LIGNE: Record<Genre, string> = {
+  proposition: "proposition_en_ligne",
+  recapitulatif: "recapitulatif_en_ligne",
+};
+
 /** La page en ligne, `null` si elle n'existe pas ou n'est plus en ligne, `undefined` si la base ne répond pas. */
-export async function lirePageEnLigne(jeton: string): Promise<string | null | undefined> {
+export async function lirePageEnLigne(jeton: string, genre: Genre = "proposition"): Promise<string | null | undefined> {
   try {
-    const r = await fetch(`${TABLEAU_URL}/rest/v1/rpc/proposition_en_ligne`, {
+    const r = await fetch(`${TABLEAU_URL}/rest/v1/rpc/${FONCTION_EN_LIGNE[genre]}`, {
       method: "POST",
       headers: { apikey: TABLEAU_CLE, "Content-Type": "application/json" },
       body: JSON.stringify({ p_jeton: jeton }),
@@ -92,9 +104,10 @@ const STYLE_MENTION = `<style>
 
 const NBSP = " ";
 
-function mention(apercu: boolean): string {
+function mention(apercu: boolean, genre: Genre): string {
+  const quoi = genre === "recapitulatif" ? "ce récapitulatif a été lu" : "cette proposition a été lue";
   const texte =
-    `Mesure de lecture${NBSP}: pour savoir si cette proposition a été lue, Omega compte les ouvertures de cette page, le temps passé et les parties parcourues. ` +
+    `Mesure de lecture${NBSP}: pour savoir si ${quoi}, Omega compte les ouvertures de cette page, le temps passé et les parties parcourues. ` +
     `Aucun cookie n’est déposé et votre adresse IP n’est pas conservée${NBSP}; ces chiffres ne servent qu’à Omega, ne sont transmis à personne et sont effacés au bout de treize mois au plus.`;
   return `<footer class="omega-lecture" id="omega-lecture" role="contentinfo">
 <p><span data-etat="mesure">${texte} <button type="button" data-geste="refuser">Ne pas mesurer ma lecture</button></span><span data-etat="refus" hidden>Votre lecture n’est pas mesurée sur ce navigateur. <button type="button" data-geste="retablir">La mesurer de nouveau</button></span><span data-etat="signal" hidden>Votre navigateur demande à ne pas être suivi${NBSP}: votre lecture n’est pas mesurée.</span>${apercu ? `<span data-etat="apercu"> Aperçu de l’équipe${NBSP}: cette ouverture n’est pas comptée.</span>` : ""}</p>
@@ -173,31 +186,41 @@ function script(jeton: string, apercu: boolean): string {
 </script>`;
 }
 
+/* Le récapitulatif (09/12) : sa police sans empattements passe à Google Sans,
+   servie par le site, au lieu de Hanken Grotesk chez Google Fonts ; les titres
+   gardent leur repli à empattements. Ses onglets sont des <section id="…"> :
+   on leur donne un data-titre pour que la mesure sache quelles parties ont été lues. */
+const STYLE_RECAPITULATIF = `<style>:root{--sans:"Google Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}</style>`;
+
 /** La page rangée, habillée pour omegaai.fr. */
-export function habillerPage(html: string, jeton: string, apercu: boolean): string {
+export function habillerPage(html: string, jeton: string, apercu: boolean, genre: Genre = "proposition"): string {
   let page = html
     // Plus rien chez Google Fonts : la police est servie par le site.
     .replace(/<link\b[^>]*\bhref=["']https:\/\/fonts\.(?:googleapis|gstatic)\.com[^>]*>\s*/gi, "")
     .replace(/<meta\s+name=["']referrer["'][^>]*>\s*/gi, "");
-  const tete = `<meta name="referrer" content="no-referrer">\n${/<meta\s+name=["']robots["']/i.test(page) ? "" : `<meta name="robots" content="noindex,nofollow">\n`}${POLICE}\n${STYLE_MENTION}\n`;
+  if (genre === "recapitulatif") {
+    page = page.replace(/<section\s+id="([a-z0-9-]{1,40})"(?![^>]*data-titre)/gi, '<section id="$1" data-titre="$1"');
+  }
+  const tete = `<meta name="referrer" content="no-referrer">\n${/<meta\s+name=["']robots["']/i.test(page) ? "" : `<meta name="robots" content="noindex,nofollow">\n`}${POLICE}\n${STYLE_MENTION}\n${genre === "recapitulatif" ? `${STYLE_RECAPITULATIF}\n` : ""}`;
   page = /<\/head>/i.test(page) ? page.replace(/<\/head>/i, `${tete}</head>`) : tete + page;
   const bandeau = apercu ? `<div class="omega-apercu" role="status">Aperçu de l’équipe${NBSP}: cette ouverture n’est pas comptée.</div>\n` : "";
   if (bandeau) page = page.replace(/<body([^>]*)>/i, `<body$1>\n${bandeau}`);
-  const pied = `${mention(apercu)}\n${script(jeton, apercu)}\n`;
+  const pied = `${mention(apercu, genre)}\n${script(jeton, apercu)}\n`;
   return /<\/body>/i.test(page) ? page.replace(/<\/body>(?![\s\S]*<\/body>)/i, `${pied}</body>`) : page + pied;
 }
 
-/** La page d'une proposition retirée ou inconnue : la même pour les deux, rien ne s'y devine. */
-export function pageAbsente(): string {
+/** La page retirée ou inconnue : la même pour les deux, rien ne s'y devine. */
+export function pageAbsente(genre: Genre = "proposition"): string {
+  const recap = genre === "recapitulatif";
   return `<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<title>Proposition Omega</title>
+<title>${recap ? "Récapitulatif" : "Proposition"} Omega</title>
 ${POLICE}
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff;color:#1f2328;font:400 16px/1.55 "Google Sans",Arial,sans-serif}main{max-width:460px;padding:32px 24px;text-align:center}h1{font-size:22px;font-weight:600;margin:0 0 10px}p{margin:0;color:#5b6068}a{color:inherit}</style>
 </head><body><main>
 <h1>Cette page n’est plus en ligne</h1>
-<p>Pour recevoir de nouveau la proposition, écrivez-nous à <a href="mailto:${COURRIEL}">${COURRIEL}</a>.</p>
+<p>Pour recevoir de nouveau ${recap ? "le récapitulatif" : "la proposition"}, écrivez-nous à <a href="mailto:${COURRIEL}">${COURRIEL}</a>.</p>
 </main></body></html>`;
 }
 
