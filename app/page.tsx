@@ -5,6 +5,7 @@ import SxNav from "@/components/accueil-sx/gen/SxNav";
 import SxFilets from "@/components/accueil-sx/gen/SxFilets";
 import SxHero from "@/components/accueil-sx/gen/SxHero";
 import SxPlateforme from "@/components/accueil-sx/gen/SxPlateforme";
+import SxVideo from "@/components/accueil-sx/SxVideo";
 import SxFiche from "@/components/accueil-sx/gen/SxFiche";
 import SxAgents from "@/components/accueil-sx/gen/SxAgents";
 import SxIntegrations from "@/components/accueil-sx/gen/SxIntegrations";
@@ -63,6 +64,7 @@ export default function Home() {
         <SxNav />
         <SxFilets />
         <SxHero />
+        <SxVideo />
         <SxPlateforme />
         {/* 25/11 (Teo) : les tarifs montent juste au-dessus de « Prêt dès
             le jour J » — déplacés, pas échangés : le reste garde son ordre. */}
