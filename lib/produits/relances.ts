@@ -432,7 +432,7 @@ export const QUESTIONS = {
         },
         {
           q: "Faut-il changer de logiciel de facturation ?",
-          r: "Non. L'agent lit le tableur ou le logiciel où vit déjà votre facturation, avec vos colonnes. Il fonctionne aussi dans l'ERP Omega, si vous le choisissez. Rien à migrer.",
+          r: "Non. L'agent lit le tableur ou le logiciel où vit déjà votre facturation, avec vos colonnes. Il fonctionne aussi dans l'ERX Omega, si vous le choisissez. Rien à migrer.",
         },
         {
           q: "Une personne s'en occupe déjà chez nous.",

@@ -203,7 +203,7 @@ export const RACCORDEMENT = [
     n: "01",
     titre: "Nous relevons vos outils",
     texte:
-      "Pendant l'audit, nous relevons les outils que vos équipes utilisent vraiment, et les données à reprendre si Omega devient votre ERP.",
+      "Pendant l'audit, nous relevons les outils que vos équipes utilisent vraiment, et les données à reprendre si Omega devient votre ERX.",
   },
   {
     n: "02",

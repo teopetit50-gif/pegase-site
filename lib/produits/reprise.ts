@@ -318,7 +318,7 @@ export const METIERS = {
       cherche:
         "L'agent mesure dans votre ERP le rythme de commande habituel de chaque compte. Il signale ceux qui décrochent avant que le trimestre le montre.",
       reste:
-        "Vos conditions tarifaires, vos encours et l'attribution de vos comptes restent dans votre ERP, Omega ou l'actuel. L'agent y lit sans jamais y écrire.",
+        "Vos conditions tarifaires, vos encours et l'attribution de vos comptes restent dans l'ERX Omega ou dans votre ERP actuel. L'agent y lit sans jamais y écrire.",
     },
     {
       cle: "contrats",
@@ -373,7 +373,7 @@ export const QUESTIONS = {
   items: [
     {
       q: "Que fait cet agent, concrètement\u00a0?",
-      r: "Chaque matin, l'agent lit votre base clients et en sort trois listes : les comptes qui ne commandent plus depuis votre délai, les entretiens redevenus dus, et les affaires restées en plan. Pour chacun, il rédige un message fondé sur son dernier achat, qui part de votre adresse une fois validé. L'agent fonctionne avec vos outils actuels, ou dans l'ERP Omega si vous le choisissez.",
+      r: "Chaque matin, l'agent lit votre base clients et en sort trois listes : les comptes qui ne commandent plus depuis votre délai, les entretiens redevenus dus, et les affaires restées en plan. Pour chacun, il rédige un message fondé sur son dernier achat, qui part de votre adresse une fois validé. L'agent fonctionne avec vos outils actuels, ou dans l'ERX Omega si vous le choisissez.",
     },
     {
       q: "Nos clients vont-ils se sentir sollicités de trop près\u00a0?",

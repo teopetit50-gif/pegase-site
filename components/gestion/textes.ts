@@ -68,9 +68,9 @@ export const AGENTS = "/offres";
 export type Bouton = { libelle: string; href: string; plein?: boolean };
 
 export const META = {
-  titre: "L'ERP : six modules, les mêmes données | Omega.AI",
+  titre: "L'ERX : six modules, les mêmes données | Omega.AI",
   description:
-    "Omega réunit ventes, achats, stock, banque, comptabilité et documents dans un seul ERP. L'IA le paramètre pour votre activité, les agents font le travail répétitif, vous validez.",
+    "Omega réunit ventes, achats, stock, banque, comptabilité et documents dans un seul ERX. L'IA le paramètre pour votre activité, les agents font le travail répétitif, vous validez.",
 };
 
 /* ── le héros ── réf. h1 en deux lignes de 23 et 12 signes ; chapô 157
@@ -78,7 +78,7 @@ export const META = {
 export const HERO = {
   titre: ["Un seul logiciel", "pour toute la gestion."],
   chapo:
-    "Ventes, achats, stock, banque, comptabilité et documents, dans un seul ERP. Les modules partagent les mêmes données : une pièce saisie une fois est à jour partout.",
+    "Ventes, achats, stock, banque, comptabilité et documents, dans un seul ERX. Les modules partagent les mêmes données : une pièce saisie une fois est à jour partout.",
   principal: { libelle: "Réserver un audit offert", href: AUDIT, plein: true } as Bouton,
   second: { libelle: "Voir les tarifs", href: TARIFS } as Bouton,
 };
@@ -131,10 +131,10 @@ export const MODULES = {
    bandeau ne nomme plus les sept métiers : il nomme les six modules, les
    agents et le sur-mesure, ce que vous recevez. Aucune case n'est un lien. */
 export const METIERS = {
-  titre: ["Six modules et des agents.", "Un seul ERP."],
+  titre: ["Six modules et des agents.", "Un seul ERX."],
   pari: {
     titre: "Notre pari",
-    texte: "Un ERP doit s'adapter à votre façon de travailler.",
+    texte: "Un ERX doit s'adapter à votre façon de travailler.",
   },
   cases: [
     { cle: "ventes", nom: "Ventes" },
@@ -153,7 +153,7 @@ export const METIERS = {
    nom 5 signes, catégorie 14 signes, texte 75 signes (1 ligne à 1440). */
 export const REGLAGES = {
   titre: ["Décrivez votre activité.", "L'IA fait les réglages."],
-  fort: "Un ERP paramétré à partir d'une conversation.",
+  fort: "Un ERX paramétré à partir d'une conversation.",
   suite:
     "L'IA pose les questions qui manquent, puis paramètre vos modules, votre TVA, votre plan comptable et vos modèles de documents.",
   bouton: { libelle: "Réserver un audit offert", href: AUDIT, plein: true } as Bouton,
@@ -214,9 +214,9 @@ export const DEMARRAGE = {
    de trois volets : intitulé 5 à 10 signes, texte 125 signes (2 lignes).
    L'identifiant désigne l'écran, la clé l'icône (Mesure.tsx). */
 export const MESURE = {
-  titre: ["L'ERP qui fait", "le travail."],
+  titre: ["L'ERX qui fait", "le travail."],
   texte:
-    "Quatre agents font le travail répétitif dans votre ERP. Des automatisations s'ajoutent en une fois. Et si un module manque, nous le construisons.",
+    "Quatre agents font le travail répétitif dans votre ERX. Des automatisations s'ajoutent en une fois. Et si un module manque, nous le construisons.",
   volets: [
     {
       id: "quatre-agents",
@@ -233,7 +233,7 @@ export const MESURE = {
     {
       id: "sur-mesure",
       titre: "Sur mesure",
-      texte: "Un besoin qu'aucun module ne couvre ? Nous construisons le module et l'ajoutons à votre ERP.",
+      texte: "Un besoin qu'aucun module ne couvre ? Nous construisons le module et l'ajoutons à votre ERX.",
     },
   ] as OngletTexte[],
 };
@@ -306,7 +306,7 @@ export const OFFRE: Colonne[] = [
     points: [
       "Votre besoin, étudié avec vous",
       "Un module construit pour vous",
-      "Ajouté à votre ERP",
+      "Ajouté à votre ERX",
       "Son rôle et son prix, écrits d'avance",
     ],
   },
@@ -324,22 +324,22 @@ export const QUESTIONS = {
     {
       id: "omega",
       q: "Qu'est-ce qu'Omega ?",
-      r: "Un ERP, édité en France. Ventes, achats, stock, banque, comptabilité et documents y partagent les mêmes données. L'IA le paramètre pour votre activité, puis des agents y font le travail répétitif : relances, demandes clients, factures fournisseurs, clients inactifs. Si un module vous manque, nous le construisons.",
+      r: "Un ERX, édité en France. Ventes, achats, stock, banque, comptabilité et documents y partagent les mêmes données. L'IA le paramètre pour votre activité, puis des agents y font le travail répétitif : relances, demandes clients, factures fournisseurs, clients inactifs. Si un module vous manque, nous le construisons.",
     },
     {
       id: "erp",
       q: "En quoi est-ce différent d'un ERP classique ?",
-      r: "Sur trois points. Il remplace votre logiciel de gestion et les outils autour par un seul ERP. Il est déployé par nos modèles d'IA : vous décrivez votre activité, l'IA paramètre les modules, la TVA et le plan comptable, et votre expert-comptable vérifie. Et des agents y font le travail répétitif, sous votre validation.",
+      r: "Omega est un ERX, le nom que le cabinet Gartner a donné en 2026 à la génération qui suit l'ERP : un ERP enregistre les ventes, les achats et la comptabilité, un ERX fait aussi une partie du travail. Concrètement, cela change trois choses. Omega remplace votre logiciel de gestion et les outils autour. Il est déployé par nos modèles d'IA : vous décrivez votre activité, l'IA paramètre les modules, la TVA et le plan comptable, et votre expert-comptable vérifie. Et des agents y font le travail répétitif, sous votre validation.",
     },
     {
       id: "outils",
       q: "Faut-il changer nos outils ?",
-      r: "C'est vous qui choisissez. Omega peut devenir votre ERP : nous reprenons alors les données de votre logiciel actuel. Ou commencer par des agents branchés sur vos outils : Gmail, WhatsApp, Google Sheets, Google Drive, Sage, QuickBooks, HubSpot et d'autres.",
+      r: "C'est vous qui choisissez. Omega peut devenir votre ERX : nous reprenons alors les données de votre logiciel actuel. Ou commencer par des agents branchés sur vos outils : Gmail, WhatsApp, Google Sheets, Google Drive, Sage, QuickBooks, HubSpot et d'autres.",
     },
     {
       id: "installation",
       q: "Qui s'occupe de l'installation ?",
-      r: "Nous nous en chargeons du début à la fin, en deux semaines à un mois environ. L'IA paramètre l'ERP à partir de ce que vous lui décrivez. Nous reprenons vos données, puis votre expert-comptable vérifie le paramétrage avant le démarrage.",
+      r: "Nous nous en chargeons du début à la fin, en deux semaines à un mois environ. L'IA paramètre l'ERX à partir de ce que vous lui décrivez. Nous reprenons vos données, puis votre expert-comptable vérifie le paramétrage avant le démarrage.",
     },
     {
       id: "donnees",
@@ -348,8 +348,8 @@ export const QUESTIONS = {
     },
     {
       id: "prix",
-      q: "Combien coûte l'ERP\u00a0?",
-      r: "L'ERP se paie au mois et par utilisateur, dès le premier et sans minimum. Les six modules sont inclus. Nous ne prenons aucun pourcentage sur vos encaissements. Les automatisations se prennent par pack\u00a0: l'installation se paie une fois, puis l'IA se paie à la pièce. Le prix se fixe pendant l'audit, sur le nombre de personnes et sur vos volumes, et il est écrit dans votre proposition.",
+      q: "Combien coûte l'ERX\u00a0?",
+      r: "L'ERX se paie au mois et par utilisateur, dès le premier et sans minimum. Les six modules sont inclus. Nous ne prenons aucun pourcentage sur vos encaissements. Les automatisations se prennent par pack\u00a0: l'installation se paie une fois, puis l'IA se paie à la pièce. Le prix se fixe pendant l'audit, sur le nombre de personnes et sur vos volumes, et il est écrit dans votre proposition.",
     },
   ],
 };
@@ -368,7 +368,7 @@ export const APPEL = {
     },
     {
       fort: "Ou par les tarifs.",
-      texte: "L'ERP se paie au mois et par utilisateur, dès le premier. Le prix se fixe à l'audit.",
+      texte: "L'ERX se paie au mois et par utilisateur, dès le premier. Le prix se fixe à l'audit.",
       bouton: { libelle: "Voir les tarifs", href: TARIFS } as Bouton,
     },
   ],
@@ -384,7 +384,7 @@ export const APPEL = {
    sont des exemples : un négoce de matériel électrique. */
 export const ECRANS = {
   tableau:
-    "Exemple d'écran : le tableau de bord de l'ERP, avec les ventes du mois, ce qui reste à encaisser et à payer, le solde en banque, les tâches du jour et les dernières pièces.",
+    "Exemple d'écran : le tableau de bord de l'ERX, avec les ventes du mois, ce qui reste à encaisser et à payer, le solde en banque, les tâches du jour et les dernières pièces.",
   devis: "Exemple d'écran : un devis en cours de rédaction, avec ses lignes, son total et l'état du stock.",
   commande: "Exemple d'écran : un bon de commande envoyé à un fournisseur, avec sa livraison attendue.",
   article: "Exemple d'écran : la fiche d'un article, son stock par dépôt et ses derniers mouvements.",

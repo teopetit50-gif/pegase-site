@@ -42,13 +42,15 @@ import SxComportements from "@/components/accueil-sx/SxComportements";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
-  /* 26/11 (Teo) — on garde le terme ERP ; textes calqués sur la façon
+  /* 10/12 (Teo) — Omega est un ERX, partout sur le site : « ERP » ne
+     désigne plus que le logiciel actuel du client, ou sert à expliquer la
+     différence (FAQ). 26/11 (Teo) — on gardait le terme ERP ; textes calqués sur la façon
      d'écrire des ERP IA américains (Light, Campfire, Rillet) et de Dust :
      titre = la catégorie et le gain, sous-titre = ce qu'on remplace, qui
      travaille, qui valide. Correspondances : outils/sx/refonte-erx.json. */
-  title: "Omega.AI | Toute votre gestion dans un seul ERP",
+  title: "Omega.AI | Toute votre gestion dans un seul ERX",
   description:
-    "Remplacez votre logiciel de gestion et les outils autour par un seul ERP : ventes, achats, stock, banque, comptabilité. Les agents IA font le travail, vous validez. Déployé par notre IA en deux semaines à un mois environ. Audit de 30 minutes offert.",
+    "Remplacez votre logiciel de gestion et les outils autour par un seul ERX : ventes, achats, stock, banque, comptabilité. Les agents IA font le travail, vous validez. Déployé par notre IA en deux semaines à un mois environ. Audit de 30 minutes offert.",
 };
 
 export default function Home() {

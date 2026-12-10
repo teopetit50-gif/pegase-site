@@ -24,7 +24,7 @@ export default function SxTarifs() {
               </span>
             </h2>
             <p className={"platform-lede"}>
-              {"L'ERP comprend tous les modules et se paie au mois, par utilisateur. Les automatisations se prennent par pack : l'installation se paie une fois, puis l'IA se paie à la pièce. Chaque prix se fixe pendant l'audit, sur le nombre de personnes et sur vos volumes."}
+              {"L'ERX comprend tous les modules et se paie au mois, par utilisateur. Les automatisations se prennent par pack : l'installation se paie une fois, puis l'IA se paie à la pièce. Chaque prix se fixe pendant l'audit, sur le nombre de personnes et sur vos volumes."}
             </p>
           </div>
         </header>
@@ -160,7 +160,7 @@ export default function SxTarifs() {
               </span>
             </div>
             <p className={"pr-desc"}>
-              {"Toute votre gestion dans un seul ERP, configuré pour votre activité."}
+              {"Toute votre gestion dans un seul ERX, configuré pour votre activité."}
             </p>
             <div className={"pr-price"}>
               <p className={"pr-amount"}>

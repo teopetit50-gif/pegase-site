@@ -178,9 +178,9 @@ export const metadata: Metadata = {
      remplace juste le contenu ») — la page ne présente plus quatre systèmes
      à part mais le logiciel de gestion et ses modules. Aucune structure ni
      aucun style ne change : seuls les textes, à longueur égale. */
-  title: "L'ERP et ses modules | Omega.AI",
+  title: "L'ERX et ses modules | Omega.AI",
   description:
-    "Omega, l'ERP déployé par l'IA : ventes, achats, stock, banque, comptabilité et documents, avec des agents pour les relances, les clients inactifs, les demandes et les factures fournisseurs. Vous validez ce qui part.",
+    "Omega, l'ERX déployé par l'IA : ventes, achats, stock, banque, comptabilité et documents, avec des agents pour les relances, les clients inactifs, les demandes et les factures fournisseurs. Vous validez ce qui part.",
 };
 
 /* ─────────────────────────────────────────────────────────────────────
@@ -493,8 +493,8 @@ export default function OffresPage() {
             <EnTeteSection
               niveau={1}
               haut
-              pastille="ERP"
-              titre="Un seul ERP."
+              pastille="ERX"
+              titre="Un seul ERX."
               chapo="Ventes, achats, stock, banque, comptabilité et documents, sur les mêmes données. Les agents font le travail, vous validez."
               actions={
                 <Bouton href="/reserver-un-audit" icone="chevron">
@@ -588,7 +588,7 @@ export default function OffresPage() {
                 <h2 className="ch-titre">
                   Il vous manque un module&nbsp;?
                   <br />
-                  <span>Nous le construisons dans votre ERP.</span>
+                  <span>Nous le construisons dans votre ERX.</span>
                 </h2>
                 <div className="ch-actions">
                   <Bouton href="/offres/sur-mesure" icone="chevron">

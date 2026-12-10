@@ -152,7 +152,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/offres/sur-mesure" },
   title: "Sur mesure | Omega.AI",
   description:
-    "Il vous manque un module ? Omega.AI le construit, l'ajoute à votre ERP ou le branche sur vos outils. Ce qu'il fait et son prix sont écrits avant de commencer.",
+    "Il vous manque un module ? Omega.AI le construit, l'ajoute à votre ERX ou le branche sur vos outils. Ce qu'il fait et son prix sont écrits avant de commencer.",
 };
 
 /* La fiche garde la structure `Fiche` du catalogue, champ pour champ :
@@ -174,9 +174,9 @@ const FICHE: Fiche = {
   },
 
   fonctionnement: [
-    "L'ERP Omega couvre la gestion courante, et ses quatre agents traitent les processus que presque toutes les entreprises partagent : encaissements, réactivation commerciale, demandes entrantes, factures fournisseurs. Le sur-mesure commence là où votre processus le plus coûteux vous est propre, et où aucun produit standard ne le traite sans le déformer.",
+    "L'ERX Omega couvre la gestion courante, et ses quatre agents traitent les processus que presque toutes les entreprises partagent : encaissements, réactivation commerciale, demandes entrantes, factures fournisseurs. Le sur-mesure commence là où votre processus le plus coûteux vous est propre, et où aucun produit standard ne le traite sans le déformer.",
     "Une application complète avec ses écrans et ses données, un pont entre deux outils, un contrôle que personne n'a le temps de faire, la lecture de documents, un tableau de bord à jour en continu, un assistant qui répond sur vos procédures. Si la tâche se fait à la main et suit des règles écrites, nous construisons le module qui la prend en charge.",
-    "Nous partons de votre processus réel. Nous écrivons les règles avec vous, fixons ce qui s'exécute seul et ce qui attend votre validation, puis le module rejoint votre ERP ou se branche sur vos outils. Un périmètre restreint d'abord, mesuré, puis élargi.",
+    "Nous partons de votre processus réel. Nous écrivons les règles avec vous, fixons ce qui s'exécute seul et ce qui attend votre validation, puis le module rejoint votre ERX ou se branche sur vos outils. Un périmètre restreint d'abord, mesuré, puis élargi.",
   ],
 
   points: [
@@ -409,9 +409,9 @@ const EXEMPLES: Cas[] = [
     visuel: <CroquisSuivi />,
     titre: FICHE.demo.type === "list" ? FICHE.demo.items[2].text : "",
     texte:
-      "Un module avec ses écrans, ses données et ses droits, ajouté à votre ERP Omega.",
+      "Un module avec ses écrans, ses données et ses droits, ajouté à votre ERX Omega.",
     legende: "Application sur mesure",
-    sousLegende: "Ajouté à votre ERP ou branché sur vos outils",
+    sousLegende: "Ajouté à votre ERX ou branché sur vos outils",
     mesures: [
       { value: "1", label: "Module", sub: "Écrans, données et droits" },
       { value: "Semaines", label: "Ordre de grandeur", sub: "Le délai exact est écrit avant de commencer" },
@@ -653,7 +653,7 @@ export default function SurMesurePage() {
               <div className="sm-citation__texte">
                 <Pastille>Ce que le logiciel ne couvre pas</Pastille>
                 <p className="sm-citation__phrase">
-                  «&nbsp;Le sur-mesure commence là où l&apos;ERP s&apos;arrête&nbsp;: quand la tâche qui vous coûte le plus est propre à votre entreprise, et qu&apos;aucun produit standard ne la traite sans la déformer.&nbsp;»
+                  «&nbsp;Le sur-mesure commence là où l&apos;ERX s&apos;arrête&nbsp;: quand la tâche qui vous coûte le plus est propre à votre entreprise, et qu&apos;aucun produit standard ne la traite sans la déformer.&nbsp;»
                 </p>
                 <div className="sm-citation__signature">
                   <span className="sm-citation__nom">Omega.AI</span>
@@ -700,7 +700,7 @@ export default function SurMesurePage() {
           <Section>
             <EnTeteSection
               pastille="Ce que vous obtenez"
-              titre="Un module de plus, dans le même ERP."
+              titre="Un module de plus, dans le même ERX."
               chapo={fr(
                 "Il s'ajoute à côté des autres. Même validation, même journal, mêmes droits par service."
               )}
@@ -753,7 +753,7 @@ export default function SurMesurePage() {
           <Section>
             <EnTeteSection
               pastille="Les agents"
-              titre="Les quatre agents de l'ERP."
+              titre="Les quatre agents de l'ERX."
               chapo={fr(
                 "Relances, demandes clients, factures fournisseurs, clients inactifs : quatre agents s'en chargent."
               )}

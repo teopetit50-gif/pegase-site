@@ -13,7 +13,7 @@ export default function SxPlateforme() {
         <header className={"platform-intro platform-intro-split"} data-gutter-guide={"bottom"}>
           <div>
             <span className={"platform-eyebrow"}>
-              {"ERP"}
+              {"ERX"}
             </span>
             <h2>
               {"Votre gestion, prise en charge."}
@@ -29,7 +29,7 @@ export default function SxPlateforme() {
           <img src={"/logo-pegase.png"} alt={""} aria-hidden={"true"} width={512} height={512} loading={"lazy"} decoding={"async"} className={"platform-intro-logo"} />
         </header>
         <div className={"platform-layout"}>
-          <nav className={"platform-nav"} aria-label={"Ce que fait l'ERP"} data-gutter-guide={"bottom"}>
+          <nav className={"platform-nav"} aria-label={"Ce que fait l'ERX"} data-gutter-guide={"bottom"}>
             <a href={"#platform-payroll"} className={"is-active"} aria-current={"step"}>
               {"Relancer les impayés"}
             </a>

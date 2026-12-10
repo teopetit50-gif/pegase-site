@@ -67,7 +67,7 @@ export const AUDIT = "/reserver-un-audit";
 export const HERO = {
   titre: "Le logiciel de gestion où l'IA travaille pour vous",
   chapo:
-    "Omega est un ERP : ventes, achats, stock, banque et comptabilité au même endroit. L'IA l'adapte à votre activité et fait le travail répétitif. Vous validez.",
+    "Omega est un ERX : ventes, achats, stock, banque et comptabilité au même endroit. L'IA l'adapte à votre activité et fait le travail répétitif. Vous validez.",
   bouton: "Réserver un audit offert",
 };
 
@@ -481,7 +481,7 @@ export const FAQ: Question[] = [
     id: "omega",
     cat: "Général",
     q: "Qu'est-ce qu'Omega ?",
-    r: "Omega est un éditeur de logiciels français. Nous faisons un logiciel de gestion, un ERP : ventes, achats, stock, banque, comptabilité et documents au même endroit. L'IA l'adapte à votre activité. Des agents y font le travail répétitif : relances, demandes clients, factures fournisseurs, clients inactifs. Sept métiers ont leur module, et nous construisons sur mesure ce qui vous manque.",
+    r: "Omega est un éditeur de logiciels français. Nous faisons un logiciel de gestion, un ERX : ventes, achats, stock, banque, comptabilité et documents au même endroit. L'IA l'adapte à votre activité. Des agents y font le travail répétitif : relances, demandes clients, factures fournisseurs, clients inactifs. Sept métiers ont leur module, et nous construisons sur mesure ce qui vous manque.",
   },
   {
     id: "erp",

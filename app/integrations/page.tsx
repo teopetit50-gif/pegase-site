@@ -125,7 +125,7 @@ const ACCES = [
 const QUESTIONS: QuestionFaq[] = [
   {
     q: "Faut-il changer de logiciel pour utiliser Omega ?",
-    r: "Non. Les agents se branchent sur les outils que vous avez déjà. Si vous préférez faire d'Omega votre ERP, nous reprenons vos données : clients, factures, historique.",
+    r: "Non. Les agents se branchent sur les outils que vous avez déjà. Si vous préférez faire d'Omega votre ERX, nous reprenons vos données : clients, factures, historique.",
   },
   {
     q: "Mon outil n'est pas dans la liste. Que se passe-t-il ?",
@@ -164,7 +164,7 @@ export default function Integrations() {
               suite="Le vôtre aussi, s'il manque."
               chapo={
                 <>
-                  Messagerie, banque, comptabilité, boutique, CRM&nbsp;: Omega lit et écrit là où vos équipes travaillent déjà. Si Omega devient votre ERP, nous reprenons votre historique. Vos données sont stockées à Paris, en France, dans un espace chiffré.
+                  Messagerie, banque, comptabilité, boutique, CRM&nbsp;: Omega lit et écrit là où vos équipes travaillent déjà. Si Omega devient votre ERX, nous reprenons votre historique. Vos données sont stockées à Paris, en France, dans un espace chiffré.
                 </>
               }
               actions={

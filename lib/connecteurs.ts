@@ -224,7 +224,7 @@ const TABLEURS: Connecteur[] = [
     sigle: "X",
     essentiel: true,
     famille: "Tableurs et fichiers",
-    role: "Omega lit vos fichiers et les tient à jour, ou les reprend dans l'ERP le jour où vous basculez.",
+    role: "Omega lit vos fichiers et les tient à jour, ou les reprend dans l'ERX le jour où vous basculez.",
     motsCles: "tableur microsoft 365 office xlsx csv",
   },
   {
@@ -418,7 +418,7 @@ const ERP: Connecteur[] = [
     nom: "Cegid",
     sigle: "Cg",
     famille: "ERP et gestion",
-    role: "Données comptables et commerciales lues, ou reprises si Omega devient votre ERP.",
+    role: "Données comptables et commerciales lues, ou reprises si Omega devient votre ERX.",
     motsCles: "erp gestion comptable",
   },
 ];

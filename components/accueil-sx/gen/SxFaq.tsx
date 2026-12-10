@@ -52,7 +52,7 @@ export default function SxFaq() {
             <div className={"faq-panel"} id={"_R_ltavb_-a7"} role={"region"} aria-labelledby={"_R_ltavb_-q7"}>
               <div>
                 <p>
-                  {"Sur trois points. Il remplace votre logiciel de gestion et les outils autour par un seul ERP. Des agents IA y font le travail : relances, saisie des factures, contrôle des paiements, réponses aux clients, sous votre validation. Et il est déployé par nos modèles d'IA, bien plus vite et pour bien moins cher qu'avec un intégrateur."}
+                  {"Omega est un ERX, le nom que le cabinet Gartner a donné en 2026 à la génération qui suit l'ERP : un ERP enregistre les ventes, les achats et la comptabilité, un ERX fait aussi une partie du travail. Concrètement, cela change trois choses. Omega remplace votre logiciel de gestion et les outils autour. Des agents IA y font le travail : relances, saisie des factures, contrôle des paiements, réponses aux clients, sous votre validation. Et il est déployé par nos modèles d'IA, bien plus vite et pour bien moins cher qu'avec un intégrateur."}
                 </p>
               </div>
             </div>
@@ -71,7 +71,7 @@ export default function SxFaq() {
             <div className={"faq-panel"} id={"_R_ltavb_-a0"} role={"region"} aria-labelledby={"_R_ltavb_-q0"} inert={true}>
               <div>
                 <p>
-                  {"Le prix dépend de trois choses : le nombre de personnes qui utilisent l'ERP, les automatisations retenues et le volume que l'IA traite. L'ERP se paie au mois et par utilisateur, l'installation d'un pack une seule fois, puis l'IA à la pièce. Nous relevons ces trois chiffres pendant l'audit, qui est offert, puis vous recevez une proposition écrite, prix compris, avant tout engagement."}
+                  {"Le prix dépend de trois choses : le nombre de personnes qui utilisent l'ERX, les automatisations retenues et le volume que l'IA traite. L'ERX se paie au mois et par utilisateur, l'installation d'un pack une seule fois, puis l'IA à la pièce. Nous relevons ces trois chiffres pendant l'audit, qui est offert, puis vous recevez une proposition écrite, prix compris, avant tout engagement."}
                 </p>
               </div>
             </div>
@@ -109,7 +109,7 @@ export default function SxFaq() {
             <div className={"faq-panel"} id={"_R_ltavb_-a2"} role={"region"} aria-labelledby={"_R_ltavb_-q2"} inert={true}>
               <div>
                 <p>
-                  {"Comptez deux semaines à un mois. Nos modèles d'IA paramètrent l'ERP et reprennent vos clients, vos articles, vos factures en cours et vos soldes, puis votre expert-comptable vérifie le paramétrage avant le démarrage."}
+                  {"Comptez deux semaines à un mois. Nos modèles d'IA paramètrent l'ERX et reprennent vos clients, vos articles, vos factures en cours et vos soldes, puis votre expert-comptable vérifie le paramétrage avant le démarrage."}
                 </p>
               </div>
             </div>
@@ -185,7 +185,7 @@ export default function SxFaq() {
             <div className={"faq-panel"} id={"_R_ltavb_-a6"} role={"region"} aria-labelledby={"_R_ltavb_-q6"} inert={true}>
               <div>
                 <p>
-                  {"Oui. Pendant l'audit, nous regardons comment vous travaillez. Vous repartez avec une proposition écrite, prix compris, et le module s'ajoute à votre ERP."}
+                  {"Oui. Pendant l'audit, nous regardons comment vous travaillez. Vous repartez avec une proposition écrite, prix compris, et le module s'ajoute à votre ERX."}
                 </p>
               </div>
             </div>
