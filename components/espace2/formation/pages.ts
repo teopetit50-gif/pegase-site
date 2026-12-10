@@ -195,7 +195,7 @@ export const PAGES: Record<string, PageFormation> = {
         niveau: 2,
         blocs: [
           {
-            p: `Votre espace est chiffré, hébergé dans l'Union européenne et séparé de celui des autres clients. Depuis les [réglages](${E}/reglages), vous exportez votre journal ou toutes vos données à tout moment.`,
+            p: `Votre espace est chiffré, hébergé à Paris, en France, et séparé de celui des autres clients. Depuis les [réglages](${E}/reglages), vous exportez votre journal ou toutes vos données à tout moment.`,
           },
         ],
       },

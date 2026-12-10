@@ -345,7 +345,7 @@ export default function GabaritFrise({
             <div data-reveal className="gfr-bloc">
               <h3 className="o-h5">Vos données restent chez vous</h3>
               <p className="o-body gfr-bloc-texte">
-                Chaque entreprise dispose d&apos;un espace chiffré et distinct, hébergé dans l&apos;Union européenne. Seul le strict nécessaire est transmis aux modèles, tâche par tâche.
+                Chaque entreprise dispose d&apos;un espace chiffré et distinct, hébergé à Paris, en France. Seul le strict nécessaire est transmis aux modèles, tâche par tâche.
               </p>
             </div>
             <div data-reveal className="gfr-bloc">

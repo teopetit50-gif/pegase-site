@@ -93,7 +93,7 @@ export default function FeatureSection({
                 <div className="flex flex-col gap-2.5">
                   {[
                     "Modèles de dernière génération",
-                    "Vos données hébergées dans l'Union européenne",
+                    "Vos données stockées à Paris, en France",
                     "Aucun entraînement sur ce que vous nous confiez",
                   ].map((l) => (
                     <span key={l} className="flex items-center gap-2.5">

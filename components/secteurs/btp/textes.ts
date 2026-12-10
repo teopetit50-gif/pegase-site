@@ -199,7 +199,7 @@ export const FORMULES = {
       { name: "Chefs d'équipe", description: "Ils n'installent aucune application et écrivent comme d'habitude.", values: { demarrage: "Sans limite", chantiers: "Sans limite", entreprise: "Sans limite" } },
       { name: "Rôles et droits", description: "Vous décidez qui valide un avenant et qui voit les prix.", values: { demarrage: false, chantiers: true, entreprise: true } },
       { name: "Journal des validations", description: "Le journal garde la trace de chaque validation, avec son auteur et son heure.", values: { demarrage: false, chantiers: true, entreprise: true } },
-      { name: "Données dans l'Union européenne", description: "Vos données sont hébergées dans l'Union européenne.", values: { demarrage: true, chantiers: true, entreprise: true } },
+      { name: "Données à Paris, en France", description: "Vos données sont hébergées à Paris, en France.", values: { demarrage: true, chantiers: true, entreprise: true } },
     ] },
     /* 10/11/2026 — sur le site dédié à Daliro, c'est Daliro qui parle, pas Omega (components/espace2/portail.ts) */
     { title: "Accompagnement", description: MARQUE_SITE ? "Nous mettons Daliro en service et suivons votre compte." : "Omega met Daliro en service et suit votre compte.", features: [
@@ -234,7 +234,7 @@ export const FAQ = {
     { id: "formules", label: "Formules", items: [
       { question: "Quel est le prix\u00a0?", answer: "Le prix dépend du nombre de chantiers ouverts et des fonctions retenues. Il est fixé pendant l'audit, sur vos chantiers réels, avant tout engagement." },
       { question: "Comment se passe l'audit\u00a0?", answer: "Nous examinons les devis, le planning et les échanges d'un ou deux chantiers en cours. Vous repartez avec ce que nous y avons relevé, que vous poursuiviez ou non." },
-      { question: "Où sont hébergées les données\u00a0?", answer: "Vos données sont hébergées dans l'Union européenne. Daliro lit vos fichiers sans jamais les modifier." },
+      { question: "Où sont hébergées les données\u00a0?", answer: "Vos données sont hébergées à Paris, en France. Daliro lit vos fichiers sans jamais les modifier." },
       { question: "Qui édite Daliro\u00a0?", answer: MARQUE_SITE ? "Daliro est conçu et développé en France, par une équipe qui déploie des systèmes d'automatisation dans les entreprises du bâtiment." : "Daliro est conçu et développé en France par Omega, qui déploie des systèmes d'automatisation dans les entreprises et les groupes." },
     ] },
   ],

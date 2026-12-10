@@ -376,7 +376,7 @@ export const FICHES: Record<string, Fiche> = {
       },
       {
         q: "Où sont stockées mes factures ?",
-        a: "Dans le logiciel Omega ou sur le Drive de votre entreprise, dans des dossiers à votre nom. La lecture des pièces transite par votre espace dédié (chiffré, hébergé dans l'Union européenne) et rien n'est réutilisé à d'autres fins.",
+        a: "Dans le logiciel Omega ou sur le Drive de votre entreprise, dans des dossiers à votre nom. Votre espace dédié est chiffré et stocké à Paris, en France, et rien de ce qui y est lu n'est réutilisé à d'autres fins.",
       },
     ],
     demo: {

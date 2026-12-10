@@ -304,7 +304,7 @@ export const DONNEES = {
   surtitre: "Vos données",
   titre: "Elles restent les vôtres",
   texte:
-    "Un espace dédié à votre entreprise, chiffré, hébergé dans l'Union européenne. Export complet et suppression sur demande.",
+    "Un espace dédié à votre entreprise, chiffré, hébergé à Paris, en France. Export complet et suppression sur demande.",
 };
 
 /* des engagements vérifiables, tous publiés sur /tarifs
@@ -529,7 +529,7 @@ export const FAQ: Question[] = [
     id: "donnees",
     cat: "Sécurité",
     q: "Où sont mes données ?",
-    r: "Dans un espace dédié à votre entreprise, chiffré, hébergé dans l'Union européenne et jamais mélangé à celui d'un autre client. L'IA ne reçoit que le strict nécessaire à chaque tâche, et rien n'est réutilisé à d'autres fins.",
+    r: "Dans un espace dédié à votre entreprise, chiffré, hébergé à Paris, en France, et jamais mélangé à celui d'un autre client. L'IA ne reçoit que le strict nécessaire à chaque tâche, et rien n'est réutilisé à d'autres fins.",
   },
   {
     id: "accord",

@@ -437,7 +437,7 @@ export const FRANCAIS = {
       icone: "donnees" as const,
       titre: "Vos clients restent les vôtres",
       texte:
-        "Hébergées dans l'Union européenne, jamais revendues. La liste des prestataires est annexée au contrat. Si vous arrêtez, tout vous est rendu, puis effacé.",
+        "Leurs données sont stockées à Paris, en France, et jamais revendues. La liste des prestataires est annexée au contrat. Si vous arrêtez, tout vous est rendu, puis effacé.",
     },
   ],
 };

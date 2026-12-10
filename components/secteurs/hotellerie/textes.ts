@@ -207,7 +207,7 @@ export const FORMULES = {
       { name: "Signalements par message vocal", description: "« La climatisation de la 14 fuit »\u00a0: le vocal d'une femme de chambre devient une demande d'intervention, et la chambre est bloquée si besoin.", values: { demarrage: false, chantiers: true, entreprise: true } },
       { name: "Vous décidez de ce qui part", description: "Vous choisissez ce qui part seul et ce qui attend votre validation.", values: { demarrage: true, chantiers: true, entreprise: true } },
       { name: "Plusieurs établissements", description: "Un seul tableau pour tous vos hôtels, une page par établissement.", values: { demarrage: false, chantiers: false, entreprise: true } },
-      { name: "Données dans l'Union européenne", description: "Vos données sont hébergées dans l'Union européenne.", values: { demarrage: true, chantiers: true, entreprise: true } },
+      { name: "Données à Paris, en France", description: "Vos données sont hébergées à Paris, en France.", values: { demarrage: true, chantiers: true, entreprise: true } },
     ] },
     { title: "Accompagnement", description: "Omega met Ostelo en service et suit votre compte.", features: [
       { name: "Installation par Omega", description: "Nous raccordons votre logiciel de réservation, vos boîtes mail et votre WhatsApp.", values: { demarrage: true, chantiers: true, entreprise: true } },
@@ -242,7 +242,7 @@ export const FAQ = {
     { id: "formules", label: "Formules", items: [
       { question: "Quel est le prix ?", answer: "Le prix dépend du nombre de chambres, des canaux suivis et des fonctions retenues. Il est fixé pendant l'audit, sur vos réservations réelles, avant tout engagement." },
       { question: "Comment se passe l'audit ?", answer: "Nous examinons un mois de vos demandes, de vos annulations, de vos notes et de vos factures de plateformes. Vous repartez avec ce que nous y avons relevé\u00a0: commissions facturées à tort, demandes restées sans réponse, chambres non revendues, extras absents des notes, que vous poursuiviez ou non." },
-      { question: "Où sont hébergées les données ?", answer: "Vos données sont hébergées dans l'Union européenne. Ostelo lit votre logiciel de réservation sans jamais rien y modifier sans validation." },
+      { question: "Où sont hébergées les données ?", answer: "Vos données sont hébergées à Paris, en France. Ostelo lit votre logiciel de réservation sans jamais rien y modifier sans validation." },
       { question: "Qui édite Ostelo ?", answer: "Ostelo est conçu et développé en France par Omega, qui déploie des systèmes d'automatisation dans les entreprises et les groupes." },
     ] },
   ],

@@ -408,13 +408,13 @@ export function Bienvenue({ suite, email, depart, exemple = false }: Props) {
                         </button>
                         <p className="flex items-center justify-center gap-2 pt-3 text-center text-[14px] text-[var(--bv-texte-3)]">
                           <Lock className="size-3.5 shrink-0" aria-hidden />
-                          Espace dédié à votre entreprise, chiffré, hébergé dans l&apos;UE
+                          Espace dédié à votre entreprise, séparé de celui des autres clients
                         </p>
                         <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-1 text-[15px] text-[var(--bv-texte-2)]">
                           {(
                             [
                               [ShieldCheck, "RGPD"],
-                              [Globe, "Hébergé UE"],
+                              [Globe, "Hébergé à Paris"],
                               [KeyRound, "Chiffré au repos"],
                             ] as const
                           ).map(([I, b]) => (

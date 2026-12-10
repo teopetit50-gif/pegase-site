@@ -568,7 +568,7 @@ export function MediaValidation() {
 export function MediaLocal() {
   return (
     <div className="flex flex-wrap gap-2.5">
-      {["Hébergé UE", "RGPD", "Chiffré au repos", "Export à tout moment", "Journal d'accès"].map(
+      {["Hébergé à Paris", "RGPD", "Chiffré au repos", "Export à tout moment", "Journal d'accès"].map(
         (b) => (
           <span
             key={b}

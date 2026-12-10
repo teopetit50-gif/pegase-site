@@ -115,7 +115,7 @@ const QUESTIONS = [
   {
     id: "hebergement",
     q: "Où sont hébergés les dossiers\u00a0?",
-    a: "Ils sont hébergés dans l'Union européenne et chiffrés pendant leur transfert comme pendant leur conservation. Ils ne servent à entraîner aucun modèle, et vous pouvez les retirer à tout moment, rapports compris.",
+    a: "Ils sont hébergés à Paris, en France, et chiffrés pendant leur transfert comme pendant leur conservation. Ils ne servent à entraîner aucun modèle, et vous pouvez les retirer à tout moment, rapports compris.",
   },
   {
     id: "essai",

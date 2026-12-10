@@ -603,7 +603,7 @@ export function MaqJournal() {
 export function MaqLocal() {
   return (
     <div className="flex flex-wrap gap-2.5">
-      {["Espace dédié par client", "Hébergé UE", "RGPD", "Chiffré au repos", "Export à tout moment", "Journal d'accès"].map(
+      {["Espace dédié par client", "Hébergé à Paris", "RGPD", "Chiffré au repos", "Export à tout moment", "Journal d'accès"].map(
         (b) => (
           <span
             key={b}

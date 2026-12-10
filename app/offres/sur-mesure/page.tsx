@@ -243,7 +243,7 @@ const FICHE: Fiche = {
     },
     {
       q: "À qui appartient ce qui est construit\u00a0?",
-      a: "Les données restent les vôtres dans tous les cas, comme pour les systèmes du catalogue\u00a0: hébergement dans l'Union européenne, export et suppression sur demande. Les conditions de propriété et de reprise du système lui-même sont fixées au devis, avant la construction.",
+      a: "Les données restent les vôtres dans tous les cas, comme pour les systèmes du catalogue\u00a0: hébergement à Paris, en France\u00a0; export et suppression sur demande. Les conditions de propriété et de reprise du système lui-même sont fixées au devis, avant la construction.",
     },
   ],
 

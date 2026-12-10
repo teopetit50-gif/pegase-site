@@ -27,7 +27,7 @@ export const HERO = {
   lignes: ["Chaque pièce de l'opération,", "vérifiée du permis à la réception"],
   texte:
     "Lorani lit toutes les pièces de l'opération, planches, CCTP, DPGF, offres, fiches techniques, situations et PV, et les croise entre elles et avec les règles françaises. Vous recevez chaque incohérence avec la page, la valeur lue et la correction proposée, et chaque visa, chaque décision reste datée dans un journal opposable.",
-  garanties: ["Sans BIM", "Vos PDF, même scannés", "Une preuve par point", "Hébergé dans l'UE"],
+  garanties: ["Sans BIM", "Vos PDF, même scannés", "Une preuve par point", "Hébergé à Paris"],
   audit: "Réserver un audit",
   demo: "Voir la démo",
 };
@@ -323,7 +323,7 @@ export const FORMULES = {
         "Checklists de l'agence",
         "Export Excel par lot",
         "Utilisateurs sans supplément",
-        "Hébergement dans l'UE",
+        "Hébergement à Paris",
       ],
     },
     {
@@ -425,7 +425,7 @@ export const QUESTIONS = {
     },
     {
       q: "Où sont hébergés les dossiers ?",
-      r: "Ils sont hébergés dans l'Union européenne et chiffrés pendant leur transfert comme pendant leur conservation. Ils ne servent à entraîner aucun modèle, et vous pouvez les retirer à tout moment, rapports compris.",
+      r: "Ils sont hébergés à Paris, en France, et chiffrés pendant leur transfert comme pendant leur conservation. Ils ne servent à entraîner aucun modèle, et vous pouvez les retirer à tout moment, rapports compris.",
     },
     {
       q: "Comment l'essayer ?",

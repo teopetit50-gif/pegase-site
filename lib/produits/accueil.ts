@@ -464,9 +464,8 @@ export const CIRCUITS_FIGURE = {
 /* ── La bande « produit français » ───────────────────────────────────
    Trois faits vérifiables, et rien de plus. Ce qui est écrit ici est
    aligné sur les mentions légales d'omegaai.fr : entreprise française,
-   droit français, et données hébergées dans l'UNION EUROPÉENNE. Depuis le
-   09/12/2026 (Teo), omegaai.fr précise « stockées à Paris, en France » ;
-   ce bloc garde « Union européenne », qui reste exact.
+   droit français, et données stockées à Paris, en France (Teo,
+   09/12/2026 ; avant, le bloc disait « Union européenne »).
    Et on ne nomme jamais la région : le produit se vend comme français,
    pas comme guadeloupéen (Teo, 15/09). */
 export const FRANCAIS = {
@@ -485,10 +484,9 @@ export const FRANCAIS = {
      prend.
 
      Le contenu, lui, ne bouge pas d'un mot : entreprise française,
-     droit français, hébergement dans l'UNION EUROPÉENNE. Jamais « vos données ne
-     quittent jamais l'Europe » : c'est faux, et c'est un interdit du parc.
-     Le lieu exact (Paris, en France, depuis le 09/12/2026, Teo) s'écrit
-     sur l'accueil et /vos-donnees, pas ici. */
+     droit français, données stockées à Paris, en France (Teo, 09/12/2026).
+     Jamais « vos données ne quittent jamais l'Europe » : c'est faux, et
+     c'est un interdit du parc. */
   titre: "Conçu et suivi en France.",
   faits: [
     {
@@ -499,7 +497,7 @@ export const FRANCAIS = {
     },
     {
       cle: "Données",
-      titre: "Hébergées dans l'Union européenne",
+      titre: "Stockées à Paris, en France",
       texte:
         "Chaque entreprise a son espace isolé. Rien n'est revendu.",
     },

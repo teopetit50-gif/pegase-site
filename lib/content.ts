@@ -443,7 +443,7 @@ export const POSTS: Post[] = [
     cover: "/photos/processeur.jpg",
     title: "RGPD : où sont hébergées vos données chez Omega.AI",
     excerpt:
-      "Un espace dédié par client\u00a0: chiffré, hébergé dans l'Union européenne, jamais mélangé, jamais revendu, effaçable sur demande. Ce que cela change pour une entreprise responsable de son fichier clients.",
+      "Un espace dédié par client\u00a0: chiffré, hébergé à Paris, en France, jamais mélangé, jamais revendu, effaçable sur demande. Ce que cela change pour une entreprise responsable de son fichier clients.",
     body: [
       {
         p: "Automatiser son entreprise, c'est confier à des machines l'accès à ce qu'elle a de plus sensible\u00a0: le fichier clients, les factures, les échanges commerciaux. La question de savoir où ces données transitent et qui peut y accéder n'est pas un détail technique\u00a0: c'est une obligation légale et un choix stratégique.",
@@ -458,7 +458,7 @@ export const POSTS: Post[] = [
       },
       {
         h: "Le choix Omega.AI\u00a0: un espace dédié par client",
-        p: "Chez Omega.AI, chaque entreprise a son espace de données propre\u00a0: chiffré, hébergé dans l'Union européenne, strictement séparé de celui des autres clients. Vous gardez vos outils de tous les jours (messagerie, tableur, WhatsApp), et c'est là que les agents travaillent. Les modèles d'intelligence artificielle utilisés reçoivent le strict nécessaire à chaque tâche, jamais l'intégralité d'un fichier, et rien n'est réutilisé à d'autres fins.",
+        p: "Chez Omega.AI, chaque entreprise a son espace de données propre\u00a0: chiffré, hébergé à Paris, en France, strictement séparé de celui des autres clients. Vous gardez vos outils de tous les jours (messagerie, tableur, WhatsApp), et c'est là que les agents travaillent. Les modèles d'intelligence artificielle utilisés reçoivent le strict nécessaire à chaque tâche, jamais l'intégralité d'un fichier, et rien n'est réutilisé à d'autres fins.",
       },
       {
         h: "Ce que cela change concrètement",

@@ -55,7 +55,7 @@ const CARTES: Carte[] = [
       "Retours de matériel et bons de livraison rapprochés",
       "Avancement lu dans les photos pour la situation",
       "Interlocuteur dédié du début à la fin",
-      "Données hébergées dans l'Union européenne",
+      "Données hébergées à Paris, en France",
     ],
   },
 ];

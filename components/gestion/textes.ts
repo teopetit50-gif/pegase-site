@@ -344,7 +344,7 @@ export const QUESTIONS = {
     {
       id: "donnees",
       q: "Où sont mes données ?",
-      r: "Dans un espace réservé à votre entreprise, chiffré et hébergé dans l'Union européenne. L'IA ne reçoit que le strict nécessaire à chaque tâche. Rien n'est réutilisé.",
+      r: "Dans un espace réservé à votre entreprise, chiffré et hébergé à Paris, en France. L'IA ne reçoit que le strict nécessaire à chaque tâche. Rien n'est réutilisé.",
     },
     {
       id: "prix",

@@ -413,7 +413,7 @@ export default function GabaritHome({
           <div data-reveal className="o-card-plate p-8 sm:p-10">
             <h3 className="o-h5">Vos données restent chez vous</h3>
             <p className="o-body mt-2.5">
-              Chaque entreprise dispose d&apos;un espace chiffré et distinct, hébergé dans l&apos;Union européenne. Seul le strict nécessaire est transmis aux modèles, tâche par tâche.
+              Chaque entreprise dispose d&apos;un espace chiffré et distinct, hébergé à Paris, en France. Seul le strict nécessaire est transmis aux modèles, tâche par tâche.
             </p>
           </div>
           <div data-reveal className="o-card-plate p-8 sm:p-10">

@@ -325,7 +325,7 @@ export const ECRANS = {
       alt: "L'écran Trésorerie\u00a0: la balance âgée de l'encours, par tranche d'ancienneté, avec le délai moyen de règlement.",
     },
   ],
-  preuves: ["Aucun outil à remplacer", "Rien ne part sans vous", "Données hébergées dans l'UE"],
+  preuves: ["Aucun outil à remplacer", "Rien ne part sans vous", "Données hébergées à Paris"],
 } as const;
 
 /* Bande d'indicateurs. Quatre chiffres qui sont des FAITS DE CONCEPTION,
@@ -375,7 +375,7 @@ export const FRANCE = {
         "L'agent est développé en France, par notre propre équipe.",
     },
     {
-      titre: "Vos données sont hébergées dans l'Union européenne",
+      titre: "Vos données sont stockées à Paris, en France",
       texte:
         "Un espace chiffré, réservé à votre entreprise. L'agent n'en extrait que le nécessaire, jamais votre facturier entier.",
     },
@@ -446,7 +446,7 @@ export const QUESTIONS = {
       items: [
         {
           q: "Où vont mes données ?",
-          r: "Dans un espace chiffré, réservé à votre entreprise et hébergé dans l'Union européenne. Pour rédiger un message, l'agent n'envoie au modèle que le strict nécessaire : un client, une facture, un historique.",
+          r: "Dans un espace chiffré, réservé à votre entreprise et hébergé à Paris, en France. Pour rédiger un message, l'agent n'envoie au modèle que le strict nécessaire : un client, une facture, un historique.",
         },
         {
           q: "Un message peut-il partir sans moi ?",

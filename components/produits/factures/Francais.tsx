@@ -17,10 +17,9 @@ import { Drapeau } from "@/components/produits/factures/ui/drapeau";
    · « Conçu en France » — vrai : la conception et le suivi sont faits
      en France. NE PAS nommer la région : le produit se vend comme
      français, pas comme guadeloupéen (Teo, 15/09).
-   · « Hébergé dans l'Union européenne » — vrai. Depuis le 09/12/2026
-     (Teo), les données sont stockées à Paris, en France : omegaai.fr
-     l'écrit (accueil, /vos-donnees, mentions légales). Ce bloc garde
-     « Union européenne », qui reste exact.
+   · « Hébergement : Paris, France » — depuis le 09/12/2026 (Teo), les
+     données sont stockées à Paris, en France : omegaai.fr l'écrit
+     partout (accueil, /vos-donnees, mentions légales, et ce bloc).
    · Il n'est écrit NULLE PART que les données ne quittent jamais
      l'Europe : la lecture des pièces passe par un service qui n'est pas
      hébergé dans l'UE. Tant que ce point n'est pas réglé, ce bloc ne
@@ -29,7 +28,7 @@ import { Drapeau } from "@/components/produits/factures/ui/drapeau";
 
 const FAITS = [
   ["Conception", "France"],
-  ["Hébergement", "Union européenne"],
+  ["Hébergement", "Paris, France"],
   ["Droit applicable", "Français"],
   ["Facturation", "Euros, TVA française"],
 ];
@@ -50,7 +49,7 @@ export default function Francais() {
 
         <p className="max-w-md text-[16px] leading-relaxed text-[#737373] sm:text-lg">
           Vos factures disent ce que vous achetez, à qui, et combien. C&apos;est une raison
-          suffisante de savoir où elles vont.
+          suffisante de savoir où elles sont stockées.
         </p>
 
         <dl className="max-w-md divide-y divide-[#171717]/[0.11] border-y border-[#171717]/[0.11]">

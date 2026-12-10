@@ -36,7 +36,7 @@ export const HERO = {
   titre: "Chaque pièce de l'opération, vérifiée du permis à la réception",
   texte:
     "Lorani lit toutes les pièces de l'opération, planches, CCTP, DPGF, offres, fiches techniques, situations et PV, et les croise entre elles et avec les règles françaises. Vous recevez chaque incohérence avec la page, la valeur lue et la correction proposée, et chaque visa, chaque décision reste datée dans un journal opposable.",
-  garanties: ["Sans BIM", "Vos PDF, même scannés", "Une preuve par point", "Hébergé dans l'UE"],
+  garanties: ["Sans BIM", "Vos PDF, même scannés", "Une preuve par point", "Hébergé à Paris"],
   audit: "Réserver un audit",
   demo: "Voir la démo",
 };

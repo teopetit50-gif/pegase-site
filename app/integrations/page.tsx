@@ -63,7 +63,7 @@ const TOTAL = CONNECTEURS.length;
 export const metadata: Metadata = {
   alternates: { canonical: "/integrations" },
   title: "Intégrations | Omega.AI",
-  description: `Omega se branche sur ${TOTAL} outils : messagerie, banque, comptabilité, CRM, e-commerce. Ceux qui manquent se raccordent sur mesure. Données stockées dans l'UE.`,
+  description: `Omega se branche sur ${TOTAL} outils : messagerie, banque, comptabilité, CRM, e-commerce. Ceux qui manquent se raccordent sur mesure. Données stockées à Paris, en France.`,
 };
 
 /* Les 36 cases du mur, dans l'ordre d'affichage : la première rangée
@@ -141,7 +141,7 @@ const QUESTIONS: QuestionFaq[] = [
   },
   {
     q: "Où vont mes données ?",
-    r: "Elles sont stockées dans un espace chiffré, hébergé dans l'Union européenne et séparé de celui des autres clients. Les modèles d'intelligence artificielle ne reçoivent que le strict nécessaire à chaque tâche. Si vous arrêtez, vous recevez l'export complet.",
+    r: "Elles sont stockées à Paris, en France, dans un espace chiffré et séparé de celui des autres clients. Les modèles d'intelligence artificielle ne reçoivent que le strict nécessaire à chaque tâche. Si vous arrêtez, vous recevez l'export complet.",
   },
   {
     q: "Et si je change d'outil ?",
@@ -164,7 +164,7 @@ export default function Integrations() {
               suite="Le vôtre aussi, s'il manque."
               chapo={
                 <>
-                  Messagerie, banque, comptabilité, boutique, CRM&nbsp;: Omega lit et écrit là où vos équipes travaillent déjà. Si Omega devient votre ERP, nous reprenons votre historique. Vos données sont stockées dans un espace chiffré, hébergé dans l&apos;Union européenne.
+                  Messagerie, banque, comptabilité, boutique, CRM&nbsp;: Omega lit et écrit là où vos équipes travaillent déjà. Si Omega devient votre ERP, nous reprenons votre historique. Vos données sont stockées à Paris, en France, dans un espace chiffré.
                 </>
               }
               actions={

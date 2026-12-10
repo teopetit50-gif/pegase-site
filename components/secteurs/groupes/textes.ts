@@ -284,9 +284,9 @@ export const ACCORDEON = {
       ),
     },
     {
-      titre: "Données en Europe",
+      titre: "Données à Paris ou chez vous",
       texte:
-        "Le plan et ses sources restent dans l'Union européenne ou sur vos propres serveurs, chiffrés, et chaque lecture est inscrite au journal. Aucune donnée du groupe ne sert à entraîner un modèle.",
+        "Le plan et ses sources sont chiffrés et stockés à Paris, en France, ou sur vos propres serveurs, et chaque lecture est inscrite au journal. Aucune donnée du groupe ne sert à entraîner un modèle.",
       lien: { texte: "Où vivent vos données", href: DONNEES },
       ecran: E(
         "systemes-europe",

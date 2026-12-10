@@ -284,7 +284,7 @@ export const FAQ = {
     },
     {
       q: "Où sont mes factures\u00a0?",
-      r: "Sur des serveurs situés dans l'Union européenne. Vos fichiers d'origine sont conservés tels quels, vous pouvez les récupérer ou tout effacer à tout moment.",
+      r: "Elles sont stockées à Paris, en France. Vos fichiers d'origine sont conservés tels quels, vous pouvez les récupérer ou tout effacer à tout moment.",
     },
     {
       q: "L'agent assure-t-il la conformité à la facturation électronique ?",

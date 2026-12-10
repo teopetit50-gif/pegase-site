@@ -12,7 +12,7 @@ import Reveal from "./Reveal";
 
 /* Section « L'infrastructure » (home, monde sombre) — unité de calcul en
    vue éclatée, en illustration. Porte le discours données v3 : espace dédié
-   par client, chiffré, hébergé dans l'UE, export et suppression sur demande ;
+   par client, chiffré, hébergé à Paris, export et suppression sur demande ;
    copy aligné sur l'article rgpd-donnees-locales, rien d'inventé. */
 export default function Machine() {
   return (
@@ -36,7 +36,7 @@ export default function Machine() {
           <Reveal delay={180}>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
               Chaque client Omega.AI a son espace de données dédié : chiffré,
-              hébergé dans l&apos;Union européenne, jamais mélangé avec celui
+              hébergé à Paris, en France, jamais mélangé avec celui
               d&apos;un autre. Vous gardez vos outils de tous les jours ; les
               moteurs travaillent dans cet espace et n&apos;en sortent que pour
               agir là où sont vos clients : votre messagerie, votre WhatsApp.
