@@ -185,6 +185,8 @@ Le site n'a pas de composants de vitrine communs. Il a des **mondes CSS**, chacu
 
 ### 2.4 Les pages `/secteurs/*` et les sites dédiés
 
+> **12/12/2026 :** les sites dédiés sont retirés, code compris (`components/site-dedie/`, `MARQUE_SITE`, les réécritures de `next.config.ts`). Les huit pages métier ne vivent plus que sur omegaai.fr : `app/layout.tsx` rend toujours `Header`, `PageShell` toujours `Footer`, et la ligne « Sur leurs domaines » ci-dessous est sans objet. Le reste de cette section est l'analyse du 25/11.
+
 Les huit pages métier sont les accueils des sites dédiés, chacun sur son propre domaine (`next.config.ts:90-129`). Chacune a son dessin, et parfois sa propre police (Bitter pour Tiroma). **On n'y touche pas.**
 
 Ce qu'elles partagent avec la vitrine :
@@ -238,7 +240,7 @@ Une autre page peut mettre **son propre** écran ou sa photo dans une scène, ma
 
 L'accueil et `sx.css` ne bougent pas : ils restent générés par `convertir.py` et vérifiés par `compare.mjs`.
 
-Le kit **recopie** les valeurs relevées plus haut au lieu d'importer `sx.css`, qui fait 200 Ko. Il est scopé sous une classe racine `.charte` : rien sur `:root`, rien dans `globals.css`. Ni l'espace client ni les sites dédiés ne le voient.
+Le kit **recopie** les valeurs relevées plus haut au lieu d'importer `sx.css`, qui fait 200 Ko. Il est scopé sous une classe racine `.charte` : rien sur `:root`, rien dans `globals.css`. L'espace client ne le voit pas.
 
 **`components/charte/charte.css`**, importé par `Cadre.tsx` :
 
@@ -332,6 +334,8 @@ Les chantiers 1 et 2 passent avant les pages : deux fichiers suffisent à change
 ---
 
 ## 6. Décisions à soumettre à Teo
+
+> 12/12/2026 : les sites dédiés cités aux points 1 et 4 sont retirés ; ces réserves n'ont plus d'objet.
 
 1. **La police.** Google Sans sur toute la vitrine Omega, sans toucher à l'espace client ni aux sites dédiés ? *Recommandation : oui, posée par `Cadre`, page par page. Sans elle, le site ne paraîtra jamais d'une seule main.*
 2. **La barre.** L'en-tête du site prend les mesures, le filet et les deux boutons de la barre de l'accueil, et garde ses menus déroulants ? *Recommandation : oui. Mettre `SxNav` partout ferait perdre les sous-menus et l'entrée « Ressources ».*

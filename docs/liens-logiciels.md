@@ -6,8 +6,15 @@
 > rien. `outils/vercel-ignore.sh` est supprimé, `outils/a-deployer.sh` ne
 > répond plus que `pegase-site2`, et l'action GitHub `sites-dedies.yml`
 > est devenue `deploiement-vercel.yml`, pour omegaai.fr seul. Les six
-> logiciels restent sur omegaai.fr (`/espace2/<logiciel>`). La suite de ce
-> fichier est l'historique.
+> logiciels restent sur omegaai.fr (`/espace2/<logiciel>`).
+>
+> Le même jour, le code qui fabriquait ces sites est retiré à son tour : le
+> dossier `components/site-dedie/`, la variable `NEXT_PUBLIC_PORTAIL` et tout
+> ce qui la lisait (`PORTAIL_DEPLOIEMENT`, `MARQUE_SITE`, les réécritures et
+> redirections de `next.config.ts`), et les douze icônes des six logiciels
+> dans `public/icones/`. omegaai.fr s'affiche comme avant. Pour ajouter un
+> logiciel à l'espace client, seules les étapes 1 et 2 de « Pour en ajouter
+> un » valent encore. La suite de ce fichier est l'historique.
 
 Demande de Teo du 09/11/2026 : chaque logiciel métier a son déploiement
 Vercel à lui, indépendant d'omegaai.fr. Les quatre modules (FILED, CASHD,
