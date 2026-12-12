@@ -1,0 +1,11 @@
+/* Le signe au trait du bloc « Pour aller plus loin » (Voisines.tsx,
+   12/12/2026). `.scb-signe` dessine d'ordinaire le signe d'une offre en
+   masque alpha, par son `::before` : ici l'icône est un vrai SVG, le
+   masque est retiré. */
+.scb .scb-signe.scb-signe-trait {
+  color: #0f1013;
+}
+
+.scb .scb-signe.scb-signe-trait::before {
+  content: none;
+}
