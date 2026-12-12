@@ -166,7 +166,7 @@ export default function ReserverUnAuditPage() {
                 <Scene className="rdv-scene">
                   <blockquote className="rdv-citation">
                     <p>
-                      Un agent ne se justifie que s&apos;il coûte moins cher que le problème qu&apos;il règle. C&apos;est pourquoi nous chiffrons avant de recommander.
+                      Un agent ne se justifie que s&apos;il coûte moins cher que le problème qu&apos;il règle. L&apos;audit sert à le vérifier, sur vos chiffres.
                     </p>
                     <footer className="rdv-signature">
                       <span>{NOM_SITE}</span>
@@ -195,7 +195,7 @@ export default function ReserverUnAuditPage() {
 
           {/* ═══ 2 — la phrase de fin, en bandeau d'appel centré (elle était
                  blanche sur une bande noire, « sur cette page seulement ») ═══ */}
-          <Appel pastille="Le principe de l'audit" titre="Chiffrer d'abord, recommander ensuite." />
+          <Appel pastille="Le principe de l'audit" titre="Nous chiffrons avant de recommander." />
         </div>
       </Cadre>
     </PageShell>
