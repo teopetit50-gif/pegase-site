@@ -19,12 +19,12 @@ export default function SxPlateforme() {
               {"Votre gestion, prise en charge."}
               <br />
               <span>
-                {"Les agents font le travail. Vous gardez la main."}
+                {"Chaque matin, les tâches répétitives sont prêtes."}
               </span>
             </h2>
           </div>
           <p className={"platform-lede"}>
-            {"Un seul espace pour les ventes, les achats, le stock, la banque et la comptabilité. Les agents préparent les relances, traitent les factures et signalent ce qui demande votre attention, et rien ne part sans votre accord."}
+            {"Un seul espace pour les ventes, les achats, le stock, la banque et la comptabilité. Les agents préparent les relances, saisissent les factures et vous signalent ce qui demande une décision. Aucun message ne part avant que vous l'ayez relu."}
           </p>
           <img src={"/logo-pegase.png"} alt={""} aria-hidden={"true"} width={512} height={512} loading={"lazy"} decoding={"async"} className={"platform-intro-logo"} />
         </header>

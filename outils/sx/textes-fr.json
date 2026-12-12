@@ -16,7 +16,7 @@
   "New": "Nouveau",
   "Build custom agents": "Des agents sur mesure",
   "The AI Platform For HR And Payroll": "L'ERP IA pour toute votre gestion",
-  "Synnax is the HR and payroll platform where an AI agent does the work and humans approve the decisions that matter.": "Omega est l'ERP où des agents IA font le travail et où vous validez les décisions qui comptent.",
+  "Synnax is the HR and payroll platform where an AI agent does the work and humans approve the decisions that matter.": "Omega est un ERX : un ERP où des agents IA préparent chaque matin les relances, les réponses aux clients et la saisie des factures.",
   "Get it on Mac": "Réserver un audit",
   "Explore Now": "Voir le logiciel",
   "@Partner logos": "Les modules d'Omega",
@@ -35,8 +35,8 @@
  "s1": {
   "Platform": "ERP",
   "HR and payroll, handled.": "Votre gestion, prise en charge.",
-  "Agents do the work. You stay in control.": "Les agents font le travail. Vous gardez la main.",
-  "One workspace for pay, people and compliance. Agents prepare each run, chase the paperwork and flag what needs you, and nothing goes out without your sign-off.": "Un seul espace pour les ventes, les achats, le stock, la banque et la comptabilité. Les agents préparent les relances, traitent les factures et signalent ce qui demande votre attention, et rien ne part sans votre accord.",
+  "Agents do the work. You stay in control.": "Chaque matin, les tâches répétitives sont prêtes.",
+  "One workspace for pay, people and compliance. Agents prepare each run, chase the paperwork and flag what needs you, and nothing goes out without your sign-off.": "Un seul espace pour les ventes, les achats, le stock, la banque et la comptabilité. Les agents préparent les relances, saisissent les factures et vous signalent ce qui demande une décision. Aucun message ne part avant que vous l'ayez relu.",
   "@Platform capabilities": "Ce que fait l'ERP",
   "Run payroll": "Relancer les impayés",
   "Onboard people": "Traiter les factures",
@@ -741,7 +741,7 @@
  "s11": {
   "Get started": "Commencer",
   "Run your next payroll on Synnax.": "Passez votre gestion sur Omega.",
-  "You approve every change.": "Vous validez chaque action.",
+  "You approve every change.": "Un prix écrit avant tout engagement.",
   "Set up in an afternoon, bring your current payroll across, and let the agent prepare your first run.": "Réservez un audit de 30 minutes, apportez vos données actuelles, et laissez les agents préparer votre premier mois de gestion.",
   "Talk to sales": "Parler à l'équipe",
   "Get started##2": "Réserver un audit offert"

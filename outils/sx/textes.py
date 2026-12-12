@@ -40,7 +40,7 @@ B["hero"] = """Audit de 30 minutes offert, sans engagement.
 Nouveau
 Des agents sur mesure
 L'ERP IA pour toute votre gestion
-Omega est l'ERP où des agents IA font le travail et où vous validez les décisions qui comptent.
+Omega est un ERX : un ERP où des agents IA préparent chaque matin les relances, les réponses aux clients et la saisie des factures.
 Réserver un audit
 Voir le logiciel
 Les modules d'Omega
@@ -58,8 +58,8 @@ Les modules d'Omega
 
 B["s1 Plateforme"] = """ERP
 Votre gestion, prise en charge.
-Les agents font le travail. Vous gardez la main.
-Un seul espace pour les ventes, les achats, le stock, la banque et la comptabilité. Les agents préparent les relances, traitent les factures et signalent ce qui demande votre attention, et rien ne part sans votre accord.
+Chaque matin, les tâches répétitives sont prêtes.
+Un seul espace pour les ventes, les achats, le stock, la banque et la comptabilité. Les agents préparent les relances, saisissent les factures et vous signalent ce qui demande une décision. Aucun message ne part avant que vous l'ayez relu.
 Ce que fait l'ERP
 Relancer les impayés
 Traiter les factures
@@ -746,7 +746,7 @@ Oui. Pendant l'audit, nous regardons comment vous travaillez. Vous repartez avec
 
 B["s11 Appel"] = """Commencer
 Passez votre gestion sur Omega.
-Vous validez chaque action.
+Un prix écrit avant tout engagement.
 Réservez un audit de 30 minutes, apportez vos données actuelles, et laissez les agents préparer votre premier mois de gestion.
 Parler à l'équipe"""
 

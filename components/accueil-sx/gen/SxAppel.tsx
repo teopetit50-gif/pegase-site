@@ -29,7 +29,7 @@ export default function SxAppel() {
           {"Passez votre gestion sur Omega."}
           <br />
           <span>
-            {"Vous validez chaque action."}
+            {"Un prix écrit avant tout engagement."}
           </span>
         </h2>
         <p className={"platform-lede"}>
