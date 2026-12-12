@@ -70,7 +70,7 @@ export type Bouton = { libelle: string; href: string; plein?: boolean };
 export const META = {
   titre: "L'ERX : six modules, les mêmes données | Omega.AI",
   description:
-    "Omega réunit ventes, achats, stock, banque, comptabilité et documents dans un seul ERX. L'IA le paramètre pour votre activité, les agents font le travail répétitif, vous validez.",
+    "Omega réunit ventes, achats, stock, banque, comptabilité et documents dans un seul ERX, paramétré pour votre activité. Des agents y préparent les relances, les réponses aux clients et la saisie des factures.",
 };
 
 /* ── le héros ── réf. h1 en deux lignes de 23 et 12 signes ; chapô 157
@@ -109,7 +109,7 @@ export const MODULES = {
       id: "stock",
       titre: "Stock",
       texte:
-        "Stock tient chaque article par dépôt, avec son seuil d'alerte. Ventes et achats y inscrivent leurs mouvements. Sans ressaisie.",
+        "Stock tient chaque article par dépôt, avec son seuil d'alerte. Ventes et achats y inscrivent leurs mouvements, sans ressaisie.",
     },
     {
       id: "banque",
@@ -134,7 +134,7 @@ export const METIERS = {
   titre: ["Six modules et des agents.", "Un seul ERX."],
   pari: {
     titre: "Notre pari",
-    texte: "Un ERX doit s'adapter à votre façon de travailler.",
+    texte: "Votre ERX se règle sur votre façon de travailler.",
   },
   cases: [
     { cle: "ventes", nom: "Ventes" },
@@ -216,13 +216,13 @@ export const DEMARRAGE = {
 export const MESURE = {
   titre: ["L'ERX qui fait", "le travail."],
   texte:
-    "Quatre agents font le travail répétitif dans votre ERX. Des automatisations s'ajoutent en une fois. Et si un module manque, nous le construisons.",
+    "Dans votre ERX, quatre agents prennent en charge les tâches qui reviennent chaque jour. Des automatisations s'ajoutent en une fois, et si un module manque, nous le construisons.",
   volets: [
     {
       id: "quatre-agents",
       titre: "Quatre agents",
       texte:
-        "Relances, demandes clients, factures fournisseurs, clients inactifs : les agents traitent, vous validez.",
+        "Relances, demandes clients, factures fournisseurs, clients inactifs : le matin, ce qui a été préparé dans la nuit vous attend.",
     },
     {
       id: "metiers",
@@ -282,7 +282,7 @@ export const OFFRE: Colonne[] = [
     valeur: "4",
     suffixe: "agents IA",
     bouton: { libelle: "Voir les quatre agents", href: AGENTS },
-    lignes: ["Ils font le travail répétitif", "Vous validez"],
+    lignes: ["Les tâches qui reviennent chaque jour", "Prêtes à relire le matin"],
     intertitre: "Vos quatre agents",
     points: ["Relances", "Demandes clients", "Factures fournisseurs", "Clients inactifs"],
   },
@@ -324,17 +324,17 @@ export const QUESTIONS = {
     {
       id: "omega",
       q: "Qu'est-ce qu'Omega ?",
-      r: "Un ERX, édité en France. Ventes, achats, stock, banque, comptabilité et documents y partagent les mêmes données. L'IA le paramètre pour votre activité, puis des agents y font le travail répétitif : relances, demandes clients, factures fournisseurs, clients inactifs. Si un module vous manque, nous le construisons.",
+      r: "Un ERX, édité en France. Ventes, achats, stock, banque, comptabilité et documents y partagent les mêmes données. L'IA le paramètre pour votre activité, puis des agents y préparent les tâches répétitives : relances, demandes clients, factures fournisseurs, clients inactifs. Si un module vous manque, nous le construisons.",
     },
     {
       id: "erp",
       q: "En quoi est-ce différent d'un ERP classique ?",
-      r: "Omega est un ERX, le nom que le cabinet Gartner a donné en 2026 à la génération qui suit l'ERP : un ERP enregistre les ventes, les achats et la comptabilité, un ERX fait aussi une partie du travail. Concrètement, cela change trois choses. Omega remplace votre logiciel de gestion et les outils autour. Il est déployé par nos modèles d'IA : vous décrivez votre activité, l'IA paramètre les modules, la TVA et le plan comptable, et votre expert-comptable vérifie. Et des agents y font le travail répétitif, sous votre validation.",
+      r: "Omega est un ERX, le nom que le cabinet Gartner a donné en 2026 à la génération qui suit l'ERP : un ERP enregistre les ventes, les achats et la comptabilité, un ERX fait aussi une partie du travail. Concrètement, cela change trois choses. Omega remplace votre logiciel de gestion et les outils autour. Il est déployé par nos modèles d'IA : vous décrivez votre activité, l'IA paramètre les modules, la TVA et le plan comptable, et votre expert-comptable vérifie. Et des agents y préparent les tâches répétitives, que vous relisez avant l'envoi.",
     },
     {
       id: "outils",
       q: "Faut-il changer nos outils ?",
-      r: "C'est vous qui choisissez. Omega peut devenir votre ERX : nous reprenons alors les données de votre logiciel actuel. Ou commencer par des agents branchés sur vos outils : Gmail, WhatsApp, Google Sheets, Google Drive, Sage, QuickBooks, HubSpot et d'autres.",
+      r: "C'est vous qui choisissez. Omega peut devenir votre ERX : nous reprenons alors les données de votre logiciel actuel. Ou commencer par des agents branchés sur vos outils actuels : votre messagerie, vos tableurs, votre logiciel de comptabilité ou votre fichier clients.",
     },
     {
       id: "installation",
@@ -374,7 +374,7 @@ export const APPEL = {
   ],
   bandeau: {
     titre: "Quatre agents IA",
-    texte: "Vous validez ce que préparent les agents.",
+    texte: "Relances, demandes clients, factures fournisseurs et clients inactifs.",
     bouton: { libelle: "Voir les quatre agents", href: AGENTS } as Bouton,
   },
 };
