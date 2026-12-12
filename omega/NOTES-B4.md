@@ -244,7 +244,7 @@ fait jouer l'augmentation d'un mois de l'art. 915-4).
   911.signification), `public.pieces` complète (chiffrement CHECK 'dossier:v1', UNIQUE sur le sha),
   `tamila_registre` déjà en security_invoker (lot 19p : pas de b4_05), politique Storage INSERT des
   membres sous `<client>/<objet_type>/…` (lot 19o), banc sans `tamila_reglages`, comptes referent /
-  daf / daf2 valideurs, mot de passe Recette-Omega-2026, `private.preparer_effacement(uuid, text, text)`.
+  daf / daf2 valideurs, mot de passe (retiré le 12/12/2026, changé en base), `private.preparer_effacement(uuid, text, text)`.
 - **b4_01_tamila_deposer_piece.sql** posé : la porte de dépôt calquée sur filed_deposer_piece,
   chiffrement obligatoire, idempotente sur le sha du chiffré, journalisée ; test 13. L'écran dépose :
   le fichier est chiffré dans le navigateur avec la clé du dossier (`chiffrerOctets`), son empreinte
