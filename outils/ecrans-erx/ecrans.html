@@ -5,6 +5,7 @@
 <title>/erx — atelier des écrans</title>
 <link rel="stylesheet" href="atelier.css" />
 <link rel="stylesheet" href="ecrans.css" />
+<link rel="stylesheet" href="actuel.css" />
 </head>
 <body>
 <!-- Les neuf écrans peints de /erx. Données d'exemple : aucune société, aucun
@@ -33,6 +34,18 @@
     <symbol id="i-cherche" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
     <symbol id="i-droite" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="i-tele" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-bulle" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+    <symbol id="i-camion" viewBox="0 0 24 24"><path d="M2 6h11v10H2zM13 10h4l4 4v2h-8z"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></symbol>
+    <symbol id="i-horloge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-agenda" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-eclair" viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></symbol>
+    <symbol id="i-boutique" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM9 20v-6h6v6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#8fb0f7"/><stop offset="1" stop-color="#f6c79a"/></linearGradient>
+    <linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#8fb0f7"/><stop offset="1" stop-color="#9db9f8"/></linearGradient>
+    <linearGradient id="g3" x1="0" x2="1"><stop offset="0" stop-color="#f6b98a"/><stop offset="1" stop-color="#9db9f8"/></linearGradient>
+    <linearGradient id="g4" x1="0" x2="1"><stop offset="0" stop-color="#b79cf5"/><stop offset="1" stop-color="#9db9f8"/></linearGradient>
+    <linearGradient id="g5" x1="0" x2="1"><stop offset="0" stop-color="#f6b98a"/><stop offset="1" stop-color="#f6c79a"/></linearGradient>
   </defs>
 </svg>
 
@@ -40,33 +53,11 @@
      2880 × 1800 (leur capture pleine largeur) -->
 <section data-ecran="enonce-logiciel" class="opaque" style="width:1440px;height:900px">
   <div class="plan">
-    <div class="app plein logiciel">
-      <div class="barre">
-        <span class="signe"><img src="../../public/icones/omega-onglet.png" alt="" /></span>
-        <span class="marque">Votre logiciel de gestion</span>
-        <span class="fil"><s>/</s> <b>Factures</b></span>
-        <span class="pousse exemple">Données d'exemple</span>
-        <span class="avatar">CL</span>
-      </div>
-      <div class="corps">
-        <nav class="cote">
-          <h6>Gestion</h6>
-          <a><svg><use href="#i-accueil"/></svg>Accueil</a>
-          <a><svg><use href="#i-clients"/></svg>Clients</a>
-          <a><svg><use href="#i-devis"/></svg>Devis</a>
-          <a class="on"><svg><use href="#i-facture"/></svg>Factures</a>
-          <a><svg><use href="#i-achats"/></svg>Achats</a>
-          <a><svg><use href="#i-stock"/></svg>Stock</a>
-          <a><svg><use href="#i-banque"/></svg>Banque</a>
-          <a><svg><use href="#i-dossier"/></svg>Documents</a>
-          <h6>Agents</h6>
-          <a><svg><use href="#i-valider"/></svg>À valider <em>2</em></a>
-          <a><svg><use href="#i-journal"/></svg>Journal</a>
-        </nav>
-        <div class="contenu">
+    <div class="omega-app logiciel" data-actif="recouvrement">
+      <div class="contenu colle">
           <div class="liste">
             <div class="tete-page">
-              <h1>Factures</h1>
+              <h1>Recouvrement</h1>
               <span class="pastille p-rouge">3 en retard</span>
               <span class="pousse btn"><svg class="ico"><use href="#i-cherche"/></svg>Rechercher</span>
             </div>
@@ -122,7 +113,6 @@
             <div class="note"><svg class="ico"><use href="#i-cadenas"/></svg>Rien ne part sans votre validation.</div>
           </aside>
         </div>
-      </div>
     </div>
   </div>
 </section>
@@ -429,6 +419,233 @@
   </div>
 </section>
 
+
+<!-- ═══ LE DASHBOARD ACTUEL, vues pleines (12/12/2026) ═══
+     hero-* : héros de /erx, 2160 × 1262 (dessinés à 1440 × 841, zoom 0,75).
+     produit-* : public/produit/<nom>.webp, 2880 × 1800, pour /offres. -->
+<section data-ecran="hero-aujourdhui" class="opaque" style="width:1080px;height:631px">
+  <div class="omega-app" data-actif="accueil" style="zoom:0.75;width:1440px;height:841px">
+    <div class="contenu">
+      <div class="titre-page"><span class="rond">ML</span><div><h1>Aujourd'hui</h1><p>L'essentiel de l'entreprise en un écran</p></div><span class="pousse btn"><svg class="ico"><use href="#i-cherche"/></svg>Rechercher</span></div>
+      <div class="jour">
+        <div class="chiffre"><small>Ventes du mois</small><b>35 512 €</b><em>+ 8 % sur novembre</em></div>
+        <div class="chiffre"><small>On me doit</small><b>14 630 €</b><em style="color:var(--v-rouge)">dont 6 580 € en retard</em></div>
+        <div class="treso">
+          <div class="tete"><span class="ico-bleu"><svg><use href="#i-banque"/></svg></span><div><h4>Trésorerie de décembre <s>/ k€</s></h4><p>Les encaissements, affectés aux paiements à venir</p></div></div>
+          <svg class="flux" viewBox="0 0 300 260" preserveAspectRatio="none">
+            <rect x="4" y="6" width="22" height="104" rx="5" fill="#7ea2f5"/>
+            <rect x="4" y="118" width="22" height="78" rx="5" fill="#f3a978"/>
+            <rect x="4" y="204" width="22" height="48" rx="5" fill="#a98cf2"/>
+            <rect x="274" y="6" width="22" height="40" rx="5" fill="#f6c79a"/>
+            <rect x="274" y="54" width="22" height="54" rx="5" fill="#f3a978"/>
+            <rect x="274" y="116" width="22" height="136" rx="5" fill="#9db9f8"/>
+            <path d="M26 6 C150 6 150 6 274 6 L274 46 C150 46 150 50 26 50 Z" fill="url(#g1)" opacity=".55"/>
+            <path d="M26 50 C150 50 150 116 274 116 L274 176 C150 176 150 110 26 110 Z" fill="url(#g2)" opacity=".5"/>
+            <path d="M26 118 C150 118 150 54 274 54 L274 108 C150 108 150 172 26 172 Z" fill="url(#g5)" opacity=".5"/>
+            <path d="M26 172 C150 172 150 176 274 176 L274 200 C150 200 150 196 26 196 Z" fill="url(#g3)" opacity=".5"/>
+            <path d="M26 204 C150 204 150 200 274 200 L274 252 C150 252 150 252 26 252 Z" fill="url(#g4)" opacity=".5"/>
+          </svg>
+          <div class="legende"><span style="--c:#7ea2f5">Clients</span><span style="--c:#f3a978">Ventes comptoir</span><span style="--c:#a98cf2">Autres</span></div>
+        </div>
+        <div class="chiffre"><small>En banque</small><b>33 404 €</b><em>rapprochée ce matin</em></div>
+        <div class="chiffre"><small>Je dois</small><b>21 677 €</b><em style="color:var(--v-gris)">dont 8 120 € cette semaine</em></div>
+        <div class="resume">
+          <span class="puce"><s>✦</s> Résumé de l'IA</span>
+          <div class="texte">Cette nuit, 6 actions faites dans vos règles. 3 décisions vous attendent.</div>
+          <div class="bas"><span>Relances prêtes</span><span>Banque rapprochée</span><span>Commandes proposées</span><b class="pousse"></b><span class="btn" style="padding:0 10px">Voir le détail</span><span class="btn noir" style="padding:0 10px;color:#fff">Tout valider</span></div>
+        </div>
+        <div class="decider">
+          <small>À décider aujourd'hui</small>
+          <div class="rangee">
+            <div class="decision"><div><b>Relance · Comptoir du Midi</b><small>1 840 € · 10 jours de retard</small></div><span class="btn noir">Valider</span></div>
+            <div class="decision"><div><b>Commande · Raccords laiton</b><small>140 unités · stock bas</small></div><span class="btn noir">Valider</span></div>
+            <div class="decision"><div><b>Paiement · Fournitures du Canal</b><small>doublon probable</small></div><span class="btn">Voir</span></div>
+          </div>
+        </div>
+        <div class="nuit">
+          <small>Fait cette nuit</small>
+          <div class="ligne"><span class="signe"><img src="../../public/logo-pegase-blanc.png" alt=""></span>Facture de Fournitures du Canal lue et rapprochée de la commande CF-2291<em>02:57</em></div>
+          <div class="ligne"><span class="signe"><img src="../../public/logo-pegase-blanc.png" alt=""></span>14 opérations bancaires rapprochées et lettrées<em>04:48</em></div>
+          <div class="ligne"><span class="signe"><img src="../../public/logo-pegase-blanc.png" alt=""></span>2 relances préparées, elles attendent votre accord<em>05:12</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-ecran="hero-boite" class="opaque" style="width:1080px;height:631px">
+  <div class="omega-app" data-actif="boite" style="zoom:0.75;width:1440px;height:841px">
+    <div class="contenu">
+      <div class="titre-page"><div><h1>Boîte mail</h1><p>Ce qui est arrivé, et ce que les agents en ont fait</p></div><span class="pousse pastille p-ambre">2 à valider</span></div>
+      <div class="filtres"><span class="on">Tout</span><span>À valider</span><span>Classé</span><span>Factures</span><span>Commandes</span></div>
+      <table class="tab">
+        <thead><tr><th>De</th><th>Objet</th><th>Ce que l'agent a fait</th><th>État</th><th class="n">Reçu</th></tr></thead>
+        <tbody>
+          <tr><td><b>Fournitures du Canal</b></td><td class="gris">Facture F-2291 de décembre</td><td><span class="agent-dit">Lue, rapprochée de la commande CF-2291</span></td><td><span class="pastille p-vert">Fait seul</span></td><td class="n gris">08:42</td></tr>
+          <tr><td><b>Garage du Lac</b></td><td class="gris">Ma pompe est-elle arrivée ?</td><td><span class="agent-dit">Réponse préparée : la pièce est au comptoir</span></td><td><span class="pastille p-ambre">À valider</span></td><td class="n gris">08:15</td></tr>
+          <tr><td><b>Aciers du Plateau</b></td><td class="gris">Bon de livraison BL-0388</td><td><span class="agent-dit">Classé dans Achats, stock mis à jour</span></td><td><span class="pastille p-vert">Fait seul</span></td><td class="n gris">07:58</td></tr>
+          <tr><td><b>Menuiserie des Deux Rives</b></td><td class="gris">Demande de devis, 40 raccords</td><td><span class="agent-dit">Devis DV-0341 préparé, prix de la grille</span></td><td><span class="pastille p-ambre">À valider</span></td><td class="n gris">07:31</td></tr>
+          <tr><td><b>Votre banque</b></td><td class="gris">Relevé de compte · novembre</td><td><span class="agent-dit">Classé, 14 opérations rapprochées</span></td><td><span class="pastille p-vert">Fait seul</span></td><td class="n gris">06:10</td></tr>
+          <tr><td><b>Serres du Vallon</b></td><td class="gris">Paiement facture FAC-0398</td><td><span class="agent-dit">Paiement lettré, facture soldée</span></td><td><span class="pastille p-vert">Fait seul</span></td><td class="n gris">hier</td></tr>
+          <tr><td><b>Transports du Plateau</b></td><td class="gris">Changement d'adresse de livraison</td><td><span class="agent-dit">Fiche client mise à jour</span></td><td><span class="pastille p-bleu">Signalé</span></td><td class="n gris">hier</td></tr>
+          <tr><td><b>Atelier des Tilleuls</b></td><td class="gris">Commande de 12 vannes</td><td><span class="agent-dit">Commande saisie, livraison prévue jeudi</span></td><td><span class="pastille p-vert">Fait seul</span></td><td class="n gris">hier</td></tr>
+          <tr><td><b>Fournitures du Canal</b></td><td class="gris">Avoir A-118</td><td><span class="agent-dit">Avoir rattaché à la facture F-2265</span></td><td><span class="pastille p-vert">Fait seul</span></td><td class="n gris">hier</td></tr>
+          <tr><td><b>Aciers du Plateau</b></td><td class="gris">Nouvelle grille de prix 2027</td><td><span class="agent-dit">Grille enregistrée, appliquée au 1er janvier</span></td><td><span class="pastille p-bleu">Signalé</span></td><td class="n gris">10/12</td></tr>
+          <tr><td><b>Imprimerie du Canal</b></td><td class="gris">Copie de la facture FAC-0409</td><td><span class="agent-dit">Copie envoyée, comme convenu dans vos règles</span></td><td><span class="pastille p-vert">Fait seul</span></td><td class="n gris">10/12</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section data-ecran="produit-aujourdhui" class="opaque" style="width:1440px;height:900px">
+  <div class="omega-app" data-actif="accueil">
+    <div class="contenu">
+      <div class="titre-page"><span class="rond">ML</span><div><h1>Aujourd'hui</h1><p>L'essentiel de l'entreprise en un écran</p></div><span class="pousse btn"><svg class="ico"><use href="#i-cherche"/></svg>Rechercher</span></div>
+      <div class="jour">
+        <div class="chiffre"><small>Ventes du mois</small><b>35 512 €</b><em>+ 8 % sur novembre</em></div>
+        <div class="chiffre"><small>On me doit</small><b>14 630 €</b><em style="color:var(--v-rouge)">dont 6 580 € en retard</em></div>
+        <div class="treso">
+          <div class="tete"><span class="ico-bleu"><svg><use href="#i-banque"/></svg></span><div><h4>Trésorerie de décembre <s>/ k€</s></h4><p>Les encaissements, affectés aux paiements à venir</p></div></div>
+          <svg class="flux" viewBox="0 0 300 260" preserveAspectRatio="none">
+            <rect x="4" y="6" width="22" height="104" rx="5" fill="#7ea2f5"/>
+            <rect x="4" y="118" width="22" height="78" rx="5" fill="#f3a978"/>
+            <rect x="4" y="204" width="22" height="48" rx="5" fill="#a98cf2"/>
+            <rect x="274" y="6" width="22" height="40" rx="5" fill="#f6c79a"/>
+            <rect x="274" y="54" width="22" height="54" rx="5" fill="#f3a978"/>
+            <rect x="274" y="116" width="22" height="136" rx="5" fill="#9db9f8"/>
+            <path d="M26 6 C150 6 150 6 274 6 L274 46 C150 46 150 50 26 50 Z" fill="url(#g1)" opacity=".55"/>
+            <path d="M26 50 C150 50 150 116 274 116 L274 176 C150 176 150 110 26 110 Z" fill="url(#g2)" opacity=".5"/>
+            <path d="M26 118 C150 118 150 54 274 54 L274 108 C150 108 150 172 26 172 Z" fill="url(#g5)" opacity=".5"/>
+            <path d="M26 172 C150 172 150 176 274 176 L274 200 C150 200 150 196 26 196 Z" fill="url(#g3)" opacity=".5"/>
+            <path d="M26 204 C150 204 150 200 274 200 L274 252 C150 252 150 252 26 252 Z" fill="url(#g4)" opacity=".5"/>
+          </svg>
+          <div class="legende"><span style="--c:#7ea2f5">Clients</span><span style="--c:#f3a978">Ventes comptoir</span><span style="--c:#a98cf2">Autres</span></div>
+        </div>
+        <div class="chiffre"><small>En banque</small><b>33 404 €</b><em>rapprochée ce matin</em></div>
+        <div class="chiffre"><small>Je dois</small><b>21 677 €</b><em style="color:var(--v-gris)">dont 8 120 € cette semaine</em></div>
+        <div class="resume">
+          <span class="puce"><s>✦</s> Résumé de l'IA</span>
+          <div class="texte">Cette nuit, 6 actions faites dans vos règles. 3 décisions vous attendent.</div>
+          <div class="bas"><span>Relances prêtes</span><span>Banque rapprochée</span><span>Commandes proposées</span><b class="pousse"></b><span class="btn" style="padding:0 10px">Voir le détail</span><span class="btn noir" style="padding:0 10px;color:#fff">Tout valider</span></div>
+        </div>
+        <div class="decider">
+          <small>À décider aujourd'hui</small>
+          <div class="rangee">
+            <div class="decision"><div><b>Relance · Comptoir du Midi</b><small>1 840 € · 10 jours de retard</small></div><span class="btn noir">Valider</span></div>
+            <div class="decision"><div><b>Commande · Raccords laiton</b><small>140 unités · stock bas</small></div><span class="btn noir">Valider</span></div>
+            <div class="decision"><div><b>Paiement · Fournitures du Canal</b><small>doublon probable</small></div><span class="btn">Voir</span></div>
+          </div>
+        </div>
+        <div class="nuit">
+          <small>Fait cette nuit</small>
+          <div class="ligne"><span class="signe"><img src="../../public/logo-pegase-blanc.png" alt=""></span>Facture de Fournitures du Canal lue et rapprochée de la commande CF-2291<em>02:57</em></div>
+          <div class="ligne"><span class="signe"><img src="../../public/logo-pegase-blanc.png" alt=""></span>14 opérations bancaires rapprochées et lettrées<em>04:48</em></div>
+          <div class="ligne"><span class="signe"><img src="../../public/logo-pegase-blanc.png" alt=""></span>2 relances préparées, elles attendent votre accord<em>05:12</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-ecran="produit-ventes" class="opaque" style="width:1440px;height:900px">
+  <div class="omega-app" data-actif="ventes">
+    <div class="contenu">
+      <div class="titre-page"><div><h1>Ventes</h1><p>Devis, livraisons et factures</p></div><span class="pousse btn noir"><svg class="ico"><use href="#i-plus"/></svg>Nouveau devis</span></div>
+      <div class="filtres"><span class="on">Devis</span><span>Commandes</span><span>Livraisons</span><span>Factures</span></div>
+      <table class="tab">
+        <thead><tr><th>N° devis</th><th>Client</th><th>Date</th><th class="n">Total HT</th><th>Statut</th></tr></thead>
+        <tbody>
+          <tr><td>D-2026-0341</td><td>Menuiserie des Deux Rives</td><td class="gris">12/12/2026</td><td class="n">1 433,05 €</td><td><span class="pastille p-gris nue">Brouillon</span></td></tr>
+          <tr><td>D-2026-0340</td><td>Serres du Vallon</td><td class="gris">11/12/2026</td><td class="n">1 505,70 €</td><td><span class="pastille p-vert nue">Accepté · à facturer</span></td></tr>
+          <tr><td>D-2026-0339</td><td>Atelier des Tilleuls</td><td class="gris">10/12/2026</td><td class="n">711,06 €</td><td><span class="pastille p-bleu nue">Envoyé au client</span></td></tr>
+          <tr><td>D-2026-0337</td><td>Imprimerie du Canal</td><td class="gris">09/12/2026</td><td class="n">4 980,00 €</td><td><span class="pastille p-vert nue">Facturé</span></td></tr>
+          <tr><td>D-2026-0336</td><td>Garage du Lac</td><td class="gris">08/12/2026</td><td class="n">2 214,40 €</td><td><span class="pastille p-ambre nue">Relancé · sans réponse</span></td></tr>
+          <tr><td>D-2026-0334</td><td>Transports du Plateau</td><td class="gris">05/12/2026</td><td class="n">3 120,00 €</td><td><span class="pastille p-vert nue">Facturé</span></td></tr>
+          <tr><td>D-2026-0331</td><td>Comptoir du Midi</td><td class="gris">03/12/2026</td><td class="n">1 840,00 €</td><td><span class="pastille p-vert nue">Facturé</span></td></tr>
+          <tr><td>D-2026-0329</td><td>Menuiserie des Deux Rives</td><td class="gris">01/12/2026</td><td class="n">960,00 €</td><td><span class="pastille p-gris nue">Refusé</span></td></tr>
+          <tr><td>D-2026-0327</td><td>Serres du Vallon</td><td class="gris">28/11/2026</td><td class="n">2 090,00 €</td><td><span class="pastille p-vert nue">Facturé</span></td></tr>
+          <tr><td>D-2026-0325</td><td>Atelier des Tilleuls</td><td class="gris">26/11/2026</td><td class="n">720,00 €</td><td><span class="pastille p-vert nue">Facturé</span></td></tr>
+          <tr><td>D-2026-0322</td><td>Garage du Lac</td><td class="gris">24/11/2026</td><td class="n">1 150,00 €</td><td><span class="pastille p-vert nue">Facturé</span></td></tr>
+          <tr><td>D-2026-0320</td><td>Transports du Plateau</td><td class="gris">21/11/2026</td><td class="n">980,00 €</td><td><span class="pastille p-vert nue">Facturé</span></td></tr>
+          <tr><td>D-2026-0318</td><td>Imprimerie du Canal</td><td class="gris">19/11/2026</td><td class="n">3 480,00 €</td><td><span class="pastille p-vert nue">Facturé</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section data-ecran="produit-banque" class="opaque" style="width:1440px;height:900px">
+  <div class="omega-app" data-actif="banque">
+    <div class="contenu">
+      <div class="titre-page"><div><h1>Banque et trésorerie</h1><p>Vos comptes, rapprochés chaque matin</p></div><span class="pousse pastille p-vert">À jour ce matin</span></div>
+      <div class="cartes-solde">
+        <div class="chiffre"><small>Compte courant</small><b>33 403,60 €</b><em>14 opérations rapprochées</em></div>
+        <div class="chiffre"><small>À encaisser sous 30 jours</small><b>14 630,00 €</b><em style="color:var(--v-gris)">7 factures</em></div>
+        <div class="chiffre"><small>À payer sous 30 jours</small><b>10 762,00 €</b><em style="color:var(--v-gris)">5 fournisseurs</em></div>
+      </div>
+      <div class="barres">
+        <div class="tete"><h4>Solde prévu</h4><small>huit prochaines semaines</small></div>
+        <svg viewBox="0 0 800 150">
+          <line x1="0" y1="118" x2="800" y2="118" stroke="#ebebe8"/>
+          <rect x="20" y="40" width="64" height="78" rx="6" fill="#e9e9e6"/>
+          <rect x="118" y="28" width="64" height="90" rx="6" fill="#e9e9e6"/>
+          <rect x="216" y="52" width="64" height="66" rx="6" fill="#e9e9e6"/>
+          <rect x="314" y="84" width="64" height="34" rx="6" fill="#f08a3c"/>
+          <rect x="412" y="58" width="64" height="60" rx="6" fill="#e9e9e6"/>
+          <rect x="510" y="46" width="64" height="72" rx="6" fill="#e9e9e6"/>
+          <rect x="608" y="36" width="64" height="82" rx="6" fill="#e9e9e6"/>
+          <rect x="706" y="30" width="64" height="88" rx="6" fill="#e9e9e6"/>
+          <text x="346" y="76" text-anchor="middle" font-size="12" fill="#b2600a">semaine creuse</text>
+          <text x="52" y="140" text-anchor="middle" font-size="11" fill="#a5a5a0">S51</text>
+          <text x="150" y="140" text-anchor="middle" font-size="11" fill="#a5a5a0">S52</text>
+          <text x="248" y="140" text-anchor="middle" font-size="11" fill="#a5a5a0">S1</text>
+          <text x="346" y="140" text-anchor="middle" font-size="11" fill="#a5a5a0">S2</text>
+          <text x="444" y="140" text-anchor="middle" font-size="11" fill="#a5a5a0">S3</text>
+          <text x="542" y="140" text-anchor="middle" font-size="11" fill="#a5a5a0">S4</text>
+          <text x="640" y="140" text-anchor="middle" font-size="11" fill="#a5a5a0">S5</text>
+          <text x="738" y="140" text-anchor="middle" font-size="11" fill="#a5a5a0">S6</text>
+        </svg>
+      </div>
+      <table class="tab">
+        <thead><tr><th>Date</th><th>Opération</th><th>Rapprochée avec</th><th class="n">Montant</th><th>État</th></tr></thead>
+        <tbody>
+          <tr><td class="gris">12/12</td><td>Virement Serres du Vallon</td><td class="gris">FAC-0398</td><td class="n" style="color:var(--v-vert)">+ 2 090,00 €</td><td><span class="pastille p-vert nue">Rapprochée</span></td></tr>
+          <tr><td class="gris">11/12</td><td>Prélèvement Fournitures du Canal</td><td class="gris">F-2291</td><td class="n">− 248,40 €</td><td><span class="pastille p-vert nue">Rapprochée</span></td></tr>
+          <tr><td class="gris">11/12</td><td>Virement Atelier des Tilleuls</td><td class="gris">FAC-0404</td><td class="n" style="color:var(--v-vert)">+ 720,00 €</td><td><span class="pastille p-vert nue">Rapprochée</span></td></tr>
+          <tr><td class="gris">10/12</td><td>Paiement carte · 2 opérations</td><td class="gris">à identifier</td><td class="n">− 86,20 €</td><td><span class="pastille p-ambre nue">À vérifier</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<script>
+  /* la fenêtre et la barre latérale du dashboard actuel, posées dans chaque
+     .omega-app ; data-actif désigne l'entrée allumée */
+  const MENU = [
+    ["", [["accueil", "Tableau de bord", "i-accueil"]]],
+    ["Pilotage IA", [["boite", "Boîte mail", "i-courrier", 7], ["journal", "Journal des décisions", "i-journal"], ["assistant", "Assistant", "i-bulle"]]],
+    ["Commercial", [["ventes", "Ventes", "i-clients"], ["espace", "Espace pro", "i-boutique"]]],
+    ["Achats et stock", [["achats", "Achats", "i-camion"], ["stock", "Articles et stock", "i-stock", 2]]],
+    ["Finance", [["recouvrement", "Recouvrement", "i-horloge", 7], ["banque", "Banque et trésorerie", "i-banque", 2], ["compta", "Comptabilité", "i-devis"]]],
+    ["RH", [["temps", "Temps et planning", "i-agenda", 3]]],
+    ["Outils", [["auto", "Automatisations", "i-eclair", 2]]],
+  ];
+  for (const app of document.querySelectorAll(".omega-app")) {
+    const actif = app.dataset.actif;
+    let nav = '<div class="logo"><span class="signe"><img src="../../public/logo-pegase-blanc.png" alt="" style="width:13px;height:13px"></span>Omega</div>';
+    for (const [titre, entrees] of MENU) {
+      if (titre) nav += `<h6>${titre}</h6>`;
+      for (const [cle, nom, ico, n] of entrees) {
+        nav += `<a class="${cle === actif ? "on" : ""}"><svg><use href="#${ico}"/></svg>${nom}${n ? `<em>${n}</em>` : ""}</a>`;
+      }
+    }
+    const contenu = app.querySelector(".contenu");
+    app.innerHTML = '<div class="chrome"><i></i><i></i><i></i>Maison Laurent SAS · Négoce et distribution<span class="pousse">Données d\'exemple</span></div><div class="corps"><nav class="cote">' + nav + "</nav></div>";
+    app.querySelector(".corps").append(contenu);
+  }
+</script>
 <script>
   /* ?seul=nom : n'afficher qu'un plan, collé en haut à gauche (rendre.mjs) */
   const seul = new URLSearchParams(location.search).get("seul");

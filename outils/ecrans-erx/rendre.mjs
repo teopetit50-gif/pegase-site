@@ -5,7 +5,8 @@
    Chaque plan de travail `[data-ecran="nom"]` est isolé (?seul=nom), la
    fenêtre prend sa taille CSS exacte, et la capture sort en PNG (fond
    transparent pour les plans marqués `data-transparent`), puis en WebP
-   dans public/erx/ecrans/<nom>.webp. Sans argument : tous les écrans.
+   dans public/erx/ecrans/<nom>.webp (public/produit/<suite>.webp pour les
+   plans produit-*). Sans argument : tous les écrans.
 
    Même principe que outils/ecrans-varelo/rendre.mjs ; celui-ci passe par
    Playwright (`npx playwright install chromium` s'il manque) et par
@@ -71,7 +72,11 @@ try {
       clip: { x: 0, y: 0, width: dim.l, height: dim.h },
       omitBackground: dim.transparent,
     });
-    const webp = join(SORTIE, `${nom}.webp`);
+    /* les vues produit-* servent à /offres : public/produit/<nom>.webp */
+    const webp = nom.startsWith("produit-")
+      ? join(RACINE, "public/produit", `${nom.slice(8)}.webp`)
+      : join(SORTIE, `${nom}.webp`);
+    mkdirSync(dirname(webp), { recursive: true });
     const taille = execFileSync(
       "python3",
       [

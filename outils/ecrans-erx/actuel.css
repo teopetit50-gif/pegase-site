@@ -1,0 +1,614 @@
+/* ══════════════════════════════════════════════════════════════════════
+   Le dashboard ACTUEL d'Omega (12/12/2026, demande de Teo : « les photos
+   […] ne sont pas les mêmes que le dashboard qu'on a actuellement »).
+
+   Chargé après atelier.css et ecrans.css, il remplace l'ancienne charte
+   de l'espace client (General Sans, signe noir, pastilles carrées) par
+   celle de l'ERX tel que la vidéo de démo de l'accueil le montre
+   (public/accueil/omega-video-16x9-hd.mp4, de 0:27 à 0:34) : fenêtre à
+   trois pastilles, barre latérale « Pilotage IA / Commercial / Achats et
+   stock / Finance / RH / Outils », icône rouge, Google Sans, pastilles
+   arrondies sans filet, carte « Résumé de l'IA » en dégradé.
+
+   Données d'exemple : la société (« Maison Laurent SAS ») et ses clients
+   sont inventés, comme sur l'accueil.
+   ══════════════════════════════════════════════════════════════════════ */
+
+@font-face {
+  font-family: "Google Sans";
+  src: url(GoogleSans-latin.woff2) format("woff2");
+  font-weight: 100 900;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Google Sans";
+  src: url(GoogleSans-latin-ext.woff2) format("woff2");
+  font-weight: 100 900;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --v-fond: #ffffff;
+  --v-cote: #f8f8f6;
+  --v-filet: #ebebe8;
+  --v-filet-2: #f3f3f1;
+  --v-encre: #121212;
+  --v-encre-2: #3d3d3a;
+  --v-gris: #6e6e6a;
+  --v-pale: #a5a5a0;
+  --v-remplir: #f1f1ee;
+  --v-vert: #1e7b43;
+  --v-vert-f: #e6f5eb;
+  --v-vert-l: #e6f5eb;
+  --v-ambre: #b2600a;
+  --v-ambre-f: #fdf0de;
+  --v-ambre-l: #fdf0de;
+  --v-rouge: #c2352a;
+  --v-rouge-f: #fdeceb;
+  --v-rouge-l: #fdeceb;
+  --v-bleu: #2c55c9;
+  --v-bleu-f: #e9eefc;
+  --v-bleu-l: #e9eefc;
+  --v-ombre: 0 1px 2px rgba(18, 18, 18, 0.04), 0 14px 36px rgba(18, 18, 18, 0.08);
+  --v-ombre-forte: 0 2px 4px rgba(18, 18, 18, 0.05), 0 26px 64px rgba(18, 18, 18, 0.13);
+  --v-mono: "Google Sans", system-ui, sans-serif;
+  --o-rouge: linear-gradient(140deg, #ff5a3c 0%, #e5261f 55%, #c8141c 100%);
+  --o-resume: linear-gradient(118deg, #5b31d6 0%, #a52aa8 30%, #e2283a 55%, #ee3d22 72%, #f39a1c 100%);
+}
+
+body {
+  font-family: "Google Sans", system-ui, sans-serif;
+  font-feature-settings: "tnum" 1;
+  letter-spacing: -0.005em;
+}
+.mono {
+  font-family: inherit;
+  font-feature-settings: "tnum" 1;
+}
+
+/* le signe d'Omega : l'icône rouge de l'application */
+.signe,
+.agent {
+  background: var(--o-rouge) !important;
+  border-radius: 6px !important;
+}
+.signe img,
+.agent img {
+  filter: none !important;
+}
+
+/* pastilles : arrondies, sans filet, couleur douce */
+.pastille {
+  border: 0;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 11.5px;
+}
+.p-gris {
+  color: #5a5a56;
+  background: #efefec;
+}
+.btn {
+  border-radius: 8px;
+  border-color: #e4e4e0;
+}
+.btn.noir {
+  background: #121212;
+  border-color: #121212;
+}
+.carte {
+  border-radius: 12px;
+  border-color: var(--v-filet);
+}
+.exemple {
+  color: var(--v-pale);
+  background: none;
+  border: 0;
+  font-weight: 400;
+  padding: 0;
+}
+.tab th {
+  font-weight: 400;
+  color: var(--v-pale);
+}
+
+/* ── la fenêtre de l'application ──────────────────────────────────── */
+.omega-app {
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  border: 0;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+}
+.chrome {
+  height: 34px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  background: #fafaf8;
+  border-bottom: 1px solid var(--v-filet);
+  font-size: 11.5px;
+  color: var(--v-pale);
+}
+.chrome i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff5f57;
+  flex: none;
+}
+.chrome i + i {
+  background: #febc2e;
+}
+.chrome i + i + i {
+  background: #28c840;
+  margin-right: 14px;
+}
+.omega-app .corps {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+.omega-app .cote {
+  width: 236px;
+  background: var(--v-cote);
+  border-right: 1px solid var(--v-filet);
+  padding: 14px 12px;
+  gap: 1px;
+}
+.omega-app .cote .logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 2px 8px 10px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.omega-app .cote .logo .signe {
+  width: 22px;
+  height: 22px;
+}
+.omega-app .cote h6 {
+  margin: 12px 8px 4px;
+  font-size: 10.5px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--v-pale);
+}
+.omega-app .cote a {
+  height: 29px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--v-encre-2);
+}
+.omega-app .cote a.on {
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--v-filet), 0 1px 2px rgba(0, 0, 0, 0.04);
+  font-weight: 500;
+  color: var(--v-encre);
+}
+.omega-app .cote svg {
+  stroke-width: 1.8;
+}
+.omega-app .contenu {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 32px;
+  gap: 18px;
+  overflow: hidden;
+}
+.omega-app .contenu.colle {
+  padding: 0;
+  gap: 0;
+}
+.titre-page {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.titre-page h1 {
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.titre-page p {
+  color: var(--v-gris);
+  font-size: 12.5px;
+  margin-top: 2px;
+}
+.rond {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #1d1d1b;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+/* ── Aujourd'hui ───────────────────────────────────────────────────── */
+.jour {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.25fr;
+  grid-template-rows: auto auto 1fr;
+  gap: 12px;
+  min-height: 0;
+}
+.chiffre {
+  border: 1px solid var(--v-filet);
+  border-radius: 12px;
+  padding: 12px 14px 14px;
+}
+.chiffre small {
+  display: block;
+  color: var(--v-gris);
+  font-size: 11.5px;
+}
+.chiffre b {
+  display: block;
+  margin-top: 6px;
+  font-size: 27px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.chiffre em {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--v-vert);
+}
+.resume {
+  grid-column: 1 / 3;
+  border-radius: 14px;
+  padding: 14px;
+  background: var(--o-resume);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.resume .puce {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(80, 10, 20, 0.55);
+  border-radius: 7px;
+  padding: 4px 9px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.resume .puce s {
+  text-decoration: none;
+  color: #ff8a7a;
+}
+.resume .texte {
+  background: rgba(40, 8, 16, 0.55);
+  border-radius: 10px;
+  padding: 11px 13px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.resume .bas {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.resume .bas span {
+  background: #fff;
+  color: var(--v-encre);
+  border-radius: 999px;
+  padding: 3px 10px 3px 8px;
+  font-size: 11.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.resume .bas span::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22a35a;
+}
+.resume .bas .btn {
+  height: 28px;
+  border: 0;
+}
+.resume .bas .btn.noir {
+  background: #121212;
+}
+.treso {
+  grid-column: 3;
+  grid-row: 1 / 4;
+  border: 1px solid var(--v-filet);
+  border-radius: 12px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+.treso .tete {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.treso .ico-bleu {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: #3f6ff0;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.treso .ico-bleu svg {
+  width: 15px;
+  height: 15px;
+  stroke: #fff;
+  fill: none;
+  stroke-width: 1.8;
+}
+.treso h4 {
+  font-size: 13px;
+  font-weight: 500;
+}
+.treso h4 s {
+  text-decoration: none;
+  color: var(--v-pale);
+  font-weight: 400;
+}
+.treso p {
+  font-size: 11px;
+  color: var(--v-gris);
+}
+.treso svg.flux {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
+.treso .legende {
+  display: flex;
+  gap: 12px;
+  font-size: 11px;
+  color: var(--v-gris);
+  flex-wrap: wrap;
+}
+.treso .legende span::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  margin-right: 5px;
+  background: var(--c);
+}
+.decider {
+  grid-column: 1 / 3;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.decider > small {
+  color: var(--v-gris);
+  font-size: 11.5px;
+}
+.decider .rangee {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.decision {
+  border: 1px solid var(--v-filet);
+  border-radius: 10px;
+  padding: 9px 10px 9px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.decision div {
+  min-width: 0;
+}
+.decision b {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.decision small {
+  color: var(--v-gris);
+  font-size: 10.5px;
+}
+.decision .btn {
+  margin-left: auto;
+  height: 24px;
+  padding: 0 9px;
+  font-size: 11.5px;
+}
+
+/* ── listes pleine page (ventes, boîte mail, banque) ───────────────── */
+.omega-app table.tab {
+  width: 100%;
+  border-collapse: collapse;
+}
+.omega-app .tab th {
+  text-align: left;
+  font-size: 11px;
+  padding: 0 10px 8px;
+  border-bottom: 1px solid var(--v-filet);
+}
+.omega-app .tab td {
+  padding: 11px 10px;
+  border-bottom: 1px solid var(--v-filet-2);
+  font-size: 12.5px;
+}
+.omega-app .tab .n {
+  text-align: right;
+}
+.omega-app .tab td.gris {
+  color: var(--v-gris);
+}
+.filtres {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.filtres span {
+  border: 1px solid var(--v-filet);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 12px;
+  color: var(--v-gris);
+}
+.filtres span.on {
+  background: #121212;
+  border-color: #121212;
+  color: #fff;
+}
+.filtres .pousse {
+  border: 0;
+  padding: 0;
+}
+.cartes-solde {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.barres {
+  border: 1px solid var(--v-filet);
+  border-radius: 12px;
+  padding: 14px 16px 10px;
+}
+.barres .tete {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.barres .tete h4 {
+  font-size: 13px;
+  font-weight: 500;
+}
+.barres .tete small {
+  color: var(--v-gris);
+  font-size: 11.5px;
+}
+.barres svg {
+  width: 100%;
+  height: 150px;
+  display: block;
+}
+.agent-dit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--v-encre-2);
+}
+.agent-dit .signe {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px !important;
+  display: inline-grid;
+  place-items: center;
+}
+.agent-dit .signe img {
+  width: 10px;
+  height: 10px;
+}
+
+/* l'énoncé (enonce-logiciel) garde sa liste et son volet côte à côte */
+.omega-app.logiciel .contenu {
+  flex-direction: row;
+}
+.omega-app.logiciel .tete-page h1 {
+  font-weight: 500;
+}
+.omega-app.logiciel .tab tr.vue td {
+  background: #fdf3e7;
+}
+.signe img {
+  filter: brightness(0) invert(1) !important;
+}
+
+/* Aujourd'hui : la trésorerie occupe la colonne de droite, le reste s'empile */
+.jour {
+  flex: 1;
+  grid-template-rows: auto auto auto auto 1fr;
+}
+.treso {
+  grid-row: 1 / 6;
+}
+.resume {
+  min-height: 0;
+}
+.resume .bas span.btn::before {
+  display: none;
+}
+.resume .bas span.btn {
+  padding: 0 11px;
+}
+.nuit {
+  grid-column: 1 / 3;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nuit > small {
+  color: var(--v-gris);
+  font-size: 11.5px;
+  margin-bottom: 4px;
+}
+.nuit .ligne {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 2px;
+  border-bottom: 1px solid var(--v-filet-2);
+  font-size: 12.5px;
+  color: var(--v-encre-2);
+}
+.nuit .ligne .signe {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px !important;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.nuit .ligne .signe img {
+  width: 11px;
+  height: 11px;
+}
+.nuit .ligne em {
+  margin-left: auto;
+  font-style: normal;
+  color: var(--v-pale);
+  font-size: 11.5px;
+}
+.decider .rangee {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.decision div {
+  flex: 1;
+}
+.omega-app .tab th,
+.tab th {
+  background: none;
+}
+.barres svg {
+  height: auto;
+}
