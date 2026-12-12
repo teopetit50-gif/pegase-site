@@ -47,14 +47,14 @@ export const CONTACT = {
 export const META = {
   titre: "Gardez votre logiciel, ou remplacez-le",
   description:
-    "Omega se connecte au logiciel de gestion que vous utilisez déjà, ou prend sa place. Dans les deux cas, les agents préparent les tâches faites à la main et vous validez.",
+    "Omega se branche sur le logiciel de gestion que vous avez déjà, ou le remplace. Dans les deux cas, les relances, le tableau du matin et le classement des documents arrivent préparés.",
 };
 
 export const HERO = {
   annonce: "Un audit, les deux propositions sur la table",
   titre: "Gardez votre logiciel, ou remplacez-le.",
   texte:
-    "Omega se connecte au logiciel de gestion que vous utilisez déjà, ou prend sa place. Dans les deux cas, les agents préparent les tâches qui se faisaient à la main : les relances, le tableau du matin, les documents à classer. Vous validez ce qui part. Les deux chemins se combinent : vous commencez par le premier, et vous passez au second plus tard, logiciel par logiciel.",
+    "Omega se branche sur le logiciel de gestion que vous avez déjà, ou le remplace. Dans les deux cas, les relances, le tableau du matin et les documents à classer arrivent préparés. Et le choix n'est pas définitif : vous pouvez garder votre logiciel au départ, puis remplacer vos outils un par un, quand vous le décidez.",
   bouton: "Réserver un audit",
   ecran: "/erx/ecrans/enonce-logiciel.webp",
   alt: "Un logiciel de gestion ouvert sur la liste des factures, dont trois en retard ; à côté, ce que les agents ont préparé et qui attend une validation (données d'exemple)",
@@ -117,7 +117,7 @@ export const VUES: VueSchema[] = [
     onglet: "Vous gardez",
     phrase: "Votre logiciel ne change pas. Omega s'y connecte et prépare les trois tâches.",
     description:
-      "Vous gardez votre logiciel de gestion, qui ne change pas. Omega, posé à côté, y lit vos données et prépare chaque tâche ; vous validez ce qui part : les relances, le tableau du matin, les documents.",
+      "Vous gardez votre logiciel de gestion, qui ne change pas. Omega, posé à côté, y lit vos données et prépare chaque tâche, qui attend votre accord avant l'envoi : les relances, le tableau du matin, les documents.",
     source: { titre: "Votre logiciel de gestion", legende: "ne change pas", icone: "logiciel" },
     lien: "vos données",
     pivot: {
@@ -135,7 +135,7 @@ export const VUES: VueSchema[] = [
     onglet: "Vous remplacez",
     phrase: "Vos données et vos tâches sont au même endroit : vous ouvrez un seul logiciel.",
     description:
-      "Vous remplacez votre logiciel : tout est réuni dans Omega. Les agents préparent chaque tâche et vous validez ce qui part : les relances, le tableau du matin, les documents.",
+      "Vous remplacez votre logiciel : tout est réuni dans Omega. Les agents préparent chaque tâche, qui attend votre accord avant l'envoi : les relances, le tableau du matin, les documents.",
     pivot: {
       etiquette: "Omega, votre logiciel",
       lignes: [
@@ -157,7 +157,7 @@ export const POURQUOI = {
     "Vos équipes l'ont appris, vos données y sont, et changer d'outil inquiète. À l'audit, vous recevez les deux propositions côte à côte : garder ce logiciel et lui ajouter ce qui manque, ou le remplacer.",
   cartes: [
     {
-      titre: "Vous gardez : Omega lit, prépare, et vous validez",
+      titre: "Vous gardez : Omega se branche sur votre logiciel",
       texte: "Omega se connecte à votre logiciel de gestion et y lit vos données. La relance vous arrive prête, avec son contexte. Elle part quand vous l'avez validée.",
     },
     {
@@ -204,7 +204,7 @@ export const ENGAGEMENTS = {
     { titre: "Vous pouvez changer de chemin", texte: "Vous commencez en gardant votre logiciel, et vous le remplacez plus tard si vous le décidez. Le passage se fait logiciel par logiciel." },
     { titre: "L'existant est repris", texte: "Quand vous gardez, vos données sont lues là où elles sont. Quand vous remplacez, nous reprenons vos clients, vos factures et votre historique dans Omega." },
     { titre: "Vos équipes sont formées", texte: "Chaque personne apprend sur ses propres tâches, avec ses propres dossiers. La formation fait partie de la mise en place, dans les deux chemins." },
-    { titre: "Chaque action laisse une trace", texte: "Chaque action laisse une ligne au journal : date, agent, décision, destinataire. Consultable et exportable à tout moment, y compris pour un contrôle." },
+    { titre: "Chaque action laisse une trace", texte: "Le journal note la date, l'agent, la décision et le destinataire de chaque action. Vous le consultez et l'exportez quand vous voulez, y compris pour un contrôle." },
   ],
 };
 
@@ -213,11 +213,11 @@ export const GARDER = {
   titreL1: "Votre logiciel ne change pas.",
   titreL2: "Omega ajoute ce qui manque",
   texte:
-    "Omega se connecte à votre logiciel de gestion et travaille à côté. Vos équipes gardent leurs habitudes. Votre Omega, ce peut être juste cet écran, avec vos indicateurs et vos automatisations : vous en tirez quelque chose dès le départ.",
+    "Omega se branche sur votre logiciel de gestion et travaille à côté ; vos équipes ne changent rien à leurs habitudes. Au départ, Omega peut se résumer à un écran : vos indicateurs du matin et les premières automatisations.",
   traits: [
     { titre: "Les modules absents", texte: "Ce que votre logiciel ne fait pas s'ajoute dans Omega, branché sur les données qu'il contient déjà." },
     { titre: "Les tableaux de bord que vous voulez voir", texte: "Vos indicateurs sont calculés à partir de votre logiciel et réunis sur un seul écran, à la place du tableau refait chaque matin dans un tableur." },
-    { titre: "Les automatisations", texte: "Les relances, les rappels et les documents à classer sont préparés par les agents. Vous validez ce qui part." },
+    { titre: "Les automatisations", texte: "Les relances, les rappels et les documents à classer arrivent préparés, prêts à relire." },
   ],
   plan: {
     demande: "Préparer les relances des factures échues cette semaine.",
@@ -386,7 +386,7 @@ export const QUESTIONS = {
     },
     {
       q: "Nos équipes devront-elles réapprendre ?",
-      r: "Si vous gardez votre logiciel, non : elles l'ouvrent comme avant, et valident dans Omega ce que les agents ont préparé. Si vous remplacez, oui. La formation fait partie de la mise en place, et chacun apprend sur ses propres tâches.",
+      r: "Si vous gardez votre logiciel, non : elles l'ouvrent comme avant, et relisent dans Omega ce qui a été préparé. Si vous remplacez, oui. La formation fait partie de la mise en place, et chacun apprend sur ses propres tâches.",
     },
     {
       q: "Peut-on commencer par garder et remplacer plus tard ?",
