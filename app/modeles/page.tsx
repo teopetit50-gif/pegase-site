@@ -86,10 +86,10 @@ export const metadata: Metadata = {
    À la place des logos clients de la référence : on n'a pas de clients à
    afficher, et on n'en invente pas. Ces quatre-là se vérifient. */
 const FAITS: [string, string][] = [
-  [`${MODELES.length} modèles`, "tous en ligne, tous visitables"],
-  ["Contenu réécrit", "à votre métier, à votre marque"],
+  [`${MODELES.length} modèles`, "en ligne, à visiter dès maintenant"],
+  ["Contenu réécrit", "pour votre métier et votre marque"],
   ["Branché sur vos systèmes", "demandes, relances, avis"],
-  ["Plusieurs enseignes", "un socle commun, une vue unique"],
+  ["Plusieurs enseignes", "suivies dans un seul espace"],
 ];
 
 export default function ModelesPage() {
@@ -125,7 +125,7 @@ export default function ModelesPage() {
               {MODELES.length} modèles, un même socle
             </h2>
             <p className="m-chapo mx-auto mt-5 max-w-2xl">
-              Chaque modèle est un style, pas un secteur. Vous choisissez l&apos;allure, nous écrivons tout le contenu pour vous. Le design change&nbsp;; la mécanique derrière — ce que le site reçoit, ce qu&apos;il enregistre, ce qu&apos;il déclenche — ne change pas.
+              Un modèle donne l&apos;allure du site, quel que soit votre secteur. Vous choisissez le style, nous écrivons tout le contenu pour vous. Derrière, tous les modèles fonctionnent de la même façon&nbsp;: ce que le site reçoit, ce qu&apos;il enregistre et ce qu&apos;il déclenche.
             </p>
           </div>
 

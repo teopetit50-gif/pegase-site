@@ -66,7 +66,7 @@ import "./ClotureAppel.css";
 const FAITS = [
   { fort: "30 minutes", doux: "en visio ou sur place" },
   { fort: "Gratuit", doux: "et sans engagement" },
-  { fort: "Plusieurs sites", doux: "un socle commun, un interlocuteur" },
+  { fort: "Plusieurs sites", doux: "un seul interlocuteur pour tous" },
 ];
 
 export default function ClotureAppel() {
