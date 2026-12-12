@@ -1,0 +1,65 @@
+# ══════════════════════════════════════════════════════════════════════
+# Mettre omegaai.fr en ligne sans session — 11/11/2026, réduite le 12/12/2026.
+#
+# Vercel ne déploie rien tout seul sur un push (vercel.json :
+# git.deploymentEnabled.main = false). C'est la session qui a poussé qui
+# crée le déploiement de pegase-site2 (omegaai.fr) par l'API (outil Vercel
+# create_deployment, règle de CLAUDE.md). Cette action est la voie de
+# secours, la seule qui ne dépende d'aucune session : elle déploie par la
+# CLI Vercel avec l'identifiant du projet (construction chez Vercel,
+# variables du projet). Elle n'a besoin que d'un secret GitHub,
+# VERCEL_TOKEN (jeton créé sur vercel.com › Account › Settings › Tokens,
+# équipe teo18). Tant qu'il manque, elle ne fait rien et le dit, sans
+# échouer.
+#
+# Jusqu'au 12/12, elle s'appelait sites-dedies.yml et déployait aussi les
+# six sites dédiés (daliro, lorani, tamila, tiroma, tavaro, varelo) : sept
+# tâches par push. Teo les a fait retirer : il ne reste qu'un site,
+# omegaai.fr, et une tâche par push.
+# ══════════════════════════════════════════════════════════════════════
+name: Déploiement Vercel
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploiement-vercel
+  cancel-in-progress: false
+
+jobs:
+  deployer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Le secret VERCEL_TOKEN est-il posé ?
+        id: jeton
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "::warning::Pas de secret VERCEL_TOKEN : omegaai.fr sera déployé par la session qui a poussé, pas par cette action."
+            echo "present=non" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=oui" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.jeton.outputs.present == 'oui'
+        with:
+          node-version: 22
+
+      - name: Déployer omegaai.fr sur Vercel (construction chez Vercel)
+        if: steps.jeton.outputs.present == 'oui'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: team_i1M2yUINJBwJA66d6L9i62OF
+          VERCEL_PROJECT_ID: prj_fbQJSkiLGbPrJOhFWD4bIPRENutY
+        run: |
+          npx --yes vercel@latest deploy --prod --yes --token "$VERCEL_TOKEN" \
+            -m githubCommitSha="${{ github.sha }}" -m githubCommitRef=main \
+            -m githubCommitMessage="$(git log -1 --format=%s | cut -c1-120)"

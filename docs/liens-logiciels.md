@@ -1,5 +1,14 @@
 # Les six logiciels métier, chacun sur son propre lien Vercel
 
+> **Retiré le 12/12/2026.** Teo : « je veux plus qu'ils existent […] On a
+> un seul et même site. » Les six projets Vercel ci-dessous ont été mis en
+> pause le 12/12, avant leur suppression : leurs adresses ne servent plus
+> rien. `outils/vercel-ignore.sh` est supprimé, `outils/a-deployer.sh` ne
+> répond plus que `pegase-site2`, et l'action GitHub `sites-dedies.yml`
+> est devenue `deploiement-vercel.yml`, pour omegaai.fr seul. Les six
+> logiciels restent sur omegaai.fr (`/espace2/<logiciel>`). La suite de ce
+> fichier est l'historique.
+
 Demande de Teo du 09/11/2026 : chaque logiciel métier a son déploiement
 Vercel à lui, indépendant d'omegaai.fr. Les quatre modules (FILED, CASHD,
 REPUT, OFFLOAD) restent uniquement sur omegaai.fr et ne changent pas.

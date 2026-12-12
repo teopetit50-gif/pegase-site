@@ -314,7 +314,7 @@ Les chantiers 1 et 2 passent avant les pages : deux fichiers suffisent à change
    - § 6 de ce même fichier et `globals.css:217-224` (`a.rounded-full`) n'épargnent que `.sx` : il faut leur ajouter `.charte`.
    - `globals.css:8431` ramène à 6 px tout `rounded-full` qui porte un `px-*` : le kit écrit ses rayons dans ses propres classes.
    - `body` et `PageShell` sont noirs : toute zone non peinte apparaît noire sous un fond `#f5f5f2`.
-3. **Les sites dédiés.**
+3. **Les sites dédiés.** Sans objet depuis le 12/12/2026 : les six sites dédiés sont retirés et `outils/vercel-ignore.sh` est supprimé.
    - `outils/vercel-ignore.sh:50` ne classe en « vitrine » que `components/(offres|accueil|modeles|formation|blog|tarifs)/` et quelques dossiers `app/`.
    - `components/accueil-sx/`, `app/page.tsx`, `app/gestion/`, `components/produits/` et le futur `components/charte/` comptent donc comme partagés : chaque envoi qui les touche reconstruit les six sites. Le plafond de 100 déploiements par jour a été atteint le 11/11.
    - Il faut ajouter `charte` et `accueil-sx` à cette expression.
