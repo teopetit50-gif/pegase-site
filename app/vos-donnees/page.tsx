@@ -245,7 +245,7 @@ const OPTIONS: Option[] = [
     onglet: `Hébergement ${NOM_SITE} · Paris`,
     titre: "Votre base hébergée à Paris",
     resume:
-      "Aucune machine à administrer. Notre base tourne à Paris, nos automatisations font tourner les agents, et vos équipes valident ce qu'ils produisent.",
+      "Vous n'avez aucune machine à administrer : notre base tourne à Paris, nos automatisations font tourner les agents, et vos équipes relisent ce qu'ils préparent.",
     image: "/photos/donnees-hebergement-datacenter.jpg",
     alt: "Allée d'une salle de serveurs, baies métalliques alignées",
     chiffres: [
@@ -372,7 +372,7 @@ export default function VosDonnees() {
           <section className="py-16 md:py-24">
             <div className="vd-wrap">
               <div className="mx-auto max-w-[46rem] text-center">
-                <h2 className="vd-h2">Trois environnements. Pas un de plus.</h2>
+                <h2 className="vd-h2">Votre donnée passe par trois environnements.</h2>
                 <p className="vd-lead mt-5">
                   Votre outil actuel, l&apos;agent qui exécute la tâche, notre base à Paris. Aucune copie de travail n&apos;est conservée ailleurs.
                 </p>
