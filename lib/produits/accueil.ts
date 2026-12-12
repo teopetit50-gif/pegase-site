@@ -91,7 +91,7 @@ export const HERO = {
      phrase complète. Les canaux ont leur section, la minute revient dans
      APPORT. */
   chapo:
-    "Vos équipes sont en intervention, le service est fermé : votre client reçoit quand même sa réponse. Elle ne dit rien que vous n'ayez validé.",
+    "Vos équipes sont en intervention, le service est fermé : votre client reçoit quand même sa réponse. Elle s'appuie sur les tarifs, les horaires et les règles fixés avec vous.",
   principal: { libelle: "Réserver un audit", href: MARQUE.audit },
   secondaire: { libelle: "Voir ce que l'agent répond", href: "#apport" },
 };
@@ -129,7 +129,7 @@ export const BANDEAU = {
    pas. */
 export const APPORT = {
   etiquette: "Le coût de l'attente",
-  titre: "Lue lundi à 9 h, la demande est déjà perdue.",
+  titre: "Lue lundi à 9 h, la demande est souvent déjà perdue.",
   chapo:
     "Entre-temps, le client a écrit ailleurs. Le premier qui a répondu a pris l'affaire.",
   bouton: { libelle: "Réserver un audit", href: MARQUE.audit },
@@ -305,7 +305,7 @@ export const METIERS = {
      ne laisse pas de message, et il ne rappelle pas. */
   titre: "Hors des heures d'ouverture, personne ne répond.",
   citation:
-    "Dans l'urgence, le client ne laisse pas de message. Il appelle le suivant sur la liste, et ne rappelle pas.",
+    "Dans l'urgence, le client laisse rarement un message : il appelle le suivant sur la liste.",
   mention: "Exemples de demandes",
   secteurs: [
     {
@@ -415,7 +415,7 @@ export const QUESTIONS = {
   items: [
     {
       q: "Le client comprend-il qu'il ne parle pas à un humain\u00a0?",
-      r: "Oui. La mention figure dans la première réponse, dans les termes que vous choisissez. Un client accepte de parler à une machine. Ce qui l'agace, c'est d'attendre lundi.",
+      r: "Oui. La mention figure dans la première réponse, dans les termes que vous choisissez. Il sait à qui il parle, et il a sa réponse le soir même plutôt que lundi.",
     },
     {
       q: "Et si l'agent invente une réponse ?",
