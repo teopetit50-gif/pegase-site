@@ -40,7 +40,7 @@ fichier ; Teo lit la session du coordinateur, pas celles des ouvriers.
 | tavaro TOUT_B2 (66f1d09) | `^test_b2_` 8/11 verts (01, 02, 03, 04, 06, 08, 10, 11). Renvoyés : 05 (variable p ambiguë), 07 (alertes.cle n'existe pas → cle_regroupement), 09 (jour UTC vs Paris entre 0 h et 2 h). reglages_envois tavaro et lorani posés sur le banc (mode essai → Teo) |
 | varelo_b1_02 (8a3c1f6) | GRANT aux quatre portes grp_* + private. `^test_b1_` 1/14 : tests.b1_banc() rend gerant = null → endosser(null) → RLS grp_poles. Diagnostic fait par DO bloc, renvoyé à B1 |
 | daliro_b6_03_v2 (7dbdc3a) | b6_02_garde_fous **38/38** ; b6_01_parcours meurt dans private.btp_soumettre_avenant (variable c masque l'alias c, ligne 40), renvoyé |
-| tamila_b4_02 / b4_03 (14e938e) | journal des accès, clé de dossier à un membre. `^test_b4_` 7/12 (01, 02, 03, 07, 08, 12 14/14). Renvoyés : 04 (appel redéclaré), 05 (sha dupliqué), 06 (jour UTC vs Paris), 09 (trou du socle : clé d'idempotence de tamila_demander_cloture, b4_04 attendu), 10 (droits d'écriture), 11 test 38. Mots de passe referent/daf/daf2 du banc = Recette-Omega-2026 |
+| tamila_b4_02 / b4_03 (14e938e) | journal des accès, clé de dossier à un membre. `^test_b4_` 7/12 (01, 02, 03, 07, 08, 12 14/14). Renvoyés : 04 (appel redéclaré), 05 (sha dupliqué), 06 (jour UTC vs Paris), 09 (trou du socle : clé d'idempotence de tamila_demander_cloture, b4_04 attendu), 10 (droits d'écriture), 11 test 38. Mots de passe referent/daf/daf2 du banc = (retiré le 12/12/2026, changé en base) |
 | lorani_b5_03 (5a4a2e6) | rappels envoyés par preparer_envoi. `^test_b5_` **110/111** après la ligne reglages_envois lorani ; reste le 40 (texte de la section) ; ordre des pièces non déterministe (renvoyé) |
 | identite_b7_02_demander (3e4616b) | porte identite_demander (revérifier un SIREN/TVA, p_force). `^test_b7_` 8/8 + **scénario b7_02 de bout en bout** ; test_b7_09 meurt sur tests.role_admis absente (renvoyé) |
 | tavaro TOUT_B2 v2 (30877c2) | `^test_b2_` **10/11** (reste 05 : contrat déjà facturé dans la scène). banc_01_parcours_reel.sql s'arrête au bloc A : private.loc_bareme_en_vigueur appelée sous authenticated (renvoyé) |
@@ -71,7 +71,7 @@ gérant du banc après a5_01 : vert.
 
 ### Compte de recette et premier envoi
 
-- Compte `gerant@banc-varelo.test` / `Recette-Omega-2026` (auth.users +
+- Compte `gerant@banc-varelo.test` / `(retiré le 12/12/2026, changé en base)` (auth.users +
   auth.identities), gérant du client banc `cccccccc-0000-4000-8000-00000000000c`
   « Groupe Sogexal (banc) », `config.boite_formulaire = site:omegaai.fr` ;
   comptes referent/daf/daf2 valideurs. Donné à A3 pour sa relecture.
@@ -334,7 +334,7 @@ relire la nuit.
   (la barre à huit onglets de main gagne toujours), vérifier `git diff --quiet …
   -- components/ app/`.
 - omegaai.fr pointe sur la prod : le compte du banc (`gerant@banc-varelo.test` /
-  `Recette-Omega-2026`, client `cccccccc-0000-4000-8000-00000000000c`) n'existe que sur
+  `(retiré le 12/12/2026, changé en base)`, client `cccccccc-0000-4000-8000-00000000000c`) n'existe que sur
   la recette ; les relectures réelles se font sur un Next local pointé sur la recette
   (`NEXT_PUBLIC_SUPABASE_URL=https://ygwbgpowzlbdaajlsqkn.supabase.co`, clé publique
   `sb_publishable_a12GN1jHf0IJR4xcKvPTXw_NlPb51zl`).
