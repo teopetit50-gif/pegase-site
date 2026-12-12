@@ -497,9 +497,16 @@ export default function OffresPage() {
               titre="Un seul ERX."
               chapo="Ventes, achats, stock, banque, comptabilité et documents, sur les mêmes données. Les agents font le travail, vous validez."
               actions={
-                <Bouton href="/reserver-un-audit" icone="chevron">
-                  Commencer
-                </Bouton>
+                <>
+                  <Bouton href="/reserver-un-audit" icone="chevron">
+                    Commencer
+                  </Bouton>
+                  {/* 12/12/2026 — la barre du site n'a que quatre liens : la page qui dit ce qu'est un ERX
+                      (/erx) s'atteint d'ici, et mène aux deux autres (/garder-ou-remplacer, /sur-mesure). */}
+                  <Bouton href="/erx" icone="chevron">
+                    Comprendre l&apos;ERX
+                  </Bouton>
+                </>
               }
             />
             <div className="of-cellule">
@@ -591,7 +598,7 @@ export default function OffresPage() {
                   <span>Nous le construisons dans votre ERX.</span>
                 </h2>
                 <div className="ch-actions">
-                  <Bouton href="/offres/sur-mesure" icone="chevron">
+                  <Bouton href="/sur-mesure" icone="chevron">
                     Découvrir le sur-mesure
                   </Bouton>
                 </div>
@@ -774,7 +781,7 @@ export default function OffresPage() {
                 <Bouton href="/reserver-un-audit" icone="chevron">
                   Commencer
                 </Bouton>
-                <Bouton href="/offres/sur-mesure" icone="chevron">
+                <Bouton href="/sur-mesure" icone="chevron">
                   Découvrir le sur-mesure
                 </Bouton>
               </>

@@ -108,6 +108,15 @@
      le logiciel (Gestion, Sur mesure) et les agents. Les pages /secteurs
      restent en ligne, plus rien ne les met en avant.
 
+   · 12/12 — trois pages d'idée entrent dans la colonne « Le logiciel »
+     (Teo : « l'idée de l'ERX, le sur-mesure, le fait d'avoir deux choix,
+     soit on se branche soit on remplace tout : il manque beaucoup de
+     choses », puis « avoir une page spécialement pour un truc »). /erx dit
+     ce qu'est un ERX, /garder-ou-remplacer les deux chemins, /sur-mesure
+     la construction à la demande. « Sur mesure » mène désormais à
+     /sur-mesure ; /offres/sur-mesure reste en ligne, liée depuis /offres,
+     l'accueil, le pied et la nouvelle page. Quatre entrées par colonne.
+
    ─ Les textes ─
 
    Ils ne sont pas écrits ici : ce sont ceux des cartes de /offres
@@ -157,15 +166,27 @@ export const MENU: Rubrique[] = [
     },
     entrees: [
       {
+        href: "/erx",
+        label: "L'ERX",
+        texte: "Un logiciel de gestion, et des agents qui exécutent",
+        colonne: "Le logiciel",
+      },
+      {
         href: "/gestion",
         label: "Gestion",
         texte: "Ventes, achats, stock, banque, comptabilité",
         colonne: "Le logiciel",
       },
       {
-        href: "/offres/sur-mesure",
+        href: "/garder-ou-remplacer",
+        label: "Garder ou remplacer",
+        texte: "Omega à côté de votre logiciel, ou à sa place",
+        colonne: "Le logiciel",
+      },
+      {
+        href: "/sur-mesure",
         label: "Sur mesure",
-        texte: "Le module propre à votre organisation",
+        texte: "Votre façon de travailler devient votre logiciel",
         colonne: "Le logiciel",
       },
       {

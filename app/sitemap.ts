@@ -27,6 +27,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "/offres", priorite: 0.9, frequence: "weekly" },
     /* 22/11 — la page du logiciel de gestion (l'ERP), ouverte ce jour. */
     { url: "/gestion", priorite: 0.9, frequence: "monthly" },
+    /* 12/12 — les trois pages d'idée : ce qu'est un ERX, les deux chemins
+       (garder son logiciel ou le remplacer), le sur-mesure. Des portes
+       d'entrée, au même rang que /gestion. */
+    { url: "/erx", priorite: 0.9, frequence: "monthly" },
+    { url: "/garder-ou-remplacer", priorite: 0.9, frequence: "monthly" },
+    { url: "/sur-mesure", priorite: 0.9, frequence: "monthly" },
     /* 10/09 — /offres/sur-mesure manquait depuis toujours (relevé à l'audit
        du 16/08 et resté tel quel). Ce n'est pas une étape de parcours mais
        une porte d'entrée : « logiciel métier », « pont entre deux outils »
