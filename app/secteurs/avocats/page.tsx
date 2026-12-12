@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { NOM_SITE, canoniqueSecteur, sansOmega, titreSite } from "@/components/espace2/portail";
+import { NOM_SITE, canoniqueSecteur, titreSite } from "@/components/espace2/portail";
 import PageShell from "@/components/PageShell";
 import SeCombine from "@/components/secteurs/SeCombine";
 import Heros from "@/components/secteurs/avocats/Heros";
@@ -35,10 +35,7 @@ import "./avocats.css";
    ce que le dessin demande en plus — amorces, fenêtres d'exemple, plan,
    rapport — est dans radius.ts, qui dit d'où vient chaque mot. Les
    douze sections du modèle, dans son ordre, et ce qu'elles portent :
-     1. barre          — sur le site dédié tamila : components/site-dedie/
-                         entetes/Tamila.tsx (la barre du modèle, ancres
-                         vers les sections ci-dessous) ; sur omegaai.fr,
-                         l'en-tête d'Omega (PageShell / app/layout.tsx) ;
+     1. barre          — l'en-tête d'Omega (PageShell / app/layout.tsx) ;
      2. héros          — HERO, avec une VRAIE capture du tableau de bord ;
      3. bandeau        — les neuf familles de pièces (PIECES) ;
      4. « why »        — lib/secteurs.ts (texte, detail) + cartes 1 et 2 de
@@ -55,12 +52,9 @@ import "./avocats.css";
                          sceaux dessinés ;
     11. intégrations   — CONNEXIONS, trois cartes ;
     12. « FAQ »        — POINT en accordéon, tableaux d'exemple compris ;
-        pied           — site dédié : components/site-dedie/pieds/
-                         Tamila.tsx (le pied du modèle) ; omegaai.fr : le
-                         pied d'Omega.
-   Puis <SeCombine slug="avocats" /> : sur omegaai.fr le bloc « Se combine
-   avec », sur le site dédié la section #audit où mènent tous les boutons
-   (LIEN_AUDIT). Il reste en dernier.
+        pied           — le pied d'Omega.
+   Puis <SeCombine slug="avocats" /> : le bloc « Se combine avec ». Il
+   reste en dernier.
 
    LES IMAGES DU MODÈLE ET LEURS ÉQUIVALENTS (public/secteurs-avocats) :
    · bg.jpg (un paysage passé en caractères, derrière chaque fenêtre
@@ -92,24 +86,22 @@ const DESCRIPTION =
   "Tamila lit l'intégralité d'un dossier contentieux, rattache chaque fait et chaque référence à sa pièce et à sa page, signale les incohérences prouvées et tient une piste d'audit exportable. Conçu par Omega pour les cabinets d'avocats.";
 
 export const metadata: Metadata = {
-  /* 10/11/2026 — « | DALIRO » et sans « Conçu par Omega » sur le site dédié à ce métier (components/espace2/portail.ts) */
   title: titreSite(TITRE),
-  description: sansOmega(DESCRIPTION),
-  /* 09/11/2026 — « / » sur le site dédié à ce métier (components/espace2/portail.ts) */
+  description: DESCRIPTION,
   alternates: { canonical: canoniqueSecteur("avocats") },
   openGraph: {
     type: "website",
     locale: "fr_FR",
     siteName: NOM_SITE,
     title: TITRE,
-    description: sansOmega(DESCRIPTION),
+    description: DESCRIPTION,
     url: "/secteurs/avocats",
     /* Déclarer un bloc openGraph remplace celui que Next déduit, image
        comprise : sans cette ligne la page partirait sans visuel (voir
        l'en-tête de app/offres/relances-impayes/page.tsx, 15/09). */
     images: ["/opengraph-image"],
   },
-  twitter: { card: "summary_large_image", title: TITRE, description: sansOmega(DESCRIPTION) },
+  twitter: { card: "summary_large_image", title: TITRE, description: DESCRIPTION },
 };
 
 export default function PageAvocats() {

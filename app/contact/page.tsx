@@ -10,7 +10,7 @@ import { Scene } from "@/components/charte/Cartes";
 import FormulaireContact from "@/components/contact/FormulaireContact";
 import { AttendreContact, BesoinsContact } from "@/components/contact/VoiesContact";
 import { COURRIEL, LIEN_TELEPHONE, TELEPHONE_AFFICHE, lienCourriel } from "@/lib/reservation";
-import { EDITEUR, MARQUE_SITE, titreSite } from "@/components/espace2/portail";
+import { EDITEUR, titreSite } from "@/components/espace2/portail";
 import "@/components/charte/pages/contact.css";
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -70,7 +70,6 @@ import "@/components/charte/pages/contact.css";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
-  /* 10/11/2026 — « | DALIRO » sur un site dédié à un logiciel (components/espace2/portail.ts) */
   title: titreSite("Service client"),
   description:
     "Une question sur votre installation, votre abonnement ou un agent en service ? Écrivez-nous ou appelez-nous.",
@@ -102,9 +101,8 @@ const BESOINS = [
      « Installer l'application » (/application) sont retirées : plus
      rien du site ne mène à un compte, à une connexion ni à
      l'installation de l'application. */
-  /* 10/11/2026 — pas de page /tarifs sur un site dédié à un logiciel : la réunion d'installation se demande par l'audit (components/espace2/portail.ts) */
-  ...(MARQUE_SITE ? [] : [{ q: "Réserver ma réunion d'installation", href: "/tarifs", lien: "Les tarifs" }]),
-  { q: "Demander un audit pour mon entreprise", href: MARQUE_SITE ? "/#audit" : "/reserver-un-audit", lien: "Réserver un audit" },
+  { q: "Réserver ma réunion d'installation", href: "/tarifs", lien: "Les tarifs" },
+  { q: "Demander un audit pour mon entreprise", href: "/reserver-un-audit", lien: "Réserver un audit" },
   { q: "Savoir où vont mes données", href: "/vos-donnees", lien: "Vos données" },
 ];
 
@@ -208,15 +206,9 @@ export default function ContactPage() {
               </>
             }
             actions={
-              MARQUE_SITE ? (
-                <Bouton href="/#audit" icone="calendrier">
-                  Réserver un audit
-                </Bouton>
-              ) : (
-                <Bouton href="/tarifs" icone="chevron">
-                  Voir les tarifs
-                </Bouton>
-              )
+              <Bouton href="/tarifs" icone="chevron">
+                Voir les tarifs
+              </Bouton>
             }
           />
         </div>

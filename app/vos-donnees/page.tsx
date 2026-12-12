@@ -5,7 +5,7 @@ import Cadre from "@/components/charte/Cadre";
 import Footer from "@/components/Footer";
 import "@/components/charte/pages/vos-donnees.css";
 import Apparition from "@/components/donnees/Apparition";
-import { MARQUE_SITE, NOM_SITE, titreSite } from "@/components/espace2/portail";
+import { NOM_SITE, titreSite } from "@/components/espace2/portail";
 import HeroPlein from "@/components/donnees/HeroPlein";
 import Options, { type Option } from "@/components/donnees/Options";
 import { SchemaTrajet } from "@/components/donnees/Media";
@@ -126,7 +126,6 @@ import {
 
 export const metadata: Metadata = {
   alternates: { canonical: "/vos-donnees" },
-  /* 10/11/2026 — « | DALIRO » sur un site dédié à un logiciel (components/espace2/portail.ts) */
   title: titreSite("Où vont vos données"),
   description:
     "Vos données sont stockées à Paris, en France, ou sur vos propres serveurs. Sous-traitants, chiffrement, journalisation et réversibilité.",
@@ -287,8 +286,8 @@ const OPTIONS: Option[] = [
 ];
 
 /* ——— pied de page ——— */
-/* l'appel à l'action de la page : /commencer n'existe pas sur un site dédié, l'audit le remplace */
-const CTA = MARQUE_SITE ? { href: "/#audit", label: "Réserver un audit" } : { href: "/reserver-un-audit", label: "Commencer" };
+/* l'appel à l'action de la page */
+const CTA = { href: "/reserver-un-audit", label: "Commencer" };
 
 /* ══ la page ══════════════════════════════════════════════════════════ */
 

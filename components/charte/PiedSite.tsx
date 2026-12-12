@@ -11,7 +11,7 @@ import "./charte.css";
    components/accueil-sx/gen/SxPied.tsx, classes intactes ; ses règles .sgf
    sont recopiées sous .ch-pied dans charte.css.
    Rendu par components/Footer.tsx, donc sur toutes les pages qui passent
-   par PageShell, hors sites dédiés (PageShell y rend leur propre Pied).
+   par PageShell.
    Les liens sont ceux de l'accueil : outils/sx/textes.py, LIENS.pied.
    ══════════════════════════════════════════════════════════════════════ */
 

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { NOM_SITE, canoniqueSecteur, sansOmega, titreSite } from "@/components/espace2/portail";
+import { NOM_SITE, canoniqueSecteur, titreSite } from "@/components/espace2/portail";
 import PageShell from "@/components/PageShell";
 import { Hero } from "@/components/secteurs/location/Heros";
 import { Solutions } from "@/components/secteurs/location/Solutions";
@@ -96,24 +96,22 @@ const DESCRIPTION =
   "Tavaro suit chaque véhicule du départ au retour et jusqu'à la sortie de flotte\u00a0: l'état des lieux de départ qui fait foi, le retour comparé photo par photo et chiffré sur votre barème, la facture suivie jusqu'au règlement, les amendes désignées dans le délai, l'entretien et la revente décidés sur le dossier du véhicule. Conçu par Omega pour les loueurs automobiles.";
 
 export const metadata: Metadata = {
-  /* 10/11/2026 — « | DALIRO » et sans « Conçu par Omega » sur le site dédié à ce métier (components/espace2/portail.ts) */
   title: titreSite(TITRE),
-  description: sansOmega(DESCRIPTION),
-  /* 09/11/2026 — « / » sur le site dédié à ce métier (components/espace2/portail.ts) */
+  description: DESCRIPTION,
   alternates: { canonical: canoniqueSecteur("location-automobile") },
   openGraph: {
     type: "website",
     locale: "fr_FR",
     siteName: NOM_SITE,
     title: TITRE,
-    description: sansOmega(DESCRIPTION),
+    description: DESCRIPTION,
     url: "/secteurs/location-automobile",
     /* Déclarer un bloc openGraph remplace celui que Next déduit, image
        comprise : sans cette ligne la page partirait sans visuel (voir
        l'en-tête de app/offres/relances-impayes/page.tsx, 15/09). */
     images: ["/opengraph-image"],
   },
-  twitter: { card: "summary_large_image", title: TITRE, description: sansOmega(DESCRIPTION) },
+  twitter: { card: "summary_large_image", title: TITRE, description: DESCRIPTION },
 };
 
 /* Chaque bloc de la source (`<main>` : héros, solutions, modules, méthode,

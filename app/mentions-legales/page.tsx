@@ -35,9 +35,6 @@ import { titreSite } from "@/components/espace2/portail";
    Le nom de l'hébergeur est la SEULE exception à la règle « on ne nomme
    jamais nos outils » : la LCEN (art. 6 III) impose de le publier avec
    son adresse.
-
-   Un site dédié à un logiciel (NEXT_PUBLIC_PORTAIL) ne sert pas cette
-   page : elle est dans PAGES_OMEGA (next.config.ts).
    ══════════════════════════════════════════════════════════════════════ */
 
 export const metadata: Metadata = {

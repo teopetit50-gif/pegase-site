@@ -1,6 +1,4 @@
 import type { NextConfig } from "next";
-import { PORTAIL_DEPLOIEMENT, SECTEUR_PORTAIL } from "./components/espace2/portail";
-
 
 /* ══════════════════════════════════════════════════════════════════════════
    10/09/2026 — en-têtes de sécurité. Audit : le site était à 0/6 ; Vercel ne
@@ -87,45 +85,6 @@ const EN_TETES_SECURITE = [
   },
 ];
 
-/* ══════════════════════════════════════════════════════════════════════════
-   09/11/2026 — les sites dédiés à un logiciel (components/espace2/
-   portail.ts). Teo : « chaque SaaS va être indépendant, sauf les quatre
-   modules principaux » ; « exactement la même chose qu'il y a sur Omega,
-   sauf que c'est indépendant ; un copier-coller ». Chaque logiciel métier
-   a son projet Vercel, bâti sur ce dépôt avec la variable
-   NEXT_PUBLIC_PORTAIL (daliro, tamila, lorani, tiroma, tavaro, varelo). Là,
-   la racine du site SERT la page de vente du métier — celle d'omegaai.fr/
-   secteurs/<secteur>, à l'identique — par réécriture (l'adresse reste « / »),
-   et /secteurs/<secteur> renvoie vers la racine pour qu'il n'y ait qu'une
-   adresse. Le reste du site (réserver un audit, contact, données…) est
-   servi tel quel. Sans la variable (omegaai.fr), les deux listes sont vides
-   et rien ne change.
-   ═══════════════════════════════════════════════════════════════════════ */
-const SECTEUR_DU_SITE = PORTAIL_DEPLOIEMENT ? SECTEUR_PORTAIL[PORTAIL_DEPLOIEMENT] : null;
-/* `beforeFiles` : la réécriture doit passer AVANT les fichiers, sinon app/page.tsx (l'accueil d'Omega) gagne la racine */
-const REECRITURES_SITE_DEDIE = SECTEUR_DU_SITE ? [{ source: "/", destination: `/secteurs/${SECTEUR_DU_SITE}` }] : [];
-/* 10/11/2026 — Teo : « Rien à voir avec Omega. Ce n'est pas censé renvoyer
-   chez Omega. » Sur un site dédié, les pages d'Omega n'existent pas : la
-   vitrine (offres, tarifs, blog, modèles, intégrations, commencer,
-   formation, pilotage interne, autres secteurs) renvoie à l'accueil du
-   logiciel. Restent : la racine, réserver un audit, le service client, les
-   données, et l'espace client (/espace2, /auth, /api, /bienvenue, /p,
-   /signer, /installation, /reserver), qui font partie du logiciel. */
-/* 10/11, suite — Teo : « un site vitrine basique », une seule page : service
-   client, données et réservation n'y existent pas non plus. */
-const PAGES_OMEGA = ["blog", "commencer", "conditions-generales", "contact", "espace3", "formation", "integrations", "mentions-legales", "modeles", "offres", "omega", "reserver", "sous-traitance-donnees", "tarifs", "vos-donnees"];
-const REDIRECTIONS_SITE_DEDIE = SECTEUR_DU_SITE
-  ? [
-      { source: "/secteurs/:chemin*", destination: "/", permanent: false },
-      /* 10/11 — pas de page d'audit sur un site dédié : l'audit est la section #audit de l'accueil (components/site-dedie/SectionAudit.tsx) */
-      { source: "/reserver-un-audit", destination: "/#audit", permanent: false },
-      ...PAGES_OMEGA.flatMap((p) => [
-        { source: `/${p}`, destination: "/", permanent: false },
-        { source: `/${p}/:chemin*`, destination: "/", permanent: false },
-      ]),
-    ]
-  : [];
-
 const nextConfig: NextConfig = {
   /* 25/09 — ne pas annoncer le cadriciel dans chaque réponse. */
   poweredByHeader: false,
@@ -138,16 +97,12 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:chemin*", headers: EN_TETES_SECURITE }];
   },
-  async rewrites() {
-    return { beforeFiles: REECRITURES_SITE_DEDIE, afterFiles: [], fallback: [] };
-  },
   async redirects() {
     // Historique des routes : /moteurs (jusqu'au 20/07) → /solutions
     // (jusqu'au 25/07) → /offres. La liste comme les fiches vivent désormais
     // sous /offres ; les deux anciennes familles d'URL y sont redirigées en
     // 308 pour ne casser ni les liens externes ni les favoris.
     return [
-      ...REDIRECTIONS_SITE_DEDIE,
       /* 14/09 : `www.omegaai.fr` renvoie vers l'apex. Le sous-domaine a servi
          le banc d'essai (projet omega-site-v3, robots fermé) pendant que la
          vitrine vivait sur l'apex ; depuis le portage du 14/09 ce dédoublement

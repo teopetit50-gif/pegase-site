@@ -8,8 +8,7 @@
    Ce fichier RECOPIE les valeurs de l'accueil (components/accueil-sx/sx.css,
    relevées au pixel sur la référence) dans des classes `ch-*`, scopées sous
    la racine `.charte` : rien sur `:root`, rien dans globals.css. L'espace
-   client et les sites dédiés ne le voient pas. sx.css, lui, ne bouge pas
-   (il est généré).
+   client ne le voit pas. sx.css, lui, ne bouge pas (il est généré).
 
    Correspondances, pour retrouver une valeur à la source :
      .ch-intro / .ch-pastille / .ch-titre / .ch-chapo  ← .platform-intro, -eyebrow, h2, -lede

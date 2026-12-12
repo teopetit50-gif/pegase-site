@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { omega, omegaMono } from "./_polices";
 import { Analytics } from "@vercel/analytics/next";
 import Header from "@/components/Header";
-import EnTete from "@/components/site-dedie/EnTete";
 import LenisRoot from "@/components/LenisRoot";
 import PixelMeta from "@/components/pub/PixelMeta";
 import Consentement from "@/components/pub/Consentement";
@@ -10,18 +9,13 @@ import "./globals.css";
 import "./polices.css";
 import "./echelle-mobile.css";
 import { SITE_URL } from "@/lib/site";
-import { MARQUE_SITE, NOM_SITE } from "@/components/espace2/portail";
-import { secteur } from "@/lib/secteurs";
+import { NOM_SITE } from "@/components/espace2/portail";
 
 /* 01/08 — ramenée sous ~160 caractères : Google tronquait l'ancienne (278). */
-const DESCRIPTION_OMEGA =
+const DESCRIPTION =
   "Des systèmes qui connectent vos directions, vos outils et vos données, sous validation humaine, sans changer votre environnement. Diagnostic de 30 minutes offert.";
 
-/* 10/11/2026 — sur un site dédié à un logiciel (components/espace2/portail.ts),
-   le site porte le nom et la ligne du logiciel, pas ceux d'Omega. */
-const SECTEUR_SITE = MARQUE_SITE ? secteur(MARQUE_SITE.secteur) : undefined;
-const TITRE = MARQUE_SITE ? `${MARQUE_SITE.nom} | ${SECTEUR_SITE?.ligne ?? ""}`.replace(/ \| $/, "") : "Omega.AI | Systèmes métiers, automatisation et intégration";
-const DESCRIPTION = SECTEUR_SITE?.detail ?? DESCRIPTION_OMEGA;
+const TITRE = "Omega.AI | Systèmes métiers, automatisation et intégration";
 
 export const metadata: Metadata = {
   /* 30/07 — `metadataBase` est ce qui transforme les chemins relatifs des
@@ -67,8 +61,7 @@ export default function RootLayout({
             du sous-arbre de page, et survivent aux navigations. Avant, chaque
             page les remontait (barre noire d'une image, inertie perdue). */}
         <LenisRoot />
-        {/* 10/11/2026 — un site dédié à un logiciel porte son propre en-tête, sans menu Omega (components/site-dedie/EnTete.tsx) */}
-        {MARQUE_SITE ? <EnTete /> : <Header />}
+        <Header />
         {children}
         <Analytics />
         {/* 21/09/2026 — pixel Meta pour la pub en ligne, derrière le bandeau

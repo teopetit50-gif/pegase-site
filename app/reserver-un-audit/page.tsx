@@ -74,7 +74,6 @@ import "@/components/charte/pages/reserver-un-audit.css";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/reserver-un-audit" },
-  /* 10/11/2026 — « | DALIRO » sur un site dédié à un logiciel (components/espace2/portail.ts) */
   title: titreSite("Réserver un audit"),
   description:
     "Trois formats d'audit, gratuits à partir du cadrage de 45 minutes, pour mesurer ce que votre processus le plus coûteux représente. Sans engagement.",

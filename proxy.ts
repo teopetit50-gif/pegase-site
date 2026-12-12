@@ -39,7 +39,7 @@
 
 import { NextResponse, type NextRequest } from "next/server";
 import { updateSession } from "@/lib/supabase/proxy";
-import { PORTAIL_DEPLOIEMENT, TEMOIN_PORTAIL, dansLePortail, lirePortail } from "@/components/espace2/portail";
+import { TEMOIN_PORTAIL, dansLePortail, lirePortail } from "@/components/espace2/portail";
 
 const ANCIEN = "espace_ancien";
 
@@ -68,33 +68,28 @@ export async function proxy(request: NextRequest) {
     if (demande === "1") reponse.cookies.set(ANCIEN, "1", { path: "/espace", maxAge: 7 * 24 * 3600, sameSite: "lax", httpOnly: true, secure: true });
     return reponse;
   }
-  /* 09/11/2026 — sur un site dédié à un logiciel (NEXT_PUBLIC_PORTAIL,
-     components/espace2/portail.ts), la racine est la page de vente du
-     métier : c'est next.config.ts qui la sert, le proxy n'y touche pas. */
   /* 05/11/2026 — l'espace « un seul logiciel » (components/espace2/portail.ts) :
      omegaai.fr/daliro (et, depuis le 09/11, /tamila, /lorani, /tiroma,
      /tavaro, /varelo) pose le témoin et ouvre le logiciel ; tant qu'il est
      posé, les pages de /espace2 hors de cet espace renvoient vers lui ;
-     /espace2?portail=complet l'efface — sauf sur un déploiement dédié, où
-     le portail est imposé : là, toute entrée mène au logiciel du
-     déploiement et aucun témoin n'est posé. */
+     /espace2?portail=complet l'efface. */
   const entree = lirePortail(pathname.replace(/^\//, "").replace(/\/$/, ""));
   if (entree) {
     const cible = request.nextUrl.clone();
-    cible.pathname = `/espace2/${PORTAIL_DEPLOIEMENT ?? entree}`;
+    cible.pathname = `/espace2/${entree}`;
     const redirection = NextResponse.redirect(cible, 307);
-    if (!PORTAIL_DEPLOIEMENT) redirection.cookies.set(TEMOIN_PORTAIL, entree, { path: "/", maxAge: 365 * 24 * 3600, sameSite: "lax", httpOnly: true, secure: true });
+    redirection.cookies.set(TEMOIN_PORTAIL, entree, { path: "/", maxAge: 365 * 24 * 3600, sameSite: "lax", httpOnly: true, secure: true });
     return redirection;
   }
   if (pathname === "/espace2" || pathname.startsWith("/espace2/")) {
-    if (searchParams.get("portail") === "complet" && !PORTAIL_DEPLOIEMENT) {
+    if (searchParams.get("portail") === "complet") {
       const cible = request.nextUrl.clone();
       cible.searchParams.delete("portail");
       const redirection = NextResponse.redirect(cible, 307);
       redirection.cookies.delete({ name: TEMOIN_PORTAIL, path: "/" });
       return redirection;
     }
-    const portail = PORTAIL_DEPLOIEMENT ?? lirePortail(request.cookies.get(TEMOIN_PORTAIL)?.value);
+    const portail = lirePortail(request.cookies.get(TEMOIN_PORTAIL)?.value);
     if (portail && !dansLePortail(pathname, portail)) {
       const cible = request.nextUrl.clone();
       cible.pathname = `/espace2/${portail}`;

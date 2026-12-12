@@ -2,7 +2,6 @@ import type { MetadataRoute } from "next";
 import { FAMILLES, POSTS } from "@/lib/content";
 import { SECTEURS } from "@/lib/secteurs";
 import { SITE_URL } from "@/lib/site";
-import { PORTAIL_DEPLOIEMENT } from "@/components/espace2/portail";
 
 /* ══════════════════════════════════════════════════════════════════════
    /sitemap.xml (30/07/2026)
@@ -19,8 +18,6 @@ import { PORTAIL_DEPLOIEMENT } from "@/components/espace2/portail";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const maj = new Date();
-  /* 09/11/2026 — un site dédié à un logiciel (components/espace2/portail.ts) ne déclare que sa racine, la page de vente du métier */
-  if (PORTAIL_DEPLOIEMENT) return [{ url: `${SITE_URL}/`, lastModified: maj, changeFrequency: "weekly", priority: 1 }];
 
   const fixes: { url: string; priorite: number; frequence: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
     { url: "/", priorite: 1, frequence: "weekly" },

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { NOM_SITE, canoniqueSecteur, sansOmega, titreSite } from "@/components/espace2/portail";
+import { NOM_SITE, canoniqueSecteur, titreSite } from "@/components/espace2/portail";
 import PageShell from "@/components/PageShell";
 import SeCombine from "@/components/secteurs/SeCombine";
 import Heros from "@/components/secteurs/groupes/Heros";
@@ -61,21 +61,19 @@ const DESCRIPTION =
   "Varelo dessine le plan de votre groupe, une fiche par société, client, fournisseur, contrat et site, le remplit en lecture seule depuis les logiciels de chaque société, et met des agents dessus qui proposent une action que la personne responsable valide. En trois jours sur vos vraies données, un premier cas d'usage tourne.";
 
 export const metadata: Metadata = {
-  /* 10/11/2026 — « | DALIRO » et sans « Conçu par Omega » sur le site dédié à ce métier (components/espace2/portail.ts) */
   title: titreSite(TITRE),
-  description: sansOmega(DESCRIPTION),
-  /* 09/11/2026 — « / » sur le site dédié à ce métier (components/espace2/portail.ts) */
+  description: DESCRIPTION,
   alternates: { canonical: canoniqueSecteur("groupes") },
   openGraph: {
     type: "website",
     locale: "fr_FR",
     siteName: NOM_SITE,
     title: TITRE,
-    description: sansOmega(DESCRIPTION),
+    description: DESCRIPTION,
     url: "/secteurs/groupes",
     images: ["/opengraph-image"],
   },
-  twitter: { card: "summary_large_image", title: TITRE, description: sansOmega(DESCRIPTION) },
+  twitter: { card: "summary_large_image", title: TITRE, description: DESCRIPTION },
 };
 
 export default function PageGroupes() {
@@ -83,7 +81,6 @@ export default function PageGroupes() {
     <PageShell>
       <div className="p-groupes">
         <Heros />
-        {/* 10/11/2026 — les ancres de la barre du site dédié à Varelo (components/site-dedie/entetes/Varelo.tsx) */}
         <div id="principe" className="scroll-mt-16">
           <Enonce titre={ENONCE_0.titre} paragraphes={ENONCE_0.paragraphes} />
           <Enonce

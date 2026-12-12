@@ -14,7 +14,6 @@ import { SITE_URL } from "@/lib/site";
    une étape de parcours rattachée à un compte, hors sitemap et fermée. */
 
 export default function robots(): MetadataRoute.Robots {
-  /* 09/11/2026 — un site dédié à un logiciel (components/espace2/portail.ts) est une vitrine comme omegaai.fr : mêmes règles, son propre sitemap */
   return {
     rules: { userAgent: "*", allow: "/", disallow: ["/auth/", "/installation", "/p/"] },
     sitemap: `${SITE_URL}/sitemap.xml`,
