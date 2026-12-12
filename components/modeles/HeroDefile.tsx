@@ -153,10 +153,10 @@ export default function HeroDefile({
             vous / ramène des clients ») au lieu de laisser « clients »
             orphelin sur la seconde. */}
         <h1 data-arrivee="hero-titre" className="m-h1 max-w-[15ch]">
-          Un site qui reçoit et relance.
+          Un site qui reçoit et qui relance.
         </h1>
         <p data-arrivee="hero-chapo" className="m-chapo mt-5 max-w-xl">
-          {MODELES.length} modèles en ligne, à consulter tout de suite. Le design change d&apos;un modèle à l&apos;autre. Ce qu&apos;il y a derrière, jamais.
+          {MODELES.length} modèles en ligne, à consulter tout de suite. Le design change d&apos;un modèle à l&apos;autre, mais tous reçoivent et relancent vos demandes de la même façon.
         </p>
         <div data-arrivee="hero-bloc" className="mt-8 flex flex-wrap items-center gap-3">
           {/* depuis la galerie, « Commencer » mène DIRECTEMENT à l'offre
