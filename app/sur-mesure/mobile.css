@@ -1,0 +1,139 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   /sur-mesure — ÉCHELLE MOBILE                             (12/12/2026)
+   ═══════════════════════════════════════════════════════════════════════
+
+   COPIÉ le 12/12/2026 de `app/secteurs/btp/mobile.css`, sans rien changer
+   aux règles (seule la peau `.p-btp` devient `.p-mesure`) : le balisage de
+   /sur-mesure garde les classes et l'ancre `#features` du modèle, les
+   mêmes sélecteurs l'atteignent donc. Ce qui suit est l'histoire de ces
+   règles sur le modèle, la page d'accueil de Daliro rapatriée le 24/09.
+
+   Teo, le soir de la mise en ligne des cinq pages : « tout est trop zoomé
+   et pas adapté à la version mobile ; regarde comment ils font sur Scale ».
+
+   La page est la page d'accueil de Daliro, rapatriée telle quelle : elle
+   gardait sous 768 px l'échelle mobile du GABARIT (titres `text-4xl` à
+   36 px, sections `py-16`/`py-24`, héros à 160 px du haut) et non celle
+   du site, et la maquette d'application du héros s'affichait à l'échelle
+   1, rognée à droite, sur un écran et demi. Mesuré à 390 : 14 867 px de
+   haut contre 11 305 au bureau (+31 %).
+
+   Le barème est celui du reste d'omegaai.fr, relevé sur scale.com le
+   16/09 (app/echelle-mobile.css) :
+     titre de page 28 / 1,12   titre de section 24 / 1,18
+     intertitre 17 – 18        courant 15 / 1,5
+     sections 40 – 48          maquettes réduites d'un bloc (`zoom`),
+                               jamais rognées ni réempilées à l'échelle 1
+
+   Rien au-dessus de 767 px : le bureau reste celui qui a été relevé.
+   Les utilitaires sont atteints par leur nom DANS la portée `.p-mesure` :
+   une règle hors couche bat `@layer utilities`, sans `!important`.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 767px) {
+  /* ── Titres ─────────────────────────────────────────────────────── */
+  .p-mesure h1 {
+    font-size: 28px;
+    line-height: 1.12;
+  }
+  .p-mesure h2.text-4xl,
+  .p-mesure h2.text-3xl,
+  .p-mesure h2.text-xl {
+    font-size: 24px;
+    line-height: 1.18;
+  }
+  /* La citation de l'article 1793 : 24 / 1,63 sur six lignes. */
+  .p-mesure p.text-2xl {
+    font-size: 19px;
+    line-height: 1.42;
+  }
+  .p-mesure .text-base {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .p-mesure .text-lg {
+    font-size: 16.5px;
+    line-height: 1.45;
+  }
+
+  /* ── Rythme ─────────────────────────────────────────────────────── */
+  /* Héros : 96 + 64 px au-dessus du surtitre. */
+  .p-mesure > div.pt-24 {
+    padding-top: 24px;
+  }
+  .p-mesure section.py-16 {
+    padding-top: 44px;
+    padding-bottom: 44px;
+  }
+  .p-mesure .py-24 {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+  .p-mesure .pt-24 {
+    padding-top: 48px;
+  }
+  .p-mesure .py-16:not(section) {
+    padding-top: 44px;
+    padding-bottom: 44px;
+  }
+  .p-mesure .pt-16 {
+    padding-top: 40px;
+  }
+  .p-mesure .mt-16 {
+    margin-top: 40px;
+  }
+  .p-mesure .mt-12 {
+    margin-top: 32px;
+  }
+
+  /* ── Blocs ──────────────────────────────────────────────────────── */
+  /* La grille de mots sous le héros : dix cases de 62 px sur cinq rangées. */
+  .p-mesure .py-7 {
+    padding-top: 15px;
+    padding-bottom: 15px;
+  }
+  /* Les chiffres : `pb-72` réserve 288 px à la courbe peinte en fond du
+     bloc (svg `absolute inset-0`) ; elle se resserre, rien d'autre. */
+  .p-mesure .pb-72 {
+    padding-bottom: 150px;
+  }
+  /* Règle du modèle pour son ancien comparatif des formules (`md:hidden`).
+     Plus aucun balisage ne lui répond, ici comme sur le modèle : elle est
+     gardée pour que les deux feuilles restent comparables ligne à ligne. */
+  .p-mesure .md\:hidden .grid-cols-2.mt-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 10px;
+  }
+
+  /* ── Maquettes : réduites d'un bloc, comme sur scale.com ────────── */
+  /* La pile de fiches du héros. `zoom` réduit la mise en page
+     elle-même (pas seulement l'image, comme `transform`) : la fiche se
+     compose sur 390 / 0,72 = 540 px et rend 390, sans trou dessous. */
+  .p-mesure section > .mt-12.px-4 {
+    zoom: 0.72;
+  }
+  /* Second cran, sur capture de Teo (« ces sections sont encore trop
+     grosses ») : les visuels de la méthode — l'accueil « Bonjour Claire »,
+     les trois fiches de service, le vocal, le réglage, la demande de
+     validation, la liste des modules — étaient composés pour une
+     cellule de ~400 px et s'affichaient à l'échelle 1, pleine largeur. */
+  .p-mesure #features .mt-16.max-w-4xl {
+    zoom: 0.8;
+  }
+  .p-mesure #features .max-w-xl.self-center {
+    zoom: 0.76;
+  }
+  /* Réduite, la pile de trois fiches laissait dépasser les deux fiches
+     latérales (ici Achats et Magasin) de part et d'autre de celle
+     du milieu, noms tranchés. Teo, sur le modèle : « masque les fiches
+     qui dépassent ». Seule reste celle du milieu, Direction. */
+  .p-mesure #features .max-w-xl.self-center .absolute.top-12.w-72 {
+    display: none;
+  }
+  .p-mesure #features .max-w-sm.self-center {
+    zoom: 0.8;
+  }
+  .p-mesure #features .h-\[320px\] {
+    zoom: 0.74;
+  }
+}
