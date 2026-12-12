@@ -1,0 +1,15 @@
+Fichiers de la page /garder-ou-remplacer (12/12/2026), au dessin de /secteurs/avocats
+(modèle Radius, 21st.dev, acheté par Teo).
+
+polices/geist-*.woff2
+    Geist, Vercel — licence SIL Open Font License 1.1
+    https://github.com/vercel/geist-font/blob/main/LICENSE.TXT
+    Copie de public/secteurs-avocats/polices (sous-ensembles latin et latin-ext).
+
+fond-facade.jpg (2400 × 1350)
+    Une façade vitrée (public/photos/tarifs-abonnement-facade.jpg, Fabian Kleiser / Unsplash,
+    Unsplash License, voir public/photos/CREDITS.txt), recadrée sur ses deux tiers droits (sans
+    les fenêtres allumées) et passée en caractères : photo adoucie,
+    puis une trame de caractères blancs choisis selon la luminance, cellule de 7 × 10 px.
+    Le même traitement que public/secteurs-avocats/fond.jpg, sur une photo sans métier.
+    Sert de fond au héros et à chaque fenêtre d'exemple de la page.
