@@ -13,7 +13,6 @@ import Citation from "@/components/offres-archi/Citation";
 import Appel from "@/components/offres-archi/Appel";
 import Bande from "@/components/offres-archi/Bande";
 import Apparition from "@/components/offres-archi/apparition";
-import Apparitions from "@/components/offres-archi/apparitions";
 import "./nos-offres.css";
 import "./archi.css";
 import "./archi-mobile.css";
@@ -67,9 +66,12 @@ import "./archi-mobile.css";
 
    `nos-offres.css` reste importée : le schéma du cycle
    (components/offres/Cycle.tsx) vit sous `.ofd`. `Section` et `Plein`
-   sont ceux de la page modèle : `data-racine` désigne à apparitions.tsx
-   les racines des sections ; `Plein` pose hors marge ce qui court d'un
-   bord à l'autre de la fenêtre.
+   sont ceux de la page modèle ; `Plein` pose hors marge ce qui court d'un
+   bord à l'autre de la fenêtre. Les apparitions au défilement viennent,
+   depuis le 12/12, du composant commun de PageShell
+   (components/Apparitions.tsx), élément par élément ; celui du modèle,
+   qui n'animait que des blocs entiers, est retiré. Apparition (les
+   [data-reveal] du modèle) reste.
    ══════════════════════════════════════════════════════════════════════ */
 
 export const metadata: Metadata = {
@@ -82,7 +84,7 @@ export const metadata: Metadata = {
 function Section({ children }: { children: React.ReactNode }) {
   return (
     <div data-monde="clair">
-      <div data-racine className="mx-[30px]">
+      <div className="mx-[30px]">
         {children}
       </div>
     </div>
@@ -90,7 +92,7 @@ function Section({ children }: { children: React.ReactNode }) {
 }
 function Plein({ children }: { children: React.ReactNode }) {
   return (
-    <div data-monde="clair" data-racine>
+    <div data-monde="clair">
       {children}
     </div>
   );
@@ -158,7 +160,6 @@ export default function OffresPage() {
           <Bande />
         </Plein>
         <Apparition />
-        <Apparitions />
       </div>
     </PageShell>
   );
