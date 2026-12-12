@@ -59,7 +59,7 @@ export default function PiedSite() {
                       </Link>
                     </li>
                     <li>
-                      <Link href={"/offres/sur-mesure"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
+                      <Link href={"/sur-mesure"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
                         {"Sur mesure"}
                       </Link>
                     </li>

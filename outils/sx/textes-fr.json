@@ -821,7 +821,7 @@
    "Choose Payroll": "/reserver-un-audit",
    "Choose People": "/contact",
    "Choose Autopilot": "/tarifs",
-   "Talk to sales": "/offres/sur-mesure"
+   "Talk to sales": "/sur-mesure"
   },
   "s10": {
    "Talk to sales": "/contact"
@@ -836,7 +836,7 @@
    "Onboarding": "/offres/demandes-clients",
    "Time off": "/offres/nouvelles-affaires",
    "Compliance": "/offres/factures-fournisseurs",
-   "Insights": "/offres/sur-mesure",
+   "Insights": "/sur-mesure",
    "X": "/gestion",
    "Agents": "/gestion#modules",
    "Integrations": "/gestion#modules",
