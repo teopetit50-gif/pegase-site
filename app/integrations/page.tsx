@@ -137,7 +137,7 @@ const QUESTIONS: QuestionFaq[] = [
   },
   {
     q: "Omega envoie-t-il des messages à ma place ?",
-    r: "Seulement si vous le décidez. Les agents préparent, vos équipes valident. Vous pouvez ensuite laisser certains envois partir seuls.",
+    r: "Seulement si vous le décidez. Au départ, chaque message préparé attend que quelqu'un de chez vous le relise. Ensuite, vous pouvez laisser partir seuls les envois de votre choix.",
   },
   {
     q: "Où vont mes données ?",
@@ -145,7 +145,7 @@ const QUESTIONS: QuestionFaq[] = [
   },
   {
     q: "Et si je change d'outil ?",
-    r: "Le raccordement suit. Vous passez d'Excel à Pennylane, ou de Gmail à Outlook : nous rebranchons l'agent, vos règles et votre historique restent.",
+    r: "Le raccordement suit. Vous changez de logiciel de comptabilité ou de messagerie : nous rebranchons l'agent, et vos règles comme votre historique restent en place.",
   },
 ];
 
@@ -234,7 +234,7 @@ export default function Integrations() {
               titre="Quatre étapes, toujours dans le même ordre."
               chapo={
                 <>
-                  Omega lit d&apos;abord, écrit ensuite. Vous décidez de ce qui part.
+                  Omega commence par lire. Il n&apos;écrit que dans les outils où vous l&apos;avez autorisé.
                 </>
               }
             />
@@ -276,7 +276,7 @@ export default function Integrations() {
             <EnTeteSection
               pastille="Sécurité"
               titre="Vos accès restent à vous."
-              suite="Accordés, limités, retirés quand vous voulez."
+              suite="Vous les accordez outil par outil et les retirez quand vous voulez."
             />
             <GrilleCartes colonnes={3}>
               {ACCES.map(({ icone: Icone, titre, texte }) => (
