@@ -1,0 +1,74 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   /offres — ÉCHELLE MOBILE                                    (12/12/2026)
+   ═══════════════════════════════════════════════════════════════════════
+
+   Copie d'app/secteurs/architectes/mobile.css (barème du site,
+   app/echelle-mobile.css), portée `.p-offres`. Sous 768 px : la colonne
+   perd la marge de 30 px du cadre (24 px de marge, celle du site), les
+   titres de section passent de 36 à 25 px, le rythme vertical se resserre.
+   Les règles propres aux maquettes de la page modèle (formules, cartes
+   « Où le dossier se perd-il ? », vignettes des contrôles) sont retirées :
+   ces blocs ne sont pas sur /offres. Rien au-dessus de 767 px.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 767px) {
+  /* ── Colonne : 54 px de marge → 24, celle du site ────────────────── */
+  .p-offres .mx-\[30px\] {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  /* ── Titres ─────────────────────────────────────────────────────── */
+  .p-offres h1 {
+    font-size: 30px;
+    line-height: 1.08;
+  }
+  .p-offres h2.text-4xl,
+  .p-offres p.text-4xl {
+    font-size: 25px;
+    line-height: 1.14;
+  }
+  .p-offres h3.text-3xl {
+    font-size: 22px;
+  }
+  .p-offres span.text-5xl {
+    font-size: 38px;
+  }
+
+  /* ── Rythme ─────────────────────────────────────────────────────── */
+  .p-offres section.py-16 {
+    padding-top: 44px;
+    padding-bottom: 44px;
+  }
+  .p-offres section.pt-20 {
+    padding-top: 44px;
+  }
+  .p-offres .py-20 {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+  .p-offres .min-h-\[400px\] {
+    min-height: 0;
+  }
+  .p-offres .pb-14 {
+    padding-bottom: 32px;
+  }
+  .p-offres .mt-14 {
+    margin-top: 32px;
+  }
+  .p-offres .mb-14 {
+    margin-bottom: 32px;
+  }
+  .p-offres .mt-16 {
+    margin-top: 36px;
+  }
+  .p-offres .gap-16.md\:gap-32 {
+    gap: 40px;
+  }
+
+  /* « Sur mesure », les agents et les ressources : un titre de section ne
+     garde pas de saut de ligne forcé dans une colonne de 342 px. */
+  .p-offres h2.text-4xl br {
+    display: none;
+  }
+}
