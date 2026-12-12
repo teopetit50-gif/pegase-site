@@ -5,11 +5,31 @@
       "Read",
       "Edit",
       "Write",
+      "NotebookEdit",
       "Glob",
       "Grep",
+      "WebFetch",
+      "WebSearch",
+      "Skill",
       "mcp__Vercel__*",
+      "mcp__Supabase__*",
       "mcp__github__*",
-      "mcp__claude-code-remote__*"
+      "mcp__claude-code-remote__*",
+      "mcp__claude-artifacts__*",
+      "mcp__Claude_Docs__*",
+      "mcp__Notion__notion-get-context",
+      "mcp__Notion__notion-search",
+      "mcp__Notion__notion-fetch"
+    ],
+    "ask": [
+      "mcp__Vercel__buy_domain",
+      "mcp__Vercel__buy_credits",
+      "mcp__Vercel__create_or_transfer_domain",
+      "mcp__Supabase__create_project",
+      "mcp__Supabase__create_branch",
+      "mcp__Supabase__delete_branch",
+      "mcp__Supabase__reset_branch",
+      "mcp__claude-code-remote__delete_trigger"
     ]
   }
 }
