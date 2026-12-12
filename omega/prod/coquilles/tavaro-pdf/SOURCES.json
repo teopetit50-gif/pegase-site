@@ -1,0 +1,55 @@
+{
+  "coquille": "tavaro-pdf",
+  "entree": {
+    "sha": "6ea1694307a0fb68574d9ef3031ebff84701a708",
+    "chemin": "omega/functions/tavaro-pdf/index.ts"
+  },
+  "partage": null,
+  "externes": [
+    "npm:pdf-lib@1.17.1"
+  ],
+  "fichiers": [
+    {
+      "chemin": "src/6ea16943/omega/functions/tavaro-pdf/dossier.ts",
+      "sha": "6ea1694307a0fb68574d9ef3031ebff84701a708",
+      "origine": "omega/functions/tavaro-pdf/dossier.ts",
+      "octets": 19633,
+      "sha256": "08c2e99e4969b6367504ac56898fe03b798c7492c64549abbcc0a31f650519ac"
+    },
+    {
+      "chemin": "src/6ea16943/omega/functions/tavaro-pdf/index.ts",
+      "sha": "6ea1694307a0fb68574d9ef3031ebff84701a708",
+      "origine": "omega/functions/tavaro-pdf/index.ts",
+      "octets": 1400,
+      "sha256": "1287d5e3ed8d83045d34377b336277e1dbd1c8018be6fe91c53de37b16367931"
+    },
+    {
+      "chemin": "src/6ea16943/omega/functions/tavaro-pdf/passage.ts",
+      "sha": "6ea1694307a0fb68574d9ef3031ebff84701a708",
+      "origine": "omega/functions/tavaro-pdf/passage.ts",
+      "octets": 8510,
+      "sha256": "49c3da0b7ef47602ce998ebb089849153ab0f9b88946f77151b6629d16e1de00"
+    },
+    {
+      "chemin": "src/6ea16943/omega/functions/tavaro-pdf/pdf.ts",
+      "sha": "6ea1694307a0fb68574d9ef3031ebff84701a708",
+      "origine": "omega/functions/tavaro-pdf/pdf.ts",
+      "octets": 10227,
+      "sha256": "1d4b3edd461d004b0e491391ab39452c49649945654e58769673df155e910bcc"
+    },
+    {
+      "chemin": "src/6ea16943/omega/functions/tavaro-pdf/portes.ts",
+      "sha": "6ea1694307a0fb68574d9ef3031ebff84701a708",
+      "origine": "omega/functions/tavaro-pdf/portes.ts",
+      "octets": 8401,
+      "sha256": "4f38a27fad4f62b0309974cd5d94f207de99e53cd03fddf8ac54815a43b601bc"
+    },
+    {
+      "chemin": "src/6ea16943/omega/functions/tavaro-pdf/stockage.ts",
+      "sha": "6ea1694307a0fb68574d9ef3031ebff84701a708",
+      "origine": "omega/functions/tavaro-pdf/stockage.ts",
+      "octets": 1900,
+      "sha256": "9b5afaa5bcf1968aca7a8d462df410569f4057446980038d4ec3590ec6f591c3"
+    }
+  ]
+}

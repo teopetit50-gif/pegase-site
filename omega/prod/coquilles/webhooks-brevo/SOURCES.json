@@ -1,0 +1,32 @@
+{
+  "coquille": "webhooks-brevo",
+  "entree": {
+    "sha": "87a11122b354ae7baadccc7484fed0896d3d8159",
+    "chemin": "omega/functions/webhooks/brevo/index.ts"
+  },
+  "partage": null,
+  "externes": [],
+  "fichiers": [
+    {
+      "chemin": "src/87a11122/omega/functions/webhooks/brevo/index.ts",
+      "sha": "87a11122b354ae7baadccc7484fed0896d3d8159",
+      "origine": "omega/functions/webhooks/brevo/index.ts",
+      "octets": 872,
+      "sha256": "946d49e223e305c02b3ff44b675793f0e7a4840dac621553a64e778e473285e6"
+    },
+    {
+      "chemin": "src/87a11122/omega/functions/webhooks/brevo/portes.ts",
+      "sha": "87a11122b354ae7baadccc7484fed0896d3d8159",
+      "origine": "omega/functions/webhooks/brevo/portes.ts",
+      "octets": 2828,
+      "sha256": "1dc9fdb12c019e04bb147fa192ee67ab2b67fbb4c05b08a55ba2d0220d19c307"
+    },
+    {
+      "chemin": "src/87a11122/omega/functions/webhooks/brevo/traitement.ts",
+      "sha": "87a11122b354ae7baadccc7484fed0896d3d8159",
+      "origine": "omega/functions/webhooks/brevo/traitement.ts",
+      "octets": 9247,
+      "sha256": "9c653cf0df89ba3a0f7d773702a12eee1a51aaf494c92bfd57f0c5dba43f7965"
+    }
+  ]
+}

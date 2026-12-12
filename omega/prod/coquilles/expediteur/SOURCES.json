@@ -1,0 +1,60 @@
+{
+  "coquille": "expediteur",
+  "entree": {
+    "sha": "d1dd58ce53ea8149c6fb212a1f292b0911fc523c",
+    "chemin": "omega/functions/expediteur/index.ts"
+  },
+  "partage": null,
+  "externes": [],
+  "fichiers": [
+    {
+      "chemin": "src/d1dd58ce/omega/functions/expediteur/ar24.ts",
+      "sha": "d1dd58ce53ea8149c6fb212a1f292b0911fc523c",
+      "origine": "omega/functions/expediteur/ar24.ts",
+      "octets": 8996,
+      "sha256": "156f4cd2f6e7313a5005185e303b207ab2f7d53391bb0c2fc5a0cda22f3a20e5"
+    },
+    {
+      "chemin": "src/d1dd58ce/omega/functions/expediteur/brevo.ts",
+      "sha": "d1dd58ce53ea8149c6fb212a1f292b0911fc523c",
+      "origine": "omega/functions/expediteur/brevo.ts",
+      "octets": 4158,
+      "sha256": "f96978c86ef32a8400f1f30e479efd309e0ab4128e2faf2c10979688125d8b7c"
+    },
+    {
+      "chemin": "src/d1dd58ce/omega/functions/expediteur/index.ts",
+      "sha": "d1dd58ce53ea8149c6fb212a1f292b0911fc523c",
+      "origine": "omega/functions/expediteur/index.ts",
+      "octets": 2761,
+      "sha256": "cfe3c25c2de483439f817d83d351808f61a502b36d621fe3b062cf91d2542f02"
+    },
+    {
+      "chemin": "src/d1dd58ce/omega/functions/expediteur/meta.ts",
+      "sha": "d1dd58ce53ea8149c6fb212a1f292b0911fc523c",
+      "origine": "omega/functions/expediteur/meta.ts",
+      "octets": 5280,
+      "sha256": "601bcdad9e198cca8003abd31e3cff23af79fe3dd004d8b579ea277062695130"
+    },
+    {
+      "chemin": "src/d1dd58ce/omega/functions/expediteur/passage.ts",
+      "sha": "d1dd58ce53ea8149c6fb212a1f292b0911fc523c",
+      "origine": "omega/functions/expediteur/passage.ts",
+      "octets": 30873,
+      "sha256": "89b2f3bbb10a3e3648f98a71ca62713829cc16b3bc2e81e2eb1616893bd74ffd"
+    },
+    {
+      "chemin": "src/d1dd58ce/omega/functions/expediteur/portes.ts",
+      "sha": "d1dd58ce53ea8149c6fb212a1f292b0911fc523c",
+      "origine": "omega/functions/expediteur/portes.ts",
+      "octets": 7455,
+      "sha256": "bd9f768757cb33137dc72135cfe8f04b97360baedb7538ea867c567538b95872"
+    },
+    {
+      "chemin": "src/d1dd58ce/omega/functions/expediteur/stockage.ts",
+      "sha": "d1dd58ce53ea8149c6fb212a1f292b0911fc523c",
+      "origine": "omega/functions/expediteur/stockage.ts",
+      "octets": 1320,
+      "sha256": "cb1f89b8da0e129bf97bae17d290d372405205fd73dafb91bc8a3706b1ef7b92"
+    }
+  ]
+}

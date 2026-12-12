@@ -1,0 +1,34 @@
+{
+  "coquille": "export-complet",
+  "entree": {
+    "sha": "66524c9292b8ee7034cda557c4f531717f62078c",
+    "chemin": "omega/functions/export-complet/index.ts"
+  },
+  "partage": null,
+  "externes": [
+    "npm:@zip.js/zip.js@2.23.0"
+  ],
+  "fichiers": [
+    {
+      "chemin": "src/66524c92/omega/functions/export-complet/export.ts",
+      "sha": "66524c9292b8ee7034cda557c4f531717f62078c",
+      "origine": "omega/functions/export-complet/export.ts",
+      "octets": 7549,
+      "sha256": "a9de645b913514038c1c930dc07d8503face41c1047680351ad5637ceb1f681b"
+    },
+    {
+      "chemin": "src/66524c92/omega/functions/export-complet/index.ts",
+      "sha": "66524c9292b8ee7034cda557c4f531717f62078c",
+      "origine": "omega/functions/export-complet/index.ts",
+      "octets": 7649,
+      "sha256": "f8f6efc16c449542029a7c3408a83eed4a3806bde6387d913b75698935b9e4e4"
+    },
+    {
+      "chemin": "src/66524c92/omega/functions/export-complet/origines.ts",
+      "sha": "66524c9292b8ee7034cda557c4f531717f62078c",
+      "origine": "omega/functions/export-complet/origines.ts",
+      "octets": 1228,
+      "sha256": "6f08c00399cac02a7f54350a89716fc229efc755b6af7a9ab16d8691f905b632"
+    }
+  ]
+}

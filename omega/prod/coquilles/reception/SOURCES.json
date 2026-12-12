@@ -1,0 +1,53 @@
+{
+  "coquille": "reception",
+  "entree": {
+    "sha": "b69423f6bb319b5ff7c5fa00c0866dd47a22e0d6",
+    "chemin": "omega/functions/reception/index.ts"
+  },
+  "partage": null,
+  "externes": [],
+  "fichiers": [
+    {
+      "chemin": "src/b69423f6/omega/functions/reception/brevo_entrant.ts",
+      "sha": "b69423f6bb319b5ff7c5fa00c0866dd47a22e0d6",
+      "origine": "omega/functions/reception/brevo_entrant.ts",
+      "octets": 8043,
+      "sha256": "5af0b2a3adc66c5afee1538433cb4d0a4808fbac199cb1fbaa1e6237912f33e1"
+    },
+    {
+      "chemin": "src/b69423f6/omega/functions/reception/commun.ts",
+      "sha": "b69423f6bb319b5ff7c5fa00c0866dd47a22e0d6",
+      "origine": "omega/functions/reception/commun.ts",
+      "octets": 7025,
+      "sha256": "b79235c64975351d20faf478e5cfc8da3c74dc03fd07e7c8c4dc736cbf0e7041"
+    },
+    {
+      "chemin": "src/b69423f6/omega/functions/reception/formulaire.ts",
+      "sha": "b69423f6bb319b5ff7c5fa00c0866dd47a22e0d6",
+      "origine": "omega/functions/reception/formulaire.ts",
+      "octets": 5981,
+      "sha256": "3fc3c2f2de295ccf99c396509345a855db178a38226a6d2b8fd7f24db7a1fdb1"
+    },
+    {
+      "chemin": "src/b69423f6/omega/functions/reception/index.ts",
+      "sha": "b69423f6bb319b5ff7c5fa00c0866dd47a22e0d6",
+      "origine": "omega/functions/reception/index.ts",
+      "octets": 3131,
+      "sha256": "e489fb2ad68998115079f579f31f1342bc7081e8c058055affeae9c89438f6f2"
+    },
+    {
+      "chemin": "src/b69423f6/omega/functions/reception/portes.ts",
+      "sha": "b69423f6bb319b5ff7c5fa00c0866dd47a22e0d6",
+      "origine": "omega/functions/reception/portes.ts",
+      "octets": 5532,
+      "sha256": "1adf0e8560491a2f1a2ec6fc865c75a261f487b4ab611b71ae59c548cc09d195"
+    },
+    {
+      "chemin": "src/b69423f6/omega/functions/reception/whatsapp.ts",
+      "sha": "b69423f6bb319b5ff7c5fa00c0866dd47a22e0d6",
+      "origine": "omega/functions/reception/whatsapp.ts",
+      "octets": 15866,
+      "sha256": "49f5d53ddb2d5b69fd6175964cb39ee427eec021361b3302dbb23426459501a7"
+    }
+  ]
+}

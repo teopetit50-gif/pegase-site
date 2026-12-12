@@ -1,3 +1,5 @@
-// Coquille de PRODUCTION (widget) : le code vit dans le dépôt pegase-site au commit de501c45
-// (omega/functions/widget/index.ts). verify_jwt = false. Préparée le 26/10 ; voir omega/prod/RUNBOOK-20261026.md § 5.
-import "https://raw.githubusercontent.com/teopetit50-gif/pegase-site/de501c4515da12be73edd77f635fd53b213c8083/omega/functions/widget/index.ts";
+// Coquille de PRODUCTION (widget) : son code est embarqué ici, sous src/, tel qu'il était dans le dépôt
+// pegase-site au commit de501c4515da12be73edd77f635fd53b213c8083 (omega/functions/widget/index.ts).
+// Rien n'est lu sur GitHub au déploiement. Ne pas modifier à la main : node omega/prod/embarquer.mjs
+// (commits figés et empreinte de chaque fichier : SOURCES.json).
+import "./src/de501c45/omega/functions/widget/index.ts";

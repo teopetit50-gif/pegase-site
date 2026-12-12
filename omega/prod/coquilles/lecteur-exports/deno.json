@@ -1,6 +1,6 @@
 {
   "imports": {
-    "@partage/": "https://raw.githubusercontent.com/teopetit50-gif/pegase-site/d963121419b014081fc5155c8e01151b8fd76deb/omega/functions/_partage/",
+    "@partage/": "./src/d9631214/omega/functions/_partage/",
     "xlsx": "npm:xlsx@0.18.5",
     "@std/assert": "jsr:@std/assert@^1.0.14"
   },

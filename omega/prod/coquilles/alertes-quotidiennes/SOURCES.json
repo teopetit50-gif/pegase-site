@@ -1,0 +1,25 @@
+{
+  "coquille": "alertes-quotidiennes",
+  "entree": {
+    "sha": "42ee9db05e1cf2845e9f35152d32d9fc33c68ff3",
+    "chemin": "omega/functions/alertes-quotidiennes/index.ts"
+  },
+  "partage": null,
+  "externes": [],
+  "fichiers": [
+    {
+      "chemin": "src/42ee9db0/omega/functions/alertes-quotidiennes/index.ts",
+      "sha": "42ee9db05e1cf2845e9f35152d32d9fc33c68ff3",
+      "origine": "omega/functions/alertes-quotidiennes/index.ts",
+      "octets": 3727,
+      "sha256": "ced7efbcbe39e68cf94d7f400adf54e431a47f694c0f5ad2227e4afb8bc2bbe3"
+    },
+    {
+      "chemin": "src/42ee9db0/omega/functions/alertes-quotidiennes/resume.ts",
+      "sha": "42ee9db05e1cf2845e9f35152d32d9fc33c68ff3",
+      "origine": "omega/functions/alertes-quotidiennes/resume.ts",
+      "octets": 3166,
+      "sha256": "c82eb08b101e44741e5e28f7fde281c67c4371ac92cfc9df87569191ca160b9c"
+    }
+  ]
+}

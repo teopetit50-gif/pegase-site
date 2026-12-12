@@ -1,0 +1,95 @@
+{
+  "coquille": "messagerie",
+  "entree": {
+    "sha": "53acbbca979fba9e91a336cecfee68067f78d36f",
+    "chemin": "omega/functions/messagerie/index.ts"
+  },
+  "partage": null,
+  "externes": [],
+  "fichiers": [
+    {
+      "chemin": "src/53acbbca/omega/functions/expediteur/brevo.ts",
+      "sha": "53acbbca979fba9e91a336cecfee68067f78d36f",
+      "origine": "omega/functions/expediteur/brevo.ts",
+      "octets": 4158,
+      "sha256": "f96978c86ef32a8400f1f30e479efd309e0ab4128e2faf2c10979688125d8b7c"
+    },
+    {
+      "chemin": "src/53acbbca/omega/functions/expediteur/portes.ts",
+      "sha": "53acbbca979fba9e91a336cecfee68067f78d36f",
+      "origine": "omega/functions/expediteur/portes.ts",
+      "octets": 7455,
+      "sha256": "bd9f768757cb33137dc72135cfe8f04b97360baedb7538ea867c567538b95872"
+    },
+    {
+      "chemin": "src/53acbbca/omega/functions/expediteur/stockage.ts",
+      "sha": "53acbbca979fba9e91a336cecfee68067f78d36f",
+      "origine": "omega/functions/expediteur/stockage.ts",
+      "octets": 1320,
+      "sha256": "cb1f89b8da0e129bf97bae17d290d372405205fd73dafb91bc8a3706b1ef7b92"
+    },
+    {
+      "chemin": "src/53acbbca/omega/functions/messagerie/fournisseur.ts",
+      "sha": "53acbbca979fba9e91a336cecfee68067f78d36f",
+      "origine": "omega/functions/messagerie/fournisseur.ts",
+      "octets": 3433,
+      "sha256": "609b2015ce612a4c8093ab72cdca9fd6b8473e7d3d9223cd2bcb59228ce328ed"
+    },
+    {
+      "chemin": "src/53acbbca/omega/functions/messagerie/gmail.ts",
+      "sha": "53acbbca979fba9e91a336cecfee68067f78d36f",
+      "origine": "omega/functions/messagerie/gmail.ts",
+      "octets": 10857,
+      "sha256": "07f3386349137670ee80c058204cd009b15b106989b52f064d1950f4dc6814f7"
+    },
+    {
+      "chemin": "src/53acbbca/omega/functions/messagerie/index.ts",
+      "sha": "53acbbca979fba9e91a336cecfee68067f78d36f",
+      "origine": "omega/functions/messagerie/index.ts",
+      "octets": 2080,
+      "sha256": "8eff8decfb0756b0e254222f1c5b8210a7314c8cd02176088185ea17fbbdbbfe"
+    },
+    {
+      "chemin": "src/53acbbca/omega/functions/messagerie/microsoft.ts",
+      "sha": "53acbbca979fba9e91a336cecfee68067f78d36f",
+      "origine": "omega/functions/messagerie/microsoft.ts",
+      "octets": 12476,
+      "sha256": "46f56759746c024e204e185edb40ca55c187473d8b1e37df44ecc338544b6e14"
+    },
+    {
+      "chemin": "src/53acbbca/omega/functions/messagerie/mime.ts",
+      "sha": "53acbbca979fba9e91a336cecfee68067f78d36f",
+      "origine": "omega/functions/messagerie/mime.ts",
+      "octets": 14162,
+      "sha256": "9c1c835cb39b9e04f2c2e9ebabb5309b16eafa310de417a23ee9b1070e941e84"
+    },
+    {
+      "chemin": "src/53acbbca/omega/functions/messagerie/passage.ts",
+      "sha": "53acbbca979fba9e91a336cecfee68067f78d36f",
+      "origine": "omega/functions/messagerie/passage.ts",
+      "octets": 15870,
+      "sha256": "6dadf558dbf88922b4822924b08efa56fecc329aa6878dca4458f9645e24a2af"
+    },
+    {
+      "chemin": "src/53acbbca/omega/functions/messagerie/portes.ts",
+      "sha": "53acbbca979fba9e91a336cecfee68067f78d36f",
+      "origine": "omega/functions/messagerie/portes.ts",
+      "octets": 8415,
+      "sha256": "24e83fbb589714dd2d671847ef49216724628035c1e8f1b44a07759d09a97d54"
+    },
+    {
+      "chemin": "src/53acbbca/omega/functions/reception/commun.ts",
+      "sha": "53acbbca979fba9e91a336cecfee68067f78d36f",
+      "origine": "omega/functions/reception/commun.ts",
+      "octets": 7025,
+      "sha256": "b79235c64975351d20faf478e5cfc8da3c74dc03fd07e7c8c4dc736cbf0e7041"
+    },
+    {
+      "chemin": "src/53acbbca/omega/functions/reception/portes.ts",
+      "sha": "53acbbca979fba9e91a336cecfee68067f78d36f",
+      "origine": "omega/functions/reception/portes.ts",
+      "octets": 5532,
+      "sha256": "1adf0e8560491a2f1a2ec6fc865c75a261f487b4ab611b71ae59c548cc09d195"
+    }
+  ]
+}

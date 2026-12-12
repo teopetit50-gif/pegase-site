@@ -1,0 +1,46 @@
+{
+  "coquille": "tamila-purge",
+  "entree": {
+    "sha": "18e61bc190945a290e9447fe5510ebdb79e748fc",
+    "chemin": "omega/functions/tamila-purge/index.ts"
+  },
+  "partage": null,
+  "externes": [],
+  "fichiers": [
+    {
+      "chemin": "src/18e61bc1/omega/functions/tamila-purge/index.ts",
+      "sha": "18e61bc190945a290e9447fe5510ebdb79e748fc",
+      "origine": "omega/functions/tamila-purge/index.ts",
+      "octets": 1357,
+      "sha256": "34331191e70ea2738311d56fbae8e0d654b83e629e985f30a357dc3987b5a9b4"
+    },
+    {
+      "chemin": "src/18e61bc1/omega/functions/tamila-purge/passage.ts",
+      "sha": "18e61bc190945a290e9447fe5510ebdb79e748fc",
+      "origine": "omega/functions/tamila-purge/passage.ts",
+      "octets": 9494,
+      "sha256": "1f92fb583917fdadcfbf321d36fb07a930181832966f1e2b4f9b064712c33f39"
+    },
+    {
+      "chemin": "src/18e61bc1/omega/functions/tamila-purge/portes.ts",
+      "sha": "18e61bc190945a290e9447fe5510ebdb79e748fc",
+      "origine": "omega/functions/tamila-purge/portes.ts",
+      "octets": 6115,
+      "sha256": "15284a0daf67d2099a24321014de1343c4599158648b5229ba93b19574d87af1"
+    },
+    {
+      "chemin": "src/18e61bc1/omega/functions/tamila-purge/stockage.ts",
+      "sha": "18e61bc190945a290e9447fe5510ebdb79e748fc",
+      "origine": "omega/functions/tamila-purge/stockage.ts",
+      "octets": 2610,
+      "sha256": "94cb03458b448c4ede621d3a98cced2fafd7ade2d3c70ead8a3eb7ccbfbf343e"
+    },
+    {
+      "chemin": "src/18e61bc1/omega/functions/tamila-purge/zip.ts",
+      "sha": "18e61bc190945a290e9447fe5510ebdb79e748fc",
+      "origine": "omega/functions/tamila-purge/zip.ts",
+      "octets": 2885,
+      "sha256": "f1cdb9a7956381a558990c24902c73f5546fbfb5796855120e1201afca4fffa2"
+    }
+  ]
+}

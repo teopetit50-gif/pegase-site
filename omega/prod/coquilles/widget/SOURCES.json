@@ -1,0 +1,53 @@
+{
+  "coquille": "widget",
+  "entree": {
+    "sha": "de501c4515da12be73edd77f635fd53b213c8083",
+    "chemin": "omega/functions/widget/index.ts"
+  },
+  "partage": null,
+  "externes": [],
+  "fichiers": [
+    {
+      "chemin": "src/de501c45/omega/functions/reception/commun.ts",
+      "sha": "de501c4515da12be73edd77f635fd53b213c8083",
+      "origine": "omega/functions/reception/commun.ts",
+      "octets": 6869,
+      "sha256": "c669ef80a302559fd6851ded5c17bcfb90f87facd3d6acc773b438ae98a671d0"
+    },
+    {
+      "chemin": "src/de501c45/omega/functions/reception/portes.ts",
+      "sha": "de501c4515da12be73edd77f635fd53b213c8083",
+      "origine": "omega/functions/reception/portes.ts",
+      "octets": 4426,
+      "sha256": "df12ba277cd240279d6d21d1d18d680951a7f53ba633ea1e56f79062181851e8"
+    },
+    {
+      "chemin": "src/de501c45/omega/functions/widget/index.ts",
+      "sha": "de501c4515da12be73edd77f635fd53b213c8083",
+      "origine": "omega/functions/widget/index.ts",
+      "octets": 544,
+      "sha256": "ddaad5fffe96946805a75baad3a1a31bb425fc2fcc10ecadfc90647f9924c27f"
+    },
+    {
+      "chemin": "src/de501c45/omega/functions/widget/portes.ts",
+      "sha": "de501c4515da12be73edd77f635fd53b213c8083",
+      "origine": "omega/functions/widget/portes.ts",
+      "octets": 2473,
+      "sha256": "68cb70b8b39f5d9941bd051ca42d3838b9cb218390f516323c145557b51cea0d"
+    },
+    {
+      "chemin": "src/de501c45/omega/functions/widget/script.ts",
+      "sha": "de501c4515da12be73edd77f635fd53b213c8083",
+      "origine": "omega/functions/widget/script.ts",
+      "octets": 9001,
+      "sha256": "9532f1b4284fed075a1fab078ff45efa45b68cf95f6af69f7b37dd425af4fc9c"
+    },
+    {
+      "chemin": "src/de501c45/omega/functions/widget/widget.ts",
+      "sha": "de501c4515da12be73edd77f635fd53b213c8083",
+      "origine": "omega/functions/widget/widget.ts",
+      "octets": 7890,
+      "sha256": "73fd6fbb05f03925738806a411bd6c2746d62583f48055b4791e70ab9abbbaa6"
+    }
+  ]
+}

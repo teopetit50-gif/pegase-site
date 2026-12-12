@@ -1,3 +1,5 @@
-// Coquille de PRODUCTION (messagerie) : le code vit dans le dépôt pegase-site au commit 53acbbca
-// (omega/functions/messagerie/index.ts). verify_jwt = true. Préparée le 26/10 ; voir omega/prod/RUNBOOK-20261026.md § 5.
-import "https://raw.githubusercontent.com/teopetit50-gif/pegase-site/53acbbca979fba9e91a336cecfee68067f78d36f/omega/functions/messagerie/index.ts";
+// Coquille de PRODUCTION (messagerie) : son code est embarqué ici, sous src/, tel qu'il était dans le dépôt
+// pegase-site au commit 53acbbca979fba9e91a336cecfee68067f78d36f (omega/functions/messagerie/index.ts).
+// Rien n'est lu sur GitHub au déploiement. Ne pas modifier à la main : node omega/prod/embarquer.mjs
+// (commits figés et empreinte de chaque fichier : SOURCES.json).
+import "./src/53acbbca/omega/functions/messagerie/index.ts";

@@ -1,0 +1,98 @@
+{
+  "coquille": "daliro-questions",
+  "entree": {
+    "sha": "6c6ab1100b72200344dc3c35d6a3f9bd1152a203",
+    "chemin": "omega/functions/daliro-questions/index.ts"
+  },
+  "partage": {
+    "sha": "9e4cdfd4fecc7aef594a0787f6535174be9f8e42",
+    "dossier": "omega/functions/_partage/"
+  },
+  "externes": [],
+  "fichiers": [
+    {
+      "chemin": "src/6c6ab110/omega/functions/daliro-questions/index.ts",
+      "sha": "6c6ab1100b72200344dc3c35d6a3f9bd1152a203",
+      "origine": "omega/functions/daliro-questions/index.ts",
+      "octets": 2184,
+      "sha256": "15a47bbd1a0b56d45e68e3d16152dd4c2876183187a4dbb0e1b19f9b5a6861b6"
+    },
+    {
+      "chemin": "src/6c6ab110/omega/functions/daliro-questions/passage.ts",
+      "sha": "6c6ab1100b72200344dc3c35d6a3f9bd1152a203",
+      "origine": "omega/functions/daliro-questions/passage.ts",
+      "octets": 6337,
+      "sha256": "56d230311ae6635466a155ed96ca9fffe9ce82088f7a22ce3d47d9bd681352b6"
+    },
+    {
+      "chemin": "src/6c6ab110/omega/functions/daliro-questions/portes_questions.ts",
+      "sha": "6c6ab1100b72200344dc3c35d6a3f9bd1152a203",
+      "origine": "omega/functions/daliro-questions/portes_questions.ts",
+      "octets": 2646,
+      "sha256": "147f93bd49d41a803cb401605c5a981bb06edd50309d8bed6a3605330c089933"
+    },
+    {
+      "chemin": "src/6c6ab110/omega/functions/daliro-questions/repondre.ts",
+      "sha": "6c6ab1100b72200344dc3c35d6a3f9bd1152a203",
+      "origine": "omega/functions/daliro-questions/repondre.ts",
+      "octets": 8906,
+      "sha256": "4eba6d5dc08021e735d56e887f01f8c33605b1bc4ec64772eb4a1a237be592a8"
+    },
+    {
+      "chemin": "src/9e4cdfd4/omega/functions/_partage/anthropic.ts",
+      "sha": "9e4cdfd4fecc7aef594a0787f6535174be9f8e42",
+      "origine": "omega/functions/_partage/anthropic.ts",
+      "octets": 6754,
+      "sha256": "09956f9d2de3108d5f9e0c63a0ec1996d0ac05c37989522523ace1b0e836e707"
+    },
+    {
+      "chemin": "src/9e4cdfd4/omega/functions/_partage/aws_sigv4.ts",
+      "sha": "9e4cdfd4fecc7aef594a0787f6535174be9f8e42",
+      "origine": "omega/functions/_partage/aws_sigv4.ts",
+      "octets": 3782,
+      "sha256": "fcf359bb80b5df153f55fe0171721bb5ceb6c911c94362d0d723d64941895d7c"
+    },
+    {
+      "chemin": "src/9e4cdfd4/omega/functions/_partage/bedrock.ts",
+      "sha": "9e4cdfd4fecc7aef594a0787f6535174be9f8e42",
+      "origine": "omega/functions/_partage/bedrock.ts",
+      "octets": 4814,
+      "sha256": "faa9b798a668ac680b617ef1d0715bfcbfe1c751e5c2f5a08f5580e1143fc47c"
+    },
+    {
+      "chemin": "src/9e4cdfd4/omega/functions/_partage/claude.ts",
+      "sha": "9e4cdfd4fecc7aef594a0787f6535174be9f8e42",
+      "origine": "omega/functions/_partage/claude.ts",
+      "octets": 2434,
+      "sha256": "cefa14b531cc4b81810276c8e2999703cc34d450d7c396396a4731589a49e362"
+    },
+    {
+      "chemin": "src/9e4cdfd4/omega/functions/_partage/erreurs.ts",
+      "sha": "9e4cdfd4fecc7aef594a0787f6535174be9f8e42",
+      "origine": "omega/functions/_partage/erreurs.ts",
+      "octets": 1210,
+      "sha256": "1550bff3975bee1d0259d8f142e67b30903b5cebc70d2b2398218055b2b61877"
+    },
+    {
+      "chemin": "src/9e4cdfd4/omega/functions/_partage/fournisseur_ia.ts",
+      "sha": "9e4cdfd4fecc7aef594a0787f6535174be9f8e42",
+      "origine": "omega/functions/_partage/fournisseur_ia.ts",
+      "octets": 685,
+      "sha256": "47fb805cbd41a91a8fc8ed3781e2de81ced9ca74a056546fce96421c9a97b46c"
+    },
+    {
+      "chemin": "src/9e4cdfd4/omega/functions/_partage/journal.ts",
+      "sha": "9e4cdfd4fecc7aef594a0787f6535174be9f8e42",
+      "origine": "omega/functions/_partage/journal.ts",
+      "octets": 728,
+      "sha256": "78903c4838b833838142ca5743032e67bf12808f2e675e22b3aa779a5a24cd22"
+    },
+    {
+      "chemin": "src/9e4cdfd4/omega/functions/_partage/portes.ts",
+      "sha": "9e4cdfd4fecc7aef594a0787f6535174be9f8e42",
+      "origine": "omega/functions/_partage/portes.ts",
+      "octets": 9819,
+      "sha256": "53a6ce72ad4b4ead666cc6d175586626abf6c132332ffbb1f6459413991d6de1"
+    }
+  ]
+}

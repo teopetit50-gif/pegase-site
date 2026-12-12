@@ -1,0 +1,70 @@
+{
+  "coquille": "taux-bce",
+  "entree": {
+    "sha": "67fd7ff845385671ad916666ed1f52c3a264ae59",
+    "chemin": "omega/functions/taux-bce/index.ts"
+  },
+  "partage": {
+    "sha": "742599116316acd0a2e24021c18f43017228e7ae",
+    "dossier": "omega/functions/_partage/"
+  },
+  "externes": [],
+  "fichiers": [
+    {
+      "chemin": "src/67fd7ff8/omega/functions/taux-bce/bce.ts",
+      "sha": "67fd7ff845385671ad916666ed1f52c3a264ae59",
+      "origine": "omega/functions/taux-bce/bce.ts",
+      "octets": 2367,
+      "sha256": "9e814586026b37f6fa981408552f06f98e2d531d475f61c13373096d5183d97e"
+    },
+    {
+      "chemin": "src/67fd7ff8/omega/functions/taux-bce/calendrier.ts",
+      "sha": "67fd7ff845385671ad916666ed1f52c3a264ae59",
+      "origine": "omega/functions/taux-bce/calendrier.ts",
+      "octets": 2262,
+      "sha256": "5ab4b0744b802fb95cbaed943edc8e6374018517f2c83f5a91e57aeaaf690de9"
+    },
+    {
+      "chemin": "src/67fd7ff8/omega/functions/taux-bce/index.ts",
+      "sha": "67fd7ff845385671ad916666ed1f52c3a264ae59",
+      "origine": "omega/functions/taux-bce/index.ts",
+      "octets": 1271,
+      "sha256": "01afb8737dc27228e3dfc4f98457b65415fcf4f4b3a7b0de6c1043d831087d71"
+    },
+    {
+      "chemin": "src/67fd7ff8/omega/functions/taux-bce/passage.ts",
+      "sha": "67fd7ff845385671ad916666ed1f52c3a264ae59",
+      "origine": "omega/functions/taux-bce/passage.ts",
+      "octets": 3700,
+      "sha256": "b0fd390bdc5abcd009c472f92ea89f45497946ec5143912cc567d1f272f07e2d"
+    },
+    {
+      "chemin": "src/67fd7ff8/omega/functions/taux-bce/portes.ts",
+      "sha": "67fd7ff845385671ad916666ed1f52c3a264ae59",
+      "origine": "omega/functions/taux-bce/portes.ts",
+      "octets": 1983,
+      "sha256": "dcbeea4900d032fba9cd612f3b49383cba7c7357001acb9d4fe88eea3b5bb6a5"
+    },
+    {
+      "chemin": "src/74259911/omega/functions/_partage/erreurs.ts",
+      "sha": "742599116316acd0a2e24021c18f43017228e7ae",
+      "origine": "omega/functions/_partage/erreurs.ts",
+      "octets": 898,
+      "sha256": "25291b0af367ae165f61dac696751d755230440f128f407042db485085f87542"
+    },
+    {
+      "chemin": "src/74259911/omega/functions/_partage/journal.ts",
+      "sha": "742599116316acd0a2e24021c18f43017228e7ae",
+      "origine": "omega/functions/_partage/journal.ts",
+      "octets": 728,
+      "sha256": "78903c4838b833838142ca5743032e67bf12808f2e675e22b3aa779a5a24cd22"
+    },
+    {
+      "chemin": "src/74259911/omega/functions/_partage/portes.ts",
+      "sha": "742599116316acd0a2e24021c18f43017228e7ae",
+      "origine": "omega/functions/_partage/portes.ts",
+      "octets": 8183,
+      "sha256": "cc2a8e1c48fd0678cfd5cf85b08be707df77ce358793d5ea9b33cd4d3a17d62a"
+    }
+  ]
+}

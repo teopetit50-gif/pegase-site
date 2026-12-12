@@ -1,0 +1,70 @@
+{
+  "coquille": "sortie",
+  "entree": {
+    "sha": "4e2a2246a1099613c264d6f295c7c6e180afa5be",
+    "chemin": "omega/functions/sortie/index.ts"
+  },
+  "partage": {
+    "sha": "4e2a2246a1099613c264d6f295c7c6e180afa5be",
+    "dossier": "omega/functions/_partage/"
+  },
+  "externes": [],
+  "fichiers": [
+    {
+      "chemin": "src/4e2a2246/omega/functions/_partage/erreurs.ts",
+      "sha": "4e2a2246a1099613c264d6f295c7c6e180afa5be",
+      "origine": "omega/functions/_partage/erreurs.ts",
+      "octets": 1210,
+      "sha256": "1550bff3975bee1d0259d8f142e67b30903b5cebc70d2b2398218055b2b61877"
+    },
+    {
+      "chemin": "src/4e2a2246/omega/functions/_partage/journal.ts",
+      "sha": "4e2a2246a1099613c264d6f295c7c6e180afa5be",
+      "origine": "omega/functions/_partage/journal.ts",
+      "octets": 728,
+      "sha256": "78903c4838b833838142ca5743032e67bf12808f2e675e22b3aa779a5a24cd22"
+    },
+    {
+      "chemin": "src/4e2a2246/omega/functions/_partage/portes.ts",
+      "sha": "4e2a2246a1099613c264d6f295c7c6e180afa5be",
+      "origine": "omega/functions/_partage/portes.ts",
+      "octets": 8183,
+      "sha256": "cc2a8e1c48fd0678cfd5cf85b08be707df77ce358793d5ea9b33cd4d3a17d62a"
+    },
+    {
+      "chemin": "src/4e2a2246/omega/functions/sortie/index.ts",
+      "sha": "4e2a2246a1099613c264d6f295c7c6e180afa5be",
+      "origine": "omega/functions/sortie/index.ts",
+      "octets": 2803,
+      "sha256": "466a3cff97571632aafed646dd3797ce00596b423a99b80c35248c4c4bfd6e89"
+    },
+    {
+      "chemin": "src/4e2a2246/omega/functions/sortie/passage.ts",
+      "sha": "4e2a2246a1099613c264d6f295c7c6e180afa5be",
+      "origine": "omega/functions/sortie/passage.ts",
+      "octets": 3803,
+      "sha256": "0e9f9cd575eefd0698834efc855ddc5fc621242d44c897e91065545d5bc79724"
+    },
+    {
+      "chemin": "src/4e2a2246/omega/functions/sortie/portes.ts",
+      "sha": "4e2a2246a1099613c264d6f295c7c6e180afa5be",
+      "origine": "omega/functions/sortie/portes.ts",
+      "octets": 3330,
+      "sha256": "37eadb082bd87e64630950f3797c3b8094bd85f1689bdf073c355dc0c598da94"
+    },
+    {
+      "chemin": "src/4e2a2246/omega/functions/sortie/stockage.ts",
+      "sha": "4e2a2246a1099613c264d6f295c7c6e180afa5be",
+      "origine": "omega/functions/sortie/stockage.ts",
+      "octets": 3065,
+      "sha256": "29af2043a18aa5a958da33294e5ee7a994677fe0a74100590101d17b8a3b7264"
+    },
+    {
+      "chemin": "src/4e2a2246/omega/functions/sortie/zip.ts",
+      "sha": "4e2a2246a1099613c264d6f295c7c6e180afa5be",
+      "origine": "omega/functions/sortie/zip.ts",
+      "octets": 4132,
+      "sha256": "ff1afb7adf4d22a53494ab37b635318569972a2c79de96e2c18df5534148b2be"
+    }
+  ]
+}

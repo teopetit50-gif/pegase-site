@@ -1,0 +1,60 @@
+{
+  "coquille": "tamila-coffre",
+  "entree": {
+    "sha": "bb7ea12214e4f230540619f05e1348e93a0cf0ac",
+    "chemin": "omega/functions/tamila-coffre/index.ts"
+  },
+  "partage": null,
+  "externes": [],
+  "fichiers": [
+    {
+      "chemin": "src/bb7ea122/omega/functions/tamila-coffre/aesgcm.ts",
+      "sha": "bb7ea12214e4f230540619f05e1348e93a0cf0ac",
+      "origine": "omega/functions/tamila-coffre/aesgcm.ts",
+      "octets": 2054,
+      "sha256": "319e9bdf9cc64ca8492d052f4a6a1008fcf07a9a403276da94d503541ceee479"
+    },
+    {
+      "chemin": "src/bb7ea122/omega/functions/tamila-coffre/coffre.ts",
+      "sha": "bb7ea12214e4f230540619f05e1348e93a0cf0ac",
+      "origine": "omega/functions/tamila-coffre/coffre.ts",
+      "octets": 17464,
+      "sha256": "dfe82dd7e89efccfbb8a1db3826459ea802e5c5e2930abe74b37115e5a9ca806"
+    },
+    {
+      "chemin": "src/bb7ea122/omega/functions/tamila-coffre/http.ts",
+      "sha": "bb7ea12214e4f230540619f05e1348e93a0cf0ac",
+      "origine": "omega/functions/tamila-coffre/http.ts",
+      "octets": 2292,
+      "sha256": "4ca4faf954add0cb984ec3314ad38b8835ee645d3b47c4786f2184571df8cf17"
+    },
+    {
+      "chemin": "src/bb7ea122/omega/functions/tamila-coffre/index.ts",
+      "sha": "bb7ea12214e4f230540619f05e1348e93a0cf0ac",
+      "origine": "omega/functions/tamila-coffre/index.ts",
+      "octets": 2059,
+      "sha256": "b924b318eab13a0269b5279212907f113a813701346ea28e61f7e73106195112"
+    },
+    {
+      "chemin": "src/bb7ea122/omega/functions/tamila-coffre/keymanager.ts",
+      "sha": "bb7ea12214e4f230540619f05e1348e93a0cf0ac",
+      "origine": "omega/functions/tamila-coffre/keymanager.ts",
+      "octets": 8204,
+      "sha256": "a65b01e155d715400c478f6c1b729b93a946162d5722722086990a147531d82b"
+    },
+    {
+      "chemin": "src/bb7ea122/omega/functions/tamila-coffre/octets.ts",
+      "sha": "bb7ea12214e4f230540619f05e1348e93a0cf0ac",
+      "origine": "omega/functions/tamila-coffre/octets.ts",
+      "octets": 1499,
+      "sha256": "f00d200cee71d5d154387eaee29fb068b38fac67a2fdb929044b90a8a9a878a2"
+    },
+    {
+      "chemin": "src/bb7ea122/omega/functions/tamila-coffre/portes.ts",
+      "sha": "bb7ea12214e4f230540619f05e1348e93a0cf0ac",
+      "origine": "omega/functions/tamila-coffre/portes.ts",
+      "octets": 6464,
+      "sha256": "f783d6ff539a307b9e3b49955294e3c279d338d4471d1f4609fa95814c8bfb6c"
+    }
+  ]
+}

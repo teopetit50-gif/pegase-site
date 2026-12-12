@@ -1,3 +1,5 @@
-// Coquille de PRODUCTION (expediteur) : le code vit dans le dépôt pegase-site au commit d1dd58ce
-// (omega/functions/expediteur/index.ts). verify_jwt = true. Préparée le 26/10 ; voir omega/prod/RUNBOOK-20261026.md § 5.
-import "https://raw.githubusercontent.com/teopetit50-gif/pegase-site/d1dd58ce53ea8149c6fb212a1f292b0911fc523c/omega/functions/expediteur/index.ts";
+// Coquille de PRODUCTION (expediteur) : son code est embarqué ici, sous src/, tel qu'il était dans le dépôt
+// pegase-site au commit d1dd58ce53ea8149c6fb212a1f292b0911fc523c (omega/functions/expediteur/index.ts).
+// Rien n'est lu sur GitHub au déploiement. Ne pas modifier à la main : node omega/prod/embarquer.mjs
+// (commits figés et empreinte de chaque fichier : SOURCES.json).
+import "./src/d1dd58ce/omega/functions/expediteur/index.ts";

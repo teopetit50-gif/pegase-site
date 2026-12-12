@@ -1,3 +1,5 @@
-// Coquille de PRODUCTION (webhooks-brevo) : le code vit dans le dépôt pegase-site au commit 87a11122
-// (omega/functions/webhooks/brevo/index.ts). verify_jwt = false. Préparée le 26/10 ; voir omega/prod/RUNBOOK-20261026.md § 5.
-import "https://raw.githubusercontent.com/teopetit50-gif/pegase-site/87a11122b354ae7baadccc7484fed0896d3d8159/omega/functions/webhooks/brevo/index.ts";
+// Coquille de PRODUCTION (webhooks-brevo) : son code est embarqué ici, sous src/, tel qu'il était dans le dépôt
+// pegase-site au commit 87a11122b354ae7baadccc7484fed0896d3d8159 (omega/functions/webhooks/brevo/index.ts).
+// Rien n'est lu sur GitHub au déploiement. Ne pas modifier à la main : node omega/prod/embarquer.mjs
+// (commits figés et empreinte de chaque fichier : SOURCES.json).
+import "./src/87a11122/omega/functions/webhooks/brevo/index.ts";

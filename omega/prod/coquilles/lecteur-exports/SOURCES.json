@@ -1,0 +1,93 @@
+{
+  "coquille": "lecteur-exports",
+  "entree": {
+    "sha": "d963121419b014081fc5155c8e01151b8fd76deb",
+    "chemin": "omega/functions/lecteur-exports/index.ts"
+  },
+  "partage": {
+    "sha": "d963121419b014081fc5155c8e01151b8fd76deb",
+    "dossier": "omega/functions/_partage/"
+  },
+  "externes": [
+    "npm:xlsx@0.18.5"
+  ],
+  "fichiers": [
+    {
+      "chemin": "src/d9631214/omega/functions/_partage/depot.ts",
+      "sha": "d963121419b014081fc5155c8e01151b8fd76deb",
+      "origine": "omega/functions/_partage/depot.ts",
+      "octets": 1626,
+      "sha256": "9fd3b56176d2687a54778b1f6cf2ef528125991b6b41fc9b5708596d8005a349"
+    },
+    {
+      "chemin": "src/d9631214/omega/functions/_partage/erreurs.ts",
+      "sha": "d963121419b014081fc5155c8e01151b8fd76deb",
+      "origine": "omega/functions/_partage/erreurs.ts",
+      "octets": 898,
+      "sha256": "25291b0af367ae165f61dac696751d755230440f128f407042db485085f87542"
+    },
+    {
+      "chemin": "src/d9631214/omega/functions/_partage/journal.ts",
+      "sha": "d963121419b014081fc5155c8e01151b8fd76deb",
+      "origine": "omega/functions/_partage/journal.ts",
+      "octets": 728,
+      "sha256": "78903c4838b833838142ca5743032e67bf12808f2e675e22b3aa779a5a24cd22"
+    },
+    {
+      "chemin": "src/d9631214/omega/functions/_partage/portes.ts",
+      "sha": "d963121419b014081fc5155c8e01151b8fd76deb",
+      "origine": "omega/functions/_partage/portes.ts",
+      "octets": 8183,
+      "sha256": "cc2a8e1c48fd0678cfd5cf85b08be707df77ce358793d5ea9b33cd4d3a17d62a"
+    },
+    {
+      "chemin": "src/d9631214/omega/functions/lecteur-exports/entetes.ts",
+      "sha": "d963121419b014081fc5155c8e01151b8fd76deb",
+      "origine": "omega/functions/lecteur-exports/entetes.ts",
+      "octets": 3153,
+      "sha256": "4497e1387ae1349340fb9581284f67cb52cb435bb3940daab750504ee6dac68e"
+    },
+    {
+      "chemin": "src/d9631214/omega/functions/lecteur-exports/index.ts",
+      "sha": "d963121419b014081fc5155c8e01151b8fd76deb",
+      "origine": "omega/functions/lecteur-exports/index.ts",
+      "octets": 2086,
+      "sha256": "5682f5b64408d4b4880c05e78e370aef82d07ebf5deaf45f2c0991f1f61865fb"
+    },
+    {
+      "chemin": "src/d9631214/omega/functions/lecteur-exports/lire_export.ts",
+      "sha": "d963121419b014081fc5155c8e01151b8fd76deb",
+      "origine": "omega/functions/lecteur-exports/lire_export.ts",
+      "octets": 9847,
+      "sha256": "9f32b2981ea7ef3cc404566dacdd88f62e43ebfa34ea5d51a8cb9dc58b1abf87"
+    },
+    {
+      "chemin": "src/d9631214/omega/functions/lecteur-exports/passage.ts",
+      "sha": "d963121419b014081fc5155c8e01151b8fd76deb",
+      "origine": "omega/functions/lecteur-exports/passage.ts",
+      "octets": 2293,
+      "sha256": "7957eb1a849b2dfe697b6c3805853f9334a2727b8f9657df7ee358ef50de0ebf"
+    },
+    {
+      "chemin": "src/d9631214/omega/functions/lecteur-exports/portes_releve.ts",
+      "sha": "d963121419b014081fc5155c8e01151b8fd76deb",
+      "origine": "omega/functions/lecteur-exports/portes_releve.ts",
+      "octets": 6797,
+      "sha256": "ea06f75f08400e20d64aad1a702092c8f1c4f5b9ed43b269d117221c557cfb55"
+    },
+    {
+      "chemin": "src/d9631214/omega/functions/lecteur-exports/tableau.ts",
+      "sha": "d963121419b014081fc5155c8e01151b8fd76deb",
+      "origine": "omega/functions/lecteur-exports/tableau.ts",
+      "octets": 8802,
+      "sha256": "a18cba45c28ad1d28bf31802ec6112ef884fe7cd4aff853da0e7ebfedb0d6bd4"
+    },
+    {
+      "chemin": "src/d9631214/omega/functions/lecteur-exports/valeurs.ts",
+      "sha": "d963121419b014081fc5155c8e01151b8fd76deb",
+      "origine": "omega/functions/lecteur-exports/valeurs.ts",
+      "octets": 2546,
+      "sha256": "f9dceecf3d3acc207e4183e3ba9edf0b4785ce42b004063f26322fe7b3377401"
+    }
+  ]
+}

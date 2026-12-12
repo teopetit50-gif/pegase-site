@@ -1,0 +1,46 @@
+{
+  "coquille": "webhooks-ar24",
+  "entree": {
+    "sha": "8c0e6083b51a998fd590d78141f1538f857bbb80",
+    "chemin": "omega/functions/webhooks/ar24/index.ts"
+  },
+  "partage": null,
+  "externes": [],
+  "fichiers": [
+    {
+      "chemin": "src/8c0e6083/omega/functions/expediteur/ar24.ts",
+      "sha": "8c0e6083b51a998fd590d78141f1538f857bbb80",
+      "origine": "omega/functions/expediteur/ar24.ts",
+      "octets": 8996,
+      "sha256": "156f4cd2f6e7313a5005185e303b207ab2f7d53391bb0c2fc5a0cda22f3a20e5"
+    },
+    {
+      "chemin": "src/8c0e6083/omega/functions/webhooks/ar24/index.ts",
+      "sha": "8c0e6083b51a998fd590d78141f1538f857bbb80",
+      "origine": "omega/functions/webhooks/ar24/index.ts",
+      "octets": 1487,
+      "sha256": "4b4ebfd5795a1d6079ab1ddea8efccc5923aea5c62e2b23dd761b6becd844832"
+    },
+    {
+      "chemin": "src/8c0e6083/omega/functions/webhooks/ar24/traitement.ts",
+      "sha": "8c0e6083b51a998fd590d78141f1538f857bbb80",
+      "origine": "omega/functions/webhooks/ar24/traitement.ts",
+      "octets": 9565,
+      "sha256": "2a0d57410518e2448e0fcfeac33fc1c0ea83fa0c2abc89fac42668e86a7af8b4"
+    },
+    {
+      "chemin": "src/8c0e6083/omega/functions/webhooks/brevo/portes.ts",
+      "sha": "8c0e6083b51a998fd590d78141f1538f857bbb80",
+      "origine": "omega/functions/webhooks/brevo/portes.ts",
+      "octets": 2828,
+      "sha256": "1dc9fdb12c019e04bb147fa192ee67ab2b67fbb4c05b08a55ba2d0220d19c307"
+    },
+    {
+      "chemin": "src/8c0e6083/omega/functions/webhooks/brevo/traitement.ts",
+      "sha": "8c0e6083b51a998fd590d78141f1538f857bbb80",
+      "origine": "omega/functions/webhooks/brevo/traitement.ts",
+      "octets": 9247,
+      "sha256": "9c653cf0df89ba3a0f7d773702a12eee1a51aaf494c92bfd57f0c5dba43f7965"
+    }
+  ]
+}
