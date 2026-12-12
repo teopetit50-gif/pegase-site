@@ -26,7 +26,7 @@ export const HERO = {
   cercle: ["ERX", "Ventes", "Achats", "Stock", "Banque", "Comptabilité", "Documents"],
   titre: "Un seul ERX.",
   texte:
-    "Ventes, achats, stock, banque, comptabilité et documents, sur les mêmes données. Les agents font le travail, vous validez.",
+    "Ventes, achats, stock, banque, comptabilité et documents, sur les mêmes données. Le matin, les relances et les saisies du jour sont déjà prêtes.",
   commencer: "Commencer",
   comprendre: "Comprendre l'ERX",
 };
@@ -50,7 +50,7 @@ export const EN_LIGNE = {
     },
     {
       titre: "Contrôle",
-      texte: "Vous fixez les règles. Les actions sensibles attendent votre accord.",
+      texte: "Rôles et droits par service : vous décidez qui consulte et qui envoie.",
       plein: false,
       ordre: "",
     },
@@ -80,7 +80,7 @@ export const SUR_MESURE = {
 export const CONTROLE = {
   etiquette: "03 — Contrôle humain",
   titre: "Vous décidez de ce qui part.",
-  sous: "Les agents préparent. Vous tranchez.",
+  sous: "Un message préparé reste un brouillon jusqu'à votre accord.",
   trace: "Tout est tracé.",
   traceSous: "Ce qui part, et qui l'a validé.",
   corps:
@@ -110,7 +110,7 @@ export const AGENTS = {
   etiquette: "05 — Les agents",
   /* Le titre en deux tons, comme ceux de la page source. */
   titreFonce: "Quatre agents",
-  titreClair: "font le travail répétitif.",
+  titreClair: "pour les tâches qui reviennent.",
 };
 
 export const RESSOURCES = {
@@ -121,9 +121,9 @@ export const RESSOURCES = {
 export const CITATION = {
   etiquette: "07 — Le problème qu'ils règlent",
   phrase:
-    "« Une entreprise ne perd pas son chiffre d'un coup. Elle le perd par un devis sans réponse, un appel manqué, une facture jamais relancée. »",
+    "« Le chiffre qui manque en fin de mois, c'est souvent un devis resté sans réponse ou une facture que personne n'a relancée. »",
   signature:
-    "Des demandes qui arrivent plus vite qu'on ne les traite. Des relances qui dépendent d'une seule personne.",
+    "Les demandes arrivent plus vite qu'on ne les traite, et les relances dépendent d'une seule personne.",
   portee: "Ce que les quatre agents reprennent",
   photo: "/photos/tarifs-abonnement-facade.jpg",
 };

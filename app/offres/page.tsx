@@ -78,7 +78,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/offres" },
   title: "L'ERX et ses modules | Omega.AI",
   description:
-    "Omega, l'ERX déployé par l'IA : ventes, achats, stock, banque, comptabilité et documents, avec des agents pour les relances, les clients inactifs, les demandes et les factures fournisseurs. Vous validez ce qui part.",
+    "Omega, l'ERX déployé par l'IA : ventes, achats, stock, banque, comptabilité et documents dans un seul logiciel. Des agents préparent les relances, les réponses aux demandes, la saisie des factures fournisseurs et le suivi des clients inactifs ; vous les relisez avant l'envoi.",
 };
 
 function Section({ children }: { children: React.ReactNode }) {
