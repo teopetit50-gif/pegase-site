@@ -222,7 +222,7 @@ export default function Grille() {
         disposition="pile"
         pastille="Tarifs"
         titre="Votre prix se fixe à l'audit."
-        suite={"Sur vos chiffres, pas sur une grille."}
+        suite={"Il se calcule sur vos chiffres."}
         chapo={"L'ERX se paie au mois et par utilisateur, l'installation d'un pack une seule fois, puis l'IA à la pièce. Pendant l'audit, nous relevons le nombre de personnes, les automatisations utiles et vos volumes, puis vous recevez une proposition écrite, prix compris."}
         actions={
           <>

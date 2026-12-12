@@ -71,7 +71,7 @@ const PALIERS: Palier[] = [
     onglet: "Pack complet",
     nom: "Le pack complet",
     lu: "Installation payée une seule fois, au prix fixé à l'audit",
-    texte: "Les dix automatisations du pack. Toute la tâche est prise en charge, vous ne gardez que la validation.",
+    texte: "Les dix automatisations du pack, pour couvrir la tâche de bout en bout.",
   },
 ];
 
