@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>/erx — atelier des écrans</title>
+<link rel="stylesheet" href="atelier.css" />
+<link rel="stylesheet" href="ecrans.css" />
+</head>
+<body>
+<!-- Les neuf écrans peints de /erx. Données d'exemple : aucune société, aucun
+     client, aucune personne réelle. Un plan [data-ecran] par image, à la
+     moitié de sa taille ; `--z` agrandit son contenu (voir ecrans.css). -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-cadenas" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-trombone" viewBox="0 0 24 24"><path d="M21 11.5l-8.5 8.5a5 5 0 0 1-7-7L14 4.5a3.3 3.3 0 0 1 4.7 4.7L10 18a1.7 1.7 0 0 1-2.4-2.4L15.5 7.7"/></symbol>
+    <symbol id="i-envoi" viewBox="0 0 24 24"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/></symbol>
+    <symbol id="i-dossier" viewBox="0 0 24 24"><path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-courrier" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+    <symbol id="i-facture" viewBox="0 0 24 24"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-banque" viewBox="0 0 24 24"><path d="M3 21h18M5 10v8M9.5 10v8M14.5 10v8M19 10v8M12 3 3 8h18z"/></symbol>
+    <symbol id="i-stock" viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7zM4 7l8 4 8-4M12 11v10"/></symbol>
+    <symbol id="i-clients" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></symbol>
+    <symbol id="i-devis" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></symbol>
+    <symbol id="i-achats" viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 11h10.6L20 7H7"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></symbol>
+    <symbol id="i-accueil" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></symbol>
+    <symbol id="i-journal" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></symbol>
+    <symbol id="i-valider" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-serveur" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+    <symbol id="i-lieu" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-bouclier" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-cherche" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+    <symbol id="i-droite" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-tele" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+  </defs>
+</svg>
+
+<!-- ═══ L'ÉNONCÉ : le logiciel, et ce que les agents y ont préparé ═══
+     2880 × 1800 (leur capture pleine largeur) -->
+<section data-ecran="enonce-logiciel" class="opaque" style="width:1440px;height:900px">
+  <div class="plan">
+    <div class="app plein logiciel">
+      <div class="barre">
+        <span class="signe"><img src="../../public/icones/omega-onglet.png" alt="" /></span>
+        <span class="marque">Votre logiciel de gestion</span>
+        <span class="fil"><s>/</s> <b>Factures</b></span>
+        <span class="pousse exemple">Données d'exemple</span>
+        <span class="avatar">CL</span>
+      </div>
+      <div class="corps">
+        <nav class="cote">
+          <h6>Gestion</h6>
+          <a><svg><use href="#i-accueil"/></svg>Accueil</a>
+          <a><svg><use href="#i-clients"/></svg>Clients</a>
+          <a><svg><use href="#i-devis"/></svg>Devis</a>
+          <a class="on"><svg><use href="#i-facture"/></svg>Factures</a>
+          <a><svg><use href="#i-achats"/></svg>Achats</a>
+          <a><svg><use href="#i-stock"/></svg>Stock</a>
+          <a><svg><use href="#i-banque"/></svg>Banque</a>
+          <a><svg><use href="#i-dossier"/></svg>Documents</a>
+          <h6>Agents</h6>
+          <a><svg><use href="#i-valider"/></svg>À valider <em>2</em></a>
+          <a><svg><use href="#i-journal"/></svg>Journal</a>
+        </nav>
+        <div class="contenu">
+          <div class="liste">
+            <div class="tete-page">
+              <h1>Factures</h1>
+              <span class="pastille p-rouge">3 en retard</span>
+              <span class="pousse btn"><svg class="ico"><use href="#i-cherche"/></svg>Rechercher</span>
+            </div>
+            <div class="onglets-bas">
+              <span class="on">Toutes <em>11</em></span>
+              <span>En retard <em>3</em></span>
+              <span>À échoir <em>4</em></span>
+              <span>Payées <em>4</em></span>
+            </div>
+            <table class="tab">
+              <thead>
+                <tr><th>Numéro</th><th>Client</th><th>Date</th><th>Échéance</th><th class="n">Montant</th><th>État</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="mono gris">FAC-0431</td><td>Atelier des Tilleuls</td><td class="gris">09/12/2026</td><td class="gris">08/01/2027</td><td class="n">2 310,00 €</td><td><span class="pastille p-gris">À échoir</span></td></tr>
+                <tr><td class="mono gris">FAC-0428</td><td>Garage du Lac</td><td class="gris">04/12/2026</td><td class="gris">03/01/2027</td><td class="n">640,00 €</td><td><span class="pastille p-gris">À échoir</span></td></tr>
+                <tr><td class="mono gris">FAC-0424</td><td>Menuiserie des Deux Rives</td><td class="gris">01/12/2026</td><td class="gris">31/12/2026</td><td class="n">4 120,00 €</td><td><span class="pastille p-gris">À échoir</span></td></tr>
+                <tr><td class="mono gris">FAC-0419</td><td>Transports du Plateau</td><td class="gris">25/11/2026</td><td class="gris">25/12/2026</td><td class="n">980,00 €</td><td><span class="pastille p-gris">À échoir</span></td></tr>
+                <tr><td class="mono gris">FAC-0415</td><td>Serres du Vallon</td><td class="gris">20/11/2026</td><td class="gris">05/12/2026</td><td class="n">1 260,00 €</td><td><span class="pastille p-rouge">En retard · 7 jours</span></td></tr>
+                <tr class="vue"><td class="mono gris">FAC-0412</td><td><b>Comptoir du Midi</b></td><td class="gris">18/11/2026</td><td class="gris">02/12/2026</td><td class="n"><b>1 840,00 €</b></td><td><span class="pastille p-rouge">En retard · 10 jours</span></td></tr>
+                <tr><td class="mono gris">FAC-0409</td><td>Imprimerie du Canal</td><td class="gris">14/11/2026</td><td class="gris">29/11/2026</td><td class="n">3 480,00 €</td><td><span class="pastille p-rouge">En retard · 13 jours</span></td></tr>
+                <tr><td class="mono gris">FAC-0404</td><td>Atelier des Tilleuls</td><td class="gris">10/11/2026</td><td class="gris">25/11/2026</td><td class="n">720,00 €</td><td><span class="pastille p-vert">Payée</span></td></tr>
+                <tr><td class="mono gris">FAC-0401</td><td>Garage du Lac</td><td class="gris">06/11/2026</td><td class="gris">21/11/2026</td><td class="n">1 150,00 €</td><td><span class="pastille p-vert">Payée</span></td></tr>
+                <tr><td class="mono gris">FAC-0398</td><td>Serres du Vallon</td><td class="gris">03/11/2026</td><td class="gris">18/11/2026</td><td class="n">2 090,00 €</td><td><span class="pastille p-vert">Payée</span></td></tr>
+                <tr><td class="mono gris">FAC-0395</td><td>Transports du Plateau</td><td class="gris">30/10/2026</td><td class="gris">14/11/2026</td><td class="n">560,00 €</td><td><span class="pastille p-vert">Payée</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <aside class="prepare">
+            <div class="rang">
+              <span class="agent"><img src="../../public/icones/omega-onglet.png" alt="" /></span>
+              <h2>Préparé par les agents</h2>
+              <span class="pousse gris">ce matin</span>
+            </div>
+            <div class="carte flottant">
+              <div class="rang"><span class="pastille p-ambre">À valider</span><span class="sur pousse">Relance</span></div>
+              <h4>Comptoir du Midi · FAC-0412</h4>
+              <p>Échue depuis 10 jours, aucun règlement reçu. Le message est rédigé, la facture est jointe.</p>
+              <div class="actions"><span class="btn noir petit">Valider</span><span class="btn petit">Lire</span></div>
+            </div>
+            <div class="carte flottant">
+              <div class="rang"><span class="pastille p-ambre">À valider</span><span class="sur pousse">Message au client</span></div>
+              <h4>Garage du Lac · sa pièce est arrivée</h4>
+              <p>La commande reçue ce matin est celle qu'il attendait. Le message est prêt.</p>
+              <div class="actions"><span class="btn noir petit">Valider</span><span class="btn petit">Lire</span></div>
+            </div>
+            <div class="carte flottant">
+              <div class="rang"><span class="pastille p-vert">Fait</span><span class="sur pousse">Documents</span></div>
+              <h4>3 documents reçus</h4>
+              <p>Lus, renommés et classés dans le dossier de leur fournisseur.</p>
+              <div class="actions"><span class="btn petit">Voir le classement</span></div>
+            </div>
+            <div class="note"><svg class="ico"><use href="#i-cadenas"/></svg>Rien ne part sans votre validation.</div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SURVOL 1 : la relance préparée — 1800 × 1440 ═══ -->
+<section data-ecran="survol-relance" data-transparent style="width:900px;height:720px;--z:1.5">
+  <div class="plan centre">
+    <div class="carte flottant-fort relance">
+      <div class="tete-carte">
+        <span class="agent"><img src="../../public/icones/omega-onglet.png" alt="" /></span>
+        <h4>Relance préparée</h4>
+        <span class="pousse pastille p-ambre">À valider</span>
+      </div>
+      <div class="corps-carte">
+        <p class="titre-fiche">Comptoir du Midi</p>
+        <p class="gris" style="margin-top:3px"><span class="mono">FAC-0412</span> · 1 840,00 € · échue depuis 10 jours</p>
+        <div class="pourquoi">
+          <p class="sur">Pourquoi</p>
+          <div><span class="puce">Factures</span><span>Échéance du 2 décembre dépassée</span></div>
+          <div><span class="puce">Banque</span><span>Aucun règlement reçu</span></div>
+          <div><span class="puce">Historique</span><span>Première relance pour ce client</span></div>
+        </div>
+        <div class="lettre">
+          <b>Objet : votre facture FAC-0412</b>
+          Bonjour, sauf erreur de notre part, la facture FAC-0412 du 18 novembre reste à régler. Vous la trouverez en pièce jointe.
+          <br /><span class="piece"><svg class="ico"><use href="#i-trombone"/></svg>FAC-0412.pdf</span>
+        </div>
+      </div>
+      <div class="pied">
+        <span class="btn noir">Valider</span><span class="btn">Modifier</span><span class="btn">Refuser</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SURVOL 2 : votre pièce est arrivée — 1800 × 1586 ═══ -->
+<section data-ecran="survol-piece" data-transparent style="width:900px;height:793px;--z:1.5">
+  <div class="plan centre">
+    <div class="piece-arrivee">
+      <div class="carte flottant">
+        <div class="tete-carte">
+          <svg class="ico"><use href="#i-stock"/></svg>
+          <h4>Réception</h4>
+          <small>ce matin, 08:42</small>
+          <span class="pousse pastille p-vert">Reçue</span>
+        </div>
+        <div class="corps-carte">
+          <p>Commande fournisseur <span class="mono">CF-2291</span></p>
+          <div class="ligne-article">
+            <span><b>Pompe à eau</b> <span class="gris">· réf. <span class="mono">PE-3104</span></span></span>
+            <span class="gris">1 reçue sur 1</span>
+          </div>
+        </div>
+      </div>
+      <div class="lien-agent"><span>attendue par Garage du Lac</span></div>
+      <div class="carte flottant-fort">
+        <div class="tete-carte">
+          <span class="agent"><img src="../../public/icones/omega-onglet.png" alt="" /></span>
+          <h4>Message préparé</h4>
+          <span class="pousse pastille p-ambre">À valider</span>
+        </div>
+        <div class="corps-carte">
+          <p class="gris" style="margin-bottom:9px">À : Garage du Lac · commande <span class="mono">CC-1187</span></p>
+          <div class="lettre">
+            <b>Votre pièce est arrivée</b>
+            Bonjour, la pompe à eau que vous attendiez est arrivée ce matin. Elle vous attend au comptoir, aux heures d'ouverture.
+          </div>
+        </div>
+        <div class="pied">
+          <span class="btn noir">Valider</span><span class="btn">Modifier</span><span class="btn">Refuser</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SURVOL 3 : la question posée aux chiffres — 1800 × 1500 ═══ -->
+<section data-ecran="survol-question" data-transparent style="width:900px;height:750px;--z:1.5">
+  <div class="plan centre">
+    <div class="question">
+      <div class="demande flottant">
+        <span>Combien de factures ne sont pas payées ?</span>
+        <i><svg class="ico"><use href="#i-envoi"/></svg></i>
+      </div>
+      <div class="carte flottant-fort">
+        <div class="reponse"><strong>7 factures</strong><span>pour 14 630,00 €</span></div>
+        <p class="sous-reponse">dont 3 en retard, pour 6 580,00 €</p>
+        <table class="tab">
+          <thead><tr><th>Client</th><th>Échéance</th><th class="n">Montant</th></tr></thead>
+          <tbody>
+            <tr><td>Imprimerie du Canal</td><td><span class="pastille p-rouge">13 jours de retard</span></td><td class="n">3 480,00 €</td></tr>
+            <tr><td>Comptoir du Midi</td><td><span class="pastille p-rouge">10 jours de retard</span></td><td class="n">1 840,00 €</td></tr>
+            <tr><td>Serres du Vallon</td><td><span class="pastille p-rouge">7 jours de retard</span></td><td class="n">1 260,00 €</td></tr>
+            <tr><td>Transports du Plateau</td><td class="gris">25/12/2026</td><td class="n">980,00 €</td></tr>
+            <tr><td>Menuiserie des Deux Rives</td><td class="gris">31/12/2026</td><td class="n">4 120,00 €</td></tr>
+          </tbody>
+        </table>
+        <div class="pied">
+          <span class="note">Tiré de</span><span class="puce">Factures</span><span class="puce">Banque</span>
+          <span class="pousse gris">Voir les 7</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SURVOL 4 : les documents se rangent — 1800 × 1440 ═══ -->
+<section data-ecran="survol-documents" data-transparent style="width:900px;height:720px;--z:1.5">
+  <div class="plan centre">
+    <div class="carte flottant-fort rangement">
+      <div class="tete-carte">
+        <span class="agent"><img src="../../public/icones/omega-onglet.png" alt="" /></span>
+        <h4>Documents reçus</h4>
+        <small>aujourd'hui, par courriel</small>
+        <span class="pousse pastille p-vert">3 classés</span>
+      </div>
+      <div class="doc">
+        <span class="feuille"><i></i><i></i><i></i><i></i></span>
+        <span>
+          <s>scan_0091.pdf</s>
+          <b>2026-12-11 · Facture · Fournitures du Canal · 248,40 €</b>
+          <span class="chemin"><svg class="ico"><use href="#i-dossier"/></svg>Achats / Fournitures du Canal</span>
+        </span>
+        <svg class="ico" style="color:var(--v-vert)"><use href="#i-ok"/></svg>
+      </div>
+      <div class="doc">
+        <span class="feuille"><i></i><i></i><i></i><i></i></span>
+        <span>
+          <s>IMG_2291.jpg</s>
+          <b>2026-12-11 · Bon de livraison · Aciers du Plateau</b>
+          <span class="chemin"><svg class="ico"><use href="#i-dossier"/></svg>Achats / Aciers du Plateau</span>
+        </span>
+        <svg class="ico" style="color:var(--v-vert)"><use href="#i-ok"/></svg>
+      </div>
+      <div class="doc">
+        <span class="feuille"><i></i><i></i><i></i><i></i></span>
+        <span>
+          <s>document(3).pdf</s>
+          <b>2026-12-10 · Relevé de compte · novembre</b>
+          <span class="chemin"><svg class="ico"><use href="#i-dossier"/></svg>Banque / Relevés</span>
+        </span>
+        <svg class="ico" style="color:var(--v-vert)"><use href="#i-ok"/></svg>
+      </div>
+      <div class="pied">
+        <span class="note"><svg class="ico"><use href="#i-ok"/></svg>Lus, renommés et classés à l'arrivée</span>
+        <span class="pousse btn petit">Ouvrir le dossier</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GARANTIE 1 : rien ne part sans vous — 2292 × 1442 ═══ -->
+<section data-ecran="garantie-validation" class="opaque" style="width:1146px;height:721px;--z:1.5">
+  <div class="plan">
+    <div class="carte flottant file">
+      <div class="tete-carte">
+        <svg class="ico"><use href="#i-valider"/></svg>
+        <h4>À valider</h4>
+        <small>4 envois préparés par les agents</small>
+      </div>
+      <table class="tab">
+        <tbody>
+          <tr>
+            <td><span class="envoi"><i><svg class="ico"><use href="#i-envoi"/></svg></i>Relance · FAC-0412</span></td>
+            <td class="gris">Comptoir du Midi</td>
+            <td><span class="pastille p-gris nue">Brouillon</span></td>
+            <td><span class="btn noir petit">Valider</span></td>
+          </tr>
+          <tr>
+            <td><span class="envoi"><i><svg class="ico"><use href="#i-courrier"/></svg></i>Votre pièce est arrivée</span></td>
+            <td class="gris">Garage du Lac</td>
+            <td><span class="pastille p-gris nue">Brouillon</span></td>
+            <td><span class="btn petit">Lire</span></td>
+          </tr>
+          <tr>
+            <td><span class="envoi"><i><svg class="ico"><use href="#i-devis"/></svg></i>Relance du devis DV-0338</span></td>
+            <td class="gris">Menuiserie des Deux Rives</td>
+            <td><span class="pastille p-gris nue">Brouillon</span></td>
+            <td><span class="btn petit">Lire</span></td>
+          </tr>
+          <tr>
+            <td><span class="envoi"><i><svg class="ico"><use href="#i-banque"/></svg></i>Frais bancaires de novembre</span></td>
+            <td class="gris">Comptabilité</td>
+            <td><span class="pastille p-gris nue">Brouillon</span></td>
+            <td><span class="btn petit">Lire</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="pied">
+        <span class="note"><svg class="ico"><use href="#i-cadenas"/></svg>Sans validation, un envoi reste un brouillon.</span>
+      </div>
+    </div>
+    <div class="carte flottant-fort ligne-journal">
+      <div class="tete-carte">
+        <svg class="ico"><use href="#i-journal"/></svg>
+        <h4>Journal</h4>
+        <small>la dernière ligne</small>
+      </div>
+      <dl>
+        <dt>Date</dt><dd class="mono">11/12/2026 16:04</dd>
+        <dt>Agent</dt><dd>Relances</dd>
+        <dt>Décision</dt><dd><span class="pastille p-vert">Validée par vous</span></dd>
+        <dt>Destinataire</dt><dd>Atelier des Tilleuls</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GARANTIE 2 : l'agent dit pourquoi — 2400 × 1274 ═══ -->
+<section data-ecran="garantie-pourquoi" class="opaque" style="width:1200px;height:637px;--z:1.5">
+  <div class="plan">
+    <div class="raison">
+      <div class="rang raison-tete">
+        <span class="agent"><img src="../../public/icones/omega-onglet.png" alt="" /></span>
+        <span><b>Relance proposée · Comptoir du Midi</b><small>Tirée de trois sources de votre logiciel</small></span>
+        <span class="pousse pastille p-ambre">À valider</span>
+      </div>
+      <div class="raison-cols">
+        <div class="carte flottant">
+          <p class="sur">Pourquoi</p>
+          <div class="faits">
+            <div><span class="puce">Factures</span><span>Échéance</span><span class="valeur">02/12/2026</span></div>
+            <div><span class="puce">Calcul</span><span>Retard</span><span class="valeur">10 jours</span></div>
+            <div><span class="puce">Banque</span><span>Règlement reçu</span><span class="valeur">aucun</span></div>
+            <div><span class="puce">Historique</span><span>Relances déjà envoyées</span><span class="valeur">0</span></div>
+            <div><span class="puce">Factures</span><span>Montant</span><span class="valeur">1 840,00 €</span></div>
+          </div>
+          <p class="note" style="margin-top:auto"><svg class="ico"><use href="#i-ok"/></svg>Lu dans votre logiciel ce matin</p>
+        </div>
+        <div class="carte flottant-fort">
+          <p class="sur">La proposition</p>
+          <p class="proposition">« Relancer Comptoir du Midi pour la facture FAC-0412. »</p>
+          <p class="gris">Pièce jointe</p>
+          <span class="piece" style="align-self:flex-start;margin-top:6px"><svg class="ico"><use href="#i-trombone"/></svg>FAC-0412.pdf</span>
+          <div class="actions" style="margin-top:auto">
+            <span class="btn noir">Valider</span><span class="btn">Modifier</span><span class="btn">Refuser</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GARANTIE 3 : l'automatisation vient ensuite — 3200 × 1644 ═══ -->
+<section data-ecran="garantie-automatisation" class="opaque" style="width:1600px;height:822px;--z:2">
+  <div class="plan centre">
+    <div class="carte flottant-fort remarque">
+      <div class="tete-carte">
+        <span class="agent"><img src="../../public/icones/omega-onglet.png" alt="" /></span>
+        <h4>Le logiciel a remarqué</h4>
+        <small>relance à dix jours</small>
+      </div>
+      <div class="corps-carte">
+        <p class="titre-fiche">Vous validez cette relance chaque semaine, sans la modifier.</p>
+        <div class="semaines">
+          <div><small>3 nov.</small><span><svg class="ico"><use href="#i-ok"/></svg>Validée</span></div>
+          <div><small>10 nov.</small><span><svg class="ico"><use href="#i-ok"/></svg>Validée</span></div>
+          <div><small>17 nov.</small><span><svg class="ico"><use href="#i-ok"/></svg>Validée</span></div>
+          <div><small>24 nov.</small><span><svg class="ico"><use href="#i-ok"/></svg>Validée</span></div>
+          <div><small>1er déc.</small><span><svg class="ico"><use href="#i-ok"/></svg>Validée</span></div>
+          <div><small>8 déc.</small><span><svg class="ico"><use href="#i-ok"/></svg>Validée</span></div>
+        </div>
+        <div class="geste">
+          <div><b>Automatiser ce geste ?</b><span class="gris">Même message, même pièce jointe. Le reste attend toujours votre validation.</span></div>
+          <span class="btn noir">Automatiser</span><span class="btn">Continuer à valider</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GARANTIE 4 : vos données à Paris — 2400 × 1600 ═══ -->
+<section data-ecran="garantie-donnees" class="opaque" style="width:1200px;height:800px;--z:1.5">
+  <div class="plan">
+    <div class="carte flottant hebergement">
+      <div class="tete-carte">
+        <svg class="ico"><use href="#i-serveur"/></svg>
+        <h4>Hébergement</h4>
+        <span class="pousse pastille p-vert">Actif</span>
+      </div>
+      <div class="reglage"><i><svg class="ico"><use href="#i-lieu"/></svg></i><span><b>Paris, France</b><small>ou sur vos propres serveurs</small></span></div>
+      <div class="reglage"><i><svg class="ico"><use href="#i-cadenas"/></svg></i><span><b>Chiffrement</b><small>les liaisons, et les données au repos</small></span></div>
+      <div class="reglage"><i><svg class="ico"><use href="#i-bouclier"/></svg></i><span><b>Aucun entraînement</b><small>ni en entrée ni en sortie, par contrat</small></span></div>
+    </div>
+    <div class="carte flottant-fort journal">
+      <div class="tete-carte">
+        <svg class="ico"><use href="#i-journal"/></svg>
+        <h4>Journal</h4>
+        <small>chaque action, une ligne</small>
+        <span class="pousse btn petit"><svg class="ico"><use href="#i-tele"/></svg>Exporter</span>
+      </div>
+      <table class="tab">
+        <thead><tr><th>Date</th><th>Agent</th><th>Décision</th><th>Destinataire</th></tr></thead>
+        <tbody>
+          <tr><td class="mono gris">11/12 16:04</td><td>Relances</td><td><span class="pastille p-vert">Validée</span></td><td>Atelier des Tilleuls</td></tr>
+          <tr><td class="mono gris">11/12 15:41</td><td>Messages</td><td><span class="pastille p-vert">Validée</span></td><td>Serres du Vallon</td></tr>
+          <tr><td class="mono gris">11/12 11:20</td><td>Documents</td><td><span class="pastille p-gris">Classé</span></td><td>Achats</td></tr>
+          <tr><td class="mono gris">10/12 17:02</td><td>Relances</td><td><span class="pastille p-rouge">Refusée</span></td><td>Transports du Plateau</td></tr>
+          <tr><td class="mono gris">10/12 09:15</td><td>Banque</td><td><span class="pastille p-bleu">Modifiée</span></td><td>Comptabilité</td></tr>
+          <tr><td class="mono gris">09/12 14:30</td><td>Relances</td><td><span class="pastille p-vert">Validée</span></td><td>Garage du Lac</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<script>
+  /* ?seul=nom : n'afficher qu'un plan, collé en haut à gauche (rendre.mjs) */
+  const seul = new URLSearchParams(location.search).get("seul");
+  if (seul) {
+    document.body.classList.add("seul");
+    document.querySelector(`[data-ecran="${seul}"]`)?.classList.add("choisi");
+  }
+</script>
+</body>
+</html>

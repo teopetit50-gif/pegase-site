@@ -1,0 +1,581 @@
+/* ══════════════════════════════════════════════════════════════════════
+   Les écrans de /erx — les règles propres à chaque plan (12/12/2026).
+   Le système commun (fenêtre, cartes, boutons, pastilles, tableaux) est
+   dans atelier.css.
+
+   L'ÉCHELLE. Chaque plan `[data-ecran]` a la taille CSS de la moitié de
+   son image (le rendu photographie à la densité 2). Son contenu est
+   dessiné dans `.plan`, agrandi d'un facteur `--z` : les images du
+   survol et de l'accordéon sont montrées à 600 ou 700 px de large sur la
+   page, et un écran dessiné à sa taille réelle y serait illisible.
+   ══════════════════════════════════════════════════════════════════════ */
+
+[data-ecran] {
+  --z: 1;
+}
+.plan {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(100% / var(--z));
+  height: calc(100% / var(--z));
+  transform: scale(var(--z));
+  transform-origin: 0 0;
+}
+.centre {
+  display: grid;
+  place-content: center;
+}
+
+/* ── pièces communes aux écrans de /erx ────────────────────────────── */
+.sur {
+  font-size: 10.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--v-gris);
+}
+.agent {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--v-encre);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.agent img {
+  width: 13px;
+  height: 13px;
+  display: block;
+  filter: invert(1);
+}
+.rang {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.actions {
+  display: flex;
+  gap: 6px;
+}
+.corps-carte {
+  padding: 14px;
+}
+.titre-fiche {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.puce {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border: 1px solid var(--v-filet);
+  border-radius: 5px;
+  background: var(--v-cote);
+  color: var(--v-gris);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.valeur {
+  font-family: var(--v-mono);
+  font-size: 11.5px;
+  color: var(--v-bleu);
+  background: var(--v-bleu-f);
+  border-radius: 4px;
+  padding: 2px 6px;
+  white-space: nowrap;
+}
+.lettre {
+  background: var(--v-cote);
+  border: 1px solid var(--v-filet-2);
+  border-radius: 6px;
+  padding: 11px 12px;
+  color: var(--v-encre-2);
+  line-height: 1.5;
+}
+.lettre b {
+  display: block;
+  color: var(--v-encre);
+  font-weight: 550;
+  margin-bottom: 5px;
+}
+.piece {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 9px;
+  padding: 3px 8px 3px 6px;
+  border: 1px solid var(--v-filet);
+  border-radius: 5px;
+  background: #fff;
+  color: var(--v-encre);
+  font-family: var(--v-mono);
+  font-size: 11px;
+}
+.pied {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-top: 1px solid var(--v-filet);
+}
+.note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--v-gris);
+  font-size: 11.5px;
+}
+
+/* ── survol 1 : la relance préparée ────────────────────────────────── */
+.relance {
+  width: 430px;
+}
+.pourquoi {
+  display: grid;
+  gap: 7px;
+  margin: 12px 0;
+}
+.pourquoi > div {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ── survol 2 : votre pièce est arrivée ────────────────────────────── */
+.piece-arrivee {
+  width: 430px;
+  display: grid;
+}
+.ligne-article {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 11px;
+  padding: 9px 10px;
+  border: 1px solid var(--v-filet-2);
+  border-radius: 6px;
+  background: var(--v-cote);
+}
+.ligne-article > span:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.lien-agent {
+  justify-self: center;
+  display: grid;
+  justify-items: center;
+  height: 58px;
+  position: relative;
+}
+.lien-agent::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-left: 1.5px dashed #c9c9ce;
+}
+.lien-agent span {
+  position: relative;
+  align-self: center;
+  padding: 3px 9px;
+  border: 1px solid var(--v-filet);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--v-encre-2);
+  font-size: 11px;
+  font-weight: 500;
+  box-shadow: 0 1px 2px rgba(15, 15, 25, 0.05);
+}
+
+/* ── survol 3 : la question posée aux chiffres ─────────────────────── */
+.question {
+  width: 450px;
+}
+.demande {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  margin-bottom: 14px;
+  padding: 0 8px 0 16px;
+  border: 1px solid var(--v-filet);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 14px;
+}
+.demande span {
+  flex: 1;
+}
+.demande i {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--v-encre);
+  color: #fff;
+  display: grid;
+  place-items: center;
+}
+.reponse {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 14px 14px 4px;
+}
+.reponse strong {
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.reponse span {
+  font-size: 14px;
+  color: var(--v-encre-2);
+}
+.sous-reponse {
+  padding: 0 14px 12px;
+  color: var(--v-gris);
+}
+.question .tab td,
+.question .tab th {
+  padding: 7px 14px;
+}
+
+/* ── survol 4 : les documents se rangent ───────────────────────────── */
+.rangement {
+  width: 470px;
+}
+.doc {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--v-filet-2);
+}
+.doc:last-of-type {
+  border-bottom: 0;
+}
+.feuille {
+  width: 34px;
+  height: 42px;
+  border: 1px solid var(--v-filet);
+  border-radius: 4px;
+  background: #fff;
+  padding: 7px 6px;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+}
+.feuille i {
+  height: 2px;
+  border-radius: 2px;
+  background: #dcdce0;
+}
+.feuille i:first-child {
+  width: 60%;
+  background: #b9b9c0;
+}
+.doc s {
+  display: block;
+  font-family: var(--v-mono);
+  font-size: 10.5px;
+  color: var(--v-pale);
+}
+.doc b {
+  display: block;
+  font-weight: 550;
+  margin: 2px 0 5px;
+}
+.chemin {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--v-gris);
+  font-size: 11.5px;
+}
+
+/* ── garantie 1 : rien ne part sans vous ───────────────────────────── */
+.file {
+  position: absolute;
+  left: 40px;
+  top: 34px;
+  width: 590px;
+}
+.file .tab td {
+  padding: 10px 14px;
+}
+.file .tab td:last-child {
+  text-align: right;
+}
+.envoi {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 500;
+}
+.envoi i {
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  border: 1px solid var(--v-filet);
+  background: var(--v-cote);
+  display: grid;
+  place-items: center;
+  color: var(--v-encre-2);
+}
+.ligne-journal {
+  position: absolute;
+  right: 36px;
+  bottom: 36px;
+  width: 330px;
+}
+.ligne-journal dl {
+  display: grid;
+  grid-template-columns: 86px 1fr;
+  gap: 7px 10px;
+  margin: 0;
+  padding: 12px 14px;
+}
+.ligne-journal dt {
+  color: var(--v-gris);
+}
+.ligne-journal dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+/* ── garantie 2 : l'agent dit pourquoi ─────────────────────────────── */
+.raison {
+  position: absolute;
+  inset: 30px 34px;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 16px;
+}
+.raison-tete b {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.raison-tete small {
+  color: var(--v-gris);
+  font-size: 12px;
+}
+.raison-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.raison-cols > div {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+.faits {
+  display: grid;
+  gap: 12px;
+  margin: 14px 0 16px;
+}
+.faits > div {
+  display: grid;
+  grid-template-columns: 74px 1fr auto;
+  align-items: center;
+  gap: 10px;
+}
+.proposition {
+  margin: 12px 0 10px;
+  font-size: 17px;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+/* ── garantie 3 : l'automatisation vient ensuite ───────────────────── */
+.remarque {
+  width: 690px;
+}
+.remarque .corps-carte {
+  padding: 20px 20px 22px;
+}
+.semaines {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin: 16px 0 18px;
+}
+.semaines > div {
+  border: 1px solid var(--v-vert-l);
+  background: var(--v-vert-f);
+  border-radius: 6px;
+  padding: 8px 10px;
+  color: var(--v-vert);
+}
+.semaines small {
+  display: block;
+  font-family: var(--v-mono);
+  font-size: 10.5px;
+  opacity: 0.8;
+}
+.semaines span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 550;
+  font-size: 12px;
+}
+.geste {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--v-filet);
+  border-radius: 6px;
+  background: var(--v-cote);
+}
+.geste > div:first-child {
+  flex: 1;
+}
+.geste b {
+  display: block;
+  font-weight: 600;
+}
+
+/* ── garantie 4 : vos données à Paris ──────────────────────────────── */
+.hebergement {
+  position: absolute;
+  left: 30px;
+  top: 30px;
+  width: 292px;
+}
+.reglage {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 10px;
+  align-items: start;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--v-filet-2);
+}
+.reglage:last-child {
+  border-bottom: 0;
+}
+.reglage i {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid var(--v-filet);
+  background: var(--v-cote);
+  display: grid;
+  place-items: center;
+  color: var(--v-encre-2);
+}
+.reglage b {
+  display: block;
+  font-weight: 600;
+}
+.reglage small {
+  color: var(--v-gris);
+  font-size: 11.5px;
+}
+.journal {
+  position: absolute;
+  right: 30px;
+  bottom: 30px;
+  width: 478px;
+  overflow: hidden;
+}
+.journal .tab td,
+.journal .tab th {
+  padding: 9px 10px;
+}
+.journal .tab td:first-child,
+.journal .tab th:first-child {
+  padding-left: 14px;
+}
+
+/* ── l'énoncé : le logiciel, et ce que les agents y ont préparé ────── */
+.logiciel {
+  position: absolute;
+  inset: 0;
+}
+.logiciel .contenu {
+  flex-direction: row;
+}
+.logiciel .liste {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.logiciel .tete-page {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 24px 12px;
+}
+.logiciel .tete-page h1 {
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.logiciel .onglets-bas {
+  padding: 0 24px;
+}
+.logiciel .onglets-bas em {
+  font-style: normal;
+  color: var(--v-pale);
+  margin-left: 5px;
+}
+.logiciel .tab td,
+.logiciel .tab th {
+  padding: 13px 14px;
+  font-size: 13.5px;
+}
+.logiciel .tab th {
+  font-size: 11.5px;
+  padding: 9px 14px;
+}
+.logiciel .tab td:first-child,
+.logiciel .tab th:first-child {
+  padding-left: 24px;
+}
+.logiciel .tab tr.vue td {
+  background: #fffbeb;
+}
+.prepare {
+  width: 388px;
+  flex: none;
+  border-left: 1px solid var(--v-filet);
+  background: var(--v-cote);
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.prepare h2 {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.prepare .carte {
+  padding: 14px;
+}
+.prepare .carte h4 {
+  font-size: 14.5px;
+  font-weight: 600;
+  margin: 9px 0 3px;
+}
+.prepare .carte p {
+  color: var(--v-encre-2);
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+.prepare .note {
+  margin-top: auto;
+}

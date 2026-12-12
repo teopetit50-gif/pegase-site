@@ -1,0 +1,664 @@
+/* ══════════════════════════════════════════════════════════════════════
+   .p-erx — /erx, « Un ERP range. Un ERX exécute. » (12/12/2026)
+
+   COPIE de app/secteurs/groupes/groupes.css, à la règle près : la portée
+   `.p-groupes` est renommée `.p-erx`, les classes gardent leur préfixe
+   `grp-`. Teo : « on reprend juste exactement leur design et on change
+   tout le contenu ». Trois ajouts, tous marqués « /erx » :
+   • `.p-erx button` laisse les onglets du schéma (components/schema) à
+     leur propre feuille ;
+   • le bloc du schéma (`.erx-schema`), qui n'existe pas chez le modèle ;
+   • le lien dans la phrase de l'énoncé final (`.erx-renvoi`).
+   Les écrans : outils/ecrans-erx/ ; le verre : components/erx/Verre.tsx.
+
+   Tout ce qui suit, jusqu'à la table des classes, est l'en-tête de
+   l'original (Varelo, /secteurs/groupes, v3 du 25/09/2026) : il dit d'où
+   vient chaque règle, et vaut pour cette copie.
+
+   Décalque 1:1 de https://payload-marketing-v1.21st.app/ (le gabarit
+   « Payload marketing » de 21st.dev), passé en BLANC.
+
+   Teo, 25/09 au soir : « j'aime pas du tout le design de la page groupe
+   de distribution […] je veux que tu reproduises le site référence […]
+   du 1:1, genre tout pareil […] je préfère un truc fait à l'identique
+   plutôt qu'un truc fait à 80 % », puis : « la page ne doit pas être
+   noire, le SaaS référence est noir, je veux qu'il soit blanc (Omega)
+   mais fais le même genre 1:1 ». La v2 (décalque de concurrence.com)
+   et la v1 (toolio.com) sont remplacées entièrement.
+
+   ── LE RELEVÉ ─────────────────────────────────────────────────────────
+   La référence est une appli Vite rendue au client : le HTML servi est
+   vide, tout est dans deux fichiers compilés, lus en entier le 25/09 :
+   /assets/index-Cr8N7aKC.js (les sept composants et leurs contenus) et
+   /assets/index-Db10dl4U.css (8,8 ko, la feuille ENTIÈRE). Chaque règle
+   ci-dessous est la sienne, dans le même ordre, à valeur égale ; seuls
+   changent les couleurs (table ci-dessous), les polices et le nom des
+   classes (préfixe grp-, table en bas de ce bloc). Les sélecteurs gardent
+   la MÊME structure de spécificité que la source : certains de ses rendus
+   en dépendent (l'étiquette « Situation type » est en 15 px parce que
+   `.quote-card p` bat `.demo-label`).
+   Géométrie relevée au style calculé à 390, 768, 1024, 1440 et 1700 px
+   (outils/ecrans-varelo/LISEZ-MOI.md, tableau de concordance).
+
+   ── LES COULEURS : LE MÊME ÉCART AU FOND, À L'ENVERS ──────────────────
+   Chaque couleur garde sa DISTANCE au fond (en clarté L*), mesurée depuis
+   le blanc au lieu du noir :
+   référence (sombre)          ici (clair)
+   --bg    #0b0b0d        →    --grp-fond      #ffffff
+   héros   #07080b        →    #ffffff (même fond)
+   --panel #111116        →    --grp-panneau   #f8f8f9
+   --line  #33333a        →    --grp-filet     #dcdce0
+   --text  #f4f4f2        →    --grp-texte     #0b0b0d
+   --muted #aaaab0        →    --grp-attenue   #55555c
+   --acid  #ffffff        →    --grp-acide     #000000
+   trame   #ffffff0d      →    #0000000f (6 % de noir)
+   chapô   #d0d0d2        →    #2e2e32     énoncé  #cacacf  →  #333338
+   survol  #89898f        →    #707077     puce    #25252b  →  #e6e6ea
+   cadre des écrans #48484f → #c9c9ce ; ombre 0 30px 80px #0008 →
+   0 30px 80px rgba(15,15,25,.14) (sur du blanc, 53 % de noir se verrait
+   dix fois plus que sur leur fond presque noir).
+   Survol d'un bouton : fond --acid et texte #101010 → fond noir, texte
+   blanc.
+
+   ── LE FOND ANIMÉ DU HÉROS ────────────────────────────────────────────
+   Leur `glass-animation.mp4` (60 s, bandes de verre diagonales bleu nuit
+   à reflets dorés, à 32 % en `screen`) est leur fichier : il n'est pas
+   repris. Il est redessiné en WebGL (components/secteurs/groupes/
+   Verre.tsx), à la même opacité, en `multiply` : l'inverse exact de
+   `screen` sur un fond clair.
+
+   ── LES POLICES : CELLES DU SITE ──────────────────────────────────────
+   Inter → General Sans (--font-omega) ; Roboto Mono et ui-monospace →
+   Geist Mono (--font-omega-mono). Leur interligne `normal` (celui
+   d'Inter, 1,21) est posé en valeur : sinon chaque bloc prendrait
+   l'interligne de General Sans et la page s'allongerait.
+
+   ── CE QUE LA PRÉ-FEUILLE DE TAILWIND A EFFACÉ ────────────────────────
+   La référence n'a pas de remise à zéro : ses paragraphes, ses h2 et h3
+   gardent les marges et la graisse du navigateur. Ici Tailwind les met à
+   zéro. Chaque valeur du navigateur dont la page dépend est donc écrite
+   dans SA règle (marges de 1em des p, graisse 700 et marges .83em du
+   titre du carrousel, 700 du h3 de l'accordéon, img en ligne dans la
+   carte). Jamais de règle d'élément globale (`p { margin }`) : elle
+   écraserait les utilitaires Tailwind de toute la portée.
+
+   ── RÈGLES MAISON (elles priment sur la ressemblance) ─────────────────
+   Leurs captures de Payload ne sont pas reprises : chaque image a son
+   équivalent en écran de Varelo, au même rapport largeur/hauteur, peint
+   en HTML sur des données d'exemple et photographié
+   (outils/ecrans-varelo/). Leurs faux témoignages (« Editable demo
+   testimonial ») deviennent des situations types, sans nom ni société.
+   Leur en-tête et leur pied de page : ceux d'Omega (PageShell).
+
+   ── CLASSES : référence → ici ─────────────────────────────────────────
+   grid-bg → grp-trame · hero → grp-heros · hero-flow → grp-heros-verre ·
+   hero-copy → grp-heros-texte · hero-actions → grp-heros-actions ·
+   hero-media → grp-heros-ecrans · logo-caption → grp-legende ·
+   statement → grp-enonce · statement-copy → grp-enonce-texte ·
+   spacer → grp-espace · button-row → grp-boutons · statement-media
+   (.full) → grp-enonce-image (.grp-plein) · highlights → grp-survol ·
+   highlight-list → grp-survol-liste · highlight-entry (.active) →
+   grp-survol-entree (.grp-actif) · mini-button → grp-mini ·
+   highlight-visual → grp-survol-visuel · highlight-overlay →
+   grp-survol-dessus · slider → grp-carrousel · slider-intro →
+   grp-carrousel-intro · quote-card → grp-carte · demo-label →
+   grp-etiquette · slider-nav → grp-carrousel-nav · accordion →
+   grp-accordeon · accordion-heading → grp-accordeon-tete ·
+   accordion-items → grp-accordeon-items · accordion-media →
+   grp-accordeon-media.
+   ══════════════════════════════════════════════════════════════════════ */
+
+.p-erx {
+  --grp-fond: #ffffff;
+  --grp-panneau: #f8f8f9;
+  --grp-filet: #dcdce0;
+  --grp-texte: #0b0b0d;
+  --grp-attenue: #55555c;
+  --grp-acide: #000000;
+  --grp-sans: var(--font-omega), ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --grp-mono: var(--font-omega-mono), ui-monospace, SFMono-Regular, Menlo,
+    monospace;
+
+  color: var(--grp-texte);
+  background: var(--grp-fond);
+  font-synthesis: none;
+  font-family: var(--grp-sans);
+  font-size: 16px;
+  line-height: 1.21;
+  letter-spacing: normal;
+}
+
+.p-erx a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* /erx — `:where` : même poids que l'original, et les onglets du schéma
+   (boutons eux aussi) gardent le corps et la couleur de leur feuille */
+.p-erx button:where(:not(.sch-onglet)) {
+  font: inherit;
+  color: inherit;
+}
+
+.p-erx .grp-trame {
+  border-bottom: 1px solid var(--grp-filet);
+  background-image: repeating-linear-gradient(
+    90deg,
+    #0000 0 calc(8.33333% - 1px),
+    #0000000f calc(8.33333% - 1px) 8.33333%
+  );
+}
+
+/* ── boutons à filet (nav-cta, button-row a, hero-actions > a) ─────── */
+.p-erx .grp-boutons a,
+.p-erx .grp-heros-actions > a {
+  border: 1px solid var(--grp-filet);
+  padding: 12px 16px;
+  color: var(--grp-texte) !important;
+}
+.p-erx .grp-boutons a:hover,
+.p-erx .grp-heros-actions > a:hover {
+  background: var(--grp-acide);
+  color: #fff !important;
+}
+
+/* ── héros ─────────────────────────────────────────────────────────── */
+.p-erx .grp-heros {
+  background-color: #ffffff;
+  grid-template-columns: 5fr 7fr;
+  gap: clamp(30px, 6vw, 100px);
+  padding: clamp(80px, 10vw, 152px) max(20px, 8.3vw) 72px;
+  display: grid;
+  position: relative;
+  overflow: hidden;
+}
+.p-erx .grp-heros-verre {
+  opacity: 0.32;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.p-erx .grp-heros-verre canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.p-erx .grp-heros-texte {
+  z-index: 1;
+  align-self: center;
+  position: relative;
+}
+.p-erx .grp-heros h1,
+.p-erx .grp-enonce h2,
+.p-erx .grp-accordeon h2 {
+  letter-spacing: -0.05em;
+  max-width: 800px;
+  margin: 0 0 28px;
+  font-size: clamp(43px, 5.7vw, 92px);
+  font-weight: 550;
+  line-height: 0.96;
+}
+.p-erx .grp-heros h1 {
+  letter-spacing: -0.055em;
+  font-weight: 550;
+}
+.p-erx .grp-heros-texte > p {
+  color: #2e2e32;
+  white-space: pre-line;
+  max-width: 440px;
+  margin: 20px 0;
+  font-size: 20px;
+  line-height: 1.4;
+}
+.p-erx .grp-heros-actions {
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 40px;
+  display: flex;
+}
+.p-erx .grp-heros-actions code {
+  border: 1px solid var(--grp-filet);
+  align-items: center;
+  gap: 9px;
+  padding: 12px 13px;
+  font: 14px/1.32 var(--grp-mono);
+  display: flex;
+}
+.p-erx .grp-heros-actions code span {
+  color: var(--grp-acide);
+}
+.p-erx .grp-heros-actions code button {
+  cursor: pointer;
+  background: #e6e6ea;
+  border: 0;
+  padding: 4px 7px;
+  font-size: 11px;
+}
+.p-erx .grp-heros-ecrans {
+  z-index: 1;
+  align-self: center;
+  height: min(46vw, 610px);
+  min-height: 380px;
+  position: relative;
+}
+.p-erx .grp-heros-ecrans img {
+  border: 1px solid #c9c9ce;
+  width: 82%;
+  height: auto;
+  max-width: none;
+  position: absolute;
+  right: 0;
+  box-shadow: 0 30px 80px rgba(15, 15, 25, 0.14);
+}
+.p-erx .grp-heros-ecrans img + img {
+  width: 48%;
+  bottom: 0;
+  left: 0;
+}
+.p-erx .grp-legende {
+  text-align: center;
+  max-width: 720px;
+  color: var(--grp-attenue);
+  grid-column: 1 / -1;
+  justify-self: center;
+  margin-top: 20px;
+  font-size: 18px;
+}
+
+/* ── énoncé ────────────────────────────────────────────────────────── */
+.p-erx .grp-enonce {
+  text-align: center;
+  padding: clamp(90px, 12vw, 190px) clamp(20px, 20vw, 22%);
+}
+.p-erx .grp-enonce-texte {
+  max-width: 850px;
+  margin: auto;
+}
+.p-erx .grp-enonce h2 {
+  white-space: pre-line;
+  font-size: clamp(38px, 5vw, 76px);
+}
+.p-erx .grp-enonce p {
+  color: #333338;
+  white-space: pre-line;
+  margin: 19px 0;
+  font-size: 19px;
+  line-height: 1.5;
+}
+.p-erx .grp-espace {
+  height: 18px;
+}
+.p-erx .grp-boutons {
+  justify-content: center;
+  gap: 10px;
+  margin: 36px 0;
+  display: flex;
+}
+.p-erx .grp-enonce-image {
+  border: 1px solid var(--grp-filet);
+  width: min(1200px, 100%);
+  height: auto;
+  margin: 65px auto 0;
+  display: block;
+}
+
+/* ── survol (hoverHighlights) ──────────────────────────────────────── */
+.p-erx .grp-survol {
+  grid-template-columns: 5fr 7fr;
+  min-height: 680px;
+  padding: clamp(80px, 10vw, 150px) max(20px, 8.3vw);
+  display: grid;
+  position: relative;
+  overflow: hidden;
+}
+.p-erx .grp-survol-liste {
+  z-index: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 15px;
+  display: flex;
+}
+.p-erx .grp-survol-liste > p {
+  color: var(--grp-attenue);
+  margin: 19px 0;
+  font-size: 19px;
+}
+.p-erx .grp-survol-entree {
+  align-items: baseline;
+  gap: 14px;
+  display: flex;
+}
+.p-erx .grp-survol-entree button {
+  color: #707077;
+  cursor: pointer;
+  letter-spacing: -0.06em;
+  text-align: left;
+  background: 0 0;
+  border: 0;
+  padding: 0;
+  font-size: clamp(32px, 4vw, 62px);
+  line-height: 1.21;
+  transition: color 0.35s;
+}
+.p-erx .grp-survol-entree.grp-actif button,
+.p-erx .grp-survol-entree button:hover,
+.p-erx .grp-survol-entree button:focus-visible {
+  color: var(--grp-texte);
+}
+.p-erx .grp-survol-entree > a {
+  white-space: nowrap;
+  color: var(--grp-attenue);
+  text-underline-offset: 3px;
+  flex-shrink: 0;
+  font-size: 12px;
+  text-decoration: underline;
+}
+.p-erx .grp-etiquette {
+  color: var(--grp-attenue);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font: 12px/1.32 var(--grp-mono);
+}
+@media (prefers-reduced-motion: reduce) {
+  .p-erx .grp-heros-verre {
+    display: none;
+  }
+}
+.p-erx .grp-survol-liste span {
+  color: var(--grp-acide);
+  font-size: 0.55em;
+}
+.p-erx .grp-mini {
+  border: 1px solid var(--grp-filet);
+  width: max-content;
+  margin-top: 22px;
+  padding: 12px 16px;
+}
+.p-erx .grp-survol-visuel {
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+.p-erx .grp-survol-visuel img {
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  transition: opacity 0.3s;
+}
+
+/* ── carrousel (slider) ────────────────────────────────────────────── */
+.p-erx .grp-carrousel {
+  padding: clamp(80px, 10vw, 140px) 0 80px;
+  overflow: hidden;
+}
+.p-erx .grp-carrousel-intro {
+  padding: 0 max(20px, 8.3vw) 50px;
+}
+.p-erx .grp-carrousel-intro h2 {
+  letter-spacing: -0.06em;
+  max-width: 700px;
+  margin: 0.83em 0;
+  font-size: clamp(32px, 4vw, 58px);
+  font-weight: 700;
+  line-height: 1.05;
+}
+.p-erx .grp-carte {
+  border: 1px solid var(--grp-filet);
+  background: var(--grp-panneau);
+  width: min(680px, 100% - 40px);
+  min-height: 380px;
+  margin-left: max(20px, 8.3vw);
+  padding: clamp(28px, 4vw, 65px);
+}
+.p-erx .grp-carte img {
+  display: inline;
+  vertical-align: baseline;
+  object-fit: contain;
+  object-position: left;
+  width: 120px;
+  height: 45px;
+  max-width: none;
+}
+.p-erx .grp-carte blockquote {
+  letter-spacing: -0.05em;
+  margin: 60px 0;
+  font-size: clamp(24px, 3vw, 43px);
+  line-height: 1.13;
+}
+.p-erx .grp-carte p {
+  margin: 15px 0;
+  font-size: 15px;
+}
+.p-erx .grp-carte p span {
+  color: var(--grp-attenue);
+}
+.p-erx .grp-carte a {
+  color: var(--grp-acide);
+  font-size: 14px;
+}
+.p-erx .grp-carrousel-nav {
+  align-items: center;
+  gap: 22px;
+  margin: 32px max(20px, 8.3vw);
+  font: 14px/1.2 var(--grp-mono);
+  display: flex;
+}
+.p-erx .grp-carrousel-nav button {
+  border: 1px solid var(--grp-filet);
+  cursor: pointer;
+  background: 0 0;
+  width: 38px;
+  height: 38px;
+}
+.p-erx .grp-carrousel-nav button:disabled {
+  opacity: 0.35;
+}
+
+/* ── accordéon (mediaContentAccordion) ─────────────────────────────── */
+.p-erx .grp-accordeon {
+  grid-template-columns: 5fr 7fr;
+  gap: 50px;
+  padding: clamp(85px, 10vw, 150px) max(20px, 8.3vw);
+  display: grid;
+}
+/* leur `leader` est vide : un <p> sans texte dont les deux marges de
+   14 px se fondent en une. On garde l'écart, sans le paragraphe vide. */
+.p-erx .grp-accordeon-tete {
+  grid-column: 1 / -1;
+  padding-top: 14px;
+}
+.p-erx .grp-accordeon-tete h2 {
+  max-width: 800px;
+}
+.p-erx .grp-accordeon-items {
+  border-top: 1px solid var(--grp-filet);
+}
+.p-erx .grp-accordeon-items button {
+  border: 0;
+  border-bottom: 1px solid var(--grp-filet);
+  text-align: left;
+  cursor: pointer;
+  background: 0 0;
+  grid-template-columns: 45px 1fr 20px;
+  width: 100%;
+  padding: 21px 4px;
+  font-size: 19px;
+  display: grid;
+}
+.p-erx .grp-accordeon-items button span {
+  color: var(--grp-attenue);
+  padding-top: 5px;
+  font: 12px/1.2 var(--grp-mono);
+}
+.p-erx .grp-accordeon-items button b {
+  font-weight: 700;
+}
+.p-erx .grp-accordeon-items button.grp-actif {
+  color: var(--grp-acide);
+}
+.p-erx .grp-accordeon-media {
+  border: 1px solid var(--grp-filet);
+  background: var(--grp-panneau);
+}
+.p-erx .grp-accordeon-media img {
+  border-bottom: 1px solid var(--grp-filet);
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.p-erx .grp-accordeon-media > div {
+  padding: 26px;
+}
+.p-erx .grp-accordeon-media h3 {
+  margin: 0 0 10px;
+  font-size: 22px;
+  font-weight: 700;
+}
+.p-erx .grp-accordeon-media p {
+  color: var(--grp-attenue);
+  margin: 16px 0;
+  line-height: 1.5;
+}
+.p-erx .grp-accordeon-media a {
+  color: var(--grp-acide);
+  font-size: 14px;
+}
+
+/* ── le palier de la référence : 760 px ────────────────────────────── */
+@media (width <= 760px) {
+  .p-erx .grp-heros,
+  .p-erx .grp-survol,
+  .p-erx .grp-accordeon {
+    grid-template-columns: 1fr;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .p-erx .grp-heros {
+    padding-top: 70px;
+  }
+  .p-erx .grp-heros h1 {
+    font-size: 51px;
+  }
+  .p-erx .grp-heros-ecrans {
+    grid-row: 2;
+    height: 330px;
+    min-height: 0;
+  }
+  .p-erx .grp-legende {
+    grid-column: 1;
+  }
+  .p-erx .grp-enonce {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .p-erx .grp-enonce h2 {
+    font-size: 44px;
+  }
+  .p-erx .grp-survol {
+    min-height: auto;
+  }
+  .p-erx .grp-survol-visuel {
+    grid-row: 1;
+    min-height: 280px;
+  }
+  .p-erx .grp-survol-liste {
+    grid-row: 2;
+  }
+  .p-erx .grp-accordeon-tete {
+    grid-column: 1;
+  }
+  .p-erx .grp-accordeon h2 {
+    font-size: 44px;
+  }
+}
+.p-erx .grp-survol-visuel {
+  position: relative;
+}
+.p-erx .grp-survol-visuel .grp-survol-dessus {
+  object-fit: contain;
+  pointer-events: none;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.p-erx .grp-enonce-image.grp-plein {
+  border: 0;
+  width: min(1500px, 160%);
+  max-width: none;
+  margin-left: 50%;
+  transform: translate(-50%);
+}
+@media (width <= 760px) {
+  .p-erx .grp-enonce-image.grp-plein {
+    width: 100%;
+  }
+  .p-erx .grp-survol-entree {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}
+
+/* ── écarts assumés : les écrans montés d'avance ───────────────────────
+   Chez eux, le survol et l'accordéon changent le `src` d'une seule
+   image : chaque première visite d'une entrée montre un cadre vide le
+   temps du chargement. Ici tous les écrans sont montés ; celui de
+   l'entrée active est seul dans le flux, les autres attendent dessous,
+   invisibles, au même cadre. Leur `transition: opacity .3s` (déjà dans
+   leur feuille, sans effet chez eux) fait le fondu. */
+.p-erx .grp-survol-visuel img:not(.grp-actif) {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s,
+    visibility 0s 0.3s;
+}
+.p-erx .grp-survol-visuel .grp-survol-bas:not(.grp-actif) {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+.p-erx .grp-accordeon-media {
+  position: relative;
+  overflow: hidden;
+}
+.p-erx .grp-accordeon-media img:not(.grp-actif) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   /erx — CE QUI N'EST PAS CHEZ LE MODÈLE
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── le schéma (bloc 2 bis) ────────────────────────────────────────────
+   Un énoncé dont les paragraphes sont remplacés par le schéma « avec un
+   ERP / avec un ERX ». La tête est un vrai `.grp-enonce` (son titre prend
+   donc toutes les règles des énoncés, téléphone compris), sans son blanc
+   du bas ; le schéma est posé dessous, centré, hors de `.grp-enonce` pour
+   que les règles de ses paragraphes ne touchent pas ceux du schéma. */
+.p-erx .erx-schema {
+  padding-bottom: clamp(90px, 12vw, 190px);
+}
+.p-erx .grp-enonce.erx-schema-tete {
+  padding-bottom: 0;
+}
+.p-erx .erx-schema-cadre {
+  width: min(880px, 100% - 40px);
+  margin: 22px auto 0;
+}
+
+/* ── le lien dans la phrase (énoncé final) ─────────────────────────── */
+.p-erx .grp-enonce p .erx-renvoi {
+  color: var(--grp-texte);
+  text-underline-offset: 3px;
+  text-decoration: underline;
+}
+.p-erx .grp-enonce p .erx-renvoi:hover {
+  text-decoration-thickness: 2px;
+}

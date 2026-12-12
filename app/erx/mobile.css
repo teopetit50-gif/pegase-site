@@ -1,0 +1,168 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   /erx — ÉCHELLE MOBILE (12/12/2026)
+   Copie de app/secteurs/groupes/mobile.css (v3, 25/09/2026), portée
+   renommée `.p-erx` ; un ajout en fin de fichier, pour le bloc du schéma.
+   « groupes.css » se lit ici « erx.css ». L'en-tête de l'original suit.
+   ═══════════════════════════════════════════════════════════════════════
+
+   Sous 760 px, groupes.css rend le mobile de la référence tel quel :
+   titre du héros à 51 px, titres de section à 44 px, sections de 80 à
+   90 px de haut et de bas. C'est l'échelle d'un site de développeurs en
+   anglais ; en français, le même titre prend une ligne de plus.
+
+   Le reste d'omegaai.fr descend plus bas, sur le barème relevé sur
+   scale.com le 16/09 (app/echelle-mobile.css : titre de page 27–28,
+   titre de section 23–24, texte courant 15, sections 40–56), après le
+   « tout est trop zoomé » de Teo du 24/09 sur les pages secteurs. La page
+   s'en rapproche ici, en gardant les rapports de la référence entre ses
+   niveaux : le titre du héros reste le plus grand de la page, les grandes
+   entrées du survol restent au-dessus des titres de carte.
+
+   groupes.css n'est pas touché : supprimer ce fichier rend exactement la
+   référence. Même palier qu'elle (760 px) : entre 761 et 767 px la page
+   est encore sur deux colonnes, et le barème du téléphone n'y a pas de
+   sens.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@media (width <= 760px) {
+  /* ── héros ─────────────────────────────────────────────────────── */
+  .p-erx .grp-heros {
+    padding-top: 44px;
+    padding-bottom: 48px;
+    gap: 28px;
+  }
+  .p-erx .grp-heros h1 {
+    font-size: 34px;
+    margin-bottom: 18px;
+  }
+  .p-erx .grp-heros-texte > p {
+    font-size: 16px;
+    line-height: 1.45;
+    margin: 16px 0;
+  }
+  .p-erx .grp-heros-actions {
+    margin-top: 24px;
+  }
+  .p-erx .grp-heros-ecrans {
+    height: 290px;
+  }
+  .p-erx .grp-legende {
+    font-size: 14px;
+    line-height: 1.45;
+    margin-top: 4px;
+  }
+
+  /* ── énoncés ───────────────────────────────────────────────────── */
+  .p-erx .grp-enonce {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+  .p-erx .grp-enonce h2 {
+    font-size: 30px;
+    margin-bottom: 18px;
+  }
+  .p-erx .grp-enonce p {
+    font-size: 15px;
+    margin: 15px 0;
+  }
+  .p-erx .grp-espace {
+    height: 8px;
+  }
+  .p-erx .grp-boutons {
+    flex-wrap: wrap;
+    margin: 26px 0 0;
+  }
+  .p-erx .grp-boutons a {
+    white-space: nowrap;
+    font-size: 15px;
+  }
+  .p-erx .grp-enonce-image {
+    margin-top: 36px;
+  }
+
+  /* ── survol ────────────────────────────────────────────────────── */
+  .p-erx .grp-survol {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+  .p-erx .grp-survol-visuel {
+    min-height: 0;
+  }
+  .p-erx .grp-survol-liste {
+    gap: 12px;
+  }
+  .p-erx .grp-survol-liste > p {
+    font-size: 15px;
+    margin: 8px 0;
+  }
+  .p-erx .grp-survol-entree button {
+    font-size: 25px;
+  }
+  .p-erx .grp-mini {
+    margin-top: 8px;
+    font-size: 15px;
+  }
+
+  /* ── carrousel ─────────────────────────────────────────────────── */
+  .p-erx .grp-carrousel {
+    padding-top: 40px;
+    padding-bottom: 48px;
+  }
+  .p-erx .grp-carrousel-intro {
+    padding-bottom: 24px;
+  }
+  .p-erx .grp-carrousel-intro h2 {
+    font-size: 26px;
+  }
+  .p-erx .grp-carte {
+    min-height: 0;
+    padding: 24px 22px;
+  }
+  .p-erx .grp-carte blockquote {
+    font-size: 21px;
+    margin: 28px 0;
+  }
+  .p-erx .grp-carrousel-nav {
+    margin-top: 24px;
+    margin-bottom: 0;
+  }
+
+  /* ── accordéon ─────────────────────────────────────────────────── */
+  .p-erx .grp-accordeon {
+    padding-top: 56px;
+    padding-bottom: 56px;
+    gap: 28px;
+  }
+  .p-erx .grp-accordeon-tete {
+    padding-top: 0;
+  }
+  .p-erx .grp-accordeon h2 {
+    font-size: 30px;
+    margin-bottom: 0;
+  }
+  .p-erx .grp-accordeon-items button {
+    font-size: 16px;
+    padding: 16px 4px;
+  }
+  .p-erx .grp-accordeon-items button span {
+    padding-top: 3px;
+  }
+  .p-erx .grp-accordeon-media > div {
+    padding: 20px;
+  }
+  .p-erx .grp-accordeon-media h3 {
+    font-size: 19px;
+  }
+  .p-erx .grp-accordeon-media p {
+    font-size: 15px;
+    margin: 12px 0;
+  }
+
+  /* ── /erx : le schéma (bloc 2 bis) ─────────────────────────────── */
+  .p-erx .erx-schema {
+    padding-bottom: 56px;
+  }
+  .p-erx .erx-schema-cadre {
+    margin-top: 8px;
+  }
+}
