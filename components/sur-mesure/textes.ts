@@ -39,7 +39,7 @@ export const HERO = {
   pastille: "Logiciel sur mesure",
   titre: "Votre façon de travailler devient votre logiciel.",
   texte:
-    "Le tableau que vous refaites chaque matin. L'alerte de stock qui n'existe pas. Le devis que personne ne relance. Vous nous le décrivez une fois ; nous le réglons, nous l'ajoutons ou nous le construisons dans votre logiciel.",
+    "Vous recopiez les ventes de la veille chaque matin, vous voyez les ruptures de stock trop tard, vos devis restent sans relance. Racontez-nous votre façon de travailler une fois : nous la mettons dans votre logiciel, avec vos règles.",
   audit: "Réserver un audit",
   methode: "Voir la méthode",
   signature: "Vous n'avez aucun cahier des charges à écrire",
@@ -71,7 +71,7 @@ export const ECRANS: Ecran[] = [
     id: "tableau", accentClass: "bg-orange-500", name: "Tableau du matin", role: "Ventes de la veille, par famille",
     equipe: "Direction", location: "Votre logiciel de gestion", sujet: "Sujet n° 9", reponse: "Se construit",
     lastInteraction: "ce matin, 7 h 30", glyphe: `${G}/tableau.svg`, fil: "Les ventes de la veille",
-    summary: "Les ventes de la veille sont dans le tableau à 7 h 30, classées par famille d'articles. Le tableur du matin n'est plus recopié à la main.",
+    summary: "Les ventes de la veille sont dans le tableau à 7 h 30, classées par famille d'articles. Plus personne ne recopie le tableur avant la réunion.",
     upcoming: { title: "Prochain envoi", dateLine: "Mar. 9 déc., 7 h 30", day: "MAR", date: "09" },
     reglage: { step: 3, label: "Colonnes par famille", total: 9 },
     activities: [
@@ -84,7 +84,7 @@ export const ECRANS: Ecran[] = [
     id: "relance", accentClass: "bg-emerald-500", name: "Relance des devis", role: "Devis sans réponse, relance préparée",
     equipe: "Commerce", location: "Votre logiciel de gestion", sujet: "Sujet n° 11", reponse: "S'ajoute",
     lastInteraction: "il y a 2 h", glyphe: `${G}/relance.svg`, fil: "6 devis sans réponse",
-    summary: "Six devis sont sans réponse depuis sept jours. La relance de chacun est préparée avec vos mots ; elle part quand vous la validez.",
+    summary: "Six devis sont sans réponse depuis sept jours. Pour chacun, la relance est écrite avec vos formules habituelles. Vous la relisez, puis elle part.",
     upcoming: { title: "Relances à valider", dateLine: "Lun. 8 déc., 9 h 00", day: "LUN", date: "08" },
     reglage: { step: 2, label: "Délai passé à sept jours", total: 9 },
     activities: [
@@ -110,7 +110,7 @@ export const ECRANS: Ecran[] = [
     id: "documents", accentClass: "bg-rose-500", name: "Documents classés", role: "Pièces reçues, renommées et rangées",
     equipe: "Administratif", location: "Votre boîte de réception", sujet: "Sujet n° 12", reponse: "S'ajoute",
     lastInteraction: "il y a 20 min", glyphe: `${G}/documents.svg`, fil: "14 pièces classées ce jour",
-    summary: "Chaque pièce reçue est renommée selon votre règle et rangée dans le dossier de son client. Celles qui posent un doute attendent votre regard.",
+    summary: "Chaque pièce reçue est renommée selon votre règle et rangée dans le dossier de son client. Quand le dossier n'est pas sûr, la pièce reste de côté jusqu'à ce que vous la rangiez.",
     upcoming: { title: "Pièces à vérifier", dateLine: "Lun. 8 déc., 17 h 00", day: "LUN", date: "08" },
     reglage: { step: 1, label: "Noms des dossiers", total: 9 },
     activities: [
@@ -162,7 +162,7 @@ export const FORMULES = {
         "Un sujet de votre récapitulatif, traité de bout en bout",
         "Relié à votre logiciel de gestion actuel",
         "Vos règles, vos mots, vos modèles de documents",
-        "Chaque envoi attend votre validation",
+        "Vous relisez chaque message avant l'envoi",
         "Installation par nos soins, assistance en français",
       ],
     },
@@ -205,8 +205,8 @@ export const FAQ: { titre: string; sous: string; aria: string; categories: { id:
     ] },
     { id: "logiciel", label: "Votre logiciel", onglet: "Logiciel", items: [
       { question: "Dois-je changer de logiciel ?", answer: "Non. Un module ou un logiciel sur mesure se pose à côté de votre logiciel de gestion, qui reste en place. Vous pouvez aussi choisir de le remplacer. Les deux chemins sont comparés sur la page", lien: { href: "/garder-ou-remplacer", label: "Garder ou remplacer" } },
-      { question: "Que se passe-t-il quand mon organisation change ?", answer: "Vous nous le dites, et le changement devient un sujet comme les autres : il se règle, il s'ajoute ou il se construit. Les règles s'ajustent sur l'usage réel de vos équipes, après la mise en service comme avant." },
-      { question: "Qui valide ce qui part vers mes clients ?", answer: "Vous. Chaque envoi est soumis à la personne habilitée chez vous. Sans validation, le message reste un brouillon." },
+      { question: "Que se passe-t-il quand mon organisation change ?", answer: "Vous nous le dites, et le changement est traité comme les autres demandes. Les règles s'ajustent aussi à l'usage : ce que vos équipes remarquent après la mise en service est repris." },
+      { question: "Qui valide ce qui part vers mes clients ?", answer: "Vous, ou la personne que vous désignez. Une relance ou un message préparé reste en brouillon tant que personne ne l'a relu et envoyé." },
     ] },
     { id: "prix", label: "Prix et données", onglet: "Prix", items: [
       { question: "Combien cela coûte ?", answer: "Le prix dépend de ce que vous demandez : un réglage, un ajout et une construction ne représentent pas le même travail. Il est chiffré à l'audit, d'après votre récapitulatif, et vous le lisez par écrit avant de vous engager." },

@@ -84,9 +84,9 @@ export function Testimonials() {
       <section className="bg-[#ffffff]">
         <div className="border-t border-dashed border-[#e6e6e6]" />
         <div className="border-b border-dashed border-[#e6e6e6] px-6 pb-8 md:px-12 md:pb-12 pt-16 text-center">
-          <h2 className="text-xl font-medium sm:text-2xl md:text-3xl lg:text-4xl text-[#171717]">Chaque entreprise a ses propres demandes</h2>
+          <h2 className="text-xl font-medium sm:text-2xl md:text-3xl lg:text-4xl text-[#171717]">Ce que d&apos;autres entreprises nous demandent</h2>
           <p className="mx-auto mt-4 max-w-2xl text-[#737373]">
-            Voici celles que nous entendons en rendez-vous, sans le nom de ceux qui les ont faites. La vôtre y ressemble peut-être.
+            Entendu en rendez-vous, sans le nom de ceux qui l&apos;ont dit. La vôtre y ressemble peut-être.
           </p>
         </div>
         <div className="relative flex flex-col gap-4 py-12 md:py-16">

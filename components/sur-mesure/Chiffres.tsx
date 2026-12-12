@@ -29,7 +29,7 @@ const ETAPES: { icone: LucideIcon; titre: string; texte: string }[] = [
   {
     icone: MessagesSquare,
     titre: "1. Vous racontez",
-    texte: "Le tableau refait chaque matin, l'alerte qui manque, le devis jamais relancé : vous dites tout, dans l'ordre où cela vous vient.",
+    texte: "Vous racontez ce qui vous prend du temps chaque semaine, dans l'ordre où cela vous vient : par écrit, par vocal ou en rendez-vous.",
   },
   {
     icone: ListChecks,
@@ -39,7 +39,7 @@ const ETAPES: { icone: LucideIcon; titre: string; texte: string }[] = [
   {
     icone: Split,
     titre: "3. Nous proposons",
-    texte: "Chaque sujet reçoit sa réponse : il se règle, il s'ajoute ou il se construit. Vous lisez la proposition avant de vous engager.",
+    texte: "Pour chaque sujet, nous disons s'il suffit d'un réglage, d'un module existant ou d'une construction. Vous lisez la proposition chiffrée avant de vous engager.",
   },
   {
     icone: Power,
