@@ -160,6 +160,14 @@ pseudo-éléments, les positions).
     `sx.css`, « 12. ». Ces deux ajouts sont écrits à la main dans
     `gen/SxPlateforme.tsx` : `convertir.py` ne les connaît pas, une
     régénération les efface.
+20. **Un cinquième lien dans la barre : « ERX »** (Teo, 12/12/2026 : les
+    pages /erx, /garder-ou-remplacer et /sur-mesure étaient en ligne mais
+    introuvables depuis l'accueil). Il passe en tête, vers `/erx`, au même
+    dessin que les quatre autres. Écrit à la main dans `gen/SxNav.tsx`
+    (la référence n'a que quatre liens) ; recopié dans `SxMenuMobile.tsx`
+    et dans `LIENS_BARRE` de `components/Header.tsx`, qui doivent rester
+    identiques. Le même jour, « Sur mesure » (pied) et « Découvrir le
+    sur-mesure » (tarifs) mènent à la nouvelle page `/sur-mesure`.
 
 ## Ce qui n'est pas porté
 

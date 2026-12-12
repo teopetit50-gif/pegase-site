@@ -1,7 +1,9 @@
 /* GÉNÉRÉ par outils/sx/convertir.py — bloc « SxNav ».
    Balisage porté depuis le relevé de la référence, contenu posé par
    outils/sx/textes-fr.json. Pour changer un TEXTE : le dictionnaire, puis
-   régénérer. Ne pas retoucher une classe sans repasser outils/sx/compare.mjs. */
+   régénérer. Ne pas retoucher une classe sans repasser outils/sx/compare.mjs.
+   Seule retouche à la main (12/12/2026) : le lien « ERX » vers /erx, absent
+   de la référence. À reposer après toute régénération (LISEZ-MOI, écart 20). */
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
@@ -19,6 +21,11 @@ export default function SxNav() {
         </Link>
         <div className={"sx-navbar-desktop hidden items-center gap-[52px] desktop-sm:flex"}>
           <ul className={"flex items-center gap-[24px]"}>
+            <li>
+              <Link href={"/erx"} className={"inline-flex min-h-11 cursor-pointer items-center font-tight text-[17px] leading-[25.5px] tracking-[-0.34px] whitespace-nowrap text-black transition-[opacity,transform] duration-200 ease-out [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#121212] [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-60"}>
+                {"ERX"}
+              </Link>
+            </li>
             <li>
               <Link href={"/offres"} className={"inline-flex min-h-11 cursor-pointer items-center font-tight text-[17px] leading-[25.5px] tracking-[-0.34px] whitespace-nowrap text-black transition-[opacity,transform] duration-200 ease-out [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#121212] [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-60"}>
                 {"Logiciel"}

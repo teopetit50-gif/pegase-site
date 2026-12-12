@@ -40,8 +40,10 @@ import { GROUPES, NB_RANGEES, enColonnes, type Entree } from "@/lib/menu";
    cette enveloppe, AVANT le composant, pour ne pas poser un `return`
    au milieu de ses hooks. Rétablir l'en-tête du site sur l'accueil =
    supprimer la ligne `if`, et retirer <SxNav /> d'app/page.tsx. */
-/* les quatre liens de la barre de l'accueil (SxNav.tsx), dans le même ordre */
+/* les cinq liens de la barre de l'accueil (SxNav.tsx), dans le même ordre ;
+   « ERX » ajouté le 12/12 pour que la page /erx se trouve depuis partout */
 const LIENS_BARRE: [string, string][] = [
+  ["ERX", "/erx"],
   ["Logiciel", "/offres"],
   ["Agents", "/offres#catalogue"],
   ["Intégrations", "/integrations"],

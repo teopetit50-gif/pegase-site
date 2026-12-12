@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
    fait rien : c'est un gabarit de démonstration. Sur un site en ligne, un
    visiteur au téléphone n'aurait plus aucun moyen d'atteindre les tarifs.
    On garde donc son bouton, au pixel, et on lui donne ce panneau : les
-   quatre entrées et les deux boutons de la barre large, au dessin du
+   cinq entrées et les deux boutons de la barre large, au dessin du
    bouton originui « link » comme partout sur la page (25/11) — sx.css,
    « 5. LE MENU MOBILE ».
 
@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button";
    ══════════════════════════════════════════════════════════════════════ */
 
 const ENTREES: [string, string][] = [
+  ["ERX", "/erx"],
   ["Logiciel", "/offres"],
   ["Agents", "/offres#catalogue"],
   ["Intégrations", "/integrations"],
