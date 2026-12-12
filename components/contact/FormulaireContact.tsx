@@ -226,8 +226,7 @@ export default function FormulaireContact() {
           )}
         </button>
         <p className="r-note max-w-[40ch]">
-          Vos coordonnées ne servent qu&apos;à vous répondre. Rien n&apos;est cédé, rien n&apos;est
-          revendu.
+          Vos coordonnées ne servent qu&apos;à vous répondre. Elles ne sont ni cédées ni revendues.
         </p>
       </div>
     </form>

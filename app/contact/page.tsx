@@ -87,7 +87,7 @@ const ATTENDRE = [
     n: "02",
     titre: "L'équipe qui a fait votre installation",
     texte:
-      "Pas un centre d'appels. Les personnes qui ont fait votre installation vous répondent. Elles connaissent vos outils et vos réglages.",
+      "Ce sont les personnes qui ont fait votre installation qui vous répondent : elles connaissent vos outils et vos réglages.",
   },
   {
     n: "03",
@@ -165,7 +165,7 @@ export default function ContactPage() {
                   <h3 className="ct-voie-titre">Téléphone</h3>
                   <p className="ct-voie-sous">Pour aller plus vite</p>
                   <p className="ct-voie-texte">
-                    Une question courte, une installation en cours, un point à caler. Aux heures ouvrées. En dehors, laissez un message : nous rappelons.
+                    Pour une question courte, une installation en cours ou un point à caler, aux heures ouvrées. En dehors, laissez un message et nous vous rappelons.
                   </p>
                   <Scene basse className="ct-voie-scene">
                     <p className="num ct-voie-valeur select-all">{TELEPHONE_AFFICHE}</p>
