@@ -62,9 +62,9 @@ export const HEROS = {
      phrase garde son sujet sur sa ligne, à toutes les largeurs. */
   titre: "Un\u00a0ERP range. Un\u00a0ERX exécute.",
   chapo:
-    "Un ERP réunit vos données dans un seul logiciel : vos clients, vos factures, votre stock. Reste que quelqu'un doit encore l'ouvrir pour relancer, saisir, classer. Omega pose des agents par-dessus. Ils préparent ces tâches, disent pourquoi et joignent les pièces ; vous validez. Rien ne part sans vous. C'est ce que nous appelons un ERX : le X veut dire exécution.",
+    "Un ERP met vos clients, vos factures et votre stock dans un seul logiciel. Il faut quand même l'ouvrir chaque jour pour relancer, saisir, classer. Un ERX s'en charge : quand une facture a dix jours de retard, la relance est déjà rédigée, la facture jointe, et n'attend plus que votre clic. Le X, c'est pour exécution.",
   bouton: "Réserver un audit",
-  legende: "Les agents au travail dans le logiciel, sur des données d'exemple.",
+  legende: "Ce que vous trouvez en ouvrant le logiciel le matin (données d'exemple).",
   /* deux vues du logiciel actuel, peintes dans outils/ecrans-erx (plans
      `hero-aujourdhui` et `hero-boite`), données d'exemple (2160 × 1262) ;
      le modèle pose deux captures de 2880 × 1800 : la hauteur suit la
@@ -92,9 +92,9 @@ export const HEROS = {
 export const ENONCE_0 = {
   titre: "Tout est dans le logiciel. Il reste à faire le travail.",
   paragraphes: [
-    "Dans une entreprise, on trouve d'abord plusieurs logiciels : un pour les factures, un pour le stock, un tableur pour le reste. Tout est dispersé, et chacun cherche l'information là où il pense la trouver. C'est le premier problème, et c'est celui qu'un ERP règle : il réunit tout au même endroit.",
-    "Le second problème reste entier. Une fois les données réunies, quelqu'un doit encore ouvrir le logiciel et y faire le travail : relancer ce client, saisir ces frais bancaires, renommer ce document, refaire le tableau du matin. Des tâches manuelles et répétitives, que personne n'a choisies.",
-    "Votre logiciel de gestion sait déjà quelles factures sont en retard et quelles commandes sont arrivées. Il attend que vous veniez le lui demander, puis que vous fassiez le geste. C'est cette partie-là qu'un ERX prend en charge.",
+    "Dans la plupart des entreprises, les factures sont dans un logiciel, le stock dans un autre et le reste dans un tableur. Pour savoir si un client a payé, on ouvre trois fenêtres. Un ERP règle ce problème-là : tout est au même endroit.",
+    "Il en reste un autre. Une fois les données réunies, quelqu'un doit encore relancer le client, saisir les frais bancaires du relevé, renommer le bon de livraison reçu par mail, refaire le tableau du matin. Souvent les mêmes gestes, chaque jour, à la même heure.",
+    "Votre logiciel sait déjà quelles factures sont en retard et quelles commandes sont arrivées. Il n'en fait rien tant que personne ne vient chercher l'information. Un ERX s'en sert : il prépare la relance, le message au client, l'écriture.",
   ],
 };
 
@@ -102,9 +102,9 @@ export const ENONCE_0 = {
 export const ENONCE_1 = {
   titre: "Le logiciel d'abord,\nles agents par-dessus.",
   paragraphes: [
-    "ERP est le mot que vous connaissez : le logiciel où vivent vos clients, vos commandes, vos factures et votre stock. Un ERX commence par là. Le X veut dire exécution : des agents sont posés par-dessus le logiciel, lisent ce qui s'y trouve et préparent le travail qui en découle.",
-    "Prenez une relance. Hier, une personne ouvrait le logiciel, cherchait les factures en retard, écrivait au client, joignait les pièces et cliquait sur le bouton. Avec un ERX, l'agent prépare la relance, dit pourquoi il la propose et joint les factures. Vous la lisez, vous la corrigez si besoin, vous validez.",
-    "Rien ne part sans votre validation. Tant que vous n'avez pas validé, le message reste un brouillon. Et chaque action laisse une ligne au journal : la date, l'agent, la décision, le destinataire.",
+    "Un ERX, c'est d'abord un ERP : le logiciel qui tient vos clients, vos commandes, vos factures et votre stock. Par-dessus, des agents lisent ces données au fil de la journée et préparent ce qu'il faut en faire.",
+    "Prenez une relance. Jusqu'ici, quelqu'un cherchait les factures en retard, écrivait au client, joignait le PDF et envoyait. Avec un ERX, la relance du client qui vous doit 1 840 € depuis dix jours est prête quand vous arrivez, facture jointe. Vous la relisez, vous changez une phrase si besoin, et elle part.",
+    "Tant que vous n'avez pas cliqué, la relance reste un brouillon. Une fois partie, elle s'inscrit au journal : la date, l'agent qui l'a préparée, la décision, le destinataire.",
   ],
   /* peint (outils/ecrans-erx, `enonce-logiciel`) : le logiciel, et ce
      que les agents y ont préparé */
@@ -152,9 +152,9 @@ export const SCHEMA: { titre: string; nom: string; vues: VueSchema[] } = {
     {
       id: "erx",
       onglet: "Avec un ERX",
-      phrase: "Les agents préparent chaque tâche à partir de vos données. Vous validez ce qui part.",
+      phrase: "Les trois tâches sont prêtes quand vous arrivez. Il reste à relire et à envoyer.",
       description:
-        "Schéma. Le même logiciel de gestion donne ses données aux agents. Les agents préparent chaque tâche, vous validez ce qui part. Trois tâches en sortent préparées : vos relances prêtes à valider, votre tableau à jour chaque matin, vos documents classés à l'arrivée.",
+        "Schéma. Le même logiciel de gestion donne ses données aux agents. Les agents préparent chaque tâche et attendent votre accord avant l'envoi. Trois tâches en sortent préparées : vos relances prêtes à valider, votre tableau à jour chaque matin, vos documents classés à l'arrivée.",
       source: LOGICIEL,
       lien: "vos données",
       pivot: {
@@ -169,7 +169,7 @@ export const SCHEMA: { titre: string; nom: string; vues: VueSchema[] } = {
         { titre: "Votre tableau", legende: "à jour chaque matin", icone: "tableau", etiquette: "Préparé", ton: "omega" },
         { titre: "Vos documents", legende: "classés à l'arrivée", icone: "document", etiquette: "Préparé", ton: "omega" },
       ],
-      note: "Le logiciel et ses données ne changent pas. Rien ne part sans votre validation.",
+      note: "Le logiciel et ses données restent les mêmes. Ce qui se faisait à la main arrive préparé.",
     },
   ],
 };
@@ -264,7 +264,7 @@ export const CARROUSEL = {
       citation:
         "Les frais bancaires, je les saisis ligne par ligne, le relevé d'un côté et le logiciel de l'autre.",
       role: "Comptable",
-      liste: "Les écritures préparées, vous contrôlez",
+      liste: "Les écritures prêtes, à contrôler",
     },
     {
       citation:
@@ -298,9 +298,9 @@ export const ACCORDEON = {
      2400 × 1600 */
   elements: [
     {
-      titre: "Rien ne part sans vous",
+      titre: "Un clic avant chaque envoi",
       texte:
-        "Chaque relance, chaque message, chaque écriture préparée par un agent attend votre accord. Chaque envoi est soumis à la personne habilitée chez vous. Sans validation, le message reste un brouillon. Chaque action laisse une ligne au journal : date, agent, décision, destinataire.",
+        "Une relance, un message au client, une écriture comptable : ce qu'un agent prépare reste en brouillon jusqu'à ce que la personne habilitée chez vous le valide. Le journal garde chaque envoi : la date, l'agent, la décision, le destinataire.",
       lien: { texte: "Où vivent vos données", href: DONNEES },
       ecran: E(
         "garantie-validation",
@@ -312,7 +312,7 @@ export const ACCORDEON = {
     {
       titre: "L'agent dit pourquoi",
       texte:
-        "Chaque proposition arrive avec sa raison : la facture échue depuis dix jours, la commande reçue ce matin, la ligne du relevé qui correspond. Les pièces sont jointes. Vous jugez sur ce que l'agent a lu, et vous corrigez avant de valider.",
+        "Chaque proposition arrive avec sa raison : la facture échue depuis dix jours, la commande reçue ce matin, la ligne du relevé qui correspond. Les pièces sont jointes. Vous voyez ce que l'agent a lu, et vous corrigez avant d'envoyer.",
       lien: { texte: "En parler", href: AUDIT },
       ecran: E(
         "garantie-pourquoi",
@@ -324,7 +324,7 @@ export const ACCORDEON = {
     {
       titre: "L'automatisation vient ensuite",
       texte:
-        "Au début, vous validez tout. Puis le logiciel remarque que vous validez la même relance chaque semaine sans la modifier, et vous propose de l'automatiser. Vous décidez, geste par geste. Tout le reste continue d'attendre votre validation.",
+        "Les premières semaines, vous relisez tout. Si vous envoyez la même relance chaque lundi sans y toucher, le logiciel le remarque et propose de l'envoyer seul. Vous dites oui ou non, tâche par tâche. Le reste continue d'attendre votre accord.",
       lien: { texte: "En parler", href: AUDIT },
       ecran: E(
         "garantie-automatisation",
@@ -356,7 +356,7 @@ export const ENONCE_2 = {
   titre: "D'abord, vous racontez votre journée.",
   paragraphes: [
     "Tout commence par un audit. Vous racontez comment vous travaillez : qui ouvre le logiciel le matin, ce qui se copie dans un tableur, ce qui se relance de mémoire, ce qui se range à la main. Nous écoutons, nous regardons vos écrans avec vous, et nous repartons avec la liste de ce qui se fait encore à la main.",
-    "De cette liste sortent les premières tâches à confier aux agents : celles qui reviennent chaque jour et que personne n'a choisies. Pour chacune, vous voyez ce que l'agent préparera, à partir de quelles données, et ce que vous aurez à valider.",
+    "On choisit dans cette liste les premières tâches à confier aux agents : celles qui reviennent chaque jour et prennent le plus de temps. Pour chacune, vous voyez ce que l'agent préparera, à partir de quelles données, et ce que vous aurez à relire.",
   ],
   renvoi: {
     avant:

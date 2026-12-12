@@ -46,7 +46,7 @@ import "./mobile.css";
 
 const TITRE = "Un ERP range. Un ERX exécute.";
 const DESCRIPTION =
-  "Un ERP réunit vos données dans un seul logiciel. Il reste à y faire le travail : relancer, saisir, classer. Omega pose des agents par-dessus votre logiciel de gestion : ils préparent ces tâches, disent pourquoi, et vous validez. Rien ne part sans vous.";
+  "Un ERP met vos données dans un seul logiciel. Il faut encore l'ouvrir chaque jour pour relancer, saisir, classer. Un ERX prépare ces tâches à partir de vos données, pièces jointes, et vous les relisez avant l'envoi.";
 
 export const metadata: Metadata = {
   title: titreSite(TITRE),
