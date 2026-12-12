@@ -1,17 +1,25 @@
 /* Vidéo de démo de l'accueil, sous la bande des modules, avant « Votre gestion,
    prise en charge. » Écrite à la main (hors du bloc généré par outils/sx), donc
    elle survit à une régénération. Le lecteur est celui de l'accueil-v3 : il joue
-   quand elle est visible, boucle, et porte un bouton pause (WCAG 2.2.2). */
+   quand elle est visible, boucle, et porte un bouton pause (WCAG 2.2.2).
+
+   12/12 (Teo, « elle prend beaucoup trop de place […] elle est censée être
+   entourée d'une zone blanche ») : la vidéo ne prend plus toute la largeur.
+   Elle tient dans un cadre blanc arrondi de 820 px au plus, centré sur le fond
+   de la page. La source (1024 × 576, reçue par WhatsApp) est réencodée depuis
+   l'originale sans perte visible (8 Mo, au lieu de 2,6 Mo trop compressés). */
 import { VideoDemo } from "@/components/accueil-v3/interactifs";
 
 export default function SxVideo() {
   return (
     <section
-      className="relative mx-auto w-full max-w-[1920px] px-[32px] pt-[48px] ipad:px-[52px] desktop-sm:px-[72px]"
+      className="relative mx-auto w-full max-w-[1920px] px-[32px] pt-[48px] ipad:px-[52px] ipad:pt-[56px] desktop-sm:px-[72px]"
       aria-label="Démonstration d'Omega"
     >
-      <div className="relative aspect-video w-full overflow-hidden rounded-[18px] bg-[#f5f5f2]">
-        <VideoDemo src="/accueil/omega-video-16x9.mp4" affiche="" duree="1:32" />
+      <div className="mx-auto w-full max-w-[820px] rounded-[20px] border border-black/[0.06] bg-white p-[8px] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_40px_-12px_rgba(0,0,0,0.10)] ipad:rounded-[24px] ipad:p-[12px]">
+        <div className="relative aspect-video w-full overflow-hidden rounded-[12px] bg-[#f5f5f2]">
+          <VideoDemo src="/accueil/omega-video-16x9-hd.mp4" affiche="" duree="1:32" />
+        </div>
       </div>
     </section>
   );
