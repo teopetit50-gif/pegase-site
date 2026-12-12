@@ -83,7 +83,7 @@ export const HEROS = {
      d'interrogation partir seul à la ligne, et une insécable large
      (U+00A0) l'éloignait visiblement plus que partout ailleurs. */
   chapo:
-    "Devis sans réponse, factures échues : chaque matin, l'agent rédige la relance de chaque compte. Vous décidez de ce qui part.",
+    "Devis sans réponse, factures échues : chaque matin, l'agent écrit la relance de chaque client d'après son retard et son historique de paiement.",
   /* Libellé changé, et c'est la règle 6 qui l'impose : il disait « Créer mon
      compte » et menait à /creer-un-compte, qui n'existe plus. Un bouton qui
      promet un compte et ouvre une prise de rendez-vous serait faux. */
@@ -136,7 +136,7 @@ export const PRINCIPE = {
   sourcil: "Vous livrez d'abord et vous facturez ensuite",
   titre: "À 7 h, vos relances sont déjà écrites.",
   chapo:
-    "Une facture en retard attend que quelqu'un ait le temps de relancer. Ce temps ne vient jamais. Six mois plus tard, la relance tourne au litige.",
+    "Une facture en retard attend que quelqu'un trouve le temps de relancer, et ce temps manque souvent. Au bout de six mois, la relance tourne au litige.",
   cartes: [
     {
       cle: "relit",
@@ -175,7 +175,7 @@ export const PRINCIPE = {
       cle: "arrete",
       titre: "Vous gardez la main",
       texte:
-        "Vous décidez de ce qui part\u00a0: aucune relance ne sort sans passer par vous.",
+        "Une relance ne sort qu'après votre relecture.",
       /* PASSE CORRECTRICE — « Approuver, corriger ou suspendre » était un
          ternaire d'infinitifs ; la bande de chiffres porte déjà ces trois
          gestes en phrase, donc la puce dit ici la règle et non la liste.
@@ -183,7 +183,7 @@ export const PRINCIPE = {
          posé pour le rythme : il est remplacé par ce que la suspension
          atteint vraiment, y compris les messages déjà préparés. */
       points: [
-        "Aucun message ne part sans votre accord",
+        "Vous corrigez le texte avant l'envoi si besoin",
         "La mise en demeure exige une validation explicite",
         "Une suspension coupe même ce qui est déjà prêt",
       ],
@@ -347,9 +347,9 @@ export const ECRANS = {
    sourcil redevient ce qu'il est, une étiquette de section, et il dit ce
    que la bande contient vraiment — pas un contrat, un engagement. */
 export const CHIFFRES = {
-  titre: "Quatre chiffres, quatre engagements.",
+  titre: "Nos quatre engagements, en chiffres.",
   liste: [
-    { valeur: "1", unite: "tableur", texte: "Vous gardez le vôtre. Rien à migrer, rien à réapprendre." },
+    { valeur: "1", unite: "tableur", texte: "Vous gardez le vôtre, avec ses colonnes. Aucune migration." },
     { valeur: "3", unite: "canaux", texte: "E-mail, WhatsApp ou courrier. Vous choisissez le canal, client par client." },
     { valeur: "4", unite: "paliers", texte: "J 0, J+7, J+21 et J+30 pour une facture. J+3 puis J+7 pour un devis." },
     { valeur: "0", unite: "envoi sans vous", texte: "Chaque message vous est soumis : vous l'approuvez, le corrigez ou le bloquez." },
@@ -367,7 +367,7 @@ export const FRANCE = {
   sourcil: "D'où vient cet agent",
   titre: "Un produit français",
   chapo:
-    "Tant que tout va bien, l'origine d'un logiciel compte peu. Le jour d'un problème, elle décide qui vous répond, en quelle langue et sous quel droit.",
+    "Le jour où quelque chose ne va pas, vous voulez savoir qui vous répond, dans quelle langue et sous quel droit.",
   points: [
     {
       titre: "Conçu et développé en France",
@@ -414,11 +414,11 @@ export const QUESTIONS = {
         },
         {
           q: "Qui écrit les messages ?",
-          r: "Les modèles de messages sont rédigés avec vous à l'installation, puis adaptés par l'agent à chaque cas. Le ton reste le vôtre, et rien ne part sans votre relecture.",
+          r: "Les modèles de messages sont rédigés avec vous à l'installation, puis adaptés par l'agent à chaque cas. Le ton reste le vôtre.",
         },
         {
           q: "Mes clients risquent-ils de mal le prendre ?",
-          r: "Non. Un rappel à sept jours ne froisse personne. Ce qui abîme une relation, c'est six mois de silence puis un appel excédé. Le ton reste le vôtre, et vous lisez chaque message avant qu'il parte.",
+          r: "Rarement. Un rappel poli à sept jours passe mieux qu'un appel agacé après six mois de silence. Le message reprend le ton choisi avec vous à l'installation.",
         },
       ],
     },
@@ -436,7 +436,7 @@ export const QUESTIONS = {
         },
         {
           q: "Une personne s'en occupe déjà chez nous.",
-          r: "L'agent ne remplace personne. Il prépare les relances ; cette personne les relit et décide de ce qui part. Elle arrête seulement de tenir le compte de qui doit quoi.",
+          r: "Elle garde la main : l'agent prépare les relances, elle les relit et les envoie. Elle n'a plus à tenir à la main la liste de qui doit quoi.",
         },
       ],
     },
@@ -472,7 +472,7 @@ export const QUESTIONS = {
 export const CLOTURE = {
   titre: "L'argent qui vous est dû ne rentrera pas seul.",
   chapo:
-    "Connectez le tableur que vous tenez déjà. Vos équipes relisent chaque relance avant qu'elle parte.",
+    "Partez du tableur que vous tenez déjà : l'agent le relit chaque matin et prépare les relances du jour.",
   /* Même reroutage que le bouton du héros. */
   bouton: "Réserver un audit",
 } as const;
