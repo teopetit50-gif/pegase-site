@@ -140,7 +140,7 @@ export const MANIFESTE = {
      écrite (« parce que »), et la phrase ne contient aucune antithèse — le
      quota de figures de la page est dépensé sous la FAQ. */
   phrase:
-    "Un client part rarement chez un concurrent. Il arrête de penser à vous, parce que personne ne lui a écrit.",
+    "Un client qui ne commande plus n'a pas toujours trouvé mieux ailleurs. Souvent, personne ne lui a écrit depuis sa dernière commande.",
   signature: "Le problème que l'agent règle",
   /* La règle interdit d'inventer une preuve, pas de se taire sur ce qu'on n'a
      pas. La phrase dit qui parle, et rien de plus. */
@@ -154,7 +154,7 @@ export const FONCTIONNALITES = {
      pour toutes ; le reste de la page s'y adosse sans les redire en bloc. */
   titre: "Une relance se lit dans votre historique.",
   suite:
-    "Le compte qui ne commande plus, l'entretien redevenu dû, l'affaire restée en plan : l'agent les trouve.",
+    "L'agent trouve les comptes qui ne commandent plus, les entretiens redevenus dus et les affaires restées en plan.",
 
   /* ── Carte 1 · la lecture du fichier ────────────────────────────────── */
   carteCarte: {
@@ -214,7 +214,7 @@ export const FONCTIONNALITES = {
   carteLangue: {
     titre: "Vous dictez les règles en français.",
     suite:
-      "Pas de case à cocher. Une phrase suffit, et l'agent l'applique à chaque relance.",
+      "Vous écrivez une phrase, et l'agent l'applique à chaque relance.",
     /* `role: "moteur"` est une clé technique de composant, pas un mot rendu :
        elle ne se renomme pas (doctrine partie III, §18). */
     echanges: [
@@ -244,7 +244,7 @@ export const FONCTIONNALITES = {
 
 export const CHIFFRES = {
   titre: "Une base clients jamais relancée s'éteint par paliers.",
-  suite: "La courbe ci-dessous se lit sur n'importe quel historique de ventes.",
+  suite: "Voici à quoi ressemble cette perte sur un historique de ventes type.",
   /* `cellules` N'EST PLUS RENDU sur cette page depuis le 14/09 : les quatre
      tuiles ont été remplacées par le bloc `#perimetre`
      (components/produits/reprise/Perimetre.tsx). La clé est conservée pour
@@ -283,9 +283,9 @@ export const METIERS = {
      seule façon de faire lire cinq onglets à quelqu'un qui va s'y
      reconnaître. Et l'impératif de la suite sert la mécanique de la section :
      on choisit son cas, on ne le regarde pas défiler. */
-  titre: "Personne ne laisse partir un client par négligence.",
+  titre: "Vous ne perdez pas vos clients par négligence.",
   suite:
-    "Il existe cinq façons de perdre un client sans le voir. Ouvrez celle qui vous ressemble.",
+    "Voici cinq façons de perdre un client sans le voir. Ouvrez celle qui ressemble à votre activité.",
   /* Chaque secteur porte trois blocs, et le troisième — « ce qui reste chez
      vous » — n'est pas une précaution juridique : c'est ce qui rend les deux
      autres crédibles. Une grille toute verte ne se croit pas. Il dit aussi la
@@ -341,7 +341,7 @@ export const METIERS = {
       cherche:
         "L'agent reprend vos projets livrés et propose un message aux clients sans contact depuis plus longtemps que votre délai.",
       reste:
-        "Vous fixez vos prix, vous choisissez vos équipes et vous décidez de la suite à donner.",
+        "Les prix, les équipes et la suite à donner restent votre décision.",
     },
     {
       cle: "missions",
@@ -426,7 +426,7 @@ export const FRANCAIS = {
       icone: "langue" as const,
       titre: "Écrit en français",
       texte:
-        "Les messages reprennent le vocabulaire de votre entreprise. Aucun ne part sans votre accord.",
+        "Les messages reprennent le vocabulaire de votre entreprise, ses formules et ses interdits.",
     },
     {
       /* Ancien intitulé : « Vos données restent en Europe ». Il disait la
@@ -447,7 +447,7 @@ export const FRANCAIS = {
 export const APPEL = {
   titre: "Reprendre contact avec vos anciens clients",
   texte:
-    "Chaque matin, l'agent repère les clients silencieux et rédige pour chacun un message fondé sur son dernier achat. Vous validez ce qui part.",
+    "Chaque matin, l'agent repère les clients silencieux et rédige pour chacun un message fondé sur son dernier achat, envoyé depuis votre adresse.",
   /* Réaiguillé sur le parcours du site : le site source envoyait sur son
      propre /contact, qui n'existe pas ici sous cette forme. */
   bouton: { texte: "Commencer", lien: "/reserver-un-audit" },

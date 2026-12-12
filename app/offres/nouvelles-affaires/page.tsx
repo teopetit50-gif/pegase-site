@@ -55,7 +55,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/offres/nouvelles-affaires" },
   title: "Clients inactifs · reprise de contact | Omega.AI",
   description:
-    "Votre fichier client relu chaque matin\u00a0: les comptes qui n'ont plus commandé, les entretiens redevenus dus et les affaires restées en plan. La relance est rédigée, vos équipes la valident. Un système Omega.AI.",
+    "Votre fichier client relu chaque matin\u00a0: les comptes qui n'ont plus commandé, les entretiens redevenus dus et les affaires restées en plan. Pour chaque compte, un message est rédigé d'après son dernier achat. Un système Omega.AI.",
 };
 
 export default function NouvellesAffairesPage() {
