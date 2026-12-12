@@ -65,21 +65,22 @@ export const HEROS = {
     "Un ERP réunit vos données dans un seul logiciel : vos clients, vos factures, votre stock. Reste que quelqu'un doit encore l'ouvrir pour relancer, saisir, classer. Omega pose des agents par-dessus. Ils préparent ces tâches, disent pourquoi et joignent les pièces ; vous validez. Rien ne part sans vous. C'est ce que nous appelons un ERX : le X veut dire exécution.",
   bouton: "Réserver un audit",
   legende: "Les agents au travail dans le logiciel, sur des données d'exemple.",
-  /* deux captures du produit, thème clair, données d'exemple (2160 × 1262) ;
+  /* deux vues du logiciel actuel, peintes dans outils/ecrans-erx (plans
+     `hero-aujourdhui` et `hero-boite`), données d'exemple (2160 × 1262) ;
      le modèle pose deux captures de 2880 × 1800 : la hauteur suit la
      largeur, la mise en page ne bouge pas */
   ecrans: [
     {
-      src: "/accueil/agents-clair.webp",
+      src: "/erx/ecrans/hero-aujourdhui.webp",
       l: 2160,
       h: 1262,
-      alt: "L'écran « Vos agents en ce moment » : pour chaque agent, ce qui est entré, ce qui attend votre validation et ce qui est fait.",
+      alt: "La page « Aujourd'hui » du logiciel : les chiffres du mois, le résumé de ce que les agents ont fait cette nuit, la trésorerie et les trois décisions qui vous attendent.",
     },
     {
-      src: "/accueil/gestion-clair.webp",
+      src: "/erx/ecrans/hero-boite.webp",
       l: 2160,
       h: 1262,
-      alt: "Les documents reçus dans le logiciel : chaque pièce lue et contrôlée, celles qui bloquent et celles qui attendent votre validation.",
+      alt: "La boîte mail dans le logiciel : chaque message reçu est lu et rangé par un agent, et ceux qui demandent une réponse attendent votre validation.",
     },
   ] as const,
 };
