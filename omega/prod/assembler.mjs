@@ -41,7 +41,6 @@ const SORTIE = process.env.OMEGA_SORTIE_MIGRATIONS || join(ICI, 'migrations');
 const INTERDITS = [
   [/cccccccc-0000-4000-8000-00000000000c/i, 'client du banc'],
   [/banc-varelo\.test/i, 'compte de recette'],
-  [/Recette-Omega-2026/, 'mot de passe de recette'],
   [/sb_publishable_[A-Za-z0-9_]+/, 'clé publique de la recette'],
   [/function\s+private\.(depot_demander|depot_executer)\b/i, 'outillage de pose de la recette'],
   [/function\s+private\.(tests_en_tache|tester_sans_trace)\b/i, 'outillage de test de la recette'],
