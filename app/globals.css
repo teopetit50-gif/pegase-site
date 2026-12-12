@@ -8436,3 +8436,22 @@ button.rounded-full:where(:not(.sx *)):active {
   ) {
   border-radius: 6px;
 }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Apparitions (12/12/2026) — components/Apparitions.tsx
+
+   Tant que le composant n'a pas posé ses unités, le contenu de <main>
+   (hors pied) reste masqué : pas de page entière vue une image avant la
+   cascade. Filet : sans JavaScript, tout réapparaît au bout de 2,5 s.
+   ═══════════════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: no-preference) {
+  main[data-apparitions="attente"] > :not(footer) {
+    opacity: 0;
+    animation: apparitions-filet 0s linear 2.5s forwards;
+  }
+}
+@keyframes apparitions-filet {
+  to {
+    opacity: 1;
+  }
+}

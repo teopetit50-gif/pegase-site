@@ -2,6 +2,7 @@ import { ViewTransition } from "react";
 import Footer from "./Footer";
 import Pied from "./site-dedie/Pied";
 import Arrivee from "./Arrivee";
+import Apparitions from "./Apparitions";
 import { MARQUE_SITE } from "./espace2/portail";
 
 /* `overflow-x-clip` sur le conteneur — et surtout PAS `hidden` — pour absorber
@@ -34,8 +35,11 @@ export default function PageShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen overflow-x-clip bg-panel">
       <ViewTransition exit="page-out" enter="none" default="none">
-        <main>
+        {/* 12/12/2026 — `data-apparitions` : chaque section et chaque élément
+            apparaissent au défilement (components/Apparitions.tsx) */}
+        <main data-apparitions="attente">
           <Arrivee />
+          <Apparitions />
           {children}
           {/* 10/11/2026 — un site dédié à un logiciel porte son propre pied, sans lien Omega (site-dedie/Pied.tsx) */}
           {MARQUE_SITE ? <Pied /> : <Footer />}
