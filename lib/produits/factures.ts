@@ -217,7 +217,7 @@ export const GARDE_FOUS = {
   titre1: "L'agent lit",
   titre2: "vos comptes sans y toucher.",
   para:
-    "Un agent branché sur votre comptabilité doit d'abord prouver ce qu'il refuse de faire. Ces deux limites ne se désactivent pas : elles tiennent à la construction du produit.",
+    "Avant de brancher un agent sur votre comptabilité, vous voulez savoir ce qu'il ne fera jamais. Ces deux limites font partie du produit et ne se désactivent pas.",
   cartes: [
     {
       titre: "Il n'écrit à personne.",
@@ -261,18 +261,18 @@ export const FAQ = {
   questions: [
     {
       q: "Que faut-il installer ?",
-      r: "Rien. Vous connectez une messagerie, c'est tout. Pas de logiciel à brancher, pas de fichier à importer, pas d'extension à installer.",
+      r: "Rien. Vous connectez une messagerie, et l'agent lit ce qui y arrive. Aucun fichier à importer.",
     },
     {
       q: "Et si mon fournisseur envoie une photo prise de travers\u00a0?",
-      r: "Elle est lue quand même. PDF, scan, photo, pièce jointe, ou montant écrit directement dans le corps du mail\u00a0: le format ne vous concerne plus.",
+      r: "Elle est lue quand même. PDF, scan, photo, pièce jointe, ou montant écrit directement dans le corps du mail\u00a0: l'agent lit tous ces formats.",
     },
     {
       /* Ajoutée le 11/09. C'est l'objection la plus fréquente et elle
          n'était nulle part : le comptable est le premier frein cité en
          rendez-vous. La réponse vient de la fiche produit. */
       q: "Ma comptabilité doit-elle changer ses outils ?",
-      r: "Non. Elle reçoit un dossier classé, dans son format habituel, à la date convenue. Elle gagne du temps sans changer de méthode.",
+      r: "Non. Elle reçoit un dossier classé, dans son format habituel, à la date convenue. Sa méthode ne change pas.",
     },
     {
       q: "L'agent écrit-il à mes clients ou à mes fournisseurs ?",
@@ -280,7 +280,7 @@ export const FAQ = {
     },
     {
       q: "Que se passe-t-il s'il se trompe sur un montant\u00a0?",
-      r: "Il ne classe pas. HT, TVA et TTC sont recoupés entre eux\u00a0; si les trois ne tombent pas juste, la pièce est mise de côté et vous est signalée. Rien n'entre en silence dans votre comptabilité.",
+      r: "Il ne classe pas. HT, TVA et TTC sont recoupés entre eux\u00a0; si les trois ne tombent pas juste, la pièce est mise de côté et vous est signalée. Aucune pièce douteuse n'est classée sans que vous l'ayez vue.",
     },
     {
       q: "Où sont mes factures\u00a0?",

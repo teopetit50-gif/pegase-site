@@ -412,7 +412,7 @@ export default function Bento() {
       <Article
         titre="Votre semaine, sans y toucher"
         court="Ce qui est arrivé, et où chaque pièce en est."
-        texte="Ce qui est arrivé, par quel canal, et où chaque pièce en est. Le format ne vous concerne plus."
+        texte="Ce qui est arrivé, par quel canal, et où chaque pièce en est."
         className="border-b border-[#171717]/[0.16]"
       >
         <CarteSemaine />
