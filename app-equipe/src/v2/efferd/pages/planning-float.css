@@ -1,0 +1,216 @@
+/* ══════════════════════════════════════════════════════════════════════
+   Omega Équipe › le planning, au dessin d'avant (14/12/2026).
+
+   Teo, devant le planning gris de la refonte : « je veux que ce soit plus
+   visuel, là je ne sais pas où j'en suis dans la journée ; je veux que le
+   planning soit le même design que celui qu'on avait avant ».
+   Le planning d'avant est le « Schedule » de Float (../../lin/float-planning.css,
+   relevé du 30/10/2026, posé dans l'app le 06/12) : des blocs pleins à la
+   couleur du client, la pastille en bas à droite, le contour seul quand le
+   client n'est pas noté, le week-end hachuré, le jour en bleu.
+   Cette feuille en reprend les règles une à une, mêmes classes (fpl-),
+   mêmes mesures. Deux choses changent :
+     · les surfaces et les filets prennent les jetons de la page (--card,
+       --border, --foreground…) pour suivre le thème de l'app ; les blocs
+       gardent leurs couleurs ;
+     · trois règles en plus, à la fin, pour savoir où l'on en est dans la
+       journée : un bloc terminé s'efface, le bloc en cours est entouré, et
+       un trait « Maintenant » sépare ce qui est passé de ce qui vient.
+
+   Comme doc-claude.css, cette feuille garde effet dans les cadres .efd
+   (outils/habillage-efferd.mjs, « isolee ») et ses couleurs ne sont pas
+   rebranchées ; ses sélecteurs portent #omega#omega pour passer devant la
+   remise à zéro de la référence.
+   ══════════════════════════════════════════════════════════════════════ */
+
+#omega#omega .fpl {
+  --fpl-fond: var(--card);
+  --fpl-trait: var(--border);
+  --fpl-hachure: lch(100 0 0 / 0.06);
+  --fpl-nom: var(--foreground);
+  --fpl-role: var(--muted-foreground);
+  --fpl-jour-texte: var(--foreground);
+  --fpl-semaine: var(--muted-foreground);
+  --fpl-etiquette-fond: var(--muted);
+  --fpl-etiquette-texte: var(--foreground);
+  --fpl-surcharge: lch(60 60 25 / 0.18);
+  --fpl-auj: #6d78d5;
+  --fpl-auj-trait: lch(60 30 270 / 0.55);
+  --fpl-provisoire-fond: var(--card);
+  --fpl-avatar: #565759;
+  background: var(--fpl-fond);
+  /* la zone défile dans les deux sens ; les têtes et la colonne des personnes restent (comme avant) */
+  overflow: auto;
+  overscroll-behavior-x: contain;
+  max-height: calc(100dvh - 150px);
+}
+/* page Planning seule : la zone remplit la carte jusqu'en bas de la fenêtre */
+#omega#omega .fpl[data-page] { flex: 1 1 0; min-height: 0; max-height: none; }
+html[data-v2-theme="light"] #omega#omega .fpl {
+  --fpl-hachure: #ececec;
+  --fpl-surcharge: #fecece;
+  --fpl-auj: #155ff1;
+  --fpl-auj-trait: #bac7d5;
+  --fpl-avatar: #8a94a6;
+}
+
+/* ——— les têtes : le coin (ajouter, qui), puis semaine et mois, puis les jours ——— */
+#omega#omega .fpl-tetes { position: sticky; top: 0; z-index: 4; display: flex; flex: none; height: 48px; background: var(--fpl-fond); border-bottom: 1px solid var(--fpl-trait); }
+#omega#omega .fpl-coin {
+  position: sticky;
+  left: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 var(--fpl-gauche);
+  min-width: 0;
+  padding: 0 8px;
+  background: var(--fpl-fond);
+  border-right: 1px solid var(--fpl-trait);
+}
+#omega#omega .fpl-jours { display: flex; }
+#omega#omega .fpl-jour { display: flex; flex-direction: column; justify-content: center; flex: 0 0 var(--fpl-jour); width: var(--fpl-jour); padding: 0 6px; overflow: hidden; }
+#omega#omega .fpl-jour-haut { display: flex; align-items: baseline; gap: 10px; height: 18px; white-space: nowrap; }
+#omega#omega .fpl-semaine { font-size: 12px; color: var(--fpl-semaine); font-variant-numeric: tabular-nums; }
+#omega#omega .fpl-mois { font-size: 13px; font-weight: 500; color: var(--fpl-nom); }
+#omega#omega .fpl-jour-nom { font-size: 13px; color: var(--fpl-jour-texte); white-space: nowrap; font-variant-numeric: tabular-nums; }
+#omega#omega .fpl-jour[data-we] .fpl-jour-nom { color: var(--fpl-role); }
+#omega#omega .fpl-jour[data-auj] .fpl-jour-nom { color: var(--fpl-auj); font-weight: 600; }
+
+/* ——— une ligne : la personne, collée à gauche, et sa piste ——— */
+#omega#omega .fpl-ligne { position: relative; display: flex; flex: none; border-bottom: 1px solid var(--fpl-trait); }
+#omega#omega .fpl-ligne:last-child { border-bottom: 0; }
+#omega#omega .fpl-ligne--bas { flex: 1 1 auto; }
+#omega#omega .fpl-personne {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 0 0 var(--fpl-gauche);
+  /* sans cela, un rôle long (« Compte rendu, R2, Proposition… ») élargit la colonne et décale tous les jours */
+  min-width: 0;
+  padding: 14px 12px;
+  background: var(--fpl-fond);
+  border-right: 1px solid var(--fpl-trait);
+}
+#omega#omega .fpl-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--fpl-avatar);
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+}
+/* dans une ligne haute (une journée chargée), le nom reste en vue sous les têtes pendant qu'on descend */
+#omega#omega .fpl-personne > * { position: sticky; top: 62px; }
+#omega#omega .fpl-personne-texte { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
+#omega#omega .fpl-nom { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; font-weight: 500; line-height: 20px; color: var(--fpl-nom); text-decoration: none; }
+#omega#omega a.fpl-nom:hover { text-decoration: underline; text-underline-offset: 2px; }
+#omega#omega .fpl-role { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; line-height: 18px; color: var(--fpl-role); }
+#omega#omega .fpl-etiquette { display: inline-flex; align-items: center; height: 20px; margin-top: 4px; padding: 0 6px; border-radius: 6px; background: var(--fpl-etiquette-fond); font-size: 12px; color: var(--fpl-etiquette-texte); white-space: nowrap; }
+/* la colonne étroite (sous 680 px de planning visible) : ni rôle ni étiquette, comme avant */
+#omega#omega .fpl[data-etroit] .fpl-avatar { width: 26px; height: 26px; font-size: 11px; }
+#omega#omega .fpl[data-etroit] .fpl-nom { font-size: 14px; }
+
+#omega#omega .fpl-piste { position: relative; flex: none; }
+#omega#omega .fpl-case { position: absolute; top: 0; bottom: 0; border-right: 1px solid var(--fpl-trait); }
+#omega#omega .fpl-case[data-we] { background: repeating-linear-gradient(-45deg, var(--fpl-hachure) 0 1px, transparent 1px 6px); }
+#omega#omega .fpl-case[data-surcharge] { background: var(--fpl-surcharge); }
+#omega#omega .fpl-aujourdhui { position: absolute; top: 0; bottom: 0; z-index: 1; width: 1px; background: var(--fpl-auj-trait); pointer-events: none; }
+
+/* ——— un bloc ——— */
+#omega#omega .fpl-bloc {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 5px 7px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 4px;
+  background: var(--fpl-c);
+  font: inherit;
+  text-align: left;
+  color: #fff;
+  cursor: pointer;
+  transition: filter 0.1s, box-shadow 0.1s, opacity 0.1s;
+}
+#omega#omega .fpl-bloc:hover { filter: brightness(1.08); box-shadow: 0 2px 8px lch(0 0 0 / 0.18); }
+#omega#omega .fpl-bloc:focus-visible { outline: 2px solid var(--fpl-auj); outline-offset: 2px; }
+#omega#omega .fpl-bloc[data-clair] { color: #0b2540; }
+#omega#omega .fpl-bloc-ligne { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; line-height: 17px; }
+#omega#omega .fpl-bloc-ligne--1 { font-weight: 500; }
+#omega#omega .fpl-pastille {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  height: 16px;
+  padding: 0 5px;
+  border-radius: 9999px;
+  background: lch(0 0 0 / 0.25);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+}
+#omega#omega .fpl-bloc[data-clair] .fpl-pastille { background: lch(0 0 0 / 0.12); }
+/* « Tentative » : le contour seul, pour un rendez-vous dont le client n'est pas noté */
+#omega#omega .fpl-bloc[data-provisoire] {
+  --fpl-c-vu: color-mix(in srgb, var(--fpl-c) 55%, #fff);
+  background: var(--fpl-provisoire-fond);
+  box-shadow: inset 0 0 0 1.5px var(--fpl-c-vu);
+  color: var(--fpl-c-vu);
+}
+#omega#omega .fpl-bloc[data-provisoire] .fpl-pastille { background: color-mix(in srgb, var(--fpl-c) 14%, transparent); }
+/* en clair, le contour garde la couleur du projet telle quelle ; un contour cyan sur blanc se lit mal : son texte fonce */
+html[data-v2-theme="light"] #omega#omega .fpl-bloc[data-provisoire] { box-shadow: inset 0 0 0 1.5px var(--fpl-c); color: var(--fpl-c); }
+html[data-v2-theme="light"] #omega#omega .fpl-bloc[data-clair][data-provisoire] { color: #0a6f93; }
+#omega#omega .fpl-bloc[data-fait] { opacity: 0.55; }
+#omega#omega .fpl-bloc[data-coupe="avant"] { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+#omega#omega .fpl-bloc[data-coupe="apres"] { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+#omega#omega .fpl-heures { margin-right: 5px; font-weight: 600; font-variant-numeric: tabular-nums; opacity: 0.85; }
+#omega#omega .fpl[data-densite="mois"] .fpl-pastille { display: none; }
+#omega#omega .fpl-vide { position: sticky; left: 0; margin: 0; padding: 48px 16px; font-size: 13px; color: var(--fpl-role); }
+
+/* une absence (le « Time off » de Float) : hachures rouge pâle sur toute la ligne, sous les blocs */
+#omega#omega .fpl-absence {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid color-mix(in srgb, #e5484d 45%, transparent);
+  border-right: 1px solid color-mix(in srgb, #e5484d 45%, transparent);
+  border-radius: 0;
+  background: repeating-linear-gradient(-45deg, color-mix(in srgb, #e5484d 16%, transparent) 0 2px, transparent 2px 7px);
+  cursor: pointer;
+}
+
+/* ——— 14/12/2026 : où l'on en est dans la journée ———
+   un bloc dont l'heure de fin est passée s'efface comme un bloc « fait » ; le bloc en cours est entouré du bleu du jour ;
+   un trait « Maintenant » avec l'heure, dans la colonne d'aujourd'hui, sépare ce qui est passé de ce qui vient */
+#omega#omega .fpl-bloc[data-passe] { opacity: 0.55; }
+#omega#omega .fpl-bloc[data-encours] { opacity: 1; outline: 2px solid var(--fpl-auj); outline-offset: 2px; }
+#omega#omega .fpl-bloc[data-encours] .fpl-pastille { background: #fff; color: #1e242b; }
+#omega#omega .fpl-maintenant {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 18px;
+  padding: 0 3px;
+  pointer-events: none;
+}
+#omega#omega .fpl-maintenant::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--fpl-auj); }
+#omega#omega .fpl-maintenant::after { content: ""; flex: 1 1 auto; height: 2px; border-radius: 1px; background: var(--fpl-auj); }
+#omega#omega .fpl-maintenant-texte { flex: none; font-size: 11px; font-weight: 600; line-height: 18px; color: var(--fpl-auj); white-space: nowrap; font-variant-numeric: tabular-nums; }

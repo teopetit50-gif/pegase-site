@@ -1,0 +1,92 @@
+/* Les documents à recevoir (./DocumentsAttendus.tsx) : la liste « À faire » de Daliro (./dal-mes.css), avec le pôle à la
+   place de l'identifiant et, à droite, « Déposer » ou « reçu le … ». Rien d'autre ne change de la page copiée. */
+
+.v2 .dal .dal-mi-ligne.eq-lan-ligne {
+  grid-template-columns: [indent] 8px [checkbox] 0 [priority] 0 [identifier] 92px [status] 16px [title] minmax(0, 1fr) [createdAt] auto [end-padding] 18px;
+}
+.v2 .dal .eq-lan-ligne .dal-mi-id {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* La page copiée coupe les clics des cellules (toute la ligne y est un lien, dal-mes.css) : ici l'état, les actions et
+   la description (son infobulle) restent cliquables. */
+.v2 .dal .dal-mi .dal-mi-ligne.eq-lan-ligne > :is(.eq-lan-etat, .eq-lan-actions, .dal-mi-titre-cellule) {
+  pointer-events: auto;
+}
+/* ici le nom du document passe avant sa description : c'est la description qui se tronque */
+.v2 .dal .eq-lan-ligne .dal-mi-nom {
+  flex: 0 0 auto;
+  max-width: 55%;
+}
+.v2 .dal .eq-lan-ligne .dal-mi-puces {
+  flex: 1 1 0;
+}
+.v2 .dal .eq-lan-ligne .eq-lan-detail {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.v2 .dal .eq-lan-ligne .eq-lan-etat {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.v2 .dal .eq-lan-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+/* les gestes à droite : les petits boutons d'espace2 (.v2-btn--petit) ; la corbeille, un bouton fantôme, paraît au
+   survol de la ligne */
+.v2 .dal .eq-lan-actions .eq-lan-retirer {
+  opacity: 0;
+}
+.v2 .dal .eq-lan-ligne:hover .eq-lan-retirer,
+.v2 .dal .eq-lan-retirer:focus-visible {
+  opacity: 1;
+}
+
+/* Ajouter un document : le champ d'espace2 (.v2-champ), sous la liste. */
+.v2 .dal .eq-lan-ajout {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 6px 18px 6px 30px;
+}
+.v2 .dal .eq-lan-champ {
+  flex: 1;
+  min-width: 0;
+}
+.v2 .dal .dal-mi-vide .eq-lan-type {
+  margin-top: 10px;
+}
+.v2 .dal .eq-lan-env {
+  margin-left: 0;
+}
+/* Deux encarts à la suite (le mail de mandat, puis le planning) : l'écart de 40 px de l'encart, pas 28 + 40. */
+.v2 .dal .eq-lan-env + .eq-lan-env {
+  margin-top: 0;
+}
+
+/* 1024 (sommaire des pièces et menu de la fiche ouverts) : le nom du document d'abord ; le pôle et la description
+   se lisent au survol (infobulle du nom). */
+@media (max-width: 1180px) {
+  .v2 .dal .dal-mi-ligne.eq-lan-ligne {
+    grid-template-columns: [indent] 8px [checkbox] 0 [priority] 0 [identifier] 0 [status] 16px [title] minmax(0, 1fr) [createdAt] auto [end-padding] 18px;
+  }
+  .v2 .dal .eq-lan-ligne .dal-mi-id,
+  .v2 .dal .eq-lan-ligne .eq-lan-puce-detail {
+    display: none;
+  }
+  .v2 .dal .eq-lan-ligne .dal-mi-nom {
+    flex: 1 1 auto;
+    max-width: none;
+  }
+}

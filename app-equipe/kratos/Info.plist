@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleName</key>
+	<string>Kratos</string>
+	<key>CFBundleDisplayName</key>
+	<string>Kratos</string>
+	<key>CFBundleIdentifier</key>
+	<string>fr.omegaai.kratos</string>
+	<key>CFBundleExecutable</key>
+	<string>Kratos</string>
+	<key>CFBundleIconFile</key>
+	<string>icone</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>__VERSION__</string>
+	<key>CFBundleVersion</key>
+	<string>__VERSION__</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.4</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.business</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Kratos écoute le micro pendant un rendez-vous pour le transcrire sur ce Mac.</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Kratos regarde si un onglet Google Meet est ouvert dans votre navigateur, pour démarrer l'écoute tout seul.</string>
+	<key>NSAudioCaptureUsageDescription</key>
+	<string>Kratos écoute le son du Mac pendant une visio pour transcrire la voix de votre interlocuteur, sur ce Mac.</string>
+</dict>
+</plist>

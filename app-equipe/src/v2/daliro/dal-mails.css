@@ -1,0 +1,558 @@
+/* ══════════════════════════════════════════════════════════════════════
+   DALIRO, Mails (06/11/2026) — le formulaire de modification et la réponse,
+   dans la carte au milieu (../lin/CarteCentrale.tsx). La carte vit dans un
+   portail (.v2-jetons) : les règles ne dépendent pas de .v2 .dal.
+   Le reste de la page est le gabarit de la Boîte de réception de FILED.
+   ══════════════════════════════════════════════════════════════════════ */
+
+.dal-ml-form {
+  display: grid;
+  gap: 14px;
+  padding-bottom: 8px;
+}
+.dal-ml-deux {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+}
+@media (max-width: 640px) {
+  .dal-ml-deux {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.v2-champ.dal-ml-zone {
+  height: auto;
+  align-items: stretch;
+  padding: 0 12px;
+}
+.v2-champ.dal-ml-zone textarea {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 0;
+  border: 0;
+  outline: 0;
+  resize: vertical;
+  background: transparent;
+  color: var(--v2-gray-1000);
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+}
+.v2-champ.dal-ml-zone textarea:focus-visible {
+  box-shadow: none;
+}
+.v2-champ.dal-ml-zone textarea::placeholder {
+  color: var(--v2-gray-700);
+}
+.dal-ml-pieces {
+  display: grid;
+  gap: 6px;
+}
+.dal-ml-pieces li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--v2-gray-900);
+}
+.dal-ml-pieces input {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--v2-bg-100);
+  box-shadow: 0 0 0 1px var(--v2-a-400);
+  color: var(--v2-gray-1000);
+  font: inherit;
+  font-size: 13px;
+}
+.dal-ml-joindre {
+  justify-self: start;
+  cursor: pointer;
+}
+.dal-ml-joindre:focus-within {
+  box-shadow: var(--v2-anneau);
+}
+
+/* ——— la carte d'un mail (07/11/2026, Teo : « regarde des exemples sur internet ») : une seule
+   colonne, comme le volet de lecture de Superhuman, Front ou Shortwave — le fil en haut, le
+   composeur en bas. La carte « seule » de CarteCentrale, élargie à 720. ——— */
+.dal-ml-carte .v2-modale.v2-val-carte.v2-val-carte--seule {
+  max-width: 720px;
+}
+.dal-ml-carte .v2-det-decision-corps {
+  /* une colonne qui ne s'élargit jamais au contenu : sans le minmax(0, …), la zone de texte
+     (field-sizing: content) imposait sa plus longue ligne et tout débordait sous 640 */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.dal-ml-carte .v2-det-titre {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* la fiche en une ligne de pastilles ; le chantier y est un lien */
+.dal-ml-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: -4px;
+}
+.dal-ml-meta a {
+  color: inherit;
+  text-decoration: none;
+}
+.dal-ml-meta a:hover {
+  text-decoration: underline;
+}
+
+/* ——— le fil : un message dessiné comme dans Gmail (Teo, 07/11 : « le même design que la page
+   Gmail ») — avatar 40, nom gras + <adresse>, date à droite, « à moi ▾ », texte, pièces en vignettes.
+   Aux jetons du thème (Gmail a aussi son mode sombre), pas en papier blanc. ——— */
+.dal-ml-fil {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  min-width: 0;
+}
+.dal-ml-msg {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  column-gap: 14px;
+  padding: 6px 0 20px;
+}
+.dal-ml-msg + .dal-ml-msg {
+  padding-top: 18px;
+  border-top: 1px solid var(--v2-a-300);
+}
+.dal-ml-msg-avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+  letter-spacing: 0.2px;
+}
+.dal-ml-msg[data-vous] .dal-ml-msg-avatar {
+  background: color-mix(in lch, #6d78d5 22%, transparent);
+  color: #6d78d5;
+  box-shadow: inset 0 0 0 1px color-mix(in lch, #6d78d5 40%, transparent);
+}
+.dal-ml-msg-qui {
+  min-width: 0;
+  align-self: center;
+}
+.dal-ml-msg-tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 6px;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 18px;
+}
+.dal-ml-msg-tete strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--v2-gray-1000);
+}
+.dal-ml-msg-adresse {
+  color: var(--v2-gray-800);
+  overflow-wrap: anywhere;
+}
+.dal-ml-msg-tete time {
+  margin-left: auto;
+  color: var(--v2-gray-800);
+  white-space: nowrap;
+}
+.dal-ml-msg-a {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  max-width: 100%;
+  margin: 1px 0 0 -4px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--v2-gray-800);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: default;
+}
+.dal-ml-msg-a:hover {
+  background: var(--v2-a-200);
+}
+.dal-ml-msg-a svg {
+  flex: none;
+}
+.dal-ml-msg-corps {
+  grid-column: 2;
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--v2-gray-1000);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+/* les pièces jointes en vignettes, sous le texte, comme sous un mail Gmail */
+.dal-ml-msg-pieces {
+  grid-column: 2;
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--v2-a-300);
+}
+.dal-ml-msg-pieces-titre {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--v2-gray-800);
+}
+.dal-ml-vignettes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dal-ml-piece {
+  display: flex;
+  flex-direction: column;
+  width: 176px;
+  max-width: 100%;
+  border: 1px solid var(--v2-a-400);
+  border-radius: 8px;
+  overflow: clip;
+  background: var(--v2-bg-100);
+}
+.dal-ml-piece-apercu {
+  display: grid;
+  place-items: center;
+  height: 94px;
+  color: #fff;
+  background: linear-gradient(135deg, #b9a58f, #7f6b5a);
+}
+.dal-ml-piece-apercu[data-teinte="1"] {
+  background: linear-gradient(135deg, #9fb3a2, #5f7a68);
+}
+.dal-ml-piece-apercu[data-teinte="2"] {
+  background: linear-gradient(135deg, #a9b4c6, #67748c);
+}
+.dal-ml-piece[data-genre="pdf"] .dal-ml-piece-apercu,
+.dal-ml-piece[data-genre="autre"] .dal-ml-piece-apercu {
+  background: var(--v2-bg-200);
+  color: var(--v2-gray-700);
+}
+.dal-ml-piece[data-genre="pdf"] .dal-ml-piece-apercu {
+  color: #d93025;
+}
+.dal-ml-piece-pied {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 10px 0 8px;
+  min-width: 0;
+  border-top: 1px solid var(--v2-a-300);
+  font-size: 12px;
+}
+.dal-ml-piece-icone {
+  flex: none;
+  display: inline-flex;
+  color: #1a73e8;
+}
+.dal-ml-piece[data-genre="pdf"] .dal-ml-piece-icone {
+  color: #d93025;
+}
+.dal-ml-piece[data-genre="autre"] .dal-ml-piece-icone {
+  color: var(--v2-gray-800);
+}
+.dal-ml-piece-nom {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+  color: var(--v2-gray-1000);
+}
+.dal-ml-piece-taille {
+  flex: none;
+  margin-left: auto;
+  color: var(--v2-gray-800);
+}
+
+/* ——— le composeur : un cadre arrondi, rempli par Daliro ——— */
+.dal-ml-cmp {
+  --dal-ml-violet: #6d78d5;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  margin-top: 2px;
+  border: 1px solid var(--v2-a-500);
+  border-radius: 12px;
+  background: var(--v2-bg-100);
+  box-shadow: var(--v2-ombre-petite);
+  overflow: clip;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.dal-ml-cmp:focus-within {
+  border-color: var(--v2-a-600);
+}
+.dal-ml-cmp[data-pret] {
+  border-color: color-mix(in lch, var(--dal-ml-violet) 45%, var(--v2-a-500));
+}
+.dal-ml-cmp-tete {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--v2-a-300);
+  font-size: 13px;
+  color: var(--v2-gray-900);
+}
+.dal-ml-cmp-tete > svg {
+  flex: none;
+  color: var(--v2-gray-800);
+}
+.dal-ml-cmp-qui {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+  color: var(--v2-gray-1000);
+}
+.dal-ml-cmp-tag {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  margin-left: auto;
+  padding: 0 9px 0 7px;
+  border-radius: 999px;
+  background: color-mix(in lch, var(--dal-ml-violet) 14%, transparent);
+  color: var(--dal-ml-violet);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.dal-ml-cmp-daliro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--v2-a-300);
+  background: color-mix(in lch, var(--dal-ml-violet) 7%, transparent);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--v2-gray-900);
+}
+.dal-ml-cmp-daliro > svg {
+  flex: none;
+  color: var(--dal-ml-violet);
+}
+.dal-ml-cmp-daliro > span {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+.dal-ml-cmp-daliro strong {
+  font-weight: 600;
+  color: var(--v2-gray-1000);
+}
+.dal-ml-cmp-tourne {
+  animation: dal-ml-tourne 0.9s linear infinite;
+}
+@keyframes dal-ml-tourne {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.dal-ml-cmp-objet {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--v2-a-300);
+  font-size: 13px;
+}
+.dal-ml-cmp-objet > span {
+  flex: none;
+  color: var(--v2-gray-700);
+}
+.dal-ml-cmp-objet input {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--v2-gray-1000);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+}
+.dal-ml-cmp-objet input::placeholder {
+  color: var(--v2-gray-700);
+  font-weight: 400;
+}
+.dal-ml-cmp-zone {
+  width: 100%;
+  min-width: 0;
+  min-height: 120px;
+  padding: 12px 14px 8px;
+  border: 0;
+  outline: 0;
+  resize: none;
+  background: transparent;
+  color: var(--v2-gray-1000);
+  font: inherit;
+  font-size: 14px;
+  line-height: 22px;
+  field-sizing: content;
+  max-height: 46vh;
+}
+.dal-ml-cmp-zone::placeholder {
+  color: var(--v2-gray-700);
+}
+.dal-ml-cmp-os {
+  display: grid;
+  gap: 10px;
+  padding: 16px 14px;
+}
+.dal-ml-cmp-os span {
+  display: block;
+  height: 11px;
+  border-radius: 6px;
+  background: var(--v2-a-300);
+  animation: dal-ml-respire 1.4s ease-in-out infinite;
+}
+.dal-ml-cmp-os span:nth-child(2) {
+  width: 92%;
+  animation-delay: 0.1s;
+}
+.dal-ml-cmp-os span:nth-child(3) {
+  width: 78%;
+  animation-delay: 0.2s;
+}
+.dal-ml-cmp-os span:nth-child(4) {
+  width: 40%;
+  animation-delay: 0.3s;
+}
+@keyframes dal-ml-respire {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.dal-ml-cmp-verifier {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding: 0 14px 10px;
+  list-style: none;
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--v2-amber-1000);
+}
+.dal-ml-cmp-verifier li {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+.dal-ml-cmp-verifier svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--v2-amber-900);
+}
+.dal-ml-cmp-verifier strong {
+  font-weight: 600;
+}
+.dal-ml-cmp-pourquoi {
+  margin: 0;
+  padding: 0 14px 10px;
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--v2-gray-800);
+}
+.dal-ml-cmp-pied {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--v2-a-300);
+  background: var(--v2-bg-200);
+}
+.dal-ml-cmp-consigne {
+  flex: 1 1 260px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.dal-ml-cmp-consigne .v2-champ {
+  flex: 1;
+  min-width: 0;
+}
+.dal-ml-cmp-note {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--v2-gray-700);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dal-ml-cmp-tourne,
+  .dal-ml-cmp-os span {
+    animation: none;
+  }
+}
+@media (max-width: 640px) {
+  .dal-ml-msg {
+    grid-template-columns: 36px minmax(0, 1fr);
+    column-gap: 10px;
+  }
+  .dal-ml-msg-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 13px;
+  }
+  .dal-ml-piece {
+    width: calc(50% - 5px);
+  }
+  .dal-ml-cmp-note {
+    display: none;
+  }
+  .dal-ml-cmp-pied .v2-btn--primaire {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+  /* sous 16 px, Safari sur iPhone zoome au toucher du champ */
+  .dal-ml-cmp-zone,
+  .dal-ml-cmp-objet input {
+    font-size: 16px;
+  }
+}

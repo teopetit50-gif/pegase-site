@@ -1,0 +1,198 @@
+/* ——— La DA d'efferd (efferd.com/view/dashboard-12, shadcn/ui « nova »), refonte du 12/12/2026 ———
+   Relevé : docs/app-equipe/refonte-efferd/RELEVE-EFFERD-2026-12-12.md (valeurs lues au getComputedStyle).
+
+   1. Les jetons `--ef-*`, en sombre (par défaut) et en clair. Ce sont ceux de la référence ; quand elle pose un fond
+      translucide sur un autre (le panneau principal à 60 % sur le fond, les cartes `secondary/50` sur le panneau), la
+      valeur est aplatie sur le même rendu (`--ef-surface`, `--ef-card`) pour qu'un en-tête collant ne laisse pas voir
+      ce qui défile dessous.
+   2. Les jetons d'espace2 (`--v2-*`) rebranchés sur ceux d'efferd : toutes les pages qui les lisent changent d'un coup.
+   Les couleurs écrites en dur dans les familles de pages (Linear, Attio, Plain, Cal.com, Float) sont rebranchées au
+   build par outils/habillage-efferd.mjs. */
+
+:root,
+html[data-v2-theme="dark"] {
+  --ef-sans: "Geist", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --ef-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --ef-background: oklch(0.145 0 0);
+  --ef-sidebar: oklch(0.145 0 0);
+  --ef-surface: oklch(0.182 0 0);
+  --ef-surface-translucide: oklab(0.205 0 0 / 0.6);
+  --ef-card: oklch(0.226 0 0);
+  --ef-popover: oklch(0.205 0 0);
+  /* le `--card` de shadcn : bouton de recherche, carte « What's new? » et feuille de la barre latérale */
+  --ef-carte-barre: oklch(0.205 0 0);
+  --ef-foreground: oklch(0.985 0 0);
+  --ef-primary: oklch(0.922 0 0);
+  --ef-primary-foreground: oklch(0.205 0 0);
+  --ef-secondary: oklch(0.269 0 0);
+  --ef-secondary-survol: oklch(0.3048 0 0);
+  --ef-muted: oklch(0.269 0 0);
+  --ef-accent: oklch(0.269 0 0);
+  --ef-hover: oklch(0.269 0 0);
+  --ef-ghost-survol: oklab(0.269 0 0 / 0.5);
+  --ef-sidebar-accent: oklch(0.205 0 0);
+  --ef-sidebar-accent-foreground: oklch(0.985 0 0);
+  --ef-secondary-foreground: oklch(0.985 0 0);
+  --ef-muted-foreground: oklch(0.708 0 0);
+  --ef-border: oklch(1 0 0 / 10%);
+  --ef-input: oklch(1 0 0 / 15%);
+  --ef-input-fond: oklab(1 0 0 / 0.045);
+  --ef-ring: oklch(0.556 0 0);
+  --ef-destructive: oklch(0.704 0.191 22.216);
+  --ef-voile-1: oklch(1 0 0 / 3%);
+  --ef-voile-2: oklch(1 0 0 / 5%);
+  --ef-voile-3: oklch(1 0 0 / 8%);
+  --ef-voile-4: oklch(1 0 0 / 12%);
+  --ef-voile-5: oklch(1 0 0 / 20%);
+
+  --ef-emerald: oklch(0.696 0.17 162.48);
+  --ef-emerald-texte: oklch(0.765 0.177 163.223);
+  --ef-amber: oklch(0.769 0.188 70.08);
+  --ef-amber-texte: oklch(0.828 0.189 84.429);
+  --ef-red: oklch(0.637 0.237 25.331);
+  --ef-red-texte: oklch(0.704 0.191 22.216);
+  --ef-rose-texte: oklch(0.712 0.194 13.428);
+  --ef-blue: oklch(0.623 0.214 259.815);
+  --ef-blue-texte: oklch(0.707 0.165 254.624);
+  --ef-sur-couleur: oklch(1 0 0);
+
+  --ef-chart-1: oklch(0.87 0 0);
+  --ef-chart-2: oklch(0.556 0 0);
+  --ef-chart-3: oklch(0.439 0 0);
+  --ef-chart-4: oklch(0.371 0 0);
+  --ef-chart-5: oklch(0.269 0 0);
+
+  --ef-ombre-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --ef-ombre-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --ef-ombre-menu: 0 0 0 1px color-mix(in oklab, var(--ef-foreground) 10%, transparent), 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --ef-ombre-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --ef-anneau-focus: 0 0 0 3px color-mix(in oklab, var(--ef-ring) 50%, transparent);
+  --ef-r-sm: 6px;
+  --ef-r-md: 8px;
+  --ef-r-lg: 10px;
+  --ef-r-xl: 14px;
+  --ef-voile-fenetre: oklch(0 0 0 / 10%);
+  color-scheme: dark;
+}
+
+html[data-v2-theme="light"] {
+  --ef-background: oklch(1 0 0);
+  --ef-sidebar: oklch(0.985 0 0);
+  --ef-surface: oklch(1 0 0);
+  --ef-surface-translucide: oklch(1 0 0);
+  --ef-card: oklch(0.97 0 0);
+  --ef-popover: oklch(1 0 0);
+  --ef-carte-barre: oklch(1 0 0);
+  --ef-foreground: oklch(0.145 0 0);
+  --ef-primary: oklch(0.205 0 0);
+  --ef-primary-foreground: oklch(0.985 0 0);
+  --ef-secondary: oklch(0.97 0 0);
+  --ef-secondary-survol: oklch(0.92875 0 0);
+  --ef-muted: oklch(0.97 0 0);
+  --ef-accent: oklch(0.97 0 0);
+  --ef-hover: oklab(0.9406 0 0);
+  --ef-ghost-survol: oklch(0.97 0 0);
+  --ef-sidebar-accent: oklab(0.9406 0 0);
+  --ef-sidebar-accent-foreground: oklch(0.205 0 0);
+  --ef-secondary-foreground: oklch(0.205 0 0);
+  --ef-muted-foreground: oklch(0.556 0 0);
+  --ef-border: oklch(0.922 0 0);
+  --ef-input: oklch(0.922 0 0);
+  --ef-input-fond: oklch(1 0 0);
+  --ef-ring: oklch(0.708 0 0);
+  --ef-destructive: oklch(0.577 0.245 27.325);
+  --ef-voile-1: oklch(0 0 0 / 2.5%);
+  --ef-voile-2: oklch(0 0 0 / 4%);
+  --ef-voile-3: oklch(0 0 0 / 6%);
+  --ef-voile-4: oklch(0 0 0 / 8%);
+  --ef-voile-5: oklch(0 0 0 / 14%);
+
+  --ef-emerald-texte: oklch(0.596 0.145 163.225);
+  --ef-amber-texte: oklch(0.666 0.179 58.318);
+  --ef-red-texte: oklch(0.577 0.245 27.325);
+  --ef-rose-texte: oklch(0.586 0.253 17.585);
+  --ef-blue-texte: oklch(0.546 0.245 262.881);
+  color-scheme: light;
+}
+
+/* ——— les jetons d'espace2 rebranchés (même portée qu'espace2.css, chargés après : ils l'emportent) ——— */
+html[data-v2-theme] :is(.v2, .v2-jetons, .dlg-panneau),
+html[data-v2-theme].v2-actif .dlg-panneau {
+  /* espace2 pose ses pages sur bg-200 et ses cartes sur bg-100 ; efferd pose les siennes sur le panneau (surface) et les
+     cartes sur `card` : la page prend la surface, la carte prend `card` (sinon le clair s'inverse : page grise, cartes
+     blanches) */
+  --v2-bg-100: var(--ef-card);
+  --v2-bg-200: var(--ef-surface);
+  --v2-bg-eleve: var(--ef-popover);
+  --v2-gray-100: var(--ef-card);
+  --v2-gray-200: var(--ef-hover);
+  --v2-gray-300: var(--ef-secondary-survol);
+  --v2-gray-400: var(--ef-border);
+  --v2-gray-500: var(--ef-input);
+  --v2-gray-600: var(--ef-muted-foreground);
+  --v2-gray-700: var(--ef-muted-foreground);
+  --v2-gray-800: var(--ef-muted-foreground);
+  --v2-gray-900: var(--ef-muted-foreground);
+  --v2-gray-1000: var(--ef-foreground);
+  --v2-a-100: var(--ef-voile-1);
+  --v2-a-200: var(--ef-voile-2);
+  --v2-a-300: var(--ef-voile-3);
+  --v2-a-400: var(--ef-border);
+  --v2-a-500: var(--ef-input);
+  --v2-a-600: var(--ef-ring);
+  /* le bleu d'action devient l'action neutre d'efferd (primary) */
+  --v2-blue-100: var(--ef-accent);
+  --v2-blue-200: var(--ef-accent);
+  --v2-blue-400: var(--ef-ring);
+  --v2-blue-700: var(--ef-primary);
+  --v2-blue-900: var(--ef-foreground);
+  --v2-blue-1000: var(--ef-foreground);
+  --v2-primaire-survol: color-mix(in oklab, var(--ef-primary) 90%, transparent);
+  --v2-red-100: color-mix(in oklab, var(--ef-red) 6%, transparent);
+  --v2-red-200: color-mix(in oklab, var(--ef-red) 10%, transparent);
+  --v2-red-400: color-mix(in oklab, var(--ef-red) 30%, transparent);
+  --v2-red-700: var(--ef-red);
+  --v2-red-900: var(--ef-red-texte);
+  --v2-red-1000: var(--ef-red-texte);
+  --v2-amber-100: color-mix(in oklab, var(--ef-amber) 6%, transparent);
+  --v2-amber-200: color-mix(in oklab, var(--ef-amber) 10%, transparent);
+  --v2-amber-400: color-mix(in oklab, var(--ef-amber) 30%, transparent);
+  --v2-amber-700: var(--ef-amber);
+  --v2-amber-900: var(--ef-amber-texte);
+  --v2-amber-1000: var(--ef-amber-texte);
+  --v2-green-100: color-mix(in oklab, var(--ef-emerald) 6%, transparent);
+  --v2-green-200: color-mix(in oklab, var(--ef-emerald) 10%, transparent);
+  --v2-green-400: color-mix(in oklab, var(--ef-emerald) 30%, transparent);
+  --v2-green-700: var(--ef-emerald);
+  --v2-green-900: var(--ef-emerald-texte);
+  --v2-green-1000: var(--ef-emerald-texte);
+  --v2-bouton: var(--ef-secondary);
+  --v2-bouton-survol: var(--ef-secondary-survol);
+  --v2-ombre-bord: 0 0 0 1px var(--ef-border);
+  --v2-ombre-petite: var(--ef-ombre-xs);
+  --v2-ombre-moyenne: var(--ef-ombre-xs);
+  --v2-ombre-menu: var(--ef-ombre-menu);
+  --v2-ombre-modal: 0 0 0 1px color-mix(in oklab, var(--ef-foreground) 10%, transparent), var(--ef-ombre-lg);
+  --v2-anneau: var(--ef-anneau-focus);
+  --v2-voile: var(--ef-voile-fenetre);
+  --v2-sans: var(--ef-sans);
+  --font-geist: "Geist";
+  --font-v2-inter: var(--ef-sans);
+}
+
+/* ——— le corps : Geist, lissée, sur le fond d'efferd ——— */
+html[data-v2-theme],
+html[data-v2-theme] body {
+  background: var(--ef-background); /* comme la référence : le corps sur `background`, le cadre (.ef-app) sur `sidebar` */
+  color: var(--ef-foreground);
+  font-family: var(--ef-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+html[data-v2-theme] :is(.v2, .v2-jetons) {
+  font-family: var(--ef-sans);
+}
+html[data-v2-theme] ::selection {
+  background: color-mix(in oklab, var(--ef-ring) 40%, transparent);
+}

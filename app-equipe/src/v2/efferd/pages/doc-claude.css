@@ -1,0 +1,691 @@
+/* ══════════════════════════════════════════════════════════════════════
+   Omega Équipe › Documents › un Claude Doc montré comme dans l'artefact
+   (./Dossier.tsx), 13/12/2026.
+
+   Teo, après la première version (une fiche à cartes et à lignes coupées) :
+   « je veux que ce soit la même police que l'artefact et la même chose ».
+   Cette feuille n'est donc pas le dessin de l'app : c'est celui du Doc,
+   mesuré sur des captures de l'artefact ouvert le 13/12 (thème sombre,
+   fenêtre de 1200 px), valeur pour valeur :
+     · titre de l'onglet : empattements, 33 px, interligne 1,2 ;
+     · titre de partie : empattements, 22 px ; sous-titre : 18 px ;
+     · texte : sans empattements, 16 px sur 24 px ; gras 600 ;
+     · tableau : 15 px sur 21,7 px, cases de 8 × 11 px, en-tête gris sur un
+       fond à peine plus clair que la page, un filet autour, aucun filet
+       vertical ;
+     · liste des onglets à gauche : 14 px, rangées de 30 px, coins de 8 px ;
+     · colonne de lecture : 850 px.
+   Les polices de l'artefact appartiennent à Anthropic et ne sont pas dans
+   l'app : Source Serif 4 et Geist sont les plus proches parmi les polices
+   libres déjà fournies (même largeur de ligne à 2 % près, mesurée sur les
+   mêmes phrases). Les couleurs ne sont pas écrites en dur : elles se
+   déduisent des jetons de l'app (--foreground, --border, et le fond du
+   panneau --ef-surface), avec les mêmes écarts que ceux relevés sur
+   l'artefact (texte #eee, en-tête de tableau #171717 et pastille #232323
+   sur une page #0b0b0b) ; elles suivent le thème clair.
+
+   Comme bleu-nuit.css, cette feuille garde effet dans les cadres .efd
+   (outils/habillage-efferd.mjs, « isolee ») ; ses sélecteurs portent
+   #omega#omega pour passer devant la remise à zéro de la référence.
+   ══════════════════════════════════════════════════════════════════════ */
+
+#omega#omega .dc-cadre {
+  container-type: inline-size;
+  width: 100%;
+}
+
+#omega#omega .dc {
+  --dc-serif: "Source Serif 4", "Iowan Old Style", Charter, Georgia, serif;
+  --dc-sans: Geist, "Geist Fallback", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  /* le fond du panneau de l'app, sous la page : les teintes s'en déduisent, opaques (l'en-tête d'un tableau reste collé en haut) */
+  --dc-fond: var(--ef-surface, var(--background));
+  --dc-encre: color-mix(in oklab, var(--foreground) 96%, var(--dc-fond));
+  --dc-doux: color-mix(in oklab, var(--foreground) 75%, var(--dc-fond));
+  --dc-entete: color-mix(in oklab, var(--foreground) 7%, var(--dc-fond));
+  --dc-pastille: color-mix(in oklab, var(--foreground) 13%, var(--dc-fond));
+  --dc-actif: color-mix(in oklab, var(--foreground) 18%, var(--dc-fond));
+  --dc-trait: var(--border);
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 53.125rem);
+  column-gap: 2.75rem;
+  justify-content: center;
+  align-items: start;
+  padding: 0.5rem 0 4rem;
+  color: var(--dc-encre);
+  font-family: var(--dc-sans);
+  font-size: 16px;
+  line-height: 24px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ——— la liste des onglets, à gauche ; sous l'onglet ouvert, ses parties ——— */
+#omega#omega .dc-onglets {
+  position: sticky;
+  top: 0;
+  max-height: calc(100dvh - 6.5rem);
+  overflow-y: auto;
+  padding: 2px 2px 1rem;
+  font-size: 14px;
+  line-height: 20px;
+  scrollbar-width: thin;
+}
+#omega#omega .dc-onglets ul {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+}
+#omega#omega .dc-onglet {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 5px 10px 5px 8px;
+  border-radius: 8px;
+  color: var(--dc-encre);
+  outline: none;
+}
+#omega#omega .dc-onglet:hover,
+#omega#omega .dc-onglet:focus-visible {
+  background: var(--dc-pastille);
+}
+#omega#omega .dc-onglet[aria-current] {
+  background: var(--dc-actif);
+  color: var(--foreground);
+}
+#omega#omega .dc-onglet svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--dc-doux);
+  visibility: hidden;
+}
+#omega#omega .dc-onglet[aria-current] svg {
+  visibility: visible;
+  transform: rotate(90deg);
+}
+#omega#omega .dc-onglet span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#omega#omega .dc-onglets .dc-plan {
+  gap: 1px;
+  margin: 3px 0 8px;
+  padding-left: 20px;
+}
+#omega#omega .dc-section {
+  display: block;
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: var(--dc-doux);
+  font-size: 13px;
+  line-height: 18px;
+  outline: none;
+}
+/* deux lignes au plus : le nom entier est dans l'infobulle et en tête de la page */
+#omega#omega .dc-section span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+#omega#omega .dc-section:hover,
+#omega#omega .dc-section:focus-visible {
+  color: var(--foreground);
+}
+#omega#omega .dc-section[aria-current] {
+  background: var(--dc-pastille);
+  color: var(--foreground);
+}
+
+/* ——— la colonne de lecture ——— */
+#omega#omega .dc-feuille {
+  min-width: 0;
+}
+#omega#omega .dc-barre {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  margin-bottom: 28px;
+  color: var(--dc-doux);
+  font-size: 14px;
+  line-height: 20px;
+}
+#omega#omega .dc-barre .dc-ou {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#omega#omega .dc-barre .dc-ou a:hover {
+  color: var(--foreground);
+}
+
+#omega#omega .dc-feuille h1,
+#omega#omega .dc-feuille h2,
+#omega#omega .dc-feuille h3 {
+  color: var(--dc-encre);
+  font-family: var(--dc-serif);
+  font-weight: 400;
+  text-wrap: balance;
+}
+#omega#omega .dc-feuille h1 {
+  margin: 0 0 8px;
+  font-size: 33px;
+  line-height: 1.2;
+}
+#omega#omega .dc-feuille h2 {
+  margin: 36px 0 10px;
+  font-size: 22px;
+  line-height: 1.3;
+}
+#omega#omega .dc-feuille h2.dc-tete {
+  margin-top: 0;
+}
+#omega#omega .dc-feuille h3 {
+  margin: 28px 0 8px;
+  font-size: 18px;
+  line-height: 1.35;
+}
+#omega#omega .dc-feuille p {
+  margin: 0 0 10px;
+}
+#omega#omega .dc-feuille strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+#omega#omega .dc-feuille em {
+  font-style: italic;
+}
+#omega#omega .dc-feuille code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--dc-pastille);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.875em;
+}
+#omega#omega .dc-feuille ul.dc-liste,
+#omega#omega .dc-feuille ol.dc-liste {
+  margin: 10px 0 14px;
+  padding-left: 30px;
+}
+#omega#omega .dc-feuille ul.dc-liste {
+  list-style: disc;
+}
+#omega#omega .dc-feuille ol.dc-liste {
+  list-style: decimal;
+}
+#omega#omega .dc-liste li {
+  margin: 4px 0;
+}
+#omega#omega .dc-liste li::marker {
+  color: var(--dc-encre);
+}
+
+/* la pastille du Doc : la date, la personne, le renvoi vers un onglet */
+#omega#omega .dc-pastille {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 7px;
+  border-radius: 6px;
+  background: var(--dc-pastille);
+  color: var(--dc-encre);
+  font-size: 15px;
+  line-height: 24px;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+#omega#omega .dc-pastille svg {
+  width: 14px;
+  height: 14px;
+}
+#omega#omega a.dc-pastille:hover {
+  background: var(--dc-actif);
+}
+#omega#omega .dc-feuille p.dc-meta {
+  margin: 0 0 14px;
+}
+
+/* ——— le tableau : toutes les colonnes, tout le texte ——— */
+#omega#omega .dc-tableau {
+  margin: 24px 0 28px;
+  overflow: clip;
+  border: 1px solid var(--dc-trait);
+  border-radius: 8px;
+}
+#omega#omega .dc-tableau table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+#omega#omega .dc-tableau th,
+#omega#omega .dc-tableau td {
+  padding: 8px 11px;
+  overflow-wrap: break-word;
+  text-align: left;
+  vertical-align: top;
+}
+/* l'en-tête reste en haut de la fenêtre tant qu'on lit le tableau : ses rangées sont hautes */
+#omega#omega .dc-tableau th {
+  position: sticky;
+  top: -1rem;
+  z-index: 1;
+  padding-block: 7px;
+  background: var(--dc-entete);
+  color: var(--dc-doux);
+  font-weight: 400;
+}
+#omega#omega .dc-tableau td {
+  border-top: 1px solid var(--dc-trait);
+}
+#omega#omega .dc-tableau td p {
+  margin: 0;
+}
+#omega#omega .dc-tableau td p + p,
+#omega#omega .dc-tableau td p + ul,
+#omega#omega .dc-tableau td ul + p {
+  margin-top: 8px;
+}
+#omega#omega .dc-tableau td ul {
+  margin: 0;
+  padding-left: 18px;
+  list-style: disc;
+}
+
+/* ——— l'ouverture d'un onglet : la liste de ses parties ——— */
+#omega#omega .dc-sommaire {
+  margin: 14px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--dc-trait);
+}
+#omega#omega .dc-sommaire a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 6px;
+  border-bottom: 1px solid var(--dc-trait);
+  outline: none;
+}
+#omega#omega .dc-sommaire a:hover,
+#omega#omega .dc-sommaire a:focus-visible {
+  background: var(--dc-entete);
+}
+#omega#omega .dc-sommaire a > span {
+  flex: 1;
+  min-width: 0;
+}
+#omega#omega .dc-sommaire small {
+  flex: none;
+  color: var(--dc-doux);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+#omega#omega .dc-sommaire svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--dc-doux);
+}
+
+/* ——— en bas : la partie d'avant, la partie d'après ——— */
+#omega#omega .dc-suite {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 48px;
+}
+#omega#omega .dc-suite a {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 1px solid var(--dc-trait);
+  border-radius: 10px;
+  outline: none;
+}
+#omega#omega .dc-suite a:hover,
+#omega#omega .dc-suite a:focus-visible {
+  background: var(--dc-entete);
+}
+#omega#omega .dc-suite a.dc-apres {
+  grid-column: 2;
+  align-items: flex-end;
+  text-align: right;
+}
+#omega#omega .dc-suite small {
+  color: var(--dc-doux);
+  font-size: 13px;
+  line-height: 18px;
+}
+#omega#omega .dc-suite span {
+  font-family: var(--dc-serif);
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+/* ——— une colonne étroite : les onglets passent en rangée, au-dessus ——— */
+@container (max-width: 61rem) {
+  #omega#omega .dc {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 14px;
+    padding-top: 0;
+  }
+  #omega#omega .dc-onglets {
+    position: static;
+    max-height: none;
+    padding-bottom: 0;
+  }
+  #omega#omega .dc-onglets > ul {
+    flex-direction: row;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  #omega#omega .dc-onglets li {
+    flex: none;
+  }
+  #omega#omega .dc-onglet {
+    padding-inline: 10px;
+  }
+  #omega#omega .dc-onglet svg,
+  #omega#omega .dc-onglets .dc-plan {
+    display: none;
+  }
+  #omega#omega .dc-barre {
+    margin-bottom: 20px;
+  }
+}
+@container (max-width: 44rem) {
+  #omega#omega .dc-feuille h1 {
+    font-size: 28px;
+  }
+  #omega#omega .dc-tableau {
+    overflow-x: auto;
+  }
+  #omega#omega .dc-tableau table {
+    min-width: 40rem;
+  }
+  #omega#omega .dc-tableau th {
+    position: static;
+  }
+  #omega#omega .dc-suite {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #omega#omega .dc-suite a.dc-apres {
+    grid-column: 1;
+  }
+}
+
+/* ══ 19/12/2026 : le dessin du reel Halden Build (verre bleu), demandé par Teo pour les pages et sous-pages de Documents.
+   Plus de serif ni de feuille grise : la police de l'app, des cartes de verre blanches, le menu dans une carte où la
+   pastille bleue glisse, « Dans cet onglet » en fil à carrés de couleur, les tableaux dans leur carte. ══ */
+#omega#omega .dc-cadre { container-type: inline-size; }
+#omega#omega .dc { gap: 18px; align-items: start; }
+#omega#omega .dc-onglets {
+  position: sticky;
+  top: 0;
+  padding: 10px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: var(--vr-carte);
+  box-shadow: var(--vr-ombre-carte, 0 18px 40px -28px rgba(17, 45, 92, 0.35));
+  backdrop-filter: blur(14px);
+}
+#omega#omega .dc-onglets > ul { position: relative; z-index: 1; }
+#omega#omega .dc-onglet,
+#omega#omega .dc-section {
+  border-radius: 12px;
+  font-family: inherit;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+#omega#omega .dc-onglet { font-size: 13.5px; font-weight: 600; color: var(--ef-foreground); }
+#omega#omega .dc-section { font-size: 12.5px; color: var(--ef-muted-foreground); }
+#omega#omega .dc-onglet:hover,
+#omega#omega .dc-section:hover { background: rgba(17, 45, 92, 0.05); }
+#omega#omega .dc-onglet[aria-current],
+#omega#omega .dc-section[aria-current] { background: transparent; }
+#omega#omega .dc-onglet[aria-current="page"],
+#omega#omega .dc-section[aria-current="page"] { color: #fff; }
+#omega#omega .dc-onglets:not([data-glisse]) .dc-onglet[aria-current="page"],
+#omega#omega .dc-onglets:not([data-glisse]) .dc-section[aria-current="page"] { background: var(--vr-actif); }
+.vr-glisse--doc { border-radius: 12px; background: var(--vr-actif); box-shadow: 0 8px 18px -10px rgba(40, 110, 220, 0.7); }
+
+#omega#omega .dc-feuille {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  font-family: inherit;
+}
+#omega#omega .dc-feuille h1,
+#omega#omega .dc-feuille h2,
+#omega#omega .dc-feuille h3 { font-family: inherit; letter-spacing: -0.015em; color: var(--ef-foreground); }
+#omega#omega .dc-feuille h1 { font-size: 26px; line-height: 1.2; font-weight: 650; margin: 4px 0 6px; }
+#omega#omega .dc-feuille h2.dc-tete { font-size: 22px; line-height: 1.25; font-weight: 650; margin: 0; }
+#omega#omega .dc-feuille h3 { font-size: 15px; font-weight: 650; }
+#omega#omega .dc-feuille p { font-size: 14px; line-height: 1.6; color: #34405a; }
+#omega#omega .dc-barre { margin: 0; padding: 0; border: 0; }
+#omega#omega .dc-barre .dc-ou { font-size: 12.5px; color: var(--ef-muted-foreground); }
+
+/* la tête d'une page : une carte de verre, le petit surtitre gris au-dessus du titre */
+#omega#omega .vr-doc-tete, #omega#omega .vr-doc-libre {
+  padding: 22px 24px 18px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: var(--vr-carte);
+  box-shadow: 0 18px 40px -28px rgba(17, 45, 92, 0.35);
+  backdrop-filter: blur(14px);
+}
+#omega#omega .vr-doc-tete > :last-child { margin-bottom: 0; }
+#omega#omega .vr-doc-sur { margin: 0 0 6px; font-size: 11.5px; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ef-muted-foreground); }
+#omega#omega .vr-doc-libre > :last-child { margin-bottom: 0; }
+#omega#omega .vr-doc-carte [data-slot="card-content"] > :last-child { margin-bottom: 0; }
+#omega#omega .vr-doc-carte .vr-fil-droite svg { width: 16px; height: 16px; color: var(--ef-muted-foreground); }
+
+/* les pastilles (date, auteur, renvoi vers un onglet) : blanches, à point de couleur */
+#omega#omega .dc-pastille {
+  height: 24px;
+  padding: 0 10px;
+  gap: 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(17, 45, 92, 0.1);
+  background: #fff;
+  color: var(--ef-foreground);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 550;
+  box-shadow: 0 1px 2px rgba(17, 45, 92, 0.06);
+}
+#omega#omega .dc-pastille svg { color: #3f8cf0; }
+
+/* les tableaux : dans une carte, en-têtes gris en petites capitales, lignes séparées d'un trait léger */
+#omega#omega .dc-tableau {
+  border-radius: 16px;
+  border: 1px solid rgba(17, 45, 92, 0.08);
+  background: rgba(255, 255, 255, 0.75);
+  overflow: auto;
+}
+#omega#omega .dc-tableau table { font-family: inherit; font-size: 13px; }
+#omega#omega .dc-tableau th {
+  background: rgba(17, 45, 92, 0.035);
+  color: var(--ef-muted-foreground);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-color: rgba(17, 45, 92, 0.08);
+}
+#omega#omega .dc-tableau td { border-color: rgba(17, 45, 92, 0.07); color: #34405a; line-height: 1.55; }
+#omega#omega .dc-tableau tr:hover td { background: rgba(63, 140, 240, 0.04); }
+
+/* la suite de la lecture : deux cartes */
+#omega#omega .dc-suite { gap: 12px; border: 0; padding: 0; margin: 4px 0 0; }
+#omega#omega .dc-suite a {
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: var(--vr-carte);
+  box-shadow: 0 14px 30px -24px rgba(17, 45, 92, 0.4);
+  font-family: inherit;
+  transition: translate 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+#omega#omega .dc-suite a:hover { translate: 0 -2px; box-shadow: 0 18px 34px -22px rgba(17, 45, 92, 0.45); }
+#omega#omega .dc-suite small { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+#omega#omega .dc-suite span { font-size: 14px; font-weight: 600; color: var(--ef-foreground); }
+
+#omega[data-v2-theme="dark"] .vr-doc-tete, #omega[data-v2-theme="dark"] .vr-doc-libre,
+#omega#omega[data-v2-theme="dark"] .dc-onglets,
+#omega#omega[data-v2-theme="dark"] .dc-suite a { border-color: rgba(255, 255, 255, 0.08); }
+#omega#omega[data-v2-theme="dark"] .dc-feuille p,
+#omega#omega[data-v2-theme="dark"] .dc-tableau td { color: rgba(255, 255, 255, 0.78); }
+#omega#omega[data-v2-theme="dark"] .dc-pastille,
+#omega#omega[data-v2-theme="dark"] .dc-tableau { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.1); }
+
+/* ══ 19/12/2026 : les tableaux en cartes (Teo : « beaucoup trop de lignes et de texte »). Deux colonnes quand la page
+   est large ; chaque carte : carré numéroté (orange à répondre, vert répondu), titre en gras, une phrase coupée à deux
+   lignes, l'état et les pastilles ; un clic ouvre la ligne entière sur le côté. ══ */
+#omega#omega .vr-cartes-doc {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px;
+}
+@container (min-width: 56rem) { #omega#omega .vr-cartes-doc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+#omega#omega .vr-cartes-doc > li { display: flex; min-width: 0; margin: 0; padding: 0; }
+#omega#omega .vr-carte-doc {
+  display: flex; align-items: flex-start; gap: 12px; width: 100%; min-width: 0;
+  padding: 14px 14px 13px; border-radius: 16px; text-align: left; cursor: pointer;
+  border: 1px solid rgba(17, 45, 92, 0.08); background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 1px 2px rgba(17, 45, 92, 0.05);
+  transition: translate 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.2s ease;
+}
+#omega#omega .vr-carte-doc:hover { translate: 0 -2px; box-shadow: 0 14px 28px -20px rgba(17, 45, 92, 0.45); border-color: rgba(63, 140, 240, 0.25); }
+#omega#omega .vr-carte-doc[data-actif] { border-color: rgba(63, 140, 240, 0.55); box-shadow: 0 0 0 3px rgba(63, 140, 240, 0.14); }
+#omega#omega .vr-carte-doc .vr-tuile { flex: none; width: 34px; height: 34px; border-radius: 10px; }
+#omega#omega .vr-carte-doc-corps { display: flex; flex-direction: column; gap: 5px; min-width: 0; flex: 1; }
+#omega#omega .vr-carte-doc-titre {
+  font-size: 13.5px; line-height: 1.35; font-weight: 650; color: var(--ef-foreground);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+#omega#omega .vr-carte-doc-phrase {
+  font-size: 12.5px; line-height: 1.45; color: var(--ef-muted-foreground);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+#omega#omega .vr-carte-doc-pied { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 3px; }
+#omega#omega .vr-carte-doc-pastille {
+  height: 22px; padding: 0 9px; border-radius: 999px; display: inline-flex; align-items: center;
+  border: 1px solid rgba(17, 45, 92, 0.1); background: #fff; font-size: 11.5px; font-weight: 550; color: #34405a;
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+#omega#omega .vr-carte-doc-fleche { flex: none; width: 16px; height: 16px; margin-top: 9px; color: var(--ef-muted-foreground); transition: translate 0.25s ease; }
+#omega#omega .vr-carte-doc:hover .vr-carte-doc-fleche { translate: 2px 0; }
+#omega .vr-detail-doc p { margin: 0 0 6px; line-height: 1.55; }
+#omega .vr-detail-doc ul { margin: 0 0 6px; padding-left: 18px; list-style: disc; }
+#omega .vr-detail-doc li { margin: 0 0 4px; line-height: 1.5; }
+#omega[data-v2-theme="dark"] .vr-carte-doc,
+#omega[data-v2-theme="dark"] .vr-carte-doc-pastille { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.1); color: inherit; }
+
+/* ══ 19/12/2026 : trois niveaux pour tous les documents (./DocCadre.tsx ; Teo : « il faut des sections, trouve une
+   méthode »). À gauche les sections, au milieu la page, à droite « Sur cette page ». ══ */
+#omega#omega .dc.vr-docs-grille { grid-template-columns: 14.5rem minmax(0, 1fr); gap: 18px; padding-top: 0; }
+#omega#omega .dc.vr-docs-grille[data-sommaire] { grid-template-columns: 14.5rem minmax(0, 1fr) 12.5rem; }
+@container (max-width: 66rem) {
+  #omega#omega .dc.vr-docs-grille[data-sommaire] { grid-template-columns: 14.5rem minmax(0, 1fr); }
+  #omega#omega .vr-sommaire { display: none; }
+}
+@container (max-width: 52rem) {
+  #omega#omega .dc.vr-docs-grille,
+  #omega#omega .dc.vr-docs-grille[data-sommaire] { grid-template-columns: minmax(0, 1fr); }
+  #omega#omega .vr-docs-menu { position: static; }
+  #omega#omega .vr-docs-menu > ul { flex-direction: row; overflow-x: auto; scrollbar-width: none; }
+  #omega#omega .vr-docs-menu li { flex: none; }
+  #omega#omega .vr-docs-menu .vr-docs-nom { white-space: nowrap; }
+}
+#omega#omega .vr-docs-menu > ul { display: flex; flex-direction: column; gap: 2px; }
+#omega#omega .vr-docs-menu .dc-onglet { align-items: flex-start; gap: 9px; padding: 7px 10px; line-height: 1.35; font-size: 13px; }
+#omega#omega .vr-docs-menu .dc-onglet > svg { width: 16px; height: 16px; margin-top: 1px; flex: none; display: block; visibility: visible; color: currentColor; }
+#omega#omega .vr-docs-num {
+  flex: none; width: 20px; height: 20px; margin-top: -1px; border-radius: 6px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(63, 140, 240, 0.1); color: #2f6fd6; font-size: 11px; font-weight: 650;
+}
+#omega#omega .vr-docs-menu .dc-onglet > .vr-docs-nom { flex: 1; min-width: 0; white-space: normal; text-overflow: clip; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+#omega#omega .vr-docs-point { flex: none; width: 7px; height: 7px; margin-top: 6px; border-radius: 50%; background: #f59e0b; }
+#omega#omega .dc-onglet[aria-current="page"] .vr-docs-num { background: rgba(255, 255, 255, 0.22); color: #fff; }
+#omega#omega .dc-onglet[aria-current="page"] .vr-docs-point { background: #fff; }
+
+/* les chiffres d'un document ou d'une section */
+#omega#omega .vr-docs-chiffres { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-size: 12.5px; color: var(--ef-muted-foreground); }
+#omega#omega .vr-docs-chiffres b { font-size: 15px; font-weight: 650; color: var(--ef-foreground); margin-right: 2px; }
+#omega#omega .vr-docs-chiffres [data-alerte] b { color: #d97706; }
+#omega#omega .vr-doc-sous { margin: -2px 0 8px; font-size: 14px; color: var(--ef-muted-foreground); }
+
+/* niveau 1 : une carte par section */
+#omega#omega .vr-docs-cartes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr)); gap: 12px; }
+#omega#omega .vr-docs-cartes > li { display: flex; min-width: 0; margin: 0; padding: 0; }
+#omega#omega .vr-docs-carte {
+  display: flex; flex-direction: column; gap: 6px; width: 100%; min-height: 150px; padding: 16px;
+  border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.7); background: var(--vr-carte);
+  box-shadow: 0 18px 40px -30px rgba(17, 45, 92, 0.4); color: inherit; text-decoration: none;
+  transition: translate 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.2s ease;
+}
+#omega#omega .vr-docs-carte:hover { translate: 0 -3px; border-color: rgba(63, 140, 240, 0.3); box-shadow: 0 22px 40px -24px rgba(17, 45, 92, 0.45); }
+#omega#omega .vr-docs-carte-haut { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+#omega#omega .vr-docs-carte .vr-tuile { width: 34px; height: 34px; border-radius: 10px; }
+#omega#omega .vr-docs-carte-fleche { width: 16px; height: 16px; color: var(--ef-muted-foreground); transition: translate 0.25s ease; }
+#omega#omega .vr-docs-carte:hover .vr-docs-carte-fleche { translate: 3px 0; color: #2f6fd6; }
+#omega#omega .vr-docs-carte-titre { font-size: 14.5px; line-height: 1.35; font-weight: 650; color: var(--ef-foreground); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+#omega#omega .vr-docs-carte-detail { font-size: 12.5px; color: var(--ef-muted-foreground); }
+#omega#omega .vr-docs-carte-etat { margin-top: auto; padding-top: 6px; display: flex; }
+#omega#omega .vr-docs-carte-etat:empty { display: none; }
+
+/* niveau 2 : une sous-section = son titre numéroté, puis sa carte */
+#omega#omega .vr-ss { scroll-margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+#omega#omega .vr-ss-tete { display: flex; align-items: center; gap: 10px; padding: 6px 4px 0; }
+#omega#omega .vr-ss-num {
+  flex: none; width: 26px; height: 26px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center;
+  background: linear-gradient(160deg, #4b93f2, #2f7be6); color: #fff; font-size: 12px; font-weight: 650;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 4px 10px -4px rgba(47, 123, 230, 0.6);
+}
+#omega#omega .vr-ss-tete h2 { flex: 1; min-width: 0; margin: 0; font-family: inherit; font-size: 17px; line-height: 1.3; font-weight: 650; letter-spacing: -0.01em; color: var(--ef-foreground); }
+#omega#omega .vr-ss-compte { font-size: 12px; color: var(--ef-muted-foreground); white-space: nowrap; }
+#omega#omega .vr-ss-corps {
+  display: flex; flex-direction: column; gap: 16px; padding: 18px 20px;
+  border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.7); background: var(--vr-carte);
+  box-shadow: 0 18px 40px -28px rgba(17, 45, 92, 0.35);
+}
+#omega#omega .vr-ss-groupe + .vr-ss-groupe { padding-top: 16px; border-top: 1px solid rgba(17, 45, 92, 0.07); }
+#omega#omega .vr-ss-groupe > :last-child { margin-bottom: 0; }
+#omega#omega .vr-ss-groupe > h3 { margin: 0 0 10px; font-size: 13px; font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ef-muted-foreground); }
+#omega#omega .vr-ss .vr-cartes-doc { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+#omega#omega .vr-ss .vr-carte-doc { padding: 11px 12px; }
+#omega#omega .vr-ss .vr-carte-doc-phrase { -webkit-line-clamp: 1; }
+
+/* « Sur cette page » */
+#omega#omega .vr-sommaire {
+  position: sticky; top: 0; align-self: start; max-height: calc(100vh - 140px); overflow-y: auto; scrollbar-width: none;
+  padding: 12px 10px; border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.7); background: var(--vr-carte);
+  box-shadow: 0 18px 40px -30px rgba(17, 45, 92, 0.4);
+}
+#omega#omega .vr-sommaire > p { margin: 0 6px 8px; font-size: 11px; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ef-muted-foreground); }
+#omega#omega .vr-sommaire ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
+#omega#omega .vr-sommaire button {
+  display: flex; gap: 8px; width: 100%; padding: 6px 8px; border-radius: 10px; text-align: left; cursor: pointer;
+  font-size: 12.5px; line-height: 1.35; color: var(--ef-muted-foreground); background: transparent;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+#omega#omega .vr-sommaire button:hover { background: rgba(17, 45, 92, 0.05); color: var(--ef-foreground); }
+#omega#omega .vr-sommaire button[aria-current] { background: rgba(63, 140, 240, 0.1); color: #1d4fae; font-weight: 600; }
+#omega#omega .vr-sommaire-num { flex: none; width: 14px; font-size: 11px; font-weight: 650; padding-top: 1px; }
+#omega#omega .vr-sommaire button > span:last-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+#omega[data-v2-theme="dark"] .vr-sommaire,
+#omega[data-v2-theme="dark"] .vr-ss-corps,
+#omega[data-v2-theme="dark"] .vr-docs-carte { border-color: rgba(255, 255, 255, 0.08); }
+#omega#omega .vr-docs { font-family: Geist, ui-sans-serif, system-ui, -apple-system, sans-serif; }
+#omega#omega .vr-docs .dc-suite :is(span, small) { font-family: inherit; }

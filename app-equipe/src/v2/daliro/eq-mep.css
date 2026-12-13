@@ -1,0 +1,110 @@
+/* La mise en place (./MiseEnPlaceEquipe.tsx) : seulement le placement des pages d'espace2 qu'elle reprend (l'onglet Lots,
+   « À faire », la carte au milieu, « Point du matin » pour le point de la semaine). Couleurs, polices et formes viennent telles quelles de dal-ini.css,
+   dal-mes.css, detail-demande.css, espace2.css et eq-rst.css. */
+
+/* ——— dans la page : la liste sous le tableau des lots ou des agents ——— */
+.v2 .dal .dal-lp + .eq-mep-liste {
+  margin-top: 16px;
+}
+/* la recette (« À valider ») : les deux gestes d'un PV envoyé, côte à côte */
+.v2 .dal .eq-mep-pv-gestes {
+  display: inline-flex;
+  gap: 14px;
+}
+.v2 .dal .eq-mep-pm .v2-pm-grille {
+  margin-top: 12px;
+}
+/* le point de la semaine (la page « Point du matin ») : les boutons ont l'air des liens de la page */
+.v2 .dal .eq-mep-pm :is(.eq-mep-pm-titre, .v2-pm-action) {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+.v2 .dal .eq-mep-pm .eq-mep-pm-titre {
+  font-size: inherit;
+  font-weight: inherit;
+}
+/* le mail de la semaine : son action reste visible, sans attendre le survol, sous l'adresse */
+.v2.oc .eq-mep-pm .v2-pm-action[data-toujours] {
+  opacity: 1;
+}
+.v2.oc .eq-mep-pm-mail .v2-pm-liste li {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+.v2.oc .eq-mep-pm-mail .v2-pm-texte {
+  flex-basis: 100%;
+}
+/* ajouter au journal : la saisie sous la liste de la carte, alignée sur ses lignes */
+.v2 .dal .eq-mep-pm .eq-lan-ajout {
+  min-height: 0;
+  padding: 8px 0 0;
+}
+.v2 .dal .eq-mep-pm .v2-pm-rien {
+  margin-bottom: 4px;
+}
+
+/* ——— dans la carte au milieu (rendue hors de la page : sans .dal) ——— */
+/* un champ de la carte d'une tâche d'« À faire » : l'étiquette alignée, la saisie prend la place */
+.eq-mep-champ > span:first-child {
+  flex: none;
+  width: 132px;
+}
+.eq-mep-champ input {
+  flex: 1;
+  min-width: 0;
+}
+.eq-mep-champ[data-largeur="court"] input {
+  flex: none;
+  width: 96px;
+}
+/* un contrôle d'essai (son logiciel, Omega) ou un type de cas (accords, écarts, taux) sur une ligne */
+.eq-mep-controle {
+  margin-top: 8px;
+}
+.eq-mep-controle > span:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.eq-mep-controle input {
+  width: 108px;
+  font-variant-numeric: tabular-nums;
+}
+.eq-mep-controle[data-cas] input:first-child {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+}
+.eq-mep-controle[data-cas] input:not(:first-child) {
+  width: 80px;
+}
+.eq-mep-taux {
+  flex: none;
+  width: 44px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.eq-mep-bascules {
+  gap: 10px;
+}
+.v2-det-bloc > .eq-mep-champ + .eq-mep-champ,
+.v2-det-bloc > .eq-mep-controle + .eq-mep-champ {
+  margin-top: 8px;
+}
+
+/* 1024 (menu de la fiche ouvert) : le nom du lot d'abord ; la quatrième colonne (chez nous, ou le lot d'un agent) et la
+   courbe se lisent dans la carte */
+@media (max-width: 1180px) {
+  .v2 .dal .dal-lp.eq-mep-lots {
+    grid-template-columns: 8px minmax(0, 1fr) 50px 0 48px 100px 49px 64px 8px;
+  }
+  .v2 .dal .dal-lp.eq-mep-lots .dal-lp-rang > :nth-child(4) {
+    visibility: hidden;
+    overflow: hidden;
+  }
+  .v2 .dal .dal-lp.eq-mep-lots .dal-lp-courbe {
+    display: none;
+  }
+}

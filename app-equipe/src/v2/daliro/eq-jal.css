@@ -1,0 +1,10 @@
+/* Lot 4 (06/12/2026) : la seule retouche des briques de ./JalonDirection.tsx, hors des feuilles recopiées d'espace 2
+   (./dal-ini.css, celle d'ApercuChantier, reste telle quelle). Les trois décisions du jalon, côte à côte dans la carte. */
+.v2 .eq-jal-decisions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.v2 .eq-jal-decisions .v2-btn[aria-pressed="true"] {
+  font-weight: 600;
+}

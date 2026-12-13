@@ -4,8 +4,64 @@
     {
       "name": "pegase-site",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
       "port": 3000
+    },
+    {
+      "name": "site-anglais",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/teopetit/Desktop/all in /PEGASE/pegase-site/.claude/worktrees/site-anglais",
+        "run",
+        "dev",
+        "--",
+        "--webpack",
+        "-p",
+        "3011"
+      ],
+      "port": 3011
+    },
+    {
+      "name": "daliro",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/teopetit/Desktop/all in /daliro-australie-site",
+        "run",
+        "start",
+        "--",
+        "-p",
+        "3021"
+      ],
+      "port": 3021
+    },
+    {
+      "name": "lorani",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/teopetit/Desktop/all in /lorani-site",
+        "run",
+        "start",
+        "--",
+        "-p",
+        "3031"
+      ],
+      "port": 3031
+    },
+    {
+      "name": "app-equipe-recette",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "/Users/teopetit/omega-recettes/serveur.mjs",
+        "/Users/teopetit/omega-recettes/verre",
+        "4180"
+      ],
+      "port": 4180
     }
   ]
 }

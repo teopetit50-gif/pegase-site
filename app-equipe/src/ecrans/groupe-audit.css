@@ -1,0 +1,101 @@
+/* La fiche d'audit au dessin de la page Skills de Claude (06/12/2026). Les lignes, les rubriques et les pastilles sont
+   celles de src/v2/lin/linear-docs.css ; ici, seulement ce qu'une liste de notes n'a pas : la flèche qui tourne quand
+   une ligne est dépliée, la place du contenu déplié, et une page moins haute pour tenir sur un écran. */
+.v2 .eq-audit-ld .lin-projet-texte { padding: 24px 24px 32px 40px; }
+.v2 .eq-audit-ld .lin-projet-texte > * { max-width: none; }
+.v2 .eq-audit-ld .lin-projet-h2 { margin-top: 32px; margin-bottom: 8px; }
+/* Teo, 06/12 : « espace plus les sections, t'as toute la page ». Les lignes prennent la hauteur de l'écran : neuf
+   lignes (la plus longue colonne) remplissent ce qui reste sous l'en-tête, entre 36 et 66 de haut, sans défilement. */
+.v2 .eq-audit-ld .ld-ligne { height: clamp(36px, calc((100vh - 436px) / var(--eq-lignes, 9)), 66px); }
+.v2 .eq-audit-ld .lcy-note { padding: 12px 0 0; }
+.v2 .eq-audit-ld .ld-ligne-meta .eq-audit-fleche { transition: transform 0.12s; }
+.v2 .eq-audit-ld .ld-ligne[data-ouvert] .eq-audit-fleche { transform: rotate(90deg); }
+.v2 .eq-audit-deplie { display: grid; gap: 12px; padding: 12px 8px 20px 32px; }
+/* La salle et la fiche côte à côte : quinze lignes ou plus tiennent ainsi sur un écran. */
+.v2 .eq-audit-colonnes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 40px; align-items: start; }
+@media (max-width: 1100px) { .v2 .eq-audit-colonnes { grid-template-columns: minmax(0, 1fr); } }
+/* L'en-tête : le titre à gauche, la carte du rendez-vous en haut à droite. C'est la carte de droite de la page projet
+   Linear (lin-carte-droite, ../v2/lin/lin.css), bordure et rayon gardés, sans fond ni ombre à la demande de Teo. */
+.v2 .eq-audit-tete { display: flex; align-items: flex-start; justify-content: space-between; gap: 32px; }
+.v2 .eq-audit-tete > div { min-width: 0; }
+.v2 .eq-audit-ld .eq-audit-carte { width: 400px; flex-shrink: 0; background: none; box-shadow: none; }
+.v2 .eq-audit-carte h3 { gap: 12px; }
+.v2 .eq-audit-carte-etat { font-size: 12px; font-weight: 450; white-space: nowrap; }
+.v2 .eq-audit-carte .ld-pastilles { display: flex; flex-wrap: wrap; gap: 4px; margin-left: -6px; }
+/* Le compte rendu et les réponses au même dessin (06/12/2026). Une page fixe son nombre de lignes (--eq-lignes) selon
+   sa plus longue colonne. Pas de couleur d'état (Teo, 06/12 : « les trucs de couleur, j'aime pas ») : l'icône garde la
+   couleur des autres lignes et dit l'état par sa forme ; « bloque » et « à regarder » sont la pastille grise. */
+/* Dépliés dans une ligne, les anciens cadres (sources, plan, mail) perdent bordure, fond et marges : la ligne les porte. */
+.v2 .eq-audit-ld .eq-audit-deplie .eq-audit-carte { width: auto; padding: 0; border: 0; border-radius: 0; background: none; }
+.v2 .eq-audit-ld .eq-cr-seul > li { grid-template-columns: minmax(0, 1fr); padding: 0; border-top: 0; }
+.v2 .eq-audit-ld .eq-audit-deplie .eq-cr-plan { display: grid; gap: 12px; }
+/* Réponses : l'étiquette d'un problème « facile » ou « à vérifier » est la pastille grise des cartes de Linear. Dépliée,
+   la ligne d'un problème montre la case « Pour la R2 » et sa consigne sur une ligne, puis le tableau des réponses. */
+.v2 .lcy-groupe-badge.is-gris { background: var(--lin-survol); color: var(--lin-second); }
+.v2 .eq-audit-ld .eq-rep-nu { display: flex; align-items: center; gap: 16px; }
+.v2 .eq-audit-ld .eq-rep-nu .eq-cr-note { margin: 0; }
+.v2 .eq-audit-ld li.ld-vide { list-style: none; }
+/* Un problème ouvert : son tableau de réponses (sept colonnes) prend toute la largeur, « La démo » passe dessous. */
+.v2 .eq-audit-ld .eq-audit-colonnes:has(.eq-rep-lin, .eq-rep-sections) { grid-template-columns: minmax(0, 1fr); }
+/* Le tableau des réponses au dessin du tableau des projets de Linear (lin-table-tete, lin-table-ligne, ../v2/lin/lin.css) :
+   même en-tête de 32, mêmes lignes à fond de survol arrondi. Seules différences : sept colonnes, et des lignes qui
+   prennent la hauteur de leurs textes (48 au moins) au lieu d'une ligne coupée. La réponse retenue garde le fond de survol. */
+.v2 .eq-rep-lin .lin-table-tete, .v2 .eq-rep-lin .lin-table-ligne {
+  grid-template-columns: 16px minmax(0, 1.5fr) 128px 64px 104px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.8fr);
+  padding: 0 8px 0 14px;
+}
+.v2 .eq-rep-lin .lin-table-tete > :nth-child(n), .v2 .eq-rep-lin .lin-table-ligne > :nth-child(n) { display: flex; }
+.v2 .eq-rep-lin .lin-table-ligne { align-items: start; height: auto; min-height: 48px; padding-top: 12px; padding-bottom: 12px; cursor: pointer; }
+.v2 .eq-rep-lin .lin-table-ligne > * { align-items: flex-start; }
+.v2 .eq-rep-lin .lin-table-ligne.is-retenue::before { background: var(--lin-survol); }
+.v2 .eq-rep-lin .lin-table-ligne.is-verrou { opacity: 0.5; cursor: not-allowed; }
+.v2 .eq-rep-lin-reponse, .v2 .eq-rep-lin-sorte { flex-direction: column; gap: 4px; }
+.v2 .eq-rep-lin-reponse .lin-table-titre { white-space: normal; }
+.v2 .eq-rep-lin-reponse .lin-carte-pastille { height: 20px; }
+.v2 .eq-rep-lin-texte { color: var(--lin-texte); font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; }
+.v2 .eq-rep-lin-sorte .lin-carte-pastille { height: auto; min-height: 20px; white-space: normal; }
+.v2 .eq-rep-lin input[type='radio'] { flex: none; appearance: none; display: grid; place-items: center; width: 14px; height: 14px; margin: 1px 0 0; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--lin-second); cursor: inherit; }
+.v2 .eq-rep-lin input[type='radio']:checked::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--lin-titre); }
+.v2 .eq-rep-lin input[type='radio']:focus-visible { outline: 2px solid var(--lin-fait); outline-offset: 2px; }
+
+/* Sous une ligne dépliée, des sections (Teo, 06/12/2026 : « plutôt des sections comme ça », en montrant la carte
+   d'en-tête) : le dessin de lin-carte-droite d'espace 2 (../v2/lin/lin.css), padding 12, rayon 10, bord fin,
+   sans fond ni ombre comme la carte d'en-tête. Le titre en 13/500, les libellés en gris au-dessus de leur texte. */
+.v2 .eq-audit-ld .eq-rep-sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; align-items: stretch; }
+.v2 .eq-audit-ld :is(.eq-rep-section, .eq-section, .eq-audit-deplie .eq-rep-fait) { display: flex; flex-direction: column; gap: 12px; padding: 12px; border-radius: 10px; border: 0.5px solid var(--lin-detail-trait); background: none; }
+.v2 .eq-rep-section { cursor: pointer; }
+.v2 .eq-rep-section.is-retenue { border-color: var(--lin-second); }
+.v2 .eq-rep-section.is-verrou { opacity: 0.5; cursor: not-allowed; }
+.v2 :is(.eq-rep-section-tete, .eq-section-tete) { display: flex; align-items: center; gap: 8px; min-height: 16px; line-height: 16px; font-size: 13px; font-weight: 500; color: var(--lin-onglet-detail-texte); }
+.v2 .eq-rep-section-tete > span:not(.lin-carte-pastille) { color: var(--lin-titre); }
+.v2 .eq-rep-section-tete .lin-carte-pastille { height: 20px; margin-left: auto; }
+.v2 .eq-rep-section-meta { margin-top: -6px; padding-left: 22px; font-size: 12px; color: var(--lin-onglet-detail-texte); }
+.v2 .eq-rep-champ, .v2 .eq-section-champ { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.v2 :is(.eq-rep-champ, .eq-section-champ) > :first-child { font-size: 12px; color: var(--lin-onglet-detail-texte); }
+.v2 :is(.eq-rep-champ, .eq-section-champ) > :last-child { font-size: 13px; line-height: 1.45; color: var(--lin-titre); overflow-wrap: anywhere; }
+.v2 .eq-rep-section input[type='radio'] { flex: none; appearance: none; display: grid; place-items: center; width: 14px; height: 14px; margin: 0; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--lin-second); cursor: inherit; }
+.v2 .eq-rep-section input[type='radio']:checked::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--lin-titre); }
+.v2 .eq-rep-section input[type='radio']:focus-visible { outline: 2px solid var(--lin-fait); outline-offset: 2px; }
+/* Les pièces d'une section : un titre (13/500), une ligne grise dessous, du texte, des lignes avec leur geste à droite.
+   Les choix de « À trancher » sont de petites sections cliquables ; le choix pris se dit par la coche et un bord plus
+   marqué, sans couleur (Teo, 06/12/2026). */
+.v2 .eq-section-titre { color: var(--lin-titre); }
+.v2 .eq-section-tete .lin-carte-pastille { height: 20px; margin-left: auto; }
+.v2 .eq-section-meta { font-size: 12px; line-height: 1.45; color: var(--lin-onglet-detail-texte); }
+.v2 .eq-section-texte { margin: 0; font-size: 13px; line-height: 1.5; color: var(--lin-texte); }
+.v2 .eq-section-ligne { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--lin-titre); }
+.v2 .eq-section .ld-pastilles { display: flex; flex-wrap: wrap; gap: 4px; margin-left: -6px; }
+.v2 .eq-section .eq-cr-note { margin: 0; }
+.v2 .eq-section .eq-cr-mail { margin: 0; white-space: pre-wrap; font: inherit; font-size: 13px; line-height: 1.5; color: var(--lin-titre); }
+.v2 .eq-choix { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+.v2 .eq-choix > .eq-choix-un { display: grid; grid-template-columns: 20px minmax(0, 1fr); align-items: start; gap: 8px; padding: 10px 12px; border-radius: 10px; border: 0.5px solid var(--lin-detail-trait); background: none; color: var(--lin-titre); font: inherit; text-align: left; cursor: pointer; }
+.v2 .eq-choix > .eq-choix-un:hover:not(:disabled) { background: var(--lin-survol); }
+.v2 .eq-choix > .eq-choix-un:disabled { cursor: default; opacity: 0.6; }
+.v2 .eq-choix > .eq-choix-un.is-choisi { border-color: var(--lin-second); opacity: 1; }
+.v2 .eq-choix > .eq-choix-un > b { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--lin-second); font-size: 12px; font-weight: 500; color: var(--lin-onglet-detail-texte); }
+.v2 .eq-choix > .eq-choix-un > b svg { width: 12px; height: 12px; color: var(--lin-titre); }
+.v2 .eq-choix > .eq-choix-un > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.v2 .eq-choix > .eq-choix-un strong { font-size: 13px; font-weight: 500; line-height: 1.4; overflow-wrap: anywhere; }
+.v2 .eq-choix > .eq-choix-un small { font-size: 12px; line-height: 1.45; color: var(--lin-onglet-detail-texte); overflow-wrap: anywhere; }
+/* Plusieurs sections côte à côte dans une colonne (les options du chiffrage) : la colonne garde sa largeur. */
+.v2 .eq-audit-ld .eq-sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }

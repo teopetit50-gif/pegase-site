@@ -1,0 +1,60 @@
+/* La proposition, terminée le 05/12/2026 : « À trancher » en un clic, le contrôle avant « Valider », les options côte à côte
+   (src/ecrans/Proposition.jsx). Feuille à part pour ne pas se mêler à app.css ; mêmes couleurs : #171717, #525252, #737373,
+   #e5e5e5, #fafafa, vert #16a34a, orange #f06a00 / #c2410c. Le contrôle reprend les classes de celui du compte rendu (eq-cr-*). */
+
+/* ——— À trancher ———
+   Les boutons de choix passent par .eq-prop-choix > : la coquille remet les boutons à zéro (.v2 .lin :where(button), même
+   force, chargée après cette feuille). */
+.sx .eq-prop-trancher > header em.is-alerte { color: #c2410c; }
+.sx .eq-prop-trancher > header em.is-ok { color: #16a34a; }
+.sx .eq-prop-reporter { margin: 0; padding: 8px 12px; border-radius: 8px; background: #fff7ed; color: #9a3412; font-size: 13.5px; line-height: 1.5; }
+.sx .eq-prop-reporter .eq-lien { white-space: nowrap; }
+.sx .eq-prop-points { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.sx .eq-prop-points > li { display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-top: 1px solid #f0f0f0; }
+.sx .eq-prop-points > li:first-child { border-top: 0; padding-top: 2px; }
+.sx .eq-prop-points > li > strong { font-size: 14px; line-height: 1.4; }
+.sx .eq-prop-points > li > p { margin: 0; color: #525252; font-size: 13.5px; line-height: 1.5; }
+.sx .eq-prop-points > li.is-tranche > strong { color: #525252; font-weight: 600; }
+.sx .eq-prop-choix { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 2px; }
+.sx .eq-prop-choix > .eq-prop-un-choix { display: grid; grid-template-columns: 20px minmax(0, 1fr); align-items: start; gap: 8px; min-width: 0; padding: 9px 11px; border: 1px solid #e5e5e5; border-radius: 8px; background: #fff; color: #171717; font: inherit; text-align: left; cursor: pointer; transition: border-color 0.15s ease, background-color 0.15s ease; }
+.sx .eq-prop-choix > .eq-prop-un-choix:hover:not(:disabled) { border-color: #a3a3a3; }
+.sx .eq-prop-choix > .eq-prop-un-choix:focus-visible { outline: 2px solid #171717; outline-offset: 2px; }
+.sx .eq-prop-choix > .eq-prop-un-choix:disabled { cursor: default; opacity: 0.6; }
+.sx .eq-prop-choix > .eq-prop-un-choix.is-choisi { border-color: #16a34a; background: #f0fdf4; opacity: 1; }
+.sx .eq-prop-choix > .eq-prop-un-choix > b { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: #f5f5f5; color: #525252; font-size: 12px; font-weight: 650; }
+.sx .eq-prop-choix > .eq-prop-un-choix.is-choisi > b { background: #16a34a; color: #fff; }
+.sx .eq-prop-choix > .eq-prop-un-choix > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sx .eq-prop-choix > .eq-prop-un-choix strong { font-size: 13.5px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.sx .eq-prop-choix > .eq-prop-un-choix small { color: #737373; font-size: 12.5px; line-height: 1.45; overflow-wrap: anywhere; }
+.sx .eq-prop-suite { color: #737373; font-size: 12.5px; line-height: 1.45; }
+.sx .eq-prop-confirme { display: block; margin-top: 4px; color: #737373; font-size: 12.5px; }
+
+/* ——— les options côte à côte ——— */
+.sx .eq-prop-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; flex: none; width: 100%; }
+.sx .eq-prop-option { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 14px 16px; border: 1px solid #e5e5e5; border-radius: 8px; background: #fafafa; }
+.sx .eq-prop-option.is-reco { border-color: #16a34a; background: #fff; box-shadow: 0 0 0 1px #16a34a inset; }
+.sx .eq-prop-option > header { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; }
+.sx .eq-prop-option > header strong { flex: 1 1 auto; min-width: 0; color: #171717; font-size: 14.5px; font-weight: 650; line-height: 1.35; overflow-wrap: anywhere; }
+.sx .eq-prop-option > header em { flex: none; padding: 1px 8px; border-radius: 999px; background: #f0fdf4; color: #15803d; font-size: 12px; font-style: normal; font-weight: 600; }
+.sx .eq-prop-option > p { margin: 0; color: #525252; font-size: 13px; line-height: 1.45; }
+.sx .eq-prop-option dl { display: flex; flex-direction: column; gap: 6px; margin: 0; }
+.sx .eq-prop-option dl > div { display: flex; flex-direction: column; gap: 1px; }
+.sx .eq-prop-option dt { color: #737373; font-size: 12.5px; line-height: 1.4; }
+.sx .eq-prop-option dd { margin: 0; color: #171717; font-size: 14px; font-weight: 600; line-height: 1.4; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+/* ——— la page en ligne, sur omegaai.fr (brique 4, 05/12/2026) ——— */
+.sx .eq-prop-page > header { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+.sx .eq-prop-page-etat { display: flex; flex-direction: column; gap: 4px; }
+.sx .eq-prop-page-etat p { margin: 0; color: #525252; font-size: 13.5px; line-height: 1.5; }
+.sx .eq-prop-page-etat p.is-alerte { color: #c2410c; }
+.sx .eq-prop-page-lien { color: #171717; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; overflow-wrap: anywhere; }
+.sx .eq-prop-page-gestes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.sx .eq-prop-page-gestes a.eq-bouton { text-decoration: none; }
+.sx .eq-prop-page-apercu { display: block; width: 100%; height: 70vh; min-height: 420px; margin-top: 8px; border: 1px solid #e5e5e5; border-radius: 8px; background: #fff; }
+.sx .eq-prop-lecture { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #e5e5e5; }
+.sx .eq-prop-lecture > header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sx .eq-prop-lecture > header strong { color: #171717; font-size: 13.5px; font-weight: 650; }
+.sx .eq-prop-lecture > p { margin: 0; color: #171717; font-size: 13.5px; line-height: 1.5; }
+.sx .eq-prop-lecture ul { display: flex; flex-direction: column; gap: 3px; margin: 0; padding: 0; list-style: none; }
+.sx .eq-prop-lecture li { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; color: #171717; font-size: 13px; line-height: 1.45; }
+.sx .eq-prop-lecture li em { flex: none; color: #737373; font-size: 12.5px; font-style: normal; }
