@@ -1,0 +1,59 @@
+/* La synthèse et le plan d'un audit (./SyntheseEquipe.tsx) : les seules retouches aux pages d'espace2 qu'elle reprend
+   (À faire, À valider, l'onglet Lots, la page d'un devis). Le reste vient tel quel de dal-mes.css, dal-ini.css,
+   dal-ticket.css, dal-envoi.css et detail-demande.css. */
+
+/* un lien au bout de l'introduction d'« À faire » : le lien souligné d'espace2 (.v2-lien-souligne), posé sur un bouton */
+.v2 .dal .eq-syn-lien {
+  padding: 0;
+  cursor: pointer;
+}
+.v2 .eq-syn-cout {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+}
+
+/* la ligne d'un lot est un bouton (la carte au milieu), pas un lien : la même rangée */
+.v2 .dal button.dal-lp-ligne {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+/* les volumes : quatre colonnes au lieu des sept de Linear */
+.v2 .dal .dal-lp.eq-syn-vol {
+  grid-template-columns: 8px minmax(0, 1fr) 80px minmax(0, 1.2fr) 8px;
+  margin-bottom: 24px;
+}
+.v2 .dal .dal-lp.eq-syn-vol .dal-lp-texte {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* « À valider » posé dans la fiche : la grille sans la marge de page */
+.v2 .dal .eq-syn-val {
+  padding-bottom: 32px;
+}
+.v2 .dal .eq-syn-retenir {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* la page d'un devis posée dans la fiche : sans son en-tête, la zone de la fiche la contient déjà */
+.v2 .dal .eq-syn-tk {
+  margin: 0 -48px;
+}
+.v2 .dal .eq-syn-carte ul {
+  margin: 0 0 8px;
+  padding-left: 18px;
+}
+
+/* les boutons d'« À valider » posés dans la fiche : la remise à zéro des boutons de Linear (.lin) leur ôtait fond et marge */
+.v2 .dal .eq-syn-retenir .v2-val-bouton {
+  padding: 0 10px;
+  background: var(--v2-bouton);
+}
+.v2 .dal .eq-syn-retenir .v2-val-bouton:hover {
+  background: var(--v2-bouton-survol);
+}

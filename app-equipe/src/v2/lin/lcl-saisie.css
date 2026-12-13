@@ -1,0 +1,21 @@
+/* La puce qui devient un champ, recopiée telle quelle de components/espace2/lin/linear-clients.css (pegase-site, branche
+   principale, lignes 421 à 438) : le champ de PuceModifiable (lin/LinearClients.tsx). Lot 1, 06/12/2026 : le choix des
+   clients (src/v2/daliro/ChoixClient.tsx). Aucune retouche ici. */
+.v2 .lcl-saisie {
+  height: 28px;
+  min-width: 120px;
+  padding: 3px 8px;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--lin-champ);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--lin-titre);
+  outline: none;
+  box-shadow: 0 0 0 1px var(--lin-fait);
+}
+.v2 .lcl-saisie::placeholder {
+  color: var(--lin-second);
+  font-weight: 450;
+}

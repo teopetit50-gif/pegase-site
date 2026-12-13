@@ -1,0 +1,1432 @@
+/* ——— Les composants d'efferd (shadcn/ui « nova »), refonte du 12/12/2026 ———
+   Relevé : docs/app-equipe/refonte-efferd/RELEVE-EFFERD-2026-12-12.md, § 5 et § 6 (règles `.style-nova .cn-*` de la
+   feuille compilée de la référence). Cette feuille redessine les composants que toutes les pages partagent : ceux
+   d'espace2 (`.v2-*`, src/v2/espace2/ui.tsx), ceux des fenêtres de l'app (`.sx .eq-*`, src/coquille/Communs.jsx et
+   src/ecrans/Dialogues.jsx) et les boutons de la nouvelle coquille (`.ef-btn`).
+
+   Correspondance des boutons (variantes de shadcn) :
+   - `.ef-btn--primaire`, `.v2-btn--primaire`, `.eq-bouton.is-plein` → `default` (fond `primary`) ;
+   - `.v2-btn`, `.eq-bouton`, `.ef-btn--contour` → `outline` ;
+   - `.ef-btn--secondaire` → `secondary` ; `.ef-btn--fantome`, `.v2-btn--fantome` → `ghost` ;
+   - `.eq-bouton.is-danger` → `destructive` ;
+   - tailles : `default` h32 ; `.v2-btn--petit` → `sm` h28 ; `.ef-btn--xs` → `xs` h24 ; icônes 32 / 28 / 24.
+   Les sélecteurs doublent la classe (`.v2-btn.v2-btn`) : les familles de pages posent leurs boutons à trois classes
+   (`.v2 .lin .v2-btn`), et le dessin de la référence doit l'emporter partout. */
+
+/* ══ Boutons ════════════════════════════════════════════════════════════ */
+.ef-btn,
+:is(.ef-coquille, .v2-jetons, .sx) :is(.v2-btn.v2-btn),
+.sx :is(.eq-bouton.eq-bouton) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: none;
+  height: 32px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: var(--ef-r-lg);
+  background-clip: padding-box;
+  font-family: var(--ef-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: normal;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  transform: none;
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.ef-btn svg,
+:is(.ef-coquille, .v2-jetons, .sx) :is(.v2-btn.v2-btn) svg,
+.sx :is(.eq-bouton.eq-bouton) svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+.ef-btn:focus-visible,
+:is(.ef-coquille, .v2-jetons, .sx) :is(.v2-btn.v2-btn):focus-visible,
+.sx :is(.eq-bouton.eq-bouton):focus-visible,
+.sx :is(.eq-bouton-icone.eq-bouton-icone):focus-visible {
+  border-color: var(--ef-ring);
+  box-shadow: var(--ef-anneau-focus);
+}
+.ef-btn:active:not([aria-haspopup]),
+:is(.ef-coquille, .v2-jetons, .sx) :is(.v2-btn.v2-btn):active:not([aria-haspopup]),
+.sx :is(.eq-bouton.eq-bouton):active:not([aria-haspopup]) {
+  transform: translateY(1px);
+}
+.ef-btn:disabled,
+.ef-btn[data-disabled],
+:is(.ef-coquille, .v2-jetons, .sx) :is(.v2-btn.v2-btn):is([disabled], [data-disabled]),
+.sx :is(.eq-bouton.eq-bouton):disabled {
+  opacity: 0.5;
+  pointer-events: none;
+  cursor: default;
+  transform: none;
+}
+
+/* outline : la variante des boutons sans modificateur */
+.ef-btn--contour,
+:is(.ef-coquille, .v2-jetons, .sx) :is(.v2-btn.v2-btn):not(.v2-btn--primaire, .v2-btn--fantome),
+.sx :is(.eq-bouton.eq-bouton):not(.is-plein, .is-danger) {
+  border-color: var(--ef-input);
+  background-color: color-mix(in oklab, var(--ef-input) 30%, transparent);
+  color: var(--ef-foreground);
+  box-shadow: none;
+}
+.ef-btn--contour:hover,
+.ef-btn--contour[aria-expanded="true"],
+:is(.ef-coquille, .v2-jetons, .sx) :is(.v2-btn.v2-btn):not(.v2-btn--primaire, .v2-btn--fantome):is(:hover, [aria-expanded="true"]),
+.sx :is(.eq-bouton.eq-bouton):not(.is-plein, .is-danger):hover {
+  background-color: color-mix(in oklab, var(--ef-input) 50%, transparent);
+  color: var(--ef-foreground);
+}
+html[data-v2-theme="light"] :is(.ef-btn--contour, :is(.ef-coquille, .v2-jetons, .sx) :is(.v2-btn.v2-btn):not(.v2-btn--primaire, .v2-btn--fantome), .sx :is(.eq-bouton.eq-bouton):not(.is-plein, .is-danger)) {
+  border-color: var(--ef-border);
+  background-color: var(--ef-background);
+}
+html[data-v2-theme="light"] :is(.ef-btn--contour, :is(.ef-coquille, .v2-jetons, .sx) :is(.v2-btn.v2-btn):not(.v2-btn--primaire, .v2-btn--fantome), .sx :is(.eq-bouton.eq-bouton):not(.is-plein, .is-danger)):is(:hover, [aria-expanded="true"]) {
+  background-color: var(--ef-muted);
+}
+
+/* default : l'action principale, neutre (presque blanche en sombre, presque noire en clair) */
+.ef-btn--primaire,
+:is(.ef-coquille, .v2-jetons, .sx) :is(.v2-btn.v2-btn).v2-btn--primaire,
+.ef-coquille a:is(.v2-btn.v2-btn).v2-btn--primaire,
+.sx :is(.eq-bouton.eq-bouton).is-plein:not(.is-danger) {
+  border-color: transparent;
+  background-color: var(--ef-primary);
+  color: var(--ef-primary-foreground);
+  box-shadow: none;
+}
+.ef-btn--primaire:hover,
+:is(.ef-coquille, .v2-jetons, .sx) :is(.v2-btn.v2-btn).v2-btn--primaire:hover,
+.sx :is(.eq-bouton.eq-bouton).is-plein:not(.is-danger):hover {
+  background-color: color-mix(in oklab, var(--ef-primary) 80%, transparent);
+  color: var(--ef-primary-foreground);
+}
+
+/* secondary : « Ask AI » */
+.ef-btn--secondaire {
+  background-color: var(--ef-secondary);
+  color: var(--ef-secondary-foreground);
+}
+.ef-btn--secondaire:hover,
+.ef-btn--secondaire[aria-expanded="true"],
+.ef-btn--secondaire[data-pressed] {
+  background-color: var(--ef-secondary-survol);
+}
+
+/* ghost */
+.ef-btn--fantome,
+:is(.ef-coquille, .v2-jetons, .sx) :is(.v2-btn.v2-btn).v2-btn--fantome {
+  border-color: transparent;
+  background-color: transparent;
+  color: var(--ef-foreground);
+  box-shadow: none;
+}
+.ef-btn--fantome:hover,
+.ef-btn--fantome[aria-expanded="true"],
+:is(.ef-coquille, .v2-jetons, .sx) :is(.v2-btn.v2-btn).v2-btn--fantome:is(:hover, [aria-expanded="true"]) {
+  background-color: var(--ef-ghost-survol);
+  color: var(--ef-foreground);
+}
+
+/* destructive */
+.sx :is(.eq-bouton.eq-bouton).is-danger {
+  border-color: transparent;
+  background-color: color-mix(in oklab, var(--ef-destructive) 20%, transparent);
+  color: var(--ef-destructive);
+  box-shadow: none;
+}
+.sx :is(.eq-bouton.eq-bouton).is-danger:hover {
+  background-color: color-mix(in oklab, var(--ef-destructive) 30%, transparent);
+}
+html[data-v2-theme="light"] .sx :is(.eq-bouton.eq-bouton).is-danger {
+  background-color: color-mix(in oklab, var(--ef-destructive) 10%, transparent);
+}
+html[data-v2-theme="light"] .sx :is(.eq-bouton.eq-bouton).is-danger:hover {
+  background-color: color-mix(in oklab, var(--ef-destructive) 20%, transparent);
+}
+
+/* un bouton allumé (bascule, onglet en bouton, filtre choisi) : l'état « on » du Toggle de shadcn */
+:is(.ef-coquille, .v2-jetons) :is(.v2-btn.v2-btn):is([data-actif], [aria-current="page"], [aria-pressed="true"], [aria-selected="true"]) {
+  background-color: var(--ef-muted);
+  color: var(--ef-foreground);
+}
+
+/* tailles */
+:is(.ef-coquille, .v2-jetons, .sx) :is(.v2-btn.v2-btn).v2-btn--petit,
+.sx :is(.eq-bouton.eq-bouton),
+.ef-btn--sm {
+  height: 28px;
+  gap: 4px;
+  padding: 0 10px;
+  border-radius: var(--ef-r-md);
+  font-size: 0.8rem;
+  line-height: 20px;
+}
+:is(.ef-coquille, .v2-jetons, .sx) :is(.v2-btn.v2-btn).v2-btn--petit svg,
+.sx :is(.eq-bouton.eq-bouton) svg,
+.ef-btn--sm svg {
+  width: 14px;
+  height: 14px;
+}
+.ef-btn--xs {
+  height: 24px;
+  gap: 4px;
+  padding: 0 8px;
+  border-radius: var(--ef-r-md);
+  font-size: 12px;
+  line-height: 16px;
+}
+.ef-btn--xs svg {
+  width: 12px;
+  height: 12px;
+}
+.ef-btn--icone,
+:is(.ef-coquille, .v2-jetons, .sx) :is(.v2-btn.v2-btn).v2-btn--icone {
+  width: 32px;
+  padding: 0;
+}
+.ef-btn--icone-sm,
+:is(.ef-coquille, .v2-jetons, .sx) :is(.v2-btn.v2-btn).v2-btn--petit.v2-btn--icone {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: var(--ef-r-md);
+}
+.ef-btn--icone-sm svg,
+:is(.ef-coquille, .v2-jetons, .sx) :is(.v2-btn.v2-btn).v2-btn--petit.v2-btn--icone svg {
+  width: 16px;
+  height: 16px;
+}
+/* l'icône seule des fenêtres (fermer, ⋯) : `ghost` en taille `icon-xs` */
+.sx :is(.eq-bouton-icone.eq-bouton-icone) {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid transparent;
+  border-radius: var(--ef-r-md);
+  background: transparent;
+  color: var(--ef-foreground);
+  outline: none;
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.sx :is(.eq-bouton-icone.eq-bouton-icone):hover {
+  background: var(--ef-ghost-survol);
+  color: var(--ef-foreground);
+}
+.sx :is(.eq-bouton-icone.eq-bouton-icone) svg {
+  width: 12px;
+  height: 12px;
+}
+/* dans un groupe de boutons, chaque taille garde le rayon de 10 px */
+.ef-groupe-boutons > :is(.ef-btn--sm, .ef-btn--xs, .ef-btn--icone-sm) {
+  border-radius: var(--ef-r-lg);
+}
+
+/* ══ Menus déroulants et popovers (DropdownMenu, Popover) ═══════════════ */
+.v2-jetons.v2-popover {
+  min-width: 128px;
+  border-radius: var(--ef-r-lg);
+  background: var(--ef-popover);
+  color: var(--ef-foreground);
+  box-shadow: var(--ef-ombre-menu);
+  font-family: var(--ef-sans);
+  font-size: 14px;
+  line-height: 20px;
+  overflow: hidden;
+}
+.v2-jetons.v2-popover[data-entering] {
+  animation: ef-entree 0.1s ease;
+}
+.v2-jetons.v2-popover[data-exiting] {
+  animation: ef-sortie 0.1s ease forwards;
+}
+@keyframes ef-entree {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+@keyframes ef-sortie {
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+.v2-jetons .v2-menu {
+  padding: 4px;
+}
+.v2-jetons :is(.v2-menu-item.v2-menu-item) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  height: auto;
+  padding: 4px 6px;
+  box-sizing: border-box;
+  border-radius: var(--ef-r-md);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--ef-foreground);
+  cursor: default;
+}
+.v2-jetons :is(.v2-menu-item.v2-menu-item):is([data-focused], [data-hovered]) {
+  background: var(--ef-accent);
+  color: var(--ef-foreground);
+}
+.v2-jetons :is(.v2-menu-item.v2-menu-item) svg {
+  width: 16px;
+  height: 16px;
+  color: currentColor;
+}
+.v2-jetons :is(.v2-menu-item.v2-menu-item)[data-disabled] {
+  opacity: 0.5;
+  color: var(--ef-foreground);
+}
+.v2-jetons :is(.v2-menu-item.v2-menu-item)[data-danger] {
+  color: var(--ef-destructive);
+}
+.v2-jetons :is(.v2-menu-item.v2-menu-item)[data-danger]:is([data-focused], [data-hovered]) {
+  background: color-mix(in oklab, var(--ef-destructive) 20%, transparent);
+  color: var(--ef-destructive);
+}
+html[data-v2-theme="light"] .v2-jetons :is(.v2-menu-item.v2-menu-item)[data-danger]:is([data-focused], [data-hovered]) {
+  background: color-mix(in oklab, var(--ef-destructive) 10%, transparent);
+}
+.v2-jetons .v2-menu-item-suffixe {
+  margin-left: auto;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ef-muted-foreground);
+}
+.v2-jetons .v2-menu-section-titre,
+.ef-menu-etiquette {
+  padding: 4px 6px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--ef-muted-foreground);
+}
+.v2-jetons .v2-menu-separateur,
+.ef-menu-sep {
+  height: 1px;
+  margin: 4px -4px;
+  background: var(--ef-border);
+}
+.v2-jetons .v2-menu-entete {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--ef-border);
+  font-size: 14px;
+  line-height: 1.25;
+}
+.v2-jetons .v2-menu-entete small {
+  font-size: 14px;
+  color: var(--ef-muted-foreground);
+}
+.v2-jetons .ef-compte-entete {
+  margin: 0;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--ef-border);
+}
+.v2-jetons .ef-compte-textes {
+  line-height: 1.25;
+}
+.v2-jetons .v2-gris {
+  color: var(--ef-muted-foreground);
+}
+
+/* les popovers à contenu (Assistant, Aide, Alertes) : padding 4 des menus, texte 14 px */
+.v2-jetons.ef-popover .eq-assistant {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+}
+.v2-jetons.ef-popover .eq-assistant p {
+  margin: 0;
+}
+.v2-jetons.ef-popover--menu > .v2-modale-dialogue {
+  padding: 4px;
+  outline: none;
+}
+.ef-aide {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ef-aide li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 28px;
+  padding: 4px 6px;
+  box-sizing: border-box;
+}
+.ef-aide-note {
+  margin: 0;
+  padding: 4px 6px 6px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ef-muted-foreground);
+}
+.ef-alertes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ef-alerte {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  padding: 4px 6px;
+  border-radius: var(--ef-r-md);
+  color: var(--ef-foreground);
+  text-decoration: none;
+}
+.ef-alerte:hover,
+.ef-alerte:focus-visible {
+  background: var(--ef-accent);
+  outline: none;
+}
+.ef-alertes-vide {
+  margin: 0;
+  padding: 16px 6px;
+  text-align: center;
+  color: var(--ef-muted-foreground);
+}
+.ef-point {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ef-muted-foreground);
+}
+.ef-point--rouge {
+  background: var(--ef-red);
+}
+
+/* ══ Fenêtres (Dialog) ══════════════════════════════════════════════════ */
+.v2-jetons.v2-voile:not(.v2-voile--tiroir),
+.sx :is(.eq-voile.eq-voile) {
+  background: var(--ef-voile-fenetre);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.sx :is(.eq-voile.eq-voile) {
+  place-items: center;
+}
+.v2-jetons :is(.v2-modale.v2-modale),
+.sx :is(.eq-dialogue.eq-dialogue) {
+  border: 0;
+  border-radius: var(--ef-r-xl);
+  background: var(--ef-popover);
+  color: var(--ef-foreground);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--ef-foreground) 10%, transparent);
+  font-family: var(--ef-sans);
+  font-size: 14px;
+  line-height: 20px;
+}
+.v2-jetons :is(.v2-modale.v2-modale)[data-entering] {
+  animation: ef-entree 0.1s ease;
+}
+.v2-jetons .v2-modale-corps {
+  padding: 16px;
+  gap: 16px;
+}
+.v2-jetons .v2-modale-corps h2 {
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: normal;
+  font-weight: 500;
+}
+.v2-jetons .v2-modale-corps > p {
+  margin: -8px 0 0;
+  color: var(--ef-muted-foreground);
+}
+.v2-jetons .v2-modale-pied,
+.sx .eq-dialogue-pied {
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 16px;
+  border-top: 1px solid var(--ef-border);
+  border-radius: 0 0 var(--ef-r-xl) var(--ef-r-xl);
+  background: color-mix(in oklab, var(--ef-muted) 50%, transparent);
+}
+.sx .eq-dialogue-tete {
+  padding: 16px 16px 0;
+  border-bottom: 0;
+}
+.sx .eq-dialogue-tete strong {
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: normal;
+  font-weight: 500;
+  color: var(--ef-foreground);
+}
+.sx .eq-dialogue-corps {
+  padding: 16px;
+  gap: 16px;
+}
+.sx .eq-dialogue-corps p {
+  color: var(--ef-muted-foreground);
+}
+.sx .eq-dialogue.is-etroit {
+  width: min(384px, 100%);
+}
+
+/* ══ Champs (Input, Textarea, Select, Label) ════════════════════════════ */
+.sx :is(.eq-champ.eq-champ),
+.ef-coquille :is(.v2-champ.v2-champ),
+.v2-jetons :is(.v2-champ.v2-champ) {
+  min-height: 32px;
+  height: auto;
+  padding: 4px 10px;
+  box-sizing: border-box;
+  border: 1px solid var(--ef-input);
+  border-radius: var(--ef-r-lg);
+  background: var(--ef-input-fond);
+  box-shadow: none;
+  color: var(--ef-foreground);
+  font-family: var(--ef-sans);
+  font-size: 14px;
+  line-height: 20px;
+  outline: none;
+  transition: color 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+.ef-coquille :is(.v2-champ.v2-champ),
+.v2-jetons :is(.v2-champ.v2-champ) {
+  height: 32px;
+  padding: 0 10px;
+  gap: 6px;
+  color: var(--ef-muted-foreground);
+}
+.sx textarea:is(.eq-champ.eq-champ) {
+  min-height: 64px;
+  padding: 8px 10px;
+}
+.sx :is(.eq-champ.eq-champ)::placeholder,
+:is(.ef-coquille, .v2-jetons) .v2-champ input::placeholder {
+  color: var(--ef-muted-foreground);
+}
+.sx :is(.eq-champ.eq-champ):hover,
+:is(.ef-coquille, .v2-jetons) :is(.v2-champ.v2-champ):hover {
+  border-color: var(--ef-input);
+  box-shadow: none;
+}
+.sx :is(.eq-champ.eq-champ):focus,
+.sx :is(.eq-champ.eq-champ):focus-visible,
+:is(.ef-coquille, .v2-jetons) :is(.v2-champ.v2-champ):focus-within {
+  border-color: var(--ef-ring);
+  box-shadow: var(--ef-anneau-focus);
+  outline: none;
+}
+:is(.ef-coquille, .v2-jetons) .v2-champ :is(input, select) {
+  color: var(--ef-foreground);
+  font-family: var(--ef-sans);
+  font-size: 14px;
+}
+:is(.ef-coquille, .v2-jetons) .v2-champ svg {
+  width: 16px;
+  height: 16px;
+  color: var(--ef-muted-foreground);
+}
+:is(.ef-coquille, .v2-jetons) :is(.v2-champ.v2-champ).v2-champ--erreur {
+  border-color: var(--ef-destructive);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ef-destructive) 20%, transparent);
+}
+.sx select:is(.eq-champ.eq-champ) {
+  height: 32px;
+  /* le NativeSelect de la référence (nova) : sans flèche native, le chevron lucide à droite (right-2.5, size-4, muted) */
+  appearance: none;
+  padding-right: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a1a1a1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 16px 16px;
+}
+html[data-v2-theme="light"] .sx select:is(.eq-champ.eq-champ) {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23737373' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+.sx :is(.eq-etiquette.eq-etiquette) {
+  margin-bottom: 8px;
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: normal;
+  color: var(--ef-foreground);
+}
+html[data-v2-theme="light"] :is(.sx :is(.eq-champ.eq-champ), .ef-coquille :is(.v2-champ.v2-champ), .v2-jetons :is(.v2-champ.v2-champ)) {
+  background: transparent;
+}
+
+/* l'interrupteur (Switch) : piste 32 × 18,4 ronde, rond de 16 px */
+:is(.ef-coquille, .v2-jetons) .v2-interrupteur-rail {
+  width: 32px;
+  height: 18.4px;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--ef-input) 80%, transparent);
+  box-shadow: none;
+}
+html[data-v2-theme="light"] :is(.ef-coquille, .v2-jetons) .v2-interrupteur-rail {
+  background: var(--ef-input);
+}
+:is(.ef-coquille, .v2-jetons) .v2-interrupteur-rail::after {
+  top: 0.2px;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  background: var(--ef-foreground);
+  box-shadow: none;
+}
+html[data-v2-theme="light"] :is(.ef-coquille, .v2-jetons) .v2-interrupteur-rail::after {
+  background: var(--ef-background);
+}
+:is(.ef-coquille, .v2-jetons) .v2-interrupteur[aria-checked="true"] .v2-interrupteur-rail {
+  background: var(--ef-primary);
+}
+:is(.ef-coquille, .v2-jetons) .v2-interrupteur[aria-checked="true"] .v2-interrupteur-rail::after {
+  background: var(--ef-primary-foreground);
+  transform: translateX(14px);
+}
+:is(.ef-coquille, .v2-jetons) .v2-interrupteur:focus-visible .v2-interrupteur-rail {
+  border-color: var(--ef-ring);
+  box-shadow: var(--ef-anneau-focus);
+}
+
+/* ══ Badges, points, touches ════════════════════════════════════════════ */
+:is(.ef-coquille, .v2-jetons) :is(.v2-badge.v2-badge) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 20px;
+  padding: 2px 8px;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--ef-secondary);
+  color: var(--ef-foreground);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: normal;
+  white-space: nowrap;
+  box-shadow: none;
+}
+:is(.ef-coquille, .v2-jetons) :is(.v2-badge.v2-badge) > svg {
+  width: 12px !important;
+  height: 12px !important;
+}
+:is(.ef-coquille, .v2-jetons) :is(.v2-badge.v2-badge)[data-teinte="vert"] {
+  background: color-mix(in oklab, var(--ef-emerald) 10%, transparent);
+  color: var(--ef-emerald);
+}
+:is(.ef-coquille, .v2-jetons) :is(.v2-badge.v2-badge)[data-teinte="ambre"] {
+  background: color-mix(in oklab, var(--ef-amber) 10%, transparent);
+  color: var(--ef-amber);
+}
+:is(.ef-coquille, .v2-jetons) :is(.v2-badge.v2-badge)[data-teinte="rouge"] {
+  background: color-mix(in oklab, var(--ef-red) 10%, transparent);
+  color: var(--ef-red);
+}
+/* La pastille d'état des écrans d'origine (styles/omega.css : statut d'un groupe, palier d'une relance, état de
+   WhatsApp) prend le badge de la référence : 20 px, 2 / 8 px, pilule, 12 px / 500, texte 500 sur la même teinte à 10 %.
+   Elle avait 26 px, 6 px d'arrondi, du 600, un texte plus sombre que son fond (ambre 600 en clair) et un point de 4 px
+   que le badge de la référence n'a pas. Ses teintes restent celles d'origine : vert par défaut, ambre « is-warning », rouge « is-danger », gris « is-muted ». */
+html[data-v2-theme] .sx .platform-status.platform-status {
+  gap: 4px;
+  height: 20px;
+  padding: 2px 8px;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--ef-emerald) 10%, transparent);
+  color: var(--ef-emerald);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}
+html[data-v2-theme] .sx .platform-status.platform-status.is-warning {
+  background: color-mix(in oklab, var(--ef-amber) 10%, transparent);
+  color: var(--ef-amber);
+}
+html[data-v2-theme] .sx .platform-status.platform-status.is-danger {
+  background: color-mix(in oklab, var(--ef-red) 10%, transparent);
+  color: var(--ef-red);
+}
+html[data-v2-theme] .sx .platform-status.platform-status.is-muted {
+  background: var(--ef-secondary);
+  color: var(--ef-foreground);
+}
+/* « is-info » (contacté, relance à J+3) : la référence n'a pas de bleu, l'information prend le badge outline */
+html[data-v2-theme] .sx .platform-status.platform-status.is-info {
+  border-color: var(--ef-border);
+  background: transparent;
+  color: var(--ef-foreground);
+}
+html[data-v2-theme] .sx .platform-status.platform-status > i {
+  display: none;
+}
+/* la référence n'a pas de bleu : l'information prend le badge `outline` */
+:is(.ef-coquille, .v2-jetons) :is(.v2-badge.v2-badge)[data-teinte="bleu"] {
+  border-color: var(--ef-border);
+  background: transparent;
+  color: var(--ef-foreground);
+}
+:is(.ef-coquille, .v2-jetons) .v2-point {
+  background: var(--ef-muted-foreground);
+}
+:is(.ef-coquille, .v2-jetons) .v2-point[data-teinte="vert"] {
+  background: var(--ef-emerald);
+}
+:is(.ef-coquille, .v2-jetons) .v2-point[data-teinte="ambre"] {
+  background: var(--ef-amber);
+}
+:is(.ef-coquille, .v2-jetons) .v2-point[data-teinte="rouge"] {
+  background: var(--ef-red);
+}
+:is(.ef-coquille, .v2-jetons) .v2-point[data-teinte="bleu"] {
+  background: var(--ef-foreground);
+}
+:is(.ef-coquille, .v2-jetons) :is(.v2-kbd.v2-kbd) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  min-width: 20px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  border-radius: 5px;
+  background: var(--ef-muted);
+  box-shadow: none;
+  color: var(--ef-muted-foreground);
+  font-family: var(--ef-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}
+
+/* ══ Cartes, alertes, vides, squelettes ═════════════════════════════════ */
+:is(.ef-coquille, .v2-jetons) :is(.v2-carte.v2-carte) {
+  border: 0;
+  border-radius: var(--ef-r-xl);
+  background: var(--ef-card);
+  box-shadow: none;
+}
+:is(.ef-coquille, .v2-jetons) .v2-carte-tete {
+  padding: 16px 16px 0;
+  gap: 4px;
+}
+:is(.ef-coquille, .v2-jetons) .v2-carte-corps {
+  padding: 16px;
+}
+:is(.ef-coquille, .v2-jetons) .v2-carte-pied {
+  padding: 16px;
+  border-top: 1px solid var(--ef-border);
+  border-radius: 0 0 var(--ef-r-xl) var(--ef-r-xl);
+  background: color-mix(in oklab, var(--ef-muted) 50%, transparent);
+}
+:is(.ef-coquille, .v2-jetons) :is(.v2-note.v2-note) {
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--ef-border);
+  border-radius: var(--ef-r-lg);
+  background: var(--ef-card);
+  color: var(--ef-foreground);
+  box-shadow: none;
+  font-size: 14px;
+  line-height: 20px;
+}
+:is(.ef-coquille, .v2-jetons) :is(.v2-note.v2-note) svg {
+  width: 16px;
+  height: 16px;
+}
+:is(.ef-coquille, .v2-jetons) :is(.v2-note.v2-note)[data-teinte="rouge"] {
+  color: var(--ef-destructive);
+}
+:is(.ef-coquille, .v2-jetons) :is(.v2-note.v2-note)[data-teinte="ambre"] svg {
+  color: var(--ef-amber);
+}
+:is(.ef-coquille, .v2-jetons) :is(.v2-note.v2-note)[data-teinte="vert"] svg {
+  color: var(--ef-emerald);
+}
+:is(.ef-coquille, .v2-jetons) :is(.v2-vide.v2-vide) {
+  gap: 16px;
+  padding: 24px;
+  border: 1px dashed var(--ef-border);
+  border-radius: var(--ef-r-xl);
+  background: transparent;
+}
+:is(.ef-coquille, .v2-jetons) .v2-vide-icone {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 8px;
+  border-radius: var(--ef-r-lg);
+  background: var(--ef-muted);
+  box-shadow: none;
+  color: var(--ef-foreground);
+}
+:is(.ef-coquille, .v2-jetons) .v2-vide-icone svg {
+  width: 16px;
+  height: 16px;
+}
+:is(.ef-coquille, .v2-jetons) .v2-vide h2 {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+}
+:is(.ef-coquille, .v2-jetons) .v2-vide p {
+  font-size: 14px;
+  line-height: 1.625;
+  color: var(--ef-muted-foreground);
+}
+:is(.ef-coquille, .v2-jetons) :is(.v2-squelette.v2-squelette) {
+  border-radius: var(--ef-r-md);
+  background: var(--ef-muted);
+  animation: ef-pulsation 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+@keyframes ef-pulsation {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* ══ Tableaux (le tableau « At-risk deals » de la référence) ════════════
+   ligne d'en-tête pleine (`card`, rayon 8, 12 px `muted-foreground`, padding 8 12), lignes séparées par un filet,
+   padding 16 12, nom 14 px / 500 ; une ligne cliquable prend le survol du Table de shadcn (`muted` à 50 %). */
+:is(.ef-coquille, .v2-jetons) .v2-tableau {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+:is(.ef-coquille, .v2-jetons) .v2-tableau th {
+  height: 32px;
+  padding: 8px 12px;
+  border: 0;
+  background: var(--ef-card);
+  color: var(--ef-muted-foreground);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  text-align: left;
+}
+:is(.ef-coquille, .v2-jetons) .v2-tableau th:first-child {
+  border-radius: var(--ef-r-md) 0 0 var(--ef-r-md);
+}
+:is(.ef-coquille, .v2-jetons) .v2-tableau th:last-child {
+  border-radius: 0 var(--ef-r-md) var(--ef-r-md) 0;
+}
+:is(.ef-coquille, .v2-jetons) .v2-tableau td {
+  padding: 16px 12px;
+  border-bottom: 1px solid var(--ef-border);
+}
+:is(.ef-coquille, .v2-jetons) .v2-tableau tbody tr:last-child td {
+  border-bottom: 0;
+}
+:is(.ef-coquille, .v2-jetons) .v2-tableau tbody tr:hover {
+  background: color-mix(in oklab, var(--ef-muted) 50%, transparent);
+}
+:is(.ef-coquille, .v2-jetons) .v2-tableau td small,
+:is(.ef-coquille, .v2-jetons) .v2-tableau .v2-gris {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ef-muted-foreground);
+}
+
+/* ══ Texte ══════════════════════════════════════════════════════════════ */
+:is(.ef-coquille, .v2-jetons) .v2-gris {
+  color: var(--ef-muted-foreground);
+}
+.ef-coquille ::selection {
+  background: color-mix(in oklab, var(--ef-foreground) 20%, transparent);
+}
+
+/* ——— Les boutons des familles de pages (lin, dal, dat, rap, pf, pe, teo, tam, lrg…) : la forme des boutons nova ———
+   Relevé (12/12/2026) : chaque famille dessinait les siens, en pilule (9999 px) ou à 6 px, de 24 à 34 px de haut.
+   Nova n'a que quatre tailles : xs 24 px rayon 8 et 12 px, sm 28 px rayon 8 et 0,8rem, défaut 32 px rayon 10 et 14 px,
+   icône 32 / 28 / 24. Les couleurs, elles, passent déjà par les jetons (outils/habillage-efferd.mjs). */
+html :is(.ef-coquille, .v2-jetons) :is(.lrg-entete-btn.lrg-entete-btn, .dat-icone-bouton.dat-icone-bouton) {
+  border-radius: var(--ef-r-md);
+  font-size: 12px;
+}
+html :is(.ef-coquille, .v2-jetons) :is(.lin-rond.lin-rond, .lit-rond.lit-rond, .lcy-rond.lcy-rond, .lor-rond.lor-rond,
+  .tam-rond.tam-rond, .lin-btn.lin-btn, .tam-bouton.tam-bouton, .r-btn.r-btn, .dat-bouton.dat-bouton,
+  .teo-bouton.teo-bouton, .dal-bk-bouton.dal-bk-bouton) {
+  border-radius: var(--ef-r-md);
+  font-weight: 500;
+}
+html :is(.ef-coquille, .v2-jetons) :is(.lrg-btn.lrg-btn, .var-rond.var-rond, .pe-btn.pe-btn, .rap-btn.rap-btn,
+  .pf-btn.pf-btn, .dal-env-bouton.dal-env-bouton, .tav-p-bouton.tav-p-bouton) {
+  height: 32px;
+  border-radius: var(--ef-r-lg);
+  font-size: 14px;
+  font-weight: 500;
+}
+/* la moitié droite d'un double bouton (dal-tk-double) garde son côté collé */
+html :is(.ef-coquille, .v2-jetons) .dal-tk-double .dal-rond.dal-rond {
+  border-radius: 0 var(--ef-r-lg) var(--ef-r-lg) 0;
+}
+/* le bouton plein de chaque famille est le bouton « default » de nova : primary, sans ombre */
+html :is(.ef-coquille, .v2-jetons) :is(.lin-btn--plein.lin-btn--plein, .teo-bouton--plein.teo-bouton--plein,
+  .pe-btn--primaire.pe-btn--primaire, .lrg-btn--plein.lrg-btn--plein, .tam-bouton--principal.tam-bouton--principal,
+  .rap-btn--plein.rap-btn--plein, .dat-bouton-bleu.dat-bouton-bleu, .dal-bk-petit--plein.dal-bk-petit--plein) {
+  background: var(--ef-primary);
+  color: var(--ef-primary-foreground);
+  border-color: transparent;
+  box-shadow: none;
+}
+html :is(.ef-coquille, .v2-jetons) :is(.lin-btn--plein, .teo-bouton--plein, .pe-btn--primaire, .lrg-btn--plein,
+  .tam-bouton--principal, .rap-btn--plein, .dat-bouton-bleu, .dal-bk-petit--plein):is(:hover, [data-hovered]):not(:disabled) {
+  background: color-mix(in oklab, var(--ef-primary) 80%, transparent);
+}
+
+/* La couleur d'équipe de Linear (jaune, sur l'icône « Aujourd'hui » et sa tuile) : efferd n'en a pas ; ses tuiles
+   d'icône sont neutres (fond muted, comme l'icône de l'état vide). */
+html[data-v2-theme] .v2 .dal.dal {
+  --dal-equipe: var(--ef-foreground);
+  --dal-equipe-fond: var(--ef-muted);
+}
+
+/* L'accueil (dal-home) : chez efferd, tout bloc du tableau de bord est une carte (fond card, rayon 14, sans bord ni
+   ombre) posée sur le panneau. « Vos clients » et la colonne de droite (membres, raccourcis) en deviennent deux ; la
+   marge négative de la section (-12 px, héritée de Linear) est rendue au flux. */
+html .v2 .dal .dal-h-section.dal-h-section,
+html .v2 .dal .dal-h-droite-bloc.dal-h-droite-bloc {
+  margin-left: 0;
+  margin-right: 0;
+  padding: 16px;
+  border: 0;
+  border-radius: var(--ef-r-xl);
+  background: var(--ef-card);
+  box-shadow: none;
+}
+
+/* ——— La palette ⌘K : le CommandDialog de nova (relevé §5) ———
+   Voile noir à 10 % + flou 4 px ; boîte de 384 px, rayon 14, fond popover, anneau foreground à 10 %, padding 4, au
+   tiers de la hauteur ; champ dans un cadre arrondi (input à 30 %, h32, rayon 10, loupe 16 px à 50 %) ; groupes
+   padding 4, titres 12 px / 500 muted ; lignes h32, padding 6 8, gap 8, rayon 10, 14 px, ligne choisie sur muted. */
+html .v2-jetons.v2-voile.v2-voile--palette {
+  place-items: start center;
+  padding-top: min(30dvh, 260px);
+  background: var(--ef-voile-fenetre);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+html .v2-jetons .v2-palette.v2-palette {
+  width: calc(100% - 32px);
+  max-width: 384px;
+  padding: 4px;
+  border: 0;
+  border-radius: var(--ef-r-xl);
+  background: var(--ef-popover);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--ef-foreground) 10%, transparent), var(--ef-ombre-lg);
+}
+html .v2-jetons .v2-palette .v2-palette-champ {
+  height: 32px;
+  gap: 8px;
+  margin: 0 0 4px;
+  padding: 0 8px;
+  border: 1px solid color-mix(in oklab, var(--ef-input) 30%, transparent);
+  border-radius: var(--ef-r-lg);
+  background: color-mix(in oklab, var(--ef-input) 30%, transparent);
+  color: var(--ef-muted-foreground);
+}
+html .v2-jetons .v2-palette .v2-palette-champ > svg { width: 16px; height: 16px; opacity: 0.5; }
+html .v2-jetons .v2-palette .v2-palette-champ input { font-size: 14px; color: var(--ef-foreground); }
+html .v2-jetons .v2-palette .v2-palette-champ input::placeholder { color: var(--ef-muted-foreground); }
+html .v2-jetons .v2-palette .v2-menu { max-height: 288px; padding: 0; scrollbar-width: none; }
+html .v2-jetons .v2-palette .v2-menu-section-titre { padding: 6px 8px; font-size: 12px; font-weight: 500; color: var(--ef-muted-foreground); }
+html .v2-jetons .v2-palette .v2-menu-item {
+  min-height: 32px;
+  padding: 6px 8px;
+  gap: 8px;
+  border-radius: var(--ef-r-lg);
+  font-size: 14px;
+}
+html .v2-jetons .v2-palette .v2-menu-item:is([data-focused], [data-hovered]) { background: var(--ef-muted); }
+html .v2-jetons .v2-palette .v2-palette-vide { padding: 24px 8px; font-size: 14px; color: var(--ef-muted-foreground); }
+html .v2-jetons .v2-palette .v2-palette-pied {
+  gap: 12px;
+  margin: 4px -4px -4px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--ef-border);
+  font-size: 12px;
+  color: var(--ef-muted-foreground);
+}
+
+/* ——— L'écran de connexion (Seuil) : une carte nova de 384 px (`max-w-sm`, comme les fenêtres du relevé) ———
+   La grille garde sa colonne dans la carte (minmax(0, 1fr)) : sans cela, le long bouton « Pas de mot de passe ?
+   Recevoir un lien par e-mail » élargissait la colonne et collait champs et boutons au bord droit. Sous 384 px,
+   ce bouton passe à la ligne plutôt que de déborder. Le logo (PNG noir) s'éclaire en sombre, comme celui de la barre. */
+html .sx .eq-seuil-carte.eq-seuil-carte {
+  width: min(384px, 100%);
+  grid-template-columns: minmax(0, 1fr);
+}
+html .sx .eq-seuil-carte form {
+  grid-template-columns: minmax(0, 1fr);
+}
+html .sx .eq-seuil-carte .eq-bouton.eq-bouton {
+  height: auto;
+  min-height: 32px;
+  padding-block: 6px;
+  white-space: normal;
+  text-wrap: balance;
+  text-align: center;
+  line-height: 20px;
+}
+html[data-v2-theme="dark"] .sx .eq-seuil .eq-logo {
+  filter: invert(1);
+}
+
+/* ——— En-tête des documents de la fiche (audit, compte rendu, réponses, proposition) ———
+   Le titre à gauche, la carte du rendez-vous à droite tant qu'ils tiennent côte à côte ; sinon la carte passe sous le
+   titre, à sa largeur (400 px) ou à celle de la colonne. Sans cela, la carte de 400 px, qui ne rétrécissait pas,
+   écrasait le titre en une colonne d'un mot par ligne à 390 et 768 px (et à 168 px de large à 1024). */
+html .v2 .eq-audit-tete.eq-audit-tete {
+  flex-wrap: wrap;
+  row-gap: 16px;
+}
+html .v2 .eq-audit-tete.eq-audit-tete > div {
+  flex: 1 1 320px;
+}
+html .v2 .eq-audit-ld .eq-audit-tete > .eq-audit-carte.eq-audit-carte {
+  flex: 0 1 400px;
+  width: auto;
+  max-width: 100%;
+}
+
+/* ——— Les chiffres (Pilotage) : la valeur et sa légende sur une ligne tant qu'elles tiennent, la légende dessous sinon
+   (à 768 px, deux cartes de 219 px réduisaient « 1 client attend, jusqu'à 23 jours » à 65 px sur quatre lignes). */
+html .v2 .tamp .tamp-rvaleur.tamp-rvaleur {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+
+/* ——— Les pages posées sur le panneau ———
+   Dans la référence, la page repose directement sur le panneau (.ef-inset, `surface`) ; seules les cartes ont un fond.
+   Les familles recopiées posaient la page dans une grande carte sur un fond d'app. Le plugin traduisait ces fonds de
+   page en `hover` et `card` en clair (0,94 et 0,97 : toute la page en gris, les cartes ne s'en détachaient plus) et la
+   carte de TAMILA en `card` en sombre (0,226). Ce sont des fonds de page : ils prennent celui du panneau, dans les deux
+   thèmes, et tout ce qui s'y accorde (en-têtes collants, fondus, anneaux) suit la variable. Spécificité au-dessus des
+   blocs de thème des familles (0,3,1). Relevé par outils/recette-efferd/fonds-page.mjs. */
+html[data-v2-theme] .v2 .dal.dal {
+  --dal-app: var(--ef-surface);
+  --dal-carte: var(--ef-surface);
+}
+html[data-v2-theme] .v2 .tamp.tamp {
+  --p-fond-2: var(--ef-surface);
+  --p-carte: var(--ef-surface);
+}
+html[data-v2-theme] .v2 .dal-bk.dal-bk {
+  --c-page: var(--ef-surface);
+}
+html[data-v2-theme] .sx .eq-wa-cadre.eq-wa-cadre {
+  background: var(--ef-surface);
+}
+
+/* ——— Répartitions (Pilotage, Terrain) : une valeur longue (« Voie à trancher · 5 problèmes connus ; l'effectif manque
+   pour trancher. ») prenait toute la ligne et réduisait le nom du prospect à « Abc… », ou à rien, l'icône venant alors
+   sur la valeur. La valeur est plafonnée à 55 % de la ligne et passe à la ligne au-delà ; la colonne du nom garde au
+   moins 184 px (96 px de texte, après sa marge de 64 px et son icône). Une valeur courte garde sa largeur. */
+html .v2 .tamp .tamp-rep-ligne.tamp-rep-ligne {
+  grid-template-columns: minmax(184px, 1fr) fit-content(55%);
+}
+html .v2 .tamp .tamp-rep-valeur.tamp-rep-valeur {
+  min-width: 0;
+  white-space: normal;
+}
+/* Dans une carte étroite (les huit chiffres et le terrain à 768 px : 195 px de large), la colonne du nom ne laissait
+   plus rien à la valeur (0 px, un mot par ligne). Sous 360 px, la valeur passe sous sa barre, sur toute la largeur. */
+html .v2 .tamp .tamp-repartition.tamp-repartition {
+  container-type: inline-size;
+}
+@container (max-width: 359.98px) {
+  html .v2 .tamp .tamp-rep-ligne.tamp-rep-ligne {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html .v2 .tamp .tamp-rep-valeur.tamp-rep-valeur {
+    grid-row: auto;
+    grid-column: 1;
+    align-self: start;
+    flex-wrap: wrap;
+  }
+}
+
+/* ——— La restitution, sous 768 px : une ligne de la salle (circuit, problème) garde ses choix à droite (« C'est ça »,
+   « À corriger »), et son titre tombait à 44 px (« Ve… » pour « Vente au comptoir » ; 0 px avant la refonte). Comme
+   les lignes de liste de la référence sur un téléphone, les choix passent sous le titre et le titre prend la ligne. */
+@media (max-width: 768px) {
+  html .v2 .dal .dal-mi-ligne.eq-rst-ligne.eq-rst-ligne {
+    grid-template-columns: [indent] 2px [checkbox] 0px [priority] 16px [status] 16px [title] minmax(0, 1fr) [end-padding] 15px;
+    grid-template-rows: 44px auto;
+    height: auto;
+  }
+  html .v2 .dal .eq-rst-ligne.eq-rst-ligne > .eq-rst-actions {
+    grid-column: title / end-padding;
+    grid-row: 2;
+    justify-self: start;
+    margin-bottom: 8px;
+  }
+}
+
+/* ——— La carte du rendez-vous (audit, compte rendu, réponses, proposition) : son titre et son état (« Chaud · Relu par
+   Teo le sam. 28 nov. ») tiennent sur une ligne quand la carte est large ; sinon l'état passe dessous, et à la ligne
+   s'il le faut. Sans cela, à 390 px, l'état sortait de la carte (titre de 16 px de haut, texte sans retour). */
+html .v2 .eq-audit-carte.eq-audit-carte h3 {
+  flex-wrap: wrap;
+  row-gap: 4px;
+  height: auto;
+  min-height: 16px;
+}
+html .v2 .eq-audit-carte .eq-audit-carte-etat.eq-audit-carte-etat {
+  white-space: normal;
+}
+
+/* ——— Les documents de la fiche (audit, compte rendu, réponses, proposition) sous 768 px : la zone gardait ses 48 px
+   de marge du bureau et le document 40 et 24 px de plus, soit 230 px de texte sur 390. Comme le corps du panneau de la
+   référence (padding 16), la zone est à 16 px des bords et le document s'y aligne. Au-dessus, la colonne de lecture
+   reste celle du bureau. */
+@media (max-width: 768px) {
+  html .eq-v2 .dal .dal-ini-zone.eq-dal-habille.eq-dal-habille {
+    padding: 16px 16px 48px;
+  }
+  html .v2 .eq-audit-ld .lin-projet-texte.lin-projet-texte {
+    padding: 16px 0 32px;
+  }
+}
+/* Les pages d'étape (document de Linear posé seul) : même marge de 16 px sous 768 px. */
+@media (max-width: 768px) {
+  html .v2 .lin-projet-texte.lin-projet-texte {
+    padding-inline: 16px;
+  }
+}
+
+/* Les bulles d'initiales (fiche du client, frise des audits, accueil DALIRO, membres, planning) : le repli d'avatar de
+   la référence (userAvatarFallback, avatarGroupCount), fond muted et texte muted-foreground dans les deux thèmes
+   (4,3:1 en clair, 5,9:1 en sombre). Leur fond était un gris de texte (--dal-t4) ou blanc et leur texte le fond de la
+   carte ou un autre gris, jusqu'à la même couleur des deux côtés une fois rebranchés (1:1, relevé du 12/12). */
+html[data-v2-theme] .v2 :is(.dal-ini-avatar, .dal-tl-avatar, .dal-h-avatar, .lrg-avatar, .fpl-avatar):is(.dal-ini-avatar, .dal-tl-avatar, .dal-h-avatar, .lrg-avatar, .fpl-avatar) {
+  background: var(--ef-muted);
+  color: var(--ef-muted-foreground);
+}
+/* même repli pour les bulles d'initiales des fils de la boîte mail (Plain) : leur fond venait de la couleur du client,
+   rabattue sur un gris de graphique (0,371 en clair), sous un texte presque noir, à 1,9:1 (relevé du 13/12, pages de
+   détail). Les bulles à icône (data-icone) gardent leur dessin sans fond. */
+html[data-v2-theme] .v2 .lin :is(.pf-avatar, .pf-qui-avatar):is(.pf-avatar, .pf-qui-avatar):not([data-icone]) {
+  background: var(--ef-muted);
+  color: var(--ef-muted-foreground);
+}
+
+/* L'orange et le jaune de la famille Linear (dates passées, santé « hors » et « à risque », statut annulé) : les mêmes
+   jetons dans les deux thèmes, comme sur la référence où une couleur d'état garde sa teinte. En sombre, l'orange
+   d'origine (#ff7237) est devenu le rouge de texte (un état bloqué) et le jaune l'ambre de texte ; en clair, lin.css
+   les posait sur l'ambre des badges (amber-500), lisible à 2,1:1 sur une carte (relevé du 12/12). */
+html[data-v2-theme="light"] .v2 .lin.lin {
+  --lin-orange: var(--ef-red-texte);
+  --lin-jaune: var(--ef-amber-texte);
+}
+
+/* Le badge « pas dit » (groupes de l'audit, du compte rendu, du suivi mensuel) et la note d'alerte d'une liste (revue du
+   lundi) prenaient aussi cet orange : ils signalent un point à regarder, pas un blocage. Le badge est celui de la
+   référence pour « Open » (texte amber-500 sur amber-500/10, dans les deux thèmes, à 1,97:1 en clair comme dans la
+   référence) ; la note, un texte, prend l'ambre de texte (600 en clair, 400 en sombre). Les badges gris gardent le
+   leur. */
+html[data-v2-theme] .v2 .lcy-groupe-badge.lcy-groupe-badge:not(.is-gris) {
+  background: color-mix(in oklab, var(--ef-amber) 10%, transparent);
+  color: var(--ef-amber);
+}
+html[data-v2-theme] .v2 .lin .pw-note.pw-note {
+  color: var(--ef-amber-texte);
+}
+
+/* Les cartes vides de la fiche d'un client (« Aucune prochaine action », « Aucun rendez-vous à venir », Fiche.jsx) :
+   le trait tireté d'un état vide de la référence, 1 px `border` (comme .v2-vide). Leur bordure passait par
+   --illustration-line, qui n'existe que dans les illustrations : la déclaration tombait, l'épaisseur revenait à
+   `medium`, et le tireté s'affichait à 3 px (relevé du 12/12). */
+html[data-v2-theme] .sx .sb-upcoming li.eq-carte-vide.eq-carte-vide {
+  border: 1px dashed var(--ef-border);
+}
+
+/* La phrase du client citée sur la page d'une étape (« ce qu'il a dit, avec ses mots », EtapeClient.tsx) : un filet
+   gauche de 1 px à la couleur des bordures, comme le filet des sous-menus de la référence (SidebarMenuSub, border-l).
+   Elle avait 2 px en gris de texte, et la référence n'a aucun trait de plus de 1 px (relevé du 12/12). */
+html[data-v2-theme] .eq-v2 .lin .eq-rdv-phrase.eq-rdv-phrase {
+  border-left: 1px solid var(--ef-border);
+}
+
+/* ——— Audit sur site, trois mises en page reprises au relevé du 12/12 (sous-vues « &poste=… »). */
+/* Les problèmes d'un pôle : comme un tableau de la référence (shadcn Table, dans un cadre qui défile), le tableau
+   garde ses colonnes et défile dans la carte quand elle est étroite. Il réduisait le problème à un mot par ligne et
+   « 40 h par mois » à quatre lignes (390 et 1024 px). Le code, le temps et le poste ne passent plus à la ligne. */
+html .sx .eq-tableau-defile {
+  overflow-x: auto;
+}
+html .sx .eq-tableau-defile > .eq-audit-table.eq-audit-table {
+  min-width: 34rem;
+}
+html .sx .eq-tableau-defile > .eq-audit-table.eq-audit-table :is(th, td):not(:nth-child(2)) {
+  white-space: nowrap;
+}
+/* Une rangée sans icône (« Répondre » sous une brique du socle, BriqueSocle.tsx) : son titre prend la colonne des
+   titres. Il tombait dans celle de l'icône, à 14 px. */
+html .v2 .dal .dal-tk-rangee > .dal-tk-rangee-titre:first-child {
+  grid-column: 2;
+}
+/* L'éditeur des circuits sous 900 px : la barre passe sur deux lignes, mais sa partie droite (« Problèmes et
+   chiffrage », « Plan de mise en place », le bouton du panneau) gardait la largeur d'une ligne et sortait de l'écran
+   à 390 px, le bouton du panneau coupé. Elle passe maintenant à la ligne, elle aussi. */
+@media (max-width: 899px) {
+  html .v2 .lin .pe-barre-droite.pe-barre-droite {
+    flex-shrink: 1;
+    max-width: 100%;
+  }
+}
+
+/* ——— Une variante de bouton est la même dans les deux thèmes (relevé du 12/12, outils/recette-efferd/variantes-app.mjs)
+   Nova dessine chaque variante pour le clair et pour le sombre. Six familles de pages en changeaient d'un thème à
+   l'autre : une même couleur d'origine était traduite en « carte » en sombre et en « fond de page » en clair (les
+   onglets et les pilules de Linear, pleins en sombre et invisibles en clair), ou le contour d'origine ne se voyait que
+   dans un thème (Attio en clair, Plain en sombre). Chacune reprend ici la règle de nova qui lui correspond. */
+
+/* Onglets inactifs (vues des listes, onglets de la fiche et de l'équipe) : sans fond, comme TabsTrigger. L'onglet
+   choisi garde son fond, le survol le sien. */
+html[data-v2-theme] .v2 .dal .dal-onglet.dal-onglet:not([aria-current="page"], [aria-selected="true"], :hover) {
+  background: transparent;
+}
+/* Pilules pleines (« Filtrer », « Options d'affichage », « Aujourd'hui » et « Mois » du planning, commentaires d'une
+   fiche) : le bouton « secondary », fond secondary et survol un cran plus foncé (secondary à 80 %), dans les deux thèmes. */
+html[data-v2-theme] .v2 .dal :is(.dal-rond--plein, .dal-tl-commande, .dal-ini-commentaires):is(.dal-rond--plein, .dal-tl-commande, .dal-ini-commentaires) {
+  background: var(--ef-secondary);
+}
+html[data-v2-theme] .v2 .dal :is(.dal-rond--plein, .dal-tl-commande, .dal-ini-commentaires):is(.dal-rond--plein, .dal-tl-commande, .dal-ini-commentaires):is(:hover, [aria-expanded="true"]) {
+  background: var(--ef-secondary-survol);
+}
+/* « Étapes / Documents / Rendez-vous » d'une fiche (aria-pressed) : le Toggle de nova, sans fond, survol muted, enfoncé
+   accent. */
+html[data-v2-theme] .v2 .dal .dal-ini-segment.dal-ini-segment {
+  background: transparent;
+}
+html[data-v2-theme] .v2 .dal .dal-ini-segment.dal-ini-segment:hover {
+  background: var(--ef-muted);
+}
+html[data-v2-theme] .v2 .dal .dal-ini-segment.dal-ini-segment[aria-pressed="true"] {
+  background: var(--ef-accent);
+}
+/* Boutons d'une vue en tableau (« Tous les clients », « Réglages de la vue ») : le bouton « outline ». Clair : fond
+   background, bord border, ombre xs ; sombre : fond input à 30 %, bord input. Survol muted / input à 50 %. */
+html[data-v2-theme="light"] .v2 .dat-bouton.dat-bouton {
+  --a-bouton-ombre: inset 0 0 0 1px var(--ef-border), 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+html[data-v2-theme="dark"] .v2 .dat-bouton.dat-bouton {
+  --a-bouton-ombre: inset 0 0 0 1px var(--ef-input);
+  --a-fond: var(--ef-input-fond);
+}
+html[data-v2-theme="light"] .v2 .dat-bouton.dat-bouton:not(.dat-bouton-bleu, :disabled, [aria-disabled="true"]):hover {
+  background: var(--ef-muted);
+}
+html[data-v2-theme="dark"] .v2 .dat-bouton.dat-bouton:not(.dat-bouton-bleu, :disabled, [aria-disabled="true"]):hover {
+  background: color-mix(in oklab, var(--ef-input) 50%, transparent);
+}
+/* L'éditeur des circuits (Plain) : en sombre, l'anneau d'origine (bleu nuit à 8 %) ne se voyait pas. Ses boutons
+   (« Problèmes et chiffrage ») et les étapes du panneau prennent l'« outline » sombre : anneau input, fond input à
+   30 %, survol et étape choisie input à 50 %. Le clair a déjà l'anneau border et l'ombre xs. */
+html[data-v2-theme="dark"] .v2 .lin.pe.pe {
+  --pe-ombre: 0 0 0 1px var(--ef-input);
+  --pe-ombre-survol: 0 0 0 1px var(--ef-input);
+}
+html[data-v2-theme="dark"] .v2 .lin :is(.pe-btn:not(.pe-btn--primaire), .pe-element-btn):is(.pe-btn, .pe-element-btn) {
+  background: var(--ef-input-fond);
+}
+html[data-v2-theme="dark"] .v2 .lin :is(.pe-btn:not(.pe-btn--primaire), .pe-element-btn):is(.pe-btn, .pe-element-btn):is(:hover, [aria-pressed="true"]) {
+  background: color-mix(in oklab, var(--ef-input) 50%, transparent);
+}
+/* Les commandes du canevas (zoom, ajuster, raccourcis) : en clair, des carrés secondary un cran plus foncés que le
+   canevas (muted) ; en sombre, elles prenaient la couleur du canevas et disparaissaient. Le même jeton dans les deux. */
+html[data-v2-theme] .v2 .lin .pe-commande.pe-commande:not(:hover) {
+  background: var(--ef-secondary-survol);
+}
+
+/* ——— Le focus : la marque de nova, la même partout (relevé du 12/12, outils/recette-efferd/focus-app.mjs) ———
+   Nova : un bouton ou un champ qui a le focus prend un anneau de 3 px couleur ring à 50 % (et un bord ring) ; tout
+   autre élément, un contour couleur ring à 50 % (couche de base de shadcn : outline-ring/50). Ring est gris. Les
+   familles de pages gardaient leur marque d'origine : le contour de Linear, devenu primary (noir en clair, blanc en
+   sombre), vert ou ambre chez quelques-unes ; l'anneau de 1 + 4 px de Vercel ; le bleu des tâches ; le violet d'une
+   liste de la fiche ; le vert « fait » de Linear sur la puce qui devient un champ. Un contour garde son épaisseur et
+   son retrait ; sa couleur et celle de chaque anneau de focus deviennent celles de nova. */
+html[data-v2-theme] :is(.v2, .ef-coquille, .v2-jetons) :focus-visible:focus-visible:focus-visible:focus-visible {
+  outline-color: color-mix(in oklab, var(--ef-ring) 50%, transparent);
+}
+html[data-v2-theme] :is(.v2, .v2-jetons, .dlg-panneau):is(.v2, .v2-jetons, .dlg-panneau) {
+  --v2-anneau: var(--ef-anneau-focus);
+}
+html[data-v2-theme] .v2 .tamp.tamp :focus-visible:focus-visible,
+html[data-v2-theme] .v2 .tamp.tamp .tamp-tache:has(:focus-visible) {
+  box-shadow: var(--ef-anneau-focus);
+}
+/* les champs des réglages (Linear) et la puce qui devient un champ : bord ring et anneau de 3 px */
+html[data-v2-theme] .v2 :is(.lrg-champ:focus, .lrg-champ:focus-visible, .lrg-select:focus-within).lrg-champ,
+html[data-v2-theme] .v2 :is(.lrg-champ:focus, .lrg-champ:focus-visible, .lrg-select:focus-within).lrg-select {
+  border-color: var(--ef-ring);
+  box-shadow: var(--ef-anneau-focus);
+}
+html[data-v2-theme] .v2 .lcl-saisie.lcl-saisie {
+  box-shadow: 0 0 0 1px var(--ef-ring), 0 0 0 4px color-mix(in oklab, var(--ef-ring) 50%, transparent);
+}
+/* les champs de l'envoi de la restitution (Daliro, bord violet et halo de 22 %) et la recherche des workflows (Plain,
+   bord du menu sans anneau) : le champ de nova, bord ring et anneau de 3 px */
+html[data-v2-theme] .v2 .dal .dal-env-champ.dal-env-champ:focus,
+html[data-v2-theme] .v2 .lin :is(.pw-champ:focus, .pw-champ:focus-visible).pw-champ {
+  border-color: var(--ef-ring);
+  box-shadow: var(--ef-anneau-focus);
+}
+/* les lignes et le canevas qui marquent le focus en dedans (une ligne de workflow, une ligne de liste de la fiche,
+   l'éditeur des circuits) : 2 px en dedans, ring à 50 % */
+html[data-v2-theme] .v2 .lin .pw-ligne.pw-ligne:has(.pw-ligne-lien:focus-visible),
+html[data-v2-theme] .v2 .dal .dal-lp-ligne.dal-lp-ligne:focus-visible::before,
+html[data-v2-theme] .v2 .lin .pe-canevas.pe-canevas:focus-visible {
+  box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--ef-ring) 50%, transparent);
+}
+/* la carte choisie de l'activité (pouls de Linear) : son bord était vert en sombre et `primary` en clair (la même
+   variable, traduite deux fois) ; il prend `primary` dans les deux thèmes, comme une carte de choix cochée de nova
+   (border-primary). Le ring reste au focus. */
+html[data-v2-theme] .v2 .lin .lpu-carte.lpu-carte[data-actif] {
+  border-color: var(--ef-primary);
+}
+
+/* ——— Pages de détail à 390 px (relevé du 13/12, données fictives) ———
+   Les tableaux des écrans d'origine (.eq-table : sociétés d'un groupe, groupes, clients, parcours) sont en colonnes
+   fixes à 100 % : sous 768 px, chaque cellule était tronquée (« Gro… », « Do… »). Leur conteneur défile déjà
+   (.eq-defile) ; comme le tableau de la référence (cellules sur une ligne à leur largeur naturelle, conteneur qui
+   défile en largeur), ils passent en colonnes automatiques et défilent sans rien couper. */
+@media (max-width: 767px) {
+  html .sx .eq-defile > .eq-table.eq-table {
+    table-layout: auto;
+    width: auto;
+    min-width: 100%;
+  }
+  html .sx .eq-defile > .eq-table.eq-table .eq-nom strong {
+    overflow: visible;
+  }
+}
+/* Le fil d'Ariane des pages Linear (documents, skills, réglages) à côté de la date et de deux boutons : sous 640 px de
+   panneau, le lien parent passait sur deux lignes dans ses 24 px et la page courante était coupée (« /livr… »). Le fil
+   de la référence va à la ligne sans couper ses éléments : l'en-tête fait de même, la date et les boutons passent
+   dessous quand la place manque. Sur une ligne, l'en-tête garde ses 44 px. */
+@container principale (max-width: 640px) {
+  html .v2 .lin-tete.lin-tete:has(> .lin-fil + .lin-tete-ronds) {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 44px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    row-gap: 4px;
+  }
+}
+html .v2 .lin-fil-equipe.lin-fil-equipe {
+  white-space: nowrap;
+}
+
+/* ——— La page Activité avec du suivi (relevé du 13/12 : l'instantané n'avait aucune ligne de suivi, ses cartes n'avaient
+   jamais été chargées ; six lignes fictives ont été ajoutées aux données de recette) ——— */
+/* La carte d'une mise à jour ou d'un commentaire : la carte de la référence dans les deux thèmes (fond `secondary` en clair,
+   `secondary` à 50 % en sombre). Son fond suivait `--lin-fond`, le fond de page de Linear, traduit en panneau en sombre et
+   en carte en clair. */
+html[data-v2-theme] .v2 .lin .lpu-carte.lpu-carte {
+  background: var(--ef-card);
+}
+/* Son état (« À faire », « En retard », « Faite le … »), en tête de carte et dans ses propriétés (« État », dernière
+   ligne) : le badge d'état de la référence (Open, Stalled, In Progress), texte de la teinte sur la même teinte à 10 %.
+   En texte ambre posé sur la carte, « À faire » tombait à 2,93:1 en clair. L'échéance garde son rouge de texte. */
+html[data-v2-theme] .v2 .lin :is(.lpu-sante, .lpu-props dd:last-of-type > span[data-teinte]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 2px 8px;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--ef-secondary);
+  color: var(--ef-foreground);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}
+html[data-v2-theme] .v2 .lin :is(.lpu-sante, .lpu-props dd:last-of-type > span)[data-teinte="jaune"] {
+  background: color-mix(in oklab, var(--ef-amber) 10%, transparent);
+  color: var(--ef-amber);
+}
+html[data-v2-theme] .v2 .lin :is(.lpu-sante, .lpu-props dd:last-of-type > span)[data-teinte="rouge"] {
+  background: color-mix(in oklab, var(--ef-red) 10%, transparent);
+  color: var(--ef-red);
+}
+html[data-v2-theme] .v2 .lin :is(.lpu-sante, .lpu-props dd:last-of-type > span)[data-teinte="vert"] {
+  background: color-mix(in oklab, var(--ef-emerald) 10%, transparent);
+  color: var(--ef-emerald);
+}
+html[data-v2-theme] .v2 .lin .lpu-sante.lpu-sante .lin-ic {
+  width: 12px;
+  height: 12px;
+}
+/* La vignette carrée du client, en tête de carte : le fond principal, comme les autres vignettes carrées d'un client.
+   Elle gardait le jaune de Linear (#f2c94c à 22 %), traduit en ambre : « M » à 2,52:1 en clair. */
+html[data-v2-theme] .v2 .lin .lpu-avatar--module.lpu-avatar--module {
+  background: var(--ef-primary);
+  color: var(--ef-primary-foreground);
+}
+/* Les petits boutons du pied de carte (« Voir le détail », « Appel », « Note ») : le bouton outline xs de la référence
+   (h24, 0 6 0 8, rayon 8, 12 px / 500 ; sombre : `input` à 30 % et bordure `input` ; clair : `background` et bordure
+   `border`). Leur fond, `--lin-pastille`, valait le fond de la carte en clair : le bouton s'effaçait. */
+html[data-v2-theme] .v2 .lin .lpu-bouton-bulle.lpu-bouton-bulle {
+  gap: 4px;
+  height: 24px;
+  min-width: 24px;
+  padding: 0 6px 0 8px;
+  border: 1px solid var(--ef-input);
+  border-radius: 8px;
+  background: color-mix(in oklab, var(--ef-input) 30%, transparent);
+  color: var(--ef-foreground);
+  font-size: 12px;
+  font-weight: 500;
+}
+html[data-v2-theme] .v2 .lin .lpu-bouton-bulle.lpu-bouton-bulle:hover {
+  background: color-mix(in oklab, var(--ef-input) 50%, transparent);
+  color: var(--ef-foreground);
+}
+html[data-v2-theme="light"] .v2 .lin .lpu-bouton-bulle.lpu-bouton-bulle {
+  border-color: var(--ef-border);
+  background: var(--ef-background);
+}
+html[data-v2-theme="light"] .v2 .lin .lpu-bouton-bulle.lpu-bouton-bulle:hover {
+  background: var(--ef-muted);
+}
+html[data-v2-theme] .v2 .lin .lpu-bouton-bulle.lpu-bouton-bulle svg {
+  width: 12px;
+  height: 12px;
+  color: var(--ef-muted-foreground);
+}
+/* L'auteur d'une carte (« PT ») : le repli d'avatar de la référence, comme les autres bulles d'initiales (fond muted,
+   texte muted-foreground). Il gardait le gris plein de Linear, texte blanc. */
+html[data-v2-theme] .v2 .lin .lpu-avatar.lpu-avatar:not(.lpu-avatar--module) {
+  background: var(--ef-muted);
+  color: var(--ef-muted-foreground);
+}

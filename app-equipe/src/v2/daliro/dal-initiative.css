@@ -1,0 +1,800 @@
+/* ══════════════════════════════════════════════════════════════════════
+   DALIRO › fiche d'un chantier — Linear, page d'une Initiative, au 1:1
+   (01/11/2026). Relevé : docs/refonte-metiers/releves/linear-initiative.md.
+   Le corps garde les briques lit- (../lin/linear-initiative.css, non
+   touché), recolorées par le pont de ./dal.css ; ce fichier pose l'en-tête
+   de Linear et ramène dans la carte ce que la page posait à plat.
+
+   Repères (px CSS) :
+     fil         « Chantiers » a 24 de haut, r 8, padding 0 5 0 4, 13/500
+                 secondaire ; « › » 13/500 tertiaire ; l'icône (16) et le nom
+                 dans un a r 6, padding 2 4, marge −2 −4
+     à droite    « copier le lien » 24×24, puis ronds de 28, écart 4
+     onglets     écart 4 ; « nouvelle vue » 28, icône quaternaire
+   ══════════════════════════════════════════════════════════════════════ */
+
+.v2 .dal.dal-fc .lin.lit {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.v2 .dal.dal-fc .lit-corps {
+  overflow: auto;
+}
+.v2 .dal.dal-fc .lit-volet {
+  top: 0;
+  max-height: 100%;
+}
+.v2 .dal .dal-fc-fil {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  height: 28px;
+  padding-left: 10px;
+  margin-right: 8px;
+}
+.v2 .dal .dal-fc-fil-lien {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 5px 0 4px;
+  margin-left: -4px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--dal-t2);
+}
+.v2 .dal .dal-fc-fil-lien:hover {
+  background: var(--dal-survol-onglet);
+}
+.v2 .dal .dal-fc-fil-sep {
+  padding: 0 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--dal-t3);
+}
+.v2 .dal .dal-fc-fil-ici {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 2px 4px;
+  margin: -2px 0 -2px -4px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--dal-t2);
+}
+.v2 .dal .dal-fc-fil-ici svg {
+  flex: none;
+}
+.v2 .dal .dal-fc-fil-ici span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.v2 .dal .dal-rond.dal-fc-24 {
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+}
+.v2 .dal .dal-fc-ligne2 {
+  gap: 4px;
+}
+.v2 .dal .dal-fc-vue svg {
+  color: var(--dal-t4);
+}
+
+/* la vue montée pour les seules fenêtres des gestes de l'en-tête : rien d'autre ne s'affiche
+   que l'avis « C'est fait » ou l'erreur, en tête de la zone */
+.v2 .dal .dal-fc-gestes {
+  position: relative;
+  z-index: 6;
+  height: 0;
+  /* 06/11/2026 — son contenu (le cadre de Habille) débordait au-dessus de la page et
+     prenait les clics : on ne pouvait plus écrire dans le composeur de l'onglet
+     Activité. Transparent aux clics, sauf l'avis qu'il affiche ; ses fenêtres
+     s'ouvrent ailleurs, en surcouche. */
+  pointer-events: none;
+}
+.v2 .dal .dal-fc-gestes .esp-dossier:empty {
+  display: none;
+}
+.v2 .dal .dal-fc-gestes .esp-dossier:not(:empty) {
+  padding: 8px 16px 0;
+  pointer-events: auto;
+}
+
+/* onglet Lots (Projects) : « Add filter » et « Display options » à gauche du bouton du volet,
+   écart 6 (relevé : 1328, 1362, 1396) */
+.v2 .dal .dal-fc-outils {
+  display: inline-flex;
+  gap: 6px;
+  margin-right: 6px;
+}
+.v2 .dal .dal-fc-outils .dal-rond {
+  position: relative;
+}
+
+/* les onglets (vues comprises) défilent de côté quand ils ne tiennent pas (390, 768) ;
+   les boutons de droite restent en vue, comme chez Linear dont les onglets passent dessous */
+.v2 .dal .dal-fc-onglets {
+  display: flex;
+  flex: 0 1 auto;
+  gap: 4px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.v2 .dal .dal-fc-onglets::-webkit-scrollbar {
+  display: none;
+}
+.v2 .dal .dal-fc-onglets > * {
+  flex: none;
+}
+
+/* ——— Terrain et Réception : la boîte de CASHD › Débiteurs (05/11/2026, choix de Teo) ———
+   Gabarit lin-boite- de ../lin/lin.css (Inbox de Linear) : colonne de liste de 400, trait à droite,
+   tête de 44 ; lignes de 55 (avatar 32, deux lignes 13/500 et 12/450, date et état à droite) ;
+   le reste de la largeur pour le détail de l'élément choisi. Les parties du chantier s'y suivent,
+   chacune sous un titre 12/500 et ses gestes en ronds de 24 ; leurs groupes en intitulés repliables. */
+.v2 .dal.dal-fc .lit-corps.dal-boite-corps {
+  overflow: hidden;
+}
+.v2 .dal .dal-boite {
+  height: 100%;
+  min-height: 0;
+}
+.v2 .dal .dal-boite-liste {
+  min-height: 0;
+  overflow-y: auto;
+}
+.v2 .dal .dal-boite-liste > .lin-tete {
+  z-index: 3;
+  background: var(--lin-fond);
+}
+.v2 .dal .dal-boite-liste > .lit-vide {
+  padding: 16px 17px;
+  text-align: left;
+}
+.v2 .dal .lit-gestes.dal-boite-partie {
+  max-width: none;
+  margin: 0;
+  padding: 4px 0 8px;
+}
+.v2 .dal .dal-boite-partie .resa.esp .esp-dossier {
+  gap: 0;
+}
+.v2 .dal .dal-boite-partie + .dal-boite-partie {
+  border-top: 0.5px solid var(--lin-trait);
+}
+.v2 .dal .lvp-boite-partie + .lvp-boite-partie {
+  margin-top: 4px;
+}
+.v2 .dal .lvp-boite-tete {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 4px 12px 0 17px;
+}
+.v2 .dal .lvp-boite-titre {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--lin-texte);
+  white-space: nowrap;
+}
+.v2 .dal .lvp-boite-compte {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 450;
+  color: var(--lin-second);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.v2 .dal .lvp-boite-gestes {
+  margin-left: auto;
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+/* les gestes d'une partie, dans une colonne de 400 : des ronds de 24, le libellé en infobulle */
+.v2 .dal .lvp-boite-gestes :is(button, a) {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  padding: 0;
+  justify-content: center;
+  gap: 0;
+  font-size: 0;
+  border-radius: 9999px;
+}
+.v2 .dal .lvp-boite-gestes :is(button, a) svg {
+  width: 14px;
+  height: 14px;
+}
+.v2 .dal .lvp-boite-partie > :is(.lvp-vide, .lvp-avis, .lvp-resume, p) {
+  margin: 4px 17px 8px;
+}
+.v2 .dal .lvp-boite-liste,
+.v2 .dal .lvp-boite-liste ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.v2 .dal .lvp-boite-groupe-tete {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  height: 28px;
+  padding: 0 17px 0 13px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 450;
+  color: var(--lin-second);
+  text-align: left;
+  cursor: pointer;
+}
+.v2 .dal .lvp-boite-groupe-tete:hover {
+  color: var(--lin-texte);
+}
+.v2 .dal .lvp-boite-groupe-tete svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.15s;
+}
+.v2 .dal .lvp-boite-groupe-tete[aria-expanded="false"] svg {
+  transform: rotate(-90deg);
+}
+.v2 .dal .lvp-boite-groupe-compte {
+  font-variant-numeric: tabular-nums;
+}
+.v2 .dal .lvp-boite-ligne {
+  width: 100%;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.v2 .dal .lvp-boite-ligne[data-actif] .lin-boite-l1 {
+  color: var(--lin-texte);
+}
+.v2 .dal .lin-boite-ligne.lvp-boite-ligne .lin-boite-l1 {
+  color: var(--lin-texte);
+}
+.v2 .dal .lin-boite-ligne.lvp-boite-ligne .lin-boite-l1 b {
+  font-weight: 450;
+  color: var(--lin-second);
+}
+.v2 .dal .lvp-boite-avatar {
+  color: var(--lin-second);
+}
+.v2 .dal .lvp-boite-avatar svg {
+  width: 16px;
+  height: 16px;
+}
+.v2 .dal .lvp-boite-avatar .lvp-icone-teinte {
+  display: inline-flex;
+}
+/* l'état, sous la date : la pastille ramenée à son point et son mot, 11/450 */
+.v2 .dal .lvp-boite-etat {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  max-width: 150px;
+  overflow: hidden;
+}
+.v2 .dal .lvp-boite-etat .lmi-pilule {
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  font-size: 11px;
+  font-weight: 450;
+  color: var(--lin-second);
+  white-space: nowrap;
+}
+.v2 .dal .dal-boite-detail {
+  min-height: 0;
+  overflow-y: auto;
+}
+.v2 .dal .dal-boite-cible:not(:empty) {
+  padding: 16px;
+}
+.v2 .dal .dal-boite-cible .lvp-detail {
+  width: auto;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.v2 .dal .dal-boite-repos {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.v2 .dal .dal-boite-vide {
+  flex: 0 0 auto;
+  padding: 64px 24px 32px;
+  text-align: center;
+}
+.v2 .dal .dal-boite-vide svg {
+  width: 48px;
+  height: 48px;
+}
+.v2 .dal .lit-gestes.dal-boite-questions {
+  width: min(640px, 100%);
+  max-width: none;
+  margin: 0 auto;
+  padding: 0 24px 48px;
+}
+
+/* ——— Argent : le tableau de bord de CASHD (05/11/2026, choix de Teo) ———
+   Gabarit lin-projet- (texte 805 à 71 du bord, tuile 36, titre 24/600, phrase 15/450, propriétés
+   en pastilles, carte « À faire » lin-maj, barres lin-tranche, listes de 36) et cartes de droite
+   de 388 (Propriétés, Parcours, courbe). Le détail de l'élément choisi se pose en tête de droite. */
+.v2 .dal.dal-fc .lit-corps.dal-ag-corps {
+  overflow-y: auto;
+}
+.v2 .dal .dal-ag {
+  min-height: 100%;
+}
+.v2 .dal .dal-ag .lin-projet-h2 {
+  margin: 32px 0 8px;
+}
+.v2 .dal .dal-ag .lin-tranche-nom {
+  flex: 0 0 220px !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.v2 .dal .dal-ag-droite {
+  position: sticky;
+  top: 8px;
+  margin-top: 8px;
+}
+.v2 .dal .dal-ag-cible:empty {
+  display: none;
+}
+.v2 .dal .dal-ag-cible .lvp-detail {
+  width: auto;
+}
+.v2 .dal .dal-ag-lien {
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--lin-texte);
+  text-align: left;
+  cursor: pointer;
+}
+.v2 .dal .dal-ag-lien[data-actif] {
+  background: var(--lin-survol);
+}
+.v2 .dal .dal-ag-lien-titre {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.v2 .dal .dal-ag-icone {
+  flex: none;
+  color: var(--lin-second);
+}
+.v2 .dal .dal-ag-etat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 450;
+  white-space: nowrap;
+}
+.v2 .dal .dal-ag-etat .dal-ag-point {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.v2 .dal .dal-ag-citation dt button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.v2 .dal .dal-ag-citation dt button:hover {
+  color: var(--lin-texte);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.v2 .dal .lin-maj-pied-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.v2 .dal .lit-gestes.dal-ag-heures {
+  max-width: 805px;
+  margin: 40px 0 0;
+  padding: 0;
+}
+@media (max-width: 767px) {
+  .v2 .dal .dal-ag-droite {
+    position: static;
+  }
+}
+.v2 .dal .dal-ag .lin-projet-texte > .lin-maj-texte.lin-maj-gris {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--lin-second);
+}
+/* étroit : le tableau de bord passe en une colonne, les cartes sous le texte (comme CASHD) */
+.v2 .dal.dal-fc .lit-corps.dal-ag-corps {
+  display: block;
+}
+.v2 .dal .dal-ag {
+  width: 100%;
+  min-width: 0;
+}
+@media (max-width: 1100px) {
+  .v2 .dal .dal-ag {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .v2 .dal .dal-ag .lin-projet-texte {
+    padding: 32px 16px 24px;
+  }
+  .v2 .dal .dal-ag .lin-projet-texte > * {
+    max-width: 100%;
+  }
+  .v2 .dal .dal-ag-droite {
+    position: static;
+    width: auto;
+    margin: 0 8px 32px;
+  }
+  .v2 .dal .dal-ag .lin-tranche-nom {
+    flex-basis: 130px !important;
+  }
+}
+
+/* 06/11/2026 — Argent : le Pilotage de Tamila (ArgentPilotage.tsx, tamp-pilotage.css) ;
+   seuls les avis du pointage sont à nous */
+
+/* 06/11/2026 — Teo : « la couleur est encore trop grisâtre, pas comme toutes les pages de Daliro ».
+   Les jetons de Plain (gris violacé #1a191b, cartes blanches en clair) cèdent la place à ceux de
+   Daliro (dal.css) : le fond de la fiche (--dal-carte, celui de l'Aperçu), ses textes, ses bords,
+   ses boutons et ses menus. Les graphiques gardent leurs couleurs ; leur bleu prend le violet de Daliro. */
+.v2 .dal .tamp.dal-ap {
+  --p-carte: var(--dal-carte);
+  --p-fond-1: var(--dal-bouton);
+  --p-fond-2: var(--dal-carte);
+  --p-texte-1: var(--dal-t1);
+  --p-texte-2: var(--dal-t3);
+  --p-icone-1: var(--dal-t3);
+  --p-icone-2: var(--dal-t4);
+  --p-remplir-1: var(--dal-inactif);
+  --p-remplir-2: var(--dal-bouton);
+  --p-remplir-3: var(--dal-actif);
+  --p-bord-1: var(--dal-carte-bord);
+  --p-bord-2: var(--dal-carte-bord);
+  --p-bord-3: var(--dal-puce-bord);
+  --p-moyenne: var(--dal-menu-bord);
+  --p-vide: var(--dal-t4);
+  --p-non: var(--dal-t4);
+  --p-pastille-fond: var(--dal-bouton);
+  --p-pastille-bord: var(--dal-puce-bord);
+  --p-menu-ombre: var(--dal-menu-ombre);
+  --p-bouton-ombre: var(--dal-carte-ombre);
+  --p-barre-pic: var(--dal-violet);
+  --p-bleu-plein: var(--dal-violet);
+  background: var(--dal-carte);
+  color: var(--dal-t1);
+}
+.v2 .dal .tamp.dal-ap .tamp-menu {
+  background: var(--dal-menu);
+  border: 0.5px solid var(--dal-menu-bord);
+  color: var(--dal-menu-texte);
+}
+.v2 .dal .tamp.dal-ap .tamp-menu-option:hover {
+  background: var(--dal-menu-survol);
+}
+.v2 .dal .dal-ap-avis {
+  display: grid;
+  gap: 4px;
+  padding: 12px 0 0;
+}
+.v2 .dal .dal-ap-avis p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+}
+.v2 .dal .dal-ap-avis p[data-ton="vert"] { color: #1bd379; }
+.v2 .dal .dal-ap-avis p[data-ton="ambre"] { color: #e8a400; }
+.v2 .dal .dal-ap-avis p[data-ton="rouge"] { color: #e33d3d; }
+
+/* 06/11/2026 — Terrain : la conversation avec Daliro, façon Claude (QuestionsDaliro.tsx).
+   Colonne de 680 centrée ; la question en bulle à droite, la réponse en texte libre
+   à gauche ; le champ arrondi collé en bas du volet. */
+.v2 .dal .dal-boite-conversation[hidden] {
+  display: none;
+}
+.v2 .dal .dal-cv {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 100%;
+}
+.v2 .dal .dal-cv-tete {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 44px;
+  padding: 0 16px;
+  border-bottom: 0.5px solid var(--lin-trait);
+  background: var(--lin-fond);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--dal-t2);
+}
+.v2 .dal .dal-cv-tete > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.v2 .dal .dal-cv-outil {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--dal-t3);
+  cursor: pointer;
+}
+.v2 .dal .dal-cv-outil:hover:not(:disabled) {
+  background: var(--dal-survol);
+  color: var(--dal-t1);
+}
+.v2 .dal .dal-cv-outil:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.v2 .dal .dal-cv-fil {
+  flex: 1;
+  width: min(680px, 100%);
+  margin: 0 auto;
+  padding: 32px 24px 16px;
+}
+.v2 .dal .dal-cv-echange + .dal-cv-echange {
+  margin-top: 32px;
+}
+.v2 .dal .dal-cv-question {
+  width: fit-content;
+  max-width: 85%;
+  margin: 0 0 20px auto;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: var(--dal-survol);
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--dal-t1);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.v2 .dal .dal-cv-reponse {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.v2 .dal .dal-cv-marque {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-top: -2px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--dal-violet) 18%, transparent);
+  color: var(--dal-violet);
+}
+.v2 .dal .dal-cv-marque[data-actif] {
+  animation: dal-cv-pouls 1.4s ease-in-out infinite;
+}
+@keyframes dal-cv-pouls {
+  50% {
+    opacity: 0.45;
+  }
+}
+.v2 .dal .dal-cv-reponse-corps {
+  flex: 1;
+  min-width: 0;
+}
+.v2 .dal .dal-cv-texte {
+  margin: 0;
+  font-size: 14px;
+  line-height: 23px;
+  color: var(--dal-t1);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.v2 .dal .dal-cv-curseur {
+  display: inline-block;
+  width: 7px;
+  height: 15px;
+  margin-left: 2px;
+  vertical-align: -2px;
+  border-radius: 2px;
+  background: var(--dal-t2);
+  animation: dal-cv-pouls 1s steps(2, start) infinite;
+}
+.v2 .dal .dal-cv-attente {
+  margin: 0;
+  font-size: 14px;
+  line-height: 23px;
+  color: var(--dal-t3);
+  animation: dal-cv-pouls 1.4s ease-in-out infinite;
+}
+.v2 .dal .dal-cv-outils {
+  display: flex;
+  gap: 4px;
+  margin: 8px 0 0 -8px;
+}
+.v2 .dal .dal-cv-accueil {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 48px 0 24px;
+  text-align: center;
+}
+.v2 .dal .dal-cv-logo {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--dal-violet) 18%, transparent);
+  color: var(--dal-violet);
+}
+.v2 .dal .dal-cv-titre {
+  margin: 6px 0 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: -0.2px;
+  color: var(--dal-t1);
+}
+.v2 .dal .dal-cv-sous {
+  max-width: 480px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--dal-t3);
+}
+.v2 .dal .dal-cv-suggestions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  margin-top: 18px;
+}
+.v2 .dal .dal-cv-suggestion {
+  padding: 12px 14px;
+  border: 0.5px solid var(--dal-carte-bord);
+  border-radius: 12px;
+  background: var(--dal-carte);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 450;
+  line-height: 19px;
+  color: var(--dal-t2);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.v2 .dal .dal-cv-suggestion:hover {
+  background: var(--dal-survol);
+  color: var(--dal-t1);
+}
+.v2 .dal .dal-cv-bas {
+  position: sticky;
+  bottom: 0;
+  width: min(680px, 100%);
+  margin: 0 auto;
+  padding: 12px 24px 16px;
+  background: linear-gradient(to bottom, transparent, var(--lin-fond) 14px);
+}
+.v2 .dal .dal-cv-saisie {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 8px 8px 8px 16px;
+  border: 0.5px solid var(--dal-carte-bord);
+  border-radius: 20px;
+  background: var(--dal-carte);
+  box-shadow: var(--dal-carte-ombre);
+  cursor: text;
+  transition: border-color 0.15s ease;
+}
+.v2 .dal .dal-cv-saisie:focus-within {
+  border-color: var(--dal-t4);
+}
+.v2 .dal .dal-cv-champ {
+  flex: 1;
+  min-width: 0;
+  min-height: 30px;
+  max-height: 200px;
+  padding: 5px 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--dal-t1);
+  resize: none;
+  outline: none;
+}
+.v2 .dal .dal-cv-champ::placeholder {
+  color: var(--dal-t3);
+}
+.v2 .dal .dal-cv-envoi {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--dal-violet);
+  color: #fff;
+  cursor: pointer;
+}
+.v2 .dal .dal-cv-envoi:disabled {
+  background: var(--dal-survol);
+  color: var(--dal-t4);
+  cursor: default;
+}
+.v2 .dal .dal-cv-mention {
+  margin: 8px 0 0;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--dal-t4);
+  text-align: center;
+}
+@media (max-width: 767px) {
+  .v2 .dal .dal-cv-suggestions {
+    grid-template-columns: 1fr;
+  }
+  .v2 .dal .dal-cv-fil,
+  .v2 .dal .dal-cv-bas {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v2 .dal .dal-cv-marque[data-actif],
+  .v2 .dal .dal-cv-curseur,
+  .v2 .dal .dal-cv-attente {
+    animation: none;
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "omega-app-equipe",
+  "private": true,
+  "version": "0.4.0",
+  "description": "L'app interne d'Omega : clients, suivi, agenda. Bundle statique, fenêtre Mac et connecteur Claude, indépendants du site.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "styles": "python3 outils/extraire-css.py",
+    "icones": "python3 outils/generer-icones.py",
+    "icone-mac": "python3 outils/icone.py",
+    "mac": "zsh mac/construire.sh",
+    "mac:installer": "zsh mac/construire.sh --installer"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.120.0",
+    "lucide-react": "1.39.0",
+    "react": "19.3.1",
+    "react-aria-components": "1.21.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

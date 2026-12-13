@@ -1,0 +1,3 @@
+Cal Sans VF (polices/CalSansVF.woff2) : la police de Cal.com, sous licence SIL Open Font License 1.1
+(https://github.com/calcom/font). Reprise telle quelle de components/espace2/daliro/polices/ (pegase-site,
+origin/main), où la page Équipes de Daliro et l'Agenda de Mon espace la posent (--font-dal-cal).

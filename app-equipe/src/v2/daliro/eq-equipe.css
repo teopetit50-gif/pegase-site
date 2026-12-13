@@ -1,0 +1,20 @@
+/* La section Équipe (./PlanningEquipe.tsx, ../lin/MembresEquipe.tsx, 06/12/2026) : les seules retouches aux pages
+   d'espace2 qu'elle reprend. Le reste vient tel quel de ../lin/float-planning.css et ../lin/linear-reglages.css. */
+
+/* ——— le planning remplit la colonne sous la barre du haut ; sa zone défile seule (Float) ———
+   Dans espace2, la zone retranchait aussi l'en-tête de 88 px de la fiche chantier : ici il n'y en a pas. */
+.v2 .lin.eq-planning {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.v2 .lin.eq-planning .fpl-zone {
+  height: auto;
+  min-height: 0;
+}
+/* sous un associé, le rôle liste ses étapes du parcours, plus long que le rôle d'un intervenant de Daliro : la colonne
+   garde ses 258 px (sans min-width, un flex item s'élargit à son texte et décale les lignes) et le rôle s'arrête en « … » */
+.v2 .lin.eq-planning .fpl-personne {
+  min-width: 0;
+}

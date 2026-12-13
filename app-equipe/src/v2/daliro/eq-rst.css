@@ -1,0 +1,144 @@
+/* La restitution (./RestitutionEquipe.tsx) : les seules retouches aux pages d'espace2 qu'elle reprend (« À faire » de
+   Daliro pour la salle, la page d'un devis pour le support). Le reste vient tel quel de dal-mes.css, dal-ticket.css,
+   dal-envoi.css et eq-syn.css. */
+
+/* ——— la salle : la ligne d'« À faire », avec des choix à droite à la place de la date ——— */
+.v2 .dal .dal-mi-ligne.eq-rst-ligne {
+  grid-template-columns: [indent] 8px [checkbox] 18px [priority] 0 [identifier] 55px [status] 16px [title] minmax(0, 1fr) [createdAt] auto [end-padding] 18px;
+}
+.v2 .dal .eq-rst-ligne .dal-mi-id {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* la page copiée coupe les clics des cellules (toute la ligne y est un lien) : ici les choix et les champs restent actifs */
+.v2 .dal .dal-mi .dal-mi-ligne.eq-rst-ligne > .eq-rst-actions {
+  pointer-events: auto;
+}
+.v2 .dal .eq-rst-ligne .dal-mi-nom {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.v2 .dal .eq-rst-tronque {
+  min-width: 0;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.v2 .dal .eq-rst-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+/* les choix : le segmenté de Daliro (dal-bk-segment, ./dal-bookings.css), ses variables reprises de sa page ; le choix
+   pressé porte aria-current="page", comme l'onglet courant de l'original, et en prend le style */
+.v2 .dal .eq-rst-segment {
+  --c-seg: rgb(26 26 26 / 0.04);
+  --c-seg-ind: #fff;
+  --c-seg-inactif: oklab(0.522 0 0 / 0.72);
+  --c-fort: #262626;
+  height: 26px;
+}
+html:not([data-v2-theme="light"]) .v2 .dal .eq-rst-segment {
+  --c-seg: rgb(255 255 255 / 0.04);
+  --c-seg-ind: rgb(255 255 255 / 0.08);
+  --c-seg-inactif: rgb(129 129 129 / 0.72);
+  --c-fort: #f5f5f5;
+}
+.v2 .dal .eq-rst-segment > button {
+  height: 22px;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.v2 .dal .eq-rst-segment > button:not([aria-current="page"]) {
+  background: none;
+}
+/* la case « Choisir » d'« À faire » reste visible : c'est le choix du lot 1 */
+.v2 .dal .eq-rst-ligne .dal-mi-case {
+  opacity: 1;
+}
+/* les champs : celui de l'envoi d'un devis (dal-env-champ), à largeur fixe dans la ligne */
+.v2 .dal .eq-rst-actions .dal-env-champ {
+  flex: none;
+}
+.v2 .dal .eq-rst-qui {
+  width: 140px;
+}
+.v2 .dal .eq-rst-jour {
+  width: 132px;
+  color-scheme: light dark;
+}
+/* la correction d'un circuit, la note d'un problème, ses mots : une ligne sous la ligne, alignée sur le titre */
+.v2 .dal .eq-rst-sous {
+  display: flex;
+  padding: 0 18px 8px 121px;
+}
+.v2 .dal .eq-rst-env {
+  margin-left: 0;
+}
+
+/* ——— le support : la page d'un devis, à projeter ——— */
+/* en plein écran, la page prend le fond de Daliro (la classe .dal de dal.css, posée sur elle) */
+.v2 .dal .eq-rst-tk[data-plein] {
+  margin: 0;
+}
+.v2 .dal .eq-rst-tk[data-plein] .dal-tk-principal {
+  max-width: 820px;
+}
+.v2 .dal .eq-rst-tk[data-plein] .dal-tk-proprietes {
+  display: none;
+}
+.v2 .dal .eq-syn-carte ol {
+  margin: 0 0 8px;
+  padding-left: 20px;
+}
+/* les listes du support se lisent de loin : puces et numéros visibles (la remise à zéro de la page copiée les ôte) */
+.v2 .dal .eq-rst-tk .eq-syn-carte ul,
+.v2 .dal .eq-rst-tk .eq-rst-lot-problemes {
+  list-style: disc;
+}
+.v2 .dal .eq-rst-tk .eq-syn-carte ol {
+  list-style: decimal;
+}
+.v2 .dal .eq-rst-etapes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.v2 .dal .eq-rst-num {
+  justify-content: center;
+}
+/* les problèmes : le titre se coupe, la source se lit au survol */
+.v2 .dal .eq-rst-probleme .dal-tk-rangee-titre {
+  min-width: 0;
+}
+.v2 .dal .eq-rst-lot {
+  list-style: none;
+}
+.v2 .dal .eq-rst-lot-problemes {
+  margin: 0 0 6px;
+  padding: 0 8px 0 78px;
+}
+
+/* 1024 (menu de la fiche ouvert) : le titre et les choix d'abord ; les puces se lisent au survol du titre */
+@media (max-width: 1180px) {
+  .v2 .dal .eq-rst-ligne .dal-mi-puces {
+    display: none;
+  }
+  .v2 .dal .eq-rst-qui {
+    width: 110px;
+  }
+}
+
+/* le nom d'un lot se lit en entier : la rangée s'agrandit au lieu de couper */
+.v2 .dal .eq-rst-lot .dal-tk-rangee {
+  height: auto;
+  min-height: 36px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+.v2 .dal .eq-rst-lot .dal-tk-rangee-titre {
+  white-space: normal;
+}

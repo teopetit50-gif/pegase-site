@@ -1,0 +1,633 @@
+/* ══════════════════════════════════════════════════════════════════════
+   Omega Équipe dans la coquille d'espace2 (05/12/2026)
+
+   Les feuilles d'espace2 (./espace2/espace2.css, ./espace2/client.css)
+   sont reprises telles quelles. Les couleurs des feuilles de l'app
+   (styles/*.css) sont rebranchées sur les jetons d'espace2 à la
+   construction (outils/habillage-v2.mjs). Cette feuille ne fait que le
+   reste : la police Geist, la place des écrans de l'app dans la colonne
+   principale, la zone des feux dans la fenêtre du Mac, et les cadenas
+   « à venir ». Tout est sous `.eq-v2` (la racine de la coquille).
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* Geist (SIL Open Font License, polices/Geist-LICENCE.txt), la police d'espace2 */
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../../polices/Geist-Variable.woff2") format("woff2");
+}
+html {
+  --font-geist: "Geist";
+}
+
+/* la racine de l'app (.sx) pose Google Sans en 500 : la coquille reprend la graisse d'espace2 */
+.sx .eq-v2 {
+  font-weight: 400;
+}
+
+/* ——— les écrans de l'app : ils remplissent la colonne principale sous la barre du haut et défilent eux-mêmes,
+   comme dans l'ancienne fenêtre (la vue WhatsApp du Mac et l'agenda comptent sur cette hauteur fixe) ——— */
+.eq-v2 .eq-ecran {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - 48px);
+  min-height: 0;
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--v2-gray-1000);
+}
+.eq-v2 .eq-ecran > .sb-record-bar {
+  flex: none;
+}
+/* 07/12/2026 : une page d'espace2 posée dans l'écran (« À valider ») garde son margin: 0 auto ;
+   dans cette colonne flex, des marges auto empêchent l'étirement, et la page se ramassait
+   au milieu à la largeur de son texte. Elle prend toute la largeur, comme dans espace2. */
+.eq-v2 .eq-ecran > .v2-page {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ——— les cadenas « à venir » (pages et modules d'espace2 sans équivalent dans l'app) ——— */
+.eq-v2 .eq-a-venir,
+.v2-jetons .eq-a-venir {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--v2-gray-700);
+}
+/* un document pas encore rangé : sa place dans le volet, en gris (la page dit comment le demander) */
+.eq-v2 .v2-lien[data-vide]:not([aria-current="page"]) {
+  color: var(--v2-gray-700);
+}
+/* 07/12/2026 : de même dans le sélecteur en tête d'une page du client (une vue pas encore rangée garde sa place, en gris) */
+.eq-v2 .dal .dal-onglet[data-vide]:not([aria-current="page"]),
+.eq-v2 .lin .lin-onglets .v2-btn[data-vide]:not([aria-current="page"]) {
+  color: var(--v2-gray-700);
+}
+/* l'initiale du client dans la portée */
+.eq-v2 .eq-portee-initiale {
+  width: 18px;
+  height: 18px;
+  font-size: 10px;
+}
+
+/* ——— la fenêtre du Mac : les feux (fermer, réduire, agrandir) sont posés par la fenêtre en haut à gauche,
+   à 13, 33 et 53 px (mac/OmegaEquipe.swift) ; le rail descend pour leur laisser la place ——— */
+.eq-natif .v2-rail-int {
+  padding-top: 40px;
+}
+.eq-natif .v2-haut,
+.eq-natif .v2-laterale-haut {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ——— l'assistant et l'aide : de simples paragraphes dans la bulle ——— */
+.eq-assistant {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+}
+.eq-assistant p {
+  margin: 0;
+}
+.eq-assistant .v2-btn {
+  justify-self: start;
+}
+
+/* ——— le résumé du jour garde le dégradé d'Omega : son texte reste blanc sur ses pastilles sombres ——— */
+.eq-v2 .eq-resume-titre,
+.eq-v2 .eq-resume-contenu > p {
+  color: #fff;
+}
+
+/* ——— Inter (SIL Open Font License, polices/Inter-LICENCE.txt) : la police des pages de Daliro (dal.css : --font-v2-inter,
+   posée dans espace2 par next/font) ——— */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../../polices/Inter-latin-Variable.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../../polices/Inter-latin-ext-Variable.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+html {
+  --font-v2-inter: "Inter";
+}
+
+/* ——— la fiche client sur la fiche d'un chantier de Daliro (src/v2/daliro/FicheClient.tsx) : les écrans de l'app
+   (suivi, rendez-vous, pièces, documents d'étape) posés dans la zone de la page, comme ChantierVue habillé ——— */
+.eq-v2 .dal .dal-ini-zone.eq-dal-habille {
+  padding: 16px 48px 48px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.eq-v2 .dal .eq-dal-modifier {
+  margin: 4px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.eq-v2 .dal .eq-dal-lien {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.eq-v2 .dal .eq-dal-lien[data-rouge] {
+  color: var(--dal-rouge);
+}
+
+/* Placement de l'aperçu (07/12/2026, Teo : « les fiches clients, ça s'affiche toujours en 700 pixels droit. Il faut que
+   ce soit plus espacé… étalé sur tout le truc. On garde exactement le même design, c'est juste redisposé »). La colonne
+   de Linear (805 au centre) laissait l'écran vide et obligeait à défiler. Mesuré sur la zone de la page (volet ouvert
+   ou non) : dès 840 px, la colonne prend toute la largeur, les propriétés et les étapes côte à côte, puis la dernière
+   nouvelle et la description côte à côte dessous ; dès 1400 px, les trois blocs sur une rangée. Le tableau du parcours
+   suit la largeur. En dessous, la colonne d'origine. Rien du dessin ne change, seulement la place. */
+.eq-v2 .dal .dal-ini-zone.eq-dal-apercu {
+  container: eq-apercu / inline-size;
+}
+@container eq-apercu (min-width: 840px) {
+  .eq-v2 .dal .eq-dal-apercu .dal-ini-colonne {
+    width: 100%;
+  }
+  .eq-v2 .dal .eq-dal-apercu .eq-fc-grille {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "proprietes etapes" "nouvelles nouvelles";
+    column-gap: 64px;
+    align-items: start;
+  }
+  .eq-v2 .dal .eq-dal-apercu .eq-fc-proprietes {
+    grid-area: proprietes;
+  }
+  .eq-v2 .dal .eq-dal-apercu .eq-fc-etapes {
+    grid-area: etapes;
+  }
+  .eq-v2 .dal .eq-dal-apercu .eq-fc-nouvelles {
+    grid-area: nouvelles;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 64px;
+    align-items: start;
+    margin-top: 8px;
+  }
+  .eq-v2 .dal .eq-dal-apercu .eq-fc-nouvelles > .dal-ini-description {
+    margin-top: 16px;
+  }
+  .eq-v2 .dal .eq-dal-apercu .dal-ini-lots {
+    width: 100%;
+  }
+}
+@container eq-apercu (min-width: 1400px) {
+  .eq-v2 .dal .eq-dal-apercu .eq-fc-grille {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas: "proprietes etapes nouvelles";
+  }
+  .eq-v2 .dal .eq-dal-apercu .eq-fc-nouvelles {
+    display: block;
+    margin-top: 0;
+  }
+  .eq-v2 .dal .eq-dal-apercu .eq-fc-nouvelles > .dal-ini-description {
+    margin-top: 12px;
+  }
+}
+
+/* ——— l'accueil sur la vue d'ensemble de Daliro (src/v2/daliro/VueEnsembleEquipe.tsx) : à la place de la météo,
+   les cartes de la Vue d'ensemble d'espace2 (./daliro/JourneeAccueil.tsx, 07/12/2026) : actions à faire, cette semaine,
+   ta journée, les prochains jours. Le cadre de Daliro (.dal) pose Inter en 13 px : la zone reprend, mot pour mot, la police,
+   la couleur et la taille que .v2 donne aux pages d'espace2 (Geist 14/20), comme « À valider ». ——— */
+.eq-v2 .dal .eq-dal-habille-accueil {
+  margin: 24px 0 0;
+  color: var(--v2-gray-1000);
+  font-family: var(--v2-sans);
+  font-size: 14px;
+  line-height: 20px;
+}
+/* « Voir les N autres » : un bouton qui porte le lien d'espace2 (.v2-va-lien), remis à zéro */
+.eq-v2 .dal .eq-ja-plus {
+  margin: 12px 0 0;
+}
+.eq-v2 .dal .eq-dal-habille-accueil button.v2-va-lien {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+/* les cartes l'une sous l'autre tant que la place manque ; la grille de l'Accueil d'espace2 (1,8 · 1) au large */
+.eq-v2 .dal .eq-dal-habille-accueil .v2-va-grille {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* Placement (07/12/2026, Teo : « c'est encore trop regroupé ; tu as bien fait pour À valider, fais la même »). La grille
+   de Linear (700 · 220 au centre) laissait la moitié de l'écran vide. Dès 1200 px de colonne, la page prend toute la
+   largeur comme « À valider » : titre et résumé en tête, puis « Vos clients », les cartes et le rail Membres · Aller à,
+   côte à côte ; dès 1700 px, les cartes passent sur les deux colonnes de l'Accueil d'espace2. En dessous de 1200 px,
+   la grille d'origine, cartes empilées sous les clients. Rien du dessin de Linear ne change, seulement la place.
+   .v2.eq-v2 : dal-home.css se charge après cette feuille, il faut une classe de plus pour passer devant. */
+@container principale (min-width: 1200px) {
+  .v2.eq-v2 .dal .dal-h-corps {
+    grid-template-columns: minmax(0, 1fr) 220px;
+    padding: 0 24px;
+  }
+  .v2.eq-v2 .dal .dal-h-principal {
+    grid-column: 1;
+    display: grid;
+    grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+    column-gap: 48px;
+    align-items: start;
+  }
+  .v2.eq-v2 .dal .dal-h-principal > * {
+    grid-column: 1 / -1;
+  }
+  .v2.eq-v2 .dal .dal-h-principal > .dal-h-section {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .v2.eq-v2 .dal .dal-h-principal > .eq-dal-habille-accueil {
+    grid-column: 2;
+    grid-row: 3;
+  }
+  .v2.eq-v2 .dal .dal-h-droite {
+    grid-column: 2;
+  }
+}
+@container principale (min-width: 1700px) {
+  .v2.eq-v2 .dal .eq-dal-habille-accueil .v2-va-grille {
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  }
+}
+
+/* ——— l'activité sur l'Activité d'espace2 (src/v2/pages/ActiviteEquipe.tsx) : le portefeuille par statut de l'app,
+   posé au pied du panneau de droite ——— */
+.eq-v2 .lin .eq-lpu-habille {
+  font-size: 14px;
+  line-height: 20px;
+}
+.eq-v2 .lin .eq-lpu-habille .sb-card.eq-ac-carte {
+  margin: 0;
+}
+
+/* ——— « À valider » sur l'« À valider » d'espace2 (src/v2/pages/ValidationsEquipe.tsx) et les relances sur l'« À faire »
+   de Daliro (src/v2/daliro/RelancesEquipe.tsx) : la carte au milieu de l'écran est hors de la colonne (portail de
+   react-aria) ; l'écran de l'app qu'elle porte (la porte de la R2, la décision) y retrouve sa portée .sx et défile
+   dans la carte ; le message prêt d'une relance garde ses retours à la ligne ——— */
+.v2-val-carte .sx.eq-val-ecran {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 20px 20px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--v2-gray-1000);
+}
+.v2-val-carte .sx.eq-val-ecran > .eq-ac-liste {
+  margin: 0;
+  padding: 0;
+}
+.v2-jetons .eq-relance-message p:last-child {
+  white-space: pre-line;
+}
+
+/* ——— l'agenda et le mail sur l'Agenda et les Mails de Mon espace (src/v2/teo/AgendaEquipe.tsx, MailsEquipe.tsx) :
+   Cal Sans (SIL Open Font License, polices/CalSans-LICENCE.txt), la police de dal-bookings.css (--font-dal-cal,
+   posée dans espace2 par next/font sur la page) ——— */
+@font-face {
+  font-family: "Cal Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../../polices/CalSansVF.woff2") format("woff2");
+}
+html {
+  --font-dal-cal: "Cal Sans";
+}
+
+/* ——— les pages des étapes sur la première page de FILED (src/v2/pages/EtapeEquipe.tsx, ./pages/tableau-filed.css) :
+   « Qui » d'une étape peut tenir une phrase (R2) : elle s'arrête au bord de la carte, entière au survol ; la liste des
+   clients garde cinq colonnes (client, santé, date, suivi par) au lieu des huit d'un document ; les fiches démo de la R2
+   (FicheDemo de l'app) se posent sous les clients en cours ——— */
+.eq-v2 .lin .lin-cartes-droite > .lin-carte-droite:has(.eq-lin-texte),
+.eq-v2 .lin .lin-props > div:has(.eq-lin-texte),
+.eq-v2 .lin .lin-props dd:has(.eq-lin-texte),
+.eq-v2 .lin .lin-props dd:has(.eq-lin-texte) .lin-ancre,
+.eq-v2 .lin .lin-props dd:has(.eq-lin-texte) .lin-valeur {
+  min-width: 0;
+  max-width: 100%;
+}
+.eq-v2 .lin .eq-lin-texte {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.eq-v2 .lin .eq-lin-table-etape .lin-table-tete,
+.eq-v2 .lin .eq-lin-table-etape .lin-table-ligne {
+  grid-template-columns: 10px minmax(0, 1fr) 130px 91px 120px;
+}
+/* ce qu'il reste à faire tient une phrase, quand la puce d'un document tient une référence : le nom du client reste
+   entier, la phrase s'arrête au bord de la cellule (entière au survol) */
+.eq-v2 .lin .eq-lin-table-etape .lin-table-titre {
+  flex-shrink: 0;
+  max-width: 60%;
+}
+.eq-v2 .lin .eq-lin-table-etape .lin-jalon-puce {
+  min-width: 0;
+  overflow: hidden;
+}
+@container principale (max-width: 640px) {
+  .eq-v2 .lin .eq-lin-table-etape .lin-table-tete,
+  .eq-v2 .lin .eq-lin-table-etape .lin-table-ligne {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+.eq-v2 .lin .eq-lin-habille {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* ——— la page d'un groupe sur la fiche d'un chantier de Daliro (src/v2/daliro/FicheGroupe.tsx) : le tableau des
+   sociétés reprend celui des lots, le statut d'une fiche (« Rendez-vous ») demande une colonne plus large que l'état
+   d'un lot ; le schéma et la liste des sociétés de l'app se posent dans la zone, comme les onglets de la fiche client ——— */
+.eq-v2 .dal .dal-ini-table.eq-dal-societes {
+  grid-template-columns: 0 18px minmax(0, 1fr) 36px 72px 52px 120px 100px 12px;
+}
+/* la remise à zéro des boutons de Daliro (dal.css) efface le cadre des filtres de l'app (Toutes, Suivies, Sans fiche) :
+   on le leur rend, aux couleurs déjà rebranchées */
+.eq-v2 .dal .dal-ini-zone.eq-dal-habille .eq-filtre {
+  gap: 6px;
+  height: 30px;
+  padding: 6px 9px;
+  border: 1px solid var(--v2-a-400);
+  background: var(--v2-bg-100);
+}
+.eq-v2 .dal .dal-ini-zone.eq-dal-habille .eq-filtre.is-active {
+  background: var(--v2-gray-100);
+  border-color: var(--v2-a-500);
+}
+.eq-v2 .dal .dal-ini-zone.eq-dal-habille .eq-groupe .eq-filtre:not(:first-child) {
+  margin-left: -1px;
+}
+@media (max-width: 768px) {
+  .eq-v2 .dal .dal-ini-table.eq-dal-societes {
+    grid-template-columns: 2px 0 minmax(0, 1fr) 36px 0 0 0 28px 12px;
+  }
+}
+
+/* ——— la liste des groupes sur l'annuaire de Daliro (src/v2/daliro/ListeGroupes.tsx) : les fiches suivies d'un groupe,
+   une pastille par statut, côte à côte dans la cellule ——— */
+.eq-v2 .dat .dat-td > .dat-force + .dat-force {
+  margin-left: 10px;
+}
+
+/* Le fil des étapes de la fiche client (FicheClient.tsx, FilClient, 05/12/2026) : la liste « Parcours » de FILED
+   (lin-jalons de ../lin/lin.css) telle quelle, posée en haut de la vue d'ensemble. Chaque jalon devient un lien,
+   avec le survol de Linear (fond en retrait de 8 de chaque côté, rayon 8) ; l'étape en cours garde ce fond. */
+.eq-v2 .dal .eq-dal-fil { margin: 16px 0 0; }
+.eq-v2 .dal .eq-dal-fil .lin-jalons li { color: var(--lin-texte-groupe); }
+.eq-v2 .dal .eq-dal-jalon { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; height: 24px; margin: 0 -8px; padding: 0 8px; border-radius: 8px; color: inherit; text-decoration: none; }
+.eq-v2 .dal .eq-dal-jalon:hover, .eq-v2 .dal .eq-dal-fil li[data-etat="ici"] .eq-dal-jalon { background: var(--lin-survol); }
+.eq-v2 .dal .eq-dal-jalon:focus-visible { outline: 2px solid var(--lin-en-cours); outline-offset: -2px; }
+.eq-v2 .dal .eq-dal-jalon-icone { display: inline-flex; flex-shrink: 0; color: var(--lin-second); }
+.eq-v2 .dal .eq-dal-jalon .lin-jalon-nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.eq-v2 .dal .eq-dal-jalon .lin-meta { min-width: 0; max-width: 60%; overflow: hidden; text-overflow: ellipsis; }
+.eq-v2 .dal .eq-dal-fil li[data-etat="verrou"] .lin-jalon-nom { color: var(--lin-second); }
+.eq-v2 .dal .eq-dal-fil li[data-etat="ici"] .lin-jalon-nom { font-weight: 500; }
+.eq-v2 .dal .eq-dal-fil li[data-etat="ici"] .lin-meta { color: var(--lin-texte-groupe); }
+
+/* Le tableau du parcours de la fiche client (FicheClient.tsx, ParcoursClient), rangé le 07/12/2026 (Teo : « range mieux
+   ses sections ») : le numéro devant le nom, puis Qui, Document et État ; plus de colonne Bloc, le groupe le dit déjà.
+   La grille des lots laissait le nom prendre toute la largeur et serrait les cinq autres colonnes au bord droit
+   (1 500 px de vide sur un grand écran) : ici les colonnes se partagent la place. */
+.eq-v2 .dal .dal-ini-table.eq-dal-parcours {
+  grid-template-columns: 0 18px 40px minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) 84px 12px;
+}
+.eq-v2 .dal .eq-dal-parcours .dal-ini-cellule {
+  max-width: 100%;
+}
+.eq-v2 .dal .eq-dal-parcours-n {
+  padding: 0 6px;
+  font-size: 12px;
+  font-weight: 450;
+  font-variant-numeric: tabular-nums;
+  color: var(--dal-t3);
+}
+.eq-v2 .dal .eq-dal-parcours .dal-ini-cellule[data-vide] > span {
+  color: var(--dal-t4);
+}
+@container eq-apercu (min-width: 840px) {
+  .eq-v2 .dal .eq-dal-apercu .dal-ini-table.eq-dal-parcours {
+    grid-template-columns: 0 18px 40px minmax(0, 1.5fr) minmax(0, 1.2fr) minmax(0, 1fr) minmax(96px, 0.5fr) 12px;
+  }
+}
+@media (max-width: 768px) {
+  .eq-v2 .dal .dal-ini-table.eq-dal-parcours {
+    grid-template-columns: 2px 0 28px minmax(0, 1fr) 28px 12px;
+  }
+}
+
+/* Les compteurs du volet (.v2-lien-compteur d'espace2.css, laissé tel quel) : petits carrés plutôt que ronds (Teo, 06/12/2026).
+   18 × 18 pour un chiffre, plus large à partir de deux ; le reste (trait, fond, chasse fixe) reste celui d'espace2. */
+.eq-v2 .v2-lien-compteur { padding: 0 4px; border-radius: 4px; }
+
+/* 07/12/2026 : l'aperçu d'un rendez-vous (R1, R2), « le résumé du rendez-vous » choisi par Teo — sa phrase, ses
+   chiffres, ses réponses en entier, ce qui manque en une ligne avec ses boutons, les infos pratiques en bas
+   (src/v2/pages/EtapeClient.tsx). Les couleurs sont celles de la page (../lin/lin.css). */
+.eq-v2 .lin .eq-rdv-phrase {
+  margin: 0; padding: 2px 0 2px 14px; border-left: 2px solid var(--lin-citation);
+  font-size: 17px; font-weight: 450; line-height: 26px; color: var(--lin-titre); white-space: pre-line;
+}
+.eq-v2 .lin .eq-rdv-phrase[data-vide] { color: var(--lin-second); }
+.eq-v2 .lin .eq-rdv-de { font-size: 13px; font-weight: 450; color: var(--lin-second); }
+.eq-v2 .lin .eq-rdv-texte { margin: 0; font-size: 15px; font-weight: 450; line-height: 24px; color: var(--lin-texte); white-space: pre-line; }
+.eq-v2 .lin .eq-rdv-reponses { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px 40px; margin: 4px 0 0; }
+.eq-v2 .lin .eq-rdv-reponses > div { min-width: 0; }
+.eq-v2 .lin .eq-rdv-duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 40px; align-items: start; }
+.eq-v2 .lin .eq-rdv-reponses dt { font-size: 12px; font-weight: 500; line-height: 18px; color: var(--lin-second); }
+.eq-v2 .lin .eq-rdv-reponses dd { margin: 3px 0 0; font-size: 14px; font-weight: 450; line-height: 22px; color: var(--lin-texte); white-space: pre-line; }
+.eq-v2 .lin .eq-rdv-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 0; font-size: 13px; font-weight: 500; color: var(--lin-texte); }
+.eq-v2 .lin .eq-rdv-manque { margin-top: 32px; }
+.eq-v2 .lin .eq-rdv-infos {
+  display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 28px 0 0; padding-top: 14px; border-top: 1px solid var(--lin-trait);
+  font-size: 12px; font-weight: 450; line-height: 20px; color: var(--lin-second);
+}
+.eq-v2 .lin .eq-rdv-infos > span:first-child { font-weight: 500; color: var(--lin-texte); }
+.eq-v2 .lin .eq-rdv-valeur { color: var(--lin-texte); }
+.eq-v2 .lin .eq-rdv-puces { display: grid; gap: 6px; margin: 0; padding-left: 18px; list-style: disc; font-size: 14px; font-weight: 450; line-height: 22px; color: var(--lin-texte); }
+.eq-v2 .lin .eq-rdv-puces li::marker { color: var(--lin-second); }
+
+/* ——— toute la largeur, pages d'étape d'un client (07/12/2026, Teo : « les fiches clients, ça s'affiche toujours en 700
+   pixels droit… ça doit être étalé sur tout le truc », puis « le fait de prendre toute la page doit être appliqué à
+   toutes les sous-pages, donc R1, R2, proposition, lancement, etc. »). La colonne de 805 px de Linear tombe : chaque
+   bloc prend la largeur de la page (ses réponses passent sur autant de colonnes que la place en donne). Au large, ce
+   qui s'est passé à gauche, la liste propre à l'étape à droite, et les documents de l'étape en colonnes. Rien du
+   dessin ne change, seulement la place. ——— */
+.eq-v2 .lin.eq-etape-client .lin-projet-texte > * { max-width: none; }
+.eq-v2 .lin.eq-etape-client .lin-maj { max-width: none !important; }
+/* les faits de la carte « Ce qui s'est passé » : en colonnes de 360 px quand la carte est large, lus de haut en bas */
+.eq-v2 .lin.eq-etape-client .lin-maj-citation { columns: 360px 4; column-gap: 32px; }
+.eq-v2 .lin.eq-etape-client .lin-maj-citation > div { break-inside: avoid; }
+@container principale (min-width: 1300px) {
+  .eq-v2 .lin.eq-etape-client .eq-etape-corps[data-deux] {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    column-gap: 64px;
+    align-items: start;
+  }
+  /* la liste s'aligne sur le haut de la carte « Ce qui s'est passé » (16 px) ; à côté de « Sa phrase », elle garde ses 32 */
+  .eq-v2 .lin.eq-etape-client .eq-etape-corps[data-deux]:has(> .eq-etape-principal > .lin-maj) .eq-etape-cote > .lin-projet-h2:first-child { margin-top: 16px; }
+  .eq-v2 .lin.eq-etape-client .lin-projet-texte > .lin-projet-liste {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    column-gap: 48px;
+  }
+}
+
+/* L'aperçu d'un client relu (11/12/2026, Teo : « on s'y retrouve pas assez… j'aime pas la mise en page », même dessin).
+   La page se lit de haut en bas : Maintenant et Qui décide côte à côte, Ses problèmes sur toute la largeur, Ce qui
+   s'est dit et les Étapes côte à côte, puis les ressources, les notes et le reste de la fiche, replié. Aucune brique
+   nouvelle : la carte de mise à jour, le tableau « Projects », le fil et les pilules de l'Initiative ; ici, seulement
+   leur place. En dessous de 840 px, les mêmes blocs l'un sous l'autre, dans cet ordre. */
+.eq-v2 .dal .eq-fc-lisible > * {
+  min-width: 0;
+}
+.eq-v2 .dal .eq-fc-lisible .eq-fc-problemes,
+.eq-v2 .dal .eq-fc-lisible .eq-fc-dit,
+.eq-v2 .dal .eq-fc-lisible .eq-fc-reste,
+.eq-v2 .dal .eq-fc-lisible .eq-fc-notes {
+  margin-top: 28px;
+}
+.eq-v2 .dal .eq-fc-lisible .eq-fc-etapes .eq-dal-fil {
+  margin-top: 28px;
+}
+.eq-v2 .dal .eq-fc-lisible .eq-fc-ressources {
+  margin-top: 12px;
+}
+.eq-v2 .dal .eq-fc-boutons {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.eq-v2 .dal .eq-fc-compte {
+  margin: 0;
+  white-space: normal;
+}
+.eq-v2 .dal .dal-ini-table.eq-fc-table-problemes {
+  grid-template-columns: 0 18px 60px minmax(0, 2.2fr) minmax(0, 1.1fr) minmax(0, 0.9fr) minmax(0, 1.8fr) 12px;
+}
+/* Le problème se lit en entier : son titre passe sur deux lignes au besoin, la ligne grandit avec lui. */
+.eq-v2 .dal .eq-fc-table-problemes .dal-ini-ligne {
+  height: auto;
+  min-height: 36px;
+  padding: 6px 0;
+}
+.eq-v2 .dal .eq-fc-table-problemes .dal-ini-nom {
+  align-items: baseline;
+}
+.eq-v2 .dal .eq-fc-table-problemes .dal-ini-nom > span:first-child {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  line-height: 18px;
+  white-space: normal; /* le titre est seul dans sa case : la règle « dernier span sur une ligne » ne doit pas le couper */
+}
+.eq-v2 .dal .eq-fc-table-problemes .dal-ini-tri {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.eq-v2 .dal .eq-fc-table-problemes .eq-fc-sorte {
+  margin-left: 8px;
+}
+.eq-v2 .dal .eq-fc-table-problemes .dal-ini-cellule {
+  max-width: 100%;
+  height: auto;
+  min-height: 28px;
+  border-radius: 8px;
+  white-space: normal;
+}
+/* Un coût écrit en toutes lettres (« 15 000 à 20 000 € par an pour l'ensemble ») se lit sur deux lignes, pas coupé. */
+.eq-v2 .dal .eq-fc-table-problemes .dal-ini-cellule > span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-height: 16px;
+}
+.eq-v2 .dal .eq-fc-table-problemes .dal-ini-cellule[data-vide] > span {
+  color: var(--dal-t4);
+}
+.eq-v2 .dal .eq-fc-dit .dal-ini-maj--fil {
+  margin: 8px -16px 0;
+}
+/* L'essentiel d'un rendez-vous : un point par ligne, son intitulé en clair ; les autres rendez-vous en deux lignes par point. */
+.eq-v2 .dal .eq-fc-dit .eq-fc-essentiel {
+  margin-top: 12px;
+}
+.eq-v2 .dal .eq-fc-dit .eq-fc-essentiel li + li {
+  margin-top: 4px;
+}
+.eq-v2 .dal .eq-fc-dit .eq-fc-libelle {
+  font-weight: 500;
+  color: var(--dal-t1);
+}
+.eq-v2 .dal .eq-fc-dit .eq-fc-essentiel--court li {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.eq-v2 .dal .eq-fc-dit .dal-ini-actions {
+  gap: 2px;
+  margin-top: 12px;
+  margin-left: -8px;
+}
+.eq-v2 .dal .eq-fc-reste-corps > .dal-ini-rangee:first-child {
+  margin-top: 4px;
+}
+@container eq-apercu (min-width: 840px) {
+  .eq-v2 .dal .eq-dal-apercu .eq-fc-grille.eq-fc-lisible {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-areas:
+      "maintenant decide"
+      "problemes problemes"
+      "dit etapes"
+      "ressources ressources"
+      "notes notes"
+      "reste reste";
+  }
+  .eq-v2 .dal .eq-fc-lisible .eq-fc-maintenant { grid-area: maintenant; }
+  .eq-v2 .dal .eq-fc-lisible .eq-fc-decide { grid-area: decide; }
+  .eq-v2 .dal .eq-fc-lisible .eq-fc-problemes { grid-area: problemes; }
+  .eq-v2 .dal .eq-fc-lisible .eq-fc-dit { grid-area: dit; }
+  .eq-v2 .dal .eq-fc-lisible .eq-fc-etapes { grid-area: etapes; }
+  .eq-v2 .dal .eq-fc-lisible .eq-fc-ressources { grid-area: ressources; }
+  .eq-v2 .dal .eq-fc-lisible .eq-fc-notes { grid-area: notes; }
+  .eq-v2 .dal .eq-fc-lisible .eq-fc-reste { grid-area: reste; }
+}
+@media (max-width: 768px) {
+  .eq-v2 .dal .dal-ini-table.eq-fc-table-problemes {
+    grid-template-columns: 2px 0 56px minmax(0, 1fr) auto 12px;
+  }
+}

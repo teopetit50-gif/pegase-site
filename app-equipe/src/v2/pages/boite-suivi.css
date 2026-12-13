@@ -1,0 +1,152 @@
+/* ══════════════════════════════════════════════════════════════════════
+   L'onglet « Activité » de la fiche sur « À payer » de FILED (06/12/2026) :
+   les seuls réglages propres à ./BoiteSuivi.tsx. Le gabarit (../lin/lin.css)
+   et ./boite-a-payer.css, recopié d'espace2, restent intacts.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* la boîte occupe toute la zone de l'onglet, bord à bord, comme « À payer » dans sa colonne */
+.eq-v2 .dal .dal-ini-zone.eq-dal-habille:has(> .eq-boite-suivi) {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+.v2 .eq-boite-suivi {
+  container: boite-suivi / inline-size;
+  flex: 1;
+  display: flex;
+  min-height: 100%;
+}
+.v2 .eq-boite-suivi > .lin-boite {
+  flex: 1;
+  min-width: 0;
+}
+/* la liste n'a plus la hauteur de l'écran à remplir : elle suit la zone de l'onglet */
+.v2 .eq-boite-suivi .lin-boite-liste {
+  min-height: 0;
+}
+
+/* les lignes et les éléments liés sont des boutons (l'entrée choisie vit dans l'état de la page, pas dans l'adresse) */
+.v2 .eq-boite-suivi button.lin-boite-ligne,
+.v2 .eq-boite-suivi button.lin-ticket-sous-ligne {
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.v2 .eq-boite-suivi button.lin-boite-ligne {
+  width: 100%;
+}
+.v2 .eq-boite-suivi button.lin-ticket-sous-ligne {
+  width: calc(100% + 16px);
+}
+.v2 .eq-boite-suivi button.lin-ticket-sous-ligne svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+/* une entrée n'a pas d'état de paiement : à droite, son heure prend la place de l'hexagone */
+.v2 .eq-boite-suivi .lin-boite-droite .lin-boite-heure + .lin-boite-heure {
+  color: var(--lin-second);
+}
+
+/* le texte d'une entrée garde ses retours à la ligne */
+.v2 .eq-boite-suivi .lin-ticket-desc {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* les icônes de l'Inbox vide gardent 16 px dans les boutons (le gabarit grossit toute icône de la zone à 64) */
+.v2 .eq-boite-suivi .lin-boite-vide .v2-btn svg {
+  width: 16px;
+  height: 16px;
+  opacity: 1;
+}
+.v2 .eq-boite-suivi .lin-boite-vide .v2-btn--primaire {
+  margin-top: 4px;
+}
+
+/* les filtres posés, sous la tête de la liste */
+.v2 .eq-boite-suivi .lin-filtre-actif svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* une zone plus étroite que la colonne d'espace2 (volet du client ouvert) : la liste se resserre */
+@container boite-suivi (max-width: 1080px) {
+  .v2 .eq-boite-suivi .lin-boite-liste {
+    width: 340px;
+  }
+}
+/* la page de l'entrée se règle sur sa propre largeur : la colonne de droite se resserre, puis passe sous le texte */
+.v2 .eq-boite-suivi .lin-boite-detail {
+  container: suivi-entree / inline-size;
+}
+@container suivi-entree (max-width: 1000px) {
+  .v2 .eq-boite-suivi .lin-ticket {
+    gap: 24px;
+    padding: 0 24px 48px 32px;
+  }
+  .v2 .eq-boite-suivi .lin-ticket-corps {
+    max-width: none;
+  }
+  .v2 .eq-boite-suivi .lin-ticket-cote {
+    width: 240px;
+  }
+  .v2 .eq-boite-suivi .lin-ticket-pilule,
+  .v2 .eq-boite-suivi .lin-ticket-pilules .lin-puce {
+    height: auto;
+    min-height: 28px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    white-space: normal;
+    text-align: left;
+  }
+}
+@container suivi-entree (max-width: 700px) {
+  .v2 .eq-boite-suivi .lin-ticket {
+    flex-direction: column;
+    gap: 24px;
+    padding: 0 24px 48px;
+  }
+  .v2 .eq-boite-suivi .lin-ticket-corps {
+    width: 100%;
+    padding-top: 32px;
+  }
+  .v2 .eq-boite-suivi .lin-ticket-cote {
+    width: auto;
+    padding-top: 0;
+  }
+}
+@container boite-suivi (max-width: 680px) {
+  .v2 .eq-boite-suivi .lin-boite {
+    flex-direction: column;
+  }
+  .v2 .eq-boite-suivi .lin-boite-liste {
+    width: auto;
+    border-right: 0;
+    border-bottom: 0.5px solid var(--lin-trait);
+  }
+}
+
+/* la fenêtre « Ajouter au suivi » (hors de la page, comme « Noter un paiement ») : le texte sur toute la largeur,
+   réglé comme la zone de texte qu'espace2 met dans un .v2-champ (sb.css, .sb-volet-detail .v2-champ textarea) */
+.eq-boite-suivi-pleine {
+  grid-column: 1 / -1;
+}
+.v2-champ.eq-boite-suivi-texte {
+  height: auto;
+  align-items: stretch;
+}
+.v2-champ.eq-boite-suivi-texte textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 96px;
+  padding: 8px 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  resize: none;
+}

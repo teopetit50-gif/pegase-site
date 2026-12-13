@@ -1,0 +1,159 @@
+/* ═════════════════════════════════════════════════════════════════════
+   Les documents d'Omega au dessin « Bleu nuit » (10/12/2026), page Documents (./DocumentsOmega.tsx).
+
+   Le dessin des comptes rendus clients (skill compte-rendu, assets/page-client/modele.html), tel que le PDF de
+   « Notre manière de travailler : le parcours d'un client » l'a mis en pages le 10/12 : la feuille bleu-nuit.css de
+   OMEGA/veille/methode-terrain-v2/parcours-bleu-nuit, recopiée valeur pour valeur. Ce qui change, et rien d'autre :
+     · chaque règle est cantonnée au cadre .bn (:root, html et body deviennent .bn), pour ne rien toucher dans l'app ;
+     · les @page (pied de page, numéros) sont retirés : ils ne servent qu'à l'impression ;
+     · l'encadré « Version 2 » prend la classe version au lieu de v2, déjà portée par la coquille de l'app ;
+     · les polices sont dans l'app (polices/), la politique de sécurité de la fenêtre refuse Google Fonts ;
+     · à l'écran, la feuille garde les marges de la page A4 couchée (46 / 64 / 58 px) et la couverture ne se coupe plus :
+       sa hauteur de 914 px devient un minimum ; sous 980 px de large, les colonnes passent l'une sous l'autre.
+   Le HTML vient de src/lib/document-bleu-nuit.js (copie de fabriquer.py) : mêmes balises, mêmes classes.
+   ═════════════════════════════════════════════════════════════════════ */
+
+@font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:400 700;font-display:swap;src:url("../../../polices/HankenGrotesk-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:400 700;font-display:swap;src:url("../../../polices/HankenGrotesk-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:400 600;font-display:swap;src:url("../../../polices/SourceSerif4-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:400 600;font-display:swap;src:url("../../../polices/SourceSerif4-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* ——— bleu-nuit.css, valeur pour valeur ——— */
+.bn{color-scheme:light;
+  --bg:#ffffff;--ink:#1c1c1c;--title:#0f0f0f;--mut:#6e6e6e;--chip:#eef1f6;--line:#e2e6ee;--boxline:#c4c4c4;
+  --navy:#10244a;--navy-2:#1c3a78;--navy-mut:#c9d5ef;--navy-eb:#9db4e6;--tintb:#e8eefb;--on-tint:#10244a;
+  --num:#2459d8;--eb:#5b6b8c;--head:#10244a;--sel:#10244a;--on-sel:#fff;
+  --canvas:#f6f6f5;--card:#ffffff;--dots:#dcdbd5;--wire:#b3b3b3;--lift:0 1px 2px rgba(0,0,0,.05);
+  --serif:"Source Serif 4","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:"Hanken Grotesk",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;}
+.bn *,.bn *::before,.bn *::after{box-sizing:border-box}
+.bn{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bn{margin:0;background:var(--bg);color:var(--ink);font:430 16px/24px var(--sans);letter-spacing:.012em;-webkit-font-smoothing:antialiased}
+.bn strong,.bn b{font-weight:650}
+.bn a{color:var(--num);text-underline-offset:3px;text-decoration-thickness:1px}
+.bn p{margin:0 0 10px}
+.bn .eb{font:650 13px/18px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--eb);margin:0}
+.bn h1{font:400 36px/1.1 var(--serif);letter-spacing:-.02em;color:var(--title);margin:0}
+.bn .chip{display:inline-flex;align-items:center;height:21px;padding:0 7px;border-radius:6px;background:var(--chip);color:var(--ink);font-size:15px;font-weight:500;line-height:21px;white-space:nowrap}
+.bn .chip.omega{background:var(--navy);color:#fff}
+.bn .num{display:inline-grid;place-items:center;min-width:28px;height:22px;padding:0 6px;border-radius:6px;background:var(--navy);color:#fff;font-weight:650;font-size:14px;line-height:22px;font-variant-numeric:tabular-nums}
+.bn .cover{height:914px;display:flex;flex-direction:column;overflow:hidden;break-after:page}
+.bn .head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.bn .by{display:flex;gap:8px;align-items:center}
+.bn .sp{flex:1;display:grid;grid-template-columns:4.7fr 7.3fr;gap:34px;margin-top:20px;min-height:0}
+.bn .pan{background:var(--navy);color:#fff;border-radius:18px;padding:26px 30px;display:flex;flex-direction:column}
+.bn .pan .eb{color:var(--navy-eb)}
+.bn .pan-q{font:400 34px/1.18 var(--serif);letter-spacing:-.02em;margin:16px 0 auto;padding-bottom:22px;color:#fff}
+.bn .tiles{list-style:none;margin:0;padding:12px;display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--navy-2);border-radius:16px}
+.bn .tiles>li{margin:0;padding:10px 14px 11px;background:rgba(255,255,255,.08);border-radius:10px}
+.bn .tiles b{display:block;font:400 40px/44px var(--serif);letter-spacing:-.02em;color:#fff}
+.bn .tiles span{display:block;color:var(--navy-mut);font-size:14.5px;line-height:20px}
+.bn .rows{display:flex;flex-direction:column;min-width:0}
+.bn .rows>.eb{padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.bn .bref p{margin:0 0 10px}
+.bn .bref p.version{margin:14px 0 0;background:var(--tintb);border-radius:12px;padding:11px 16px;color:var(--on-tint)}
+.bn .som-t{margin-top:auto!important}
+.bn .som{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 24px}
+.bn .som li{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-weight:600;color:var(--head)}
+.bn .part{break-before:page}
+.bn .band{background:var(--navy);color:#fff;border-radius:18px;padding:22px 30px 22px;margin-bottom:8px;break-inside:avoid;break-after:avoid}
+.bn .band .eb{color:var(--navy-eb)}
+.bn .band h2{font:400 34px/1.15 var(--serif);letter-spacing:-.02em;color:#fff;margin:8px 0 0}
+.bn .inpart{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.bn .inpart li{height:26px;padding:0 11px;border-radius:999px;background:var(--navy-2);color:#fff;font-size:13.5px;line-height:26px;font-weight:500;white-space:nowrap}
+.bn .grp{display:grid;grid-template-columns:330px minmax(0,1fr);gap:0 56px;padding-top:16px;margin-top:16px;border-top:1px solid var(--line)}
+.bn .grp.suite{border-top:0;margin-top:4px;padding-top:4px}
+.bn .grp.seul .gr{display:none}
+.bn .grp.seul{padding-bottom:0}
+.bn .gl h3{font:400 24px/1.25 var(--serif);letter-spacing:-.005em;color:var(--head);margin:0;break-after:avoid}
+.bn .gr{min-width:0}
+.bn .gr>:last-child{margin-bottom:0}
+.bn .gr p{orphans:3;widows:3}
+.bn .why{background:var(--tintb);color:var(--on-tint);border-radius:12px;padding:11px 16px;margin:12px 0 12px;break-inside:avoid}
+.bn .why strong{display:block;font:650 13px/18px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--navy);margin-bottom:4px}
+.bn .pl{list-style:none;margin:8px 0 12px;padding:0}
+.bn .pl li{position:relative;padding-left:22px;margin:0 0 7px;break-inside:avoid}
+.bn .pl li::before{content:"";position:absolute;left:2px;top:8px;width:8px;height:8px;border-radius:2.5px;background:var(--num)}
+.bn .large{margin:16px 0 6px}
+.bn .tbl{border-collapse:separate;border-spacing:0;width:100%;font-size:15px;line-height:22px}
+.bn .tbl thead{display:table-header-group}
+.bn .tbl th{background:var(--navy);color:#fff;font-weight:600;text-align:left;vertical-align:bottom;padding:9px 12px;border-right:1px solid var(--navy-2)}
+.bn .tbl th:first-child{border-top-left-radius:10px}
+.bn .tbl th:last-child{border-top-right-radius:10px;border-right:0}
+.bn .tbl td{padding:9px 12px;vertical-align:top;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.bn .tbl td:first-child{border-left:1px solid var(--line);font-weight:650;color:var(--head)}
+.bn .tbl tr{break-inside:avoid}
+.bn .tbl tbody tr:nth-child(even) td{background:#f6f8fd}
+.bn .tbl.etapes td:first-child{width:56px;text-align:center}
+.bn .tbl.etapes td:nth-child(2){width:150px}
+.bn .tbl.etapes td:nth-child(3){width:34%}
+.bn .tbl.etapes td:last-child{color:var(--navy);font-weight:500}
+.bn .fig{margin:0;break-inside:avoid}
+.bn .ft{margin:0 0 10px;font-weight:650;color:var(--head)}
+.bn .ft span{font-weight:400;color:var(--mut)}
+.bn .fig-frame{border:1px solid var(--line);border-radius:12px;padding:26px 24px 20px;background-color:var(--canvas);background-image:radial-gradient(var(--dots) 1px,transparent 1px);background-size:16px 16px;background-position:8px 8px}
+.bn .loop{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr 34px 1fr 34px 1fr;align-items:center}
+.bn .node{display:flex;flex-direction:column;justify-content:center;min-height:86px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);box-shadow:var(--lift)}
+.bn .nt{display:block;font-size:15.5px;line-height:20px;font-weight:650;color:var(--title);margin-bottom:4px}
+.bn .ns{display:block;font-size:13.5px;line-height:18px;color:var(--mut)}
+.bn .node.hub{background:var(--navy);border-color:transparent}
+.bn .node.hub .nt{color:#fff}
+.bn .node.hub .ns{color:var(--navy-mut)}
+.bn .hw{position:relative;height:1px;background:var(--wire);margin:0 4px}
+.bn .hw::after{content:"";position:absolute;right:-1px;top:-3px;width:7px;height:7px;border-top:1px solid var(--wire);border-right:1px solid var(--wire);transform:rotate(45deg)}
+.bn .back{position:relative;height:36px;margin:0 calc((100% - 136px) / 10);border:1px solid var(--wire);border-top:0;border-radius:0 0 10px 10px}
+.bn .back::before{content:"";position:absolute;left:-4px;top:-1px;width:7px;height:7px;border-top:1px solid var(--wire);border-left:1px solid var(--wire);transform:rotate(45deg)}
+.bn .back span{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);height:21px;padding:0 9px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--mut);font-size:12.5px;line-height:19px;white-space:nowrap}
+.bn .boucle{padding-bottom:12px}
+.bn .part{break-before:auto;margin-top:34px}
+.bn .cover+.part{margin-top:0}
+.bn .tbl.etapes td:nth-child(2){font-weight:650;color:var(--head)}
+.bn code{font:600 14px/20px var(--sans);background:var(--chip);color:var(--navy);padding:1px 7px;border-radius:6px;white-space:nowrap}
+.bn .gr p:has(+ .pl){break-after:avoid}
+.bn .pl li:first-child{break-before:avoid}
+
+/* ——— à l'écran, dans l'app ——— */
+/* la coquille de l'app (.v2.oc) remet les titres en 600, ses liens sans soulignement, et sa remise à zéro (preflight) ôte
+   les marges : on reprend ici les valeurs du PDF, d'un cran plus précises que les siennes */
+.bn .cover .head h1{font-weight:400;letter-spacing:-.02em}
+.bn .part .band h2{font-weight:400;letter-spacing:-.02em}
+.bn .grp .gl h3{font-weight:400;letter-spacing:-.005em}
+.bn a[href]{color:var(--num);text-decoration-line:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.bn em{font-style:italic}
+.bn-cadre{container-type:inline-size;padding:20px 24px 48px}
+.bn{max-width:1440px;margin:0 auto;padding:46px 64px 58px;border:1px solid var(--line);border-radius:12px;box-shadow:var(--lift)}
+.bn .cover{height:auto;min-height:914px;overflow:visible}
+.bn .part{scroll-margin-top:16px}
+.bn .fig-vide{margin:0;color:var(--mut)}
+.bn h1,.bn h2,.bn h3{text-transform:none}
+.bn ul,.bn ol{list-style:none}
+.bn table{table-layout:auto}
+/* volet : les titres des parties sont longs ; la grille du groupe prendrait leur largeur entière au lieu des points de suite */
+.v2-laterale-nav[aria-label="Pages de Documents"] .v2-groupe > li{min-width:0}
+
+/* la barre au-dessus de la feuille : d'où vient le texte, le PDF, le Doc */
+.bn-barre{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;max-width:1440px;margin:0 auto 12px}
+.bn-source{margin:0;color:var(--v2-gray-700,#6e6e6e);font-size:13px;line-height:18px}
+.bn-actions{display:flex;flex-wrap:wrap;gap:8px}
+.bn-vide{max-width:640px;margin:48px auto;text-align:center;color:var(--v2-gray-700,#6e6e6e)}
+.bn-vide h1{font-size:18px;line-height:26px;margin:0 0 8px;color:inherit}
+
+@container (max-width:1180px){
+  .bn{padding:36px 40px 44px}
+}
+@container (max-width:980px){
+  .bn{padding:28px 24px 36px}
+  .bn .cover{min-height:0}
+  .bn .sp{grid-template-columns:minmax(0,1fr)}
+  .bn .som-t{margin-top:24px!important}
+  .bn .grp{grid-template-columns:minmax(0,1fr);gap:8px 0}
+  .bn .large{overflow-x:auto}
+  .bn .loop{grid-template-columns:minmax(0,1fr)!important;gap:10px}
+  .bn .hw{display:none}
+  .bn .back{display:none}
+}
+@container (max-width:620px){
+  .bn .tiles,.bn .som{grid-template-columns:minmax(0,1fr)}
+  .bn .pan-q{font-size:28px}
+  .bn .band h2{font-size:28px}
+}

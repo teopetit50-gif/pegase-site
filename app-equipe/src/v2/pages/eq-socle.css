@@ -1,0 +1,44 @@
+/* Le registre du socle (./RegistreSocle.tsx, lot 3 du 06/12/2026) : les seules retouches à la page « Contrôles et fraude »
+   de FILED qu'il reprend. Le reste vient tel quel de ../lin/plain-workflows.css, ../lin/carte-centrale.css et
+   ./detail-demande.css. La carte de FILED se lisait sans rien écrire ; celle d'une demande garde ses champs dans la fiche. */
+
+/* le nom et la date d'une décision, après le badge gris */
+.v2-det .eq-soc-gris {
+  color: var(--v2-gray-700, inherit);
+  font-size: 12px;
+}
+
+/* « Retirer » au bout d'une ligne de la liste : le lien de la liste de Plain (.pw-det-liste li a), posé sur un bouton */
+.v2-det .pw-det-liste .eq-soc-lien {
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.v2-det .pw-det-liste .eq-soc-lien:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ajouter un client, rattacher une réponse ou une remontée : la liste de DetailDemande et un bouton fantôme sur une rangée */
+.v2-det .eq-soc-ajout {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+}
+.v2-det .eq-soc-ajout .v2-det-champ {
+  flex: 1;
+  min-width: 0;
+}
+
+/* un texte court dans la fiche (qui l'installe) : le champ de Plain, sans la marge du haut des blocs */
+.v2-det .v2-det-fiche .eq-soc-champ {
+  margin-top: 0;
+}

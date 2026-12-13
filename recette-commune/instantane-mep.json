@@ -1,0 +1,1746 @@
+{
+ "equipe_membres": [
+  {
+   "user_id": "recette",
+   "nom": "Personne Test",
+   "role": "admin",
+   "portee": "tout",
+   "sensible": true
+  }
+ ],
+ "equipe_clients": [
+  {
+   "id": "11111111-1111-4111-8111-111111111111",
+   "nom": "Société Exemple",
+   "contact": "Camille Martin",
+   "email": "camille@exemple.test",
+   "secteur": "Négoce",
+   "territoire": "Test",
+   "statut": "rdv",
+   "cree_le": "2026-11-26T18:43:57.324Z",
+   "maj_le": "2026-11-26T18:43:57.324Z",
+   "supprime_le": null
+  },
+  {
+   "id": "44444444-4444-4444-8444-444444444444",
+   "nom": "Entreprise Démo",
+   "contact": "Alex Durand",
+   "secteur": "Transport",
+   "territoire": "Test",
+   "statut": "rdv",
+   "cree_le": "2026-11-26T18:43:57.324Z",
+   "maj_le": "2026-11-26T18:43:57.324Z",
+   "supprime_le": null
+  },
+  {
+   "id": "66666666-6666-4666-8666-666666666666",
+   "nom": "Atelier Fictif",
+   "contact": "Paul Exemple",
+   "email": null,
+   "secteur": "Test",
+   "territoire": "Test",
+   "statut": "rdv",
+   "cree_le": "2026-11-23T05:54:54.945Z",
+   "maj_le": "2026-11-23T05:54:54.945Z",
+   "supprime_le": null
+  },
+  {
+   "id": "77777777-7777-4777-8777-777777777777",
+   "nom": "Maison Test",
+   "contact": "Dominique Test",
+   "email": "contact@exemple.test",
+   "secteur": "Test",
+   "territoire": "Test",
+   "statut": "rdv",
+   "cree_le": "2026-11-23T05:54:54.945Z",
+   "maj_le": "2026-11-23T05:54:54.945Z",
+   "supprime_le": null
+  },
+  {
+   "id": "88888888-8888-4888-8888-888888888888",
+   "nom": "Négoce Fictif",
+   "contact": "Alex Modèle",
+   "email": null,
+   "secteur": "Test",
+   "territoire": "Test",
+   "statut": "client",
+   "cree_le": "2026-11-19T09:25:40.963Z",
+   "maj_le": "2026-11-19T09:25:40.965Z",
+   "supprime_le": null
+  },
+  {
+   "id": "99999999-9999-4999-8999-999999999999",
+   "nom": "Atelier Démo",
+   "contact": "Sam Essai",
+   "email": null,
+   "secteur": "Test",
+   "territoire": "Test",
+   "statut": "client",
+   "cree_le": "2026-11-19T09:25:40.965Z",
+   "maj_le": "2026-11-19T09:25:40.965Z",
+   "supprime_le": null
+  }
+ ],
+ "equipe_rendez_vous": [
+  {
+   "type": "rdv",
+   "lieu": "Visio",
+   "avec_teo": true,
+   "fait": false,
+   "source": "app",
+   "cree_le": "2026-11-30T22:43:57.324Z",
+   "maj_le": "2026-11-30T22:43:57.324Z",
+   "supprime_le": null,
+   "id": "22222222-2222-4222-8222-222222222222",
+   "client_id": "11111111-1111-4111-8111-111111111111",
+   "titre": "R1 Société Exemple",
+   "debut": "2026-12-04T14:00:00.000Z",
+   "fin": "2026-12-04T15:00:00.000Z"
+  },
+  {
+   "type": "rdv",
+   "lieu": "Visio",
+   "avec_teo": true,
+   "fait": false,
+   "source": "app",
+   "cree_le": "2026-11-30T22:43:57.324Z",
+   "maj_le": "2026-11-30T22:43:57.324Z",
+   "supprime_le": null,
+   "id": "55555555-5555-4555-8555-555555555555",
+   "client_id": "44444444-4444-4444-8444-444444444444",
+   "titre": "R1 Entreprise Démo",
+   "debut": "2026-12-04T20:00:00.000Z",
+   "fin": "2026-12-04T21:00:00.000Z"
+  },
+  {
+   "type": "rdv",
+   "lieu": "Visio",
+   "avec_teo": true,
+   "fait": true,
+   "source": "app",
+   "cree_le": "2026-11-29T11:54:54.937Z",
+   "maj_le": "2026-11-29T11:54:54.945Z",
+   "supprime_le": null,
+   "id": "66666666-0001-4666-8666-666666666666",
+   "client_id": "66666666-6666-4666-8666-666666666666",
+   "titre": "R1 Atelier Fictif",
+   "debut": "2026-11-30T14:00:00.000Z",
+   "fin": "2026-11-30T15:00:00.000Z"
+  },
+  {
+   "type": "rdv",
+   "lieu": "Visio",
+   "avec_teo": true,
+   "fait": false,
+   "source": "app",
+   "cree_le": "2026-11-29T11:54:54.937Z",
+   "maj_le": "2026-11-29T11:54:54.945Z",
+   "supprime_le": null,
+   "id": "66666666-0002-4666-8666-666666666666",
+   "client_id": "66666666-6666-4666-8666-666666666666",
+   "titre": "R2 Atelier Fictif",
+   "debut": "2026-12-06T18:00:00.000Z",
+   "fin": "2026-12-06T19:00:00.000Z"
+  },
+  {
+   "type": "rdv",
+   "lieu": "Visio",
+   "avec_teo": true,
+   "fait": true,
+   "source": "app",
+   "cree_le": "2026-11-29T11:54:54.937Z",
+   "maj_le": "2026-11-29T11:54:54.945Z",
+   "supprime_le": null,
+   "id": "77777777-0001-4777-8777-777777777777",
+   "client_id": "77777777-7777-4777-8777-777777777777",
+   "titre": "R1 Maison Test",
+   "debut": "2026-11-27T13:00:00.000Z",
+   "fin": "2026-11-27T14:00:00.000Z"
+  },
+  {
+   "type": "rdv",
+   "lieu": "Visio",
+   "avec_teo": true,
+   "fait": true,
+   "source": "app",
+   "cree_le": "2026-11-29T11:54:54.937Z",
+   "maj_le": "2026-11-29T11:54:54.945Z",
+   "supprime_le": null,
+   "id": "77777777-0002-4777-8777-777777777777",
+   "client_id": "77777777-7777-4777-8777-777777777777",
+   "titre": "R2 Maison Test",
+   "debut": "2026-12-04T15:00:00.000Z",
+   "fin": "2026-12-04T15:50:00.000Z"
+  }
+ ],
+ "equipe_audits": [
+  {
+   "id": "33333333-3333-4333-8333-333333333333",
+   "client_id": "11111111-1111-4111-8111-111111111111",
+   "rdv_id": "22222222-2222-4222-8222-222222222222",
+   "version": "R1",
+   "titre": "Audit Société Exemple (R1)",
+   "quand": "Aujourd'hui, 10 h",
+   "contenu": "## Ce qui commande tout\n\n1. **« Qu’est-ce qui vous fait perdre le plus de temps ? »**\n",
+   "reponses": {
+    "salle.debut": "2026-12-04T14:02:00.000Z",
+    "salle.fin": "2026-12-04T14:58:00.000Z",
+    "salle.contrat": true,
+    "salle.enregistrement": true,
+    "salle.participants": "Camille Martin, gérante\nPersonne Test, Omega",
+    "salle.q.douleur": "Deux jours par semaine de saisie des bons",
+    "salle.q.impact": "Le dépôt et la compta",
+    "salle.q.decision": "Elle décide seule sous 5 000 €",
+    "salle.q.criteres": "Moins de saisie",
+    "salle.q.calendrier": "Avant la clôture de mars",
+    "salle.q.concurrence": "Aucune autre solution regardée",
+    "salle.promesses": [
+     {
+      "id": "p1",
+      "texte": "Préparer les réponses avant jeudi",
+      "minute": 40,
+      "par": "Personne Test"
+     },
+     {
+      "id": "p2",
+      "texte": "Envoyer une étude de cas transport",
+      "minute": 42,
+      "par": "Personne Test"
+     }
+    ],
+    "salle.chiffres": [
+     {
+      "id": "k1",
+      "texte": "3 000 factures par an",
+      "minute": 13,
+      "par": "Personne Test"
+     },
+     {
+      "id": "k2",
+      "texte": "8 salariés au dépôt",
+      "minute": 20,
+      "par": "Personne Test"
+     }
+    ]
+   },
+   "source": "app",
+   "cree_le": "2026-12-03T20:43:57.324Z",
+   "maj_le": "2026-12-04T21:43:57.324Z",
+   "supprime_le": null
+  },
+  {
+   "id": "66666666-0003-4666-8666-666666666666",
+   "client_id": "66666666-6666-4666-8666-666666666666",
+   "rdv_id": "66666666-0001-4666-8666-666666666666",
+   "version": "R1",
+   "titre": "Audit Atelier Fictif (R1)",
+   "quand": "Il y a cinq jours",
+   "contenu": "## Ce qui commande tout\n\n1. **« Question ? »**\n",
+   "reponses": {
+    "salle.q.decideur": "Le gérant et son associé, Marc"
+   },
+   "source": "app",
+   "cree_le": "2026-11-30T07:54:54.945Z",
+   "maj_le": "2026-11-30T17:54:54.945Z",
+   "supprime_le": null
+  },
+  {
+   "id": "66666666-0004-4666-8666-666666666666",
+   "client_id": "66666666-6666-4666-8666-666666666666",
+   "rdv_id": "66666666-0002-4666-8666-666666666666",
+   "version": "R2",
+   "titre": "Audit Atelier Fictif (R2)",
+   "quand": "Demain, 14 h, visio",
+   "contenu": "## Ce qui commande tout\n\n- **Où on en est** : premier rendez-vous il y a cinq jours.\n\n## La démonstration\n\n### Scène 1 — P1\n- **« C’est comme ça chez vous ? »**\n",
+   "reponses": {},
+   "source": "claude",
+   "cree_le": "2026-12-04T21:54:54.945Z",
+   "maj_le": "2026-12-04T21:54:54.945Z",
+   "supprime_le": null
+  },
+  {
+   "id": "77777777-0004-4777-8777-777777777777",
+   "client_id": "77777777-7777-4777-8777-777777777777",
+   "rdv_id": "77777777-0002-4777-8777-777777777777",
+   "version": "R2",
+   "titre": "Audit Maison Test (R2)",
+   "quand": "Hier, 11 h",
+   "contenu": "## Ce qui commande tout\n\n- **Où on en est** : R1 il y a huit jours.\n",
+   "source": "claude",
+   "cree_le": "2026-12-03T05:54:54.945Z",
+   "maj_le": "2026-12-04T21:54:54.945Z",
+   "supprime_le": null,
+   "reponses": {
+    "r2.decideur": "oui",
+    "r2.repetition": {
+     "par": "Personne Test",
+     "le": "2026-12-03T21:00:00.000Z"
+    },
+    "salle.debut": "2026-12-04T15:01:00.000Z",
+    "salle.fin": "2026-12-04T15:48:00.000Z",
+    "salle.enregistrement": true,
+    "salle.participants": "Lou Essai, gérante\nPersonne Test, Omega",
+    "salle.scenes": [
+     "P1",
+     "P2",
+     "P3"
+    ],
+    "salle.situation": {
+     "minute": 2,
+     "par": "Personne Test",
+     "le": "2026-12-04T15:03:00.000Z"
+    },
+    "salle.corrections": [
+     {
+      "id": "c1",
+      "texte": "Les devis, c’est maintenant 3 commerciaux, pas 2",
+      "minute": 3,
+      "par": "Personne Test",
+      "le": "2026-12-04T15:04:00.000Z"
+     }
+    ],
+    "salle.scene.P1": {
+     "debut": "2026-12-04T15:07:00.000Z",
+     "avis": "oui",
+     "note": "Exactement ce qu’il me faut",
+     "minute": 11,
+     "par": "Personne Test",
+     "le": "2026-12-04T15:12:00.000Z"
+    },
+    "salle.scene.P2": {
+     "debut": "2026-12-04T15:13:00.000Z",
+     "avis": "ajuster",
+     "note": "Il faut voir les devis par commercial",
+     "minute": 19,
+     "par": "Personne Test",
+     "le": "2026-12-04T15:20:00.000Z"
+    },
+    "salle.scene.P3": {
+     "debut": "2026-12-04T15:21:00.000Z",
+     "avis": "non",
+     "note": "Le stock, plus tard",
+     "minute": 24,
+     "par": "Personne Test",
+     "le": "2026-12-04T15:25:00.000Z"
+    },
+    "salle.prix": true,
+    "salle.prix.reaction": "C’est raisonnable",
+    "salle.decision.non": "La reprise des données",
+    "salle.decision.qui": "Son associé, à voir mardi",
+    "salle.decision.date": "2026-12-10",
+    "salle.decision.demarrage": "En janvier",
+    "salle.promesses": [
+     {
+      "id": "q1",
+      "texte": "Envoyer la proposition",
+      "minute": 45,
+      "par": "Personne Test",
+      "le": "2026-12-04T15:46:00.000Z"
+     }
+    ]
+   }
+  },
+  {
+   "id": "77777777-0004-4777-8777-777777777777",
+   "client_id": "77777777-7777-4777-8777-777777777777",
+   "version": "RESTITUTION",
+   "contenu": "## Ce qui commande tout\n- **Le but** : sortir de la réunion avec le plan validé, le premier lot choisi par lui, un nom et une date pour chaque lot.\n- **Qui** : le dirigeant et celui qui décide avec lui, une heure et demie chez lui.\n- **La règle** : pas de surprise. Le dirigeant a tout vu seul deux jours avant ; sans le décideur, on décale la réunion.\n- **Ce qu'on lui demande** : valider le plan, choisir par quoi commencer, donner la date de démarrage du premier lot.\n- **Le prix de la mise en place** : fixé par Teo avant la réunion ; on ne l'invente jamais sur place.\n\n## L'appel « pas de surprise »\nVingt minutes au téléphone avec le dirigeant seul, deux jours avant la réunion.\n\n### Ce qu'on lui montre (10 min)\n1. **« Voici les trois plus gros constats : est-ce que quelque chose vous surprend ? »** Le temps perdu par mois, dit avec les mots de son équipe.\n2. **« Voici le plan, lot par lot : qu'est-ce qui vous gêne ? »**\n\n### Ce qu'on lui demande (10 min)\n1. **« Y a-t-il quelque chose que vous ne voulez pas entendre devant votre équipe ? »**\n2. **« Qui sera là ? Celui qui décide avec vous sera-t-il présent ? »** Sans lui, on décale la réunion.\n- Ce qu'on change avant la réunion :\n\n## Ce qui marche chez lui\nTrois choses qui marchent bien, dites avec les mots de son équipe (fiches poste). Elles ouvrent la réunion, avant les problèmes.\n- Ce qui marche (1) :\n- Ce qui marche (2) :\n- Ce qui marche (3) :\n\n## Le déroulé de la réunion\nUne heure et demie, chez lui. La réunion se note dans sa salle (étape Restitution, « La réunion ») ; le support se projette depuis « Le support ».\n- 10 min · L'essentiel, lu ensemble : le temps perdu, ce qu'il coûte, les trois causes, le plan, ce qu'on lui demande.\n- 5 min · Ce qui marche chez lui.\n- 20 min · Ses circuits, avec ses vrais documents : il dit « c'est ça » ou il corrige.\n- 20 min · Les problèmes, du plus coûteux au moins coûteux, chaque chiffre avec sa source.\n- 15 min · La grille gain et effort : il choisit par quoi commencer.\n- 10 min · Le plan : un nom chez lui et une date pour chaque lot.\n- 10 min · Sa décision, et la date de démarrage du premier lot.\n\n## Notes du rendez-vous\n- Ce qu'il a dit, mot pour mot :\n- Ce qu'on a promis :\n- Autre :\n",
+   "reponses": {
+    "c2.q1": "ok",
+    "rst.lot.1": {
+     "qui_client": "Camille Test"
+    },
+    "rst.decision": {
+     "reponse": "oui",
+     "remarques": "Partant pour le lot 1"
+    },
+    "rst.recap": {
+     "envoye_le": "2026-12-03T06:19:52.025Z",
+     "par": "Personne Test",
+     "objet": "Récapitulatif"
+    },
+    "rst.validation": {
+     "le": "2026-12-03T14:19:52.027Z",
+     "par": "Personne Test"
+    }
+   },
+   "cree_le": "2026-12-01T14:19:52.027Z",
+   "auteur": "Personne Test",
+   "source": "app"
+  }
+ ],
+ "equipe_transcriptions": [
+  {
+   "id": "66666666-6666-4666-8666-666666666666",
+   "client_id": "11111111-1111-4111-8111-111111111111",
+   "rdv_id": "22222222-2222-4222-8222-222222222222",
+   "titre": "Transcription · R1 · 4 déc.",
+   "source": "fathom",
+   "lien": "https://fathom.video/share/exemple-fictif",
+   "texte": "https://fathom.video/share/exemple-fictif\n\n0:10 - Personne Test\n  Bonjour, merci de nous recevoir aujourd'hui.\n12:30 - Camille Martin\n  On saisit à la main à peu près trois cents bons de livraison par semaine, ça nous prend deux jours.\n12:58 - Personne Test\n  Deux jours entiers ?\n13:05 - Camille Martin\n  Oui, et on a 3 000 factures par an.\n25:00 - Camille Martin\n  Le budget, c'est mon associé qui tranche, je ne sais pas encore combien.\n40:12 - Personne Test\n  On vous prépare les réponses avant jeudi, et je vous envoie une étude de cas dans le transport.",
+   "auteur": "Personne Test",
+   "via": "app",
+   "empreinte": "recette",
+   "cree_le": "2026-12-04T20:43:57.324Z",
+   "maj_le": "2026-12-04T20:43:57.324Z",
+   "supprime_le": null
+  }
+ ],
+ "equipe_comptes_rendus": [
+  {
+   "id": "77777777-7777-4777-8777-777777777777",
+   "client_id": "11111111-1111-4111-8111-111111111111",
+   "rdv_id": "22222222-2222-4222-8222-222222222222",
+   "audit_id": "33333333-3333-4333-8333-333333333333",
+   "titre": "Compte rendu R1 · Camille Martin (gérante)",
+   "quand": "Aujourd'hui, 10 h, visio",
+   "verdict": "tiede",
+   "contenu": "## L'essentiel\n\n- **Verdict** : tiède, la gérante décide seule sous 5 000 € mais le budget dépend de son associé.\n- **Douleur** : deux jours de saisie par semaine.\n\n## Ce qu'il a dit\n\n> « On saisit à la main à peu près trois cents bons de livraison par semaine » [12:34]\n\n- « Le budget, c'est mon associé qui tranche » [05:00]\n- « Une phrase longue sans aucun repère pour voir » \n\n## Les chiffres cités\n\n- **Factures** : 3 000 par an (Camille Martin, transcription) [13:05]\n- **Camions** : 12 (Camille Martin) [13:05]\n\n## Ce qu'on ne sait toujours pas\n\n- Qui signe vraiment au-delà de 5 000 €, et le budget de l'associé.\n\n## La suite\n\n- **Personne Test** : préparer les réponses, avant jeudi 10 décembre\n- **Lui** : envoyer trois bons de livraison scannés, pour le 8/12\n- **Prochain rendez-vous** : R2 à caler\n\n## Mail de suivi\n\nObjet : notre échange de ce matin\n\nBonjour Madame Martin,\n\nMerci pour ce rendez-vous : nous revenons vers vous jeudi 10 décembre avec des réponses à vos deux jours de saisie par semaine.\n\nPourriez-vous nous envoyer trois bons de livraison scannés d'ici là ? Et corrigez-nous si nous avons mal compris un point.\n\nBien à vous,\n\nPersonne Test\nOmega",
+   "sources": "salle du rendez-vous, transcription Fathom",
+   "relu_le": null,
+   "relu_par": null,
+   "auteur": "Claude",
+   "source": "claude",
+   "plan": [],
+   "controle": {},
+   "cree_le": "2026-12-04T22:43:57.324Z",
+   "maj_le": "2026-12-04T22:43:57.324Z",
+   "supprime_le": null
+  },
+  {
+   "id": "66666666-0005-4666-8666-666666666666",
+   "client_id": "66666666-6666-4666-8666-666666666666",
+   "rdv_id": "66666666-0001-4666-8666-666666666666",
+   "audit_id": "66666666-0003-4666-8666-666666666666",
+   "titre": "Compte rendu R1 · Atelier Fictif",
+   "quand": "Il y a cinq jours",
+   "verdict": "tiede",
+   "contenu": "## L’essentiel\n\n- **Qui** : le gérant.\n- **Verdict** : tiède.\n\n## Tous ses problèmes, du plus coûteux au moins coûteux\n\n| N° | Problème | Ce que ça lui coûte | Qui le subit | D’où vient le chiffre |\n|---|---|---|---|---|\n| P1 | Les relances clients faites à la main | 2 jours par mois | le bureau | notes |\n| P2 | Les devis refaits pour chaque commercial | 6 heures par semaine | le bureau | notes |\n| P3 | Le stock compté sur papier | 1 jour par mois | le bureau | notes |\n| P4 | Les notes de frais en retard | 3 heures par mois | le bureau | notes |\n| P5 | Le planning des chantiers | non chiffré | le bureau | notes |\n\n## La suite\n\n- **Teo** : préparer les réponses, avant lundi.",
+   "sources": "notes",
+   "relu_le": "2026-12-01T13:54:54.945Z",
+   "relu_par": "Teo",
+   "auteur": "Claude",
+   "source": "claude",
+   "plan": [],
+   "controle": {},
+   "cree_le": "2026-12-01T03:54:54.945Z",
+   "maj_le": "2026-12-01T13:54:54.945Z",
+   "supprime_le": null
+  },
+  {
+   "id": "77777777-0005-4777-8777-777777777777",
+   "client_id": "77777777-7777-4777-8777-777777777777",
+   "rdv_id": "77777777-0001-4777-8777-777777777777",
+   "audit_id": null,
+   "titre": "Compte rendu R1 · Maison Test",
+   "quand": "Il y a huit jours",
+   "verdict": "chaud",
+   "contenu": "## L’essentiel\n\n- **Qui** : le gérant.\n- **Verdict** : tiède.\n\n## Tous ses problèmes, du plus coûteux au moins coûteux\n\n| N° | Problème | Ce que ça lui coûte | Qui le subit | D’où vient le chiffre |\n|---|---|---|---|---|\n| P1 | Les relances clients faites à la main | 2 jours par mois | le bureau | notes |\n| P2 | Les devis refaits pour chaque commercial | 6 heures par semaine | le bureau | notes |\n| P3 | Le stock compté sur papier | 1 jour par mois | le bureau | notes |\n| P4 | Les notes de frais en retard | 3 heures par mois | le bureau | notes |\n| P5 | Le planning des chantiers | non chiffré | le bureau | notes |\n\n## La suite\n\n- **Teo** : préparer les réponses, avant lundi.",
+   "sources": "notes",
+   "relu_le": "2026-11-28T15:54:54.945Z",
+   "relu_par": "Teo",
+   "auteur": "Claude",
+   "source": "claude",
+   "plan": [],
+   "controle": {},
+   "cree_le": "2026-11-28T05:54:54.945Z",
+   "maj_le": "2026-11-28T15:54:54.945Z",
+   "supprime_le": null
+  }
+ ],
+ "equipe_reponses": [
+  {
+   "id": "66666666-0006-4666-8666-666666666666",
+   "client_id": "66666666-6666-4666-8666-666666666666",
+   "compte_rendu_id": "66666666-0005-4666-8666-666666666666",
+   "titre": "Réponses (fictives)",
+   "source": "claude",
+   "auteur": "Claude",
+   "demo_url": "https://demo.exemple.test",
+   "problemes": [
+    {
+     "numero": "P1",
+     "probleme": "Les relances clients faites à la main",
+     "cout": "2 jours par mois",
+     "reponses": [
+      {
+       "lettre": "A",
+       "titre": "Réponse P1 A",
+       "recoit": "Ce qu’il reçoit pour P1",
+       "montre": "L’écran de P1, sur ses propres cas",
+       "construit": "Réglage dans la démo",
+       "fournit": "Un export"
+      },
+      {
+       "lettre": "B",
+       "titre": "Réponse P1 B",
+       "recoit": "Ce qu’il reçoit pour P1",
+       "montre": "L’écran de P1, sur ses propres cas",
+       "construit": "Réglage dans la démo",
+       "fournit": "Un export"
+      }
+     ]
+    },
+    {
+     "numero": "P2",
+     "probleme": "Les devis refaits pour chaque commercial",
+     "cout": "6 heures par semaine",
+     "reponses": [
+      {
+       "lettre": "A",
+       "titre": "Réponse P2 A",
+       "recoit": "Ce qu’il reçoit pour P2",
+       "montre": "L’écran de P2, sur ses propres cas",
+       "construit": "Réglage dans la démo",
+       "fournit": "Un export"
+      },
+      {
+       "lettre": "B",
+       "titre": "Réponse P2 B",
+       "recoit": "Ce qu’il reçoit pour P2",
+       "montre": "L’écran de P2, sur ses propres cas",
+       "construit": "Réglage dans la démo",
+       "fournit": "Un export"
+      }
+     ]
+    },
+    {
+     "numero": "P3",
+     "probleme": "Le stock compté sur papier",
+     "cout": "1 jour par mois",
+     "reponses": [
+      {
+       "lettre": "A",
+       "titre": "Réponse P3 A",
+       "recoit": "Ce qu’il reçoit pour P3",
+       "montre": "L’écran de P3, sur ses propres cas",
+       "construit": "Réglage dans la démo",
+       "fournit": "Un export"
+      },
+      {
+       "lettre": "B",
+       "titre": "Réponse P3 B",
+       "recoit": "Ce qu’il reçoit pour P3",
+       "montre": "L’écran de P3, sur ses propres cas",
+       "construit": "Réglage dans la démo",
+       "fournit": "Un export"
+      }
+     ]
+    },
+    {
+     "numero": "P4",
+     "probleme": "Les notes de frais en retard",
+     "cout": "3 heures par mois",
+     "reponses": [
+      {
+       "lettre": "A",
+       "titre": "Réponse P4 A",
+       "recoit": "Ce qu’il reçoit pour P4",
+       "montre": "L’écran de P4, sur ses propres cas",
+       "construit": "Réglage dans la démo",
+       "fournit": "Un export"
+      },
+      {
+       "lettre": "B",
+       "titre": "Réponse P4 B",
+       "recoit": "Ce qu’il reçoit pour P4",
+       "montre": "L’écran de P4, sur ses propres cas",
+       "construit": "Réglage dans la démo",
+       "fournit": "Un export"
+      }
+     ]
+    },
+    {
+     "numero": "P5",
+     "probleme": "Le planning des chantiers",
+     "cout": "non chiffré",
+     "reponses": [
+      {
+       "lettre": "A",
+       "titre": "Réponse P5 A",
+       "recoit": "Ce qu’il reçoit pour P5",
+       "montre": "L’écran de P5, sur ses propres cas",
+       "construit": "Réglage dans la démo",
+       "fournit": "Un export"
+      },
+      {
+       "lettre": "B",
+       "titre": "Réponse P5 B",
+       "recoit": "Ce qu’il reçoit pour P5",
+       "montre": "L’écran de P5, sur ses propres cas",
+       "construit": "Réglage dans la démo",
+       "fournit": "Un export"
+      }
+     ]
+    }
+   ],
+   "choix": {
+    "P1": {
+     "coche": true,
+     "reponse": "A",
+     "construit": true
+    },
+    "P2": {
+     "coche": true,
+     "reponse": "B",
+     "construit": true
+    },
+    "P3": {
+     "coche": true,
+     "reponse": "A",
+     "construit": true
+    },
+    "P4": {
+     "coche": true,
+     "reponse": "A"
+    }
+   },
+   "choix_maj_le": "2026-12-04T01:54:54.945Z",
+   "choix_par": "Personne Test",
+   "cree_le": "2026-12-03T05:54:54.945Z",
+   "maj_le": "2026-12-04T01:54:54.945Z",
+   "supprime_le": null
+  },
+  {
+   "id": "77777777-0006-4777-8777-777777777777",
+   "client_id": "77777777-7777-4777-8777-777777777777",
+   "compte_rendu_id": "77777777-0005-4777-8777-777777777777",
+   "titre": "Réponses (fictives)",
+   "source": "claude",
+   "auteur": "Claude",
+   "demo_url": "https://demo.exemple.test",
+   "problemes": [
+    {
+     "numero": "P1",
+     "probleme": "Les relances clients faites à la main",
+     "cout": "2 jours par mois",
+     "reponses": [
+      {
+       "lettre": "A",
+       "titre": "Réponse P1 A",
+       "recoit": "Ce qu’il reçoit pour P1",
+       "montre": "L’écran de P1, sur ses propres cas",
+       "construit": "Réglage dans la démo",
+       "fournit": "Un export"
+      },
+      {
+       "lettre": "B",
+       "titre": "Réponse P1 B",
+       "recoit": "Ce qu’il reçoit pour P1",
+       "montre": "L’écran de P1, sur ses propres cas",
+       "construit": "Réglage dans la démo",
+       "fournit": "Un export"
+      }
+     ]
+    },
+    {
+     "numero": "P2",
+     "probleme": "Les devis refaits pour chaque commercial",
+     "cout": "6 heures par semaine",
+     "reponses": [
+      {
+       "lettre": "A",
+       "titre": "Réponse P2 A",
+       "recoit": "Ce qu’il reçoit pour P2",
+       "montre": "L’écran de P2, sur ses propres cas",
+       "construit": "Réglage dans la démo",
+       "fournit": "Un export"
+      },
+      {
+       "lettre": "B",
+       "titre": "Réponse P2 B",
+       "recoit": "Ce qu’il reçoit pour P2",
+       "montre": "L’écran de P2, sur ses propres cas",
+       "construit": "Réglage dans la démo",
+       "fournit": "Un export"
+      }
+     ]
+    },
+    {
+     "numero": "P3",
+     "probleme": "Le stock compté sur papier",
+     "cout": "1 jour par mois",
+     "reponses": [
+      {
+       "lettre": "A",
+       "titre": "Réponse P3 A",
+       "recoit": "Ce qu’il reçoit pour P3",
+       "montre": "L’écran de P3, sur ses propres cas",
+       "construit": "Réglage dans la démo",
+       "fournit": "Un export"
+      },
+      {
+       "lettre": "B",
+       "titre": "Réponse P3 B",
+       "recoit": "Ce qu’il reçoit pour P3",
+       "montre": "L’écran de P3, sur ses propres cas",
+       "construit": "Réglage dans la démo",
+       "fournit": "Un export"
+      }
+     ]
+    },
+    {
+     "numero": "P4",
+     "probleme": "Les notes de frais en retard",
+     "cout": "3 heures par mois",
+     "reponses": [
+      {
+       "lettre": "A",
+       "titre": "Réponse P4 A",
+       "recoit": "Ce qu’il reçoit pour P4",
+       "montre": "L’écran de P4, sur ses propres cas",
+       "construit": "Réglage dans la démo",
+       "fournit": "Un export"
+      },
+      {
+       "lettre": "B",
+       "titre": "Réponse P4 B",
+       "recoit": "Ce qu’il reçoit pour P4",
+       "montre": "L’écran de P4, sur ses propres cas",
+       "construit": "Réglage dans la démo",
+       "fournit": "Un export"
+      }
+     ]
+    },
+    {
+     "numero": "P5",
+     "probleme": "Le planning des chantiers",
+     "cout": "non chiffré",
+     "reponses": [
+      {
+       "lettre": "A",
+       "titre": "Réponse P5 A",
+       "recoit": "Ce qu’il reçoit pour P5",
+       "montre": "L’écran de P5, sur ses propres cas",
+       "construit": "Réglage dans la démo",
+       "fournit": "Un export"
+      },
+      {
+       "lettre": "B",
+       "titre": "Réponse P5 B",
+       "recoit": "Ce qu’il reçoit pour P5",
+       "montre": "L’écran de P5, sur ses propres cas",
+       "construit": "Réglage dans la démo",
+       "fournit": "Un export"
+      }
+     ]
+    }
+   ],
+   "choix": {
+    "P1": {
+     "coche": true,
+     "reponse": "A",
+     "construit": true
+    },
+    "P2": {
+     "coche": true,
+     "reponse": "A",
+     "construit": true
+    },
+    "P3": {
+     "coche": true,
+     "reponse": "B",
+     "construit": true
+    }
+   },
+   "choix_maj_le": "2026-12-04T01:54:54.945Z",
+   "choix_par": "Personne Test",
+   "cree_le": "2026-12-03T05:54:54.945Z",
+   "maj_le": "2026-12-04T01:54:54.945Z",
+   "supprime_le": null
+  }
+ ],
+ "equipe_fiches_poste": [
+  {
+   "id": "88888888-f001-4888-8888-888888888888",
+   "client_id": "88888888-8888-4888-8888-888888888888",
+   "pole": "Direction",
+   "poste": "Direction",
+   "effectif": null,
+   "personne": null,
+   "auditeur": null,
+   "vu_le": null,
+   "statut": "faite",
+   "contenu": {
+    "taches": [
+     {
+      "tache": "Saisir les bons de livraison",
+      "frequence": "Chaque jour",
+      "duree": "1 h",
+      "volume": "40 bons",
+      "outil": "Tableur"
+     }
+    ],
+    "irritants": "« Je tape tout deux fois »",
+    "sensibles": "Les marges par client",
+    "problemes": [
+     {
+      "code": "DIR-1",
+      "texte": "Pas de tableau de bord",
+      "temps": "4 h par mois"
+     }
+    ]
+   },
+   "contenu_maj_le": null,
+   "contenu_par": null,
+   "sources": null,
+   "auteur": "Personne Test",
+   "source": "app",
+   "cree_le": "2026-12-05T08:46:40.965Z",
+   "maj_le": "2026-12-05T20:25:40.965Z",
+   "supprime_le": null
+  },
+  {
+   "id": "88888888-f002-4888-8888-888888888888",
+   "client_id": "88888888-8888-4888-8888-888888888888",
+   "pole": "Comptabilité",
+   "poste": "Comptable 1",
+   "effectif": null,
+   "personne": null,
+   "auditeur": null,
+   "vu_le": null,
+   "statut": "en_cours",
+   "contenu": {
+    "taches": [
+     {
+      "tache": "Lettrage",
+      "frequence": "Chaque semaine",
+      "duree": "",
+      "volume": ""
+     }
+    ]
+   },
+   "contenu_maj_le": null,
+   "contenu_par": null,
+   "sources": null,
+   "auteur": "Personne Test",
+   "source": "app",
+   "cree_le": "2026-12-05T08:47:40.965Z",
+   "maj_le": "2026-12-05T20:25:40.965Z",
+   "supprime_le": null
+  },
+  {
+   "id": "88888888-f003-4888-8888-888888888888",
+   "client_id": "88888888-8888-4888-8888-888888888888",
+   "pole": "Comptabilité",
+   "poste": "Comptable 2",
+   "effectif": null,
+   "personne": null,
+   "auditeur": null,
+   "vu_le": null,
+   "statut": "a_voir",
+   "contenu": {},
+   "contenu_maj_le": null,
+   "contenu_par": null,
+   "sources": null,
+   "auteur": "Personne Test",
+   "source": "app",
+   "cree_le": "2026-12-05T08:48:40.965Z",
+   "maj_le": "2026-12-05T20:25:40.965Z",
+   "supprime_le": null
+  },
+  {
+   "id": "88888888-f004-4888-8888-888888888888",
+   "client_id": "88888888-8888-4888-8888-888888888888",
+   "pole": "Achats",
+   "poste": "Acheteur",
+   "effectif": null,
+   "personne": null,
+   "auditeur": null,
+   "vu_le": null,
+   "statut": "a_voir",
+   "contenu": {},
+   "contenu_maj_le": null,
+   "contenu_par": null,
+   "sources": null,
+   "auteur": "Personne Test",
+   "source": "app",
+   "cree_le": "2026-12-05T08:49:40.965Z",
+   "maj_le": "2026-12-05T20:25:40.965Z",
+   "supprime_le": null
+  },
+  {
+   "id": "88888888-f005-4888-8888-888888888888",
+   "client_id": "88888888-8888-4888-8888-888888888888",
+   "pole": "Comptoir",
+   "poste": "Comptoir",
+   "effectif": null,
+   "personne": null,
+   "auditeur": null,
+   "vu_le": null,
+   "statut": "a_voir",
+   "contenu": {},
+   "contenu_maj_le": null,
+   "contenu_par": null,
+   "sources": null,
+   "auteur": "Personne Test",
+   "source": "app",
+   "cree_le": "2026-12-05T08:50:40.965Z",
+   "maj_le": "2026-12-05T20:25:40.965Z",
+   "supprime_le": null
+  },
+  {
+   "id": "88888888-f006-4888-8888-888888888888",
+   "client_id": "88888888-8888-4888-8888-888888888888",
+   "pole": "Commerciaux",
+   "poste": "Commercial 1",
+   "effectif": null,
+   "personne": null,
+   "auditeur": null,
+   "vu_le": null,
+   "statut": "a_voir",
+   "contenu": {},
+   "contenu_maj_le": null,
+   "contenu_par": null,
+   "sources": null,
+   "auteur": "Personne Test",
+   "source": "app",
+   "cree_le": "2026-12-05T08:51:40.965Z",
+   "maj_le": "2026-12-05T20:25:40.965Z",
+   "supprime_le": null
+  },
+  {
+   "id": "88888888-f007-4888-8888-888888888888",
+   "client_id": "88888888-8888-4888-8888-888888888888",
+   "pole": "Commerciaux",
+   "poste": "Commercial 2",
+   "effectif": null,
+   "personne": null,
+   "auditeur": null,
+   "vu_le": null,
+   "statut": "a_voir",
+   "contenu": {},
+   "contenu_maj_le": null,
+   "contenu_par": null,
+   "sources": null,
+   "auteur": "Personne Test",
+   "source": "app",
+   "cree_le": "2026-12-05T08:52:40.965Z",
+   "maj_le": "2026-12-05T20:25:40.965Z",
+   "supprime_le": null
+  },
+  {
+   "id": "88888888-f008-4888-8888-888888888888",
+   "client_id": "88888888-8888-4888-8888-888888888888",
+   "pole": "Atelier",
+   "poste": "Responsable d’atelier",
+   "effectif": null,
+   "personne": null,
+   "auditeur": null,
+   "vu_le": null,
+   "statut": "a_voir",
+   "contenu": {},
+   "contenu_maj_le": null,
+   "contenu_par": null,
+   "sources": null,
+   "auteur": "Personne Test",
+   "source": "app",
+   "cree_le": "2026-12-05T08:53:40.965Z",
+   "maj_le": "2026-12-05T20:25:40.965Z",
+   "supprime_le": null
+  },
+  {
+   "id": "88888888-f009-4888-8888-888888888888",
+   "client_id": "88888888-8888-4888-8888-888888888888",
+   "pole": "Atelier",
+   "poste": "Technicien 1",
+   "effectif": null,
+   "personne": null,
+   "auditeur": null,
+   "vu_le": null,
+   "statut": "a_voir",
+   "contenu": {},
+   "contenu_maj_le": null,
+   "contenu_par": null,
+   "sources": null,
+   "auteur": "Personne Test",
+   "source": "app",
+   "cree_le": "2026-12-05T08:54:40.965Z",
+   "maj_le": "2026-12-05T20:25:40.965Z",
+   "supprime_le": null
+  },
+  {
+   "id": "88888888-f010-4888-8888-888888888888",
+   "client_id": "88888888-8888-4888-8888-888888888888",
+   "pole": "Atelier",
+   "poste": "Technicien 2",
+   "effectif": null,
+   "personne": null,
+   "auditeur": null,
+   "vu_le": null,
+   "statut": "a_voir",
+   "contenu": {},
+   "contenu_maj_le": null,
+   "contenu_par": null,
+   "sources": null,
+   "auteur": "Personne Test",
+   "source": "app",
+   "cree_le": "2026-12-05T08:55:40.965Z",
+   "maj_le": "2026-12-05T20:25:40.965Z",
+   "supprime_le": null
+  },
+  {
+   "id": "88888888-f011-4888-8888-888888888888",
+   "client_id": "88888888-8888-4888-8888-888888888888",
+   "pole": "Magasin",
+   "poste": "Magasinier",
+   "effectif": null,
+   "personne": null,
+   "auditeur": null,
+   "vu_le": null,
+   "statut": "a_voir",
+   "contenu": {},
+   "contenu_maj_le": null,
+   "contenu_par": null,
+   "sources": null,
+   "auteur": "Personne Test",
+   "source": "app",
+   "cree_le": "2026-12-05T08:56:40.965Z",
+   "maj_le": "2026-12-05T20:25:40.965Z",
+   "supprime_le": null
+  },
+  {
+   "id": "99999999-f012-4888-8888-888888888888",
+   "client_id": "99999999-9999-4999-8999-999999999999",
+   "pole": "Direction",
+   "poste": "Direction",
+   "effectif": null,
+   "personne": null,
+   "auditeur": null,
+   "vu_le": null,
+   "statut": "a_voir",
+   "contenu": {},
+   "contenu_maj_le": null,
+   "contenu_par": null,
+   "sources": null,
+   "auteur": "Personne Test",
+   "source": "app",
+   "cree_le": "2026-12-05T08:57:40.965Z",
+   "maj_le": "2026-12-05T20:25:40.965Z",
+   "supprime_le": null
+  },
+  {
+   "id": "99999999-f013-4888-8888-888888888888",
+   "client_id": "99999999-9999-4999-8999-999999999999",
+   "pole": "Atelier",
+   "poste": "Chef d’atelier",
+   "effectif": null,
+   "personne": null,
+   "auditeur": null,
+   "vu_le": null,
+   "statut": "a_voir",
+   "contenu": {},
+   "contenu_maj_le": null,
+   "contenu_par": null,
+   "sources": null,
+   "auteur": "Personne Test",
+   "source": "app",
+   "cree_le": "2026-12-05T08:58:40.965Z",
+   "maj_le": "2026-12-05T20:25:40.965Z",
+   "supprime_le": null
+  },
+  {
+   "id": "99999999-f014-4888-8888-888888888888",
+   "client_id": "99999999-9999-4999-8999-999999999999",
+   "pole": "Comptabilité",
+   "poste": "Comptable",
+   "effectif": null,
+   "personne": null,
+   "auditeur": null,
+   "vu_le": null,
+   "statut": "a_voir",
+   "contenu": {},
+   "contenu_maj_le": null,
+   "contenu_par": null,
+   "sources": null,
+   "auteur": "Personne Test",
+   "source": "app",
+   "cree_le": "2026-12-05T08:59:40.965Z",
+   "maj_le": "2026-12-05T20:25:40.965Z",
+   "supprime_le": null
+  },
+  {
+   "id": "77777777-f001-4777-8777-777777777777",
+   "client_id": "77777777-7777-4777-8777-777777777777",
+   "pole": "Comptabilité",
+   "poste": "Comptable",
+   "effectif": null,
+   "personne": null,
+   "auditeur": "Personne Test",
+   "vu_le": null,
+   "statut": "faite",
+   "contenu": {
+    "taches": [
+     {
+      "tache": "Saisir les factures fournisseurs",
+      "frequence": "Chaque jour",
+      "duree": "8 min par facture",
+      "volume": "300 par mois",
+      "outil": "Logiciel comptable"
+     }
+    ],
+    "problemes": [
+     {
+      "code": "CPT-1",
+      "texte": "Factures fournisseurs retapées à la main",
+      "temps": "40 h par mois"
+     },
+     {
+      "code": "CPT-2",
+      "texte": "Relances clients faites au téléphone",
+      "temps": ""
+     }
+    ],
+    "sensibles": "Salaires"
+   },
+   "contenu_maj_le": "2026-12-03T13:26:55.432Z",
+   "contenu_par": "Personne Test",
+   "sources": null,
+   "auteur": "Personne Test",
+   "source": "app",
+   "cree_le": "2026-11-19T10:26:55.432Z",
+   "maj_le": "2026-12-03T23:26:55.432Z",
+   "supprime_le": null
+  },
+  {
+   "id": "77777777-f002-4777-8777-777777777777",
+   "client_id": "77777777-7777-4777-8777-777777777777",
+   "pole": "Achats",
+   "poste": "Acheteur",
+   "effectif": null,
+   "personne": null,
+   "auditeur": "Personne Test",
+   "vu_le": null,
+   "statut": "faite",
+   "contenu": {
+    "problemes": [
+     {
+      "code": "ACH-1",
+      "texte": "Les factures arrivent par mail et sont imprimées",
+      "temps": ""
+     },
+     {
+      "code": "ACH-2",
+      "texte": "Commandes fournisseurs sur papier",
+      "temps": "6 h par mois"
+     }
+    ]
+   },
+   "contenu_maj_le": "2026-12-03T13:26:55.432Z",
+   "contenu_par": "Personne Test",
+   "sources": null,
+   "auteur": "Personne Test",
+   "source": "app",
+   "cree_le": "2026-11-19T11:26:55.432Z",
+   "maj_le": "2026-12-03T23:26:55.432Z",
+   "supprime_le": null
+  },
+  {
+   "id": "77777777-f003-4777-8777-777777777777",
+   "client_id": "77777777-7777-4777-8777-777777777777",
+   "pole": "Comptoir",
+   "poste": "Vendeur comptoir",
+   "effectif": null,
+   "personne": null,
+   "auditeur": "Personne Test",
+   "vu_le": null,
+   "statut": "faite",
+   "contenu": {
+    "problemes": [
+     {
+      "code": "CMP-1",
+      "texte": "Le stock à l’écran est faux",
+      "temps": "20 min par jour"
+     }
+    ]
+   },
+   "contenu_maj_le": "2026-12-03T13:26:55.432Z",
+   "contenu_par": "Personne Test",
+   "sources": null,
+   "auteur": "Personne Test",
+   "source": "app",
+   "cree_le": "2026-11-19T12:26:55.432Z",
+   "maj_le": "2026-12-03T23:26:55.432Z",
+   "supprime_le": null
+  },
+  {
+   "id": "77777777-f004-4777-8777-777777777777",
+   "client_id": "77777777-7777-4777-8777-777777777777",
+   "pole": "Direction",
+   "poste": "Direction",
+   "effectif": null,
+   "personne": null,
+   "auditeur": "Personne Test",
+   "vu_le": null,
+   "statut": "faite",
+   "contenu": {
+    "problemes": [
+     {
+      "code": "DIR-1",
+      "texte": "Pas de chiffres à jour pour décider",
+      "temps": ""
+     }
+    ]
+   },
+   "contenu_maj_le": "2026-12-03T13:26:55.432Z",
+   "contenu_par": "Personne Test",
+   "sources": null,
+   "auteur": "Personne Test",
+   "source": "app",
+   "cree_le": "2026-11-19T13:26:55.432Z",
+   "maj_le": "2026-12-03T23:26:55.432Z",
+   "supprime_le": null
+  }
+ ],
+ "equipe_missions_audit": [
+  {
+   "id": "88888888-0001-4888-8888-888888888888",
+   "client_id": "88888888-8888-4888-8888-888888888888",
+   "debut": "2026-12-05",
+   "jours": 2,
+   "lieu": "Siège, zone fictive",
+   "referent": "Alex Modèle, directeur",
+   "auditeurs": [
+    {
+     "lettre": "A",
+     "nom": "Personne Test",
+     "renfort_id": null
+    },
+    {
+     "lettre": "B",
+     "nom": "Auditeur Essai",
+     "renfort_id": null
+    }
+   ],
+   "etapes": {
+    "j-10": {
+     "le": "2026-11-26T01:25:40.965Z",
+     "par": "Personne Test"
+    },
+    "j-7": {
+     "le": "2026-11-28T23:25:40.965Z",
+     "par": "Personne Test"
+    },
+    "j-5": {
+     "le": "2026-12-01T01:25:40.965Z",
+     "par": "Personne Test"
+    },
+    "j-3": {
+     "le": "2026-12-03T03:25:40.965Z",
+     "par": "Personne Test"
+    }
+   },
+   "programme": [
+    {
+     "jour": 1,
+     "debut": "07:45",
+     "fin": "08:00",
+     "qui": "tous",
+     "quoi": "Arrivée, installation",
+     "fiches": []
+    },
+    {
+     "jour": 1,
+     "debut": "08:00",
+     "fin": "08:45",
+     "qui": "tous",
+     "quoi": "Réunion d’ouverture avec la direction et les responsables de pôle",
+     "fiches": []
+    },
+    {
+     "jour": 1,
+     "debut": "09:00",
+     "fin": "10:00",
+     "qui": "A",
+     "quoi": "Direction · Direction",
+     "fiches": [
+      "88888888-f001-4888-8888-888888888888"
+     ]
+    },
+    {
+     "jour": 1,
+     "debut": "09:00",
+     "fin": "10:00",
+     "qui": "B",
+     "quoi": "Atelier · Responsable d’atelier",
+     "fiches": [
+      "88888888-f008-4888-8888-888888888888"
+     ]
+    },
+    {
+     "jour": 1,
+     "debut": "10:00",
+     "fin": "11:00",
+     "qui": "A",
+     "quoi": "Comptabilité · Comptable 1",
+     "fiches": [
+      "88888888-f002-4888-8888-888888888888"
+     ]
+    },
+    {
+     "jour": 1,
+     "debut": "10:00",
+     "fin": "11:00",
+     "qui": "B",
+     "quoi": "Atelier · Technicien 1",
+     "fiches": [
+      "88888888-f009-4888-8888-888888888888"
+     ]
+    },
+    {
+     "jour": 1,
+     "debut": "11:00",
+     "fin": "12:00",
+     "qui": "A",
+     "quoi": "Comptabilité · Comptable 2",
+     "fiches": [
+      "88888888-f003-4888-8888-888888888888"
+     ]
+    },
+    {
+     "jour": 1,
+     "debut": "11:00",
+     "fin": "12:00",
+     "qui": "B",
+     "quoi": "Atelier · Technicien 2",
+     "fiches": [
+      "88888888-f010-4888-8888-888888888888"
+     ]
+    },
+    {
+     "jour": 1,
+     "debut": "12:30",
+     "fin": "13:30",
+     "qui": "tous",
+     "quoi": "Déjeuner et point à deux (15 min) : ce qu’on a vu, ce qui manque",
+     "fiches": []
+    },
+    {
+     "jour": 1,
+     "debut": "13:30",
+     "fin": "14:30",
+     "qui": "A",
+     "quoi": "Commerciaux · Commercial 1",
+     "fiches": [
+      "88888888-f006-4888-8888-888888888888"
+     ]
+    },
+    {
+     "jour": 1,
+     "debut": "13:30",
+     "fin": "14:30",
+     "qui": "B",
+     "quoi": "Achats · Acheteur",
+     "fiches": [
+      "88888888-f004-4888-8888-888888888888"
+     ]
+    },
+    {
+     "jour": 1,
+     "debut": "14:30",
+     "fin": "15:30",
+     "qui": "A",
+     "quoi": "Commerciaux · Commercial 2",
+     "fiches": [
+      "88888888-f007-4888-8888-888888888888"
+     ]
+    },
+    {
+     "jour": 1,
+     "debut": "14:30",
+     "fin": "15:30",
+     "qui": "B",
+     "quoi": "Comptoir · Comptoir",
+     "fiches": [
+      "88888888-f005-4888-8888-888888888888"
+     ]
+    },
+    {
+     "jour": 1,
+     "debut": "16:30",
+     "fin": "17:00",
+     "qui": "tous",
+     "quoi": "Point avec le référent : on ajuste le planning du lendemain",
+     "fiches": []
+    },
+    {
+     "jour": 1,
+     "debut": "20:00",
+     "fin": "21:00",
+     "qui": "tous",
+     "quoi": "Fiches poste rangées dans l’app, avant 21 h",
+     "fiches": []
+    },
+    {
+     "jour": 2,
+     "debut": "07:45",
+     "fin": "08:00",
+     "qui": "tous",
+     "quoi": "Arrivée, installation",
+     "fiches": []
+    },
+    {
+     "jour": 2,
+     "debut": "09:00",
+     "fin": "10:00",
+     "qui": "A",
+     "quoi": "Magasin · Magasinier",
+     "fiches": [
+      "88888888-f011-4888-8888-888888888888"
+     ]
+    },
+    {
+     "jour": 2,
+     "debut": "12:30",
+     "fin": "13:30",
+     "qui": "tous",
+     "quoi": "Déjeuner et point à deux (15 min) : ce qu’on a vu, ce qui manque",
+     "fiches": []
+    },
+    {
+     "jour": 2,
+     "debut": "16:30",
+     "fin": "17:30",
+     "qui": "tous",
+     "quoi": "Restitution à chaud avec la direction : 3 constats, sans solution ni prix",
+     "fiches": []
+    },
+    {
+     "jour": 2,
+     "debut": "20:00",
+     "fin": "21:00",
+     "qui": "tous",
+     "quoi": "Fiches poste rangées dans l’app, avant 21 h",
+     "fiches": []
+    }
+   ],
+   "notes": null,
+   "auteur": "Personne Test",
+   "source": "app",
+   "cree_le": "2026-11-23T13:25:40.965Z",
+   "maj_le": "2026-12-05T23:25:40.965Z",
+   "supprime_le": null
+  },
+  {
+   "id": "99999999-0001-4999-8999-999999999999",
+   "client_id": "99999999-9999-4999-8999-999999999999",
+   "debut": "2026-12-26",
+   "jours": 1,
+   "lieu": null,
+   "referent": null,
+   "auditeurs": [
+    {
+     "lettre": "A",
+     "nom": "Personne Test",
+     "renfort_id": null
+    }
+   ],
+   "etapes": {},
+   "programme": [],
+   "notes": null,
+   "auteur": "Personne Test",
+   "source": "app",
+   "cree_le": "2026-12-04T19:25:40.981Z",
+   "maj_le": "2026-12-04T19:25:40.981Z",
+   "supprime_le": null
+  },
+  {
+   "id": "77777777-0003-4777-8777-777777777777",
+   "client_id": "77777777-7777-4777-8777-777777777777",
+   "debut": "2026-11-27",
+   "jours": 2,
+   "lieu": "Siège, zone fictive",
+   "referent": "Camille Test",
+   "cout_horaire": 32,
+   "auditeurs": [
+    {
+     "lettre": "A",
+     "nom": "Personne Test",
+     "renfort_id": null
+    }
+   ],
+   "etapes": {},
+   "programme": [],
+   "notes": null,
+   "auteur": "Personne Test",
+   "source": "app",
+   "cree_le": "2026-11-19T21:38:02.846Z",
+   "maj_le": "2026-11-28T05:38:02.846Z",
+   "supprime_le": null
+  }
+ ],
+ "equipe_renforts": [],
+ "equipe_syntheses_audit": [
+  {
+   "id": "77777777-0002-4777-8777-777777777777",
+   "client_id": "77777777-7777-4777-8777-777777777777",
+   "mission_id": null,
+   "problemes": [
+    {
+     "code": "CPT-1",
+     "fusionnes": [
+      "ACH-1"
+     ],
+     "titre": "Les factures fournisseurs sont retapées à la main",
+     "pole": "Comptabilité",
+     "r1": "P1",
+     "minutes": 8,
+     "fois_mois": 300,
+     "source": "Comptable : 8 min par facture, 300 par mois",
+     "reponses": [
+      {
+       "lettre": "A",
+       "titre": "Les factures se lisent et se saisissent seules",
+       "recoit": "Chaque facture reçue par mail est lue, rapprochée de la commande et saisie ; la comptable valide.",
+       "effort": "faible",
+       "type": "pack"
+      },
+      {
+       "lettre": "B",
+       "titre": "Saisie guidée depuis le logiciel",
+       "recoit": "Un écran qui préremplit la saisie à partir du fichier.",
+       "effort": "moyen",
+       "type": "omega"
+      }
+     ]
+    },
+    {
+     "code": "CPT-2",
+     "fusionnes": [],
+     "titre": "Les relances clients se font au téléphone",
+     "pole": "Comptabilité",
+     "r1": "P2",
+     "minutes": null,
+     "fois_mois": null,
+     "source": null,
+     "reponses": [
+      {
+       "lettre": "A",
+       "titre": "Relances écrites qui partent au bon moment",
+       "recoit": "Les relances sont prêtes chaque matin, la comptable les envoie d’un clic.",
+       "effort": "faible",
+       "type": "pack"
+      },
+      {
+       "lettre": "B",
+       "titre": "Liste d’appels triée",
+       "recoit": "Chaque matin, la liste des clients à appeler, du plus urgent au moins urgent.",
+       "effort": "faible",
+       "type": "omega"
+      }
+     ]
+    },
+    {
+     "code": "ACH-2",
+     "fusionnes": [],
+     "titre": "Les commandes fournisseurs sont faites sur papier",
+     "pole": "Achats",
+     "r1": null,
+     "minutes": 15,
+     "fois_mois": 24,
+     "source": "Acheteur : 6 h par mois noté",
+     "reponses": [
+      {
+       "lettre": "A",
+       "titre": "Commandes depuis le stock",
+       "recoit": "Les commandes se préparent à partir des seuils de stock.",
+       "effort": "moyen",
+       "type": "omega"
+      },
+      {
+       "lettre": "B",
+       "titre": "Bon de commande sur mesure",
+       "recoit": "Le bon de commande à leur format, envoyé au fournisseur.",
+       "effort": "fort",
+       "type": "sur_mesure"
+      }
+     ]
+    },
+    {
+     "code": "CMP-1",
+     "fusionnes": [],
+     "titre": "Le stock affiché au comptoir est faux",
+     "pole": "Comptoir",
+     "r1": null,
+     "minutes": 20,
+     "fois_mois": 22,
+     "source": "Vendeur comptoir : 20 min par jour",
+     "reponses": [
+      {
+       "lettre": "A",
+       "titre": "Stock tenu à chaque vente et réception",
+       "recoit": "Le stock bouge à chaque vente et à chaque réception, sans saisie de plus.",
+       "effort": "moyen",
+       "type": "omega"
+      }
+     ]
+    },
+    {
+     "code": "DIR-1",
+     "fusionnes": [],
+     "titre": "La direction n’a pas de chiffres à jour",
+     "pole": "Direction",
+     "r1": null,
+     "minutes": null,
+     "fois_mois": null,
+     "source": null,
+     "reponses": []
+    }
+   ],
+   "a_redemander": [
+    {
+     "id": "r-nombre-de-relances-par-mois",
+     "quoi": "Nombre de relances par mois",
+     "a_qui": "Comptable",
+     "code": "CPT-2"
+    },
+    {
+     "id": "r-temps-passe-chaque-mois-a-preparer-les-c",
+     "quoi": "Temps passé chaque mois à préparer les chiffres",
+     "a_qui": "Direction",
+     "code": "DIR-1"
+    }
+   ],
+   "circuits": [
+    {
+     "nom": "Achats",
+     "etapes": [
+      {
+       "etape": "Commande au fournisseur",
+       "qui": "Acheteur",
+       "outil": "Papier",
+       "ressaisie": false,
+       "problemes": [
+        "ACH-2"
+       ]
+      },
+      {
+       "etape": "Réception de la facture",
+       "qui": "Acheteur",
+       "outil": "Mail, imprimante",
+       "ressaisie": true,
+       "problemes": [
+        "CPT-1"
+       ]
+      },
+      {
+       "etape": "Saisie en comptabilité",
+       "qui": "Comptable",
+       "outil": "Logiciel comptable",
+       "ressaisie": true,
+       "problemes": [
+        "CPT-1"
+       ]
+      },
+      {
+       "etape": "Paiement",
+       "qui": "Comptable",
+       "outil": "Banque",
+       "ressaisie": false,
+       "problemes": []
+      }
+     ]
+    },
+    {
+     "nom": "Vente au comptoir",
+     "etapes": [
+      {
+       "etape": "Le client demande un article",
+       "qui": "Vendeur",
+       "outil": "Écran de stock",
+       "ressaisie": false,
+       "problemes": [
+        "CMP-1"
+       ]
+      },
+      {
+       "etape": "Encaissement",
+       "qui": "Vendeur",
+       "outil": "Caisse",
+       "ressaisie": false,
+       "problemes": []
+      },
+      {
+       "etape": "Relance si impayé",
+       "qui": "Comptable",
+       "outil": "Téléphone",
+       "ressaisie": false,
+       "problemes": [
+        "CPT-2"
+       ]
+      }
+     ]
+    }
+   ],
+   "lots": [
+    {
+     "nom": "Les factures fournisseurs et les relances",
+     "problemes": [
+      "CPT-1",
+      "CPT-2"
+     ],
+     "debut": "2027-01-11",
+     "fin": "2027-02-05",
+     "qui_client": "Dominique Test, comptable",
+     "qui_omega": "Personne Test",
+     "livre": "Les factures saisies seules et les relances prêtes chaque matin.",
+     "charge_jours": 6
+    },
+    {
+     "nom": "Le stock et les commandes",
+     "problemes": [
+      "CMP-1"
+     ],
+     "debut": "2027-02-08",
+     "fin": null,
+     "qui_client": null,
+     "qui_omega": "Personne Test",
+     "livre": "Un stock juste au comptoir.",
+     "charge_jours": null
+    }
+   ],
+   "volumes": [
+    {
+     "quoi": "Factures fournisseurs",
+     "par_mois": 300,
+     "source": "Fiche du comptable"
+    }
+   ],
+   "document": "## L’essentiel\n- **58 h perdues par mois** sur quatre problèmes chiffrés.\n- Le plan commence par les factures fournisseurs et les relances.\n\n## Ce qu’on a vu\nQuatre postes, deux circuits : les achats et la vente au comptoir.\n\n## Le plan\n- Lot 1 : les factures fournisseurs et les relances.\n- Lot 2 : le stock et les commandes.\n\n## À régler avant l’envoi\n- Demander le nombre de relances par mois.",
+   "cout_horaire": 32,
+   "sources": "Fiches poste de l’audit (4), pièces déposées.",
+   "choix": {
+    "CPT-1": {
+     "reponse": "A",
+     "le": "2026-12-05T05:26:55.438Z",
+     "par": "Personne Test"
+    },
+    "CPT-2": {
+     "reponse": "A",
+     "le": "2026-12-05T06:26:55.438Z",
+     "par": "Personne Test"
+    },
+    "CMP-1": {
+     "reponse": "A",
+     "le": "2026-12-05T07:26:55.438Z",
+     "par": "Personne Test"
+    }
+   },
+   "recus": {
+    "r-nombre-de-relances-par-mois": {
+     "le": "2026-12-05T20:26:55.438Z",
+     "par": "Personne Test"
+    }
+   },
+   "validee_le": "2026-12-04T01:38:02.838Z",
+   "validee_par": "Personne Test",
+   "envoyee_le": "2026-12-04T21:38:02.845Z",
+   "envoyee_par": "Personne Test",
+   "auteur": "Claude",
+   "source": "claude",
+   "cree_le": "2026-12-04T19:26:55.438Z",
+   "maj_le": "2026-12-06T00:26:55.438Z",
+   "supprime_le": null
+  }
+ ]
+}

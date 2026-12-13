@@ -1,0 +1,67 @@
+/* ——— La synthèse et le plan d'un audit sur site (src/ecrans/SyntheseAudit.jsx), dans l'onglet « Sur site » : problèmes et
+   chiffrage, circuits, réponses, plan, compte rendu à valider. Mêmes cartes que la mission (mission.css) et que l'onglet
+   Réponses ; le greffon habillage-v2 les rebranche sur les jetons d'espace2 à la construction. ——— */
+
+.sx .eq-mis-sommaire + .eq-mis-sommaire { margin-top: 12px; }
+.sx .eq-mis-carte.is-alerte { border-color: #fed7aa; }
+.sx .eq-mis-carte.is-alerte > header > em { color: #c2410c; }
+
+/* Le coût d'une heure : un petit champ, l'unité à droite. */
+.sx .eq-syn-cout { display: flex; flex-direction: column; gap: 4px; max-width: 280px; }
+.sx .eq-syn-cout > span { display: flex; align-items: center; gap: 8px; }
+.sx .eq-syn-cout input { width: 140px; }
+.sx .eq-syn-cout em { color: #737373; font-size: 13px; font-style: normal; }
+
+/* Ce qui coûte le plus : une ligne par problème, une barre proportionnelle. */
+.sx .eq-syn-tete { display: flex; flex-direction: column; gap: 10px; margin: 4px 0 0; padding: 0; list-style: none; }
+.sx .eq-syn-tete > li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 4px 12px; }
+.sx .eq-syn-tete > li > span:nth-child(2) { color: #171717; font-size: 14px; line-height: 1.45; }
+.sx .eq-syn-tete > li > b { color: #171717; font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sx .eq-syn-tete > li > i { grid-column: 1 / -1; display: block; height: 4px; border-radius: 999px; background: #f0f0f0; overflow: hidden; }
+.sx .eq-syn-tete > li > i > u { display: block; height: 100%; border-radius: 999px; background: #f06a00; }
+
+/* Les codes : le code gardé, ceux qu'on a fusionnés dedans, le problème du R1. */
+.sx .eq-syn-codes { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.sx .eq-syn-codes > b { color: #171717; font-size: 12.5px; font-weight: 650; letter-spacing: .02em; white-space: nowrap; }
+.sx .eq-syn-codes > i { padding: 0 5px; border: 1px dashed #d4d4d4; border-radius: 4px; color: #737373; font-size: 11.5px; font-style: normal; line-height: 16px; }
+.sx .eq-syn-codes > em { padding: 0 5px; border-radius: 4px; background: #f5f5f5; color: #525252; font-size: 11.5px; font-style: normal; font-weight: 600; line-height: 16px; }
+
+.sx .eq-syn-table tbody th { width: 110px; white-space: normal; }
+.sx .eq-syn-table td:last-child { width: 170px; min-width: 150px; }
+.sx .eq-syn-source { display: block; margin-top: 3px; color: #737373; font-size: 12.5px; font-style: normal; line-height: 1.4; }
+.sx .eq-syn-chiffre { display: flex; flex-direction: column; gap: 2px; }
+.sx .eq-syn-chiffre > b { color: #171717; font-weight: 650; font-variant-numeric: tabular-nums; }
+.sx .eq-syn-chiffre > small { color: #737373; font-size: 12.5px; }
+.sx .eq-syn-manque { color: #c2410c; font-size: 12.5px; font-weight: 550; }
+.sx .eq-syn-note { margin: 0; padding: 0 2px; color: #737373; font-size: 13px; line-height: 1.5; }
+.sx .eq-syn-entete-chiffre { flex: none; color: #525252; font-size: 13px; font-style: normal; font-variant-numeric: tabular-nums; }
+
+/* Un circuit : les étapes dans l'ordre, reliées par une flèche ; une ressaisie est cerclée d'orange. */
+.sx .eq-syn-circuit { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px 26px; margin: 0; padding: 0; list-style: none; counter-reset: etape; }
+.sx .eq-syn-circuit > li { position: relative; display: flex; flex-direction: column; gap: 3px; width: 190px; padding: 10px 12px; border: 1px solid #e5e5e5; border-radius: 10px; background: #fff; counter-increment: etape; }
+.sx .eq-syn-circuit > li::before { content: counter(etape); color: #a3a3a3; font-size: 11.5px; font-weight: 650; }
+.sx .eq-syn-circuit > li + li::after { content: '→'; position: absolute; top: 50%; left: -20px; color: #a3a3a3; font-size: 14px; transform: translateY(-50%); }
+.sx .eq-syn-circuit > li.is-ressaisie { border-color: #f06a00; box-shadow: 0 0 0 1px #f06a0026; }
+.sx .eq-syn-circuit strong { color: #171717; font-size: 14px; font-weight: 600; line-height: 1.35; }
+.sx .eq-syn-circuit p { margin: 0; color: #737373; font-size: 12.5px; line-height: 1.4; }
+.sx .eq-syn-circuit small { color: #c2410c; font-size: 12px; font-weight: 600; }
+.sx .eq-syn-poses { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.sx .eq-syn-poses > b { padding: 0 6px; border-radius: 4px; background: #fff1e6; color: #b45309; font-size: 11.5px; font-weight: 650; line-height: 17px; }
+
+/* Un lot du plan : qui, quoi, puis ses problèmes avec la réponse retenue. */
+.sx .eq-syn-lot { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px 16px; margin: 0; }
+.sx .eq-syn-lot > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sx .eq-syn-lot dt { color: #737373; font-size: 12.5px; font-weight: 550; }
+.sx .eq-syn-lot dd { margin: 0; color: #171717; font-size: 14px; line-height: 1.45; }
+.sx .eq-syn-lot-problemes { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.sx .eq-syn-lot-problemes > li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 2px 10px; padding: 8px 0; border-top: 1px solid #f0f0f0; }
+.sx .eq-syn-lot-problemes > li > b { color: #171717; font-size: 12.5px; font-weight: 650; }
+.sx .eq-syn-lot-problemes > li > span { color: #171717; font-size: 14px; line-height: 1.45; }
+.sx .eq-syn-lot-problemes > li > small { grid-column: 2; color: #525252; font-size: 13px; }
+.sx .eq-syn-lot-problemes > li > small.eq-syn-manque { color: #c2410c; }
+
+/* Les réponses : la présentation étroite de l'onglet Réponses, à toutes les largeurs (deux repères seulement : effort, nature interne). */
+.sx .eq-syn-rep .eq-rep-ligne { grid-template-columns: 16px 14px minmax(0, 1fr); }
+.sx .eq-syn-rep .eq-rep-ligne:first-of-type { border-top: 0; }
+.sx .eq-syn-rep .eq-rep-ligne > p { grid-column: 3; padding-left: 0; border-left: 0; }
+.sx .eq-syn-rep .eq-rep-ligne > p::before { content: attr(data-libelle) '\00a0: '; color: #737373; }

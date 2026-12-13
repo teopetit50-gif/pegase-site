@@ -1,0 +1,17 @@
+const base = process.argv[2];
+const P = await import(base + '/src/lib/parcours.js');
+const R = await import(base + '/src/lib/restitution.js');
+import { readFileSync } from 'node:fs';
+const d = JSON.parse(readFileSync(process.argv[3], 'utf8'));
+const etat = { clients: d.equipe_clients, rdv: d.equipe_rendez_vous || [], audits: d.equipe_audits || [], comptesRendus: d.equipe_comptes_rendus || [], reponses: d.equipe_reponses || [], propositions: d.equipe_propositions || [], fichesPoste: d.equipe_fiches_poste || [], syntheses: d.equipe_syntheses_audit || [], missions: d.equipe_missions_audit || [], attendus: d.equipe_pieces_attendues || [] };
+const id = '77777777-7777-4777-8777-777777777777';
+const c = etat.clients.find((x) => x.id === id);
+const voir = (titre) => { const dos = P.dossiers(etat).get(id); const e = P.etapeDuClient(c, dos); console.log(titre, '→', e?.cle, '|', e?.faire, '| trace restitution:', JSON.stringify(P.traceEtape('restitution', c, dos, e)), '| trace synthese:', JSON.stringify(P.traceEtape('synthese', c, dos, e))); };
+voir('sans fiche');
+const fiche = { id: 'f1', client_id: id, version: 'RESTITUTION', contenu: R.TRAME_RESTITUTION, reponses: {}, cree_le: new Date().toISOString() };
+etat.audits = [...etat.audits, fiche];
+voir('fiche vide');
+fiche.reponses = { 'c2.q1': 'ok' }; voir('appel fait');
+fiche.reponses = { ...fiche.reponses, 'rst.decision': { reponse: 'reflechit', date_reponse: '2026-12-15' } }; voir('décision');
+fiche.reponses = { ...fiche.reponses, 'rst.recap': { envoye_le: new Date().toISOString() } }; voir('récap envoyé');
+fiche.reponses = { ...fiche.reponses, 'rst.validation': { le: new Date().toISOString(), par: 'X' } }; voir('plan validé');

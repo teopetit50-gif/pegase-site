@@ -1,0 +1,1551 @@
+/* ——— Le design « verre bleu » de l'app, 19/12/2026 ———
+   Demande de Teo : « voilà à quoi ressemble le design que je veux pour l'app Omega, fais-moi le design 1:1 » (reel
+   Instagram Dg-0fSMxcIU, le tableau de bord « Halden Build » : barre de gauche flottante bleu nuit qui vire au turquoise,
+   barre du haut bleue avec une recherche en verre, grand panneau clair bleuté, cartes blanches très arrondies, pastilles
+   d'icônes colorées, boutons pilule noirs, interrupteurs bleus, orbe irisé de l'assistant).
+   Choix : garder les écrans et toute leur logique, changer la peau. Cette feuille est chargée après toutes les autres
+   (src/main.jsx) ; elle remplace les jetons `--ef-*` (et ceux de la référence shadcn qu'utilisent les pages refaites) et
+   redessine la coquille. Le thème « Clair » est ce design ; « Sombre » en est la version de nuit (même cadre bleu,
+   panneau marine). */
+
+/* ══ 1. Les jetons ═════════════════════════════════════════════════════ */
+:root,
+html[data-v2-theme] {
+  --vr-sans: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  /* le cadre et la barre (identiques dans les deux thèmes) */
+  --vr-cadre: linear-gradient(180deg, #0f3b8c 0%, #0c2f72 38%, #0a275e 100%);
+  --vr-barre: linear-gradient(180deg, #1d51a4 0%, #17448d 30%, #123d78 55%, #0e5a80 80%, #0b787a 100%);
+  --vr-barre-bord: rgba(255, 255, 255, 0.14);
+  --vr-verre: rgba(255, 255, 255, 0.09);
+  --vr-verre-fort: rgba(255, 255, 255, 0.14);
+  --vr-verre-bord: rgba(255, 255, 255, 0.16);
+  --vr-blanc-texte: rgba(255, 255, 255, 0.92);
+  --vr-blanc-doux: rgba(255, 255, 255, 0.62);
+  --vr-actif: linear-gradient(90deg, #3f86ee 0%, #5d9ef5 55%, #79b4fb 100%);
+  --vr-bleu: #2f7cf0;
+  --vr-bleu-clair: #8fbdf4;
+  --vr-turquoise: #19a6a0;
+  --vr-orbe: conic-gradient(from 200deg, #ff5f6d, #ffc371, #f9f871, #5ee7a0, #3fb8ff, #7b6cff, #e86bff, #ff5f6d);
+  --vr-r-carte: 20px;
+  --vr-r-panneau: 26px;
+}
+
+html[data-v2-theme="light"] {
+  --vr-panneau: linear-gradient(180deg, #eaf0f6 0%, #e4ebf3 45%, #dbe7f0 80%, #d4e5ec 100%);
+  /* 19/12 : les cartes du reel sont en verre, blanches en haut à gauche, le fond bleuté passe en bas à droite */
+  --vr-carte: linear-gradient(150deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.86) 45%, rgba(250, 252, 254, 0.66) 100%);
+  --vr-carte-bord: rgba(255, 255, 255, 0.95);
+  --vr-carte-anneau: rgba(17, 45, 92, 0.07);
+  --vr-ombre-carte: 0 1px 2px rgba(17, 45, 92, 0.05), 0 10px 28px -14px rgba(17, 45, 92, 0.22);
+
+  --ef-sans: var(--vr-sans);
+  --ef-background: #e9eff6;
+  --ef-sidebar: #0c2f72;
+  --ef-surface: #e6edf4;
+  --ef-surface-translucide: #e6edf4;
+  --ef-card: #ffffff;
+  --ef-popover: #ffffff;
+  --ef-carte-barre: #ffffff;
+  --ef-foreground: #0f1b2e;
+  --ef-primary: #0d121c;
+  --ef-primary-foreground: #ffffff;
+  --ef-secondary: #eef3f9;
+  --ef-secondary-survol: #e3eaf3;
+  --ef-muted: #eef3f9;
+  --ef-accent: #e8f0fc;
+  --ef-hover: #eef3f9;
+  --ef-ghost-survol: #e9eff7;
+  --ef-sidebar-accent: #e8f0fc;
+  --ef-sidebar-accent-foreground: #0f1b2e;
+  --ef-secondary-foreground: #0f1b2e;
+  --ef-muted-foreground: #66758c;
+  --ef-border: rgba(17, 45, 92, 0.09);
+  --ef-input: rgba(17, 45, 92, 0.14);
+  --ef-input-fond: #ffffff;
+  --ef-ring: #6aa6f6;
+  --ef-voile-1: rgba(17, 45, 92, 0.025);
+  --ef-voile-2: rgba(17, 45, 92, 0.04);
+  --ef-voile-3: rgba(17, 45, 92, 0.06);
+  --ef-voile-4: rgba(17, 45, 92, 0.08);
+  --ef-voile-5: rgba(17, 45, 92, 0.14);
+  --ef-blue: #2f7cf0;
+  --ef-blue-texte: #1f63d6;
+  --ef-emerald: #1fb877;
+  --ef-emerald-texte: #0f8f5a;
+  --ef-chart-1: #b9d6f8;
+  --ef-chart-2: #7fb2f3;
+  --ef-chart-3: #2f7cf0;
+  --ef-chart-4: #19a6a0;
+  --ef-chart-5: #d4e1ef;
+  --ef-ombre-xs: 0 1px 2px rgba(17, 45, 92, 0.06);
+  --ef-ombre-sm: 0 1px 3px rgba(17, 45, 92, 0.08), 0 1px 2px -1px rgba(17, 45, 92, 0.08);
+  --ef-ombre-menu: 0 0 0 1px rgba(17, 45, 92, 0.08), 0 12px 32px -12px rgba(17, 45, 92, 0.28), 0 2px 6px -2px rgba(17, 45, 92, 0.1);
+  --ef-ombre-lg: 0 24px 48px -20px rgba(17, 45, 92, 0.35), 0 4px 10px -4px rgba(17, 45, 92, 0.1);
+  --ef-r-sm: 8px;
+  --ef-r-md: 10px;
+  --ef-r-lg: 12px;
+  --ef-r-xl: 20px;
+  --ef-voile-fenetre: rgba(8, 24, 56, 0.28);
+
+  /* les jetons de la référence shadcn (pages refaites, tw.css) */
+  --background: #ffffff;
+  --foreground: #0f1b2e;
+  --card: #ffffff;
+  --card-foreground: #0f1b2e;
+  --popover: #ffffff;
+  --popover-foreground: #0f1b2e;
+  --primary: #0d121c;
+  --primary-foreground: #ffffff;
+  --secondary: #ffffff;
+  --secondary-foreground: #0f1b2e;
+  --muted: #eef3f9;
+  --muted-foreground: #66758c;
+  --accent: #e8f0fc;
+  --accent-foreground: #0f1b2e;
+  --border: rgba(17, 45, 92, 0.09);
+  --input: rgba(17, 45, 92, 0.14);
+  --ring: #6aa6f6;
+  --chart-1: #b9d6f8;
+  --chart-2: #7fb2f3;
+  --chart-3: #2f7cf0;
+  --chart-4: #19a6a0;
+  --chart-5: #d4e1ef;
+  --radius: 0.75rem;
+}
+
+html[data-v2-theme="dark"] {
+  --vr-panneau: linear-gradient(180deg, #0d1c36 0%, #0b1a31 50%, #0a2130 100%);
+  --vr-carte: linear-gradient(180deg, #13284a 0%, #112441 100%);
+  --vr-carte-bord: rgba(255, 255, 255, 0.07);
+  --vr-carte-anneau: rgba(0, 0, 0, 0.25);
+  --vr-ombre-carte: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 30px -16px rgba(0, 0, 0, 0.6);
+
+  --ef-sans: var(--vr-sans);
+  --ef-background: #08152b;
+  --ef-sidebar: #0c2f72;
+  --ef-surface: #0c1b34;
+  --ef-surface-translucide: #0c1b34;
+  --ef-card: #122644;
+  --ef-popover: #13294b;
+  --ef-carte-barre: #13294b;
+  --ef-foreground: #eef4fc;
+  --ef-primary: #f4f7fc;
+  --ef-primary-foreground: #0c1730;
+  --ef-secondary: #1a3156;
+  --ef-secondary-survol: #213b64;
+  --ef-muted: #1a3156;
+  --ef-accent: #1c3762;
+  --ef-hover: #1a3156;
+  --ef-ghost-survol: rgba(255, 255, 255, 0.06);
+  --ef-sidebar-accent: #1c3762;
+  --ef-sidebar-accent-foreground: #eef4fc;
+  --ef-secondary-foreground: #eef4fc;
+  --ef-muted-foreground: #93a5c2;
+  --ef-border: rgba(255, 255, 255, 0.08);
+  --ef-input: rgba(255, 255, 255, 0.14);
+  --ef-input-fond: rgba(255, 255, 255, 0.04);
+  --ef-ring: #5c9cf5;
+  --ef-blue: #4a90f5;
+  --ef-blue-texte: #7fb2f8;
+  --ef-chart-1: #2c4f85;
+  --ef-chart-2: #4f86d6;
+  --ef-chart-3: #6aa6f6;
+  --ef-chart-4: #26b8ae;
+  --ef-chart-5: #1e3558;
+  --ef-r-sm: 8px;
+  --ef-r-md: 10px;
+  --ef-r-lg: 12px;
+  --ef-r-xl: 20px;
+  --ef-voile-fenetre: rgba(2, 8, 20, 0.5);
+
+  --background: #0c1b34;
+  --foreground: #eef4fc;
+  --card: #122644;
+  --card-foreground: #eef4fc;
+  --popover: #13294b;
+  --popover-foreground: #eef4fc;
+  --primary: #f4f7fc;
+  --primary-foreground: #0c1730;
+  --secondary: #122644;
+  --secondary-foreground: #eef4fc;
+  --muted: #1a3156;
+  --muted-foreground: #93a5c2;
+  --accent: #1c3762;
+  --accent-foreground: #eef4fc;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.14);
+  --ring: #5c9cf5;
+  --chart-1: #2c4f85;
+  --chart-2: #4f86d6;
+  --chart-3: #6aa6f6;
+  --chart-4: #26b8ae;
+  --chart-5: #1e3558;
+  --radius: 0.75rem;
+}
+
+html[data-v2-theme],
+html[data-v2-theme] body {
+  background: #0b2a66;
+}
+
+/* ══ 2. Le cadre : fond bleu, barre flottante, barre du haut, panneau clair ══ */
+.ef-coquille .ef-app {
+  background: var(--vr-cadre);
+  position: relative;
+  isolation: isolate;
+}
+/* le reflet turquoise en bas à gauche, sous la barre */
+.ef-coquille .ef-app::before {
+  content: "";
+  position: absolute;
+  inset: auto auto 0 0;
+  width: 520px;
+  height: 420px;
+  background: radial-gradient(closest-side, rgba(25, 166, 160, 0.35), transparent);
+  pointer-events: none;
+  z-index: -1;
+}
+
+@media (min-width: 768px) {
+  .ef-coquille .ef-app > .ef-barre {
+    width: 272px;
+    padding: 12px 0 12px 12px;
+  }
+  .ef-coquille .ef-app[data-barre="repliee"] > .ef-barre {
+    width: 80px;
+  }
+  .ef-coquille .ef-app > .ef-barre > .ef-barre-int {
+    border-radius: 24px;
+    background: var(--vr-barre);
+    border: 1px solid var(--vr-barre-bord);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.03), 0 24px 48px -24px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+  }
+}
+
+/* le panneau principal : la colonne de droite devient transparente ; la barre du haut est posée sur le bleu, le
+   panneau clair arrondi porte l'en-tête de la page, ses onglets et l'écran */
+.ef-coquille .ef-inset {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+@media (min-width: 768px) {
+  .ef-coquille .ef-inset {
+    margin: 0;
+    height: 100dvh;
+    padding: 12px 12px 12px 12px;
+    gap: 12px;
+    box-sizing: border-box;
+  }
+}
+.vr-panneau {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--vr-panneau);
+  overflow: hidden;
+}
+@media (min-width: 768px) {
+  .vr-panneau {
+    border-radius: var(--vr-r-panneau);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+  #omega[data-v2-theme="dark"] .vr-panneau {
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+}
+
+/* —— la barre du haut, sur le bleu —— */
+.vr-haut {
+  display: none;
+}
+@media (min-width: 768px) {
+  .vr-haut {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: none;
+    height: 48px;
+    color: #fff;
+  }
+}
+.vr-haut-gauche {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+.vr-haut-droite {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.vr-rond {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--vr-verre-bord);
+  background: var(--vr-verre);
+  color: #fff;
+  cursor: pointer;
+  position: relative;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: background 0.15s ease;
+  outline: none;
+}
+.vr-rond:hover,
+.vr-rond[aria-expanded="true"] {
+  background: var(--vr-verre-fort);
+}
+.vr-rond:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.vr-rond:focus-visible,
+.vr-recherche:focus-visible,
+.vr-compte:focus-visible {
+  box-shadow: 0 0 0 3px rgba(143, 189, 244, 0.6);
+}
+.vr-rond svg {
+  width: 17px;
+  height: 17px;
+}
+.vr-rond--petit {
+  width: 32px;
+  height: 32px;
+}
+.vr-rond--blanc {
+  background: #fff;
+  color: #0f1b2e;
+  border-color: #fff;
+}
+.vr-rond--blanc:hover,
+.vr-rond--blanc[aria-expanded="true"] {
+  background: #eef4fd;
+}
+.vr-rond .vr-point {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: #ff5d5d;
+  box-shadow: 0 0 0 2px #fff;
+}
+/* l'orbe irisé de l'assistant (le « Supervisor » du reel) */
+.vr-orbe {
+  padding: 0;
+  border: 0;
+  background: var(--vr-orbe);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 6px 18px -4px rgba(150, 110, 255, 0.7);
+}
+.vr-orbe::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 45%);
+}
+.vr-orbe svg {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25));
+}
+.vr-orbe:hover {
+  filter: saturate(1.15) brightness(1.04);
+  background: var(--vr-orbe);
+}
+.vr-recherche {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(520px, 100%);
+  height: 40px;
+  padding: 0 8px 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--vr-verre-bord);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  color: var(--vr-blanc-doux);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: text;
+  outline: none;
+  transition: background 0.15s ease;
+}
+.vr-recherche:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+.vr-recherche svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  color: rgba(255, 255, 255, 0.85);
+}
+.vr-recherche-texte {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vr-recherche kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.85);
+  font: inherit;
+  font-size: 12px;
+}
+.vr-compte {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 14px 0 4px;
+  border-radius: 999px;
+  border: 1px solid var(--vr-verre-bord);
+  background: var(--vr-verre);
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.vr-compte:hover,
+.vr-compte[aria-expanded="true"] {
+  background: var(--vr-verre-fort);
+}
+.vr-compte-avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #22b3a8, #2f7cf0);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+.vr-compte-textes {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.vr-compte-textes strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+}
+.vr-compte-textes small {
+  font-size: 11.5px;
+  color: var(--vr-blanc-doux);
+}
+
+/* ══ 3. La barre de gauche ═════════════════════════════════════════════ */
+.ef-coquille .ef-barre,
+.ef-barre--feuille {
+  /* tout ce que la barre contient lit ces jetons : texte blanc sur le bleu */
+  --ef-foreground: #ffffff;
+  --ef-muted-foreground: rgba(255, 255, 255, 0.82);
+  --ef-sidebar-accent: rgba(255, 255, 255, 0.1);
+  --ef-sidebar-accent-foreground: #ffffff;
+  --ef-border: rgba(255, 255, 255, 0.14);
+  --ef-input: rgba(255, 255, 255, 0.18);
+  --ef-carte-barre: rgba(255, 255, 255, 0.08);
+  --ef-ghost-survol: rgba(255, 255, 255, 0.1);
+  --ef-secondary: rgba(255, 255, 255, 0.1);
+  --ef-ring: #8fbdf4;
+  color: #fff;
+}
+.ef-barre--feuille {
+  background: var(--vr-barre) !important;
+}
+.ef-coquille .ef-barre-int {
+  font-size: 14px;
+}
+/* l'en-tête : la marque (tuile du logo, « Omega » et sa ligne) et le bouton de repli */
+.ef-coquille .ef-barre-entete {
+  padding: 14px 12px 6px;
+}
+.ef-coquille .ef-barre-haut {
+  height: auto;
+  gap: 8px;
+}
+.vr-marque {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+.ef-coquille .ef-barre-haut .ef-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.06));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 14px -6px rgba(0, 0, 0, 0.4);
+}
+.ef-coquille .ef-barre-haut .ef-logo .oc-logo-clair {
+  display: none;
+}
+.ef-coquille .ef-barre-haut .ef-logo .oc-logo-sombre {
+  display: block;
+}
+.vr-marque-textes {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+.vr-marque-textes strong {
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: -0.01em;
+}
+.vr-marque-textes small {
+  font-size: 12px;
+  color: var(--vr-blanc-doux);
+}
+.ef-coquille .ef-barre-haut > .ef-btn--fantome:not(.ef-logo) {
+  color: rgba(255, 255, 255, 0.75);
+  border-radius: 10px;
+}
+.ef-coquille .ef-barre-haut > .ef-btn--fantome:not(.ef-logo):hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+/* les groupes et leurs intertitres en capitales */
+.ef-coquille .ef-barre-contenu {
+  padding: 0 4px;
+}
+.ef-coquille .ef-barre .ef-groupe {
+  padding: 4px 8px;
+}
+.ef-coquille .ef-barre .ef-groupe-titre {
+  height: 30px;
+  padding: 6px 10px 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.52);
+}
+.ef-coquille .ef-barre .ef-menu {
+  gap: 2px;
+}
+.ef-coquille .ef-barre .ef-menu-bouton {
+  height: 38px;
+  padding: 0 10px 0 12px;
+  gap: 11px;
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.88);
+  font-weight: 500;
+  font-size: 14px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.ef-coquille .ef-barre .ef-menu-bouton > svg {
+  width: 17px;
+  height: 17px;
+  color: rgba(255, 255, 255, 0.82);
+}
+.ef-coquille .ef-barre .ef-menu-bouton:hover,
+.ef-coquille .ef-barre .ef-menu-bouton[aria-expanded="true"] {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+.ef-coquille .ef-barre .ef-menu-bouton:is([data-actif], [aria-current="page"]) {
+  background: var(--vr-actif);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 8px 18px -8px rgba(63, 134, 238, 0.85);
+}
+.ef-coquille .ef-barre .ef-menu-bouton:is([data-actif], [aria-current="page"]) > svg {
+  color: #fff;
+}
+/* les compteurs : un rond cerclé, comme les pastilles du reel */
+.ef-coquille .ef-barre .ef-compteur {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1;
+}
+.ef-coquille .ef-barre .ef-menu-bouton:is([data-actif], [aria-current="page"]) .ef-compteur {
+  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.18);
+}
+/* la portée (toute l'équipe ou le client ouvert) : une carte de verre */
+.ef-coquille .ef-barre .ef-groupe--portee {
+  padding: 4px 8px 6px;
+}
+.ef-coquille .ef-barre .ef-portee {
+  height: 52px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+}
+.ef-coquille .ef-barre .ef-portee:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.ef-coquille .ef-barre .ef-avatar--carre {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border-radius: 9px;
+}
+.ef-coquille .ef-barre .ef-portee-detail,
+.ef-coquille .ef-barre .ef-chevrons {
+  color: var(--vr-blanc-doux);
+}
+/* le pied : la carte des alertes en verre (la carte « Business plan » du reel), l'aide et le compte */
+.ef-coquille .ef-barre-pied {
+  padding: 8px 12px 12px;
+}
+.ef-coquille .ef-barre .ef-carte-nouveau {
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+.ef-coquille .ef-barre .ef-carte-nouveau-titre {
+  color: #fff;
+  font-weight: 600;
+}
+.ef-coquille .ef-barre .ef-carte-nouveau-point {
+  background: #ff8a8a;
+}
+.ef-coquille .ef-barre .ef-carte-nouveau-vide {
+  color: var(--vr-blanc-doux);
+}
+.ef-coquille .ef-barre .ef-carte-nouveau-trait {
+  background: rgba(255, 255, 255, 0.18);
+}
+.ef-coquille .ef-barre :is(.ef-carte-nouveau-item, .ef-menu-bouton--sm) {
+  color: rgba(255, 255, 255, 0.85);
+}
+.ef-coquille .ef-barre .ef-compte .ef-avatar {
+  background: linear-gradient(135deg, #22b3a8, #2f7cf0);
+  color: #fff;
+}
+.ef-coquille .ef-barre .ef-kbd {
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.85);
+  border-color: transparent;
+}
+/* barre repliée : les tuiles restent centrées */
+.ef-coquille .ef-barre-int[data-replie] .vr-marque-textes {
+  display: none;
+}
+.ef-coquille .ef-barre-int[data-replie] .ef-menu-bouton {
+  justify-content: center;
+  padding: 0;
+}
+
+/* ══ 4. L'en-tête de la page, dans le panneau ═════════════════════════ */
+.ef-coquille .vr-panneau .ef-entete {
+  padding: 20px 24px 4px;
+}
+.ef-coquille .vr-panneau .ef-titre {
+  margin: 0;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+.ef-coquille .vr-panneau .ef-groupe-boutons {
+  gap: 8px;
+}
+.ef-coquille .vr-panneau .ef-groupe-boutons > .ef-btn {
+  border-radius: 999px !important;
+}
+.ef-coquille .vr-panneau .ef-groupe-boutons > .ef-btn + .ef-btn::before {
+  display: none;
+}
+/* « Assistant » : pilule blanche avec l'orbe ; « Nouveau » : pilule noire (le « Build with AI » du reel) */
+.ef-coquille .vr-panneau .ef-btn--assistant {
+  height: 36px;
+  padding: 0 14px 0 6px;
+  gap: 8px;
+  background: #fff;
+  color: #0f1b2e;
+  border: 1px solid rgba(17, 45, 92, 0.08);
+  box-shadow: 0 1px 2px rgba(17, 45, 92, 0.06), 0 6px 16px -10px rgba(17, 45, 92, 0.35);
+}
+html[data-v2-theme="dark"] .ef-coquille .vr-panneau .ef-btn--assistant {
+  background: #183057;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.ef-coquille .vr-panneau .ef-btn--assistant svg {
+  width: 24px;
+  height: 24px;
+  padding: 5px;
+  box-sizing: border-box;
+  border-radius: 99px;
+  background: var(--vr-orbe);
+  color: #fff;
+}
+.ef-coquille .vr-panneau .vr-nouveau {
+  height: 36px;
+  padding: 0 14px;
+  gap: 6px;
+  background: var(--ef-primary);
+  color: var(--ef-primary-foreground);
+  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.55);
+}
+.ef-coquille .vr-panneau .vr-nouveau:hover,
+.ef-coquille .vr-panneau .vr-nouveau[aria-expanded="true"] {
+  background: color-mix(in oklab, var(--ef-primary) 86%, #3f86ee);
+  color: var(--ef-primary-foreground);
+}
+/* les onglets d'une section : des pilules sur le panneau */
+.ef-coquille .vr-panneau .ef-onglets-section {
+  padding: 8px 24px 0;
+  gap: 6px;
+  border: 0;
+}
+.ef-coquille .vr-panneau .ef-onglet-section {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  color: var(--ef-muted-foreground);
+  font-weight: 500;
+}
+.ef-coquille .vr-panneau .ef-onglet-section:hover {
+  color: var(--ef-foreground);
+  background: rgba(255, 255, 255, 0.55);
+}
+.ef-coquille .vr-panneau .ef-onglet-section[data-actif] {
+  background: var(--ef-primary);
+  color: var(--ef-primary-foreground);
+  box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.5);
+}
+.ef-coquille .vr-panneau .ef-onglet-section[data-actif]::after {
+  display: none;
+}
+
+/* ══ 5. Les cartes, partout ════════════════════════════════════════════ */
+#omega#omega#omega [data-slot="card"] {
+  border-radius: var(--vr-r-carte);
+  background: var(--vr-carte);
+  box-shadow: 0 0 0 1px var(--vr-carte-anneau), inset 0 1px 0 var(--vr-carte-bord), var(--vr-ombre-carte);
+}
+/* les cartes des écrans d'avant (espace2, Linear, Attio…) qui lisent `--v2-bg-100` */
+html[data-v2-theme] :is(.v2, .v2-jetons) {
+  --v2-ombre-bord: 0 0 0 1px var(--vr-carte-anneau);
+  --v2-ombre-petite: 0 0 0 1px var(--vr-carte-anneau), var(--vr-ombre-carte);
+  --v2-ombre-moyenne: 0 0 0 1px var(--vr-carte-anneau), var(--vr-ombre-carte);
+}
+
+/* les boutons : des pilules */
+.ef-coquille .vr-panneau :is(.ef-btn--primaire, .cn-button-variant-default) {
+  border-radius: 999px;
+}
+#omega.style-nova .vr-panneau .cn-button {
+  border-radius: 999px;
+}
+#omega.style-nova .vr-panneau .cn-button-variant-outline {
+  background-color: #fff;
+  border-color: rgba(17, 45, 92, 0.1);
+  box-shadow: 0 1px 2px rgba(17, 45, 92, 0.05);
+}
+html[data-v2-theme="dark"]#omega.style-nova .vr-panneau .cn-button-variant-outline {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* les interrupteurs : bleus quand ils sont mis */
+#omega#omega [data-slot="switch"][data-state="checked"],
+#omega#omega [role="switch"][aria-checked="true"],
+#omega#omega .react-aria-Switch[data-selected] .indicator {
+  background-color: var(--vr-bleu);
+}
+
+/* les fenêtres et menus : coins plus ronds, ombre bleutée */
+.v2-popover.ef-popover,
+.v2-jetons.v2-popover {
+  border-radius: 16px;
+}
+
+/* ══ 6. La Vue d'ensemble (le « Good afternoon » du reel) ══════════════ */
+.vr-salut {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 4px 4px 2px;
+}
+#omega .vr-salut h1 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ef-foreground);
+}
+#omega .vr-salut p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--ef-muted-foreground);
+}
+/* l'icône d'une carte de chiffre : un rond blanc cerclé */
+.vr-icone-ronde {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid rgba(17, 45, 92, 0.08);
+  box-shadow: 0 1px 2px rgba(17, 45, 92, 0.06), 0 6px 14px -10px rgba(17, 45, 92, 0.4);
+  color: #4a5a73;
+}
+#omega[data-v2-theme="dark"] .vr-icone-ronde {
+  background: #1a3259;
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #cfe0f7;
+}
+.vr-icone-ronde svg {
+  width: 17px;
+  height: 17px;
+}
+.vr-chiffre-grand {
+  font-size: 32px;
+  line-height: 38px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ef-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.vr-chiffre-titre {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ef-foreground);
+}
+.vr-chiffre-detail {
+  font-size: 12.5px;
+  color: var(--ef-muted-foreground);
+}
+.vr-pastille-hausse {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: rgba(31, 184, 119, 0.12);
+  color: #0f8f5a;
+  font-size: 12px;
+  font-weight: 600;
+}
+.vr-pastille-baisse {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: rgba(239, 68, 68, 0.1);
+  color: #d83a3a;
+  font-size: 12px;
+  font-weight: 600;
+}
+/* la tuile colorée d'une ligne (les pastilles rouge, orange, vert, bleu du fil du superviseur) */
+.vr-tuile {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 4px 10px -6px rgba(0, 0, 0, 0.45);
+}
+.vr-tuile svg {
+  width: 16px;
+  height: 16px;
+}
+.vr-tuile--bleu { background: linear-gradient(180deg, #4f93f6, #2f72e6); }
+.vr-tuile--rouge { background: linear-gradient(180deg, #f26464, #e04545); }
+.vr-tuile--orange { background: linear-gradient(180deg, #f8b13c, #f08c1a); }
+.vr-tuile--vert { background: linear-gradient(180deg, #38cf7d, #1fb265); }
+.vr-tuile--violet { background: linear-gradient(180deg, #8d7bff, #6c5cf0); }
+.vr-tuile--noir { background: linear-gradient(180deg, #2a3242, #121722); }
+
+/* ══ 7. Le mobile ══════════════════════════════════════════════════════ */
+@media (max-width: 767px) {
+  .ef-coquille .ef-inset {
+    padding: 0;
+  }
+  .ef-coquille .ef-entete-mobile {
+    background: var(--vr-cadre);
+    color: #fff;
+    border: 0;
+  }
+  .ef-coquille .ef-entete-mobile .ef-btn {
+    color: #fff;
+  }
+  .ef-coquille .ef-entete-mobile .oc-logo-clair {
+    display: none;
+  }
+  .ef-coquille .ef-entete-mobile .oc-logo-sombre {
+    display: block;
+  }
+  .vr-panneau {
+    border-radius: 22px 22px 0 0;
+  }
+}
+
+/* sur la Vue d'ensemble, le salut tient lieu de titre : l'en-tête ne garde que ses deux pilules, à droite, sur la même
+   ligne que « Bonjour, Teo » (comme « Good afternoon, James » et ses boutons dans le reel) */
+@media (min-width: 768px) {
+  .ef-coquille .vr-panneau:has(.vr-salut) > .ef-entete {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 2;
+  }
+  .ef-coquille .vr-panneau:has(.vr-salut) > .ef-entete .ef-entete-gauche {
+    display: none;
+  }
+  .vr-salut {
+    padding-top: 14px;
+    padding-right: 260px;
+  }
+}
+@media (max-width: 767px) {
+  .ef-coquille .vr-panneau:has(.vr-salut) > .ef-entete .ef-titre {
+    display: none;
+  }
+}
+
+/* la fenêtre du Mac pose ses trois boutons en haut à gauche. 19/12 (Teo : « ça se superpose, j'aime pas ») : ils
+   restent sur le bleu, et la carte de la barre de gauche commence sous eux, à la hauteur du panneau clair. */
+@media (min-width: 768px) {
+  .eq-natif.ef-coquille .ef-app > .ef-barre {
+    padding-top: 72px;
+  }
+}
+
+/* ══ Fluidité de Crestly (19/12/2026) ═════════════════════════════════
+   Le dessin ne change pas : la pastille du bouton actif devient un seul
+   élément (glisse.tsx) qui glisse d'un bouton à l'autre, avec le même
+   fond et la même ombre qu'avant. Les boutons s'enfoncent un peu au clic. */
+.ef-coquille .ef-barre-contenu,
+.ef-coquille .ef-onglets-section {
+  position: relative;
+}
+.vr-glisse {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+}
+.vr-glisse--barre {
+  border-radius: 12px;
+  background: var(--vr-actif);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 8px 18px -8px rgba(63, 134, 238, 0.85);
+}
+.vr-glisse--onglet {
+  border-radius: 999px;
+  background: var(--ef-primary);
+  box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.5);
+}
+.ef-coquille .ef-barre-contenu > .ef-groupe,
+.ef-coquille .ef-onglets-section > .ef-onglet-section {
+  position: relative;
+  z-index: 1;
+}
+/* quand la pastille est là, le bouton actif lui laisse le fond */
+.ef-coquille .ef-barre-contenu[data-glisse] .ef-menu-bouton:is([data-actif], [aria-current="page"]) {
+  background: transparent;
+  box-shadow: none;
+}
+.ef-coquille .vr-panneau .ef-onglets-section[data-glisse] .ef-onglet-section[data-actif] {
+  background: transparent;
+  box-shadow: none;
+}
+.ef-coquille .ef-barre .ef-menu-bouton,
+.ef-coquille .vr-panneau .ef-onglet-section {
+  transition: background 0.2s ease, color 0.25s ease, scale 0.15s ease;
+}
+.ef-coquille :is(.ef-btn, .vr-rond, .vr-compte, .vr-recherche) {
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, scale 0.15s ease;
+}
+.ef-coquille :is(.ef-menu-bouton, .ef-onglet-section, .ef-btn, .vr-rond, .vr-compte):active {
+  scale: 0.97;
+}
+html.v2-calme .vr-glisse,
+html.v2-calme .ef-coquille :is(.ef-menu-bouton, .ef-onglet-section, .ef-btn, .vr-rond, .vr-compte) {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ef-coquille :is(.ef-menu-bouton, .ef-onglet-section, .ef-btn, .vr-rond, .vr-compte):active {
+    scale: none;
+  }
+}
+
+
+/* ══ Le reste du reel (19/12/2026, après-midi : « tu as repris un peu de l'ancien modèle ») ══════════
+   Grosses barres, anneau, fil à carrés de couleur, pilules de période, pastilles blanches à point
+   de couleur et barres de progression épaisses en dégradé. Rien de l'ancien design ne doit rester. */
+#omega#omega#omega [data-slot="card"] {
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+.vr-carte-chiffre[data-cliquable] { cursor: pointer; }
+.vr-carte-chiffre[data-cliquable]:hover { box-shadow: 0 0 0 1px rgba(63, 134, 238, 0.25), inset 0 1px 0 var(--vr-carte-bord), var(--vr-ombre-carte); }
+
+/* —— les grosses barres (« Contract value won ») —— */
+.vr-barres {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  height: 236px;
+}
+.vr-barres-axe {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-bottom: 26px;
+  color: var(--ef-muted-foreground);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.vr-barres-zone {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-around;
+  gap: 10px;
+  min-width: 0;
+}
+.vr-barres-col {
+  display: flex;
+  flex: 1;
+  max-width: 76px;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.vr-barres-piste {
+  position: relative;
+  display: flex;
+  flex: 1;
+  width: 100%;
+  align-items: flex-end;
+  justify-content: center;
+}
+.vr-barres-barre {
+  display: block;
+  width: min(64px, 78%);
+  border-radius: 14px;
+  background: linear-gradient(180deg, #b9d3f3 0%, #a3c4ee 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition: height 0.7s cubic-bezier(.22, 1, .36, 1);
+}
+.vr-barres-col[data-actif] .vr-barres-barre {
+  background: linear-gradient(180deg, #3f8cf0 0%, #2fa3c9 55%, #23b39a 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 12px 24px -14px rgba(35, 140, 190, 0.8);
+}
+.vr-barres-valeur {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  color: var(--ef-foreground);
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.vr-barres-nom {
+  color: var(--ef-muted-foreground);
+  font-size: 12px;
+}
+
+/* —— l'anneau (« Value by division ») —— */
+.vr-anneau {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+.vr-anneau-dessin {
+  position: relative;
+  width: 178px;
+  height: 178px;
+}
+.vr-anneau-dessin svg { width: 100%; height: 100%; }
+.vr-anneau-centre {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.vr-anneau-centre strong {
+  color: var(--ef-foreground);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.vr-anneau-centre span { color: var(--ef-muted-foreground); font-size: 12px; }
+.vr-anneau-legende {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 28px;
+  width: 100%;
+  max-width: 460px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vr-anneau-legende :is(a, span:not([class])) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 6px;
+  border-radius: 8px;
+  color: var(--ef-foreground);
+  font-size: 13px;
+  text-decoration: none;
+}
+.vr-anneau-legende a:hover { background: rgba(17, 45, 92, 0.05); }
+.vr-anneau-point { width: 8px; height: 8px; flex: none; border-radius: 50%; }
+.vr-anneau-nom { flex: 1; color: var(--ef-muted-foreground); }
+.vr-anneau-valeur { font-weight: 650; font-variant-numeric: tabular-nums; }
+
+/* —— les pilules de période et le bouton noir (« 6 months », « + Record a win ») —— */
+#omega#omega .vr-pilules {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(17, 45, 92, 0.05);
+}
+#omega#omega .vr-pilule {
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ef-muted-foreground);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, scale 0.15s ease;
+}
+#omega#omega .vr-pilule:hover { color: var(--ef-foreground); }
+#omega#omega .vr-pilule[data-actif] { background: #0d121c; color: #fff; box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.6); }
+#omega#omega .vr-pilule:active, #omega#omega .vr-bouton-noir:active { scale: 0.97; }
+#omega#omega .vr-bouton-noir {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #0d121c;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 8px 18px -10px rgba(0, 0, 0, 0.7);
+  transition: scale 0.15s ease;
+}
+#omega#omega .vr-bouton-noir svg { width: 15px; height: 15px; }
+#omega#omega[data-v2-theme="dark"] .vr-pilule[data-actif],
+#omega#omega[data-v2-theme="dark"] .vr-bouton-noir { background: #fff; color: #0d121c; }
+
+/* —— le fil (« Supervisor feed », « On site today ») —— */
+.vr-fil {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vr-fil-ligne {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 14px;
+  transition: background 0.2s ease;
+}
+.vr-fil-ligne:hover { background: rgba(17, 45, 92, 0.04); }
+#omega#omega .vr-fil-lien {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+span.vr-fil-lien { cursor: default; }
+.vr-fil-textes { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 2px; }
+.vr-fil-titre {
+  overflow: hidden;
+  color: var(--ef-foreground);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vr-fil-detail {
+  overflow: hidden;
+  color: var(--ef-muted-foreground);
+  font-size: 12.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vr-fil-barre {
+  display: block;
+  height: 5px;
+  margin-top: 6px;
+  border-radius: 999px;
+  background: rgba(17, 45, 92, 0.08);
+  overflow: hidden;
+}
+.vr-fil-barre > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #3f8cf0 0%, #2fa3c9 60%, #23b39a 100%);
+}
+.vr-fil-droite { display: flex; flex: none; align-items: center; gap: 8px; padding-right: 8px; }
+.vr-fil-quand { color: var(--ef-muted-foreground); font-size: 12px; white-space: nowrap; }
+.vr-fil-quand--retard { color: #d83a3a; font-weight: 600; }
+#omega#omega .vr-fil-fait {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ef-muted-foreground);
+  box-shadow: 0 0 0 1px rgba(17, 45, 92, 0.1), 0 2px 6px -3px rgba(17, 45, 92, 0.3);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, scale 0.15s ease;
+}
+#omega#omega .vr-fil-fait:hover { background: #22c55e; color: #fff; }
+#omega#omega .vr-fil-fait:active { scale: 0.92; }
+#omega#omega .vr-fil-fait svg { width: 14px; height: 14px; }
+.vr-tuile-texte { font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em; }
+.vr-vide { margin: 8px; color: var(--ef-muted-foreground); font-size: 13px; }
+#omega#omega .vr-voir-plus {
+  margin: 6px 8px 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #2f72e6;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#omega[data-v2-theme="dark"] .vr-fil-ligne:hover { background: rgba(255, 255, 255, 0.05); }
+#omega[data-v2-theme="dark"] .vr-fil-fait { background: #1b3157; }
+
+/* —— partout : les pastilles d'état du reel (« • Lead Responder ») : blanches, un point de couleur —— */
+#omega #omega-app [data-slot="badge"],
+#omega [data-slot="badge"] {
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ef-foreground);
+  font-size: 12px;
+  font-weight: 550;
+  box-shadow: 0 0 0 1px rgba(17, 45, 92, 0.08), 0 2px 6px -4px rgba(17, 45, 92, 0.35);
+}
+#omega [data-slot="badge"]::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+#omega [data-slot="badge"].text-red-500::before { background: #ef4444; }
+#omega [data-slot="badge"].text-amber-500::before { background: #f59e0b; }
+#omega [data-slot="badge"].text-emerald-500::before { background: #22c55e; }
+html[data-v2-theme="dark"] #omega [data-slot="badge"] { background: rgba(255, 255, 255, 0.08); }
+
+/* —— partout : les barres de progression épaisses, en dégradé bleu → turquoise —— */
+#omega [data-slot="progress"] {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(17, 45, 92, 0.08);
+}
+#omega [data-slot="progress"] > [data-slot="progress-indicator"] {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #3f8cf0 0%, #2fa3c9 60%, #23b39a 100%);
+}
+#omega [data-slot="progress"].\*\:data-\[slot\=progress-indicator\]\:bg-red-500 > [data-slot="progress-indicator"] { background: linear-gradient(90deg, #f26464, #e04545); }
+#omega [data-slot="progress"].\*\:data-\[slot\=progress-indicator\]\:bg-amber-500 > [data-slot="progress-indicator"] { background: linear-gradient(90deg, #f8b13c, #f08c1a); }
+
+/* —— la marque ouvre le menu de portée (le cadre « Toute l'équipe » de l'ancien design est parti) —— */
+#omega#omega .vr-marque-bouton {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+  padding: 4px;
+  margin: -4px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+#omega#omega .vr-marque-bouton:hover { background: rgba(255, 255, 255, 0.08); }
+#omega#omega .vr-marque-bouton .ef-logo {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.06));
+}
+.vr-marque-textes small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ef-barre-int[data-replie] .vr-marque-textes { display: none; }
+
+/* —— le bas de la barre : seulement la petite carte (le « Business plan » du reel) ; le compte et l'aide sont
+   dans le menu du compte, en haut à droite. La feuille du mobile (sans barre du haut) les garde. —— */
+@media (min-width: 768px) {
+  .ef-coquille .ef-barre .ef-barre-pied > .ef-menu,
+  .ef-coquille .ef-barre .ef-barre-pied > .ef-compte {
+    display: none;
+  }
+}
+.ef-coquille .ef-barre .ef-carte-nouveau {
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04));
+  box-shadow: none;
+}
+.ef-coquille .ef-barre .ef-carte-nouveau-titre { font-size: 12.5px; font-weight: 600; }
+.ef-coquille .ef-barre .ef-carte-nouveau-trait { display: none; }
+.ef-coquille .ef-barre .ef-carte-nouveau-item { font-size: 12px; color: rgba(255, 255, 255, 0.78); }
+
+/* —— la recherche : une seule touche « ⌘K », comme le reel —— */
+.vr-recherche kbd { min-width: 30px; padding: 0 6px; }
+
+/* —— vue d'ensemble : la 3e rangée côte à côte ; et le panneau défile en entier, boutons compris, pour qu'« Assistant »
+   et « Nouveau » ne flottent plus sur les cartes quand on descend —— */
+#omega .vr-rangee-fil { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1024px) {
+  #omega .vr-rangee-fil { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); }
+}
+@media (min-width: 768px) {
+  .ef-coquille .vr-panneau:has(.vr-salut) {
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  .ef-coquille .vr-panneau:has(.vr-salut) > .ef-contenu,
+  .ef-coquille .vr-panneau:has(.vr-salut) > .ef-contenu > .efd {
+    flex: none;
+    min-height: auto;
+    overflow: visible;
+  }
+}
+
+/* —— partout : les titres de carte du reel (« Contract value won », « On site today ») : noirs, 15 px, demi-gras —— */
+#omega#omega [data-slot="card"] [data-slot="card-title"] {
+  color: var(--ef-foreground);
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+/* —— le titre qui monte lettre par lettre (glisse.tsx, TitreQuiMonte) : chaque mot est une fente, la lettre en sort —— */
+.vr-lettres { display: inline; }
+.vr-mot { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.vr-lettre { display: inline-block; animation: vr-lettre-monte 0.62s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes vr-lettre-monte {
+  from { transform: translateY(115%) rotate(6deg); }
+  to { transform: none; }
+}
+html.v2-calme .vr-lettre { animation: none; }
+@media (prefers-reduced-motion: reduce) { .vr-lettre { animation: none; } }
+
+/* —— les pilules de période : la pastille noire glisse (19/12, « le switch entre les mois ») —— */
+#omega#omega .vr-pilules { position: relative; }
+#omega#omega .vr-pilules > .vr-pilule { position: relative; z-index: 1; transition: color 0.3s ease; }
+.vr-glisse--pilule { border-radius: 999px; background: #0d121c; box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.6); }
+#omega[data-v2-theme="dark"] .vr-glisse--pilule { background: #fff; }
+#omega#omega .vr-pilules[data-glisse] > .vr-pilule[data-actif] { background: transparent; box-shadow: none; }
+
+/* ══ Documents › la feuille (19/12/2026, Teo : « la page Documents applique l'ancien design ») ═══════════════════
+   Le texte de « Notre manière de travailler » garde ses balises (document-bleu-nuit.js) mais, à l'écran, il prend le
+   dessin du reel : police de l'app, couverture et parties en cartes de verre blanches, le grand encadré en dégradé
+   bleu → turquoise, pastilles blanches, tableaux aux en-têtes gris. Le PDF, lui, garde son dessin Bleu nuit. */
+#omega .vr-doc .bn {
+  --sans: Geist, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --serif: var(--sans);
+  --ink: #34405a; --title: #0f1b2e; --head: #0f1b2e; --mut: #6b778c; --eb: #7b8799;
+  --line: rgba(17, 45, 92, 0.08); --chip: #fff; --num: #3f8cf0; --navy: #1d4fae; --navy-2: rgba(255, 255, 255, 0.16);
+  --navy-mut: rgba(255, 255, 255, 0.82); --navy-eb: rgba(255, 255, 255, 0.78);
+  --tintb: rgba(63, 140, 240, 0.08); --on-tint: #1d3f78; --canvas: rgba(17, 45, 92, 0.025); --dots: rgba(17, 45, 92, 0.1);
+  --card: #fff; --wire: rgba(17, 45, 92, 0.25);
+  display: flex; flex-direction: column; gap: 16px;
+  max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent;
+  font: 400 14.5px/1.6 var(--sans); letter-spacing: 0;
+}
+#omega .vr-doc .bn :is(.cover, .part) {
+  margin: 0; padding: 24px 26px; min-height: 0; height: auto;
+  border-radius: 22px; border: 1px solid rgba(255, 255, 255, 0.7);
+  background: var(--vr-carte); box-shadow: 0 18px 40px -28px rgba(17, 45, 92, 0.35); backdrop-filter: blur(14px);
+}
+#omega .vr-doc .bn .eb { font: 650 11.5px/16px var(--sans); letter-spacing: 0.08em; }
+#omega .vr-doc .bn h1 { font: 650 28px/1.2 var(--sans); letter-spacing: -0.02em; }
+#omega .vr-doc .bn .head { padding-bottom: 14px; }
+#omega .vr-doc .bn .chip { height: 24px; padding: 0 10px; gap: 6px; border-radius: 999px; border: 1px solid rgba(17, 45, 92, 0.1); background: #fff; font-size: 12px; font-weight: 550; line-height: 22px; box-shadow: 0 1px 2px rgba(17, 45, 92, 0.06); }
+#omega .vr-doc .bn .chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #94a3b8; }
+#omega .vr-doc .bn .chip.omega { background: #0d121c; border-color: #0d121c; color: #fff; }
+#omega .vr-doc .bn .chip.omega::before { background: #5d9ef5; }
+#omega .vr-doc .bn .sp { gap: 22px; }
+#omega .vr-doc .bn .pan {
+  border-radius: 20px; padding: 24px 26px;
+  background: linear-gradient(160deg, #3f8cf0 0%, #2f9fd0 58%, #23b39a 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 20px 40px -24px rgba(35, 120, 200, 0.7);
+}
+#omega .vr-doc .bn .pan-q { font: 600 24px/1.3 var(--sans); letter-spacing: -0.015em; }
+#omega .vr-doc .bn .tiles { background: rgba(255, 255, 255, 0.12); border-radius: 16px; }
+#omega .vr-doc .bn .tiles > li { background: rgba(255, 255, 255, 0.14); border-radius: 12px; }
+#omega .vr-doc .bn .tiles b { font: 650 30px/36px var(--sans); letter-spacing: -0.02em; }
+#omega .vr-doc .bn .tiles span { font-size: 12.5px; line-height: 17px; }
+#omega .vr-doc .bn .bref p.version,
+#omega .vr-doc .bn .why { border-radius: 14px; border: 1px solid rgba(63, 140, 240, 0.14); }
+#omega .vr-doc .bn .why strong { font: 650 11.5px/16px var(--sans); color: #2f6fd6; }
+#omega .vr-doc .bn .som li { font-weight: 600; font-size: 13.5px; border-color: var(--line); }
+#omega .vr-doc .bn .num {
+  min-width: 26px; height: 26px; padding: 0 6px; border-radius: 8px;
+  background: linear-gradient(160deg, #4b93f2, #2f7be6); font-size: 12px; line-height: 26px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 4px 10px -4px rgba(47, 123, 230, 0.6);
+}
+/* le bandeau d'une partie : plus de bloc bleu nuit, un en-tête de carte (surtitre gris, titre, pastilles) */
+#omega .vr-doc .bn .band { margin: 0; padding: 0 0 16px; border-radius: 0; background: transparent; color: inherit; border-bottom: 1px solid var(--line); }
+#omega .vr-doc .bn .band .eb { color: var(--eb); }
+#omega .vr-doc .bn .band h2 { font: 650 22px/1.25 var(--sans); letter-spacing: -0.015em; color: var(--title); margin: 6px 0 0; }
+#omega .vr-doc .bn .inpart li { height: 24px; padding: 0 10px; border-radius: 999px; border: 1px solid rgba(17, 45, 92, 0.1); background: #fff; color: var(--ink); font-size: 12px; line-height: 22px; font-weight: 550; display: inline-flex; align-items: center; gap: 6px; }
+#omega .vr-doc .bn .inpart li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #3f8cf0; }
+#omega .vr-doc .bn .grp { grid-template-columns: 260px minmax(0, 1fr); gap: 0 40px; }
+#omega .vr-doc .bn .gl h3 { font: 650 15.5px/1.35 var(--sans); letter-spacing: -0.01em; }
+#omega .vr-doc .bn .pl li::before { width: 7px; height: 7px; border-radius: 50%; background: linear-gradient(160deg, #3f8cf0, #23b39a); }
+/* les tableaux : en-têtes gris en petites capitales, plus de bandeau bleu nuit */
+#omega .vr-doc .bn .tbl { font-size: 13px; line-height: 1.5; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: rgba(255, 255, 255, 0.75); }
+#omega .vr-doc .bn .tbl th { background: rgba(17, 45, 92, 0.035); color: var(--mut); font-size: 11px; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; border-right: 0; border-bottom: 1px solid var(--line); }
+#omega .vr-doc .bn .tbl th:first-child, #omega .vr-doc .bn .tbl th:last-child { border-radius: 0; }
+#omega .vr-doc .bn .tbl td { border-right: 0; border-left: 0; }
+#omega .vr-doc .bn .tbl td:first-child { border-left: 0; }
+#omega .vr-doc .bn .tbl tbody tr:nth-child(even) td { background: transparent; }
+#omega .vr-doc .bn .tbl tbody tr:hover td { background: rgba(63, 140, 240, 0.04); }
+#omega .vr-doc .bn .tbl tbody tr:last-child td { border-bottom: 0; }
+#omega .vr-doc .bn .tbl.etapes td:last-child { color: #2f6fd6; }
+/* la boucle : cartes blanches, celle du centre en dégradé */
+#omega .vr-doc .bn .fig-frame { border-radius: 16px; }
+#omega .vr-doc .bn .node { border-radius: 14px; border-color: rgba(17, 45, 92, 0.08); box-shadow: 0 8px 20px -14px rgba(17, 45, 92, 0.35); }
+#omega .vr-doc .bn .node.hub { background: linear-gradient(160deg, #3f8cf0 0%, #2f9fd0 58%, #23b39a 100%); }
+#omega .vr-doc .bn code { font: 600 12.5px/18px var(--sans); background: rgba(63, 140, 240, 0.08); color: #1d4fae; border-radius: 6px; }
+#omega .vr-doc .bn a[href] { color: #2f6fd6; }
+#omega[data-v2-theme="dark"] .vr-doc .bn { --ink: rgba(255, 255, 255, 0.78); --title: #fff; --head: #fff; --line: rgba(255, 255, 255, 0.08); --card: rgba(255, 255, 255, 0.06); }
+#omega[data-v2-theme="dark"] .vr-doc .bn :is(.cover, .part) { border-color: rgba(255, 255, 255, 0.08); }
+#omega[data-v2-theme="dark"] .vr-doc .bn :is(.chip, .inpart li, .tbl) { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.1); }
+
+/* ══ Documents › la feuille repliée (19/12/2026, Teo : « beaucoup trop de lignes et de texte ») ═════════════════
+   Une partie s'ouvre sur son bandeau et la première phrase de sa première section ; le reste attend « Lire la suite ».
+   Ce qui se déplie monte doucement, comme les cartes de la vue d'ensemble. */
+#omega .vr-doc .bn .cover[data-repli]:not([data-ouvert]) .bref > p:nth-of-type(n+2) { display: none; }
+#omega#omega .vr-doc .bn .bref > .vr-doc-suite { margin: 2px 0 16px; }
+#omega .vr-doc .bn [data-ouvert] > :nth-child(n+3):not(.vr-doc-suite),
+#omega .vr-doc .bn [data-ouvert] .gr > :nth-child(n+2),
+#omega .vr-doc .bn .cover[data-ouvert] .bref > p:nth-of-type(n+2) { animation: vr-deplie 0.55s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes vr-deplie { from { opacity: 0; translate: 0 12px; } }
+#omega#omega .vr-doc .bn .vr-doc-suite {
+  display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
+  margin-top: 14px; height: 32px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid rgba(17, 45, 92, 0.1); background: #fff; color: #1d4fae;
+  font: 600 12.5px/1 var(--sans); cursor: pointer;
+  box-shadow: 0 1px 2px rgba(17, 45, 92, 0.06), 0 8px 18px -14px rgba(17, 45, 92, 0.5);
+  transition: translate 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background 0.2s ease;
+}
+#omega#omega .vr-doc .bn .vr-doc-suite::after {
+  content: ""; width: 7px; height: 7px; margin-top: -3px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor;
+  rotate: 45deg; transition: rotate 0.3s cubic-bezier(0.22, 1, 0.36, 1), margin 0.3s ease;
+}
+#omega#omega .vr-doc .bn .vr-doc-suite[aria-expanded="true"]::after { rotate: 225deg; margin-top: 3px; }
+#omega#omega .vr-doc .bn .vr-doc-suite:hover { translate: 0 -1px; background: #f6f9ff; }
+#omega .vr-doc .bn .part { display: flex; flex-direction: column; }
+#omega .vr-doc .bn .part > :not(.vr-doc-suite) { align-self: stretch; }
+#omega[data-v2-theme="dark"] .vr-doc .bn .vr-doc-suite { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.12); color: #9cc3ff; }
+
+/* ══ Documents › la feuille en sections (19/12/2026, trois niveaux, ./pages/DocCadre.tsx) ══════════════════════
+   L'accueil : la couverture sans sa liste des parties (les cartes des sections la remplacent). Une section : sa tête
+   (surtitre, titre, pastilles), puis sa carte où chaque groupe titré est une sous-section, le titre au-dessus du texte. */
+#omega .vr-doc-accueil .som-t, #omega .vr-doc-accueil .som { display: none; }
+#omega .vr-doc .bn .vr-doc-titre { margin: 0 0 4px; }
+#omega .vr-doc .bn .vr-doc-pastilles { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+#omega .vr-doc .bn .vr-doc-pastilles li { height: 24px; padding: 0 10px; border-radius: 999px; border: 1px solid rgba(17, 45, 92, 0.1); background: #fff; color: var(--ink); font-size: 12px; line-height: 22px; font-weight: 550; display: inline-flex; align-items: center; gap: 6px; }
+#omega .vr-doc .bn .vr-doc-pastilles li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #3f8cf0; }
+#omega .vr-doc .bn .vr-part-corps .grp { grid-template-columns: minmax(0, 1fr); gap: 8px 0; scroll-margin-top: 14px; }
+#omega .vr-doc .bn .vr-part-corps .grp:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+#omega .vr-doc .bn .vr-part-corps .gl h3 { font-size: 16px; }
+#omega .vr-doc .bn .vr-part-corps .grp.seul .gr { display: none; }
+#omega .vr-doc-source { margin: 10px 4px 0; font-size: 12px; color: var(--ef-muted-foreground, #6b778c); }
