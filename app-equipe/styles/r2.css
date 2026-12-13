@@ -1,0 +1,124 @@
+/* La R2 (05/12/2026) : la porte « Prêts pour la R2 », la salle de la R2, le rappel d'Aujourd'hui (src/ecrans/R2.jsx).
+   Feuille à part pour ne pas se mêler à app.css ; mêmes couleurs : #171717, #525252, #737373, #e5e5e5, #fafafa,
+   vert #16a34a, orange #f06a00 / #c2410c, rouge #f4001d. */
+
+/* ——— la porte ——— */
+.sx .eq-r2-porte { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; border: 1px solid #e5e5e5; border-radius: 12px; background: #fff; }
+.sx .eq-r2-porte.is-retard { border-color: #fecdd3; }
+.sx .eq-r2-porte.is-pret { border-color: #bbf7d0; }
+.sx .eq-r2-tete { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; }
+.sx .eq-r2-tete h3 { display: flex; align-items: center; gap: 8px; margin: 0; color: #171717; font-size: 15px; font-weight: 650; }
+.sx .eq-r2-tete h3 svg { color: #737373; }
+.sx .eq-r2-quand { color: #525252; font-size: 13.5px; }
+.sx .eq-r2-compte { margin-left: auto; padding: 2px 8px; border-radius: 999px; background: #fafafa; color: #525252; font-size: 12.5px; font-style: normal; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sx .eq-r2-porte.is-pret .eq-r2-compte { background: #f0fdf4; color: #15803d; }
+.sx .eq-r2-porte.is-retard .eq-r2-compte { background: #fff1f2; color: #be123c; }
+.sx .eq-r2-lignes { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.sx .eq-r2-lignes li { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; align-items: start; gap: 10px; padding: 9px 0; border-top: 1px solid #f0f0f0; }
+.sx .eq-r2-lignes li:first-child { border-top: 0; }
+.sx .eq-r2-lignes li > svg { margin-top: 2px; color: #a3a3a3; }
+.sx .eq-r2-lignes li.is-ok > svg { color: #16a34a; }
+.sx .eq-r2-lignes li.is-alerte > svg { color: #f06a00; }
+.sx .eq-r2-lignes li.is-retard > svg { color: #f4001d; }
+.sx .eq-r2-lignes li > div { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.sx .eq-r2-lignes strong { color: #171717; font-size: 14px; font-weight: 600; }
+.sx .eq-r2-lignes li.is-ok strong { color: #525252; font-weight: 550; }
+.sx .eq-r2-lignes small { color: #737373; font-size: 13px; line-height: 1.45; }
+.sx .eq-r2-lignes li.is-alerte small { color: #c2410c; }
+.sx .eq-r2-lignes li.is-retard small { color: #be123c; }
+.sx .eq-r2-geste { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.sx .eq-r2-porte > .eq-aide { margin: 0; }
+
+/* Les boutons de choix (décideur, répétition, situation, avis) */
+.sx .eq-r2-choix { padding: 4px 10px; border: 1px solid #e5e5e5; border-radius: 999px; background: #fff; color: #525252; font: inherit; font-size: 13px; font-weight: 550; cursor: pointer; white-space: nowrap; transition: border-color 120ms ease, background 120ms ease, color 120ms ease; }
+.sx .eq-r2-choix:hover { border-color: #a3a3a3; color: #171717; }
+.sx .eq-r2-choix:focus-visible { outline: 2px solid #737373; outline-offset: 2px; }
+.sx .eq-r2-choix.is-actif.is-oui { border-color: #bbf7d0; background: #f0fdf4; color: #15803d; }
+.sx .eq-r2-choix.is-actif.is-ajuster { border-color: #fdba74; background: #fff7ed; color: #c2410c; }
+.sx .eq-r2-choix.is-actif.is-non { border-color: #d4d4d4; background: #f5f5f5; color: #404040; }
+
+/* Ouverture de la R2 : en face de chaque personne, le résultat qu'elle vient voir (méthode, point 105) */
+.sx .eq-r2-attendus { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.sx .eq-r2-attendus li { display: grid; grid-template-columns: minmax(110px, 180px) minmax(0, 1fr); gap: 4px 14px; align-items: start; }
+.sx .eq-r2-attendus li > div:first-child { display: flex; flex-direction: column; padding-top: 1px; }
+.sx .eq-r2-attendus strong { color: #171717; font-size: 14px; font-weight: 600; line-height: 1.45; }
+.sx .eq-r2-attendus small { color: #737373; font-size: 13px; }
+.sx .eq-r2-attendus p { color: #404040; font-size: 14px; line-height: 1.45; }
+.sx .eq-r2-attendus p + .eq-audit-zone { margin-top: 5px; }
+
+/* Après la R2 : ce qu'il veut vraiment */
+.sx .eq-r2-veut { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.sx .eq-r2-groupe { padding: 10px 12px; border-radius: 10px; background: #fafafa; }
+.sx .eq-r2-groupe.is-oui { background: #f0fdf4; }
+.sx .eq-r2-groupe.is-ajuster { background: #fff7ed; }
+.sx .eq-r2-groupe h4 { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; color: #171717; font-size: 13.5px; font-weight: 650; }
+.sx .eq-r2-groupe h4 em { color: #737373; font-size: 12.5px; font-style: normal; }
+.sx .eq-r2-groupe ul { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.sx .eq-r2-groupe li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 6px; color: #171717; font-size: 13.5px; line-height: 1.45; }
+.sx .eq-r2-groupe li b { color: #737373; font-size: 12.5px; font-weight: 600; }
+.sx .eq-r2-groupe li small { color: #525252; }
+.sx .eq-r2-note { display: block; margin-top: 2px; font-style: italic; }
+.sx .eq-r2-suite { margin: 0; color: #525252; font-size: 13.5px; }
+
+/* ——— la salle de la R2 ——— */
+.sx .eq-r2-salle { gap: 14px; }
+.sx .eq-r2-bloc { display: flex; flex-direction: column; gap: 10px; padding-top: 14px; border-top: 1px solid #f0f0f0; }
+.sx .eq-r2-bloc-tete { display: flex; align-items: center; gap: 10px; }
+.sx .eq-r2-bloc-tete > span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 999px; background: #f5f5f5; color: #525252; font-size: 12px; font-weight: 650; }
+.sx .eq-r2-bloc.is-fait .eq-r2-bloc-tete > span { background: #f0fdf4; color: #15803d; }
+.sx .eq-r2-bloc-tete h4 { margin: 0; color: #171717; font-size: 14.5px; font-weight: 650; }
+.sx .eq-r2-bloc-tete small { margin-left: auto; color: #737373; font-size: 12.5px; }
+.sx .eq-r2-situation { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.sx .eq-r2-situation li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 4px 0; color: #171717; font-size: 14px; line-height: 1.45; }
+.sx .eq-r2-situation li b { color: #737373; font-size: 12.5px; font-weight: 600; }
+.sx .eq-r2-situation li em { color: #525252; font-size: 13px; font-style: normal; white-space: nowrap; }
+.sx .eq-r2-actions { display: flex; gap: 8px; }
+.sx .eq-r2-demo { display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; font-size: 13.5px; }
+
+.sx .eq-r2-scene { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border: 1px solid #e5e5e5; border-radius: 10px; background: #fff; }
+.sx .eq-r2-scene.is-oui { border-color: #bbf7d0; }
+.sx .eq-r2-scene.is-ajuster { border-color: #fdba74; }
+.sx .eq-r2-scene.is-non { background: #fafafa; }
+.sx .eq-r2-scene > header { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+.sx .eq-r2-num { color: #737373; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+.sx .eq-r2-scene > header strong { flex: 1 1 260px; min-width: 0; color: #171717; font-size: 14.5px; font-weight: 600; line-height: 1.4; }
+.sx .eq-r2-scene > header em { color: #525252; font-size: 13px; font-style: normal; }
+.sx .eq-r2-temps { margin-left: auto; color: #525252; font-size: 13px; font-variant-numeric: tabular-nums; }
+.sx .eq-r2-temps.is-long { color: #c2410c; font-weight: 600; }
+.sx .eq-r2-montre { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 8px; margin: 0; color: #171717; font-size: 14px; line-height: 1.45; }
+.sx .eq-r2-montre b { color: #737373; font-size: 12.5px; font-weight: 600; }
+.sx .eq-r2-montre small { display: block; margin-top: 2px; color: #525252; font-size: 13px; }
+.sx .eq-r2-attention { margin: 0; color: #c2410c; font-size: 13px; }
+.sx .eq-r2-avis { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.sx .eq-r2-avis small { color: #737373; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.sx .eq-r2-date { max-width: 200px; }
+
+/* ——— Aujourd'hui ——— */
+.sx .eq-r2-jour.is-retard { border-color: #fecdd3; }
+.sx .eq-r2-jour .eq-carte-tete { flex-wrap: wrap; row-gap: 2px; }
+.sx .eq-r2-jour .eq-carte-tete h3 { flex: 0 1 auto; }
+.sx .eq-r2-jour .eq-carte-note { min-width: 0; white-space: normal; }
+.sx .eq-r2-jour-liste { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.sx .eq-r2-jour-liste li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid #f0f0f0; }
+.sx .eq-r2-jour-liste li:first-child { border-top: 0; }
+.sx .eq-r2-jour-liste li > div { display: flex; flex-direction: column; min-width: 0; cursor: pointer; }
+.sx .eq-r2-jour-liste strong { color: #171717; font-size: 14px; font-weight: 600; }
+.sx .eq-r2-jour-liste small { color: #737373; font-size: 13px; }
+.sx .eq-r2-manque { color: #525252; font-size: 13px; line-height: 1.4; }
+.sx .eq-r2-jour-liste li.is-retard .eq-r2-manque { color: #be123c; }
+
+@media (max-width: 900px) {
+  .sx .eq-r2-lignes li { grid-template-columns: 18px minmax(0, 1fr); }
+  .sx .eq-r2-geste { grid-column: 2; justify-content: flex-start; }
+  .sx .eq-r2-jour-liste li { grid-template-columns: minmax(0, 1fr) auto; }
+  .sx .eq-r2-manque { grid-column: 1 / -1; grid-row: 2; }
+  .sx .eq-r2-montre { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* Le bouton de la barre de l'étape R2 et la carte dépliée sous la barre */
+.sx .eq-r2-bouton em { margin-left: 2px; color: #737373; font-size: 12.5px; font-style: normal; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sx .eq-r2-bouton.is-retard { border-color: #fecdd3; color: #be123c; }
+.sx .eq-r2-bouton.is-retard em { color: #be123c; }
+.sx .eq-r2-bouton.is-pret { border-color: #bbf7d0; color: #15803d; }
+.sx .eq-r2-bouton.is-pret em { color: #15803d; }
+.sx .eq-r2-pli .eq-r2-porte { border: 0; padding: 4px 0 0; background: transparent; }

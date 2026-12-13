@@ -1,0 +1,56 @@
+/* ══════════════════════════════════════════════════════════════════════
+   Omega Équipe › Équipe › Membres (MembresEquipe.tsx) : ce que l'app ajoute
+   à ./linear-reglages.css, recopiée d'espace2 telle quelle et laissée intacte.
+   07/12/2026 (Teo : « mal agencé, c'est pas une section reprise d'espace2 »).
+
+   1. Le tableau : la grille d'espace2 (60 · 1fr · 25 % · 140 · 150) donnait
+      au nom toute la largeur d'un grand écran et 140 au rôle, où « Associé ·
+      Construction » débordait sur la colonne d'à côté. Ici les colonnes se
+      partagent la place ; le nom garde la plus large (les étapes de chacun
+      s'écrivent dessous). En dessous de 900, la mise en page étroite
+      d'espace2 reste celle de linear-reglages.css.
+   2. « Les rôles du mois » : une section des réglages d'espace2 (lrg-section,
+      lrg-carte, lrg-ligne) posée sous le tableau, ses textes alignés sur ceux
+      des lignes de membres (60 du bord) ; à droite, qui tient le rôle et
+      depuis quand.
+   ══════════════════════════════════════════════════════════════════════ */
+
+@media (min-width: 901px) {
+  .v2 .lrg-tableau.eq-membres {
+    --lrg-colonnes: 60px minmax(0, 1.6fr) minmax(0, 1fr) minmax(150px, 1fr) minmax(110px, 1fr) 28px 32px;
+  }
+}
+
+.v2 .lrg-section.eq-membres-roles {
+  margin: 28px 44px 64px;
+}
+.v2 .eq-membres-roles-droite {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.v2 .eq-membres-qui {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 450;
+  line-height: 15px;
+  color: var(--lin-texte);
+  white-space: nowrap;
+}
+.v2 .eq-membres-qui .lrg-avatar {
+  width: 18px;
+  height: 18px;
+  font-size: 9px;
+}
+
+@media (max-width: 900px) {
+  .v2 .lrg-section.eq-membres-roles {
+    margin: 24px 8px 48px;
+  }
+}
+@media (max-width: 767px) {
+  .v2 .eq-membres-roles-droite {
+    justify-content: flex-start;
+  }
+}

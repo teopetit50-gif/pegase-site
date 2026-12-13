@@ -1,0 +1,185 @@
+/* La formation (./FormationEquipe.tsx, 06/12/2026) : seulement le placement, dans la fiche du client, des pages
+   d'espace2 qu'elle reprend (les membres de Linear, la liste de rendez-vous façon Cal.com, les « Tasks » de Plain, une page de la
+   Formation, le gabarit « Advisors » de Supabase). Couleurs, polices et formes viennent telles quelles de
+   linear-reglages.css, dal-bookings.css, ../tamila/tamp*.css et tam.css, formation-espace2.css, ../sb/sb.css,
+   espace2.css, dal-mes.css, dal-mails.css et detail-demande.css. Règle de Teo (06/12) : ici, aucune couleur, police,
+   bordure, rayon, fond ni ombre ; seulement des marges, des tailles et des grilles (contrôle : controle-espace2.py). */
+
+/* ——— Qui apprend quoi : la liste des membres, dans la largeur de la fiche ——— */
+.v2 .dal .eq-fo-qui .lrg-mtete {
+  margin: 0 24px 12px;
+  padding-top: 20px;
+}
+.v2 .dal .eq-fo-qui .lrg-tableau {
+  --lrg-colonnes: 24px minmax(0, 1fr) 20% 96px 190px 28px 16px;
+}
+.v2 .dal .eq-fo-qui .lrg-mnote {
+  margin: 0 24px 24px;
+}
+/* la note d'introduction (une Note d'espace2, dans .lrg-notes comme sur la page Équipe), sous les outils */
+.v2 .dal .eq-fo-qui .lrg-notes {
+  margin-top: 12px;
+}
+/* le nom ouvre la carte : un bouton remis à zéro, qui garde l'air du nom (.lrg-nom-titre) */
+.v2 .dal .eq-fo-nom {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* ——— Les séances : la liste de rendez-vous, sans la pleine page ——— */
+.v2 .dal .dal-bk.eq-fo-bk {
+  min-height: 0;
+  padding: 16px 24px 32px;
+  background: transparent;
+}
+/* la carte <main> de la page suit la zone de la fiche (pas la hauteur de l'écran, pas de second défilement) */
+.v2 .dal .eq-fo-bk .dal-bk-main {
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+  padding: 0;
+  background: transparent;
+}
+
+/* ——— Il sait faire : les « Tasks » de Plain (tamila/Conformite.tsx) ——— */
+/* la carte de Plain tient dans la zone de la fiche (pas sur toute la hauteur de l'écran) : la liste défile seule, le
+   volet reste à droite */
+.v2 .dal .tamp.eq-fo-taches {
+  min-height: 0;
+  height: 100%;
+}
+.v2 .dal .eq-fo-taches .tamp-carte {
+  height: 100%;
+}
+/* le socle de la barre de sélection (tam.css) prend la hauteur de l'écran : dans la carte, il ne compte pas */
+.v2 .dal .eq-fo-taches .tam {
+  min-height: 0;
+}
+/* la ligne est un bouton (pas de lien : la tâche ouverte ne touche pas à l'adresse) */
+.v2 .dal .eq-fo-taches .tamp-tligne {
+  cursor: pointer;
+}
+/* l'état d'enregistrement, à gauche de l'icône du volet */
+.v2 .dal .eq-fo-taches .eq-fo-tdroite {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+/* la pastille de présence de Plain : pas sur une personne qui n'a pas suivi sa séance */
+.v2 .dal .eq-fo-taches .tamp-assigne[data-absent]::after {
+  display: none;
+}
+/* présence et rattrapage : le texte, puis son bouton */
+.v2 .dal .eq-fo-taches .eq-fo-tdd {
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+/* ——— Les fiches au poste : une page de la Formation telle qu'elle tourne en ligne (PageModule) ——— */
+/* dans la fiche du client, la page part plus haut que dans espace2 */
+.v2 .dal .mq.eq-fo-mq {
+  padding-top: 32px;
+}
+/* le reset de la page (.v2 .dal) passe devant les marges et les puces de formation-vues-espace2.css : on les redit
+   ici, aux valeurs de l'original */
+.v2 .dal .eq-fo-mq .mq-sur {
+  margin: 0 0 8px;
+}
+.v2 .dal .eq-fo-mq :is(.mq-intro, .mq-chiffres) {
+  margin: 12px 0 0;
+}
+.v2 .dal .eq-fo-mq .mq-pas-section h2 {
+  margin: 0 0 12px;
+}
+.v2 .dal .eq-fo-mq .mq-pas-section h3 {
+  margin: 0 0 8px;
+}
+.v2 .dal .eq-fo-mq .mq-pas-section p {
+  margin: 0 0 12px;
+}
+.v2 .dal .eq-fo-mq .mq-pas-section ul {
+  margin: 0 0 12px;
+  padding-left: 22px;
+  list-style: disc;
+}
+.v2 .dal .eq-fo-mq .mq-pas-section li {
+  margin: 4px 0;
+}
+/* les gestes de l'équipe sur la fiche (écrire, relue, remise), sous la ligne d'état */
+.v2 .dal .eq-fo-mq-gestes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* ——— Prêt à démarrer : le gabarit « Advisors » de Supabase (sb/Conseiller.tsx) ——— */
+/* la page remplit la zone de la fiche (pas toute la hauteur de l'écran) : le pied reste en bas, visible */
+.v2 .dal .eq-fo-sb {
+  height: 100%;
+}
+.v2 .dal .eq-fo-sb .sb-conseil {
+  min-height: 100%;
+}
+/* le badge d'état, à sa largeur dans la colonne du détail */
+.v2 .dal .eq-fo-sb .sb-volet-detail-corps .v2-badge {
+  align-self: flex-start;
+}
+/* la date de démarrage, dans le pied : le champ d'espace2 (.v2-champ), à la largeur d'une date */
+.v2 .dal .eq-fo-sb .eq-fo-sb-date {
+  width: fit-content;
+  height: 30px;
+}
+
+/* ——— dans la carte au milieu (rendue hors de la page : sans .dal) ——— */
+.eq-fo-champ > span:first-child {
+  flex: none;
+  width: 132px;
+}
+.eq-fo-champ input {
+  flex: 1;
+  min-width: 0;
+}
+.eq-fo-champ[data-largeur="court"] input {
+  flex: none;
+  width: 96px;
+}
+.eq-fo-bascules {
+  gap: 10px;
+}
+.v2-det-bloc > .eq-fo-champ + .eq-fo-champ {
+  margin-top: 8px;
+}
+.eq-fo-geste-ligne {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.eq-fo-geste-ligne > .eq-fo-champ {
+  flex: 1;
+  min-width: 0;
+}
+.eq-fo-retirer {
+  flex: none;
+}
+/* l'ajout d'un geste : le champ d'espace2 (.v2-champ), sous les gestes */
+.eq-fo-ajout {
+  margin-top: 8px;
+}
+
+/* 1024 (menu de la fiche ouvert) : la colonne des gestes se lit dans la carte */
+@media (max-width: 1180px) {
+  .v2 .dal .eq-fo-qui .lrg-tableau {
+    --lrg-colonnes: 16px minmax(0, 1fr) 22% 0 170px 28px 8px;
+  }
+  .v2 .dal .eq-fo-qui .lrg-entete > :nth-child(4),
+  .v2 .dal .eq-fo-qui .lrg-mligne > .lrg-cel-role {
+    visibility: hidden;
+    overflow: hidden;
+  }
+}

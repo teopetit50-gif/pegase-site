@@ -1,0 +1,106 @@
+/* ——— La mission d'audit sur site (src/ecrans/Mission.jsx), dans l'onglet « Sur site » : Ma journée, Dates et équipe, Avant,
+   Programme, Après, et le déroulé de l'entretien en tête d'une fiche poste. Mêmes cartes et mêmes couleurs que l'onglet ;
+   le greffon habillage-v2 les rebranche sur les jetons d'espace2 à la construction. ——— */
+
+/* Le groupe « La mission » en tête du sommaire, séparé des pôles par un filet. */
+.sx .eq-mis-sommaire { padding-bottom: 12px; border-bottom: 1px solid #f0f0f0; }
+.sx .eq-mis-sommaire + .eq-site-pole { margin-top: 12px; }
+.sx .eq-mis-sommaire > span { display: flex; align-items: center; gap: 8px; }
+.sx .eq-mis-sommaire > span > svg { flex: none; color: #737373; }
+.sx .eq-mis-sommaire > span.is-actif > svg { color: #171717; }
+.sx .eq-mis-sommaire > span > em { margin-left: auto; color: #737373; font-size: 12.5px; font-style: normal; font-weight: 500; white-space: nowrap; }
+
+.sx .eq-mis-carte > header > b > svg { display: block; }
+.sx .eq-mis-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sx .eq-vide-action .eq-mis-actions { justify-content: center; margin-top: 4px; }
+.sx .eq-mis-pied { display: flex; justify-content: flex-end; padding: 0 2px; }
+.sx .eq-lien-discret { padding: 0; border: 0; background: none; color: #737373; font: inherit; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.sx .eq-lien-discret:hover { color: #171717; }
+
+/* Qui part : une ligne par auditeur, sa lettre dans une pastille. */
+.sx .eq-mis-auditeurs { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.sx .eq-mis-auditeur { display: flex; align-items: flex-end; gap: 10px; }
+.sx .eq-mis-auditeur > label { flex: 1; min-width: 0; }
+.sx .eq-mis-auditeur > b { display: grid; flex: none; place-items: center; width: 28px; height: 28px; margin-bottom: 4px; border-radius: 50%; background: #171717; color: #fff; font-size: 13px; font-weight: 650; }
+.sx .eq-mis-auditeur.is-nouveau > b { border: 1.5px dashed #d4d4d4; background: transparent; color: #737373; }
+.sx .eq-mis-auditeur > small { margin-bottom: 10px; color: #737373; font-size: 12.5px; }
+
+/* Les étapes datées, à cocher. */
+.sx .eq-mis-etapes { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.sx .eq-mis-etapes > li { display: flex; align-items: flex-start; gap: 14px; padding: 12px 0; }
+.sx .eq-mis-etapes > li + li { border-top: 1px solid #f0f0f0; }
+.sx .eq-mis-etapes > li > div { display: flex; flex: 1; flex-direction: column; gap: 3px; min-width: 0; }
+.sx .eq-mis-etapes strong { color: #171717; font-size: 14.5px; font-weight: 600; line-height: 1.45; }
+.sx .eq-mis-etapes p { margin: 0; color: #525252; font-size: 13.5px; line-height: 1.5; }
+.sx .eq-mis-etapes small { color: #16a34a; font-size: 12.5px; font-weight: 500; }
+.sx .eq-mis-etapes > li.is-fait strong { color: #737373; text-decoration: line-through; text-decoration-color: #d4d4d4; }
+.sx .eq-mis-quand { display: flex; align-items: baseline; gap: 8px; }
+.sx .eq-mis-quand > b { color: #171717; font-size: 12.5px; font-weight: 650; letter-spacing: .02em; }
+.sx .eq-mis-quand > span { color: #737373; font-size: 12.5px; }
+.sx .eq-mis-lien { color: #171717 !important; font-weight: 500; cursor: pointer; }
+.sx .eq-mis-lien:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* La case : un carré de 18 px, coché en vert ; celles qui se lisent dans les fiches sont en pointillé. */
+.sx .eq-mis-case { position: relative; flex: none; width: 18px; height: 18px; margin-top: 2px; cursor: pointer; }
+.sx .eq-mis-case > input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.sx .eq-mis-case > span { display: block; width: 18px; height: 18px; border: 1.5px solid #d4d4d4; border-radius: 5px; background: #fff; transition: background-color 120ms ease, border-color 120ms ease; }
+.sx .eq-mis-case > input:checked + span { border-color: #16a34a; background: #16a34a; }
+.sx .eq-mis-case > input:checked + span::after { content: ''; display: block; width: 5px; height: 9px; margin: 2px 0 0 5px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.sx .eq-mis-case > input:focus-visible + span { outline: 2px solid #171717; outline-offset: 2px; }
+.sx .eq-mis-case.is-auto { cursor: default; }
+.sx .eq-mis-case.is-auto > span { border-style: dashed; }
+
+/* Le programme : une table par jour, une colonne par auditeur, comme dans le plan. */
+.sx .eq-mis-jour { gap: 12px !important; }
+.sx .eq-mis-jour > h3 { display: flex; align-items: baseline; gap: 10px; margin: 0; color: #171717; font-size: 15.5px; font-weight: 650; }
+.sx .eq-mis-jour > h3 > span { color: #737373; font-size: 13.5px; font-weight: 500; }
+.sx .eq-mis-entete .eq-site-entete-actions { flex-wrap: wrap; justify-content: flex-end; max-width: 55%; }
+.sx .eq-mis-defile { overflow-x: auto; }
+.sx .eq-mis-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 13.5px; }
+.sx .eq-mis-table td { min-width: 200px; }
+.sx .eq-mis-table th, .sx .eq-mis-table td { padding: 8px 10px; border-top: 1px solid #f0f0f0; text-align: left; vertical-align: top; }
+.sx .eq-mis-table thead th { border-top: 0; color: #737373; font-size: 12.5px; font-weight: 600; letter-spacing: .02em; }
+.sx .eq-mis-table tbody th { width: 120px; color: #171717; font-weight: 600; white-space: nowrap; }
+.sx .eq-mis-table tr.is-ensemble td { color: #525252; font-style: italic; }
+.sx .eq-mis-table td { color: #171717; }
+.sx .eq-mis-choix { width: 100%; padding: 5px 8px !important; font-size: 13.5px !important; }
+.sx .eq-mis-statut { display: inline-block; margin-top: 4px; color: #737373; font-size: 12.5px; cursor: pointer; }
+.sx .eq-mis-statut.is-en_cours { color: #f06a00; }
+.sx .eq-mis-statut.is-faite { color: #16a34a; }
+.sx .eq-mis-statut:hover { text-decoration: underline; text-underline-offset: 3px; }
+.sx .eq-mis-hors { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.sx .eq-mis-hors > li { padding: 4px 10px; border: 1px solid #e5e5e5; border-radius: 999px; color: #171717; font-size: 13px; cursor: pointer; }
+.sx .eq-mis-hors > li:hover { background: #f5f5f5; }
+
+/* Ma journée : la frise du jour, l'heure à gauche, le créneau en cours souligné. */
+.sx .eq-mis-journee { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.sx .eq-mis-journee > li { display: flex; gap: 16px; padding: 12px 4px; border-left: 2px solid transparent; }
+.sx .eq-mis-journee > li + li { border-top: 1px solid #f0f0f0; }
+.sx .eq-mis-journee > li > div { display: flex; flex: 1; flex-direction: column; gap: 6px; min-width: 0; }
+.sx .eq-mis-journee > li.is-commun strong { color: #525252; font-size: 14px; font-weight: 500; }
+.sx .eq-mis-journee > li.is-maintenant { padding-left: 10px; border-left-color: #16a34a; background: #16a34a0d; }
+.sx .eq-mis-journee > li.is-ensuite { padding-left: 10px; border-left-color: #d4d4d4; }
+.sx .eq-mis-journee em { align-self: flex-start; color: #16a34a; font-size: 12px; font-style: normal; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; }
+.sx .eq-mis-journee > li.is-ensuite em { color: #737373; }
+.sx .eq-mis-heure { display: flex; flex: none; flex-direction: column; width: 64px; margin: 0; color: #171717; font-size: 15px; font-weight: 650; }
+.sx .eq-mis-heure > span { color: #737373; font-size: 12.5px; font-weight: 500; }
+.sx .eq-mis-rdv { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border: 1px solid #e5e5e5; border-radius: 10px; background: #fff; cursor: pointer; transition: border-color 120ms ease, background-color 120ms ease; }
+.sx .eq-mis-rdv:hover { border-color: #d4d4d4; background: #fafafa; }
+.sx .eq-mis-rdv strong { color: #171717; font-size: 15px; font-weight: 600; }
+.sx .eq-mis-rdv p { margin: 0; color: #737373; font-size: 13.5px; }
+.sx .eq-mis-regles { display: flex; flex-direction: column; gap: 6px; margin: 0; padding-left: 18px; color: #525252; font-size: 13.5px; line-height: 1.5; }
+
+/* Le déroulé de l'entretien, replié en tête d'une fiche poste ; ouvert tant que le minuteur tourne. */
+.sx .eq-mis-deroule { gap: 0 !important; padding: 14px 18px !important; }
+.sx .eq-mis-deroule > summary { display: flex; align-items: center; gap: 8px; color: #171717; font-size: 14.5px; list-style: none; cursor: pointer; }
+.sx .eq-mis-deroule > summary::-webkit-details-marker { display: none; }
+.sx .eq-mis-deroule > summary > strong { font-weight: 600; }
+.sx .eq-mis-horloge { margin-left: auto; color: #16a34a; font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sx .eq-mis-deroule > ol { display: flex; flex-direction: column; margin: 12px 0 14px; padding: 0; list-style: none; }
+.sx .eq-mis-deroule > ol > li { display: flex; gap: 14px; padding: 8px 10px; border-radius: 8px; }
+.sx .eq-mis-deroule > ol > li > b { flex: none; width: 52px; color: #737373; font-size: 13px; font-weight: 600; }
+.sx .eq-mis-deroule > ol > li strong { color: #171717; font-size: 14px; font-weight: 600; }
+.sx .eq-mis-deroule > ol > li p { margin: 2px 0 0; color: #525252; font-size: 13.5px; line-height: 1.45; }
+.sx .eq-mis-deroule > ol > li.is-courante { background: #16a34a14; }
+.sx .eq-mis-deroule > ol > li.is-courante > b { color: #16a34a; }
+.sx .eq-mis-deroule > ol > li.is-passee { opacity: .55; }

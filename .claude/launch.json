@@ -4,8 +4,21 @@
     {
       "name": "pegase-site",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
       "port": 3000
+    },
+    {
+      "name": "app-equipe-recette",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "/Users/teopetit/omega-recettes/serveur.mjs",
+        "/Users/teopetit/omega-recettes/verre",
+        "4180"
+      ],
+      "port": 4180
     }
   ]
 }

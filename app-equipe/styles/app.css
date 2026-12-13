@@ -1,0 +1,1230 @@
+/* ══════════════════════════════════════════════════════════════════════
+   APP ÉQUIPE OMEGA — ce que l'app ajoute à l'image (02/12/2026)
+
+   omega.css contient les règles de l'image, recopiées. Ce fichier ne
+   contient que :
+     1. la fenêtre : une image posée sur une page devient une vraie fenêtre ;
+     2. les états au survol et au clavier (l'image n'en a pas : DESIGN.md § 8) ;
+     3. ce que l'image ne montre pas (liste, filtres, boutons, champs,
+        agenda, fenêtres de dialogue : DESIGN.md § 9), composé avec les
+        seules valeurs de l'image et des autres écrans d'app de l'accueil.
+   Toute classe ajoutée commence par `eq-`. Aucune règle `sb-*` n'est
+   redéfinie hors des écarts listés au § 1.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ——— 1. La fenêtre ——— */
+html, body, #racine { height: 100%; }
+body { background: #fff; overflow: hidden; }
+.sx { height: 100%; }
+/* Les deux variables que l'accueil pose sur le cadre de l'illustration. */
+.sx .platform-illustration { --illustration-line: #e5e5e5; --illustration-muted: #737373; height: 100%; }
+/* Écart assumé : sur l'accueil, la fenêtre est une carte arrondie avec une ombre,
+   posée sur la page. Ici la fenêtre du Mac joue ce rôle : pas de coins, pas d'ombre. */
+.sx .eq-fenetre > .sb-app { height: 100%; border-radius: 0; box-shadow: none; }
+.sx .eq-fenetre .sb-app-main { min-height: 0; }
+.sx .eq-fenetre .sb-app-main > .sb-record { min-height: 0; }
+.sx .eq-fenetre .sb-record-header { flex: none; }
+.sx .eq-fenetre .sb-record-bar { flex: none; }
+/* La zone qui défile sous les barres fixes : le corps de l'image lui-même (.sb-record-body) quand l'écran en a un. */
+.sx .eq-defile { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+/* Dans l'app Mac, les vrais boutons de fenêtre prennent la place des feux dessinés. */
+.sx .eq-natif .sb-traffic { visibility: hidden; }
+/* Dans la fenêtre du Mac, la barre du haut sert de barre de titre : src/lib/natif.js transmet le geste à la fenêtre. */
+.sx .eq-natif :is(.sb-topbar, .sb-record-header) { -webkit-user-select: none; user-select: none; }
+/* Barre latérale repliée (bouton en haut à gauche). */
+.sx .eq-fenetre > .sb-app.eq-replie { grid-template-columns: minmax(0, 1fr); }
+.sx .eq-fenetre > .sb-app.eq-replie > .sb-sidebar { display: none; }
+.sx .eq-fenetre > .sb-app.eq-replie > .sb-topbar { position: absolute; z-index: 2; left: 0; top: 0; width: 150px; height: 44px; border-bottom: 0; border-right: 0; background: none; }
+.sx .eq-fenetre > .sb-app.eq-replie > .sb-app-main { grid-area: 1 / 1 / 3 / 2; }
+.sx .eq-fenetre > .sb-app.eq-replie .sb-record-header { padding-left: 166px; }
+.sx .eq-fenetre > .sb-app.eq-replie { position: relative; }
+
+/* ——— 2. Survol et clavier (proposition du § 8 de DESIGN.md) ——— */
+.sx .sb-nav li, .sx .sb-search, .sx .sb-workspace, .sx .sb-user, .sx .sb-record-tabs span,
+.sx .sb-breadcrumb li:not([aria-current]), .sx .platform-payroll-tools button,
+.sx .sb-window-controls svg { cursor: pointer; transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease; }
+.sx .sb-nav li:not(.is-active):hover { background: #f5f5f5; color: #171717; }
+.sx .sb-record-tabs span:not(.is-active):hover,
+.sx .sb-breadcrumb li:not([aria-current]):hover,
+.sx .platform-payroll-tools button:hover { color: #171717; }
+.sx .sb-window-controls svg:not(.is-disabled):hover { color: #171717; }
+.sx .sb-window-controls svg.is-disabled { cursor: default; }
+.sx .sb-search:hover { border-color: #d4d4d4; }
+.sx :is(.sb-nav li, .sb-search, .sb-workspace, .sb-user, .sb-record-tabs span, .sb-breadcrumb li, .sb-window-controls svg,
+  .eq-bouton, .eq-bouton-icone, .eq-filtre, .eq-ligne, .eq-carte-lien, .eq-evenement, .eq-case, .eq-tache > div, .eq-lien):focus-visible { outline: 2px solid #737373; outline-offset: 3px; }
+.sx .sb-record-tabs span:focus-visible, .sx .eq-ligne:focus-visible, .sx .eq-evenement:focus-visible { outline-offset: -2px; }
+.sx .sb-upcoming li.eq-carte-lien { cursor: pointer; transition: border-color 120ms ease; }
+.sx .sb-upcoming li.eq-carte-lien:hover { border-color: #d4d4d4; }
+
+/* ——— 3. Ce que l'image ne montre pas ——— */
+
+/* Avatar à initiales : pas de photo inventée. C'est l'état « sans photo » de l'image elle-même
+   ([data-slot=avatar] : #45563c sur #ebeee4, 12 px), rien n'est redéfini ici. */
+
+/* Tuile d'en-tête des pages sans fiche : la tuile sombre des cartes « À venir », en 36 px. */
+.sx .eq-tuile { flex: none; place-items: center; width: 36px; height: 36px; border-radius: 8px; display: grid; color: #fff;
+  background-color: #292929; background-image: linear-gradient(#fff3 4.0988%, #fff0 43.902%), linear-gradient(90deg, #292929 0% 100%);
+  border: 1px solid #0000; border-top-color: #ffffff26; box-shadow: inset 0 1px 1px #ffffff4d, 0 3px 6px #0000001a; }
+
+/* Puces de statut : la recette de l'image (couleur + fond à 10 %), sur les couleurs de sa palette. */
+.sx .platform-illustration .platform-status.is-info { color: #2d00f7; background: #2d00f71a; }
+.sx .platform-illustration .platform-status.is-danger { color: #f4001d; background: #f4001d1a; }
+.sx .eq-point { flex: none; width: 8px; height: 8px; border-radius: 3px; }
+
+/* Boutons : la pilule « Voir la facture » de l'image (relevée à 11,5 px, ombre en filet) et sa version pleine. */
+.sx .eq-bouton { display: inline-flex; align-items: center; justify-content: center; gap: 4px; flex: none; height: 26px; padding: 0 10px;
+  border-radius: 999px; background: #fff; color: #5c5c5c; font-size: 13.5px; font-weight: 550; line-height: 1; white-space: nowrap; cursor: pointer;
+  box-shadow: 0 1px 2px rgb(40 40 40 / .08), 0 0 0 1px #ececec; transition: background-color 120ms ease, color 120ms ease; }
+.sx .eq-bouton:hover { background: color-mix(in srgb, #fff 88%, #000); }
+.sx .eq-bouton svg { flex: none; }
+.sx .eq-bouton.is-plein { background: #292929; color: #fff; box-shadow: inset 0 1px 1px #ffffff4d, 0 1px 2px rgb(40 40 40 / .2); }
+.sx .eq-bouton.is-plein:hover { background: #404040; }
+.sx .eq-bouton.is-danger { color: #f4001d; }
+.sx .eq-bouton.is-plein.is-danger { background: #f4001d; color: #fff; }
+.sx .eq-bouton:disabled { opacity: .5; cursor: default; }
+.sx .eq-bouton-icone { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 6px; color: #737373; cursor: pointer; transition: background-color 120ms ease, color 120ms ease; }
+.sx .eq-bouton-icone:hover { background: #f5f5f5; color: #171717; }
+
+/* Barre d'outils sous l'en-tête : les filtres des tableaux de l'accueil (.platform-payroll-filters). */
+.sx .eq-outils { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid #e5e5e5; }
+.sx .eq-outils .eq-pousse { margin-left: auto; }
+.sx .eq-filtre { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 6px 9px; border: 1px solid #e5e5e5; border-radius: 6px;
+  background: #fff; color: #525252; font-size: 14px; line-height: 1.2; white-space: nowrap; cursor: pointer; transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease; }
+.sx .eq-filtre:hover { border-color: #d4d4d4; color: #171717; }
+.sx .eq-filtre.is-active { color: #171717; font-weight: 600; background: #fafafa; border-color: #d4d4d4; }
+.sx .eq-filtre em { color: #737373; font-size: 13px; font-style: normal; font-variant-numeric: tabular-nums; font-weight: 500; }
+.sx .eq-groupe { display: inline-flex; }
+.sx .eq-groupe .eq-filtre { border-radius: 0; margin-left: -1px; }
+.sx .eq-groupe .eq-filtre:first-child { border-radius: 6px 0 0 6px; margin-left: 0; }
+.sx .eq-groupe .eq-filtre:last-child { border-radius: 0 6px 6px 0; }
+.sx .eq-groupe .eq-filtre.is-active { position: relative; z-index: 1; }
+
+/* Champs : calqués sur le champ « Rechercher » de l'image. */
+.sx .eq-champ { display: block; width: 100%; padding: 6px 8px; border: 1px solid #e5e5e5; border-radius: 7px; background: #fff; color: #171717; font-size: 14px; line-height: 1.5; transition: border-color 120ms ease; }
+.sx .eq-champ::placeholder { color: #737373; }
+.sx .eq-champ:hover { border-color: #d4d4d4; }
+.sx .eq-champ:focus { outline: none; border-color: #737373; }
+.sx textarea.eq-champ { min-height: 72px; resize: vertical; }
+.sx select.eq-champ { appearance: none; padding-right: 26px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M5 9l7 7 7-7' stroke='%23a3a3a3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 8px center; background-size: 12px; }
+.sx .eq-recherche { display: flex; align-items: center; gap: 7px; height: 30px; padding: 6px 8px; border: 1px solid #e5e5e5; border-radius: 7px; background: #fff; color: #737373; min-width: 220px; }
+.sx .eq-recherche input { flex: 1; min-width: 0; color: #171717; font-size: 14px; outline: none; }
+.sx .eq-recherche input::placeholder { color: #737373; }
+.sx .eq-recherche:focus-within { border-color: #737373; }
+.sx .eq-etiquette { display: block; margin-bottom: 4px; color: #737373; font-size: 13px; font-weight: 600; letter-spacing: .01em; }
+.sx .eq-formulaire { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.sx .eq-formulaire .eq-large { grid-column: 1 / -1; }
+.sx .eq-aide { color: #737373; font-size: 13px; margin-top: 4px; }
+.sx .eq-erreur { color: #f4001d; font-size: 13.5px; }
+
+/* Liste des clients : lignes et filets des tableaux de l'accueil, à l'échelle de texte de l'image. */
+.sx .eq-table { width: 100%; border-collapse: collapse; table-layout: fixed; color: #202020; font-size: 14px; }
+.sx .eq-table th { position: sticky; top: 0; z-index: 1; height: 36px; padding: 0 12px; background: #fff; color: #737373; font-size: 13.5px; font-weight: 550; text-align: left; white-space: nowrap; box-shadow: inset 0 -1px 0 #e5e5e5; }
+.sx .eq-table th[aria-sort] { cursor: pointer; }
+.sx .eq-table th[aria-sort]:hover { color: #171717; }
+.sx .eq-table th svg { display: inline-block; vertical-align: -2px; margin-left: 4px; color: #737373; }
+.sx .eq-table td { height: 36px; padding: 0 12px; border-bottom: 1px solid #e5e5e599; vertical-align: middle; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sx .eq-table :is(th, td):not(:last-child) { border-right: 1px solid #e5e5e5; }
+.sx .eq-table tbody tr { cursor: pointer; transition: background-color 120ms ease; }
+.sx .eq-table tbody tr:hover { background: #fafafa; }
+.sx .eq-table .eq-nom { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.sx .eq-table .eq-nom strong { font-weight: 600; color: #171717; overflow: hidden; text-overflow: ellipsis; }
+.sx .eq-table .eq-nom small { color: #737373; font-size: 13px; overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0; }
+.sx .eq-table .eq-discret { color: #737373; }
+.sx .eq-table .eq-retard { color: #f06a00; }
+.sx .eq-table [data-slot=avatar] { width: 22px; height: 22px; font-size: 11.5px; }
+.sx .eq-vide { padding: 40px 16px; color: #737373; text-align: center; font-size: 14px; }
+.sx .eq-vide-ligne { color: #737373; font-size: 13.5px; padding: 6px 0; }
+
+/* Textes longs de la fiche (notes, prochaine action). */
+.sx .eq-texte { color: #404040; font-size: 14px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sx .eq-titre-bloc { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.sx .eq-titre-bloc h3 { margin: 0; }
+.sx .sb-terms dd { text-align: right; min-width: 0; overflow-wrap: anywhere; }
+.sx .sb-terms dt { flex: none; }
+.sx .sb-terms a, .sx .eq-lien { color: #171717; text-decoration: underline; text-decoration-color: #d4d4d4; text-underline-offset: 2px; cursor: pointer; }
+.sx .sb-terms a:hover, .sx .eq-lien:hover { text-decoration-color: #737373; }
+.sx .sb-upcoming li.eq-carte-vide { border-style: dashed; color: #737373; }
+.sx .sb-upcoming li.eq-carte-vide .sb-icon-tile { color: #737373; background: #fafafa; border: 1px solid #e5e5e5; box-shadow: none; }
+.sx .sb-upcoming li.eq-carte-vide strong { color: #737373; font-weight: 550; }
+.sx .sb-upcoming strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sx .sb-upcoming.eq-une-colonne { grid-template-columns: minmax(0, 1fr); }
+.sx .sb-when.is-retard { color: #f06a00; background: #f06a001a; }
+.sx .sb-when.is-jour { color: #16a34a; background: #16a34a1a; }
+.sx a.sb-doc { text-decoration: none; cursor: pointer; transition: background-color 120ms ease; }
+.sx a.sb-doc:hover { background: #f5f5f5; }
+.sx .sb-doc > div { min-width: 0; flex: 1; }
+.sx .sb-doc strong, .sx .sb-doc p { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sx .sb-doc > svg { flex: none; color: #737373; }
+
+/* Historique de suivi en pleine hauteur (onglet Suivi) et actions par entrée. */
+.sx .sb-timeline.eq-entiere { max-height: none; overflow: visible; }
+.sx .sb-timeline li > div { flex: 1; min-width: 0; }
+.sx .sb-timeline p { overflow-wrap: anywhere; white-space: pre-wrap; }
+.sx .sb-timeline li .eq-actions { display: flex; gap: 2px; flex: none; opacity: 0; transition: opacity 120ms ease; }
+.sx .sb-timeline li:hover .eq-actions, .sx .sb-timeline li:focus-within .eq-actions { opacity: 1; }
+.sx .sb-timeline li.is-fait p { color: #737373; }
+.sx .sb-timeline li.is-fait p strong { color: #737373; }
+.sx .sb-timeline li.eq-cliquable { cursor: pointer; }
+
+/* Rédaction d'une entrée de suivi. */
+.sx .eq-redaction { border: 1px solid #e5e5e5; border-radius: 8px; padding: 12px; display: grid; gap: 10px; }
+.sx .eq-redaction-pied { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
+.sx .eq-redaction-pied > label { flex: 0 1 150px; }
+.sx .eq-colonne { display: flex; flex-direction: column; gap: 16px; padding: 16px; min-width: 0; }
+
+/* Listes d'actions (Aujourd'hui). */
+.sx .eq-taches { display: flex; flex-direction: column; }
+.sx .eq-tache { display: flex; align-items: flex-start; gap: 10px; padding: 9px 0; border-bottom: 1px solid #e5e5e599; }
+.sx .eq-tache:last-child { border-bottom: 0; }
+.sx .eq-tache > div { flex: 1; min-width: 0; }
+.sx .eq-tache p { color: #171717; font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
+.sx .eq-tache small { display: block; margin-top: 2px; color: #737373; font-size: 13px; }
+.sx .eq-case { flex: none; width: 16px; height: 16px; margin-top: 1px; border: 1px solid #d4d4d4; border-radius: 5px; background: #fff; color: transparent; display: grid; place-items: center; cursor: pointer; transition: border-color 120ms ease, color 120ms ease; }
+.sx .eq-case:hover { border-color: #737373; color: #737373; }
+.sx .eq-sous-titre { color: #737373; font-size: 13px; font-weight: 600; letter-spacing: .02em; margin: 10px 0 2px; }
+.sx .eq-sous-titre:first-child { margin-top: 0; }
+
+/* Agenda : grille horaire composée avec les filets, les tailles et les puces de l'image. */
+.sx .eq-agenda { display: flex; flex: 1; min-height: 0; }
+.sx .eq-agenda-grille { flex: 1; min-width: 0; display: flex; flex-direction: column; min-height: 0; }
+.sx .eq-agenda-entetes { flex: none; display: grid; border-bottom: 1px solid #e5e5e5; padding-right: var(--eq-barre-defilement, 0px); }
+.sx .eq-agenda-entetes > span { height: 36px; display: flex; align-items: center; justify-content: center; gap: 6px; color: #737373; font-size: 13.5px; font-weight: 550; border-left: 1px solid #e5e5e5; cursor: pointer; }
+.sx .eq-agenda-entetes > span:first-child { border-left: 0; cursor: default; }
+.sx .eq-agenda-entetes > span:hover:not(:first-child) { color: #171717; }
+.sx .eq-agenda-entetes b { font-weight: 600; color: #171717; font-variant-numeric: tabular-nums; }
+.sx .eq-agenda-entetes .is-jour b { color: #fff; background: #f4001d; border-radius: 999px; min-width: 18px; padding: 1px 5px; text-align: center; font-size: 12.5px; font-weight: 650; }
+.sx .eq-agenda-corps { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.sx .eq-agenda-heures { position: relative; display: grid; }
+.sx .eq-agenda-heures > .eq-axe { position: relative; }
+.sx .eq-agenda-heures > .eq-axe span { position: absolute; right: 8px; transform: translateY(-50%); color: #737373; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sx .eq-agenda-jour { position: relative; border-left: 1px solid #e5e5e5; background-image: linear-gradient(#e5e5e599 1px, transparent 1px); background-size: 100% var(--eq-heure); }
+.sx .eq-agenda-jour.is-jour { background-color: #fafafa; }
+.sx .eq-maintenant { position: absolute; left: 0; right: 0; height: 1px; background: #f4001d; z-index: 2; pointer-events: none; }
+.sx .eq-maintenant::before { content: ""; position: absolute; left: -3px; top: -3px; width: 7px; height: 7px; border-radius: 999px; background: #f4001d; }
+.sx .eq-evenement { position: absolute; overflow: hidden; padding: 3px 6px 3px 8px; border: 1px solid #e5e5e5; border-radius: 6px; background: #fff; cursor: pointer; transition: border-color 120ms ease; box-shadow: 0 1px 2px #0000000d; }
+.sx .eq-evenement::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: #292929; }
+.sx .eq-evenement.is-call::before { background: #2d00f7; }
+.sx .eq-evenement.is-recontact::before { background: #f06a00; }
+.sx .eq-evenement:hover { border-color: #a3a3a3; z-index: 3; }
+.sx .eq-evenement strong { display: block; color: #171717; font-size: 13.5px; font-weight: 600; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sx .eq-evenement small { display: block; color: #737373; font-size: 13px; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sx .eq-evenement.is-fait { background: #fafafa; }
+.sx .eq-evenement.is-fait strong { color: #737373; }
+.sx .eq-evenement.is-fait::before { background: #16a34a; }
+.sx .eq-evenement.is-annule strong { color: #737373; text-decoration: line-through; }
+.sx .eq-evenement.is-annule::before { background: #d4d4d4; }
+.sx .eq-agenda-cote { flex: none; width: clamp(240px, 30%, 340px); border-left: 1px solid #e5e5e5; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
+
+/* Fenêtres de dialogue : la carte de l'image sur un voile. */
+/* 06/12 : au-dessus de la carte d'espace2 (.v2-voile, niveau 100), pour qu'une confirmation ouverte depuis la carte se voie ; menus et messages suivent. */
+.sx .eq-voile { position: fixed; inset: 0; z-index: 110; display: grid; place-items: start center; padding: 9vh 16px 16px; background: #1717173d; overflow-y: auto; }
+.sx .eq-dialogue { width: min(520px, 100%); background: #fff; border: 1px solid #e5e5e5; border-radius: 10px; box-shadow: 0 12px 40px -12px #20232247, 0 1px 3px #2023220f; color: #202020; font-size: 14px; }
+.sx .eq-dialogue.is-etroit { width: min(380px, 100%); }
+.sx .eq-dialogue-tete { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px 12px 16px; border-bottom: 1px solid #e5e5e5; }
+.sx .eq-dialogue-tete strong { font-size: 15px; font-weight: 650; letter-spacing: -.01em; color: #171717; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sx .eq-dialogue-corps { padding: 16px; display: grid; gap: 12px; max-height: min(64vh, 620px); overflow-y: auto; }
+.sx .eq-dialogue-corps p { color: #525252; line-height: 1.5; }
+.sx .eq-dialogue-pied { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 12px 16px; border-top: 1px solid #e5e5e5; }
+.sx .eq-dialogue-pied .eq-gauche { margin-right: auto; display: flex; gap: 8px; }
+
+/* Recherche ⌘K. */
+.sx .eq-palette { width: min(560px, 100%); }
+.sx .eq-palette-saisie { display: flex; align-items: center; gap: 9px; padding: 12px 14px; border-bottom: 1px solid #e5e5e5; color: #737373; }
+.sx .eq-palette-saisie input { flex: 1; min-width: 0; font-size: 15px; color: #171717; outline: none; }
+.sx .eq-palette-saisie input::placeholder { color: #737373; }
+.sx .eq-palette-saisie kbd { color: #737373; font: inherit; background: #fafafa; border: 1px solid #e5e5e5; border-radius: 4px; padding: 1px 5px; font-size: 12.5px; }
+.sx .eq-palette-liste { max-height: 360px; overflow-y: auto; padding: 6px; }
+.sx .eq-palette-liste p { color: #737373; letter-spacing: .02em; margin: 8px 8px 4px; font-size: 13px; font-weight: 600; }
+.sx .eq-palette-liste li { display: flex; align-items: center; gap: 9px; padding: 6px 8px; border-radius: 6px; font-size: 14.5px; color: #525252; cursor: pointer; white-space: nowrap; }
+.sx .eq-palette-liste li > svg { color: #171717; flex: none; }
+.sx .eq-palette-liste li span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: #171717; }
+.sx .eq-palette-liste li em { color: #737373; font-size: 13px; font-style: normal; overflow: hidden; text-overflow: ellipsis; max-width: 45%; }
+.sx .eq-palette-liste li.is-active { background: #f5f5f5; }
+
+/* Menus des boutons de la barre du haut. */
+.sx .eq-menu { position: fixed; z-index: 120; min-width: 200px; max-width: 300px; padding: 4px; background: #fff; border: 1px solid #e5e5e5; border-radius: 8px; box-shadow: 0 12px 40px -12px #20232247, 0 1px 3px #2023220f; font-size: 14px; color: #525252; }
+.sx .eq-menu li { display: flex; align-items: center; gap: 9px; padding: 6px 8px; border-radius: 6px; cursor: pointer; white-space: nowrap; }
+.sx .eq-menu li:hover, .sx .eq-menu li:focus-visible { background: #f5f5f5; color: #171717; outline: none; }
+.sx .eq-menu li > svg { flex: none; color: #171717; }
+.sx .eq-menu li kbd { margin-left: auto; color: #737373; font: inherit; background: #fafafa; border: 1px solid #e5e5e5; border-radius: 4px; padding: 1px 5px; font-size: 12.5px; }
+.sx .eq-menu p { padding: 6px 8px; line-height: 1.5; white-space: normal; }
+.sx .eq-menu p strong { color: #171717; font-weight: 600; }
+.sx .eq-menu hr { margin: 4px 0; border-top: 1px solid #e5e5e5; }
+
+/* Message bref en bas de fenêtre. */
+.sx .eq-message { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 130; padding: 7px 12px; border-radius: 999px; background: #292929; color: #fff; font-size: 13.5px; font-weight: 550; box-shadow: 0 12px 40px -12px #20232247; }
+.sx .eq-message.is-erreur { background: #f4001d; }
+
+/* Écrans hors de la fenêtre (connexion, attente). */
+/* Le vrai logo Omega : il prend la boîte du carré « O » de l'image (.sb-workspace-mark, 22 px). */
+.sx .eq-logo { width: 22px; height: 22px; flex: none; display: block; }
+.sx .eq-seuil { height: 100%; display: grid; place-items: center; background: #fafafa; padding: 16px; font-size: 14px; color: #525252; }
+.sx .eq-seuil-carte { width: min(340px, 100%); background: #fff; border: 1px solid #e5e5e5; border-radius: 10px; padding: 20px; display: grid; gap: 12px; box-shadow: 0 12px 40px -12px #2023221f; }
+.sx .eq-seuil-carte .sb-workspace { padding: 0 0 6px; cursor: default; }
+.sx .eq-seuil-carte p { line-height: 1.5; }
+.sx .eq-seuil-carte .eq-bouton { width: 100%; height: 30px; }
+.sx .eq-seuil-carte form { display: grid; gap: 12px; }
+.sx .eq-seuil-carte p strong { color: #171717; font-weight: 600; overflow-wrap: anywhere; }
+
+@media (prefers-reduced-motion: reduce) { .sx * { transition: none !important; } }
+
+/* ——— 4. Compléments des écrans ——— */
+/* Un nom de fiche long se coupe proprement au lieu de pousser les onglets. */
+.sx .sb-record-bar .sb-record-identity { flex: 1 1 auto; }
+.sx .sb-record-bar .sb-record-identity > div { min-width: 0; overflow: hidden; }
+.sx .sb-record-identity p, .sx .sb-record-name strong { overflow: hidden; text-overflow: ellipsis; }
+.sx .sb-record-bar .sb-record-tabs { flex: none; }
+.sx .eq-tache > div { cursor: pointer; }
+.sx .eq-table th svg.eq-monte { transform: rotate(180deg); }
+.sx .eq-table .eq-nom .eq-point { margin-left: auto; }
+.sx .sb-card h3 .eq-bouton-icone { margin-left: auto; }
+.sx .sb-upcoming li .eq-bouton-icone { margin-left: 2px; }
+.sx .eq-redaction-pied .eq-pousse { margin-left: auto; }
+.sx .eq-dialogue .sb-terms { gap: 9px; font-size: 14px; }
+.sx .eq-dialogue .eq-texte { max-height: 220px; overflow-y: auto; padding: 8px 10px; border: 1px solid #e5e5e5; border-radius: 7px; background: #fafafa; }
+.sx .eq-agenda-jour { cursor: copy; }
+
+/* ——— Google Agenda (étape 3) : événements lus en direct, journées entières, état du lien ——— */
+.sx .eq-evenement.is-google { background: #fafafa; border-style: dashed; border-color: #d4d4d4; box-shadow: none; }
+.sx .eq-evenement.is-google::before { background: #a3a3a3; }
+.sx .eq-agenda-entetes > .eq-agenda-entiere { height: auto; min-height: 24px; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 2px; padding: 3px; border-top: 1px solid #e5e5e5; cursor: default; }
+.sx .eq-agenda-entetes > .eq-agenda-entiere.is-axe { border-left: 0; }
+.sx .eq-agenda-entiere em { display: block; padding: 2px 6px; border: 1px dashed #d4d4d4; border-radius: 5px; background: #fafafa; color: #404040; font-size: 13px; font-style: normal; font-weight: 550; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.sx .eq-agenda-entiere em:hover { border-color: #a3a3a3; color: #171717; }
+.sx .eq-google-etat { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 4px; color: #737373; font-size: 13.5px; cursor: pointer; }
+.sx .eq-google-etat i { width: 6px; height: 6px; border-radius: 999px; background: #16a34a; }
+.sx .eq-google-etat:hover { color: #171717; }
+.sx .eq-google-etat.is-erreur { color: #f4001d; }
+.sx .eq-google-etat.is-erreur i { background: #f4001d; }
+.sx a.eq-bouton { text-decoration: none; }
+.sx .eq-note-pied { color: #737373; font-size: 13.5px; align-items: center; }
+
+/* ——— Mail (étape 3) : la boîte Google en lecture seule. Liste à gauche, conversation à droite. ——— */
+.sx .eq-mail { display: flex; flex: 1; min-height: 0; }
+.sx .eq-mail-liste { flex: none; width: clamp(280px, 36%, 400px); border-right: 1px solid #e5e5e5; overflow-y: auto; overscroll-behavior: contain; }
+.sx .eq-mail-fil { display: block; padding: 10px 14px 11px; border-bottom: 1px solid #e5e5e599; cursor: pointer; transition: background-color 120ms ease; }
+.sx .eq-mail-fil:hover { background: #fafafa; }
+.sx .eq-mail-fil.is-actif { background: #f5f5f5; box-shadow: inset 2px 0 0 #292929; }
+.sx .eq-mail-fil:focus-visible { outline: 2px solid #737373; outline-offset: -2px; }
+.sx .eq-mail-fil > div { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.sx .eq-mail-fil strong { flex: 0 1 auto; min-width: 0; color: #404040; font-size: 14px; font-weight: 550; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sx .eq-mail-fil em { flex: none; color: #737373; font-size: 13px; font-style: normal; font-variant-numeric: tabular-nums; }
+.sx .eq-mail-fil time { flex: none; margin-left: auto; color: #737373; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sx .eq-mail-fil p { margin-top: 2px; color: #525252; font-size: 14px; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sx .eq-mail-fil small { display: block; margin-top: 1px; color: #737373; font-size: 13.5px; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sx .eq-mail-fil.is-nonlu strong { color: #171717; font-weight: 700; }
+.sx .eq-mail-fil.is-nonlu p { color: #171717; font-weight: 600; }
+.sx .eq-mail-fil.is-nonlu > div::before { content: ""; flex: none; align-self: center; width: 6px; height: 6px; border-radius: 999px; background: #2d00f7; }
+.sx .eq-mail-suite { display: flex; justify-content: center; padding: 14px; }
+.sx .eq-mail-travail { color: #737373; font-size: 13.5px; }
+.sx .eq-mail-lecture { flex: 1; min-width: 0; overflow-y: auto; overscroll-behavior: contain; padding: 16px 20px 24px; display: flex; flex-direction: column; gap: 10px; }
+.sx .eq-mail-lecture > .eq-vide { margin: auto; }
+.sx .eq-mail-titre { display: flex; align-items: flex-start; gap: 12px; padding-bottom: 6px; }
+.sx .eq-mail-titre > div { flex: 1; min-width: 0; }
+.sx .eq-mail-titre h2 { color: #171717; font-size: 17px; font-weight: 650; line-height: 1.35; overflow-wrap: anywhere; }
+.sx .eq-mail-titre p { margin-top: 2px; color: #737373; font-size: 13.5px; }
+.sx .eq-mail-message { flex: none; border: 1px solid #e5e5e5; border-radius: 8px; background: #fff; }
+.sx .eq-mail-message > header { display: flex; align-items: center; gap: 10px; padding: 9px 12px; cursor: pointer; min-width: 0; }
+.sx .eq-mail-message > header:focus-visible { outline: 2px solid #737373; outline-offset: -2px; border-radius: 8px; }
+.sx .eq-mail-message > header [data-slot=avatar] { flex: none; width: 26px; height: 26px; font-size: 12.5px; }
+.sx .eq-mail-message > header > div { flex: 1; min-width: 0; }
+.sx .eq-mail-message > header strong { display: block; color: #171717; font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sx .eq-mail-message > header small { display: block; color: #737373; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sx .eq-mail-message > header time { flex: none; color: #737373; font-size: 13px; white-space: nowrap; }
+.sx .eq-mail-message.is-ouvert > header { border-bottom: 1px solid #e5e5e599; }
+.sx .eq-mail-corps { padding: 12px 14px 14px; }
+.sx .eq-mail-cadre { display: block; width: 100%; border: 0; background: #fff; }
+.sx .eq-mail-texte { color: #202020; font-size: 15px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sx .eq-mail-note { color: #737373; font-size: 13px; line-height: 1.45; }
+.sx .eq-mail-corps .eq-mail-note { margin-top: 10px; }
+.sx .eq-mail-pieces { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.sx .eq-mail-pieces li { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 9px; border: 1px solid #e5e5e5; border-radius: 6px; color: #404040; font-size: 13.5px; }
+.sx .eq-mail-pieces small { color: #737373; font-size: 13px; }
+.sx .eq-vide-action { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.sx .eq-vide-action p { max-width: 420px; line-height: 1.5; }
+
+/* ——— WhatsApp (étape 4) : le cadre où la fenêtre du Mac pose WhatsApp Web. La page n'y dessine qu'un fond d'attente. ——— */
+.sx .eq-wa-cadre { flex: 1; min-height: 0; display: grid; place-items: center; background: #fafafa; }
+/* Tant que la vue WhatsApp est devant, les messages brefs montent dans l'en-tête : en bas, elle les couvrirait. */
+.eq-wa-devant .sx .eq-message { bottom: auto; top: 60px; }
+
+/* ——— Fiche d'audit : l'onglet « Audit » d'une fiche client (src/ecrans/Audit.jsx) ——— */
+.sx .eq-audit { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.sx .eq-audit-barre { display: flex; align-items: center; gap: 12px; flex: none; padding: 10px 16px; border-bottom: 1px solid #e5e5e5; }
+.sx .eq-audit-barre .eq-filtre em { color: #737373; font-size: 13px; font-style: normal; font-weight: 500; }
+.sx .eq-audit-titre { flex: 1; min-width: 0; }
+.sx .eq-audit-titre strong { display: block; color: #171717; font-size: 14.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sx .eq-audit-titre p { margin-top: 1px; color: #737373; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sx .eq-audit-avance { display: inline-flex; align-items: center; gap: 8px; flex: none; color: #525252; font-size: 13px; font-variant-numeric: tabular-nums; }
+.sx .eq-audit-avance i { display: block; width: 88px; height: 4px; border-radius: 2px; background: #e5e5e5; overflow: hidden; }
+.sx .eq-audit-avance b { display: block; height: 100%; border-radius: 2px; background: #16a34a; transition: width 200ms ease; }
+.sx .eq-audit-etat { flex: none; min-width: 84px; color: #737373; font-size: 13px; text-align: right; }
+.sx .eq-audit-etat.is-ecrit { color: #16a34a; }
+.sx .eq-audit-etat.is-erreur { color: #f4001d; }
+
+.sx .eq-audit-plan { flex: 1; min-height: 0; display: grid; grid-template-columns: 216px minmax(0, 1fr); }
+.sx .eq-audit-sommaire { display: flex; flex-direction: column; gap: 1px; padding: 12px 8px 16px 10px; border-right: 1px solid #e5e5e5; overflow-y: auto; overscroll-behavior: contain; }
+.sx .eq-audit-sommaire span { display: flex; align-items: baseline; gap: 8px; padding: 6px 8px; border-radius: 6px; color: #525252; font-size: 13.5px; line-height: 1.35; cursor: pointer; }
+.sx .eq-audit-sommaire span:hover { background: #f5f5f5; color: #171717; }
+.sx .eq-audit-sommaire span:focus-visible { outline: 2px solid #737373; outline-offset: -2px; }
+.sx .eq-audit-sommaire b { flex: none; width: 12px; color: #737373; font-size: 13px; font-weight: 550; font-variant-numeric: tabular-nums; }
+.sx .eq-audit-sommaire em { flex: none; margin-left: auto; color: #737373; font-size: 13px; font-style: normal; font-variant-numeric: tabular-nums; }
+.sx .eq-audit-sommaire .is-fait em { color: #16a34a; }
+/* Les sections du sommaire et du corps (05/12/2026) : « Pendant le rendez-vous », « La trame », « Vérifier »… */
+.sx .eq-sommaire-section { display: block; padding: 12px 8px 4px; color: #737373; font-size: 12.5px; font-weight: 650; }
+.sx .eq-sommaire-section:first-child { padding-top: 2px; }
+.sx .eq-corps-section { margin: 14px 0 -2px; color: #525252; font-size: 13.5px; font-weight: 650; letter-spacing: 0; line-height: 1.3; }
+.sx .eq-corps-section:first-child { margin-top: 0; }
+
+.sx .eq-audit-corps { display: flex; flex-direction: column; gap: 14px; padding: 20px 24px 32px; overflow-y: auto; overscroll-behavior: contain; }
+.sx .eq-audit-corps > * { max-width: 1080px; }
+.sx .eq-audit-carte { display: flex; flex-direction: column; gap: 12px; flex: none; width: 100%; padding: 18px 20px 20px; border: 1px solid #e5e5e5; border-radius: 8px; background: #fff; scroll-margin-top: 16px; }
+.sx .eq-audit-carte.is-lecture { background: #fafafa; }
+.sx .eq-audit-carte > header { display: flex; align-items: baseline; gap: 8px; }
+.sx .eq-audit-carte > header b { flex: none; color: #737373; font-size: 13px; font-weight: 550; font-variant-numeric: tabular-nums; }
+.sx .eq-audit-carte > header h3 { display: block; flex: 1; min-width: 0; margin: 0; color: #171717; font-size: 15px; font-weight: 650; letter-spacing: 0; line-height: 1.4; }
+.sx .eq-audit-carte > header em { flex: none; color: #737373; font-size: 13px; font-style: normal; font-variant-numeric: tabular-nums; }
+.sx .eq-audit-carte strong { color: #171717; font-weight: 650; }
+
+.sx .eq-audit-texte { color: #404040; font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; }
+.sx .eq-audit-infos { display: flex; flex-direction: column; gap: 6px; }
+.sx .eq-audit-infos li { position: relative; padding-left: 14px; color: #404040; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.sx .eq-audit-infos li::before { content: ''; position: absolute; left: 3px; top: .62em; width: 4px; height: 4px; border-radius: 50%; background: #a3a3a3; }
+.sx .eq-audit-dit { padding: 8px 12px; border-left: 2px solid #f06a00; border-radius: 0 6px 6px 0; background: #fafafa; color: #171717; font-size: 14.5px; line-height: 1.55; }
+.sx .eq-audit-sous-titre { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.sx .eq-audit-sous-titre h4 { color: #171717; font-size: 14px; font-weight: 650; line-height: 1.4; }
+
+.sx .eq-audit-points { display: flex; flex-direction: column; gap: 12px; }
+.sx .eq-audit-question { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 6px; }
+.sx .eq-audit-question > span { padding-top: 2px; color: #737373; font-size: 13px; font-variant-numeric: tabular-nums; }
+.sx .eq-audit-question.is-fait > span { color: #16a34a; }
+.sx .eq-audit-question label { display: block; color: #171717; font-size: 14.5px; font-weight: 600; line-height: 1.45; }
+.sx .eq-audit-question p { margin-top: 2px; color: #737373; font-size: 13.5px; line-height: 1.45; }
+.sx .eq-audit-question .eq-audit-zone { margin-top: 6px; }
+.sx textarea.eq-audit-zone { min-height: 32px; resize: none; overflow: hidden; }
+
+.sx .eq-audit-case { display: flex; align-items: flex-start; gap: 8px; color: #404040; font-size: 14px; line-height: 1.5; cursor: pointer; }
+.sx .eq-audit-case input { appearance: none; display: grid; place-items: center; flex: none; width: 16px; height: 16px; margin-top: 1px; border: 1px solid #d4d4d4; border-radius: 5px; background: #fff; cursor: pointer; transition: border-color 120ms ease, background-color 120ms ease; }
+.sx .eq-audit-case input:hover { border-color: #737373; }
+.sx .eq-audit-case input:focus-visible { outline: 2px solid #737373; outline-offset: 3px; }
+.sx .eq-audit-case input:checked { border-color: #292929; background: #292929; }
+.sx .eq-audit-case input:checked::after { content: ''; width: 8px; height: 4.5px; border-left: 1.6px solid #fff; border-bottom: 1.6px solid #fff; transform: translateY(-1px) rotate(-45deg); }
+.sx .eq-audit-case.is-coche > span { color: #737373; }
+.sx .eq-audit-case small { color: #737373; font-size: 13px; }
+
+.sx .eq-audit-champs { display: grid; gap: 10px; }
+.sx .eq-audit-champs label { display: block; }
+.sx .eq-audit-champ { display: grid; gap: 4px; }
+
+/* Ce que Fathom a entendu, sous chaque question (10/12/2026, supabase/functions/fathom). */
+.sx .eq-audit-entendu { display: grid; gap: 3px; margin-top: 6px; padding: 6px 10px; border-left: 2px solid #16a34a; border-radius: 0 6px 6px 0; background: #fafafa; }
+.sx .eq-audit-entendu.is-partielle { border-left-color: #f59e0b; }
+.sx .eq-audit-entendu.is-non_abordee { padding-block: 2px; border-left-color: #e5e5e5; background: transparent; }
+.sx .eq-audit-entendu-etat { color: #737373; font-size: 12px; font-weight: 600; }
+.sx .eq-audit-entendu.is-repondue .eq-audit-entendu-etat { color: #15803d; }
+.sx .eq-audit-entendu.is-partielle .eq-audit-entendu-etat { color: #b45309; }
+.sx .eq-audit-entendu p { margin: 0; color: #262626; font-size: 14px; line-height: 1.5; }
+.sx .eq-audit-entendu summary { width: fit-content; color: #737373; font-size: 12.5px; cursor: pointer; }
+.sx .eq-audit-entendu summary:hover { color: #404040; }
+.sx .eq-audit-entendu ul { display: grid; gap: 6px; margin-top: 6px; }
+.sx .eq-audit-entendu li { color: #404040; font-size: 13.5px; line-height: 1.5; overflow-wrap: anywhere; }
+.sx .eq-audit-entendu-heure { margin-right: 6px; color: #737373; font-variant-numeric: tabular-nums; }
+.sx .eq-audit-entendu li strong { margin-right: 6px; color: #171717; font-weight: 600; }
+
+.sx .eq-audit-memo { border: 1px solid #e5e5e5; border-radius: 7px; background: #fafafa; }
+.sx .eq-audit-memo[open] { padding-bottom: 10px; }
+.sx .eq-audit-memo summary { display: flex; align-items: center; gap: 8px; padding: 7px 10px; color: #525252; font-size: 13.5px; font-weight: 600; list-style: none; cursor: pointer; }
+.sx .eq-audit-memo summary::-webkit-details-marker { display: none; }
+.sx .eq-audit-memo summary::before { content: ''; flex: none; width: 5px; height: 5px; margin: 0 2px 0 1px; border-right: 1.5px solid #a3a3a3; border-bottom: 1.5px solid #a3a3a3; transform: rotate(-45deg); transition: transform 120ms ease; }
+.sx .eq-audit-memo[open] summary::before { transform: rotate(45deg); }
+.sx .eq-audit-memo summary:focus-visible { outline: 2px solid #737373; outline-offset: -2px; border-radius: 6px; }
+.sx .eq-audit-memo > :not(summary) { margin: 8px 10px 0; }
+
+.sx .eq-audit-table { width: 100%; border: 1px solid #e5e5e5; border-radius: 7px; border-collapse: separate; border-spacing: 0; font-size: 13.5px; line-height: 1.45; overflow: hidden; }
+.sx .eq-audit-table th { padding: 6px 8px; background: #fafafa; color: #737373; font-weight: 600; text-align: left; }
+.sx .eq-audit-table td { padding: 6px 8px; border-top: 1px solid #e5e5e5; color: #404040; vertical-align: top; }
+
+.sx .eq-audit-achats { display: flex; flex-direction: column; gap: 7px; padding: 10px 12px; border: 1px solid #f06a0040; border-radius: 7px; background: #f06a000d; }
+.sx .eq-audit-achats > strong { font-size: 14px; }
+.sx .eq-audit-achats > p { margin-top: -5px; color: #737373; font-size: 13px; }
+
+.sx .eq-audit-tuile { width: 26px; height: 32px; border-radius: 6px; }
+@media (max-width: 900px) {
+  .sx .eq-audit-plan { grid-template-columns: minmax(0, 1fr); }
+  .sx .eq-audit-sommaire { display: none; }
+  .sx .eq-audit-avance i { display: none; }
+}
+/* ——— fin de la fiche d'audit ——— */
+
+/* ——— Compte rendu : l'onglet « Compte rendu » d'une fiche client (src/ecrans/CompteRendu.jsx). Il reprend les cartes de la fiche d'audit. ——— */
+.sx .eq-audit-carte > header .eq-bouton { flex: none; align-self: center; margin: -4px 0; }
+.sx .eq-cr-mail { margin: 0; padding: 10px 12px; border: 1px solid #e5e5e5; border-radius: 7px; background: #fafafa; color: #171717; font: inherit; font-size: 14px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sx .eq-cr-note { color: #737373; font-size: 13px; line-height: 1.5; }
+/* Le tableau des problèmes et sa marque « confirmé par lui » (méthode, point 100) */
+.sx .eq-cr-chiffres th:last-child, .sx .eq-cr-chiffres td:last-child { width: 150px; }
+.sx .eq-cr-chiffres .eq-cr-chiffre { font-size: 13px; line-height: 1.4; }
+.sx .eq-cr-chiffres .eq-cr-chiffre input:disabled { cursor: default; opacity: 0.6; }
+.sx .eq-cr-chiffres .eq-cr-chiffre-vide { color: #a3a3a3; }
+.sx .eq-cr-sources { flex: none; width: 100%; padding: 0 2px 8px; }
+/* ——— fin du compte rendu ——— */
+
+/* ——— Proposition : l'onglet « Proposition » d'une fiche client (src/ecrans/Proposition.jsx). Il reprend les cartes de la fiche d'audit. ——— */
+.sx .eq-prop-chiffres { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 28px; flex: none; width: 100%; padding: 12px 16px; border: 1px solid #e5e5e5; border-radius: 8px; background: #fafafa; }
+.sx .eq-prop-chiffres > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; max-width: 100%; }
+.sx .eq-prop-chiffres span { color: #737373; font-size: 13px; line-height: 1.4; }
+.sx .eq-prop-chiffres strong { color: #171717; font-size: 15px; font-weight: 650; line-height: 1.4; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.sx .eq-prop-chiffres > a { flex: none; width: 100%; font-size: 13.5px; }
+.sx .eq-audit-carte.eq-prop-interne { border-style: dashed; border-color: #d4d4d4; background: #fafafa; }
+.sx .eq-audit-carte.eq-prop-interne > header em { color: #b45309; }
+/* ——— fin de la proposition ——— */
+
+/* ——— Réponses : l'onglet « Réponses » d'une fiche client (src/ecrans/Reponses.jsx). Il reprend la barre, le sommaire et les cartes de la fiche d'audit. ——— */
+/* Une ligne par réponse : en colonnes quand la page est assez large, en pile sinon (la largeur est celle de la page, pas de la fenêtre). */
+.sx .eq-rep .eq-audit-corps { container-type: inline-size; }
+/* Toutes les pages prennent la largeur de la fenêtre (demande de Teo, 04/12). */
+.sx .eq-rep .eq-audit-sommaire b { width: 20px; }
+.sx .eq-rep .eq-audit-sommaire .eq-rep-vers { margin-top: 8px; color: #171717; font-weight: 600; }
+.sx .eq-rep .eq-audit-sommaire .eq-rep-vers b { color: #171717; }
+
+.sx .eq-rep-carte.is-coche { border-color: #a3a3a3; }
+.sx .eq-rep-carte > header { align-items: center; }
+.sx .eq-rep-carte > header b { color: #171717; font-size: 14px; font-weight: 650; }
+.sx .eq-rep-pour { flex: none; align-items: center; color: #525252; font-size: 13.5px; }
+.sx .eq-rep-pour input { margin-top: 0; }
+.sx .eq-rep-pour.is-coche > span { color: #171717; font-weight: 600; }
+.sx .eq-rep-cout { margin-top: -4px; color: #737373; font-size: 13.5px; line-height: 1.45; overflow-wrap: anywhere; }
+
+.sx .eq-rep-table { display: flex; flex-direction: column; border: 1px solid #e5e5e5; border-radius: 7px; overflow: hidden; }
+.sx .eq-rep-tete { display: none; }
+.sx .eq-rep-ligne { display: grid; grid-template-columns: 16px 14px minmax(0, 1fr); gap: 4px 10px; padding: 10px 12px; border-top: 1px solid #e5e5e5; cursor: pointer; transition: background-color 120ms ease; }
+.sx .eq-rep-ligne:first-of-type { border-top: 0; }
+.sx .eq-rep-ligne:hover { background: #fafafa; }
+.sx .eq-rep-ligne.is-retenue { background: #f5f5f5; box-shadow: inset 2px 0 0 #292929; }
+.sx .eq-rep-ligne.is-verrou { opacity: .55; cursor: not-allowed; }
+.sx .eq-rep-ligne.is-verrou:hover { background: none; }
+.sx .eq-rep-ligne input { appearance: none; display: grid; place-items: center; width: 16px; height: 16px; margin: 1px 0 0; border: 1px solid #d4d4d4; border-radius: 50%; background: #fff; cursor: inherit; transition: border-color 120ms ease; }
+.sx .eq-rep-ligne input:hover { border-color: #737373; }
+.sx .eq-rep-ligne input:focus-visible { outline: 2px solid #737373; outline-offset: 3px; }
+.sx .eq-rep-ligne input:checked { border-color: #292929; }
+.sx .eq-rep-ligne input:checked::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #292929; }
+.sx .eq-rep-ligne > b { padding-top: 2px; color: #737373; font-size: 13px; font-weight: 650; }
+.sx .eq-rep-ligne.is-retenue > b { color: #171717; }
+.sx .eq-rep-ligne strong { color: #171717; font-size: 14.5px; font-weight: 650; line-height: 1.4; }
+.sx .eq-rep-ligne em { flex: none; padding: 0 6px; border: 1px solid #f06a0040; border-radius: 999px; background: #f06a000d; color: #b45309; font-size: 12.5px; font-style: normal; line-height: 15px; }
+.sx .eq-rep-ligne p { color: #404040; font-size: 13.5px; line-height: 1.45; overflow-wrap: anywhere; }
+.sx .eq-rep-ligne > div { display: flex; flex-wrap: wrap; align-items: baseline; align-content: flex-start; gap: 2px 6px; }
+.sx .eq-rep-ligne > div p { flex-basis: 100%; }
+.sx .eq-rep-ligne > p { grid-column: 3; color: #525252; }
+.sx .eq-rep-ligne > p::before { content: attr(data-libelle) '\00a0: '; color: #737373; }
+
+.sx .eq-rep-liste { border-color: #d4d4d4; }
+.sx .eq-rep-liste > header b { color: #171717; }
+.sx .eq-rep-demo { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 6px 12px; }
+.sx .eq-rep-demo label { flex: 1; min-width: 220px; max-width: 420px; }
+.sx .eq-rep-demo .eq-lien { padding-bottom: 7px; font-size: 14px; }
+.sx .eq-rep-attente { color: #b45309; font-size: 13.5px; line-height: 1.45; }
+.sx .eq-rep-demo .eq-rep-attente { padding-bottom: 7px; }
+.sx .eq-rep-fait { display: flex; flex-direction: column; gap: 6px; padding-top: 10px; border-top: 1px solid #e5e5e5; }
+.sx .eq-rep-fait > div { display: flex; align-items: baseline; gap: 10px; }
+.sx .eq-rep-fait > div .eq-audit-case { flex: 1; min-width: 0; }
+.sx .eq-rep-fait small { flex: none; color: #b45309; font-size: 13px; }
+.sx .eq-rep-fait.is-fait small { color: #16a34a; }
+.sx .eq-rep-fait dl { display: grid; gap: 4px 16px; margin: 0 0 0 24px; }
+.sx .eq-rep-fait dl > div { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 8px; }
+.sx .eq-rep-fait dt { color: #737373; font-size: 13px; line-height: 1.5; }
+.sx .eq-rep-fait dd { margin: 0; color: #404040; font-size: 13.5px; line-height: 1.45; overflow-wrap: anywhere; }
+.sx .eq-rep-fait.is-fait dd { color: #737373; }
+
+@container (min-width: 720px) {
+  .sx .eq-rep-tete, .sx .eq-rep-ligne { grid-template-columns: 16px 14px minmax(0, 1.25fr) repeat(3, minmax(0, 1fr)); column-gap: 10px; }
+  .sx .eq-rep-tete { display: grid; padding: 6px 12px; background: #fafafa; color: #737373; font-size: 13px; font-weight: 600; line-height: 1.4; }
+  .sx .eq-rep-tete span:first-child { grid-column: span 2; }
+  .sx .eq-rep-ligne:first-of-type { border-top: 1px solid #e5e5e5; }
+  .sx .eq-rep-ligne > p { grid-column: auto; padding-left: 10px; border-left: 1px solid #e5e5e5; }
+  .sx .eq-rep-ligne > p::before { content: none; }
+  .sx .eq-rep-tete span + span + span { padding-left: 10px; }
+  .sx .eq-rep-fait dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sx .eq-rep-fait dl > div { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 1px; }
+}
+/* ——— fin des réponses ——— */
+
+/* ——— Mail : répondre et écrire (étape 6, 03/12/2026) ——— */
+.sx .eq-mail-actions { flex: none; display: flex; align-items: center; gap: 12px; padding-top: 2px; }
+.sx .eq-mail-accord { display: flex; align-items: center; gap: 8px; color: #737373; }
+.sx .eq-mail-ecrire { flex: none; display: flex; flex-direction: column; gap: 10px; padding: 12px; border: 1px solid #e5e5e5; border-radius: 8px; background: #fff; }
+.sx .eq-mail-ecrire textarea.eq-champ { min-height: 132px; font-size: 15px; line-height: 1.55; }
+.sx .eq-mail-ecrire textarea.eq-mail-zone { min-height: 220px; }
+.sx .eq-mail-pour { color: #737373; font-size: 13.5px; line-height: 1.45; overflow-wrap: anywhere; }
+.sx .eq-mail-pour strong { color: #404040; font-weight: 600; }
+.sx .eq-mail-tous { display: inline-flex; align-items: center; gap: 6px; color: #525252; font-size: 14px; }
+.sx .eq-mail-pied { display: flex; justify-content: flex-end; gap: 8px; }
+/* ——— fin de Mail : répondre et écrire ——— */
+
+/* ——— Groupes : la liste des groupes et la page d'un groupe (src/ecrans/Groupes.jsx) ——— */
+/* Les comptes par statut : les puces de l'image, côte à côte. */
+.sx .eq-avancement { display: inline-flex; flex-wrap: wrap; gap: 4px; vertical-align: middle; }
+.sx .eq-org-bandeau strong { color: #171717; font-size: 14px; font-weight: 600; }
+.sx .eq-org-bandeau .eq-discret { color: #737373; font-size: 13px; }
+/* Une société sans fiche ne mène nulle part : sa ligne ne se présente pas comme un lien. */
+.sx .eq-table tbody tr.eq-inerte { cursor: default; }
+.sx .eq-table tbody tr.eq-inerte:hover { background: none; }
+.sx .eq-table .eq-nom strong.eq-sans-fiche { color: #525252; font-weight: 550; }
+
+/* Le schéma : le groupe en tête, ses directions à sa droite, puis une colonne par pôle.
+   Cartes, rayons et filets sont ceux de l'image (carte 8 px, filets #e5e5e5 et #d4d4d4). */
+.sx .eq-org-cadre { overflow-x: auto; padding: 20px 16px 8px; }
+.sx .eq-org { min-width: calc(var(--eq-colonnes) * 176px); max-width: calc(var(--eq-colonnes) * 300px); margin: 0 auto; }
+.sx .eq-org-tete { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; }
+.sx .eq-org-tete.a-des-branches::after { content: ""; grid-column: 2; justify-self: center; width: 1px; height: 16px; background: #d4d4d4; }
+.sx .eq-org-directions { display: flex; flex-wrap: wrap; align-items: flex-end; row-gap: 6px; min-width: 0; }
+.sx .eq-org-directions > li { position: relative; margin-left: 16px; max-width: 240px; }
+.sx .eq-org-directions > li::before { content: ""; position: absolute; left: -16px; bottom: 20px; width: 16px; border-top: 1px dashed #d4d4d4; }
+.sx .eq-org-branches { display: flex; align-items: flex-start; }
+.sx .eq-org-branches > li { position: relative; flex: 1 1 0; min-width: 0; padding: 16px 6px 0; }
+.sx .eq-org-branches > li::before { content: ""; position: absolute; top: 0; left: 0; right: 0; border-top: 1px solid #d4d4d4; }
+.sx .eq-org-branches > li:first-child::before { left: 50%; }
+.sx .eq-org-branches > li:last-child::before { right: 50%; }
+.sx .eq-org-branches > li:only-child::before { display: none; }
+.sx .eq-org-branches > li::after { content: ""; position: absolute; top: 0; left: 50%; height: 16px; border-left: 1px solid #d4d4d4; }
+/* Sous une case, ses cases filles : un rail à gauche, un trait vers chacune. */
+.sx .eq-org-sous { margin-left: 12px; }
+.sx .eq-org-sous > li { position: relative; padding: 6px 0 0 12px; }
+.sx .eq-org-sous > li::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 1px solid #d4d4d4; }
+.sx .eq-org-sous > li:last-child::before { bottom: auto; height: 23px; }
+.sx .eq-org-sous > li::after { content: ""; position: absolute; left: 0; top: 22px; width: 12px; border-top: 1px solid #d4d4d4; }
+
+/* Une case du schéma. Suivie par une fiche, elle porte le contact et la puce de statut, et se clique. */
+.sx .eq-case-org { display: grid; gap: 3px; min-width: 0; padding: 8px 10px; border: 1px solid #e5e5e5; border-radius: 8px; background: #fff; }
+.sx .eq-case-org > em { color: #737373; font-size: 13px; font-style: normal; font-weight: 600; letter-spacing: .02em; }
+.sx .eq-case-org > strong { color: #525252; font-size: 14px; font-weight: 550; line-height: 1.3; overflow-wrap: anywhere; }
+.sx .eq-case-org > p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: #737373; font-size: 13px; line-height: 1.4; }
+.sx .eq-case-org > small { color: #737373; font-size: 13px; line-height: 1.35; overflow-wrap: anywhere; }
+.sx .eq-case-org.is-pole { background: #fafafa; }
+.sx .eq-case-org:is(.is-pole, .is-direction, .is-suivie) > strong { color: #171717; font-weight: 600; }
+.sx .eq-case-org.is-sans-pole { border-style: dashed; background: none; }
+.sx .eq-case-org.is-sans-pole > strong { color: #737373; font-weight: 550; }
+.sx .eq-case-org.is-suivie { border-color: #d4d4d4; cursor: pointer; transition: border-color 120ms ease, background-color 120ms ease; }
+.sx .eq-case-org.is-suivie:hover { border-color: #737373; }
+.sx .eq-case-org.is-suivie:focus-visible { outline: 2px solid #737373; outline-offset: 3px; }
+.sx .eq-case-org-suivi { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; min-width: 0; margin-top: 2px; color: #404040; font-size: 13px; font-weight: 550; }
+.sx .eq-case-org-qui { display: flex; align-items: center; gap: 5px; min-width: 0; max-width: 100%; }
+.sx .eq-case-org-qui > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sx .eq-case-org-suivi [data-slot=avatar] { width: 16px; height: 16px; font-size: 9px; }
+/* Le groupe lui-même : la tuile sombre des cartes « À venir » de l'image. */
+.sx .eq-case-org.is-racine { justify-items: center; min-width: 200px; max-width: 320px; padding: 10px 16px; text-align: center; color: #fff;
+  background-color: #292929; background-image: linear-gradient(#fff3 4.0988%, #fff0 43.902%), linear-gradient(90deg, #292929 0% 100%);
+  border: 1px solid #0000; border-top-color: #ffffff26; box-shadow: inset 0 1px 1px #ffffff4d, 0 3px 6px #0000001a; }
+.sx .eq-case-org.is-racine > strong { color: #fff; font-size: 15px; font-weight: 600; }
+.sx .eq-case-org.is-racine > small { color: #d4d4d4; }
+.sx .eq-case-org.is-racine .eq-case-org-suivi { justify-content: center; color: #fff; }
+.sx .eq-case-org.is-racine.is-suivie:hover { border-color: #0000; border-top-color: #ffffff26; background-color: #404040; background-image: none; }
+.sx .eq-org-pied { padding: 8px 16px 16px; }
+.sx .eq-org-pied .eq-texte + .sb-terms { margin-top: 10px; }
+/* ——— fin de Groupes ——— */
+
+/* ——— Sur site : l'onglet « Sur site » d'une fiche client (src/ecrans/SurSite.jsx), une fiche par entretien. Il reprend la barre, le sommaire et les cartes de la fiche d'audit, avec plus d'air : on la remplit pendant qu'on écoute. ——— */
+.sx .eq-site .eq-audit-corps { gap: 16px; padding: 24px 28px 40px; }
+
+.sx .eq-site .eq-audit-carte { gap: 18px; padding: 20px 22px 22px; }
+.sx .eq-site .eq-champ { padding: 7px 10px; font-size: 14.5px; }
+.sx .eq-site .eq-etiquette { margin-bottom: 6px; }
+
+/* Le sommaire : les entretiens rangés par pôle, un point par entretien (vide : prévu, orange : en cours, vert : fait). */
+.sx .eq-site-pole { display: flex; flex-direction: column; gap: 2px; }
+.sx .eq-site-pole + .eq-site-pole { margin-top: 14px; }
+.sx .eq-site-pole > p { padding: 4px 8px; color: #737373; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sx .eq-site-sommaire span > b, .sx .eq-site-legende i, .sx .eq-site-postes li > b { flex: none; align-self: center; width: 8px; height: 8px; border: 1.5px solid #d4d4d4; border-radius: 50%; background: #fff; }
+.sx .eq-site-sommaire span.is-en_cours > b, .sx .eq-site-postes .is-en_cours > b, .sx .eq-site-legende .is-en_cours { border-color: #f06a00; background: #f06a0033; }
+.sx .eq-site-sommaire span.is-faite > b, .sx .eq-site-postes .is-faite > b, .sx .eq-site-legende .is-faite { border-color: #16a34a; background: #16a34a; }
+.sx .eq-site-sommaire span { padding: 7px 8px; }
+.sx .eq-site-sommaire span.is-actif { background: #f5f5f5; color: #171717; font-weight: 600; }
+.sx .eq-site-legende { display: flex; align-items: center; gap: 5px; margin-top: 16px; padding: 0 8px; color: #737373; font-size: 13px; }
+.sx .eq-site-legende i { display: inline-block; margin-left: 6px; }
+.sx .eq-site-legende i:first-child { margin-left: 0; }
+.sx .eq-site-sommaire .eq-site-vers { margin-top: 12px; padding-top: 10px; border-top: 1px solid #f0f0f0; border-radius: 0 0 6px 6px; color: #171717; font-weight: 600; }
+.sx .eq-site-sommaire .eq-site-vers > b { width: 12px; height: auto; border: 0; border-radius: 0; background: none; color: #171717; font-size: 13px; }
+
+/* L'en-tête d'une fiche : le pôle, le poste en grand, ce qu'on attend ; à droite, où en est l'entretien. */
+.sx .eq-site-entete { display: flex; align-items: flex-start; gap: 20px; flex: none; width: 100%; padding: 2px 2px 6px; }
+.sx .eq-site-entete > div:first-child { flex: 1; min-width: 0; }
+.sx .eq-site-entete > div:first-child > span { color: #737373; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.sx .eq-site-entete h2 { margin: 4px 0 0; color: #171717; font-size: 21px; font-weight: 650; letter-spacing: -.01em; line-height: 1.3; }
+.sx .eq-site-entete p { max-width: 520px; margin-top: 8px; color: #737373; font-size: 14px; line-height: 1.55; }
+.sx .eq-site-entete-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; flex: none; padding-top: 2px; }
+
+/* Une partie de la fiche : son numéro, son titre, une phrase qui dit quoi noter. */
+.sx .eq-site-etape > header { align-items: flex-start; gap: 12px; }
+.sx .eq-site-etape > header > b { display: grid; place-items: center; width: 22px; height: 22px; margin-top: -1px; border-radius: 50%; background: #f5f5f5; color: #525252; font-size: 13px; font-weight: 650; }
+.sx .eq-site-etape > header > div { flex: 1; min-width: 0; }
+.sx .eq-site-etape > header h3 { margin: 0; color: #171717; font-size: 15.5px; font-weight: 650; line-height: 1.45; }
+.sx .eq-site-etape > header p { margin-top: 3px; color: #737373; font-size: 13.5px; line-height: 1.5; }
+.sx .eq-site-etape > header > em { padding-top: 3px; }
+
+.sx .eq-site-champs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; }
+.sx .eq-site-champs label { display: block; min-width: 0; }
+
+.sx .eq-site-taches { display: flex; flex-direction: column; gap: 8px; }
+.sx .eq-site-tache { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr) minmax(0, .7fr) minmax(0, .9fr) minmax(0, 1.1fr) 24px; align-items: center; gap: 8px; }
+.sx .eq-site-tete span { padding-left: 2px; color: #737373; font-size: 13px; font-weight: 600; }
+.sx .eq-site-ajout { display: flex; align-items: center; gap: 12px; }
+
+.sx .eq-site-zone { display: flex; flex-direction: column; gap: 3px; }
+.sx .eq-site-zone + .eq-site-zone { margin-top: 6px; }
+.sx .eq-site-zone > strong { color: #171717; font-size: 14.5px; font-weight: 600; line-height: 1.45; }
+.sx .eq-site-zone > small { color: #737373; font-size: 13.5px; line-height: 1.45; }
+.sx .eq-site-zone .eq-audit-zone { min-height: 60px; margin-top: 6px; }
+
+.sx .eq-site-problemes { display: flex; flex-direction: column; gap: 10px; }
+.sx .eq-site-probleme { display: grid; grid-template-columns: 58px minmax(0, 1fr) 150px 24px; align-items: start; gap: 10px; }
+.sx .eq-site-probleme > b { padding: 7px 0; border-radius: 6px; background: #f5f5f5; text-align: center; }
+.sx .eq-site-probleme > b, .sx .eq-site-code { color: #171717; font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sx .eq-site-probleme .eq-audit-zone { min-height: 34px; }
+.sx .eq-site-probleme .eq-bouton-icone { margin-top: 5px; }
+
+/* La synthèse : les entretiens d'un pôle, puis ses problèmes. */
+.sx .eq-site-postes { display: flex; flex-direction: column; gap: 6px; }
+.sx .eq-site-postes li { display: flex; align-items: baseline; gap: 8px; min-width: 0; font-size: 14px; line-height: 1.45; }
+.sx .eq-site-postes small { min-width: 0; color: #737373; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 1100px) {
+  /* Une tâche sur trois lignes : la tâche en entier, puis ses quatre mesures deux par deux, et le bouton pour la retirer. */
+  .sx .eq-site-tache { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: 8px; border-bottom: 1px solid #f5f5f5; }
+  .sx .eq-site-tache > input:first-child { grid-column: 1 / -1; }
+  .sx .eq-site-tache > .eq-bouton-icone { grid-column: 2; justify-self: end; }
+  .sx .eq-site-tete { display: none; }
+  .sx .eq-site-probleme { grid-template-columns: 58px minmax(0, 1fr) 24px; }
+  .sx .eq-site-probleme > input { grid-column: 2; grid-row: 2; }
+  .sx .eq-site .eq-audit-corps { padding: 20px 18px 32px; }
+  .sx .eq-site-entete { flex-direction: column; gap: 12px; }
+  .sx .eq-site-entete-actions { flex-direction: row; align-items: center; }
+}
+/* ——— fin de Sur site ——— */
+
+/* ——— Relances prêtes (carte de l'écran Aujourd'hui, src/ecrans/Relances.jsx) : une ligne par relance, dépliée au clic ——— */
+.sx .eq-relances { display: flex; flex-direction: column; }
+.sx .eq-relance { border-bottom: 1px solid #f0f0f0; }
+.sx .eq-relance:last-child { border-bottom: 0; }
+.sx .eq-relance-tete { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 0; cursor: pointer; }
+.sx .eq-relance-tete strong { flex: none; color: #171717; font-size: 14px; font-weight: 600; }
+.sx .eq-relance-tete small { flex: 1; min-width: 0; overflow: hidden; color: #737373; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.sx .eq-relance-tete > svg { flex: none; color: #737373; transition: transform 150ms ease; }
+.sx .eq-relance.is-ouverte .eq-relance-tete > svg { transform: rotate(180deg); }
+.sx .eq-relance-tete:hover strong { text-decoration: underline; text-decoration-color: #d4d4d4; text-underline-offset: 2px; }
+.sx .eq-relance-icone { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; color: #f06a00; background: #fff4eb; }
+.sx .eq-relance-corps { display: grid; gap: 6px; padding: 0 0 12px 34px; }
+.sx .eq-relance-pourquoi { color: #737373; font-size: 13.5px; line-height: 1.45; overflow-wrap: anywhere; }
+.sx .eq-relance-texte { margin: 0; padding: 7px 10px; border-left: 2px solid #e5e5e5; border-radius: 0 6px 6px 0; background: #fafafa; color: #525252; font-size: 14px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sx .eq-relance-texte b { display: block; margin-bottom: 2px; color: #171717; font-weight: 600; }
+.sx .eq-relance-suite { color: #737373; font-size: 13px; }
+.sx .eq-relance-gestes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 2px; }
+.sx a.eq-bouton { text-decoration: none; }
+/* ——— fin des Relances ——— */
+
+/* ——— Accueil (écran Aujourd'hui, src/ecrans/Aujourdhui.jsx, 04/12/2026) : dessiné comme l'image de l'app sur omegaai.fr ———
+   Valeurs de docs/app-equipe/reference/DESIGN-DASHBOARD-ACCUEIL.md (§ 5.5), avec le texte agrandi d'un cran comme le reste de l'app. */
+.sx .eq-acc { align-items: start; }
+.sx .eq-acc .sb-record-main { padding: 18px; gap: 18px; }
+.sx .eq-acc .sb-record-side { padding: 18px 18px 18px 0; gap: 18px; }
+
+/* Le bandeau « Résumé du jour » : le dégradé de marque fondu depuis le blanc, deux étiquettes sombres par-dessus. */
+.sx .eq-resume { position: relative; isolation: isolate; overflow: hidden; padding: 17px; border-radius: 8px; }
+.sx .eq-resume::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background-color: #f4001d;
+  background-image: repeating-linear-gradient(23deg, rgba(255,255,255,.07) 0, transparent .8px, rgba(38,14,44,.063) 1.4px, rgba(255,255,255,.07) 2.1px),
+    linear-gradient(90deg, #2d00f7, #f4001d 26%, #f21a00 44%, #dd3700 62%, #f06a00 81%, #f28900);
+  box-shadow: inset 0 0 0 1px rgba(32,16,29,.05);
+  -webkit-mask-image: linear-gradient(transparent, rgba(0,0,0,.7)); mask-image: linear-gradient(transparent, rgba(0,0,0,.7)); }
+.sx .eq-resume-contenu { position: relative; }
+.sx .eq-resume-titre, .sx .eq-resume-contenu > p { width: fit-content; padding: 6px 10px; border-radius: 4px; background: rgba(32,16,29,.77); color: #fff; }
+.sx .eq-resume-titre { display: flex; align-items: center; gap: 7px; font-size: 16px; font-weight: 600; }
+.sx .eq-resume-contenu > p { margin-top: 4px; font-size: 14.5px; line-height: 1.65; }
+
+/* En-tête des cartes : le titre gris de l'image, son compte, et à droite un filtre. */
+.sx .eq-acc-tete { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 30px; margin-bottom: 4px; }
+.sx .eq-acc-tete h3 { margin: 0; white-space: nowrap; }
+.sx .eq-acc h3 em, .sx .eq-carte-tete h3 em { padding: 1px 7px; border-radius: 5px; background: #f5f5f5; color: #525252; font-size: 13px; font-style: normal; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sx .eq-acc-tete .eq-filtre { height: 28px; padding: 4px 9px; font-size: 13px; }
+.sx .eq-acc .sb-card { padding: 14px; }
+.sx .eq-acc .sb-card .eq-tache:last-of-type { border-bottom: 0; }
+.sx .eq-acc-plus { padding-top: 8px; border-top: 1px dashed #e5e5e5; font-size: 13.5px; }
+
+/* « Portefeuille » : la carte « Indicateurs » de l'image, des jauges de 56 × 4 px et un total en grand. */
+.sx .eq-indicateurs { padding: 10px; border-radius: 6px; background: #fafafa; }
+.sx .eq-indicateurs > div { align-items: center; cursor: pointer; }
+.sx .eq-indicateurs > div:hover dt { color: #171717; }
+.sx .eq-indicateurs dd { display: flex; align-items: center; gap: 10px; }
+.sx .eq-indicateurs dd > span:last-child { width: 30px; text-align: right; }
+.sx .eq-jauge { width: 64px; height: 5px; overflow: hidden; border-radius: 99px; background: #ebebeb; }
+.sx .eq-jauge i { display: block; height: 100%; border-radius: 99px; background: #262626; }
+.sx .eq-acc .sb-total { cursor: pointer; }
+.sx .eq-acc .sb-total strong { font-size: 22px; }
+
+/* « Cette semaine » : la carte « Dépenses du projet » de l'image (tuile noire, grand chiffre, colonnes, aujourd'hui en orange). */
+.sx .eq-semaine { padding: 14px; border: 1px solid #e5e5e5; border-radius: 11px; background: #fff; }
+.sx .eq-semaine > header { display: flex; align-items: center; gap: 10px; }
+.sx .eq-semaine > header strong { display: block; color: #171717; font-size: 16px; font-weight: 650; }
+.sx .eq-semaine > header p { margin-top: 1px; color: #737373; font-size: 13.5px; }
+.sx .eq-tuile-noire { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; color: #fff;
+  background-color: #292929; background-image: linear-gradient(#fff3 4.1%, #fff0 43.9%); border: 1px solid transparent; border-top-color: #ffffff26;
+  box-shadow: inset 0 1px 1px #ffffff4d, 0 23px 14px #0808080d, 0 10px 10px #05050517, 0 3px 6px #0000001a; }
+.sx .eq-semaine-chiffre { margin-top: 16px; }
+.sx .eq-semaine-chiffre span { display: block; color: #737373; font-size: 13.5px; font-weight: 550; }
+.sx .eq-semaine-chiffre strong { display: block; margin-top: 4px; color: #171717; font-size: 24px; font-weight: 650; letter-spacing: -.02em; line-height: 1.1; }
+.sx .eq-colonnes { display: flex; gap: 6px; height: 170px; margin-top: 14px; cursor: pointer; }
+.sx .eq-colonnes li { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.sx .eq-colonnes b { color: #a3a3a3; font-size: 13px; font-weight: 550; font-variant-numeric: tabular-nums; }
+.sx .eq-barre { position: relative; flex: 1; width: 72%; max-width: 34px; }
+.sx .eq-barre i { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 5px 5px 2px 2px; background: linear-gradient(#ececec, #d1d1d1); opacity: .55; }
+.sx .eq-colonnes em { padding: 2px 6px; border-radius: 6px; color: #737373; font-size: 12.5px; font-style: normal; font-weight: 550; white-space: nowrap; }
+.sx .eq-colonnes li.is-actif b { color: #fa7319; font-weight: 650; }
+.sx .eq-colonnes li.is-actif .eq-barre i { background: linear-gradient(#fdd4b8, #fca165); opacity: 1; }
+.sx .eq-colonnes li.is-actif em { background: #262626; color: #fff; font-weight: 600; }
+.sx .eq-colonnes:hover li:not(.is-actif) .eq-barre i { opacity: .8; }
+
+/* « Activité » : la frise de l'image, deux lignes au plus par entrée. */
+.sx .eq-acc-frise { max-height: 460px; }
+.sx .eq-acc-frise p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; white-space: normal; }
+
+/* La carte des relances (src/coquille/Carte.jsx) prend l'allure des cartes de l'image : titre gris, pas de filet sous l'en-tête. */
+.sx .eq-carte { display: flex; flex-direction: column; min-width: 0; padding: 14px; border: 1px solid #e5e5e5; border-radius: 8px; background: #fff; }
+.sx .eq-carte-tete { display: flex; align-items: center; gap: 8px; min-height: 30px; margin-bottom: 4px; }
+.sx .eq-carte-tete h3 { display: flex; align-items: center; flex: 1; gap: 6px; min-width: 0; margin: 0; white-space: nowrap; }
+.sx .eq-carte-tete .eq-filtre { height: 28px; padding: 4px 9px; font-size: 13px; }
+.sx .eq-carte-tout { display: inline-flex; align-items: center; gap: 2px; padding: 4px 6px; border-radius: 6px; color: #737373; font-size: 13px; cursor: pointer; }
+.sx .eq-carte-tout:hover { background: #f5f5f5; color: #171717; }
+.sx .eq-carte-note { color: #737373; font-size: 13px; white-space: nowrap; }
+.sx .eq-carte-corps { flex: 1; min-width: 0; }
+.sx .eq-carte-corps > .eq-vide-ligne { padding: 10px 0; }
+.sx .eq-carte-pied { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 2px; padding: 8px 0 0; border-top: 1px dashed #e5e5e5; color: #737373; font-size: 13.5px; }
+.sx .eq-relance-icone { color: #fff; background-color: #292929; background-image: linear-gradient(#fff3 4.1%, #fff0 43.9%); box-shadow: inset 0 1px 1px #ffffff4d, 0 3px 6px #0000001a; }
+
+/* Fiche client, vue d'ensemble (src/ecrans/Fiche.jsx) : les mêmes pièces que l'accueil, le dossier réuni dans une carte. */
+.sx .eq-sans { color: #a3a3a3; }
+.sx .eq-acc .sb-card .eq-texte { color: #262626; font-size: 14px; line-height: 1.55; }
+.sx .eq-marches { height: 120px; cursor: default; }
+.sx .eq-marches li.is-passe .eq-barre i { background: linear-gradient(#8a8a8a, #525252); opacity: .9; }
+/* La carte Échanges de la fiche (06/12/2026) : la date sur deux lignes, jour puis mois, pour ne plus déborder sur la voisine ;
+   rien au-dessus d'une semaine vide (plus de rangée de « 0 ») ; la semaine en cours en orange au lieu d'une pastille. */
+.sx .eq-semaine .eq-marches { height: 132px; }
+.sx .eq-semaine .eq-colonnes b { min-height: 17px; line-height: 17px; }
+.sx .eq-semaine .eq-colonnes em { display: flex; flex-direction: column; align-items: center; padding: 0; border-radius: 0; background: none; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.sx .eq-semaine .eq-colonnes em small { color: #a3a3a3; font-size: 11.5px; font-weight: 500; }
+.sx .eq-semaine .eq-colonnes li.is-actif em { background: none; color: #fa7319; font-weight: 650; }
+.sx .eq-semaine .eq-colonnes li.is-actif em small { color: #fa7319; }
+
+/* Le formulaire du suivi posé dans une carte : la carte fait le cadre. */
+.sx .sb-card > .eq-redaction { border: 0; padding: 0; }
+
+/* « À trancher en équipe » : les décisions sans client (equipe_taches), dans la carte « Actions à faire ». */
+.sx .eq-trancher { margin-top: 12px; padding: 10px 12px 4px; border-radius: 10px; background: #fafafa; }
+.sx .eq-trancher h4 { display: flex; align-items: center; gap: 6px; margin: 0 0 2px; color: #525252; font-size: 13.5px; font-weight: 600; }
+.sx .eq-trancher h4 em { padding: 1px 7px; border-radius: 5px; background: #fff; color: #525252; font-size: 13px; font-style: normal; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sx .eq-trancher .eq-tache:last-of-type { border-bottom: 0; }
+.sx .eq-case.is-cochee { border-color: #262626; background: #262626; color: #fff; }
+.sx .eq-tache.is-tranchee > div > p:first-child { color: #737373; text-decoration: line-through; }
+.sx .eq-trancher-detail { display: grid; gap: 4px; margin-top: 6px; }
+.sx .eq-trancher-detail p { color: #525252; font-size: 13.5px; line-height: 1.5; }
+.sx .eq-trancher-detail a { justify-self: start; color: #171717; font-size: 13px; font-weight: 550; text-decoration: underline; text-underline-offset: 2px; }
+
+@media (max-width: 1100px) {
+  .sx .eq-acc .sb-record-side { padding: 0 18px 18px; }
+}
+/* ——— fin de l'accueil ——— */
+
+/* ——— le parcours en 14 étapes (04/12/2026) : src/lib/parcours.js, src/ecrans/Parcours.jsx, Fiche.jsx ——— */
+/* La barre latérale : deux blocs qui se replient, une pastille numérotée par étape. */
+.sx .sb-sidebar { overflow-y: auto; }
+.sx .eq-etapes-titre { display: flex; align-items: center; gap: 6px; cursor: pointer; border-radius: 6px; }
+.sx .eq-etapes-titre:hover { color: #171717; }
+.sx .eq-etapes-titre span { flex: 1; }
+.sx .eq-etapes-titre em { font-style: normal; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* Le schéma du parcours : une ligne « On vend », une ligne « On livre », l'étape du client en noir.
+   Depuis le 05/12, il vit dans la carte « Parcours » de la vue d'ensemble et dans le pli de la barre d'étape. */
+.sx .eq-schema { display: flex; flex-direction: column; gap: 10px; container-type: inline-size; }
+.sx .eq-schema-corriger { display: flex; align-items: center; gap: 8px; flex: none; min-width: 0; color: #737373; font-size: 13px; }
+.sx .eq-schema-corriger select { max-width: 280px; height: 30px; padding: 0 8px; border: 1px solid #e5e5e5; border-radius: 7px; background: #fff; color: #171717; font: inherit; font-size: 13.5px; font-weight: 500; text-overflow: ellipsis; }
+/* « On vend », « On livre » en titre au-dessus de leur ligne (05/12) : toute la largeur reste aux étapes. */
+.sx .eq-schema-ligne { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px 12px; align-items: stretch; margin: 0; padding: 0; list-style: none; }
+.sx .eq-schema-bloc { grid-column: 1 / -1; color: #737373; font-size: 12.5px; font-weight: 600; }
+.sx .eq-schema-pas { display: flex; align-items: center; gap: 5px; width: 100%; min-width: 0; height: 100%; min-height: 34px; padding: 4px 7px; border: 1px solid #e5e5e5; border-radius: 8px;
+  background: #fafafa; color: #737373; font: inherit; font-size: 13px; font-weight: 500; text-align: left; cursor: pointer; }
+/* Le nom entier, sur deux lignes s'il le faut, coupé entre deux mots seulement. */
+.sx .eq-schema-pas span { min-width: 0; line-height: 1.2; overflow-wrap: break-word; }
+.sx .eq-schema-pas i { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #e5e5e5; color: #525252;
+  font-size: 12px; font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sx .eq-schema-pas.is-fait { background: #fff; color: #404040; }
+/* La carte Dossier de la fiche : une ligne par document, cliquable. */
+.sx .eq-dossier .sb-doc { cursor: pointer; transition: background-color 120ms ease; }
+.sx .eq-dossier .sb-doc:hover { background: #f3f3f3; }
+.sx .eq-dossier .sb-doc:last-child { margin-bottom: 0; }
+.sx .eq-schema-pas.is-fait i { background: #dcfce7; color: #16a34a; }
+.sx .eq-schema-pas.is-ici { border-color: #171717; background: #171717; color: #fff; font-weight: 600; }
+.sx .eq-schema-pas.is-ici i { background: #f06a00; color: #fff; }
+.sx .eq-schema-pas:not(.is-ici):hover { border-color: #a3a3a3; color: #171717; }
+.sx .eq-schema-pas.is-ouvert { box-shadow: 0 0 0 2px #f06a00; }
+.sx .eq-schema-pas:focus-visible { outline: 2px solid #737373; outline-offset: 2px; }
+/* La puce d'une étape du schéma porte son icône (plus de numéro, 04/12). */
+.sx .eq-schema-pas i svg { display: block; }
+/* Le schéma lisible d'un coup d’œil (04/12, le soir) : une flèche d'une étape à la suivante, verte sur le chemin déjà fait ;
+   les étapes pas encore atteintes en pointillé gris clair, sous cadenas. */
+.sx .eq-schema-ligne > li { position: relative; }
+.sx .eq-schema-ligne > li + li::before { content: ''; position: absolute; top: 50%; left: -10px; width: 6px; height: 6px; border-top: 1.5px solid #d4d4d4; border-right: 1.5px solid #d4d4d4;
+  transform: translateY(-50%) rotate(45deg); pointer-events: none; }
+.sx .eq-schema-ligne > .eq-schema-bloc + li::before { display: none; }
+.sx .eq-schema-ligne > li:has(> .is-fait) + li::before { border-color: #16a34a; }
+.sx .eq-schema-pas.is-verrou { border-style: dashed; background: #fff; color: #a3a3a3; }
+.sx .eq-schema-pas.is-verrou i { background: #f5f5f5; color: #a3a3a3; }
+/* La barre de l'étape ouverte (05/12/2026) : une seule ligne au-dessus du document. À gauche l'étape précédente, l'étape
+   (puce, état, où elle en est), l'étape suivante et « Parcours » ; à droite les documents de l'étape. « Parcours » déplie dessous
+   le schéma, ce qu'est l'étape et le sélecteur d'étape. */
+.sx .eq-fil { flex: none; border-bottom: 1px solid #e5e5e5; background: #fff; }
+.sx .eq-fil-barre { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 16px; }
+.sx .eq-fil-nav { display: flex; align-items: center; gap: 6px; flex: 1 1 auto; min-width: 0; }
+.sx .eq-fil-voisine { flex: none; gap: 4px; height: 30px; padding: 0 9px; color: #525252; font-size: 13.5px; }
+.sx .eq-fil-voisine svg { flex: none; }
+.sx .eq-fil-titre { display: flex; align-items: center; gap: 8px; flex: 0 1 auto; min-width: 0; padding: 0 6px; }
+.sx .eq-fil-puce { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #e5e5e5; color: #525252; font-size: 12px; font-weight: 700; }
+.sx .eq-fil-puce svg { display: block; }
+.sx .eq-fil.is-ici .eq-fil-puce { background: #f06a00; color: #fff; }
+.sx .eq-fil.is-fait .eq-fil-puce { background: #dcfce7; color: #16a34a; }
+.sx .eq-fil.is-verrou .eq-fil-puce { background: #f5f5f5; color: #a3a3a3; }
+.sx .eq-fil-titre strong { flex: none; color: #171717; font-size: 15px; font-weight: 650; white-space: nowrap; }
+.sx .eq-fil-etat { flex: none; padding: 2px 8px; border-radius: 999px; font-size: 12.5px; font-weight: 600; line-height: 18px; }
+.sx .eq-fil-etat.is-fait { background: #dcfce7; color: #15803d; }
+.sx .eq-fil-etat.is-ici { background: #f06a001a; color: #c2410c; }
+.sx .eq-fil-etat.is-verrou { background: #f5f5f5; color: #737373; }
+.sx .eq-fil-ou { min-width: 0; color: #737373; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sx .eq-fil-plier { flex: none; gap: 6px; height: 30px; padding: 0 10px; font-size: 13.5px; }
+.sx .eq-fil-plier svg { transition: transform 150ms ease; }
+.sx .eq-fil-plier[aria-expanded="true"] { border-color: #171717; color: #171717; }
+.sx .eq-fil-plier[aria-expanded="true"] svg { transform: rotate(180deg); }
+.sx .eq-fil-docs { flex: none; }
+.sx .eq-fil-docs .eq-filtre { background: #fff; }
+.sx .eq-fil-docs .eq-filtre.is-active { position: relative; z-index: 1; border-color: #171717; background: #fff; color: #171717; }
+.sx .eq-fil-pli { display: flex; flex-direction: column; gap: 14px; max-height: 55vh; padding: 6px 16px 16px; border-top: 1px solid #f0f0f0; background: #fafafa; overflow-y: auto; overscroll-behavior: contain; }
+.sx .eq-fil-pli .eq-schema { padding-top: 8px; }
+.sx .eq-fil-pli .eq-schema-pas:not(.is-ici) { background: #fff; }
+.sx .eq-fil-pied { display: flex; align-items: flex-start; gap: 24px; padding-top: 12px; border-top: 1px solid #e5e5e5; }
+.sx .eq-fil-explique { display: grid; flex: 1; grid-template-columns: 2fr 1fr 1fr; gap: 6px 24px; min-width: 0; margin: 0; }
+.sx .eq-fil-explique dt { color: #737373; font-size: 12.5px; font-weight: 600; }
+.sx .eq-fil-explique dd { margin: 2px 0 0; color: #262626; font-size: 13.5px; line-height: 1.45; }
+@media (max-width: 1240px) {
+  /* Fenêtre étroite : les voisines gardent leur flèche, leur nom passe dans l'infobulle. */
+  .sx .eq-fil-voisine span { display: none; }
+  .sx .eq-fil-voisine { width: 30px; padding: 0; justify-content: center; }
+}
+@media (max-width: 900px) {
+  .sx .eq-fil-barre { flex-wrap: wrap; }
+  .sx .eq-fil-docs { order: 5; }
+  .sx .eq-fil-pied { flex-direction: column; gap: 12px; }
+  .sx .eq-fil-explique { grid-template-columns: 1fr; }
+}
+
+/* La vue d'ensemble de la fiche (05/12/2026) : Maintenant et Contact en haut, le Parcours sur toute la largeur,
+   puis Dossier et Notes à gauche, l'activité (rendez-vous, suivi) à droite. Des cartes à titre court, de l'air. */
+.sx .eq-vue { display: grid; grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); grid-template-areas: 'maintenant contact' 'parcours parcours' 'principal cote';
+  align-items: start; gap: 20px; padding: 20px; }
+.sx .eq-vue-maintenant { grid-area: maintenant; min-width: 0; container-type: inline-size; }
+/* Colonne étroite : les cartes de « Maintenant » l'une sous l'autre, leur texte en entier. */
+@container (max-width: 560px) {
+  .sx .eq-vue-maintenant .sb-upcoming { grid-template-columns: minmax(0, 1fr); }
+}
+.sx .eq-vue-contact { grid-area: contact; }
+.sx .eq-vue-parcours { grid-area: parcours; }
+.sx .eq-vue-principal { grid-area: principal; }
+.sx .eq-vue-cote { grid-area: cote; }
+.sx .eq-vue-principal, .sx .eq-vue-cote { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.sx .eq-vue .sb-card { padding: 16px; }
+.sx .eq-vue-parcours .eq-acc-tete { flex-wrap: wrap; margin-bottom: 12px; }
+.sx .eq-vue-parcours h3 { display: flex; align-items: center; gap: 8px; flex: 1 1 auto; min-width: 0; }
+.sx .eq-vue-parcours h3 small { min-width: 0; color: #737373; font-size: 13.5px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; }
+.sx .eq-vue-plus { margin-top: 10px; padding-top: 8px; border-top: 1px dashed #e5e5e5; }
+.sx .eq-vue-plus summary { display: flex; align-items: center; gap: 6px; color: #737373; font-size: 13.5px; font-weight: 500; list-style: none; cursor: pointer; }
+.sx .eq-vue-plus summary::-webkit-details-marker { display: none; }
+.sx .eq-vue-plus summary::before { content: ''; flex: none; width: 5px; height: 5px; border-right: 1.5px solid #a3a3a3; border-bottom: 1.5px solid #a3a3a3; transform: rotate(-45deg); transition: transform 120ms ease; }
+.sx .eq-vue-plus[open] summary::before { transform: rotate(45deg); }
+.sx .eq-vue-plus summary:hover { color: #171717; }
+.sx .eq-vue-plus .sb-terms { margin-top: 10px; }
+@media (max-width: 1000px) {
+  .sx .eq-vue { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'maintenant' 'contact' 'parcours' 'principal' 'cote'; }
+}
+
+/* La page d'une étape sous cadenas, et la note en tête d'une étape sans document. */
+.sx .eq-verrou-puce { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #f5f5f5; color: #a3a3a3; }
+.sx .eq-etape-note { margin: 0; color: #525252; font-size: 14px; line-height: 1.45; }
+/* L'écran d'une étape : ce qu'elle est, puis « En cours » et « Fait » ; l'écran R2, ses fiches démo. */
+.sx .eq-etape-page { display: flex; flex-direction: column; gap: 22px; padding: 20px 24px 40px; }
+.sx .eq-etape-page .eq-table { margin: 0; }
+.sx .eq-etape-explique { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px 28px; padding: 16px 18px; border: 1px solid #e5e5e5; border-radius: 10px; background: #fafafa; }
+.sx .eq-etape-explique span { display: block; margin-bottom: 4px; color: #737373; font-size: 13px; font-weight: 600; }
+.sx .eq-etape-explique p { margin: 0; color: #171717; font-size: 14.5px; font-weight: 500; line-height: 1.45; }
+.sx .eq-etape-titre { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; color: #171717; font-size: 15px; font-weight: 650; }
+.sx .eq-etape-titre em { font-style: normal; color: #737373; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sx .eq-etape-titre small { color: #737373; font-size: 13px; font-weight: 500; }
+.sx .eq-demos { display: grid; grid-template-columns: repeat(auto-fill, minmax(520px, 1fr)); gap: 14px; align-items: start; }
+.sx .eq-demo { display: flex; flex-direction: column; gap: 12px; }
+.sx .eq-demo .eq-acc-tete { flex-wrap: wrap; gap: 6px 12px; }
+.sx .eq-lien-titre { cursor: pointer; }
+.sx .eq-lien-titre:hover strong { text-decoration: underline; }
+.sx .eq-demo-reperes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.sx .eq-demo-reperes li { display: grid; grid-template-columns: 18px 1fr; gap: 2px 6px; align-items: center; padding: 8px 9px; border: 1px solid #e5e5e5; border-radius: 8px; background: #fafafa; }
+.sx .eq-demo-reperes i { grid-row: 1; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #e5e5e5; color: #16a34a; font-size: 11px; font-style: normal; font-weight: 700; }
+.sx .eq-demo-reperes li.is-fait { background: #fff; }
+.sx .eq-demo-reperes li.is-fait i { background: #dcfce7; }
+.sx .eq-demo-reperes strong { color: #171717; font-size: 13.5px; font-weight: 600; }
+.sx .eq-demo-reperes span { grid-column: 1 / -1; color: #737373; font-size: 13px; line-height: 1.3; }
+.sx .eq-demo-manque { margin: 0; padding: 9px 12px; border-radius: 8px; background: #fff7ed; color: #9a3412; font-size: 13.5px; font-weight: 500; }
+.sx .eq-demo-sous-titre { margin: 2px 0 0; color: #737373; font-size: 13px; font-weight: 600; }
+.sx .eq-demo-idees { display: flex; flex-direction: column; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.sx .eq-demo-idees li { display: grid; grid-template-columns: 34px 1fr; gap: 8px; }
+.sx .eq-demo-idees b { align-self: start; padding: 2px 0; border-radius: 6px; background: #f3f3f3; color: #404040; font-size: 12.5px; text-align: center; font-variant-numeric: tabular-nums; }
+.sx .eq-demo-idees strong { color: #171717; font-size: 14px; font-weight: 600; }
+.sx .eq-demo-idees p { margin: 3px 0 0; color: #404040; font-size: 13.5px; line-height: 1.45; }
+.sx .eq-demo-idees p em { font-style: normal; font-weight: 600; color: #171717; }
+.sx .eq-demo-construit { color: #16a34a; font-weight: 600; }
+.sx .eq-demo-boutons { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; border-top: 1px dashed #e5e5e5; }
+/* Un schéma étroit (carte de la vue d'ensemble dans une petite fenêtre) : quatre étapes par ligne, sans flèche en tête de ligne. */
+@container (max-width: 940px) {
+  .sx .eq-schema-ligne { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sx .eq-schema-ligne > li:nth-child(4n + 2)::before { display: none; }
+}
+@media (max-width: 1100px) {
+  .sx .eq-etape-explique { grid-template-columns: 1fr; }
+  .sx .eq-demo-reperes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Onglet Pièces d'une fiche client (src/ecrans/Pieces.jsx, 04/12/2026) : zone de dépôt, fichiers à envoyer, liste.
+   Le plan reprend celui de l'audit sur site ; les valeurs (gris, orange, rouge, rayons) sont celles déjà en place. */
+.sx .eq-site-sommaire .eq-site-vers-pieces { margin-top: 2px; padding-top: 7px; border-top: 0; border-radius: 6px; }
+.sx .eq-pieces-sommaire > .eq-site-pole:first-of-type { margin-top: 14px; }
+.sx .eq-pieces-astuce { margin-top: 16px; padding: 0 8px; line-height: 1.45; }
+.sx .eq-pieces-depot { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 18px 16px; border: 1.5px dashed #d4d4d4; border-radius: 10px; color: #737373; font-size: 13.5px; line-height: 1.45; text-align: center; transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease; }
+.sx .eq-pieces-depot > svg { flex: none; }
+.sx .eq-pieces-choisir { padding: 0; background: none; font: inherit; }
+.sx .eq-pieces-depot.is-survol { border-color: #171717; background: #fafafa; color: #171717; }
+.sx .eq-pieces-envoi { display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid #e5e5e5; border-radius: 10px; }
+.sx .eq-pieces-envoi-tete { display: flex; align-items: center; gap: 8px; }
+.sx .eq-pieces-envoi-tete strong { flex: 1; min-width: 0; color: #171717; font-size: 14px; font-weight: 600; }
+.sx .eq-pieces-brouillon { display: flex; align-items: flex-start; gap: 10px; padding: 8px; border-radius: 6px; background: #fafafa; }
+.sx .eq-pieces-champs { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) minmax(0, 1.2fr) auto; align-items: center; gap: 8px; }
+.sx .eq-pieces-champs .eq-aide { grid-column: 1 / -1; margin-top: 0; overflow-wrap: anywhere; }
+.sx .eq-pieces-sensible { display: inline-flex; align-items: center; gap: 6px; color: #525252; font-size: 13.5px; white-space: nowrap; cursor: pointer; }
+.sx .eq-pieces-sensible input { width: 15px; height: 15px; margin: 0; accent-color: #171717; cursor: inherit; }
+.sx .eq-pieces-sensible.is-off { color: #a3a3a3; cursor: default; }
+.sx .eq-pieces-tuile { flex: none; display: grid; place-items: center; width: 32px; height: 38px; border: 1px solid #e5e5e5; border-radius: 6px; background: #fff; color: #525252; font-size: 10.5px; font-weight: 650; letter-spacing: .03em; box-shadow: 0 1px 2px #0000000d; }
+.sx .eq-pieces-tuile.is-photo, .sx .eq-pieces-tuile.is-capture { border-bottom: 2px solid #f06a00; }
+.sx .eq-pieces-tuile.is-vocal { border-bottom: 2px solid #16a34a; }
+.sx .eq-pieces-tuile.is-export { border-bottom: 2px solid #737373; }
+.sx .eq-pieces-liste { display: flex; flex-direction: column; gap: 6px; }
+.sx .eq-pieces-liste .eq-piece { margin-bottom: 0; }
+.sx .eq-piece-texte { flex: 1; min-width: 0; }
+.sx .eq-piece-texte strong, .sx .eq-piece-texte p { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sx .eq-piece-texte .eq-piece-note { margin-top: 3px; color: #525252; white-space: normal; }
+.sx .eq-piece.is-echec, .sx .eq-piece.is-interrompu { box-shadow: inset 2px 0 0 #f4001d; }
+.sx .eq-pieces-badge { flex: none; padding: 2px 8px; border-radius: 999px; background: #f5f5f5; color: #525252; font-size: 12.5px; font-weight: 550; white-space: nowrap; }
+.sx .eq-pieces-badge.is-sensible { background: #f06a0033; color: #171717; }
+.sx .eq-pieces-badge.is-echec, .sx .eq-pieces-badge.is-interrompu { background: #fff; color: #f4001d; box-shadow: inset 0 0 0 1px #f4001d40; }
+.sx .eq-piece-actions { flex: none; display: flex; gap: 2px; }
+@media (max-width: 900px) {
+  .sx .eq-pieces-champs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+/* ——— La salle du rendez-vous, en tête de la fiche d'audit (src/ecrans/Salle.jsx, 04/12/2026) ——— */
+.sx .eq-salle > header > b { display: inline-flex; align-self: center; }
+.sx .eq-salle > header { align-items: center; }
+.sx .eq-salle-temps { flex: none; color: #171717; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sx .eq-salle-temps.is-alerte { color: #c2410c; }
+.sx .eq-salle-depuis { margin-top: -4px; }
+.sx .eq-salle-chrono { display: inline-flex; align-items: center; gap: 6px; flex: none; padding: 3px 9px; border-radius: 999px; background: #f5f5f5; color: #171717; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sx .eq-salle-chrono i { width: 7px; height: 7px; border-radius: 50%; background: #16a34a; }
+.sx .eq-salle-chrono.is-alerte { background: #fff7ed; color: #c2410c; }
+.sx .eq-salle-chrono.is-alerte i { background: #f06a00; }
+.sx .eq-salle-chrono.is-fini i { background: #a3a3a3; }
+.sx .eq-salle-pastilles { display: flex; flex-wrap: wrap; gap: 6px; }
+.sx .eq-salle-pastille { padding: 4px 10px; border: 1px solid #e5e5e5; border-radius: 999px; background: #fff; color: #525252; font: inherit; font-size: 13px; font-weight: 550; cursor: pointer; transition: border-color 120ms ease, background 120ms ease; }
+.sx .eq-salle-pastille:hover { border-color: #a3a3a3; color: #171717; }
+.sx .eq-salle-pastille:focus-visible { outline: 2px solid #737373; outline-offset: 2px; }
+.sx .eq-salle-pastille.is-fait { border-color: #bbf7d0; background: #f0fdf4; color: #15803d; }
+.sx .eq-salle-pastille.is-alerte { border-color: #fdba74; background: #fff7ed; color: #c2410c; }
+.sx .eq-salle-alerte { padding: 8px 12px; border-radius: 7px; background: #fff7ed; color: #9a3412; font-size: 13.5px; line-height: 1.45; }
+.sx .eq-salle-contrat .eq-audit-points { margin-top: 10px; gap: 8px; }
+.sx .eq-salle-contrat blockquote + blockquote { margin-top: 6px; }
+/* Le tri du problème (méthode, point 101) : deux choix puis ses mots, sous les quatre points du patron */
+.sx .eq-salle-tri { margin-top: 6px; }
+.sx .eq-audit-question .eq-aide { margin-top: 4px; font-size: 13px; }
+.sx .eq-salle-listes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 4px; }
+.sx .eq-salle-liste { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.sx .eq-salle-liste .eq-audit-sous-titre em { color: #737373; font-size: 13px; font-style: normal; font-variant-numeric: tabular-nums; }
+.sx .eq-salle-liste .eq-aide { margin-top: 0; }
+.sx .eq-salle-saisie { display: flex; gap: 6px; }
+.sx .eq-salle-saisie .eq-champ { flex: 1; min-width: 0; }
+.sx .eq-salle-entrees { display: flex; flex-direction: column; gap: 2px; }
+.sx .eq-salle-entrees li { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: start; gap: 6px; padding: 5px 0; border-bottom: 1px solid #f0f0f0; color: #171717; font-size: 14px; line-height: 1.45; }
+.sx .eq-salle-entrees li > b { padding-top: 1px; color: #737373; font-size: 12.5px; font-weight: 550; font-variant-numeric: tabular-nums; }
+.sx .eq-salle-entrees small { color: #737373; font-size: 12.5px; }
+.sx .eq-salle-prete { display: flex; flex-direction: column; gap: 6px; padding-top: 10px; }
+.sx .eq-salle-prete + .eq-salle-prete { border-top: 1px solid #f0f0f0; }
+.sx .eq-salle-prete-tete { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sx .eq-salle-prete-tete strong { color: #171717; font-size: 14px; font-weight: 650; }
+.sx .eq-salle-prete .eq-aide { margin-top: 0; }
+@media (max-width: 900px) {
+  .sx .eq-salle-listes { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ——— Les transcriptions d'un client (src/ecrans/Transcription.jsx) ——— */
+.sx .eq-transcription-sommaire > span { align-items: flex-start; }
+.sx .eq-transcription-sommaire > span.is-actif { background: #f5f5f5; color: #171717; font-weight: 600; }
+.sx .eq-transcription-entree { display: flex; flex-direction: column; min-width: 0; }
+.sx .eq-transcription-entree strong { overflow: hidden; color: inherit; font-weight: inherit; text-overflow: ellipsis; white-space: nowrap; }
+.sx .eq-transcription-entree small { color: #737373; font-size: 12.5px; font-weight: 400; }
+.sx .eq-transcription-depot { padding: 12px 14px; }
+.sx .eq-transcription-colle { display: block; }
+.sx textarea.eq-transcription-texte { width: 100%; min-height: 220px; max-height: 46vh; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; line-height: 1.5; }
+.sx .eq-transcription-apercu { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 7px; background: #fafafa; color: #404040; font-size: 13.5px; line-height: 1.45; }
+.sx .eq-transcription-apercu.is-refus { background: #fff1f2; color: #be123c; }
+.sx .eq-transcription-apercu strong { color: #171717; font-weight: 650; }
+.sx .eq-transcription-extrait { color: #525252; }
+.sx .eq-transcription-extrait b { margin-right: 6px; color: #737373; font-weight: 550; font-variant-numeric: tabular-nums; }
+.sx .eq-transcription-extrait em { margin-right: 6px; color: #171717; font-style: normal; font-weight: 600; }
+.sx .eq-transcription-pied { display: flex; align-items: center; gap: 12px; }
+.sx .eq-transcription-pied .eq-aide { flex: 1; margin-top: 0; }
+.sx .eq-transcription-carte > header { align-items: center; }
+.sx .eq-transcription-infos { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 6px 12px; font-size: 14px; line-height: 1.45; }
+.sx .eq-transcription-infos dt { color: #737373; font-size: 13px; }
+.sx .eq-transcription-infos dd { min-width: 0; color: #171717; overflow-wrap: anywhere; }
+.sx .eq-transcription-empreinte { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.sx .eq-transcription-empreinte code { padding: 1px 6px; border-radius: 5px; background: #f5f5f5; color: #171717; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
+.sx .eq-transcription-empreinte .eq-aide { margin-top: 0; }
+.sx .eq-transcription-recherche { position: relative; }
+.sx .eq-transcription-recherche > svg { position: absolute; top: 50%; left: 10px; color: #737373; transform: translateY(-50%); pointer-events: none; }
+.sx .eq-transcription-recherche .eq-champ { width: 100%; padding-left: 30px; }
+.sx .eq-transcription-repliques { display: flex; flex-direction: column; }
+.sx .eq-transcription-repliques li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 8px; padding: 7px 0; border-bottom: 1px solid #f0f0f0; }
+.sx .eq-transcription-repliques li:last-child { border-bottom: 0; }
+.sx .eq-transcription-repliques li > b { padding-top: 2px; color: #737373; font-size: 12.5px; font-weight: 550; font-variant-numeric: tabular-nums; }
+.sx .eq-transcription-repliques strong { display: block; color: #171717; font-size: 13.5px; font-weight: 650; }
+.sx .eq-transcription-repliques p { color: #404040; font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; }
+
+/* ——— En tête du compte rendu : la transcription et les promesses du rendez-vous ——— */
+.sx .eq-cr-origines { gap: 8px; }
+.sx .eq-cr-origine { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; color: #404040; font-size: 14px; }
+.sx .eq-cr-origine > svg { flex: none; color: #737373; }
+.sx .eq-cr-origine .eq-aide { margin-top: 0; }
+.sx .eq-cr-promesses { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.sx .eq-cr-promesses strong { color: #171717; font-size: 13.5px; font-weight: 650; }
+.sx .eq-cr-promesses b { color: #737373; font-weight: 550; font-variant-numeric: tabular-nums; }
+
+/* ——— Le compte rendu suivi jusqu'au bout (04/12/2026) : repères, contrôle, plan d'action, mail tracé, compte à rebours ——— */
+.sx .eq-repere { display: inline-flex; align-items: center; margin: 0 2px; padding: 0 6px; border: 1px solid #e5e5e5; border-radius: 999px; background: #fff; color: #525252; font: inherit; font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.55; vertical-align: 1px; cursor: pointer; transition: border-color 120ms ease, background-color 120ms ease; }
+.sx .eq-repere:hover { border-color: #737373; }
+.sx .eq-repere:focus-visible { outline: 2px solid #737373; outline-offset: 2px; }
+.sx .eq-repere.is-trouvee { border-color: #bbf7d0; background: #f0fdf4; color: #15803d; }
+.sx .eq-repere.is-ailleurs { border-color: #fed7aa; background: #fff7ed; color: #c2410c; }
+.sx .eq-repere.is-introuvable { border-color: #fecdd3; background: #fff1f2; color: #f4001d; }
+.sx .eq-repere.is-sans_transcription { border-style: dashed; color: #737373; }
+.sx .eq-transcription-repliques li.is-cible { margin: 0 -8px; padding-right: 8px; padding-left: 8px; border-radius: 7px; background: #fff7ed; box-shadow: inset 3px 0 0 #f06a00; }
+
+.sx .eq-cr-rebours { display: inline-flex; align-items: center; gap: 5px; flex: none; padding: 3px 9px; border-radius: 999px; background: #f5f5f5; color: #171717; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sx .eq-cr-rebours > svg { color: #737373; }
+.sx .eq-cr-rebours.is-retard { background: #fff1f2; color: #f4001d; }
+.sx .eq-cr-rebours.is-retard > svg { color: #f4001d; }
+.sx .eq-bouton.is-bloque { border-color: #fecdd3; color: #a3a3a3; cursor: not-allowed; }
+.sx .eq-audit-sommaire span.is-bloque { color: #f4001d; }
+.sx .eq-audit-sommaire span.is-alerte { color: #c2410c; }
+.sx .eq-audit-sommaire span > b > svg { vertical-align: -1px; }
+
+.sx .eq-cr-controle.is-bloque { border-color: #fecdd3; }
+.sx .eq-cr-controle > header em.is-ok { color: #16a34a; }
+.sx .eq-cr-controle > header em.is-alerte { color: #c2410c; }
+.sx .eq-cr-controle > header em.is-bloque { color: #f4001d; font-weight: 600; }
+.sx .eq-cr-points { display: flex; flex-direction: column; }
+.sx .eq-cr-points > li { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 8px; padding: 8px 0; border-top: 1px solid #f0f0f0; }
+.sx .eq-cr-points > li:first-child { border-top: 0; padding-top: 2px; }
+.sx .eq-cr-points > li > i { width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: #d4d4d4; }
+.sx .eq-cr-points > li.is-ok > i { background: #16a34a; }
+.sx .eq-cr-points > li.is-alerte > i { background: #f06a00; }
+.sx .eq-cr-points > li.is-bloque > i { background: #f4001d; }
+.sx .eq-cr-points > li > div { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.sx .eq-cr-points > li > div > strong { font-size: 14px; }
+.sx .eq-cr-points > li > div > p { color: #525252; font-size: 13.5px; line-height: 1.5; }
+.sx .eq-cr-sous { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.sx .eq-cr-sous > li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; color: #404040; font-size: 13.5px; line-height: 1.45; }
+.sx .eq-cr-sous > li > span:first-child { flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; }
+.sx .eq-cr-sous > li.is-ok > span:first-child { color: #525252; }
+.sx .eq-cr-sous > li.is-bloque > span:first-child { color: #171717; font-weight: 550; }
+.sx .eq-cr-sous b { color: #737373; font-weight: 550; }
+.sx .eq-cr-sous small { color: #737373; font-size: 12.5px; }
+.sx .eq-cr-gestes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+.sx .eq-cr-plan > header .eq-bouton { flex: none; align-self: center; margin: -4px 0; }
+.sx .eq-cr-plan-lignes { display: flex; flex-direction: column; }
+.sx .eq-cr-plan-ligne { display: grid; grid-template-columns: 16px auto minmax(90px, 140px) minmax(0, 1fr) 140px auto; align-items: center; gap: 8px; padding: 7px 0; border-top: 1px solid #f0f0f0; }
+.sx .eq-cr-plan-ligne:first-child { border-top: 0; }
+.sx .eq-cr-plan-ligne .eq-case { margin-top: 0; }
+.sx .eq-cr-plan-ligne .eq-case.is-coche { border-color: #16a34a; background: #16a34a; color: #fff; }
+.sx .eq-cr-plan-ligne .eq-champ { min-width: 0; padding-top: 5px; padding-bottom: 5px; font-size: 14px; }
+.sx .eq-cr-plan-ligne.is-fait .eq-cr-quoi { color: #737373; text-decoration: line-through; }
+.sx .eq-cr-cote .eq-filtre { padding: 3px 9px; }
+.sx .eq-cr-plan-fin { display: flex; align-items: center; justify-content: flex-end; gap: 6px; min-width: 0; }
+.sx .eq-cr-plan-fin small { color: #737373; font-size: 12.5px; white-space: nowrap; }
+.sx .eq-cr-plan-fin small.is-retard { color: #f4001d; font-weight: 600; }
+.sx .eq-cr-plan-fin small.is-prochaine { color: #16a34a; font-weight: 600; }
+@media (max-width: 900px) {
+  .sx .eq-cr-plan-ligne { grid-template-columns: 16px auto minmax(0, 1fr); }
+  .sx .eq-cr-quoi, .sx .eq-cr-date, .sx .eq-cr-plan-fin { grid-column: 2 / -1; }
+  .sx .eq-cr-plan-fin { justify-content: flex-start; }
+}
+
+.sx .eq-cr-objet { display: flex; align-items: baseline; gap: 8px; color: #171717; font-size: 14px; font-weight: 550; }
+.sx .eq-cr-objet > span { flex: none; color: #737373; font-size: 13px; font-weight: 500; }
+.sx .eq-cr-defauts { display: flex; flex-direction: column; gap: 4px; padding: 8px 12px; border-radius: 7px; background: #fff7ed; color: #9a3412; font-size: 13.5px; line-height: 1.45; }
+.sx .eq-cr-defauts > li { display: flex; align-items: baseline; gap: 6px; }
+.sx .eq-cr-defauts > li > svg { flex: none; align-self: center; }
+.sx .eq-cr-parti { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; color: #15803d; font-size: 14px; font-weight: 550; }
+.sx .eq-cr-parti-etiquette { color: #16a34a !important; font-weight: 600; }
+.sx .eq-cr-empreinte { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; color: #737373; font-size: 13px; }
+.sx .eq-cr-empreinte code { padding: 1px 6px; border-radius: 5px; background: #f5f5f5; color: #171717; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
+.sx .eq-cr-reponse { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.sx .eq-cr-reponse blockquote { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.sx .eq-cr-bloc.is-retard { border-color: #fecdd3; }
+.sx .eq-cr-afaire { display: flex; flex-direction: column; }
+.sx .eq-cr-afaire > li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto 28px; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid #f0f0f0; }
+.sx .eq-cr-afaire > li:first-child { border-top: 0; }
+.sx .eq-cr-afaire-corps { display: flex; flex-direction: column; gap: 1px; min-width: 0; cursor: pointer; }
+.sx .eq-cr-afaire-corps:hover strong { text-decoration: underline; }
+.sx .eq-cr-afaire-corps strong { color: #171717; font-size: 14px; font-weight: 600; }
+.sx .eq-cr-afaire-corps small { overflow: hidden; color: #737373; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.sx .eq-cr-etape { color: #171717; font-size: 13.5px; font-weight: 550; white-space: nowrap; }
+.sx .eq-cr-etape small { color: #737373; font-weight: 450; }
+.sx .eq-cr-compte { padding: 2px 9px; border-radius: 999px; background: #f5f5f5; color: #171717; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sx .eq-cr-afaire > li.is-retard .eq-cr-compte { background: #fff1f2; color: #f4001d; }
+@media (max-width: 760px) {
+  .sx .eq-cr-afaire > li { grid-template-columns: minmax(0, 1fr) auto; }
+  .sx .eq-cr-etape { grid-column: 1; }
+}
+
+/* Le rappel du compte rendu sur la fiche : une pastille dans l'en-tête (05/12/2026), cliquable. */
+.sx .eq-cr-pastille { display: inline-flex; align-items: center; gap: 6px; flex: 0 1 auto; min-width: 0; height: 24px; padding: 0 9px; border: 1px solid #e5e5e5; border-radius: 999px;
+  background: #fafafa; color: #404040; font-size: 13px; font-weight: 550; line-height: 1; cursor: pointer; transition: border-color 120ms ease; }
+.sx .eq-cr-pastille > svg { flex: none; color: #737373; }
+.sx .eq-cr-pastille > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sx .eq-cr-pastille > u { flex: none; text-decoration-color: currentColor; text-underline-offset: 2px; }
+.sx .eq-cr-pastille:hover { border-color: #a3a3a3; }
+.sx .eq-cr-pastille:focus-visible { outline: 2px solid #737373; outline-offset: 2px; }
+.sx .eq-cr-pastille.is-retard { border-color: #fecdd3; background: #fff1f2; color: #9f1239; }
+.sx .eq-cr-pastille.is-retard > svg { color: #f4001d; }
+.sx .eq-cr-pastille.is-retard:hover { border-color: #f4001d; }
+.sx .sb-record-name { min-width: 0; }
+/* Le nom passe avant la pastille : c'est elle qui raccourcit. Fenêtre étroite : son geste passe dans l'infobulle. */
+.sx .sb-record-name > strong, .sx .sb-record-name > .platform-status { flex: none; }
+@media (max-width: 1100px) {
+  .sx .eq-cr-pastille > u { display: none; }
+}
+.sx .eq-cr-bloc .eq-carte-tete { flex-wrap: wrap; row-gap: 2px; }
+.sx .eq-cr-bloc .eq-carte-tete h3 { flex: 0 1 auto; }
+.sx .eq-cr-bloc .eq-carte-note { min-width: 0; white-space: normal; }
+
+/* « Prêts pour la R2 » en tête de la page Réponses et démo (05/12, coquille d'espace2 : la barre d'étape n'est plus rendue) */
+.sx .eq-porte-r2-place { flex: none; border-bottom: 1px solid #e5e5e5; }
+.sx .eq-porte-r2-tete { display: flex; padding: 10px 16px; }

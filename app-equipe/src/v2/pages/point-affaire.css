@@ -1,0 +1,18 @@
+/* Le point sur l'affaire (src/v2/pages/PointAffaire.tsx) : la page « Point du matin » d'espace2, dont les règles
+   v2-pm-* (../espace2/espace2.css, client.css) restent intactes. Ici, seulement le placement, comme eq-mep.css pour le
+   point de la semaine : aucune couleur, police, bordure, rayon, fond ni ombre de plus. */
+.v2 .dal .eq-pa .v2-pm-grille {
+  margin-top: 12px;
+}
+/* les gestes de la page (« Fait », « Reçu », « C'est fait ») sont des boutons : ils ont l'air des liens du Point du matin */
+.v2 .dal .eq-pa button.v2-pm-action {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+/* le lien du pied d'« À qui est la balle » reste visible, sans attendre le survol d'une ligne (comme eq-mep.css) */
+.v2.oc .eq-pa .v2-pm-action[data-toujours] {
+  opacity: 1;
+}

@@ -1,0 +1,7 @@
+/* Lot 5 (06/12/2026) : les seules retouches de la page « Les huit chiffres » (ChiffresEquipe.tsx) sur le Pilotage de
+   Tamila (tamp.css, tamp-pilotage.css, recopiés sans retouche). Une option de « Noter » qui attend sa table (base/035)
+   se lit grisée. */
+.v2 .tamp .tamp-menu-option[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.6;
+}

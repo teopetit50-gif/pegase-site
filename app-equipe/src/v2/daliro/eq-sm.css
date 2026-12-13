@@ -1,0 +1,87 @@
+/* Le suivi mensuel (./SuiviMensuelEquipe.tsx) : seulement le placement des pages d'espace2 qu'il reprend (le cycle de
+   Linear, ../lin/linear-cycle.css ; le projet de Linear, ../lin/lin.css et ../offload/offload.css ; les rapports,
+   ../lin/plain-rapports.css ; My issues de Lorani, ../lorani/lor-viser.css ; la carte au milieu, dal-mes.css,
+   detail-demande.css et eq-mep.css). Couleurs, polices, bordures et fonds viennent tous de ces feuilles : ici, rien que
+   des marges, des grilles, des largeurs (contrôle partagé : recette-commune/controle-espace2.py). */
+
+/* ——— les petits formulaires des menus de Linear (interlocuteur, abonnement) : deux sections du menu (lin.css), le
+   titre en texte d'aide (v2-aide), l'étiquette et le champ d'espace2 (v2-libelle, v2-champ) ——— */
+.v2 .lin .eq-sm-dialogue {
+  display: grid;
+}
+.v2 .lin .eq-sm-dialogue-champs {
+  display: grid;
+  gap: 10px;
+  padding-bottom: 10px;
+}
+.v2 .lin .eq-sm-dialogue-champs button[type="submit"] {
+  justify-self: end;
+}
+
+/* ——— Améliorations et demandes : My issues de Lorani, dans la fiche (pas en plein écran) ——— */
+.v2 .lor-av.eq-sm-av {
+  min-height: 0;
+}
+/* la ligne d'ajout d'un groupe : le champ des menus de Lorani (lor.css, .lor-menu-champ) prend la place du titre */
+.v2 .lor-av .eq-sm-av-ajout .lor-menu-champ {
+  grid-column: identifier / end-padding;
+  min-width: 0;
+}
+/* les puces (origine, montant, date) restent entières, c'est le titre qui se coupe */
+.v2 .lor-av.eq-sm-av .lor-av-puces {
+  flex-shrink: 0;
+}
+
+/* ——— dans la carte au milieu (rendue hors de la page : sans .dal) ——— */
+/* une mesure : le problème, ses heures du mois, sa source */
+.eq-sm-mesure > span:first-child {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.eq-sm-mesure input:last-child {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+}
+.eq-sm-ajouter {
+  align-self: flex-start;
+  margin-top: 8px;
+}
+/* les textes ternes (v2-det-vide, detail-demande.css) : un peu d'air dessous */
+.eq-sm-rien {
+  margin: 0 0 8px;
+}
+/* les notes du point : l'étiquette au-dessus de la zone de texte (v2-det-champ v2-det-champ--multi) */
+.eq-sm-notes {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  margin-top: 8px;
+}
+.eq-sm-notes > span:first-child {
+  width: auto;
+}
+
+/* ——— La santé : la page d'un projet de Linear ; « Interlocuteur » et « Ce qu'il paie » sont plus longs que les
+   étiquettes de Linear (77 px) ——— */
+.v2 .eq-sm-projet .lin-projet-etiquette {
+  width: 96px;
+}
+
+/* ——— Le mois : quand la fiche est étroite (1024 px), le fil du cycle reste sur une ligne et les boutons passent
+   dessous ; l'en-tête grandit avec eux ——— */
+.v2 .eq-sm-cycle .lin-tete {
+  flex-wrap: wrap;
+  row-gap: 6px;
+  height: auto;
+  min-height: 44px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+.v2 .eq-sm-cycle .lin-fil-equipe,
+.v2 .eq-sm-cycle .lcy-fil-lien {
+  white-space: nowrap;
+}

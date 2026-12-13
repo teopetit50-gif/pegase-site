@@ -1,0 +1,915 @@
+/* ——— La coquille d'efferd (dashboard-12), refonte du 12/12/2026 ———
+   Relevé : docs/app-equipe/refonte-efferd/RELEVE-EFFERD-2026-12-12.md, § 4 (barre latérale « inset » de shadcn « nova ») ;
+   mesures au getComputedStyle (mesures-*-1440.json, etats-*.json) :
+   - barre de 256 px, padding 8 ; repliée en icônes : 64 px (48 + 16), transition de largeur 0,2 s linéaire ;
+   - en-tête h48 : logo et bouton de repli (fantômes 32 × 32, rayon 10) ; recherche 224 × 32, padding 8 2 8 8, rayon 8 ;
+   - groupes padding 8, étiquette h32 12 px / 300 / +0,6 px ; lignes h32 padding 8 gap 8 rayon 8, 14 px / 400 ;
+     inactive `muted-foreground`, active et survol sur `sidebar-accent` (le texte actif passe en `foreground`) ;
+   - carte « What's new? » : padding 12 12 4, gap 8, rayon 10, `shadow-xs` (+ anneau `border` à 30 % en clair) ;
+   - pied : lignes « sm » h28 12 px ; bouton du compte h32, avatar 16 px ;
+   - panneau principal : marge 8 8 8 0, rayon 14, fond `--surface`, `shadow-xs` ; intérieur padding 16 ;
+   - sous 768 px : en-tête collant h56, `border-b`, fond `background` à 80 % + flou, padding 0 16 ; feuille de 288 px.
+   Les icônes sont celles de Lucide au trait 2, comme la référence. */
+
+.ef-coquille {
+  font-family: var(--ef-sans);
+  color: var(--ef-foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.ef-coquille svg.lucide,
+.v2-jetons svg.lucide,
+.ef-infobulle svg.lucide {
+  stroke-width: 2;
+}
+
+/* ══ La disposition ═════════════════════════════════════════════════════ */
+.ef-app {
+  display: flex;
+  min-height: 100dvh;
+  background: var(--ef-sidebar);
+}
+.ef-app > .ef-barre {
+  display: none;
+}
+@media (min-width: 768px) {
+  .ef-app > .ef-barre {
+    display: block;
+    flex: none;
+    position: sticky;
+    top: 0;
+    width: 256px;
+    height: 100dvh;
+    padding: 8px;
+    box-sizing: border-box;
+    transition: width 0.2s linear;
+  }
+  .ef-app[data-barre="repliee"] > .ef-barre {
+    width: 64px;
+  }
+}
+
+/* le panneau principal (sidebar-inset) */
+.ef-inset {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--ef-surface);
+  /* les tableaux se règlent sur la largeur du panneau, pas de l'écran */
+  container-type: inline-size;
+  container-name: principale;
+  /* le panneau tient dans la fenêtre : l'écran défile dedans, comme l'ancienne colonne (WhatsApp et l'agenda
+     comptent sur cette hauteur fixe) */
+  height: 100dvh;
+  overflow: hidden;
+}
+@media (min-width: 768px) {
+  .ef-inset {
+    margin: 8px 8px 8px 0;
+    border-radius: var(--ef-r-xl);
+    box-shadow: var(--ef-ombre-xs);
+    height: calc(100dvh - 16px);
+  }
+}
+
+/* ══ La barre latérale ══════════════════════════════════════════════════ */
+.ef-barre-int {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  color: var(--ef-foreground);
+  font-size: 14px;
+  line-height: 20px;
+}
+.ef-barre-entete {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 8px 8px;
+}
+.ef-barre-haut {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+}
+.ef-barre-contenu {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  scrollbar-width: none;
+}
+.ef-barre-contenu::-webkit-scrollbar {
+  display: none;
+}
+.ef-barre-pied {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+}
+
+/* les groupes : « Plateforme », « Système » */
+.ef-groupe {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+  box-sizing: border-box;
+}
+.ef-groupe-titre {
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: var(--ef-r-md);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  color: color-mix(in oklab, var(--ef-foreground) 70%, transparent);
+  transition: margin 0.2s linear, opacity 0.2s linear;
+}
+.ef-menu {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ef-menu-item {
+  position: relative;
+}
+
+/* une ligne de la barre (sidebar-menu-button, taille « default ») */
+.ef-menu-bouton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 32px;
+  padding: 8px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--ef-r-md);
+  background: transparent;
+  color: var(--ef-muted-foreground);
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  transition: width 0.1s linear, height 0.1s linear, padding 0.1s linear;
+}
+.ef-menu-bouton > svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+.ef-menu-bouton:hover,
+.ef-menu-bouton[data-pressed],
+.ef-menu-bouton[aria-expanded="true"] {
+  background: var(--ef-sidebar-accent);
+}
+.ef-menu-bouton[data-actif],
+.ef-menu-bouton[aria-current="page"] {
+  background: var(--ef-sidebar-accent);
+  color: var(--ef-sidebar-accent-foreground);
+  font-weight: 400; /* relevé : la ligne active garde 14 px / 400, seul le fond change */
+}
+.ef-menu-bouton:focus-visible,
+.ef-sous-bouton:focus-visible,
+.ef-groupe-titre:focus-visible {
+  box-shadow: 0 0 0 2px var(--ef-ring);
+}
+.ef-menu-libelle {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: clip;
+}
+.ef-menu-bouton--sm {
+  height: 28px;
+  font-size: 12px;
+  line-height: 16px;
+}
+.ef-menu-bouton--lg {
+  height: 48px;
+}
+
+/* la recherche (bouton de la barre qui ouvre la palette ⌘K) */
+.ef-recherche {
+  padding: 8px 2px 8px 8px;
+  background: var(--ef-carte-barre);
+  box-shadow: var(--ef-ombre-xs);
+}
+html[data-v2-theme="light"] .ef-recherche {
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--ef-border) 30%, transparent), var(--ef-ombre-xs);
+}
+.ef-recherche:hover,
+.ef-recherche[data-pressed] {
+  background: var(--ef-carte-barre);
+}
+.ef-recherche-texte {
+  color: var(--ef-muted-foreground);
+}
+.ef-kbds {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+  margin-left: auto;
+}
+.ef-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  min-width: 20px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  border-radius: 5px;
+  background: var(--ef-muted);
+  color: var(--ef-muted-foreground);
+  font-family: var(--ef-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  pointer-events: none;
+  user-select: none;
+}
+.ef-recherche .ef-kbds {
+  margin-right: 4px;
+}
+
+/* la portée (bouton « lg » : avatar carré, nom, détail, chevrons) */
+.ef-groupe--portee {
+  padding-bottom: 0;
+}
+.ef-portee {
+  color: var(--ef-foreground);
+  padding: 8px;
+}
+.ef-portee-textes {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  line-height: 1.25;
+}
+.ef-portee-nom {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ef-portee-detail {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ef-muted-foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ef-chevrons {
+  flex: none;
+  margin-left: auto;
+  color: var(--ef-muted-foreground);
+}
+
+/* les avatars (Avatar de shadcn : rond, repli `muted`) */
+.ef-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--ef-muted);
+  color: var(--ef-muted-foreground);
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 400;
+  overflow: hidden;
+}
+.ef-avatar--4 {
+  width: 16px;
+  height: 16px;
+  font-size: 10px;
+}
+.ef-avatar--8 {
+  width: 32px;
+  height: 32px;
+  font-size: 14px;
+}
+.ef-avatar--carre {
+  border-radius: var(--ef-r-md);
+  background: var(--ef-primary);
+  color: var(--ef-primary-foreground);
+  font-size: 12px;
+  font-weight: 600;
+}
+.ef-avatar--carre svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* les pages de la section ouverte (sidebar-menu-sub) */
+.ef-sous-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  margin: 0 14px;
+  padding: 2px 10px;
+  list-style: none;
+  border-left: 1px solid var(--ef-border);
+  transform: translateX(1px);
+}
+.ef-sous-titre {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  padding: 4px 8px 0;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  color: color-mix(in oklab, var(--ef-foreground) 70%, transparent);
+}
+.ef-sous-bouton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: var(--ef-r-md);
+  color: var(--ef-muted-foreground);
+  font-size: 14px;
+  line-height: 20px;
+  text-decoration: none;
+  outline: none;
+  transform: translateX(-1px);
+}
+.ef-sous-bouton:hover {
+  background: var(--ef-sidebar-accent);
+  color: var(--ef-foreground);
+}
+.ef-sous-bouton[aria-current="page"] {
+  background: var(--ef-sidebar-accent);
+  color: var(--ef-sidebar-accent-foreground);
+  font-weight: 500;
+}
+/* une page du client pas encore rangée (data-vide) garde l'apparence des autres lignes inactives, en muted-foreground :
+   la référence n'a pas de gris plus pâle qui se lise encore (à 60 % d'opacité, 2,25:1, relevé du 12/12) ; son
+   infobulle et la page elle-même disent qu'elle n'est pas encore rangée */
+.ef-sous-bouton[data-bientot] {
+  cursor: default;
+  opacity: 0.5;
+}
+.ef-sous-bouton[data-bientot]:hover {
+  background: transparent;
+  color: var(--ef-muted-foreground);
+}
+.ef-tronque {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* le compteur d'une page (sidebar-menu-badge) */
+.ef-compteur {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  height: 20px;
+  min-width: 20px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  border-radius: var(--ef-r-md);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ef-foreground);
+}
+.ef-a-venir {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ef-muted-foreground);
+}
+
+/* la carte « What's new? » : ici, les alertes */
+.ef-carte-nouveau {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 12px 4px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: var(--ef-r-lg);
+  background: var(--ef-carte-barre);
+  box-shadow: var(--ef-ombre-xs);
+  transition: opacity 0.2s linear;
+}
+html[data-v2-theme="light"] .ef-carte-nouveau {
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--ef-border) 30%, transparent), var(--ef-ombre-xs);
+}
+.ef-carte-nouveau-titre {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0 8px;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 300;
+  color: var(--ef-muted-foreground);
+}
+.ef-carte-nouveau-liste {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.ef-carte-nouveau-trait {
+  position: absolute;
+  top: 16px;
+  bottom: 16px;
+  left: 14.5px;
+  border-left: 1px dashed var(--ef-border);
+}
+.ef-carte-nouveau-item {
+  position: relative;
+  justify-content: space-between;
+  width: 100%;
+  padding-left: 12px;
+  font-weight: 400;
+  color: var(--ef-muted-foreground);
+}
+.ef-carte-nouveau-item > .ef-carte-nouveau-corps {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+.ef-carte-nouveau-point {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--ef-muted-foreground);
+  box-shadow: 0 0 0 4px var(--ef-carte-barre);
+}
+.ef-carte-nouveau-fleche {
+  display: none;
+  flex: none;
+  width: 12px !important;
+  height: 12px !important;
+  color: var(--ef-muted-foreground);
+}
+.ef-carte-nouveau-item:hover .ef-carte-nouveau-fleche {
+  display: block;
+}
+.ef-carte-nouveau-vide {
+  margin: 0;
+  padding: 6px 8px 10px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ef-muted-foreground);
+}
+
+/* le bouton du compte */
+.ef-compte {
+  color: var(--ef-muted-foreground);
+}
+.ef-compte .ef-avatar--4 {
+  font-size: 12px;
+}
+.ef-compte-nom {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ef-compte-entete {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--ef-border);
+  margin: -4px -4px 4px;
+}
+.ef-compte-textes {
+  display: grid;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+.ef-compte-textes strong {
+  font-weight: 500;
+  color: var(--ef-foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ef-compte-textes small {
+  font-size: 14px;
+  color: var(--ef-muted-foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ef-pastille-alerte {
+  position: absolute;
+  top: 6px;
+  left: 18px;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ef-red);
+  box-shadow: 0 0 0 2px var(--ef-sidebar);
+}
+.ef-seul-replie {
+  display: none;
+}
+
+/* ══ La barre repliée en icônes ═════════════════════════════════════════ */
+.ef-barre-int[data-replie] .ef-barre-entete {
+  padding: 0 8px 8px;
+}
+.ef-barre-int[data-replie] .ef-barre-haut {
+  flex-direction: column;
+  height: auto;
+  min-height: 48px;
+  justify-content: center;
+}
+.ef-barre-int[data-replie] .ef-logo {
+  display: none;
+}
+.ef-barre-int[data-replie] .ef-menu-bouton {
+  width: 32px;
+  height: 32px;
+  padding: 8px;
+  overflow: hidden;
+}
+.ef-barre-int[data-replie] .ef-menu-bouton--lg {
+  padding: 0;
+  justify-content: center;
+}
+.ef-barre-int[data-replie] :is(.ef-menu-libelle, .ef-kbds, .ef-chevrons, .ef-portee-textes) {
+  display: none;
+}
+.ef-barre-int[data-replie] .ef-groupe-titre {
+  margin-top: -32px;
+  opacity: 0;
+  pointer-events: none;
+}
+.ef-barre-int[data-replie] .ef-recherche {
+  background: transparent;
+  box-shadow: none;
+}
+.ef-barre-int[data-replie] .ef-recherche:hover {
+  background: var(--ef-sidebar-accent);
+}
+.ef-barre-int[data-replie] .ef-barre-contenu {
+  overflow: hidden;
+}
+.ef-barre-int[data-replie] .ef-carte-nouveau {
+  display: none;
+}
+.ef-barre-int[data-replie] .ef-seul-replie {
+  display: block;
+}
+
+/* l'infobulle (Tooltip de shadcn : fond `foreground`, rayon 8, padding 6 12, 12 px, flèche losange de 10 px) */
+.ef-infobulle {
+  position: fixed;
+  z-index: 200;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 320px;
+  width: max-content;
+  padding: 6px 12px;
+  border-radius: var(--ef-r-md);
+  background: var(--ef-foreground);
+  color: var(--ef-background);
+  font-family: var(--ef-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  pointer-events: none;
+  animation: ef-infobulle-entree 0.15s ease;
+}
+.ef-infobulle::before {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--ef-foreground);
+  transform: rotate(45deg);
+}
+.ef-infobulle[data-cote="droite"] {
+  transform: translateY(-50%);
+}
+.ef-infobulle[data-cote="droite"]::before {
+  left: -3px;
+  top: calc(50% - 5px);
+}
+.ef-infobulle[data-cote="bas"] {
+  transform: translateX(-50%);
+}
+.ef-infobulle[data-cote="bas"]::before {
+  top: -3px;
+  left: calc(50% - 5px);
+}
+.ef-infobulle[data-cote="haut"] {
+  transform: translate(-50%, -100%);
+}
+.ef-infobulle[data-cote="haut"]::before {
+  bottom: -3px;
+  left: calc(50% - 5px);
+}
+@keyframes ef-infobulle-entree {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ══ L'en-tête du panneau ═══════════════════════════════════════════════ */
+.ef-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex: none;
+  padding: 16px 16px 0;
+}
+.ef-entete-gauche {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.ef-entete-droite {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.ef-titre {
+  margin: 0 0 0 4px;
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--ef-foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ef-groupe-boutons {
+  display: flex;
+  align-items: stretch;
+}
+.ef-groupe-boutons > .ef-btn:first-child {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.ef-groupe-boutons > .ef-btn:last-child {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+.ef-groupe-boutons > .ef-btn + .ef-btn {
+  position: relative;
+}
+.ef-groupe-boutons > .ef-btn + .ef-btn::before {
+  /* le séparateur du groupe (ButtonGroupSeparator) : 1 px `input` */
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--ef-input);
+}
+.ef-btn--assistant {
+  padding: 0 10px 0 8px;
+  gap: 6px;
+}
+.ef-contenu {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* l'en-tête du mobile (sous 768 px) */
+.ef-entete-mobile {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  height: 56px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--ef-border);
+  background: color-mix(in oklab, var(--ef-background) 80%, transparent);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.ef-entete-mobile-titre {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ef-seul-mobile {
+  display: none !important;
+}
+@media (min-width: 768px) {
+  .ef-entete-mobile {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .ef-seul-mobile {
+    display: inline-flex !important;
+  }
+  .ef-entete {
+    padding: 16px 16px 0;
+  }
+  .ef-entete-gauche > .ef-btn {
+    display: none;
+  }
+  .ef-titre {
+    margin-left: 0;
+  }
+}
+
+/* la feuille du mobile (Sheet, côté gauche, 288 px, fond `card`, `shadow-lg`) */
+.v2-voile.ef-voile {
+  background: var(--ef-voile-fenetre);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.v2-tiroir.ef-feuille {
+  width: min(288px, 88vw);
+  background: var(--ef-carte-barre);
+  box-shadow: var(--ef-ombre-lg);
+}
+.ef-barre--feuille {
+  height: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+  outline: none;
+  font-family: var(--ef-sans);
+}
+/* relevé de la feuille à 390 px en sombre : fond 0.205, ligne active 0.269 (`accent`) ; pas de raccourci ⌘ K au doigt */
+html:not([data-v2-theme="light"]) .ef-barre--feuille { --ef-sidebar-accent: var(--ef-accent); }
+.ef-barre--feuille .ef-recherche .ef-kbds { display: none; }
+
+/* ══ Les écrans dans le panneau ═════════════════════════════════════════
+   Ils remplissent le panneau sous l'en-tête et défilent eux-mêmes, comme dans l'ancienne colonne (la vue WhatsApp
+   du Mac et l'agenda comptent sur cette hauteur fixe). */
+.eq-v2.ef-coquille .eq-ecran {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  overflow-y: auto;
+  color: var(--ef-foreground);
+}
+
+/* une ligne de la carte des alertes garde la couleur `muted-foreground` au survol (mesuré : survol-whatsNewItem) */
+.ef-carte-nouveau-item:hover,
+.ef-carte-nouveau-item[aria-expanded="true"] {
+  color: var(--ef-muted-foreground);
+}
+
+/* « .v2 a » (espace2) donne aux liens la couleur héritée : les liens de la barre reprennent la leur */
+.ef-barre-int a.ef-menu-bouton,
+.ef-barre-int a.ef-sous-bouton,
+.ef-barre-int a.ef-carte-nouveau-item {
+  color: var(--ef-muted-foreground);
+}
+.ef-barre-int a.ef-menu-bouton:is([data-actif], [aria-current="page"]),
+.ef-barre-int a.ef-sous-bouton:is(:hover, [aria-current="page"]) {
+  color: var(--ef-sidebar-accent-foreground);
+}
+.ef-carte-nouveau-item {
+  text-align: left;
+}
+
+/* 13/12/2026 : l'intertitre d'un groupe du sous-menu est un lien vers sa première page */
+.ef-sous-titre-lien {
+  color: inherit;
+  text-decoration: none;
+  border-radius: 4px;
+}
+.ef-sous-titre-lien:hover {
+  color: var(--ef-foreground);
+}
+.ef-sous-titre-lien:focus-visible {
+  outline: 2px solid var(--ef-ring);
+  outline-offset: 2px;
+}
+
+/* 13/12/2026 : la fenêtre du Mac pose ses trois boutons (fermer, réduire, agrandir) en haut à gauche, à 13, 33 et 53 px
+   (mac/OmegaEquipe.swift) : l'en-tête de la barre descend pour leur laisser la place, comme le rail de l'ancien dessin */
+.eq-natif .ef-barre-entete,
+.eq-natif .ef-barre-int[data-replie] .ef-barre-entete {
+  padding-top: 40px;
+}
+.eq-natif .ef-entete,
+.eq-natif .ef-barre-entete {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ——— Les pages d'une section, en onglets sous l'en-tête (13/12/2026 au soir) ———
+   La barre n'a plus qu'une ligne par section (Teo : « il faut l'essentiel ») ; ses autres pages sont ici, au dessin
+   des onglets « line » de la référence : texte de 14 px, l'onglet ouvert souligné de 2 px. */
+.ef-onglets-section {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  flex: none;
+  min-width: 0;
+  height: 40px;
+  margin: 8px 16px 0;
+  border-bottom: 1px solid var(--ef-border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ef-onglets-section::-webkit-scrollbar {
+  display: none;
+}
+.ef-onglet-section {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding: 0 10px;
+  border-radius: var(--ef-r-md);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--ef-muted-foreground);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.ef-onglet-section:hover,
+.ef-onglet-section[data-actif] {
+  color: var(--ef-foreground);
+}
+.ef-onglet-section[data-actif]::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--ef-foreground);
+}
+.ef-onglet-section:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--ef-ring);
+}

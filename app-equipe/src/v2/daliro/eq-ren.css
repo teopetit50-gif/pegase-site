@@ -1,0 +1,5 @@
+/* Lot 5 (06/12/2026) : les seules retouches de la fiche d'un renfort (FicheRenfort.tsx) sur la fiche d'un intervenant
+   de Daliro (dal-ticket.css, recopiée sans retouche). Pas de couleur d'état : les icônes d'état restent grises. */
+.v2 .dal .eq-ren .dal-tk-statut[data-etat] {
+  color: var(--dal-t3);
+}
