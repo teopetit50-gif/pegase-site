@@ -9,6 +9,12 @@ import { Button } from "@/components/ui/button";
 import { googleSansAccueil } from "@/app/_polices/google-sans-accueil";
 import "./charte/charte.css";
 import { GROUPES, NB_RANGEES, enColonnes, type Entree } from "@/lib/menu";
+import LienLangue from "@/components/LienLangue";
+// en:retirer-debut
+/* 14/12/2026 — les pages /en/* reçoivent la copie anglaise de cet en-tête
+   (générée par outils/en/traduire.mjs, qui retire ce bloc de la copie). */
+import HeaderEn from "@/components/en/Header";
+// en:retirer-fin
 
 /* 22/07 — le pégase (SVG d'après l'icône « pegasus » de Skoll, game-icons.net,
    CC BY 3.0) est retiré du header ET du footer à la demande de Teo. Le crédit
@@ -52,7 +58,11 @@ const LIENS_BARRE: [string, string][] = [
 
 export default function Header() {
   const chemin = usePathname();
-  if (chemin === "/") return null;
+  /* 14/12 — « /en » : l'accueil anglais porte sa propre barre (SxNav), comme « / » */
+  if (chemin === "/" || chemin === "/en") return null;
+  // en:retirer-debut
+  if (chemin.startsWith("/en/")) return <HeaderEn />;
+  // en:retirer-fin
   return <HeaderDuSite />;
 }
 
@@ -279,6 +289,8 @@ function HeaderDuSite() {
           {/* 26/11/2026 — les deux boutons de la barre de l'accueil : des
               liens à chevron (Button « link »), plus les boutons blancs. */}
           <div className="hidden items-center gap-3 desktop-sm:flex">
+            {/* 14/12/2026 — le lien vers la version anglaise (ou française) */}
+            <LienLangue className="inline-flex min-h-11 cursor-pointer items-center font-tight text-[15px] tracking-[-0.2px] whitespace-nowrap text-black/55 transition-colors duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#121212] [@media(hover:hover)_and_(pointer:fine)]:hover:text-black" />
             <Button asChild variant="link">
               <Link href="/contact">
                 Parler à l&apos;équipe
@@ -599,6 +611,7 @@ function HeaderDuSite() {
             {/* 14/09 — était un <a> brut : le seul du menu, donc le seul
                 bouton qui rechargeait tout le site au lieu de changer de
                 page. Il rejoint ses voisins en <Link>. */}
+            <LienLangue className="flex min-h-11 w-full items-center justify-center text-[15px] text-black/55 transition-colors hover:text-black" />
             <Link
               href="/contact"
               onClick={() => setOpen(false)}

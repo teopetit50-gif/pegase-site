@@ -8,6 +8,7 @@ import { ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SxMotSymbole from "../SxMotSymbole";
 import SxRegles from "../SxRegles";
+import LienLangue from "@/components/LienLangue";
 
 export default function SxPied() {
   return (
@@ -200,10 +201,12 @@ export default function SxPied() {
             </div>
           </div>
         </div>
-        <div className={"flex justify-center p-3"}>
+        <div className={"flex items-center justify-center gap-4 p-3"}>
           <p className={"text-xs opacity-55"}>
             {"© 2026 Omega. Tous droits réservés."}
           </p>
+          {/* 14/12/2026 — le lien vers l'autre langue */}
+          <LienLangue className={"text-xs opacity-55 transition-opacity hover:opacity-100"} />
         </div>
       </div>
       <div className={"sgf-mark"}>

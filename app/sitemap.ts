@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { FAMILLES, POSTS } from "@/lib/content";
 import { SECTEURS } from "@/lib/secteurs";
 import { SITE_URL } from "@/lib/site";
+import { existeEnAnglais, versAnglais } from "@/lib/langues";
 
 /* ══════════════════════════════════════════════════════════════════════
    /sitemap.xml (30/07/2026)
@@ -100,10 +101,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
     frequence: "monthly" as const,
   }));
 
-  return [...fixes, ...moteurs, ...secteurs, ...articles].map((e) => ({
-    url: `${SITE_URL}${e.url}`,
-    lastModified: maj,
-    changeFrequency: e.frequence,
-    priority: e.priorite,
-  }));
+  /* 14/12/2026 — la version anglaise (omegaai.fr/en). Chaque page qui
+     existe dans les deux langues est déclarée deux fois, et chacune porte
+     les adresses des deux versions (hreflang) : Google sert la française
+     aux francophones et l'anglaise aux autres. */
+  return [...fixes, ...moteurs, ...secteurs, ...articles].flatMap((e) => {
+    const base = {
+      lastModified: maj,
+      changeFrequency: e.frequence,
+      priority: e.priorite,
+    };
+    if (!existeEnAnglais(e.url)) return [{ url: `${SITE_URL}${e.url}`, ...base }];
+    const fr = `${SITE_URL}${e.url}`;
+    const en = `${SITE_URL}${versAnglais(e.url)}`;
+    const alternates = { languages: { "fr-FR": fr, en, "x-default": fr } };
+    return [
+      { url: fr, ...base, alternates },
+      { url: en, ...base, alternates },
+    ];
+  });
 }

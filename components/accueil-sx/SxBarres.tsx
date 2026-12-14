@@ -225,8 +225,12 @@ export default function SxBarres({ categories }: { categories: CategorieBarres[]
     }
   }, [montre, survol, pas, largeur]);
 
+  // en:retirer-debut
   const euros = (v: number) => v.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
   const pourcent = (v: number) => v.toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " %";
+  // en:retirer-fin
+  // en:ajouter const euros = (v: number) => "€" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  // en:ajouter const pourcent = (v: number) => v.toLocaleString("en-US", { maximumFractionDigits: 1 }) + "%";
   /* au-dessus de la ligne visée, ses barres se soulèvent depuis le centre */
   const soulevees = visee ? barres.map((b, i) => ({ b, i })).filter(({ b }) => b.ligne === survol && !b.repere) : [];
   const milieu = soulevees.length ? (soulevees[0].i + soulevees[soulevees.length - 1].i) / 2 : 0;

@@ -47,7 +47,10 @@ export async function generateMetadata({
   return {
     title: `${post.title} | Omega.AI`,
     description: post.excerpt,
+    // en:retirer-debut
     alternates: { canonical: `/blog/${slug}` },
+    // en:retirer-fin
+    // en:ajouter alternates: { canonical: `/en/blog/${slug}` },
   };
 }
 

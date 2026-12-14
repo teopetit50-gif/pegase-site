@@ -2,12 +2,14 @@
    Balisage porté depuis le relevé de la référence, contenu posé par
    outils/sx/textes-fr.json. Pour changer un TEXTE : le dictionnaire, puis
    régénérer. Ne pas retoucher une classe sans repasser outils/sx/compare.mjs.
-   Seule retouche à la main (12/12/2026) : le lien « ERX » vers /erx, absent
-   de la référence. À reposer après toute régénération (LISEZ-MOI, écart 20). */
+   Retouches à la main : le lien « ERX » vers /erx (12/12/2026), absent de
+   la référence, et le lien de langue English / Français (14/12/2026). À
+   reposer après toute régénération (LISEZ-MOI, écart 20). */
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import LienLangue from "@/components/LienLangue";
 
 export default function SxNav() {
   return (
@@ -48,6 +50,8 @@ export default function SxNav() {
             </li>
           </ul>
           <div className={"flex items-center gap-3"}>
+            {/* 14/12/2026 — ajouté à la main : le lien vers la version anglaise */}
+            <LienLangue className={"inline-flex min-h-11 cursor-pointer items-center font-tight text-[15px] tracking-[-0.2px] whitespace-nowrap text-black/55 transition-colors duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#121212] [@media(hover:hover)_and_(pointer:fine)]:hover:text-black"} />
             <Button asChild variant={"link"}>
               <Link href={"/contact"}>
                 {"Parler à l'équipe"}

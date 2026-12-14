@@ -1,0 +1,5 @@
+[
+ "components/accueil-v3/textes.ts",
+ "components/LienLangue.tsx",
+ "lib/langues.ts"
+]

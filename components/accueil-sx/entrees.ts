@@ -149,15 +149,26 @@ export function bouger(el: Element, de: Keyframe, duree: number, courbe: Courbe,
       donnée de sa valeur. « 7,8 k€ », « −100 % », « 2 578,08 € · 37 % ». ── */
 
 export type Morceau = string | { valeur: number; decimales: number; groupe: boolean };
+/* 14/12 — la version anglaise (outils/en/traduire.mjs) écrit « 7.8k », « 2,578.08 » :
+   ses copies prennent les réglages anglais des lignes « en:ajouter ». */
+// en:retirer-debut
 const NOMBRE = /(\d(?:[\d\u202f\u00a0]*\d)?(?:,\d+)?)/;
+const GROUPE = /[\u202f\u00a0]/g;
+const DECIMALE = ",";
+const LANGUE = "fr-FR";
+// en:retirer-fin
+// en:ajouter const NOMBRE = /(\d(?:[\d,]*\d)?(?:\.\d+)?)/;
+// en:ajouter const GROUPE = /,/g;
+// en:ajouter const DECIMALE = ".";
+// en:ajouter const LANGUE = "en-US";
 
 export const decouper = (t: string): Morceau[] =>
   t.split(NOMBRE).map((m, i) =>
     i % 2
       ? {
-          valeur: Number(m.replace(/[\u202f\u00a0]/g, "").replace(",", ".")),
-          decimales: (m.split(",")[1] || "").length,
-          groupe: /[\u202f\u00a0]/.test(m),
+          valeur: Number(m.replace(GROUPE, "").replace(DECIMALE, ".")),
+          decimales: (m.split(DECIMALE)[1] || "").length,
+          groupe: m.replace(GROUPE, "") !== m,
         }
       : m,
   );
@@ -168,7 +179,7 @@ export const composer = (cible: Morceau[], depuis: Morceau[] | null, p: number) 
       if (typeof m === "string") return m;
       const d = depuis?.[i];
       const v0 = d && typeof d !== "string" ? d.valeur : 0;
-      return (v0 + (m.valeur - v0) * p).toLocaleString("fr-FR", {
+      return (v0 + (m.valeur - v0) * p).toLocaleString(LANGUE, {
         minimumFractionDigits: m.decimales,
         maximumFractionDigits: m.decimales,
         useGrouping: m.groupe,

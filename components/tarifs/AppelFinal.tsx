@@ -2,7 +2,10 @@
 
 import * as React from "react";
 import { format } from "date-fns";
-import { fr } from "date-fns/locale";
+// en:retirer-debut
+import { fr as LANGUE_DATES } from "date-fns/locale";
+// en:retirer-fin
+// en:ajouter import { enUS as LANGUE_DATES } from "date-fns/locale";
 
 import Appel from "@/components/charte/Appel";
 import Bouton from "@/components/charte/Bouton";
@@ -86,6 +89,17 @@ import { GRANDE_STRUCTURE } from "@/lib/paliers";
    Les textes de remplacement sont dans GRANDE_STRUCTURE.appel
    (lib/paliers.ts), avec les autres phrases de ce monde.
    ══════════════════════════════════════════════════════════════════════ */
+
+/* 14/12/2026 — l'accord « 2 créneaux libres » ne se traduit pas mot à mot :
+   la copie anglaise (outils/en) reçoit « 2 free slots ». */
+// en:retirer-debut
+function phraseCreneaux(n: number): string {
+  return `${n} créneau${n > 1 ? "x" : ""} libre${n > 1 ? "s" : ""}`;
+}
+// en:retirer-fin
+// en:ajouter function phraseCreneaux(n: number): string {
+// en:ajouter   return `${n} free slot${n > 1 ? "s" : ""}`;
+// en:ajouter }
 
 /* 15/09/2026 — l'agenda montrait les créneaux d'INSTALLATION (45 min) et
    son bouton disait « Choisir mes postes » : la page finissait par
@@ -195,7 +209,7 @@ export default function AppelFinal() {
                 <div className="tf-agenda-cadre">
                   <Calendar
                     mode="single"
-                    locale={fr}
+                    locale={LANGUE_DATES}
                     weekStartsOn={1}
                     numberOfMonths={nbMois}
                     month={mois}
@@ -210,9 +224,9 @@ export default function AppelFinal() {
                     }
                     showOutsideDays={false}
                     formatters={{
-                      formatWeekdayName: (d) => format(d, "EEEEE", { locale: fr }).toUpperCase(),
+                      formatWeekdayName: (d) => format(d, "EEEEE", { locale: LANGUE_DATES }).toUpperCase(),
                       formatCaption: (d) => {
-                        const m = format(d, "LLLL yyyy", { locale: fr });
+                        const m = format(d, "LLLL yyyy", { locale: LANGUE_DATES });
                         return m.charAt(0).toUpperCase() + m.slice(1);
                       },
                     }}
@@ -238,8 +252,7 @@ export default function AppelFinal() {
                       <span className="tf-agenda-fort">
                         {jourGpLabel(jour.getFullYear(), jour.getMonth() + 1, jour.getDate())}
                       </span>{" "}
-                      — {creneaux.length} créneau{creneaux.length > 1 ? "x" : ""} libre
-                      {creneaux.length > 1 ? "s" : ""}, de{" "}
+                      — {phraseCreneaux(creneaux.length)}, de{" "}
                       <span className="num">{heureGp(creneaux[0])}</span> à{" "}
                       <span className="num">{heureGp(creneaux[creneaux.length - 1])}</span>, heure de
                       Guadeloupe.{" "}

@@ -170,9 +170,20 @@ export function creneauxDuJour(
 
 /* ——— libellés d'affichage, tout en heure de Guadeloupe ——— */
 
+/* 14/12/2026 — version anglaise (outils/en) : « 14 h 30 » devient « 2:30 pm »
+   et « lundi 15 décembre » devient « Monday, December 15 » dans la copie. */
+// en:retirer-debut
+function heureTexte(h: number, m: number): string {
+  return `${String(h).padStart(2, "0")} h ${String(m).padStart(2, "0")}`;
+}
+// en:retirer-fin
+// en:ajouter function heureTexte(h: number, m: number): string {
+// en:ajouter   return `${h % 12 === 0 ? 12 : h % 12}:${String(m).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`;
+// en:ajouter }
+
 export function heureGp(instant: number): string {
   const d = new Date(instant - DECALAGE_GP * 3_600_000);
-  return `${String(d.getUTCHours()).padStart(2, "0")} h ${String(d.getUTCMinutes()).padStart(2, "0")}`;
+  return heureTexte(d.getUTCHours(), d.getUTCMinutes());
 }
 
 const JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
@@ -183,7 +194,10 @@ const MOIS = [
 
 export function jourGpLabel(annee: number, mois: number, jour: number): string {
   const midi = new Date(Date.UTC(annee, mois - 1, jour, 12));
+  // en:retirer-debut
   return `${JOURS[midi.getUTCDay()]} ${jour} ${MOIS[mois - 1]}`;
+  // en:retirer-fin
+  // en:ajouter return `${JOURS[midi.getUTCDay()]}, ${MOIS[mois - 1]} ${jour}`;
 }
 
 export function moisLabel(mois: number, annee: number): string {
@@ -195,7 +209,7 @@ export function moisLabel(mois: number, annee: number): string {
 export function heureVisiteur(instant: number): string | null {
   const d = new Date(instant);
   if (d.getTimezoneOffset() === DECALAGE_GP * 60) return null;
-  return `${String(d.getHours()).padStart(2, "0")} h ${String(d.getMinutes()).padStart(2, "0")}`;
+  return heureTexte(d.getHours(), d.getMinutes());
 }
 
 /* ——— aujourd'hui, en date calendaire de Guadeloupe ——— */

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LienLangue from "@/components/LienLangue";
 import { ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -49,6 +50,8 @@ export default function SxMenuMobile() {
               <ChevronRight className="ms-1 opacity-60" size={16} strokeWidth={2} aria-hidden="true" />
             </Link>
           </Button>
+          {/* 14/12/2026 — le lien vers l'autre langue */}
+          <LienLangue className="inline-flex min-h-11 items-center text-[15px] text-black/55 hover:text-black" />
         </div>
       </nav>
     </div>

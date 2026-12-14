@@ -377,7 +377,7 @@ export default function SxComportements() {
       const flux = new Map(
         [...montants].map(([i, b]) => {
           const dit = b.getAttribute("aria-label") || "";
-          const bouts = dit.match(/^(.+?) vers (.+?)\s*:/);
+          const bouts = dit.match(/^(.+?) (?:vers|to) (.+?)\s*:/); // « to » : la version anglaise
           const pc = [...dit.matchAll(/(\d+)\s*%/g)].map((x) => Number(x[1]));
           const somme = b.querySelector("[data-count]");
           return [i, { de: bouts ? noeud(bouts[1]) : -1, vers: bouts ? noeud(bouts[2]) : -1, montant: sommes.get(i) || "", compte: somme?.getAttribute("data-count"), pDe: pc[0] ?? 0, pVers: pc[1] ?? 0 }] as const;

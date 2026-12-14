@@ -2,6 +2,7 @@ import Link from "next/link";
 import { googleSansAccueil } from "@/app/_polices/google-sans-accueil";
 import SxRegles from "@/components/accueil-sx/SxRegles";
 import "./charte.css";
+import LienLangue from "@/components/LienLangue";
 
 /* ══════════════════════════════════════════════════════════════════════
    LE PIED DU SITE — 25/11/2026 (docs/charte-accueil.md, décision 3)
@@ -206,10 +207,12 @@ export default function PiedSite() {
             </div>
           </div>
         </div>
-        <div className={"flex justify-center p-3"}>
+        <div className={"flex items-center justify-center gap-4 p-3"}>
           <p className={"text-xs opacity-55"}>
             {"© 2026 Omega. Tous droits réservés."}
           </p>
+          {/* 14/12/2026 — le lien vers l'autre langue */}
+          <LienLangue className={"text-xs opacity-55 transition-opacity hover:opacity-100"} />
         </div>
       </div>
     </footer>

@@ -168,7 +168,10 @@ export default function FormulaireFormat() {
         const [a, m, j] = jourChoisi.split("-").map(Number);
         setConfirmation({
           email: d.email,
+          // en:retirer-debut
           quand: avecCreneau ? `${jourGpLabel(a, m, j)} à ${heureGp(Number(horaire))}` : "",
+          // en:retirer-fin
+          // en:ajouter quand: avecCreneau ? `${jourGpLabel(a, m, j)} at ${heureGp(Number(horaire))}` : "",
         });
         setEnvoi("ok");
         return;
