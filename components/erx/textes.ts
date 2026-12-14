@@ -298,9 +298,9 @@ export const ACCORDEON = {
      2400 × 1600 */
   elements: [
     {
-      titre: "Un clic avant chaque envoi",
+      titre: "Vous réglez ce qui part seul",
       texte:
-        "Une relance, un message au client, une écriture comptable : ce qu'un agent prépare reste en brouillon jusqu'à ce que la personne habilitée chez vous le valide. Le journal garde chaque envoi : la date, l'agent, la décision, le destinataire.",
+        "Une relance ou un message au client part seul sous le seuil que vous réglez. Au-dessus, il reste en brouillon jusqu'à ce que la personne habilitée chez vous le valide. Une écriture comptable est toujours validée. Le journal garde chaque envoi : la date, l'agent, la décision, le destinataire.",
       lien: { texte: "Où vivent vos données", href: DONNEES },
       ecran: E(
         "garantie-validation",
@@ -324,7 +324,7 @@ export const ACCORDEON = {
     {
       titre: "L'automatisation vient ensuite",
       texte:
-        "Les premières semaines, vous relisez tout. Si vous envoyez la même relance chaque lundi sans y toucher, le logiciel le remarque et propose de l'envoyer seul. Vous dites oui ou non, tâche par tâche. Le reste continue d'attendre votre accord.",
+        "Au départ, le seuil est à zéro : vous relisez tout. Ensuite, vous le réglez tâche par tâche, et les envois qui restent en dessous partent seuls. Le reste continue d'attendre votre accord.",
       lien: { texte: "En parler", href: AUDIT },
       ecran: E(
         "garantie-automatisation",

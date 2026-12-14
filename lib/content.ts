@@ -349,7 +349,7 @@ export const POSTS: Post[] = [
       },
       {
         h: "Ce que fait l'agent de relance sur les devis",
-        p: "L'agent reprend chaque devis envoyé et le suit\u00a0: quelques jours sans réponse, et un message de suivi part, formulation cordiale, jamais le mot « relance », en proposant d'en parler ou de fixer un rendez-vous. Deux relances suivent si besoin, à J+7 et à J+21, puis l'agent s'arrête\u00a0: il n'insiste jamais au point d'abîmer la relation. Chaque message est rédigé dans votre vocabulaire, et vous validez chaque matin la liste des messages qui partent.",
+        p: "L'agent reprend chaque devis envoyé et le suit\u00a0: quelques jours sans réponse, et un message de suivi part, formulation cordiale, jamais le mot « relance », en proposant d'en parler ou de fixer un rendez-vous. Deux relances suivent si besoin, à J+7 et à J+21, puis l'agent s'arrête\u00a0: il n'insiste jamais au point d'abîmer la relation. Chaque message est rédigé dans votre vocabulaire et, au départ, vous validez chaque matin la liste des messages qui partent.",
       },
       {
         h: "Côté factures, la même discipline",
@@ -490,7 +490,7 @@ export const POSTS: Post[] = [
       },
       {
         h: "Ce qu'une relance systématique change",
-        p: "Un agent de relance ne se fatigue pas et n'oublie rien\u00a0: devis relancé à J+3 puis J+7, facture échue relancée à J+7 puis J+21, mise en demeure préparée au-delà, chaque message adapté à l'ancienneté du retard, chaque envoi soumis à votre validation. Les entreprises qui passent à la relance systématique constatent le même phénomène\u00a0: les clients paient d'abord les fournisseurs qui relancent avec régularité.",
+        p: "Un agent de relance ne se fatigue pas et n'oublie rien\u00a0: devis relancé à J+3 puis J+7, facture échue relancée à J+7 puis J+21, mise en demeure préparée au-delà, chaque message adapté à l'ancienneté du retard, chaque envoi soumis à votre validation dès qu'il dépasse le seuil que vous réglez. Les entreprises qui passent à la relance systématique constatent le même phénomène\u00a0: les clients paient d'abord les fournisseurs qui relancent avec régularité.",
       },
       {
         p: "Le calcul à faire est simple\u00a0: additionnez vos factures échues de plus de trente jours, ajoutez les devis restés sans réponse le mois dernier, et comparez au coût d'un agent de relance. C'est précisément le chiffre que l'audit gratuit établit en trente minutes. Pour une entreprise immatriculée en Guadeloupe, l'audit vérifie aussi son éligibilité au Chèque TIC, porté par la Région, qui peut financer une partie de l'installation.",

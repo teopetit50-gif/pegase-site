@@ -154,9 +154,9 @@ const GARANTIES = [
   },
   {
     icone: IconeOeil,
-    titre: "Validation avant envoi",
+    titre: "Validation au-dessus de votre seuil",
     texte:
-      "Chaque envoi est soumis à la personne habilitée chez vous. Sans validation, le message reste un brouillon.",
+      "Sous le seuil que vous réglez, l'agent agit seul, et chaque action est notée. Au-dessus, l'envoi est soumis à la personne habilitée chez vous.",
   },
   {
     icone: IconeJournal,
@@ -359,7 +359,7 @@ export default function VosDonnees() {
                     Cinq étapes. Une seule conserve une donnée.
                   </h3>
                   <p className="mt-4 text-[15px] leading-[1.6] tracking-[-0.01em] text-white/85">
-                    Omega lit la donnée, le modèle rédige une proposition, vos équipes valident avant tout envoi. Seule la dernière étape écrit durablement, en France.
+                    Omega lit la donnée, le modèle rédige une proposition, et vos équipes valident ce qui dépasse votre seuil. Seule la dernière étape écrit durablement, en France.
                   </p>
                 </div>
                 <SchemaTrajet className="h-auto w-full text-white/85" />

@@ -61,9 +61,9 @@ export const OFFRES: Offre[] = [
   },
   {
     nom: "ERX",
-    grand: { mot: "Au mois", unite: "par utilisateur" },
-    lu: "L'ERX se paie au mois, par utilisateur",
-    sous: "Dès le premier utilisateur, sans minimum",
+    grand: { mot: "Au mois", unite: "par société" },
+    lu: "L'ERX se paie au mois, par société",
+    sous: "Utilisateurs illimités, IA de tous les jours comprise",
     texte:
       "Ventes, achats, stock, banque, comptabilité et documents, sur les mêmes données. Le prix est écrit dans votre proposition.",
     points: [
@@ -76,22 +76,22 @@ export const OFFRES: Offre[] = [
   },
   {
     nom: "Packs d'automatisations",
-    grand: { mot: "Une fois", unite: "par pack installé" },
-    lu: "L'installation d'un pack se paie une seule fois",
-    sous: "Installation, puis l'IA à la pièce",
+    grand: { mot: "Prix fixe", unite: "écrit à la signature" },
+    lu: "L'installation a un prix fixe",
+    sous: "Installation à prix fixe",
     texte:
       "Quatre packs de dix automatisations\u00a0: relances d'impayés, clients dormants, demandes entrantes, factures fournisseurs.",
     points: [
       "3, 6 ou 10 automatisations au choix par pack",
       "Installées par nos agents constructeurs",
-      "En place en 2 à 4 semaines",
-      "Le prix de l'installation et de la pièce est fixé à l'audit",
+      "Délai écrit dans votre proposition",
+      "Le prix de l'installation est fixé à l'audit",
     ],
   },
 ];
 
 export const NOTE_INSTALLATION =
-  "L'installation d'un pack se paie une seule fois. Son prix dépend du nombre d'automatisations retenues et de vos volumes\u00a0: il est écrit dans votre proposition, après l'audit.";
+  "L'installation a un prix fixe. Son prix dépend de ce que nous installons chez vous\u00a0: il est écrit dans votre proposition, après l'audit.";
 
 export const NOTE_TVA =
   "Les prix de votre proposition sont hors taxes. La TVA s'y ajoute au taux applicable.";

@@ -24,7 +24,7 @@ export default function SxPlateforme() {
             </h2>
           </div>
           <p className={"platform-lede"}>
-            {"Un seul espace pour les ventes, les achats, le stock, la banque et la comptabilité. Les agents préparent les relances, saisissent les factures et vous signalent ce qui demande une décision. Aucun message ne part avant que vous l'ayez relu."}
+            {"Un seul espace pour les ventes, les achats, le stock, la banque et la comptabilité. Les agents préparent les relances, saisissent les factures et vous signalent ce qui demande une décision. Au départ, aucun message ne part avant que vous l'ayez relu. Ensuite, vous réglez le seuil sous lequel les agents agissent seuls."}
           </p>
           <img src={"/logo-pegase.png"} alt={""} aria-hidden={"true"} width={512} height={512} loading={"lazy"} decoding={"async"} className={"platform-intro-logo"} />
         </header>

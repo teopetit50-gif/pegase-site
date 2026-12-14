@@ -54,7 +54,7 @@ export default function SxHero() {
                   </h1>
                 </div>
                 <p className={"font-tight text-[14px] leading-[25.5px] tracking-[-0.28px] text-[#121212] opacity-80 ipad:text-[17px] ipad:tracking-[-0.34px]"}>
-                  {"Omega est un ERX : un ERP où des agents IA préparent chaque matin les relances, les réponses aux clients et la saisie des factures."}
+                  {"Omega est un ERX : un logiciel de gestion où des agents IA préparent chaque matin les relances, les réponses aux clients et la saisie des factures."}
                 </p>
                 <p className={"font-tight -mt-[6px] text-[13px] leading-[20px] tracking-[-0.2px] text-[#121212] ipad:text-[15px] ipad:leading-[22px] ipad:tracking-[-0.3px]"}>
                   {"Votre prix se fixe pendant un "}

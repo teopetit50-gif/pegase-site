@@ -51,7 +51,7 @@ export const metadata: Metadata = {
      travaille, qui valide. Correspondances : outils/sx/refonte-erx.json. */
   title: "Omega.AI | Toute votre gestion dans un seul ERX",
   description:
-    "Remplacez votre logiciel de gestion et les outils autour par un seul ERX : ventes, achats, stock, banque, comptabilité. Des agents IA y préparent les relances, la saisie et les réponses aux clients. Déployé par notre IA en deux semaines à un mois environ. Audit de 30 minutes offert.",
+    "Remplacez votre logiciel de gestion et les outils autour par un seul ERX : ventes, achats, stock, banque, comptabilité. Des agents IA y préparent les relances, la saisie et les réponses aux clients. Il est déployé par notre IA. Audit de 30 minutes offert.",
 };
 
 export default function Home() {

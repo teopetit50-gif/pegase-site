@@ -202,7 +202,7 @@ export default function ContactPage() {
             titre={<>Pas encore client&nbsp;?</>}
             chapo={
               <>
-                Décrivez votre situation en deux lignes, par e-mail ou dans le formulaire&nbsp;: votre activité, ce qui vous prend le plus de temps, ce qui se perd. Nous vous répondons dans les deux jours ouvrés avec le palier adapté, et la réunion d&apos;installation se réserve en ligne.
+                Décrivez votre situation en deux lignes, par e-mail ou dans le formulaire&nbsp;: votre activité, ce qui vous prend le plus de temps, ce qui se perd. Nous vous répondons dans les deux jours ouvrés et nous vous proposons un audit de 30 minutes, offert.
               </>
             }
             actions={

@@ -19,10 +19,10 @@ const TUILES: Tuile[] = [
   {
     Icone: UserCheck,
     titre: "Validation humaine",
-    texte: "Une personne nommée valide chaque action d'agent avant qu'elle parte.",
+    texte: "Une personne nommée valide chaque action d'agent qui dépasse le seuil que vous réglez.",
     haute: true,
   },
-  { Icone: FilePen, titre: "Brouillons", texte: "Les agents préparent, vous tranchez." },
+  { Icone: FilePen, titre: "Brouillons", texte: "Sous votre seuil, l'agent agit. Au-dessus, vous tranchez." },
   { Icone: ScrollText, titre: "Journal", texte: "Qui a validé quoi, et quand." },
   { Icone: Users, titre: "Un compte par personne", texte: "Des droits par rôle." },
   { Icone: Download, titre: "Export complet", texte: "Vos données, en entier." },

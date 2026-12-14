@@ -183,7 +183,7 @@ export const DEMARRAGE = {
   surtitre: "Pas à pas",
   titre: ["Votre mise en service,", "préparée avec vous."],
   texte:
-    "Tout commence par un audit offert de 30 minutes. Nous reprenons vos données, puis votre expert-comptable vérifie le paramétrage. Comptez deux semaines à un mois jusqu'au démarrage.",
+    "Tout commence par un audit offert de 30 minutes. Le passage se fait ensuite en trois temps : nous reprenons vos données, vos équipes travaillent dans l'ERX une fois le paramétrage vérifié par votre expert-comptable, puis vos agents sur mesure sont mis en place. La durée de chaque temps est écrite dans votre proposition.",
   bouton: { libelle: "Voir les tarifs", href: TARIFS } as Bouton,
   cartes: [
     {
@@ -273,7 +273,7 @@ export const OFFRE: Colonne[] = [
     valeur: "6",
     suffixe: "modules",
     bouton: { libelle: "Voir les tarifs", href: TARIFS },
-    lignes: ["Une saisie, à jour partout", "Au mois, par utilisateur"],
+    lignes: ["Une saisie, à jour partout", "Au mois, par société"],
     intertitre: "Vos six modules",
     points: ["Ventes", "Achats", "Stock", "Banque", "Comptabilité", "Documents"],
   },
@@ -293,7 +293,7 @@ export const OFFRE: Colonne[] = [
     valeur: "4",
     suffixe: "packs",
     bouton: { libelle: "Voir les packs", href: "/tarifs#packs" },
-    lignes: ["Installation payée une fois", "L'IA payée à la pièce"],
+    lignes: ["Installation à prix fixe", "Prix écrit dans votre proposition"],
     intertitre: "Dix automatisations chacun",
     points: ["Relances d'impayés", "Clients dormants", "Demandes entrantes", "Factures fournisseurs"],
   },
@@ -329,7 +329,7 @@ export const QUESTIONS = {
     {
       id: "erp",
       q: "En quoi est-ce différent d'un ERP classique ?",
-      r: "Omega est un ERX, le nom que le cabinet Gartner a donné en 2026 à la génération qui suit l'ERP : un ERP enregistre les ventes, les achats et la comptabilité, un ERX fait aussi une partie du travail. Concrètement, cela change trois choses. Omega remplace votre logiciel de gestion et les outils autour. Il est déployé par nos modèles d'IA : vous décrivez votre activité, l'IA paramètre les modules, la TVA et le plan comptable, et votre expert-comptable vérifie. Et des agents y préparent les tâches répétitives, que vous relisez avant l'envoi.",
+      r: "Omega est un ERX, le nom que le cabinet Gartner a donné en 2026 à la génération qui suit l'ERP : un ERP enregistre les ventes, les achats et la comptabilité, un ERX fait aussi une partie du travail. Concrètement, cela change trois choses. Omega remplace votre logiciel de gestion et les outils autour. Il est déployé par nos modèles d'IA : vous décrivez votre activité, l'IA paramètre les modules, la TVA et le plan comptable, et votre expert-comptable vérifie. Et des agents y font les tâches répétitives : ils agissent seuls sous un seuil que vous réglez, et vous validez au-dessus.",
     },
     {
       id: "outils",
@@ -339,7 +339,7 @@ export const QUESTIONS = {
     {
       id: "installation",
       q: "Qui s'occupe de l'installation ?",
-      r: "Nous nous en chargeons du début à la fin, en deux semaines à un mois environ. L'IA paramètre l'ERX à partir de ce que vous lui décrivez. Nous reprenons vos données, puis votre expert-comptable vérifie le paramétrage avant le démarrage.",
+      r: "Nous nous en chargeons du début à la fin, en trois temps : vos données sont reprises, vos équipes travaillent dans l'ERX, puis vos agents sur mesure sont mis en place. L'IA paramètre l'ERX à partir de ce que vous lui décrivez, et votre expert-comptable vérifie le paramétrage avant le démarrage. La durée de chaque temps et ses conditions sont écrites dans votre proposition.",
     },
     {
       id: "donnees",
@@ -349,7 +349,7 @@ export const QUESTIONS = {
     {
       id: "prix",
       q: "Combien coûte l'ERX\u00a0?",
-      r: "L'ERX se paie au mois et par utilisateur, dès le premier et sans minimum. Les six modules sont inclus. Nous ne prenons aucun pourcentage sur vos encaissements. Les automatisations se prennent par pack\u00a0: l'installation se paie une fois, puis l'IA se paie à la pièce. Le prix se fixe pendant l'audit, sur le nombre de personnes et sur vos volumes, et il est écrit dans votre proposition.",
+      r: "L'ERX se paie par un forfait mensuel par société. Le nombre d'utilisateurs n'est pas limité, les six modules sont inclus et l'IA de tous les jours est comprise. Nous ne prenons aucun pourcentage sur vos encaissements. L'installation a un prix fixe, écrit à la signature. Les montants se fixent pendant l'audit et figurent dans votre proposition.",
     },
   ],
 };
@@ -368,7 +368,7 @@ export const APPEL = {
     },
     {
       fort: "Ou par les tarifs.",
-      texte: "L'ERX se paie au mois et par utilisateur, dès le premier. Le prix se fixe à l'audit.",
+      texte: "L'ERX se paie au mois, par société, sans limite d'utilisateurs. Le prix se fixe à l'audit.",
       bouton: { libelle: "Voir les tarifs", href: TARIFS } as Bouton,
     },
   ],

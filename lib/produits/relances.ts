@@ -325,7 +325,7 @@ export const ECRANS = {
       alt: "L'écran Trésorerie\u00a0: la balance âgée de l'encours, par tranche d'ancienneté, avec le délai moyen de règlement.",
     },
   ],
-  preuves: ["Aucun outil à remplacer", "Rien ne part sans vous", "Données hébergées à Paris"],
+  preuves: ["Aucun outil à remplacer", "Vous réglez ce qui part seul", "Données hébergées à Paris"],
 } as const;
 
 /* Bande d'indicateurs. Quatre chiffres qui sont des FAITS DE CONCEPTION,
@@ -450,11 +450,11 @@ export const QUESTIONS = {
         },
         {
           q: "Un message peut-il partir sans moi ?",
-          r: "Non. Vous approuvez, corrigez ou suspendez chaque envoi. La mise en demeure exige en plus une validation explicite, à chaque fois.",
+          r: "Seulement si vous le décidez. Au départ, vous approuvez, corrigez ou suspendez chaque envoi. Ensuite, vous réglez le seuil sous lequel une relance part seule. La mise en demeure exige toujours une validation explicite.",
         },
         {
           q: "Quel est le tarif ?",
-          r: "L'installation du pack Relances d'impayés se paie une seule fois, selon le nombre d'automatisations retenues : 3, 6 ou les 10. Ensuite, chaque relance envoyée se paie à la pièce. Les deux prix se fixent pendant l'audit, sur vos volumes réels, et sont écrits dans votre proposition. L'installation n'est débitée qu'à la mise en service.",
+          r: "L'installation du pack Relances d'impayés a un prix fixe, selon le nombre d'automatisations retenues : 3, 6 ou les 10. Ce prix se fixe pendant l'audit et il est écrit dans votre proposition. Vous réglez un acompte à la signature, puis le solde le jour où vos équipes travaillent dans l'ERX.",
         },
       ],
     },

@@ -24,7 +24,7 @@ export const CATALOGUE: Catalogue = {
   chapo:
     "Six étapes entre l'émission et l'encaissement. L'agent les tient toutes, y compris quand le client conteste, paie en plusieurs fois ou ne répond plus.",
   mention:
-    "Vous n'activez que ce dont vos services ont besoin. Quel que soit le réglage, aucun message ne part sans la validation d'une personne.",
+    "Vous n'activez que ce dont vos services ont besoin. Au-dessus du seuil que vous réglez, aucun message ne part sans la validation d'une personne.",
   familles: [
     {
       nom: "Suivi de l'encours",

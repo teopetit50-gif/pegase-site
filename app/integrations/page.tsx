@@ -137,7 +137,7 @@ const QUESTIONS: QuestionFaq[] = [
   },
   {
     q: "Omega envoie-t-il des messages à ma place ?",
-    r: "Seulement si vous le décidez. Au départ, chaque message préparé attend que quelqu'un de chez vous le relise. Ensuite, vous pouvez laisser partir seuls les envois de votre choix.",
+    r: "Seulement si vous le décidez. Au départ, chaque message préparé attend que quelqu'un de chez vous le relise. Ensuite, vous réglez le seuil sous lequel les envois partent seuls.",
   },
   {
     q: "Où vont mes données ?",

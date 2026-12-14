@@ -80,11 +80,11 @@ export const SUR_MESURE = {
 export const CONTROLE = {
   etiquette: "03 — Contrôle humain",
   titre: "Vous décidez de ce qui part.",
-  sous: "Un message préparé reste un brouillon jusqu'à votre accord.",
+  sous: "Au-dessus du seuil que vous réglez, un message préparé reste un brouillon jusqu'à votre accord.",
   trace: "Tout est tracé.",
   traceSous: "Ce qui part, et qui l'a validé.",
   corps:
-    "Chaque envoi laisse une trace : quoi, à qui, selon quelle règle, validé par qui. Au départ, tout passe par vous. Ensuite, vous laissez partir seuls les envois de votre choix, et vous revenez en arrière quand vous voulez.",
+    "Chaque envoi laisse une trace : quoi, à qui, selon quelle règle, validé par qui. Au départ, tout passe par vous. Ensuite, vous réglez le seuil sous lequel les envois partent seuls, et vous revenez en arrière quand vous voulez.",
   compatibilite: "Vérifier la compatibilité",
   capture: {
     src: "/produit/aujourdhui.webp",

@@ -206,7 +206,7 @@ export const FAQ: { titre: string; sous: string; aria: string; categories: { id:
     { id: "logiciel", label: "Votre logiciel", onglet: "Logiciel", items: [
       { question: "Dois-je changer de logiciel ?", answer: "Non. Un module ou un logiciel sur mesure se pose à côté de votre logiciel de gestion, qui reste en place. Vous pouvez aussi choisir de le remplacer. Les deux chemins sont comparés sur la page", lien: { href: "/garder-ou-remplacer", label: "Garder ou remplacer" } },
       { question: "Que se passe-t-il quand mon organisation change ?", answer: "Vous nous le dites, et le changement est traité comme les autres demandes. Les règles s'ajustent aussi à l'usage : ce que vos équipes remarquent après la mise en service est repris." },
-      { question: "Qui valide ce qui part vers mes clients ?", answer: "Vous, ou la personne que vous désignez. Une relance ou un message préparé reste en brouillon tant que personne ne l'a relu et envoyé." },
+      { question: "Qui valide ce qui part vers mes clients ?", answer: "Vous, ou la personne que vous désignez. Au départ, tout passe par elle. Ensuite, vous réglez le seuil sous lequel une relance ou un message part seul." },
     ] },
     { id: "prix", label: "Prix et données", onglet: "Prix", items: [
       { question: "Combien cela coûte ?", answer: "Le prix dépend de ce que vous demandez : un réglage, un ajout et une construction ne représentent pas le même travail. Il est chiffré à l'audit, d'après votre récapitulatif, et vous le lisez par écrit avant de vous engager." },

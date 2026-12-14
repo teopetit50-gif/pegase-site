@@ -58,7 +58,7 @@ export default function SxClients() {
           <figure className={"ts-cell ts-quote is-short"} data-gutter-guide={"bottom"}>
             <blockquote>
               <p>
-                {"« L'IA prépare le travail, vous le validez, et chaque action est enregistrée. »"}
+                {"« L'IA fait le travail sous le seuil que vous réglez, vous validez au-dessus, et chaque action est enregistrée. »"}
               </p>
             </blockquote>
             <figcaption className={"ts-who"}>

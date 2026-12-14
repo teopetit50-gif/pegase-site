@@ -199,7 +199,7 @@ export const ENGAGEMENTS = {
   texte: "Vous pouvez hésiter entre les deux chemins : ce qui suit vaut pour l'un comme pour l'autre. Pour l'hébergement et les données, le détail est sur la page",
   lien: "Vos données",
   liste: [
-    { titre: "Rien ne part sans votre validation", texte: "Chaque envoi est soumis à la personne habilitée chez vous. Sans validation, le message reste un brouillon." },
+    { titre: "Vous réglez ce qui part seul", texte: "Sous le seuil que vous réglez, l'agent agit seul. Au-dessus, l'envoi est soumis à la personne habilitée chez vous, et il reste un brouillon tant qu'elle ne l'a pas validé." },
     { titre: "Vos données restent à vous", texte: "Vos automatisations s'exportent en fichiers lisibles, vos données dans un format standard. Aucun format propriétaire. Vous repartez avec tout, sans conversion." },
     { titre: "Vous pouvez changer de chemin", texte: "Vous commencez en gardant votre logiciel, et vous le remplacez plus tard si vous le décidez. Le passage se fait logiciel par logiciel." },
     { titre: "L'existant est repris", texte: "Quand vous gardez, vos données sont lues là où elles sont. Quand vous remplacez, nous reprenons vos clients, vos factures et votre historique dans Omega." },
@@ -394,7 +394,7 @@ export const QUESTIONS = {
     },
     {
       q: "Qui décide de ce qui part chez un client ?",
-      r: "Vous. Chaque envoi est soumis à la personne habilitée chez vous. Sans validation, le message reste un brouillon. Vous pouvez ensuite laisser certains envois partir seuls, si vous le décidez.",
+      r: "Vous. Au départ, chaque envoi est soumis à la personne habilitée chez vous. Ensuite, vous réglez le seuil sous lequel un envoi part seul. La comptabilité reste toujours validée.",
     },
     {
       q: "Par quoi commence-t-on ?",

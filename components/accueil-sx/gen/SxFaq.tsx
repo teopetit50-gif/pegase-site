@@ -52,7 +52,7 @@ export default function SxFaq() {
             <div className={"faq-panel"} id={"_R_ltavb_-a7"} role={"region"} aria-labelledby={"_R_ltavb_-q7"}>
               <div>
                 <p>
-                  {"Omega est un ERX, le nom que le cabinet Gartner a donné en 2026 à la génération qui suit l'ERP : un ERP enregistre les ventes, les achats et la comptabilité, un ERX fait aussi une partie du travail. Concrètement, cela change trois choses. Omega remplace votre logiciel de gestion et les outils autour. Des agents IA y font le travail : relances, saisie des factures, contrôle des paiements, réponses aux clients, sous votre validation. Et il est déployé par nos modèles d'IA, bien plus vite et pour bien moins cher qu'avec un intégrateur."}
+                  {"Omega est un ERX, le nom que le cabinet Gartner a donné en 2026 à la génération qui suit l'ERP : un ERP enregistre les ventes, les achats et la comptabilité, un ERX fait aussi une partie du travail. Concrètement, cela change trois choses. Omega remplace votre logiciel de gestion et les outils autour. Des agents IA y font le travail : relances, saisie des factures, contrôle des paiements, réponses aux clients. Ils agissent seuls sous un seuil que vous réglez, et une personne valide au-dessus. Et il est déployé par nos modèles d'IA, sans intégrateur."}
                 </p>
               </div>
             </div>
@@ -71,7 +71,7 @@ export default function SxFaq() {
             <div className={"faq-panel"} id={"_R_ltavb_-a0"} role={"region"} aria-labelledby={"_R_ltavb_-q0"} inert={true}>
               <div>
                 <p>
-                  {"Le prix dépend de trois choses : le nombre de personnes qui utilisent l'ERX, les automatisations retenues et le volume que l'IA traite. L'ERX se paie au mois et par utilisateur, l'installation d'un pack une seule fois, puis l'IA à la pièce. Nous relevons ces trois chiffres pendant l'audit, qui est offert, puis vous recevez une proposition écrite, prix compris, avant tout engagement."}
+                  {"L'ERX se paie par un forfait mensuel par société : le nombre d'utilisateurs n'est pas limité, et l'IA de tous les jours est comprise. L'installation a un prix fixe, écrit à la signature. Les montants se fixent pendant l'audit, qui est offert, et vous les recevez dans une proposition écrite, avant tout engagement."}
                 </p>
               </div>
             </div>
@@ -90,7 +90,7 @@ export default function SxFaq() {
             <div className={"faq-panel"} id={"_R_ltavb_-a1"} role={"region"} aria-labelledby={"_R_ltavb_-q1"} inert={true}>
               <div>
                 <p>
-                  {"Oui. Vous commencez par un pack, ou par trois automatisations, et vous en ajoutez quand vous voulez. L'IA se paie à la pièce : un mois sans activité ne coûte rien."}
+                  {"Oui. Vous ajoutez des packs ou des agents sur mesure quand vous voulez. Chaque ajout est chiffré par écrit avant d'être installé."}
                 </p>
               </div>
             </div>
@@ -109,7 +109,7 @@ export default function SxFaq() {
             <div className={"faq-panel"} id={"_R_ltavb_-a2"} role={"region"} aria-labelledby={"_R_ltavb_-q2"} inert={true}>
               <div>
                 <p>
-                  {"Comptez deux semaines à un mois. Nos modèles d'IA paramètrent l'ERX et reprennent vos clients, vos articles, vos factures en cours et vos soldes, puis votre expert-comptable vérifie le paramétrage avant le démarrage."}
+                  {"Le passage se fait en trois temps. Vos données sont d'abord reprises : vos clients, vos articles, vos factures en cours et vos soldes. Vos équipes travaillent ensuite dans l'ERX, une fois le paramétrage vérifié par votre expert-comptable. Vos agents sur mesure sont mis en place en dernier. Chaque temps a sa durée et ses conditions, écrites dans votre proposition."}
                 </p>
               </div>
             </div>
@@ -128,7 +128,7 @@ export default function SxFaq() {
             <div className={"faq-panel"} id={"_R_ltavb_-a3"} role={"region"} aria-labelledby={"_R_ltavb_-q3"} inert={true}>
               <div>
                 <p>
-                  {"Non. Les agents préparent les relances, les réponses et les écritures, mais tout ce qui part attend la validation d'une personne nommée. Chaque action est enregistrée, avec qui l'a validée et quand."}
+                  {"Seulement si vous le décidez. Les agents agissent seuls sous un seuil que vous réglez, et une personne nommée valide au-dessus. Au départ, ce seuil est à zéro : tout passe par vous. La comptabilité reste toujours validée, et chaque action est enregistrée, avec son auteur et sa date."}
                 </p>
               </div>
             </div>

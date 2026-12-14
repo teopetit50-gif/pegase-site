@@ -421,9 +421,9 @@ export default function PageFactures() {
                 qu'un artisan ne dit pas au téléphone. Le chapô disait
                 déjà la même chose en français. */}
             <TitreSection
-              titre1="Vous payez les pièces,"
-              titre2="pas les utilisateurs."
-              para="Le prix suit le nombre de pièces qui passent, pas le nombre de personnes qui regardent. Vous changez de palier d'un mois sur l'autre."
+              titre1="Le prix ne dépend pas"
+              titre2="du nombre d'utilisateurs."
+              para="Il se fixe pendant l'audit et il est écrit dans votre proposition."
             />
             <Apparition>
               <Paliers />

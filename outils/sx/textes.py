@@ -40,7 +40,7 @@ B["hero"] = """Audit de 30 minutes offert, sans engagement.
 Nouveau
 Des agents sur mesure
 L'ERP IA pour toute votre gestion
-Omega est un ERX : un ERP où des agents IA préparent chaque matin les relances, les réponses aux clients et la saisie des factures.
+Omega est un ERX : un logiciel de gestion où des agents IA préparent chaque matin les relances, les réponses aux clients et la saisie des factures.
 Réserver un audit
 Voir le logiciel
 Les modules d'Omega
@@ -59,7 +59,7 @@ Les modules d'Omega
 B["s1 Plateforme"] = """ERP
 Votre gestion, prise en charge.
 Chaque matin, les tâches répétitives sont prêtes.
-Un seul espace pour les ventes, les achats, le stock, la banque et la comptabilité. Les agents préparent les relances, saisissent les factures et vous signalent ce qui demande une décision. Aucun message ne part avant que vous l'ayez relu.
+Un seul espace pour les ventes, les achats, le stock, la banque et la comptabilité. Les agents préparent les relances, saisissent les factures et vous signalent ce qui demande une décision. Au départ, aucun message ne part avant que vous l'ayez relu. Ensuite, vous réglez le seuil sous lequel les agents agissent seuls.
 Ce que fait l'ERP
 Relancer les impayés
 Traiter les factures
@@ -601,7 +601,7 @@ Après l'audit, vous recevez une proposition écrite, prix compris."""
 B["s6 Sécurité"] = """Sécurité et conformité
 Une sécurité à la hauteur de vos comptes.
 Conformité et contrôle intégrés.
-Chaque donnée chiffrée, chaque modification enregistrée, et chaque action d'agent validée par une personne. Vos données sont stockées à Paris, en France.
+Chaque donnée est chiffrée, chaque modification est enregistrée, et chaque action d'agent est notée. Au-dessus du seuil que vous réglez, une personne nommée valide. Vos données sont stockées à Paris, en France.
 Données chiffrées en transit et au repos
 TLS
 CHIFFRÉ
@@ -632,7 +632,7 @@ Journal
 Un compte par personne
 Export complet
 Des accès contrôlés à chaque niveau
-Un compte par utilisateur, des droits par rôle, et une personne nommée pour valider chaque action d'agent.
+Un compte par utilisateur, des droits par rôle, et une personne nommée pour valider ce qui dépasse votre seuil.
 Voir les agents
 Voir les agents"""
 
@@ -646,7 +646,7 @@ Agent · relances et encaissements
 Ventes, le module des devis et des factures
 VENTES
 DEVIS · FACTURES
-« L'IA prépare le travail, vous le validez, et chaque action est enregistrée. »
+« L'IA fait le travail sous le seuil que vous réglez, vous validez au-dessus, et chaque action est enregistrée. »
 Omega · notre méthode
 Banque, le module des rapprochements
 BANQUE
@@ -684,16 +684,16 @@ Le calendrier de démarrage
 Votre tarif, écrit à la fin
 Aucun engagement
 Gestion
-Dès la première personne
+Un forfait par société
 Toute votre gestion dans un seul ERP, configuré pour votre activité.
 Au mois
 Prix fixé
 Parler à l'équipe
 Ce qui est compris
 Les six modules de gestion
-Sans minimum de personnes
-Vos données actuelles reprises
-Vérifié par votre expert-comptable
+IA de tous les jours comprise
+Installation à prix fixe : vos données reprises
+Paramétrage vérifié par votre expert-comptable
 50 Go de documents compris
 Un interlocuteur dans notre équipe
 Packs d'automatisations
@@ -704,8 +704,8 @@ Voir les tarifs
 Dans chaque pack
 Jamais un pourcentage de vos encaissements
 3, 6 ou 10 automatisations au choix
-Aucun débit avant la fin de l'installation
-Installés en 2 à 4 semaines
+Un acompte à la signature, le solde au démarrage
+Délai écrit dans votre proposition
 Un mois sans activité ne coûte rien
 Export complet de vos données
 Sur mesure
@@ -732,11 +732,11 @@ Une question que nous n'avons pas abordée ? L'équipe qui construit Omega se fe
 Combien coûte Omega ?
 Le prix dépend de trois choses : le nombre de personnes qui utilisent l'ERP, les automatisations retenues et le volume que l'IA traite. L'ERP se paie au mois et par utilisateur, l'installation d'un pack une seule fois, puis l'IA à la pièce. Nous relevons ces trois chiffres pendant l'audit, qui est offert, puis vous recevez une proposition écrite, prix compris, avant tout engagement.
 Peut-on changer d'offre plus tard ?
-Oui. Vous commencez par un pack, ou par trois automatisations, et vous en ajoutez quand vous voulez. L'IA se paie à la pièce : un mois sans activité ne coûte rien.
+Oui. Vous ajoutez des packs ou des agents sur mesure quand vous voulez. Chaque ajout est chiffré par écrit avant d'être installé.
 Combien de temps faut-il pour passer sur Omega ?
 Comptez deux semaines à un mois. Nos modèles d'IA paramètrent l'ERP et reprennent vos clients, vos articles, vos factures en cours et vos soldes, puis votre expert-comptable vérifie le paramétrage avant le démarrage.
 Les agents font-ils quelque chose sans demander ?
-Non. Les agents préparent les relances, les réponses et les écritures, mais tout ce qui part attend la validation d'une personne nommée. Chaque action est enregistrée, avec qui l'a validée et quand.
+Seulement si vous le décidez. Les agents agissent seuls sous un seuil que vous réglez, et une personne nommée valide au-dessus. Au départ, ce seuil est à zéro : tout passe par vous. La comptabilité reste toujours validée, et chaque action est enregistrée, avec son auteur et sa date.
 Où sont stockées nos données ?
 Chiffrées au repos et en transit, dans un espace réservé à votre entreprise, et stockées à Paris, en France. Si votre politique interne l'exige, elles peuvent rester dans vos locaux.
 Omega fonctionne-t-il avec nos outils ?
@@ -788,9 +788,9 @@ PRECIS = {
     "s2 Fiche": {"Pay##2": "Prestation", "Payroll##2": "Envoi"},
     "s5 Marque": {"M##2": "M", "a person, monthly##2": "par pack, une fois"},
     "s8 Tarifs": {
-        "per employee##2": "par personne", "a month##2": "sans minimum",
+        "per employee##2": "par société", "a month##2": "utilisateurs illimités",
         "a month for 50 people, billed yearly##2": "à l'audit, selon votre équipe",
-        "per employee##3": "l'installation,", "a month##3": "puis l'IA à la pièce",
+        "per employee##3": "l'installation", "a month##3": "à prix fixe",
         "a month for 50 people, billed yearly##3": "à l'audit, sur vos volumes",
     },
     "s11 Appel": {"Get started##2": "Réserver un audit offert"},

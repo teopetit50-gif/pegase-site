@@ -56,21 +56,21 @@ const PALIERS: Palier[] = [
     id: "3",
     onglet: "3 automatisations",
     nom: "3 automatisations au choix",
-    lu: "Installation payée une seule fois, au prix fixé à l'audit",
+    lu: "Installation à prix fixe, écrit à la signature",
     texte: "Pour commencer par l'essentiel. Vous choisissez trois automatisations parmi les dix du pack.",
   },
   {
     id: "6",
     onglet: "6 automatisations",
     nom: "6 automatisations au choix",
-    lu: "Installation payée une seule fois, au prix fixé à l'audit",
+    lu: "Installation à prix fixe, écrit à la signature",
     texte: "Pour couvrir la tâche presque entière. Vous choisissez six automatisations parmi les dix du pack.",
   },
   {
     id: "10",
     onglet: "Pack complet",
     nom: "Le pack complet",
-    lu: "Installation payée une seule fois, au prix fixé à l'audit",
+    lu: "Installation à prix fixe, écrit à la signature",
     texte: "Les dix automatisations du pack, pour couvrir la tâche de bout en bout.",
   },
 ];
@@ -231,7 +231,7 @@ export default function Packs() {
         disposition="centre"
         pastille="Packs d'automatisations"
         titre="Choisissez votre pack."
-        chapo="Quatre packs de dix automatisations. Dans chacun, vous en prenez 3, 6 ou les 10. L'installation se paie une seule fois, puis l'IA se paie à la pièce."
+        chapo="Quatre packs de dix automatisations. Dans chacun, vous en prenez 3, 6 ou les 10. Les packs retenus et leur prix sont écrits dans votre proposition."
       />
 
       <div className="pk">
@@ -284,18 +284,15 @@ export default function Packs() {
                 <h3 className="pk-nom">{palier.nom}</h3>
                 <p className="pk-texte">{palier.texte}</p>
                 {/* 07/12/2026 — plus aucun montant public (Teo) : le grand
-                    mot dit comment l'installation se paie, l'audit fixe le prix */}
+                    mot dit que l'installation a un prix fixe (13/12/2026) */}
                 <p className="pk-prix">
                   <span className="sr-only">{palier.lu}</span>
                   <span aria-hidden className="pk-prix-montant">
-                    Une fois
+                    Prix fixe
                   </span>
                   <span aria-hidden className="pk-prix-unite">
-                    l&apos;installation, au prix fixé à l&apos;audit
+                    pour l&apos;installation, écrit à la signature
                   </span>
-                </p>
-                <p className="pk-piece">
-                  Ensuite, à la pièce&nbsp;: {pack.piece}. Prix fixé à l&apos;audit, sur vos volumes.
                 </p>
               </motion.div>
             </AnimatePresence>

@@ -24,7 +24,7 @@ export default function SxTarifs() {
               </span>
             </h2>
             <p className={"platform-lede"}>
-              {"L'ERX comprend tous les modules et se paie au mois, par utilisateur. Les automatisations se prennent par pack : l'installation se paie une fois, puis l'IA se paie à la pièce. Chaque prix se fixe pendant l'audit, sur le nombre de personnes et sur vos volumes."}
+              {"L'ERX comprend tous les modules et se paie par un forfait mensuel par société : le nombre d'utilisateurs n'est pas limité, et l'IA de tous les jours est comprise. L'installation a un prix fixe, écrit à la signature. Les montants se fixent pendant l'audit et figurent dans votre proposition."}
             </p>
           </div>
         </header>
@@ -156,7 +156,7 @@ export default function SxTarifs() {
                 {"Gestion"}
               </h3>
               <span className={"pr-tag"}>
-                {"Dès la première personne"}
+                {"Un forfait par société"}
               </span>
             </div>
             <p className={"pr-desc"}>
@@ -178,9 +178,9 @@ export default function SxTarifs() {
                   </span>
                 </strong>
                 <span>
-                  {"par personne"}
+                  {"par société"}
                   <br />
-                  {"sans minimum"}
+                  {"utilisateurs illimités"}
                 </span>
               </p>
               <p className={"pr-total"}>
@@ -197,7 +197,7 @@ export default function SxTarifs() {
                     </span>
                   </span>
                 </b>
-                {" à l'audit, selon votre équipe"}
+                {" à l'audit"}
               </p>
             </div>
             <div className={"pr-cta"} data-gutter-guide={"bottom"}>
@@ -236,7 +236,7 @@ export default function SxTarifs() {
                     <path d={"M18.4697 6.46973C18.7626 6.17684 19.2373 6.17684 19.5302 6.46973C19.8231 6.76262 19.8231 7.23738 19.5302 7.53028L9.53022 17.5303C9.23732 17.8232 8.76256 17.8232 8.46967 17.5303L4.46967 13.5303C4.17678 13.2374 4.17678 12.7626 4.46967 12.4697C4.76256 12.1768 5.23732 12.1768 5.53022 12.4697L8.99994 15.9395L18.4697 6.46973Z"} fill={"currentColor"} />
                   </svg>
                   <span>
-                    {"Sans minimum de personnes"}
+                    {"IA de tous les jours comprise"}
                   </span>
                 </li>
                 <li>
@@ -244,7 +244,7 @@ export default function SxTarifs() {
                     <path d={"M18.4697 6.46973C18.7626 6.17684 19.2373 6.17684 19.5302 6.46973C19.8231 6.76262 19.8231 7.23738 19.5302 7.53028L9.53022 17.5303C9.23732 17.8232 8.76256 17.8232 8.46967 17.5303L4.46967 13.5303C4.17678 13.2374 4.17678 12.7626 4.46967 12.4697C4.76256 12.1768 5.23732 12.1768 5.53022 12.4697L8.99994 15.9395L18.4697 6.46973Z"} fill={"currentColor"} />
                   </svg>
                   <span>
-                    {"Vos données actuelles reprises"}
+                    {"Installation à prix fixe : vos données reprises"}
                   </span>
                 </li>
                 <li>
@@ -252,7 +252,7 @@ export default function SxTarifs() {
                     <path d={"M18.4697 6.46973C18.7626 6.17684 19.2373 6.17684 19.5302 6.46973C19.8231 6.76262 19.8231 7.23738 19.5302 7.53028L9.53022 17.5303C9.23732 17.8232 8.76256 17.8232 8.46967 17.5303L4.46967 13.5303C4.17678 13.2374 4.17678 12.7626 4.46967 12.4697C4.76256 12.1768 5.23732 12.1768 5.53022 12.4697L8.99994 15.9395L18.4697 6.46973Z"} fill={"currentColor"} />
                   </svg>
                   <span>
-                    {"Vérifié par votre expert-comptable"}
+                    {"Paramétrage vérifié par votre expert-comptable"}
                   </span>
                 </li>
                 <li>
@@ -299,9 +299,9 @@ export default function SxTarifs() {
                   </span>
                 </strong>
                 <span>
-                  {"l'installation,"}
+                  {"l'installation"}
                   <br />
-                  {"puis l'IA à la pièce"}
+                  {"à prix fixe"}
                 </span>
               </p>
               <p className={"pr-total"}>
@@ -365,7 +365,7 @@ export default function SxTarifs() {
                     <path d={"M18.4697 6.46973C18.7626 6.17684 19.2373 6.17684 19.5302 6.46973C19.8231 6.76262 19.8231 7.23738 19.5302 7.53028L9.53022 17.5303C9.23732 17.8232 8.76256 17.8232 8.46967 17.5303L4.46967 13.5303C4.17678 13.2374 4.17678 12.7626 4.46967 12.4697C4.76256 12.1768 5.23732 12.1768 5.53022 12.4697L8.99994 15.9395L18.4697 6.46973Z"} fill={"currentColor"} />
                   </svg>
                   <span>
-                    {"Aucun débit avant la fin de l'installation"}
+                    {"Un acompte à la signature, le solde au démarrage"}
                   </span>
                 </li>
                 <li>
@@ -373,15 +373,7 @@ export default function SxTarifs() {
                     <path d={"M18.4697 6.46973C18.7626 6.17684 19.2373 6.17684 19.5302 6.46973C19.8231 6.76262 19.8231 7.23738 19.5302 7.53028L9.53022 17.5303C9.23732 17.8232 8.76256 17.8232 8.46967 17.5303L4.46967 13.5303C4.17678 13.2374 4.17678 12.7626 4.46967 12.4697C4.76256 12.1768 5.23732 12.1768 5.53022 12.4697L8.99994 15.9395L18.4697 6.46973Z"} fill={"currentColor"} />
                   </svg>
                   <span>
-                    {"Installés en 2 à 4 semaines"}
-                  </span>
-                </li>
-                <li>
-                  <svg xmlns={"http://www.w3.org/2000/svg"} fill={"none"} viewBox={"0 0 24 24"} aria-hidden={"true"} className={"solar solar-check-outline"} style={{ "width": "16px", "height": "16px" } as CSSProperties} color={"var(--solar-color, currentColor)"} strokeWidth={"var(--solar-stroke-width, 1.5)"}>
-                    <path d={"M18.4697 6.46973C18.7626 6.17684 19.2373 6.17684 19.5302 6.46973C19.8231 6.76262 19.8231 7.23738 19.5302 7.53028L9.53022 17.5303C9.23732 17.8232 8.76256 17.8232 8.46967 17.5303L4.46967 13.5303C4.17678 13.2374 4.17678 12.7626 4.46967 12.4697C4.76256 12.1768 5.23732 12.1768 5.53022 12.4697L8.99994 15.9395L18.4697 6.46973Z"} fill={"currentColor"} />
-                  </svg>
-                  <span>
-                    {"Un mois sans activité ne coûte rien"}
+                    {"Délai écrit dans votre proposition"}
                   </span>
                 </li>
                 <li>

@@ -29,7 +29,7 @@ export default function SxSecurite() {
             </h2>
           </div>
           <p className={"platform-lede"}>
-            {"Chaque donnée chiffrée, chaque modification enregistrée, et chaque action d'agent validée par une personne. Vos données sont stockées à Paris, en France."}
+            {"Chaque donnée est chiffrée, chaque modification est enregistrée, et chaque action d'agent est notée. Au-dessus du seuil que vous réglez, une personne nommée valide. Vos données sont stockées à Paris, en France."}
           </p>
         </header>
         <div className={"sec-grid"}>
@@ -78,7 +78,7 @@ export default function SxSecurite() {
                 {"Des accès contrôlés à chaque niveau"}
               </h3>
               <p>
-                {"Un compte par utilisateur, des droits par rôle, et une personne nommée pour valider chaque action d'agent."}
+                {"Un compte par utilisateur, des droits par rôle, et une personne nommée pour valider ce qui dépasse votre seuil."}
               </p>
             </div>
             <div className={"ft-actions"}>
