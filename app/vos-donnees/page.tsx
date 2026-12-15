@@ -258,7 +258,7 @@ const OPTIONS: Option[] = [
       "Une base de données à Paris, chiffrée au repos",
       "Les sauvegardes et la supervision comprises",
       "Un export complet en un clic, à tout moment",
-      "L'effacement de la base et des sauvegardes sur demande",
+      "L'effacement de la base sur demande, puis des sauvegardes chiffrées à la fin de leur cycle",
     ],
   },
   {

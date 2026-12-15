@@ -7,7 +7,11 @@
    entourée d'une zone blanche ») : la vidéo ne prend plus toute la largeur.
    Elle tient dans un cadre blanc arrondi de 820 px au plus, centré sur le fond
    de la page. La source (1024 × 576, reçue par WhatsApp) est réencodée depuis
-   l'originale sans perte visible (8 Mo, au lieu de 2,6 Mo trop compressés). */
+   l'originale sans perte visible (8 Mo, au lieu de 2,6 Mo trop compressés).
+
+   14/12 (Teo) : la version sous-titrée et avec le son (« Omega - présentation
+   v4 - sous-titrée », envoyée sur le groupe), réencodée en 1280 px (8 Mo).
+   Le son ne se met qu'au clic et se coupe quand on quitte la section */
 import { VideoDemo } from "@/components/accueil-v3/interactifs";
 
 export default function SxVideo() {
@@ -18,7 +22,7 @@ export default function SxVideo() {
     >
       <div className="mx-auto w-full max-w-[820px] rounded-[20px] border border-black/[0.06] bg-white p-[8px] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_40px_-12px_rgba(0,0,0,0.10)] ipad:rounded-[24px] ipad:p-[12px]">
         <div className="relative aspect-video w-full overflow-hidden rounded-[12px] bg-[#f5f5f2]">
-          <VideoDemo src="/accueil/omega-video-16x9-hd.mp4" affiche="" duree="1:32" />
+          <VideoDemo src="/accueil/omega-video-16x9-son.mp4" affiche="" duree="1:32" />
         </div>
       </div>
     </section>

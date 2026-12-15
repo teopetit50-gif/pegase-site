@@ -26,12 +26,14 @@ import { titreSite } from "@/components/espace2/portail";
    avant la première signature.
 
    ⚠ CE QUI EST CHOISI ET DOIT ÊTRE TENU :
-     · notification d'une violation de données sous 48 heures ;
-     · effacement 30 jours après la fin du contrat, sauvegardes comprises
+     · notification d'une violation de données sous 24 heures (Yacer, 14/12) ;
+     · effacement de la base 30 jours après la fin du contrat ; les sauvegardes
+       chiffrées s'effacent à la fin de leur cycle (Yacer, 14/12)
        (c'était le délai « écrit au contrat » que /vos-donnees annonçait
        sans contrat) — vérifier que la rotation des sauvegardes de la base
        le permet ;
-     · préavis de 30 jours avant tout nouveau sous-traitant ultérieur.
+     · accord écrit préalable du client avant tout nouveau sous-traitant
+       ultérieur (Yacer, 14/12).
      · Les transferts hors UE sont décrits sans affirmer de région : la
        région de l'instance qui fait tourner les moteurs n'a jamais été
        relevée (note de /vos-donnees).
@@ -89,6 +91,7 @@ const SECTIONS: SectionLegale[] = [
       "Omega met en œuvre les mesures techniques et organisationnelles appropriées prévues par l'article 32 du RGPD, et notamment les suivantes.",
       "Hébergement de la base de données à Paris, en France, sans réplication de la base hors de l'Union européenne. Espace cloisonné pour chaque Client\u00a0: ses données ne sont jamais mélangées à celles d'un autre.",
       "Chiffrement des échanges en transit (TLS) et des données au repos. Accès par jetons nominatifs, révocables sur simple demande, et accès du personnel limité au besoin.",
+      "Double authentification obligatoire pour tous les comptes.",
       "Validation par un Utilisateur habilité avant tout envoi à un tiers. Journal de chaque action (date, agent, décision, destinataire), consultable et exportable par le Client.",
       "Sauvegardes régulières de la base. Fournisseurs de modèles d'IA engagés à ne pas entraîner leurs modèles sur les données et à ne pas les conserver plus de trente jours, sauf obligation légale.",
       "Lorsque le Devis prévoit une installation sur les serveurs du Client, l'hébergement et les sauvegardes relèvent du Client.",
@@ -101,7 +104,7 @@ const SECTIONS: SectionLegale[] = [
     p: [
       "Le Client autorise Omega à faire appel à des sous-traitants ultérieurs pour les catégories suivantes\u00a0: l'hébergement de la base de données, l'orchestration des automatisations et la fourniture des modèles d'intelligence artificielle. Les outils que le Client utilisait déjà et qu'il raccorde au Service, comme sa messagerie ou son compte WhatsApp, restent sous sa responsabilité et ne sont pas des sous-traitants d'Omega.",
       "La liste nominative des sous-traitants ultérieurs, avec leur pays et les garanties qui encadrent leur intervention, est annexée au contrat et communiquée sur simple demande.",
-      "Omega informe le Client par e-mail au moins trente jours avant d'ajouter ou de remplacer un sous-traitant ultérieur. Le Client peut s'y opposer pour un motif légitime lié à la protection des données. Si aucune solution n'est trouvée, il peut résilier le Service concerné sans frais avant l'entrée en vigueur du changement.",
+      "Omega n'ajoute ni ne remplace un sous-traitant ultérieur qu'avec l'accord écrit préalable du Client.",
       "Omega impose à chaque sous-traitant ultérieur, par contrat, des obligations de protection des données au moins équivalentes à celles du présent accord, et reste pleinement responsable envers le Client de leur respect.",
     ],
   },
@@ -118,7 +121,7 @@ const SECTIONS: SectionLegale[] = [
   {
     id: "violations-de-donnees",
     h: "Violations de données",
-    p: "Omega notifie au Client toute violation de données personnelles dans un délai maximal de quarante-huit heures après en avoir pris connaissance, par e-mail à l'adresse de contact du Client. La notification décrit, dès qu'elles sont connues, la nature de la violation, les catégories et le nombre approximatif de personnes et de données concernées, ses conséquences probables et les mesures prises ou proposées. Omega aide le Client à notifier la CNIL et, le cas échéant, les personnes concernées.",
+    p: "Omega notifie au Client toute violation de données personnelles dans un délai maximal de vingt-quatre heures après en avoir pris connaissance, par e-mail à l'adresse de contact du Client. La notification décrit, dès qu'elles sont connues, la nature de la violation, les catégories et le nombre approximatif de personnes et de données concernées, ses conséquences probables et les mesures prises ou proposées. Omega aide le Client à notifier la CNIL et, le cas échéant, les personnes concernées.",
   },
   {
     id: "assistance",
@@ -130,7 +133,7 @@ const SECTIONS: SectionLegale[] = [
     h: "Fin du traitement",
     p: [
       "À la fin du contrat, Omega remet au Client, sur sa demande et sans frais, un export complet de ses données dans un format standard, dans les conditions de l'article «\u00a0Réversibilité et fin du contrat\u00a0» des conditions générales.",
-      "Trente jours après la fin du contrat, ou plus tôt si le Client le demande par écrit, Omega efface les Données du Client, sauvegardes comprises, et le confirme par écrit sur demande. Seules sont conservées les données que le droit de l'Union ou d'un État membre impose à Omega de garder, et pendant la durée qu'il fixe.",
+      "Trente jours après la fin du contrat, ou plus tôt si le Client le demande par écrit, Omega efface la base contenant les Données du Client, et le confirme par écrit sur demande. Les sauvegardes chiffrées s'effacent ensuite automatiquement à la fin de leur cycle de conservation. Seules sont conservées les données que le droit de l'Union ou d'un État membre impose à Omega de garder, et pendant la durée qu'il fixe.",
     ],
   },
   {
