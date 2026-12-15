@@ -260,7 +260,7 @@ const OPTIONS: Option[] = [
       "A database in Paris, encrypted at rest",
       "Backups and monitoring included",
       "A full export in one click, at any time",
-      "Deletion of the database and backups on request",
+      "Deletion of the database on request, then of encrypted backups at the end of their cycle",
     ],
   },
   {

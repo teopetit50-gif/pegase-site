@@ -149,7 +149,7 @@ export default function SxFaq() {
             <div className={"faq-panel"} id={"_R_ltavb_-a4"} role={"region"} aria-labelledby={"_R_ltavb_-q4"} inert={true}>
               <div>
                 <p>
-                  {"Encrypted at rest and in transit, in a space reserved for your company, and stored in Paris, France. If your internal policy requires it, it can stay on your own premises."}
+                  {"Encrypted at rest and in transit, in a space reserved for your company, and stored in Paris, France. On-site installation is available on assessment."}
                 </p>
               </div>
             </div>

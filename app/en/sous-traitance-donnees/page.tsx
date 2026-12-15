@@ -28,12 +28,14 @@ import { titreSite } from "@/components/en/espace2/portail";
    avant la première signature.
 
    ⚠ CE QUI EST CHOISI ET DOIT ÊTRE TENU :
-     · notification d'une violation de données sous 48 heures ;
-     · effacement 30 jours après la fin du contrat, sauvegardes comprises
+     · notification d'une violation de données sous 24 heures (Yacer, 14/12) ;
+     · effacement de la base 30 jours après la fin du contrat ; les sauvegardes
+       chiffrées s'effacent à la fin de leur cycle (Yacer, 14/12)
        (c'était le délai « écrit au contrat » que /vos-donnees annonçait
        sans contrat) — vérifier que la rotation des sauvegardes de la base
        le permet ;
-     · préavis de 30 jours avant tout nouveau sous-traitant ultérieur.
+     · accord écrit préalable du client avant tout nouveau sous-traitant
+       ultérieur (Yacer, 14/12).
      · Les transferts hors UE sont décrits sans affirmer de région : la
        région de l'instance qui fait tourner les moteurs n'a jamais été
        relevée (note de /vos-donnees).
@@ -91,6 +93,7 @@ const SECTIONS: SectionLegale[] = [
       "Omega implements the appropriate technical and organizational measures provided for by article 32 of the GDPR, including the following.",
       "Database hosted in Paris, France, with no replication of the database outside the European Union. An isolated space for each Customer: its data is never mixed with another's.",
       "Encryption of data in transit (TLS) and at rest. Access through named tokens, revocable on simple request, and staff access limited to need.",
+      "Two-factor authentication required for every account.",
       "Approval by an authorized User before anything is sent to a third party. A log of every action (date, agent, decision, recipient), which the Customer can view and export.",
       "Regular database backups. AI model providers committed to not training their models on the data and not keeping it for more than thirty days, unless required by law.",
       "Where the Quote provides for installation on the Customer's servers, hosting and backups are the Customer's responsibility.",
@@ -103,7 +106,7 @@ const SECTIONS: SectionLegale[] = [
     p: [
       "The Customer authorizes Omega to use sub-processors for the following categories: database hosting, orchestration of automations and provision of artificial intelligence models. Tools the Customer was already using and connects to the Service, such as its email or WhatsApp account, remain its responsibility and are not Omega's sub-processors.",
       "The named list of sub-processors, with their country and the safeguards governing their involvement, is annexed to the contract and provided on simple request.",
-      "Omega informs the Customer by email at least thirty days before adding or replacing a sub-processor. The Customer may object on legitimate grounds related to data protection. If no solution is found, it may terminate the Service concerned at no cost before the change takes effect.",
+      "Omega adds or replaces a sub-processor only with the Customer's prior written consent.",
       "Omega imposes on each sub-processor, by contract, data protection obligations at least equivalent to those of this agreement, and remains fully liable to the Customer for their compliance.",
     ],
   },
@@ -120,7 +123,7 @@ const SECTIONS: SectionLegale[] = [
   {
     id: "violations-de-donnees",
     h: "Data breaches",
-    p: "Omega notifies the Customer of any personal data breach no later than forty-eight hours after becoming aware of it, by email to the Customer's contact address. The notification describes, as soon as they are known, the nature of the breach, the categories and approximate number of people and records concerned, its likely consequences and the measures taken or proposed. Omega helps the Customer notify the CNIL and, where applicable, the people concerned.",
+    p: "Omega notifies the Customer of any personal data breach no later than twenty-four hours after becoming aware of it, by email to the Customer's contact address. The notification describes, as soon as they are known, the nature of the breach, the categories and approximate number of people and records concerned, its likely consequences and the measures taken or proposed. Omega helps the Customer notify the CNIL and, where applicable, the people concerned.",
   },
   {
     id: "assistance",
@@ -132,7 +135,7 @@ const SECTIONS: SectionLegale[] = [
     h: "End of processing",
     p: [
       "At the end of the contract, Omega provides the Customer, on request and free of charge, with a complete export of its data in a standard format, under the conditions of the “Reversibility and end of contract” article of the terms and conditions.",
-      "Thirty days after the end of the contract, or earlier if the Customer requests it in writing, Omega deletes the Customer Data, including backups, and confirms this in writing on request. Only data that Union or Member State law requires Omega to keep is retained, and only for the period it sets.",
+      "Thirty days after the end of the contract, or earlier if the Customer requests it in writing, Omega deletes the database containing the Customer Data, and confirms this in writing on request. Encrypted backups are then deleted automatically at the end of their retention cycle. Only data that Union or Member State law requires Omega to keep is retained, and only for the period it sets.",
     ],
   },
   {

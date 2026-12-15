@@ -12,7 +12,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Pause, Play, Plus } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play, Plus, Volume2, VolumeX } from "lucide-react";
 import { CITATIONS, FAQ, FAQ_CATEGORIES } from "@/components/accueil-v3/textes";
 
 /* 05/11 (Teo) — deux flèches pour faire défiler les phrases à la main ;
@@ -235,13 +235,19 @@ function Reponse({
   );
 }
 
-/* La vidéo de démo (9 s, muette, en boucle — source dans
-   PEGASE/stories/reels/video-accueil). Elle ne joue que lorsqu'elle est à
-   l'écran, jamais en mouvement réduit, et porte un bouton pause : un
-   mouvement automatique de plus de 5 s doit pouvoir s'arrêter (WCAG 2.2.2). */
+/* La vidéo de démo (muette au départ, en boucle). Elle ne joue que lorsqu'elle
+   est à l'écran, jamais en mouvement réduit, et porte un bouton pause : un
+   mouvement automatique de plus de 5 s doit pouvoir s'arrêter (WCAG 2.2.2).
+
+   14/12 (Teo, « le son il est que à partir du moment où il reste dans la
+   section avec la vidéo et il regarde la vidéo ») : elle démarre toujours
+   sans le son. Un clic sur la vidéo (ou sur le bouton haut-parleur) met le
+   son et la reprend au début. Dès qu'elle sort de l'écran, elle se met en
+   pause et le son se coupe : en revenant, il faut cliquer de nouveau. */
 export function VideoDemo({ src, affiche, duree }: { src: string; affiche: string; duree: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [lecture, setLecture] = useState(false);
+  const [son, setSon] = useState(false);
   /* 05/11 (Teo, « le compte à rebours ne descend pas ») — le badge
      décompte le temps restant de la boucle en cours, au rythme de
      `timeupdate` ; avant la première lecture il montre la durée totale. */
@@ -252,12 +258,16 @@ export function VideoDemo({ src, affiche, duree }: { src: string; affiche: strin
     if (!v) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       arretVoulu.current = true;
-      return;
     }
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting && !arretVoulu.current) v.play().catch(() => {});
-        else if (!e.isIntersecting) v.pause();
+        if (e.isIntersecting) {
+          if (!arretVoulu.current) v.play().catch(() => {});
+        } else {
+          v.pause();
+          v.muted = true;
+          setSon(false);
+        }
       },
       { threshold: 0.35 },
     );
@@ -273,6 +283,23 @@ export function VideoDemo({ src, affiche, duree }: { src: string; affiche: strin
     } else {
       arretVoulu.current = true;
       v.pause();
+    }
+  };
+  const basculerSon = () => {
+    const v = ref.current;
+    if (!v) return;
+    if (v.muted) {
+      v.muted = false;
+      v.currentTime = 0;
+      arretVoulu.current = false;
+      setSon(true);
+      v.play().catch(() => {
+        v.muted = true;
+        setSon(false);
+      });
+    } else {
+      v.muted = true;
+      setSon(false);
     }
   };
   return (
@@ -297,14 +324,38 @@ export function VideoDemo({ src, affiche, duree }: { src: string; affiche: strin
         aria-label="Omega demo: your agents prepare the work, you approve in one click"
         className="absolute inset-0 h-full w-full object-cover"
       />
+      {/* Toute la surface de la vidéo se clique pour mettre ou couper le son. */}
       <button
-        onClick={basculer}
-        aria-label={lecture ? "Pause video" : "Play video"}
-        className="aa-sombre absolute bottom-4 left-4 flex h-8 w-8 items-center justify-center rounded-md bg-neutral-950/70 backdrop-blur-md border border-white/[0.08] text-white/80 hover:text-white transition-colors"
+        type="button"
+        onClick={basculerSon}
+        aria-label={son ? "Mute the video" : "Watch the video with sound"}
+        className="absolute inset-0 h-full w-full cursor-pointer"
       >
-        {lecture ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ml-0.5" />}
+        {!son && (
+          <span className="aa-sombre absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-full border border-white/[0.08] bg-neutral-950/70 px-4 py-2 text-sm font-medium text-white backdrop-blur-md">
+            <Volume2 className="h-4 w-4" aria-hidden="true" />
+             Watch with sound </span>
+        )}
       </button>
-      <div className="aa-sombre absolute bottom-4 right-4 px-2.5 py-1 rounded-md bg-neutral-950/70 backdrop-blur-md border border-white/[0.08]">
+      <div className="absolute bottom-4 left-4 flex gap-2">
+        <button
+          type="button"
+          onClick={basculer}
+          aria-label={lecture ? "Pause video" : "Play video"}
+          className="aa-sombre flex h-8 w-8 items-center justify-center rounded-md bg-neutral-950/70 backdrop-blur-md border border-white/[0.08] text-white/80 hover:text-white transition-colors"
+        >
+          {lecture ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ml-0.5" />}
+        </button>
+        <button
+          type="button"
+          onClick={basculerSon}
+          aria-label={son ? "Mute" : "Unmute"}
+          className="aa-sombre flex h-8 w-8 items-center justify-center rounded-md bg-neutral-950/70 backdrop-blur-md border border-white/[0.08] text-white/80 hover:text-white transition-colors"
+        >
+          {son ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
+        </button>
+      </div>
+      <div className="aa-sombre pointer-events-none absolute bottom-4 right-4 px-2.5 py-1 rounded-md bg-neutral-950/70 backdrop-blur-md border border-white/[0.08]">
         <span className="text-xs font-mono tabular-nums text-white/80" aria-hidden="true">
           {reste}
         </span>
