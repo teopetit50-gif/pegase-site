@@ -4,15 +4,22 @@ import type { Metadata } from "next";
 import { NOM_SITE, titreSite } from "@/components/en/espace2/portail";
 import PageShell from "@/components/en/PageShell";
 import Voisines from "@/components/en/idees/Voisines";
-import Heros from "@/components/en/erx/Heros";
-import Enonce from "@/components/en/erx/Enonce";
-import Demonstration from "@/components/en/erx/Demonstration";
+import Image from "next/image";
+import Link from "next/link";
+import Cadre from "@/components/charte/Cadre";
+import Section from "@/components/charte/Section";
+import EnTeteSection from "@/components/charte/EnTeteSection";
+import Bouton from "@/components/charte/Bouton";
+import { Scene } from "@/components/charte/Cartes";
+import Schema from "@/components/schema/Schema";
+import { Colonnes, SceneHeros } from "@/components/en/erx/Charte";
 import Survol from "@/components/en/erx/Survol";
 import Carrousel from "@/components/en/erx/Carrousel";
 import Accordeon from "@/components/en/erx/Accordeon";
-import { ENONCE_0, ENONCE_1, ENONCE_2 } from "@/components/en/erx/textes";
+import { ACCORDEON, AUDIT, CARROUSEL, ENONCE_0, ENONCE_1, ENONCE_2, HEROS, SCHEMA } from "@/components/en/erx/textes";
 import "@/app/erx/erx.css";
 import "@/app/erx/mobile.css";
+import "@/app/erx/charte.css";
 
 /* ══════════════════════════════════════════════════════════════════════
    /erx — « Un ERP range. Un ERX exécute. » (12/12/2026)
@@ -66,24 +73,121 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: TITRE, description: DESCRIPTION },
 };
 
+/* 19/12/2026 — la présentation d'Omega : cadre hachuré, sections à filet,
+   en-têtes de la charte (pastille, titre en deux tons). Les blocs gardent
+   leur dessin ; voir components/erx/Charte.tsx et ./charte.css. */
+const deuxTons = (t: string): [string, string] => {
+  const i = t.search(/[.,]\s/);
+  return i < 0 ? [t, ""] : [t.slice(0, i + 1), t.slice(i + 2)];
+};
+
 export default function PageErx() {
+  const [h1, h1b] = deuxTons(HEROS.titre.replace(/\u00a0/g, " "));
+  const [c0, c0b] = deuxTons(ENONCE_0.titre);
+  const [c1, c1b] = deuxTons(ENONCE_1.titre.replace("\n", " "));
+  const [c2, c2b] = SCHEMA.titre.split("\n");
   return (
     <PageShell>
-      <div className="p-erx">
-        <Heros />
-        <Enonce titre={ENONCE_0.titre} paragraphes={ENONCE_0.paragraphes} />
-        <Enonce titre={ENONCE_1.titre} paragraphes={ENONCE_1.paragraphes} ecran={ENONCE_1.ecran} />
-        <Demonstration />
-        <Survol />
-        <Carrousel />
-        <Accordeon />
-        <Enonce
-          titre={ENONCE_2.titre}
-          paragraphes={ENONCE_2.paragraphes}
-          renvoi={ENONCE_2.renvoi}
-          boutons={ENONCE_2.boutons}
-        />
-      </div>
+      <Cadre>
+        <div className="offres p-erx erx-charte">
+          <Section>
+            <EnTeteSection
+              niveau={1}
+              haut
+              pastille="ERX"
+              titre={h1.replace("Un ERP", "Un\u00a0ERP")}
+              suite={h1b.replace("Un ERX", "Un\u00a0ERX")}
+              chapo={HEROS.chapo}
+              actions={
+                <Bouton href={AUDIT} icone="calendrier">
+                  {HEROS.bouton}
+                </Bouton>
+              }
+            />
+            <SceneHeros />
+          </Section>
+
+          <Section>
+            <EnTeteSection pastille="The problem" titre={c0} suite={c0b} />
+            <Colonnes>
+              {ENONCE_0.paragraphes.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </Colonnes>
+          </Section>
+
+          <Section>
+            <EnTeteSection pastille="The principle" titre={c1} suite={c1b} />
+            <Colonnes>
+              {ENONCE_1.paragraphes.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </Colonnes>
+            <div className="ch-contenu erx-ch-suite">
+            <Scene trame className="erx-ch-ecran">
+              <Image
+                src={ENONCE_1.ecran.src}
+                width={ENONCE_1.ecran.l}
+                height={ENONCE_1.ecran.h}
+                alt={ENONCE_1.ecran.alt}
+                sizes="(max-width: 760px) 100vw, min(1200px, 90vw)"
+              />
+            </Scene>
+            </div>
+          </Section>
+
+          <Section>
+            <EnTeteSection pastille="With an ERP, with an ERX" titre={c2} suite={c2b} />
+            <div className="ch-contenu"><div className="erx-schema-cadre">
+              <Schema nom={SCHEMA.nom} vues={SCHEMA.vues} />
+            </div></div>
+          </Section>
+
+          <Section>
+            <EnTeteSection pastille="A day" titre="Four scenes from a day" suite="with an ERX." />
+            <div className="ch-contenu"><Survol sansTitre /></div>
+          </Section>
+
+          <Section>
+            <EnTeteSection pastille={CARROUSEL.etiquette} titre={`${CARROUSEL.titre}.`} />
+            <div className="ch-contenu"><Carrousel sansTitre /></div>
+          </Section>
+
+          <Section>
+            <EnTeteSection pastille="Guarantees" titre={`${ACCORDEON.titre}.`} />
+            <div className="ch-contenu"><Accordeon sansTitre /></div>
+          </Section>
+
+          <Section>
+            <EnTeteSection
+              pastille="Get started"
+              titre="First,"
+              suite="you walk us through your day."
+              actions={
+                <>
+                  {ENONCE_2.boutons.map((b, i) => (
+                    <Bouton key={b.href} href={b.href} icone={i === 0 ? "calendrier" : "chevron"}>
+                      {b.texte}
+                    </Bouton>
+                  ))}
+                </>
+              }
+            />
+            <Colonnes>
+              {ENONCE_2.paragraphes.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+              <p>
+                {ENONCE_2.renvoi.avant}
+                <Link className="ch-lien" href={ENONCE_2.renvoi.lien.href}>
+                  {ENONCE_2.renvoi.lien.texte}
+                </Link>
+                {ENONCE_2.renvoi.apres}
+              </p>
+            </Colonnes>
+          </Section>
+        </div>
+      </Cadre>
       <Voisines page="erx" />
     </PageShell>
   );

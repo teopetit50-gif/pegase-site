@@ -87,7 +87,7 @@ function Globe() {
   );
 }
 
-export default function EnLigne() {
+export default function EnLigne({ charte = false }: { charte?: boolean }) {
   return (
     <section className="relative isolate flex min-h-dvh w-full flex-col overflow-hidden bg-[#ffffff] [--section-h:clamp(832px,100dvh,1141px)]">
       <div className={PLEIN}>
@@ -101,6 +101,7 @@ export default function EnLigne() {
       </div>
       <div className="pointer-events-none relative z-10 mx-auto flex w-full flex-col px-[30px] pb-[220px] min-h-[874px] md:pb-[500px] md:min-h-[1133px] xl:pb-[470px] xl:min-h-[var(--section-h)]">
         <div className="mx-[16px] flex flex-1 flex-col md:mx-[48px]">
+          {charte ? null : (
           <header className="pointer-events-auto flex flex-col items-start gap-[24px] px-[4px] pt-[48px] md:px-[8px] md:pt-[72px] xl:flex-row xl:items-end xl:justify-between xl:gap-0 xl:pt-[72px]">
             <div>
               <span className="mb-5 block font-mono text-[11px] uppercase tracking-[0.22em] text-[#0a0a0a]/40">
@@ -113,6 +114,7 @@ export default function EnLigne() {
             </div>
             <StarButton href={LIENS.audit}>{HERO.commencer}</StarButton>
           </header>
+          )}
           <dl className="pointer-events-auto mt-[25px] grid w-full grid-cols-1 md:mt-[48px] md:grid-cols-2 xl:mt-[40px] xl:grid-cols-4">
             {EN_LIGNE.arguments.map((a) => (
               <div

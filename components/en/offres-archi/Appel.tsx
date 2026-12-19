@@ -36,13 +36,17 @@ import { APPEL, HERO, LIENS, SUR_MESURE } from "@/components/en/offres-archi/tex
 
 const ICONES = [ShoppingCart, Truck, Package, Landmark, Calculator, FolderOpen, Bell, MessageSquare, FileText];
 
-export default function Appel() {
+/* « 01 — En ligne » → « En ligne » : la pastille de la charte ne porte pas de numéro (19/12) */
+const sansNumero = (t: string) => t.replace(/^\d+\s*—\s*/, "");
+
+export default function Appel({ charte = false }: { charte?: boolean }) {
   return (
     <section className="relative isolate overflow-hidden bg-[#ffffff] py-20 md:py-[120px]">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 opacity-35">
         <Rays backgroundColor="#ffffff" lineColor="rgb(10, 10, 10)" />
       </div>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1] bg-white/75" />
+      {charte ? null : (
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] flex justify-center">
         <img
           alt=""
@@ -54,6 +58,7 @@ export default function Appel() {
           className="h-auto w-[min(62%,820px)] max-w-none select-none opacity-[0.2] [mask-image:linear-gradient(to_right,transparent,black_20%,black_80%,transparent)] max-md:w-[125%] max-md:opacity-[0.14]"
         />
       </div>
+      )}
       <div className="relative z-10 mx-[30px]">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto max-w-4xl text-center">
@@ -78,9 +83,13 @@ export default function Appel() {
                 </div>
               </div>
             </div>
-            <span className="mb-5 block font-mono text-[11px] uppercase tracking-[0.22em] text-[#0a0a0a]/40">
-              {APPEL.etiquette}
-            </span>
+            {charte ? (
+              <span className="ch-pastille">{sansNumero(APPEL.etiquette)}</span>
+            ) : (
+              <span className="mb-5 block font-mono text-[11px] uppercase tracking-[0.22em] text-[#0a0a0a]/40">
+                {APPEL.etiquette}
+              </span>
+            )}
             <h2 className="text-balance text-4xl font-semibold tracking-tight text-[#0a0a0a] lg:text-5xl xl:text-6xl">
               {APPEL.titre}
             </h2>

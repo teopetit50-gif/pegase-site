@@ -17,12 +17,12 @@ import { AUDIT, SURVOL } from "@/components/en/erx/textes";
    Ici les quatre écrans sont montés d'avance et seul l'actif est dans le
    flux ; les autres attendent en fondu à zéro, avec leur `transition:
    opacity .3s` (déjà dans leur feuille, jamais visible chez eux). */
-export default function Survol() {
+export default function Survol({ sansTitre = false }: { sansTitre?: boolean }) {
   const [actif, setActif] = useState(0);
   return (
     <section className="grp-survol grp-trame">
       <div className="grp-survol-liste">
-        <p>{SURVOL.avant}</p>
+        {sansTitre ? null : <p>{SURVOL.avant}</p>}
         {SURVOL.entrees.map((e, i) => (
           <div
             key={e.texte}

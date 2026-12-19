@@ -29,14 +29,16 @@ const LISTE = [
   .map((r) => ({ ...r, post: POSTS.find((p) => p.slug === r.slug) }))
   .filter((r): r is typeof r & { post: (typeof POSTS)[number] } => Boolean(r.post));
 
-export default function Ressources() {
+export default function Ressources({ charte = false }: { charte?: boolean }) {
   return (
     <section className="py-16 md:py-20">
       <div className="mx-auto max-w-7xl px-6">
+        {charte ? null : (
         <span className="mb-5 block font-mono text-[11px] uppercase tracking-[0.22em] text-[#0a0a0a]/40">
           {RESSOURCES.etiquette}
         </span>
-        <h2 className="text-balance text-4xl font-medium tracking-tight text-[#0a0a0a]">{RESSOURCES.titre}</h2>
+        )}
+        {charte ? null : <h2 className="text-balance text-4xl font-medium tracking-tight text-[#0a0a0a]">{RESSOURCES.titre}</h2>}
 
         <div className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {LISTE.map(({ slug, libelle, icone: Icone, post }) => (
