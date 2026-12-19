@@ -54,7 +54,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
        donc aussi du plan du site. */
     /* 08/09 — le service client : WhatsApp et contact@omegaai.fr. */
     { url: "/contact", priorite: 0.6, frequence: "monthly" },
-    { url: "/integrations", priorite: 0.8, frequence: "monthly" },
     /* 07/08 — « Où vont vos données ». Priorité haute pour une page qui ne
        vend rien : c'est celle qu'on cherche avant de signer, et elle répond
        à une question à laquelle aucune autre page du site ne répond. */

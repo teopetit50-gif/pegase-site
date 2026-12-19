@@ -49,7 +49,7 @@ const LIENS_BARRE: [string, string][] = [
   ["ERX", "/en/erx"],
   ["Software", "/en/offres"],
   ["Agents", "/en/offres#catalogue"],
-  ["Integrations", "/en/integrations"],
+  ["Industries", "/metiers"],
   ["Pricing", "/en/tarifs"],
 ];
 

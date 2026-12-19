@@ -30,7 +30,7 @@ Accueil Omega
 Omega
 Logiciel
 Agents
-Intégrations
+Métiers
 Tarifs
 Parler à l'équipe
 Commencer
@@ -767,7 +767,7 @@ Comptabilité
 Tarifs
 Ressources
 Toute l'offre
-Intégrations
+Métiers
 Modèles de site
 Blog
 Automatisations
@@ -798,7 +798,7 @@ PRECIS = {
 
 AUDIT = "/reserver-un-audit"
 LIENS = {
-    "nav": {"Synnax": "/", "Platform": "/offres", "Solutions": "/offres#catalogue", "Developers": "/integrations",
+    "nav": {"Synnax": "/", "Platform": "/offres", "Solutions": "/offres#catalogue", "Developers": "/metiers",
             "Pricing": "/tarifs", "Talk To Sales": "/contact", "Get Started": AUDIT},
     "hero": {"We've closed a $20m seed round.": AUDIT, "Get it on Mac": AUDIT, "Explore Now": "/offres"},
     "s2 Fiche": {"Start a migration": AUDIT, "Book a demo": "/gestion"},
@@ -816,7 +816,7 @@ LIENS = {
         "Time off": "/offres/nouvelles-affaires", "Compliance": "/offres/factures-fournisseurs", "Insights": "/sur-mesure",
         "X": "/gestion", "Agents": "/gestion#modules", "Integrations": "/gestion#modules", "White labelling": "/gestion#modules",
         "Security": "/gestion#modules", "Pricing": "/gestion#modules",
-        "YouTube": "/tarifs", "About": "/offres", "Customers": "/integrations", "Careers": "/modeles", "FAQs": "/blog", "Contact sales": "/tarifs#packs",
+        "YouTube": "/tarifs", "About": "/offres", "Customers": "/metiers", "Careers": "/modeles", "FAQs": "/blog", "Contact sales": "/tarifs#packs",
         "Instagram": AUDIT, "Terms of service": AUDIT, "Privacy policy": "/espace2", "Cookie policy": "/contact",
         "POPIA": "/mentions-legales", "Data processing": "/vos-donnees", "Get it on Mac": AUDIT,
     },

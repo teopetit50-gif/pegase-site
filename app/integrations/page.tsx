@@ -62,6 +62,8 @@ const TOTAL = CONNECTEURS.length;
 
 export const metadata: Metadata = {
   alternates: { canonical: "/integrations" },
+  /* 19/12 : retirée du site (menu, pied, plan du site) à la demande de Teo, remplacée par /metiers */
+  robots: { index: false, follow: false },
   title: "Intégrations | Omega.AI",
   description: `Omega se branche sur ${TOTAL} outils : messagerie, banque, comptabilité, CRM, e-commerce. Ceux qui manquent se raccordent sur mesure. Données stockées à Paris, en France.`,
 };

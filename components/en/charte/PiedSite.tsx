@@ -135,8 +135,8 @@ export default function PiedSite() {
                       </Link>
                     </li>
                     <li>
-                      <Link href={"/en/integrations"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
-                        {"Integrations"}
+                      <Link href={"/metiers"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
+                        {"Industries"}
                       </Link>
                     </li>
                     <li>

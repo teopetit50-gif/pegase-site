@@ -19,7 +19,7 @@ export const LIENS = {
   audit: "/en/reserver-un-audit",
   erx: "/en/erx",
   surMesure: "/en/sur-mesure",
-  integrations: "/en/integrations",
+  integrations: "/reserver",
 };
 
 export const HERO = {

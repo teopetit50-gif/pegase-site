@@ -17,7 +17,7 @@ export const LIENS = {
   audit: "/reserver-un-audit",
   erx: "/erx",
   surMesure: "/sur-mesure",
-  integrations: "/integrations",
+  integrations: "/reserver",
 };
 
 export const HERO = {
