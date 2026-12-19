@@ -13,7 +13,7 @@ const deux = (n: number) => String(n).padStart(2, "0");
    testimonial » ; ici des SITUATIONS TYPES, sans personne ni société
    (règles maison : aucune preuve sociale inventée). Leur vignette de
    « logo » (une image abstraite de 120 × 45) porte le signe d'Omega. */
-export default function Carrousel() {
+export default function Carrousel({ sansTitre = false }: { sansTitre?: boolean }) {
   const [n, setN] = useState(0);
   const cartes = CARROUSEL.cartes;
   const c = cartes[n];
@@ -23,9 +23,11 @@ export default function Carrousel() {
       aria-roledescription="carousel"
       aria-label="Situations types"
     >
-      <div className="grp-carrousel-intro">
-        <h2>{CARROUSEL.titre}</h2>
-      </div>
+      {sansTitre ? null : (
+        <div className="grp-carrousel-intro">
+          <h2>{CARROUSEL.titre}</h2>
+        </div>
+      )}
       <article className="grp-carte" aria-live="polite">
         <Image src="/icones/omega-onglet.png" width={120} height={45} alt="Omega" />
         <p className="grp-etiquette">{CARROUSEL.etiquette}</p>

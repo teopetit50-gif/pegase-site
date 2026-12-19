@@ -1,0 +1,45 @@
+/* ══════════════════════════════════════════════════════════════════════
+   /offres dans la présentation d'Omega (19/12/2026)
+
+   Les blocs (components/offres-archi) gardent leur dessin ; la page les
+   pose dans la charte. Cette feuille retire ce qui doublait le cadre :
+   les marges et largeurs propres aux blocs (c'est `.ch-contenu` qui les
+   donne), leurs fonds blancs pleine largeur.
+   ══════════════════════════════════════════════════════════════════════ */
+.charte .oa-charte .ch-contenu > section,
+.charte .oa-charte .ch-contenu > div > section {
+  padding-top: 0;
+  padding-bottom: 0;
+  background: transparent;
+}
+.charte .oa-charte .ch-contenu .max-w-7xl {
+  max-width: none;
+  padding-inline: 0;
+}
+.charte .oa-charte .ch-contenu .mx-\[30px\] {
+  margin-inline: 0;
+}
+/* la rangée d'outils, sous la scène du héros */
+.charte .oa-charte .ch-contenu > section:has(.animate-\[oa-trusted-marquee_40s_linear_infinite\]) {
+  padding-top: 40px;
+}
+/* le globe court d'un bord à l'autre de la section, sous les quatre cases */
+.charte .oa-charte .oa-ch-plein > section {
+  min-height: 0;
+  background: transparent;
+}
+/* les étiquettes devenues pastilles gardent leur écart */
+.charte .oa-charte .ch-pastille { margin-bottom: 20px; }
+/* l'appel : titre à la taille des titres de la charte */
+.charte .oa-charte .oa-ch-plein h2 {
+  font-weight: 450;
+  letter-spacing: -0.045em;
+}
+/* le fond de la charte, pas le blanc de la page modèle */
+.charte .p-offres.oa-charte {
+  background: transparent;
+}
+/* le premier élément d'un bloc dont l'en-tête est parti ne garde pas sa marge haute */
+.charte .oa-charte .ch-contenu .max-w-7xl > .mt-12:first-child {
+  margin-top: 0;
+}

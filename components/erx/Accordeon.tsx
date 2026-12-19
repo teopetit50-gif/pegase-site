@@ -12,14 +12,16 @@ import { ACCORDEON } from "./textes";
    Même écart que le survol : les quatre écrans sont montés d'avance
    (seul l'ouvert est dans le flux), pour qu'aucun clic ne montre un
    cadre vide pendant le chargement. */
-export default function Accordeon() {
+export default function Accordeon({ sansTitre = false }: { sansTitre?: boolean }) {
   const [n, setN] = useState(0);
   const e = ACCORDEON.elements[n];
   return (
     <section className="grp-accordeon grp-trame">
-      <div className="grp-accordeon-tete">
-        <h2>{ACCORDEON.titre}</h2>
-      </div>
+      {sansTitre ? null : (
+        <div className="grp-accordeon-tete">
+          <h2>{ACCORDEON.titre}</h2>
+        </div>
+      )}
       <div className="grp-accordeon-items">
         {ACCORDEON.elements.map((x, i) => (
           <button

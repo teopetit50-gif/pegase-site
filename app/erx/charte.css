@@ -1,0 +1,142 @@
+/* ══════════════════════════════════════════════════════════════════════
+   /erx dans la présentation d'Omega (19/12/2026)
+
+   La page garde le dessin de ses blocs (erx.css, mobile.css) ; cette
+   feuille, chargée après elles, les pose dans la charte : couleurs et
+   police du site, plus de trame à douze colonnes ni de titres centrés
+   (les titres sont passés dans l'en-tête de la charte), plus de marges
+   propres aux blocs (c'est `.ch-contenu` qui les donne).
+   ══════════════════════════════════════════════════════════════════════ */
+.charte .p-erx.erx-charte {
+  --grp-fond: transparent;
+  --grp-panneau: #fbfbf9;
+  --grp-filet: var(--ch-filet);
+  --grp-texte: var(--ch-encre-section);
+  --grp-attenue: var(--ch-gris);
+  background: transparent;
+  line-height: 1.5;
+}
+
+/* plus de trame ni de filet propre aux blocs : la section les donne */
+.charte .erx-charte .grp-trame {
+  border-bottom: 0;
+  background-image: none;
+}
+
+/* ── la scène du héros : le verre derrière les deux écrans ── */
+.charte .erx-charte .erx-ch-heros { margin: 0; }
+.charte .erx-charte .erx-ch-heros-fond {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--ch-scene-bord);
+  border-radius: 12px;
+  background: #fff;
+  padding: clamp(28px, 5vw, 72px) clamp(20px, 5vw, 80px) 0;
+}
+.charte .erx-charte .erx-ch-heros .grp-heros-verre {
+  position: absolute;
+  inset: 0;
+  opacity: 0.32;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.charte .erx-charte .erx-ch-heros .grp-heros-verre canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.charte .erx-charte .erx-ch-heros .grp-heros-ecrans {
+  position: relative;
+  margin: 0 auto;
+  max-width: 1100px;
+  padding-bottom: 6%;
+}
+.charte .erx-charte .erx-ch-heros .grp-heros-ecrans img {
+  display: block;
+  width: 84%;
+  height: auto;
+  border: 1px solid #d6d6d0;
+  border-radius: 10px;
+  box-shadow: 0 30px 80px rgba(15, 15, 25, 0.14);
+}
+.charte .erx-charte .erx-ch-heros .grp-heros-ecrans img + img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 46%;
+}
+.charte .erx-charte .erx-ch-legende {
+  margin-top: 14px;
+  color: var(--ch-gris);
+  font-size: 13px;
+}
+
+/* ── les paragraphes d'un énoncé, en colonnes à filet ── */
+.charte .erx-charte .erx-ch-colonnes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+}
+.charte .erx-charte .erx-ch-colonnes > p {
+  margin: 0;
+  padding: 0 28px;
+  border-left: 1px solid var(--ch-filet);
+  color: #55574f;
+  font-size: 15px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.charte .erx-charte .erx-ch-colonnes > p:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+@media (max-width: 1000px) {
+  .charte .erx-charte .erx-ch-colonnes { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .charte .erx-charte .erx-ch-colonnes > p { padding: 0; border-left: 0; }
+}
+.charte .erx-charte .erx-ch-suite { padding-top: 0; }
+.charte .erx-charte .erx-ch-ecran {
+  padding: clamp(16px, 3vw, 40px);
+}
+.charte .erx-charte .erx-ch-ecran img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #d6d6d0;
+  border-radius: 10px;
+}
+
+/* ── le schéma : à gauche, dans la largeur du contenu ── */
+.charte .erx-charte .erx-schema-cadre {
+  width: auto;
+  max-width: 960px;
+  margin: 0;
+}
+
+/* ── survol, carrousel, accordéon : sans leurs marges propres ── */
+.charte .erx-charte .grp-survol,
+.charte .erx-charte .grp-carrousel,
+.charte .erx-charte .grp-accordeon {
+  padding: 0;
+  min-height: 0;
+}
+.charte .erx-charte .grp-survol-entree button {
+  color: var(--ch-gris);
+  font-weight: 450;
+  letter-spacing: -0.04em;
+}
+.charte .erx-charte .grp-survol-entree.grp-actif button {
+  color: var(--ch-encre-section);
+}
+.charte .erx-charte .grp-carte,
+.charte .erx-charte .grp-accordeon-media {
+  border-color: var(--ch-filet);
+  border-radius: 12px;
+  background: #fff;
+}
+.charte .erx-charte .grp-carte blockquote,
+.charte .erx-charte .grp-accordeon-items button {
+  letter-spacing: -0.02em;
+}
+.charte .erx-charte .grp-carte { margin-left: 0; }
+.charte .erx-charte .grp-carrousel-nav { padding-left: 0; padding-right: 0; margin-left: 0; }

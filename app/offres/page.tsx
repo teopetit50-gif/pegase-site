@@ -1,21 +1,24 @@
 import type { Metadata } from "next";
-import type React from "react";
 import PageShell from "@/components/PageShell";
-import Heros from "@/components/offres-archi/Heros";
+import { DecorHeros } from "@/components/offres-archi/Heros";
 import Outils from "@/components/offres-archi/Outils";
 import EnLigne from "@/components/offres-archi/EnLigne";
-import SurMesure from "@/components/offres-archi/SurMesure";
 import Controle from "@/components/offres-archi/Controle";
 import Agent from "@/components/offres-archi/Agent";
 import Agents from "@/components/offres-archi/Agents";
 import Ressources from "@/components/offres-archi/Ressources";
 import Citation from "@/components/offres-archi/Citation";
 import Appel from "@/components/offres-archi/Appel";
-import Bande from "@/components/offres-archi/Bande";
 import Apparition from "@/components/offres-archi/apparition";
+import Cadre from "@/components/charte/Cadre";
+import Section from "@/components/charte/Section";
+import EnTeteSection from "@/components/charte/EnTeteSection";
+import Bouton from "@/components/charte/Bouton";
+import { AGENT, AGENTS, CONTROLE, EN_LIGNE, HERO, LIENS, RESSOURCES, SUR_MESURE } from "@/components/offres-archi/textes";
 import "./nos-offres.css";
 import "./archi.css";
 import "./archi-mobile.css";
+import "./charte.css";
 
 /* ══════════════════════════════════════════════════════════════════════
    /offres — L'ERX ET SES MODULES, AU DESSIN DE /secteurs/architectes
@@ -81,86 +84,120 @@ export const metadata: Metadata = {
     "Omega, l'ERX déployé par l'IA : ventes, achats, stock, banque, comptabilité et documents dans un seul logiciel. Des agents préparent les relances, les réponses aux demandes, la saisie des factures fournisseurs et le suivi des clients inactifs ; vous les relisez avant l'envoi.",
 };
 
-function Section({ children }: { children: React.ReactNode }) {
-  return (
-    <div data-monde="clair">
-      <div className="mx-[30px]">
-        {children}
-      </div>
-    </div>
-  );
-}
-function Plein({ children }: { children: React.ReactNode }) {
-  return (
-    <div data-monde="clair">
-      {children}
-    </div>
-  );
-}
+/* « 01 — En ligne » → « En ligne » : la pastille de la charte ne porte pas de numéro */
+const sansNumero = (t: string) => t.replace(/^\d+\s*—\s*/, "");
 
+/* 19/12/2026 — Teo : « la page ERX et Logiciel ne reprennent pas la DA
+   d'Omega : garde leur design, mais adapte-le ». Les blocs gardent leur
+   dessin (le décor à pixels et la grille 3D, la rangée d'outils, le globe,
+   la capture, le cycle et ses cellules, les cartes, les rayons) ; la page
+   les pose dans la charte : cadre hachuré, sections à filet, en-têtes à
+   pastille et titre en deux tons. Les étiquettes numérotées, les planches
+   d'architecte et les bandes de points partent (prop `charte` des blocs).
+   Mise en page complémentaire : ./charte.css. */
 export default function OffresPage() {
   return (
     <PageShell>
-      <div data-monde="clair" className="p-offres flex flex-col">
-        <Plein>
-          <Heros />
-        </Plein>
-        <Section>
-          <Outils />
-        </Section>
-        <Plein>
-          <Bande />
-        </Plein>
-        <Plein>
-          <EnLigne />
-        </Plein>
-        <Plein>
-          <Bande />
-        </Plein>
-        <Section>
-          <SurMesure />
-        </Section>
-        <Plein>
-          <Bande />
-        </Plein>
-        <Plein>
-          <Controle />
-        </Plein>
-        <Plein>
-          <Bande />
-        </Plein>
-        <Plein>
-          <Agent />
-        </Plein>
-        <Plein>
-          <Bande />
-        </Plein>
-        <Section>
-          <Agents />
-        </Section>
-        <Plein>
-          <Bande />
-        </Plein>
-        <Section>
-          <Ressources />
-        </Section>
-        <Plein>
-          <Bande />
-        </Plein>
-        <Section>
-          <Citation />
-        </Section>
-        <Plein>
-          <Bande />
-        </Plein>
-        <Plein>
-          <Appel />
-        </Plein>
-        <Plein>
-          <Bande />
-        </Plein>
+      <Cadre>
+        <div className="offres p-offres oa-charte">
+          <Section>
+            <EnTeteSection
+              niveau={1}
+              haut
+              pastille="Logiciel"
+              titre={HERO.titre}
+              chapo={HERO.texte}
+              actions={
+                <>
+                  <Bouton href={LIENS.audit} icone="calendrier">
+                    {HERO.commencer}
+                  </Bouton>
+                  <Bouton href={LIENS.erx} icone="chevron">
+                    {HERO.comprendre}
+                  </Bouton>
+                </>
+              }
+            />
+            <div className="ch-contenu">
+              <DecorHeros />
+              <Outils />
+            </div>
+          </Section>
+
+          <Section>
+            <EnTeteSection
+              pastille={sansNumero(EN_LIGNE.etiquette)}
+              titre={EN_LIGNE.titre}
+              suite={EN_LIGNE.sous}
+            />
+            <div className="oa-ch-plein">
+              <EnLigne charte />
+            </div>
+          </Section>
+
+          <Section>
+            <EnTeteSection
+              pastille={sansNumero(SUR_MESURE.etiquette)}
+              titre={SUR_MESURE.titre}
+              suite={SUR_MESURE.sous}
+              actions={
+                <Bouton href={LIENS.surMesure} icone="chevron">
+                  {SUR_MESURE.bouton}
+                </Bouton>
+              }
+            />
+          </Section>
+
+          <Section>
+            <EnTeteSection
+              pastille={sansNumero(CONTROLE.etiquette)}
+              titre={CONTROLE.titre}
+              suite={CONTROLE.sous}
+            />
+            <div className="ch-contenu">
+              <Controle charte />
+            </div>
+          </Section>
+
+          <Section>
+            <EnTeteSection pastille={sansNumero(AGENT.etiquette)} titre={AGENT.titre} suite={AGENT.sous} />
+            <div className="ch-contenu">
+              <Agent charte />
+            </div>
+          </Section>
+
+          <Section id="catalogue">
+            <EnTeteSection
+              pastille={sansNumero(AGENTS.etiquette)}
+              titre={AGENTS.titreFonce}
+              suite={AGENTS.titreClair}
+            />
+            <div className="ch-contenu">
+              <Agents charte />
+            </div>
+          </Section>
+
+          <Section>
+            <EnTeteSection pastille={sansNumero(RESSOURCES.etiquette)} titre={`${RESSOURCES.titre}.`} />
+            <div className="ch-contenu">
+              <Ressources charte />
+            </div>
+          </Section>
+
+          <Section>
+            <div className="ch-contenu">
+              <Citation charte />
+            </div>
+          </Section>
+
+          <Section filet="aucun">
+            <div className="oa-ch-plein">
+              <Appel charte />
+            </div>
+          </Section>
+        </div>
         <Apparition />
-      </div>
+      </Cadre>
     </PageShell>
   );
 }

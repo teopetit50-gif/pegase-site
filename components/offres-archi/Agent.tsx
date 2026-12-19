@@ -21,9 +21,13 @@ import Cycle from "@/components/offres/Cycle";
 import Cellules from "./cellules";
 import { AGENT } from "./textes";
 
-export default function Agent() {
+/* « 01 — En ligne » → « En ligne » : la pastille de la charte ne porte pas de numéro (19/12) */
+const sansNumero = (t: string) => t.replace(/^\d+\s*—\s*/, "");
+
+export default function Agent({ charte = false }: { charte?: boolean }) {
   return (
     <section className="relative isolate pt-16 md:pt-20">
+      {charte ? null : (
       <div
         aria-hidden="true"
         data-reveal="1"
@@ -39,14 +43,19 @@ export default function Agent() {
           className="absolute -top-[90px] right-[-2%] w-[min(66%,940px)] max-w-none select-none opacity-[0.22] [mask-image:radial-gradient(ellipse_62%_62%_at_58%_46%,black_32%,transparent_80%)] max-md:top-0 max-md:right-[-42%] max-md:w-[118%] max-md:opacity-[0.13]"
         />
       </div>
+      )}
       <div className="mx-[30px]">
         <div className="mx-auto max-w-7xl px-6">
-          <span className="mb-5 block font-mono text-[11px] uppercase tracking-[0.22em] text-[#0a0a0a]/40">
-            {AGENT.etiquette}
-          </span>
+          {charte ? null : (
+            <span className="mb-5 block font-mono text-[11px] uppercase tracking-[0.22em] text-[#0a0a0a]/40">
+              {AGENT.etiquette}
+            </span>
+          )}
+          {charte ? null : (
           <h2 className="max-w-4xl text-balance text-4xl font-medium tracking-tight text-[#737373]">
             <span className="text-[#0a0a0a]">{AGENT.titre}</span> <br /> {AGENT.sous}
           </h2>
+          )}
           <div className="mt-12 overflow-hidden rounded-[14px] border border-[#e5e5e5] bg-[#f5f5f5] p-1 md:p-4">
             <div
               className="ofd"
@@ -58,9 +67,13 @@ export default function Agent() {
             </div>
           </div>
           <p className="mt-4 text-[13px] leading-[1.45] text-[#737373]">{AGENT.note}</p>
-          <span className="mt-14 mb-6 block font-mono text-[11px] uppercase tracking-[0.22em] text-[#0a0a0a]/40">
-            {AGENT.rangee}
-          </span>
+          {charte ? (
+            <span className="ch-pastille mt-14 mb-6">{sansNumero(AGENT.rangee)}</span>
+          ) : (
+            <span className="mt-14 mb-6 block font-mono text-[11px] uppercase tracking-[0.22em] text-[#0a0a0a]/40">
+              {AGENT.rangee}
+            </span>
+          )}
         </div>
       </div>
       <Cellules items={AGENT.cycle} />

@@ -47,10 +47,11 @@ const PAQUETS = [
   },
 ];
 
-export default function Agents() {
+export default function Agents({ charte = false }: { charte?: boolean }) {
   return (
     <div id="catalogue" className="scroll-mt-24">
       <section className="relative isolate py-16 md:py-20">
+        {charte ? null : (
         <div
           aria-hidden="true"
           data-reveal="1"
@@ -66,7 +67,9 @@ export default function Agents() {
             className="absolute -top-[90px] right-[-2%] w-[min(66%,940px)] max-w-none select-none opacity-[0.22] [mask-image:radial-gradient(ellipse_62%_62%_at_58%_46%,black_32%,transparent_80%)] max-md:top-0 max-md:right-[-42%] max-md:w-[118%] max-md:opacity-[0.13]"
           />
         </div>
+        )}
         <div className="mx-auto max-w-7xl px-6">
+          {charte ? null : (
           <div className="max-w-xl">
             <span className="mb-5 block font-mono text-[11px] uppercase tracking-[0.22em] text-[#0a0a0a]/40">
               {AGENTS.etiquette}
@@ -75,6 +78,7 @@ export default function Agents() {
               <span className="text-[#0a0a0a]">{AGENTS.titreFonce}</span> {AGENTS.titreClair}
             </h2>
           </div>
+          )}
 
           <div className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             {PAQUETS.map(({ icone: Icone, titre, href, lignes }) => (

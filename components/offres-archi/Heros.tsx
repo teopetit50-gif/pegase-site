@@ -107,30 +107,14 @@ function Cercle() {
   );
 }
 
-export default function Heros() {
-  const reduced = useReducedMotion();
-  const [pret, setPret] = useState(false);
-  useEffect(() => {
-    const t = setTimeout(() => setPret(true), 1700);
-    return () => clearTimeout(t);
-  }, []);
-  const ok = reduced || pret;
-  const app = (delai: number) =>
-    reduced
-      ? { initial: { opacity: 1 }, animate: { opacity: 1 } }
-      : {
-          initial: { opacity: 0, y: 12 },
-          animate: ok ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 },
-          transition: { type: "tween" as const, duration: 0.3, ease: EASE, delay: ok ? delai : 0 },
-        };
+/* Le décor du héros (lueurs, pixels en haut, grille 3D en bas) : posé
+   derrière le héros d'origine, et seul dans la scène de la page dans la
+   charte (19/12, DecorHeros). */
+function Fonds() {
   const voile =
     "radial-gradient(ellipse 130% 100% at 50% 0%, #000 0%, #000 42%, rgba(0,0,0,0.55) 62%, transparent 78%)";
   return (
-    <section
-      aria-label={HERO.titre}
-      className="relative isolate min-h-[calc(100svh-64px)] w-full overflow-hidden sm:min-h-[calc(100svh-72px)]"
-      style={{ backgroundColor: "var(--hero-10-background)" }}
-    >
+    <>
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
         <div
           className="absolute inset-x-0 top-0 h-[360px] xl:h-[420px]"
@@ -182,6 +166,51 @@ export default function Heros() {
           </div>
         </div>
       </div>
+    </>
+  );
+}
+
+/* /offres dans la présentation d'Omega (19/12/2026) : le titre passe dans
+   l'en-tête de la charte ; le décor du héros et le texte qui tourne
+   restent, dans une scène. */
+export function DecorHeros() {
+  return (
+    <div
+      aria-hidden="true"
+      className="relative isolate flex h-[380px] w-full items-center justify-center overflow-hidden rounded-[12px] border border-[#e6e6e0] md:h-[460px]"
+      style={{ backgroundColor: "var(--hero-10-background)" }}
+    >
+      <Fonds />
+      <div className="relative z-10 -mt-10 w-[316px] scale-[1.4] md:scale-[1.9]">
+        <Cercle />
+      </div>
+    </div>
+  );
+}
+
+export default function Heros() {
+  const reduced = useReducedMotion();
+  const [pret, setPret] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setPret(true), 1700);
+    return () => clearTimeout(t);
+  }, []);
+  const ok = reduced || pret;
+  const app = (delai: number) =>
+    reduced
+      ? { initial: { opacity: 1 }, animate: { opacity: 1 } }
+      : {
+          initial: { opacity: 0, y: 12 },
+          animate: ok ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 },
+          transition: { type: "tween" as const, duration: 0.3, ease: EASE, delay: ok ? delai : 0 },
+        };
+  return (
+    <section
+      aria-label={HERO.titre}
+      className="relative isolate min-h-[calc(100svh-64px)] w-full overflow-hidden sm:min-h-[calc(100svh-72px)]"
+      style={{ backgroundColor: "var(--hero-10-background)" }}
+    >
+      <Fonds />
       <div className="pointer-events-none relative z-10 mx-auto flex min-h-[calc(100svh-64px)] w-full flex-col items-center px-[30px] sm:min-h-[calc(100svh-72px)]">
         <div className="flex w-full flex-1 flex-col items-center justify-center max-w-[520px] md:max-w-[760px]">
           <div className="relative z-20 mx-auto flex w-full flex-col items-center xl:mt-12">

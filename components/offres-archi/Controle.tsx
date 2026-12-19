@@ -22,7 +22,7 @@ import StarButton from "./bouton-etoile";
 import BoutonFilet from "./bouton-filet";
 import { CONTROLE, HERO, LIENS } from "./textes";
 
-export default function Controle() {
+export default function Controle({ charte = false }: { charte?: boolean }) {
   return (
     <section className="bg-[#ffffff] pt-20 pb-6 font-sans md:pb-14">
       <div className="mx-[30px]">
@@ -44,13 +44,17 @@ export default function Controle() {
               </div>
             </div>
             <div data-reveal="1" style={{ "--reveal-y": "20px" } as React.CSSProperties}>
+              {charte ? null : (
               <span className="mb-5 block font-mono text-[11px] uppercase tracking-[0.22em] text-[#0a0a0a]/40">
                 {CONTROLE.etiquette}
               </span>
+              )}
+              {charte ? null : (
               <h2 className="text-balance text-4xl font-semibold text-[#0a0a0a]">
                 <span className="block">{CONTROLE.titre}</span>{" "}
                 <span className="block text-[#737373]">{CONTROLE.sous}</span>
               </h2>
+              )}
               <h3 className="mt-6 text-lg font-medium text-[#0a0a0a]">
                 {CONTROLE.trace} <span className="font-normal text-[#737373]">{CONTROLE.traceSous}</span>
               </h3>
