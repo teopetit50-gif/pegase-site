@@ -221,7 +221,7 @@ export const MENU: Rubrique[] = [
       },
     ],
   },
-  { label: "Integrations", href: "/en/integrations" },
+  { label: "Industries", href: "/metiers" },
   { label: "Pricing", href: "/en/tarifs" },
   {
     label: "Resources",
