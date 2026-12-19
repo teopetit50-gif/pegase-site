@@ -14,7 +14,7 @@ export default function SxHero() {
       <div className={"mx-auto flex w-full max-w-[1920px] flex-1 flex-col"}>
         <p className={"relative z-10 flex min-h-[48px] w-full shrink-0 items-center justify-center px-[40px] text-center font-tight text-[12px] leading-[1.5] font-medium tracking-[-0.12px] text-[#121212] opacity-60 ipad:min-h-[55px] ipad:text-[14px] ipad:tracking-[-0.14px] desktop-sm:min-h-[50px]"}>
           <Link href={"/reserver-un-audit"} className={"inline-flex items-center gap-[6px] underline-offset-[3px] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#121212]"}>
-            {"Audit de 30 minutes offert, sans engagement."}
+            {"Un appel d'une heure, offert."}
             <svg xmlns={"http://www.w3.org/2000/svg"} fill={"none"} viewBox={"0 0 24 24"} aria-hidden={"true"} className={"solar solar-double-alt-arrow-right-outline block size-[14px] shrink-0"} style={{ "fontSize": "var(--solar-size, 24px)" } as CSSProperties} width={"1em"} height={"1em"} color={"var(--solar-color, currentColor)"} strokeWidth={"var(--solar-stroke-width, 1.5)"}>
               <path d={"M6.51171 4.43045C6.8262 4.16088 7.29968 4.1973 7.56924 4.5118L13.5692 11.5118C13.81 11.7927 13.81 12.2071 13.5692 12.488L7.56924 19.488C7.29968 19.8025 6.8262 19.8389 6.51171 19.5693C6.19721 19.2998 6.16079 18.8263 6.43036 18.5118L12.012 11.9999L6.43036 5.48799C6.16079 5.17349 6.19721 4.70002 6.51171 4.43045ZM10.5119 4.43055C10.8264 4.16099 11.2999 4.19741 11.5694 4.5119L17.5694 11.5119C17.8102 11.7928 17.8102 12.2072 17.5694 12.4881L11.5694 19.4881C11.2999 19.8026 10.8264 19.839 10.5119 19.5694C10.1974 19.2999 10.161 18.8264 10.4306 18.5119L16.0122 12L10.4306 5.48809C10.161 5.17359 10.1974 4.70012 10.5119 4.43055Z"} fillRule={"evenodd"} clipRule={"evenodd"} fill={"currentColor"} />
             </svg>
@@ -43,28 +43,20 @@ export default function SxHero() {
                 <div className={"flex w-full flex-col items-center gap-[12px] desktop-sm:items-start"}>
                   <span className={"ft-eyebrow mb-0!"}>
                     <b>
-                      {"Nouveau"}
+                      {"ERX"}
                     </b>
-                    <span>
-                      {"Des agents sur mesure"}
-                    </span>
                   </span>
                   <h1 className={"w-full desktop-sm:w-[550px] font-instrument-serif text-[42px] leading-[1.1] tracking-[-0.42px] text-black ipad:text-[62px] ipad:tracking-[-0.62px]"}>
-                    {"L'ERX pour toute votre gestion"}
+                    {"Le logiciel qui fait le\u00a0travail."}
                   </h1>
                 </div>
                 <p className={"font-tight text-[14px] leading-[25.5px] tracking-[-0.28px] text-[#121212] opacity-80 ipad:text-[17px] ipad:tracking-[-0.34px]"}>
-                  {"Omega est un ERX : un logiciel de gestion où des agents IA préparent chaque matin les relances, les réponses aux clients et la saisie des factures."}
-                </p>
-                <p className={"font-tight -mt-[6px] text-[13px] leading-[20px] tracking-[-0.2px] text-[#121212] ipad:text-[15px] ipad:leading-[22px] ipad:tracking-[-0.3px]"}>
-                  {"Votre prix se fixe pendant un "}
-                  <strong className={"font-bold"}>{"audit offert"}</strong>
-                  {", sur vos chiffres."}
+                  {"Omega réunit vos ventes, vos achats, votre stock, votre banque et votre comptabilité. Des agents y font le travail qui revient. Nous l'installons chez vous."}
                 </p>
                 <div className={"flex flex-wrap items-center justify-center gap-[16px] desktop-sm:flex-nowrap desktop-sm:justify-start"}>
                   <Button asChild variant={"link"}>
                     <Link href={"/reserver-un-audit"}>
-                      {"Réserver un audit"}
+                      {"Réserver un appel"}
                       <ChevronRight className={"ms-1 opacity-60"} size={16} strokeWidth={2} aria-hidden={"true"} />
                     </Link>
                   </Button>

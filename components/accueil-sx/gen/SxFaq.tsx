@@ -25,7 +25,7 @@ export default function SxFaq() {
             </h2>
             <div className={"faq-aside"}>
               <p>
-                {"Une question que nous n'avons pas abordée ? L'équipe qui construit Omega se fera un plaisir de vous répondre."}
+                {"Une autre question ? Écrivez-nous."}
               </p>
               <Button asChild variant={"link"}>
                 <Link href={"/contact"}>
@@ -52,7 +52,7 @@ export default function SxFaq() {
             <div className={"faq-panel"} id={"_R_ltavb_-a7"} role={"region"} aria-labelledby={"_R_ltavb_-q7"}>
               <div>
                 <p>
-                  {"Omega est un ERX, le nom que le cabinet Gartner a donné en 2026 à la génération qui suit l'ERP : un ERP enregistre les ventes, les achats et la comptabilité, un ERX fait aussi une partie du travail. Concrètement, cela change trois choses. Omega remplace votre logiciel de gestion et les outils autour. Des agents IA y font le travail : relances, saisie des factures, contrôle des paiements, réponses aux clients. Ils agissent seuls sous un seuil que vous réglez, et une personne valide au-dessus. Et il est déployé par nos modèles d'IA, sans intégrateur."}
+                  {"Un ERP enregistre vos ventes, vos achats et votre comptabilité. Un ERX fait aussi une partie du travail : relances, saisie des factures, contrôle des paiements, réponses aux clients. C'est le nom que le cabinet Gartner donne depuis 2026 à la génération qui suit l'ERP."}
                 </p>
               </div>
             </div>
@@ -71,7 +71,7 @@ export default function SxFaq() {
             <div className={"faq-panel"} id={"_R_ltavb_-a0"} role={"region"} aria-labelledby={"_R_ltavb_-q0"} inert={true}>
               <div>
                 <p>
-                  {"L'ERX se paie par un forfait mensuel par société : le nombre d'utilisateurs n'est pas limité, et l'IA de tous les jours est comprise. L'installation a un prix fixe, écrit à la signature. Les montants se fixent pendant l'audit, qui est offert, et vous les recevez dans une proposition écrite, avant tout engagement."}
+                  {"Un forfait par mois et par société, utilisateurs illimités, IA de tous les jours comprise. L'installation a un prix fixe. Tout est écrit dans votre proposition, avant tout engagement."}
                 </p>
               </div>
             </div>
@@ -90,7 +90,7 @@ export default function SxFaq() {
             <div className={"faq-panel"} id={"_R_ltavb_-a1"} role={"region"} aria-labelledby={"_R_ltavb_-q1"} inert={true}>
               <div>
                 <p>
-                  {"Oui. Vous ajoutez des packs ou des agents sur mesure quand vous voulez. Chaque ajout est chiffré par écrit avant d'être installé."}
+                  {"Oui. Vous ajoutez un pack ou un agent quand vous voulez. Le prix de chaque ajout est écrit avant son installation."}
                 </p>
               </div>
             </div>
@@ -109,7 +109,7 @@ export default function SxFaq() {
             <div className={"faq-panel"} id={"_R_ltavb_-a2"} role={"region"} aria-labelledby={"_R_ltavb_-q2"} inert={true}>
               <div>
                 <p>
-                  {"Le passage se fait en trois temps. Vos données sont d'abord reprises : vos clients, vos articles, vos factures en cours et vos soldes. Vos équipes travaillent ensuite dans l'ERX, une fois le paramétrage vérifié par votre expert-comptable. Vos agents sur mesure sont mis en place en dernier. Chaque temps a sa durée et ses conditions, écrites dans votre proposition."}
+                  {"En trois temps : vos données sont reprises, vos équipes passent sur Omega, puis vos agents sur mesure arrivent. Chaque durée est écrite dans votre proposition."}
                 </p>
               </div>
             </div>
@@ -128,7 +128,7 @@ export default function SxFaq() {
             <div className={"faq-panel"} id={"_R_ltavb_-a3"} role={"region"} aria-labelledby={"_R_ltavb_-q3"} inert={true}>
               <div>
                 <p>
-                  {"Seulement si vous le décidez. Les agents agissent seuls sous un seuil que vous réglez, et une personne nommée valide au-dessus. Au départ, ce seuil est à zéro : tout passe par vous. La comptabilité reste toujours validée, et chaque action est enregistrée, avec son auteur et sa date."}
+                  {"Seulement sous le seuil que vous fixez. Au départ, tout passe par vous. La comptabilité est toujours validée."}
                 </p>
               </div>
             </div>
@@ -147,7 +147,7 @@ export default function SxFaq() {
             <div className={"faq-panel"} id={"_R_ltavb_-a4"} role={"region"} aria-labelledby={"_R_ltavb_-q4"} inert={true}>
               <div>
                 <p>
-                  {"Chiffrées au repos et en transit, dans un espace réservé à votre entreprise, et stockées à Paris, en France. Une installation sur site se fait sur étude."}
+                  {"À Paris, en France, chiffrées, dans un espace réservé à votre entreprise. Jamais utilisées pour entraîner un modèle."}
                 </p>
               </div>
             </div>
@@ -166,7 +166,7 @@ export default function SxFaq() {
             <div className={"faq-panel"} id={"_R_ltavb_-a5"} role={"region"} aria-labelledby={"_R_ltavb_-q5"} inert={true}>
               <div>
                 <p>
-                  {"Oui. Omega se branche sur Gmail, WhatsApp, Google Sheets, Google Drive, Sage, QuickBooks, HubSpot et d'autres. Vous pouvez aussi garder votre logiciel actuel et commencer par les agents."}
+                  {"Oui. Gmail, WhatsApp, Google Sheets, Google Drive, Sage, QuickBooks, HubSpot et d'autres. Vous pouvez aussi garder votre logiciel : Omega s'installe à côté."}
                 </p>
               </div>
             </div>
@@ -185,7 +185,7 @@ export default function SxFaq() {
             <div className={"faq-panel"} id={"_R_ltavb_-a6"} role={"region"} aria-labelledby={"_R_ltavb_-q6"} inert={true}>
               <div>
                 <p>
-                  {"Oui. Pendant l'audit, nous regardons comment vous travaillez. Vous repartez avec une proposition écrite, prix compris, et le module s'ajoute à votre ERX."}
+                  {"Oui. Nous le construisons dans votre ERX, et son prix est écrit avant que nous commencions."}
                 </p>
               </div>
             </div>

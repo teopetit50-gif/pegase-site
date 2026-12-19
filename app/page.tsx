@@ -12,7 +12,6 @@ import SxIntegrations from "@/components/accueil-sx/gen/SxIntegrations";
 import SxMarque from "@/components/accueil-sx/gen/SxMarque";
 import SxSecurite from "@/components/accueil-sx/gen/SxSecurite";
 import SxClients from "@/components/accueil-sx/gen/SxClients";
-import SxTarifs from "@/components/accueil-sx/gen/SxTarifs";
 import SxBande from "@/components/accueil-sx/gen/SxBande";
 import SxFaq from "@/components/accueil-sx/gen/SxFaq";
 import SxAppel from "@/components/accueil-sx/gen/SxAppel";
@@ -49,9 +48,9 @@ export const metadata: Metadata = {
      d'écrire des ERP IA américains (Light, Campfire, Rillet) et de Dust :
      titre = la catégorie et le gain, sous-titre = ce qu'on remplace, qui
      travaille, qui valide. Correspondances : outils/sx/refonte-erx.json. */
-  title: "Omega.AI | Toute votre gestion dans un seul ERX",
+  title: "Omega.AI | Le logiciel qui fait le travail",
   description:
-    "Remplacez votre logiciel de gestion et les outils autour par un seul ERX : ventes, achats, stock, banque, comptabilité. Des agents IA y préparent les relances, la saisie et les réponses aux clients. Il est déployé par notre IA. Audit de 30 minutes offert.",
+    "Omega réunit vos ventes, vos achats, votre stock, votre banque et votre comptabilité. Des agents y font le travail qui revient. Nous l\'installons chez vous. Un appel d\'une heure, offert.",
 };
 
 export default function Home() {
@@ -66,9 +65,8 @@ export default function Home() {
         <SxHero />
         <SxVideo />
         <SxPlateforme />
-        {/* 25/11 (Teo) : les tarifs montent juste au-dessus de « Prêt dès
-            le jour J » — déplacés, pas échangés : le reste garde son ordre. */}
-        <SxTarifs />
+        {/* 19/12/2026 (Teo, textes à la manière de Scale AI) : le bloc des
+            tarifs quitte l'accueil ; les conditions vivent sur /tarifs. */}
         <SxFiche />
         <SxAgents />
         <SxIntegrations />

@@ -53,14 +53,8 @@ export default function SxNav() {
             {/* 14/12/2026 — ajouté à la main : le lien vers la version anglaise */}
             <LienLangue className={"inline-flex min-h-11 cursor-pointer items-center font-tight text-[15px] tracking-[-0.2px] whitespace-nowrap text-black/55 transition-colors duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#121212] [@media(hover:hover)_and_(pointer:fine)]:hover:text-black"} />
             <Button asChild variant={"link"}>
-              <Link href={"/contact"}>
-                {"Parler à l'équipe"}
-                <ChevronRight className={"ms-1 opacity-60"} size={16} strokeWidth={2} aria-hidden={"true"} />
-              </Link>
-            </Button>
-            <Button asChild variant={"link"}>
               <Link href={"/reserver-un-audit"}>
-                {"Commencer"}
+                {"Réserver un appel"}
                 <ChevronRight className={"ms-1 opacity-60"} size={16} strokeWidth={2} aria-hidden={"true"} />
               </Link>
             </Button>

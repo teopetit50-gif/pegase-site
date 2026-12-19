@@ -26,25 +26,19 @@ export default function SxAppel() {
           {"Commencer"}
         </span>
         <h2>
-          {"Passez votre gestion sur Omega."}
+          {"Commencez par un appel."}
           <br />
           <span>
-            {"Un prix écrit avant tout engagement."}
+            {"Une heure, offerte."}
           </span>
         </h2>
         <p className={"platform-lede"}>
-          {"Réservez un audit de 30 minutes, apportez vos données actuelles, et laissez les agents préparer votre premier mois de gestion."}
+          {"Vous nous racontez votre journée. Nous vous montrons ce qu'Omega y change."}
         </p>
         <div className={"cta-actions"}>
           <Button asChild variant={"link"}>
             <Link href={"/reserver-un-audit"}>
-              {"Réserver un audit offert"}
-              <ChevronRight className={"ms-1 opacity-60"} size={16} strokeWidth={2} aria-hidden={"true"} />
-            </Link>
-          </Button>
-          <Button asChild variant={"link"}>
-            <Link href={"/contact"}>
-              {"Parler à l'équipe"}
+              {"Réserver un appel"}
               <ChevronRight className={"ms-1 opacity-60"} size={16} strokeWidth={2} aria-hidden={"true"} />
             </Link>
           </Button>

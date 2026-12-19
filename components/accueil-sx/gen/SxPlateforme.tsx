@@ -19,12 +19,12 @@ export default function SxPlateforme() {
               {"Votre gestion, prise en charge."}
               <br />
               <span>
-                {"Chaque matin, les tâches répétitives sont prêtes."}
+                {"Le travail qui revient est prêt chaque matin."}
               </span>
             </h2>
           </div>
           <p className={"platform-lede"}>
-            {"Un seul espace pour les ventes, les achats, le stock, la banque et la comptabilité. Les agents préparent les relances, saisissent les factures et vous signalent ce qui demande une décision. Au départ, aucun message ne part avant que vous l'ayez relu. Ensuite, vous réglez le seuil sous lequel les agents agissent seuls."}
+            {"Ventes, achats, stock, banque et comptabilité au même endroit. Les agents relancent, saisissent et vous signalent ce qui demande une décision."}
           </p>
           <img src={"/logo-pegase.png"} alt={""} aria-hidden={"true"} width={512} height={512} loading={"lazy"} decoding={"async"} className={"platform-intro-logo"} />
         </header>
@@ -51,11 +51,11 @@ export default function SxPlateforme() {
             <article data-platform-panel={"true"} data-gutter-guide={"bottom"} className={"platform-panel"} style={{ "zIndex": "1" } as CSSProperties}>
               <div className={"platform-panel-copy"}>
                 <p>
-                  {"Les agents repèrent les devis sans réponse et les factures en retard, rédigent les relances et signalent ce qui sort de l'ordinaire. Vous "}
+                  {"Les devis sans réponse et les factures en retard sont relancés. Il vous reste une "}
                   <mark className={"platform-va"}>
-                    {"relisez une courte liste"}
+                    {"courte liste"}
                   </mark>
-                  {" et validez en un clic."}
+                  {"."}
                 </p>
               </div>
               <div className={"platform-illustration"} data-gutter-guide={"top"}>
@@ -890,7 +890,7 @@ export default function SxPlateforme() {
                                 {"Fournisseur"}
                               </dt>
                               <dd>
-                                {"Anne-Marie Roux"}
+                                {"Papeteries Dumas"}
                               </dd>
                             </div>
                             <div>

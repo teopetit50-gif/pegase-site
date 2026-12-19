@@ -153,7 +153,7 @@ export default function SxPied() {
                 <span data-gutter-guide={"top"} aria-hidden={"true"} className={"absolute inset-x-0 top-0 h-px md:hidden"} />
                 <Link href={"/reserver-un-audit"} data-gutter-guide={"bottom"} className={"group flex items-center justify-between border-b border-current/10 px-3 py-2.5 text-sm transition-colors hover:bg-current/5"}>
                   <span className={"font-medium"}>
-                    {"Audit offert"}
+                    {"Appel offert"}
                   </span>
                   <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} className={"lucide lucide-arrow-right size-4 opacity-55 transition-[opacity,translate] group-hover:translate-x-0.5 group-hover:opacity-100"} aria-hidden={"true"}>
                     <path d={"M5 12h14"} />
@@ -167,7 +167,7 @@ export default function SxPied() {
                   <ul className={"flex flex-col gap-1.5"}>
                     <li>
                       <Link href={"/reserver-un-audit"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
-                        {"Réserver un audit"}
+                        {"Réserver un appel"}
                       </Link>
                     </li>
                     <li>
@@ -218,7 +218,7 @@ export default function SxPied() {
           <div className={"sgf-action"}>
             <Button asChild variant={"link"}>
               <Link href={"/reserver-un-audit"}>
-                {"Réserver un audit"}
+                {"Réserver un appel"}
                 <ChevronRight className={"ms-1 opacity-60"} size={16} strokeWidth={2} aria-hidden={"true"} />
               </Link>
             </Button>

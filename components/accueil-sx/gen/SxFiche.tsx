@@ -20,24 +20,18 @@ export default function SxFiche() {
               {"Configuré par l'IA"}
             </span>
             <h2>
-              {"En service en quelques semaines."}
+              {"Réglé sur votre façon de travailler."}
               <br />
               <span>
-                {"Omega se construit autour de votre façon de travailler."}
+                {"Nous l'installons avec vos fichiers et vos règles."}
               </span>
             </h2>
           </div>
           <div>
             <p className={"platform-lede"}>
-              {"Apportez vos fichiers et vos règles. Omega en tire des modules, des taux de TVA et un plan comptable réglés sur votre façon de travailler."}
+              {"Vos clients, vos articles, vos taux de TVA et votre plan comptable sont repris."}
             </p>
             <div className={"sb-ctas"}>
-              <Button asChild variant={"link"}>
-                <Link href={"/reserver-un-audit"}>
-                  {"Audit offert"}
-                  <ChevronRight className={"ms-1 opacity-60"} size={16} strokeWidth={2} aria-hidden={"true"} />
-                </Link>
-              </Button>
               <Button asChild variant={"link"}>
                 <Link href={"/gestion"}>
                   {"Voir la gestion"}

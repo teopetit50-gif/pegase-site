@@ -21,15 +21,15 @@ export default function SxSecurite() {
               {"Sécurité et conformité"}
             </span>
             <h2>
-              {"Une sécurité à la hauteur de vos comptes."}
+              {"Vous gardez la main."}
               <br />
               <span>
-                {"Conformité et contrôle intégrés."}
+                {"Vos données restent à Paris."}
               </span>
             </h2>
           </div>
           <p className={"platform-lede"}>
-            {"Chaque donnée est chiffrée, chaque modification est enregistrée, et chaque action d'agent est notée. Au-dessus du seuil que vous réglez, une personne nommée valide. Vos données sont stockées à Paris, en France."}
+            {"Sous le seuil que vous fixez, l'envoi part seul. Au-dessus, une personne valide. Tout est chiffré et inscrit au journal."}
           </p>
         </header>
         <div className={"sec-grid"}>

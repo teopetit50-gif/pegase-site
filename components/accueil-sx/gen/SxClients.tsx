@@ -21,7 +21,7 @@ export default function SxClients() {
             </h2>
           </div>
           <p className={"platform-lede"}>
-            {"Ce qui change quand les relances, les factures et les demandes clients passent sur Omega."}
+            {"Relances, factures, demandes clients : voici ce qui change."}
           </p>
         </header>
         <div className={"ts-grid"}>
@@ -31,7 +31,7 @@ export default function SxClients() {
                 <path d={"M0 30V18C0 8.6 5 2.4 14 0l2.2 4.2C11 6.4 9 9.6 9 14h7v16H0Zm22 0V18C22 8.6 27 2.4 36 0l2.2 4.2C33 6.4 31 9.6 31 14h7v16H22Z"} fill={"currentColor"} />
               </svg>
               <p>
-                {"Chaque matin, l'agent reprend les devis sans réponse et les factures échues, rédige une relance dans votre ton et vous la présente. Vous la validez avant l'envoi."}
+                {"Chaque matin, l'agent reprend les devis sans réponse et les factures échues et rédige une relance dans votre ton."}
               </p>
             </blockquote>
             <figcaption className={"ts-who"}>
@@ -58,7 +58,7 @@ export default function SxClients() {
           <figure className={"ts-cell ts-quote is-short"} data-gutter-guide={"bottom"}>
             <blockquote>
               <p>
-                {"« L'IA fait le travail sous le seuil que vous réglez, vous validez au-dessus, et chaque action est enregistrée. »"}
+                {"« Le logiciel qui fait le travail. »"}
               </p>
             </blockquote>
             <figcaption className={"ts-who"}>

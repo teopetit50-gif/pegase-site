@@ -17,14 +17,14 @@ export default function SxAgents() {
                 {"Nouveau"}
               </b>
               <span>
-                {"Des agents sur mesure"}
+                {"Agents"}
               </span>
             </span>
             <h2>
-              {"Choisissez un agent, réglez-le, mettez-le au travail."}
+              {"Un agent par tâche. Il suit vos règles."}
             </h2>
             <p>
-              {"Des agents prêts à l'emploi pour les tâches répétitives de la gestion. Chacun suit vos règles, demande avant d'agir et consigne chaque étape dans le dossier du client."}
+              {"Relances, factures fournisseurs, clients inactifs, demandes clients : chaque agent prend une tâche qui revient."}
             </p>
           </div>
           <div className={"ft-finder"}>

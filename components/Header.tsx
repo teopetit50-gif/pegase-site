@@ -291,12 +291,7 @@ function HeaderDuSite() {
           <div className="hidden items-center gap-3 desktop-sm:flex">
             {/* 14/12/2026 — le lien vers la version anglaise (ou française) */}
             <LienLangue className="inline-flex min-h-11 cursor-pointer items-center font-tight text-[15px] tracking-[-0.2px] whitespace-nowrap text-black/55 transition-colors duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#121212] [@media(hover:hover)_and_(pointer:fine)]:hover:text-black" />
-            <Button asChild variant="link">
-              <Link href="/contact">
-                Parler à l&apos;équipe
-                <ChevronRight className="ms-1 opacity-60" size={16} strokeWidth={2} aria-hidden="true" />
-              </Link>
-            </Button>
+            {/* 19/12/2026 (Teo) — un seul bouton sur tout le site : « Réserver un appel » */}
             <Button asChild variant="link">
               <Link
                 href="/reserver-un-audit"
@@ -304,7 +299,7 @@ function HeaderDuSite() {
                 tabIndex={ctaBarre ? undefined : -1}
                 className={ctaBarre ? undefined : "pointer-events-none opacity-0"}
               >
-                Commencer
+                Réserver un appel
                 <ChevronRight className="ms-1 opacity-60" size={16} strokeWidth={2} aria-hidden="true" />
               </Link>
             </Button>
@@ -613,22 +608,6 @@ function HeaderDuSite() {
                 page. Il rejoint ses voisins en <Link>. */}
             <LienLangue className="flex min-h-11 w-full items-center justify-center text-[15px] text-black/55 transition-colors hover:text-black" />
             <Link
-              href="/contact"
-              onClick={() => setOpen(false)}
-              tabIndex={open ? undefined : -1}
-              style={{
-                transition: "transform 0.32s cubic-bezier(0.16,1,0.3,1)",
-                transitionDelay: open
-                  ? `${60 + (NB_RANGEES + 1) * 55}ms`
-                  : "0ms",
-                opacity: open ? 1 : 0,
-                transform: open ? "none" : "translateY(14px)",
-              }}
-              className="mt-2.5 flex h-[52px] w-full items-center justify-center rounded-[10px] border border-black/10 bg-white text-[16px] font-bold tracking-[-0.03em] text-[#121212] transition-opacity hover:opacity-90"
-            >
-              Nous contacter
-            </Link>
-            <Link
               href="/reserver-un-audit"
               onClick={() => setOpen(false)}
               tabIndex={open ? undefined : -1}
@@ -642,7 +621,7 @@ function HeaderDuSite() {
               }}
               className="mt-2.5 flex h-[52px] w-full items-center justify-center rounded-[10px] border border-black/10 bg-white text-[16px] font-bold tracking-[-0.03em] text-[#121212] transition-opacity hover:opacity-90"
             >
-              Commencer
+              Réserver un appel
             </Link>
           </div>
         </nav>

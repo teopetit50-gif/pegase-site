@@ -50,19 +50,13 @@ export default function SxIntegrations() {
                     {"Rien à brancher."}
                   </h2>
                   <p className={"w-[309.324px] font-tight text-[16px] leading-[normal] tracking-[-0.32px] opacity-60 ipad:w-[379.822px] ipad:text-[17px] ipad:leading-[21.95px] ipad:tracking-[-0.34px] desktop-sm:w-[398px] desktop-sm:text-[18px] desktop-sm:leading-[23px] desktop-sm:tracking-[-0.36px]"}>
-                    {"Omega fait travailler ses agents avec les modèles des principaux laboratoires d'IA, sans rien à configurer de votre côté."}
+                    {"Nos agents travaillent avec les modèles des grands laboratoires d'IA. Vous n'avez rien à régler."}
                   </p>
                 </div>
                 <div className={"flex items-center gap-[15.269px] desktop-sm:gap-[16px]"}>
                   <Button asChild variant={"link"}>
                     <Link href={"/offres"}>
                       {"Voir les agents"}
-                      <ChevronRight className={"ms-1 opacity-60"} size={16} strokeWidth={2} aria-hidden={"true"} />
-                    </Link>
-                  </Button>
-                  <Button asChild variant={"link"}>
-                    <Link href={"/contact"}>
-                      {"Parler à l'équipe"}
                       <ChevronRight className={"ms-1 opacity-60"} size={16} strokeWidth={2} aria-hidden={"true"} />
                     </Link>
                   </Button>

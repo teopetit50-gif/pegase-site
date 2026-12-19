@@ -29,7 +29,7 @@ export default function SxMarque() {
             </h2>
           </div>
           <p className={"platform-lede"}>
-            {"Gérez chaque société sous son propre nom. Chacune garde ses clients, sa numérotation et ses mentions légales, et ses documents partent sous son en-tête."}
+            {"Chaque société garde son nom, sa numérotation et ses mentions. Ses documents partent sous son en-tête."}
           </p>
         </header>
         <div className={"wl-grid"} style={{ "--wl-brand": "#0f766e", "--wl-radius": "12px" } as CSSProperties}>

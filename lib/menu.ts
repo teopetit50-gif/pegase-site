@@ -231,8 +231,8 @@ export const MENU: Rubrique[] = [
       },
       {
         href: "/reserver-un-audit",
-        label: "Réserver un audit",
-        texte: "Chiffrer le processus qui pèse le plus sur votre organisation.",
+        label: "Réserver un appel",
+        texte: "Une heure, offerte, pour nous raconter votre journée.",
       },
       {
         href: "/blog",
