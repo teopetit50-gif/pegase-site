@@ -36,7 +36,7 @@ export const COMMUN = {
       { nom: "Documents", etiquette: "Pièces", texte: "Chaque pièce reçue ou envoyée est rangée avec la vente ou l'achat qu'elle concerne." },
     ],
   },
-  journee: { sourcil: "Une journée" },
+  journee: { sourcil: "Une journée", jour: "Aujourd'hui" },
   demarrer: {
     sourcil: "Démarrer",
     titre: "Démarrer avec Omega.",

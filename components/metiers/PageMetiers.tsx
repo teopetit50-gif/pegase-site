@@ -9,10 +9,11 @@
    gauche, pas de héros centré. L'ordre des sections vient du gabarit
    Relay (écran du logiciel, quatre cartes, socle, journée, démarrage,
    questions, appel). Le tableau de bord est celui de l'accueil
-   (TableauMetier), au contenu du métier.
+   (TableauMetier), au contenu du métier. Les blocs des sections 3 à 6
+   sont des composants de 21st.dev choisis par Teo (voir Blocs21st.tsx).
    ══════════════════════════════════════════════════════════════════════ */
 import Link from "next/link";
-import { Calculator, FileCheck2, FileText, Landmark, Mic, Package, Send, FolderOpen, Truck } from "lucide-react";
+import { Building2, Calculator, FileText, FolderOpen, HardHat, Landmark, Mic, Package, Store, Truck, Users } from "lucide-react";
 import PageShell from "@/components/PageShell";
 import Cadre from "@/components/charte/Cadre";
 import Section from "@/components/charte/Section";
@@ -20,7 +21,9 @@ import EnTeteSection from "@/components/charte/EnTeteSection";
 import Bouton from "@/components/charte/Bouton";
 import Appel from "@/components/charte/Appel";
 import Faq from "@/components/charte/Faq";
-import { Carte, GrilleCartes, Scene } from "@/components/charte/Cartes";
+import { Scene } from "@/components/charte/Cartes";
+import CarteFlux, { type CleIcone } from "./CarteFlux";
+import { EtapesLigne, FilJournee, GrilleModules } from "./Blocs21st";
 import TableauMetier from "./TableauMetier";
 import { COMMUN, METIERS, RESERVER, SUR_MESURE, type Metier } from "./textes";
 
@@ -79,147 +82,73 @@ function Ecran({ metier }: { metier: Metier }) {
   );
 }
 
-/* ── 3 · Quatre cartes : ce que le métier ajoute (Relay « Platform ») ── */
+/* ── 3 · Quatre cartes : ce qu'Omega ajoute (bloc G de 21st) ── */
+const ICONES_CARTES: Record<string, [CleIcone, CleIcone, CleIcone, CleIcone]> = {
+  "commerce-de-gros": ["comptoir", "arrivage", "tarifs", "stock"],
+  btp: ["chantier", "sousTraitants", "situation", "retenue"],
+  architectes: ["reserves", "micro", "facture", "calendrier"],
+};
+
 function EnPlus({ metier }: { metier: Metier }) {
   const { a, b, c, d } = metier.enPlus;
+  const ic = ICONES_CARTES[metier.slug] ?? ICONES_CARTES.architectes;
+  const cartes = [
+    { titre: a.titre, texte: a.texte, items: a.colonnes.flatMap((col) => col.cartes.map((k) => ({ nom: k.nom, note: col.nom }))) },
+    { titre: b.titre, texte: b.texte, items: b.lignes.map((l) => ({ nom: l.titre, note: l.quand })) },
+    { titre: c.titre, texte: c.texte, items: c.etapes.map((e, i) => ({ nom: e, note: ["Quand", "Alors", "Puis"][i] })) },
+    { titre: d.titre, texte: d.texte, items: d.lignes.map((l) => ({ nom: l.nom, note: l.note })) },
+  ];
   return (
     <Section>
-      <EnTeteSection pastille={`En plus pour ${metier.pour}`} titre="Ce qu'Omega ajoute pour votre métier." suite="En plus des six modules que reçoit toute entreprise." />
-      <GrilleCartes colonnes={2}>
-        <Carte
-          titre={a.titre}
-          texte={a.texte}
-          scene={
-            <Scene basse className="m-scene">
-              <div className="m-colonnes">
-                {a.colonnes.map((col, i) => (
-                  <div key={col.nom}>
-                    <p className="m-colonne-titre">
-                      <i className={`m-point ${i === a.colonnes.length - 1 ? "is-accent" : ""}`} />
-                      {col.nom}
-                      <span>{col.cartes.length}</span>
-                    </p>
-                    {col.cartes.map((k) => (
-                      <div key={k.nom} className="m-pastille">
-                        <span className="m-tronque">{k.nom}</span>
-                        <span className="m-muet">{k.note}</span>
-                      </div>
-                    ))}
-                  </div>
-                ))}
-              </div>
-            </Scene>
-          }
-        />
-        <Carte
-          titre={b.titre}
-          texte={b.texte}
-          scene={
-            <Scene basse className="m-scene">
-              <div className="m-pile">
-                {b.lignes.map((l, i) => {
-                  const Icone = [Mic, FileCheck2, Send][i % 3];
-                  return (
-                    <div key={l.titre} className="m-pastille">
-                      <span className="m-rond">
-                        <Icone size={15} strokeWidth={1.8} aria-hidden="true" />
-                      </span>
-                      <span className="m-fil-texte">
-                        <b>{l.titre}</b>
-                        <span className="m-muet">{l.note}</span>
-                      </span>
-                      <span className="m-muet">{l.quand}</span>
-                    </div>
-                  );
-                })}
-              </div>
-            </Scene>
-          }
-        />
-        <Carte
-          titre={c.titre}
-          texte={c.texte}
-          scene={
-            <Scene basse className="m-scene">
-              <div className="m-pile m-pile--regle">
-                {c.etapes.map((e, i) => (
-                  <div key={e} className={`m-pastille ${i === 2 ? "is-accent" : ""}`}>
-                    <span className="m-etiquette">{["Quand", "Alors", "Puis"][i]}</span>
-                    <span className="m-fil-texte">{e}</span>
-                  </div>
-                ))}
-              </div>
-            </Scene>
-          }
-        />
-        <Carte
-          titre={d.titre}
-          texte={d.texte}
-          scene={
-            <Scene basse className="m-scene">
-              <div className="m-pile m-pile--barres">
-                {d.lignes.map((l) => (
-                  <div key={l.nom} className="m-barre-ligne">
-                    <span className="m-tronque">{l.nom}</span>
-                    <span className={`m-note ${l.alerte ? "is-accent" : ""}`}>{l.note}</span>
-                    <span className="m-barre">
-                      <i className={l.alerte ? "is-accent" : ""} style={{ width: `${l.part}%` }} />
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </Scene>
-          }
-        />
-      </GrilleCartes>
+      <EnTeteSection
+        pastille={`En plus pour ${metier.pour}`}
+        titre="Ce qu'Omega ajoute pour votre métier."
+        suite="En plus des six modules que reçoit toute entreprise."
+      />
+      <div className="grid grid-cols-1 gap-4 min-[768px]:grid-cols-2">
+        {cartes.map((k, i) => (
+          <CarteFlux key={k.titre} titre={k.titre} texte={k.texte} icone={ic[i]} items={k.items} />
+        ))}
+      </div>
     </Section>
   );
 }
 
-/* ── 4 · Le socle : six lignes à filets (Relay « Craft ») ── */
-const ICONES = [FileText, Truck, Package, Landmark, Calculator, FolderOpen];
+/* ── 4 · Le socle : six tuiles (bloc F de 21st) ── */
+const ICONES_SOCLE = [FileText, Truck, Package, Landmark, Calculator, FolderOpen];
 
 function Socle() {
   const s = COMMUN.socle;
   return (
     <Section>
       <EnTeteSection pastille={s.sourcil} titre={s.titre} suite={s.suite} />
-      <ul className="m-socle">
-        {s.cases.map((k, i) => {
-          const Icone = ICONES[i];
-          return (
-            <li key={k.nom}>
-              <Icone size={18} strokeWidth={1.6} aria-hidden="true" className="m-socle-icone" />
-              <b>{k.nom}</b>
-              <span>{k.texte}</span>
-            </li>
-          );
-        })}
-      </ul>
+      <GrilleModules cases={s.cases.map((k, i) => ({ nom: k.nom, texte: k.texte, icone: ICONES_SOCLE[i] }))} />
     </Section>
   );
 }
 
-/* ── 5 · Une journée : une frise de trois heures ── */
+/* ── 5 · Une journée : le fil d'activité (bloc S de 21st) ── */
+const ICONES_JOURNEE = {
+  "commerce-de-gros": [Store, Truck, Landmark],
+  btp: [HardHat, FileText, Users],
+  architectes: [Mic, Building2, Landmark],
+} as const;
+
 function Journee({ metier }: { metier: Metier }) {
   const j = metier.journee;
+  const ic = ICONES_JOURNEE[metier.slug as keyof typeof ICONES_JOURNEE] ?? ICONES_JOURNEE.architectes;
   return (
     <Section>
       <EnTeteSection pastille={COMMUN.journee.sourcil} titre={`${j.titre}.`} suite={j.texte} />
-      <ol className="m-frise">
-        {j.moments.map((m) => (
-          <li key={m.heure}>
-            <span className="m-frise-heure">{m.heure}</span>
-            <b>{m.titre}</b>
-            <p>{m.texte}</p>
-          </li>
-        ))}
-      </ol>
+      <FilJournee
+        jour={COMMUN.journee.jour}
+        moments={j.moments.map((m, i) => ({ ...m, icone: ic[i] }))}
+      />
     </Section>
   );
 }
 
-/* ── 6 · Comment on démarre : trois cartes ── */
+/* ── 6 · Démarrer : trois étapes sur une ligne (bloc W de 21st) ── */
 function Demarrer() {
   const d = COMMUN.demarrer;
   return (
@@ -237,15 +166,7 @@ function Demarrer() {
           </>
         }
       />
-      <GrilleCartes colonnes={3}>
-        {d.etapes.map((e, i) => (
-          <Carte key={e.titre} titre={e.titre} texte={e.texte}>
-            <span aria-hidden="true" className="m-numero">
-              {String(i + 1).padStart(2, "0")}
-            </span>
-          </Carte>
-        ))}
-      </GrilleCartes>
+      <EtapesLigne etapes={d.etapes} bouton={{ href: RESERVER, texte: COMMUN.bouton }} />
     </Section>
   );
 }
