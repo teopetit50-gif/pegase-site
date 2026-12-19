@@ -209,7 +209,7 @@ export default function PiedSite() {
         </div>
         <div className={"flex items-center justify-center gap-4 p-3"}>
           <p className={"text-xs opacity-55"}>
-            {"© 2026 Omega. Tous droits réservés."}
+            {"Le logiciel qui fait le travail. © 2026 Omega."}
           </p>
           {/* 14/12/2026 — le lien vers l'autre langue */}
           <LienLangue className={"text-xs opacity-55 transition-opacity hover:opacity-100"} />

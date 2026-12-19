@@ -3,6 +3,10 @@ import type { VueSchema } from "@/components/schema/Schema";
 
 /* ══════════════════════════════════════════════════════════════════════
    /erx — « Un ERP range. Un ERX exécute. » : les textes (12/12/2026)
+   19/12/2026 — réécrits à la manière de Scale AI (décision de Teo) :
+   titres courts affirmés, « nous » qui agit, une ou deux phrases sous
+   chaque titre, la rassurance dite une seule fois (le bloc « Vous gardez
+   la main »), un seul bouton : « Réserver un appel ».
 
    Teo : « reprendre le design, mais changer tout l'intérieur […] un ERX,
    quoi. Et cette idée-là, essayer de la vendre au mieux », avec les mots
@@ -62,8 +66,8 @@ export const HEROS = {
      phrase garde son sujet sur sa ligne, à toutes les largeurs. */
   titre: "Un\u00a0ERP range. Un\u00a0ERX exécute.",
   chapo:
-    "Un ERP met vos clients, vos factures et votre stock dans un seul logiciel. Il faut quand même l'ouvrir chaque jour pour relancer, saisir, classer. Un ERX s'en charge : quand une facture a dix jours de retard, la relance est déjà rédigée, la facture jointe, et n'attend plus que votre clic. Le X, c'est pour exécution.",
-  bouton: "Réserver un audit",
+    "Votre logiciel tient vos clients, vos factures et votre stock. Omega fait en plus le travail qui revient : relances, saisies, classement. Nous l'installons chez vous et le suivons chaque mois.",
+  bouton: "Réserver un appel",
   legende: "Ce que vous trouvez en ouvrant le logiciel le matin (données d'exemple).",
   /* deux vues du logiciel actuel, peintes dans outils/ecrans-erx (plans
      `hero-aujourdhui` et `hero-boite`), données d'exemple (2160 × 1262) ;
@@ -90,23 +94,23 @@ export const HEROS = {
    (l'ERP le règle), puis il reste à faire le travail (l'ERX le prend).
    Aucun chiffre : le constat n'en a pas besoin. */
 export const ENONCE_0 = {
-  titre: "Tout est dans le logiciel. Il reste à faire le travail.",
+  titre: "Tout est dans le logiciel. Rien ne se fait seul.",
   paragraphes: [
-    "Dans la plupart des entreprises, les factures sont dans un logiciel, le stock dans un autre et le reste dans un tableur. Pour savoir si un client a payé, on ouvre trois fenêtres. Un ERP règle ce problème-là : tout est au même endroit.",
-    "Il en reste un autre. Une fois les données réunies, quelqu'un doit encore relancer le client, saisir les frais bancaires du relevé, renommer le bon de livraison reçu par mail, refaire le tableau du matin. Souvent les mêmes gestes, chaque jour, à la même heure.",
-    "Votre logiciel sait déjà quelles factures sont en retard et quelles commandes sont arrivées. Il n'en fait rien tant que personne ne vient chercher l'information. Un ERX s'en sert : il prépare la relance, le message au client, l'écriture.",
+    "Vos clients, vos factures et votre stock sont réunis.",
+    "Les relances, les saisies et le classement se font encore à la main.",
+    "Chaque jour, les mêmes gestes, par les mêmes personnes.",
   ],
 };
 
 /* ── 2. énoncé 1 ───────────────────────────────────────────────────── */
 export const ENONCE_1 = {
-  titre: "Le logiciel d'abord,\nles agents par-dessus.",
+  titre: "Le logiciel d'abord.\nLes agents par-dessus.",
   paragraphes: [
-    "Un ERX, c'est d'abord un ERP : le logiciel qui tient vos clients, vos commandes, vos factures et votre stock. Par-dessus, des agents lisent ces données au fil de la journée et préparent ce qu'il faut en faire.",
-    "Prenez une relance. Jusqu'ici, quelqu'un cherchait les factures en retard, écrivait au client, joignait le PDF et envoyait. Avec un ERX, la relance du client qui vous doit 1 840 € depuis dix jours est prête quand vous arrivez, facture jointe. Vous la relisez, vous changez une phrase si besoin, et elle part.",
-    "Tant que vous n'avez pas cliqué, la relance reste un brouillon. Une fois partie, elle s'inscrit au journal : la date, l'agent qui l'a préparée, la décision, le destinataire.",
+    "Omega tient vos ventes, vos achats, votre stock, votre banque, votre comptabilité et vos documents.",
+    "Des agents lisent ces données toute la journée et font le travail qui revient.",
+    "La relance du client en retard est prête avant votre arrivée, facture jointe.",
   ],
-  /* peint (outils/ecrans-erx, `enonce-logiciel`) : le logiciel, et ce
+  /* l'écran du logiciel, avec ce
      que les agents y ont préparé */
   ecran: E(
     "enonce-logiciel",
@@ -136,7 +140,7 @@ export const SCHEMA: { titre: string; nom: string; vues: VueSchema[] } = {
     {
       id: "erp",
       onglet: "Avec un ERP",
-      phrase: "L'ERP réunit vos données. Trois tâches finissent encore à la main.",
+      phrase: "Vos données sont réunies. Le travail reste à faire.",
       description:
         "Schéma. Votre logiciel de gestion réunit tout. Trois fils en pointillé en sortent, un export, un copier-coller et une ressaisie, vers trois tâches faites à la main : les relances une par une, le tableau du matin refait dans un tableur, les documents renommés et classés.",
       source: LOGICIEL,
@@ -152,7 +156,7 @@ export const SCHEMA: { titre: string; nom: string; vues: VueSchema[] } = {
     {
       id: "erx",
       onglet: "Avec un ERX",
-      phrase: "Les trois tâches sont prêtes quand vous arrivez. Il reste à relire et à envoyer.",
+      phrase: "Le travail est prêt quand vous arrivez.",
       description:
         "Schéma. Le même logiciel de gestion donne ses données aux agents. Les agents préparent chaque tâche et attendent votre accord avant l'envoi. Trois tâches en sortent préparées : vos relances prêtes à valider, votre tableau à jour chaque matin, vos documents classés à l'arrivée.",
       source: LOGICIEL,
@@ -176,9 +180,9 @@ export const SCHEMA: { titre: string; nom: string; vues: VueSchema[] } = {
 
 /* ── 3. survol ─────────────────────────────────────────────────────── */
 export const SURVOL = {
-  avant: "Quatre scènes d'une journée avec un ERX :",
+  avant: "Une journée avec Omega :",
   lien: "En parler",
-  bouton: "Réserver un audit",
+  bouton: "Réserver un appel",
   /* bas = l'image dans le flux. Rapports du modèle : 1800 × 1440,
      1800 × 1586, 1800 × 1500, 1800 × 1440. Le modèle pose une vignette
      par-dessus deux de ses écrans (`dessus`) ; ici chaque scène tient
@@ -229,7 +233,7 @@ export const SURVOL = {
 
 /* ── 4. carrousel ──────────────────────────────────────────────────── */
 export const CARROUSEL = {
-  titre: "Huit situations types",
+  titre: "Ce qui change, poste par poste",
   etiquette: "Situation type",
   lien: "En parler",
   /* chaque carte : la situation, telle qu'elle se dit en rendez-vous ;
@@ -300,7 +304,7 @@ export const ACCORDEON = {
     {
       titre: "Vous réglez ce qui part seul",
       texte:
-        "Une relance ou un message au client part seul sous le seuil que vous réglez. Au-dessus, il reste en brouillon jusqu'à ce que la personne habilitée chez vous le valide. Une écriture comptable est toujours validée. Le journal garde chaque envoi : la date, l'agent, la décision, le destinataire.",
+        "Sous le seuil que vous fixez, l'envoi part seul. Au-dessus, une personne valide. La comptabilité est toujours validée.",
       lien: { texte: "Où vivent vos données", href: DONNEES },
       ecran: E(
         "garantie-validation",
@@ -312,7 +316,7 @@ export const ACCORDEON = {
     {
       titre: "L'agent dit pourquoi",
       texte:
-        "Chaque proposition arrive avec sa raison : la facture échue depuis dix jours, la commande reçue ce matin, la ligne du relevé qui correspond. Les pièces sont jointes. Vous voyez ce que l'agent a lu, et vous corrigez avant d'envoyer.",
+        "Chaque action arrive avec sa raison et ses pièces.",
       lien: { texte: "En parler", href: AUDIT },
       ecran: E(
         "garantie-pourquoi",
@@ -324,7 +328,7 @@ export const ACCORDEON = {
     {
       titre: "L'automatisation vient ensuite",
       texte:
-        "Au départ, le seuil est à zéro : vous relisez tout. Ensuite, vous le réglez tâche par tâche, et les envois qui restent en dessous partent seuls. Le reste continue d'attendre votre accord.",
+        "Au départ, vous relisez tout. Ensuite, vous automatisez tâche par tâche.",
       lien: { texte: "En parler", href: AUDIT },
       ecran: E(
         "garantie-automatisation",
@@ -336,7 +340,7 @@ export const ACCORDEON = {
     {
       titre: "Vos données à Paris",
       texte:
-        "Vos données sont stockées à Paris, en France, ou sur vos propres serveurs. Les liaisons sont chiffrées, les données aussi au repos. Nos fournisseurs de modèles n'entraînent pas leurs modèles sur vos données, ni en entrée ni en sortie : c'est écrit dans nos contrats.",
+        "Vos données sont stockées à Paris, en France, ou sur vos serveurs. Elles sont chiffrées et ne servent jamais à entraîner un modèle.",
       lien: { texte: "Où vivent vos données", href: DONNEES },
       ecran: E(
         "garantie-donnees",
@@ -353,19 +357,15 @@ export const ACCORDEON = {
    voisine (`renvoi` : un lien dans la phrase, seul ajout au composant du
    modèle). */
 export const ENONCE_2 = {
-  titre: "D'abord, vous racontez votre journée.",
+  titre: "Tout commence par un appel. Une heure, offerte.",
   paragraphes: [
-    "Tout commence par un audit. Vous racontez comment vous travaillez : qui ouvre le logiciel le matin, ce qui se copie dans un tableur, ce qui se relance de mémoire, ce qui se range à la main. Nous écoutons, nous regardons vos écrans avec vous, et nous repartons avec la liste de ce qui se fait encore à la main.",
-    "On choisit dans cette liste les premières tâches à confier aux agents : celles qui reviennent chaque jour et prennent le plus de temps. Pour chacune, vous voyez ce que l'agent préparera, à partir de quelles données, et ce que vous aurez à relire.",
+    "Vous nous racontez votre journée.",
+    "Nous repartons avec ce qui se fait encore à la main et les premières tâches à confier aux agents.",
   ],
   renvoi: {
-    avant:
-      "Reste une question, que l'audit tranche avec vous : poser les agents sur le logiciel que vous avez déjà, ou changer de logiciel. Les deux chemins sont décrits sur la page ",
-    lien: { texte: "Gardez votre logiciel, ou remplacez-le", href: CHEMINS },
-    apres: ".",
+    avant: "",
+    lien: { texte: "Garder votre logiciel ou le remplacer", href: CHEMINS },
+    apres: " : nous en parlons dès l'appel.",
   },
-  boutons: [
-    { texte: "Réserver un audit", href: AUDIT },
-    { texte: "Où vivent vos données", href: DONNEES },
-  ],
+  boutons: [{ texte: "Réserver un appel", href: AUDIT }],
 };

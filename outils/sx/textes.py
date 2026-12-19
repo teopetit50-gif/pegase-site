@@ -778,7 +778,7 @@ Espace client
 Service client
 Mentions légales
 Où vont vos données
-© 2026 Omega. Tous droits réservés.
+Le logiciel qui fait le travail. © 2026 Omega.
 OMEGA
 Réserver un audit"""
 
