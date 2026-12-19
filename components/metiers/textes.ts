@@ -1,102 +1,225 @@
 /* ══════════════════════════════════════════════════════════════════════
    /metiers — les textes (19/12/2026)
 
-   Relus et validés par Teo dans la conversation du 19/12 : une seule page,
-   un sélecteur de métier qui change le contenu, trois métiers au lancement
-   (commerce de gros et quincaillerie, BTP, architectes). L'idée : le
-   visiteur voit qu'il a Omega, plus ce que son métier demande.
-   Le bloc « Réglé avec Didier Bergen » attend son accord : il n'est pas
-   posé. Ajouter un métier = ajouter une entrée à METIERS.
+   Une seule page « Métiers », un sélecteur qui change le contenu (Teo,
+   19/12). Trois métiers au lancement : commerce de gros et quincaillerie,
+   BTP, architectes. Le visiteur doit voir qu'il a Omega, plus ce que son
+   métier demande. Le bouton principal mène à l'appel offert d'une heure.
+   Les sections suivent le gabarit Relay (acheté par Teo le 19/12) ; ses
+   témoignages, chiffres et prix ne sont pas repris (règles du site) : leur
+   place porte la journée type et les trois étapes du démarrage.
+   Ajouter un métier = ajouter une entrée à METIERS.
    ══════════════════════════════════════════════════════════════════════ */
 
 export const RESERVER = "/reserver";
 export const SUR_MESURE = "/sur-mesure";
 
 export const COMMUN = {
-  sourcil: "Métiers",
-  lignes: ["Omega, réglé", "pour votre métier."],
+  pastille: "Métiers",
+  titre: "Omega, réglé pour votre métier.",
+  suite: "Le même ERX, plus ce que votre métier demande.",
   texte:
-    "Toute la gestion de votre entreprise au même endroit, plus ce que votre métier demande. Choisissez le vôtre.",
-  choisir: "Choisissez votre métier",
-  absent: "Votre métier n'est pas dans la liste ? Omega se règle pour toute entreprise.",
+    "Les ventes, les achats, le stock, la banque, la comptabilité et les documents partagent les mêmes données. Choisissez votre métier : la page vous montre ce qu'Omega y ajoute.",
   bouton: "Réserver mon appel offert d'une heure",
-  omega: {
-    titre: "Omega, pour toute entreprise",
-    modules: ["Ventes", "Achats", "Stock", "Banque", "Comptabilité", "Documents", "Agents"],
-  },
-  demarrer: {
-    titre: "Comment on démarre",
-    etapes: [
-      { titre: "Vous choisissez votre métier.", texte: "" },
-      {
-        titre: "On en parle une heure, c'est offert.",
-        texte: "On regarde ensemble ce qu'Omega change chez vous.",
-      },
-      { titre: "On vous met en route,", texte: "réglé pour votre métier." },
+  choisir: "Votre métier",
+  absent: "Votre métier n'est pas dans la liste ? Omega se règle pour toute entreprise.",
+  socle: {
+    sourcil: "Pour toute entreprise",
+    titre: "Ce que reçoit toute entreprise.",
+    suite: "Les agents y préparent le travail répétitif. Vous réglez le seuil sous lequel ils agissent seuls, et une personne valide au-dessus.",
+    cases: [
+      { nom: "Ventes", etiquette: "Devis · factures", texte: "Vos devis, commandes et factures se suivent au même endroit. Les relances partent après votre accord." },
+      { nom: "Achats", etiquette: "Commandes", texte: "Chaque facture reçue est rapprochée de la commande passée au fournisseur." },
+      { nom: "Stock", etiquette: "Quantités", texte: "Les quantités suivent chaque vente et chaque arrivage." },
+      { nom: "Banque", etiquette: "Rapprochement", texte: "Vos comptes sont lus chaque jour, et chaque paiement est rapproché de sa facture." },
+      { nom: "Comptabilité", etiquette: "Écritures", texte: "Les agents préparent les écritures, et une personne les valide toujours." },
+      { nom: "Documents", etiquette: "Pièces", texte: "Chaque pièce reçue ou envoyée est rangée avec la vente ou l'achat qu'elle concerne." },
     ],
-    surMesure: "Une entreprise de quarante personnes, ou des besoins particuliers ?",
-    surMesureLien: "On installe Omega avec vous, sur mesure.",
   },
-  appel: { lignes: ["On en parle une heure,", "c'est offert."] },
+  journee: { sourcil: "Une journée" },
+  demarrer: {
+    sourcil: "Démarrer",
+    titre: "Démarrer avec Omega.",
+    suite: "Trois étapes, dont la première se fait sur cette page.",
+    etapes: [
+      {
+        titre: "Vous choisissez votre métier",
+        texte: "Vous le choisissez en haut de cette page. S'il n'y figure pas, dites-le-nous pendant l'appel.",
+      },
+      {
+        titre: "Un appel offert d'une heure",
+        texte: "Nous regardons avec vous ce qu'Omega change chez vous, sur vos propres cas.",
+      },
+      {
+        titre: "Nous installons Omega chez vous",
+        texte: "Après un audit sur place, Omega est installé et réglé pour votre métier, avec vos données.",
+      },
+    ],
+    surMesure: "Un besoin que cette page ne montre pas ?",
+    surMesureLien: "Nous le construisons sur mesure.",
+  },
+  faq: {
+    titre: "Vos questions, nos réponses.",
+    questions: [
+      {
+        q: "Faut-il quitter notre logiciel actuel ?",
+        r: "Pas forcément. Omega peut s'installer à côté du logiciel que vous gardez. Nous décidons ensemble, pendant l'audit, de ce qu'il reprend.",
+      },
+      {
+        q: "Combien coûte Omega ?",
+        r: "Le prix est fixé pendant l'audit, à partir de vos chiffres, puis écrit dans la proposition avant toute signature.",
+      },
+      {
+        q: "Où sont mes données ?",
+        r: "Elles sont stockées à Paris, en France, et elles restent les vôtres.",
+      },
+      {
+        q: "Faut-il installer un logiciel sur nos postes ?",
+        r: "Non. Omega s'ouvre dans votre navigateur, sur ordinateur comme sur téléphone.",
+      },
+    ],
+  },
+  appel: {
+    sourcil: "Appel offert",
+    titre: "Une heure pour voir Omega dans votre métier.",
+    texte: "Nous regardons avec vous ce qu'Omega change dans votre métier, sur vos propres cas.",
+  },
 };
 
-export type Moment = { heure: string; titre: string; texte: string };
+/* ── Le tableau de bord du haut : celui de l'accueil, au contenu du métier ── */
+export type Ligne = {
+  initiales: string;
+  fond: string;
+  nom: string;
+  piece: string;
+  montant: string;
+  reste: string;
+  statut: string;
+  alerte?: boolean;
+  coche?: boolean;
+};
+export type Tableau = {
+  titre: string;
+  filtre: string;
+  colonnes: [string, string, string, string, string];
+  lignes: Ligne[];
+  resume: string;
+  voir: string;
+  valider: string;
+};
+
+/* ── Les quatre cartes « en plus pour votre métier » (gabarit Relay) ── */
+export type Colonnes = { colonnes: { nom: string; cartes: { nom: string; note: string }[] }[] };
+export type Fil = { lignes: { titre: string; note: string; quand: string }[] };
+export type Regle = { etapes: [string, string, string] };
+export type Barres = { titre: string; lignes: { nom: string; part: number; note: string; alerte?: boolean }[] };
 
 export type Metier = {
   slug: string;
   choix: string;
+  /** « En plus pour … » */
+  pour: string;
   titre: string;
+  /** une phrase sous le titre de l'écran */
+  ecran: string;
   texte: string;
-  ecran: {
-    src: string;
-    alt: string;
-    largeur: number;
-    hauteur: number;
-    /** zone gardée, en pixels de l'image : les captures BTP et architectes
-        portent encore les anciens noms (DALIRO, LORANI) dans le fil
-        d'Ariane et la barre de gauche ; on ne montre que la partie Omega */
-    zone?: { x: number; y: number; l: number; h: number };
+  tableau: Tableau;
+  enPlus: {
+    a: { titre: string; texte: string } & Colonnes;
+    b: { titre: string; texte: string } & Fil;
+    c: { titre: string; texte: string } & Regle;
+    d: { titre: string; texte: string } & Barres;
   };
-  enPlus: { titre: string; items: string[] };
-  journee: { titre: string; moments: Moment[] };
+  journee: { titre: string; texte: string; moments: { heure: string; titre: string; texte: string }[] };
 };
+
+const VERT = "#5b6b53";
+const BRUN = "#8a6a4f";
+const BLEU = "#4f6680";
+const ROSE = "#8a5566";
+const GRIS = "#6b6b66";
 
 export const METIERS: Metier[] = [
   {
     slug: "commerce-de-gros",
     choix: "Commerce de gros et quincaillerie",
+    pour: "le commerce de gros",
     titre: "Omega pour le commerce de gros et la quincaillerie",
-    texte: "Toute la gestion de votre dépôt, plus ce que votre métier demande.",
-    ecran: { src: "/produit/ventes.webp", alt: "Omega : la liste des ventes, chaque document avec son client, son montant et son état", largeur: 2880, hauteur: 1800 },
-    enPlus: {
-      titre: "En plus pour le commerce de gros et la quincaillerie",
-      items: [
-        "Comptoir et devis aux artisans",
-        "Stock de milliers de références",
-        "Arrivages et achats fournisseurs",
-        "Tarifs par client",
+    texte: "Le comptoir, les arrivages et des milliers de références, dans le même ERX que votre comptabilité.",
+    ecran: "Un matin au dépôt : les devis du comptoir sont prêts, Omega signale les deux qui demandent un regard.",
+    tableau: {
+      titre: "Devis du comptoir",
+      filtre: "Tous les artisans",
+      colonnes: ["Client", "Pièce", "Montant", "Remise", "Statut"],
+      lignes: [
+        { initiales: "ML", fond: VERT, nom: "Menuiserie Laurent", piece: "Devis · 42 réf.", montant: "3 180 €", reste: "8 %", statut: "Prêt" },
+        { initiales: "PR", fond: BLEU, nom: "Plomberie Ramos", piece: "Devis · 17 réf.", montant: "1 240 €", reste: "5 %", statut: "Prêt" },
+        { initiales: "JB", fond: BRUN, nom: "Joseph Bâtiment", piece: "Devis · 64 réf.", montant: "7 920 €", reste: "10 %", statut: "Stock à vérifier", alerte: true, coche: true },
+        { initiales: "EH", fond: ROSE, nom: "Électricité Hugues", piece: "Devis · 23 réf.", montant: "2 310 €", reste: "5 %", statut: "Prêt" },
+        { initiales: "CM", fond: GRIS, nom: "Carrelages Marie", piece: "Devis · 31 réf.", montant: "4 060 €", reste: "12 %", statut: "Remise inhabituelle", alerte: true, coche: true },
+        { initiales: "TM", fond: VERT, nom: "Terrassement Marc", piece: "Devis · 9 réf.", montant: "980 €", reste: "3 %", statut: "Prêt" },
+        { initiales: "AR", fond: BLEU, nom: "Atelier Rosier", piece: "Devis · 12 réf.", montant: "1 560 €", reste: "5 %", statut: "Prêt" },
+        { initiales: "BS", fond: BRUN, nom: "Bâti Services", piece: "Devis · 28 réf.", montant: "3 740 €", reste: "8 %", statut: "Prêt" },
       ],
+      resume:
+        "Deux devis demandent un regard. Joseph Bâtiment commande plus que ce que le dépôt a en stock, et la remise de Carrelages Marie dépasse son tarif habituel.",
+      voir: "Voir les 2 devis",
+      valider: "Envoyer les devis",
+    },
+    enPlus: {
+      a: {
+        titre: "Comptoir et devis aux artisans",
+        texte: "Chaque devis du comptoir suit son chemin, du premier prix à la livraison.",
+        colonnes: [
+          { nom: "Devis", cartes: [{ nom: "Menuiserie Laurent", note: "3,2 k€" }, { nom: "Atelier Rosier", note: "1,6 k€" }] },
+          { nom: "Accepté", cartes: [{ nom: "Plomberie Ramos", note: "1,2 k€" }, { nom: "Bâti Services", note: "3,7 k€" }] },
+          { nom: "Préparé", cartes: [{ nom: "Joseph Bâtiment", note: "7,9 k€" }] },
+          { nom: "Livré", cartes: [{ nom: "Carrelages Marie", note: "4,1 k€" }, { nom: "Terrassement Marc", note: "0,9 k€" }] },
+        ],
+      },
+      b: {
+        titre: "Arrivages et achats fournisseurs",
+        texte: "Le conteneur arrive : les quantités entrent en stock, les écarts partent au fournisseur.",
+        lignes: [
+          { titre: "Conteneur reçu", note: "312 lignes pointées", quand: "8 h" },
+          { titre: "2 écarts trouvés", note: "Signalés au fournisseur", quand: "9 h" },
+          { titre: "Stock à jour", note: "Prix de revient recalculé", quand: "10 h" },
+        ],
+      },
+      c: {
+        titre: "Tarifs par client",
+        texte: "Chaque artisan a ses prix. Ils s'appliquent tout seuls, au comptoir comme au téléphone.",
+        etapes: ["Un artisan passe au comptoir", "Ses tarifs s'appliquent au devis", "Le devis part avec ses remises"],
+      },
+      d: {
+        titre: "Stock de milliers de références",
+        texte: "Vous voyez ce qui reste, ce qui arrive et ce qu'il faut recommander, référence par référence.",
+        lignes: [
+          { nom: "Ciment 35 kg", part: 72, note: "120 sacs" },
+          { nom: "Tôle ondulée 3 m", part: 18, note: "À recommander", alerte: true },
+          { nom: "Tube PVC 100", part: 55, note: "86 barres" },
+          { nom: "Vis inox 5×50", part: 34, note: "Arrive jeudi" },
+        ],
+      },
     },
     journee: {
       titre: "Une journée au dépôt",
+      texte: "Trois moments, du comptoir aux impayés.",
       moments: [
         {
           heure: "7 h 30",
           titre: "Au comptoir",
-          texte:
-            "Un artisan demande un devis pour son chantier. Le vendeur le prépare en deux minutes, avec les tarifs de ce client et le stock réel du dépôt.",
+          texte: "Un artisan demande un devis pour son chantier. Le vendeur le prépare avec les tarifs de ce client et le stock réel du dépôt.",
         },
         {
           heure: "11 h",
           titre: "Les arrivages",
-          texte:
-            "Le conteneur est arrivé. Les quantités reçues entrent en stock, et les écarts avec la commande sont signalés au fournisseur.",
+          texte: "Le conteneur est arrivé. Les quantités reçues entrent en stock, et les écarts avec la commande sont signalés au fournisseur.",
         },
         {
           heure: "16 h",
           titre: "Les impayés",
-          texte:
-            "Omega relance les clients en retard, chacun avec son relevé, et prévient le patron pour les gros montants.",
+          texte: "Omega relance les clients en retard, chacun avec son relevé, et prévient le dirigeant pour les gros montants.",
         },
       ],
     },
@@ -104,38 +227,83 @@ export const METIERS: Metier[] = [
   {
     slug: "btp",
     choix: "BTP",
+    pour: "le BTP",
     titre: "Omega pour le BTP",
-    texte: "Toute la gestion de votre entreprise, plus ce que votre métier demande.",
-    ecran: { src: "/accueil/daliro-clair.webp", alt: "Omega pour le BTP : les chantiers de l'entreprise, avec les avenants à faire signer et les situations de fin de mois", largeur: 2160, hauteur: 1059, zone: { x: 470, y: 75, l: 1690, h: 984 } },
-    enPlus: {
-      titre: "En plus pour le BTP",
-      items: [
-        "Devis et situations de travaux",
-        "Suivi de chaque chantier",
-        "Retenues de garantie",
-        "Sous-traitants",
+    texte: "Les chantiers, les situations de travaux et les sous-traitants, dans le même ERX que votre comptabilité.",
+    ecran: "Fin novembre : les situations sont calculées, Omega signale les deux qui demandent un regard.",
+    tableau: {
+      titre: "Situations de novembre",
+      filtre: "Tous les chantiers",
+      colonnes: ["Chantier", "Situation", "Montant", "Retenue", "Statut"],
+      lignes: [
+        { initiales: "MR", fond: VERT, nom: "Maison Rolland", piece: "Situation n° 4 · 65 %", montant: "18 400 €", reste: "920 €", statut: "Prête" },
+        { initiales: "RT", fond: BLEU, nom: "Résidence Les Tilleuls", piece: "Situation n° 7 · 90 %", montant: "42 600 €", reste: "2 130 €", statut: "Prête" },
+        { initiales: "EJ", fond: BRUN, nom: "École Jean-Moulin", piece: "Situation n° 2 · 30 %", montant: "26 100 €", reste: "1 305 €", statut: "Avenant à signer", alerte: true, coche: true },
+        { initiales: "BM", fond: ROSE, nom: "Boulangerie Ma Mie", piece: "Situation n° 3 · 80 %", montant: "9 750 €", reste: "488 €", statut: "Prête" },
+        { initiales: "VD", fond: GRIS, nom: "Villa Duret", piece: "Situation n° 1 · 15 %", montant: "6 300 €", reste: "315 €", statut: "Avancement à confirmer", alerte: true, coche: true },
+        { initiales: "CS", fond: VERT, nom: "Cabinet Saint-Clair", piece: "Situation n° 5 · 70 %", montant: "12 900 €", reste: "645 €", statut: "Prête" },
+        { initiales: "MG", fond: BLEU, nom: "Maison Garnier", piece: "Situation n° 2 · 40 %", montant: "8 200 €", reste: "410 €", statut: "Prête" },
+        { initiales: "LP", fond: BRUN, nom: "Local Part-Dieu", piece: "Situation n° 6 · 85 %", montant: "15 300 €", reste: "765 €", statut: "Prête" },
       ],
+      resume:
+        "Deux situations demandent un regard. L'avenant de l'École Jean-Moulin n'est pas signé, et l'avancement de la Villa Duret n'a pas été confirmé sur place.",
+      voir: "Voir les 2 situations",
+      valider: "Envoyer les situations",
+    },
+    enPlus: {
+      a: {
+        titre: "Suivi de chaque chantier",
+        texte: "Chaque chantier avance d'une colonne à l'autre. Le dirigeant voit où en est chacun.",
+        colonnes: [
+          { nom: "À démarrer", cartes: [{ nom: "Villa Duret", note: "janv." }, { nom: "Local Part-Dieu", note: "févr." }] },
+          { nom: "En cours", cartes: [{ nom: "Maison Rolland", note: "65 %" }, { nom: "École Jean-Moulin", note: "30 %" }] },
+          { nom: "Réception", cartes: [{ nom: "Les Tilleuls", note: "90 %" }] },
+          { nom: "Terminé", cartes: [{ nom: "Boulangerie Ma Mie", note: "100 %" }, { nom: "Maison Garnier", note: "100 %" }] },
+        ],
+      },
+      b: {
+        titre: "Sous-traitants",
+        texte: "Leurs factures arrivent par mail. Omega les rapproche des travaux faits avant le paiement.",
+        lignes: [
+          { titre: "Facture plomberie reçue", note: "Lot 07 · Maison Rolland", quand: "8 h" },
+          { titre: "Rapprochée des travaux", note: "80 % du lot fait", quand: "9 h" },
+          { titre: "Prête à payer", note: "Après votre accord", quand: "10 h" },
+        ],
+      },
+      c: {
+        titre: "Devis et situations de travaux",
+        texte: "En fin de mois, la situation se calcule sur l'avancement réel du chantier.",
+        etapes: ["Fin du mois", "Situation calculée sur l'avancement", "Envoyée au client après relecture"],
+      },
+      d: {
+        titre: "Retenues de garantie",
+        texte: "Chaque retenue garde sa date de libération. Omega vous prévient avant l'échéance.",
+        lignes: [
+          { nom: "Résidence Les Tilleuls", part: 88, note: "Libérée en janv.", alerte: true },
+          { nom: "Boulangerie Ma Mie", part: 60, note: "Mai 2027" },
+          { nom: "Maison Garnier", part: 35, note: "Sept. 2027" },
+          { nom: "Cabinet Saint-Clair", part: 12, note: "Nov. 2027" },
+        ],
+      },
     },
     journee: {
       titre: "Une journée dans l'entreprise",
+      texte: "Trois moments, du chantier aux sous-traitants.",
       moments: [
         {
           heure: "7 h",
           titre: "Sur le chantier",
-          texte:
-            "Le chef de chantier note l'avancement depuis son téléphone. Le patron voit où en est chaque chantier sans passer un appel.",
+          texte: "Le chef de chantier note l'avancement depuis son téléphone. Le dirigeant suit chaque chantier depuis son bureau.",
         },
         {
           heure: "12 h",
           titre: "La situation de travaux",
-          texte:
-            "C'est la fin du mois : la situation se calcule sur l'avancement réel, retenue de garantie comprise, et part au client.",
+          texte: "C'est la fin du mois : la situation se calcule sur l'avancement réel, retenue de garantie comprise, et part au client dès que vous l'avez relue.",
         },
         {
           heure: "17 h",
           titre: "Les sous-traitants",
-          texte:
-            "Les factures des sous-traitants arrivent. Omega les rapproche des travaux faits avant qu'on les paie.",
+          texte: "Les factures des sous-traitants arrivent. Omega les rapproche des travaux faits avant qu'on les paie.",
         },
       ],
     },
@@ -143,38 +311,83 @@ export const METIERS: Metier[] = [
   {
     slug: "architectes",
     choix: "Architectes",
+    pour: "les architectes",
     titre: "Omega pour les architectes",
-    texte: "Toute la gestion de votre cabinet, plus ce que votre métier demande.",
-    ecran: { src: "/accueil/lorani-clair.webp", alt: "Omega pour les architectes : le suivi des permis, projet par projet, avec la prochaine date et l'état de l'instruction", largeur: 2160, hauteur: 1059, zone: { x: 470, y: 75, l: 1690, h: 984 } },
-    enPlus: {
-      titre: "En plus pour les architectes",
-      items: [
-        "Visite de chantier dictée",
-        "Réserves suivies d'une visite à l'autre",
-        "Honoraires facturés par phase",
-        "Calendrier des permis",
+    texte: "Les phases, les honoraires et les visites de chantier, dans le même ERX que votre comptabilité.",
+    ecran: "Début décembre : les factures d'honoraires sont prêtes, Omega signale les deux qui demandent un regard.",
+    tableau: {
+      titre: "Honoraires de décembre",
+      filtre: "Tous les projets",
+      colonnes: ["Projet", "Phase", "Honoraires", "Reste dû", "Statut"],
+      lignes: [
+        { initiales: "PE", fond: VERT, nom: "Pôle enfance", piece: "APD · validée", montant: "12 400 €", reste: "12 400 €", statut: "Prête" },
+        { initiales: "ML", fond: BLEU, nom: "Maison Lemoine", piece: "PC · déposé", montant: "6 800 €", reste: "3 400 €", statut: "Prête" },
+        { initiales: "GS", fond: BRUN, nom: "Groupe scolaire", piece: "DCE · en cours", montant: "21 600 €", reste: "21 600 €", statut: "Phase non validée", alerte: true, coche: true },
+        { initiales: "VB", fond: ROSE, nom: "Villa Bellevue", piece: "APS · validée", montant: "4 200 €", reste: "4 200 €", statut: "Prête" },
+        { initiales: "CM", fond: GRIS, nom: "Clôture Martin", piece: "DP · accordée", montant: "1 100 €", reste: "1 100 €", statut: "Montant à vérifier", alerte: true, coche: true },
+        { initiales: "IA", fond: VERT, nom: "Immeuble Les Alizés", piece: "Esquisse · validée", montant: "3 900 €", reste: "3 900 €", statut: "Prête" },
+        { initiales: "ER", fond: BLEU, nom: "Extension Rolland", piece: "APS · validée", montant: "2 700 €", reste: "1 350 €", statut: "Prête" },
+        { initiales: "SD", fond: BRUN, nom: "Surélévation Dubois", piece: "PC · déposé", montant: "5 300 €", reste: "5 300 €", statut: "Prête" },
       ],
+      resume:
+        "Deux factures demandent un regard. La phase DCE du groupe scolaire n'est pas encore validée par le client, et le montant de la clôture Martin dépasse celui prévu à sa mission.",
+      voir: "Voir les 2 factures",
+      valider: "Envoyer les factures",
+    },
+    enPlus: {
+      a: {
+        titre: "Réserves suivies d'une visite à l'autre",
+        texte: "Chaque réserve garde son lot, sa photo et sa date. À la visite suivante, vous voyez ce qui est levé.",
+        colonnes: [
+          { nom: "Signalée", cartes: [{ nom: "Fissure enduit", note: "Lot 02" }, { nom: "Seuil de porte", note: "Lot 05" }] },
+          { nom: "Transmise", cartes: [{ nom: "Garde-corps", note: "Lot 04" }] },
+          { nom: "En cours", cartes: [{ nom: "Prise salle 2", note: "Lot 08" }, { nom: "Joint carrelage", note: "Lot 06" }] },
+          { nom: "Levée", cartes: [{ nom: "Volet roulant", note: "Lot 03" }, { nom: "Peinture hall", note: "Lot 09" }] },
+        ],
+      },
+      b: {
+        titre: "Visite de chantier dictée",
+        texte: "Vous dictez en marchant. Le compte rendu se prépare pendant que vous rentrez.",
+        lignes: [
+          { titre: "Visite du 12 décembre", note: "Dictée · 6 min", quand: "9 h" },
+          { titre: "Compte rendu prêt", note: "8 réserves, 3 photos", quand: "10 h" },
+          { titre: "Envoyé aux entreprises", note: "Après votre relecture", quand: "11 h" },
+        ],
+      },
+      c: {
+        titre: "Honoraires facturés par phase",
+        texte: "Une phase validée prépare sa facture d'honoraires, au bon pourcentage de la mission.",
+        etapes: ["Phase APD validée par le client", "Facture d'honoraires préparée", "Envoyée après votre relecture"],
+      },
+      d: {
+        titre: "Calendrier des permis",
+        texte: "Chaque dépôt, chaque délai d'instruction et chaque fin de recours, au même endroit.",
+        lignes: [
+          { nom: "PC Pôle enfance", part: 64, note: "Instruction · 21 janv." },
+          { nom: "PCMI Maison Lemoine", part: 86, note: "Pièces à fournir", alerte: true },
+          { nom: "DP Clôture Martin", part: 100, note: "Accord tacite" },
+          { nom: "PC Surélévation Dubois", part: 22, note: "Déposé · 2 déc." },
+        ],
+      },
     },
     journee: {
       titre: "Une journée au cabinet",
+      texte: "Trois moments, du chantier à la banque.",
       moments: [
         {
           heure: "9 h",
           titre: "Sur le chantier",
-          texte:
-            "Vous dictez vos remarques en marchant. À votre retour, le compte rendu est prêt, réserves comprises. Il part aux entreprises du chantier dès que vous l'avez relu.",
+          texte: "Vous dictez vos remarques en marchant. À votre retour, le compte rendu est prêt, réserves comprises. Il part aux entreprises dès que vous l'avez relu.",
         },
         {
           heure: "14 h",
           titre: "Au cabinet",
-          texte:
-            "La phase « avant-projet » est validée par le client. La facture d'honoraires correspondante est prête, il ne reste qu'à l'envoyer.",
+          texte: "La phase « avant-projet définitif » est validée par le client. La facture d'honoraires correspondante est prête, il ne reste qu'à l'envoyer.",
         },
         {
           heure: "17 h",
           titre: "La banque",
-          texte:
-            "Le paiement d'un client arrive. Omega le rapproche de sa facture et relance ceux qui sont en retard.",
+          texte: "Le paiement d'un client arrive. Omega le rapproche de sa facture et relance ceux qui sont en retard.",
         },
       ],
     },

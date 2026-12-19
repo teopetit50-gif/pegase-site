@@ -1,344 +1,251 @@
 /* ══════════════════════════════════════════════════════════════════════
-   /metiers — la peau de la page Métiers (19/12/2026)
+   /metiers — ce que la charte n'a pas (19/12/2026)
 
-   Teo, le 19/12 : « récupère le design d'une ancienne page métier qu'on
-   n'a pas encore utilisée, mais avec la DA du site Omega ». Le dessin est
-   celui de /secteurs/architectes-nivara (gabarit Nivara, 09/11, jamais
-   mis au menu) : mêmes classes, mêmes animations. Ce qui change, pour
-   qu'elle ne paraisse pas différente du reste du site :
-   · la police est Google Sans, celle de l'accueil (app/_polices) ;
-   · l'encre est #171717, le graphite #737373, les filets #e5e5e5, comme
-     l'accueil ; l'orange #f06a00 est le seul accent ;
-   · pas de voile sur les photos (règle de Teo : les photos ont déjà leur
-     ombre) — d'où des photos sombres sous le texte blanc.
-   Tout est borné à `.p-metiers` ; rien sur :root.
+   La page est une page intérieure du site (PageShell + charte, comme
+   /integrations) : titres, sections, cartes, questions et appel viennent
+   de components/charte. Ce fichier ne porte que le sélecteur de métier,
+   la scène du tableau de bord (celui de l'accueil, sx.css) et les petites
+   fenêtres dessinées dans les cartes. Valeurs de la charte : filet
+   #dcdcda, scène #eeeee8, encre #121212, gris #84877f, orange #f06a00.
+   Tout est borné à `.charte .m-page`.
    ══════════════════════════════════════════════════════════════════════ */
 
-.p-metiers {
-  /* @layer theme de la référence */
-  --font-sans: var(--font-google-sans), ui-sans-serif, system-ui, sans-serif;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --color-paper: #fff;
-  --color-paper-light: #f5f5f5;
-  --color-accent: #f06a00;
-  --color-ink: #171717;
-  --color-graphite: #737373;
-  --color-mute: #a3a3a3;
-  --color-rule: #e5e5e5;
-  --color-charcoal: #171717;
-  --text-caption: 0.8125rem;
-  --text-caption--line-height: 1.35;
-  --text-small: 0.9375rem;
-  --text-small--line-height: 1.45;
-  --text-body: 1.125rem;
-  --text-body--line-height: 1.6;
-  --text-lead: 1.3125rem;
-  --text-lead--line-height: 1.45;
-  --text-h4: 1.75rem;
-  --text-h4--line-height: 1.15;
-  --text-h3: 2.5rem;
-  --text-h3--line-height: 1.05;
-  --text-h2: 3.5rem;
-  --text-h2--line-height: 1;
-  --text-statement: clamp(2.125rem, 1.25rem + 3.6vw, 4.5rem);
-  --text-statement--line-height: 1.1;
-  --text-title: clamp(2.75rem, 1.5rem + 5vw, 6rem);
-  --text-title--line-height: 1;
-  --text-hero: clamp(3.25rem, 1.5rem + 7.5vw, 9rem);
-  --text-hero--line-height: 0.95;
-  --duration-base: 0.9s;
-  --duration-slow: 1.3s;
-
-  /* `body` de la référence */
-  font-family: var(--font-sans);
-  font-size: var(--text-body);
-  line-height: var(--text-body--line-height);
-  color: var(--color-ink);
-  background: var(--color-paper);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  font-feature-settings: "kern", "liga";
-  letter-spacing: normal;
-  /* la peau sort du <main> et va d'un bord à l'autre, comme .p-architectes */
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
+/* ── le sélecteur : des onglets sous le titre de page ── */
+.charte .m-page .m-selecteur {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid #dcdcda;
+  scroll-margin-top: 96px;
 }
-/* le reset de la référence, pour que les styles de base du site ne s'y
-   glissent pas */
-.p-metiers :is(h1, h2, h3, h4, h5, h6) {
-  font-size: inherit;
-  font-weight: inherit;
-  letter-spacing: inherit;
-  line-height: inherit;
+.charte .m-page .m-selecteur-titre {
+  font-size: 13px;
+  color: #84877f;
 }
-/* dans la couche base : les marges utilitaires (mt-*) passent devant */
-@layer base {
-.p-metiers :is(h1, h2, h3, h4, p, ul, ol, dl, dd, dt, figure, figcaption, address) {
-  margin: 0;
+.charte .m-page .m-onglets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
 }
-.p-metiers :is(ul, ol) {
-  list-style: none;
-  padding: 0;
-}
-}
-.p-metiers img,
-.p-metiers svg {
-  display: block;
-  vertical-align: middle;
-}
-.p-metiers button {
-  font: inherit;
-  letter-spacing: inherit;
-  color: inherit;
-  background: none;
-  border: 0;
-  border-radius: 0;
-  padding: 0;
-}
-.p-metiers a {
-  color: inherit;
-  text-decoration: inherit;
-}
-.p-metiers ::selection {
-  background: var(--color-ink);
-  color: var(--color-paper);
-}
-.p-metiers :focus-visible {
-  outline: 2px solid var(--color-ink);
-  outline-offset: 3px;
-  box-shadow: 0 0 0 5px var(--color-paper);
-}
-
-/* ——— thème sombre d'un bloc (la référence l'applique au bloc « life » +
-   « where ») : les mêmes classes, les jetons inversés ——— */
-.p-metiers .theme-dark {
-  --color-paper: var(--color-charcoal);
-  --color-paper-light: #222;
-  --color-ink: #fff;
-  --color-graphite: #a3a3a3;
-  --color-mute: #6b6b6b;
-  --color-rule: #333;
-  background: var(--color-paper);
-  color: var(--color-ink);
-}
-
-/* ——— échelle de texte ——— */
-.p-metiers .text-hero { font-size: var(--text-hero); line-height: var(--text-hero--line-height); }
-.p-metiers .text-title { font-size: var(--text-title); line-height: var(--text-title--line-height); }
-.p-metiers .text-statement { font-size: var(--text-statement); line-height: var(--text-statement--line-height); }
-.p-metiers .text-h2 { font-size: var(--text-h2); line-height: var(--text-h2--line-height); }
-.p-metiers .text-h3 { font-size: var(--text-h3); line-height: var(--text-h3--line-height); }
-.p-metiers .text-h4 { font-size: var(--text-h4); line-height: var(--text-h4--line-height); }
-.p-metiers .text-lead { font-size: var(--text-lead); line-height: var(--text-lead--line-height); }
-.p-metiers .text-body { font-size: var(--text-body); line-height: var(--text-body--line-height); }
-.p-metiers .text-small { font-size: var(--text-small); line-height: var(--text-small--line-height); }
-.p-metiers .text-caption { font-size: var(--text-caption); line-height: var(--text-caption--line-height); }
-@media (min-width: 810px) {
-  .p-metiers .m\:text-h3 { font-size: var(--text-h3); line-height: var(--text-h3--line-height); }
-}
-/* `leading-[…]` de Tailwind est une variable que l'échelle lit chez la
-   référence (`var(--tw-leading, …)`) ; ici il doit battre l'échelle. */
-.p-metiers .leading-\[1\] { line-height: 1; }
-.p-metiers .leading-\[1\.3\] { line-height: 1.3; }
-.p-metiers .leading-\[1\.15\] { line-height: 1.15; }
-.p-metiers .leading-\[1\.08\] { line-height: 1.08; }
-.p-metiers .leading-none { line-height: 1; }
-.p-metiers .leading-\[1\.3em\] { line-height: 1.3em; }
-
-/* ——— familles ——— */
-.p-metiers .font-display { font-family: var(--font-sans); letter-spacing: -0.035em; font-weight: 500; }
-.p-metiers .font-headline { font-family: var(--font-sans); letter-spacing: -0.045em; font-weight: 400; }
-.p-metiers .font-statement { font-family: var(--font-sans); letter-spacing: -0.025em; font-weight: 400; }
-.p-metiers .prose-long {
-  font-family: var(--font-sans);
-  font-size: var(--text-body);
-  line-height: var(--text-body--line-height);
-  max-width: 36em;
-}
-
-/* ——— couleurs ——— */
-.p-metiers .bg-paper { background-color: var(--color-paper); }
-.p-metiers .bg-paper-light { background-color: var(--color-paper-light); }
-.p-metiers .bg-ink { background-color: var(--color-ink); }
-.p-metiers .bg-rule { background-color: var(--color-rule); }
-.p-metiers .bg-charcoal { background-color: var(--color-charcoal); }
-.p-metiers .bg-paper\/15 { background-color: color-mix(in oklab, var(--color-paper) 15%, transparent); }
-.p-metiers .bg-paper\/30 { background-color: color-mix(in oklab, var(--color-paper) 30%, transparent); }
-.p-metiers .bg-ink\/35 { background-color: color-mix(in oklab, var(--color-ink) 35%, transparent); }
-.p-metiers .text-paper { color: var(--color-paper); }
-.p-metiers .text-paper\/70 { color: color-mix(in oklab, var(--color-paper) 70%, transparent); }
-.p-metiers .text-ink { color: var(--color-ink); }
-.p-metiers .text-graphite { color: var(--color-graphite); }
-.p-metiers .border-ink { border-color: var(--color-ink); }
-.p-metiers .border-rule { border-color: var(--color-rule); }
-.p-metiers .bg-current { background-color: currentColor; }
-.p-metiers .scrim {
-  background-image: linear-gradient(#00000059, #0000 25% 50%, #0009);
-}
-
-/* ——— le lien souligné d'un pixel, redessiné au survol ——— */
-.p-metiers .link {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  background-size: 100% 1px;
-  padding-bottom: 0.08em;
-  text-decoration: none;
-}
-.p-metiers .link:hover {
-  animation: link-redraw 0.7s var(--ease-in-out);
-}
-@keyframes link-redraw {
-  0% { background-position: right 100%; background-size: 100% 1px; }
-  45% { background-position: right 100%; background-size: 0% 1px; }
-  46% { background-position: 0 100%; background-size: 0% 1px; }
-  to { background-position: 0 100%; background-size: 100% 1px; }
-}
-
-/* ——— les survols de la référence (sous `@media (hover:hover)`) ——— */
-@media (hover: hover) {
-  .p-metiers .hover\:text-paper:hover { color: var(--color-paper); }
-  .p-metiers .group:hover .group-hover\:translate-x-1\.5 { translate: 0.375rem 0; }
-  .p-metiers .group\/button:hover .group-hover\/button\:scale-100,
-  .p-metiers .group\/button:focus-visible .group-hover\/button\:scale-100 { scale: 1; }
-  .p-metiers .group\/button:hover .group-hover\/button\:-translate-y-1\/2,
-  .p-metiers .group\/button:focus-visible .group-hover\/button\:-translate-y-1\/2 { translate: 0 -50%; }
-  .p-metiers .group\/button:hover .group-hover\/button\:translate-x-1,
-  .p-metiers .group\/button:focus-visible .group-hover\/button\:translate-x-1 { translate: 0.25rem 0; }
-  .p-metiers .group\/button:hover .group-hover\/button\:text-paper,
-  .p-metiers .group\/button:focus-visible .group-hover\/button\:text-paper { color: var(--color-paper); }
-  .p-metiers .group\/arrow:hover .group-hover\/arrow\:scale-100,
-  .p-metiers .group\/arrow:focus-visible .group-hover\/arrow\:scale-100 { scale: 1; }
-  .p-metiers .group\/arrow:hover .group-hover\/arrow\:text-ink,
-  .p-metiers .group\/arrow:focus-visible .group-hover\/arrow\:text-ink { color: var(--color-ink); }
-  .p-metiers .group\/arrow:hover .group-hover\/arrow\:-translate-x-1\/2,
-  .p-metiers .group\/arrow:focus-visible .group-hover\/arrow\:-translate-x-1\/2 { translate: -50% 0; }
-  .p-metiers .group\/arrow:hover .group-hover\/arrow\:translate-x-0,
-  .p-metiers .group\/arrow:focus-visible .group-hover\/arrow\:translate-x-0 { translate: 0 0; }
-}
-/* les états de départ que ces survols déplacent (Tailwind les pose avec
-   `translate:`/`scale:`, pas `transform`) */
-.p-metiers .scale-0 { scale: 0; }
-.p-metiers .-translate-x-1\/2 { translate: -50% 0; }
-
-/* ——— le premier écran et le carrousel : les images-clés de la référence ——— */
-.p-metiers .animate-frame-grow { animation: frame-grow 2.1s var(--ease-in-out) both; }
-.p-metiers .animate-frame-grow[data-ouvert] { background-color: var(--color-ink); }
-.p-metiers .animate-frame-settle { animation: frame-settle 2.1s var(--ease-in-out) both; }
-.p-metiers .animate-hero-name { animation: hero-name var(--duration-slow) var(--ease-out) var(--name-delay, 0.15s) both; }
-.p-metiers .animate-hero-fade { animation: hero-fade var(--duration-base) var(--ease-out) var(--fade-delay, 0.7s) both; }
-.p-metiers .animate-roll-in { animation: roll-in 0.9s var(--ease-out) var(--roll-delay, 0s) both; }
-.p-metiers .animate-roll-out { animation: roll-out 0.9s var(--ease-out) var(--roll-delay, 0s) both; }
-.p-metiers .animate-slide-wipe { animation: slide-wipe 1.2s var(--ease-in-out) both; }
-.p-metiers .animate-slide-push-out { animation: slide-push-out 1.2s var(--ease-in-out) both; }
-.p-metiers .animate-slide-progress { animation: slide-progress var(--slide-duration, 6000ms) linear both; }
-@keyframes frame-grow {
-  0% { opacity: 0; clip-path: inset(28.3% 37% 45%); }
-  18% { opacity: 1; clip-path: inset(28.3% 37% 45%); }
-  28% { clip-path: inset(28.3% 37% 45%); }
-  to { opacity: 1; clip-path: inset(0); }
-}
-@keyframes frame-settle {
-  0%, 28% { transform: scale(0.6); }
-  to { transform: scale(1); }
-}
-@keyframes hero-name { 0% { transform: translateY(105%); } }
-@keyframes hero-fade { 0% { opacity: 0; transform: translateY(12px); } }
-@keyframes roll-in { 0% { transform: translateY(110%); } to { transform: translateY(0); } }
-@keyframes roll-out { 0% { transform: translateY(0); } to { transform: translateY(-110%); } }
-@keyframes slide-wipe { 0% { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
-@keyframes slide-push-out { to { transform: translate(-18%); } }
-@keyframes slide-progress { 0% { transform: scaleX(0); } }
-
-/* ——— le glissement des diapositives (la référence le joue en JavaScript,
-   1,2 s sur sa courbe ease-in-out : relevé à 300 ms, sortante à −47 %,
-   entrante à +53 %, image de l'entrante à −26 %) ——— */
-.p-metiers .n-diapo-entre { animation: diapo-entre 1.2s var(--ease-in-out) both; }
-.p-metiers .n-diapo-sort { animation: diapo-sort 1.2s var(--ease-in-out) both; }
-.p-metiers .n-diapo-image-entre { animation: diapo-image-entre 1.2s var(--ease-in-out) both; }
-.p-metiers .n-diapo-image-sort { animation: diapo-image-sort 1.2s var(--ease-in-out) both; }
-@keyframes diapo-entre { 0% { transform: translateX(100%); } to { transform: translateX(0); } }
-@keyframes diapo-sort { 0% { transform: translateX(0); } to { transform: translateX(-100%); } }
-@keyframes diapo-image-entre { 0% { transform: translateX(-50%); } to { transform: translateX(0); } }
-@keyframes diapo-image-sort { 0% { transform: translateX(0); } to { transform: translateX(50%); } }
-
-/* ——— l'énoncé du bloc « process » : gris à l'arrivée, encre une fois
-   lu (la référence le fait monter au défilement) ——— */
-.p-metiers .n-enonce-gris { color: #cfcfcf; transition: color 0.9s var(--ease-out); }
-.p-metiers .n-enonce-gris[data-vu] { color: var(--color-ink); }
-
-/* ——— le panneau d'accordéon : hauteur animée sur la courbe de la
-   référence (0,5 s ease-out) ——— */
-.p-metiers .n-panneau {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  transition: grid-template-rows 0.5s var(--ease-out), opacity 0.5s var(--ease-out);
-}
-.p-metiers .n-panneau[data-ouvert] { grid-template-rows: 1fr; opacity: 1; }
-.p-metiers .n-panneau > div { min-height: 0; overflow: hidden; }
-
-/* ——— le curseur « Voir » / « Contact » de la référence ——— */
-.p-metiers .n-curseur {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 60;
-  pointer-events: none;
-}
-.p-metiers .n-curseur > span {
-  position: absolute;
-  top: 1.5rem;
-  left: 1rem;
-  display: block;
-  min-width: 6rem;
-  padding: 0.875rem 1.5rem;
-  text-align: center;
-  font-size: var(--text-caption);
-  line-height: var(--text-caption--line-height);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #fff;
-  background-color: rgb(0 0 0 / 0.35);
-  backdrop-filter: blur(12px);
-  opacity: 0;
-  transform: scale(0.9);
-  transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-out);
-}
-.p-metiers .n-curseur[data-visible] > span { opacity: 1; transform: none; }
-
-/* ——— sobriété : la règle de la référence ——— */
-@media (prefers-reduced-motion: reduce) {
-  .p-metiers *,
-  .p-metiers *::before,
-  .p-metiers *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-  }
-}
-
-/* ── Propre à /metiers ─────────────────────────────────────────────── */
-.p-metiers .bg-accent { background-color: var(--color-accent); }
-.p-metiers .text-accent { color: var(--color-accent); }
-.p-metiers .border-accent { border-color: var(--color-accent); }
-.p-metiers .bg-paper-light { background-color: var(--color-paper-light); }
-/* le sélecteur de métier : pastilles à filet, l'actif en encre */
-.p-metiers .choix {
+.charte .m-page .m-onglet {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  border: 1px solid var(--color-rule);
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid #dcdcda;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 15px;
+  color: #121212;
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+}
+.charte .m-page .m-onglet:hover { border-color: #b9b9b4; }
+.charte .m-page .m-onglet[aria-current="page"] {
+  background: #121212;
+  border-color: #121212;
+  color: #fff;
+}
+.charte .m-page .m-selecteur-note {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #84877f;
+}
+
+/* ── la scène du tableau de bord ── */
+.charte .m-page .m-scene-ecran { padding: 44px clamp(8px, 4vw, 56px) 50px; }
+.charte .m-page .m-ecran { display: flex; justify-content: center; }
+.charte .m-page .m-ecran .platform-glass { box-shadow: 0 12px 40px -12px #2023221f; }
+
+/* ── les petites fenêtres des cartes ── */
+.charte .m-page .m-scene { padding: 28px; place-items: stretch; align-content: center; }
+.charte .m-page .m-muet { color: #84877f; }
+.charte .m-page .m-tronque { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.charte .m-page .m-pastille {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 6px;
+  padding: 8px 10px;
+  border: 1px solid #e5e5e0;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 12px;
+  line-height: 1.3;
+}
+.charte .m-page .m-pastille.is-accent { border-color: #f06a0066; }
+.charte .m-page .m-point {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c5c9bd;
+}
+.charte .m-page .m-point.is-accent { background: #f06a00; }
+
+.charte .m-page .m-colonnes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 10px;
+}
+@media (max-width: 420px) {
+  .charte .m-page .m-colonnes { grid-template-columns: minmax(0, 1fr); }
+}
+.charte .m-page .m-colonne-titre {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #777c76;
+}
+.charte .m-page .m-colonne-titre span { margin-left: auto; font-variant-numeric: tabular-nums; }
+
+.charte .m-page .m-pile { display: flex; flex-direction: column; }
+.charte .m-page .m-pile > :first-child { margin-top: 0; }
+.charte .m-page .m-rond {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #f5f5f2;
+  color: #5b6b53;
+}
+.charte .m-page .m-fil-texte {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.charte .m-page .m-fil-texte b { font-weight: 500; }
+.charte .m-page .m-pile--regle .m-pastille { justify-content: flex-start; margin-top: 14px; position: relative; }
+.charte .m-page .m-pile--regle .m-pastille + .m-pastille::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -15px;
+  height: 14px;
+  border-left: 1px solid #dcdcda;
+}
+.charte .m-page .m-etiquette {
+  flex: none;
+  padding: 2px 6px;
+  border: 1px solid #e5e5e0;
+  border-radius: 4px;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #777c76;
+}
+.charte .m-page .m-pastille.is-accent .m-etiquette { color: #f06a00; }
+
+.charte .m-page .m-pile--barres { gap: 14px; }
+.charte .m-page .m-barre-ligne {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 12px;
+  font-size: 13px;
+}
+.charte .m-page .m-note { font-size: 12px; color: #84877f; }
+.charte .m-page .m-note.is-accent { color: #f06a00; }
+.charte .m-page .m-barre {
+  grid-column: 1 / -1;
+  height: 6px;
   border-radius: 999px;
-  padding: 0.7rem 1.25rem;
-  transition: border-color 0.3s var(--ease-out), background-color 0.3s var(--ease-out), color 0.3s var(--ease-out);
+  background: #e2e2dc;
+  overflow: hidden;
 }
-.p-metiers .choix:hover { border-color: var(--color-ink); }
-.p-metiers .choix[aria-current="page"] {
-  background-color: var(--color-ink);
-  border-color: var(--color-ink);
-  color: var(--color-paper);
+.charte .m-page .m-barre > i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #87a377;
 }
+.charte .m-page .m-barre > i.is-accent { background: #f06a00; }
+
+/* ── le socle : une liste à filets, trois colonnes ── */
+.charte .m-page .m-socle {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid #dcdcda;
+}
+.charte .m-page .m-socle li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 4px 8px;
+  padding: 24px 24px 24px 0;
+  border-bottom: 1px solid #dcdcda;
+}
+.charte .m-page .m-socle-icone { grid-row: span 2; margin-top: 2px; color: #f06a00; }
+.charte .m-page .m-socle b { font-size: 17px; font-weight: 500; letter-spacing: -0.02em; }
+.charte .m-page .m-socle span { font-size: 14px; line-height: 1.5; color: #84877f; }
+@media (max-width: 1000px) {
+  .charte .m-page .m-socle { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .charte .m-page .m-socle { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ── la journée : une frise ── */
+.charte .m-page .m-frise {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  position: relative;
+  padding-top: 28px;
+}
+.charte .m-page .m-frise::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  border-top: 1px dashed #c5c9bd;
+}
+.charte .m-page .m-frise li { position: relative; }
+.charte .m-page .m-frise li::before {
+  content: "";
+  position: absolute;
+  top: -33px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #f06a00;
+  box-shadow: 0 0 0 4px #f5f5f2;
+}
+.charte .m-page .m-frise-heure {
+  display: block;
+  font-size: 34px;
+  line-height: 1;
+  font-weight: 450;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.charte .m-page .m-frise b {
+  display: block;
+  margin-top: 14px;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.charte .m-page .m-frise p {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #84877f;
+}
+@media (max-width: 760px) {
+  .charte .m-page .m-frise { grid-template-columns: minmax(0, 1fr); gap: 36px; padding: 0 0 0 28px; }
+  .charte .m-page .m-frise::before { inset: 0 auto 0 4px; border-top: 0; border-left: 1px dashed #c5c9bd; }
+  .charte .m-page .m-frise li::before { top: 8px; left: -28px; }
+}
+
+/* ── démarrer : le numéro remonte en tête de la carte ── */
+.charte .m-page .m-numero {
+  order: -1;
+  margin-bottom: 18px;
+  font-size: 13px;
+  color: #84877f;
+  font-variant-numeric: tabular-nums;
+}
+.charte .m-page .ch-carte-texte:has(> .m-numero) { display: flex; flex-direction: column; }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PageMetiers from "@/components/metiers/PageMetiers";
 import { METIERS, trouverMetier } from "@/components/metiers/textes";
+import "@/components/accueil-sx/sx.css";
 import "../metiers.css";
 
 export const dynamicParams = false;
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ metier: s
   if (!m) return {};
   return {
     title: `${m.titre} | Omega.AI`,
-    description: `${m.texte} ${m.enPlus.items.join(", ")}.`,
+    description: `${m.texte} ${[m.enPlus.a.titre, m.enPlus.b.titre, m.enPlus.c.titre, m.enPlus.d.titre].join(", ")}.`,
     alternates: { canonical: `/metiers/${m.slug}` },
   };
 }
