@@ -48,8 +48,8 @@ export default function Francais() {
         </div>
 
         <p className="max-w-md text-[16px] leading-relaxed text-[#737373] sm:text-lg">
-          Vos factures disent ce que vous achetez, à qui, et combien. C&apos;est une raison
-          suffisante de savoir où elles sont stockées.
+          Vos factures disent ce que vous achetez, à qui, et combien. Vous savez où
+          elles sont stockées.
         </p>
 
         <dl className="max-w-md divide-y divide-[#171717]/[0.11] border-y border-[#171717]/[0.11]">

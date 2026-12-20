@@ -9,6 +9,11 @@
    témoignages, chiffres et prix ne sont pas repris (règles du site) : leur
    place porte la journée type et les trois étapes du démarrage.
    Ajouter un métier = ajouter une entrée à METIERS.
+
+   19/12/2026, le soir — textes repris à la manière de Scale AI : un seul
+   bouton, « Réserver un appel » ; la rassurance (seuil, validation,
+   données) dite une seule fois, dans les questions ; le prix ne se dit
+   que sur /tarifs.
    ══════════════════════════════════════════════════════════════════════ */
 
 export const RESERVER = "/reserver";
@@ -19,20 +24,20 @@ export const COMMUN = {
   titre: "Omega, réglé pour votre métier.",
   suite: "Le même ERX, plus ce que votre métier demande.",
   texte:
-    "Les ventes, les achats, le stock, la banque, la comptabilité et les documents partagent les mêmes données. Choisissez votre métier : la page vous montre ce qu'Omega y ajoute.",
-  bouton: "Réserver mon appel offert d'une heure",
+    "Six modules sur les mêmes données, et des agents qui font le travail qui revient. Choisissez votre métier : vous voyez ce qu'Omega y ajoute.",
+  bouton: "Réserver un appel",
   choisir: "Votre métier",
   absent: "Votre métier n'est pas dans la liste ? Omega se règle pour toute entreprise.",
   socle: {
     sourcil: "Pour toute entreprise",
     titre: "Ce que reçoit toute entreprise.",
-    suite: "Les agents y préparent le travail répétitif. Vous réglez le seuil sous lequel ils agissent seuls, et une personne valide au-dessus.",
+    suite: "Six modules, et des agents qui font le travail répétitif.",
     cases: [
-      { nom: "Ventes", etiquette: "Devis · factures", texte: "Vos devis, commandes et factures se suivent au même endroit. Les relances partent après votre accord." },
+      { nom: "Ventes", etiquette: "Devis · factures", texte: "Vos devis, commandes et factures se suivent au même endroit. Les clients en retard sont relancés." },
       { nom: "Achats", etiquette: "Commandes", texte: "Chaque facture reçue est rapprochée de la commande passée au fournisseur." },
       { nom: "Stock", etiquette: "Quantités", texte: "Les quantités suivent chaque vente et chaque arrivage." },
       { nom: "Banque", etiquette: "Rapprochement", texte: "Vos comptes sont lus chaque jour, et chaque paiement est rapproché de sa facture." },
-      { nom: "Comptabilité", etiquette: "Écritures", texte: "Les agents préparent les écritures, et une personne les valide toujours." },
+      { nom: "Comptabilité", etiquette: "Écritures", texte: "Les écritures se préparent depuis vos ventes, vos achats et votre banque." },
       { nom: "Documents", etiquette: "Pièces", texte: "Chaque pièce reçue ou envoyée est rangée avec la vente ou l'achat qu'elle concerne." },
     ],
   },
@@ -44,15 +49,15 @@ export const COMMUN = {
     etapes: [
       {
         titre: "Vous choisissez votre métier",
-        texte: "Vous le choisissez en haut de cette page. S'il n'y figure pas, dites-le-nous pendant l'appel.",
+        texte: "En haut de cette page. S'il n'y figure pas, dites-le-nous pendant l'appel.",
       },
       {
-        titre: "Un appel offert d'une heure",
+        titre: "Un appel d'une heure, offert",
         texte: "Nous regardons avec vous ce qu'Omega change chez vous, sur vos propres cas.",
       },
       {
         titre: "Nous installons Omega chez vous",
-        texte: "Après un audit sur place, Omega est installé et réglé pour votre métier, avec vos données.",
+        texte: "Après une visite sur place, Omega est réglé pour votre métier, avec vos données.",
       },
     ],
     surMesure: "Un besoin que cette page ne montre pas ?",
@@ -63,15 +68,15 @@ export const COMMUN = {
     questions: [
       {
         q: "Faut-il quitter notre logiciel actuel ?",
-        r: "Pas forcément. Omega peut s'installer à côté du logiciel que vous gardez. Nous décidons ensemble, pendant l'audit, de ce qu'il reprend.",
+        r: "Non. Omega s'installe aussi à côté du logiciel que vous gardez. Nous décidons ensemble de ce qu'il reprend.",
       },
       {
-        q: "Combien coûte Omega ?",
-        r: "Le prix est fixé pendant l'audit, à partir de vos chiffres, puis écrit dans la proposition avant toute signature.",
+        q: "Qui décide de ce qui part ?",
+        r: "Vous. Sous le seuil que vous réglez, l'envoi part seul ; au-dessus, une personne valide. Vos données restent à Paris, chiffrées.",
       },
       {
-        q: "Où sont mes données ?",
-        r: "Elles sont stockées à Paris, en France, et elles restent les vôtres.",
+        q: "Mon métier n'est pas dans la liste ?",
+        r: "Omega se règle pour toute entreprise. Ce que votre métier demande en plus, nous le construisons.",
       },
       {
         q: "Faut-il installer un logiciel sur nos postes ?",
@@ -81,8 +86,8 @@ export const COMMUN = {
   },
   appel: {
     sourcil: "Appel offert",
-    titre: "Une heure pour voir Omega dans votre métier.",
-    texte: "Nous regardons avec vous ce qu'Omega change dans votre métier, sur vos propres cas.",
+    titre: "Tout commence par un appel. Une heure, offerte.",
+    texte: "Vous nous racontez votre journée. Nous repartons avec les premières tâches à confier aux agents.",
   },
 };
 
@@ -267,13 +272,13 @@ export const METIERS: Metier[] = [
         lignes: [
           { titre: "Facture plomberie reçue", note: "Lot 07 · Maison Rolland", quand: "8 h" },
           { titre: "Rapprochée des travaux", note: "80 % du lot fait", quand: "9 h" },
-          { titre: "Prête à payer", note: "Après votre accord", quand: "10 h" },
+          { titre: "Prête à payer", note: "Montant conforme", quand: "10 h" },
         ],
       },
       c: {
         titre: "Devis et situations de travaux",
         texte: "En fin de mois, la situation se calcule sur l'avancement réel du chantier.",
-        etapes: ["Fin du mois", "Situation calculée sur l'avancement", "Envoyée au client après relecture"],
+        etapes: ["Fin du mois", "Situation calculée sur l'avancement", "Envoyée au client"],
       },
       d: {
         titre: "Retenues de garantie",
@@ -298,7 +303,7 @@ export const METIERS: Metier[] = [
         {
           heure: "12 h",
           titre: "La situation de travaux",
-          texte: "C'est la fin du mois : la situation se calcule sur l'avancement réel, retenue de garantie comprise, et part au client dès que vous l'avez relue.",
+          texte: "Fin du mois : la situation se calcule sur l'avancement réel, retenue de garantie comprise.",
         },
         {
           heure: "17 h",
@@ -351,13 +356,13 @@ export const METIERS: Metier[] = [
         lignes: [
           { titre: "Visite du 12 décembre", note: "Dictée · 6 min", quand: "9 h" },
           { titre: "Compte rendu prêt", note: "8 réserves, 3 photos", quand: "10 h" },
-          { titre: "Envoyé aux entreprises", note: "Après votre relecture", quand: "11 h" },
+          { titre: "Envoyé aux entreprises", note: "Une par lot", quand: "11 h" },
         ],
       },
       c: {
         titre: "Honoraires facturés par phase",
         texte: "Une phase validée prépare sa facture d'honoraires, au bon pourcentage de la mission.",
-        etapes: ["Phase APD validée par le client", "Facture d'honoraires préparée", "Envoyée après votre relecture"],
+        etapes: ["Phase APD validée par le client", "Facture d'honoraires préparée", "Envoyée au client"],
       },
       d: {
         titre: "Calendrier des permis",
@@ -377,12 +382,12 @@ export const METIERS: Metier[] = [
         {
           heure: "9 h",
           titre: "Sur le chantier",
-          texte: "Vous dictez vos remarques en marchant. À votre retour, le compte rendu est prêt, réserves comprises. Il part aux entreprises dès que vous l'avez relu.",
+          texte: "Vous dictez vos remarques en marchant. À votre retour, le compte rendu est prêt, réserves comprises.",
         },
         {
           heure: "14 h",
           titre: "Au cabinet",
-          texte: "La phase « avant-projet définitif » est validée par le client. La facture d'honoraires correspondante est prête, il ne reste qu'à l'envoyer.",
+          texte: "Le client valide la phase « avant-projet définitif ». La facture d'honoraires est déjà prête.",
         },
         {
           heure: "17 h",

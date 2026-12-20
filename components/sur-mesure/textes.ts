@@ -39,8 +39,8 @@ export const HERO = {
   pastille: "Logiciel sur mesure",
   titre: "Votre façon de travailler devient votre logiciel.",
   texte:
-    "Vous recopiez les ventes de la veille chaque matin, vous voyez les ruptures de stock trop tard, vos devis restent sans relance. Racontez-nous votre façon de travailler une fois : nous la mettons dans votre logiciel, avec vos règles.",
-  audit: "Réserver un audit",
+    "Le tableau recopié chaque matin, les ruptures vues trop tard, les devis sans relance. Racontez-nous votre façon de travailler : nous la mettons dans votre logiciel.",
+  audit: "Réserver un appel",
   methode: "Voir la méthode",
   signature: "Vous n'avez aucun cahier des charges à écrire",
 };
@@ -84,7 +84,7 @@ export const ECRANS: Ecran[] = [
     id: "relance", accentClass: "bg-emerald-500", name: "Relance des devis", role: "Devis sans réponse, relance préparée",
     equipe: "Commerce", location: "Votre logiciel de gestion", sujet: "Sujet n° 11", reponse: "S'ajoute",
     lastInteraction: "il y a 2 h", glyphe: `${G}/relance.svg`, fil: "6 devis sans réponse",
-    summary: "Six devis sont sans réponse depuis sept jours. Pour chacun, la relance est écrite avec vos formules habituelles. Vous la relisez, puis elle part.",
+    summary: "Six devis sont sans réponse depuis sept jours. Chaque relance est écrite avec vos formules habituelles.",
     upcoming: { title: "Relances à valider", dateLine: "Lun. 8 déc., 9 h 00", day: "LUN", date: "08" },
     reglage: { step: 2, label: "Délai passé à sept jours", total: 9 },
     activities: [
@@ -149,25 +149,25 @@ export const LU = {
 /* Les trois points de départ. Aucun prix : chacun est chiffré à l'audit. */
 export const FORMULES = {
   titre: "Vous choisissez par où commencer",
-  sous: "Un module, un logiciel sur mesure à côté du vôtre, ou tout votre logiciel : chaque point de départ est chiffré à l'audit.",
+  sous: "Un module, un logiciel à côté du vôtre, ou tout votre logiciel.",
   renvoi: { avant: "Garder votre logiciel ou le remplacer : les deux chemins sont comparés sur la page", label: "Garder ou remplacer", href: "/garder-ou-remplacer" },
-  prix: "Chiffré à l'audit",
-  prixSous: "d'après votre récapitulatif",
+  prix: "Sur mesure",
+  prixSous: "construit sur votre récapitulatif",
   repere: "Sans migration",
   plans: [
     {
-      id: "module", name: "Un module", cta: "Réserver un audit",
+      id: "module", name: "Un module", cta: "Réserver un appel",
       pour: "Pour régler une demande précise, sans toucher au reste.",
       lignes: [
         "Un sujet de votre récapitulatif, traité de bout en bout",
         "Relié à votre logiciel de gestion actuel",
         "Vos règles, vos mots, vos modèles de documents",
-        "Vous relisez chaque message avant l'envoi",
+        "Réglages poursuivis à l'usage",
         "Installation par nos soins, assistance en français",
       ],
     },
     {
-      id: "a-cote", name: "À côté du vôtre", cta: "Réserver un audit", popular: true,
+      id: "a-cote", name: "À côté du vôtre", cta: "Réserver un appel", popular: true,
       pour: "Un logiciel sur mesure posé à côté de votre logiciel de gestion, qui reste en place.",
       lignes: [
         "Plusieurs sujets réunis dans un seul logiciel",
@@ -178,14 +178,14 @@ export const FORMULES = {
       ],
     },
     {
-      id: "tout", name: "Tout votre logiciel", cta: "Réserver un audit",
+      id: "tout", name: "Tout votre logiciel", cta: "Réserver un appel",
       pour: "Votre logiciel de gestion remplacé par un seul, construit sur votre façon de travailler.",
       lignes: [
         "Ventes, achats, stock, banque et comptabilité",
         "Vos demandes sur mesure dans le même logiciel",
         "Vos clients, articles et factures en cours repris",
         "Un seul endroit pour toute l'entreprise",
-        "Données hébergées à Paris, en France",
+        "Suivi chaque mois",
       ],
     },
   ],
@@ -199,18 +199,18 @@ export const FAQ: { titre: string; sous: string; aria: string; categories: { id:
   aria: "Catégories de questions",
   categories: [
     { id: "methode", label: "La méthode", onglet: "Méthode", items: [
-      { question: "Qui écrit le cahier des charges ?", answer: "Nous. Vous racontez votre façon de travailler avec vos mots, et nous vous la rendons par écrit, en sujets numérotés. Vous corrigez ce qui est faux : « le 11 est faux » suffit. Ce récapitulatif corrigé tient lieu de cahier des charges." },
-      { question: "Faut-il préparer quelque chose avant le rendez-vous ?", answer: "Non. Venez avec ce que vous avez en tête, même dans le désordre. Un tableau que vous refaites, un message que vous retapez, une capture d'écran : cela suffit pour commencer." },
-      { question: "Et si ma demande n'existe nulle part ?", answer: "Elle se construit. Ce qui n'existe que chez vous est bâti sur le même socle que le reste et arrive dans le même logiciel. Vous la lisez d'abord dans le récapitulatif, puis dans la proposition, avant toute construction. Des exemples de ce qui se construit sont décrits sur la page", lien: { href: "/offres/sur-mesure", label: "Le sur-mesure en détail" } },
+      { question: "Qui écrit le cahier des charges ?", answer: "Nous. Vous racontez votre façon de travailler, nous vous la rendons par écrit, en sujets numérotés. Ce récapitulatif corrigé tient lieu de cahier des charges." },
+      { question: "Faut-il préparer quelque chose avant le rendez-vous ?", answer: "Non. Venez avec ce que vous avez en tête, même dans le désordre. Un tableau que vous refaites suffit pour commencer." },
+      { question: "Et si ma demande n'existe nulle part ?", answer: "Elle se construit, sur le même socle que le reste, dans le même logiciel. Des exemples sont décrits sur la page", lien: { href: "/offres/sur-mesure", label: "Le sur-mesure en détail" } },
     ] },
     { id: "logiciel", label: "Votre logiciel", onglet: "Logiciel", items: [
-      { question: "Dois-je changer de logiciel ?", answer: "Non. Un module ou un logiciel sur mesure se pose à côté de votre logiciel de gestion, qui reste en place. Vous pouvez aussi choisir de le remplacer. Les deux chemins sont comparés sur la page", lien: { href: "/garder-ou-remplacer", label: "Garder ou remplacer" } },
-      { question: "Que se passe-t-il quand mon organisation change ?", answer: "Vous nous le dites, et le changement est traité comme les autres demandes. Les règles s'ajustent aussi à l'usage : ce que vos équipes remarquent après la mise en service est repris." },
-      { question: "Qui valide ce qui part vers mes clients ?", answer: "Vous, ou la personne que vous désignez. Au départ, tout passe par elle. Ensuite, vous réglez le seuil sous lequel une relance ou un message part seul." },
+      { question: "Dois-je changer de logiciel ?", answer: "Non. Omega s'installe à côté de votre logiciel de gestion, qui reste en place. Vous pouvez aussi le remplacer. Les deux chemins sont comparés sur la page", lien: { href: "/garder-ou-remplacer", label: "Garder ou remplacer" } },
+      { question: "Que se passe-t-il quand mon organisation change ?", answer: "Vous nous le dites, et nous ajustons. Ce que vos équipes remarquent à l'usage est repris." },
+      { question: "Qui valide ce qui part vers mes clients ?", answer: "Vous. Sous le seuil que vous réglez, un message part seul ; au-dessus, la personne que vous désignez valide. Vos données restent à Paris, en France." },
     ] },
-    { id: "prix", label: "Prix et données", onglet: "Prix", items: [
-      { question: "Combien cela coûte ?", answer: "Le prix dépend de ce que vous demandez : un réglage, un ajout et une construction ne représentent pas le même travail. Il est chiffré à l'audit, d'après votre récapitulatif, et vous le lisez par écrit avant de vous engager." },
-      { question: "À qui appartient ce qui est construit, et où sont mes données ?", answer: "Vos données restent les vôtres : elles sont hébergées à Paris, en France, ou sur vos propres serveurs, et vous pouvez les exporter ou les faire supprimer sur demande. Vos automatisations s'exportent en fichiers lisibles, sans format propriétaire. Les conditions de propriété et de reprise de ce qui est construit pour vous sont fixées au devis, avant la construction. Le détail se lit sur la page", lien: { href: "/vos-donnees", label: "Où vont vos données" } },
+    { id: "prix", label: "Prix et propriété", onglet: "Prix", items: [
+      { question: "Combien cela coûte ?", answer: "Cela dépend de ce que vous demandez : un réglage, un ajout et une construction ne représentent pas le même travail. Le prix est écrit dans votre proposition." },
+      { question: "À qui appartient ce qui est construit ?", answer: "Vos données restent les vôtres et s'exportent sur demande. Vos automatisations s'exportent en fichiers lisibles, sans format propriétaire. Le détail se lit sur la page", lien: { href: "/vos-donnees", label: "Où vont vos données" } },
     ] },
   ],
 };

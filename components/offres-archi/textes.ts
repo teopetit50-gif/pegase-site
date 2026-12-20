@@ -11,6 +11,12 @@
    commit c14ddf0), mot pour mot. Seuls ajouts : les numéros de section du
    dessin (« 01 — », « 02 — »…), posés devant les anciennes pastilles, et
    le texte de remplacement de la capture du produit.
+
+   19/12/2026 — réécrits à la manière de Scale AI (décision de Teo) :
+   titres courts affirmés, une ou deux phrases dessous, la rassurance dite
+   une seule fois (le bloc « Contrôle »), un seul bouton : « Réserver un
+   appel ». Le financement (Chèque TIC) et le « prix écrit avant tout
+   engagement » partent : les conditions ne se disent que sur /tarifs.
    ══════════════════════════════════════════════════════════════════════ */
 
 export const LIENS = {
@@ -26,8 +32,8 @@ export const HERO = {
   cercle: ["ERX", "Ventes", "Achats", "Stock", "Banque", "Comptabilité", "Documents"],
   titre: "Un seul ERX.",
   texte:
-    "Ventes, achats, stock, banque, comptabilité et documents, sur les mêmes données. Le matin, les relances et les saisies du jour sont déjà prêtes.",
-  commencer: "Commencer",
+    "Ventes, achats, stock, banque, comptabilité et documents, sur les mêmes données. Des agents y font les relances et les saisies du jour.",
+  commencer: "Réserver un appel",
   comprendre: "Comprendre l'ERX",
 };
 
@@ -37,33 +43,32 @@ export const OUTILS = {
 
 export const EN_LIGNE = {
   etiquette: "01 — En ligne",
-  titre: "Accessible partout.",
-  sous: "Omega fonctionne en ligne, sans rien installer. Vos équipes y accèdent où qu'elles soient.",
+  titre: "En ligne, partout.",
+  sous: "Vos équipes l'ouvrent au bureau, au dépôt ou chez un client.",
   /* L'ordre `md:` alterne plein et vide sur deux colonnes, comme les
      compteurs de la page source. */
   arguments: [
     {
-      titre: "Intégration",
-      texte: "Omega se branche sur vos outils et reprend les données de votre ancien logiciel.",
+      titre: "Rien à installer",
+      texte: "Omega s'ouvre dans le navigateur. Nous le mettons en place chez vous.",
       plein: true,
       ordre: "",
     },
     {
-      titre: "Contrôle",
-      texte: "Rôles et droits par service : vous décidez qui consulte et qui envoie.",
+      titre: "Vos outils branchés",
+      texte: "Nous branchons Omega sur les outils que vous gardez.",
       plein: false,
       ordre: "",
     },
     {
-      titre: "Sécurité",
-      texte: "Chaque client dispose d'un espace isolé, dont les données sont chiffrées et les accès tracés.",
+      titre: "Votre historique repris",
+      texte: "Nous reprenons les données de votre ancien logiciel.",
       plein: true,
       ordre: "md:order-4 xl:order-none",
     },
     {
-      titre: "Financement",
-      texte:
-        "Le Chèque TIC de la Région Guadeloupe peut financer une partie de l'installation, pour les entreprises qui y sont immatriculées.",
+      titre: "Une seule base",
+      texte: "Ventes, stock et comptabilité lisent les mêmes chiffres.",
       plein: false,
       ordre: "md:order-3 xl:order-none",
     },
@@ -78,13 +83,13 @@ export const SUR_MESURE = {
 };
 
 export const CONTROLE = {
-  etiquette: "03 — Contrôle humain",
-  titre: "Vous décidez de ce qui part.",
-  sous: "Au-dessus du seuil que vous réglez, un message préparé reste un brouillon jusqu'à votre accord.",
-  trace: "Tout est tracé.",
-  traceSous: "Ce qui part, et qui l'a validé.",
+  etiquette: "03 — Contrôle",
+  titre: "Vous gardez la main.",
+  sous: "Vous réglez ce qui part seul.",
+  trace: "Sous votre seuil, l'envoi part seul.",
+  traceSous: "Au-dessus, une personne valide.",
   corps:
-    "Chaque envoi laisse une trace : quoi, à qui, selon quelle règle, validé par qui. Au départ, tout passe par vous. Ensuite, vous réglez le seuil sous lequel les envois partent seuls, et vous revenez en arrière quand vous voulez.",
+    "La comptabilité est toujours validée. Chaque action est inscrite au journal. Vos données sont stockées à Paris, chiffrées, et ne servent jamais à entraîner un modèle.",
   compatibilite: "Vérifier la compatibilité",
   capture: {
     src: "/produit/aujourdhui.webp",
@@ -96,13 +101,13 @@ export const AGENT = {
   etiquette: "04 — Ce que fait un agent",
   titre: "Un agent par tâche, de bout en bout.",
   sous: "De la demande reçue au message parti.",
-  note: "*Les demandes arrivent par vos canaux habituels, les réponses partent par les mêmes.",
+  note: "*La demande arrive par votre canal habituel. La réponse repart par le même.",
   rangee: "Le cycle, temps par temps",
   cycle: [
     { titre: "Réception", texte: "La demande arrive dans vos outils, sur son canal d'origine." },
     { titre: "Qualification", texte: "Comprise et rattachée au bon dossier." },
     { titre: "Rédaction", texte: "Rédigé selon vos règles, au cas par cas." },
-    { titre: "Validation", texte: "Votre accord, ou une règle fixée par vous." },
+    { titre: "Envoi", texte: "La réponse part, et le dossier est à jour." },
   ],
 };
 
@@ -121,14 +126,14 @@ export const RESSOURCES = {
 export const CITATION = {
   etiquette: "07 — Le problème qu'ils règlent",
   phrase:
-    "« Le chiffre qui manque en fin de mois, c'est souvent un devis resté sans réponse ou une facture que personne n'a relancée. »",
+    "« Le chiffre qui manque en fin de mois, c'est un devis sans réponse ou une facture jamais relancée. »",
   signature:
-    "Les demandes arrivent plus vite qu'on ne les traite, et les relances dépendent d'une seule personne.",
+    "Les demandes arrivent plus vite qu'on ne les traite. Les relances dépendent d'une seule personne.",
   portee: "Ce que les quatre agents reprennent",
   photo: "/photos/tarifs-abonnement-facade.jpg",
 };
 
 export const APPEL = {
-  etiquette: "Prix",
-  titre: "Un prix écrit avant tout engagement.",
+  etiquette: "Appel",
+  titre: "Tout commence par un appel. Une heure, offerte.",
 };

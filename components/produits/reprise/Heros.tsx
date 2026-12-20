@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { HEROS, MARQUE } from "@/lib/produits/reprise";
 import { Cadre } from "./Cadre";
 import { Bouton } from "./Bouton";
@@ -109,10 +109,6 @@ export function Heros() {
               </div>
 
               <div className="flex rp-fondu-haut flex-col gap-3 rp-delai-400 sm:flex-row">
-                <Bouton href={HEROS.secondaire.lien} variante="secondaire">
-                  {HEROS.secondaire.texte}
-                  <Mail className="size-4 transition-transform group-hover:-rotate-12" />
-                </Bouton>
                 <Bouton href={HEROS.principal.lien}>
                   {HEROS.principal.texte}
                   <ArrowUpRight className="size-4 transition-transform group-hover:-rotate-12" />

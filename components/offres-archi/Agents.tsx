@@ -25,7 +25,7 @@ const PAQUETS = [
     icone: Bell,
     titre: "Relances",
     href: "/offres/relances-impayes",
-    lignes: ["Relance des devis", "Relance des factures échues", "Gradation par montant", "Validation avant envoi"],
+    lignes: ["Relance des devis", "Relance des factures échues", "Le ton suit le retard", "La facture jointe"],
   },
   {
     icone: Users,

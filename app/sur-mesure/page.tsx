@@ -52,7 +52,7 @@ import "./mobile.css";
 
 const TITRE = "Sur mesure · votre façon de travailler devient votre logiciel";
 const DESCRIPTION =
-  "Vous décrivez une fois ce que vous refaites à la main : le tableau du matin, l'alerte de stock, la relance des devis. Omega vous le rend par écrit, en sujets numérotés, puis le met dans votre logiciel, avec vos règles.";
+  "Vous décrivez une fois ce que vous refaites à la main : le tableau du matin, l'alerte de stock, la relance des devis. Nous le mettons dans votre logiciel, avec vos règles.";
 
 export const metadata: Metadata = {
   /* l'onglet porte le nom du site, comme les autres pages d'omegaai.fr */

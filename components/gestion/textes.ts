@@ -70,7 +70,7 @@ export type Bouton = { libelle: string; href: string; plein?: boolean };
 export const META = {
   titre: "L'ERX : six modules, les mêmes données | Omega.AI",
   description:
-    "Omega réunit ventes, achats, stock, banque, comptabilité et documents dans un seul ERX, paramétré pour votre activité. Des agents y préparent les relances, les réponses aux clients et la saisie des factures.",
+    "Ventes, achats, stock, banque, comptabilité et documents dans un seul ERX, réglé pour votre activité. Des agents y font les relances, les réponses aux clients et la saisie des factures.",
 };
 
 /* ── le héros ── réf. h1 en deux lignes de 23 et 12 signes ; chapô 157
@@ -78,9 +78,8 @@ export const META = {
 export const HERO = {
   titre: ["Un seul logiciel", "pour toute la gestion."],
   chapo:
-    "Ventes, achats, stock, banque, comptabilité et documents, dans un seul ERX. Les modules partagent les mêmes données : une pièce saisie une fois est à jour partout.",
-  principal: { libelle: "Réserver un audit offert", href: AUDIT, plein: true } as Bouton,
-  second: { libelle: "Voir les tarifs", href: TARIFS } as Bouton,
+    "Ventes, achats, stock, banque, comptabilité et documents, sur les mêmes données. Une pièce saisie une fois est à jour partout.",
+  principal: { libelle: "Réserver un appel", href: AUDIT, plein: true } as Bouton,
 };
 
 /* ── les onglets par module ── réf. titre 30 signes dont 9 accentués ;
@@ -156,7 +155,7 @@ export const REGLAGES = {
   fort: "Un ERX paramétré à partir d'une conversation.",
   suite:
     "L'IA pose les questions qui manquent, puis paramètre vos modules, votre TVA, votre plan comptable et vos modèles de documents.",
-  bouton: { libelle: "Réserver un audit offert", href: AUDIT, plein: true } as Bouton,
+  bouton: { libelle: "Réserver un appel", href: AUDIT, plein: true } as Bouton,
   cartes: [
     {
       id: "conversation",
@@ -183,13 +182,13 @@ export const DEMARRAGE = {
   surtitre: "Pas à pas",
   titre: ["Votre mise en service,", "préparée avec vous."],
   texte:
-    "Tout commence par un audit offert de 30 minutes. Le passage se fait ensuite en trois temps : nous reprenons vos données, vos équipes travaillent dans l'ERX une fois le paramétrage vérifié par votre expert-comptable, puis vos agents sur mesure sont mis en place. La durée de chaque temps est écrite dans votre proposition.",
-  bouton: { libelle: "Voir les tarifs", href: TARIFS } as Bouton,
+    "Tout commence par un appel d'une heure, offert. Puis trois temps : nous reprenons vos données, vos équipes travaillent dans l'ERX, vos agents sur mesure arrivent.",
+  bouton: { libelle: "Réserver un appel", href: AUDIT, plein: true } as Bouton,
   cartes: [
     {
       cle: "audit",
-      titre: "L'audit offert",
-      texte: "30 minutes pour passer votre activité en revue et fixer votre prix.",
+      titre: "L'appel offert",
+      texte: "Une heure pour passer votre activité en revue.",
     },
     {
       cle: "documents",
@@ -216,13 +215,13 @@ export const DEMARRAGE = {
 export const MESURE = {
   titre: ["L'ERX qui fait", "le travail."],
   texte:
-    "Dans votre ERX, quatre agents prennent en charge les tâches qui reviennent chaque jour. Des automatisations s'ajoutent en une fois, et si un module manque, nous le construisons.",
+    "Quatre agents prennent les tâches qui reviennent chaque jour. Ce qui manque, nous le construisons.",
   volets: [
     {
       id: "quatre-agents",
       titre: "Quatre agents",
       texte:
-        "Relances, demandes clients, factures fournisseurs, clients inactifs : le matin, ce qui a été préparé dans la nuit vous attend.",
+        "Relances, demandes clients, factures fournisseurs, clients inactifs : le matin, le travail de la nuit est fait.",
     },
     {
       id: "metiers",
@@ -256,15 +255,15 @@ export type Colonne = {
 };
 export const OFFRE: Colonne[] = [
   {
-    nom: "Audit",
-    valeur: "30 min",
-    suffixe: "offert",
-    bouton: { libelle: "Réserver l'audit", href: AUDIT, plein: true },
-    lignes: ["Avant tout engagement", "Votre prix y est arrêté"],
+    nom: "Appel",
+    valeur: "1 h",
+    suffixe: "offerte",
+    bouton: { libelle: "Réserver un appel", href: AUDIT, plein: true },
+    lignes: ["Vous racontez votre journée", "Nous repartons avec la suite"],
     points: [
       "Votre activité, passée en revue avec vous",
       "Les modules et les agents dont vous avez besoin",
-      "Une proposition écrite, prix compris",
+      "Les premières tâches à confier aux agents",
       "Le calendrier de mise en service",
     ],
   },
@@ -273,7 +272,7 @@ export const OFFRE: Colonne[] = [
     valeur: "6",
     suffixe: "modules",
     bouton: { libelle: "Voir les tarifs", href: TARIFS },
-    lignes: ["Une saisie, à jour partout", "Au mois, par société"],
+    lignes: ["Une saisie, à jour partout", "Réglé pour votre activité"],
     intertitre: "Vos six modules",
     points: ["Ventes", "Achats", "Stock", "Banque", "Comptabilité", "Documents"],
   },
@@ -282,7 +281,7 @@ export const OFFRE: Colonne[] = [
     valeur: "4",
     suffixe: "agents IA",
     bouton: { libelle: "Voir les quatre agents", href: AGENTS },
-    lignes: ["Les tâches qui reviennent chaque jour", "Prêtes à relire le matin"],
+    lignes: ["Les tâches qui reviennent chaque jour", "Faites pendant la nuit"],
     intertitre: "Vos quatre agents",
     points: ["Relances", "Demandes clients", "Factures fournisseurs", "Clients inactifs"],
   },
@@ -293,21 +292,22 @@ export const OFFRE: Colonne[] = [
     valeur: "4",
     suffixe: "packs",
     bouton: { libelle: "Voir les packs", href: "/tarifs#packs" },
-    lignes: ["Installation à prix fixe", "Prix écrit dans votre proposition"],
-    intertitre: "Dix automatisations chacun",
+    lignes: ["Dix automatisations par pack", "Autour d'une même tâche"],
+    intertitre: "Les quatre packs",
     points: ["Relances d'impayés", "Clients dormants", "Demandes entrantes", "Factures fournisseurs"],
   },
   {
     nom: "Sur mesure",
-    valeur: "Sur devis",
-    bouton: { libelle: "Réserver l'audit", href: AUDIT, plein: true },
+    valeur: "+1",
+    suffixe: "module",
+    bouton: { libelle: "Réserver un appel", href: AUDIT, plein: true },
     lignes: ["Un module vous manque", "Nous le construisons"],
     intertitre: "Comment nous procédons",
     points: [
       "Votre besoin, étudié avec vous",
       "Un module construit pour vous",
       "Ajouté à votre ERX",
-      "Son rôle et son prix, écrits d'avance",
+      "Suivi chaque mois",
     ],
   },
 ];
@@ -324,32 +324,32 @@ export const QUESTIONS = {
     {
       id: "omega",
       q: "Qu'est-ce qu'Omega ?",
-      r: "Un ERX, édité en France. Ventes, achats, stock, banque, comptabilité et documents y partagent les mêmes données. L'IA le paramètre pour votre activité, puis des agents y préparent les tâches répétitives : relances, demandes clients, factures fournisseurs, clients inactifs. Si un module vous manque, nous le construisons.",
+      r: "Un ERX, édité en France. Ventes, achats, stock, banque, comptabilité et documents y partagent les mêmes données. Des agents y font les tâches répétitives. Ce qui manque, nous le construisons.",
     },
     {
       id: "erp",
       q: "En quoi est-ce différent d'un ERP classique ?",
-      r: "Omega est un ERX, le nom que le cabinet Gartner a donné en 2026 à la génération qui suit l'ERP : un ERP enregistre les ventes, les achats et la comptabilité, un ERX fait aussi une partie du travail. Concrètement, cela change trois choses. Omega remplace votre logiciel de gestion et les outils autour. Il est déployé par nos modèles d'IA : vous décrivez votre activité, l'IA paramètre les modules, la TVA et le plan comptable, et votre expert-comptable vérifie. Et des agents y font les tâches répétitives : ils agissent seuls sous un seuil que vous réglez, et vous validez au-dessus.",
+      r: "Un ERP range les ventes, les achats et la comptabilité. Un ERX fait aussi une partie du travail : des agents y font les tâches répétitives. ERX est le nom que le cabinet Gartner a donné en 2026 à cette génération.",
     },
     {
       id: "outils",
       q: "Faut-il changer nos outils ?",
-      r: "C'est vous qui choisissez. Omega peut devenir votre ERX : nous reprenons alors les données de votre logiciel actuel. Ou commencer par des agents branchés sur vos outils actuels : votre messagerie, vos tableurs, votre logiciel de comptabilité ou votre fichier clients.",
+      r: "C'est vous qui choisissez. Omega s'installe à côté de vos outils, ou les remplace : nous reprenons alors les données de votre logiciel actuel.",
     },
     {
       id: "installation",
       q: "Qui s'occupe de l'installation ?",
-      r: "Nous nous en chargeons du début à la fin, en trois temps : vos données sont reprises, vos équipes travaillent dans l'ERX, puis vos agents sur mesure sont mis en place. L'IA paramètre l'ERX à partir de ce que vous lui décrivez, et votre expert-comptable vérifie le paramétrage avant le démarrage. La durée de chaque temps et ses conditions sont écrites dans votre proposition.",
+      r: "Nous, du début à la fin, en trois temps : vos données reprises, vos équipes dans l'ERX, puis vos agents sur mesure. Votre expert-comptable vérifie le paramétrage avant le démarrage.",
     },
     {
       id: "donnees",
-      q: "Où sont mes données ?",
-      r: "Dans un espace réservé à votre entreprise, chiffré et hébergé à Paris, en France. L'IA ne reçoit que le strict nécessaire à chaque tâche. Rien n'est réutilisé.",
+      q: "Qui garde la main ?",
+      r: "Vous. Sous le seuil que vous réglez, les agents agissent seuls ; au-dessus, une personne valide. La comptabilité est toujours validée. Vos données restent à Paris, chiffrées.",
     },
     {
       id: "prix",
       q: "Combien coûte l'ERX\u00a0?",
-      r: "L'ERX se paie par un forfait mensuel par société. Le nombre d'utilisateurs n'est pas limité, les six modules sont inclus et l'IA de tous les jours est comprise. Nous ne prenons aucun pourcentage sur vos encaissements. L'installation a un prix fixe, écrit à la signature. Les montants se fixent pendant l'audit et figurent dans votre proposition.",
+      r: "Le prix est écrit dans votre proposition. La page Tarifs explique comment il se calcule.",
     },
   ],
 };
@@ -362,13 +362,13 @@ export const APPEL = {
   titre: "Par où commencer ?",
   cartes: [
     {
-      fort: "Par un audit offert de 30 minutes.",
-      texte: "Nous passons votre activité en revue et fixons votre prix avec vous.",
-      bouton: { libelle: "Réserver un audit offert", href: AUDIT, plein: true } as Bouton,
+      fort: "Par un appel d'une heure, offert.",
+      texte: "Vous nous racontez votre journée. Nous repartons avec les premières tâches à confier aux agents.",
+      bouton: { libelle: "Réserver un appel", href: AUDIT, plein: true } as Bouton,
     },
     {
       fort: "Ou par les tarifs.",
-      texte: "L'ERX se paie au mois, par société, sans limite d'utilisateurs. Le prix se fixe à l'audit.",
+      texte: "Comment se calcule votre prix, en une page.",
       bouton: { libelle: "Voir les tarifs", href: TARIFS } as Bouton,
     },
   ],

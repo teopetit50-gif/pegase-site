@@ -94,7 +94,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/tarifs" },
   title: "Tarifs | Omega.AI",
   description:
-    "Le prix d'Omega se fixe à l'audit, sur vos chiffres\u00a0: un forfait mensuel par société, utilisateurs illimités et IA de tous les jours comprise, et une installation à prix fixe. Audit de 30 minutes offert.",
+    "Un forfait mensuel par société, utilisateurs illimités et IA de tous les jours comprise, et une installation à prix fixe. Les montants sont écrits dans votre proposition.",
 };
 
 /* 03/09 (relecture de la formule annuelle) — la page disait encore
@@ -134,73 +134,75 @@ const FAQ_TARIFS: { q: string; r: string[] }[] = [
      Teo : « tout remplacer »). Plus d'agent à 199 € par mois, plus de
      forfait ni de recharges. Le prix de la pièce n'est pas écrit : il se
      fixe à l'audit (Teo, 27/11). L'ERP s'écrit « ERX », comme dans le deck. */
+  /* 19/12/2026 — réponses resserrées à la manière de Scale AI : une ou
+     deux phrases, une affirmation nette pour finir. Les faits ne changent
+     pas ; « l'audit de 30 minutes » devient l'appel d'une heure, offert. */
   {
-    q: "Combien coûte Omega\u00a0?",
+    q: "Combien coûte Omega ?",
     r: [
-      "L'ERX se paie par un forfait mensuel par société, et l'installation a un prix fixe. Le forfait ne dépend pas du nombre de personnes qui utilisent l'ERX, et l'IA de tous les jours y est comprise.",
-      "Les montants se fixent pendant l'audit, qui est offert. Vous recevez ensuite une proposition écrite, prix compris, avant tout engagement.",
+      "L'ERX se paie par un forfait mensuel par société, utilisateurs illimités et IA de tous les jours comprise. L'installation a un prix fixe.",
+      "Nous fixons les montants sur vos chiffres. Vous les recevez par écrit, avant tout engagement.",
     ],
   },
   {
-    q: "Pourquoi aucun prix n'est-il affiché\u00a0?",
+    q: "Pourquoi aucun prix n'est-il affiché ?",
     r: [
-      "Deux entreprises de même taille n'ont ni les mêmes tâches ni les mêmes volumes, si bien qu'un prix affiché ne serait juste pour aucune des deux.",
-      "Nous calculons donc votre prix sur vos chiffres, pendant l'audit, et vous le recevez par écrit, avant tout engagement.",
+      "Deux entreprises de même taille n'ont ni les mêmes tâches ni les mêmes volumes.",
+      "Votre prix se calcule donc sur vos chiffres, et vous le recevez par écrit.",
     ],
   },
   {
-    q: "Que contient un pack\u00a0?",
+    q: "Que contient un pack ?",
     r: [
-      "Dix automatisations autour d'une même tâche. Il y a quatre packs\u00a0: relances d'impayés, clients dormants, demandes entrantes et factures fournisseurs.",
-      "Vous en choisissez 3, 6 ou les 10. Vous pouvez commencer par un seul pack, et même par trois automatisations, puis en ajouter. Un besoin hors de ces quatre packs se construit sur mesure, sur devis.",
+      "Dix automatisations autour d'une même tâche : relances d'impayés, clients dormants, demandes entrantes ou factures fournisseurs.",
+      "Vous en prenez 3, 6 ou les 10, et vous en ajoutez ensuite. Un besoin hors de ces quatre packs se construit sur mesure, sur devis.",
     ],
   },
   {
-    q: "L'IA est-elle comprise dans le prix\u00a0?",
+    q: "L'IA est-elle comprise dans le prix ?",
     r: [
-      "Oui pour l'IA de tous les jours\u00a0: celle que vos équipes utilisent dans l'ERX fait partie du forfait.",
-      "Le prix du travail des agents que vous retenez est écrit dans votre proposition. Avant la signature, notre IA peut analyser vos fichiers et vos données\u00a0: le prix de l'installation devient alors ferme. Le prix de cette analyse est écrit dans votre proposition, et il vous est remboursé si vous signez le devis dans les trois mois.",
+      "Oui : l'IA de tous les jours fait partie du forfait.",
+      "Le travail des agents que vous retenez est chiffré dans votre proposition. L'analyse de vos fichiers avant la signature rend le prix de l'installation ferme ; elle vous est remboursée si vous signez dans les trois mois.",
     ],
   },
   {
-    q: "Comment l'ERX est-il facturé\u00a0?",
+    q: "Comment l'ERX est-il facturé ?",
     r: [
-      "Il se facture par un forfait mensuel par société. Le nombre d'utilisateurs n'est pas limité, les six modules sont inclus, et nous ne prenons aucun pourcentage sur vos encaissements.",
-      "Chaque utilisateur a son propre compte, pour savoir qui a validé chaque facture. 50 Go de documents sont inclus\u00a0; au-delà, le stockage se facture par tranche de 25 Go, au prix écrit dans votre proposition.",
+      "Par un forfait mensuel par société. Utilisateurs illimités, six modules inclus, aucun pourcentage sur vos encaissements.",
+      "50 Go de documents sont inclus. Au-delà, le stockage se facture par tranche de 25 Go, au prix écrit dans votre proposition.",
     ],
   },
   {
-    q: "Quelles sont les modalités de paiement\u00a0?",
+    q: "Quelles sont les modalités de paiement ?",
     r: [
-      "Le moyen de paiement, carte ou prélèvement SEPA, est enregistré sur une page sécurisée. Vous réglez un acompte à la signature : il couvre l'audit sur site. Le solde de l'installation se règle le jour où vos équipes travaillent dans l'ERX.",
-      "L'ERX est facturé au mois, au forfait écrit dans votre proposition. Le prix fixe de l'installation se règle en deux fois. Prix hors taxes, TVA en sus au taux applicable.",
+      "Carte ou prélèvement SEPA, enregistré sur une page sécurisée. Un acompte à la signature couvre l'audit sur site ; le solde de l'installation se règle le jour où vos équipes travaillent dans l'ERX.",
+      "L'ERX se facture au mois. Prix hors taxes, TVA en sus au taux applicable.",
     ],
   },
   {
-    q: "Que comprend l'installation d'un pack\u00a0?",
+    q: "Que comprend l'installation d'un pack ?",
     r: [
-      "Le paramétrage des automatisations choisies par nos agents constructeurs, vos règles de validation avant envoi, le raccordement de vos outils et la mise en service. Le délai est écrit dans votre proposition, en trois temps. La réunion d'installation se fait avec vous, en visioconférence.",
-      "Un raccordement spécifique, comme un logiciel peu répandu ou une reprise d'historique, est chiffré au devis avant tout engagement. Jamais en cours de projet.",
+      "Le paramétrage des automatisations choisies, le réglage de votre seuil d'envoi, le raccordement de vos outils et la mise en service. Le délai est écrit dans votre proposition, en trois temps.",
+      "Un raccordement particulier ou une reprise d'historique est chiffré avant tout engagement. Jamais en cours de projet.",
     ],
   },
   {
-    q: "Que se passe-t-il si l'offre ne convient pas ?",
+    q: "Que se passe-t-il si l'offre ne convient pas ?",
     r: [
-      "L'export complet de vos données vous est remis, sans frais.",
-      "Pour l'ERX, les conditions de sortie sont écrites dans votre devis, avant tout engagement.",
+      "L'export complet de vos données vous est remis, sans frais. Les conditions de sortie de l'ERX sont écrites dans votre devis, avant tout engagement.",
     ],
   },
   {
-    q: "Le Chèque TIC s'applique-t-il ici ?",
+    q: "Le Chèque TIC s'applique-t-il ici ?",
     r: [
-      "Le Chèque TIC, porté par la Région Guadeloupe, peut financer une partie d'un projet numérique pour les entreprises éligibles qui y sont immatriculées. Il porte sur l'installation, pas sur l'abonnement. Nous vérifions votre éligibilité à l'audit et, si un dossier se justifie, nous le montons avec vous.",
+      "Le Chèque TIC, porté par la Région Guadeloupe, peut financer une partie de l'installation, pas l'abonnement. Si vous y avez droit, nous montons le dossier avec vous.",
     ],
   },
   {
-    q: "Plusieurs services valident chez nous : le prix se calcule-t-il de la même façon ?",
+    q: "Plusieurs services valident chez nous : le prix change-t-il ?",
     r: [
-      "Oui pour l'ERX\u00a0: le forfait est le même, quel que soit le nombre de services. Ce qui change, c'est l'installation\u00a0: quand l'accueil, la comptabilité et les opérations valident chacun sur leur périmètre, il y a autant de jeux de règles à écrire que de services.",
-      "Vous commencez par un audit plus long : nous relevons vos volumes service par service, et le devis en découle. Il est gratuit dans ses deux premiers formats.",
+      "Le forfait de l'ERX reste le même. L'installation compte un jeu de règles par service qui valide.",
+      "Nous relevons vos volumes service par service, et le devis en découle.",
     ],
   },
 ];
@@ -224,7 +226,7 @@ const CHIFFRAGE: Regle[] = [
   {
     titre: "L'ERX se paie par société",
     texte:
-      "Vous payez un forfait mensuel par société. Le nombre d'utilisateurs n'est pas limité, et l'IA de tous les jours est comprise. Son montant est écrit dans votre proposition.",
+      "Un forfait mensuel par société. Utilisateurs illimités, IA de tous les jours comprise.",
     points: [
       "Les six modules inclus",
       "Aucun pourcentage sur vos encaissements",
@@ -233,7 +235,7 @@ const CHIFFRAGE: Regle[] = [
   {
     titre: "L'installation a un prix fixe",
     texte:
-      "Son prix est écrit à la signature et il ne se compte jamais en heures. Vous réglez un acompte à la signature, qui couvre l'audit sur site, puis le solde le jour où vos équipes travaillent dans l'ERX.",
+      "Écrit à la signature, jamais compté en heures. Un acompte à la signature, le solde le jour où vos équipes travaillent dans l'ERX.",
     points: [
       "Installé par nos agents constructeurs",
       "L'installation peut relever du Chèque TIC, porté par la Région Guadeloupe",
@@ -242,13 +244,13 @@ const CHIFFRAGE: Regle[] = [
   {
     titre: "L'IA de tous les jours est comprise",
     texte:
-      "L'IA que vos équipes utilisent chaque jour dans l'ERX fait partie du forfait. Le prix du travail des agents que vous retenez est écrit dans votre proposition.",
+      "Elle fait partie du forfait. Le travail des agents que vous retenez est chiffré dans votre proposition.",
     points: [],
   },
   {
     titre: "Un prix ferme avant la signature",
     texte:
-      "L'audit fixe votre forfait et le prix de votre installation. Notre IA analyse ensuite vos fichiers et vos données\u00a0: le devis devient ferme.",
+      "Nous fixons votre forfait et votre installation sur vos chiffres. Après l'analyse de vos fichiers, le devis devient ferme.",
     points: [
       "Cette analyse est remboursée si vous signez dans les trois mois",
       "Le sur-mesure est chiffré au devis, avant tout engagement",

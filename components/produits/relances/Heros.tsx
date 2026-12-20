@@ -63,12 +63,6 @@ export function Heros() {
                   >
                     {HEROS.boutonPrincipal.texte}
                   </Lien>
-                  <Lien
-                    href={HEROS.boutonSecondaire.href}
-                    className="inline-flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md border border-[#e6e6e6] bg-[#ffffff] px-4 py-2 font-medium text-sm shadow-sm transition-all hover:bg-[#f5f5f5] hover:text-[#171717]"
-                  >
-                    {HEROS.boutonSecondaire.texte}
-                  </Lien>
                 </div>
                 <p className="mt-4 text-[#737373] text-xs">
                   {HEROS.mention}{" "}

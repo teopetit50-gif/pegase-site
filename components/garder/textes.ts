@@ -47,15 +47,15 @@ export const CONTACT = {
 export const META = {
   titre: "Gardez votre logiciel, ou remplacez-le",
   description:
-    "Omega se branche sur le logiciel de gestion que vous avez déjà, ou le remplace. Dans les deux cas, les relances, le tableau du matin et le classement des documents arrivent préparés.",
+    "Omega s'installe à côté de votre logiciel de gestion, ou le remplace. Dans les deux cas, les agents font les relances, le tableau du matin et le classement des documents.",
 };
 
 export const HERO = {
-  annonce: "Un audit, les deux propositions sur la table",
+  annonce: "Un appel, les deux chemins sur la table",
   titre: "Gardez votre logiciel, ou remplacez-le.",
   texte:
-    "Omega se branche sur le logiciel de gestion que vous avez déjà, ou le remplace. Dans les deux cas, les relances, le tableau du matin et les documents à classer arrivent préparés. Et le choix n'est pas définitif : vous pouvez garder votre logiciel au départ, puis remplacer vos outils un par un, quand vous le décidez.",
-  bouton: "Réserver un audit",
+    "Omega s'installe à côté de votre logiciel de gestion, ou le remplace. Dans les deux cas, les agents font le travail qui revient. Et le choix n'est pas définitif.",
+  bouton: "Réserver un appel",
   ecran: "/erx/ecrans/enonce-logiciel.webp",
   alt: "Un logiciel de gestion ouvert sur la liste des factures, dont trois en retard ; à côté, ce que les agents ont préparé et qui attend une validation (données d'exemple)",
 };
@@ -85,12 +85,12 @@ export const CHEMINS = {
   titreL1: "Ce qui change pour trois tâches",
   titreL2: "que vous faites à la main",
   texte:
-    "Les relances, le tableau du matin, les documents à classer. Passez d'un onglet à l'autre : vous voyez où sont vos données, qui prépare et qui valide, selon le chemin que vous prenez.",
+    "Les relances, le tableau du matin, les documents à classer. Passez d'un onglet à l'autre : vous voyez où sont vos données et qui fait le travail.",
   nom: "Aujourd'hui, si vous gardez votre logiciel, si vous le remplacez",
 };
 
 const PREPARE: VueSchema["feuilles"] = [
-  { titre: "Les relances", legende: "rédigées, à valider", icone: "relance", etiquette: "Préparé", ton: "omega" },
+  { titre: "Les relances", legende: "envoyées sous votre seuil", icone: "relance", etiquette: "Préparé", ton: "omega" },
   { titre: "Le tableau du matin", legende: "prêt chaque matin", icone: "tableau", etiquette: "Préparé", ton: "omega" },
   { titre: "Les documents", legende: "lus, nommés, classés", icone: "document", etiquette: "Préparé", ton: "omega" },
 ];
@@ -117,56 +117,56 @@ export const VUES: VueSchema[] = [
     onglet: "Vous gardez",
     phrase: "Votre logiciel ne change pas. Omega s'y connecte et prépare les trois tâches.",
     description:
-      "Vous gardez votre logiciel de gestion, qui ne change pas. Omega, posé à côté, y lit vos données et prépare chaque tâche, qui attend votre accord avant l'envoi : les relances, le tableau du matin, les documents.",
+      "Vous gardez votre logiciel de gestion, qui ne change pas. Omega, posé à côté, y lit vos données et prépare chaque tâche, qui part seule sous votre seuil : les relances, le tableau du matin, les documents.",
     source: { titre: "Votre logiciel de gestion", legende: "ne change pas", icone: "logiciel" },
     lien: "vos données",
     pivot: {
       etiquette: "Omega, à côté",
       lignes: [
         { qui: "Omega", verbe: "prépare", quoi: "chaque tâche" },
-        { qui: "Vous", verbe: "validez", quoi: "ce qui part" },
+        { qui: "Vous", verbe: "réglez", quoi: "ce qui part seul" },
       ],
     },
     feuilles: PREPARE,
-    note: "Vos équipes gardent leurs habitudes : elles ouvrent le même logiciel, et valident dans Omega ce qui est prêt.",
+    note: "Vos équipes gardent leurs habitudes : elles ouvrent le même logiciel, et valident dans Omega ce qui dépasse leur seuil.",
   },
   {
     id: "vous-remplacez",
     onglet: "Vous remplacez",
     phrase: "Vos données et vos tâches sont au même endroit : vous ouvrez un seul logiciel.",
     description:
-      "Vous remplacez votre logiciel : tout est réuni dans Omega. Les agents préparent chaque tâche, qui attend votre accord avant l'envoi : les relances, le tableau du matin, les documents.",
+      "Vous remplacez votre logiciel : tout est réuni dans Omega. Les agents font chaque tâche, qui part seule sous votre seuil : les relances, le tableau du matin, les documents.",
     pivot: {
       etiquette: "Omega, votre logiciel",
       lignes: [
         { qui: "Tout", verbe: "est réuni", quoi: "dans Omega" },
         { qui: "Les agents", verbe: "préparent", quoi: "chaque tâche" },
-        { qui: "Vous", verbe: "validez", quoi: "ce qui part" },
+        { qui: "Vous", verbe: "réglez", quoi: "ce qui part seul" },
       ],
     },
     feuilles: PREPARE,
-    note: "Ce chemin vous demande la reprise de vos données, la formation de vos équipes et un accompagnement du changement. Nous les cadrons avec vous à l'audit.",
+    note: "Ce chemin vous demande la reprise de vos données, la formation de vos équipes et un accompagnement du changement. Nous les cadrons avec vous.",
   },
 ];
 
 /* ── « Votre point de départ » : ce que vous craignez, et les deux
       chemins en trois cartes ───────────────────────────────────────── */
 export const POURQUOI = {
-  titre: "Votre logiciel actuel a été un investissement, financier et humain.",
+  titre: "Votre logiciel actuel est un investissement.",
   texte:
-    "Vos équipes l'ont appris, vos données y sont, et changer d'outil inquiète. À l'audit, vous recevez les deux propositions côte à côte : garder ce logiciel et lui ajouter ce qui manque, ou le remplacer.",
+    "Vos équipes l'ont appris, vos données y sont. Nous posons les deux chemins côte à côte : le garder et lui ajouter ce qui manque, ou le remplacer.",
   cartes: [
     {
       titre: "Vous gardez : Omega se branche sur votre logiciel",
-      texte: "Omega se connecte à votre logiciel de gestion et y lit vos données. La relance vous arrive prête, avec son contexte. Elle part quand vous l'avez validée.",
+      texte: "Omega lit vos données dans votre logiciel de gestion. La relance part avec son contexte.",
     },
     {
       titre: "Vous remplacez : un seul logiciel pour toute l'entreprise",
-      texte: "Vos clients, vos factures et vos documents sont repris dans Omega, avec leur historique. Vos équipes ouvrent un seul logiciel, et vous pilotez depuis le même écran.",
+      texte: "Vos clients, vos factures et vos documents passent dans Omega, avec leur historique. Vos équipes ouvrent un seul logiciel.",
     },
     {
       titre: "Les deux se combinent, logiciel par logiciel",
-      texte: "Vous gardez la comptabilité, vous remplacez le suivi commercial, et vous décidez du reste plus tard. Chaque logiciel change de chemin quand vous le décidez.",
+      texte: "Vous gardez la comptabilité, vous remplacez le suivi commercial. Le reste se décide plus tard.",
     },
   ],
 };
@@ -195,16 +195,16 @@ export const REPRISE = {
       2 et 6 sont ceux de /vos-donnees, mot pour mot. ───────────────── */
 export const ENGAGEMENTS = {
   titreL1: "Six engagements,",
-  titreL2: "que vous gardiez ou que vous remplaciez",
-  texte: "Vous pouvez hésiter entre les deux chemins : ce qui suit vaut pour l'un comme pour l'autre. Pour l'hébergement et les données, le détail est sur la page",
+  titreL2: "quel que soit le chemin",
+  texte: "Ils valent pour les deux. Pour l'hébergement, voir la page",
   lien: "Vos données",
   liste: [
-    { titre: "Vous réglez ce qui part seul", texte: "Sous le seuil que vous réglez, l'agent agit seul. Au-dessus, l'envoi est soumis à la personne habilitée chez vous, et il reste un brouillon tant qu'elle ne l'a pas validé." },
-    { titre: "Vos données restent à vous", texte: "Vos automatisations s'exportent en fichiers lisibles, vos données dans un format standard. Aucun format propriétaire. Vous repartez avec tout, sans conversion." },
-    { titre: "Vous pouvez changer de chemin", texte: "Vous commencez en gardant votre logiciel, et vous le remplacez plus tard si vous le décidez. Le passage se fait logiciel par logiciel." },
-    { titre: "L'existant est repris", texte: "Quand vous gardez, vos données sont lues là où elles sont. Quand vous remplacez, nous reprenons vos clients, vos factures et votre historique dans Omega." },
-    { titre: "Vos équipes sont formées", texte: "Chaque personne apprend sur ses propres tâches, avec ses propres dossiers. La formation fait partie de la mise en place, dans les deux chemins." },
-    { titre: "Chaque action laisse une trace", texte: "Le journal note la date, l'agent, la décision et le destinataire de chaque action. Vous le consultez et l'exportez quand vous voulez, y compris pour un contrôle." },
+    { titre: "Les agents font le travail", texte: "Relances, tableau du matin, documents : le travail qui revient arrive fait." },
+    { titre: "Vos données restent à vous", texte: "Elles s'exportent dans un format standard. Vous repartez avec tout, sans conversion." },
+    { titre: "Vous pouvez changer de chemin", texte: "Vous gardez votre logiciel au départ, et vous le remplacez plus tard si vous le décidez." },
+    { titre: "L'existant est repris", texte: "Vos clients, vos factures et votre historique sont lus là où ils sont, ou repris dans Omega." },
+    { titre: "Vos équipes sont formées", texte: "Chaque personne apprend sur ses propres tâches, avec ses propres dossiers." },
+    { titre: "Nous suivons chaque mois", texte: "Après la mise en place, nous suivons Omega chez vous, chaque mois." },
   ],
 };
 
@@ -213,11 +213,11 @@ export const GARDER = {
   titreL1: "Votre logiciel ne change pas.",
   titreL2: "Omega ajoute ce qui manque",
   texte:
-    "Omega se branche sur votre logiciel de gestion et travaille à côté ; vos équipes ne changent rien à leurs habitudes. Au départ, Omega peut se résumer à un écran : vos indicateurs du matin et les premières automatisations.",
+    "Omega s'installe à côté de votre logiciel. Vos équipes gardent leurs habitudes, et le travail qui revient arrive fait.",
   traits: [
     { titre: "Les modules absents", texte: "Ce que votre logiciel ne fait pas s'ajoute dans Omega, branché sur les données qu'il contient déjà." },
     { titre: "Les tableaux de bord que vous voulez voir", texte: "Vos indicateurs sont calculés à partir de votre logiciel et réunis sur un seul écran, à la place du tableau refait chaque matin dans un tableur." },
-    { titre: "Les automatisations", texte: "Les relances, les rappels et les documents à classer arrivent préparés, prêts à relire." },
+    { titre: "Les automatisations", texte: "Les agents font les relances, les rappels et le classement des documents." },
   ],
   plan: {
     demande: "Préparer les relances des factures échues cette semaine.",
@@ -226,9 +226,9 @@ export const GARDER = {
       { titre: "Données lues", texte: "Factures et règlements, dans votre logiciel" },
       { titre: "Factures échues repérées", texte: "Montant, échéance et dernier échange réunis" },
       { titre: "Relances rédigées", texte: "Une par client, au ton que vous avez choisi" },
-      { titre: "Soumises à validation", texte: "La personne habilitée lit, corrige, valide" },
-      { titre: "Envoyées après validation", texte: "Sans validation, la relance reste un brouillon" },
-      { titre: "Ligne ajoutée au journal", texte: "Date, agent, décision, destinataire" },
+      { titre: "Relances envoyées", texte: "Depuis votre adresse, facture jointe" },
+      { titre: "Règlements suivis", texte: "Un client qui paie n'est plus relancé" },
+      { titre: "Point du lendemain", texte: "Ce qui est rentré, ce qui reste dû" },
     ],
   },
 };
@@ -238,10 +238,10 @@ export const REMPLACER = {
   titreL1: "Un seul logiciel,",
   titreL2: "toute l'entreprise au même endroit",
   texte:
-    "Vos clients, vos factures, vos stocks et vos documents sont dans Omega. Vous avez moins de logiciels à faire tenir ensemble. Ce chemin vous demande trois choses, que nous cadrons avec vous à l'audit.",
-  bouton: "Réserver un audit",
+    "Vos clients, vos factures, vos stocks et vos documents sont dans Omega. Ce chemin demande trois choses, que nous cadrons avec vous.",
+  bouton: "Réserver un appel",
   traits: [
-    { titre: "La reprise de vos données", texte: "Vos clients, vos factures et votre historique sont repris depuis votre logiciel actuel. Le périmètre de la reprise est fixé avec vous à l'audit." },
+    { titre: "La reprise de vos données", texte: "Vos clients, vos factures et votre historique sont repris depuis votre logiciel actuel." },
     { titre: "La formation de vos équipes", texte: "Chaque personne apprend sur ses propres tâches, avec ses propres dossiers, avant de travailler seule dans Omega." },
     { titre: "La conduite du changement", texte: "Le passage se fait par étapes, un logiciel après l'autre. Vous décidez de l'ordre et du moment." },
   ],
@@ -292,11 +292,11 @@ export type Chemin = "Vous gardez" | "Vous remplacez";
 export const COMPARER = {
   titreL1: "Ce que vous gardez, ce qui s'ajoute,",
   titreL2: "ce que cela vous demande",
-  texte: "Passez d'un chemin à l'autre : les listes changent, la méthode reste la même. Chaque proposition est chiffrée à l'audit, avant tout engagement.",
-  note: "Les deux propositions sont chiffrées au même audit. Vous les comparez côte à côte avant de décider.",
+  texte: "Passez d'un chemin à l'autre : les listes changent, la méthode reste la même.",
+  note: "Vous comparez les deux chemins côte à côte avant de décider.",
   nomBascule: "Chemin",
   bascule: ["Vous gardez", "Vous remplacez"] as Chemin[],
-  bouton: "Réserver un audit",
+  bouton: "Réserver un appel",
   gauche: {
     titre: "Ce que vous gardez",
     ligne: { "Vous gardez": "Votre logiciel, tel quel", "Vous remplacez": "Vos données, reprises" } as Record<Chemin, string>,
@@ -311,13 +311,13 @@ export const COMPARER = {
   },
   droite: {
     titre: "Ce qui s'ajoute",
-    ligne: "Chiffré à l'audit",
+    ligne: "Installé par notre équipe",
     note: {
       "Vous gardez": "Omega se connecte à votre logiciel et travaille à côté",
       "Vous remplacez": "Omega devient votre logiciel de gestion",
     } as Record<Chemin, string>,
     demande: {
-      "Vous gardez": "Ce que cela vous demande : un accès en lecture à votre logiciel, une personne habilitée à valider, et la liste des tâches que vous faites à la main.",
+      "Vous gardez": "Ce que cela vous demande : un accès en lecture à votre logiciel, une personne qui valide au-dessus de votre seuil, et la liste des tâches que vous faites à la main.",
       "Vous remplacez": "Ce que cela vous demande : la reprise de vos données, la formation de vos équipes et un accompagnement du changement, cadrés avec vous.",
     } as Record<Chemin, string>,
     tete: {
@@ -325,16 +325,16 @@ export const COMPARER = {
       "Vous remplacez": "Ce que vous trouvez dans Omega :",
     } as Record<Chemin, string>,
     liste: {
-      "Vous gardez": ["Les modules qui manquent à votre logiciel", "Les tableaux de bord que vous voulez voir", "Les relances préparées, à valider", "Les documents lus, nommés et classés", "Le point du matin", "Le journal de chaque action"],
-      "Vous remplacez": ["Un seul logiciel pour toute l'entreprise", "Vos clients, vos factures et vos stocks au même endroit", "Les agents sur chaque tâche répétitive", "Vos tableaux de bord, sans export", "Le point du matin", "Le journal de chaque action"],
+      "Vous gardez": ["Les modules qui manquent à votre logiciel", "Les tableaux de bord que vous voulez voir", "Les relances, envoyées sous votre seuil", "Les documents lus, nommés et classés", "Le point du matin", "Le suivi chaque mois"],
+      "Vous remplacez": ["Un seul logiciel pour toute l'entreprise", "Vos clients, vos factures et vos stocks au même endroit", "Les agents sur chaque tâche répétitive", "Vos tableaux de bord, sans export", "Le point du matin", "Le suivi chaque mois"],
     } as Record<Chemin, string[]>,
   },
 };
 
 /* ── Le bloc sombre : les mots de /vos-donnees, sans rien ajouter ────── */
 export const DONNEES = {
-  titre: "Stockées à Paris, sans réplication hors de l'Union européenne.",
-  texte: "Vos données sont stockées à Paris, en France, ou sur vos propres serveurs.",
+  titre: "Vous gardez la main.",
+  texte: "Sous le seuil que vous réglez, l'envoi part seul ; au-dessus, une personne valide. Vos données sont stockées à Paris, en France, ou sur vos serveurs.",
   faits: [
     ["Lieu de la base", "Paris, France"],
     ["Réplication", "Aucune hors de l'Union européenne"],
@@ -362,7 +362,7 @@ export const OUTILS = {
   fil: {
     titre: "point-du-matin · exemple",
     messages: [
-      { de: "Omega", heure: "7:00", texte: "3 relances à valider, 2 factures à payer, 1 commande prête." },
+      { de: "Omega", heure: "7:00", texte: "3 relances parties, 2 factures à payer, 1 commande prête." },
       { de: "Direction", heure: "7:12", texte: "quelle facture est la plus ancienne ?", mention: "@Omega" },
       { de: "Omega", heure: "7:12", texte: "F-2026-104, échue depuis douze jours, lue dans votre logiciel de gestion." },
     ],
@@ -374,31 +374,31 @@ export const OUTILS = {
 export const QUESTIONS = {
   titreL1: "Ce que vous nous demandez",
   titreL2: "au premier rendez-vous",
-  texte: "Ces six questions reviennent à chaque premier échange. Les réponses valent pour toute entreprise ; l'audit les précise pour la vôtre.",
+  texte: "Elles reviennent à chaque premier échange.",
   liste: [
     {
       q: "Faut-il tout changer d'un coup ?",
-      r: "Non. Vous pouvez garder votre logiciel et ne rien changer à vos habitudes : Omega s'y connecte. Si vous remplacez, le passage se fait par étapes, un logiciel après l'autre, dans l'ordre que vous décidez.",
+      r: "Non. Vous pouvez garder votre logiciel : Omega s'installe à côté. Si vous remplacez, le passage se fait par étapes, dans l'ordre que vous décidez.",
     },
     {
       q: "Que deviennent nos données si nous remplaçons ?",
-      r: "Nous reprenons vos données dans Omega : clients, factures, historique. Elles restent à vous. Elles s'exportent dans un format standard, sans format propriétaire : vous repartez avec tout si vous arrêtez.",
+      r: "Nous reprenons vos clients, vos factures et votre historique dans Omega. Ils s'exportent dans un format standard : vous repartez avec tout.",
     },
     {
       q: "Nos équipes devront-elles réapprendre ?",
-      r: "Si vous gardez votre logiciel, non : elles l'ouvrent comme avant, et relisent dans Omega ce qui a été préparé. Si vous remplacez, oui. La formation fait partie de la mise en place, et chacun apprend sur ses propres tâches.",
+      r: "Si vous gardez votre logiciel, non. Si vous remplacez, oui : chacun apprend sur ses propres tâches.",
     },
     {
       q: "Peut-on commencer par garder et remplacer plus tard ?",
-      r: "Oui. Les deux chemins se combinent. Vous commencez par le premier et vous passez au second plus tard, logiciel par logiciel. Vos règles et votre historique restent.",
+      r: "Oui. Vous passez au second chemin plus tard, logiciel par logiciel. Vos règles et votre historique restent.",
     },
     {
-      q: "Qui décide de ce qui part chez un client ?",
-      r: "Vous. Au départ, chaque envoi est soumis à la personne habilitée chez vous. Ensuite, vous réglez le seuil sous lequel un envoi part seul. La comptabilité reste toujours validée.",
+      q: "Et si notre logiciel est ancien ?",
+      r: "Il se raccorde par ses exports. Omega lit ce qu'il produit, sans le modifier.",
     },
     {
       q: "Par quoi commence-t-on ?",
-      r: "Par un audit. Vous nous montrez vos logiciels et les tâches que vous faites à la main. Vous repartez avec les deux propositions, chacune avec ce qu'elle garde, ce qu'elle ajoute et ce qu'elle vous demande.",
+      r: "Par un appel d'une heure, offert. Vous nous montrez vos logiciels et ce qui se fait à la main. Nous repartons avec les premières tâches à confier aux agents.",
     },
   ],
 };

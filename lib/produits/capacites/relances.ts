@@ -22,9 +22,9 @@ export const CATALOGUE: Catalogue = {
   etiquette: "Le périmètre",
   titre: "De la facture à l'encaissement.",
   chapo:
-    "Six étapes entre l'émission et l'encaissement. L'agent les tient toutes, y compris quand le client conteste, paie en plusieurs fois ou ne répond plus.",
+    "Six étapes entre l'émission et l'encaissement. L'agent les tient toutes, même quand le client conteste ou ne répond plus.",
   mention:
-    "Vous n'activez que ce dont vos services ont besoin. Au-dessus du seuil que vous réglez, aucun message ne part sans la validation d'une personne.",
+    "Vous n'activez que ce dont vos services ont besoin.",
   familles: [
     {
       nom: "Suivi de l'encours",
@@ -119,7 +119,7 @@ export const CAS_LIMITES: BlocCasLimites = {
   etiquette: "Les cas difficiles",
   titre: "Les cas qui compliquent une relance.",
   chapo:
-    "Douze situations que vos équipes connaissent, et ce que l'agent en fait. Aucune ne se règle en relançant quand même.",
+    "Douze situations que vos équipes connaissent. Aucune ne se règle en relançant quand même.",
   cas: [
     {
       q: "Le client a payé hier soir, et la relance était prête.",
@@ -174,7 +174,7 @@ export const CAS_LIMITES: BlocCasLimites = {
 
 export const ECHELLE: BlocEchelle = {
   etiquette: "À l'échelle d'un groupe",
-  titre: "Plusieurs sociétés et plusieurs équipes suivent un seul encours.",
+  titre: "Plusieurs sociétés, un seul encours.",
   chapo:
     "Quand le recouvrement est tenu par un service crédit, sur plusieurs sociétés et plusieurs marchés.",
   cartes: [

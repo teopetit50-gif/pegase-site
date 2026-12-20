@@ -39,7 +39,7 @@ const ETAPES: { icone: LucideIcon; titre: string; texte: string }[] = [
   {
     icone: Split,
     titre: "3. Nous proposons",
-    texte: "Pour chaque sujet, nous disons s'il suffit d'un réglage, d'un module existant ou d'une construction. Vous lisez la proposition chiffrée avant de vous engager.",
+    texte: "Pour chaque sujet, nous disons s'il suffit d'un réglage, d'un module existant ou d'une construction.",
   },
   {
     icone: Power,

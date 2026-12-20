@@ -74,9 +74,9 @@ import "@/components/charte/pages/reserver-un-audit.css";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/reserver-un-audit" },
-  title: titreSite("Réserver un audit"),
+  title: titreSite("Réserver un appel"),
   description:
-    "Trois formats d'audit, gratuits à partir du cadrage de 45 minutes, pour mesurer ce que votre processus le plus coûteux représente. Sans engagement.",
+    "Tout commence par un appel d'une heure, offert. Vous nous racontez votre journée, nous repartons avec les premières tâches à confier aux agents.",
 };
 
 /* Les noms des modèles et des postes sont fournis par le serveur aux
@@ -141,11 +141,11 @@ export default function ReserverUnAuditPage() {
             <EnTeteSection
               niveau={1}
               haut
-              pastille="Audit"
-              titre="Un audit à votre mesure."
+              pastille="Appel"
+              titre="Tout commence par un appel."
               chapo={
                 <>
-                  Plusieurs services, plusieurs validateurs&nbsp;: nous mesurons d&apos;abord, puis le devis part de vos volumes. Trois formats, de 45 minutes à une journée dans vos locaux.
+                  Une heure, offerte. Vous nous racontez votre journée, nous repartons avec les premières tâches à confier aux agents.
                 </>
               }
             />
@@ -165,11 +165,11 @@ export default function ReserverUnAuditPage() {
                 <Scene className="rdv-scene">
                   <blockquote className="rdv-citation">
                     <p>
-                      Un agent ne se justifie que s&apos;il coûte moins cher que le problème qu&apos;il règle. L&apos;audit sert à le vérifier, sur vos chiffres.
+                      Un agent ne se justifie que s&apos;il coûte moins cher que le problème qu&apos;il règle. Nous le vérifions sur vos chiffres.
                     </p>
                     <footer className="rdv-signature">
                       <span>{NOM_SITE}</span>
-                      <span>Le principe de l&apos;audit</span>
+                      <span>Notre principe</span>
                     </footer>
                   </blockquote>
 
@@ -194,7 +194,7 @@ export default function ReserverUnAuditPage() {
 
           {/* ═══ 2 — la phrase de fin, en bandeau d'appel centré (elle était
                  blanche sur une bande noire, « sur cette page seulement ») ═══ */}
-          <Appel pastille="Le principe de l'audit" titre="Nous chiffrons avant de recommander." />
+          <Appel pastille="Omega" titre="Le logiciel qui fait le travail." />
         </div>
       </Cadre>
     </PageShell>

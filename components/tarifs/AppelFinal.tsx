@@ -21,7 +21,6 @@ import {
   jourGpLabel,
   type Agenda,
 } from "@/lib/creneaux";
-import { lienContact } from "@/lib/reservation";
 import { useMonde } from "@/components/tarifs/monde";
 import { GRANDE_STRUCTURE } from "@/lib/paliers";
 
@@ -182,16 +181,16 @@ export default function AppelFinal() {
      pastille et liseré d'encre. Textes inchangés. */
   return (
     <Appel
-      pastille="Audit"
-      titre={devis ? GRANDE_STRUCTURE.appel.titre : "Votre prix, avant de signer."}
+      pastille="Appel"
+      titre={devis ? GRANDE_STRUCTURE.appel.titre : "Tout commence par un appel. Une heure, offerte."}
       chapo={
         <span key={devis ? "structure" : "pme"} className="rv-fondu block">
           {devis ? (
             GRANDE_STRUCTURE.appel.chapo
           ) : (
             <>
-              En 30 minutes, nous passons en revue qui fait quoi, sur quels logiciels, et le volume
-              à traiter. Vous recevez ensuite, par écrit, le périmètre, votre prix et le calendrier de mise en service. L&apos;audit est offert, et aucune donnée n&apos;est enregistrée sur cette page.
+              Vous nous racontez votre journée. Vous recevez ensuite, par écrit, le périmètre, votre
+              prix et le calendrier de mise en service.
             </>
           )}
         </span>
@@ -258,7 +257,7 @@ export default function AppelFinal() {
                       Guadeloupe.{" "}
                       {devis
                         ? GRANDE_STRUCTURE.appel.jour
-                        : "Réservez l'audit pour bloquer l'un d'eux."}
+                        : "Réservez l'appel pour bloquer l'un d'eux."}
                     </>
                   )}
                 </p>
@@ -272,11 +271,10 @@ export default function AppelFinal() {
           </div>
 
           <Bouton href={devis ? GRANDE_STRUCTURE.href : "/reserver-un-audit"} icone="calendrier">
-            {devis ? GRANDE_STRUCTURE.cta : "Réserver un audit"}
+            {devis ? GRANDE_STRUCTURE.cta : "Réserver un appel"}
           </Bouton>
-          <Bouton href={lienContact("avant")} icone="chevron">
-            Nous écrire
-          </Bouton>
+          {/* 19/12 : « Nous écrire » part d'ici, un seul bouton par bloc ;
+              il reste sous la FAQ, juste en dessous */}
 
           {/* 15/09 (soir) — LE PIED EST RETIRÉ. Il renvoyait à /installation
               « pour qui a déjà fait son audit » ; ce parcours-là demande une

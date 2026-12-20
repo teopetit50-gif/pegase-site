@@ -25,7 +25,7 @@ const PAGES: Record<PageIdee, { href: string; nom: string; raison: string; lien:
     href: "/erx",
     nom: "Un ERP range. Un ERX exécute.",
     raison:
-      "Votre logiciel de gestion réunit vos données. Les agents posés par-dessus préparent les tâches qui restaient à faire à la main, et vous validez.",
+      "Votre logiciel de gestion réunit vos données. Les agents posés par-dessus font le travail qui restait à la main.",
     lien: "Comprendre l'ERX",
     icone: Workflow,
   },
@@ -33,7 +33,7 @@ const PAGES: Record<PageIdee, { href: string; nom: string; raison: string; lien:
     href: "/garder-ou-remplacer",
     nom: "Gardez votre logiciel, ou remplacez-le.",
     raison:
-      "Omega se connecte au logiciel que vous avez déjà, ou prend sa place. Les deux chemins se combinent, et vous choisissez à votre rythme.",
+      "Omega s'installe à côté du logiciel que vous avez déjà, ou prend sa place. Vous choisissez à votre rythme.",
     lien: "Voir les deux chemins",
     icone: GitFork,
   },
@@ -56,9 +56,9 @@ export default function Voisines({ page }: { page: PageIdee }) {
         <div className="scb-tete">
           <p className="scb-etiquette">Pour aller plus loin</p>
           <h2 id="scb-titre" className="scb-titre">
-            Deux autres questions que vous vous posez sans doute.
+            Deux autres questions à vous poser.
           </h2>
-          <p className="scb-chapo">Un seul audit cadre l&apos;ensemble.</p>
+          <p className="scb-chapo">Un seul appel pour en parler.</p>
         </div>
 
         <div className="scb-cartes">
@@ -81,7 +81,7 @@ export default function Voisines({ page }: { page: PageIdee }) {
         </div>
 
         <Link href={LIEN_AUDIT} className="scb-tout">
-          Réserver un audit
+          Réserver un appel
           <ArrowRight aria-hidden size={15} strokeWidth={1.75} />
         </Link>
       </div>

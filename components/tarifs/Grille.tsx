@@ -221,15 +221,15 @@ export default function Grille() {
         haut
         disposition="pile"
         pastille="Tarifs"
-        titre="Votre prix se fixe à l'audit."
-        suite={"Il se calcule sur vos chiffres."}
-        chapo={"L'ERX se paie par un forfait mensuel par société\u00a0: le nombre d'utilisateurs n'est pas limité, et l'IA de tous les jours est comprise. L'installation a un prix fixe. Pendant l'audit, nous examinons votre activité et retenons avec vous les agents utiles, puis vous recevez une proposition écrite, prix compris."}
+        titre="Un forfait par société."
+        suite={"Un prix fixe pour l'installation."}
+        chapo={"Utilisateurs illimités, IA de tous les jours comprise. Nous fixons les montants sur vos chiffres et les écrivons dans votre proposition."}
         actions={
           <>
             <Bouton href="/reserver-un-audit" icone="calendrier">
-              Réserver un audit
+              Réserver un appel
             </Bouton>
-            <p className="tf-souscta">30 minutes, gratuit, sans engagement</p>
+            <p className="tf-souscta">Une heure, offerte, sans engagement</p>
           </>
         }
       />

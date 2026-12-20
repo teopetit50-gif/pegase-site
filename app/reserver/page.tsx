@@ -38,9 +38,9 @@ import { formuleSite, phraseFormuleSite } from "@/lib/formules-site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/reserver" },
-  title: "Réserver un créneau | Omega.AI",
+  title: "Réserver un appel | Omega.AI",
   description:
-    "Choisissez votre format d'audit et votre créneau dans les disponibilités réelles, en visioconférence, en heure de Guadeloupe. Confirmation le jour même.",
+    "Choisissez votre créneau dans les disponibilités réelles, en visioconférence, en heure de Guadeloupe. Un appel d'une heure, offert.",
 };
 
 export default async function ReserverPage({
@@ -120,8 +120,7 @@ export default async function ReserverPage({
         <section data-monde="clair" className="r-wrap pb-16 pt-12 sm:pb-24 sm:pt-14">
           <h1 className="r-h2 max-w-[20ch]">Réservez votre créneau</h1>
           <p className="r-lead mt-5 max-w-[58ch]">
-            L&apos;agenda montre les créneaux réellement libres. Vous en bloquez un, il est à vous —
-            et l&apos;entretien se termine à l&apos;heure annoncée.
+            L&apos;agenda montre les créneaux réellement libres. Celui que vous choisissez est à vous.
           </p>
           <div className="mt-10">
             <PriseDeCreneau

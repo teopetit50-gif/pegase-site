@@ -31,9 +31,9 @@ export const CATALOGUE: Catalogue = {
   etiquette: "Le périmètre",
   titre: "Vos clients inactifs sont repérés, puis relancés.",
   chapo:
-    "Le compte qui ne commande plus, l'échéance qui redevient due, l'affaire restée en plan. Ce que l'agent lit, ce qu'il écarte, ce qu'il vous laisse décider.",
+    "Le compte qui ne commande plus, l'échéance qui redevient due, l'affaire restée en plan.",
   mention:
-    "L'agent lit votre CRM, votre historique de facturation et vos fiches d'intervention. Rien d'autre. Il ne crée aucun rendez-vous et n'engage aucun prix à votre place.",
+    "L'agent lit votre CRM, votre facturation et vos fiches d'intervention. Il n'engage aucun prix à votre place.",
   familles: [
     {
       nom: "Lecture de la base clients",
@@ -125,7 +125,7 @@ export const CAS_LIMITES: BlocCasLimites = {
   etiquette: "Les cas difficiles",
   titre: "Les cas qui compliquent une réactivation.",
   chapo:
-    "Douze situations que vos commerciaux connaissent, et ce que l'agent en fait. Aucune ne se règle en écrivant quand même.",
+    "Douze situations que vos commerciaux connaissent. Aucune ne se règle en écrivant quand même.",
   cas: [
     {
       q: "Le compte a déjà été appelé la semaine dernière par un commercial.",
@@ -180,7 +180,7 @@ export const CAS_LIMITES: BlocCasLimites = {
 
 export const ECHELLE: BlocEchelle = {
   etiquette: "À l'échelle d'un groupe",
-  titre: "Plusieurs entités et plusieurs commerciaux suivent la même règle.",
+  titre: "Plusieurs entités, une même règle.",
   chapo:
     "Quand la réactivation dépend d'une direction commerciale, sur plusieurs sociétés et plusieurs territoires.",
   cartes: [

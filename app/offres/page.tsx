@@ -81,7 +81,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/offres" },
   title: "L'ERX et ses modules | Omega.AI",
   description:
-    "Omega, l'ERX déployé par l'IA : ventes, achats, stock, banque, comptabilité et documents dans un seul logiciel. Des agents préparent les relances, les réponses aux demandes, la saisie des factures fournisseurs et le suivi des clients inactifs ; vous les relisez avant l'envoi.",
+    "Ventes, achats, stock, banque, comptabilité et documents dans un seul logiciel. Des agents y font les relances, les réponses aux clients, la saisie des factures fournisseurs et le suivi des clients inactifs.",
 };
 
 /* « 01 — En ligne » → « En ligne » : la pastille de la charte ne porte pas de numéro */

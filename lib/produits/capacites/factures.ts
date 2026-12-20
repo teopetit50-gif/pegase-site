@@ -17,9 +17,9 @@ export const CATALOGUE: Catalogue = {
   etiquette: "Le périmètre",
   titre: "Tout ce que l'agent prend en charge.",
   chapo:
-    "Une facture fournisseur traverse six étapes avant d'entrer en comptabilité. Voici ce que l'agent tient à chacune d'elles, y compris quand la pièce arrive mal.",
+    "Six étapes avant l'entrée en comptabilité. L'agent les tient toutes, même quand la pièce arrive mal.",
   mention:
-    "Le périmètre se règle à l'installation\u00a0: une organisation n'active que ce dont ses services ont besoin, et les contrôles restent actifs quel que soit le réglage.",
+    "Vous n'activez que ce dont vos services ont besoin. Les contrôles restent actifs quel que soit le réglage.",
   familles: [
     {
       nom: "Réception et lecture",
@@ -105,7 +105,7 @@ export const CAS_LIMITES: BlocCasLimites = {
   etiquette: "Les cas tordus",
   titre: "Ce qui arrive vraiment dans une comptabilité fournisseurs.",
   chapo:
-    "Douze situations que vos équipes connaissent, et ce que l'agent en fait. Aucune ne se règle en classant la pièce quand même.",
+    "Douze situations que vos équipes connaissent. Aucune ne se règle en classant la pièce quand même.",
   cas: [
     {
       q: "Le fournisseur envoie sa facture depuis une adresse personnelle.",
@@ -160,7 +160,7 @@ export const CAS_LIMITES: BlocCasLimites = {
 
 export const ECHELLE: BlocEchelle = {
   etiquette: "À l'échelle d'un groupe",
-  titre: "Plusieurs sociétés et plusieurs validateurs partagent un seul circuit.",
+  titre: "Plusieurs sociétés, un seul circuit.",
   chapo:
     "Ce qui change quand la comptabilité fournisseurs n'est plus tenue par une personne mais par un service, sur plusieurs entités.",
   cartes: [

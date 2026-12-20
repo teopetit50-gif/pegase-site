@@ -62,9 +62,9 @@ import "./relances.css";
    framer-motion). L'inclure aurait chargé GSAP et ScrollTrigger pour rien.
    ══════════════════════════════════════════════════════════════════════ */
 
-const TITRE = "Relances · vos échéances suivies chaque matin";
+const TITRE = "Relances · chaque facture échue a sa relance";
 const DESCRIPTION =
-  "Un agent relit chaque matin le facturier que vous tenez déjà et relance devis et factures en votre nom. Aucun message ne part sans votre accord. Un système Omega.";
+  "Chaque matin, l'agent relance vos devis et vos factures en votre nom, selon le retard et l'historique de chaque client. Un agent d'Omega.";
 
 export const metadata: Metadata = {
   title: `${TITRE} | Omega.AI`,

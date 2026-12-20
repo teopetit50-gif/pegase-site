@@ -118,7 +118,6 @@ function Entete() {
       <p className="mt-5 max-w-2xl text-balance text-base text-[#737373] md:text-lg">{HERO.texte}</p>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
         <Button size="lg" asChild><Lien href={CONTACT.audit}>{HERO.audit}</Lien></Button>
-        <Button size="lg" variant="outline" asChild><Lien href={CONTACT.methode}>{HERO.methode}</Lien></Button>
       </div>
       <p className="mt-4 inline-flex items-center gap-1 text-[#737373] text-xs">{HERO.signature}</p>
     </div>

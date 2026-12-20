@@ -645,8 +645,8 @@ export default function PriseDeCreneau({
                   de paiement s'enregistre à la réservation, le premier
                   prélèvement part le jour de la mise en service */}
               {annuel
-                ? "Facturé en une fois, le jour de la mise en service · satisfait ou remboursé 30 jours. Rien n'est débité avant la fin de l'installation."
-                : "Sans engagement, résiliable à tout moment · satisfait ou remboursé 30 jours. Rien n'est débité avant la fin de l'installation."}{" "}
+                ? "Facturé en une fois, le jour de la mise en service. Rien n'est débité avant la fin de l'installation."
+                : "Sans engagement, résiliable à tout moment. Rien n'est débité avant la fin de l'installation."}{" "}
               {/* 03/09 — la périodicité repart avec le visiteur : la grille
                   la relit dans l'URL, sinon un client parti en annuel
                   retombait en mensuel sans s'en apercevoir */}

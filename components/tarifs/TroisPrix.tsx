@@ -47,12 +47,12 @@ export type Offre = {
 
 export const OFFRES: Offre[] = [
   {
-    nom: "Audit",
-    grand: { mot: "Offert", unite: "30 minutes" },
-    lu: "Audit offert, 30 minutes",
+    nom: "Appel",
+    grand: { mot: "Offert", unite: "une heure" },
+    lu: "Appel offert, une heure",
     sous: "Sans engagement",
     texte:
-      "Nous passons votre activité en revue, puis vous recevez votre prix par écrit.",
+      "Vous nous racontez votre journée. Vous recevez ensuite votre prix par écrit.",
     points: [
       "Les modules et les packs dont vous avez besoin",
       "Une proposition écrite, prix compris",
@@ -65,7 +65,7 @@ export const OFFRES: Offre[] = [
     lu: "L'ERX se paie au mois, par société",
     sous: "Utilisateurs illimités, IA de tous les jours comprise",
     texte:
-      "Ventes, achats, stock, banque, comptabilité et documents, sur les mêmes données. Le prix est écrit dans votre proposition.",
+      "Ventes, achats, stock, banque, comptabilité et documents, sur les mêmes données.",
     points: [
       "Les six modules inclus",
       "Un compte par utilisateur\u00a0: chaque validation est tracée",
@@ -85,13 +85,13 @@ export const OFFRES: Offre[] = [
       "3, 6 ou 10 automatisations au choix par pack",
       "Installées par nos agents constructeurs",
       "Délai écrit dans votre proposition",
-      "Le prix de l'installation est fixé à l'audit",
+      "Le prix de l'installation est écrit dans votre proposition",
     ],
   },
 ];
 
 export const NOTE_INSTALLATION =
-  "L'installation a un prix fixe. Son prix dépend de ce que nous installons chez vous\u00a0: il est écrit dans votre proposition, après l'audit.";
+  "L'installation a un prix fixe, écrit dans votre proposition. Il dépend de ce que nous installons chez vous.";
 
 export const NOTE_TVA =
   "Les prix de votre proposition sont hors taxes. La TVA s'y ajoute au taux applicable.";

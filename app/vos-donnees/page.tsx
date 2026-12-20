@@ -126,9 +126,9 @@ import {
 
 export const metadata: Metadata = {
   alternates: { canonical: "/vos-donnees" },
-  title: titreSite("Où vont vos données"),
+  title: titreSite("Vos données restent à Paris"),
   description:
-    "Vos données sont stockées à Paris, en France, ou sur vos propres serveurs. Sous-traitants, chiffrement, journalisation et réversibilité.",
+    "Vos données sont stockées à Paris, en France, ou sur vos propres serveurs. Chiffrées, jamais utilisées pour entraîner un modèle, exportables à tout moment.",
 };
 
 
@@ -138,37 +138,37 @@ const GARANTIES = [
     icone: IconeLieu,
     titre: "Hébergement en France",
     texte:
-      "Notre base est hébergée à Paris, en France. Aucune réplication de la base hors de l'Union européenne.",
+      "Notre base est hébergée à Paris, en France. Aucune réplication hors de l'Union européenne.",
   },
   {
     icone: IconeBarriere,
     titre: "Aucun entraînement",
     texte:
-      "Nos fournisseurs de modèles n'entraînent pas leurs modèles sur vos données, ni en entrée ni en sortie. C'est écrit dans nos contrats. Vous n'avez rien à faire.",
+      "Vos données ne servent à entraîner aucun modèle, ni en entrée ni en sortie. C'est écrit dans nos contrats.",
   },
   {
     icone: IconeCadenas,
     titre: "Chiffré en transit et au repos",
     texte:
-      "Liaisons chiffrées en TLS, données chiffrées au repos chez notre hébergeur. Les accès passent par des jetons nominatifs, révoqués sur simple demande.",
+      "Liaisons et données chiffrées. Chaque accès est nominatif et se révoque sur simple demande.",
   },
   {
     icone: IconeOeil,
-    titre: "Validation au-dessus de votre seuil",
+    titre: "Vous réglez ce qui part seul",
     texte:
-      "Sous le seuil que vous réglez, l'agent agit seul, et chaque action est notée. Au-dessus, l'envoi est soumis à la personne habilitée chez vous.",
+      "Sous le seuil que vous réglez, l'agent agit seul. Au-dessus, une personne valide. La comptabilité est toujours validée.",
   },
   {
     icone: IconeJournal,
     titre: "Tout est journalisé",
     texte:
-      "Chaque action laisse une ligne au journal : date, agent, décision, destinataire. Consultable et exportable à tout moment, y compris pour un contrôle.",
+      "Chaque action laisse une ligne au journal : date, agent, décision, destinataire. Il s'exporte à tout moment.",
   },
   {
     icone: IconeEmporter,
     titre: "Réversibilité",
     texte:
-      "Vos automatisations s'exportent en fichiers lisibles, vos données dans un format standard. Aucun format propriétaire. Vous repartez avec tout, sans conversion.",
+      "Vos données s'exportent dans un format standard, vos automatisations en fichiers lisibles. Vous repartez avec tout.",
   },
 ];
 
@@ -244,16 +244,16 @@ const OPTIONS: Option[] = [
     onglet: `Hébergement ${NOM_SITE} · Paris`,
     titre: "Votre base hébergée à Paris",
     resume:
-      "Vous n'avez aucune machine à administrer : notre base tourne à Paris, nos automatisations font tourner les agents, et vos équipes relisent ce qu'ils préparent.",
+      "Vous n'avez aucune machine à administrer : notre base tourne à Paris, et les agents y font le travail.",
     image: "/photos/donnees-hebergement-datacenter.jpg",
     alt: "Allée d'une salle de serveurs, baies métalliques alignées",
     chiffres: [
-      { valeur: "48 h", libelle: "Mise en route" },
-      { valeur: "0 €", libelle: "Matériel à acheter" },
+      { valeur: "0", libelle: "Machine à administrer" },
+      { valeur: "Aucun", libelle: "Matériel à acheter" },
       { valeur: "Paris", libelle: "Lieu de la base" },
     ],
     principe:
-      "Vos outils restent en place. Omega s'y connecte, lit ce dont il a besoin, écrit son résultat dans la base et vous le soumet.",
+      "Omega lit dans vos outils ce dont il a besoin et écrit son résultat dans la base, à Paris.",
     obtenez: [
       "Une base de données à Paris, chiffrée au repos",
       "Les sauvegardes et la supervision comprises",
@@ -266,7 +266,7 @@ const OPTIONS: Option[] = [
     onglet: "Installation locale · vos serveurs",
     titre: "Une installation sur vos propres serveurs",
     resume:
-      "Ce dispositif s'adresse aux organisations dont la politique interne interdit toute sortie de données. Nous installons les agents sur un serveur qui vous appartient, en conteneurs isolés et sur disque chiffré, à l'intérieur de votre réseau.",
+      "Pour les organisations qui interdisent toute sortie de données. Nous installons les agents sur un serveur qui vous appartient, dans votre réseau.",
     image: "/photos/donnees-rack-local.jpg",
     alt: "Baie de brassage vue de près, câble orange lové",
     chiffres: [
@@ -287,7 +287,7 @@ const OPTIONS: Option[] = [
 
 /* ——— pied de page ——— */
 /* l'appel à l'action de la page */
-const CTA = { href: "/reserver-un-audit", label: "Commencer" };
+const CTA = { href: "/reserver-un-audit", label: "Réserver un appel" };
 
 /* ══ la page ══════════════════════════════════════════════════════════ */
 
@@ -324,7 +324,7 @@ export default function VosDonnees() {
                   vos données
                 </h1>
                 <p className="vd-lead max-w-[42rem]">
-                  À Paris, en France, ou dans vos locaux si votre politique interne l&apos;exige. Voici les deux options, nos sous-traitants et ce que le contrat garantit.
+                  À Paris, en France, ou dans vos locaux si votre politique l&apos;exige. Ce que le contrat garantit tient sur cette page.
                 </p>
                 <Link href={CTA.href} className="vd-cta w-fit">
                   {CTA.label}
@@ -346,7 +346,7 @@ export default function VosDonnees() {
                   Stockées à Paris, sans réplication hors de l&apos;Union européenne.
                 </h2>
                 <p className="vd-body lg:pt-3">
-                  Omega ne copie ni votre messagerie ni vos fichiers. Il lit les champs utiles à la tâche, écrit son résultat et laisse le reste à sa place. Voici le trajet d&apos;une donnée, de bout en bout.
+                  Omega ne copie ni votre messagerie ni vos fichiers. Il lit ce qui sert à la tâche et laisse le reste à sa place.
                 </p>
               </div>
 
@@ -359,7 +359,7 @@ export default function VosDonnees() {
                     Cinq étapes. Une seule conserve une donnée.
                   </h3>
                   <p className="mt-4 text-[15px] leading-[1.6] tracking-[-0.01em] text-white/85">
-                    Omega lit la donnée, le modèle rédige une proposition, et vos équipes valident ce qui dépasse votre seuil. Seule la dernière étape écrit durablement, en France.
+                    Omega lit la donnée, le modèle rédige, une personne valide ce qui dépasse votre seuil. Seule la dernière conserve la donnée, en France.
                   </p>
                 </div>
                 <SchemaTrajet className="h-auto w-full text-white/85" />
@@ -546,7 +546,7 @@ export default function VosDonnees() {
               <div className="relative z-10 flex w-full max-w-[72rem] flex-col gap-6">
                 <h2 className="vd-h1 vd-titre-degrade">Choisir votre hébergement</h2>
                 <p className="vd-lead max-w-[38rem]">
-                  En trente minutes, nous voyons quelle option vous convient, ce qu&apos;elle change pour votre système d&apos;information et ce qu&apos;elle coûte.
+                  Un appel d&apos;une heure, offert, suffit pour choisir l&apos;option qui vous convient.
                 </p>
                 <Link href={CTA.href} className="vd-cta w-fit">
                   {CTA.label}

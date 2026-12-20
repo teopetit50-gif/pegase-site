@@ -83,19 +83,13 @@ export const HEROS = {
      d'interrogation partir seul à la ligne, et une insécable large
      (U+00A0) l'éloignait visiblement plus que partout ailleurs. */
   chapo:
-    "Devis sans réponse, factures échues : chaque matin, l'agent écrit la relance de chaque client d'après son retard et son historique de paiement.",
+    "Devis sans réponse, factures échues : chaque matin, l'agent relance chaque client selon son retard et son historique de paiement.",
   /* Libellé changé, et c'est la règle 6 qui l'impose : il disait « Créer mon
      compte » et menait à /creer-un-compte, qui n'existe plus. Un bouton qui
      promet un compte et ouvre une prise de rendez-vous serait faux. */
-  boutonPrincipal: { texte: "Réserver un audit", href: MARQUE.audit },
-  /* 15/09/2026 — le second bouton ouvrait un CLIENT MAIL (mailto:). C'est
-     la même sortie de route que WhatsApp avant le 14/09 : on quitte le
-     site, on ne sait pas si le message part, et rien n'arrive dans le
-     service client. Les trois autres pages produit envoient « Nous
-     écrire » sur /contact ; celle-ci était la dernière à ne pas le
-     faire. L'adresse reste affichée en clair dans la FAQ, pour qui
-     préfère écrire depuis sa propre boîte. */
-  boutonSecondaire: { texte: "Nous écrire", href: "/contact" },
+  boutonPrincipal: { texte: "Réserver un appel", href: MARQUE.audit },
+  /* 19/12/2026 — le second bouton (« Nous écrire ») part : un seul
+     bouton par page, « Réserver un appel ». */
   mention: "Un agent",
 } as const;
 
@@ -136,12 +130,12 @@ export const PRINCIPE = {
   sourcil: "Vous livrez d'abord et vous facturez ensuite",
   titre: "À 7 h, vos relances sont déjà écrites.",
   chapo:
-    "Une facture en retard attend que quelqu'un trouve le temps de relancer, et ce temps manque souvent. Au bout de six mois, la relance tourne au litige.",
+    "Une facture en retard attend que quelqu'un trouve le temps. Au bout de six mois, la relance tourne au litige.",
   cartes: [
     {
       cle: "relit",
       titre: "Vous savez qui doit quoi",
-      texte: "L'agent relit votre facturier chaque matin, avant d'écrire quoi que ce soit.",
+      texte: "L'agent relit votre facturier chaque matin.",
       /* PASSE CORRECTRICE — les deux premières puces étaient des groupes
          nominaux, la troisième une phrase : une liste qui change de nature
          en cours de route. Les trois portent maintenant un verbe conjugué,
@@ -158,7 +152,7 @@ export const PRINCIPE = {
     {
       cle: "ecrit",
       titre: "Chaque relance est prête avant votre arrivée",
-      texte: "Le message est rédigé avant que vous ouvriez votre espace. Il ne reste qu'à le relire.",
+      texte: "Le message est écrit avant que vous ouvriez Omega.",
       /* PASSE CORRECTRICE — « Le ton suit le montant en jeu » / « Et
          l'ancienneté du retard » était UNE phrase coupée en deux chaînes,
          la seconde ouvrant sur « Et » : la scansion pure que la doctrine
@@ -175,7 +169,7 @@ export const PRINCIPE = {
       cle: "arrete",
       titre: "Vous gardez la main",
       texte:
-        "Une relance ne sort qu'après votre relecture.",
+        "Sous le seuil que vous réglez, la relance part seule. Au-dessus, une personne valide.",
       /* PASSE CORRECTRICE — « Approuver, corriger ou suspendre » était un
          ternaire d'infinitifs ; la bande de chiffres porte déjà ces trois
          gestes en phrase, donc la puce dit ici la règle et non la liste.
@@ -183,9 +177,9 @@ export const PRINCIPE = {
          posé pour le rythme : il est remplacé par ce que la suspension
          atteint vraiment, y compris les messages déjà préparés. */
       points: [
-        "Vous corrigez le texte avant l'envoi si besoin",
-        "La mise en demeure exige une validation explicite",
-        "Une suspension coupe même ce qui est déjà prêt",
+        "La mise en demeure attend toujours votre signature",
+        "Une suspension arrête même ce qui est prêt",
+        "Vos données restent à Paris, chiffrées",
       ],
     },
   ],
@@ -217,7 +211,7 @@ export const PROTOCOLE = {
     {
       jalon: "J+30",
       etape: "Mise en demeure préparée",
-      precision: "elle attend votre signature et ne part jamais seule",
+      precision: "prête à signer",
     },
   ],
   note: "Les devis vont plus vite : J+3, puis J+7. Un devis qui refroidit se perd plus vite qu'une facture.",
@@ -244,9 +238,9 @@ export const BENTO = {
      dessous, où la mise en demeure arrive quand même à J+30 si le silence
      continue. Le titre décrit maintenant la règle de gradation elle-même,
      que la frise démontre ligne à ligne, sans rien promettre. */
-  titre: "La fermeté monte d'un cran quand le silence dure.",
+  titre: "Plus le silence dure, plus le ton monte.",
   chapo:
-    "Premier rappel à sept jours, quand le retard ne coûte encore rien. Mise en demeure au trentième jour, seulement si le silence continue.",
+    "Premier rappel à sept jours. Mise en demeure au trentième, seulement si le silence continue.",
   cartes: [
     {
       id: "echeancier",
@@ -258,24 +252,24 @@ export const BENTO = {
          manquait, pas le vocabulaire. */
       titre: "Votre encours reste à jour",
       texte:
-        "Chaque ligne porte le client, le montant dû et les jours de retard, mis à jour à chaque relecture. Vous lisez l'encours réel sans avoir à le tenir.",
+        "Client, montant dû, jours de retard : vous lisez l'encours réel sans le tenir vous-même.",
     },
     {
       id: "escalade",
       titre: "Un paiement arrête la séquence",
       texte:
-        "Le facturier est relu avant chaque envoi. Un règlement encaissé la veille arrête la séquence avant le message suivant.",
+        "Un règlement encaissé la veille arrête la relance suivante.",
     },
     {
       id: "ton",
       titre: "Le ton s'adapte à chaque client",
       texte:
-        "Chaque message tient compte du montant, du retard et du palier atteint. Un premier rappel ne ressemble pas à une mise en demeure.",
+        "Montant, retard, palier : un premier rappel ne ressemble pas à une mise en demeure.",
     },
     {
       id: "journal",
       titre: "Chaque envoi laisse une trace",
-      texte: "Chaque message est daté et archivé. Le jour où un client affirme n'avoir rien reçu, la preuve est là.",
+      texte: "Le jour où un client dit n'avoir rien reçu, la preuve est là.",
     },
   ],
 } as const;
@@ -325,7 +319,7 @@ export const ECRANS = {
       alt: "L'écran Trésorerie\u00a0: la balance âgée de l'encours, par tranche d'ancienneté, avec le délai moyen de règlement.",
     },
   ],
-  preuves: ["Aucun outil à remplacer", "Vous réglez ce qui part seul", "Données hébergées à Paris"],
+  preuves: ["Vos outils gardés", "Un message par client", "L'encours à jour chaque matin"],
 } as const;
 
 /* Bande d'indicateurs. Quatre chiffres qui sont des FAITS DE CONCEPTION,
@@ -367,22 +361,17 @@ export const FRANCE = {
   sourcil: "D'où vient cet agent",
   titre: "Un produit français",
   chapo:
-    "Le jour où quelque chose ne va pas, vous voulez savoir qui vous répond, dans quelle langue et sous quel droit.",
+    "Le jour où quelque chose ne va pas, vous savez qui vous répond.",
   points: [
     {
       titre: "Conçu et développé en France",
       texte:
-        "L'agent est développé en France, par notre propre équipe.",
-    },
-    {
-      titre: "Vos données sont stockées à Paris, en France",
-      texte:
-        "Un espace chiffré, réservé à votre entreprise. L'agent n'en extrait que le nécessaire, jamais votre facturier entier.",
+        "Par notre propre équipe.",
     },
     {
       titre: "L'assistance se fait en français",
       texte:
-        "Vos questions sont traitées par l'équipe qui a installé l'agent chez vous.",
+        "Par l'équipe qui a installé l'agent chez vous.",
     },
     {
       titre: "Facturation en euros, droit français",
@@ -410,15 +399,15 @@ export const QUESTIONS = {
       items: [
         {
           q: "Et si un client paie entre deux relances ?",
-          r: "L'agent relit votre facturier avant chaque action. Un règlement enregistré arrête la séquence : un client qui a payé n'est pas relancé.",
+          r: "L'agent relit votre facturier avant chaque action. Un client qui a payé n'est pas relancé.",
         },
         {
           q: "Qui écrit les messages ?",
-          r: "Les modèles de messages sont rédigés avec vous à l'installation, puis adaptés par l'agent à chaque cas. Le ton reste le vôtre.",
+          r: "Nous rédigeons les modèles avec vous à l'installation. L'agent les adapte à chaque cas. Le ton reste le vôtre.",
         },
         {
           q: "Mes clients risquent-ils de mal le prendre ?",
-          r: "Rarement. Un rappel poli à sept jours passe mieux qu'un appel agacé après six mois de silence. Le message reprend le ton choisi avec vous à l'installation.",
+          r: "Rarement. Un rappel poli à sept jours passe mieux qu'un appel agacé après six mois de silence.",
         },
       ],
     },
@@ -428,33 +417,29 @@ export const QUESTIONS = {
       items: [
         {
           q: "Puis-je exclure certains clients ?",
-          r: "Oui. Collectivités, grands comptes, relations personnelles : vous fixez la liste d'exclusion à l'installation et la modifiez quand vous voulez. Vous seul pouvez réintégrer un contact.",
+          r: "Oui. Collectivités, grands comptes, relations personnelles : vous fixez la liste et la modifiez quand vous voulez.",
         },
         {
           q: "Faut-il changer de logiciel de facturation ?",
-          r: "Non. L'agent lit le tableur ou le logiciel où vit déjà votre facturation, avec vos colonnes. Il fonctionne aussi dans l'ERX Omega, si vous le choisissez. Rien à migrer.",
+          r: "Non. Omega s'installe à côté et lit votre facturation, avec vos colonnes. Vous gardez votre logiciel.",
         },
         {
           q: "Une personne s'en occupe déjà chez nous.",
-          r: "Elle garde la main : l'agent prépare les relances, elle les relit et les envoie. Elle n'a plus à tenir à la main la liste de qui doit quoi.",
+          r: "Elle garde son rôle. Elle n'a plus à tenir la liste de qui doit quoi, ni à écrire chaque relance.",
         },
       ],
     },
     {
       id: "cadre",
-      titre: "Cadre",
+      titre: "En pratique",
       items: [
         {
-          q: "Où vont mes données ?",
-          r: "Dans un espace chiffré, réservé à votre entreprise et hébergé à Paris, en France. Pour rédiger un message, l'agent n'envoie au modèle que le strict nécessaire : un client, une facture, un historique.",
+          q: "Par quel canal partent les relances ?",
+          r: "Par e-mail, WhatsApp ou courrier, selon le canal choisi pour chaque client. Chaque relance reprend la référence et le montant dû.",
         },
         {
-          q: "Un message peut-il partir sans moi ?",
-          r: "Seulement si vous le décidez. Au départ, vous approuvez, corrigez ou suspendez chaque envoi. Ensuite, vous réglez le seuil sous lequel une relance part seule. La mise en demeure exige toujours une validation explicite.",
-        },
-        {
-          q: "Quel est le tarif ?",
-          r: "L'installation du pack Relances d'impayés a un prix fixe, selon le nombre d'automatisations retenues : 3, 6 ou les 10. Ce prix se fixe pendant l'audit et il est écrit dans votre proposition. Vous réglez un acompte à la signature, puis le solde le jour où vos équipes travaillent dans l'ERX.",
+          q: "Combien coûte le pack ?",
+          r: "Son prix est écrit dans votre proposition. La page Tarifs explique comment il se calcule.",
         },
       ],
     },
@@ -470,9 +455,9 @@ export const QUESTIONS = {
    en plus un encours qui « se relance tout seul », ce que la page passe
    dix sections à démentir. */
 export const CLOTURE = {
-  titre: "L'argent qui vous est dû ne rentrera pas seul.",
+  titre: "L'argent dû ne rentre pas seul.",
   chapo:
-    "Partez du tableur que vous tenez déjà : l'agent le relit chaque matin et prépare les relances du jour.",
+    "Tout commence par un appel d'une heure, offert. Nous partons de ce que vous tenez déjà.",
   /* Même reroutage que le bouton du héros. */
-  bouton: "Réserver un audit",
+  bouton: "Réserver un appel",
 } as const;

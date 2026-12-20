@@ -13,7 +13,7 @@ import { NOM_SITE } from "@/components/espace2/portail";
 
 /* 01/08 — ramenée sous ~160 caractères : Google tronquait l'ancienne (278). */
 const DESCRIPTION =
-  "Des systèmes qui connectent vos directions, vos outils et vos données, sous validation humaine, sans changer votre environnement. Diagnostic de 30 minutes offert.";
+  "Omega réunit votre gestion, et des agents y font le travail qui revient : relances, saisies, classement. Un appel d'une heure, offert.";
 
 const TITRE = "Omega.AI | Systèmes métiers, automatisation et intégration";
 

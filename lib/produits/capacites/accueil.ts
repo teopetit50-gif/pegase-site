@@ -16,9 +16,9 @@ export const CATALOGUE: Catalogue = {
   etiquette: "Le périmètre",
   titre: "De la demande au rendez-vous.",
   chapo:
-    "Une demande arrive, elle est comprise, elle reçoit une réponse, puis devient un rendez-vous ou remonte à vos équipes. L'agent tient les cinq étapes.",
+    "Une demande arrive, reçoit sa réponse, puis devient un rendez-vous ou remonte à vos équipes. L'agent tient les cinq étapes.",
   mention:
-    "L'agent ne répond qu'à partir de la base de connaissances que vous avez validée. Le reste est transféré à vos équipes, avec le résumé de l'échange.",
+    "L'agent répond à partir de la base que vous avez validée. Le reste part à vos équipes, résumé compris.",
   familles: [
     {
       nom: "Canaux et réception",
@@ -107,7 +107,7 @@ export const CAS_LIMITES: BlocCasLimites = {
   etiquette: "Les cas difficiles",
   titre: "Les cas qui compliquent l'accueil.",
   chapo:
-    "Douze situations que vos équipes connaissent, et ce que l'agent en fait. Aucune ne se règle en répondant quand même.",
+    "Douze situations que vos équipes connaissent. Aucune ne se règle en répondant quand même.",
   cas: [
     {
       q: "Le client écrit dans une langue étrangère.",
@@ -162,7 +162,7 @@ export const CAS_LIMITES: BlocCasLimites = {
 
 export const ECHELLE: BlocEchelle = {
   etiquette: "À l'échelle d'un groupe",
-  titre: "Plusieurs services et plusieurs sites partagent une seule porte d'entrée.",
+  titre: "Plusieurs sites, une seule porte d'entrée.",
   chapo:
     "Quand les demandes arrivent à une organisation, avec ses horaires, ses astreintes et ses engagements de délai.",
   cartes: [

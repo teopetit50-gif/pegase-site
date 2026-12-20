@@ -102,7 +102,7 @@ export const HEROS = {
      chercher. La troisième, l'échéance qui redevient due, est portée par la
      section des fonctionnalités et par la carte du message. */
   chapo:
-    "Un client qui commandait deux fois par an ne commande plus. Vous le voyez à la clôture, quand sa ligne a disparu du chiffre. Chaque matin, l'agent vous dit à qui écrire.",
+    "Un client qui commandait deux fois par an ne commande plus. Chaque matin, l'agent vous dit à qui écrire.",
   /* 15/09/2026 — LES DEUX BOUTONS DU HÉROS MENAIENT AU MÊME ENDROIT.
      Ils portaient tous les deux « /contact » : le principal et le
      secondaire d'un héros de page produit ouvraient le même formulaire,
@@ -113,8 +113,7 @@ export const HEROS = {
      clôture, tout en bas. Le libellé change avec la destination : un
      bouton qui promet « vos premières relances » et ouvre un agenda
      serait faux (règle 6 du rapatriement). */
-  secondaire: { texte: "Poser une question", lien: "/contact" },
-  principal: { texte: "Réserver un audit", lien: "/reserver-un-audit" },
+  principal: { texte: "Réserver un appel", lien: "/reserver-un-audit" },
 };
 
 /* Bandeau d'outils : les outils du CLIENT, jamais notre pile. */
@@ -126,7 +125,7 @@ export const OUTILS = {
      de lg. Au-delà de ~150 signes il passe à cinq lignes et fait grandir le
      bandeau. */
   phrase:
-    "Votre historique de ventes est dans un CRM, un ERP ou un tableur. Vos clients écrivent à votre messagerie. L'agent lit les deux. Rien à déployer.",
+    "Votre historique de ventes est dans un CRM, un ERP ou un tableur. L'agent le lit, avec votre messagerie.",
   /* Un seul mot par case : les cases font 5 à 7 rem, « Google Sheets » y
      passe à la ligne et chevauche ses voisines. */
   noms: ["Gmail", "Outlook", "Sheets", "Excel", "CSV"],
@@ -163,7 +162,7 @@ export const FONCTIONNALITES = {
        trois épingles portent les trois relances, dans l'ordre de la suite. */
     titre: "À 7 h 30, votre liste de relances est prête.",
     suite:
-      "L'agent lit votre CRM et votre facturation pendant la nuit. Il ne garde que les comptes silencieux depuis plus longtemps que votre délai.",
+      "L'agent lit votre CRM et votre facturation la nuit. Il garde les comptes silencieux au-delà de votre délai.",
     epingles: [
       /* Le champ `drapeau` portait un numéro de département ; il porte
          maintenant la durée du silence, rendue à gauche de l'étiquette.
@@ -234,7 +233,7 @@ export const FONCTIONNALITES = {
   carteTrace: {
     titre: "Chaque client reçoit son propre message.",
     suite:
-      "L'agent reprend la date, la référence et le montant de son dernier achat. Aucun envoi en série à toute la base.",
+      "L'agent reprend la date, la référence et le montant de son dernier achat. Jamais d'envoi en série.",
     phrase: "Bonjour Martin, je retrouve votre",
     phraseCitee: "passage du 14 mars 2025, réf. 4821, 615 €",
     nbSources: 3,
@@ -318,7 +317,7 @@ export const METIERS = {
       cherche:
         "L'agent mesure dans votre ERP le rythme de commande habituel de chaque compte. Il signale ceux qui décrochent avant que le trimestre le montre.",
       reste:
-        "Vos conditions tarifaires, vos encours et l'attribution de vos comptes restent dans l'ERX Omega ou dans votre ERP actuel. L'agent y lit sans jamais y écrire.",
+        "Vos conditions, vos encours et l'attribution de vos comptes restent dans votre logiciel. L'agent les lit, sans jamais y écrire.",
     },
     {
       cle: "contrats",
@@ -373,27 +372,27 @@ export const QUESTIONS = {
   items: [
     {
       q: "Que fait cet agent, concrètement\u00a0?",
-      r: "Chaque matin, l'agent lit votre base clients et en sort trois listes : les comptes qui ne commandent plus depuis votre délai, les entretiens redevenus dus, et les affaires restées en plan. Pour chacun, il rédige un message fondé sur son dernier achat, qui part de votre adresse une fois validé. L'agent fonctionne avec vos outils actuels, ou dans l'ERX Omega si vous le choisissez.",
+      r: "Chaque matin, il sort trois listes de votre base : les comptes qui ne commandent plus, les entretiens redevenus dus, les affaires restées en plan. Pour chacun, il écrit un message fondé sur le dernier achat.",
     },
     {
       q: "Nos clients vont-ils se sentir sollicités de trop près\u00a0?",
-      r: "Non. Un message par compte et par trimestre, sur un seul canal. Dès qu'une réponse arrive, même négative, la séquence s'arrête et la conversation revient à votre commercial. Un compte qui ne répond pas sort du cycle.",
+      r: "Non. Un message par compte et par trimestre, sur un seul canal. La première réponse, même négative, rend la main à votre commercial.",
     },
     {
       q: "Combien de comptes faut-il dans la base pour que cela se justifie\u00a0?",
-      r: "Tout dépend de ce que vaut un compte réactivé : deux cents gros clients ne pèsent pas comme deux mille petits. Nous faisons le calcul avec vos chiffres pendant l'audit. Si la relance à la main reste plus simple chez vous, nous vous le disons.",
+      r: "Tout dépend de ce que vaut un compte réactivé. Nous faisons le calcul avec vos chiffres. Si la relance à la main reste plus simple chez vous, nous vous le disons.",
     },
     {
       q: "Nos données sont réparties entre un CRM, un ERP et des dossiers papier. Est-ce exploitable\u00a0?",
-      r: "Oui. Un export CSV de votre CRM ou de votre ERP suffit, un tableur aussi. Il faut sur chaque ligne un identifiant de compte, une date et un montant. Le papier n'entre pas tout seul : nous décidons ensemble ce qui vaut la peine d'être saisi.",
+      r: "Oui. Un export de votre CRM, de votre ERP ou un tableur suffit : un identifiant de compte, une date et un montant par ligne. Pour le papier, nous choisissons ensemble ce qui mérite d'être saisi.",
     },
     {
       q: "L'agent peut-il écrire n'importe quoi à nos clients\u00a0?",
-      r: "Non. Vous écrivez les règles en français : ton, sujets interdits, remises, longueur. Elles s'appliquent à chaque message. Jamais un prix ni un délai inventé. Vos équipes relisent la première vague nom par nom. Ensuite, un message ne part sans relecture que si vous l'avez autorisé.",
+      r: "Non. Vous écrivez les règles en français : ton, sujets interdits, remises, longueur. L'agent n'invente jamais un prix ni un délai.",
     },
     {
       q: "Que se passe-t-il si quelque chose déraille\u00a0?",
-      r: "L'agent s'arrête au premier doute. Un compte reçoit un seul message par vague, et un nom retiré ne revient pas. Chaque envoi est horodaté dans un journal.",
+      r: "L'agent s'arrête au premier doute. Un nom retiré ne revient pas.",
     },
   ],
 };
@@ -414,13 +413,13 @@ export const QUESTIONS = {
 export const FRANCAIS = {
   titre: "Ce produit est écrit en France.",
   suite:
-    "Omega.AI l'édite et le maintient. Le contrat dit où vont vos données et ce que nous en faisons.",
+    "Vous réglez ce qui part seul : sous votre seuil, le message part ; au-dessus, une personne valide.",
   cellules: [
     {
       icone: "editeur" as const,
       titre: "Édité en France",
       texte:
-        "Conçu et maintenu en France. Quand vous écrivez, une personne de l'équipe vous répond.",
+        "Conçu et maintenu en France. Quand vous écrivez, une personne de l'équipe répond.",
     },
     {
       icone: "langue" as const,
@@ -437,7 +436,7 @@ export const FRANCAIS = {
       icone: "donnees" as const,
       titre: "Vos clients restent les vôtres",
       texte:
-        "Leurs données sont stockées à Paris, en France, et jamais revendues. La liste des prestataires est annexée au contrat. Si vous arrêtez, tout vous est rendu, puis effacé.",
+        "Leurs données sont stockées à Paris, chiffrées, jamais revendues. Si vous arrêtez, tout vous est rendu, puis effacé.",
     },
   ],
 };
@@ -445,10 +444,10 @@ export const FRANCAIS = {
 /* En bas de page, répéter l'ouverture ne referme rien : ce titre dit le coût
    de ne rien faire, qui est le seul argument qui reste à cet endroit. */
 export const APPEL = {
-  titre: "Reprendre contact avec vos anciens clients",
+  titre: "Reprenez contact avec vos anciens clients.",
   texte:
-    "Chaque matin, l'agent repère les clients silencieux et rédige pour chacun un message fondé sur son dernier achat, envoyé depuis votre adresse.",
+    "Tout commence par un appel d'une heure, offert.",
   /* Réaiguillé sur le parcours du site : le site source envoyait sur son
      propre /contact, qui n'existe pas ici sous cette forme. */
-  bouton: { texte: "Commencer", lien: "/reserver-un-audit" },
+  bouton: { texte: "Réserver un appel", lien: "/reserver-un-audit" },
 };

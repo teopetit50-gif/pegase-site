@@ -5,7 +5,7 @@ import "@/components/accueil-sx/sx.css";
 import "./metiers.css";
 
 export const metadata: Metadata = {
-  title: "Métiers | Omega.AI",
+  title: "Omega, réglé pour votre métier | Omega.AI",
   description: COMMUN.texte,
   alternates: { canonical: "/metiers" },
 };

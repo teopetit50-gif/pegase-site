@@ -37,9 +37,6 @@ export function Cloture() {
           </h2>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Bouton href={CLOTURE.principal.href}>{CLOTURE.principal.libelle}</Bouton>
-            <Bouton href={CLOTURE.secondaire.href} variante="secondaire">
-              {CLOTURE.secondaire.libelle}
-            </Bouton>
           </div>
         </div>
       </div>

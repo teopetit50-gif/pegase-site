@@ -187,7 +187,7 @@ const FICHE: Fiche = {
   ],
 
   controle:
-    "L'autonomie se décide règle par règle : ce qui s'exécute seul, ce qui attend une validation, ce qui ne part jamais sans votre accord.",
+    "L'autonomie se décide règle par règle : ce qui s'exécute seul, ce qui part seul sous votre seuil, ce qu'une personne valide au-dessus.",
 
   /* Le sur-mesure ne se branche pas sur une liste fermée : ces quatre
      entrées sont les FAMILLES d'outils les plus fréquentes, pas une
@@ -257,7 +257,7 @@ const FICHE: Fiche = {
       { text: "Tâche qui demande un jugement au cas par cas", badge: "Écarté", tone: "off" },
     ],
     footer:
-      "Les trois suivent des règles qui s'écrivent. Une tâche qui demande un jugement au cas par cas reste chez vous. Nous vous le disons à l'audit.",
+      "Les trois suivent des règles qui s'écrivent. Une tâche qui demande un jugement au cas par cas reste chez vous. Nous vous le disons dès l'appel.",
   },
 };
 
@@ -657,7 +657,7 @@ export default function SurMesurePage() {
                 </p>
                 <div className="sm-citation__signature">
                   <span className="sm-citation__nom">Omega.AI</span>
-                  <Pastille>Audit avant devis</Pastille>
+                  <Pastille>Appel avant devis</Pastille>
                 </div>
               </div>
               <div className="sm-citation__photo" data-gutter-guide="top">
@@ -765,7 +765,7 @@ export default function SurMesurePage() {
 
           {/* ════════ 11 · L'APPEL ════════ */}
           <Appel
-            pastille="Audit"
+            pastille="Appel"
             titre="Parler de votre cas."
             chapo={
               <>
@@ -774,7 +774,7 @@ export default function SurMesurePage() {
             }
             actions={
               <Bouton href="/reserver-un-audit" icone="calendrier">
-                Réserver un audit
+                Réserver un appel
               </Bouton>
             }
           />

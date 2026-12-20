@@ -48,12 +48,11 @@ export const MARQUE = {
 export const HERO = {
   titre1: "Vos équipes ne ressaisiront",
   titre2: "plus vos factures.",
-  para1: "Vous connectez une messagerie. C'est la seule chose à faire.",
+  para1: "Vos fournisseurs écrivent à votre messagerie.",
   para2: "L'agent lit chaque pièce qui arrive, recoupe ses montants et la classe jusqu'au dossier de votre comptabilité.",
-  cta1: "COMMENCER",
+  cta1: "Réserver un appel",
   /* « VOIR UNE DÉMO » promettait une démo qui n'existe pas : le bouton
      descend à #principe, qui est la suite de la page. */
-  cta2: "VOIR LE DÉROULÉ",
 };
 
 /* Le bandeau qui défile sous le héros.
@@ -97,7 +96,7 @@ export const PRINCIPE = {
   titre1: "Vos fournisseurs envoient",
   titre2: "leurs pièces de partout.",
   para:
-    "Connectez une messagerie, une fois. Tout ce qui y arrive ressort classé au bon fournisseur. L'agent saisit chaque pièce à votre place.",
+    "Nous branchons votre messagerie, une fois. Tout ce qui y arrive ressort saisi et classé au bon fournisseur.",
 };
 
 /* Les libellés des quatre cartes ne sont plus ici : la grille a été
@@ -111,21 +110,21 @@ export const FONCTIONNEMENT = {
   titre1: "Vos comptes ne reçoivent",
   titre2: "que des pièces vérifiées.",
   para:
-    "Une pièce mal rangée se découvre au bilan. L'agent recoupe le HT, la TVA et le TTC de chaque facture, et ne la classe que si les trois tombent juste.",
+    "L'agent recoupe le HT, la TVA et le TTC de chaque facture. Il ne la classe que si les trois tombent juste.",
 };
 
 export const SUIVI = {
   titre1: "Vous savez ce qui va sortir",
   titre2: "avant que le relevé arrive.",
   para:
-    "Chaque pièce lue s'ajoute au total engagé du mois, fournisseur par fournisseur. Ce qui attend votre validation reste à part. Aucun tableur à tenir.",
+    "Chaque pièce lue s'ajoute au total engagé du mois, fournisseur par fournisseur. Aucun tableur à tenir.",
 };
 
 export const FRANCAIS = {
   titre1: "Un produit français,",
   titre2: "et cela se vérifie.",
   para:
-    "Quatre engagements, écrits noir sur blanc. Vous pouvez nous les opposer à tout moment.",
+    "Quatre faits, écrits noir sur blanc.",
 };
 
 /* Paliers — structure arrêtée, montants à trancher par Teo. */
@@ -135,7 +134,7 @@ export const PALIERS = [
     prix: null as string | null,
     periode: "/ mois",
     pitch: "Pour évaluer l'agent sur vos factures réelles.",
-    cta: "Commencer",
+    cta: "Réserver un appel",
     lignes: [
       "20 factures par mois",
       "Une boîte mail connectée",
@@ -149,7 +148,7 @@ export const PALIERS = [
     prix: null as string | null,
     periode: "/ mois",
     pitch: "Pour une entreprise qui reçoit ses factures de partout.",
-    cta: "Commencer",
+    cta: "Réserver un appel",
     entete: "Tout Découverte, plus\u00a0:",
     lignes: [
       "100 factures par mois",
@@ -165,7 +164,7 @@ export const PALIERS = [
     prix: null as string | null,
     periode: "/ mois",
     pitch: "Pour une comptabilité qui ne peut pas attendre le trimestre.",
-    cta: "Commencer",
+    cta: "Réserver un appel",
     entete: "Tout Standard, plus\u00a0:",
     lignes: [
       "500 factures par mois",
@@ -217,12 +216,12 @@ export const GARDE_FOUS = {
   titre1: "L'agent lit",
   titre2: "vos comptes sans y toucher.",
   para:
-    "Avant de brancher un agent sur votre comptabilité, vous voulez savoir ce qu'il ne fera jamais. Ces deux limites font partie du produit et ne se désactivent pas.",
+    "Deux limites font partie du produit. Elles ne se désactivent pas.",
   cartes: [
     {
       titre: "Il n'écrit à personne.",
       texte:
-        "Aucun message en votre nom : ni à vos clients, ni à vos fournisseurs, ni à votre banque. Ses accès s'arrêtent à la lecture. Il ne peut pas payer à votre place.",
+        "Aucun message en votre nom : ni à vos clients, ni à vos fournisseurs, ni à votre banque. Il ne peut pas payer à votre place.",
       court: "L'agent n'envoie aucun message en votre nom, et ses accès s'arrêtent à la lecture.",
       faits: [
         "Zéro message envoyé en votre nom",
@@ -232,11 +231,11 @@ export const GARDE_FOUS = {
     {
       titre: "Aucune pièce n'est effacée.",
       texte:
-        "Un doublon est mis de côté, pas effacé. Un montant douteux attend votre validation. Vos fichiers d'origine restent intacts, récupérables à tout moment.",
+        "Un doublon est mis de côté, pas effacé. Un montant douteux vous est signalé. Vos fichiers d'origine restent intacts.",
       court: "Un doublon est mis de côté au lieu d'être effacé, et vos fichiers d'origine sont conservés.",
       faits: [
         "Chaque pièce gardée dans son format d'origine",
-        "Un journal de tout ce qui a été lu",
+        "Un montant douteux mis de côté",
       ],
     },
   ],
@@ -261,38 +260,26 @@ export const FAQ = {
   questions: [
     {
       q: "Que faut-il installer ?",
-      r: "Rien. Vous connectez une messagerie, et l'agent lit ce qui y arrive. Aucun fichier à importer.",
+      r: "Nous installons Omega chez vous et branchons votre messagerie. L'agent lit ce qui y arrive.",
     },
     {
       q: "Et si mon fournisseur envoie une photo prise de travers\u00a0?",
-      r: "Elle est lue quand même. PDF, scan, photo, pièce jointe, ou montant écrit directement dans le corps du mail\u00a0: l'agent lit tous ces formats.",
+      r: "Elle est lue quand même. PDF, scan, photo ou montant écrit dans le mail : l'agent lit tous ces formats.",
     },
     {
       /* Ajoutée le 11/09. C'est l'objection la plus fréquente et elle
          n'était nulle part : le comptable est le premier frein cité en
          rendez-vous. La réponse vient de la fiche produit. */
       q: "Ma comptabilité doit-elle changer ses outils ?",
-      r: "Non. Elle reçoit un dossier classé, dans son format habituel, à la date convenue. Sa méthode ne change pas.",
-    },
-    {
-      q: "L'agent écrit-il à mes clients ou à mes fournisseurs ?",
-      r: "Jamais. Il lit, recoupe, classe et transmet à votre comptabilité. Il n'envoie aucun message en votre nom et n'a accès à aucun moyen de paiement.",
+      r: "Non. Elle reçoit un dossier classé, dans son format habituel. Sa méthode ne change pas.",
     },
     {
       q: "Que se passe-t-il s'il se trompe sur un montant\u00a0?",
-      r: "Il ne classe pas. HT, TVA et TTC sont recoupés entre eux\u00a0; si les trois ne tombent pas juste, la pièce est mise de côté et vous est signalée. Aucune pièce douteuse n'est classée sans que vous l'ayez vue.",
-    },
-    {
-      q: "Où sont mes factures\u00a0?",
-      r: "Elles sont stockées à Paris, en France. Vos fichiers d'origine sont conservés tels quels, vous pouvez les récupérer ou tout effacer à tout moment.",
+      r: "Il ne classe pas. Si le HT, la TVA et le TTC ne tombent pas juste, la pièce est mise de côté et vous est signalée.",
     },
     {
       q: "L'agent assure-t-il la conformité à la facturation électronique ?",
-      r: "Non, et personne ne devrait vous le présenter ainsi. Le raccordement à une plateforme immatriculée relève de votre outil de facturation et de votre comptabilité. L'agent lit et classe ce qui vous arrive, quel que soit le canal.",
-    },
-    {
-      q: "Puis-je arrêter à tout moment ?",
-      r: "Oui, sans préavis. Vous repartez avec vos pièces.",
+      r: "Non. Le raccordement à une plateforme immatriculée relève de votre outil de facturation. L'agent lit et classe ce qui vous arrive, quel que soit le canal.",
     },
   ],
 };
@@ -309,7 +296,7 @@ export const FINAL = {
   titre1: "Ne connectez rien",
   titre2: "si vos pièces sont déjà classées.",
   para:
-    "Si elles arrivent de partout et s'accumulent, une messagerie connectée suffit à tout remettre en ordre.",
+    "Si elles arrivent de partout, tout commence par un appel d'une heure, offert.",
 };
 
 /* ══════════════════════════════════════════════════════════════════════

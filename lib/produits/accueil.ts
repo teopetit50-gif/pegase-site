@@ -91,9 +91,8 @@ export const HERO = {
      phrase complète. Les canaux ont leur section, la minute revient dans
      APPORT. */
   chapo:
-    "Vos équipes sont en intervention, le service est fermé : votre client reçoit quand même sa réponse. Elle s'appuie sur les tarifs, les horaires et les règles fixés avec vous.",
-  principal: { libelle: "Réserver un audit", href: MARQUE.audit },
-  secondaire: { libelle: "Voir ce que l'agent répond", href: "#apport" },
+    "Vos équipes sont en intervention, le service est fermé : votre client reçoit quand même sa réponse, tirée de vos tarifs et de vos horaires.",
+  principal: { libelle: "Réserver un appel", href: MARQUE.audit },
 };
 
 /* Le ruban de la référence fait défiler des logos de clients. FRONTD n'a
@@ -129,15 +128,15 @@ export const BANDEAU = {
    pas. */
 export const APPORT = {
   etiquette: "Le coût de l'attente",
-  titre: "Lue lundi à 9 h, la demande est souvent déjà perdue.",
+  titre: "Lue lundi, la demande est souvent perdue.",
   chapo:
     "Entre-temps, le client a écrit ailleurs. Le premier qui a répondu a pris l'affaire.",
-  bouton: { libelle: "Réserver un audit", href: MARQUE.audit },
+  bouton: { libelle: "Réserver un appel", href: MARQUE.audit },
   faits: [
     {
-      chiffre: "< 1 min",
+      chiffre: "24 h sur 24",
       texte:
-        "Ce que votre client attend, le dimanche comme le 15 août.",
+        "Votre client reçoit sa réponse, le dimanche comme le 15 août.",
     },
     {
       chiffre: "0",
@@ -174,7 +173,7 @@ export const CAPACITES = {
       etiquette: "Réception",
       titre: "La réponse part avant la réouverture.",
       texte:
-        "L'agent lit le message dès son arrivée et répond dans la minute, à partir de la base construite avec vous. Vos équipes relisent l'échange le lendemain.",
+        "L'agent lit le message dès son arrivée et répond aussitôt, à partir de la base construite avec vous.",
       panneau: "conversation",
     },
     {
@@ -212,14 +211,14 @@ export const ETAPES = {
   etiquette: "Installation",
   titre: "Vos numéros et vos habitudes ne changent pas.",
   chapo:
-    "Une heure d'entretien et le branchement de vos canaux. La première semaine, vos équipes relisent chaque réponse.",
-  bouton: { libelle: "Réserver un audit", href: MARQUE.audit },
+    "Une heure d'entretien, vos canaux branchés, une semaine en double.",
+  bouton: { libelle: "Réserver un appel", href: MARQUE.audit },
   etapes: [
     {
       numero: "01",
       titre: "Une heure d'entretien",
       texte:
-        "Nous construisons ensemble la base de votre entreprise : tarifs, horaires, durées d'intervention, règles internes. L'agent ne dira rien d'autre.",
+        "Nous construisons avec vous la base de votre entreprise : tarifs, horaires, règles internes. L'agent ne dira rien d'autre.",
     },
     {
       numero: "02",
@@ -231,7 +230,7 @@ export const ETAPES = {
       numero: "03",
       titre: "Une semaine en double",
       texte:
-        "La première semaine, vos équipes reçoivent copie de chaque réponse, et nous corrigeons sur des cas réels. Ensuite, vous choisissez ce à quoi l'agent répond seul.",
+        "La première semaine, vos équipes reçoivent copie de chaque réponse. Nous corrigeons sur des cas réels.",
     },
   ],
 };
@@ -260,9 +259,9 @@ export const CANAUX = {
      Contrainte de gabarit : les quatre tuiles de Canaux.tsx sont posées en
      absolu à `top-39` et `top-82`, donc le bloc centré ne doit pas gagner
      de ligne — le chapô tient en deux lignes à `max-w-lg`. */
-  titre: "Aucun logiciel ne s'ajoute.",
+  titre: "Vos canaux restent les mêmes.",
   chapo:
-    "L'agent travaille derrière vos canaux actuels et répond à partir de votre base.",
+    "L'agent travaille derrière vos canaux actuels.",
   bouton: { libelle: "Voir l'installation", href: "#etapes" },
   /* Deux libellés, comme la référence : la pastille flottante est centrée
      sur sa tuile, donc un nom long déborde sur le bouton du centre — les
@@ -415,11 +414,11 @@ export const QUESTIONS = {
   items: [
     {
       q: "Le client comprend-il qu'il ne parle pas à un humain\u00a0?",
-      r: "Oui. La mention figure dans la première réponse, dans les termes que vous choisissez. Il sait à qui il parle, et il a sa réponse le soir même plutôt que lundi.",
+      r: "Oui. La mention figure dans la première réponse. Il sait à qui il parle, et il a sa réponse le soir même.",
     },
     {
       q: "Et si l'agent invente une réponse ?",
-      r: "Il ne répond qu'à partir de la base construite avec vous. Hors de cette base, il ne suppose rien : il transfère la demande à vos équipes, avec le résumé de l'échange.",
+      r: "Il ne répond qu'à partir de la base construite avec vous. Hors de cette base, il transfère à vos équipes, résumé compris.",
     },
     {
       q: "Que se passe-t-il si deux clients demandent le même créneau\u00a0?",
@@ -427,25 +426,19 @@ export const QUESTIONS = {
     },
     {
       q: "Qui valide ce que l'agent répond ?",
-      r: "Vous. Vous validez d'abord la base, et l'agent ne dit rien qui n'y figure. Les premières semaines, chaque réponse vous est soumise avant envoi. Ensuite, vous choisissez ce qui attend votre accord. Chaque échange reste archivé.",
+      r: "Vous. Sous le seuil que vous réglez, la réponse part seule ; au-dessus, une personne valide. Chaque échange est archivé, et vos données restent à Paris.",
     },
     {
       q: "Et les avis, comment sont-ils demandés\u00a0?",
-      r: "Dans les trois jours après le règlement, avec deux relances au maximum et six mois de pause par personne. Le même message pour tout le monde : aucun tri des mécontents. C'est interdit, et cela finit par se voir.",
+      r: "Dans les trois jours après le règlement, deux relances au plus, puis six mois de pause. Le même message pour tout le monde : aucun tri des mécontents.",
     },
   ],
 } as const;
 
 export const CLOTURE = {
   etiquette: MARQUE.signature,
-  titre: "Cet agent est-il adapté à votre organisation ?",
-  principal: { libelle: "Réserver un audit", href: MARQUE.audit },
-  /* 15/09 (soir) — le bouton disait « Se connecter » et menait à
-     /connexion, page supprimée : Teo, « plus rien sur le site ne doit
-     renvoyer à une page de connexion ». Le second geste d'une clôture qui
-     vend un système est d'aller voir ce qu'il coûte, pas d'entrer dans un
-     compte. */
-  secondaire: { libelle: "Estimer mon prix", href: "/tarifs" },
+  titre: "Tout commence par un appel. Une heure, offerte.",
+  principal: { libelle: "Réserver un appel", href: MARQUE.audit },
 } as const;
 
 export const CIRCUITS_FIGURE = {
@@ -496,16 +489,16 @@ export const FRANCAIS = {
         "Établie en France, sous droit français.",
     },
     {
-      cle: "Données",
-      titre: "Stockées à Paris, en France",
+      cle: "Suivi",
+      titre: "Suivi chaque mois",
       texte:
-        "Chaque entreprise a son espace isolé. Rien n'est revendu.",
+        "Nous suivons l'agent chaque mois, sur vos cas réels.",
     },
     {
       cle: "Langue",
       titre: "Écrit et parlé en français",
       texte:
-        "Les réponses reprennent le vocabulaire de votre entreprise. Notre équipe vous suit en français, par téléphone.",
+        "Les réponses reprennent le vocabulaire de votre entreprise. Notre équipe vous répond en français.",
     },
   ],
   lien: { libelle: "Où vont vos données", href: "/vos-donnees" },

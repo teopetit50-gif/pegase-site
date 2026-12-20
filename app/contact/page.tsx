@@ -78,21 +78,21 @@ export const metadata: Metadata = {
 const ATTENDRE = [
   {
     n: "01",
-    titre: "Sous deux jours ouvrés",
+    titre: "Une réponse écrite",
     texte:
-      "Réponse sous deux jours ouvrés, souvent le jour même. Si une vérification est nécessaire, nous vous disons quand vous aurez la réponse.",
+      "Chaque demande reçoit sa réponse. Si une vérification est nécessaire, nous vous disons quand vous l'aurez.",
   },
   {
     n: "02",
     titre: "L'équipe qui a fait votre installation",
     texte:
-      "Ce sont les personnes qui ont fait votre installation qui vous répondent : elles connaissent vos outils et vos réglages.",
+      "Les personnes qui ont fait votre installation vous répondent. Elles connaissent vos outils et vos réglages.",
   },
   {
     n: "03",
     titre: "Un suivi continu",
     texte:
-      "Changement de formule, résiliation, moyen de paiement : écrivez-nous. Nous traitons la demande et vous le confirmons par e-mail.",
+      "Changement de formule, résiliation, moyen de paiement : écrivez-nous. Nous vous confirmons par e-mail.",
   },
 ];
 
@@ -102,7 +102,7 @@ const BESOINS = [
      rien du site ne mène à un compte, à une connexion ni à
      l'installation de l'application. */
   { q: "Réserver ma réunion d'installation", href: "/tarifs", lien: "Les tarifs" },
-  { q: "Demander un audit pour mon entreprise", href: "/reserver-un-audit", lien: "Réserver un audit" },
+  { q: "Découvrir Omega pour mon entreprise", href: "/reserver-un-audit", lien: "Réserver un appel" },
   { q: "Savoir où vont mes données", href: "/vos-donnees", lien: "Vos données" },
 ];
 
@@ -120,10 +120,10 @@ export default function ContactPage() {
               niveau={1}
               haut
               pastille="Service client"
-              titre="Parlez à notre équipe."
+              titre="Une seule équipe vous répond."
               chapo={
                 <>
-                  Une question sur votre installation, votre abonnement ou un agent qui ne fonctionne pas comme prévu&nbsp;? Écrivez-nous ci-dessous ou par e-mail. Une seule équipe vous répond.
+                  Une question sur votre installation, votre abonnement ou un agent&nbsp;? Écrivez-nous ci-dessous, par e-mail ou par téléphone.
                 </>
               }
             />
@@ -198,16 +198,16 @@ export default function ContactPage() {
 
           {/* ═══ 5 — pas encore client : le bandeau d'appel de fin ═══ */}
           <Appel
-            pastille="Tarifs"
+            pastille="Appel"
             titre={<>Pas encore client&nbsp;?</>}
             chapo={
               <>
-                Décrivez votre situation en deux lignes, par e-mail ou dans le formulaire&nbsp;: votre activité, ce qui vous prend le plus de temps, ce qui se perd. Nous vous répondons dans les deux jours ouvrés et nous vous proposons un audit de 30 minutes, offert.
+                Tout commence par un appel d&apos;une heure, offert. Vous nous racontez votre journée, nous repartons avec les premières tâches à confier aux agents.
               </>
             }
             actions={
-              <Bouton href="/tarifs" icone="chevron">
-                Voir les tarifs
+              <Bouton href="/reserver-un-audit" icone="chevron">
+                Réserver un appel
               </Bouton>
             }
           />

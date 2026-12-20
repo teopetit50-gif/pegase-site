@@ -93,7 +93,7 @@ export default function Appel({ charte = false }: { charte?: boolean }) {
             </h2>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <StarButton href={LIENS.audit}>{HERO.commencer}</StarButton>
-              <BoutonFilet href={LIENS.surMesure}>{SUR_MESURE.bouton}</BoutonFilet>
+              {charte ? null : <BoutonFilet href={LIENS.surMesure}>{SUR_MESURE.bouton}</BoutonFilet>}
             </div>
           </div>
         </div>
