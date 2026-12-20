@@ -1,5 +1,6 @@
 import { composerConfirmation, FORMATS } from "@/lib/mail/confirmation";
 import { COURRIEL } from "@/lib/reservation";
+import { DUREES_RDV } from "@/lib/creneaux";
 import { lienVisio } from "@/lib/visio";
 import { SUPABASE_KEY, SUPABASE_URL } from "@/lib/supabase/config";
 import { limiteDepassee, lireJson, origineRefusee } from "@/lib/securite";
@@ -159,9 +160,14 @@ export async function POST(req: Request) {
      description sont ce que LE CLIENT verra dans son invitation s'il
      ouvre l'événement — d'où le nom de l'entreprise quand on l'a. */
   const format = FORMATS[ligne.formule] ?? ligne.formule;
+  /* 19/12/2026 — l'appel d'une heure garde l'identifiant « cadrage », que la
+     base enregistre encore pour 45 minutes : l'invitation et le mail
+     prennent la durée du site (60), tant que la fonction SQL n'est pas
+     alignée. Les autres formats gardent la durée de la base. */
+  const dureeMin = ligne.formule === "cadrage" ? (DUREES_RDV.cadrage ?? ligne.duree_min) : ligne.duree_min;
   const nomComplet = `${ligne.prenom} ${ligne.nom}`.trim();
   const visio =
-    ligne.creneau_debut && ligne.duree_min && ligne.duree_min > 0
+    ligne.creneau_debut && dureeMin && dureeMin > 0
       ? await lienVisio({
           id,
           titre: `${format} — ${ligne.entreprise?.trim() || nomComplet || "Omega.AI"}`,
@@ -171,7 +177,7 @@ export async function POST(req: Request) {
             `${ligne.email}\n` +
             `Parcours : ${ligne.parcours}`,
           debutISO: ligne.creneau_debut,
-          dureeMin: ligne.duree_min,
+          dureeMin,
           invite: nomComplet ? { email: ligne.email, nom: nomComplet } : { email: ligne.email, nom: ligne.email },
         })
       : null;
@@ -182,7 +188,7 @@ export async function POST(req: Request) {
     prenom: ligne.prenom,
     formule: ligne.formule,
     creneauISO: ligne.creneau_debut,
-    dureeMin: ligne.duree_min,
+    dureeMin,
     lienVisio: visio,
   });
 

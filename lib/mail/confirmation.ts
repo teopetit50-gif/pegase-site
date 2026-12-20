@@ -85,7 +85,7 @@ export const FORMATS: Record<string, string> = {
   diagnostic: "Diagnostic",
   complet: "Audit complet",
   site: "Rendez-vous site",
-  cadrage: "Cadrage",
+  cadrage: "Appel d'une heure",
   process: "Audit de processus",
   atelier: "Atelier sur place",
 };

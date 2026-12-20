@@ -107,7 +107,7 @@ function phraseCreneaux(n: number): string {
    format d'audit, la porte que /tarifs ouvre vraiment. Celle de
    l'installation ne se réserve plus depuis la vitrine (15/09 au soir) :
    ce parcours demande une connexion, et il n'y en a plus ici. */
-const DUREE_PME = DUREES_RDV.diagnostic ?? 30;
+const DUREE_PME = DUREES_RDV.cadrage ?? 60; // 19/12/2026 : l'appel d'une heure
 const DUREE_STRUCTURE = DUREES_RDV[GRANDE_STRUCTURE.appel.parcours] ?? 45;
 
 const clef = (annee: number, mois: number, jour: number) => `${annee}-${mois}-${jour}`;

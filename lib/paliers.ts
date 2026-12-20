@@ -815,7 +815,7 @@ export const GRANDE_STRUCTURE = {
     "Les règles de validation propres à chaque service",
     "Périmètre, installation et tarif écrits avant tout engagement",
   ],
-  cta: "Réserver un diagnostic",
+  cta: "Réserver un appel",
   /* 15/09 (Teo) — SANS ancre. La destination portait `#reserver`, qui est
      la section « Réservez votre créneau » : le visiteur qui cliquait
      « Réserver un diagnostic » atterrissait en BAS de /reserver-un-audit,
@@ -861,7 +861,7 @@ export const GRANDE_STRUCTURE = {
       "Le dispositif porte sur l'installation, jamais sur l'abonnement. Éligibilité vérifiée au diagnostic, dossier monté avec vous.",
   },
   appel: {
-    titre: "Votre devis part d'un cadrage de quarante-cinq minutes",
+    titre: "Tout commence par un appel. Une heure, offerte.",
     chapo:
       "Le diagnostic relève votre volumétrie service par service, à partir de vos propres exports\u00a0: ce qui est traité chaque mois, la part qui revient à un opérateur, et les règles de validation propres à chaque service. Le périmètre, l'installation et le tarif sont ensuite écrits au devis, avant tout engagement. Il est gratuit dans ses deux premiers formats.",
     /* LA DURÉE DU CALENDRIER, et non un texte : l'agenda de cette section
@@ -870,7 +870,7 @@ export const GRANDE_STRUCTURE = {
        Diagnostic (30 min) ; ici le premier format est le Cadrage (45 min).
        La clé est celle de DUREES_RDV (lib/creneaux.ts) et de PROFILS. */
     parcours: "cadrage",
-    jour: "Réservez le diagnostic pour bloquer l'un d'eux.",
+    jour: "Réservez l'appel pour bloquer l'un d'eux.",
     /* le pied garde l'installation pour qui a déjà fait le chemin — de ce
        côté, ce chemin passe par le devis et non par un tarif affiché */
     pied: "Votre diagnostic est réalisé et votre devis établi\u00a0? La réunion d'installation se réserve directement.",

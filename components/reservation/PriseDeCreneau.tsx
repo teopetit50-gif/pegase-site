@@ -116,10 +116,11 @@ type Format = {
   conditions: string;
   surDevis: boolean;
 };
-const FORMATS: Format[] = PROFILS[1].formules.map((f) => ({
+/* 19/12/2026 (Teo) — une seule porte, l'appel d'une heure : voir lib/demande-audit.ts */
+const FORMATS: Format[] = PROFILS[1].formules.filter((f) => f.id === "cadrage").map((f) => ({
   id: f.id,
-  nom: f.nom,
-  duree: f.duree,
+  nom: "Appel",
+  duree: "1 h",
   profil: "equipe" as const,
   conditions: f.conditions,
   surDevis: DUREES_RDV[f.id] === null,
