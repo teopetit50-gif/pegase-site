@@ -104,7 +104,7 @@ export const HEROS = {
      chercher. La troisième, l'échéance qui redevient due, est portée par la
      section des fonctionnalités et par la carte du message. */
   chapo:
-    "A customer who used to order twice a year no longer orders. You notice at year-end, when their line has vanished from revenue. Every morning, the agent tells you who to write to.",
+    "A customer who ordered twice a year no longer orders. Every morning, the agent tells you who to write to.",
   /* 15/09/2026 — LES DEUX BOUTONS DU HÉROS MENAIENT AU MÊME ENDROIT.
      Ils portaient tous les deux « /contact » : le principal et le
      secondaire d'un héros de page produit ouvraient le même formulaire,
@@ -115,8 +115,7 @@ export const HEROS = {
      clôture, tout en bas. Le libellé change avec la destination : un
      bouton qui promet « vos premières relances » et ouvre un agenda
      serait faux (règle 6 du rapatriement). */
-  secondaire: { texte: "Ask a question", lien: "/en/contact" },
-  principal: { texte: "Book an audit", lien: "/en/reserver-un-audit" },
+  principal: { texte: "Book a call", lien: "/en/reserver-un-audit" },
 };
 
 /* Bandeau d'outils : les outils du CLIENT, jamais notre pile. */
@@ -128,7 +127,7 @@ export const OUTILS = {
      de lg. Au-delà de ~150 signes il passe à cinq lignes et fait grandir le
      bandeau. */
   phrase:
-    "Your sales history is in a CRM, an ERP or a spreadsheet. Your customers write to your mailbox. The agent reads both. Nothing to deploy.",
+    "Your sales history is in a CRM, an ERP or a spreadsheet. The agent reads it, along with your inbox.",
   /* Un seul mot par case : les cases font 5 à 7 rem, « Google Sheets » y
      passe à la ligne et chevauche ses voisines. */
   noms: ["Gmail", "Outlook", "Sheets", "Excel", "CSV"],
@@ -165,7 +164,7 @@ export const FONCTIONNALITES = {
        trois épingles portent les trois relances, dans l'ordre de la suite. */
     titre: "At 7:30 am, your follow-up list is ready.",
     suite:
-      "The agent reads your CRM and your invoicing overnight. It only keeps the accounts that have been silent longer than your threshold.",
+      "The agent reads your CRM and your billing overnight. It keeps the accounts that have been silent beyond your cutoff.",
     epingles: [
       /* Le champ `drapeau` portait un numéro de département ; il porte
          maintenant la durée du silence, rendue à gauche de l'étiquette.
@@ -236,7 +235,7 @@ export const FONCTIONNALITES = {
   carteTrace: {
     titre: "Each customer receives their own message.",
     suite:
-      "The agent includes the date, reference and amount of their last purchase. No mass mailing to the whole base.",
+      "The agent picks up the date, reference and amount of their last purchase. Never a mass mailing.",
     phrase: "Hello Martin, I see your",
     phraseCitee: "visit on March 14, 2025, ref. 4821, €615",
     nbSources: 3,
@@ -320,7 +319,7 @@ export const METIERS = {
       cherche:
         "The agent measures each account's usual ordering rhythm in your ERP. It flags those dropping off before the quarter shows it.",
       reste:
-        "Your pricing terms, your receivables and your account assignments stay in the Omega ERX or in your current ERP. The agent reads there without ever writing.",
+        "Your terms, your outstanding balances and your account assignments stay in your software. The agent reads them, never writes to it.",
     },
     {
       cle: "contrats",
@@ -375,27 +374,27 @@ export const QUESTIONS = {
   items: [
     {
       q: "What does this agent actually do?",
-      r: "Every morning, the agent reads your customer base and pulls out three lists: accounts that haven't ordered within your threshold, services due again, and deals left hanging. For each one, it writes a message based on the last purchase, which goes out from your address once approved. The agent works with your current tools, or in the Omega ERX if you choose it.",
+      r: "Every morning, it pulls three lists from your database: accounts that no longer order, maintenance that's due again, deals left hanging. For each one, it writes a message based on the last purchase.",
     },
     {
       q: "Will our customers feel pestered?",
-      r: "No. One message per account per quarter, on a single channel. As soon as a reply comes in, even a negative one, the sequence stops and the conversation goes back to your sales rep. An account that doesn't reply leaves the cycle.",
+      r: "No. One message per account per quarter, on a single channel. The first reply, even a no, hands control back to your sales rep.",
     },
     {
       q: "How many accounts does the base need for this to be worth it?",
-      r: "It all depends on what a reactivated account is worth: two hundred large customers don't weigh the same as two thousand small ones. We do the calculation with your numbers during the audit. If following up by hand remains simpler for you, we tell you.",
+      r: "It all depends on what a reactivated account is worth. We run the numbers with your figures. If following up by hand stays simpler for you, we tell you.",
     },
     {
       q: "Our data is spread between a CRM, an ERP and paper files. Is it usable?",
-      r: "Yes. A CSV export from your CRM or ERP is enough, and so is a spreadsheet. Each line needs an account identifier, a date and an amount. Paper doesn't go in on its own: we decide together what's worth entering.",
+      r: "Yes. An export from your CRM, your ERP or a spreadsheet is enough: an account ID, a date and an amount per line. For paper, we choose together what's worth entering.",
     },
     {
       q: "Can the agent write anything it likes to our customers?",
-      r: "No. You write the rules in plain language: tone, no-go topics, discounts, length. They apply to every message. Never an invented price or lead time. Your teams review the first wave name by name. After that, a message only goes out without review if you've allowed it.",
+      r: "No. You write the rules in plain language: tone, off-limits topics, discounts, length. The agent never makes up a price or a lead time.",
     },
     {
       q: "What happens if something goes wrong?",
-      r: "The agent stops at the first doubt. An account receives a single message per wave, and a name that's been removed doesn't come back. Every message is time-stamped in a log.",
+      r: "The agent stops at the first doubt. A name that's removed doesn't come back.",
     },
   ],
 };
@@ -416,13 +415,13 @@ export const QUESTIONS = {
 export const FRANCAIS = {
   titre: "This product is written in France.",
   suite:
-    "Omega.AI publishes and maintains it. The contract says where your data goes and what we do with it.",
+    "You set what goes out on its own: below your threshold, the message goes out; above it, a person approves.",
   cellules: [
     {
       icone: "editeur" as const,
       titre: "Made in France",
       texte:
-        "Designed and maintained in France. When you write, someone on the team answers you.",
+        "Designed and maintained in France. When you write, a person on the team answers.",
     },
     {
       icone: "langue" as const,
@@ -439,7 +438,7 @@ export const FRANCAIS = {
       icone: "donnees" as const,
       titre: "Your customers stay yours",
       texte:
-        "Their data is stored in Paris, France, and never resold. The list of providers is annexed to the contract. If you stop, everything is returned to you, then deleted.",
+        "Their data is stored in Paris, encrypted, never resold. If you stop, everything is returned to you, then deleted.",
     },
   ],
 };
@@ -447,10 +446,10 @@ export const FRANCAIS = {
 /* En bas de page, répéter l'ouverture ne referme rien : ce titre dit le coût
    de ne rien faire, qui est le seul argument qui reste à cet endroit. */
 export const APPEL = {
-  titre: "Getting back in touch with your former customers",
+  titre: "Get back in touch with your former customers.",
   texte:
-    "Every morning, the agent spots silent customers and writes each one a message based on their last purchase, sent from your address.",
+    "It all starts with a one-hour call, on us.",
   /* Réaiguillé sur le parcours du site : le site source envoyait sur son
      propre /contact, qui n'existe pas ici sous cette forme. */
-  bouton: { texte: "Get started", lien: "/en/reserver-un-audit" },
+  bouton: { texte: "Book a call", lien: "/en/reserver-un-audit" },
 };

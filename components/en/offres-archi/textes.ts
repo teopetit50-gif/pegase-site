@@ -13,6 +13,12 @@
    commit c14ddf0), mot pour mot. Seuls ajouts : les numéros de section du
    dessin (« 01 — », « 02 — »…), posés devant les anciennes pastilles, et
    le texte de remplacement de la capture du produit.
+
+   19/12/2026 — réécrits à la manière de Scale AI (décision de Teo) :
+   titres courts affirmés, une ou deux phrases dessous, la rassurance dite
+   une seule fois (le bloc « Contrôle »), un seul bouton : « Réserver un
+   appel ». Le financement (Chèque TIC) et le « prix écrit avant tout
+   engagement » partent : les conditions ne se disent que sur /tarifs.
    ══════════════════════════════════════════════════════════════════════ */
 
 export const LIENS = {
@@ -28,8 +34,8 @@ export const HERO = {
   cercle: ["ERX", "Sales", "Purchasing", "Inventory", "Banking", "Accounting", "Documents"],
   titre: "One ERX.",
   texte:
-    "Sales, purchasing, inventory, banking, accounting and documents, on the same data. In the morning, the day's follow-ups and data entry are already prepared.",
-  commencer: "Get started",
+    "Sales, purchasing, stock, banking, accounting and documents, on the same data. Agents handle the day's follow-ups and data entry.",
+  commencer: "Book a call",
   comprendre: "Understand the ERX",
 };
 
@@ -39,33 +45,32 @@ export const OUTILS = {
 
 export const EN_LIGNE = {
   etiquette: "01 — Online",
-  titre: "Accessible anywhere.",
-  sous: "Omega works online, with nothing to install. Your teams can access it wherever they are.",
+  titre: "Online, everywhere.",
+  sous: "Your teams open it at the office, at the warehouse or at a customer's site.",
   /* L'ordre `md:` alterne plein et vide sur deux colonnes, comme les
      compteurs de la page source. */
   arguments: [
     {
-      titre: "Integration",
-      texte: "Omega connects to your tools and brings over the data from your old software.",
+      titre: "Nothing to install",
+      texte: "Omega opens in the browser. We set it up at your company.",
       plein: true,
       ordre: "",
     },
     {
-      titre: "Control",
-      texte: "Roles and permissions by department: you decide who views and who sends.",
+      titre: "Your tools connected",
+      texte: "We connect Omega to the tools you keep.",
       plein: false,
       ordre: "",
     },
     {
-      titre: "Security",
-      texte: "Each customer has an isolated space, with encrypted data and traced access.",
+      titre: "Your history migrated",
+      texte: "We migrate the data from your old software.",
       plein: true,
       ordre: "md:order-4 xl:order-none",
     },
     {
-      titre: "Funding",
-      texte:
-        "The Guadeloupe Region's Chèque TIC grant can fund part of the setup, for businesses registered there.",
+      titre: "One database",
+      texte: "Sales, stock and accounting read the same numbers.",
       plein: false,
       ordre: "md:order-3 xl:order-none",
     },
@@ -80,13 +85,13 @@ export const SUR_MESURE = {
 };
 
 export const CONTROLE = {
-  etiquette: "03 — Human control",
-  titre: "You decide what goes out.",
-  sous: "Above the threshold you set, a prepared message stays a draft until you approve it.",
-  trace: "Everything is traced.",
-  traceSous: "What goes out, and who approved it.",
+  etiquette: "03 — Control",
+  titre: "You stay in control.",
+  sous: "You set what goes out on its own.",
+  trace: "Below your threshold, the send goes out on its own.",
+  traceSous: "Above it, a person approves.",
   corps:
-    "Every message sent leaves a trace: what, to whom, under which rule, approved by whom. At the start, everything goes through you. Then you set the threshold below which messages go out on their own, and you can go back whenever you like.",
+    "Accounting is always approved. Every action is logged. Your data is stored in Paris, encrypted, and never used to train a model.",
   compatibilite: "Check compatibility",
   capture: {
     src: "/produit/aujourdhui.webp",
@@ -98,13 +103,13 @@ export const AGENT = {
   etiquette: "04 — What an agent does",
   titre: "One agent per task, end to end.",
   sous: "From the request received to the message sent.",
-  note: "*Requests arrive through your usual channels, and replies go out through the same ones.",
+  note: "*The request arrives through your usual channel. The reply goes back the same way.",
   rangee: "The cycle, step by step",
   cycle: [
     { titre: "Receipt", texte: "The request arrives in your tools, on its original channel." },
     { titre: "Qualification", texte: "Understood and linked to the right file." },
     { titre: "Drafting", texte: "Written according to your rules, case by case." },
-    { titre: "Approval", texte: "Your approval, or a rule you set." },
+    { titre: "Shipping", texte: "The reply goes out, and the file is up to date." },
   ],
 };
 
@@ -123,14 +128,14 @@ export const RESSOURCES = {
 export const CITATION = {
   etiquette: "07 — The problem they solve",
   phrase:
-    "“The figure missing at the end of the month is often a quote left unanswered or an invoice nobody followed up.”",
+    "“The number missing at month-end is an unanswered quote or an invoice nobody followed up.”",
   signature:
-    "Requests come in faster than they're handled, and follow-ups depend on a single person.",
+    "Requests come in faster than they get handled. Follow-ups depend on a single person.",
   portee: "What the four agents take over",
   photo: "/photos/tarifs-abonnement-facade.jpg",
 };
 
 export const APPEL = {
-  etiquette: "Price",
-  titre: "A written price before you commit to anything.",
+  etiquette: "Call",
+  titre: "It all starts with a call. One hour, on us.",
 };

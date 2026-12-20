@@ -57,7 +57,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/en/offres/nouvelles-affaires" },
   title: "Inactive customers · getting back in touch | Omega.AI",
   description:
-    "Your customer file reread every morning: accounts that have stopped ordering, services that are due again and deals left hanging. For each account, a message is drafted based on its last purchase. An Omega.AI system.",
+    "Every morning, the agent rereads your customer base: accounts that no longer order, maintenance that's due again, deals left hanging. Each one gets a message based on their last purchase.",
 };
 
 export default function NouvellesAffairesPage() {

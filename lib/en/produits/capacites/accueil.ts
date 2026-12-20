@@ -18,9 +18,9 @@ export const CATALOGUE: Catalogue = {
   etiquette: "The scope",
   titre: "From request to appointment.",
   chapo:
-    "A request comes in, it's understood, it gets a reply, then becomes an appointment or goes up to your teams. The agent handles all five steps.",
+    "A request arrives, gets its answer, then becomes an appointment or goes up to your teams. The agent handles all five steps.",
   mention:
-    "The agent only replies from the knowledge base you approved. The rest is handed over to your teams, with a summary of the exchange.",
+    "The agent answers from the knowledge base you approved. The rest goes to your teams, with a summary.",
   familles: [
     {
       nom: "Channels and intake",
@@ -109,7 +109,7 @@ export const CAS_LIMITES: BlocCasLimites = {
   etiquette: "The difficult cases",
   titre: "The cases that make front-desk work harder.",
   chapo:
-    "Twelve situations your teams know, and what the agent does with them. None is solved by replying anyway.",
+    "Twelve situations your teams know. None of them is solved by answering anyway.",
   cas: [
     {
       q: "The customer writes in a foreign language.",
@@ -164,7 +164,7 @@ export const CAS_LIMITES: BlocCasLimites = {
 
 export const ECHELLE: BlocEchelle = {
   etiquette: "At group scale",
-  titre: "Several departments and several sites share a single front door.",
+  titre: "Several sites, a single point of entry.",
   chapo:
     "When requests come in to an organization, with its opening hours, on-call rotas and response-time commitments.",
   cartes: [

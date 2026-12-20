@@ -33,9 +33,9 @@ export const CATALOGUE: Catalogue = {
   etiquette: "The scope",
   titre: "Your inactive customers are spotted, then contacted again.",
   chapo:
-    "The account that no longer orders, the service coming due again, the deal left hanging. What the agent reads, what it sets aside, what it leaves you to decide.",
+    "The account that no longer orders, the service that's due again, the deal left hanging.",
   mention:
-    "The agent reads your CRM, your invoicing history and your job records. Nothing else. It creates no appointments and commits to no price on your behalf.",
+    "The agent reads your CRM, your billing and your service reports. It never commits to a price on your behalf.",
   familles: [
     {
       nom: "Reading the customer base",
@@ -127,7 +127,7 @@ export const CAS_LIMITES: BlocCasLimites = {
   etiquette: "The difficult cases",
   titre: "The cases that make reactivation harder.",
   chapo:
-    "Twelve situations your sales reps know, and what the agent does with them. None is solved by writing anyway.",
+    "Twelve situations your sales reps know. None of them is solved by writing anyway.",
   cas: [
     {
       q: "The account was already called last week by a sales rep.",
@@ -182,7 +182,7 @@ export const CAS_LIMITES: BlocCasLimites = {
 
 export const ECHELLE: BlocEchelle = {
   etiquette: "At group scale",
-  titre: "Several entities and several sales reps follow the same rule.",
+  titre: "Several entities, the same rule.",
   chapo:
     "When reactivation depends on a sales department, across several companies and several territories.",
   cartes: [

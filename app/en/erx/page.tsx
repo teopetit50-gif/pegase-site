@@ -55,7 +55,7 @@ import "@/app/erx/charte.css";
 
 const TITRE = "An ERP stores. An ERX executes.";
 const DESCRIPTION =
-  "An ERP puts your data in one piece of software. You still have to open it every day to follow up, enter and file. An ERX prepares those tasks from your data and attachments, and you review them before they go out.";
+  "Your software holds your customers, your invoices and your stock. Omega also does the recurring work: follow-ups, data entry, filing. We install it at your company and follow up every month.";
 
 export const metadata: Metadata = {
   title: titreSite(TITRE),
@@ -84,7 +84,8 @@ const deuxTons = (t: string): [string, string] => {
 export default function PageErx() {
   const [h1, h1b] = deuxTons(HEROS.titre.replace(/\u00a0/g, " "));
   const [c0, c0b] = deuxTons(ENONCE_0.titre);
-  const [c1, c1b] = deuxTons(ENONCE_1.titre.replace("\n", " "));
+  const [c1, c1b] = ENONCE_1.titre.split("\n");
+  const [c3, c3b] = deuxTons(ENONCE_2.titre);
   const [c2, c2b] = SCHEMA.titre.split("\n");
   return (
     <PageShell>
@@ -144,7 +145,7 @@ export default function PageErx() {
           </Section>
 
           <Section>
-            <EnTeteSection pastille="A day" titre="Four scenes from a day" suite="with an ERX." />
+            <EnTeteSection pastille="A day" titre="A day with Omega." />
             <div className="ch-contenu"><Survol sansTitre /></div>
           </Section>
 
@@ -161,8 +162,8 @@ export default function PageErx() {
           <Section>
             <EnTeteSection
               pastille="Get started"
-              titre="First,"
-              suite="you walk us through your day."
+              titre={c3}
+              suite={c3b}
               actions={
                 <>
                   {ENONCE_2.boutons.map((b, i) => (

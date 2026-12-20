@@ -61,10 +61,14 @@ export default function Controle({ charte = false }: { charte?: boolean }) {
                 {CONTROLE.trace} <span className="font-normal text-[#737373]">{CONTROLE.traceSous}</span>
               </h3>
               <p className="mt-3 text-pretty text-[15px] leading-[1.6] text-[#737373]">{CONTROLE.corps}</p>
+              {/* 19/12 : la page n'a qu'un bouton, en haut et au pied ; la
+                  charte retire ceux de ce bloc */}
+              {charte ? null : (
               <div className="mt-8 flex flex-wrap gap-3">
                 <StarButton href={LIENS.audit}>{HERO.commencer}</StarButton>
                 <BoutonFilet href={LIENS.integrations}>{CONTROLE.compatibilite}</BoutonFilet>
               </div>
+              )}
             </div>
           </div>
         </div>

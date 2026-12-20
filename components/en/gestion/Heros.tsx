@@ -49,7 +49,6 @@ export function Heros() {
             style={retard(0.34)}
           >
             <BoutonLien bouton={HERO.principal} />
-            <BoutonLien bouton={HERO.second} />
           </div>
         </div>
       </div>

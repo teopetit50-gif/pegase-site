@@ -93,9 +93,8 @@ export const HERO = {
      phrase complète. Les canaux ont leur section, la minute revient dans
      APPORT. */
   chapo:
-    "Your teams are out on a job, the office is closed: your customer still gets their reply. It's based on the prices, hours and rules set with you.",
-  principal: { libelle: "Book an audit", href: MARQUE.audit },
-  secondaire: { libelle: "See what the agent replies", href: "#apport" },
+    "Your teams are out on jobs, the office is closed: your customer still gets an answer, drawn from your prices and your hours.",
+  principal: { libelle: "Book a call", href: MARQUE.audit },
 };
 
 /* Le ruban de la référence fait défiler des logos de clients. FRONTD n'a
@@ -131,15 +130,15 @@ export const BANDEAU = {
    pas. */
 export const APPORT = {
   etiquette: "The cost of waiting",
-  titre: "Read on Monday at 9 am, the request is often already lost.",
+  titre: "Read on Monday, the request is often lost.",
   chapo:
     "Meanwhile, the customer wrote somewhere else. The first to reply took the deal.",
-  bouton: { libelle: "Book an audit", href: MARQUE.audit },
+  bouton: { libelle: "Book a call", href: MARQUE.audit },
   faits: [
     {
-      chiffre: "< 1 min",
+      chiffre: "24/7",
       texte:
-        "What your customer expects, on Sundays as on public holidays.",
+        "Your customer gets an answer, on a Sunday or a public holiday.",
     },
     {
       chiffre: "0",
@@ -176,7 +175,7 @@ export const CAPACITES = {
       etiquette: "Receipt",
       titre: "The reply goes out before you reopen.",
       texte:
-        "The agent reads the message as soon as it arrives and replies within a minute, from the knowledge base built with you. Your teams review the exchange the next day.",
+        "The agent reads the message as soon as it arrives and replies right away, from the knowledge base built with you.",
       panneau: "conversation",
     },
     {
@@ -214,14 +213,14 @@ export const ETAPES = {
   etiquette: "Installation",
   titre: "Your numbers and your habits don't change.",
   chapo:
-    "A one-hour interview and connecting your channels. The first week, your teams review every reply.",
-  bouton: { libelle: "Book an audit", href: MARQUE.audit },
+    "A one-hour interview, your channels connected, one week running in parallel.",
+  bouton: { libelle: "Book a call", href: MARQUE.audit },
   etapes: [
     {
       numero: "01",
       titre: "A one-hour interview",
       texte:
-        "Together we build your company's knowledge base: prices, opening hours, job durations, internal rules. The agent won't say anything else.",
+        "We build your company's knowledge base with you: prices, hours, internal rules. The agent says nothing beyond it.",
     },
     {
       numero: "02",
@@ -233,7 +232,7 @@ export const ETAPES = {
       numero: "03",
       titre: "A week of double-checking",
       texte:
-        "The first week, your teams receive a copy of every reply, and we make corrections on real cases. After that, you choose what the agent answers on its own.",
+        "The first week, your teams get a copy of every reply. We correct on real cases.",
     },
   ],
 };
@@ -262,9 +261,9 @@ export const CANAUX = {
      Contrainte de gabarit : les quatre tuiles de Canaux.tsx sont posées en
      absolu à `top-39` et `top-82`, donc le bloc centré ne doit pas gagner
      de ligne — le chapô tient en deux lignes à `max-w-lg`. */
-  titre: "No new software to add.",
+  titre: "Your channels stay the same.",
   chapo:
-    "The agent works behind your current channels and replies from your knowledge base.",
+    "The agent works behind your current channels.",
   bouton: { libelle: "See the installation", href: "#etapes" },
   /* Deux libellés, comme la référence : la pastille flottante est centrée
      sur sa tuile, donc un nom long déborde sur le bouton du centre — les
@@ -417,11 +416,11 @@ export const QUESTIONS = {
   items: [
     {
       q: "Does the customer understand they're not talking to a human?",
-      r: "Yes. It's stated in the first reply, in the words you choose. They know who they're talking to, and they get their answer the same evening instead of on Monday.",
+      r: "Yes. It's stated in the first reply. The customer knows who they're talking to, and gets their answer the same evening.",
     },
     {
       q: "What if the agent makes up an answer?",
-      r: "It only replies from the knowledge base built with you. Outside that base, it assumes nothing: it hands the request over to your teams, with a summary of the exchange.",
+      r: "It only answers from the knowledge base built with you. Outside it, it hands off to your teams, with a summary.",
     },
     {
       q: "What happens if two customers ask for the same slot?",
@@ -429,25 +428,19 @@ export const QUESTIONS = {
     },
     {
       q: "Who approves what the agent replies?",
-      r: "You do. You first approve the knowledge base, and the agent says nothing that isn't in it. For the first few weeks, every reply is submitted to you before sending. After that, you choose what waits for your approval. Every exchange stays archived.",
+      r: "You do. Below the threshold you set, the reply goes out on its own; above it, a person approves. Every exchange is archived, and your data stays in Paris.",
     },
     {
       q: "And reviews, how are they requested?",
-      r: "Within three days of payment, with two reminders at most and a six-month pause per person. The same message for everyone: no filtering out of unhappy customers. It's prohibited, and it ends up showing.",
+      r: "Within three days of payment, two reminders at most, then a six-month pause. The same message for everyone: no screening out of unhappy customers.",
     },
   ],
 } as const;
 
 export const CLOTURE = {
   etiquette: MARQUE.signature,
-  titre: "Is this agent right for your organization?",
-  principal: { libelle: "Book an audit", href: MARQUE.audit },
-  /* 15/09 (soir) — le bouton disait « Se connecter » et menait à
-     /connexion, page supprimée : Teo, « plus rien sur le site ne doit
-     renvoyer à une page de connexion ». Le second geste d'une clôture qui
-     vend un système est d'aller voir ce qu'il coûte, pas d'entrer dans un
-     compte. */
-  secondaire: { libelle: "Estimate my price", href: "/en/tarifs" },
+  titre: "It all starts with a call. One hour, on us.",
+  principal: { libelle: "Book a call", href: MARQUE.audit },
 } as const;
 
 export const CIRCUITS_FIGURE = {
@@ -498,16 +491,16 @@ export const FRANCAIS = {
         "Established in France, under French law.",
     },
     {
-      cle: "Données",
-      titre: "Stored in Paris, France",
+      cle: "Suivi",
+      titre: "Monthly check-in",
       texte:
-        "Each business has its own isolated space. Nothing is resold.",
+        "We monitor the agent every month, on your real cases.",
     },
     {
       cle: "Langue",
       titre: "Written and spoken in French",
       texte:
-        "Replies use your company's vocabulary. Our team supports you in French, by phone.",
+        "Replies use your company's vocabulary. Our team answers you in French.",
     },
   ],
   lien: { libelle: "Where your data goes", href: "/en/vos-donnees" },

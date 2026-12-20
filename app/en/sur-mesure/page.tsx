@@ -54,7 +54,7 @@ import "@/app/sur-mesure/mobile.css";
 
 const TITRE = "Custom · the way you work becomes your software";
 const DESCRIPTION =
-  "You describe once what you keep redoing by hand: the morning spreadsheet, the stock alert, the quote follow-up. Omega hands it back to you in writing, as numbered items, then builds it into your software, with your rules.";
+  "You describe once what you keep redoing by hand: the morning spreadsheet, the stock alert, the quote follow-ups. We put it in your software, with your rules.";
 
 export const metadata: Metadata = {
   /* l'onglet porte le nom du site, comme les autres pages d'omegaai.fr */

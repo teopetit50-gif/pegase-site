@@ -41,7 +41,7 @@ const ETAPES: { icone: LucideIcon; titre: string; texte: string }[] = [
   {
     icone: Split,
     titre: "3. We propose",
-    texte: "For each topic, we say whether a setting is enough, an existing module, or something to build. You read the priced proposal before committing.",
+    texte: "For each topic, we tell you whether it takes a setting, an existing module or a build.",
   },
   {
     icone: Power,

@@ -31,7 +31,7 @@ export default function SxMarque() {
             </h2>
           </div>
           <p className={"platform-lede"}>
-            {"Run each company under its own name. Each keeps its own customers, numbering and legal details, and its documents go out on its own letterhead."}
+            {"Each company keeps its name, its numbering and its legal notices. Its documents go out under its own letterhead."}
           </p>
         </header>
         <div className={"wl-grid"} style={{ "--wl-brand": "#0f766e", "--wl-radius": "12px" } as CSSProperties}>

@@ -24,9 +24,9 @@ export const CATALOGUE: Catalogue = {
   etiquette: "The scope",
   titre: "From invoice to payment.",
   chapo:
-    "Six steps between issuing and collecting. The agent handles them all, including when the customer disputes, pays in installments or stops replying.",
+    "Six steps between issuing and collecting. The agent handles them all, even when the customer disputes or stops answering.",
   mention:
-    "You only turn on what your departments need. Above the threshold you set, no message goes out without a person's approval.",
+    "You only turn on what your departments need.",
   familles: [
     {
       nom: "Tracking receivables",
@@ -121,7 +121,7 @@ export const CAS_LIMITES: BlocCasLimites = {
   etiquette: "The difficult cases",
   titre: "The cases that make a follow-up harder.",
   chapo:
-    "Twelve situations your teams know, and what the agent does with them. None is solved by following up anyway.",
+    "Twelve situations your teams know. None of them is solved by following up anyway.",
   cas: [
     {
       q: "The customer paid last night, and the follow-up was ready.",
@@ -176,7 +176,7 @@ export const CAS_LIMITES: BlocCasLimites = {
 
 export const ECHELLE: BlocEchelle = {
   etiquette: "At group scale",
-  titre: "Several companies and several teams track the same receivables.",
+  titre: "Several companies, a single receivables balance.",
   chapo:
     "When collection is handled by a credit department, across several companies and several markets.",
   cartes: [

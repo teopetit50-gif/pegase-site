@@ -28,25 +28,19 @@ export default function SxAppel() {
           {"Get started"}
         </span>
         <h2>
-          {"Move your back office to Omega."}
+          {"Start with a call."}
           <br />
           <span>
-            {"A written price before you commit to anything."}
+            {"One hour, on us."}
           </span>
         </h2>
         <p className={"platform-lede"}>
-          {"Book a 30-minute audit, bring your current data, and let the agents prepare your first month of operations."}
+          {"You walk us through your day. We show you what Omega changes in it."}
         </p>
         <div className={"cta-actions"}>
           <Button asChild variant={"link"}>
             <Link href={"/en/reserver-un-audit"}>
-              {"Book a free audit"}
-              <ChevronRight className={"ms-1 opacity-60"} size={16} strokeWidth={2} aria-hidden={"true"} />
-            </Link>
-          </Button>
-          <Button asChild variant={"link"}>
-            <Link href={"/en/contact"}>
-              {"Talk to the team"}
+              {"Book a call"}
               <ChevronRight className={"ms-1 opacity-60"} size={16} strokeWidth={2} aria-hidden={"true"} />
             </Link>
           </Button>

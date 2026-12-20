@@ -19,14 +19,14 @@ export default function SxAgents() {
                 {"New"}
               </b>
               <span>
-                {"Custom-built agents"}
+                {"Agents"}
               </span>
             </span>
             <h2>
-              {"Pick an agent, set it up, put it to work."}
+              {"One agent per task. It follows your rules."}
             </h2>
             <p>
-              {"Ready-made agents for the repetitive side of running a business. Each one follows your rules, asks before acting and logs every step in the customer's file."}
+              {"Follow-ups, supplier invoices, inactive customers, customer requests: each agent takes on a recurring task."}
             </p>
           </div>
           <div className={"ft-finder"}>

@@ -72,7 +72,7 @@ export type Bouton = { libelle: string; href: string; plein?: boolean };
 export const META = {
   titre: "The ERX: six modules, the same data | Omega.AI",
   description:
-    "Omega brings sales, purchasing, inventory, banking, accounting and documents together in one ERX, configured for your business. Agents prepare follow-ups, replies to customers and invoice entry.",
+    "Sales, purchasing, stock, banking, accounting and documents in a single ERX, set up for your business. Agents handle the follow-ups, customer replies and invoice entry.",
 };
 
 /* ── le héros ── réf. h1 en deux lignes de 23 et 12 signes ; chapô 157
@@ -80,9 +80,8 @@ export const META = {
 export const HERO = {
   titre: ["One piece of software", "for your whole back office."],
   chapo:
-    "Sales, purchasing, inventory, banking, accounting and documents, in one ERX. The modules share the same data: a document entered once is up to date everywhere.",
-  principal: { libelle: "Book a free audit", href: AUDIT, plein: true } as Bouton,
-  second: { libelle: "See pricing", href: TARIFS } as Bouton,
+    "Sales, purchasing, stock, banking, accounting and documents, on the same data. A document entered once is up to date everywhere.",
+  principal: { libelle: "Book a call", href: AUDIT, plein: true } as Bouton,
 };
 
 /* ── les onglets par module ── réf. titre 30 signes dont 9 accentués ;
@@ -158,7 +157,7 @@ export const REGLAGES = {
   fort: "An ERX configured from a conversation.",
   suite:
     "The AI asks the missing questions, then sets up your modules, your VAT, your chart of accounts and your document templates.",
-  bouton: { libelle: "Book a free audit", href: AUDIT, plein: true } as Bouton,
+  bouton: { libelle: "Book a call", href: AUDIT, plein: true } as Bouton,
   cartes: [
     {
       id: "conversation",
@@ -185,13 +184,13 @@ export const DEMARRAGE = {
   surtitre: "Step by step",
   titre: ["Your go-live,", "prepared with you."],
   texte:
-    "Everything starts with a free 30-minute audit. The move then happens in three stages: we bring over your data, your teams start working in the ERX once your accountant has checked the setup, then your custom agents are put in place. The length of each stage is written into your proposal.",
-  bouton: { libelle: "See pricing", href: TARIFS } as Bouton,
+    "It all starts with a one-hour call, on us. Then three stages: we migrate your data, your teams work in the ERX, your custom agents arrive.",
+  bouton: { libelle: "Book a call", href: AUDIT, plein: true } as Bouton,
   cartes: [
     {
       cle: "audit",
-      titre: "The free audit",
-      texte: "30 minutes to review your business and set your price.",
+      titre: "The free call",
+      texte: "One hour to review your business.",
     },
     {
       cle: "documents",
@@ -218,13 +217,13 @@ export const DEMARRAGE = {
 export const MESURE = {
   titre: ["The ERX that does", "the work."],
   texte:
-    "In your ERX, four agents take on the tasks that come back every day. Automations are added in one go, and if a module is missing, we build it.",
+    "Four agents take on the tasks that come back every day. What's missing, we build.",
   volets: [
     {
       id: "quatre-agents",
       titre: "Four agents",
       texte:
-        "Follow-ups, customer requests, supplier invoices, inactive customers: in the morning, what was prepared overnight is waiting for you.",
+        "Follow-ups, customer requests, supplier invoices, inactive customers: in the morning, the night's work is done.",
     },
     {
       id: "metiers",
@@ -258,15 +257,15 @@ export type Colonne = {
 };
 export const OFFRE: Colonne[] = [
   {
-    nom: "Audit",
-    valeur: "30 min",
-    suffixe: "offert",
-    bouton: { libelle: "Book the audit", href: AUDIT, plein: true },
-    lignes: ["Before any commitment", "Your price is set there"],
+    nom: "Call",
+    valeur: "1 h",
+    suffixe: "offerte",
+    bouton: { libelle: "Book a call", href: AUDIT, plein: true },
+    lignes: ["You walk us through your day", "We leave with the next steps"],
     points: [
       "Your business, reviewed with you",
       "The modules and agents you need",
-      "A written proposal, price included",
+      "The first tasks to hand to the agents",
       "The go-live schedule",
     ],
   },
@@ -275,7 +274,7 @@ export const OFFRE: Colonne[] = [
     valeur: "6",
     suffixe: "modules",
     bouton: { libelle: "See pricing", href: TARIFS },
-    lignes: ["Entered once, up to date everywhere", "Monthly, per company"],
+    lignes: ["Entered once, up to date everywhere", "Set up for your business"],
     intertitre: "Your six modules",
     points: ["Sales", "Purchasing", "Inventory", "Banking", "Accounting", "Documents"],
   },
@@ -284,7 +283,7 @@ export const OFFRE: Colonne[] = [
     valeur: "4",
     suffixe: "AI agents",
     bouton: { libelle: "See the four agents", href: AGENTS },
-    lignes: ["The tasks that come back every day", "Ready to review in the morning"],
+    lignes: ["The tasks that come back every day", "Done overnight"],
     intertitre: "Your four agents",
     points: ["Follow-ups", "Customer requests", "Supplier invoices", "Inactive customers"],
   },
@@ -295,21 +294,22 @@ export const OFFRE: Colonne[] = [
     valeur: "4",
     suffixe: "packs",
     bouton: { libelle: "See the packs", href: "/en/tarifs#packs" },
-    lignes: ["Fixed-price setup", "Price written into your proposal"],
-    intertitre: "Ten automations each",
+    lignes: ["Ten automations per pack", "Around a single task"],
+    intertitre: "The four packs",
     points: ["Unpaid invoice follow-ups", "Dormant customers", "Incoming requests", "Supplier invoices"],
   },
   {
     nom: "Custom",
-    valeur: "Quoted",
-    bouton: { libelle: "Book the audit", href: AUDIT, plein: true },
+    valeur: "+1",
+    suffixe: "module",
+    bouton: { libelle: "Book a call", href: AUDIT, plein: true },
     lignes: ["A module you're missing", "We build it"],
     intertitre: "How we go about it",
     points: [
       "Your need, studied with you",
       "A module built for you",
       "Added to your ERX",
-      "Its role and price, written in advance",
+      "Monthly check-in",
     ],
   },
 ];
@@ -326,32 +326,32 @@ export const QUESTIONS = {
     {
       id: "omega",
       q: "What is Omega?",
-      r: "An ERX, made in France. Sales, purchasing, inventory, banking, accounting and documents share the same data. The AI configures it for your business, then agents prepare the repetitive tasks: follow-ups, customer requests, supplier invoices, inactive customers. If a module is missing, we build it.",
+      r: "An ERX, built in France. Sales, purchasing, stock, banking, accounting and documents share the same data. Agents do the repetitive tasks. What's missing, we build.",
     },
     {
       id: "erp",
       q: "How is it different from a traditional ERP?",
-      r: "Omega is an ERX, the name Gartner gave in 2026 to the generation that follows the ERP: an ERP records sales, purchasing and accounting; an ERX also does part of the work. In practice, three things change. Omega replaces your business software and the tools around it. It is set up by our AI models: you describe your business, the AI configures the modules, VAT and chart of accounts, and your accountant checks them. And agents do the repetitive tasks: they act on their own below a threshold you set, and you approve above it.",
+      r: "An ERP stores sales, purchasing and accounting. An ERX also does part of the work: agents do the repetitive tasks. ERX is the name Gartner gave this generation in 2026.",
     },
     {
       id: "outils",
       q: "Do we have to change our tools?",
-      r: "It's your choice. Omega can become your ERX: we then bring over the data from your current software. Or you can start with agents connected to your current tools: your email, your spreadsheets, your accounting software or your customer file.",
+      r: "You choose. Omega installs alongside your tools, or replaces them: we then migrate the data from your current software.",
     },
     {
       id: "installation",
       q: "Who takes care of the installation?",
-      r: "We handle it from start to finish, in three stages: your data is brought over, your teams start working in the ERX, then your custom agents are put in place. The AI configures the ERX from what you describe, and your accountant checks the setup before go-live. The length and conditions of each stage are written into your proposal.",
+      r: "We do, from start to finish, in three stages: your data migrated, your teams in the ERX, then your custom agents. Your accountant checks the setup before go-live.",
     },
     {
       id: "donnees",
-      q: "Where is my data?",
-      r: "In a space reserved for your company, encrypted and hosted in Paris, France. The AI receives only what each task strictly needs. Nothing is reused.",
+      q: "Who stays in control?",
+      r: "You do. Below the threshold you set, the agents act on their own; above it, a person approves. Accounting is always approved. Your data stays in Paris, encrypted.",
     },
     {
       id: "prix",
       q: "How much does the ERX cost?",
-      r: "The ERX is a flat monthly fee per company. Users are unlimited, all six modules are included and everyday AI is included. We take no percentage of what you collect. Setup has a fixed price, written down at signing. The amounts are set during the audit and appear in your proposal.",
+      r: "The price is written in your proposal. The Pricing page explains how it's calculated.",
     },
   ],
 };
@@ -364,13 +364,13 @@ export const APPEL = {
   titre: "Where do we start?",
   cartes: [
     {
-      fort: "With a free 30-minute audit.",
-      texte: "We review your business and set your price with you.",
-      bouton: { libelle: "Book a free audit", href: AUDIT, plein: true } as Bouton,
+      fort: "With a one-hour call, on us.",
+      texte: "You walk us through your day. We leave with the first tasks to hand to the agents.",
+      bouton: { libelle: "Book a call", href: AUDIT, plein: true } as Bouton,
     },
     {
       fort: "Or with pricing.",
-      texte: "The ERX is paid monthly, per company, with no user limit. The price is set at the audit.",
+      texte: "How your price is calculated, on one page.",
       bouton: { libelle: "See pricing", href: TARIFS } as Bouton,
     },
   ],

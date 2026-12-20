@@ -23,7 +23,7 @@ export default function SxClients() {
             </h2>
           </div>
           <p className={"platform-lede"}>
-            {"What changes when follow-ups, invoices and customer requests move to Omega."}
+            {"Follow-ups, invoices, customer requests: here's what changes."}
           </p>
         </header>
         <div className={"ts-grid"}>
@@ -33,7 +33,7 @@ export default function SxClients() {
                 <path d={"M0 30V18C0 8.6 5 2.4 14 0l2.2 4.2C11 6.4 9 9.6 9 14h7v16H0Zm22 0V18C22 8.6 27 2.4 36 0l2.2 4.2C33 6.4 31 9.6 31 14h7v16H22Z"} fill={"currentColor"} />
               </svg>
               <p>
-                {"Every morning, the agent goes through unanswered quotes and overdue invoices, writes a follow-up in your tone and shows it to you. You approve it before it goes out."}
+                {"Every morning, the agent picks up unanswered quotes and overdue invoices and drafts a follow-up in your tone."}
               </p>
             </blockquote>
             <figcaption className={"ts-who"}>
@@ -60,7 +60,7 @@ export default function SxClients() {
           <figure className={"ts-cell ts-quote is-short"} data-gutter-guide={"bottom"}>
             <blockquote>
               <p>
-                {"“The AI does the work below the threshold you set, you approve above it, and every action is logged.”"}
+                {"“The software that does the work.”"}
               </p>
             </blockquote>
             <figcaption className={"ts-who"}>

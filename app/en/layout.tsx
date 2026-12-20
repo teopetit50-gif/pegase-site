@@ -13,7 +13,7 @@ import type { Metadata } from "next";
 
 const TITRE = "Omega.AI | Your whole back office in one ERX";
 const DESCRIPTION =
-  "Omega is an ERX: business software where AI agents prepare your follow-ups, customer replies and invoice entry. Free 30-minute audit.";
+  "Omega brings your back office together, and agents do the recurring work: follow-ups, data entry, filing. A one-hour call, on us.";
 
 export const metadata: Metadata = {
   title: TITRE,

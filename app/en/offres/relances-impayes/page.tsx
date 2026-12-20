@@ -64,9 +64,9 @@ import "@/app/offres/relances-impayes/relances.css";
    framer-motion). L'inclure aurait chargé GSAP et ScrollTrigger pour rien.
    ══════════════════════════════════════════════════════════════════════ */
 
-const TITRE = "Follow-ups · your due dates tracked every morning";
+const TITRE = "Follow-ups · every overdue invoice gets its reminder";
 const DESCRIPTION =
-  "Every morning, an agent rereads the invoice book you already keep and follows up on quotes and invoices in your name. No message goes out without your approval. An Omega system.";
+  "Every morning, the agent follows up on your quotes and invoices in your name, based on each customer's delay and history. An Omega agent.";
 
 export const metadata: Metadata = {
   title: `${TITRE} | Omega.AI`,

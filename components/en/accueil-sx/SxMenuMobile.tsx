@@ -41,13 +41,8 @@ export default function SxMenuMobile() {
         </ul>
         <div className="sx-menu-actions">
           <Button asChild variant="link" className="px-0">
-            <Link href="/en/contact">
-               Talk to the team <ChevronRight className="ms-1 opacity-60" size={16} strokeWidth={2} aria-hidden="true" />
-            </Link>
-          </Button>
-          <Button asChild variant="link" className="px-0">
             <Link href="/en/reserver-un-audit">
-               Get started <ChevronRight className="ms-1 opacity-60" size={16} strokeWidth={2} aria-hidden="true" />
+               Book a call <ChevronRight className="ms-1 opacity-60" size={16} strokeWidth={2} aria-hidden="true" />
             </Link>
           </Button>
           {/* 14/12/2026 — le lien vers l'autre langue */}

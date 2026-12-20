@@ -21,12 +21,12 @@ export default function SxPlateforme() {
               {"Your back office, taken care of."}
               <br />
               <span>
-                {"Every morning, the repetitive tasks are ready."}
+                {"The recurring work is ready every morning."}
               </span>
             </h2>
           </div>
           <p className={"platform-lede"}>
-            {"One workspace for sales, purchasing, inventory, banking and accounting. Agents prepare the follow-ups, enter the invoices and flag what needs a decision. At the start, no message goes out until you have read it. Then you set the threshold below which the agents act on their own."}
+            {"Sales, purchasing, stock, banking and accounting in one place. The agents follow up, enter data and flag what needs a decision."}
           </p>
           <img src={"/logo-pegase.png"} alt={""} aria-hidden={"true"} width={512} height={512} loading={"lazy"} decoding={"async"} className={"platform-intro-logo"} />
         </header>
@@ -53,11 +53,11 @@ export default function SxPlateforme() {
             <article data-platform-panel={"true"} data-gutter-guide={"bottom"} className={"platform-panel"} style={{ "zIndex": "1" } as CSSProperties}>
               <div className={"platform-panel-copy"}>
                 <p>
-                  {"Agents spot unanswered quotes and late invoices, write the follow-ups and flag anything out of the ordinary. You "}
+                  {"Unanswered quotes and late invoices get followed up. You're left with a "}
                   <mark className={"platform-va"}>
-                    {"review a short list"}
+                    {"short list"}
                   </mark>
-                  {" and approve in one click."}
+                  {"."}
                 </p>
               </div>
               <div className={"platform-illustration"} data-gutter-guide={"top"}>
@@ -892,7 +892,7 @@ export default function SxPlateforme() {
                                 {"Supplier"}
                               </dt>
                               <dd>
-                                {"Anne-Marie Roux"}
+                                {"Papeteries Dumas"}
                               </dd>
                             </div>
                             <div>

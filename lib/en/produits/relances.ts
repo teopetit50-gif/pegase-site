@@ -85,19 +85,13 @@ export const HEROS = {
      d'interrogation partir seul à la ligne, et une insécable large
      (U+00A0) l'éloignait visiblement plus que partout ailleurs. */
   chapo:
-    "Unanswered quotes, overdue invoices: every morning, the agent writes each customer's follow-up based on how late they are and their payment history.",
+    "Unanswered quotes, overdue invoices: every morning, the agent follows up with each customer based on their delay and payment history.",
   /* Libellé changé, et c'est la règle 6 qui l'impose : il disait « Créer mon
      compte » et menait à /creer-un-compte, qui n'existe plus. Un bouton qui
      promet un compte et ouvre une prise de rendez-vous serait faux. */
-  boutonPrincipal: { texte: "Book an audit", href: MARQUE.audit },
-  /* 15/09/2026 — le second bouton ouvrait un CLIENT MAIL (mailto:). C'est
-     la même sortie de route que WhatsApp avant le 14/09 : on quitte le
-     site, on ne sait pas si le message part, et rien n'arrive dans le
-     service client. Les trois autres pages produit envoient « Nous
-     écrire » sur /contact ; celle-ci était la dernière à ne pas le
-     faire. L'adresse reste affichée en clair dans la FAQ, pour qui
-     préfère écrire depuis sa propre boîte. */
-  boutonSecondaire: { texte: "Write to us", href: "/en/contact" },
+  boutonPrincipal: { texte: "Book a call", href: MARQUE.audit },
+  /* 19/12/2026 — le second bouton (« Nous écrire ») part : un seul
+     bouton par page, « Réserver un appel ». */
   mention: "One agent",
 } as const;
 
@@ -138,12 +132,12 @@ export const PRINCIPE = {
   sourcil: "You deliver first and invoice afterwards",
   titre: "At 7 am, your follow-ups are already written.",
   chapo:
-    "An overdue invoice waits for someone to find the time to follow up, and that time is often missing. After six months, the follow-up turns into a dispute.",
+    "A late invoice waits for someone to find the time. After six months, the follow-up turns into a dispute.",
   cartes: [
     {
       cle: "relit",
       titre: "You know who owes what",
-      texte: "The agent rereads your invoice book every morning, before writing anything.",
+      texte: "The agent rereads your invoice book every morning.",
       /* PASSE CORRECTRICE — les deux premières puces étaient des groupes
          nominaux, la troisième une phrase : une liste qui change de nature
          en cours de route. Les trois portent maintenant un verbe conjugué,
@@ -160,7 +154,7 @@ export const PRINCIPE = {
     {
       cle: "ecrit",
       titre: "Every follow-up is ready before you arrive",
-      texte: "The message is written before you open your workspace. All that's left is to read it.",
+      texte: "The message is written before you open Omega.",
       /* PASSE CORRECTRICE — « Le ton suit le montant en jeu » / « Et
          l'ancienneté du retard » était UNE phrase coupée en deux chaînes,
          la seconde ouvrant sur « Et » : la scansion pure que la doctrine
@@ -177,7 +171,7 @@ export const PRINCIPE = {
       cle: "arrete",
       titre: "You stay in control",
       texte:
-        "A follow-up only goes out after you've read it.",
+        "Below the threshold you set, the follow-up goes out on its own. Above it, a person approves.",
       /* PASSE CORRECTRICE — « Approuver, corriger ou suspendre » était un
          ternaire d'infinitifs ; la bande de chiffres porte déjà ces trois
          gestes en phrase, donc la puce dit ici la règle et non la liste.
@@ -185,9 +179,9 @@ export const PRINCIPE = {
          posé pour le rythme : il est remplacé par ce que la suspension
          atteint vraiment, y compris les messages déjà préparés. */
       points: [
-        "You correct the text before sending if needed",
-        "Formal notice requires explicit approval",
-        "A suspension cuts off even what's already prepared",
+        "Formal notice always waits for your signature",
+        "A suspension stops even what's ready",
+        "Your data stays in Paris, encrypted",
       ],
     },
   ],
@@ -219,7 +213,7 @@ export const PROTOCOLE = {
     {
       jalon: "D+30",
       etape: "Formal notice prepared",
-      precision: "it waits for your signature and never goes out on its own",
+      precision: "ready to sign",
     },
   ],
   note: "Quotes move faster: D+3, then D+7. A quote that cools off is lost faster than an invoice.",
@@ -246,9 +240,9 @@ export const BENTO = {
      dessous, où la mise en demeure arrive quand même à J+30 si le silence
      continue. Le titre décrit maintenant la règle de gradation elle-même,
      que la frise démontre ligne à ligne, sans rien promettre. */
-  titre: "Firmness steps up a notch when the silence lasts.",
+  titre: "The longer the silence, the firmer the tone.",
   chapo:
-    "First reminder at seven days, while the delay still costs nothing. Formal notice on day thirty, only if the silence continues.",
+    "First reminder at seven days. Formal notice on day thirty, only if the silence continues.",
   cartes: [
     {
       id: "echeancier",
@@ -260,24 +254,24 @@ export const BENTO = {
          manquait, pas le vocabulaire. */
       titre: "Your receivables stay up to date",
       texte:
-        "Each line shows the customer, the amount due and the days overdue, updated at every reread. You read your real receivables without having to keep track of them.",
+        "Customer, amount due, days late: you see the real outstanding balance without tracking it yourself.",
     },
     {
       id: "escalade",
       titre: "A payment stops the sequence",
       texte:
-        "The invoice book is reread before every message. A payment received the day before stops the sequence before the next message.",
+        "A payment received the day before stops the next follow-up.",
     },
     {
       id: "ton",
       titre: "The tone adapts to each customer",
       texte:
-        "Each message takes into account the amount, the delay and the step reached. A first reminder doesn't read like a formal notice.",
+        "Amount, delay, step: a first reminder doesn't read like a formal notice.",
     },
     {
       id: "journal",
       titre: "Every message leaves a trace",
-      texte: "Every message is dated and archived. The day a customer claims they received nothing, the proof is there.",
+      texte: "The day a customer says they never received anything, the proof is there.",
     },
   ],
 } as const;
@@ -327,7 +321,7 @@ export const ECRANS = {
       alt: "The Cash flow screen: the aged balance of receivables, by age bracket, with the average payment time.",
     },
   ],
-  preuves: ["No tool to replace", "You decide what goes out on its own", "Data hosted in Paris"],
+  preuves: ["Your tools kept", "One message per customer", "Outstanding balance up to date every morning"],
 } as const;
 
 /* Bande d'indicateurs. Quatre chiffres qui sont des FAITS DE CONCEPTION,
@@ -369,22 +363,17 @@ export const FRANCE = {
   sourcil: "Where this agent comes from",
   titre: "A French product",
   chapo:
-    "The day something goes wrong, you want to know who answers you, in what language and under what law.",
+    "The day something goes wrong, you know who answers you.",
   points: [
     {
       titre: "Designed and developed in France",
       texte:
-        "The agent is developed in France, by our own team.",
-    },
-    {
-      titre: "Your data is stored in Paris, France",
-      texte:
-        "An encrypted space, reserved for your company. The agent only takes what it needs, never your whole invoice book.",
+        "By our own team.",
     },
     {
       titre: "Support is provided in French",
       texte:
-        "Your questions are handled by the team that installed the agent for you.",
+        "By the team that installed the agent at your company.",
     },
     {
       titre: "Billing in euros, French law",
@@ -412,15 +401,15 @@ export const QUESTIONS = {
       items: [
         {
           q: "What if a customer pays between two follow-ups?",
-          r: "The agent rereads your invoice book before every action. A recorded payment stops the sequence: a customer who has paid isn't followed up.",
+          r: "The agent rereads your invoice book before every action. A customer who has paid is not followed up.",
         },
         {
           q: "Who writes the messages?",
-          r: "Message templates are written with you at installation, then adapted by the agent to each case. The tone stays yours.",
+          r: "We write the templates with you during installation. The agent adapts them to each case. The tone stays yours.",
         },
         {
           q: "Could my customers take it badly?",
-          r: "Rarely. A polite reminder at seven days goes down better than an irritated call after six months of silence. The message uses the tone chosen with you at installation.",
+          r: "Rarely. A polite reminder at seven days goes over better than an irritated call after six months of silence.",
         },
       ],
     },
@@ -430,33 +419,29 @@ export const QUESTIONS = {
       items: [
         {
           q: "Can I exclude certain customers?",
-          r: "Yes. Public bodies, key accounts, personal relationships: you set the exclusion list at installation and change it whenever you like. Only you can bring a contact back in.",
+          r: "Yes. Public bodies, key accounts, personal relationships: you set the list and change it whenever you want.",
         },
         {
           q: "Do I need to change invoicing software?",
-          r: "No. The agent reads the spreadsheet or software where your invoicing already lives, with your columns. It also works in the Omega ERX, if you choose it. Nothing to migrate.",
+          r: "No. Omega installs alongside and reads your billing, with your columns. You keep your software.",
         },
         {
           q: "Someone on our team already handles this.",
-          r: "They stay in control: the agent prepares the follow-ups, they read and send them. They no longer have to keep the list of who owes what by hand.",
+          r: "Their role stays the same. They no longer have to track who owes what, or write every follow-up.",
         },
       ],
     },
     {
       id: "cadre",
-      titre: "Framework",
+      titre: "In practice",
       items: [
         {
-          q: "Where does my data go?",
-          r: "Into an encrypted space, reserved for your company and hosted in Paris, France. To write a message, the agent only sends the model what's strictly necessary: one customer, one invoice, one history.",
+          q: "Which channel do the follow-ups go out on?",
+          r: "By email, WhatsApp or mail, depending on the channel chosen for each customer. Every follow-up includes the reference and the amount due.",
         },
         {
-          q: "Can a message go out without me?",
-          r: "Only if you decide so. At the start, you approve, correct or suspend each message. Then you set the threshold below which a follow-up goes out on its own. Formal notice always requires explicit approval.",
-        },
-        {
-          q: "What does it cost?",
-          r: "Setting up the Unpaid invoice follow-ups pack has a fixed price, depending on the number of automations chosen: 3, 6 or all 10. This price is set during the audit and written into your proposal. You pay a deposit on signing, then the balance on the day your teams start working in the ERX.",
+          q: "How much does the pack cost?",
+          r: "Its price is written in your proposal. The Pricing page explains how it's calculated.",
         },
       ],
     },
@@ -472,9 +457,9 @@ export const QUESTIONS = {
    en plus un encours qui « se relance tout seul », ce que la page passe
    dix sections à démentir. */
 export const CLOTURE = {
-  titre: "The money you're owed won't come in on its own.",
+  titre: "Money owed doesn't come in on its own.",
   chapo:
-    "Start from the spreadsheet you already keep: the agent rereads it every morning and prepares the day's follow-ups.",
+    "It all starts with a one-hour call, on us. We start from what you already have.",
   /* Même reroutage que le bouton du héros. */
-  bouton: "Book an audit",
+  bouton: "Book a call",
 } as const;

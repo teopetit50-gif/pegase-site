@@ -96,7 +96,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/en/tarifs" },
   title: "Pricing | Omega.AI",
   description:
-    "Omega's price is set at the audit, on your numbers: a flat monthly fee per company, unlimited users and everyday AI included, plus a fixed-price setup. Free 30-minute audit.",
+    "A monthly flat fee per company, unlimited users and everyday AI included, and an installation at a fixed price. The amounts are written in your proposal.",
 };
 
 /* 03/09 (relecture de la formule annuelle) — la page disait encore
@@ -136,73 +136,75 @@ const FAQ_TARIFS: { q: string; r: string[] }[] = [
      Teo : « tout remplacer »). Plus d'agent à 199 € par mois, plus de
      forfait ni de recharges. Le prix de la pièce n'est pas écrit : il se
      fixe à l'audit (Teo, 27/11). L'ERP s'écrit « ERX », comme dans le deck. */
+  /* 19/12/2026 — réponses resserrées à la manière de Scale AI : une ou
+     deux phrases, une affirmation nette pour finir. Les faits ne changent
+     pas ; « l'audit de 30 minutes » devient l'appel d'une heure, offert. */
   {
     q: "How much does Omega cost?",
     r: [
-      "The ERX is a flat monthly fee per company, and setup has a fixed price. The fee doesn't depend on how many people use the ERX, and everyday AI is included.",
-      "The amounts are set during the audit, which is free. You then receive a written proposal, price included, before you commit to anything.",
+      "The ERX is paid through a monthly flat fee per company, unlimited users and everyday AI included. The installation has a fixed price.",
+      "We set the amounts based on your numbers. You receive them in writing, before you commit to anything.",
     ],
   },
   {
     q: "Why is no price shown?",
     r: [
-      "Two companies of the same size have neither the same tasks nor the same volumes, so a published price would be right for neither of them.",
-      "So we work out your price from your numbers, during the audit, and you receive it in writing before you commit to anything.",
+      "Two companies of the same size have neither the same tasks nor the same volumes.",
+      "So your price is calculated on your numbers, and you receive it in writing.",
     ],
   },
   {
     q: "What's in a pack?",
     r: [
-      "Ten automations around a single task. There are four packs: unpaid invoice follow-ups, dormant customers, incoming requests and supplier invoices.",
-      "You choose 3, 6 or all 10. You can start with a single pack, or even three automations, and add more later. A need outside these four packs is custom-built, on quote.",
+      "Ten automations around a single task: unpaid invoice follow-ups, dormant customers, incoming requests or supplier invoices.",
+      "You take 3, 6 or all 10, and add more later. A need outside these four packs is custom-built, on quote.",
     ],
   },
   {
     q: "Is AI included in the price?",
     r: [
-      "Yes for everyday AI: the AI your teams use inside the ERX is part of the fee.",
-      "The price of the work done by the agents you choose is written into your proposal. Before signing, our AI can analyze your files and data: the setup price then becomes firm. The price of this analysis is written into your proposal, and it is refunded if you sign the quote within three months.",
+      "Yes: everyday AI is part of the flat fee.",
+      "The agent work you choose is priced in your proposal. Analyzing your files before signing makes the installation price firm; it's refunded if you sign within three months.",
     ],
   },
   {
     q: "How is the ERX billed?",
     r: [
-      "It is billed as a flat monthly fee per company. Users are unlimited, all six modules are included, and we take no percentage of what you collect.",
-      "Each user has their own account, so you know who approved each invoice. 50 GB of documents are included; beyond that, storage is billed in blocks of 25 GB, at the price written into your proposal.",
+      "Through a monthly flat fee per company. Unlimited users, six modules included, no percentage on your receipts.",
+      "50 GB of documents are included. Beyond that, storage is billed in 25 GB blocks, at the price written in your proposal.",
     ],
   },
   {
     q: "What are the payment terms?",
     r: [
-      "The payment method, card or SEPA direct debit, is registered on a secure page. You pay a deposit on signing: it covers the on-site audit. The balance of the setup is paid on the day your teams start working in the ERX.",
-      "The ERX is billed monthly, at the fee written into your proposal. The fixed setup price is paid in two installments. Prices exclude tax; VAT is added at the applicable rate.",
+      "Card or SEPA direct debit, saved on a secure page. A deposit at signing covers the on-site audit; the installation balance is paid the day your teams start working in the ERX.",
+      "The ERX is billed monthly. Prices exclude tax, VAT added at the applicable rate.",
     ],
   },
   {
     q: "What does installing a pack include?",
     r: [
-      "Configuration of the chosen automations by our builder agents, your approval rules before sending, connection of your tools and go-live. The timeline is written into your proposal, in three stages. The installation meeting is held with you, by video call.",
-      "A specific connection, such as uncommon software or a transfer of historical data, is priced in the quote before any commitment. Never during the project.",
+      "Setting up the automations you choose, setting your send threshold, connecting your tools and going live. The timeline is written in your proposal, in three stages.",
+      "A specific connection or a history migration is priced before you commit to anything. Never mid-project.",
     ],
   },
   {
     q: "What happens if the offer isn't right for us?",
     r: [
-      "You receive the full export of your data, free of charge.",
-      "For the ERX, the exit terms are written into your quote, before any commitment.",
+      "You receive the full export of your data, free of charge. The ERX exit terms are written in your quote, before you commit to anything.",
     ],
   },
   {
     q: "Does the Chèque TIC grant apply here?",
     r: [
-      "The Chèque TIC, run by the Guadeloupe Region, can fund part of a digital project for eligible businesses registered there. It covers the setup, not the subscription. We check your eligibility at the audit and, if an application makes sense, we prepare it with you.",
+      "The Chèque TIC, funded by the Guadeloupe Region, can cover part of the installation, not the subscription. If you qualify, we prepare the application with you.",
     ],
   },
   {
-    q: "Several departments approve on our side: is the price worked out the same way?",
+    q: "Several departments approve at our company: does the price change?",
     r: [
-      "Yes for the ERX: the fee is the same whatever the number of departments. What changes is the setup: when reception, accounting and operations each approve within their own scope, there are as many sets of rules to write as there are departments.",
-      "You start with a longer audit: we record your volumes department by department, and the quote follows from that. The first two formats are free.",
+      "The ERX flat fee stays the same. The installation includes one set of rules per approving department.",
+      "We measure your volumes department by department, and the quote follows from that.",
     ],
   },
 ];
@@ -226,7 +228,7 @@ const CHIFFRAGE: Regle[] = [
   {
     titre: "The ERX is priced per company",
     texte:
-      "You pay a flat monthly fee per company. Users are unlimited, and everyday AI is included. The amount is written into your proposal.",
+      "A monthly flat fee per company. Unlimited users, everyday AI included.",
     points: [
       "All six modules included",
       "No percentage of what you collect",
@@ -235,7 +237,7 @@ const CHIFFRAGE: Regle[] = [
   {
     titre: "Setup has a fixed price",
     texte:
-      "Its price is written down at signing and is never counted in hours. You pay a deposit on signing, which covers the on-site audit, then the balance on the day your teams start working in the ERX.",
+      "Written at signing, never counted in hours. A deposit at signing, the balance the day your teams start working in the ERX.",
     points: [
       "Installed by our builder agents",
       "Setup may qualify for the Chèque TIC grant, run by the Guadeloupe Region",
@@ -244,13 +246,13 @@ const CHIFFRAGE: Regle[] = [
   {
     titre: "Everyday AI is included",
     texte:
-      "The AI your teams use every day in the ERX is part of the fee. The price of the work done by the agents you choose is written into your proposal.",
+      "It's part of the flat fee. The agent work you choose is priced in your proposal.",
     points: [],
   },
   {
     titre: "A firm price before signing",
     texte:
-      "The audit sets your fee and the price of your setup. Our AI then analyzes your files and data: the quote becomes firm.",
+      "We set your flat fee and your installation based on your numbers. After analyzing your files, the quote becomes firm.",
     points: [
       "This analysis is refunded if you sign within three months",
       "Custom work is priced in the quote, before any commitment",

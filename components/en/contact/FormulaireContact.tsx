@@ -129,7 +129,7 @@ export default function FormulaireContact() {
         </div>
         <h2 className="r-h4 mt-5">Message sent.</h2>
         <p className="mt-3 max-w-[54ch] text-[15px] leading-[24px] text-[#3d3d3d]">
-           We&apos;ll reply within two business days, often sooner, at{" "}
+           We&apos;ll reply to{" "}
           <span className="font-semibold text-[#050505]">{c.email.trim()}</span>
           {c.telephone.trim() ? ", or on WhatsApp if you prefer" : ""}.
         </p>
@@ -143,7 +143,7 @@ export default function FormulaireContact() {
   return (
     <form onSubmit={envoyer} noValidate className="ap-carte">
       <h2 className="r-h4">Write to us</h2>
-      <p className="ap-sous">Reply within two business days, often the same day</p>
+      <p className="ap-sous">Reply by email</p>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <div>

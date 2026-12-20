@@ -5,6 +5,10 @@ import type { VueSchema } from "@/components/schema/Schema";
 
 /* ══════════════════════════════════════════════════════════════════════
    /erx — « Un ERP range. Un ERX exécute. » : les textes (12/12/2026)
+   19/12/2026 — réécrits à la manière de Scale AI (décision de Teo) :
+   titres courts affirmés, « nous » qui agit, une ou deux phrases sous
+   chaque titre, la rassurance dite une seule fois (le bloc « Vous gardez
+   la main »), un seul bouton : « Réserver un appel ».
 
    Teo : « reprendre le design, mais changer tout l'intérieur […] un ERX,
    quoi. Et cette idée-là, essayer de la vendre au mieux », avec les mots
@@ -64,8 +68,8 @@ export const HEROS = {
      phrase garde son sujet sur sa ligne, à toutes les largeurs. */
   titre: "An ERP stores. An ERX executes.",
   chapo:
-    "An ERP puts your customers, invoices and stock in one piece of software. You still have to open it every day to follow up, enter and file. An ERX takes care of that: when an invoice is ten days late, the follow-up is already written, the invoice attached, and only your click is missing. The X stands for execution.",
-  bouton: "Book an audit",
+    "Your software holds your customers, your invoices and your stock. Omega also does the recurring work: follow-ups, data entry, filing. We install it at your company and follow up every month.",
+  bouton: "Book a call",
   legende: "What you find when you open the software in the morning (sample data).",
   /* deux vues du logiciel actuel, peintes dans outils/ecrans-erx (plans
      `hero-aujourdhui` et `hero-boite`), données d'exemple (2160 × 1262) ;
@@ -92,23 +96,23 @@ export const HEROS = {
    (l'ERP le règle), puis il reste à faire le travail (l'ERX le prend).
    Aucun chiffre : le constat n'en a pas besoin. */
 export const ENONCE_0 = {
-  titre: "Everything is in the software. The work still has to be done.",
+  titre: "Everything is in the software. Nothing happens on its own.",
   paragraphes: [
-    "In most companies, invoices are in one piece of software, stock in another and the rest in a spreadsheet. To find out whether a customer has paid, you open three windows. An ERP solves that problem: everything is in one place.",
-    "Another one remains. Once the data is together, someone still has to follow up with the customer, enter the bank fees from the statement, rename the delivery note received by email, rebuild the morning spreadsheet. Often the same steps, every day, at the same time.",
-    "Your software already knows which invoices are late and which orders have arrived. It does nothing with that until someone comes looking. An ERX puts it to use: it prepares the follow-up, the message to the customer, the entry.",
+    "Your customers, your invoices and your stock are in one place.",
+    "Follow-ups, data entry and filing are still done by hand.",
+    "Every day, the same tasks, by the same people.",
   ],
 };
 
 /* ── 2. énoncé 1 ───────────────────────────────────────────────────── */
 export const ENONCE_1 = {
-  titre: "The software first, the agents on top.",
+  titre: "The software first. The agents on top.",
   paragraphes: [
-    "An ERX is first of all an ERP: the software that holds your customers, orders, invoices and stock. On top of it, agents read that data throughout the day and prepare what needs to be done with it.",
-    "Take a follow-up. Until now, someone looked for late invoices, wrote to the customer, attached the PDF and sent it. With an ERX, the follow-up for the customer who has owed you €1,840 for ten days is ready when you arrive, invoice attached. You read it, change a sentence if needed, and it goes out.",
-    "Until you click, the follow-up stays a draft. Once sent, it goes into the log: the date, the agent that prepared it, the decision, the recipient.",
+    "Omega handles your sales, purchasing, stock, banking, accounting and documents.",
+    "Agents read this data all day and do the recurring work.",
+    "The follow-up for the late customer is ready before you arrive, invoice attached.",
   ],
-  /* peint (outils/ecrans-erx, `enonce-logiciel`) : le logiciel, et ce
+  /* l'écran du logiciel, avec ce
      que les agents y ont préparé */
   ecran: E(
     "enonce-logiciel",
@@ -138,7 +142,7 @@ export const SCHEMA: { titre: string; nom: string; vues: VueSchema[] } = {
     {
       id: "erp",
       onglet: "With an ERP",
-      phrase: "The ERP brings your data together. Three tasks still end up being done by hand.",
+      phrase: "Your data is in one place. The work is still to be done.",
       description:
         "Diagram. Your business software brings everything together. Three dotted lines come out of it, an export, a copy-paste and a re-entry, to three tasks done by hand: follow-ups one by one, the morning spreadsheet rebuilt, documents renamed and filed.",
       source: LOGICIEL,
@@ -154,7 +158,7 @@ export const SCHEMA: { titre: string; nom: string; vues: VueSchema[] } = {
     {
       id: "erx",
       onglet: "With an ERX",
-      phrase: "The three tasks are ready when you arrive. All that's left is to review and send.",
+      phrase: "The work is ready when you arrive.",
       description:
         "Diagram. The same business software gives its data to the agents. The agents prepare each task and wait for your approval before sending. Three tasks come out prepared: your follow-ups ready to approve, your spreadsheet updated every morning, your documents filed on arrival.",
       source: LOGICIEL,
@@ -178,9 +182,9 @@ export const SCHEMA: { titre: string; nom: string; vues: VueSchema[] } = {
 
 /* ── 3. survol ─────────────────────────────────────────────────────── */
 export const SURVOL = {
-  avant: "Four moments in a day with an ERX:",
+  avant: "A day with Omega:",
   lien: "Talk to us",
-  bouton: "Book an audit",
+  bouton: "Book a call",
   /* bas = l'image dans le flux. Rapports du modèle : 1800 × 1440,
      1800 × 1586, 1800 × 1500, 1800 × 1440. Le modèle pose une vignette
      par-dessus deux de ses écrans (`dessus`) ; ici chaque scène tient
@@ -231,7 +235,7 @@ export const SURVOL = {
 
 /* ── 4. carrousel ──────────────────────────────────────────────────── */
 export const CARROUSEL = {
-  titre: "Eight typical situations",
+  titre: "What changes, role by role",
   etiquette: "Typical situation",
   lien: "Talk to us",
   /* chaque carte : la situation, telle qu'elle se dit en rendez-vous ;
@@ -302,7 +306,7 @@ export const ACCORDEON = {
     {
       titre: "You decide what goes out on its own",
       texte:
-        "A follow-up or a message to a customer goes out on its own below the threshold you set. Above it, it stays a draft until the authorized person on your side approves it. An accounting entry is always approved. The log keeps every message sent: the date, the agent, the decision, the recipient.",
+        "Below the threshold you set, the send goes out on its own. Above it, a person approves. Accounting is always approved.",
       lien: { texte: "Where your data lives", href: DONNEES },
       ecran: E(
         "garantie-validation",
@@ -314,7 +318,7 @@ export const ACCORDEON = {
     {
       titre: "The agent says why",
       texte:
-        "Every proposal comes with its reason: the invoice ten days overdue, the order received this morning, the matching line on the statement. The documents are attached. You see what the agent read, and you correct it before sending.",
+        "Every action comes with its reason and its documents.",
       lien: { texte: "Talk to us", href: AUDIT },
       ecran: E(
         "garantie-pourquoi",
@@ -326,7 +330,7 @@ export const ACCORDEON = {
     {
       titre: "Automation comes next",
       texte:
-        "At the start, the threshold is zero: you review everything. Then you set it task by task, and messages that stay below it go out on their own. The rest keeps waiting for your approval.",
+        "At first, you review everything. Then you automate task by task.",
       lien: { texte: "Talk to us", href: AUDIT },
       ecran: E(
         "garantie-automatisation",
@@ -338,7 +342,7 @@ export const ACCORDEON = {
     {
       titre: "Your data in Paris",
       texte:
-        "Your data is stored in Paris, France, or on your own servers. Connections are encrypted, and so is data at rest. Our model providers do not train their models on your data, neither inputs nor outputs: it's written into our contracts.",
+        "Your data is stored in Paris, France, or on your servers. It's encrypted and never used to train a model.",
       lien: { texte: "Where your data lives", href: DONNEES },
       ecran: E(
         "garantie-donnees",
@@ -355,19 +359,15 @@ export const ACCORDEON = {
    voisine (`renvoi` : un lien dans la phrase, seul ajout au composant du
    modèle). */
 export const ENONCE_2 = {
-  titre: "First, you tell us about your day.",
+  titre: "It all starts with a call. One hour, on us.",
   paragraphes: [
-    "Everything starts with an audit. You tell us how you work: who opens the software in the morning, what gets copied into a spreadsheet, what gets followed up from memory, what gets filed by hand. We listen, we look at your screens with you, and we leave with the list of what is still done by hand.",
-    "From that list, we choose the first tasks to hand over to the agents: the ones that come back every day and take the most time. For each one, you see what the agent will prepare, from which data, and what you will have to review.",
+    "You walk us through your day.",
+    "We leave with what's still done by hand and the first tasks to hand to the agents.",
   ],
   renvoi: {
-    avant:
-      "One question remains, which the audit settles with you: put the agents on top of the software you already have, or change software. Both paths are described on the page ",
-    lien: { texte: "Keep your software, or replace it", href: CHEMINS },
-    apres: ".",
+    avant: "",
+    lien: { texte: "Keep your software or replace it", href: CHEMINS },
+    apres: " : we discuss it on the call.",
   },
-  boutons: [
-    { texte: "Book an audit", href: AUDIT },
-    { texte: "Where your data lives", href: DONNEES },
-  ],
+  boutons: [{ texte: "Book a call", href: AUDIT }],
 };

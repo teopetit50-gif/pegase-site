@@ -135,7 +135,7 @@ const PACKS: Pack[] = [
     automatisations: [
       "Email intake",
       "WhatsApp intake",
-      "Reply in under a minute",
+      "Replies at any hour",
       "Replies drawn from your database",
       "Requests sorted by urgency",
       "Appointments in the calendar",
@@ -233,7 +233,7 @@ export default function Packs() {
         disposition="centre"
         pastille="Automation packs"
         titre="Choose your pack."
-        chapo="Four packs of ten automations. In each one, you take 3, 6 or all 10. The packs chosen and their price are written into your proposal."
+        chapo="Four packs of ten automations. You take 3, 6 or all 10; your packs and their price are written in your proposal."
       />
 
       <div className="pk">
@@ -298,7 +298,7 @@ export default function Packs() {
             </AnimatePresence>
             <div className="pk-actions">
               <Bouton href="/en/reserver-un-audit" plein>
-                 Book an audit </Bouton>
+                 Book a call </Bouton>
               <Link href={pack.href} className="pk-detail">
                  See the pack {pack.nom.toLowerCase()}
                 <ArrowUpRight aria-hidden />

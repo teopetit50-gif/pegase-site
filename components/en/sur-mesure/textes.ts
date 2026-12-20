@@ -41,8 +41,8 @@ export const HERO = {
   pastille: "Custom software",
   titre: "The way you work becomes your software.",
   texte:
-    "You copy yesterday's sales every morning, you spot stockouts too late, your quotes go without follow-up. Tell us how you work once: we put it into your software, with your rules.",
-  audit: "Book an audit",
+    "The spreadsheet copied every morning, stockouts spotted too late, quotes never followed up. Tell us how you work: we put it in your software.",
+  audit: "Book a call",
   methode: "See the method",
   signature: "You don't have to write any specifications",
 };
@@ -86,7 +86,7 @@ export const ECRANS: Ecran[] = [
     id: "relance", accentClass: "bg-emerald-500", name: "Quote follow-ups", role: "Unanswered quotes, follow-up prepared",
     equipe: "Sales", location: "Your business software", sujet: "Topic no. 11", reponse: "Gets added",
     lastInteraction: "2 h ago", glyphe: `${G}/relance.svg`, fil: "6 unanswered quotes",
-    summary: "Six quotes have been unanswered for seven days. For each one, the follow-up is written with your usual wording. You read it, then it goes out.",
+    summary: "Six quotes have gone unanswered for seven days. Each follow-up is written with your usual wording.",
     upcoming: { title: "Follow-ups to approve", dateLine: "Mon, Dec 8, 9:00 am", day: "LUN", date: "08" },
     reglage: { step: 2, label: "Delay set to seven days", total: 9 },
     activities: [
@@ -151,25 +151,25 @@ export const LU = {
 /* Les trois points de départ. Aucun prix : chacun est chiffré à l'audit. */
 export const FORMULES = {
   titre: "You choose where to start",
-  sous: "A module, custom software alongside yours, or your whole software: every starting point is priced at the audit.",
+  sous: "A module, a piece of software alongside yours, or your whole software.",
   renvoi: { avant: "Keep your software or replace it: both paths are compared on the page", label: "Keep or replace", href: "/en/garder-ou-remplacer" },
-  prix: "Priced at the audit",
-  prixSous: "based on your summary",
+  prix: "Custom",
+  prixSous: "built on your summary",
   repere: "No migration",
   plans: [
     {
-      id: "module", name: "A module", cta: "Book an audit",
+      id: "module", name: "A module", cta: "Book a call",
       pour: "To handle one specific request, without touching the rest.",
       lignes: [
         "One topic from your summary, handled end to end",
         "Connected to your current business software",
         "Your rules, your words, your document templates",
-        "You review every message before it's sent",
+        "Adjustments continued with use",
         "Installed by us, support included",
       ],
     },
     {
-      id: "a-cote", name: "Alongside yours", cta: "Book an audit", popular: true,
+      id: "a-cote", name: "Alongside yours", cta: "Book a call", popular: true,
       pour: "Custom software placed alongside your business software, which stays in place.",
       lignes: [
         "Several topics brought together in one piece of software",
@@ -180,14 +180,14 @@ export const FORMULES = {
       ],
     },
     {
-      id: "tout", name: "Your whole software", cta: "Book an audit",
+      id: "tout", name: "Your whole software", cta: "Book a call",
       pour: "Your business software replaced by a single one, built around the way you work.",
       lignes: [
         "Sales, purchasing, inventory, banking and accounting",
         "Your custom requests in the same software",
         "Your customers, items and open invoices brought over",
         "One place for the whole company",
-        "Data hosted in Paris, France",
+        "Monthly check-in",
       ],
     },
   ],
@@ -201,18 +201,18 @@ export const FAQ: { titre: string; sous: string; aria: string; categories: { id:
   aria: "Question categories",
   categories: [
     { id: "methode", label: "The method", onglet: "Method", items: [
-      { question: "Who writes the specifications?", answer: "We do. You tell us how you work in your own words, and we send it back to you in writing, as numbered topics. You correct what's wrong: “11 is wrong” is enough. This corrected summary serves as the specifications." },
-      { question: "Do we need to prepare anything before the meeting?", answer: "No. Come with what's on your mind, even in no particular order. A spreadsheet you keep rebuilding, a message you keep retyping, a screenshot: that's enough to start." },
-      { question: "What if my request doesn't exist anywhere?", answer: "It gets built. What exists only at your company is built on the same foundation as everything else and arrives in the same software. You read it first in the summary, then in the proposal, before anything is built. Examples of what gets built are described on the page", lien: { href: "/offres/sur-mesure", label: "Custom work in detail" } },
+      { question: "Who writes the specifications?", answer: "We do. You tell us how you work, we give it back to you in writing, as numbered topics. This corrected summary serves as the specification." },
+      { question: "Do we need to prepare anything before the meeting?", answer: "No. Come with what you have in mind, even if it's messy. A spreadsheet you keep redoing is enough to start." },
+      { question: "What if my request doesn't exist anywhere?", answer: "It gets built, on the same foundation as the rest, in the same software. Examples are described on the page", lien: { href: "/offres/sur-mesure", label: "Custom work in detail" } },
     ] },
     { id: "logiciel", label: "Your software", onglet: "Software", items: [
-      { question: "Do I have to change software?", answer: "No. A module or custom software sits alongside your business software, which stays in place. You can also choose to replace it. Both paths are compared on the page", lien: { href: "/en/garder-ou-remplacer", label: "Keep or replace" } },
-      { question: "What happens when my organization changes?", answer: "You tell us, and the change is handled like any other request. Rules also adjust with use: what your teams notice after go-live is taken on board." },
-      { question: "Who approves what goes out to my customers?", answer: "You, or the person you designate. At the start, everything goes through them. Then you set the threshold below which a follow-up or a message goes out on its own." },
+      { question: "Do I have to change software?", answer: "No. Omega installs alongside your business software, which stays in place. You can also replace it. Both paths are compared on the page", lien: { href: "/en/garder-ou-remplacer", label: "Keep or replace" } },
+      { question: "What happens when my organization changes?", answer: "You tell us, and we adjust. What your teams notice in use is taken into account." },
+      { question: "Who approves what goes out to my customers?", answer: "You do. Below the threshold you set, a message goes out on its own; above it, the person you designate approves. Your data stays in Paris, France." },
     ] },
-    { id: "prix", label: "Price and data", onglet: "Price", items: [
-      { question: "How much does it cost?", answer: "The price depends on what you ask for: a setting, an addition and something built are not the same amount of work. It is priced at the audit, based on your summary, and you read it in writing before committing." },
-      { question: "Who owns what is built, and where is my data?", answer: "Your data stays yours: it is hosted in Paris, France, or on your own servers, and you can export it or have it deleted on request. Your automations export as readable files, with no proprietary format. Ownership and handover terms for what is built for you are set in the quote, before anything is built. Details are on the page", lien: { href: "/en/vos-donnees", label: "Where your data goes" } },
+    { id: "prix", label: "Price and ownership", onglet: "Price", items: [
+      { question: "How much does it cost?", answer: "It depends on what you ask for: a setting, an addition and a build aren't the same amount of work. The price is written in your proposal." },
+      { question: "Who owns what gets built?", answer: "Your data stays yours and exports on request. Your automations export as readable files, with no proprietary format. The details are on the page", lien: { href: "/en/vos-donnees", label: "Where your data goes" } },
     ] },
   ],
 };

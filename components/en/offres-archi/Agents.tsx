@@ -27,7 +27,7 @@ const PAQUETS = [
     icone: Bell,
     titre: "Follow-ups",
     href: "/en/offres/relances-impayes",
-    lignes: ["Quote follow-ups", "Overdue invoice follow-ups", "Escalation by amount", "Approval before sending"],
+    lignes: ["Quote follow-ups", "Overdue invoice follow-ups", "The tone follows the delay", "The invoice attached"],
   },
   {
     icone: Users,

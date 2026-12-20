@@ -36,9 +36,6 @@ export function Heros() {
             </p>
             <div className="flex flex-wrap gap-4">
               <Bouton href={HERO.principal.href}>{HERO.principal.libelle}</Bouton>
-              <Bouton href={HERO.secondaire.href} variante="secondaire">
-                {HERO.secondaire.libelle}
-              </Bouton>
             </div>
             <p className="mt-8 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-500">
               <span className="a-marque size-4" aria-hidden="true" />

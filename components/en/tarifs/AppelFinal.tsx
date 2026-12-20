@@ -20,7 +20,6 @@ import {
   jourGpLabel,
   type Agenda,
 } from "@/lib/en/creneaux";
-import { lienContact } from "@/lib/en/reservation";
 import { useMonde } from "@/components/en/tarifs/monde";
 import { GRANDE_STRUCTURE } from "@/lib/en/paliers";
 
@@ -176,15 +175,15 @@ export default function AppelFinal() {
      pastille et liseré d'encre. Textes inchangés. */
   return (
     <Appel
-      pastille="Audit"
-      titre={devis ? GRANDE_STRUCTURE.appel.titre : "Your price, before you sign."}
+      pastille="Call"
+      titre={devis ? GRANDE_STRUCTURE.appel.titre : "It all starts with a call. One hour, on us."}
       chapo={
         <span key={devis ? "structure" : "pme"} className="rv-fondu block">
           {devis ? (
             GRANDE_STRUCTURE.appel.chapo
           ) : (
             <>
-               In 30 minutes, we go over who does what, with which software, and the volume to handle. You then receive, in writing, the scope, your price and the go-live schedule. The audit is free, and no data is recorded on this page. </>
+               You walk us through your day. You then receive, in writing, the scope, your price and the go-live schedule. </>
           )}
         </span>
       }
@@ -246,7 +245,7 @@ export default function AppelFinal() {
                       <span className="num">{heureGp(creneaux[creneaux.length - 1])}</span>, Guadeloupe time.{" "}
                       {devis
                         ? GRANDE_STRUCTURE.appel.jour
-                        : "Book the audit to hold one of them."}
+                        : "Book the call to reserve one of them."}
                     </>
                   )}
                 </p>
@@ -258,10 +257,10 @@ export default function AppelFinal() {
           </div>
 
           <Bouton href={devis ? GRANDE_STRUCTURE.href : "/en/reserver-un-audit"} icone="calendrier">
-            {devis ? GRANDE_STRUCTURE.cta : "Book an audit"}
+            {devis ? GRANDE_STRUCTURE.cta : "Book a call"}
           </Bouton>
-          <Bouton href={lienContact("avant")} icone="chevron">
-             Write to us </Bouton>
+          {/* 19/12 : « Nous écrire » part d'ici, un seul bouton par bloc ;
+              il reste sous la FAQ, juste en dessous */}
 
           {/* 15/09 (soir) — LE PIED EST RETIRÉ. Il renvoyait à /installation
               « pour qui a déjà fait son audit » ; ce parcours-là demande une

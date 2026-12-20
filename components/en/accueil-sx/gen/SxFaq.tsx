@@ -27,7 +27,7 @@ export default function SxFaq() {
             </h2>
             <div className={"faq-aside"}>
               <p>
-                {"A question we haven't covered? The team that builds Omega will be glad to answer it."}
+                {"Another question? Write to us."}
               </p>
               <Button asChild variant={"link"}>
                 <Link href={"/en/contact"}>
@@ -54,7 +54,7 @@ export default function SxFaq() {
             <div className={"faq-panel"} id={"_R_ltavb_-a7"} role={"region"} aria-labelledby={"_R_ltavb_-q7"}>
               <div>
                 <p>
-                  {"Omega is an ERX, the name Gartner gave in 2026 to the generation that follows the ERP: an ERP records sales, purchasing and accounting; an ERX also does part of the work. In practice, three things change. Omega replaces your business software and the tools around it. AI agents do the work inside it: follow-ups, invoice entry, payment checks, replies to customers. They act on their own below a threshold you set, and a person approves above it. And it is set up by our AI models, with no integrator."}
+                  {"An ERP records your sales, purchasing and accounting. An ERX also does part of the work: follow-ups, invoice entry, payment checks, customer replies. It's the name Gartner has given since 2026 to the generation that follows the ERP."}
                 </p>
               </div>
             </div>
@@ -73,7 +73,7 @@ export default function SxFaq() {
             <div className={"faq-panel"} id={"_R_ltavb_-a0"} role={"region"} aria-labelledby={"_R_ltavb_-q0"} inert={true}>
               <div>
                 <p>
-                  {"The ERX is a flat monthly fee per company: unlimited users, with everyday AI included. Setup has a fixed price, written into the contract. The amounts are set during the audit, which is free, and you receive them in a written proposal before you commit to anything."}
+                  {"One flat fee per month per company, unlimited users, everyday AI included. The installation has a fixed price. Everything is written in your proposal, before you commit to anything."}
                 </p>
               </div>
             </div>
@@ -92,7 +92,7 @@ export default function SxFaq() {
             <div className={"faq-panel"} id={"_R_ltavb_-a1"} role={"region"} aria-labelledby={"_R_ltavb_-q1"} inert={true}>
               <div>
                 <p>
-                  {"Yes. You can add packs or custom agents whenever you like. Each addition is quoted in writing before it is installed."}
+                  {"Yes. You add a pack or an agent whenever you want. The price of each addition is written before it's installed."}
                 </p>
               </div>
             </div>
@@ -111,7 +111,7 @@ export default function SxFaq() {
             <div className={"faq-panel"} id={"_R_ltavb_-a2"} role={"region"} aria-labelledby={"_R_ltavb_-q2"} inert={true}>
               <div>
                 <p>
-                  {"The move happens in three stages. First, your data is brought over: customers, items, open invoices and balances. Then your teams start working in the ERX, once your accountant has checked the setup. Your custom agents come last. Each stage has its own timeline and conditions, written into your proposal."}
+                  {"In three stages: your data is migrated, your teams move to Omega, then your custom agents arrive. Each timeline is written in your proposal."}
                 </p>
               </div>
             </div>
@@ -130,7 +130,7 @@ export default function SxFaq() {
             <div className={"faq-panel"} id={"_R_ltavb_-a3"} role={"region"} aria-labelledby={"_R_ltavb_-q3"} inert={true}>
               <div>
                 <p>
-                  {"Only if you decide so. Agents act on their own below a threshold you set, and a named person approves above it. At the start, that threshold is zero: everything goes through you. Accounting is always approved by a person, and every action is logged with who did it and when."}
+                  {"Only below the threshold you set. At first, everything goes through you. Accounting is always approved."}
                 </p>
               </div>
             </div>
@@ -149,7 +149,7 @@ export default function SxFaq() {
             <div className={"faq-panel"} id={"_R_ltavb_-a4"} role={"region"} aria-labelledby={"_R_ltavb_-q4"} inert={true}>
               <div>
                 <p>
-                  {"Encrypted at rest and in transit, in a space reserved for your company, and stored in Paris, France. On-site installation is available on assessment."}
+                  {"In Paris, France, encrypted, in a space reserved for your company. Never used to train a model."}
                 </p>
               </div>
             </div>
@@ -168,7 +168,7 @@ export default function SxFaq() {
             <div className={"faq-panel"} id={"_R_ltavb_-a5"} role={"region"} aria-labelledby={"_R_ltavb_-q5"} inert={true}>
               <div>
                 <p>
-                  {"Yes. Omega connects to Gmail, WhatsApp, Google Sheets, Google Drive, Sage, QuickBooks, HubSpot and more. You can also keep your current software and start with the agents."}
+                  {"Yes. Gmail, WhatsApp, Google Sheets, Google Drive, Sage, QuickBooks, HubSpot and more. You can also keep your software: Omega installs alongside it."}
                 </p>
               </div>
             </div>
@@ -187,7 +187,7 @@ export default function SxFaq() {
             <div className={"faq-panel"} id={"_R_ltavb_-a6"} role={"region"} aria-labelledby={"_R_ltavb_-q6"} inert={true}>
               <div>
                 <p>
-                  {"Yes. During the audit, we look at how you work. You leave with a written proposal, price included, and the module is added to your ERX."}
+                  {"Yes. We build it into your ERX, and its price is written before we start."}
                 </p>
               </div>
             </div>

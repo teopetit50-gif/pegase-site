@@ -25,7 +25,7 @@ export default function Faq() {
     <div className="mx-0 grid gap-8 lg:mx-5 lg:grid-cols-12 lg:gap-16">
       <div className="lg:col-span-5">
         <p className="max-w-sm text-[15px] leading-relaxed text-[#737373]">
-           Short answers. Two of them say what the agent doesn&apos;t do: that&apos;s often the first thing people ask. </p>
+           Short answers, including on what the agent doesn&apos;t do. </p>
       </div>
 
       <div className="lg:col-span-7">

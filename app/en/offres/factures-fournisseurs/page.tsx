@@ -6,7 +6,6 @@ import Fond from "@/components/produits/factures/Fond";
 import Apparition from "@/components/produits/factures/Apparition";
 import {
   StarButton,
-  BoutonPlein,
   Chevrons,
 } from "@/components/produits/factures/ui/star-button";
 import { LogoMarquee } from "@/components/produits/factures/ui/logo-marquee";
@@ -23,7 +22,6 @@ import {
   ECHELLE,
 } from "@/lib/en/produits/capacites/factures";
 import Faq from "@/components/en/produits/factures/Faq";
-import Paliers from "@/components/en/produits/factures/Paliers";
 import { Marque } from "@/components/produits/factures/Marque";
 import {
   Vitrine,
@@ -94,9 +92,9 @@ import "@/app/offres/factures-fournisseurs/factures.css";
    plus rien). */
 export const metadata: Metadata = {
   alternates: { canonical: "/en/offres/factures-fournisseurs" },
-  title: "Supplier invoices · document flows | Omega.AI",
+  title: "Supplier invoices · no more re-keying | Omega.AI",
   description:
-    "You connect a mailbox. Every supplier invoice is read whatever its format, its amounts cross-checked, the document filed and passed to your accounting.",
+    "Every supplier invoice is read whatever its format, its amounts cross-checked, the document filed and sent to your accounting. An Omega agent.",
 };
 
 /* Cadre de section relevé sur la référence : max-w-[1400px] mx-auto
@@ -229,7 +227,6 @@ export default function PageFactures() {
                     {HERO.cta1}
                     <Chevrons />
                   </StarButton>
-                  <BoutonPlein href="#principe">{HERO.cta2}</BoutonPlein>
                 </div>
               </Apparition>
 
@@ -414,29 +411,9 @@ export default function PageFactures() {
           </div>
         </section>
 
-        <Filet />
-
-        {/* ── Tarifs ────────────────────────────────────────────────── */}
-        <section data-monde="clair" id="tarifs" className="relative overflow-hidden pt-16 pb-12 lg:pt-32 lg:pb-20">
-          <div className={CADRE}>
-            {/* « pas au nombre de sièges » : du jargon de SaaS américain
-                qu'un artisan ne dit pas au téléphone. Le chapô disait
-                déjà la même chose en français. */}
-            <TitreSection
-              titre1="The price doesn't depend"
-              titre2="on the number of users."
-              para="It is set during the audit and written into your proposal."
-            />
-            <Apparition>
-              <Paliers />
-            </Apparition>
-
-            <Apparition>
-              <p className="mx-0 mt-6 font-mono text-[11px] uppercase tracking-[0.1em] text-[#737373] lg:mx-5">
-                 The tier is chosen on your real volumes, and the amount appears in your quote. </p>
-            </Apparition>
-          </div>
-        </section>
+        {/* 19/12/2026 — la section « Le prix ne dépend pas du nombre
+            d'utilisateurs » et ses paliers partent : les conditions
+            commerciales ne se disent que sur /tarifs. */}
 
         <Filet />
 
@@ -475,7 +452,6 @@ export default function PageFactures() {
                     {HERO.cta1}
                     <Chevrons />
                   </StarButton>
-                  <BoutonPlein href="#principe">{HERO.cta2}</BoutonPlein>
                 </div>
               </Apparition>
             </div>

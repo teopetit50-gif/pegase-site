@@ -50,12 +50,11 @@ export const MARQUE = {
 export const HERO = {
   titre1: "Your teams will never re-enter",
   titre2: "your invoices again.",
-  para1: "You connect a mailbox. That's the only thing to do.",
+  para1: "Your suppliers write to your inbox.",
   para2: "The agent reads every document that comes in, cross-checks its amounts and files it all the way to your accounting folder.",
-  cta1: "GET STARTED",
+  cta1: "Book a call",
   /* « VOIR UNE DÉMO » promettait une démo qui n'existe pas : le bouton
      descend à #principe, qui est la suite de la page. */
-  cta2: "SEE HOW IT WORKS",
 };
 
 /* Le bandeau qui défile sous le héros.
@@ -99,7 +98,7 @@ export const PRINCIPE = {
   titre1: "Your suppliers send",
   titre2: "their documents from everywhere.",
   para:
-    "Connect a mailbox, once. Everything that arrives there comes out filed under the right supplier. The agent enters each document for you.",
+    "We connect your inbox, once. Everything that arrives there comes out entered and filed under the right supplier.",
 };
 
 /* Les libellés des quatre cartes ne sont plus ici : la grille a été
@@ -113,21 +112,21 @@ export const FONCTIONNEMENT = {
   titre1: "Your accounts only receive",
   titre2: "verified documents.",
   para:
-    "A misfiled document is discovered at year-end. The agent cross-checks the net, VAT and gross of every invoice, and only files it if all three add up.",
+    "The agent cross-checks the net amount, VAT and gross total of every invoice. It files it only if all three add up.",
 };
 
 export const SUIVI = {
   titre1: "You know what's going out",
   titre2: "before the statement arrives.",
   para:
-    "Every document read is added to the month's committed total, supplier by supplier. What's waiting for your approval stays separate. No spreadsheet to keep.",
+    "Each document read is added to the month's committed total, supplier by supplier. No spreadsheet to maintain.",
 };
 
 export const FRANCAIS = {
   titre1: "A French product,",
   titre2: "and you can check it.",
   para:
-    "Four commitments, in black and white. You can hold us to them at any time.",
+    "Four facts, in black and white.",
 };
 
 /* Paliers — structure arrêtée, montants à trancher par Teo. */
@@ -137,7 +136,7 @@ export const PALIERS = [
     prix: null as string | null,
     periode: "/ mois",
     pitch: "To try the agent on your real invoices.",
-    cta: "Get started",
+    cta: "Book a call",
     lignes: [
       "20 invoices per month",
       "One connected mailbox",
@@ -151,7 +150,7 @@ export const PALIERS = [
     prix: null as string | null,
     periode: "/ mois",
     pitch: "For a business that receives invoices from everywhere.",
-    cta: "Get started",
+    cta: "Book a call",
     entete: "Everything in Discovery, plus:",
     lignes: [
       "100 invoices per month",
@@ -167,7 +166,7 @@ export const PALIERS = [
     prix: null as string | null,
     periode: "/ mois",
     pitch: "For accounting that can't wait for the quarter.",
-    cta: "Get started",
+    cta: "Book a call",
     entete: "Everything in Standard, plus:",
     lignes: [
       "500 invoices per month",
@@ -219,12 +218,12 @@ export const GARDE_FOUS = {
   titre1: "The agent reads",
   titre2: "your accounts without touching them.",
   para:
-    "Before connecting an agent to your accounting, you want to know what it will never do. These two limits are part of the product and can't be turned off.",
+    "Two limits are part of the product. They can't be turned off.",
   cartes: [
     {
       titre: "It writes to no one.",
       texte:
-        "No message in your name: not to your customers, not to your suppliers, not to your bank. Its access stops at reading. It can't pay on your behalf.",
+        "No message in your name: not to your customers, not to your suppliers, not to your bank. It can't pay on your behalf.",
       court: "The agent sends no message in your name, and its access stops at reading.",
       faits: [
         "Zero messages sent in your name",
@@ -234,11 +233,11 @@ export const GARDE_FOUS = {
     {
       titre: "No document is deleted.",
       texte:
-        "A duplicate is set aside, not deleted. A doubtful amount waits for your approval. Your original files stay intact, retrievable at any time.",
+        "A duplicate is set aside, not deleted. A questionable amount is flagged to you. Your original files stay intact.",
       court: "A duplicate is set aside instead of being deleted, and your original files are kept.",
       faits: [
         "Every document kept in its original format",
-        "A log of everything read",
+        "A questionable amount set aside",
       ],
     },
   ],
@@ -263,38 +262,26 @@ export const FAQ = {
   questions: [
     {
       q: "What needs to be installed?",
-      r: "Nothing. You connect a mailbox, and the agent reads what arrives there. No file to import.",
+      r: "We install Omega at your company and connect your inbox. The agent reads what arrives there.",
     },
     {
       q: "What if my supplier sends a crooked photo?",
-      r: "It gets read anyway. PDF, scan, photo, attachment, or an amount written directly in the email body: the agent reads all these formats.",
+      r: "It's read anyway. PDF, scan, photo or amount written in the email: the agent reads all these formats.",
     },
     {
       /* Ajoutée le 11/09. C'est l'objection la plus fréquente et elle
          n'était nulle part : le comptable est le premier frein cité en
          rendez-vous. La réponse vient de la fiche produit. */
       q: "Does my accounting team have to change its tools?",
-      r: "No. It receives a filed folder, in its usual format, on the agreed date. Its method doesn't change.",
-    },
-    {
-      q: "Does the agent write to my customers or suppliers?",
-      r: "Never. It reads, cross-checks, files and sends to your accounting team. It sends no message in your name and has no access to any means of payment.",
+      r: "No. They receive a filed folder, in their usual format. Their method doesn't change.",
     },
     {
       q: "What happens if it gets an amount wrong?",
-      r: "It doesn't file. Net, VAT and gross are cross-checked against each other; if the three don't add up, the document is set aside and flagged to you. No doubtful document is filed without you having seen it.",
-    },
-    {
-      q: "Where are my invoices?",
-      r: "They're stored in Paris, France. Your original files are kept as they are; you can retrieve them or delete everything at any time.",
+      r: "It doesn't file it. If the net amount, VAT and gross total don't add up, the document is set aside and flagged to you.",
     },
     {
       q: "Does the agent ensure e-invoicing compliance?",
-      r: "No, and nobody should present it to you that way. Connecting to a registered platform is the job of your invoicing tool and your accounting team. The agent reads and files what comes to you, whatever the channel.",
-    },
-    {
-      q: "Can I stop at any time?",
-      r: "Yes, without notice. You leave with your documents.",
+      r: "No. Connecting to a registered platform is your billing tool's job. The agent reads and files what reaches you, whatever the channel.",
     },
   ],
 };
@@ -311,7 +298,7 @@ export const FINAL = {
   titre1: "Don't connect anything",
   titre2: "if your documents are already filed.",
   para:
-    "If they come in from everywhere and pile up, one connected mailbox is enough to put everything back in order.",
+    "If they arrive from everywhere, it all starts with a one-hour call, on us.",
 };
 
 /* ══════════════════════════════════════════════════════════════════════

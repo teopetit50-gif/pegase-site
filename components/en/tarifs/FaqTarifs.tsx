@@ -69,7 +69,7 @@ export default function FaqTarifs({ items }: { items: Item[] }) {
       titre="Pricing questions"
       aparte={
         <>
-           A question that isn&apos;t here? Write to us: a team member will reply within two business days, often the same day. </>
+           A question that isn&apos;t here? Write to us: a team member will answer. </>
       }
       action={
         <>

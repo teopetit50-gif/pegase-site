@@ -19,9 +19,9 @@ export const CATALOGUE: Catalogue = {
   etiquette: "The scope",
   titre: "Everything the agent takes care of.",
   chapo:
-    "A supplier invoice goes through six steps before entering the accounts. Here's what the agent handles at each one, including when the document arrives in bad shape.",
+    "Six steps before entry into the books. The agent handles them all, even when the document arrives in bad shape.",
   mention:
-    "The scope is set at installation: an organization only turns on what its departments need, and the checks stay active whatever the settings.",
+    "You only turn on what your departments need. The checks stay on whatever the setting.",
   familles: [
     {
       nom: "Intake and reading",
@@ -107,7 +107,7 @@ export const CAS_LIMITES: BlocCasLimites = {
   etiquette: "The tricky cases",
   titre: "What really happens in accounts payable.",
   chapo:
-    "Twelve situations your teams know, and what the agent does with them. None is solved by filing the document anyway.",
+    "Twelve situations your teams know. None of them is solved by filing the document anyway.",
   cas: [
     {
       q: "The supplier sends their invoice from a personal address.",
@@ -162,7 +162,7 @@ export const CAS_LIMITES: BlocCasLimites = {
 
 export const ECHELLE: BlocEchelle = {
   etiquette: "At group scale",
-  titre: "Several companies and several approvers share a single flow.",
+  titre: "Several companies, a single workflow.",
   chapo:
     "What changes when accounts payable is no longer handled by one person but by a department, across several entities.",
   cartes: [

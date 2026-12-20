@@ -71,7 +71,7 @@ export const metadata: Metadata = {
      règle que `fiche.meta` pour les pages de paquet, et même signature
      de fin que les trois autres pages produit. */
   description:
-    "Requests received by email and WhatsApp get an answer at any hour, drawn from what your business actually knows, never made up. An Omega system.",
+    "Requests received by email and WhatsApp get an answer at any hour, drawn from what your company actually knows. An Omega agent.",
 };
 
 export default function Page() {

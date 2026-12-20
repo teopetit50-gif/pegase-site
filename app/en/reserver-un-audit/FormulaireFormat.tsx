@@ -228,7 +228,7 @@ export default function FormulaireFormat() {
         />
         <MenuSobre
           nom="format"
-          libelle="Audit format"
+          libelle="Call format"
           pleine
           erreur={erreur("format")}
           onChoix={(valeur) => {

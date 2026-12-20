@@ -49,7 +49,7 @@ export default function Francais() {
         </div>
 
         <p className="max-w-md text-[16px] leading-relaxed text-[#737373] sm:text-lg">
-           Your invoices say what you buy, from whom, and for how much. That&apos;s reason enough to know where they&apos;re stored. </p>
+           Your invoices say what you buy, from whom, and how much. You know where they&apos;re stored. </p>
 
         <dl className="max-w-md divide-y divide-[#171717]/[0.11] border-y border-[#171717]/[0.11]">
           {FAITS.map(([cle, valeur]) => (

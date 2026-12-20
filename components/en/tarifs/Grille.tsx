@@ -223,14 +223,14 @@ export default function Grille() {
         haut
         disposition="pile"
         pastille="Pricing"
-        titre="Your price is set at the audit."
-        suite={"It's calculated from your numbers."}
-        chapo={"The ERX is a flat monthly fee per company: users are unlimited, and everyday AI is included. Setup has a fixed price. During the audit, we look at your business and choose the useful agents with you, then you receive a written proposal, price included."}
+        titre="One flat fee per company."
+        suite={"A fixed price for installation."}
+        chapo={"Unlimited users, everyday AI included. We set the amounts based on your numbers and write them in your proposal."}
         actions={
           <>
             <Bouton href="/en/reserver-un-audit" icone="calendrier">
-               Book an audit </Bouton>
-            <p className="tf-souscta">30 minutes, free, no commitment</p>
+               Book a call </Bouton>
+            <p className="tf-souscta">One hour, on us, no commitment</p>
           </>
         }
       />

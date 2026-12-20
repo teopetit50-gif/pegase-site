@@ -83,7 +83,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/en/offres" },
   title: "The ERX and its modules | Omega.AI",
   description:
-    "Omega, the ERX set up by AI: sales, purchasing, inventory, banking, accounting and documents in one piece of software. Agents prepare follow-ups, replies to requests, supplier invoice entry and inactive-customer outreach; you review them before they go out.",
+    "Sales, purchasing, stock, banking, accounting and documents in one piece of software. Agents handle the follow-ups, customer replies, supplier invoice entry and inactive-customer follow-up.",
 };
 
 /* « 01 — En ligne » → « En ligne » : la pastille de la charte ne porte pas de numéro */

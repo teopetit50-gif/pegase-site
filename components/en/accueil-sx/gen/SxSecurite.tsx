@@ -23,15 +23,15 @@ export default function SxSecurite() {
               {"Security and compliance"}
             </span>
             <h2>
-              {"Security that matches what's in your books."}
+              {"You stay in control."}
               <br />
               <span>
-                {"Compliance and control built in."}
+                {"Your data stays in Paris."}
               </span>
             </h2>
           </div>
           <p className={"platform-lede"}>
-            {"Every piece of data is encrypted, every change is recorded, and every agent action is logged. Above the threshold you set, a named person approves. Your data is stored in Paris, France."}
+            {"Below the threshold you set, the send goes out on its own. Above it, a person approves. Everything is encrypted and logged."}
           </p>
         </header>
         <div className={"sec-grid"}>

@@ -22,24 +22,18 @@ export default function SxFiche() {
               {"Configured by AI"}
             </span>
             <h2>
-              {"Up and running in a few weeks."}
+              {"Set up for the way you work."}
               <br />
               <span>
-                {"Omega is built around the way you work."}
+                {"We install it with your files and your rules."}
               </span>
             </h2>
           </div>
           <div>
             <p className={"platform-lede"}>
-              {"Bring your files and your rules. Omega turns them into modules, VAT rates and a chart of accounts set up the way you work."}
+              {"Your customers, your items, your VAT rates and your chart of accounts are migrated."}
             </p>
             <div className={"sb-ctas"}>
-              <Button asChild variant={"link"}>
-                <Link href={"/en/reserver-un-audit"}>
-                  {"Free audit"}
-                  <ChevronRight className={"ms-1 opacity-60"} size={16} strokeWidth={2} aria-hidden={"true"} />
-                </Link>
-              </Button>
               <Button asChild variant={"link"}>
                 <Link href={"/en/gestion"}>
                   {"See the software"}

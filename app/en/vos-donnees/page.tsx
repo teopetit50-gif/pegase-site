@@ -128,9 +128,9 @@ import {
 
 export const metadata: Metadata = {
   alternates: { canonical: "/en/vos-donnees" },
-  title: titreSite("Where your data goes"),
+  title: titreSite("Your data stays in Paris"),
   description:
-    "Your data is stored in Paris, France, or on your own servers. Sub-processors, encryption, logging and reversibility.",
+    "Your data is stored in Paris, France, or on your own servers. Encrypted, never used to train a model, exportable at any time.",
 };
 
 
@@ -140,37 +140,37 @@ const GARANTIES = [
     icone: IconeLieu,
     titre: "Hosted in France",
     texte:
-      "Our database is hosted in Paris, France. No replication of the database outside the European Union.",
+      "Our database is hosted in Paris, France. No replication outside the European Union.",
   },
   {
     icone: IconeBarriere,
     titre: "No training",
     texte:
-      "Our model providers do not train their models on your data, neither inputs nor outputs. It's written into our contracts. You have nothing to do.",
+      "Your data trains no model, neither as input nor as output. It's written in our contracts.",
   },
   {
     icone: IconeCadenas,
     titre: "Encrypted in transit and at rest",
     texte:
-      "TLS-encrypted connections, data encrypted at rest with our host. Access goes through named tokens, revoked on simple request.",
+      "Encrypted connections and data. Every access is named and can be revoked on request.",
   },
   {
     icone: IconeOeil,
-    titre: "Approval above your threshold",
+    titre: "You decide what goes out on its own",
     texte:
-      "Below the threshold you set, the agent acts on its own, and every action is logged. Above it, sending is submitted to the authorized person on your side.",
+      "Below the threshold you set, the agent acts on its own. Above it, a person approves. Accounting is always approved.",
   },
   {
     icone: IconeJournal,
     titre: "Everything is logged",
     texte:
-      "Every action leaves a line in the log: date, agent, decision, recipient. You can view and export it at any time, including for an inspection.",
+      "Every action leaves a line in the log: date, agent, decision, recipient. It can be exported at any time.",
   },
   {
     icone: IconeEmporter,
     titre: "Reversibility",
     texte:
-      "Your automations export as readable files, your data in a standard format. No proprietary format. You leave with everything, with no conversion.",
+      "Your data exports in a standard format, your automations as readable files. You leave with everything.",
   },
 ];
 
@@ -246,16 +246,16 @@ const OPTIONS: Option[] = [
     onglet: `Hosting ${NOM_SITE} · Paris`,
     titre: "Your database hosted in Paris",
     resume:
-      "You have no machine to manage: our database runs in Paris, our automations run the agents, and your teams review what they prepare.",
+      "You have no machine to manage: our database runs in Paris, and the agents do the work there.",
     image: "/photos/donnees-hebergement-datacenter.jpg",
     alt: "Aisle of a server room, rows of metal racks",
     chiffres: [
-      { valeur: "48 h", libelle: "Setup" },
-      { valeur: "€0", libelle: "Hardware to buy" },
+      { valeur: "0", libelle: "Machine to manage" },
+      { valeur: "No", libelle: "Hardware to buy" },
       { valeur: "Paris", libelle: "Database location" },
     ],
     principe:
-      "Your tools stay in place. Omega connects to them, reads what it needs, writes its result to the database and submits it to you.",
+      "Omega reads what it needs from your tools and writes its result to the database, in Paris.",
     obtenez: [
       "A database in Paris, encrypted at rest",
       "Backups and monitoring included",
@@ -268,7 +268,7 @@ const OPTIONS: Option[] = [
     onglet: "On-premises installation · your servers",
     titre: "An installation on your own servers",
     resume:
-      "This setup is for organizations whose internal policy forbids any data leaving the premises. We install the agents on a server you own, in isolated containers and on an encrypted disk, inside your network.",
+      "For organizations that forbid any data from leaving. We install the agents on a server you own, inside your network.",
     image: "/photos/donnees-rack-local.jpg",
     alt: "Close-up of a patch panel, coiled orange cable",
     chiffres: [
@@ -289,7 +289,7 @@ const OPTIONS: Option[] = [
 
 /* ——— pied de page ——— */
 /* l'appel à l'action de la page */
-const CTA = { href: "/en/reserver-un-audit", label: "Get started" };
+const CTA = { href: "/en/reserver-un-audit", label: "Book a call" };
 
 /* ══ la page ══════════════════════════════════════════════════════════ */
 
@@ -323,7 +323,7 @@ export default function VosDonnees() {
                    your data <br />
                    goes </h1>
                 <p className="vd-lead max-w-[42rem]">
-                   In Paris, France, or on your premises if your internal policy requires it. Here are the two options, our sub-processors and what the contract guarantees. </p>
+                   In Paris, France, or on your premises if your policy requires it. What the contract guarantees is on this page. </p>
                 <Link href={CTA.href} className="vd-cta w-fit">
                   {CTA.label}
                   <span>
@@ -343,7 +343,7 @@ export default function VosDonnees() {
                 <h2 className="vd-h2">
                    Stored in Paris, with no replication outside the European Union. </h2>
                 <p className="vd-body lg:pt-3">
-                   Omega copies neither your email nor your files. It reads the fields the task needs, writes its result and leaves the rest where it is. Here is the journey of a piece of data, end to end. </p>
+                   Omega copies neither your email nor your files. It reads what the task needs and leaves the rest where it is. </p>
               </div>
 
               {/* le schéma se dessine à l'entrée dans l'écran — arcs tracés,
@@ -354,7 +354,7 @@ export default function VosDonnees() {
                   <h3 className="text-[clamp(1.25rem,1rem+0.8vw,1.75rem)] leading-tight tracking-[-0.01em] text-white">
                      Five steps. Only one keeps any data. </h3>
                   <p className="mt-4 text-[15px] leading-[1.6] tracking-[-0.01em] text-white/85">
-                     Omega reads the data, the model drafts a proposal, and your teams approve whatever is above your threshold. Only the last step writes anything lasting, in France. </p>
+                     Omega reads the data, the model drafts, a person approves what exceeds your threshold. Only the last step keeps the data, in France. </p>
                 </div>
                 <SchemaTrajet className="h-auto w-full text-white/85" />
               </Apparition>
@@ -530,7 +530,7 @@ export default function VosDonnees() {
               <div className="relative z-10 flex w-full max-w-[72rem] flex-col gap-6">
                 <h2 className="vd-h1 vd-titre-degrade">Choose your hosting</h2>
                 <p className="vd-lead max-w-[38rem]">
-                   In thirty minutes, we see which option suits you, what it changes for your IT systems and what it costs. </p>
+                   A one-hour call, on us, is enough to choose the option that suits you. </p>
                 <Link href={CTA.href} className="vd-cta w-fit">
                   {CTA.label}
                   <span>

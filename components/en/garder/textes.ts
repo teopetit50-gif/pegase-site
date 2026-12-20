@@ -49,15 +49,15 @@ export const CONTACT = {
 export const META = {
   titre: "Keep your software, or replace it",
   description:
-    "Omega connects to the business software you already have, or replaces it. Either way, follow-ups, the morning dashboard and document filing arrive ready.",
+    "Omega installs alongside your business software, or replaces it. Either way, the agents handle the follow-ups, the morning spreadsheet and document filing.",
 };
 
 export const HERO = {
-  annonce: "One audit, both proposals on the table",
+  annonce: "One call, both paths on the table",
   titre: "Keep your software, or replace it.",
   texte:
-    "Omega connects to the business software you already have, or replaces it. Either way, follow-ups, the morning dashboard and the documents to file arrive ready. And the choice isn't final: you can keep your software at first, then replace your tools one by one, when you decide.",
-  bouton: "Book an audit",
+    "Omega installs alongside your business software, or replaces it. Either way, the agents do the recurring work. And the choice isn't final.",
+  bouton: "Book a call",
   ecran: "/erx/ecrans/enonce-logiciel.webp",
   alt: "Business software open on the invoice list, three of them overdue; next to it, what the agents have prepared, waiting for approval (sample data)",
 };
@@ -87,12 +87,12 @@ export const CHEMINS = {
   titreL1: "What changes for three tasks",
   titreL2: "you do by hand",
   texte:
-    "Follow-ups, the morning dashboard, the documents to file. Switch from one tab to another: you see where your data lives, who prepares and who approves, depending on the path you take.",
+    "Follow-ups, the morning spreadsheet, documents to file. Switch between tabs: you see where your data is and who does the work.",
   nom: "Today, if you keep your software, if you replace it",
 };
 
 const PREPARE: VueSchema["feuilles"] = [
-  { titre: "Follow-ups", legende: "drafted, ready to approve", icone: "relance", etiquette: "Prepared", ton: "omega" },
+  { titre: "Follow-ups", legende: "sent below your threshold", icone: "relance", etiquette: "Prepared", ton: "omega" },
   { titre: "The morning spreadsheet", legende: "ready every morning", icone: "tableau", etiquette: "Prepared", ton: "omega" },
   { titre: "Documents", legende: "read, named, filed", icone: "document", etiquette: "Prepared", ton: "omega" },
 ];
@@ -119,56 +119,56 @@ export const VUES: VueSchema[] = [
     onglet: "You keep",
     phrase: "Your software doesn't change. Omega connects to it and prepares the three tasks.",
     description:
-      "You keep your business software, which doesn't change. Omega, set up alongside, reads your data there and prepares each task, which waits for your approval before it goes out: follow-ups, the morning dashboard, documents.",
+      "You keep your business software, which doesn't change. Omega, set alongside it, reads your data there and prepares each task, which goes out on its own below your threshold: follow-ups, the morning spreadsheet, documents.",
     source: { titre: "Your business software", legende: "doesn't change", icone: "logiciel" },
     lien: "goes",
     pivot: {
       etiquette: "Omega, alongside",
       lignes: [
         { qui: "Omega", verbe: "prepares", quoi: "each task" },
-        { qui: "You", verbe: "validez", quoi: "what goes out" },
+        { qui: "You", verbe: "set", quoi: "what goes out on its own" },
       ],
     },
     feuilles: PREPARE,
-    note: "Your teams keep their habits: they open the same software, and approve in Omega what is ready.",
+    note: "Your teams keep their habits: they open the same software, and approve in Omega what exceeds their threshold.",
   },
   {
     id: "vous-remplacez",
     onglet: "You replace",
     phrase: "Your data and your tasks are in the same place: you open a single piece of software.",
     description:
-      "You replace your software: everything is brought together in Omega. The agents prepare each task, which waits for your approval before it goes out: follow-ups, the morning dashboard, documents.",
+      "You replace your software: everything is in one place in Omega. The agents do each task, which goes out on its own below your threshold: follow-ups, the morning spreadsheet, documents.",
     pivot: {
       etiquette: "Omega, your software",
       lignes: [
         { qui: "Everything", verbe: "is brought together", quoi: "in Omega" },
         { qui: "The agents", verbe: "prepare", quoi: "each task" },
-        { qui: "You", verbe: "validez", quoi: "what goes out" },
+        { qui: "You", verbe: "set", quoi: "what goes out on its own" },
       ],
     },
     feuilles: PREPARE,
-    note: "This path requires migrating your data, training your teams and support through the change. We scope them with you at the audit.",
+    note: "This path requires migrating your data, training your teams and managing the change. We plan them with you.",
   },
 ];
 
 /* ── « Votre point de départ » : ce que vous craignez, et les deux
       chemins en trois cartes ───────────────────────────────────────── */
 export const POURQUOI = {
-  titre: "Your current software was an investment, both financial and human.",
+  titre: "Your current software is an investment.",
   texte:
-    "Your teams learned it, your data is in it, and changing tools is worrying. At the audit, you receive both proposals side by side: keep this software and add what is missing, or replace it.",
+    "Your teams have learned it, your data is in it. We lay out both paths side by side: keep it and add what's missing, or replace it.",
   cartes: [
     {
       titre: "You keep: Omega connects to your software",
-      texte: "Omega connects to your business software and reads your data there. The follow-up reaches you ready, with its context. It goes out once you have approved it.",
+      texte: "Omega reads your data in your business software. The follow-up goes out with its context.",
     },
     {
       titre: "You replace: one piece of software for the whole company",
-      texte: "Your customers, your invoices and your documents are migrated into Omega, with their history. Your teams open a single piece of software, and you run things from the same screen.",
+      texte: "Your customers, your invoices and your documents move into Omega, with their history. Your teams open a single piece of software.",
     },
     {
       titre: "The two can be combined, software by software",
-      texte: "You keep the accounting, you replace sales tracking, and you decide on the rest later. Each piece of software changes path when you decide.",
+      texte: "You keep accounting, you replace sales tracking. The rest is decided later.",
     },
   ],
 };
@@ -197,16 +197,16 @@ export const REPRISE = {
       2 et 6 sont ceux de /vos-donnees, mot pour mot. ───────────────── */
 export const ENGAGEMENTS = {
   titreL1: "Six commitments,",
-  titreL2: "whether you keep or replace",
-  texte: "You may hesitate between the two paths: what follows applies to both. For hosting and data, the details are on the page",
+  titreL2: "whichever path you take",
+  texte: "They apply to both. For hosting, see the page",
   lien: "Your data",
   liste: [
-    { titre: "You decide what goes out on its own", texte: "Below the threshold you set, the agent acts on its own. Above it, sending is submitted to the authorized person at your company, and it stays a draft until they have approved it." },
-    { titre: "Your data stays yours", texte: "Your automations export as readable files, your data in a standard format. No proprietary format. You leave with everything, with no conversion." },
-    { titre: "You can change paths", texte: "You start by keeping your software, and you replace it later if you decide to. The switch happens software by software." },
-    { titre: "What you already have is carried over", texte: "When you keep, your data is read where it is. When you replace, we migrate your customers, your invoices and your history into Omega." },
-    { titre: "Your teams are trained", texte: "Each person learns on their own tasks, with their own files. Training is part of the setup, on both paths." },
-    { titre: "Every action leaves a trace", texte: "The log records the date, the agent, the decision and the recipient of every action. You view and export it whenever you like, including for an inspection." },
+    { titre: "The agents do the work", texte: "Follow-ups, morning spreadsheet, documents: the recurring work arrives done." },
+    { titre: "Your data stays yours", texte: "It exports in a standard format. You leave with everything, no conversion needed." },
+    { titre: "You can change paths", texte: "You keep your software at first, and replace it later if you decide to." },
+    { titre: "What you already have is carried over", texte: "Your customers, your invoices and your history are read where they are, or migrated into Omega." },
+    { titre: "Your teams are trained", texte: "Each person learns on their own tasks, with their own files." },
+    { titre: "We check in every month", texte: "After setup, we monitor Omega at your company every month." },
   ],
 };
 
@@ -215,11 +215,11 @@ export const GARDER = {
   titreL1: "Your software doesn't change.",
   titreL2: "Omega adds what is missing",
   texte:
-    "Omega connects to your business software and works alongside it; your teams change nothing in their habits. At first, Omega can come down to one screen: your morning metrics and the first automations.",
+    "Omega installs alongside your software. Your teams keep their habits, and the recurring work arrives done.",
   traits: [
     { titre: "The missing modules", texte: "What your software doesn't do is added in Omega, connected to the data it already holds." },
     { titre: "The dashboards you want to see", texte: "Your metrics are calculated from your software and brought together on a single screen, instead of the spreadsheet rebuilt every morning." },
-    { titre: "Automations", texte: "Follow-ups, reminders and documents to file arrive prepared, ready to review." },
+    { titre: "Automations", texte: "The agents handle the follow-ups, the reminders and document filing." },
   ],
   plan: {
     demande: "Prepare the follow-ups for invoices that fell due this week.",
@@ -228,9 +228,9 @@ export const GARDER = {
       { titre: "Data read", texte: "Invoices and payments, in your software" },
       { titre: "Overdue invoices spotted", texte: "Amount, due date and last exchange brought together" },
       { titre: "Follow-ups drafted", texte: "One per customer, in the tone you chose" },
-      { titre: "Submitted for approval", texte: "The authorized person reads, corrects, approves" },
-      { titre: "Sent after approval", texte: "Without approval, the follow-up stays a draft" },
-      { titre: "Line added to the log", texte: "Date, agent, decision, recipient" },
+      { titre: "Follow-ups sent", texte: "From your address, invoice attached" },
+      { titre: "Payments tracked", texte: "A customer who pays is no longer followed up" },
+      { titre: "Next-day summary", texte: "What came in, what's still owed" },
     ],
   },
 };
@@ -240,10 +240,10 @@ export const REMPLACER = {
   titreL1: "One piece of software,",
   titreL2: "the whole company in one place",
   texte:
-    "Your customers, your invoices, your stock and your documents are in Omega. You have fewer pieces of software to hold together. This path asks three things of you, which we scope with you at the audit.",
-  bouton: "Book an audit",
+    "Your customers, your invoices, your stock and your documents are in Omega. This path requires three things, which we plan with you.",
+  bouton: "Book a call",
   traits: [
-    { titre: "Migrating your data", texte: "Your customers, your invoices and your history are migrated from your current software. The scope of the migration is set with you at the audit." },
+    { titre: "Migrating your data", texte: "Your customers, your invoices and your history are migrated from your current software." },
     { titre: "Training your teams", texte: "Each person learns on their own tasks, with their own files, before working alone in Omega." },
     { titre: "Managing the change", texte: "The switch happens in stages, one piece of software after another. You decide the order and the timing." },
   ],
@@ -294,11 +294,11 @@ export type Chemin = "You keep" | "You replace";
 export const COMPARER = {
   titreL1: "What you keep, what is added,",
   titreL2: "what it asks of you",
-  texte: "Switch from one path to the other: the lists change, the method stays the same. Each proposal is priced at the audit, before any commitment.",
-  note: "Both proposals are priced at the same audit. You compare them side by side before deciding.",
+  texte: "Switch between paths: the lists change, the method stays the same.",
+  note: "You compare both paths side by side before deciding.",
   nomBascule: "Path",
   bascule: ["You keep", "You replace"] as Chemin[],
-  bouton: "Book an audit",
+  bouton: "Book a call",
   gauche: {
     titre: "What you keep",
     ligne: { "You keep": "Your software, as it is", "You replace": "Your data, migrated" } as Record<Chemin, string>,
@@ -313,13 +313,13 @@ export const COMPARER = {
   },
   droite: {
     titre: "What is added",
-    ligne: "Priced at the audit",
+    ligne: "Installed by our team",
     note: {
       "You keep": "Omega connects to your software and works alongside it",
       "You replace": "Omega becomes your business software",
     } as Record<Chemin, string>,
     demande: {
-      "You keep": "What it asks of you: read access to your software, one person authorized to approve, and the list of tasks you do by hand.",
+      "You keep": "What it asks of you: read access to your software, a person who approves above your threshold, and the list of tasks you do by hand.",
       "You replace": "What it asks of you: migrating your data, training your teams and support through the change, scoped with you.",
     } as Record<Chemin, string>,
     tete: {
@@ -327,16 +327,16 @@ export const COMPARER = {
       "You replace": "What you find in Omega:",
     } as Record<Chemin, string>,
     liste: {
-      "You keep": ["The modules your software is missing", "The dashboards you want to see", "Follow-ups prepared, ready to approve", "Documents read, named and filed", "The morning briefing", "The log of every action"],
-      "You replace": ["One piece of software for the whole company", "Your customers, your invoices and your stock in one place", "Agents on every repetitive task", "Your dashboards, with no exports", "The morning briefing", "The log of every action"],
+      "You keep": ["The modules your software is missing", "The dashboards you want to see", "Follow-ups, sent below your threshold", "Documents read, named and filed", "The morning briefing", "A monthly check-in"],
+      "You replace": ["One piece of software for the whole company", "Your customers, your invoices and your stock in one place", "Agents on every repetitive task", "Your dashboards, with no exports", "The morning briefing", "A monthly check-in"],
     } as Record<Chemin, string[]>,
   },
 };
 
 /* ── Le bloc sombre : les mots de /vos-donnees, sans rien ajouter ────── */
 export const DONNEES = {
-  titre: "Stored in Paris, with no replication outside the European Union.",
-  texte: "Your data is stored in Paris, France, or on your own servers.",
+  titre: "You stay in control.",
+  texte: "Below the threshold you set, the send goes out on its own; above it, a person approves. Your data is stored in Paris, France, or on your servers.",
   faits: [
     ["Database location", "Paris, France"],
     ["Replication", "None outside the European Union"],
@@ -364,7 +364,7 @@ export const OUTILS = {
   fil: {
     titre: "morning-briefing · example",
     messages: [
-      { de: "Omega", heure: "7:00", texte: "3 follow-ups to approve, 2 invoices to pay, 1 order ready." },
+      { de: "Omega", heure: "7:00", texte: "3 follow-ups sent, 2 invoices to pay, 1 order ready." },
       { de: "Management", heure: "7:12", texte: "which invoice is the oldest?", mention: "@Omega" },
       { de: "Omega", heure: "7:12", texte: "F-2026-104, twelve days overdue, read from your business software." },
     ],
@@ -376,31 +376,31 @@ export const OUTILS = {
 export const QUESTIONS = {
   titreL1: "What you ask us",
   titreL2: "at the first meeting",
-  texte: "These six questions come up at every first conversation. The answers apply to any company; the audit makes them specific to yours.",
+  texte: "They come up in every first conversation.",
   liste: [
     {
       q: "Do we have to change everything at once?",
-      r: "No. You can keep your software and change nothing in your habits: Omega connects to it. If you replace, the switch happens in stages, one piece of software after another, in the order you decide.",
+      r: "No. You can keep your software: Omega installs alongside it. If you replace it, the switch happens in stages, in the order you decide.",
     },
     {
       q: "What happens to our data if we replace?",
-      r: "We migrate your data into Omega: customers, invoices, history. It stays yours. It exports in a standard format, with no proprietary format: you leave with everything if you stop.",
+      r: "We migrate your customers, your invoices and your history into Omega. They export in a standard format: you leave with everything.",
     },
     {
       q: "Will our teams have to relearn?",
-      r: "If you keep your software, no: they open it as before, and review in Omega what has been prepared. If you replace, yes. Training is part of the setup, and everyone learns on their own tasks.",
+      r: "If you keep your software, no. If you replace it, yes: everyone learns on their own tasks.",
     },
     {
       q: "Can we start by keeping and replace later?",
-      r: "Yes. The two paths can be combined. You start with the first and move to the second later, software by software. Your rules and your history remain.",
+      r: "Yes. You move to the second path later, software by software. Your rules and your history remain.",
     },
     {
-      q: "Who decides what goes out to a customer?",
-      r: "You do. At first, every send is submitted to the authorized person at your company. Then you set the threshold below which a send goes out on its own. Accounting is always approved.",
+      q: "What if our software is old?",
+      r: "It connects through its exports. Omega reads what it produces, without changing it.",
     },
     {
       q: "Where do we start?",
-      r: "With an audit. You show us your software and the tasks you do by hand. You leave with both proposals, each with what it keeps, what it adds and what it asks of you.",
+      r: "With a one-hour call, on us. You show us your software and what's done by hand. We leave with the first tasks to hand to the agents.",
     },
   ],
 };

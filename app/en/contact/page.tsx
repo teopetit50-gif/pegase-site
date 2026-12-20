@@ -80,21 +80,21 @@ export const metadata: Metadata = {
 const ATTENDRE = [
   {
     n: "01",
-    titre: "Within two business days",
+    titre: "A written answer",
     texte:
-      "A reply within two business days, often the same day. If something needs checking, we tell you when you'll have the answer.",
+      "Every request gets its answer. If something needs checking, we tell you when you'll have it.",
   },
   {
     n: "02",
     titre: "The team that did your installation",
     texte:
-      "The people who did your installation are the ones who answer: they know your tools and your settings.",
+      "The people who did your installation answer you. They know your tools and your settings.",
   },
   {
     n: "03",
     titre: "Ongoing follow-up",
     texte:
-      "Change of plan, cancellation, payment method: write to us. We handle the request and confirm it by email.",
+      "Plan change, cancellation, payment method: write to us. We confirm by email.",
   },
 ];
 
@@ -104,7 +104,7 @@ const BESOINS = [
      rien du site ne mène à un compte, à une connexion ni à
      l'installation de l'application. */
   { q: "Book my installation meeting", href: "/en/tarifs", lien: "Pricing" },
-  { q: "Request an audit for my company", href: "/en/reserver-un-audit", lien: "Book an audit" },
+  { q: "Discover Omega for my company", href: "/en/reserver-un-audit", lien: "Book a call" },
   { q: "Find out where my data goes", href: "/en/vos-donnees", lien: "Your data" },
 ];
 
@@ -122,10 +122,10 @@ export default function ContactPage() {
               niveau={1}
               haut
               pastille="Customer service"
-              titre="Talk to our team."
+              titre="One team answers you."
               chapo={
                 <>
-                   A question about your installation, your subscription or an agent that isn&apos;t working as expected? Write to us below or by email. One team answers you. </>
+                   A question about your installation, your subscription or an agent? Write to us below, by email or by phone. </>
               }
             />
 
@@ -197,15 +197,15 @@ export default function ContactPage() {
 
           {/* ═══ 5 — pas encore client : le bandeau d'appel de fin ═══ */}
           <Appel
-            pastille="Pricing"
+            pastille="Call"
             titre={<>Not a customer yet?</>}
             chapo={
               <>
-                 Describe your situation in two lines, by email or in the form: your business, what takes up most of your time, what gets lost. We reply within two business days and offer you a free 30-minute audit. </>
+                 It all starts with a one-hour call, on us. You walk us through your day, we leave with the first tasks to hand to the agents. </>
             }
             actions={
-              <Bouton href="/en/tarifs" icone="chevron">
-                 See pricing </Bouton>
+              <Bouton href="/en/reserver-un-audit" icone="chevron">
+                 Book a call </Bouton>
             }
           />
         </div>
