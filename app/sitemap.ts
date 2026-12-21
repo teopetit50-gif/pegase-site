@@ -33,6 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "/sur-mesure", priorite: 0.9, frequence: "monthly" },
     /* 20/12 — « Il analyse » : la page qui remplace l'entrée « Agents ». */
     { url: "/il-analyse", priorite: 0.9, frequence: "monthly" },
+    { url: "/formation", priorite: 0.8, frequence: "monthly" },
     /* 10/09 — /offres/sur-mesure manquait depuis toujours (relevé à l'audit
        du 16/08 et resté tel quel). Ce n'est pas une étape de parcours mais
        une porte d'entrée : « logiciel métier », « pont entre deux outils »
