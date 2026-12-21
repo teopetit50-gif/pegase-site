@@ -235,6 +235,11 @@ export const MENU: Rubrique[] = [
         texte: "Une heure, offerte, pour nous raconter votre journée.",
       },
       {
+        href: "/formation",
+        label: "Formation",
+        texte: "Votre équipe formée en vidéo, rôle par rôle.",
+      },
+      {
         href: "/blog",
         label: "Blog",
         texte: "Nos analyses, à l'attention des dirigeants.",

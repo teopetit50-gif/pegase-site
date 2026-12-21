@@ -138,6 +138,11 @@ export default function PiedSite() {
                       </Link>
                     </li>
                     <li>
+                      <Link href={"/formation"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
+                        {"Formation"}
+                      </Link>
+                    </li>
+                    <li>
                       <Link href={"/modeles"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
                         {"Modèles de site"}
                       </Link>

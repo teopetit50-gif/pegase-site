@@ -3,7 +3,8 @@
    outils/sx/textes-fr.json. Pour changer un TEXTE : le dictionnaire, puis
    régénérer. Ne pas retoucher une classe sans repasser outils/sx/compare.mjs.
    Retouches à la main : le lien « ERX » vers /erx (12/12/2026), absent de
-   la référence, et le lien de langue English / Français (14/12/2026). À
+   la référence, le lien de langue English / Français (14/12/2026) et le
+   lien « Formation » vers /formation (21/12/2026). À
    reposer après toute régénération (LISEZ-MOI, écart 20). */
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
@@ -36,6 +37,11 @@ export default function SxNav() {
             <li>
               <Link href={"/il-analyse"} className={"inline-flex min-h-11 cursor-pointer items-center font-tight text-[17px] leading-[25.5px] tracking-[-0.34px] whitespace-nowrap text-black transition-[opacity,transform] duration-200 ease-out [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#121212] [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-60"}>
                 {"Il analyse"}
+              </Link>
+            </li>
+            <li>
+              <Link href={"/formation"} className={"inline-flex min-h-11 cursor-pointer items-center font-tight text-[17px] leading-[25.5px] tracking-[-0.34px] whitespace-nowrap text-black transition-[opacity,transform] duration-200 ease-out [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#121212] [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-60"}>
+                {"Formation"}
               </Link>
             </li>
             <li>

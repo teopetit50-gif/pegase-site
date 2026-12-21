@@ -22,6 +22,7 @@ const ENTREES: [string, string][] = [
   ["ERX", "/erx"],
   ["Logiciel", "/offres"],
   ["Il analyse", "/il-analyse"],
+  ["Formation", "/formation"],
   ["Métiers", "/metiers"],
   ["Tarifs", "/tarifs"],
 ];
