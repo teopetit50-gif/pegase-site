@@ -9,6 +9,7 @@
    Styles : app/il-analyse/il-analyse.css (préfixe `ia-`).
    ══════════════════════════════════════════════════════════════════════ */
 
+import { BoutonPasMaintenant, BoutonPreparer, SelecteurMode } from "./Interactifs";
 import { CONSEIL, DECIDE, MATIN, PROPOSITION } from "./textes";
 
 function Signe() {
@@ -22,7 +23,7 @@ function Signe() {
 /* La grande carte du héros. */
 export function CarteProposition() {
   return (
-    <div className="ia-carte" role="img" aria-label={`${PROPOSITION.constat} ${PROPOSITION.question}`}>
+    <div className="ia-carte">
       <div className="ia-carte-tete">
         <span className="ia-signe"><Signe /></span>
         <span>{PROPOSITION.etiquette}</span>
@@ -30,9 +31,9 @@ export function CarteProposition() {
       <p className="ia-carte-constat">{PROPOSITION.constat}</p>
       <p className="ia-carte-question">{PROPOSITION.question}</p>
       <p className="ia-carte-note">{PROPOSITION.note}</p>
-      <div className="ia-carte-boutons" aria-hidden="true">
-        <span className="ia-bouton ia-bouton--plein">{PROPOSITION.oui}</span>
-        <span className="ia-bouton">{PROPOSITION.non}</span>
+      <div className="ia-carte-boutons">
+        <BoutonPreparer libelle={PROPOSITION.oui} />
+        <BoutonPasMaintenant libelle={PROPOSITION.non} />
       </div>
     </div>
   );
@@ -44,9 +45,9 @@ export function Bulle({ texte }: { texte: string }) {
     <div className="ia-bulle">
       <span className="ia-signe"><Signe /></span>
       <p>{texte}</p>
-      <div className="ia-bulle-boutons" aria-hidden="true">
-        <span className="ia-bouton ia-bouton--plein">Oui</span>
-        <span className="ia-bouton">Pas maintenant</span>
+      <div className="ia-bulle-boutons">
+        <BoutonPreparer libelle="Oui" petit />
+        <BoutonPasMaintenant libelle="Pas maintenant" petit />
       </div>
     </div>
   );
@@ -61,10 +62,14 @@ export function Automatisations() {
         {DECIDE.lignes.map((l) => (
           <li key={l.tache}>
             <span className="ia-liste-tache">{l.tache}</span>
-            <span className="ia-choix" aria-label={l.mode === "seul" ? DECIDE.seul : DECIDE.valider}>
-              <span className={l.mode === "seul" ? "is-actif" : ""} aria-hidden="true">{DECIDE.seul}</span>
-              <span className={l.mode === "valider" ? "is-actif" : ""} aria-hidden="true">{DECIDE.valider}</span>
-            </span>
+            <SelecteurMode
+              label={l.tache}
+              defaut={l.mode}
+              options={[
+                { value: "seul", label: DECIDE.seul },
+                { value: "valider", label: DECIDE.valider },
+              ]}
+            />
           </li>
         ))}
       </ul>
