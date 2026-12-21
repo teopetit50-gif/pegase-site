@@ -1,35 +1,33 @@
 /* ══════════════════════════════════════════════════════════════════════
-   /il-analyse — textes (21/12/2026)
+   /il-analyse — textes (21/12/2026, deuxième écriture)
 
    Teo, 20/12 : « on ne vend pas des agents, on vend des trucs précis ».
-   La page remplace l'entrée « Agents » du menu, qui menait à la section
-   #catalogue de /offres (décision du 25/11).
+   La page remplace l'entrée « Agents » du menu (avant : /offres#catalogue).
 
-   Teo, 21/12 : « il analyse, et toute la page doit parler de ça » : une
-   fois livré, le produit fait le travail qui revient, puis il propose des
-   solutions, « comme un cabinet de conseil, mais c'est une IA qui le fait,
-   et mieux, parce qu'elle sait déjà toute la boîte de A à Z ».
-   Écartés : « Il s'améliore » (laisse croire que le logiciel n'est pas
-   fini), « Il apprend » (nom de chantier). Le « 99 % du travail » de Teo
-   n'est pas écrit : aucun chiffre qu'on ne peut pas prouver. Aucun cabinet
-   n'est nommé.
+   Teo, 21/12, après la première version : des textes « ultra propres,
+   poussés, optimisés », moins de comparaison avec l'extérieur (le cabinet
+   de conseil est retiré), et l'accent sur ce que fait l'ERX dans
+   l'entreprise : il analyse, il comprend, il s'adapte, il se fond dans la
+   boîte et en tire le meilleur. Écartés avant : « Il s'améliore » (laisse
+   croire que le logiciel n'est pas fini), « Il apprend ».
 
-   D'où vient ce qui est dit :
-   · la démonstration de Yacer à la R1 Sodimat du 3/12 (vers 1 h 40) :
-     « elle va regarder tout ce qui se passe sur votre logiciel : vos
-     stocks dormants, ce que vous pouvez automatiser, les gens que vous
-     pouvez relancer » ; « l'IA a vu que sur les trois derniers mois je
-     relançais les clients en moyenne 10 jours après l'échéance » ; la
-     liste « exécuter seul » / « préparer à valider » ;
-   · la règle des agents tranchée le 13/12 : seuls sous un seuil réglé par
-     le client, une personne valide au-dessus, la comptabilité toujours
-     validée, tout est noté au journal ;
-   · les tâches de « Il fait le travail » : ce qui a été proposé aux
-     prospects en décembre.
-   Manière du site depuis le 19/12 (Scale AI) : titres courts, « nous »
-   qui agit, une phrase par bloc, un seul bouton. Aucun prix, aucun nom de
-   client, aucun chiffre de client : le « 10 jours » est l'exemple de la
-   démonstration.
+   Pris aux pages IA de Ramp, Linear, Attio et Rippling (relevées le
+   21/12) : le titre en deux temps (« Approves when it's safe. Escalates
+   when it's not. ») ; des cartes nommées par le résultat ; « l'IA qui
+   connaît vos données » dit comme la raison de lui faire confiance ;
+   « based on how your team already works » ; chaque action tracée.
+
+   Exactitude : le document de Yacer « Omega pour la formation » (21/12,
+   tiré du code). Omega fait seul ce qui se calcule, propose ce qui demande
+   un jugement, une personne valide tout ce qui engage l'entreprise
+   (écriture, facture, mail, relance, paiement). Le stock et la lecture IA
+   des factures scannées sont prévus : la page n'en parle pas. Aucun prix,
+   aucun nom de client, aucun chiffre de client ; le « 10 jours » est
+   l'exemple de la démonstration de Yacer à la R1 Sodimat du 3/12.
+
+   Les clés (TRAVAIL, CONNAIT, CONSEIL…) gardent leur nom d'origine parce
+   que app/il-analyse/page.tsx et Ecrans.tsx les lisent ; CONSEIL porte
+   désormais le tableau « Avant / Avec Omega ».
 
    LE NOM. Pour le changer : NOM et CHEMIN ici, le dossier app/il-analyse,
    puis le libellé et le lien des menus (components/Header.tsx,
@@ -43,16 +41,16 @@ export const CHEMIN = "/il-analyse";
 export const RESERVER = "/reserver-un-audit";
 
 export const META = {
-  titre: "Un ERX qui analyse votre entreprise",
+  titre: "Un ERX qui comprend votre entreprise",
   description:
-    "Une fois installé, Omega fait le travail qui revient. Puis il analyse toute votre entreprise et vous propose des solutions, prêtes à mettre en place.",
+    "Omega analyse chaque chiffre de votre entreprise, comprend comment elle tourne, s'adapte à votre façon de travailler et vous dit chaque jour ce qui peut aller mieux.",
 };
 
 export const HEROS = {
-  titre: "Un ERX qui analyse votre entreprise.",
-  suite: "Et vous propose quoi faire.",
+  titre: "Un ERX qui comprend votre entreprise.",
+  suite: "Et en tire le meilleur.",
   chapo:
-    "Une fois installé, Omega fait le travail qui revient chaque jour. Puis il analyse tout ce qui passe dans l'entreprise et vous propose des solutions.",
+    "Omega analyse chaque chiffre, comprend comment votre entreprise tourne, s'adapte à votre façon de travailler et vous dit, chaque jour, ce qui peut aller mieux.",
   bouton: "Réserver un appel",
 };
 
@@ -60,25 +58,25 @@ export const HEROS = {
 export const PROPOSITION = {
   etiquette: "Analyse",
   constat: "Sur les trois derniers mois, vous relancez vos clients en moyenne 10 jours après l'échéance.",
-  question: "Je prépare ces relances automatiquement à J+10 ?",
-  note: "Vous gardez la validation avant l'envoi.",
+  question: "Je prépare ces relances chaque jour, à J+10 ?",
+  note: "Chaque relance attend votre validation avant de partir.",
   oui: "Oui, préparer",
   non: "Pas maintenant",
 };
 
 export const TRAVAIL = {
-  pastille: "01 — Il fait le travail",
-  titre: "Le travail qui revient se fait seul.",
-  chapo: "Dès la livraison, les relances, les commandes, les factures et les paiements se traitent chaque jour.",
+  pastille: "01 — Il s'installe",
+  titre: "Il prend le travail qui revient.",
+  chapo: "Dès le démarrage, ce que votre équipe refait chaque semaine passe par lui. C'est ainsi qu'il voit comment vous travaillez.",
   cartes: [
-    { titre: "Relances d'impayés", texte: "Chaque facture échue a sa relance, arrêtée dès le paiement.", href: "/offres/relances-impayes" },
-    { titre: "Relances de devis", texte: "Chaque devis sans réponse est relancé au bon moment." },
-    { titre: "Clients à faire revenir", texte: "Ceux qui n'achètent plus sont repérés et relancés.", href: "/offres/nouvelles-affaires" },
-    { titre: "Demandes clients", texte: "Chaque demande a son numéro et sa réponse préparée.", href: "/offres/demandes-clients" },
-    { titre: "Factures fournisseurs", texte: "Chaque facture est lue et comparée à la commande.", href: "/offres/factures-fournisseurs" },
-    { titre: "Commandes de réassort", texte: "Les commandes sont proposées avant la rupture." },
-    { titre: "Dossiers d'import", texte: "Le prix de revient se calcule, fret et octroi de mer compris." },
-    { titre: "Paiements rapprochés", texte: "Chaque règlement trouve sa facture." },
+    { titre: "Relances d'impayés", texte: "La liste du jour est prête, une relance par client avec toutes ses factures.", href: "/offres/relances-impayes" },
+    { titre: "Clients à faire revenir", texte: "Ceux qui n'achètent plus sont repérés, le message est préparé.", href: "/offres/nouvelles-affaires" },
+    { titre: "Mails et demandes", texte: "Chaque mail arrive trié, avec une réponse prête.", href: "/offres/demandes-clients" },
+    { titre: "Factures fournisseurs", texte: "Chaque facture est lue, ses doublons repérés, son écriture proposée.", href: "/offres/factures-fournisseurs" },
+    { titre: "Banque", texte: "Les relevés arrivent seuls chaque jour, le rapprochement est proposé." },
+    { titre: "Paiements reçus", texte: "Chaque règlement est affecté à sa facture." },
+    { titre: "Prix de vente", texte: "Calculés à partir du prix de revient, la marge visible en interne." },
+    { titre: "Contrats d'entretien", texte: "La relance est prête dès qu'un contrat arrive à échéance." },
   ],
   lien: "En savoir plus",
   autre: "Votre tâche n'est pas dans la liste ?",
@@ -86,102 +84,104 @@ export const TRAVAIL = {
 };
 
 export const CONNAIT = {
-  pastille: "02 — Il connaît tout",
-  titre: "Il connaît votre entreprise de A à Z.",
-  chapo: "Tout passe par le même ERX. Il voit donc ce qu'aucun tableau ne montre seul.",
+  pastille: "02 — Il comprend",
+  titre: "Il comprend comment tourne votre entreprise.",
+  chapo: "Ventes, achats, banque, comptabilité, mails : tout passe par le même ERX. Il relie ce que des logiciels séparés ne relient jamais.",
   cartes: [
-    { titre: "Vos ventes", texte: "Qui achète, quoi, à quel prix, et qui n'achète plus." },
-    { titre: "Vos achats", texte: "Ce que vous payez à chaque fournisseur, et comment cela évolue." },
-    { titre: "Votre stock", texte: "Ce qui part, ce qui dort et ce qui va manquer." },
-    { titre: "Votre banque", texte: "Ce qui rentre, ce qui sort, et quand." },
-    { titre: "Votre comptabilité", texte: "Chaque écriture, rattachée à sa pièce." },
-    { titre: "Vos échanges", texte: "Les demandes, les devis et les réponses." },
+    { titre: "Qui achète quoi", texte: "Chaque client, ce qu'il achète, à quel rythme et à quel prix." },
+    { titre: "Ce que rapporte chaque vente", texte: "Le prix de revient, la marge, et ce qui la fait bouger." },
+    { titre: "Où va l'argent", texte: "Ce qui rentre, ce qui sort, et quand, relevé chaque jour." },
+    { titre: "Qui paie, et quand", texte: "Le délai réel de chaque client, pas celui de vos conditions." },
+    { titre: "Ce que disent vos mails", texte: "Les demandes, les relances et les litiges, triés à l'arrivée." },
+    { titre: "Qui fait quoi", texte: "Chaque rôle, chaque validation, chaque action tracée." },
   ],
 };
 
 export const ANALYSE = {
   pastille: "03 — Il analyse",
-  titre: "Il cherche ce qui vous coûte.",
-  chapo: "Chaque jour, il compare et recoupe toutes vos données pour repérer ce qui ne va pas.",
+  titre: "Il repère ce qui vous coûte.",
+  chapo: "Chaque jour, il compare vos chiffres entre eux et dans le temps. Ce qui dérive ressort aussitôt.",
   cartes: [
     { titre: "Une marge qui fond", texte: "Le fournisseur a augmenté, votre prix de vente n'a pas bougé." },
     { titre: "Un client qui s'éloigne", texte: "Il commande moins souvent qu'avant." },
-    { titre: "Du stock qui dort", texte: "Des articles qui n'ont pas bougé depuis des mois." },
-    { titre: "Un retard qui s'installe", texte: "Des clients qui paient de plus en plus tard." },
+    { titre: "Un retard qui s'installe", texte: "Un client paie un peu plus tard chaque mois." },
+    { titre: "Une facture en double", texte: "La même facture fournisseur, reçue deux fois." },
   ],
 };
 
 export const PROPOSE = {
   pastille: "04 — Il propose",
-  titre: "Il vous apporte la solution.",
-  chapo: "Une proposition à la fois : ce qu'il a vu, et ce qu'il ferait.",
+  titre: "Il vous dit quoi faire.",
+  chapo: "Ce qu'il a vu, ce qu'il ferait, en une phrase. Vous répondez d'un clic.",
   cartes: [
     {
       question: "Ce fournisseur a augmenté ses prix depuis mars, vos prix de vente n'ont pas bougé. Je prépare la mise à jour ?",
-      titre: "Une marge qui fond",
-      texte: "Il vous propose de la reprendre.",
+      titre: "Reprendre une marge",
+      texte: "Avant qu'elle ne fonde sur toute l'année.",
     },
     {
       question: "Ce client commandait chaque mois, plus rien depuis trois mois. Je prépare un message ?",
-      titre: "Un client qui s'éloigne",
-      texte: "Il vous propose de le relancer avant de le perdre.",
+      titre: "Garder un client",
+      texte: "Avant qu'il ne parte chez un autre.",
     },
     {
-      question: "Ces articles n'ont pas bougé depuis six mois. Je les propose aux clients qui en ont acheté ?",
-      titre: "Du stock qui dort",
-      texte: "Il vous propose une sortie.",
+      question: "Ce client paie de plus en plus tard. J'avance ses relances ?",
+      titre: "Être payé plus tôt",
+      texte: "Avant que le retard ne devienne une habitude.",
     },
   ],
 };
 
 export const DECIDE = {
-  pastille: "05 — Vous décidez",
-  titre: "Vous dites oui une fois.",
-  chapo: "La solution est alors en place : seule sous votre seuil, à valider au-dessus.",
-  liste: "Solutions acceptées",
+  pastille: "05 — Il s'adapte",
+  titre: "Il travaille à votre façon.",
+  chapo: "Vos délais, vos seuils, vos validations : il reprend vos règles telles quelles. Il fait seul ce qui se calcule, et tout ce qui engage l'entreprise attend votre clic.",
+  liste: "Vos règles",
   seul: "Exécuter seul",
   valider: "Préparer à valider",
   lignes: [
+    { tache: "Paiements reçus affectés à leurs factures", mode: "seul" as const },
+    { tache: "Relances du jour, à J+10 au lieu de J+15", mode: "valider" as const },
     { tache: "Prix de vente mis à jour quand un fournisseur augmente", mode: "valider" as const },
-    { tache: "Relance des clients qui ne commandent plus", mode: "valider" as const },
-    { tache: "Relance des factures échues à J+10", mode: "valider" as const },
-    { tache: "Rapprochement des paiements reçus", mode: "seul" as const },
+    { tache: "Réponses aux mails des clients", mode: "valider" as const },
   ],
 };
 
+/* Le tableau « Avant / Avec Omega » (la clé CONSEIL est celle que lit
+   Ecrans.tsx : colonnes.cabinet = « Avant », colonnes.omega = « Avec Omega »). */
 export const CONSEIL = {
-  pastille: "06 — Le conseil, chaque jour",
-  titre: "Le travail d'un cabinet de conseil.",
-  suite: "Fait chaque jour, par l'ERX.",
-  chapo:
-    "Un cabinet vient quelques semaines, interroge l'équipe et rend un rapport. Omega lit vos vraies données chaque jour, et la solution se met en place dans le même outil.",
-  colonnes: { cabinet: "Un cabinet de conseil", omega: "Omega" },
+  pastille: "06 — Il se fond dans l'entreprise",
+  titre: "Il devient votre façon de travailler.",
+  suite: "Sans rien vous faire réapprendre.",
+  chapo: "Les mêmes tâches, les mêmes personnes, les mêmes règles. Mais le travail est fait, préparé ou vérifié avant que vous y pensiez.",
+  colonnes: { cabinet: "Avant", omega: "Avec Omega" },
   lignes: [
-    { critere: "Ce qu'il sait", cabinet: "Ce que l'équipe lui raconte en entretien.", omega: "Toutes vos données, de la vente à la comptabilité." },
-    { critere: "Quand", cabinet: "Quelques semaines, puis il repart.", omega: "Chaque jour, tant que vous travaillez." },
-    { critere: "Ce qu'il rend", cabinet: "Un rapport.", omega: "Une solution, prête à valider." },
-    { critere: "Qui la met en place", cabinet: "Votre équipe, une fois la mission finie.", omega: "L'ERX, dès que vous dites oui." },
+    { critere: "La banque", cabinet: "Relevés téléchargés et rapprochés à la main.", omega: "Les relevés arrivent seuls, le rapprochement est proposé." },
+    { critere: "Les relances", cabinet: "Faites à la main, quand on y pense.", omega: "La liste du jour est prête, chaque matin." },
+    { critere: "Les mails", cabinet: "Lus et répondus un par un.", omega: "Triés à l'arrivée, avec une réponse prête." },
+    { critere: "Les prix", cabinet: "Calculés à la main, la marge estimée.", omega: "Calculés à partir du prix de revient, la marge connue." },
+    { critere: "Une question", cabinet: "Un tableau à monter, une extraction à demander.", omega: "Posée en une phrase, la réponse tirée de vos données." },
   ],
 };
 
 export const MATIN = {
   pastille: "07 — Chaque matin",
   titre: "Chaque matin, le point du jour.",
-  chapo: "Ce qu'il a fait cette nuit, et ce qu'il vous propose aujourd'hui.",
+  chapo: "Ce qu'il a traité cette nuit, et ce qu'il vous propose aujourd'hui.",
   fait: "Fait cette nuit",
-  faits: ["Paiements reçus rapprochés de leurs factures", "Relances du jour préparées", "Factures fournisseurs lues et rangées"],
+  faits: ["Relevés bancaires reçus, rapprochements proposés", "Relances du jour préparées", "Mails triés, réponses prêtes"],
   propose: "À décider",
   propositions: [
-    "Mettre à jour les prix des articles d'un fournisseur",
-    "Relancer les clients qui ne commandent plus",
-    "Proposer le stock qui dort aux clients qui en ont acheté",
+    "Mettre à jour les prix d'un fournisseur",
+    "Relancer deux clients qui ne commandent plus",
+    "Vérifier une facture reçue en double",
   ],
 };
 
 export const MAIN = {
   pastille: "Contrôle",
   titre: "Vous gardez la main.",
-  chapo: "La comptabilité est toujours validée. Chaque action est inscrite au journal, avec qui l'a faite.",
+  chapo: "Omega prépare, une personne valide. Chaque écriture, chaque envoi et chaque paiement attend un clic, et chaque action est tracée avec son auteur.",
 };
 
 export const APPEL = {
