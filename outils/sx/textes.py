@@ -798,7 +798,7 @@ PRECIS = {
 
 AUDIT = "/reserver-un-audit"
 LIENS = {
-    "nav": {"Synnax": "/", "Platform": "/offres", "Solutions": "/offres#catalogue", "Developers": "/metiers",
+    "nav": {"Synnax": "/", "Platform": "/offres", "Solutions": "/il-s-ameliore", "Developers": "/metiers",
             "Pricing": "/tarifs", "Talk To Sales": "/contact", "Get Started": AUDIT},
     "hero": {"We've closed a $20m seed round.": AUDIT, "Get it on Mac": AUDIT, "Explore Now": "/offres"},
     "s2 Fiche": {"Start a migration": AUDIT, "Book a demo": "/gestion"},

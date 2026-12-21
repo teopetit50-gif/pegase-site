@@ -1,0 +1,157 @@
+/* ══════════════════════════════════════════════════════════════════════
+   /il-s-ameliore — les écrans dessinés (20/12/2026)
+
+   Tout le reste vient de la charte (components/charte/charte.css). Ici,
+   seulement les écrans de components/il-s-ameliore/Ecrans.tsx, aux couleurs
+   de la charte : fond de carte blanc, encre #202322, gris #84877f, filet
+   #dcdcda, boutons de 10 px de rayon comme .ch-btn. Préfixe `ia-`.
+   ══════════════════════════════════════════════════════════════════════ */
+
+.charte .ia-scene-heros { min-height: 460px; padding: 56px 24px; }
+.charte .ia-scene-bulle { min-height: 260px; padding: 32px 20px; }
+.charte .ia-scene-large { min-height: 0; padding: 48px 24px; }
+
+.charte .ia-signe {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #121212;
+  color: #fff;
+}
+
+.charte .ia-bouton {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  background: #fff;
+  color: #121212;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.charte .ia-bouton--plein { border-color: #121212; background: #121212; color: #fff; }
+
+/* ─── la carte du héros ─────────────────────────────────────────────── */
+.charte .ia-carte {
+  width: min(100%, 520px);
+  padding: 28px;
+  border: 1px solid #e6e6e0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 18px 40px -24px rgba(0, 0, 0, 0.18);
+}
+.charte .ia-carte-tete {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #84877f;
+  font-size: 14px;
+}
+.charte .ia-carte-constat {
+  margin-top: 22px;
+  color: #84877f;
+  font-size: 17px;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+.charte .ia-carte-question {
+  margin-top: 8px;
+  color: #202322;
+  font-size: clamp(24px, 2.4vw, 30px);
+  font-weight: 450;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+.charte .ia-carte-note { margin-top: 14px; color: #84877f; font-size: 14px; }
+.charte .ia-carte-boutons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+/* ─── la bulle des cartes « Il propose » ───────────────────────────── */
+.charte .ia-bulle {
+  display: grid;
+  gap: 14px;
+  width: min(100%, 360px);
+  padding: 20px;
+  border: 1px solid #e6e6e0;
+  border-radius: 14px;
+  background: #fff;
+}
+.charte .ia-bulle p { color: #202322; font-size: 16px; line-height: 1.4; letter-spacing: -0.01em; }
+.charte .ia-bulle-boutons { display: flex; flex-wrap: wrap; gap: 8px; }
+.charte .ia-bulle .ia-bouton { height: 34px; padding: 0 12px; font-size: 14px; }
+
+/* ─── la liste des automatisations, le point du jour ───────────────── */
+.charte .ia-liste,
+.charte .ia-point {
+  width: min(100%, 860px);
+  padding: 24px;
+  border: 1px solid #e6e6e0;
+  border-radius: 16px;
+  background: #fff;
+}
+.charte .ia-liste-titre {
+  margin-bottom: 8px;
+  color: #84877f;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.charte .ia-liste li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 14px 0;
+  border-top: 1px solid #ecece8;
+}
+.charte .ia-liste-tache { color: #202322; font-size: 16px; line-height: 1.35; }
+.charte .ia-choix {
+  display: inline-flex;
+  flex: none;
+  padding: 3px;
+  border-radius: 10px;
+  background: #f1f1ec;
+  font-size: 13px;
+}
+.charte .ia-choix span { padding: 6px 10px; border-radius: 8px; color: #84877f; white-space: nowrap; }
+.charte .ia-choix span.is-actif { background: #fff; color: #121212; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+
+.charte .ia-point { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.charte .ia-point li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid #ecece8;
+  color: #202322;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.charte .ia-coche {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #eeeee7;
+  color: #202322;
+  font-size: 14px;
+}
+
+.charte .ia-autre p { color: #84877f; font-size: 16px; }
+
+@media (max-width: 760px) {
+  .charte .ia-scene-heros { min-height: 0; padding: 32px 14px; }
+  .charte .ia-carte { padding: 22px; }
+  .charte .ia-point { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .charte .ia-liste,
+  .charte .ia-point { padding: 18px; }
+}
