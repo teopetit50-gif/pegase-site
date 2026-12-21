@@ -49,11 +49,11 @@ import HeaderEn from "@/components/en/Header";
 /* les cinq liens de la barre de l'accueil (SxNav.tsx), dans le même ordre ;
    « ERX » ajouté le 12/12 pour que la page /erx se trouve depuis partout ;
    le 20/12, « Agents » (qui menait à /offres#catalogue) devient
-   « Il s'améliore », sa propre page (Teo : « on ne vend pas des agents ») */
+   « Il analyse », sa propre page (Teo : « on ne vend pas des agents ») */
 const LIENS_BARRE: [string, string][] = [
   ["ERX", "/erx"],
   ["Logiciel", "/offres"],
-  ["Il s'améliore", "/il-s-ameliore"],
+  ["Il analyse", "/il-analyse"],
   ["Métiers", "/metiers"],
   ["Tarifs", "/tarifs"],
 ];

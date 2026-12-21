@@ -1,8 +1,8 @@
 /* ══════════════════════════════════════════════════════════════════════
-   /il-s-ameliore — les écrans dessinés (20/12/2026)
+   /il-analyse — les écrans dessinés (20/12/2026, tableau ajouté le 21/12)
 
    Tout le reste vient de la charte (components/charte/charte.css). Ici,
-   seulement les écrans de components/il-s-ameliore/Ecrans.tsx, aux couleurs
+   seulement les écrans de components/il-analyse/Ecrans.tsx, aux couleurs
    de la charte : fond de carte blanc, encre #202322, gris #84877f, filet
    #dcdcda, boutons de 10 px de rayon comme .ch-btn. Préfixe `ia-`.
    ══════════════════════════════════════════════════════════════════════ */
@@ -148,10 +148,58 @@
 
 .charte .ia-autre p { color: #84877f; font-size: 16px; }
 
+/* Le tableau « un cabinet de conseil / Omega ». */
+.charte .ia-compare {
+  width: min(100%, 960px);
+  margin: 0 auto;
+  border: 1px solid #e6e6e0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 18px 40px -24px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+}
+.charte .ia-compare dl { margin: 0; }
+.charte .ia-compare-ligne {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1fr);
+  border-top: 1px solid #ecece6;
+}
+.charte .ia-compare-ligne > * { margin: 0; padding: 18px 22px; font-size: 16px; line-height: 1.4; }
+.charte .ia-compare-tete { border-top: 0; }
+.charte .ia-compare-tete > * {
+  padding-top: 16px;
+  padding-bottom: 16px;
+  color: #84877f;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.charte .ia-compare dt { color: #84877f; }
+.charte .ia-compare dd { color: #84877f; }
+.charte .ia-compare .ia-compare-omega { background: #f6f6f1; color: #121212; }
+.charte .ia-compare dd.ia-compare-omega { font-weight: 500; }
+.charte .ia-compare-qui { display: none; }
+
 @media (max-width: 760px) {
   .charte .ia-scene-heros { min-height: 0; padding: 32px 14px; }
   .charte .ia-carte { padding: 22px; }
   .charte .ia-point { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .charte .ia-liste,
   .charte .ia-point { padding: 18px; }
+  .charte .ia-compare-tete { display: none; }
+  .charte .ia-compare-ligne { grid-template-columns: minmax(0, 1fr); padding: 6px 0; }
+  .charte .ia-compare-ligne:first-of-type { border-top: 0; }
+  .charte .ia-compare-ligne > * { padding: 8px 18px; }
+  .charte .ia-compare dt { padding-top: 14px; color: #121212; font-weight: 500; }
+  .charte .ia-compare .ia-compare-omega { margin: 0 10px 10px; border-radius: 10px; }
+  .charte .ia-compare-qui {
+    display: block;
+    margin-bottom: 2px;
+    color: #84877f;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
 }
