@@ -271,7 +271,7 @@ export const OFFRE: Colonne[] = [
   },
   {
     nom: "Operations",
-    valeur: "15",
+    valeur: "18",
     suffixe: "modules and more",
     bouton: { libelle: "See pricing", href: TARIFS },
     lignes: ["Entered once, up to date everywhere", "Set up for your business"],

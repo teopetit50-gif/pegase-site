@@ -269,7 +269,7 @@ export const OFFRE: Colonne[] = [
   },
   {
     nom: "Gestion",
-    valeur: "15",
+    valeur: "18",
     suffixe: "modules et plus",
     bouton: { libelle: "Voir les tarifs", href: TARIFS },
     lignes: ["Une saisie, à jour partout", "Réglé pour votre activité"],

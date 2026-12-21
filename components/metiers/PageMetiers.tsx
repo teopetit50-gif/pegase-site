@@ -13,7 +13,7 @@
    sont des composants de 21st.dev choisis par Teo (voir Blocs21st.tsx).
    ══════════════════════════════════════════════════════════════════════ */
 import Link from "next/link";
-import { BellRing, Building, Building2, Calculator, CreditCard, DatabaseBackup, FileText, FolderOpen, HandCoins, HardHat, History, Inbox, Landmark, LineChart, Mic, Package, Store, Truck, Users } from "lucide-react";
+import { BellRing, Sparkles, Wrench, Building, Building2, Calculator, CreditCard, DatabaseBackup, FileText, FolderOpen, HandCoins, HardHat, History, Inbox, Landmark, LineChart, Mic, Package, Store, Truck, Users } from "lucide-react";
 import PageShell from "@/components/PageShell";
 import Cadre from "@/components/charte/Cadre";
 import Section from "@/components/charte/Section";
@@ -114,8 +114,8 @@ function EnPlus({ metier }: { metier: Metier }) {
   );
 }
 
-/* ── 4 · Le socle : quinze tuiles, les modules de l'ERX (bloc F de 21st, 20/12/2026) ── */
-const ICONES_SOCLE = [Users, FileText, Truck, CreditCard, Package, Landmark, LineChart, HandCoins, BellRing, Calculator, Building, FolderOpen, Inbox, DatabaseBackup, History];
+/* ── 4 · Le socle : dix-huit tuiles, les modules de l'ERX (bloc F de 21st, 20/12/2026) ── */
+const ICONES_SOCLE = [Users, FileText, HardHat, Truck, CreditCard, Package, Landmark, LineChart, HandCoins, BellRing, Calculator, Building, FolderOpen, Inbox, Wrench, Sparkles, DatabaseBackup, History];
 
 function Socle() {
   const s = COMMUN.socle;

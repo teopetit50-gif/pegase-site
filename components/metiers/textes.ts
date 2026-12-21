@@ -34,20 +34,26 @@ export const COMMUN = {
     suite: "Tous les modules de votre gestion, et des agents qui font le travail répétitif.",
     /* 20/12/2026 (Teo : « l'entreprise a beaucoup plus que 6 modules ») —
        les modules de l'ERX réel de Yacer (relevé du 12/12), plus le stock. */
+    /* 21/12/2026 : recalé sur « Omega pour la formation » (Yacer, tiré du code) ;
+       Chantiers, Interventions et Assistant ajoutés, les modules fusionnés chez lui
+       gardés séparés à la demande de Teo. */
     cases: [
       { nom: "Clients", etiquette: "Fiches", texte: "Chaque client a sa fiche : ses devis, ses factures, ses échanges et ce qu'il vous doit." },
       { nom: "Ventes", etiquette: "Devis · factures", texte: "Vos devis, commandes et factures se suivent au même endroit, du devis à l'encaissement." },
-      { nom: "Achats", etiquette: "Commandes", texte: "Chaque facture reçue est rapprochée de la commande passée au fournisseur." },
+      { nom: "Chantiers", etiquette: "Situations", texte: "Marchés, situations de travaux, retenues de garantie et sous-traitance, chantier par chantier." },
+      { nom: "Achats", etiquette: "Commandes", texte: "Chaque facture fournisseur reçue est lue, ses doublons repérés et son écriture préparée." },
       { nom: "Paiements", etiquette: "Fournisseurs", texte: "Les factures à payer sont prêtes à leur échéance, avec leur pièce." },
       { nom: "Stock", etiquette: "Quantités", texte: "Les quantités suivent chaque vente et chaque arrivage." },
-      { nom: "Banque", etiquette: "Rapprochement", texte: "Vos comptes sont lus chaque jour, et chaque paiement est rapproché de sa facture." },
+      { nom: "Banque", etiquette: "Rapprochement", texte: "Vos relevés arrivent seuls chaque jour, et chaque paiement est rapproché de sa facture." },
       { nom: "Trésorerie", etiquette: "Prévisions", texte: "Ce qui va entrer et ce qui va sortir, semaine par semaine." },
       { nom: "Encaissements", etiquette: "Règlements", texte: "Chaque règlement reçu est affecté à la bonne facture." },
       { nom: "Recouvrement", etiquette: "Relances", texte: "Les factures en retard sont relancées, du rappel courtois à la mise en demeure." },
       { nom: "Comptabilité", etiquette: "Écritures · TVA", texte: "Écritures, TVA, FEC et clôture se préparent depuis vos ventes, vos achats et votre banque." },
       { nom: "Immobilisations", etiquette: "Amortissements", texte: "Vos biens sont suivis et amortis, année après année." },
-      { nom: "Documents", etiquette: "Pièces", texte: "Chaque pièce reçue ou envoyée est rangée avec la vente ou l'achat qu'elle concerne." },
-      { nom: "Boîte de réception", etiquette: "Courriels", texte: "Les courriels et les pièces reçus arrivent au même endroit, déjà triés." },
+      { nom: "Documents", etiquette: "Pièces", texte: "Chaque pièce est rangée par dossier et par client, et chaque dépôt est tracé." },
+      { nom: "Boîte de réception", etiquette: "Courriels", texte: "Chaque courriel arrive trié, avec une réponse prête à partir d'un clic." },
+      { nom: "Interventions", etiquette: "Terrain", texte: "Parc d'équipements, contrats d'entretien, planning et bons d'intervention sur téléphone." },
+      { nom: "Assistant", etiquette: "Questions", texte: "Vous posez une question sur vos chiffres en français, Omega répond depuis vos données." },
       { nom: "Reprise des données", etiquette: "Ancien logiciel", texte: "Vos clients, votre balance et vos immobilisations sont repris de votre logiciel actuel." },
       { nom: "Journal d'activité", etiquette: "Traçabilité", texte: "Chaque action, d'un agent ou d'une personne, est inscrite avec sa date." },
     ],

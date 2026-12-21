@@ -23,7 +23,7 @@ import { Button } from "@/components/ui/button";
 const ENTREES: [string, string][] = [
   ["ERX", "/en/erx"],
   ["Software", "/en/offres"],
-  ["Agents", "/en/offres#catalogue"],
+  ["It analyzes", "/il-analyse"],
   ["Industries", "/metiers"],
   ["Pricing", "/en/tarifs"],
 ];
