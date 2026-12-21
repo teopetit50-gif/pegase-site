@@ -84,8 +84,14 @@ le serveur. En ligne, un nouveau déploiement suffit.
 
 - Données d'exemple seulement : aucun nom de client, de prospect ou de
   logiciel du marché, aucun chiffre tiré d'un vrai dossier.
-- Le signe posé sur les cartes des agents est celui d'Omega
-  (`public/icones/omega-onglet.png`, passé en blanc sur le dégradé rouge).
+- Le signe d'Omega (barre latérale, cartes des agents) est celui de la démo
+  (omega-demo.vercel.app) : carré arrondi en dégradé bleu, rouge, orange
+  (`#2d00f7 → #f4001d → #f28900`) et Ω blanc, posé par `actuel.css`
+  (demandé par Teo le 21/12/2026, à la place de l'icône rouge).
+- Playwright n'est pas dans les dépendances du site : le 21/12, le rendu est
+  passé par `NODE_PATH=~/.npm-global/lib/node_modules/@playwright/cli/node_modules`
+  et le Chromium déjà téléchargé (`~/Library/Caches/ms-playwright/chromium-1223`),
+  donné à `chromium.launch({ executablePath })`.
 - Police : Google Sans, celle du logiciel, copiée ici depuis
   `public/polices/google-sans/` pour que la fabrique tienne seule. General
   Sans et Geist Mono restent déclarées par `atelier.css`, sans plus servir.

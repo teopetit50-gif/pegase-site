@@ -66,16 +66,30 @@ body {
   font-feature-settings: "tnum" 1;
 }
 
-/* le signe d'Omega : l'icône rouge de l'application */
+/* le signe d'Omega : celui de la démo (omega-demo.vercel.app, barre de
+   gauche) — un carré arrondi en dégradé bleu, rouge, orange, et un Ω blanc.
+   Teo, 21/12/2026 : « utilise le design du logo de la démo d'Omega ». */
 .signe,
 .agent {
-  background: var(--o-rouge) !important;
+  background: linear-gradient(135deg, #2d00f7, #f4001d 55%, #f28900) !important;
   border-radius: 6px !important;
+  color: #fff;
+  font-weight: 700;
+  line-height: 1;
 }
 .signe img,
 .agent img {
-  filter: none !important;
+  display: none !important;
 }
+.signe::after,
+.agent::after {
+  content: "Ω";
+  font-size: 0.56em;
+}
+.signe { font-size: 22px; }
+.agent { font-size: 22px; }
+.agent-dit .signe { font-size: 16px; }
+.nuit .ligne .signe { font-size: 18px; }
 
 /* pastilles : arrondies, sans filet, couleur douce */
 .pastille {
