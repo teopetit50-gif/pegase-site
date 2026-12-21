@@ -1,6 +1,7 @@
 [
  "page.tsx",
  "erx/page.tsx",
+ "formation/page.tsx",
  "offres/page.tsx",
  "offres/relances-impayes/page.tsx",
  "offres/demandes-clients/page.tsx",

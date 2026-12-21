@@ -46,11 +46,13 @@ import LienLangue from "@/components/LienLangue";
 /* les cinq liens de la barre de l'accueil (SxNav.tsx), dans le même ordre ;
    « ERX » ajouté le 12/12 pour que la page /erx se trouve depuis partout ;
    le 20/12, « Agents » (qui menait à /offres#catalogue) devient
-   « Il analyse », sa propre page (Teo : « on ne vend pas des agents ») */
+   « Il analyse », sa propre page (Teo : « on ne vend pas des agents ») ;
+   le 21/12, « Formation » (/formation) entre « Il analyse » et « Métiers » */
 const LIENS_BARRE: [string, string][] = [
   ["ERX", "/en/erx"],
   ["Software", "/en/offres"],
   ["It analyzes", "/il-analyse"],
+  ["Training", "/en/formation"],
   ["Industries", "/metiers"],
   ["Pricing", "/en/tarifs"],
 ];

@@ -237,6 +237,11 @@ export const MENU: Rubrique[] = [
         texte: "One hour, on us, to walk us through your day.",
       },
       {
+        href: "/en/formation",
+        label: "Training",
+        texte: "Your team trained on video, role by role.",
+      },
+      {
         href: "/en/blog",
         label: "Blog",
         texte: "Our analyses, for business leaders.",
