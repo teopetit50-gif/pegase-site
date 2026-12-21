@@ -30,9 +30,15 @@ export const PAYS = [
   "Other country",
 ];
 
-/* Les trois formats de l'audit en entreprise : Cadrage, Audit process, Audit +
-   atelier. Leurs identifiants sont ceux de lib/reservation (PROFILS[1]). */
-export const FORMATS = PROFILS[1].formules;
+/* 19/12/2026 (Teo, « Oui, remplace ») — une seule porte : un appel d'une
+   heure, offert. Il garde l'identifiant « cadrage », le seul que la
+   fonction SQL reserver_audit connaît pour une visio courte ; l'agenda du
+   site bloque une heure entière (DUREES_RDV.cadrage, lib/creneaux.ts).
+   Les deux autres formats (Audit process, Audit + atelier) ne se
+   réservent plus : ils restent dans lib/reservation (PROFILS[1]). */
+export const FORMATS = PROFILS[1].formules
+  .filter((f) => f.id === "cadrage")
+  .map((f) => ({ ...f, nom: "Call", duree: "1 h" }));
 
 export type Demande = {
   prenom: string;

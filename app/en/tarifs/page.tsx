@@ -170,7 +170,7 @@ const FAQ_TARIFS: { q: string; r: string[] }[] = [
   {
     q: "How is the ERX billed?",
     r: [
-      "Through a monthly flat fee per company. Unlimited users, six modules included, no percentage on your receipts.",
+      "With a monthly flat fee per company. Unlimited users, every module included, no percentage of your receipts.",
       "50 GB of documents are included. Beyond that, storage is billed in 25 GB blocks, at the price written in your proposal.",
     ],
   },
@@ -230,7 +230,7 @@ const CHIFFRAGE: Regle[] = [
     texte:
       "A monthly flat fee per company. Unlimited users, everyday AI included.",
     points: [
-      "All six modules included",
+      "Every module included",
       "No percentage of what you collect",
     ],
   },

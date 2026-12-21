@@ -13,7 +13,7 @@
    sont des composants de 21st.dev choisis par Teo (voir Blocs21st.tsx).
    ══════════════════════════════════════════════════════════════════════ */
 import Link from "next/link";
-import { Building2, Calculator, FileText, FolderOpen, HardHat, Landmark, Mic, Package, Store, Truck, Users } from "lucide-react";
+import { BellRing, Building, Building2, Calculator, CreditCard, DatabaseBackup, FileText, FolderOpen, HandCoins, HardHat, History, Inbox, Landmark, LineChart, Mic, Package, Store, Truck, Users } from "lucide-react";
 import PageShell from "@/components/PageShell";
 import Cadre from "@/components/charte/Cadre";
 import Section from "@/components/charte/Section";
@@ -103,7 +103,7 @@ function EnPlus({ metier }: { metier: Metier }) {
       <EnTeteSection
         pastille={`En plus pour ${metier.pour}`}
         titre="Ce qu'Omega ajoute pour votre métier."
-        suite="En plus des six modules que reçoit toute entreprise."
+        suite="En plus des modules que reçoit toute entreprise."
       />
       <div className="grid grid-cols-1 gap-4 min-[768px]:grid-cols-2">
         {cartes.map((k, i) => (
@@ -114,8 +114,8 @@ function EnPlus({ metier }: { metier: Metier }) {
   );
 }
 
-/* ── 4 · Le socle : six tuiles (bloc F de 21st) ── */
-const ICONES_SOCLE = [FileText, Truck, Package, Landmark, Calculator, FolderOpen];
+/* ── 4 · Le socle : quinze tuiles, les modules de l'ERX (bloc F de 21st, 20/12/2026) ── */
+const ICONES_SOCLE = [Users, FileText, Truck, CreditCard, Package, Landmark, LineChart, HandCoins, BellRing, Calculator, Building, FolderOpen, Inbox, DatabaseBackup, History];
 
 function Socle() {
   const s = COMMUN.socle;

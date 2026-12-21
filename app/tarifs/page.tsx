@@ -168,7 +168,7 @@ const FAQ_TARIFS: { q: string; r: string[] }[] = [
   {
     q: "Comment l'ERX est-il facturé ?",
     r: [
-      "Par un forfait mensuel par société. Utilisateurs illimités, six modules inclus, aucun pourcentage sur vos encaissements.",
+      "Par un forfait mensuel par société. Utilisateurs illimités, tous les modules inclus, aucun pourcentage sur vos encaissements.",
       "50 Go de documents sont inclus. Au-delà, le stockage se facture par tranche de 25 Go, au prix écrit dans votre proposition.",
     ],
   },
@@ -228,7 +228,7 @@ const CHIFFRAGE: Regle[] = [
     texte:
       "Un forfait mensuel par société. Utilisateurs illimités, IA de tous les jours comprise.",
     points: [
-      "Les six modules inclus",
+      "Tous les modules inclus",
       "Aucun pourcentage sur vos encaissements",
     ],
   },

@@ -386,5 +386,5 @@ export const SECTEURS: { valeur: string; libelle: string }[] = [
   { valeur: "avocats", libelle: "Cabinet d’avocats" },
   { valeur: "services", libelle: "Services & prestataires" },
   { valeur: "groupe", libelle: "Groupe de plusieurs sociétés" },
-  { valeur: "autre", libelle: "Autre activité" },
+  { valeur: "autre", libelle: "Autre" },
 ];

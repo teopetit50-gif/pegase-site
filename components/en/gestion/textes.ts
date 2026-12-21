@@ -70,7 +70,7 @@ export const AGENTS = "/en/offres";
 export type Bouton = { libelle: string; href: string; plein?: boolean };
 
 export const META = {
-  titre: "The ERX: six modules, the same data | Omega.AI",
+  titre: "The ERX: every module, the same data | Omega.AI",
   description:
     "Sales, purchasing, stock, banking, accounting and documents in a single ERX, set up for your business. Agents handle the follow-ups, customer replies and invoice entry.",
 };
@@ -92,7 +92,7 @@ export const HERO = {
    de l'accueil (components/essai/OngletsGestion). */
 export type OngletTexte = { id: string; titre: string; texte: string };
 export const MODULES = {
-  titre: ["Six modules.", "The same data."],
+  titre: ["Every module you need.", "The same data."],
   onglets: [
     {
       id: "ventes",
@@ -132,7 +132,7 @@ export const MODULES = {
    bandeau ne nomme plus les sept métiers : il nomme les six modules, les
    agents et le sur-mesure, ce que vous recevez. Aucune case n'est un lien. */
 export const METIERS = {
-  titre: ["Six modules and agents.", "One ERX."],
+  titre: ["Every module, plus agents.", "One ERX."],
   pari: {
     titre: "Our bet",
     texte: "Your ERX adapts to the way you work.",
@@ -271,12 +271,12 @@ export const OFFRE: Colonne[] = [
   },
   {
     nom: "Operations",
-    valeur: "6",
-    suffixe: "modules",
+    valeur: "15",
+    suffixe: "modules and more",
     bouton: { libelle: "See pricing", href: TARIFS },
     lignes: ["Entered once, up to date everywhere", "Set up for your business"],
-    intertitre: "Your six modules",
-    points: ["Sales", "Purchasing", "Inventory", "Banking", "Accounting", "Documents"],
+    intertitre: "Your modules",
+    points: ["Customers and sales", "Purchasing and payments", "Inventory", "Banking and cash flow", "Accounting and fixed assets", "Documents and collections"],
   },
   {
     nom: "Agents",
@@ -398,6 +398,6 @@ export const ECRANS = {
   reprise:
     "Sample screen: customers, suppliers, items and invoices brought over from the current software.",
   nuit: "Sample screen: the four agents' overnight work, ready to approve in the morning.",
-  modules: "Sample screen: the six active modules and the automations to add.",
+  modules: "Example screen: the active modules and the automations to add.",
   planning: "Sample screen: a custom-built module, the team's weekly schedule.",
 };

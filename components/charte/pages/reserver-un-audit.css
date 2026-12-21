@@ -171,6 +171,10 @@
   color: var(--ch-encre-section);
 }
 .charte .rdv .rdv-menu-liste {
+  /* 20/12/2026 (Teo : « mets la possibilité Autre ») — la liste des
+     activités tient en entier : « Autre », en dernier, n'était visible
+     qu'en faisant défiler. Les longues listes (les jours) défilent encore. */
+  max-height: min(580px, 70vh);
   border-color: #e6e6e0;
   border-radius: 10px;
   box-shadow: 0 3px 5px #2c342006, 0 20px 44px -26px #28362040;

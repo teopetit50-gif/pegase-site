@@ -67,7 +67,7 @@ export const OFFRES: Offre[] = [
     texte:
       "Ventes, achats, stock, banque, comptabilité et documents, sur les mêmes données.",
     points: [
-      "Les six modules inclus",
+      "Tous les modules inclus",
       "Un compte par utilisateur\u00a0: chaque validation est tracée",
       "50\u00a0Go de documents compris",
       "Hébergement, sauvegardes et supervision inclus",

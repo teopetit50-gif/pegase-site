@@ -68,7 +68,7 @@ export const AGENTS = "/offres";
 export type Bouton = { libelle: string; href: string; plein?: boolean };
 
 export const META = {
-  titre: "L'ERX : six modules, les mêmes données | Omega.AI",
+  titre: "L'ERX : tous vos modules, les mêmes données | Omega.AI",
   description:
     "Ventes, achats, stock, banque, comptabilité et documents dans un seul ERX, réglé pour votre activité. Des agents y font les relances, les réponses aux clients et la saisie des factures.",
 };
@@ -90,7 +90,7 @@ export const HERO = {
    de l'accueil (components/essai/OngletsGestion). */
 export type OngletTexte = { id: string; titre: string; texte: string };
 export const MODULES = {
-  titre: ["Six modules.", "Les mêmes données."],
+  titre: ["Tous vos modules.", "Les mêmes données."],
   onglets: [
     {
       id: "ventes",
@@ -130,7 +130,7 @@ export const MODULES = {
    bandeau ne nomme plus les sept métiers : il nomme les six modules, les
    agents et le sur-mesure, ce que vous recevez. Aucune case n'est un lien. */
 export const METIERS = {
-  titre: ["Six modules et des agents.", "Un seul ERX."],
+  titre: ["Tous vos modules, et des agents.", "Un seul ERX."],
   pari: {
     titre: "Notre pari",
     texte: "Votre ERX se règle sur votre façon de travailler.",
@@ -269,12 +269,12 @@ export const OFFRE: Colonne[] = [
   },
   {
     nom: "Gestion",
-    valeur: "6",
-    suffixe: "modules",
+    valeur: "15",
+    suffixe: "modules et plus",
     bouton: { libelle: "Voir les tarifs", href: TARIFS },
     lignes: ["Une saisie, à jour partout", "Réglé pour votre activité"],
-    intertitre: "Vos six modules",
-    points: ["Ventes", "Achats", "Stock", "Banque", "Comptabilité", "Documents"],
+    intertitre: "Vos modules",
+    points: ["Clients et ventes", "Achats et paiements", "Stock", "Banque et trésorerie", "Comptabilité et immobilisations", "Documents et recouvrement"],
   },
   {
     nom: "Agents",
@@ -396,6 +396,6 @@ export const ECRANS = {
   reprise:
     "Exemple d'écran : la reprise des clients, des fournisseurs, des articles et des factures du logiciel actuel.",
   nuit: "Exemple d'écran : le travail des quatre agents pendant la nuit, prêt à valider le matin.",
-  modules: "Exemple d'écran : les six modules actifs et les automatisations à ajouter.",
+  modules: "Exemple d'écran : les modules actifs et les automatisations à ajouter.",
   planning: "Exemple d'écran : un module construit sur mesure, le planning des équipes de la semaine.",
 };

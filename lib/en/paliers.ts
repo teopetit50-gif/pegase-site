@@ -817,7 +817,7 @@ export const GRANDE_STRUCTURE = {
     "The approval rules specific to each department",
     "Scope, setup and price written before any commitment",
   ],
-  cta: "Book an assessment",
+  cta: "Book a call",
   /* 15/09 (Teo) — SANS ancre. La destination portait `#reserver`, qui est
      la section « Réservez votre créneau » : le visiteur qui cliquait
      « Réserver un diagnostic » atterrissait en BAS de /reserver-un-audit,
@@ -863,7 +863,7 @@ export const GRANDE_STRUCTURE = {
       "The scheme covers the setup, never the subscription. Eligibility checked at the assessment, application put together with you.",
   },
   appel: {
-    titre: "Your quote starts from a forty-five-minute scoping session",
+    titre: "It all starts with a call. One hour, on us.",
     chapo:
       "The assessment records your volume department by department, from your own exports: what is processed each month, the share that goes to an operator, and the approval rules specific to each department. The scope, setup and price are then written into the quote, before any commitment. It's free in its first two formats.",
     /* LA DURÉE DU CALENDRIER, et non un texte : l'agenda de cette section
@@ -872,7 +872,7 @@ export const GRANDE_STRUCTURE = {
        Diagnostic (30 min) ; ici le premier format est le Cadrage (45 min).
        La clé est celle de DUREES_RDV (lib/creneaux.ts) et de PROFILS. */
     parcours: "cadrage",
-    jour: "Book the assessment to hold one of them.",
+    jour: "Book the call to reserve one of them.",
     /* le pied garde l'installation pour qui a déjà fait le chemin — de ce
        côté, ce chemin passe par le devis et non par un tarif affiché */
     pied: "Your assessment is done and your quote is ready? The installation meeting can be booked directly.",

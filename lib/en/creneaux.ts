@@ -48,7 +48,7 @@ export const HORIZON_JOURS = 70;
 export const DUREES_RDV: Record<string, number | null> = {
   diagnostic: 30,
   complet: 90,
-  cadrage: 45,
+  cadrage: 60, // 19/12/2026 : l'appel d'une heure (la base garde 45, voir app/api/reservation/confirmation)
   process: 120,
   reglage: 45,
   site: null,
@@ -380,5 +380,5 @@ export const SECTEURS: { valeur: string; libelle: string }[] = [
   { valeur: "avocats", libelle: "Law firm" },
   { valeur: "services", libelle: "Services & contractors" },
   { valeur: "groupe", libelle: "Group of several companies" },
-  { valeur: "autre", libelle: "Other business" },
+  { valeur: "autre", libelle: "Other" },
 ];
