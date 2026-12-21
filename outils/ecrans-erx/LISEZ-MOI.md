@@ -84,11 +84,9 @@ le serveur. En ligne, un nouveau déploiement suffit.
 
 - Données d'exemple seulement : aucun nom de client, de prospect ou de
   logiciel du marché, aucun chiffre tiré d'un vrai dossier.
-- Le signe d'Omega (barre latérale, cartes des agents) prend le fond du logo
-  de la démo (omega-demo.vercel.app) : carré arrondi en dégradé bleu, rouge, orange
-  (`#2d00f7 → #f4001d → #f28900`), avec le vrai logo d'Omega en blanc
-  par-dessus, posé par `actuel.css` (demandé par Teo le 21/12/2026, à la
-  place de l'icône rouge ; jamais un « Ω » à la place du logo).
+- Le signe d'Omega (barre latérale, cartes des agents, lignes « Fait cette
+  nuit ») est le vrai logo d'Omega, en noir, sans fond ni carré, posé par
+  `actuel.css` (Teo, 21/12/2026 : ni carré rouge, ni dégradé, ni « Ω »).
 - Playwright n'est pas dans les dépendances du site : le 21/12, le rendu est
   passé par `NODE_PATH=~/.npm-global/lib/node_modules/@playwright/cli/node_modules`
   et le Chromium déjà téléchargé (`~/Library/Caches/ms-playwright/chromium-1223`),
