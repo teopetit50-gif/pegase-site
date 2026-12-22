@@ -4,7 +4,7 @@
 
 **Ce que dit le film** : vous grandissez, mais vos comptes sont tenus par vous, chaque ligne, à la main. Voici Omega : chaque pièce, lue, puis rangée, et rapprochée. Tenez votre entreprise, pas vos comptes.
 
-**État** : planche acceptée par Teo (« Anime le 3 et le 6 », le 22/12 au soir), `livraisons/cadres-6.jpg`, vingt-cinq instants. L'animation part de cette planche. Code : `kit/src/videos/Compta6.tsx`, tirets et mots : `kit/src/kit/Craie.tsx`, courbes : `kit/src/kit/Mouvement.tsx`.
+**État** : planche acceptée par Teo (« Anime le 3 et le 6 », le 22/12 au soir), `livraisons/cadres-6.jpg`, vingt-cinq instants. L'animation part de cette planche ; brouillon relu et accepté le même soir par la session qui coordonne. Le film : `livraisons/omega-6-comptabilite-v1.mp4`, à montrer à Teo. Code : `kit/src/videos/Compta6.tsx`, tirets et mots : `kit/src/kit/Craie.tsx`, courbes : `kit/src/kit/Mouvement.tsx`.
 
 | Instant | Fond | La référence montre | Nous montrons | On lit | Vers le plan suivant |
 |---|---|---|---|---|---|
@@ -51,14 +51,14 @@ Relevé sur T0, douze images autour de chaque coupe : départs et arrêts très 
 | Voici Omega → le logo cadré | 14,63 s | sans coupe : le vert se retire, son bord est le cadre en tirets | se resserre |
 | le logo → chaque pièce, lue | 15,45 s | sans coupe : le cadre glisse et devient celui de la facture, le logo sort par le haut, la facture monte du bas | vers le haut |
 | chaque pièce, lue → puis rangée | ajouté | sans coupe : le montant vert ne bouge presque pas, tout le reste file derrière lui jusqu'à ce que sa ligne arrive | vers la gauche |
-| puis rangée → et rapprochée | ajouté | sans coupe : le tableau se fend au milieu, une moitié est la facture, l'autre le relevé ; la case s'aplatit en trait. Le montant du relevé tombe chiffre par chiffre, de gauche à droite (`mercury` 20,9 à 22,3 s), et le trait touche le relevé pendant ce temps | s'écarte |
+| puis rangée → et rapprochée | ajouté | sans coupe : le montant et le numéro partent d'abord à gauche, puis le tableau se fend au milieu, une moitié est la facture, l'autre le relevé ; la case s'aplatit en trait. Le montant du relevé tombe chiffre par chiffre, de gauche à droite (`mercury` 20,9 à 22,3 s), et le trait touche le relevé pendant ce temps | s'écarte |
 | et rapprochée → Rapprochée | 16,1 s | sans coupe : la caméra s'avance entre les deux, le mot se pose sur le trait | on avance |
 | Rapprochée → Tenez | 17,47 s | les deux pièces sortent par les côtés, le mot suivant est au centre | on avance |
 | Tenez → votre entreprise, → pas vos comptes | 17,8 et 19,1 s | les mots roulent vers le haut ; le cadre se referme sur « entreprise », puis le bloc se remplit | vers le haut |
 | pas vos comptes → le logo | 20,53 s | la phrase recule, le logo arrive de près et recule aussi, le cadre se referme dessus | on recule |
 | le logo → omegaai.fr | 21,47 s | sans coupe : le logo roule vers le haut dans son cadre, l'adresse monte lettre par lettre, le cadre s'ouvre et s'en va | vers le haut |
 
-Nos vingt-deux passages, douze images chacun, avec l'instant de T0 en regard : `livraisons/passages-6.jpg`. Le brouillon en demi-taille : `livraisons/brouillon-6.mp4`. Le son est fabriqué, réglé dans `outils/son-6.json` : mêmes bruits que le film de présentation, 136,5 battements par minute, « Voici Omega » sur le premier temps d'une mesure. Pour voir T0 à gauche et nous à droite : `python3 outils/passages-6.py <t0.mp4> livraisons/brouillon-6.mp4 <dossier hors dépôt>`. Le film dure 27 s, T0 22,8 s : les quatre secondes de plus sont le plan ajouté (la facture lue, rangée, rapprochée).
+Nos vingt-deux passages, douze images chacun, avec l'instant de T0 en regard : `livraisons/passages-6.jpg`. Le brouillon en demi-taille : `livraisons/brouillon-6.mp4`. Le son est fabriqué, réglé dans `outils/son-6.json`, avec les mêmes types de bruits que le film de présentation : un clic par mot, un impact quand la case devient rouge, un autre quand le vert remplit l'écran, rien quand il ne reste que la case sur le noir (13,2 à 14,1 s). 136,5 battements par minute : « Voici Omega » tombe sur le premier temps d'une mesure. Après `son.py`, baisser de 0,6 dB (`ffmpeg -i son.wav -af volume=-0.6dB`) : la crête reste sous − 1 dB une fois encodée. Pour voir T0 à gauche et nous à droite : `python3 outils/passages-6.py <t0.mp4> livraisons/brouillon-6.mp4 <dossier hors dépôt>`. Le film dure 27 s, T0 22,8 s : les quatre secondes de plus sont le plan ajouté (la facture lue, rangée, rapprochée).
 
 Règles tenues partout : les cadres en tirets viennent des bords et se referment, ils n'apparaissent pas ; un bloc se remplit de gauche à droite ; le trait vert se tire d'un coup, à épaisseur constante ; rien ne rebondit.
 
