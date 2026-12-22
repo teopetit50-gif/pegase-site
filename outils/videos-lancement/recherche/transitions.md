@@ -5,13 +5,23 @@
 ## La règle, la même dans tous les films qu'il aime
 
 1. **Tout l'écran accélère**, pas un seul objet : le fond, la phrase et la fenêtre ensemble. De 0,2 à 0,7 s, presque rien au début, très vite à la fin.
-2. **La coupe tombe au pic de vitesse**, dans le flou. Elle est franche : aucun fondu.
+2. **La coupe tombe au pic de vitesse.** Elle est franche : aucun fondu. Le flou n'est pas obligatoire, voir plus bas.
 3. **Le plan suivant arrive déjà lancé**, dans le même sens et à la même vitesse : grossi, incliné ou décalé. Il freine longtemps, trois fois plus que le départ.
 4. **Son contenu n'est pas encore là.** La phrase arrive mot à mot et les cartes naissent pleines de lumière pendant que la caméra freine.
 
 Exemple chiffré, Commas à 6,37 s. Grossissement d'une image à la suivante (30 i/s) :
 `0,996 0,995 0,994 0,992 0,990 0,987 0,982 0,974 0,959 0,930` **coupe** `0,905 0,975 0,987 0,993 0,995`.
 La vitesse double sur les trois dernières images, et elle est la même des deux côtés de la coupe : c'est ce qui rend la coupe invisible.
+
+**Flou ou net à la coupe : ça dépend du film suivi.** Corrigé le 22/12 au soir, sur une remarque de la session qui coordonne. Largeur moyenne des contours, en pixels sur une image de 960 (net : 1 à 2) :
+
+| Film | Avant la coupe | Après la coupe |
+|---|---|---|
+| Commas, 14 coupes sur 15 | 1,2 à 2,1 | 1,2 à 2,2 : **net des deux côtés**, à l'image près (à 4,37 s l'image est trop pâle pour être mesurée) |
+| Bienvenue, 3,41 s | 7,4 | 7,8 à 8,4 : flou des deux côtés |
+| Bienvenue, 5,33 s | 3,2 | 3,1 : flou léger |
+
+Un film qui suit Commas coupe donc net, et n'a pas besoin de `FlouCamera` : l'élan et la vitesse égale des deux côtés suffisent. **Son autre secret : la première image après la coupe est presque vide.** À 6,37 s il n'y a que l'anneau, à 8,47 et à 9,60 s que la marée bleue ; le texte n'arrive qu'à l'image suivante. L'œil n'a rien à comparer, il ne voit pas la coupe. Quelques éléments y sont flous exprès (le logo à 4,37 s, le badge à 36,03 s), pas la caméra. Le flou de caméra est la signature de Bienvenue.
 
 **Ce qui manquait à notre premier étalon :** la caméra bougeait à peine, aucun vrai flou de mouvement, aucune bascule en volume, un seul geste répété (le rectangle orange qui grandit), un changement toutes les 2,2 s au lieu de 1 à 1,5 s.
 
@@ -74,6 +84,18 @@ Les instants sont ceux de la vidéo. « Avant » et « après » : grossissement
 | `Mots` | les mots un par un, d'en dessous, du gris à leur couleur |
 | `disque` | le disque qui s'ouvre derrière un objet resté en place |
 | `Halo` | les anneaux de lumière qui tournent |
+
+### `Elan.tsx` ou `Mouvement.tsx` ?
+
+Les deux kits se recouvrent. À garder :
+
+| Besoin | Prendre | Pourquoi |
+|---|---|---|
+| plongée, file, arrivée d'un plan | `Plongee`, `File`, `Entree` de `Mouvement.tsx` | déjà réglés sur le film que Teo aime, et rapides à calculer |
+| mots un par un, panneau plein de lumière, anneau | `Dit`, `Remplit`, `Anneau` de `Mouvement.tsx` | `Mots`, `Eclat` et `Halo` font double emploi |
+| bascule en volume, mur de cartes | `Cam` de `Elan.tsx` | trois bascules autour d'un point fixe |
+| ouverture en disque derrière un objet | `disque` de `Elan.tsx` | n'existe pas en face |
+| vrai flou de mouvement | `FlouCamera` de `Elan.tsx` | seulement pour un film qui suit Bienvenue, et seulement autour des coupes |
 
 **Réglages qui tiennent :** départ de 10 à 15 images, grossissement final de 1,5 à 1,75 ou de 0,66 ; arrivée à 1,2 à 1,5 pour une phrase, 2,7 à 3 pour un bouton ou un logo ; freinage `tau` de 5 à 7 images. Un panneau arrive incliné de 44 à 48 degrés s'il monte, de 34 degrés s'il vient du côté.
 
