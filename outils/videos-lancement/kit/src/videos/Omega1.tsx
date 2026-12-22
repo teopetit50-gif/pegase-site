@@ -6,6 +6,7 @@ import { Basculement, Poids, Soir } from "./omega-1/1-soir";
 import { Nuit } from "./omega-1/2-nuit";
 import { Cle, Fin, Matin } from "./omega-1/3-matin";
 import { AttendPolices, Entre, Filtres } from "./omega-1/commun";
+import { Attente } from "./omega-1/Attente";
 import { T } from "./omega-1/temps";
 
 /** Vidéo 1 · Le film : une nuit dans une entreprise, de 19 h au plein jour. Repères dans omega-1/temps.ts, intentions dans decoupages/1.md. */
@@ -20,5 +21,6 @@ export const Omega1: React.FC = () => (
     <Entre de={T.ouvre} a={T.range}><Matin /></Entre>
     <Entre de={T.range} a={T.fin + 1}><Fin /></Entre>
     <Grain force={0.03} />
+    <Attente />
   </AttendPolices></AvecCharte></AbsoluteFill>
 );
