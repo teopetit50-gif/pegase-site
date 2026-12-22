@@ -38,7 +38,7 @@ export const META = {
     "Un seul forfait pour toute votre équipe et une installation à prix fixe. Le montant dépend de vos volumes, vous le recevez par écrit avant de signer.",
 };
 
-/* ── 1 · Le héros coupé en deux (wrapcoders · split-hero-pricing) ── */
+/* ── 1 · Les deux cartes de prix (AetherFlow · pricing) ── */
 export const HEROS = {
   pastille: "Tarifs",
   titre: "Un seul forfait",
@@ -51,20 +51,18 @@ export const HEROS = {
 
 export type Offre = {
   cle: "erx" | "installation";
-  bascule: string;
-  etiquette: string;
   nom: string;
   description: string;
   points: { texte: string; icone: string }[];
   mot: string;
   precision: string;
+  /** le lien de la carte, quand ce n'est pas la réservation */
+  lien?: { texte: string; href: string };
 };
 
 export const OFFRES: Offre[] = [
   {
     cle: "erx",
-    bascule: "Chaque mois",
-    etiquette: "Pour toute la société",
     nom: "L'ERX Omega",
     description: "L'IA prépare le travail, votre équipe décide.",
     points: [
@@ -82,8 +80,6 @@ export const OFFRES: Offre[] = [
   },
   {
     cle: "installation",
-    bascule: "Au départ",
-    etiquette: "Nous nous occupons de tout",
     nom: "L'installation",
     description: "Nous restons jusqu'à ce que votre équipe travaille dedans.",
     points: [
@@ -98,10 +94,11 @@ export const OFFRES: Offre[] = [
     ],
     mot: "Prix fixe",
     precision: "payé une fois",
+    lien: { texte: "Voir les étapes", href: "#parcours" },
   },
 ];
 
-/* ── 2 · Ce qu'un collègue trouve (vora-aryan · prestige-marquee-rows) ── */
+/* ── 2 · Ce qu'un collègue trouve (Folio · suggested queries) ── */
 export const COMPRIS = {
   pastille: "Inclus",
   titre: "Votre équipe grandit,",
@@ -110,6 +107,7 @@ export const COMPRIS = {
   rangees: [
     {
       nom: "Pour travailler",
+      texte: "Les quinze modules, ouverts à tout le monde.",
       elements: [
         "Clients",
         "Ventes",
@@ -130,6 +128,7 @@ export const COMPRIS = {
     },
     {
       nom: "Pour décider",
+      texte: "Ce que l'IA a vu, et ce qu'elle vous propose.",
       elements: [
         "Le point du matin",
         "Les marges qui fondent",
@@ -142,6 +141,7 @@ export const COMPRIS = {
     },
     {
       nom: "Au quotidien",
+      texte: "Nous tenons le service, votre équipe travaille.",
       elements: [
         "Un compte par personne",
         "Les mises à jour",
@@ -274,11 +274,12 @@ export const PARCOURS = {
   },
 };
 
-/* ── 5 · La FAQ sur deux colonnes (shadcn · dual-column-faq) ── */
+/* ── 5 · Les questions en cartes (AetherFlow · FAQ) ── */
 export const FAQ = {
   pastille: "Questions",
   titre: "Ce qu'on nous demande sur le prix.",
   chapo: "Vous avez une autre question ?",
+  aide: "Une personne de l'équipe vous répond.",
   lien: { texte: "Écrivez-nous", href: "/contact" },
   questions: [
     {

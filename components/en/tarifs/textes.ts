@@ -40,7 +40,7 @@ export const META = {
     "One flat fee for your whole team and a fixed-price installation. The amount depends on your volumes, and you get it in writing before you sign.",
 };
 
-/* ── 1 · Le héros coupé en deux (wrapcoders · split-hero-pricing) ── */
+/* ── 1 · Les deux cartes de prix (AetherFlow · pricing) ── */
 export const HEROS = {
   pastille: "Pricing",
   titre: "One flat fee",
@@ -53,20 +53,18 @@ export const HEROS = {
 
 export type Offre = {
   cle: "erx" | "installation";
-  bascule: string;
-  etiquette: string;
   nom: string;
   description: string;
   points: { texte: string; icone: string }[];
   mot: string;
   precision: string;
+  /** le lien de la carte, quand ce n'est pas la réservation */
+  lien?: { texte: string; href: string };
 };
 
 export const OFFRES: Offre[] = [
   {
     cle: "erx",
-    bascule: "Every month",
-    etiquette: "For the whole company",
     nom: "The Omega ERX",
     description: "AI prepares the work, your team decides.",
     points: [
@@ -84,8 +82,6 @@ export const OFFRES: Offre[] = [
   },
   {
     cle: "installation",
-    bascule: "Up front",
-    etiquette: "We take care of everything",
     nom: "The installation",
     description: "We stay until your team is working in it.",
     points: [
@@ -100,10 +96,11 @@ export const OFFRES: Offre[] = [
     ],
     mot: "Fixed price",
     precision: "paid once",
+    lien: { texte: "See the steps", href: "#parcours" },
   },
 ];
 
-/* ── 2 · Ce qu'un collègue trouve (vora-aryan · prestige-marquee-rows) ── */
+/* ── 2 · Ce qu'un collègue trouve (Folio · suggested queries) ── */
 export const COMPRIS = {
   pastille: "Included",
   titre: "Your team grows,",
@@ -112,6 +109,7 @@ export const COMPRIS = {
   rangees: [
     {
       nom: "To get work done",
+      texte: "All fifteen modules, open to everyone.",
       elements: [
         "Customers",
         "Sales",
@@ -132,6 +130,7 @@ export const COMPRIS = {
     },
     {
       nom: "To decide",
+      texte: "What the AI has spotted, and what it suggests.",
       elements: [
         "The morning briefing",
         "Shrinking margins",
@@ -144,6 +143,7 @@ export const COMPRIS = {
     },
     {
       nom: "Day to day",
+      texte: "We keep the service running, your team gets on with work.",
       elements: [
         "One account per person",
         "Updates",
@@ -276,11 +276,12 @@ export const PARCOURS = {
   },
 };
 
-/* ── 5 · La FAQ sur deux colonnes (shadcn · dual-column-faq) ── */
+/* ── 5 · Les questions en cartes (AetherFlow · FAQ) ── */
 export const FAQ = {
   pastille: "Questions",
   titre: "What people ask us about price.",
   chapo: "Have another question?",
+  aide: "Someone from our team will reply.",
   lien: { texte: "Write to us", href: "/en/contact" },
   questions: [
     {

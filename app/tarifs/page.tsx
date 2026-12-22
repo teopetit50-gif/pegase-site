@@ -7,7 +7,7 @@ import HerosOffre from "@/components/tarifs/HerosOffre";
 import ToutCompris from "@/components/tarifs/ToutCompris";
 import Proposition from "@/components/tarifs/Proposition";
 import Parcours from "@/components/tarifs/Parcours";
-import FaqDeuxColonnes from "@/components/tarifs/FaqDeuxColonnes";
+import FaqCartes from "@/components/tarifs/FaqCartes";
 import Bouton from "@/components/charte/Bouton";
 import { AppelPhoto } from "@/components/charte/Photo";
 import { APPEL, BOUTON, COMPRIS, META, RESERVER } from "@/components/tarifs/textes";
@@ -23,13 +23,14 @@ import "./tarifs.css";
 
    La charte reste (Cadre, sections à filet, Google Sans, encre et gris,
    bouton blanc « Réserver un appel ») ; les blocs changent. Six sections,
-   six blocs de 21st.dev parus en novembre-décembre 2026, chacun dans
-   components/tarifs/ avec ses écarts en tête :
-     1. wrapcoders · split-hero-pricing          → HerosOffre
-     2. vora-aryan · prestige-marquee-rows       → ToutCompris
+   six blocs, chacun dans components/tarifs/ avec ses écarts en tête. Depuis
+   le 22/12, trois viennent de deux modèles que Teo a achetés, AetherFlow et
+   Folio, avec leur façon de mettre de la couleur (charte.css, « la couleur ») :
+     1. AetherFlow · pricing                     → HerosOffre
+     2. Folio · suggested queries, how it works  → ToutCompris
      3. systra-tools · lifted-step-deck          → Proposition
      4. floodesign · process-stepper-line-art    → Parcours
-     5. shadcn · dual-column-faq                 → FaqDeuxColonnes
+     5. AetherFlow · FAQ                         → FaqCartes
      6. la fin de page en photo, comme Scale     → charte/Photo (AppelPhoto)
    Le 22/12, tous les textes ont été réécrits et le bloc 3 a changé deux
    fois (raisons en tête de Proposition.tsx).
@@ -80,7 +81,7 @@ export default function TarifsPage() {
 
           <Section id="faq">
             <div className="ch-contenu tf-faq">
-              <FaqDeuxColonnes />
+              <FaqCartes />
             </div>
           </Section>
 

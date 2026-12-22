@@ -4,24 +4,28 @@
    /il-analyse — un composant par section (22/12/2026)
 
    Teo, 22/12 : « ce sont tous les mêmes composants par section […] il
-   faut que tu aies du renouveau ». Quatre sections de suite étaient des
-   grilles de cartes. Chacune a maintenant sa forme, choisie d'après ce
-   que font Rillet et Campfire (deux ERP proches) et les aperçus publics
-   de 21st.dev ; le code et le dessin sont les nôtres.
-     01 Poste      la liste qui s'ouvre, l'écran de la tâche à côté
+   faut que tu aies du renouveau ». Le même jour, il donne deux modèles
+   qu'il a achetés, Folio et AetherFlow : prendre leurs composants et leur
+   façon de mettre de la couleur, garder les finitions d'Omega. Le code et
+   le dessin sont les nôtres.
+     01 Onglets    Folio, « Why teams prefer » : quatre onglets à trait qui
+                   avance, la fenêtre posée sur deux autres qui dépassent
      02 Liens      les sources reliées à ce qu'il comprend
-     03 Signaux    la section sombre, un petit graphique par signal
+     03 Signaux    AetherFlow, « From first idea » : quatre cartes blanches
+                   de largeurs croisées sur une lueur
      04 Pile       les propositions qui s'empilent au défilement
      06 AvantApres les lignes pleine largeur, sans carte
-     07 NuitMatin  le panneau coupé en deux, la nuit puis le matin
-     –  Chaine     préparé, validé, tracé
-   Aucune apparition au défilement (charte, décision 5).
+     07 NuitMatin  la nuit (le noir éclairé d'AetherFlow), puis le ciel du
+                   matin (celui de Folio), sans photo
+     –  Chaine     AetherFlow, « Built for teams » : un grand dessin au trait
+                   par carte, en dégradé orange
    Styles : app/il-analyse/il-analyse.css (préfixe `ia-`).
    ══════════════════════════════════════════════════════════════════════ */
 
 import Image from "next/image";
 import Link from "next/link";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState, type ComponentType } from "react";
+import { BookOpen, Copy, Hourglass, Landmark, Mail, ShoppingCart, TrendingDown, UserMinus, Wallet, type LucideProps } from "lucide-react";
 import { Bulle } from "./Ecrans";
 import { ANALYSE, CONNAIT, CONSEIL, MAIN, MATIN, PROPOSE, TRAVAIL } from "./textes";
 
@@ -33,70 +37,123 @@ function Coche() {
   );
 }
 
-/* ─── 01 · la liste qui s'ouvre, l'écran à côté ─────────────────────── */
+/* ─── 01 · les onglets et la fenêtre empilée ────────────────────────── */
 
-export function Poste() {
+export function Onglets() {
   const [actif, setActif] = useState(0);
+  const [main, setMain] = useState(false); // le visiteur a choisi : plus de tour automatique
+  const [visible, setVisible] = useState(false);
+  const boite = useRef<HTMLDivElement>(null);
   const base = useId();
+  const n = TRAVAIL.onglets.length;
+
+  useEffect(() => {
+    const el = boite.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.35 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const choisir = (i: number) => {
+    setMain(true);
+    setActif(i);
+  };
+  const clavier = (e: React.KeyboardEvent, i: number) => {
+    const pas = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!pas) return;
+    e.preventDefault();
+    const suivant = (i + pas + n) % n;
+    choisir(suivant);
+    document.getElementById(`${base}-o${suivant}`)?.focus();
+  };
 
   return (
-    <div className="ia-poste">
-      <ul className="ia-poste-liste">
-        {TRAVAIL.cartes.map((c, i) => {
-          const ouvert = i === actif;
-          return (
-            <li key={c.titre} className={ouvert ? "is-ouvert" : undefined}>
-              <button type="button" aria-expanded={ouvert} aria-controls={`${base}-${i}`} onClick={() => setActif(i)}>
-                <span>{c.titre}</span>
-                <span className="ia-poste-signe" aria-hidden="true" />
-              </button>
-              <div id={`${base}-${i}`} className="ia-poste-corps" inert={!ouvert}>
-                <div>
-                  <p>{c.texte}</p>
-                  {c.href && (
-                    <Link className="ch-lien" href={c.href}>
-                      {TRAVAIL.lien}
-                      <span aria-hidden="true">→</span>
-                    </Link>
-                  )}
-                  <EcranTache index={i} className="ia-poste-ecran--mobile" />
-                </div>
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-      <div className="ia-poste-vue">
-        <EcranTache key={actif} index={actif} />
+    <div ref={boite} className="ia-onglets" data-tourne={!main && visible}>
+      <div className="ia-onglets-barre" role="tablist" aria-label={TRAVAIL.titre}>
+        {TRAVAIL.onglets.map((o, i) => (
+          <button
+            key={o.nom}
+            id={`${base}-o${i}`}
+            type="button"
+            role="tab"
+            aria-selected={i === actif}
+            aria-controls={`${base}-p${i}`}
+            tabIndex={i === actif ? 0 : -1}
+            onClick={() => choisir(i)}
+            onKeyDown={(e) => clavier(e, i)}
+          >
+            <strong>{o.nom}</strong>
+            <span>{o.note}</span>
+            {/* le trait avance ; arrivé au bout, l'onglet suivant prend le tour */}
+            <i key={`${i}-${i === actif}`} aria-hidden="true" onAnimationEnd={() => !main && setActif((k) => (k + 1) % n)} />
+          </button>
+        ))}
+      </div>
+
+      <div className="ia-fenetre">
+        <span className="ia-fenetre-dos ia-fenetre-dos--loin" aria-hidden="true" />
+        <span className="ia-fenetre-dos" aria-hidden="true" />
+        <div className="ia-fenetre-face">
+          {TRAVAIL.onglets.map((o, i) => (
+            <div
+              key={o.nom}
+              id={`${base}-p${i}`}
+              role="tabpanel"
+              aria-labelledby={`${base}-o${i}`}
+              className="ia-fenetre-page"
+              data-on={i === actif}
+              inert={i !== actif}
+            >
+              {o.taches.map((t) => (
+                <Tache key={t} index={t} />
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
 }
 
-function EcranTache({ index, className = "" }: { index: number; className?: string }) {
-  const { ecran } = TRAVAIL.cartes[index];
+function Tache({ index }: { index: number }) {
+  const c = TRAVAIL.cartes[index];
   return (
-    <div className={`ia-poste-ecran ${className}`}>
-      <p className="ia-liste-titre">{ecran.titre}</p>
-      <ul>
-        {ecran.lignes.map((l) => (
-          <li key={l.quoi}>
-            <span>
-              <strong>{l.quoi}</strong>
-              <small>{l.detail}</small>
-            </span>
-            <em className={l.fait ? "is-fait" : undefined}>
-              {l.fait && <Coche />}
-              {l.etat}
-            </em>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <section className="ia-tache">
+      <h3>{c.titre}</h3>
+      <p>{c.texte}</p>
+      <div className="ia-tache-ecran ch-teinte">
+        <div>
+          <p className="ia-tache-nom">{c.ecran.titre}</p>
+          <ul>
+            {c.ecran.lignes.map((l) => (
+              <li key={l.quoi}>
+                <span>
+                  <strong>{l.quoi}</strong>
+                  <small>{l.detail}</small>
+                </span>
+                <em className={l.fait ? "is-fait" : undefined}>
+                  {l.fait && <Coche />}
+                  {l.etat}
+                </em>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      {c.href && (
+        <Link className="ch-lien" href={c.href}>
+          {TRAVAIL.lien}
+          <span aria-hidden="true">→</span>
+        </Link>
+      )}
+    </section>
   );
 }
 
 /* ─── 02 · les sources reliées à ce qu'il comprend ──────────────────── */
+
+const SOURCES: ComponentType<LucideProps>[] = [Wallet, ShoppingCart, Landmark, BookOpen, Mail];
 
 export function Liens() {
   const [actif, setActif] = useState(1);
@@ -108,11 +165,19 @@ export function Liens() {
   return (
     <div className="ia-liens">
       <ul className="ia-liens-sources" aria-label={CONNAIT.sourcesNom}>
-        {sources.map((s, i) => (
-          <li key={s} className={relies.includes(i) ? "is-relie" : undefined}>
-            <span>{s}</span>
-          </li>
-        ))}
+        {sources.map((s, i) => {
+          const Ic = SOURCES[i];
+          return (
+            <li key={s} className={relies.includes(i) ? "is-relie" : undefined}>
+              <span>
+                <b className="ch-picto" data-ton={i} aria-hidden="true">
+                  <Ic className="size-4" strokeWidth={1.9} />
+                </b>
+                {s}
+              </span>
+            </li>
+          );
+        })}
       </ul>
 
       <svg className="ia-liens-fils" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -151,14 +216,24 @@ export function Liens() {
   );
 }
 
-/* ─── 03 · les signaux, chacun son graphique ────────────────────────── */
+/* ─── 03 · les signaux, quatre cartes sur une lueur ─────────────────── */
 
+/* deux courbes, une aire en dégradé sous la première, comme les graphiques
+   d'AetherFlow : le bleu est ce qui ne bouge pas, l'orange ce qui dérive */
 function Marge() {
+  const id = useId();
   return (
-    <svg viewBox="0 0 520 200" className="ia-trace" aria-hidden="true" focusable="false">
-      <path className="ia-trace-aire" d="M0 52H520V74L430 74 430 100 300 100 300 128 170 128 170 150 0 150Z" />
-      <path className="ia-trace-blanc" d="M0 52H520" />
-      <path className="ia-trace-vif" d="M0 150H170V128H300V100H430V74H520" />
+    <svg viewBox="0 0 520 200" className="ia-trace" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#4a86e0" stopOpacity="0.26" />
+          <stop offset="1" stopColor="#4a86e0" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <path className="ia-trace-grille" d="M0 40H520M0 90H520M0 140H520M0 190H520" />
+      <path d="M0 48H520V80C450 84 420 104 340 110S220 146 150 150 40 158 0 158Z" fill={`url(#${id})`} style={{ stroke: "none" }} />
+      <path className="ia-trace-base" d="M0 48H520" />
+      <path className="ia-trace-vif" d="M0 158C40 158 80 154 150 150S260 116 340 110 450 84 520 80" />
     </svg>
   );
 }
@@ -186,7 +261,7 @@ function Retard() {
           <rect x="204" y={14 + i * 30} width={l} height="14" rx="4" className="ia-trace-depasse" />
         </g>
       ))}
-      <path className="ia-trace-blanc" d="M202 0V200" strokeDasharray="4 5" />
+      <path className="ia-trace-limite" d="M202 0V200" strokeDasharray="4 5" />
     </svg>
   );
 }
@@ -208,30 +283,38 @@ function Double() {
 }
 
 const TRACES = [Marge, Eloignement, Retard, Double];
+const SIGNES: ComponentType<LucideProps>[] = [TrendingDown, UserMinus, Hourglass, Copy];
 
 export function Signaux() {
   return (
-    <ul className="ia-signaux">
-      {ANALYSE.cartes.map((c, i) => {
-        const Trace = TRACES[i];
-        return (
-          <li key={c.titre}>
-            <div className="ia-signal-vue">
-              <Trace />
-              <p className="ia-signal-legende" aria-hidden="true">
-                {c.legende.map((l, k) => (
-                  <span key={l} className={k === c.legende.length - 1 ? "is-vif" : undefined}>
-                    {l}
-                  </span>
-                ))}
-              </p>
-            </div>
-            <h3>{c.titre}</h3>
-            <p>{c.texte}</p>
-          </li>
-        );
-      })}
-    </ul>
+    <div className="ia-signaux">
+      <span className="ch-lueur" aria-hidden="true" />
+      <ul>
+        {ANALYSE.cartes.map((c, i) => {
+          const Trace = TRACES[i];
+          const Signe = SIGNES[i];
+          return (
+            <li key={c.titre}>
+              <span className="ia-signal-rond" aria-hidden="true">
+                <Signe className="size-5" strokeWidth={1.7} />
+              </span>
+              <h3>{c.titre}</h3>
+              <p>{c.texte}</p>
+              <div className="ia-signal-vue">
+                <Trace />
+                <p className="ia-signal-legende" aria-hidden="true">
+                  {c.legende.map((l, k) => (
+                    <span key={l} className={k === c.legende.length - 1 ? "is-vif" : undefined}>
+                      {l}
+                    </span>
+                  ))}
+                </p>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }
 
@@ -313,15 +396,35 @@ export function NuitMatin() {
   );
 }
 
-/* ─── contrôle · préparé, validé, tracé ─────────────────────────────── */
+/* ─── contrôle · préparé, validé, tracé : un grand dessin par carte ─── */
+
+const DESSINS = [
+  /* la feuille préparée */
+  "M34 14H74L98 38V104A8 8 0 0 1 90 112H34A8 8 0 0 1 26 104V22A8 8 0 0 1 34 14ZM74 14V38H98M42 58H82M42 74H82M42 90H64",
+  /* la personne qui valide */
+  "M50 58A20 20 0 1 0 50 18 20 20 0 0 0 50 58ZM14 108C14 86 30 74 50 74 58 74 65 76 71 80M72 96 84 108 110 80",
+  /* l'action gardée dans le temps */
+  "M26 40A42 42 0 1 1 20 66M26 18V40H48M62 40V66L80 76",
+];
 
 export function Chaine() {
+  const id = useId();
   return (
     <ol className="ia-chaine">
-      {MAIN.etapes.map((e) => (
+      {MAIN.etapes.map((e, i) => (
         <li key={e.titre}>
           <strong>{e.titre}</strong>
           <span>{e.texte}</span>
+          <svg viewBox="0 0 124 124" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id={`${id}-${i}`} gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="116">
+                <stop offset="0" stopColor="#ffb566" />
+                <stop offset="0.55" stopColor="#f06a00" />
+                <stop offset="1" stopColor="#dd3700" />
+              </linearGradient>
+            </defs>
+            <path d={DESSINS[i]} stroke={`url(#${id}-${i})`} />
+          </svg>
         </li>
       ))}
     </ol>

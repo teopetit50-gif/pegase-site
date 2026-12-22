@@ -627,3 +627,46 @@
 :where(.ch-pied) ul { list-style: none; margin: 0; padding: 0; }
 :where(.ch-pied) p { margin: 0; }
 .ch-pied svg { max-width: none; }
+
+/* ─── la couleur (22/12/2026) ──────────────────────────────────────────
+   Teo, devant deux modèles qu'il a achetés (Folio et AetherFlow) : « regarde
+   comment ils mettent des couleurs […] mais les finitions, garde celles
+   d'Omega ». Relevé sur les deux : la couleur ne touche ni le texte, ni les
+   boutons, ni les filets. Elle vient de trois endroits seulement :
+   · une lueur derrière des cartes blanches (.ch-lueur) ;
+   · un panneau clair à peine teinté dans une carte (.ch-teinte) ;
+   · de petits pictogrammes (.ch-picto).
+   Leur violet et leur rose deviennent un bleu de ciel et l'orange d'Omega
+   (#f06a00, celui de l'accueil). Jamais d'étiquette teintée. */
+.charte .ch-lueur {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(46% 52% at 14% 46%, rgba(110, 164, 232, 0.42) 0%, rgba(110, 164, 232, 0) 74%),
+    radial-gradient(44% 46% at 54% 60%, rgba(255, 198, 156, 0.44) 0%, rgba(255, 198, 156, 0) 74%),
+    radial-gradient(44% 52% at 88% 44%, rgba(244, 134, 52, 0.36) 0%, rgba(244, 134, 52, 0) 74%);
+}
+.charte .ch-teinte {
+  background:
+    radial-gradient(120% 120% at 8% 4%, #fff 0%, rgba(255, 255, 255, 0) 56%),
+    radial-gradient(90% 90% at 94% 14%, #d3e4fa 0%, rgba(211, 228, 250, 0) 64%),
+    radial-gradient(90% 100% at 78% 100%, #ffd9ba 0%, rgba(255, 217, 186, 0) 64%),
+    #f7f7f4;
+}
+.charte .ch-picto {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #e4effd;
+  color: #2b67bd;
+}
+.charte .ch-picto[data-ton="1"] { background: #ffe9d6; color: #cf5a00; }
+.charte .ch-picto[data-ton="2"] { background: #e2f3e8; color: #22804a; }
+.charte .ch-picto[data-ton="3"] { background: #f4eed8; color: #87691a; }
+.charte .ch-picto[data-ton="4"] { background: #fde6e1; color: #bd4530; }
+.charte .ch-picto[data-ton="5"] { background: #dff2f3; color: #1f7680; }

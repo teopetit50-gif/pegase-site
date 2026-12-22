@@ -174,6 +174,14 @@ export const TRAVAIL = {
       },
     },
   ],
+  /* les huit tâches rangées par ce qu'on veut obtenir : deux par onglet
+     (rangs dans `cartes`) */
+  onglets: [
+    { nom: "Être payé", note: "Relances et règlements", taches: [0, 5] },
+    { nom: "Vendre", note: "Clients et prix", taches: [1, 6] },
+    { nom: "Répondre", note: "Mails et contrats", taches: [2, 7] },
+    { nom: "Compter", note: "Factures et banque", taches: [3, 4] },
+  ],
   lien: "En savoir plus",
   autre: "Votre tâche n'est pas dans la liste ?",
   autreLien: { texte: "Nous la construisons dans votre ERX.", href: "/sur-mesure" },
