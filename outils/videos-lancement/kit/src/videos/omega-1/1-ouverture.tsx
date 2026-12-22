@@ -42,7 +42,7 @@ export const Ouverture: React.FC = () => {
   const c = [mix(cc[0], gx + S * cp[0], k2), mix(cc[1], gy + S * cp[1], k2), mix(cc[2], S * cp[2], k2), mix(cc[3], S * cp[3], k2)];
   const vit = Math.abs(vitesse(t, [[0.82, 9.1], [0.9, 8.6], [1.0, 6.6], [1.1, 4.5], [1.2, 2.9], [1.3, 1.62], [1.4, 1.36]])[0]);
   const sy = suit(t, [[1.05, 330], [1.3, 190], [1.4, 150], [1.5, 114], [1.6, 78], [1.7, 51], [1.8, 30], [1.9, 18], [2.0, 12], [2.4, 0], [2.95, -13], [3.05, 40], [3.15, 200], [3.25, 420]])[0];
-  const blanc = pr(t, 3.12, 3.56, lin), sortie = 3.09, mou = suit(t, [[0.8, 0], [0.88, 3.4], [1.0, 3.6], [1.1, 3.4], [1.2, 3], [1.3, 1.6], [1.4, 0]])[0], pil = pr(t, 1.2, 1.45), rose = pr(t, 3.16, 3.32, lin);
+  const blanc = pr(t, 3.12, 3.56, lin), sortie = 3.05, mou = suit(t, [[0.8, 0], [0.88, 3.4], [1.0, 3.6], [1.1, 3.4], [1.2, 3], [1.3, 1.6], [1.4, 0]])[0], pil = pr(t, 1.2, 1.45), rose = pr(t, 3.16, 3.32, lin);
   // la pilule finit en barre de saisie
   const q = suit(t, [[3.2, wp, hp], [3.3, wp * 0.6, hp * 0.98], [3.36, 60, hp * 0.9], [3.42, 5, 62]]), part = t > 3.2, fx = suit(t, [[3.2, xp + wp / 2], [3.42, 30]])[0];
   const curseurs = pr(t, 3.32, 3.42, lin);
@@ -53,7 +53,7 @@ export const Ouverture: React.FC = () => {
     <Feuille o={pr(t, 3.3, 3.52, lin)} />
     <Mention txt="DANS VOTRE ENTREPRISE" x={64} y={1019} d={0.12} de={0.36} o={0.95 * (1 - pr(t, 3.0, 3.14, lin))} />
     <Mention txt="PERSONNE N’EST ENCORE ARRIVÉ" x={1853} y={1019} droite de={1.16} d={0.3} o={0.95 * (1 - pr(t, 3.0, 3.14, lin))} />
-    <div style={{ filter: flou(mou * 0.8) }}><Entre de={0.1} a={3.4}><Courbe x={c[0]} y={c[1]} w={c[2]} h={c[3]} u={pr(t, 0.1, 0.62, (x) => 1 - (1 - x) ** 2.9)} e={mix(12, 2.6 * S, k2)} o={1 - pr(t, 3.14, 3.24, lin)} /></Entre></div>
+    <div style={{ filter: flou(mou * 0.8) }}><Entre de={0.1} a={3.4}><Courbe x={c[0]} y={c[1]} w={c[2]} h={c[3]} u={pr(t, 0.1, 0.62, (x) => 1 - (1 - x) ** 2.9)} e={mix(12, 2.6 * S, k2)} o={1 - pr(t, 3.17, 3.25, lin)} /></Entre></div>
     {/* fil et étiquette au-dessus du fauteuil vide */}
     <Entre de={2.55} a={3.25}>{(() => { const u = pr(t, 2.55, 2.85), f = pr(t, 2.64, 3.0, E.doux), dy = sy + 13, o = 1 - pr(t, 3.1, 3.22, lin); return (<div style={{ position: "absolute", left: 0, top: dy * 0.92, opacity: o }}>
       <svg width="1920" height="1080" style={{ position: "absolute", overflow: "visible" }}><line x1="1112" y1="682" x2="1112" y2={mix(682, 892, f)} stroke="#fff" strokeWidth="2.4" strokeDasharray="2.4 6" opacity=".75" /><circle cx="1112" cy={mix(682, 892, f)} r="4" fill="#fff" /></svg>
@@ -64,9 +64,9 @@ export const Ouverture: React.FC = () => {
         <Phrase txt={AV} x={x0} y={0} taille={T1} {...STY} ombre="0 2px 8px rgba(20,60,80,.18)" anim={puis(entre(t, 1.22, { cad: 0.012, d: 0.26, dy: 0.12 }), sort(t, sortie, { cad: 0.012, d: 0.15 }))} />
         <Phrase txt={AP} x={xp + wp + 4} y={0} taille={T1} {...STY} ombre="0 2px 8px rgba(20,60,80,.18)" anim={puis(entre(t, 1.26, { cad: 0.008, d: 0.26, dy: 0.12 }), (i, n, x) => sort(t, sortie, { cad: 0.006, d: 0.15 })(n - 1 - i, n, x))} />
         <Phrase txt={L2} x={0} ancre="c" y={82} taille={T1} {...STY} couleur="rgba(255,255,255,.66)" anim={puis(entre(t, 1.74, { cad: 0.013, d: 0.3, dy: 0.4 }), sort(t, 3.0, { cad: 0.001, d: 0.16, dy: 0.1 }))} />
-        <div style={{ position: "absolute", left: xp + 20, top: -21, width: 42, height: 42, borderRadius: 11, background: "#ff2700", display: "grid", placeItems: "center", opacity: pr(t, 1.42, 1.56, lin) * (1 - pr(t, 3.14, 3.22, lin)), transform: `scale(${mix(0.5, 1, pr(t, 1.42, 1.66))})` }}><Sunrise size={27} color="#fff" strokeWidth={2.4} /></div></> : null}
+        <div style={{ position: "absolute", left: xp + 20, top: -21, width: 42, height: 42, borderRadius: 11, background: "#ff2700", display: "grid", placeItems: "center", opacity: pr(t, 1.42, 1.56, lin) * (1 - pr(t, 3.18, 3.26, lin)), transform: `scale(${mix(0.5, 1, pr(t, 1.42, 1.66))})` }}><Sunrise size={27} color="#fff" strokeWidth={2.4} /></div></> : null}
     </div>
-    {t < 3.36 ? <div style={{ position: "absolute", left: NX, top: NY, opacity: 1 - pr(t, 3.2, 3.32, lin), filter: flou(mou) }}><Horloge taille={39.5 * S} /></div> : null}
+    {t < 3.36 ? <div style={{ position: "absolute", left: NX, top: NY, opacity: 1 - pr(t, 3.2, 3.27, lin), filter: flou(mou) }}><Horloge taille={39.5 * S} /></div> : null}
     <Entre de={3.24} a={5.3}><Saisie /></Entre>
   </AbsoluteFill>);
 };
@@ -92,7 +92,7 @@ const Saisie: React.FC = () => {
       <Phrase txt={D2} x={xb} y={0} taille={T} couleur={C.encre} {...STY2} anim={an((k) => quand(L2K, k))} />
       {[["{", xa], ["}", xa + acc + g + pos(m2, n2) + g + 4]].map(([c, x]) => <div key={c as string} style={{ position: "absolute", left: x as number, top: -T * 0.76, width: acc, height: T * 1.4, lineHeight: `${T * 1.4}px`, textAlign: "center", fontFamily: "'Geist'", fontWeight: 400, fontSize: T, color: "#b3b1ac", opacity: br, transform: `translateY(${(1 - br) * 12}px)`, filter: flou((1 - br) * 5) }}>{c}</div>)}
     </div></div>
-    {ligne < 4.87 ? <div style={{ position: "absolute", left: (t < 3.54 ? pc[0] : curseurX) - 2, top: -31, width: 4.5, height: 62, borderRadius: 3, background: ROUGE, opacity: pr(t, 3.34, 3.42, lin) }} /> : null}
+    {ligne < 4.87 ? <div style={{ position: "absolute", left: (t < 3.54 ? pc[0] : curseurX) - 2, top: -31, width: 4.5, height: 62, borderRadius: 3, background: ROUGE, opacity: pr(t, 3.27, 3.34, lin) }} /> : null}
   </div>);
 };
 const STY2 = { graisse: 550, chasse: -0.05 };

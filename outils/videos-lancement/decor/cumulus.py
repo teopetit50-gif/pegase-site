@@ -45,11 +45,11 @@ P = [
     ([(742, 735, 90), (664, 762, 72), (822, 770, 80), (740, 830, 130)], 1, 110, .06),
 ]
 trame = lambda ph, q1, q2: (np.cos((sx + sy) * 2 * np.pi / PAS + ph) * q1 + np.cos((sx - sy) * 2 * np.pi / PAS - ph) * q2) / 2
-PAS = 11.6; q1, q2 = 1 + .42 * np.tanh(bruit(30)), 1 + .42 * np.tanh(bruit(30)); ph = bruit(24) * .5 + bruit(8) * .35; D = trame(ph, q1, q2) * (1 + .30 * np.tanh(bruit(16)) + .22 * bruit(4)); fin = bruit(2.0)
+PAS = 11.6; q1, q2 = 1 + .42 * np.tanh(bruit(30)), 1 + .42 * np.tanh(bruit(30)); ph = bruit(24) * .5 + bruit(8) * .35; D = trame(ph, q1, q2) * (1 + .30 * np.tanh(bruit(16)) + .22 * bruit(4)); fin = bruit(2.0); rude = bruit(2.4); D = D + .34 * rude + .16 * bruit(7)
 g1, g2 = bruit(150), bruit(60)
 def teinte(t): t = np.clip(t, 0, 1)[..., None]; return np.where(t < .5, OMBRE + (MI - OMBRE) * t * 2, MI + (CREME - MI) * (t * 2 - 1))
 fond = BLEU + (BLEU2 - BLEU) * (.22 + .10 * g1 + .18 * ss(sy, 350, 1000))[..., None]
-net = fond.copy(); td = .16 + .06 * g2                                                         # ciel nu : trame discrète
+net = fond.copy(); td = .21 + .07 * g2                                                         # ciel nu : trame discrète
 tr = fond + (np.clip(D, -1, 1.2) * td)[..., None] * hexa("#a8c8d4") * .8
 for boules, bo, larg, reg in P:
     b, h, f = nuage(boules, bo)
@@ -57,10 +57,10 @@ for boules, bo, larg, reg in P:
     t = lumiere(b, h, .74, -.67, larg) + reg + .06 * g2 + .05 * bruit(95) + .03 * bruit(26); t = ss(t, .22, .86)
     # dans l'ombre profonde le nuage se fond dans le ciel ; la trame ouvre des losanges clairs
     a = b[..., None]; net = net * (1 - a) + teinte(t) * a
-    creme = ss(t, .62, .92); t2 = t + D * (.60 * (1 - creme) + .07 * creme) - np.clip(fin - .9, 0, 1.4) * .34 * creme + fin * .05
-    a2 = b[..., None]; som = hexa("#264c69"); c2 = teinte(t2); c2 = c2 + (som - c2) * (np.clip(-t2 * 1.5, 0, .8))[..., None]
+    creme = ss(t, .62, .92); t2 = t + D * (.66 * (1 - creme) + .10 * creme) - np.clip(fin - .55, 0, 1.5) * .40 * creme + fin * .06
+    a2 = b[..., None]; som = hexa("#264c69"); c2 = teinte(t2); c2 = c2 + (som - c2) * (np.clip(-t2 * 1.5, 0, .8))[..., None]; c2 = c2 + (hexa("#dfe4e6") - c2) * (np.clip(D - .25, 0, 1) * .42 * (1 - creme))[..., None]      # losanges clairs, presque blancs
     tr = tr * (1 - a2) + c2 * a2
-net = np.clip(net + (bruit(1.6) * .010)[..., None], 0, 1); tr = np.clip(tr + (bruit(1.5) * .018)[..., None], 0, 1); tr = G(tr, (.55 / e, .55 / e, 0))
+net = np.clip(net + (bruit(1.6) * .010)[..., None], 0, 1); tr = np.clip(tr + (bruit(1.5) * .030)[..., None], 0, 1); tr = G(tr, (.62 / e, .62 / e, 0))
 im = lambda a: Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8), "RGB")
 if e == 1: im(net).save(d / "film-ciel.webp", quality=92, method=4); im(tr).save(d / "film-ciel-trame.webp", quality=88, method=4)
 if ap:

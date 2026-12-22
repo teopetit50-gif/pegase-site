@@ -63,8 +63,8 @@ const Titres: React.FC = () => { const t = useT(), vos = mesure("Vos", GT).w * T
   const ombre = "0 3px 16px rgba(20,40,55,.22)";
   const etapes: Etape[] = [
     { de: 14.74, avant: "Cette nuit,", apres: "a travaillé.", w: wOmega, contenu: OMEGA },
-    { de: 15.86, apres: "fait le travail.", w: wOmega, contenu: OMEGA, garde: true },
-    { de: 17.14, avant: "Vos ventes :", apres: "ce mois-ci.", w: 322, contenu: <><Trait /><span style={{ display: "inline-flex", alignItems: "center" }}><Roule v={(q) => Math.floor((128400 * pr(q, 17.34, 17.86, (x) => 1 - (1 - x) ** 2.2)) / 1000)} n={3} taille={40} pas={0.6} /><span style={{ width: 8 }} /><Roule v={(q) => Math.floor(128400 * pr(q, 17.34, 17.86, (x) => 1 - (1 - x) ** 2.2)) % 1000} zeros n={3} taille={40} pas={0.6} />&nbsp;€</span></> },
+    { de: 15.78, apres: "fait le travail.", w: wOmega, contenu: OMEGA, garde: true },
+    { de: 17.2, avant: "Vos ventes :", apres: "ce mois-ci.", w: 322, contenu: <><Trait /><span style={{ display: "inline-flex", alignItems: "center" }}><Roule v={(q) => Math.floor((128400 * pr(q, 17.34, 17.86, (x) => 1 - (1 - x) ** 2.2)) / 1000)} n={3} taille={40} pas={0.6} /><span style={{ width: 8 }} /><Roule v={(q) => Math.floor(128400 * pr(q, 17.34, 17.86, (x) => 1 - (1 - x) ** 2.2)) % 1000} zeros n={3} taille={40} pas={0.6} />&nbsp;€</span></> },
     { de: 18.62, avant: "Votre stock :", apres: "sous les yeux.", w: 256, contenu: <><Jeton c="#111113"><Warehouse size={27} /></Jeton><span>2 dépôts</span></> },
     { de: 20.24, avant: "Votre banque :", apres: "rapprochées.", w: 320, contenu: <span>9 lignes sur 12</span> },
     { de: 21.88, apres: "aussi.", w: W_D, contenu: <><Jeton c="#111113"><FileText size={27} /></Jeton><span>documents</span></>, bloc: { w: vos + g + W_M + g + etVos, rendu: (x0, de) => { const u = pr(t, de + 0.1, de + 0.46), xp = x0 + vos + g; return (<>

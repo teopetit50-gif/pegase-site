@@ -22,13 +22,13 @@ export const fenetre = (t: number) => {
 
 export const Revelation: React.FC = () => {
   const t = useT(), f = fenetre(t), sort2 = suit(t, [[23.85, 0], [24.0, 0.1], [24.1, 0.2], [24.2, 0.4], [24.3, 0.65], [24.4, 0.85], [24.5, 0.95], [24.6, 1]])[0], plein = t > 14.47 && t < 15.36;
-  const ouv = pr(t, 11.31, 11.66, (x) => x ** 0.62), nette = 1 - pr(t, 12.7, 12.96, lin), zoom = 1 + 0.012 * Math.max(0, t - 12) * (t < 24 ? 1 : 1);
+  const ouv = pr(t, 11.31, 11.6, (x) => x ** 0.62), nette = 1 - pr(t, 12.7, 12.96, lin), zoom = 1 + 0.012 * Math.max(0, t - 12) * (t < 24 ? 1 : 1);
   /* tache douce, un peu irrégulière : le noir cède la place au papier en plusieurs paliers pour ne jamais montrer de bord */
   const tache = (x: number, y: number, rx: number, ry: number) => `radial-gradient(ellipse ${rx * mix(0.3, 1.5, ouv)}% ${ry * mix(0.3, 1.5, ouv)}% at ${x}% ${y}%,#000 ${mix(18, 58, ouv)}%,rgba(0,0,0,.72) ${mix(42, 74, ouv)}%,rgba(0,0,0,.3) ${mix(68, 87, ouv)}%,transparent 100%)`;
   const taches = [tache(43, 46, 66, 68), tache(20, 60, 44, 54), tache(66, 34, 40, 50)].join(",");
   const fond = (net: number) => <Decor nom="film" flou={(1 - net) * 2} trame={net > 0 ? 1 : 0} zoom={zoom} dy={suit(t, [[11.3, 8], [13, 0], [24, -10]])[0]} />;
   const verre = 1 - suit(t, [[11.42, 0], [11.55, 0.1], [11.7, 0.5], [11.85, 0.72], [12.4, 0.72], [12.5, 0.6], [12.6, 0.26], [12.7, 0]])[0];
-  const fl = suit(t, [[16.75, 0], [16.8, 1], [17.0, 10], [17.2, 20]])[0], of = suit(t, [[16.9, 1], [17.0, 0.9], [17.1, 0.55], [17.2, 0.16], [17.28, 0]])[0];
+  const fl = suit(t, [[16.7, 0], [16.8, 3], [16.9, 7.5], [17.0, 13], [17.2, 22]])[0], of = suit(t, [[16.9, 1], [17.0, 0.9], [17.1, 0.55], [17.2, 0.16], [17.28, 0]])[0];
   return (<AbsoluteFill>
     {ouv > 0 && !plein ? <AbsoluteFill style={{ opacity: 1 - sort2, maskImage: ouv < 1 ? taches : undefined, filter: flou(0) }}>{fond(nette)}</AbsoluteFill> : null}
     <Entre de={11.3} a={17.3}><AbsoluteFill style={{ filter: flou(fl), opacity: of }}>
@@ -48,7 +48,7 @@ export const Revelation: React.FC = () => {
 /** Pointeur du zoom et cercle du clic : au-dessus du titre. */
 export const PointeurMacro: React.FC = () => { const t = useT(), u = pr(t, 15.22, 15.36), f = fenetre(t), x = f.d - (W - TX) * f.c, y = f.h + TY * f.c; return (<>
   {t > 15.2 && t < 15.56 ? <div style={{ position: "absolute", left: x - 500, top: y - 500 + pr(t, 15.3, 15.5) * 60, width: 1000, height: 1000, borderRadius: 999, border: `${mix(3, 14, pr(t, 15.32, 15.5, lin))}px solid ${alpha("#d8294a", mix(0.9, 0.05, pr(t, 15.3, 15.42, lin)))}`, transform: `scale(${mix(0.62, 1, u)})`, opacity: 1 - pr(t, 15.38, 15.5, lin), boxSizing: "border-box" }} /> : null}
-  <Entre de={14.4} a={15.9}><Pointeur de={14.3} a={15.63} clics={[]} cles={[[14.3, 1512, 322], [14.38, 1480, 366], [14.47, 1318, 640], [14.5, 1300, 643], [14.6, 1229, 643], [14.7, 1190, 646], [14.8, 1174, 646], [14.9, 1158, 666], [15.2, 1098, 662], [15.3, 1088, 662], [15.4, 1187, 570], [15.5, 1347, 451], [15.6, 1469, 435], [15.7, 1539, 426], [15.9, 1580, 420]]} tailles={[[14.3, 107], [14.5, 188], [15.2, 188], [15.27, 170], [15.34, 176], [15.4, 153], [15.5, 148], [15.6, 120], [15.8, 104]]} /></Entre></>); };
+  <Entre de={14.4} a={15.9}><Pointeur de={14.3} a={15.63} clics={[]} cles={[[14.3, 1512, 322], [14.38, 1522, 340], [14.42, 1500, 392], [14.47, 1330, 640], [14.5, 1300, 643], [14.6, 1229, 643], [14.7, 1190, 646], [14.8, 1174, 646], [14.9, 1158, 666], [15.2, 1098, 662], [15.3, 1088, 662], [15.4, 1187, 570], [15.5, 1347, 451], [15.6, 1469, 435], [15.7, 1539, 426], [15.9, 1580, 420]]} tailles={[[14.3, 107], [14.4, 112], [14.5, 200], [15.2, 204], [15.27, 184], [15.34, 190], [15.4, 153], [15.5, 148], [15.6, 120], [15.8, 104]]} /></Entre></>); };
 
 const Titre9: React.FC = () => { const t = useT(); return t > 12.8 && t < 14.8 ? <Phrase txt="Voici votre entreprise, ce matin." x={960} ancre="c" y={138} taille={57} graisse={650} chasse={-0.053} ombre="0 3px 16px rgba(20,40,55,.22)" anim={puis(entre(t, 12.86, { cad: 0.0095, d: 0.34 }), sort(t, 14.27, { cad: 0.002, d: 0.12, dy: 0.5 }))} /> : null; };
 
