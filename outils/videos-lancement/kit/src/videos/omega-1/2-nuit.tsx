@@ -117,12 +117,12 @@ const Voyageur: React.FC = () => {
 };
 
 /* ═══ 04:12 · LA RÉPONSE ═══ */
-const RX = 70, RW = 1130, RH = 872, RTEXTE = "Bonjour,\nvoici notre proposition pour vos 40 prises. Elles sont en stock. Le devis est joint à ce message.";
+const RX = 70, RW = 1130, RH = 872, RTEXTE = "Bonjour,\nvoici notre proposition pour vos 40 prises. Elles sont en stock, le devis est joint.";
 const vueRep = (t: number) => { const a = pr(t, T.file + 0.06, T.reponse + 0.44), u = pr(t, T.reculC - 0.05, T.reculC + 0.6, E.recul), s = mix(1.085 + (t - T.reponse) * 0.006, 0.985, u); return { s, x: mix(22, RX, u), y: mix(1250, mix(-118 - (t - T.reponse) * 14, 96, u), a), a, u }; };
 /** L'intérieur blanc du message, à l'écran : c'est lui qui deviendra le papier du plan suivant. */
 const CO = { x: 17 + 26, y: 17 + 300, w: RW - 52, h: 440, r: 26 };
 const Reponse: React.FC = () => {
-  const t = useT(), v = vueRep(t), a = useCharte().accent, vit = (vueRep(t + 0.008).y - vueRep(t - 0.008).y), de = T.reponse + 0.42, cad = 0.0185, total = RTEXTE.length, tape = Math.floor((t - de) / cad), fini = de + total * cad, pret = pr(t, fini + 0.05, fini + 0.4), joint = pr(t, fini - 0.35, fini + 0.05), s = pr(t, T.blanc - 0.02, T.blanc + 0.2, lin);
+  const t = useT(), v = vueRep(t), a = useCharte().accent, vit = (vueRep(t + 0.008).y - vueRep(t - 0.008).y), de = T.reponse + 0.42, cad = 0.0205, total = RTEXTE.length, tape = Math.floor((t - de) / cad), fini = de + total * cad, pret = pr(t, fini + 0.05, fini + 0.4), joint = pr(t, fini - 0.35, fini + 0.05), s = pr(t, T.blanc - 0.02, T.blanc + 0.2, lin);
   if (t < T.file + 0.06) return null; let n = 0;
   return (<div style={{ position: "absolute", left: 0, top: 0, transformOrigin: "0 0", transform: `translate(${v.x}px,${v.y}px) scale(${v.s})`, filter: flouV(vit * 0.4) }}><Verre w={RW + 34} h={RH} r={34} style={{ opacity: 1 }}>
     <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,#f7f7f9,#f1f1f4)" }} />

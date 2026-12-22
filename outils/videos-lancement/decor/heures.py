@@ -20,7 +20,7 @@ H = {
     "soir": dict(ciel=("belfast_sunset_puresky", 5, 15.5, 74, .185, dict(sat=1.2, teinte="#d9a3a8", k=.14)), sol=(.78, (1.04, .96, 1.02), dict(sat=.95, teinte="#a48a98", k=.10)), lampe=.95),
     "nuit": dict(ciel=("qwantani_moonrise_puresky", 185, 16, 74, .17, dict(sat=1.05, teinte="#3f7fae", k=.22)), sol=(.27, (.60, .84, 1.26), dict(sat=.70, teinte="#3a6b94", k=.30)), lampe=.8),
     "aube": dict(ciel=("kloppenheim_06_puresky", 48, 15.5, 74, .50, dict(sat=1.05, teinte="#f0dcbc", k=.12)), sol=(1.75, (1.10, 1, .88), dict(sat=.84, teinte="#b7ad84", k=.08)), lampe=0),
-    "jour": dict(ciel=("kloofendal_48d_partly_cloudy_puresky", 196, 15.5, 74, .43, dict(sat=1.08, teinte="#5aa3d6", k=.22)), sol=(1.02, (1.05, 1, .97), dict(sat=.86)), lampe=0),
+    "jour": dict(ciel=("kloofendal_48d_partly_cloudy_puresky", 215, 20, 74, .43, dict(sat=1.08, teinte="#5aa3d6", k=.22)), sol=(1.02, (1.05, 1, .97), dict(sat=.86)), lampe=0),
 }
 ajoute = lambda fini, lum: 1 - (1 - fini) * (1 - ton(lum))      # la lampe s'ajoute après l'étalonnage : elle garde sa couleur chaude, même la nuit
 def ecrire(nom, a, q=90): cv2.imwrite(str(K / nom), (np.clip(a, 0, 1) * 255 + np.random.default_rng(1).uniform(-.5, .5, a.shape)).clip(0, 255).astype(np.uint8)[..., [2, 1, 0, 3][:a.shape[-1]]], [cv2.IMWRITE_WEBP_QUALITY, q])

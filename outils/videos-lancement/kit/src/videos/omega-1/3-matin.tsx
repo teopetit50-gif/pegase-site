@@ -72,8 +72,8 @@ const Logiciel: React.FC = () => { const de = (T.revele + 0.2) * 30, n = 28; ret
 
 /** Où est le tableau à l'écran : il monte, on s'approche de la ligne, puis on recule jusqu'à la fenêtre. */
 const vueTab = (t: number) => {
-  const m = pr(t, T.tableau, T.tableau + 0.62), z = pr(t, T.macro, T.macro + 0.6, E.milieu), r = pr(t, T.revele, T.revele + 0.78, E.recul), s0 = 1.06 + (t - T.tableau) * 0.008, s1 = 1.62 + (t - T.macro) * 0.012, s2 = 0.645 - Math.max(0, t - T.revele - 0.7) * 0.002, ly = TL0 + 1.5 * TLH;
-  const s = z < 1 ? s0 * (s1 / s0) ** z : s1 * (s2 / s1) ** r, w = r > 0 ? (s1 - s) / (s1 - s2) : 0, xa = 960 - (TW / 2) * s0, ya = mix(1190, 540 - (TH / 2) * s0 + 6, m), xm = 960 - (TW / 2 + 6) * s1, ym = 640 - ly * s1, xf = 1322 - (FW / 2 - TX) * s2, yf = 540 - (FHH / 2 - TY) * s2, zw = z < 1 ? (s - s0) / (s1 - s0) : 1;
+  const m = pr(t, T.tableau, T.tableau + 0.62), z = pr(t, T.macro, T.macro + 0.6, E.milieu), r = pr(t, T.revele, T.revele + 0.78, E.recul), s0 = 1.06 + (t - T.tableau) * 0.008, s1 = 1.55 + (t - T.macro) * 0.008, s2 = 0.645 - Math.max(0, t - T.revele - 0.7) * 0.002, ly = TL0 + 1.5 * TLH;
+  const s = z < 1 ? s0 * (s1 / s0) ** z : s1 * (s2 / s1) ** r, w = r > 0 ? (s1 - s) / (s1 - s2) : 0, xa = 960 - (TW / 2) * s0, ya = mix(1190, 540 - (TH / 2) * s0 + 6, m), xm = 960 - (TW / 2 + 6) * s1, ym = 681 - ly * s1, xf = 1322 - (FW / 2 - TX) * s2, yf = 540 - (FHH / 2 - TY) * s2, zw = z < 1 ? (s - s0) / (s1 - s0) : 1;
   return { s, x: r > 0 ? mix(xm, xf, w) : mix(xa, xm, zw), y: r > 0 ? mix(ym, yf, w) : mix(ya, ym, zw), m, z, r };
 };
 /** La fenêtre entière, à l'écran, une fois le recul fini. */
@@ -105,22 +105,23 @@ const Regle: React.FC = () => {
 };
 
 /* ═══ LA FIN ═══ */
-const vueJour = (t: number) => cadre(t, [{ t: T.range, s: 1.62, f: BUREAU, p: [1010, 700] }, { t: T.range + 0.95, s: 1.075, f: BUREAU, p: [952, 792], e: E.recul }, { t: T.fin, s: 1.02, f: BUREAU, p: [942, 778] }]);
+const vueJour = (t: number) => cadre(t, [{ t: T.range, s: 2.5, f: BUREAU, p: [1240, 640] }, { t: T.range + 0.95, s: 1.44, f: BUREAU, p: [1322, 752], e: E.recul }, { t: T.fin, s: 1.385, f: BUREAU, p: [1284, 742] }]);
 export const Fin: React.FC = () => {
   const t = useT(), a = useCharte(), net = pr(t, T.range, T.range + 0.42, E.doux), u = pr(t, T.range, T.range + 0.82, E.milieu), b = boiteFenetre(T.range), c = vueJour(t), e = ECRAN.A, d = { x: c.x + e.x * 1920 * c.s, y: c.y + e.y * 1080 * c.s, w: e.w * 1920 * c.s, h: e.h * 1080 * c.s }, k = (p: "x" | "y" | "w" | "h") => mix(b[p], d[p], u), arc = Math.sin(Math.PI * u) * -70;
-  const s = pr(t, T.clicFin + 0.04, T.clicFin + 0.26, E.sortie), n = pr(t, T.bouton, T.bouton + 0.45), P = 108, an = (de: number) => puis(entre(t, de, { cad: 0.015, d: 0.44, dy: 0.55 }), sort(t, T.clicFin + 0.04, { cad: 0.003, d: 0.2 }));
+  const s = pr(t, T.clicFin + 0.04, T.clicFin + 0.26, E.sortie), n = pr(t, T.bouton, T.bouton + 0.45), P = 122, XG = 140, an = (de: number) => puis(entre(t, de, { cad: 0.015, d: 0.44, dy: 0.55 }), sort(t, T.clicFin + 0.04, { cad: 0.003, d: 0.2 }));
   // le bouton rouge se referme sur la tuile rouge, puis l'adresse sort de derrière elle
-  const g = pr(t, T.clicFin + 0.02, T.clicFin + 0.42, E.milieu), WB = 500, HB = 108, TA = 148, wl = mesure("omegaai.fr", GT).w * 128, tot = TA + 40 + wl, xt = 960 - tot / 2, tx = pr(t, T.clicFin + 0.34, T.clicFin + 0.86, E.recul), x = mix(mix(960 - WB / 2, 960 - TA / 2, g), xt, tx), w = mix(WB, TA, g), y = mix(462 - HB / 2, 288 - TA / 2, g), h = mix(HB, TA, g), r = mix(HB / 2, TA * 0.225, g), appui = t < T.clicFin ? pr(t, T.clicFin - 0.09, T.clicFin, lin) : 1 - pr(t, T.clicFin, T.clicFin + 0.14);
+  const g = pr(t, T.clicFin + 0.02, T.clicFin + 0.42, E.milieu), WB = 500, HB = 108, TA = 148, YS = 330, xt = XG, tx = pr(t, T.clicFin + 0.34, T.clicFin + 0.86, E.recul), x = mix(XG, xt, tx), w = mix(WB, TA, g), y = mix(566 - HB / 2, YS - TA / 2, g), h = mix(HB, TA, g), r = mix(HB / 2, TA * 0.225, g), appui = t < T.clicFin ? pr(t, T.clicFin - 0.09, T.clicFin, lin) : 1 - pr(t, T.clicFin, T.clicFin + 0.14);
   return (<AbsoluteFill>
     <Arriere heures={[["aube", 1]]} zoom={1.12 + (T.range - T.tableau) * 0.004} voile={0.1} />
     <AbsoluteFill style={{ opacity: net }}><Bureau t={t} vue={vueJour} heures={[["jour", 1]]} derive={26 - (t - T.range) * 9} /></AbsoluteFill>
     {u < 1 ? <div style={{ position: "absolute", left: k("x"), top: k("y") + arc, width: FW, height: FHH, transformOrigin: "0 0", transform: `scale(${k("w") / FW},${k("h") / FHH})` }}><Logiciel /></div> : <div style={{ position: "absolute", left: d.x, top: d.y, width: d.w, height: d.h, overflow: "hidden", borderRadius: 2 }}><div style={{ width: FW, height: FHH, transformOrigin: "0 0", transform: `scale(${d.w / FW},${d.h / FHH})` }}><Logiciel /></div></div>}
-    <Phrase txt="Parlons de votre entreprise." x={960} ancre="c" y={176} taille={P} {...GT} couleur="#fff" ombre={ombreCiel} anim={an(T.parlons)} />
-    <Phrase txt="Une heure, offerte." x={960} ancre="c" y={298} taille={P} {...GT} couleur="#fff" ombre={ombreCiel} anim={an(T.parlons + 0.5)} />
-    {tx > 0 ? <div style={{ position: "absolute", left: x + TA + 8, top: 288 - 100, width: 900, height: 200, overflow: "hidden" }}><div style={{ transform: `translateX(${(1 - tx) * -300}px)`, opacity: Math.min(1, tx * 1.6) }}><Phrase txt="omegaai.fr" x={30} y={96} taille={128} {...GT} couleur="#fff" ombre={ombreCiel} /></div></div> : null}
+    <Phrase txt="Parlons de" x={XG} y={168} taille={P} {...GT} couleur="#fff" ombre={ombreCiel} anim={an(T.parlons)} />
+    <Phrase txt="votre entreprise." x={XG} y={304} taille={P} {...GT} couleur="#fff" ombre={ombreCiel} anim={an(T.parlons + 0.16)} />
+    <Phrase txt="Une heure, offerte." x={XG + 4} y={424} taille={62} graisse={560} chasse={-0.04} couleur="#fff" ombre={ombreCiel} anim={an(T.parlons + 0.62)} />
+    {tx > 0 ? <div style={{ position: "absolute", left: x + TA + 8, top: YS - 100, width: 900, height: 200, overflow: "hidden" }}><div style={{ transform: `translateX(${(1 - tx) * -300}px)`, opacity: Math.min(1, tx * 1.6) }}><Phrase txt="omegaai.fr" x={30} y={96} taille={128} {...GT} couleur="#fff" ombre={ombreCiel} /></div></div> : null}
     {n > 0 ? <div style={{ position: "absolute", left: x, top: y, width: w, height: h, borderRadius: r, background: `linear-gradient(180deg,rgba(255,255,255,${0.14 * (1 - g * 0.6)}),rgba(255,255,255,0) ${mix(100, 60, g)}%), ${melange(a.accent, a.tuile, g)}`, boxShadow: `inset 0 2px 0 rgba(255,255,255,${0.28 * (1 - g)}), 0 26px 54px -14px rgba(20,40,70,.55), 0 4px 12px rgba(20,40,70,.2)`, opacity: Math.min(1, n * 2), transform: `translateY(${(1 - n) * 40}px) scale(${mix(0.8, 1, n) * (1 - 0.05 * appui)})`, filter: flou((1 - n) * 6), overflow: "hidden" }}>
       <div style={{ position: "absolute", left: w / 2 - WB / 2, top: 0, width: WB, height: h, display: "flex", alignItems: "center", justifyContent: "center", gap: 20, fontFamily: "'Geist', sans-serif", fontWeight: 600, fontSize: 44, letterSpacing: "-0.04em", color: "#fff", whiteSpace: "nowrap", opacity: 1 - Math.min(1, g * 7) }}>Prendre rendez-vous<ArrowRight size={42} strokeWidth={2.6} /></div>
-      <div style={{ position: "absolute", left: w / 2 - TA / 2, top: h / 2 - TA / 2, opacity: Math.max(0, g * 2 - 1), transform: `scale(${mix(0.6, 1, g)})` }}><Tuile taille={TA} eclat={0} style={{ background: "none", boxShadow: "none" }} /></div></div> : null}
-    <Pointeur cles={[[T.bouton + 0.3, 1480, 1120], [T.clicFin - 0.25, 1112, 500], [T.clicFin - 0.05, 1096, 484], [T.clicFin + 0.3, 1100, 492], [T.clicFin + 0.8, 1260, 700]]} de={T.bouton + 0.3} a={T.clicFin + 0.34} clics={[T.clicFin]} taille={68} anneau="#ffffff" rAnneau={58} />
+      <div style={{ position: "absolute", left: w / 2 - TA / 2, top: h / 2 - TA / 2, opacity: Math.max(0, Math.min(1, g * 3 - 0.7)), transform: `scale(${mix(0.6, 1, g)})` }}><Tuile taille={TA} eclat={0} style={{ background: "none", boxShadow: "none" }} /></div></div> : null}
+    <Pointeur cles={[[T.bouton + 0.3, 900, 1120], [T.clicFin - 0.25, 556, 604], [T.clicFin - 0.05, 540, 588], [T.clicFin + 0.3, 544, 596], [T.clicFin + 0.8, 700, 760]]} de={T.bouton + 0.3} a={T.clicFin + 0.34} clics={[T.clicFin]} taille={68} anneau="#ffffff" rAnneau={58} />
   </AbsoluteFill>);
 };
