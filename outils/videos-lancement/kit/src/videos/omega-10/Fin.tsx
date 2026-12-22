@@ -57,6 +57,18 @@ export const Signature: React.FC = () => {
   return (
     <AbsoluteFill style={{ transform: `scale(${s})` }}>
       {/* traits de construction du symbole */}
+      {/* les deux anneaux du symbole, à l'échelle du cadre : verre très léger, arête éclairée côté lumière */}
+      <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, opacity: 1 - 0.3 * p(f, d + 24, 30, E.doux) }}>
+        <defs>
+          <linearGradient id="verre10" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#d8fffc" stopOpacity=".13" /><stop offset=".5" stopColor="#ffffff" stopOpacity=".035" /><stop offset="1" stopColor="#ffffff" stopOpacity=".06" /></linearGradient>
+          <linearGradient id="arete10" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#dffffc" stopOpacity=".7" /><stop offset=".45" stopColor="#ffffff" stopOpacity=".16" /><stop offset="1" stopColor="#ffffff" stopOpacity=".34" /></linearGradient>
+        </defs>
+        {[1, -1].map((c, i) => { const g = `rotate(${c * (44 + (1 - amorti(f, d + 3, 9)) * 16)} ${CX} 540)`, x = 1500, y = 560; return <g key={c} transform={g}>
+          <path fillRule="evenodd" d={`M${CX - x} 540a${x} ${y} 0 1 0 ${2 * x} 0a${x} ${y} 0 1 0 ${-2 * x} 0Z M${CX - x + 190} 540a${x - 190} ${y - 150} 0 1 0 ${2 * (x - 190)} 0a${x - 190} ${y - 150} 0 1 0 ${-2 * (x - 190)} 0Z`} fill="url(#verre10)" opacity={p(f, d + 7 + i * 2, 14, E.doux)} />
+          <ellipse cx={CX} cy={540} rx={x} ry={y} fill="none" stroke="url(#arete10)" strokeWidth="1.8" {...tr(2 + i * 2, 22)} />
+          <ellipse cx={CX} cy={540} rx={x - 190} ry={y - 150} fill="none" stroke="url(#arete10)" strokeWidth="1.6" {...tr(4 + i * 2, 22)} />
+        </g>; })}
+      </svg>
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, opacity: eteint }}>
         <g fill="none" stroke="#fff" strokeWidth="1.6" strokeOpacity=".42">
           <circle cx={CX} cy={CY} r={R} {...tr(0)} /><circle cx={CX} cy={CY} r={R * 1.92} {...tr(2, 20)} strokeOpacity=".2" /><circle cx={CX} cy={CY} r={R * 3.3} {...tr(3, 24)} strokeOpacity=".12" />
