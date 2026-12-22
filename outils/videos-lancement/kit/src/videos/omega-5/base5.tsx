@@ -61,7 +61,7 @@ export const Papier5: React.FC<{ children?: React.ReactNode }> = ({ children }) 
  * Les touches : un relief très pâle, loin derrière. Une vague lente les soulève ; un clic les rosit à peine, en cercle. Rien ne bascule : le sujet est devant.
  * `clics` : [instant, x, y, force de la teinte]. `cx`, `cy` : déplacement de la caméra (parallaxe), `s` : grossissement. `entree` : elles naissent en cercle depuis le centre.
  */
-export const Touches5: React.FC<{ clics?: [number, number, number, number?][]; opacite?: number; cx?: number; cy?: number; s?: number; entree?: number }> = ({ clics = [], opacite = 0.5, cx: dx = 0, cy: dy = 0, s = 1, entree = -9 }) => {
+export const Touches5: React.FC<{ clics?: [number, number, number, number?][]; opacite?: number; cx?: number; cy?: number; s?: number; entree?: number }> = ({ clics = [], opacite = 0.36, cx: dx = 0, cy: dy = 0, s = 1, entree = -9 }) => {
   const t = useT(), P = 118 * s, K = 107 * s, out: React.ReactNode[] = [], ox0 = ((-dx % P) + P) % P, oy0 = ((-dy % P) + P) % P, i0 = Math.floor(dx / P), j0 = Math.floor(dy / P);
   const nx = Math.ceil(1920 / P) + 2, ny = Math.ceil(1080 / P) + 2;
   for (let i = -1; i < nx; i++) for (let j = -1; j < ny; j++) {
