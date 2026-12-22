@@ -101,10 +101,7 @@ export default function HerosOffre() {
           key={offre.cle}
           className="tf-carte w-full rounded-[24px] border border-[#e6e6e0] bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_24px_48px_-28px_rgba(0,0,0,0.22)] min-[640px]:p-8"
         >
-          <div className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-[#dddcd4] bg-[#f5f5f2] px-3 py-1 text-[13px] font-medium text-[#202322]">
-            <Sparkles className="size-3.5" strokeWidth={1.75} aria-hidden="true" />
-            <span>{offre.etiquette}</span>
-          </div>
+          <p className="mb-2 text-[14px] leading-[1.4] text-[#84877f]">{offre.etiquette}</p>
 
           <h2 className="text-[26px] font-medium tracking-[-0.03em] text-[#121212]">{offre.nom}</h2>
           <p className="mt-1.5 text-[16px] leading-[1.45] text-[#84877f]">{offre.description}</p>

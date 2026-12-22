@@ -97,7 +97,7 @@ function SceneEtape({ n }: { n: number }) {
         <Pose i={0}>
           <div className="flex items-center justify-between">
             <p className="whitespace-nowrap text-[15px] font-medium text-[#121212]">{s.demo.titre}</p>
-            <span className="ml-2 whitespace-nowrap rounded-full bg-[#eeeee7] px-2 py-0.5 text-[12px] text-[#202322]">{s.demo.note}</span>
+            <span className="ml-2 whitespace-nowrap text-[14px] text-[#84877f]">{s.demo.note}</span>
           </div>
         </Pose>
         <Etats lignes={s.demo.lignes} />
