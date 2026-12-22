@@ -8,17 +8,17 @@ import { am, AValider, Banque, Comptes, Documents, Dossiers, Honoraires, Pieces,
 export const LF = 1640, HF = 980;
 type R = [number, number, number, number];
 /** Les instants qui commandent la fenêtre. */
-export const T = { titre: 20.3, comptes: 12.42, stock: 14.98, cadre: 17.12, sansDepots: 21.76, sansNegoce: 22.02, archi: 23.42 };
+export const T = { titre: 20.36, comptes: 12.42, stock: 14.98, cadre: 17.12, sansDepots: 21.76, sansNegoce: 22.02, archi: 23.28 };
 const Z = T.archi;
 /** Une carte : où elle vit (a : négoce, b : cabinet), quand elle arrive, quand elle part. */
 const CARTES: { id: string; a?: R; b?: R; de: number; part?: number; el: (t: number) => React.ReactNode }[] = [
-  { id: "ventes", a: [274, 144, 440, 240], de: T.cadre + 0.3, part: T.sansNegoce, el: () => <Ventes d={T.cadre + 0.5} /> },
-  { id: "banque", a: [734, 144, 440, 240], b: [1074, 494, 542, 216], de: T.cadre + 0.38, el: (t) => <Banque d={T.cadre + 0.58} large={am(t, Z + 0.1)} /> },
-  { id: "valider", a: [1194, 144, 422, 240], de: T.cadre + 0.46, part: T.sansNegoce + 0.08, el: () => <AValider d={T.cadre + 0.66} /> },
+  { id: "ventes", a: [274, 144, 440, 240], de: T.cadre + 0.08, part: T.sansNegoce, el: () => <Ventes d={T.cadre + 0.36} /> },
+  { id: "banque", a: [734, 144, 440, 240], b: [1074, 494, 542, 216], de: T.cadre + 0.14, el: (t) => <Banque d={T.cadre + 0.44} large={am(t, Z + 0.1)} /> },
+  { id: "valider", a: [1194, 144, 422, 240], de: T.cadre + 0.2, part: T.sansNegoce + 0.08, el: () => <AValider d={T.cadre + 0.52} /> },
   { id: "comptes", a: [274, 404, 662, 330], de: 0, part: T.sansNegoce + 0.03, el: () => <Comptes d={T.comptes} /> },
   { id: "stock", a: [956, 404, 660, 330], de: 0, part: T.sansDepots, el: () => <Stock d={T.stock} /> },
-  { id: "pieces", a: [274, 754, 900, 202], de: T.cadre + 0.42, part: T.sansNegoce + 0.1, el: () => <Pieces d={T.cadre + 0.55} /> },
-  { id: "documents", a: [1194, 754, 422, 202], b: [1074, 730, 542, 226], de: T.cadre + 0.52, el: (t) => { const k = am(t, Z + 0.14); return <Documents d={T.cadre + 0.6} bascule={Z + 0.2} w={mix(422, 542, k)} h={mix(202, 226, k)} />; } },
+  { id: "pieces", a: [274, 754, 900, 202], de: T.cadre + 0.12, part: T.sansNegoce + 0.1, el: () => <Pieces d={T.cadre + 0.4} /> },
+  { id: "documents", a: [1194, 754, 422, 202], b: [1074, 730, 542, 226], de: T.cadre + 0.24, el: (t) => { const k = am(t, Z + 0.14); return <Documents d={T.cadre + 0.44} bascule={Z + 0.2} w={mix(422, 542, k)} h={mix(202, 226, k)} />; } },
   { id: "planches", b: [274, 144, 780, 470], de: Z, el: () => <Planches d={Z} /> },
   { id: "honoraires", b: [1074, 144, 542, 330], de: Z + 0.14, el: () => <Honoraires d={Z + 0.2} /> },
   { id: "dossiers", b: [274, 634, 780, 322], de: Z + 0.24, el: () => <Dossiers d={Z + 0.3} /> },
@@ -29,7 +29,7 @@ const MENU: { nom: string; I: typeof Home; part?: number; de?: number; n?: numbe
   { nom: "Ventes", I: Receipt, part: T.sansNegoce + 0.05 }, { nom: "Achats", I: ShoppingCart, part: T.sansNegoce + 0.1 }, { nom: "Stock", I: Boxes, part: T.sansDepots + 0.03 }, { nom: "Dépôts", I: Warehouse, part: T.sansDepots, n: 2 },
   { nom: "Banque", I: Landmark }, { nom: "Comptabilité", I: BookOpen }, { nom: "Documents", I: FileText }, { nom: "Équipe", I: UsersRound },
 ];
-const Menu: React.FC = () => { const t = useT(); let y = 0; return <div style={{ position: "absolute", left: 14, width: 222, top: 146 }}>{MENU.map((m, i) => { const w = m.de !== undefined ? am(t, m.de, 0.09) : m.part !== undefined ? 1 - am(t, m.part, 0.075) : 1, h = 46 * w, y0 = y, e = q(t, T.cadre + 0.32 + i * 0.03, 0.4), neuf = m.de !== undefined ? q(t, m.de, 0.2, E.doux) * (1 - q(t, m.de + 0.5, 0.7, E.doux)) : 0; y += h; if (w < 0.02) return null; return (
+const Menu: React.FC = () => { const t = useT(); let y = 0; return <div style={{ position: "absolute", left: 14, width: 222, top: 146 }}>{MENU.map((m, i) => { const w = m.de !== undefined ? am(t, m.de, 0.09) : m.part !== undefined ? 1 - am(t, m.part, 0.075) : 1, h = 46 * w, y0 = y, e = q(t, T.cadre + 0.2 + i * 0.03, 0.4), neuf = m.de !== undefined ? q(t, m.de, 0.2, E.doux) * (1 - q(t, m.de + 0.5, 0.7, E.doux)) : 0; y += h; if (w < 0.02) return null; return (
   <div key={m.nom} style={{ position: "absolute", left: (1 - e) * -30, right: 0, top: y0, height: 43, display: "flex", alignItems: "center", gap: 12, padding: "0 12px", borderRadius: 11, fontSize: 16.5, fontWeight: i ? 500 : 600, letterSpacing: "-0.025em", color: melange(i ? G2 : C.encre, ROUGE, neuf), background: i ? alpha(ROUGE, 0.09 * neuf) : "#fff", boxShadow: i ? undefined : "0 2px 7px rgba(60,30,30,.09), 0 0 0 1px rgba(60,30,30,.035)", opacity: e * (m.part !== undefined ? w : Math.min(1, w * 1.2)), filter: w < 0.95 ? `blur(${(1 - w) * 5}px)` : undefined }}><m.I size={19} strokeWidth={2.1} color={melange(i ? "#7d7b7e" : ROUGE, ROUGE, neuf)} /><span style={{ flex: 1 }}>{m.nom}</span>{m.n ? <span style={{ fontSize: 14, fontWeight: 600, color: "#a19e9d" }}>{m.n}</span> : null}</div>); })}</div>; };
 const G2 = "#5d5c60";
 
@@ -41,7 +41,7 @@ const Bandeau: React.FC = () => {
       <div style={{ position: "absolute", left: 24, top: 40, display: "flex", alignItems: "center", gap: 12, fontSize: 25, fontWeight: 600, letterSpacing: "-0.045em" }}><Tuile taille={42} eclat={0} />Omega</div>
       <div style={{ position: "absolute", left: 274, top: 25, fontSize: 33, fontWeight: 600, letterSpacing: "-0.045em", lineHeight: "40px", opacity: t < T.titre ? 0 : 1 }}>Votre entreprise</div>
       {t < T.titre ? <div style={{ position: "absolute", left: 274, top: 33, width: 214, height: 25, borderRadius: 8, background: "rgba(255,255,255,.13)", opacity: 1 - q(t, T.titre - 0.32, 0.2, E.doux) }} /> : null}
-      <div style={{ position: "absolute", left: 275, top: 70, height: 26, fontSize: 18, fontWeight: 500, letterSpacing: "-0.02em", color: "rgba(255,255,255,.72)", whiteSpace: "nowrap" }}>
+      <div style={{ position: "absolute", left: 275, top: 70, height: 26, fontSize: 18, fontWeight: 500, letterSpacing: "-0.02em", color: "rgba(255,255,255,.72)", whiteSpace: "nowrap", opacity: q(t, T.titre - 0.02, 0.3, E.doux), transform: `translateY(${10 * (1 - q(t, T.titre - 0.02, 0.4))}px)` }}>
         <span style={{ opacity: neg, filter: neg < 1 ? `blur(${(1 - neg) * 6}px)` : undefined }}>Grossiste</span><span style={{ opacity: depots, filter: depots < 1 ? `blur(${(1 - depots) * 6}px)` : undefined }}> · deux dépôts</span>
         <span style={{ position: "absolute", left: 0, top: 0, opacity: arc, transform: `translateY(${(1 - arc) * 14}px)`, filter: arc < 1 ? `blur(${(1 - arc) * 6}px)` : undefined }}>Cabinet d’architectes</span>
       </div>
@@ -53,7 +53,8 @@ const Bandeau: React.FC = () => {
 };
 
 /** Pendant qu'on retape la phrase, la place des prochaines cartes se dessine au trait. */
-const Esquisse: React.FC = () => { const t = useT(), o = 1 - q(t, Z, 0.16, E.doux); if (t < T.sansNegoce + 0.2 || o <= 0) return null; return <svg width={LF} height={HF} style={{ position: "absolute", left: 0, top: 0, opacity: o }}>{([[274, 144, 780, 470], [1074, 144, 542, 330], [274, 634, 780, 322], [1074, 494, 542, 216]] as R[]).map(([x, y, w, h], i) => { const k = q(t, T.sansNegoce + 0.22 + i * 0.13, 0.85, E.milieu); return <g key={i}><path d={`M${x + 20} ${y + h}H${x + w - 20}a20 20 0 0 0 20 -20V${y + 20}a20 20 0 0 0 -20 -20H${x + 20}a20 20 0 0 0 -20 20V${y + h - 20}a20 20 0 0 0 20 20Z`} fill={alpha("#ffffff", 0.5 * k)} stroke={ROUGE} strokeOpacity={0.55} strokeWidth={2.4} pathLength={1} strokeDasharray={`${k} 1`} />{[0, 1, 2].map((j) => <rect key={j} x={x + 26} y={y + h - 60 - j * 38} width={[0.62, 0.8, 0.46][j] * (w - 52) * q(t, T.sansNegoce + 0.5 + i * 0.13 + j * 0.07, 0.4)} height={12} rx={6} fill={ROUGE} opacity={0.09} />)}</g>; })}</svg>; };
+/** Les cartes à venir, au trait, dès que les anciennes partent ; chaque tracé reste jusqu’à ce que sa carte se pose dessus. */
+const Esquisse: React.FC = () => { const t = useT(); if (t < T.sansDepots || t > Z + 0.7) return null; const D = [T.sansNegoce + 0.06, T.sansNegoce + 0.12, T.sansNegoce + 0.24, T.sansDepots + 0.08], F = [Z + 0.02, Z + 0.1, Z + 0.24, Z + 0.1]; return <svg width={LF} height={HF} style={{ position: "absolute", left: 0, top: 0 }}>{([[274, 144, 780, 470], [1074, 144, 542, 330], [274, 634, 780, 322], [1074, 494, 542, 216]] as R[]).map(([x, y, w, h], i) => { const k = q(t, D[i], 0.62, E.milieu); return <g key={i} opacity={1 - q(t, F[i], 0.18, E.doux)}><path d={`M${x + 20} ${y + h}H${x + w - 20}a20 20 0 0 0 20 -20V${y + 20}a20 20 0 0 0 -20 -20H${x + 20}a20 20 0 0 0 -20 20V${y + h - 20}a20 20 0 0 0 20 20Z`} fill={alpha("#ffffff", 0.5 * k)} stroke={ROUGE} strokeOpacity={0.55} strokeWidth={2.4} pathLength={1} strokeDasharray={`${k} 1`} />{[0, 1, 2].map((j) => <rect key={j} x={x + 26} y={y + h - 60 - j * 38} width={[0.62, 0.8, 0.46][j] * (w - 52) * q(t, D[i] + 0.2 + j * 0.07, 0.4)} height={12} rx={6} fill={ROUGE} opacity={0.09} />)}</g>; })}</svg>; };
 
 export const Fenetre5: React.FC<{ /** le cadre n'est pas encore là : seules les deux cartes de réglage existent */ comptes?: number; stock?: number }> = ({ comptes = 1, stock = 1 }) => {
   const t = useT(), k = am(t, T.cadre, 0.13), x = mix(250, 0, k), y = mix(380, 0, k), w = mix(1390, LF, k), h = mix(378, HF, k), oc = q(t, T.cadre, 0.16, E.doux), vide = q(t, T.sansDepots + 0.12, 0.3, E.doux) * (1 - q(t, Z - 0.02, 0.24, E.doux));

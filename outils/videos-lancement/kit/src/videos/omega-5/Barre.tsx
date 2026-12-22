@@ -7,9 +7,9 @@ import { am } from "./Cartes";
 /** La barre de demande : 1560 × 150, texte de 58. Elle est écrite, effacée, réécrite ; ses mots utiles deviennent des pilules. */
 export const LB = 1560, HB = 150, TAILLE = 58, X0 = 150, PLUS = 98;
 const W = { sommes: 356.7, gro: 244.3, avec: 144.5, dep: 296.6, point: 11.1, un: 71.8, cab: 493 };
-export const FR = 0.04, D1 = 9.42;                                     // une lettre toutes les 40 ms
+export const FR = 0.043, D1 = 9.26;                                    // une lettre toutes les 43 ms
 export const P1 = D1 + 22 * FR + 0.04, P2 = D1 + 40 * FR + 0.06;       // « grossistes » et « deux dépôts » deviennent des pilules
-export const EFF = 21.5, D2 = 22.36, P3 = D2 + 24 * FR + 0.08;         // on efface, on retape
+export const EFF = 21.5, D2 = 22.17, P3 = D2 + 24 * FR + 0.08;         // on efface, on retape
 /** Abscisse du curseur de saisie, dans la barre. */
 export const curseur = (t: number) => {
   const pl = (d: number, a: number) => PLUS * am(t, d, 0.07) * (1 - q(t, a, 0.06, E.doux));

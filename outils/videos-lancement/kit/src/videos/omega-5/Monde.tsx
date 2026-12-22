@@ -16,10 +16,10 @@ export const CLIC = 11.62;
 const CAM: VueCle[] = [
   [8.25, 317.7, -620, 1.786], [8.88, 316, -620, 1.8], [9.42, 482, -620, 1.92], [10.3, 700, -620, 1.92], [10.9, 1010, -616, 1.72], [11.5, 820, -474, 1.0], [11.74, 820, -466, 1.0],
   [12.44, 414, 527, 1.79], [13.95, 405, 534, 1.85], [14.6, 1500, 449, 4.5], [15.2, 1510, 446, 4.9], [15.98, 1412, 532, 1.88], [17.02, 1422, 528, 1.95],
-  [17.95, 322, 486, 0.98], [19.65, 350, 478, 1.02], [20.45, 820, 486, 1.02], [20.75, 830, 520, 1.04], [21.4, 912, 742, 1.4], [22.0, 850, 742, 1.41], [22.4, 830, 742, 1.42], [23.38, 880, 744, 1.46],
-  [24.2, 820, 484, 1.0], [24.9, 820, 480, 1.02], [25.72, 636, 386, 1.8], [27.0, 700, 396, 1.94], [27.9, 84, 520, 0.72], [29.95, 104, 516, 0.74], [30.62, 820, 492, 1.04], [31.2, 820, 492, 1.1],
+  [17.95, 288, 486, 0.98], [19.65, 312, 478, 1.02], [20.45, 820, 486, 1.02], [20.75, 830, 520, 1.04], [21.4, 912, 742, 1.4], [22.0, 850, 742, 1.41], [22.4, 830, 742, 1.42], [23.38, 880, 744, 1.46],
+  [24.2, 820, 484, 1.0], [24.9, 820, 480, 1.02], [25.72, 636, 386, 1.8], [27.0, 700, 396, 1.94], [27.9, 84, 520, 0.72], [30.0, 104, 516, 0.74], [30.64, 820, 492, 1.04], [31.2, 820, 492, 1.1],
 ];
-const ROT_Y: [number, number][] = [[11.8, 0], [12.44, 9], [13.95, 5], [14.5, 0], [15.2, 0], [15.98, -8], [17.05, -5.5], [17.95, -15], [19.6, -11.5], [20.4, 0], [27.1, 0], [27.9, -9], [29.95, -6], [30.6, 0]], ROT_X: [number, number][] = [[10.5, 0], [11.42, 26], [11.76, 23], [12.44, 0], [24.9, 0], [25.72, 15], [27.0, 11], [27.7, 0]], ROT_Z: [number, number][] = [[24.9, 0], [25.72, -5], [27.0, -3.2], [27.7, 0]];
+const ROT_Y: [number, number][] = [[11.8, 0], [12.44, 9], [13.95, 5], [14.5, 0], [15.2, 0], [15.98, -8], [17.05, -5.5], [17.95, -15], [19.6, -11.5], [20.34, 0], [27.1, 0], [27.9, -9], [30.0, -6], [30.62, 0]], ROT_X: [number, number][] = [[10.5, 0], [11.42, 26], [11.76, 23], [12.44, 0], [24.9, 0], [25.72, 15], [27.0, 11], [27.7, 0]], ROT_Z: [number, number][] = [[24.9, 0], [25.72, -5], [27.0, -3.2], [27.7, 0]];
 const ecran = (t: number, x: number, y: number) => { const v = vue(t, CAM); return { x: 960 + (x - v.x) * v.s, y: 540 + (y - v.y) * v.s, s: v.s }; };
 
 /** Un fil et l'impulsion qui le parcourt. */
@@ -59,43 +59,43 @@ const Interieur: React.FC = () => {
 
 /** L'enseigne : la plaque rétrécit et devient la tuile, le nom sort de derrière elle. */
 const Enseigne: React.FC = () => {
-  const t = useT(), k = q(t, 7.72, 0.53, E.milieu), v = (q(t + 1 / 120, 7.72, 0.53, E.milieu) - q(t - 1 / 120, 7.72, 0.53, E.milieu)), P = ecran(t, 115, -620), tx = P.x, der = 1 + 0.012 * (t - 6.45);
-  const w = mix(1164 * der, 150, k), h = mix(660 * der, 150, k), cx = mix(960, 598, k), cy = mix(538, 540, k), nom = q(t, 8.02, 0.5), rentre = q(t, 8.86, 0.24, E.chute), bad = q(t, 8.2, 0.42), sort = q(t, 8.8, 0.18, E.doux), rouge = q(t, 7.5, 0.5, E.doux), bord = t < 8.25 ? cx + w / 2 - 6 : tx + 42 * P.s - 4;
+  const t = useT(), k = q(t, 7.63, 0.56, E.milieu), v = (q(t + 1 / 120, 7.63, 0.56, E.milieu) - q(t - 1 / 120, 7.63, 0.56, E.milieu)), P = ecran(t, 115, -620), tx = P.x, der = 1 + 0.012 * (t - 6.45);
+  const w = mix(1164 * der, 150, k), h = mix(660 * der, 150, k), cx = mix(960, 598, k), cy = mix(538, 540, k), nom = q(t, 7.95, 0.5), rentre = q(t, 8.86, 0.24, E.chute), bad = q(t, 8.14, 0.42), sort = q(t, 8.8, 0.18, E.doux), rouge = q(t, 7.5, 0.5, E.doux), bord = t < 8.25 ? cx + w / 2 - 6 : tx + 42 * P.s - 4;
   return (<>
-    {t > 7.95 && t < 9.2 ? <>
+    {t > 7.9 && t < 9.2 ? <>
       <div style={{ position: "absolute", left: bord, top: 430, width: 1100, height: 220, overflow: "hidden" }}><div style={{ position: "absolute", left: 111 - (bord - tx) + (nom - 1) * 480 - rentre * 540, top: 30, height: 150, lineHeight: "150px", fontFamily: "'Inter', sans-serif", fontWeight: 600, fontSize: 150, letterSpacing: "-0.055em", color: C.encre, filter: nom < 0.96 ? `blur(${(1 - nom) * 9}px)` : undefined }}>Omega</div></div>
       <div style={{ position: "absolute", left: tx + 598, top: 540 - 54, opacity: bad * (1 - sort), transform: `translateX(${(bad - 1) * 60 - sort * 90}px) scale(${0.8 + 0.2 * bad})`, filter: bad < 0.96 || sort > 0 ? `blur(${(1 - bad) * 8 + sort * 8}px)` : undefined }}><Badge taille={70}>ERX</Badge></div></> : null}
     {t < 8.25 ? <FlouMouvement vx={v * 700} vy={v * 260} style={{ position: "absolute", left: cx - w / 2, top: cy - h / 2, width: w, height: h }}>
       <div style={{ position: "absolute", inset: 0, borderRadius: mix(106 * der, 34, k), background: `linear-gradient(180deg,${melange("#ec3f3c", "#ee2f1f", rouge)} 0%,${melange("#ea302d", TUILE, rouge)} 38%)`, boxShadow: `0 ${mix(26, 12, k)}px ${mix(70, 44, k)}px rgba(214,30,20,${mix(0.2, 0.2, k)}), inset 0 2px 0 rgba(255,255,255,${0.28 * (1 - k)}), inset 0 -3px 0 rgba(120,0,0,${0.14 * (1 - k)})` }} />
-      <div style={{ position: "absolute", left: w / 2 - 75, top: h / 2 - 75, opacity: q(t, 8.0, 0.2, E.doux), transform: `scale(${mix(1.6, 1, q(t, 7.98, 0.27))})` }}><Tuile taille={150} eclat={0} style={{ background: "none", boxShadow: "none" }} /></div></FlouMouvement> : null}
+      <div style={{ position: "absolute", left: w / 2 - 75, top: h / 2 - 75, opacity: q(t, 7.9, 0.2, E.doux), transform: `scale(${mix(1.6, 1, q(t, 7.88, 0.3))})` }}><Tuile taille={150} eclat={0} style={{ background: "none", boxShadow: "none" }} /></div></FlouMouvement> : null}
   </>);
 };
 
 /** Les mots écrits à l'écran, hors du monde. */
 const Mots5: React.FC = () => {
-  const t = useT(), s = 1 + 0.012 * (t - 6.45) - 0.25 * q(t, 7.72, 0.3, E.chute), m = (mots: string[], de: number, a: number, pas = 0.1) => mots.map((x, i) => ({ t: i < mots.length - 1 ? x + " " : x, de: de + i * pas, a: a + i * 0.028 }));
-  const px = "Vos réglages", np = (t - 12.02) / 0.05, sp = q(t, 14.12, 0.16, E.doux);
+  const t = useT(), s = 1 + 0.012 * (t - 6.45) - 0.3 * q(t, 7.63, 0.34, E.chute), m = (mots: string[], de: number, a: number, pas = 0.1) => mots.map((x, i) => ({ t: i < mots.length - 1 ? x + " " : x, de: de + i * pas, a: a + i * 0.028 }));
+  const px = "Vos réglages", np = (t - 12.02) / 0.05, sp = q(t, 13.93, 0.14, E.doux);
   // « votre entreprise » : les deux mots quittent la phrase et vont s'écrire dans le bandeau
   const S0 = 19.72, k = q(t, S0, 0.6, E.milieu), H = ecran(t, 274, 25), tf = mix(104, 33 * H.s, k), saut = t >= S0, blanc = q(k, 0.62, 0.16, E.doux), dv = q(t + 1 / 120, S0, 0.6, E.milieu) - q(t - 1 / 120, S0, 0.6, E.milieu);
   const y1 = 384, y2 = 492, y3 = 600, x0 = 112, C1 = 98;
   const vole = (mot: string, x: number, cap: number, dx: number, d: number) => { const kk = q(t, S0 + d, 0.6, E.milieu), sz = mix(C1, 33 * H.s, kk), X = mix(x, H.x + dx * H.s, kk), Y = mix(cap, H.y + 8.2 * H.s, kk) - 40 * Math.sin(kk * Math.PI); return <FlouMouvement vx={dv * 260} vy={dv * 160} style={{ position: "absolute", left: X, top: Y - 0.137 * sz, fontSize: sz, fontFamily: "'Inter', sans-serif", fontWeight: 600, letterSpacing: "-0.045em", lineHeight: 1, whiteSpace: "pre", color: melange(C.encre, "#ffffff", blanc) }}>{mot}</FlouMouvement>; };
   return (<>
-    {t < 8.2 ? <AbsoluteFill style={{ transform: `scale(${s})` }}><Phrase x={960} cap={437} taille={112} couleur="#fff" mots={m(["Et", "si", "c’était", "à", "lui"], 6.42, 7.62, 0.085)} /><Phrase x={960} cap={559} taille={112} couleur="#fff" mots={m(["de", "s’adapter ?"], 6.86, 7.68, 0.12)} /></AbsoluteFill> : null}
+    {t < 8.2 ? <AbsoluteFill style={{ transform: `scale(${s})` }}><Phrase x={960} cap={437} taille={112} couleur="#fff" mots={m(["Et", "si", "c’était", "à", "lui"], 6.42, 7.56, 0.085)} /><Phrase x={960} cap={559} taille={112} couleur="#fff" mots={m(["de", "s’adapter ?"], 6.86, 7.6, 0.12)} /></AbsoluteFill> : null}
     {t > 11.9 && sp < 1 ? <div style={{ position: "absolute", left: 104, top: 486 - 10 * (t - 12), fontFamily: PIXEL, fontSize: 74, letterSpacing: "-0.02em", lineHeight: 1, whiteSpace: "pre", opacity: 1 - sp, filter: sp > 0 ? `blur(${sp * 14}px)` : undefined, transform: `translateX(${-90 * sp}px)` }}>{[...px].map((c, i) => { const u = np - i; return u < 0 ? null : <span key={i} style={{ color: melange("#f0a3b0", C.encre, Math.min(1, u / 3)) }}>{c}</span>; })}{np > -2 && (np < px.length + 1 || Math.floor(t * 2.2) % 2) ? <span style={{ display: "inline-block", width: 34, height: 52, background: ROUGE, marginLeft: 6, verticalAlign: "-6px" }} /> : null}</div> : null}
     <Phrase x={1396} cap={478} taille={108} aligne="left" mots={[{ t: "en ", de: 15.62, a: 17.06 }, { t: "direct.", de: 15.75, a: 17.1 }]} />
     <Phrase x={x0} cap={y1} taille={C1} aligne="left" mots={[{ t: "C’est ", de: 17.62, a: S0 }, ...(saut ? [] : [{ t: "votre", de: 17.75 }])]} />
     <Phrase x={x0} cap={y2} taille={C1} aligne="left" mots={saut ? [] : [{ t: "entreprise.", de: 17.88 }]} />
     <Phrase x={x0} cap={y3} taille={C1} aligne="left" mots={[{ t: "Au ", de: 18.5, a: S0 + 0.04, couleur: ROUGE }, { t: "complet.", de: 18.63, a: S0 + 0.08, couleur: ROUGE }]} />
-    {saut && t < 20.34 ? <>{vole(k > 0.7 ? "Votre" : "votre", x0 + 220 + 8, y1, 0, 0)}{vole("entreprise", x0, y2, 95, 0.04)}</> : null}
-    <Phrase x={112} cap={170} taille={88} aligne="left" mots={m(["Gardez", "votre", "logiciel,"], 27.72, 30.1)} />
-    <Phrase x={112} cap={270} taille={88} aligne="left" mots={m(["ou", "remplacez-le."], REMPLACE - 0.06, 30.16, 0.12)} />
+    {saut && t < T.titre ? <>{vole(k > 0.7 ? "Votre" : "votre", x0 + 220 + 8, y1, 0, 0)}{vole("entreprise", x0, y2, 95, 0.04)}</> : null}
+    <Phrase x={112} cap={176} taille={82} aligne="left" mots={m(["Gardez", "votre", "logiciel,"], 27.72, 29.84)} />
+    <Phrase x={112} cap={270} taille={82} aligne="left" mots={m(["ou", "remplacez-le."], REMPLACE - 0.06, 29.9, 0.12)} />
   </>);
 };
 
 /** Le bandeau noir grandit et devient la nuit. */
 export const NUIT = 30.58;
 const Nuit: React.FC = () => { const t = useT(); if (t < NUIT) return null; const k = q(t, NUIT, 0.5, E.milieu), a = ecran(t, 0, 0), L = LF * a.s, H = 124 * a.s, saut = q(t, NUIT + 0.02, 0.44, E.chute), lx = mix(a.x + 45 * a.s, 1640, saut), ly = mix(a.y + 61 * a.s, -230, saut) + 190 * Math.sin(saut * Math.PI) , ls = mix(42 * a.s, 330, saut), dv = (q(t + 1 / 120, NUIT + 0.02, 0.44, E.chute) - q(t - 1 / 120, NUIT + 0.02, 0.44, E.chute));
-  return (<><div style={{ position: "absolute", left: mix(a.x, 0, k), top: mix(a.y, 0, k), width: mix(L, 1920, k), height: mix(H, 1080, k), borderRadius: `${28 * (1 - k)}px ${28 * (1 - k)}px 0 0`, background: `radial-gradient(38% ${mix(190, 62, k)}% at 90% ${mix(46, 40, k)}%, #a00a22 0%, #4a0410 44%, rgba(8,7,9,0) 100%), #080709`, boxShadow: "0 40px 90px rgba(20,4,8,.4)" }} />
+  return (<><div style={{ position: "absolute", left: mix(a.x, 0, k), top: mix(a.y, 0, k), width: mix(L, 1920, k), height: mix(H, 1080, k), borderRadius: `${28 * (1 - k)}px ${28 * (1 - k)}px 0 0`, background: `radial-gradient(38% ${mix(190, 62, k)}% at 90% ${mix(46, 40, k)}%, #a00a22 0%, #4a0410 44%, rgba(8,7,9,0) 100%), #080709`, boxShadow: "0 40px 90px rgba(20,4,8,.4)", opacity: q(t, NUIT, 0.09, (z) => z) }} />
     {saut < 1 ? <FlouMouvement vx={dv * 1500} vy={dv * 500} style={{ position: "absolute", left: lx - ls / 2, top: ly - ls / 2, transform: `rotate(${saut * 26}deg)` }}><Tuile taille={ls} eclat={0.6} /></FlouMouvement> : null}</>); };
 
 export const Monde: React.FC = () => {
