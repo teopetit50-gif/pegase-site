@@ -11,7 +11,7 @@ instants sont les siens (`INSTANTS4`), sauf mention. Ce qui se lit dans les cart
 (`FINITIONS.md`).
 
 **Une seule teinte, le bleu nuit et ses clairs** (`FINITIONS.md`, « Une seule couleur par film »). Une seule chose par
-plan est en bleu vif ; le paysage du plan 12 garde ses couleurs. Les couleurs de la vidéo suivie restent dans le code :
+plan est en bleu vif. Les couleurs de la vidéo suivie restent dans le code :
 `npx remotion still src/index.ts Omega4Cadres sortie.jpg --frame=80 --props='{"palette":"evey"}'`. Le réglage est en tête
 de `Nuit.tsx` : `teint` ramène une couleur au bleu à clarté égale, `choix` donne les deux valeurs quand cela ne suffit pas.
 
@@ -32,7 +32,7 @@ de `Nuit.tsx` : `teint` ramène une couleur au bleu à clarté égale, `choix` d
 | 13 | 22,0 s ; taille du texte et champ de Lovable, 14,0 s et 20,3 s | Une question, une réponse, ce qu'il en fait | la dernière réplique | 21st.dev 43111 |
 | 14 | 24,8 s | « Puis vous voyez tout. » | | |
 | 15 | 26,6 s ; ligne qui sort, comme dans `Presentation` | Le devis D-0314 sort d'un tableau gris et flou | la ligne | 21st.dev 25157 |
-| 16 | 28,3 s | 1 384,32 €, quatre étapes | le trait de « Stock » | 21st.dev 7714, étapes de 641 |
+| 16 | 28,3 s | 1 384,32 €, quatre étapes, une seule nommée : « Stock » | le trait de « Stock » | 21st.dev 7714, étapes de 641 |
 | 17 | 29,8 s ; deux lignes pâles, une nette : Lovable, 38,1 s | « 200 arrivent jeudi. » | « jeudi. », en clair | 21st.dev 19160 |
 | 18 | 31,4 s | La main sur « Relire » | le bouton | la carte du plan 16 |
 | 19 | 32,5 s | « Relisez avant l'envoi. », un bouton | « Valider » | 21st.dev 34745 |
@@ -63,7 +63,7 @@ de coupe sur un plan arrêté, jamais de fondu au blanc. Entre deux plans de nui
 | 8 → 9 | 12,4 s | Le fichier entre dans la tuile, la carte recule ; la lumière remonte sur les côtés et le bouton de verre s'ouvre. |
 | 9 → 10 | 13,6 s | La main appuie, un reflet traverse le bouton. Les pièces sortent de lui une à une, montent, et celle du milieu s'allume. |
 | 10 → 11 | 15,4 s | La caméra bascule : la pièce « Planning » vient devant et devient la grille. La case de Julie s'allume. |
-| 11 → 12 | 16,9 s | La caméra file à gauche, le paysage arrive de droite. La page monte, le surlignage se pose de gauche à droite. |
+| 11 → 12 | 16,9 s | La caméra file à gauche, le cadre de verre arrive de droite. La page monte, le surlignage se pose de gauche à droite. |
 | 12 → 13 | 20,3 s | La caméra pousse vers la boule et la dépasse. La conversation défile vers le haut, une réplique après l'autre. |
 | 13 → 14 | 23,4 s | La conversation descend sous l'onde, il ne reste que la lumière. Les mots un par un. |
 | 14 → 15 | 25,0 s | Le tableau monte du bas, se remplit, devient flou ; la ligne du devis en sort et dépasse. |
