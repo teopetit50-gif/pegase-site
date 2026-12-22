@@ -1,0 +1,13 @@
+import { Easing } from "remotion";
+import { rvb, Scene, Feuille } from "../../kit/Verre";
+/** avancée 0..1 entre deux instants, avec une courbe */
+export const av = (f: number, a: number, b: number, c: (x: number) => number = dur) => c(Math.min(1, Math.max(0, (f - a) / (b - a))));
+export const mel = (a: number, b: number, k: number) => a + (b - a) * k;
+/** départ vif, longue fin : les arrivées */ export const pose = Easing.bezier(0.16, 1, 0.3, 1);
+/** accélère puis freine fort : les passages */ export const dur = Easing.bezier(0.7, 0, 0.16, 1);
+/** départ doux, fin nette : les sorties */ export const part = Easing.bezier(0.6, 0, 0.9, 0.5);
+export const doux = Easing.bezier(0.45, 0, 0.4, 1);
+export const PAPIER: Scene["fond"]["papier"] = [rvb("#f8f6f4"), rvb("#fceee7"), rvb("#ebf1f9"), rvb("#fae7dc"), rvb("#f4f4f8")];
+export const ombre = (a = 0.26, k = 1): Feuille["ombre"] => ({ a, d: [26 * k, -46 * k, -50 * k], flou: 64 * k });
+/** le même soleil d'un bout à l'autre : fenêtre et feuillage, à gauche en haut */
+export const soleil = (f: number, force = 1): Scene["soleil"] => ({ force, x: 0.52, y: 0.62, t: f / 30, k: 1.5 });

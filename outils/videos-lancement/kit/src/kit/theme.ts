@@ -9,6 +9,8 @@ import { Easing, interpolate, Sequence, staticFile, useCurrentFrame, useVideoCon
 const police = (family: string, fichier: string, weight: string, plus: object = {}) => loadFont({ family, url: staticFile(`polices/${fichier}.woff2`), weight, ...plus });
 police("Inter", "Inter", "100 900");
 police("Geist", "Geist", "100 900");
+police("Figtree", "Figtree", "300 900");
+police("Instrument Serif", "InstrumentSerif", "400");
 police("Geist Mono", "GeistMono", "100 900");
 police("Noto Serif Display", "NotoSerifDisplay-Italic", "100 900", { style: "italic", stretch: "62.5% 100%" });
 police("Departure Mono", "DepartureMono", "400");
@@ -36,6 +38,7 @@ export const CHARTES = {
   /** réf. 3 : collines tramées, papier froid, rose cramoisi */ ref3: { titre: INTER, accent: "#dc1230", papier: "#f7f7f9", haut: "#fafafb", bord: "#f3f3f6", tuile: "#ec1100", badge: "#ec1846", clic: "#dc1230" },
   /** réf. 4 : mer au couchant, blanc pur, orange */ ref4: { titre: GEIST, accent: "#f0702c", papier: "#ffffff", haut: "#ffffff", bord: "#ffffff", tuile: "#ff2700", badge: "#f0702c", clic: "#e5484d" },
   /** réf. 5 : papier rosé, touches serrées, laque rouge sombre */ ref5: { titre: INTER, accent: "#d0002c", papier: "#f6f4f2", haut: "#f8f6f4", bord: "#f0ebea", tuile: "#ec1000", badge: "#d0002c", clic: "#d0002c" },
+  /** réf. 6 : papier pâle, dégradés flous orange, saumon, rose et ciel, feuilles en profondeur */ ref6: { titre: "'Figtree', sans-serif", accent: "#fc6428", papier: "#f6f4f2", haut: "#f8f8f8", bord: "#eceef4", tuile: "#fc6428", badge: "#5c78e0", clic: "#5c78e0" },
 } satisfies Record<string, Charte>;
 const Ctx = createContext<Charte>(CHARTES.ref1);
 export const useCharte = () => useContext(Ctx);
