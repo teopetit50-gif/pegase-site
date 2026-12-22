@@ -77,11 +77,11 @@ export const mois = (f: number): Scene => {
     const m = av(f, T.ouvre, T.ouvre + 56, doux), lent = Math.max(0, f - T.monte) * 0.05;
     if (f >= T.ouvre + 2) for (let i = 0; i < N; i++) {
       const k = av(f, T.ouvre + 2 + i * 0.5, T.ouvre + 34 + i * 0.75, pose), q = marche(i, k, ESC, 1060, 300, SOL - 6, 5.8);
-      feuilles.push({ ...q, r: mel(18, 14, k), e: mel(4.1, ESC.e, k), art: 12 + (i % 1), artA: 0, teinte: ton(i), teinteA: 0.86, voile: 0.05, corps: mel(0.95, 0.72, k), givre: 10, lisere: 1, ombre: ombre(0.24 * k, 0.8), jour: 1.03 + 0.13 * k * (vague(f - T.ouvre - 57 - i * 0.7) + vague(f - T.ouvre - 128 - i * 0.7)), lum: mel(1, 0.7, k) });
+      feuilles.push({ ...q, r: mel(18, 14, k), e: mel(4.1, ESC.e, k), art: 12, artA: 0, teinte: ton(i), teinteA: 0.86, voile: 0.05, corps: mel(0.95, 0.72, k), givre: 10, lisere: 1, ombre: ombre(0.24 * k, 0.8), jour: 1.03 + 0.13 * k * (vague(f - T.ouvre - 57 - i * 0.7) + vague(f - T.ouvre - 128 - i * 0.7)), lum: mel(1, 0.7, k) });
     }
     cam.site = 14 * m; cam.y = mel(cam.y!, 150 + lent * 3, m); cam.dist = mel(cam.dist, 3350 - lent * 6, m); cam.lacet = mel(0, 2 - lent, m); cam.dx = mel(cam.dx!, 60, m);
   }
-  const large = av(f, T.tranche - 4, T.tranche + 14, dur) * (1 - av(f, T.range + 12, T.range + 40, dur)); cam.dist += large * 520; cam.y! -= large * 0;
+  const large = av(f, T.tranche - 4, T.tranche + 14, dur) * (1 - av(f, T.range + 12, T.range + 40, dur)); cam.dist += large * 520;
   cam.x += X; // même monde que la journée : le soleil ne saute pas
   const ciel = av(f, T.ouvre - 10, T.ouvre + 40, doux), jour = 0.34 * Math.max(couchee, 0);
   return { cam, fond: { papier: PAPIER, ciel: [f < T.trois ? 2 : 16, Math.max(jour, 0.94 * ciel), 0.52], lum: 0.8 }, soleil: soleil(f + FIN), feuilles: feuilles.map((a) => ({ ...a, m: M.x(M.t(X, 0, 0), a.m) })) };

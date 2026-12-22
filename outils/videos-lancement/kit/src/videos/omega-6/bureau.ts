@@ -11,6 +11,6 @@ export const bureau = (f: number): Scene => {
   // le point visé glisse du centre de la photo à la case, au rythme du zoom : la case ne quitte jamais sa trajectoire
   const u = (1 - z0 / z) / (1 - z0 / 46), large = { x: 0.5 + 0.012 * lent, y: 0.5 + 0.01 * lent };
   const px = 0.5 / z, x = Math.min(1 - px, Math.max(px, mel(large.x, CASE.x, k > 0 ? u : 0))), y = Math.min(1 - px, Math.max(px, mel(large.y, CASE.y, k > 0 ? u : 0)));
-  const blanc = av(f, PAPIER_A - 4, PAPIER_A + 14, doux);
-  return { cam: { x: 0, y: 0, dist: 2230, focale: 2150 }, fond: { papier: PAPIER, lum: 0.8, photo: { z, x, y, jour: Math.min(11.99, Math.max(0, mel(1, 9.5, av(f, 0, PLONGE + 10, doux)))), a: 1 - av(f, PAPIER_A, FIN_B - 4, doux), blanc: blanc * 0.75, flou: 0 } }, soleil: soleil(f - FIN_B), feuilles: [] };
+  const blanc = av(f, PLONGE + 12, PAPIER_A + 6, doux);
+  return { cam: { x: 0, y: 0, dist: 2230, focale: 2150 }, fond: { papier: PAPIER, lum: 0.8, photo: { z, x, y, jour: Math.min(11.99, Math.max(0, mel(1, 9.5, av(f, 0, PLONGE + 10, doux)))), a: 1 - av(f, PAPIER_A, FIN_B - 4, doux), blanc: blanc * 0.82, flou: 0 } }, soleil: soleil(f - FIN_B), feuilles: [] };
 };

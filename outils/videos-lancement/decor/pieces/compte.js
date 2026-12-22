@@ -1,10 +1,10 @@
 // Le mois : la feuille du solde, les trois lignes de banque à traiter, la pièce proposée, le bouton, le curseur. node compte.js <dossier>
-const { ico, base, capture } = require('./outils');
+const { ico, base, capture, seg, segCss } = require('./outils');
 const OR = 'linear-gradient(170deg,#ff9a5c,#f4581a)', BL = 'linear-gradient(170deg,#8ea4ff,#4560e2)', PR = 'linear-gradient(170deg,#c58ae0,#7c3a9c)';
-const css = base + `
+const css = base + segCss + `
 .solde{width:1190px;height:960px;padding:64px 68px 62px;display:flex;flex-direction:column}
 .h{display:flex;align-items:center;font-size:58px;font-weight:640;letter-spacing:-.035em}
-.p{margin-left:auto;display:inline-flex;align-items:center;gap:14px;height:66px;padding:0 28px 0 22px;border-radius:33px;font-size:32px;font-weight:560;letter-spacing:-.01em;background:linear-gradient(180deg,rgb(255 255 255/.95),rgb(255 255 255/.6));box-shadow:inset 0 1.5px 1px #fff,inset 0 0 0 1px rgb(160 90 60/.14),0 10px 22px -14px rgb(120 50 20/.5)}
+.p{margin-left:18px;display:inline-flex;align-items:center;gap:14px;height:66px;padding:0 28px 0 22px;border-radius:33px;font-size:32px;font-weight:560;letter-spacing:-.01em;background:linear-gradient(180deg,rgb(255 255 255/.95),rgb(255 255 255/.6));box-shadow:inset 0 1.5px 1px #fff,inset 0 0 0 1px rgb(160 90 60/.14),0 10px 22px -14px rgb(120 50 20/.5)}
 .k{margin-top:auto;font-size:44px;font-weight:540;color:#6b544a;letter-spacing:-.015em}.s{font-size:186px;font-weight:620;letter-spacing:-.06em;line-height:1.06;margin-left:-9px;white-space:nowrap}.s small{font-size:112px;font-weight:480;letter-spacing:-.02em;margin-left:22px;color:#8d7468}
 .j{margin-top:auto;display:flex;gap:12px}.j i{flex:1;height:58px;border-radius:15px;background:linear-gradient(180deg,#ffa36a,#fb6529);box-shadow:inset 0 1.5px 1px rgb(255 255 255/.65),inset 0 -2px 4px rgb(160 40 0/.16),0 10px 18px -10px #fb6529}
 .j i.a{background:rgb(255 255 255/.55);box-shadow:inset 0 0 0 2.5px rgb(251 101 41/.5)}
@@ -19,7 +19,7 @@ const css = base + `
 #btn-ok{background:linear-gradient(180deg,rgb(255 255 255/.2) 0,transparent 80%),linear-gradient(180deg,#5fd08a,#24a058 70%);text-shadow:none}
 #curseur{width:96px;height:110px}`;
 // `pleins` : crans déjà remplis (dans la vidéo, ils se posent un à un, en relief)
-const solde = (id, pleins) => `<div class="solde" id="${id}"><div class="h">Décembre<span class="p">${ico('landmark', 34, 2.1, '#f4581a')}Compte courant</span></div><div class="k">Solde en banque</div><div class="s">54 210,36<small>€</small></div><div class="j">${Array.from({ length: 12 }, (_, i) => `<i class="${i >= pleins ? 'a' : ''}"></i>`).join('')}</div><div class="jl">9 lignes sur 12 rapprochées</div></div>`;
+const solde = (id, pleins) => `<div class="solde" id="${id}"><div class="h">Décembre${seg(1)}<span class="p">${ico('landmark', 34, 2.1, '#f4581a')}Compte courant</span></div><div class="k">Solde en banque</div><div class="s">54 210,36<small>€</small></div><div class="j">${Array.from({ length: 12 }, (_, i) => `<i class="${i >= pleins ? 'a' : ''}"></i>`).join('')}</div><div class="jl">9 lignes sur 12 rapprochées</div></div>`;
 const l = (id, i, n, r, ok, m, c, d) => [0, 1].map((k) => `<div class="l" id="l-${id}${k ? '-ok' : ''}" style="--c:${c}"><div class="tuile" style="background:${d}">${ico(i, 42, 2.1)}</div><div><div class="n">${n}</div><div class="r">${k ? ok : r}</div></div><div class="m">${m}</div><div class="e ${k ? 'ok' : ''}">${k ? ico('check', 34, 3.2) : ''}</div></div>`).join('');
 const html = `<meta charset="utf8"><style>${css}</style>
 ${solde('solde', 0)}${solde('solde-plein', 9)}`

@@ -14,7 +14,7 @@ import { Phrase } from "./omega-6/Phrase";
 export const J = FIN_B - 8, MO = J + FIN, DUREE_6 = MO + T.fin;
 const film = (f: number): Scene => { if (f < J) return bureau(f); if (f >= MO) return mois(f - MO); const s = journee(f - J); return f < FIN_B ? { ...s, fond: bureau(f).fond } : s; };
 const m = (a: number, b: number, k: number): [number, number, number] => [MO + a, MO + b, k];
-const RAPIDE: [number, number, number][] = [[PLONGE + 5, PAPIER_A + 2, 14], ...[0, 1, 2, 3].map((i): [number, number, number] => [J + i * PAS - 1, J + i * PAS + 10, 16]), [J + PLI, J + OUVRE + 14, 12], m(0, 18, 12), m(18, 26, 6), m(26, 74, 4), m(74, 116, 10), m(T.tranche, T.range + 36, 6), m(T.macro, T.macro + 22, 6), m(T.clic - 24, T.trois + 32, 4), m(T.ouvre, T.ouvre + 34, 16), m(T.ouvre + 34, T.ouvre + 56, 6)];
+const RAPIDE: [number, number, number][] = [[PLONGE + 4, PLONGE + 7, 12], [PLONGE + 7, PAPIER_A - 1, 40], ...[0, 1, 2, 3].map((i): [number, number, number] => [J + i * PAS - 1, J + i * PAS + 10, 16]), [J + PLI, J + OUVRE + 14, 12], m(0, 18, 12), m(18, 26, 6), m(26, 74, 4), m(74, 116, 10), m(T.tranche, T.range + 36, 6), m(T.macro, T.macro + 22, 6), m(T.clic - 24, T.trois + 32, 4), m(T.ouvre, T.ouvre + 34, 16), m(T.ouvre + 34, T.ouvre + 56, 6)];
 const G = 128; // marge gauche du texte
 const arr = Easing.bezier(0.16, 1, 0.3, 1), k01 = (f: number, a: number, d: number) => arr(Math.min(1, Math.max(0, (f - a) / d)));
 /** La signature : symbole, nom, ce que ça fait, où aller. */
