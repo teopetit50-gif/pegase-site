@@ -1,5 +1,7 @@
 # Vidéo 4, deuxième version : une seule matière, une seule ligne
 
+> **Abandonnée le 22/12/2026 au soir.** Teo veut la direction artistique de playbook-gtm.com : une interface de logiciel nette, une phrase centrée au-dessus, un fond clair ou un paysage flou. Les perles et la baguette de verre ne servent plus. Ne rien produire à partir de ce document.
+
 Reprise complète après le retour de Teo du 22/12 sur la v1 (« j'aime pas, c'est mal fini »). **État au 22/12 au soir : la matière et la lumière sont prêtes, l'histoire et les textes sont en cours de réécriture par la coordination.** La chaîne, les phrases et les données ci-dessous sont une proposition en attente, pas un texte validé. Rien n'est animé.
 
 Deux images sans texte, en 1920 × 1080 : `livraisons/omega-4-matiere-perle.jpg` et `livraisons/omega-4-matiere-baguette.jpg`.
