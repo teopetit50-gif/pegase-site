@@ -17,6 +17,18 @@ Une perle d'ambre posée sur une surface de porcelaine, dans une lumière de mat
 | 5 | Je prépare vos nouveaux prix ? | un bouton de verre : « Oui » | on appuie, il s'étire en fil d'un bord à l'autre ; une perle reste dessus |
 | 6 | Vous dirigez. Omega veille. | le fil est l'horizon, il souligne le nom ; la perle est le soleil | image finale, immobile une seconde au moins |
 
+## La donnée qui fait le lien
+
+Une seule par image, posée contre l'objet, 40 px : le nom ne quitte pas l'écran pendant que l'objet se transforme. Valeurs de la démonstration publiée sur omegaai.fr, aucune autre.
+
+| Images | Donnée | Remarque |
+|---|---|---|
+| 1 et 2 | Lemaire SAS, 421,20 € | le client et sa commande |
+| 3 | Lemaire SAS | le montant s'efface avec les commandes, le nom reste seul devant les places vides |
+| 4 | Ramette A4, achat 48,00 €, vente 62,00 € | la forme de la marge est mise en scène, aucun nombre n'est accroché à un point précis |
+| 5 | Ramette A4, vente 62,00 € | le nouveau prix n'est pas publié, donc pas affiché |
+| 6 | Omega | le nom prend la place de la donnée |
+
 ## Ce qui a été retiré
 
 La mer, le phare, les étiquettes, la fiche client, la facture en double (une septième idée, sans place dans la chaîne), les courbes, la liste d'actions, les cinq teintes de pictogrammes.

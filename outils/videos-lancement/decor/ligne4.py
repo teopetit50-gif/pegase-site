@@ -69,7 +69,7 @@ bo = bpy.data.lights.new("b", "AREA"); bo.shape = "RECTANGLE"; bo.size = 34; bo.
 W = bpy.data.worlds.new("w"); S.world = W; W.use_nodes = True; W.node_tree.nodes["Background"].inputs[0].default_value = lin("#dfe8f6"); W.node_tree.nodes["Background"].inputs[1].default_value = .72
 
 # --- caméra fixe
-ca = bpy.data.cameras.new("c"); cam = bpy.data.objects.new("c", ca); S.collection.objects.link(cam); S.camera = cam; inc = math.radians(33); D = {"point": 10.5, "rythme": 33}.get(scene, 40); ca.lens = 98 if scene == "point" else 104
+ca = bpy.data.cameras.new("c"); cam = bpy.data.objects.new("c", ca); S.collection.objects.link(cam); S.camera = cam; inc = math.radians(33); D = {"point": 10.5, "rythme": 29.8}.get(scene, 40); ca.lens = 98 if scene == "point" else 104
 cx = {"point": -.82, "rythme": -1.5, "oui": -2.75}.get(scene, 0); cam.location = (cx, -D * math.cos(inc), D * math.sin(inc) + (.18 if scene == "point" else 0)); cam.rotation_euler = (math.radians(90) - inc, 0, 0); ca.shift_y = -.03
 S.render.engine = "CYCLES"; C = S.cycles; C.samples = spp; C.use_denoising = True; C.denoiser = "OPENIMAGEDENOISE"; C.max_bounces = 14; C.transmission_bounces = 12; C.caustics_refractive = True; C.caustics_reflective = False; C.sample_clamp_indirect = 6; C.adaptive_threshold = .01
 S.render.resolution_x, S.render.resolution_y, S.render.resolution_percentage = 1920, 1080, ech; S.view_settings.view_transform = "Standard"
