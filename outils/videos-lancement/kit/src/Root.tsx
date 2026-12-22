@@ -1,5 +1,6 @@
 import React from "react";
 import { Composition } from "remotion";
+import { Cadres2, DUREE_CADRES2 } from "./videos/Cadres2";
 import { DUREE_ETALON, Etalon } from "./videos/Etalon";
 import { Demo } from "./videos/Demo";
 import { DemoCartes, DUREE_CARTES } from "./videos/DemoCartes";
@@ -10,6 +11,7 @@ import { DUREE2, Omega2 } from "./videos/Omega2";
 export const FPS = 60;
 export const Root: React.FC = () => (<><Composition id="Demo" component={Demo} width={1920} height={1080} fps={FPS} durationInFrames={480 * (FPS / 30)} />
   <Composition id="Etalon" component={Etalon} width={1920} height={1080} fps={FPS} durationInFrames={DUREE_ETALON * (FPS / 30)} />
+  <Composition id="Cadres2" component={Cadres2} width={1920} height={1080} fps={FPS} durationInFrames={DUREE_CADRES2 * (FPS / 30)} />
   <Composition id="Pose" component={DemoPose} width={1920} height={1080} fps={FPS} durationInFrames={DUREE_POSE * (FPS / 30)} />
   <Composition id="Transitions" component={DemoTransitions} width={1920} height={1080} fps={FPS} durationInFrames={DUREE_TRANSITIONS * (FPS / 30)} />
   <Composition id="Cartes" component={DemoCartes} width={1920} height={1080} fps={FPS} durationInFrames={DUREE_CARTES * (FPS / 30)} />

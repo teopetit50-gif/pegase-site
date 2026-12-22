@@ -1,3 +1,5 @@
+> **Abandonné le 22/12/2026 au soir.** La piste « une feuille de papier » n'est pas la DA des exemples. Le film 2 est maintenant dans `HISTOIRES.md`, ses images dans `kit/src/videos/Cadres2.tsx`.
+
 # Vidéo 2, reprise : une seule feuille
 
 Remplace la mise en scène du film v2, refusée le 22/12 (« mal fini »). Règles : le haut de `FINITIONS.md`. **Images fixes seulement : aucune animation avant l'accord de Teo.** Planche : `livraisons/cadres-2.jpg`.
