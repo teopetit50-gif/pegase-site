@@ -78,7 +78,7 @@ Cherchées ensuite, avec ce tri : 957 affiches de films de lancement triées sur
 
 ## Ce que donne le réseau Instagram (22/12/2026, à valider par Teo)
 
-Chemin suivi : les pages publiques de john.schnei et de qasim.motion, puis les créateurs qu'ils citent et ceux qui commentent leurs reels. 63 comptes ouverts, 42 films vus en images fixes. La liste des abonnements demande une connexion : elle n'a pas été lue. Aucun compte utilisé.
+Chemin suivi : les pages publiques de john.schnei et de qasim.motion, puis les créateurs qu'ils citent et ceux qui commentent leurs reels. 63 pages de comptes ouvertes, dont 53 montraient des publications ; 42 reels vus en images fixes. La liste des abonnements demande une connexion : elle n'a pas été lue. Aucun compte utilisé.
 
 | Film | Durée | Fond clair | Fond sombre | Couleur vive | Secousses |
 |---|---|---|---|---|---|
@@ -95,4 +95,4 @@ Chemin suivi : les pages publiques de john.schnei et de qasim.motion, puis les c
 
 **En réserve.** [Getflip, par creativelasse](https://www.instagram.com/reel/DgLEHNTIAsm/) : une très belle ouverture, un bureau clair avec un tableau de liège et des notes jaunes, puis une carte en pixels et du bleu vif. [Parloa, par joe.motions](https://www.instagram.com/reel/Dgs_VmfIa3j/) : très posé, mais presque vide. [Stoa, par ab.nasirr](https://www.instagram.com/reel/DgnbMN_Ooce/) : bon usage du vert et des lettres à empattements, mais 45 % du temps dans le sombre.
 
-**Non vus** (Instagram demande une connexion) : [wix.motion.studio, Studio Two](https://www.instagram.com/reel/Df2zSIPtyS6/), [stepan.straufvfx](https://www.instagram.com/reel/DgxqmcPNBpq/), [leonjoelboeseleger](https://www.instagram.com/reel/DR-T9IwjUq4/).
+**Non vus** (Instagram demande une connexion) : [wix.motion.studio, Studio Two](https://www.instagram.com/reel/Df2zSIPtyS6/), [stepan.straufvfx](https://www.instagram.com/reel/DgxqmcPNBpq/), [leonjoelboeseleger](https://www.instagram.com/reel/DR-T9IwjUq4/), [addimotions](https://www.instagram.com/reel/Dgh7xH-srKR/).
