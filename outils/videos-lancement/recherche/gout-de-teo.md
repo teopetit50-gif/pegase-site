@@ -1,21 +1,75 @@
 # Ce que Teo aime, ce qu'il rejette, et comment trier
 
-22/12/2026. À lire **avant** de choisir une référence ou de rendre un plan. Ce fichier passe avant les notes de `catalogue.md` et avant la version 2 de `selection.md`.
+22/12/2026, troisième version. À lire **avant** de choisir une référence ou de rendre un plan. Ce fichier passe avant les notes de `catalogue.md` et avant la version 2 de `selection.md`.
 
-## Son avis, dans ses mots
+## Les deux exemples parfaits
+
+Donnés par Teo le 22/12/2026 : « voici l'exemple parfait, cherches-en d'autres qui sont dans la même DA, regarde la manière de faire les transitions », puis « elle aussi ».
+
+| | Film | Durée | Fond clair | Fond sombre | Secousses | Changements francs |
+|---|---|---|---|---|---|---|
+| **1** | [Evey, publié par kendel4204](https://www.instagram.com/reels/DfZiBU0o2Cp/) | 48 s | 5 % | **81 %** | 6,0 | 28, un toutes les 1,5 s |
+| **2** | [acme, publié par ab.nasirr](https://www.instagram.com/reels/Ded5mkEMC_V/) | 18 s | 53 % | **39 %** | 9,2 | 7 pics nets, un toutes les 1,3 s |
+| Repère | Dayflow, aimé aussi | 42 s | 95 % | 0 % | 2,4 | |
+
+**Deux règles de la version précédente étaient fausses.** « Fond clair obligatoire » : le premier exemple est sombre 81 % du temps. « Pas de lueur, de pixels, d'icônes en orbite ni de filets » : les deux exemples en ont. Teo a dit que le clair est mieux, et ça reste vrai à qualité égale, mais ce n'est pas ce qui décide. **Ce qui décide : l'enchaînement et la finition.**
+
+## La règle : chaque plan naît du plan d'avant
+
+Lu image par image, à 30 images par seconde, sur les deux exemples.
+
+1. **Un élément du plan devient le plan suivant.** acme : trois formes s'assemblent en logo, le logo devient un cube en filets, le cube se pose dans un carré blanc, le carré se multiplie et ouvre tout l'écran (images 28 à 146). Evey : la boule rose et cyan revient à chaque étape, derrière un mot, derrière un bouton, puis au-dessus du logo final.
+2. **La lumière change le fond, pas une coupe.** Evey : une onde floue vit derrière tout le film. Elle monte, couvre le noir et laisse le blanc (90 à 104), puis fait l'inverse (162 à 168). Elle change de teinte en fondu, sur 30 à 45 images.
+3. **Quand il y a une coupe, elle est à pleine vitesse.** Le plan sortant accélère sur 6 à 8 images, la coupe tombe au plus vite, le plan entrant arrive déjà lancé, **dans la même direction**, et freine sur 8 à 12 images. Jamais de fondu enchaîné mou, jamais d'arrêt avant de partir.
+4. **Les mots arrivent un par un**, en gris, puis passent au blanc ou au noir, avec 2 à 4 images d'écart. Un seul mot change de style.
+5. **Le clic a une conséquence visible.** Une onde plie le panneau, la ligne devient une pastille pleine, ou la fenêtre naît sous le curseur.
+6. **La caméra ne s'arrête jamais tout à fait.** Entre deux gestes, une dérive lente. Départ lent, milieu très rapide, arrivée longue.
+7. **Une seule teinte d'accent à la fois**, et une police sans empattement, grande, serrée.
+8. **Le contenu est vrai** : une question d'entretien, un calendrier, une transcription, des noms, lisibles en entier.
+
+## Le tri, en sept questions
+
+Un « non » à l'une des quatre premières élimine la référence, ou le plan.
+
+1. Puis-je nommer l'objet qui passe d'un plan au suivant ?
+2. Les coupes tombent-elles en plein mouvement, dans la même direction des deux côtés ?
+3. Chaque arrivée freine-t-elle longuement, sans rebond ni arrêt sec ?
+4. Une image arrêtée au hasard est-elle assez propre pour être imprimée ?
+5. Peut-on lire une vraie donnée de travail, en entier ?
+6. Y a-t-il une seule teinte d'accent, et une lumière qui vit derrière ?
+7. Une entreprise sérieuse signerait-elle ce film ? Teo a rejeté ce qui fait « jeux vidéo » : chiffres en gros pixels, écran cathodique, carte en points, tout qui clignote en même temps.
+
+## Cinq films dans la même famille, à valider par Teo
+
+Chemin suivi : comparaison par ressemblance d'image entre les deux exemples et 4 419 affiches de films de lancement. Elle a retrouvé Evey, publié aussi par le studio [Motionstash](https://www.motionstash.io/), puis d'autres films du même studio. 56 films regardés en planches, six image par image. **Ne rien produire dessus avant l'accord de Teo.**
+
+| | Film | Durée | Clair / sombre | Secousses | Changements | Départ / freinage |
+|---|---|---|---|---|---|---|
+| Repère | Evey | 48 s | 5 / 81 % | 6,0 | 28 | 6 / 8 images |
+| **1** | [Spark, Motionstash](https://www.motionstash.io/home/spark.mp4) | 52 s | 69 / 31 % | 6,0 | 28 | 7 / 9 images |
+| **2** | [T0, par Mark Vassilevskiy](https://x.com/MarkKnd/status/2095477905845547492) | 23 s | 48 / 52 % | 3,5 | 14 | 6 / 6 images |
+| **3** | [Commas, Motionstash](https://www.motionstash.io/v2/films/commas.mp4) | 44 s | 94 / 0 % | 6,0 | 31 | 10 / 11 images |
+| **4** | [Blackbox, par Varchasva](https://x.com/Varcyyyy/status/2095593764417146919) | 15 s | 3 / 91 % | **22,1** | 15 | 4 / 6 images |
+| **5** | [Holo, Motionstash](https://www.motionstash.io/v2/films/holo.mp4) | 45 s | 90 / 1 % | 13,9 | 31 | 8 / 10 images |
+
+1. **Spark.** Marque inventée par le studio pour montrer son travail. Le rythme d'Evey, en orange. La pilule « 22 » de la phrase grandit et devient la scène (images 58 à 78). La couleur arrive d'abord en nappe floue dans la carte, l'image apparaît ensuite dedans (185 à 191, 206 à 215). Du noir au blanc par une coupe nette sur un écran déjà en mouvement (319 à 322). Une ligne du tableau se soulève et s'éclaire (748 à 758). À ne pas reprendre : l'homme à l'écran.
+2. **T0.** Le plus proche d'Omega : un logiciel de comptabilité. Noir et blanc alternés, un vert, un rose pour l'erreur. Des traits de craie relient un mot au suivant et guident la caméra (178 à 250). Le tableur en erreur se réduit à une case, elle passe au vert et remplit l'écran (385 à 428).
+3. **Commas.** La version claire. Un paysage vire au bleu, se découpe en virgule et devient le logo (104 à 131). Tableaux de gestion denses, qui défilent, avec un reflet bleu qui remplit chaque panneau avant son contenu (543 à 555).
+4. **Blackbox.** La famille d'acme : la barre orange du graphique s'épaissit, un lieu apparaît dedans, on y entre, un trait devient un carré, le carré devient le logo (165 à 270, à 24 images par seconde). **Le plus risqué** : plus de secousses que Tesseract (17,8), rejeté. Prendre l'enchaînement, pas le bruit.
+5. **Holo.** Un même dégradé rose, orange et bleu devient tour à tour les lettres, une image faite de points, une boule, un champ de saisie (0 à 392). À ne pas reprendre : la mascotte.
+
+**En réserve.** [Bolt, par Skale](https://x.com/SkaleSolutions/status/2100210137093075131), 54 s : la même onde bleue qui balaie le texte et amène la phrase suivante, mais un peu plus rude. [RunInfra, par Hazene](https://x.com/Hazene_Edit/status/2116558650257158493), 37 s : carrés verts sur blanc, très calme. [Contra, par Mark Vassilevskiy](https://x.com/MarkKnd/status/2007499950389862447), 30 s : blanc, lueur mauve, grille qui s'ouvre. [Bloop](https://x.com/DarshPatel2714/status/2133151861033288191), 32 s : même palette qu'Evey, finition en dessous.
+
+**Ce qui n'est pas établi.** Evey est publié par deux comptes différents, et Commas figure chez Motionstash comme chez Addx Studio, un autre studio avec lequel kendel4204 travaille : l'auteur réel n'est pas connu. Aucun son écouté. Aucun compte utilisé.
+
+## Ses avis précédents, dans ses mots
 
 > « Il y a que la première que je trouve bien. Sinon, les 2 autres, c'est trop IA, c'est mal fait. Enfin, toutes les autres sont mal faites. »
 > « C'est aussi le niveau de finition, c'est pas que la couleur. […] Mais oui, le clair est mieux, ça c'est sûr et certain. […] Les autres sont trop un petit peu jeux vidéo, tu vois. Elle fait plus pro, posé, tu vois. »
 
-> Sur la planche des propositions, sous l'image de Stripe : « elle ok à la limite ». Puis : « regarde d'autres exemples sur l'Insta du gars, ou va dans ses abonnements ».
+« La première », confirmé par Teo : **Dayflow**. Rejetés : Treg, Cloudflare, Tesseract, et le film rouge puis turquoise de john.schnei avec sa reprise par qasim.motion. Sous l'image de Stripe : « elle ok à la limite ». Sur les quatre films du réseau Instagram : « non, autre, regarde, cherche d'autres ».
 
-« La première », confirmé par Teo : **Dayflow**. Rejetés : Treg, Cloudflare, Tesseract, et le film rouge puis turquoise de john.schnei avec sa reprise par qasim.motion.
-
-## Où je m'étais trompé
-
-Mes notes récompensaient l'effet et la prouesse. Sur les 15 films notés 9 ou plus, 9 passaient plus d'un quart du temps dans le noir. Teo regarde autre chose : est-ce que ça a l'air d'une vraie entreprise, tenue par des gens soigneux ?
-
-## La comparaison, chiffrée
+## Dayflow et les rejetés, chiffrés
 
 Dix images par seconde sur tout le film. « Fond » : la clarté médiane de l'image. « Couleur vive » : part de l'image à la fois très saturée et lumineuse. « Secousses » : changements brusques de toute l'image, pour dix secondes.
 
@@ -40,24 +94,11 @@ Dix images par seconde sur tout le film. « Fond » : la clarté médiane de l'i
 | **Le mouvement** | un seul geste à la fois, long, qui ralentit | tout bouge, tourne, clignote ou se transforme |
 | **Le vide** | autour de l'objet, pour le laisser respirer | rempli de points et de grilles, ou noir |
 
-Nuance : Dayflow a un petit cadenas en points, et la référence 5 quelques mots en pixels. Un détail de ce genre passe ; un film bâti dessus, non. Quatre rejets et cinq films aimés mesurés ne font pas une science : la règle se corrige à chaque avis de Teo.
+**À lire avec les deux exemples parfaits en tête** : ce tableau explique les quatre rejets, il n'interdit pas le noir. Nuance : Dayflow a un petit cadenas en points, et la référence 5 quelques mots en pixels. Un détail de ce genre passe ; un film bâti dessus, non. Quatre rejets et cinq films aimés mesurés ne font pas une science : la règle se corrige à chaque avis de Teo.
 
-## Le tri, en huit questions
+## Archive : quatre propositions claires (avant les deux exemples)
 
-Un « non » à l'une des quatre premières élimine la référence, ou le plan.
-
-1. Le fond est-il clair, ou est-ce une vraie photo dans une belle lumière ?
-2. Les objets ont-ils une épaisseur, une ombre, une matière ?
-3. Peut-on lire une vraie donnée de travail, en entier ?
-4. Une banque ou un cabinet sérieux pourrait-il signer cette image ?
-5. Un seul objet bouge-t-il à la fois, et ralentit-il avant de se poser ?
-6. Les couleurs sont-elles douces, avec une seule teinte franche, réservée au bouton ou au chiffre ?
-7. Les lettres sont-elles sobres ?
-8. Une image arrêtée au hasard est-elle assez belle pour être imprimée ?
-
-**Ce qui fait « jeu vidéo », à bannir :** fond noir et lueur, néon, police en pixels, chasse fixe en capitales, globe, carte en points, grille en perspective, radar, traits pointillés, poignées de sélection, icônes en orbite, éclairs, bruit numérique.
-
-## Quatre propositions dans cet esprit, à valider par Teo
+Seule Stripe a eu un avis, « ok à la limite ». Le tri par la clarté dont parle ce passage est abandonné.
 
 Cherchées ensuite, avec ce tri : 957 affiches de films de lancement triées sur leur clarté, environ 440 regardées, 48 retenues, 44 films nouveaux regardés en neuf images, sept en grand. **Ne rien produire dessus avant l'accord de Teo.** Dayflow reste la référence de la vidéo 6.
 
@@ -72,11 +113,13 @@ Cherchées ensuite, avec ce tri : 957 affiches de films de lancement triées sur
 
 **Ce que ça change pour les scripts 7 à 10 :** les histoires peuvent rester, c'est l'habillage qui change. Proposition : 7 « Demandez. » avec Stripe, 8 « Le plan s'agrandit » avec Ramp, 9 « Il attend » avec Legora, 10 « Du travail en moins » avec Gmail. Deux images fortes sont à réinventer, parce qu'elles viennent des films rejetés : la carte de nuit (7) et le plan tracé à l'encre orange (8).
 
-**En réserve.** [Mercury](https://x.com/immad/status/2112578524192416169), 37 s, paie et banque, gris chaud, très sobre, mais une ouverture sombre. [Lightfern](https://x.com/lightfern_ai/status/2122708345442214132), 30 s, gravure bleue sur blanc, magnifique, mais une maquette de ville en 3D qui peut retomber dans « jeu vidéo ». [Le café, par john.schnei](https://www.instagram.com/reel/Dg9-v7UA5yC/), 47 s, reel Instagram : fond blanc 99,6 % du temps, vraies photos de produits, posé ; il passe le tri, mais il raconte une marque et montre peu d'écrans de gestion. Écarté après examen : [Saldoa](https://x.com/pythonhubdev/status/2130256911480258578), beaux objets réels, mais chiffres en pixels. Éliminé dès la première question : [le film pour Linear, par john.schnei](https://www.instagram.com/reel/DgNlicJgISM/), noir 100 % du temps, lueur bleu-violet, icônes en orbite. Teo ne l'a pas vu.
+**En réserve.** [Mercury](https://x.com/immad/status/2112578524192416169), 37 s, paie et banque, gris chaud, très sobre, mais une ouverture sombre. [Lightfern](https://x.com/lightfern_ai/status/2122708345442214132), 30 s, gravure bleue sur blanc, magnifique, mais une maquette de ville en 3D qui peut retomber dans « jeu vidéo ». [Le café, par john.schnei](https://www.instagram.com/reel/Dg9-v7UA5yC/), 47 s, reel Instagram : fond blanc 99,6 % du temps, vraies photos de produits, posé ; il passe le tri, mais il raconte une marque et montre peu d'écrans de gestion. Écarté après examen : [Saldoa](https://x.com/pythonhubdev/status/2130256911480258578), beaux objets réels, mais chiffres en pixels. Écarté à tort à cause du noir : [le film pour Linear, par john.schnei](https://www.instagram.com/reel/DgNlicJgISM/), lueur bleu-violet, icônes en orbite. À revoir avec la nouvelle règle. Teo ne l'a pas vu.
 
 **Ce qui n'a pas été fait.** Films vus en images fixes, sans le son. Pour A, B, C et D, un seul passage a été regardé image par image : la charte et les transitions seront mesurées une fois le choix fait.
 
-## Ce que donne le réseau Instagram (22/12/2026, à valider par Teo)
+## Archive : quatre films du réseau Instagram, refusés par Teo
+
+**Refusés le 22/12/2026.** Ma lecture : bien rangés et calmes, mais chaque plan remplace le précédent au lieu d'en sortir.
 
 Chemin suivi : les pages publiques de john.schnei et de qasim.motion, puis les créateurs qu'ils citent et ceux qui commentent leurs reels. 63 pages de comptes ouvertes, dont 53 montraient des publications ; 42 reels vus en images fixes. La liste des abonnements demande une connexion : elle n'a pas été lue. Aucun compte utilisé.
 

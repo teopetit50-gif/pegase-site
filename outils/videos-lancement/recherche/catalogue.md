@@ -1,6 +1,6 @@
 # Vidéos de lancement : le catalogue des trouvailles
 
-> **Les notes sur 10 ci-dessous sont mal calées sur le goût de Teo** : elles récompensent l'effet, il cherche le calme et la finition. Avant de piocher ici, passer chaque film au tri de [`gout-de-teo.md`](gout-de-teo.md), qui présente aussi les films trouvés depuis.
+> **Les notes sur 10 ci-dessous sont mal calées sur le goût de Teo** : elles récompensent l'effet isolé, il cherche l'enchaînement et la finition. Avant de piocher ici, passer chaque film au tri de [`gout-de-teo.md`](gout-de-teo.md), qui présente aussi les films trouvés depuis.
 
 Recherche du 22/12/2026. **181 vidéos téléchargées et regardées en planches d'au moins 24 images** (175 films distincts), les finalistes en 40 images horodatées puis en plein format. **68 fiches complètes**, 60 vidéos en appui, 52 écartées. Les cinq retenues sont détaillées dans [`selection.md`](selection.md).
 
