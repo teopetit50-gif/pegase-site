@@ -4,6 +4,13 @@ import { Bot } from "lucide-react";
 import Apparition from "@/components/gestion/Apparition";
 import { Bloc, BoutonLien } from "@/components/en/gestion/Trame";
 import { APPEL } from "@/components/en/gestion/textes";
+import Photo from "@/components/charte/Photo";
+
+/* une photo seule au-dessus de chaque texte (components/charte/Photo.tsx) */
+const PHOTOS = [
+  { src: "/photos/tarifs-installation-bureau.jpg", cadrage: "60% 50%" },
+  { src: "/photos/tarifs-abonnement-facade.jpg", cadrage: "20% 50%" },
+];
 
 /* ══════════════════════════════════════════════════════════════════════
    L'appel final de /gestion (« Start building with Crystal today »,
@@ -38,8 +45,11 @@ export function Appel() {
             key={c.fort}
             y={20}
             retard={0.1 * i}
-            className="flex h-full flex-col items-start gap-6 bg-white px-6 py-10 md:gap-7 md:px-12 md:py-12"
+            className="flex h-full flex-col items-start gap-6 bg-white p-6 pb-10 md:gap-7 md:p-8 md:pb-12"
           >
+            <div className="relative aspect-[544/320] w-full overflow-hidden rounded-[12px] bg-stone-100">
+              <Photo {...PHOTOS[i]} sizes="(max-width: 767px) 100vw, 560px" />
+            </div>
             <p className="text-xl leading-snug text-stone-900">
               <span className="font-medium">{c.fort}</span> <span className="text-stone-500">{c.texte}</span>
             </p>

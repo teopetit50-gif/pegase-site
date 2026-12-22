@@ -7,6 +7,7 @@ import Section from "@/components/charte/Section";
 import EnTeteSection from "@/components/charte/EnTeteSection";
 import Appel from "@/components/charte/Appel";
 import Pastille from "@/components/charte/Pastille";
+import Photo from "@/components/charte/Photo";
 import { Scene } from "@/components/charte/Cartes";
 import {
   EstimationRetenue,
@@ -164,6 +165,9 @@ export default function ReserverUnAuditPage() {
 
               <div className="rdv-corps-carte" data-gutter-guide="top">
                 <Scene className="rdv-scene">
+                  <div className="rdv-photo">
+                    <Photo src="/photos/reach.jpg" cadrage="50% 60%" sizes="(max-width: 1023px) 100vw, 520px" tot />
+                  </div>
                   <blockquote className="rdv-citation">
                     <p>
                        An agent is only worth it if it costs less than the problem it solves. We check that against your numbers. </p>

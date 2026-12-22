@@ -100,6 +100,11 @@
     padding: 32px 20px;
   }
 }
+/* la photo va jusqu'aux bords de la carte, à 12 px près */
+.charte .rdv .rdv-photo { position: relative; flex: none; height: 260px; margin: -28px -28px 0; overflow: hidden; border-radius: 8px; }
+@media (max-width: 760px) {
+  .charte .rdv .rdv-photo { height: 200px; margin: -20px -8px 0; }
+}
 .charte .rdv .rdv-citation p {
   color: var(--ch-encre-section);
   font-size: 22px;

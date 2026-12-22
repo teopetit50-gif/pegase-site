@@ -23,6 +23,16 @@
    ══════════════════════════════════════════════════════════════════════ */
 import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { PARCOURS } from "@/components/en/tarifs/textes";
+import Photo from "@/components/charte/Photo";
+
+/* Une photo, seule, aux étapes où l'on se voit : l'appel, la signature,
+   l'installation. Un dessin à celles où l'on a quelque chose à l'écran. */
+const PHOTOS: Record<number, { src: string; cadrage: string }> = {
+  0: { src: "/photos/reach.jpg", cadrage: "50% 60%" },
+  3: { src: "/photos/tarifs-cheque-tic-signature.jpg", cadrage: "50% 50%" },
+  4: { src: "/photos/tarifs-installation-bureau.jpg", cadrage: "60% 50%" },
+};
+
 
 const ADOUCI = 90;
 const RETARD = 0.82;
@@ -66,31 +76,6 @@ function Etats({ lignes }: { lignes: { nom: string; mot: string }[] }) {
 function SceneEtape({ n }: { n: number }) {
   const s = PARCOURS.scenes;
   const carte = "w-[min(100%,340px)] rounded-[14px] border border-[#e6e6e0] bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_18px_40px_-24px_rgba(0,0,0,0.18)]";
-  if (n === 0)
-    return (
-      <div className={carte}>
-        <Pose i={0}>
-          <p className="text-[13px] text-[#84877f]">{s.appel.jour}</p>
-        </Pose>
-        <Pose i={1}>
-          <div className="mt-3 flex items-center justify-between rounded-[10px] bg-[#121212] px-4 py-3 text-white">
-            <span className="text-[15px] font-medium">{s.appel.titre}</span>
-            <span className="text-[14px] tabular-nums opacity-70">{s.appel.heure}</span>
-          </div>
-        </Pose>
-        <Pose i={2}>
-          <p className="mt-5 text-[15px] font-medium text-[#121212]">{s.appel.mot}</p>
-        </Pose>
-        {s.appel.problemes.map((l, k) => (
-          <Pose key={l} i={k + 3}>
-            <div className="mt-2.5 flex items-center gap-3 border-t border-[#ecece8] pt-2.5 text-[14px] text-[#202322]">
-              <span className="grid size-5 shrink-0 place-items-center rounded-full border border-[#dcdcda] text-[11px] tabular-nums text-[#121212]">{k + 1}</span>
-              {l}
-            </div>
-          </Pose>
-        ))}
-      </div>
-    );
   if (n === 1)
     return (
       <div className={carte}>
@@ -117,37 +102,6 @@ function SceneEtape({ n }: { n: number }) {
             </div>
           </Pose>
         ))}
-      </div>
-    );
-  if (n === 3)
-    return (
-      <div className={carte}>
-        {s.signature.map((l, k) => (
-          <Pose key={l} i={k}>
-            <div className={`flex items-center gap-3 py-2.5 text-[15px] text-[#202322] ${k ? "border-t border-[#ecece8]" : ""}`}>
-              <Coche />
-              {l}
-            </div>
-          </Pose>
-        ))}
-      </div>
-    );
-  if (n === 4)
-    return (
-      <div className={carte}>
-        <ol className="relative flex flex-col gap-4">
-          <span className="absolute top-3 bottom-3 left-[11px] w-px bg-[#dcdcda]" aria-hidden="true" />
-          {s.installation.map((l, k) => (
-            <Pose key={l} i={k}>
-              <li className="relative flex items-center gap-3 text-[15px] text-[#202322]">
-                <span className="relative grid size-6 shrink-0 place-items-center rounded-full border border-[#dcdcda] bg-white text-[12px] tabular-nums text-[#121212]">
-                  {k + 1}
-                </span>
-                {l}
-              </li>
-            </Pose>
-          ))}
-        </ol>
       </div>
     );
   return (
@@ -374,10 +328,10 @@ export default function Parcours() {
                     </div>
                   </div>
                   <div
-                    className={`tf-dessin relative grid w-full place-items-center overflow-hidden rounded-2xl p-4 min-[768px]:aspect-[616/420] min-[768px]:max-h-[46svh] min-[768px]:p-6 ${on ? "bg-[#121212]/[0.04]" : ""}`}
+                    className={`tf-dessin relative grid min-h-[210px] w-full place-items-center overflow-hidden rounded-2xl p-4 min-[768px]:aspect-[616/420] min-[768px]:max-h-[46svh] min-[768px]:p-6 ${on ? "bg-[#121212]/[0.04]" : ""}`}
                     data-on={on}
                   >
-                    <SceneEtape n={i} />
+                    {PHOTOS[i] ? <Photo {...PHOTOS[i]} sizes="(max-width: 767px) 100vw, 640px" /> : <SceneEtape n={i} />}
                   </div>
                 </article>
               );

@@ -66,12 +66,10 @@
 .charte .tf-v5 .tf-haut { padding-top: 85px; padding-bottom: 80px; }
 .charte .tf-v5 .tf-cote { padding-inline: clamp(24px, 4vw, 64px); }
 .charte .tf-v5 .tf-faq { padding-top: 88px; padding-bottom: 96px; }
-.charte .tf-v5 .tf-appel { padding-top: 72px; padding-bottom: 96px; }
 @media (max-width: 760px) {
   .charte .tf-v5 .tf-haut { padding-top: 56px; padding-bottom: 48px; }
   .charte .tf-v5 .tf-cote { padding-inline: 16px; }
   .charte .tf-v5 .tf-faq { padding-top: 56px; padding-bottom: 56px; }
-  .charte .tf-v5 .tf-appel { padding-top: 40px; padding-bottom: 56px; }
 }
 
 /* un seul dessin visible : les six panneaux partagent la même case */
@@ -83,14 +81,11 @@
   .charte .tf-heros .ch-titre--page { font-size: 54px; }
 }
 
-/* l'appel final révèle son titre mot à mot : les mots restent noirs */
-.charte .tf-appel .ch-titre > span { color: inherit; }
-
 /* la frise tient dans l'écran d'un téléphone court */
 @media (max-width: 767px) and (max-height: 760px) {
   .charte .tf-parcours .ch-titre { font-size: 24px; }
   .charte .tf-dessin { padding: 10px; }
-  .charte .tf-dessin > * { zoom: 0.76; }
+  .charte .tf-dessin > *:not(img) { zoom: 0.76; }
   .charte .tf-recu > span { display: none; }
 }
 

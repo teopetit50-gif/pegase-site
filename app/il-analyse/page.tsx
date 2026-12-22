@@ -6,6 +6,7 @@ import Cadre from "@/components/charte/Cadre";
 import Section from "@/components/charte/Section";
 import EnTeteSection from "@/components/charte/EnTeteSection";
 import Appel from "@/components/charte/Appel";
+import { GrandePhoto } from "@/components/charte/Photo";
 import Bouton from "@/components/charte/Bouton";
 import { Scene } from "@/components/charte/Cartes";
 import { Automatisations, CarteProposition } from "@/components/il-analyse/Ecrans";
@@ -103,7 +104,10 @@ export default function PageIlAnalyse() {
           <Section>
             <EnTeteSection pastille={CONNAIT.pastille} titre={CONNAIT.titre} chapo={CONNAIT.chapo} />
             <div className="ch-contenu">
-              <Liens />
+              <GrandePhoto src="/photos/tarifs-hero-atrium.jpg" cadrage="50% 40%" />
+              <div className="ia-sous-photo">
+                <Liens />
+              </div>
             </div>
           </Section>
 

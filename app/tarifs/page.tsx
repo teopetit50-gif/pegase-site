@@ -8,8 +8,9 @@ import ToutCompris from "@/components/tarifs/ToutCompris";
 import Proposition from "@/components/tarifs/Proposition";
 import Parcours from "@/components/tarifs/Parcours";
 import FaqDeuxColonnes from "@/components/tarifs/FaqDeuxColonnes";
-import AppelCarte from "@/components/tarifs/AppelCarte";
-import { COMPRIS, META } from "@/components/tarifs/textes";
+import Bouton from "@/components/charte/Bouton";
+import { AppelPhoto } from "@/components/charte/Photo";
+import { APPEL, BOUTON, COMPRIS, META, RESERVER } from "@/components/tarifs/textes";
 import "./tarifs.css";
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -29,7 +30,7 @@ import "./tarifs.css";
      3. systra-tools · lifted-step-deck          → Proposition
      4. floodesign · process-stepper-line-art    → Parcours
      5. shadcn · dual-column-faq                 → FaqDeuxColonnes
-     6. my · cta-section (karaui)                → AppelCarte
+     6. la fin de page en photo, comme Scale     → charte/Photo (AppelPhoto)
    Le 22/12, tous les textes ont été réécrits et le bloc 3 a changé deux
    fois (raisons en tête de Proposition.tsx).
    Les textes et leurs sources : components/tarifs/textes.ts. Aucun
@@ -83,11 +84,18 @@ export default function TarifsPage() {
             </div>
           </Section>
 
-          <Section filet="aucun">
-            <div className="ch-contenu tf-appel">
-              <AppelCarte />
-            </div>
-          </Section>
+          <AppelPhoto
+            src="/photos/brief.jpg"
+            cadrage="0% 50%"
+            titre={APPEL.titre}
+            chapo={APPEL.chapo}
+            points={APPEL.points}
+            actions={
+              <Bouton href={RESERVER} icone="calendrier">
+                {BOUTON}
+              </Bouton>
+            }
+          />
         </div>
       </Cadre>
     </PageShell>

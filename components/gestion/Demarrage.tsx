@@ -2,6 +2,7 @@ import { Clock, FileText, FolderInput, UserRoundCheck, type LucideIcon } from "l
 import Apparition from "./Apparition";
 import { Bloc, BoutonLien } from "./Trame";
 import { DEMARRAGE } from "./textes";
+import { GrandePhoto } from "@/components/charte/Photo";
 
 /* ══════════════════════════════════════════════════════════════════════
    Le démarrage (« [Crystal Studio] Prototype, test, and deploy voice apps
@@ -28,6 +29,9 @@ const ICONES: Record<string, LucideIcon> = {
 export function Demarrage() {
   return (
     <Bloc id="demarrage">
+      <div className="px-4 pt-4 md:px-8 md:pt-8 lg:px-12 lg:pt-12">
+        <GrandePhoto src="/secteurs-groupes/carte-operations.jpg" cadrage="50% 40%" />
+      </div>
       <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between lg:gap-16">
         <Apparition className="max-w-md px-4 pt-8 md:px-8 md:pt-12 lg:px-12 lg:pt-14">
           <p className="ge-surtitre mb-3">[{DEMARRAGE.surtitre}]</p>
