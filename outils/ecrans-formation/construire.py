@@ -3,7 +3,7 @@
 Rien n'est imité. La feuille de style est celle du site
 (components/accueil-sx/sx.css), les icônes sont lues dans ses composants
 (components/accueil-sx/gen/*.tsx), sauf trois (icones-en-plus.html). Si l'accueil change, relancer rendre.mjs."""
-import os, pathlib, re
+import pathlib, re
 ICI = pathlib.Path(__file__).resolve().parent
 GEN = ICI / "../../components/accueil-sx/gen"
 
@@ -22,14 +22,12 @@ COCHE = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="cur
 def en_html(jsx):
     return re.sub(r'(\w+)=\{"([^"]*)"\}', lambda a: (a[1] if a[1] == "viewBox" else re.sub("[A-Z]", lambda x: "-" + x[0].lower(), a[1])) + f'="{a[2]}"', jsx)
 BULLE = en_html(re.search(r"platform-ask-ai.*?(<svg.*?</svg>)", (GEN / "SxFiche.tsx").read_text(encoding="utf8"), re.S)[1])
-# la personne qui explique : VISAGE=chemin/de/la/photo. Sans photo, le carré n'est pas dessiné.
-VISAGE = os.environ.get("VISAGE") and pathlib.Path(os.environ["VISAGE"]).resolve().as_uri()
 CURSEUR = en_html(re.search(r'"ft-cursor.*?(<svg.*?</svg>)', (GEN / "SxAgents.tsx").read_text(encoding="utf8"), re.S)[1])
 
 def icone(m):
     if m[1] == "curseur": return f'<span class="ft-cursor">{CURSEUR}<b>Vous</b></span>'
     if m[1] == "curseur-seul": return f'<span class="ft-cursor">{CURSEUR}</span>'
-    if m[1] == "facecam": return f'<span class="facecam"><img src="{VISAGE}" alt=""></span>' if VISAGE else ""
+    if m[1] == "facecam": return f'<span class="facecam"><img src="visages/{m[3]}.jpg" alt=""></span>'
     if m[1] == "etoile": return ETOILE
     if m[1] == "coche": return COCHE
     if m[1] == "cc": return '<span class="st">ST</span>'
@@ -64,7 +62,30 @@ def fenetre(m):
   <div class="contenu">{m[2]}</div>
 </div></div></div></div></div></div></section>'''
 
+# ── une leçon : la vidéo, la personne qui l'explique, la liste des leçons à côté
+def lecon(m):
+    a = dict(re.findall(r'data-([a-z]+)="([^"]*)"', m[1]))
+    noms, rang = a["lecons"].split("|"), int(a["rang"])
+    def rangee(i, nom):
+        if i < rang: return f'<li class="vu"><s class="fait">{{{{coche}}}}</s><b>{nom}</b></li>'
+        return f'<li{" class=ici" if i == rang else ""}><s>{i}</s><b>{nom}</b></li>'
+    x, y = a["curseur"].split("|")
+    return f'''<ecran data-ecran="{a["ecran"]}" data-actif="Formation" data-qui="{a["qui"]}" data-fil="Formation|{a["cours"]}|Leçon {rang}">
+  <div class="corps regarde">
+    <div>
+      <div class="lecteur"><span class="film {a["vue"]}"><img src="vues/{a["vue"]}.webp" alt=""></span><span class="curseur" style="left:{x}px;top:{y}px">{{{{curseur-seul}}}}</span>
+        <p class="sous-titre">{a["dit"]}</p>
+        {{{{facecam {a["visage"]}}}}}
+        <div class="commandes">{{{{pause-bold 15}}}}<u><i></i></u>{{{{volume-loud-bold 16}}}}{{{{subtitles-bold 16}}}}{{{{full-screen-outline 15}}}}</div></div>
+      <div class="sous-lecteur"><h2>{noms[rang - 1]}</h2><span class="bouton">Précédente</span><span class="bouton noir">Leçon suivante</span></div>
+      <p class="texte">{m[2]}</p>
+    </div>
+    <div class="cote"><h3>{a["cours"]}<span>{rang} sur {len(noms)}</span></h3><ol>{"".join(rangee(i, n) for i, n in enumerate(noms, 1))}<li><s>{{{{clipboard-check-outline 13}}}}</s><b>Exercice</b></li></ol></div>
+  </div>
+</ecran>'''
+
 corps = (ICI / "plans.html").read_text(encoding="utf8")
+corps = re.sub(r"<lecon ([^>]*)>(.*?)</lecon>", lecon, corps, flags=re.S)
 corps = re.sub(r"<ecran ([^>]*)>(.*?)</ecran>", fenetre, corps, flags=re.S)
 corps = re.sub(r"\{\{([\w-]+)(?: (\d+))?(?: ([\w-]+))?\}\}", icone, corps)
 # espaces insécables : ponctuation double, guillemets, montants (texte seul)

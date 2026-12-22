@@ -1,4 +1,4 @@
-/* Photographie les six écrans de la page Formation de l'app.
+/* Photographie les écrans de la page Formation de l'app.
 
      node outils/ecrans-formation/rendre.mjs [nom…]
 
@@ -21,7 +21,7 @@ const SORTIE = process.env.SORTIE || join(RACINE, "public/formation/ecrans");
 execFileSync("python3", [join(ICI, "construire.py")]);
 const html = readFileSync(join(ICI, "ecrans.html"), "utf8");
 const tous = [...html.matchAll(/<section data-ecran="([a-z0-9-]+)"/g)].map((m) => m[1]);
-const voulus = process.argv.slice(2).length ? process.argv.slice(2) : tous.filter((nom) => nom !== "visite" || process.env.VISAGE);
+const voulus = process.argv.slice(2).length ? process.argv.slice(2) : tous;
 mkdirSync(SORTIE, { recursive: true });
 const tmp = mkdtempSync(join(tmpdir(), "ecrans-formation-"));
 const navigateur = await chromium.launch();

@@ -1,8 +1,11 @@
-Visages d'exemple pour le carré vidéo (22/12/2026), recadrés au carré.
+Une personne par cours, dans le carré vidéo (22/12/2026). Photos recadrées au carré.
 Source : Pexels, https://www.pexels.com/license/ : usage commercial gratuit,
 crédit facultatif. Interdit : laisser croire que la personne recommande Omega
 ou travaille pour nous. Ne jamais lui donner un nom ni un poste de l'équipe.
 
-a.jpg  https://www.pexels.com/photo/6937843/   même série que la photo 6937845
-b.jpg  https://www.pexels.com/photo/photo-of-man-talking-in-front-of-camera-6325952/   Vanessa Garcia
-c.jpg  https://www.pexels.com/video/man-talking-in-front-of-camera-8048256/   Antoni Shkraba (image de la vidéo)
+demarrer.jpg    https://www.pexels.com/photo/photo-of-man-recording-himself-6325968/
+relances.jpg    https://www.pexels.com/photo/6937843/
+facture.jpg     https://www.pexels.com/photo/6937846/
+banque.jpg      https://www.pexels.com/photo/smiling-bald-man-with-beard-presenting-at-office-7877027/
+tresorerie.jpg  https://www.pexels.com/photo/woman-waving-during-business-video-call-12911766/
+client.jpg      https://www.pexels.com/video/woman-talking-in-front-of-the-camera-8048443/ (image de la vidéo)

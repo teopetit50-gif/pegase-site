@@ -1,6 +1,6 @@
 # L'atelier des écrans de la page Formation (dans l'app)
 
-Six maquettes de la page **Formation** de l'app Omega, dessinées le
+Onze maquettes de la page **Formation** de l'app Omega, dessinées le
 22/12/2026 à la demande de Teo, pour illustrer `/formation`. **Cette page
 n'existe pas encore dans l'app** : ces images montrent ce qu'on veut
 construire. Avant d'en mettre une en ligne, vérifier que l'app sait le faire,
@@ -30,17 +30,17 @@ fait maintenant 1440 × 900, et la fenêtre garde la taille qu'elle a sur
 l'accueil. Les vignettes dessinées à la main sont remplacées par de **vraies
 captures** des panneaux de l'accueil (`vues.mjs`).
 
-**Sixième passage, en cours : un visage.** Teo veut une petite vidéo de la
-personne qui explique, dans un carré posé **sur** l'écran. La place est prête
-dans la leçon, et sur un tableau de bord entier (écran `visite`) :
+**Sixième passage : des visages.** Teo a voulu une petite vidéo de la personne
+qui explique, dans un carré posé **sur** l'écran, puis « plusieurs visages, un
+par photo ». Chaque cours a donc sa personne, la même dans le catalogue, sur la
+page du cours et dans la leçon : `visages/<cours>.jpg`, placée par
+`{{facecam <cours>}}`. Les photos sont libres de droits (Pexels, voir
+`visages/CREDITS.txt`) ; Teo a écarté les visages fabriqués par une IA. Une
+personne d'une banque d'images ne se présente jamais comme quelqu'un de
+l'équipe : ni nom, ni poste, ni « nos formateurs ».
 
-    VISAGE=outils/ecrans-formation/visages/a.jpg SORTIE=/un/dossier/ailleurs node outils/ecrans-formation/rendre.mjs lecon visite
-
-Sans `VISAGE`, le carré n'est pas dessiné et `visite` n'est pas rendu. Trois
-visages d'exemple sont dans `visages/`, libres de droits (Pexels, voir
-`CREDITS.txt`) ; Teo n'a pas encore choisi. Il a écarté les visages fabriqués
-par une IA (« mal faits »). Une personne d'une banque d'images ne se présente
-jamais comme quelqu'un de l'équipe.
+Une leçon s'écrit avec la balise `<lecon …>` de `plans.html` : le cours, la vue
+filmée, le visage, le curseur, la liste des leçons, le sous-titre.
 
 Trois règles à tenir :
 
@@ -58,6 +58,8 @@ Trois règles à tenir :
 | `catalogue.webp` | six cours en vignettes, triés par poste | sous le film |
 | `cours.webp` | « Envoyer les relances » : cinq leçons et un exercice | 02, « Chaque geste a sa vidéo » |
 | `lecon.webp` | la vidéo en grand, les leçons à côté | 02, à la place de l'extrait provisoire |
+| `lecon-facture.webp`, `lecon-banque.webp`, `lecon-tresorerie.webp`, `lecon-client.webp` | la même page pour quatre autres cours | 02, une par métier |
+| `visite.webp` | le tableau de bord entier, avec la personne qui le présente | en ouverture |
 | `exercice.webp` | une relance en litige : que faites-vous ? | section nouvelle |
 | `attestation.webp` | le document de fin de cours | section nouvelle |
 | `equipe.webp` | où en est chaque personne | 03, le suivi |

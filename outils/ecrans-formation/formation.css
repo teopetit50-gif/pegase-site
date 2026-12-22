@@ -85,7 +85,11 @@ body { --font-google-sans: "Google Sans"; font: 400 16px/1.5 "Google Sans", Aria
 /* la capture s'arrête à la dernière ligne du tableau */
 .film { position: absolute; left: 50%; top: 20px; width: 616px; height: 318px; margin-left: -308px; overflow: hidden; border-radius: 10px; box-shadow: 0 0 0 1px #20232212, 0 24px 50px -26px #20232259; }
 .film img { width: 100%; }
-.curseur { position: absolute; left: 648px; top: 224px; }
+.film.facture { height: 326px; }
+.film.demande { height: 312px; }
+.film.banque img { margin-top: -42px; }
+.film.tresorerie { width: 580px; height: 325px; margin-left: -300px; }
+.curseur { position: absolute; }
 .curseur .ft-cursor { position: static; }
 .sous-titre { position: absolute; left: 50%; bottom: 57px; transform: translateX(-50%); padding: 6px 12px; border-radius: 6px; background: #1c1c1ceb; color: #fff; font-size: 13.5px; white-space: nowrap; }
 .commandes { position: absolute; inset: auto 12px 12px; height: 34px; padding: 0 13px; display: flex; align-items: center; gap: 14px; border-radius: 8px; background: #1c1c1c; color: #fff; }
@@ -94,6 +98,9 @@ body { --font-google-sans: "Google Sans"; font: 400 16px/1.5 "Google Sans", Aria
 /* la personne qui explique, posée sur l'écran */
 .facecam { position: absolute; right: 18px; bottom: 58px; width: 126px; height: 126px; overflow: hidden; border-radius: 14px; background: #ddd; box-shadow: 0 0 0 3px #fff, 0 0 0 4px #20232214, 0 18px 34px -12px #20232280; }
 .facecam img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.vue .facecam { right: 11px; bottom: 11px; width: 62px; height: 62px; border-radius: 11px; box-shadow: 0 0 0 2px #fff, 0 0 0 3px #20232214, 0 12px 22px -10px #20232280; }
+.vue .facecam img { position: static; border-radius: 0; box-shadow: none; }
+.tete .vue .facecam { right: 16px; bottom: 16px; width: 104px; height: 104px; border-radius: 13px; }
 .visite { position: absolute; inset: 0; }
 .visite .fenetre { position: absolute; left: 92px; top: 41px; width: 1256px; border-radius: 14px; box-shadow: 0 30px 60px -30px #20232259; }
 .visite .curseur { left: 772px; top: 262px; }
