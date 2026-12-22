@@ -9,7 +9,7 @@ def ch(q): return q,call("find",{"query":q,"type":"component","limit":n}).get("s
 def im(x):
     f=f"{D}/{x['id']}.img"
     if not os.path.exists(f) and x.get("previewUrl"): subprocess.run(["curl","-sSL","-m","25","-A","Mozilla/5.0","-o",f,"https://cdn.21st.dev/cdn-cgi/image/fit=scale-down,width=640,quality=80,format=webp/"+x["previewUrl"]])
-with cf.ThreadPoolExecutor(2) as ex: R=list(ex.map(ch,Q))
+with cf.ThreadPoolExecutor(1) as ex: R=list(ex.map(ch,Q))
 with cf.ThreadPoolExecutor(12) as ex: list(ex.map(im,[x for _,r in R for x in r]))
 W,H=400,290; p=Image.new('RGB',(W*n,(H+22)*len(R)),(28,28,30)); d=ImageDraw.Draw(p)
 for j,(q,r) in enumerate(R):
