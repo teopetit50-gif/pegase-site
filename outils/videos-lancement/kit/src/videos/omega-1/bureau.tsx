@@ -27,7 +27,7 @@ export const Bureau: React.FC<{
   t: number; cam?: "A" | "B"; vue: (t: number) => Cadre; /** heures superposées : la première est opaque, les suivantes montent par-dessus */ heures: [Heure, number][];
   /** lampe et écran allumés, 0 à 1 */ lampe?: number; ecran?: number; /** dérive du ciel, px */ derive?: number; /** entre le ciel et la colline */ derriere?: React.ReactNode; /** sur l'écran de l'ordinateur, dans un cadre de 1000 × 625 */ surEcran?: React.ReactNode; monte?: number;
 }> = ({ t, cam = "A", vue, heures, lampe = 0, ecran = 0, derive = 0, derriere, surEcran, monte = 0 }) => {
-  const c0 = vue(t), a = vue(t - 0.011), b = vue(t + 0.011), va = Math.max(Math.abs(b.x - a.x), Math.abs(b.y - a.y), Math.abs(b.x + 1920 * b.s - a.x - 1920 * a.s), Math.abs(b.y + 1080 * b.s - a.y - 1080 * a.s)), n = va < 5 ? 1 : Math.min(9, 3 + Math.floor(va / 16)), h0 = heures[0][0], src = (s: string) => staticFile(`decor/bureau-${s}.webp`);
+  const c0 = vue(t), a = vue(t - 0.011), b = vue(t + 0.011), va = Math.max(Math.abs(b.x - a.x), Math.abs(b.y - a.y), Math.abs(b.x + 1920 * b.s - a.x - 1920 * a.s), Math.abs(b.y + 1080 * b.s - a.y - 1080 * a.s)), n = va < 5 ? 1 : Math.min(9, 3 + Math.floor(va / 16)), src = (s: string) => staticFile(`decor/bureau-${s}.webp`);
   const suffixe = (h: Heure) => (h === "soir" ? (lampe > 0 ? "-lampe" : "") : h === "nuit" ? (ecran > 0 ? "-ecran" : lampe > 0 ? "-lampe" : "") : ""), force = (h: Heure) => (h === "nuit" && ecran > 0 ? ecran : lampe);
   const [lx, ly] = LAMPE[cam], e = ECRAN[cam];
   return (<AbsoluteFill style={{ overflow: "hidden", background: "#7d93a3" }}>{Array.from({ length: n }, (_, i) => {
@@ -38,13 +38,13 @@ export const Bureau: React.FC<{
       {heures.map(([h, o]) => (o > 0 ? <Img key={h} src={src(`ciel-${h}`)} style={{ ...ciel, opacity: o }} /> : null))}
       {derriere}
       {heures.map(([h, o]) => (o > 0 ? <React.Fragment key={h}><Img src={src(`${cam}-${h}`)} style={{ ...sol, opacity: o }} />{suffixe(h) ? <Img src={src(`${cam}-${h}${suffixe(h)}`)} style={{ ...sol, opacity: o * borne(force(h)) }} /> : null}</React.Fragment> : null))}
-      {surEcran ? <div style={{ position: "absolute", left: c.x + e.x * 1920 * c.s, top: c.y + monte + e.y * 1080 * c.s, width: e.w * 1920 * c.s, height: e.h * 1080 * c.s, overflow: "hidden", borderRadius: 2.2 * c.s }}><div style={{ width: 1000, height: 625, transformOrigin: "0 0", transform: `scale(${(e.w * 1920 * c.s) / 1000},${(e.h * 1080 * c.s) / 625})`, position: "relative" }}>{surEcran}</div></div> : null}
       {lampe > 0 ? <Halo x={c.x + lx * 1920 * c.s} y={c.y + monte + ly * 1080 * c.s} r={(cam === "A" ? 210 : 470) * c.s} o={0.62 * lampe} c="255,196,128" /> : null}
       {ecran > 0 ? <Halo x={c.x + (e.x + e.w / 2) * 1920 * c.s} y={c.y + monte + (e.y + e.h / 2) * 1080 * c.s} r={(cam === "A" ? 190 : 520) * c.s} o={0.5 * ecran} c="255,226,205" /> : null}
+      {surEcran ? <div style={{ position: "absolute", left: c.x + e.x * 1920 * c.s, top: c.y + monte + e.y * 1080 * c.s, width: e.w * 1920 * c.s, height: e.h * 1080 * c.s, overflow: "hidden", borderRadius: 2.2 * c.s }}><div style={{ width: 1000, height: 625, transformOrigin: "0 0", transform: `scale(${(e.w * 1920 * c.s) / 1000},${(e.h * 1080 * c.s) / 625})`, position: "relative" }}>{surEcran}</div></div> : null}
     </AbsoluteFill>);
-  })}{h0 ? null : null}</AbsoluteFill>);
+  })}</AbsoluteFill>);
 };
-const Halo: React.FC<{ x: number; y: number; r: number; o: number; c: string }> = ({ x, y, r, o, c }) => <div style={{ position: "absolute", left: x - r, top: y - r, width: 2 * r, height: 2 * r, background: `radial-gradient(circle,rgba(${c},.62) 0%,rgba(${c},.30) 16%,rgba(${c},.11) 38%,rgba(${c},.03) 66%,rgba(${c},0) 100%)`, mixBlendMode: "screen", opacity: o }} />;
+const Halo: React.FC<{ x: number; y: number; r: number; o: number; c: string }> = ({ x, y, r, o, c }) => <div style={{ position: "absolute", left: x - r * 1.414, top: y - r * 1.414, width: 2.828 * r, height: 2.828 * r, background: `radial-gradient(circle closest-side,rgba(${c},.62) 0%,rgba(${c},.30) 16%,rgba(${c},.11) 38%,rgba(${c},.03) 66%,rgba(${c},0) 100%)`, mixBlendMode: "screen", opacity: o }} />;
 
 /** L'arrière des cartes : le même cadre, très flou, déjà calculé. Il avance toujours un peu. */
 export const Arriere: React.FC<{ heures: [Heure, number][]; zoom?: number; dx?: number; dy?: number; o?: number; voile?: number }> = ({ heures, zoom = 1.12, dx = 0, dy = 0, o = 1, voile = 0 }) => (o > 0 ? <AbsoluteFill style={{ overflow: "hidden", opacity: o }}>

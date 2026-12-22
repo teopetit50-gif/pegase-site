@@ -54,7 +54,7 @@ const Tableau: React.FC = () => {
     {FILE.map((l, i) => { const u = pr(t, de + 0.14 + i * 0.06, de + 0.54 + i * 0.06), moi = i === 1, k = moi ? ok : 0; return (<div key={l.type} style={{ position: "absolute", left: 0, right: 0, top: TL0 + i * TLH, height: TLH, padding: "0 40px", display: "flex", alignItems: "center", gap: 22, boxShadow: "inset 0 1.5px 0 #efeff2", background: moi ? (k > 0 ? `rgba(226,244,234,${0.85 * k})` : `rgba(246,246,249,${surv})`) : undefined, opacity: Math.min(1, u * 1.5), transform: `translateY(${(1 - u) * 30}px)`, filter: flou((1 - u) * 5) }}>
       <Puce taille={62} ton={l.ton}>{l.ic}</Puce><span style={{ flex: 1 }}><span style={{ display: "block", fontSize: 31, fontWeight: 600, letterSpacing: "-0.024em", lineHeight: 1.18 }}>{l.type}</span><span style={{ fontSize: 25, color: C.gris }}>{l.objet}</span></span>
       {l.m ? <Montant valeur={l.m} unite="€" taille={33} /> : <span style={{ fontSize: 25, color: C.gris }}>{l.mention}</span>}
-      <span style={{ position: "relative", width: 300, height: 62, marginLeft: 16 }}><span style={{ position: "absolute", right: 0, top: 0, display: "flex", gap: 12, opacity: 1 - Math.min(1, k * 2.2), transform: `scale(${1 - 0.1 * k})`, transformOrigin: "100% 50%" }}><Bouton h={62} style={{ fontSize: 26 }}>Corriger</Bouton><Bouton h={62} principal appui={moi ? appui : 0} style={{ fontSize: 26 }}><Check size={26} strokeWidth={3.2} />Valider</Bouton></span>
+      <span style={{ position: "relative", width: 300, height: 62, marginLeft: 34 }}><span style={{ position: "absolute", right: 0, top: 0, display: "flex", gap: 12, opacity: 1 - Math.min(1, k * 2.2), transform: `scale(${1 - 0.1 * k})`, transformOrigin: "100% 50%" }}><Bouton h={62} style={{ fontSize: 26 }}>Corriger</Bouton><Bouton h={62} principal appui={moi ? appui : 0} style={{ fontSize: 26 }}><Check size={26} strokeWidth={3.2} />Valider</Bouton></span>
         {k > 0 ? <span style={{ position: "absolute", right: 0, top: 6, opacity: Math.min(1, k * 1.8), transform: `scale(${mix(0.7, 1, k)})`, transformOrigin: "100% 50%" }}><Etat ton="vert" taille={29}>Validée par vous</Etat></span> : null}</span></div>); })}
   </div>);
 };
@@ -98,7 +98,7 @@ export const Matin: React.FC = () => {
 /* ═══ LA RÈGLE ═══ */
 const Regle: React.FC = () => {
   const t = useT(), P = 90, x = 92, y1 = 476, y2 = 596, a = useCharte().accent, h = 112, w = mesure("Vous", GT).w * P * 0.86 + 74, n = pr(t, T.regle + 0.42, T.regle + 0.82); if (t < T.regle) return null;
-  const s = sort(t, T.range - 0.04, { cad: 0.005, d: 0.2 }), so = pr(t, T.range - 0.02, T.range + 0.18, E.sortie);
+  const s = sort(t, T.range - 0.3, { cad: 0.005, d: 0.2 }), so = pr(t, T.range - 0.28, T.range - 0.08, E.sortie);
   return (<><Phrase txt="Omega prépare." x={x} y={y1} taille={P} {...GT} couleur="#14181f" anim={puis(entre(t, T.regle, { cad: 0.018, d: 0.46, dy: 0.55 }), s)} />
     <div style={{ position: "absolute", left: x - 6, top: y2 - h / 2 + 2, width: w, height: h, borderRadius: h / 2, background: `linear-gradient(180deg,${melange(a, "#ffffff", 0.12)},${a})`, boxShadow: `inset 0 2px 0 rgba(255,255,255,.28), 0 20px 40px -14px ${alpha(a, 0.6)}`, opacity: Math.min(1, n * 2) * (1 - so), transform: `translateY(${-so * 60}px) scale(${mix(0.7, 1, n)})`, filter: flou((1 - n) * 8 + so * 8) }}><Phrase txt="Vous" x={w / 2} ancre="c" y={h / 2} taille={P * 0.86} {...GT} couleur="#fff" /></div>
     <Phrase txt="décidez." x={x + w + 16} y={y2} taille={P} {...GT} couleur="#14181f" anim={puis(entre(t, T.regle + 0.6, { cad: 0.018, d: 0.46, dy: 0.55 }), s)} /></>);

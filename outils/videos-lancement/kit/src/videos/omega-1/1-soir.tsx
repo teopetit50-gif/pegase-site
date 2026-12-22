@@ -32,7 +32,7 @@ export const Soir: React.FC = () => {
     <Bureau t={t} vue={vueSoir} heures={[["soir", 1], ["nuit", nuit]]} lampe={lampe} derive={-26 + t * 9} derriere={sortie < 1 ? <AbsoluteFill style={{ opacity: 1 - sortie, transform: sortie > 0 ? `scale(${1 + sortie * 0.5})` : undefined }}>{nombre}
       <Phrase txt="Il est" x={X1} y={Y1} taille={P} {...TITRE} couleur="#fff" ombre={ombreCiel} anim={anim(T.posee - 0.36)} />
       <Phrase txt="." x={xb} y={Y1} taille={P} {...TITRE} couleur="#fff" ombre={ombreCiel} anim={anim(T.posee)} />
-      <Phrase txt="Vous fermez." x={xb + P * 0.5} y={Y1} taille={P} {...TITRE} couleur="#fff" ombre={ombreCiel} anim={anim(T.fermez)} /></AbsoluteFill> : null} />
+      <Phrase txt="Vous fermez." x={xb + P * 0.43} y={Y1} taille={P} {...TITRE} couleur="#fff" ombre={ombreCiel} anim={anim(T.fermez)} /></AbsoluteFill> : null} />
     {/* la pile de papier envahit l'image : son blanc devient le fond du plan suivant */}
     {t > T.papier - 0.1 ? <AbsoluteFill style={{ background: "#f4f2ef", opacity: pr(t, T.papier - 0.09, T.papier, lin) }} /> : null}
   </AbsoluteFill>);
@@ -48,7 +48,7 @@ const enfonce = (t: number, de: number) => Math.max(0, chute(t, de) - (SEUIL - P
 /** La caméra est collée à la première tâche ; chaque nouvelle charge la fait reculer. */
 const recule = (t: number) => { const [z, y] = suit(t, [[T.p1 + TOMBE, 1.48, -42], [T.p2 + TOMBE - 0.03, 1.45, -30], [T.p2 + TOMBE + 0.42, 1.2, -50], [T.p3 + TOMBE - 0.03, 1.185, -43], [T.p3 + TOMBE + 0.42, 1.07, -92], [T.demain, 1.06, -86], [T.demain + 0.7, 1, 0]]); return `translate(${150 - 150 * z}px,${y}px) scale(${z})`; };
 export const Poids: React.FC = () => {
-  const t = useT(), zoom = mix(0.8, 1, pr(t, T.papier, T.papier + 0.5)) * (1 + (t - T.papier) * 0.007), poids = 292 * pr(t, T.demain + 0.04, T.demain + 0.7);
+  const t = useT(), zoom = mix(0.8, 1, pr(t, T.papier, T.papier + 0.5)) * (1 + (t - T.papier) * 0.007), poids = 292 * pr(t, T.demain - 0.08, T.demain + 0.52);
   const haut = (q: number, i: number) => chute(q, TACHES[i][3]) + TACHES.slice(i + 1).reduce((s, z) => s + enfonce(q, z[3]), 0);
   return (<AbsoluteFill><Papier />
     <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: "30% 52%" }}>
@@ -59,7 +59,7 @@ export const Poids: React.FC = () => {
         return (<div key={txt} style={{ position: "absolute", left: x, top: haut(t, i) + poids, height: H, display: "flex", alignItems: "center", gap: 34, padding: "0 70px 0 33px", borderRadius: H / 2, background: "linear-gradient(180deg,#ffffff,#fbfaf8)", fontFamily: "'Geist', sans-serif", fontWeight: 600, fontSize: 103, letterSpacing: "-0.05em", color: ENCRE, whiteSpace: "nowrap", transformOrigin: "50% 100%", transform: `rotate(${rot * pose}deg) scale(${1 + e * 0.35},${1 - e})`, filter: flouV(vit * 0.36),
           boxShadow: `0 0 0 1px rgba(50,42,34,.05), inset 0 -6px 0 rgba(70,58,44,.055), inset 0 2px 0 #fff, 0 3px 5px rgba(60,50,40,.10), 0 ${mix(70, 26, pose)}px ${mix(90, 44, pose)}px -${mix(10, 14, pose)}px rgba(60,48,36,${mix(0.14, 0.32, pose)})` }}><Puce taille={120} ton={ton} rond>{ic}</Puce>{txt}</div>);
       })}</div>
-      <Phrase txt="Tout ça vous attend demain." x={XD} y={YD} taille={TD} {...TITRE} couleur={ENCRE} anim={entre(t, T.demain, { cad: 0.014, d: 0.46, dy: 0.5, fl: 0.12 })} />
+      <Phrase txt="Tout ça vous attend demain." x={XD} y={YD} taille={TD} {...TITRE} couleur={ENCRE} anim={entre(t, T.demain + 0.06, { cad: 0.013, d: 0.46, dy: 0.5, fl: 0.12 })} />
     </AbsoluteFill>
   </AbsoluteFill>);
 };

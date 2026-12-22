@@ -57,11 +57,12 @@ export const Phrase: React.FC<{ txt: string; x: number; y: number; taille: numbe
   const m = mesure(txt, { police, graisse, chasse }), x0 = ancre === "g" ? x : ancre === "c" ? x - (m.w * taille) / 2 : x - m.w * taille, l = [...txt];
   const base: React.CSSProperties = { position: "absolute", top: y - taille * 0.7, height: taille * 1.4, lineHeight: `${taille * 1.4}px`, fontFamily: police, fontWeight: graisse, fontSize: taille, whiteSpace: "pre", textShadow: ombre, fontVariantLigatures: "none" };
   if (!anim) return <div style={{ ...base, left: x0, color: couleur, letterSpacing: `${chasse}em`, ...style }}>{txt}</div>;
-  return (<>{l.map((c, i) => {
+  // l'ombre est peinte sous toutes les lettres : sinon chaque lettre grise sa voisine
+  return (<>{(ombre ? [true, false] : [false]).map((dessous) => l.map((c, i) => {
     if (c === " ") return null;
     const e = anim(i, l.length, m.x[i] / m.w), o = e.o ?? 1; if (o <= 0.025) return null;
-    return <span key={i} style={{ ...base, left: x0 + m.x[i] * taille, color: e.c ?? couleur, opacity: o, transform: e.x || e.y || (e.s ?? 1) !== 1 ? `translate(${(e.x ?? 0) * taille}px,${(e.y ?? 0) * taille}px) scale(${e.s ?? 1})` : undefined, filter: flou((e.flou ?? 0) * taille), ...style }}>{c}</span>;
-  })}</>);
+    return <span key={`${dessous}${i}`} style={{ ...base, textShadow: dessous ? ombre : undefined, left: x0 + m.x[i] * taille, color: dessous ? "transparent" : e.c ?? couleur, opacity: o, transform: e.x || e.y || (e.s ?? 1) !== 1 ? `translate(${(e.x ?? 0) * taille}px,${(e.y ?? 0) * taille}px) scale(${e.s ?? 1})` : undefined, filter: flou((e.flou ?? 0) * taille), ...style }}>{c}</span>;
+  }))}</>);
 };
 /** Les lettres montent, floues puis nettes, en vague. */
 export const entre = (t: number, de: number, { cad = 0.02, d = 0.36, dy = 0.7, fl = 0.13 } = {}): Anim => (i) => { const u = pr(t, de + i * cad, de + i * cad + d); return { o: Math.min(1, u * 1.7), y: (1 - u) * dy, flou: (1 - u) * fl }; };
