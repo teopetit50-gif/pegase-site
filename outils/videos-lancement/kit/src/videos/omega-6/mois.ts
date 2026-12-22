@@ -29,10 +29,10 @@ export const mois = (f: number): Scene => {
   const coin = (r: number) => mel(r, 4, av(f, T.tranche - 9, T.tranche, doux));
   if (f < T.tranche) {
     for (let j = 30; j >= 1; j--) {
-      const a = av(f, arrivee(j), arrivee(j) + 15, pose); if (f < arrivee(j)) continue;
-      feuilles.push({ m: M.x(B, M.t((1 - a) * 1900, (1 - a) * 260, -26 - j * ecart * Math.min(1, nb / j)), M.rz((1 - a) * -16)), l: 1190, h: 960, r: coin(30), e: mel(9, 4, serre), art: j % 12, artA: mel(0.72, 1, a), teinte: ton(30 - j), teinteA: 0.42, voile: 0.08, corps: mel(0.72, 1, a), givre: a >= 1 ? 0 : 7, plein: a >= 1, lisere: 1, ombre: j % 3 === 0 || a < 1 ? ombre(0.16 * (1 - serre * 0.7), 0.4) : undefined, opac: Math.min(1, a * 4) });
+      const a = av(f, arrivee(j), arrivee(j) + 10, pose); if (f < arrivee(j)) continue; // trajet court : jamais plus de quelques images de flou à droite
+      feuilles.push({ m: M.x(B, M.t((1 - a) * 520, (1 - a) * 90, -26 - j * ecart * Math.min(1, nb / j)), M.rz((1 - a) * -7)), l: 1190, h: 960, r: coin(30), e: mel(9, 4, serre), art: j % 12, artA: mel(0.72, 1, a), teinte: ton(30 - j), teinteA: 0.42, voile: 0.08, corps: mel(0.72, 1, a), givre: a >= 1 ? 0 : 7, plein: a >= 1, lisere: 1, ombre: j % 3 === 0 || a < 1 ? ombre(0.16 * (1 - serre * 0.7), 0.4) : undefined, opac: Math.min(1, a * 4) });
     }
-    const s = av(f, T.solde, T.solde + 18, doux), vide = av(f, T.serre + 2, T.serre + 20, doux);
+    const s = av(f, T.leve + 6, T.leve + 20, doux), vide = av(f, T.leve - 1, T.leve + 9, doux); // la page garde ses écritures jusqu'à ce qu'elle se relève
     pageDuJour(B, 1 - vide, av(f, 0, T.arrive, doux)).forEach((x) => feuilles.push(x));
     // la couleur du matin monte dans la feuille avant que le chiffre s'y pose
     const teint = av(f, T.leve + 2, T.leve + 22, doux); if (teint > 0) feuilles.push({ m: M.x(B, M.t(0, 0, -25.5)), l: 1190, h: 960, r: coin(34), e: 0, art: 16, artA: 1, artCadre: aube(0), voile: 0.14, corps: 1, lisere: 1, opac: teint });
@@ -54,12 +54,15 @@ export const mois = (f: number): Scene => {
         const k = n++, t = T.range + k * 1.7, a = av(f, t, t + 17, dur);
         ranges.push({ ...base, m: M.x(M.t(0, mel(y0, couche(k) - 320 * zoom, a), zz + Math.sin(a * Math.PI) * 220), M.rx(-90 * a)), l: mel(1190, 1060, a), h: mel(80, 300, a), art: 16, artA: 1, artCadre: aube(440 - i * 80), teinte: ton(k * 2.6), teinteA: Math.min(0.92, ouvre * 0.4 + a * 0.6), corps: mel(1, 0.86, ouvre), contenuA: 1 - efface, contenuFlou: efface * 5, ombre: ombre(0.14, 0.3) } as Feuille);
       } else {
-        const v = av(f, T.range + 6 + r * 3, T.range + 28 + r * 3, dur), txt = av(f, T.range + 20 + r * 3, T.range + 36 + r * 3, doux), ok = av(f, [T.clic + 3, T.deux, T.trois][r], [T.clic + 14, T.deux + 10, T.trois + 10][r], doux), g = av(f, ferme, ferme + 17, dur), loin = r > 0 ? zoom : 0;
+        const v = av(f, T.range + 6 + r * 3, T.range + 28 + r * 3, dur), txt = av(f, T.tranche + 3, T.tranche + 11, doux), ok = av(f, [T.clic + 3, T.deux, T.trois][r], [T.clic + 14, T.deux + 10, T.trois + 10][r], doux), g = av(f, ferme, ferme + 17, dur), loin = r > 0 ? zoom : 0;
         const y = mel(mel(y0, RANGS[r], v) - loin * (r === 1 ? 236 : 372), couche(9 + r) - 320 * zoom, g), m = M.x(M.t(0, y, zz + Math.sin(g * Math.PI) * 160), M.rx(-90 * g)), l = mel(1190, 1060, v), h = mel(mel(80, 152, v), 300, g), op = 1 - loin * (r === 1 ? 0.5 : 0.72);
         const q: Feuille = { ...base, m, l, h, r: mel(mel(4, 18, ouvre), 24, v), art: v < 0.5 ? 16 : [14, 12, 13][r], artA: 1, artCadre: v < 0.5 ? aube(440 - i * 80) : undefined, artT: f / 60, teinte: r === 0 ? rvb("#eef1ff") : r === 1 ? rvb("#ffeade") : rvb("#f3e6fa"), teinteA: v < 0.5 ? v * 2 : mel(1, 0.66, v * 2 - 1), corps: mel(1, 0.9, ouvre), contenuA: 1 - efface, contenuFlou: efface * 5, filet: [7, or, v * (1 - g)], opac: op, ombre: ombre(0.24 * (1 - g * 0.6), 0.5), reflet: [(ok * 1.15 - 0.075) * 0.8 + 0.175, 0.6 * Math.min(1, ok * 6, (1 - ok) * 6)] }; // le reflet porte le passage d'un état à l'autre
         if (g > 0) { q.teinte = [0, 1, 2].map((c) => mel(q.teinte![c], ton(24 + r * 3)[c], g)) as RVB; q.teinteA = mel(0.66, 0.95, g); }
-        const decal: Feuille = { m: M.x(m, M.t(0, 0, 1)), l: 1060, h: 152, r: 0, e: 0, corps: 0, lisere: 0, contenu: `l-${NOMS[r]}`, contenu2: `l-${NOMS[r]}-ok`, mix2: ok, contenuA: txt * op * (1 - av(f, ferme, ferme + 10, part)), contenuFlou: (1 - txt) * 5 + loin * 1.6 };
-        restent.push(q, decal);
+        const vu = txt * op * (1 - av(f, ferme, ferme + 10, part)), ecrit: Partial<Feuille> = { r: 0, e: 0, corps: 0, lisere: 0, contenu: `l-${NOMS[r]}`, contenuFlou: (1 - txt) * 5 + loin * 1.6 };
+        // le nom et le montant sont là dès la coupe, à leur taille ; la ligne s'épaissit, le nom monte et la mention se découvre dessous
+        const bout = (u0: number, v0: number, u1: number, v1: number, dx: number, y: number, a: number) => ({ ...ecrit, m: M.x(m, M.t(((u0 + u1) / 2 - 0.5) * 1060 + (dx * (l - 1060)) / 2, y, 1)), l: (u1 - u0) * 1060, h: (v1 - v0) * 152, contenuCadre: [u0, v0, u1, v1], contenuA: vu * a }) as Feuille;
+        const ecrits = v < 1 ? [bout(0, 0.12, 0.58, 0.52, -1, mel(0, 27.4, v), 1), bout(0.58, 0.24, 1, 0.76, 1, 0, 1), bout(0, 0.52, 0.58, 0.88, -1, -30.4, av(v, 0.72, 1))] : [{ ...ecrit, m: M.x(m, M.t(0, 0, 1)), l: 1060, h: 152, contenu2: `l-${NOMS[r]}-ok`, mix2: ok, contenuA: vu } as Feuille];
+        restent.push(q, ...ecrits);
         if (r === 0) {
           // la pièce proposée glisse sous la ligne, on valide, elle rentre dedans
           const p = av(f, T.prop, T.prop + 18, pose), rentre = av(f, T.clic + 14, T.clic + 28, dur), py = RANGS[0] - mel(20, 206, p) + rentre * 190, pm = M.t(0, py, -30 - (1 - p) * 60), clic = av(f, T.clic - 2, T.clic + 2, doux) * (1 - av(f, T.clic + 2, T.clic + 9, pose)), okb = av(f, T.clic + 1.5, T.clic + 3, doux);

@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Easing, Img, staticFile } from "remotion";
+import { AbsoluteFill, Easing, getInputProps, Img, staticFile } from "remotion";
 import { AvecCharte, Plan, useF } from "../kit/theme";
 import { Toile } from "../kit/Toile";
 import { Scene } from "../kit/Verre";
@@ -47,4 +47,8 @@ const Textes: React.FC = () => (
     </Plan>
   </>
 );
-export const Omega6: React.FC = () => <AvecCharte charte="ref6"><AbsoluteFill style={{ background: "#f8f6f4" }}><Toile scene={film} rapide={RAPIDE} /><Textes /><Attente /></AbsoluteFill></AvecCharte>;
+/** --props='{"calque":"images"}' : le film sans ses phrases. '{"calque":"phrases"}' : les phrases seules, sur fond transparent. Voir outils/calques.sh. */
+export const Omega6: React.FC = () => {
+  const { calque } = getInputProps() as { calque?: "images" | "phrases" };
+  return <AvecCharte charte="ref6"><AbsoluteFill style={{ background: calque === "phrases" ? undefined : "#f8f6f4" }}>{calque !== "phrases" && <Toile scene={film} rapide={RAPIDE} />}{calque !== "images" && <Textes />}<Attente /></AbsoluteFill></AvecCharte>;
+};
