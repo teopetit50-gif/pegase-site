@@ -46,7 +46,7 @@ const pointFinal = () => { const w = mesure("Tout ça vous attend demain.", TITR
 const chute = (t: number, de: number) => mix(-420, SEUIL - PAS, pr(t, de, de + TOMBE, E.chute)) + PAS * pr(t, de + TOMBE, de + TOMBE + 0.5, (x) => 1 - (1 - x) ** 5);
 const enfonce = (t: number, de: number) => Math.max(0, chute(t, de) - (SEUIL - PAS));
 /** La caméra est collée à la première tâche ; chaque nouvelle charge la fait reculer. */
-const recule = (t: number) => { const [z, y] = suit(t, [[T.p1 + TOMBE, 1.48, -42], [T.p2 + TOMBE - 0.03, 1.45, -30], [T.p2 + TOMBE + 0.42, 1.2, -50], [T.p3 + TOMBE - 0.03, 1.185, -43], [T.p3 + TOMBE + 0.42, 1.07, -92], [T.demain, 1.06, -86], [T.demain + 0.7, 1, 0]]); return `translate(${150 - 150 * z}px,${y}px) scale(${z})`; };
+const recule = (t: number) => { const [z, y] = suit(t, [[T.p1 + TOMBE, 1.48, -42], [T.p2 - 0.12, 1.455, -34], [T.p2 + TOMBE - 0.02, 1.27, -44], [T.p2 + TOMBE + 0.46, 1.2, -50], [T.p3 + TOMBE - 0.03, 1.185, -43], [T.p3 + TOMBE + 0.42, 1.07, -92], [T.demain, 1.06, -86], [T.demain + 0.7, 1, 0]]); return `translate(${150 - 150 * z}px,${y}px) scale(${z})`; };
 export const Poids: React.FC = () => {
   const t = useT(), zoom = mix(0.8, 1, pr(t, T.papier, T.papier + 0.5)) * (1 + (t - T.papier) * 0.007), poids = 292 * pr(t, T.demain - 0.08, T.demain + 0.52);
   const haut = (q: number, i: number) => chute(q, TACHES[i][3]) + TACHES.slice(i + 1).reduce((s, z) => s + enfonce(q, z[3]), 0);
