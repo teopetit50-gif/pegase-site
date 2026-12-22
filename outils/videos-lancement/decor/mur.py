@@ -157,17 +157,19 @@ def ouverture(m, t):
     m.rouge(lin("#e00f06") * n + lin("#cf0d04") * jour); g = GRIS * n + BLANC * jour; m.teinte(g, NOIR * n + PAPIER * jour, (lin("#0b1416") * n + np.ones(3) * jour, mix(.5, .62, jour)))
 
 def fin(m, t):
-    """La tuile d'Omega entre exactement à sa place. 0,45 : elle se pose."""
-    m.pl.location = (CX, CY, mix(3.4, .0, chute(t / .45))); m.pl.rotation_euler = (0, 0, 0)
-    choc = math.exp(-max(0, t - .45) / .16) * (t >= .45)
+    """Même cadrage que la plaque qui n'entrait pas, lumière inversée : la tuile d'Omega tombe et entre exactement. 0,55 : elle se pose. La gauche reste sombre : le texte y vit."""
+    TI = .55; k = chute((t - .12) / (TI - .12)); m.pl.location = (CX - .1 * (1 - k), CY + .5 * (1 - k), mix(2.9, .0, k)); m.pl.rotation_euler = (math.radians(-9 * (1 - k)), math.radians(12 * (1 - k)), math.radians(-14 * (1 - k)))
+    choc = math.exp(-max(0, t - TI) / .22) * (t >= TI)
     for (i, j), o in m.t.items():
         x, y = i * PX, j * PY
         if j == T0[1]: x -= math.copysign((TW - 1.0) / 2, i)
-        d = math.hypot(x - CX, y - CY); q = max(0, t - .45 - d * .035); o.location = (x, y, -.05 * math.sin(min(q, .6) * 14) * math.exp(-q * 7) * math.exp(-d * .12) if q > 0 else 0); o.hide_render = False
-    c = m.cam.data; u = jet((t - .1) / 2.4); p = Vector((CX, CY - mix(.8, 3.6, u) , mix(8.6, 8.9, u))); v = Vector((CX, CY - mix(.35, 1.02, u), 0)); c.lens = 50; viser(m.cam, p, v, 0); c.dof.focus_distance = (p - Vector((CX, CY, .3))).length; c.dof.aperture_fstop = .8
-    bal = t * .5; viser(m.cle, (-12 + bal, 8.5, 2.6), (1 + bal, 2.5, 0)); m.cle.data.energy = 1500; viser(m.froid, (13, 12, 6), (0, 3, 0)); m.froid.data.energy = 380
-    viser(m.rase, (CX + 1.5, CY + 6.5, 5), (CX, CY, .3)); m.rase.data.energy = 260 + 500 * choc; m.haut.data.energy = m.haut2.data.energy = 0
-    m.teinte(GRIS, NOIR, (lin("#0b1416"), .5))
+        d = math.hypot(x - CX, y - CY); q = max(0, t - TI - d * .04); o.location = (x, y, -.07 * math.sin(min(q, .6) * 13) * math.exp(-q * 6) * math.exp(-d * .16) if q > 0 else 0); o.hide_render = False
+    c = m.cam.data; u = 1 - math.exp(-max(0, t) / .9); der = t * .035
+    p = Vector((CX - 1.9 + .35 * u + der, CY - 4.3 - .25 * u, 3.75 + .2 * u)); v = Vector((CX - 1.02 + .16 * u + der, CY - .16, 0)); c.lens = 50; viser(m.cam, p, v, -1); c.dof.focus_distance = (p - Vector((CX, CY, .3))).length; c.dof.aperture_fstop = .7
+    lum = doux((t + .15) / .6)
+    viser(m.cle, (CX + 7.2 - t * .32, CY + 6.2, 2.6), (CX + .5, CY + .2, 0)); m.cle.data.energy = 2300 * lum; viser(m.froid, (CX - 11, CY + 7, 5), (CX - 2, CY, 0)); m.froid.data.energy = 330 * lum
+    viser(m.rase, (CX + 1.6, CY - 1.5, 2.6), (CX, CY, .3)); m.rase.data.energy = (26 + 120 * choc) * lum; m.haut.data.energy = m.haut2.data.energy = 0
+    m.rouge(lin("#ec1000")); m.teinte(GRIS, NOIR, (lin("#0b1416"), .4))
 
 if __name__ == "__main__":
     a = sys.argv; nom, dos = a[1], pathlib.Path(a[2]); dos.mkdir(parents=True, exist_ok=True); op = lambda k, d: a[a.index(k) + 1] if k in a else d
