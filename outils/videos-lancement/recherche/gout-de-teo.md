@@ -7,6 +7,8 @@
 > « Il y a que la première que je trouve bien. Sinon, les 2 autres, c'est trop IA, c'est mal fait. Enfin, toutes les autres sont mal faites. »
 > « C'est aussi le niveau de finition, c'est pas que la couleur. […] Mais oui, le clair est mieux, ça c'est sûr et certain. […] Les autres sont trop un petit peu jeux vidéo, tu vois. Elle fait plus pro, posé, tu vois. »
 
+> Sur la planche des propositions, sous l'image de Stripe : « elle ok à la limite ». Puis : « regarde d'autres exemples sur l'Insta du gars, ou va dans ses abonnements ».
+
 « La première », confirmé par Teo : **Dayflow**. Rejetés : Treg, Cloudflare, Tesseract, et le film rouge puis turquoise de john.schnei avec sa reprise par qasim.motion.
 
 ## Où je m'étais trompé
@@ -73,3 +75,24 @@ Cherchées ensuite, avec ce tri : 957 affiches de films de lancement triées sur
 **En réserve.** [Mercury](https://x.com/immad/status/2112578524192416169), 37 s, paie et banque, gris chaud, très sobre, mais une ouverture sombre. [Lightfern](https://x.com/lightfern_ai/status/2122708345442214132), 30 s, gravure bleue sur blanc, magnifique, mais une maquette de ville en 3D qui peut retomber dans « jeu vidéo ». [Le café, par john.schnei](https://www.instagram.com/reel/Dg9-v7UA5yC/), 47 s, reel Instagram : fond blanc 99,6 % du temps, vraies photos de produits, posé ; il passe le tri, mais il raconte une marque et montre peu d'écrans de gestion. Écarté après examen : [Saldoa](https://x.com/pythonhubdev/status/2130256911480258578), beaux objets réels, mais chiffres en pixels. Éliminé dès la première question : [le film pour Linear, par john.schnei](https://www.instagram.com/reel/DgNlicJgISM/), noir 100 % du temps, lueur bleu-violet, icônes en orbite. Teo ne l'a pas vu.
 
 **Ce qui n'a pas été fait.** Films vus en images fixes, sans le son. Pour A, B, C et D, un seul passage a été regardé image par image : la charte et les transitions seront mesurées une fois le choix fait.
+
+## Ce que donne le réseau Instagram (22/12/2026, à valider par Teo)
+
+Chemin suivi : les pages publiques de john.schnei et de qasim.motion, puis les créateurs qu'ils citent et ceux qui commentent leurs reels. 63 comptes ouverts, 42 films vus en images fixes. La liste des abonnements demande une connexion : elle n'a pas été lue. Aucun compte utilisé.
+
+| Film | Durée | Fond clair | Fond sombre | Couleur vive | Secousses |
+|---|---|---|---|---|---|
+| **Dayflow, aimé** | 42 s | 95 % | 0 % | 1,0 % | 2,4 |
+| 1. [Highbeam, par john.schnei](https://www.instagram.com/reel/DdrVZn6xccv/) | 14 s | 100 % | 0 % | 0 % | 0,7 |
+| 2. [Ren, publié par leonmotion.design](https://www.instagram.com/reel/DfkOrL9vqmy/) | 52 s | 93 % | 0 % | 0,1 % | 2,9 |
+| 3. [Muse, publié par leonmotion.design](https://www.instagram.com/reel/DetmrL8uC0u/) | 35 s | 95 % | 0 % | 0,4 % | 2,3 |
+| 4. [Base44, par wix.motion.studio](https://www.instagram.com/reel/Db01I4btGVm/) | 54 s | 65 % | 18 % | 2,8 % | 7,4 |
+
+1. **Highbeam.** Trésorerie : des cartes de comptes, un tableau dont les cases passent de « calcul en cours » au chiffre, une liste de fichiers, des documents lus un par un. Le sujet le plus proche d'Omega. Limite : 14 s seulement, à compléter par nos propres plans.
+2. **Ren.** Un ordinateur posé sur un bureau en bois. L'heure est écrite à l'écran et la lumière de la pièce suit : matin, après-midi, fin de journée, soir. Idée à garder pour Omega : une journée d'entreprise, d'une seule vue. À ne pas reprendre : la boule à visage.
+3. **Muse.** Ciel et nuages, bleu très pâle, messages en relief doux, gros plan sur la barre de saisie. À ne pas reprendre : la peluche, la soucoupe, les logos flottants.
+4. **Base44.** Papier grainé, vraies photos d'atelier et de matière, fenêtres de gestion posées dessus. Le plus vif des quatre, avec un passage noir au milieu : à ralentir. Des personnes dans certaines photos : prendre des lieux et des objets.
+
+**En réserve.** [Getflip, par creativelasse](https://www.instagram.com/reel/DgLEHNTIAsm/) : une très belle ouverture, un bureau clair avec un tableau de liège et des notes jaunes, puis une carte en pixels et du bleu vif. [Parloa, par joe.motions](https://www.instagram.com/reel/Dgs_VmfIa3j/) : très posé, mais presque vide. [Stoa, par ab.nasirr](https://www.instagram.com/reel/DgnbMN_Ooce/) : bon usage du vert et des lettres à empattements, mais 45 % du temps dans le sombre.
+
+**Non vus** (Instagram demande une connexion) : [wix.motion.studio, Studio Two](https://www.instagram.com/reel/Df2zSIPtyS6/), [stepan.straufvfx](https://www.instagram.com/reel/DgxqmcPNBpq/), [leonjoelboeseleger](https://www.instagram.com/reel/DR-T9IwjUq4/).
