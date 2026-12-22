@@ -6,10 +6,11 @@ import Cadre from "@/components/charte/Cadre";
 import Section from "@/components/charte/Section";
 import EnTeteSection from "@/components/charte/EnTeteSection";
 import Appel from "@/components/charte/Appel";
+import { GrandePhoto } from "@/components/charte/Photo";
 import Bouton from "@/components/charte/Bouton";
 import { Scene } from "@/components/charte/Cartes";
 import { Automatisations, CarteProposition } from "@/components/il-analyse/Ecrans";
-import { AvantApres, Chaine, Liens, NuitMatin, Pile, Poste, Signaux } from "@/components/il-analyse/Sections";
+import { AvantApres, Chaine, Liens, NuitMatin, Onglets, Pile, Signaux } from "@/components/il-analyse/Sections";
 import {
   ANALYSE,
   APPEL,
@@ -80,16 +81,12 @@ export default function PageIlAnalyse() {
                 </Bouton>
               }
             />
-            <div className="ch-contenu">
-              <Scene trame className="ia-scene-heros">
-                <CarteProposition />
-              </Scene>
-            </div>
+            <CarteProposition />
           </Section>
 
           <Section>
             <EnTeteSection pastille={TRAVAIL.pastille} titre={TRAVAIL.titre} chapo={TRAVAIL.chapo} />
-            <Poste />
+            <Onglets />
             <div className="ch-contenu ia-autre">
               <p>
                 {TRAVAIL.autre}{" "}
@@ -103,11 +100,14 @@ export default function PageIlAnalyse() {
           <Section>
             <EnTeteSection pastille={CONNAIT.pastille} titre={CONNAIT.titre} chapo={CONNAIT.chapo} />
             <div className="ch-contenu">
-              <Liens />
+              <GrandePhoto src="/photos/tarifs-hero-atrium.jpg" cadrage="50% 40%" />
+              <div className="ia-sous-photo">
+                <Liens />
+              </div>
             </div>
           </Section>
 
-          <Section blocClassName="ch-bloc--nuit">
+          <Section>
             <EnTeteSection pastille={ANALYSE.pastille} titre={ANALYSE.titre} chapo={ANALYSE.chapo} />
             <Signaux />
           </Section>
@@ -122,7 +122,7 @@ export default function PageIlAnalyse() {
           <Section>
             <EnTeteSection pastille={DECIDE.pastille} titre={DECIDE.titre} chapo={DECIDE.chapo} />
             <div className="ch-contenu">
-              <Scene trame className="ia-scene-large">
+              <Scene className="ia-scene-large ch-teinte">
                 <Automatisations />
               </Scene>
             </div>

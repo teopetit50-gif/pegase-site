@@ -20,20 +20,26 @@ function Signe() {
   );
 }
 
-/* La grande carte du héros. */
+/* La grande carte du héros, dans un cadre translucide (AetherFlow), sur la
+   nuit et l'arc de lumière du fond de conversation de Teo. Un dégradé, jamais
+   une photo. */
 export function CarteProposition() {
   return (
-    <div className="ia-carte">
-      <div className="ia-carte-tete">
-        <span className="ia-signe"><Signe /></span>
-        <span>{PROPOSITION.etiquette}</span>
-      </div>
-      <p className="ia-carte-constat">{PROPOSITION.constat}</p>
-      <p className="ia-carte-question">{PROPOSITION.question}</p>
-      <p className="ia-carte-note">{PROPOSITION.note}</p>
-      <div className="ia-carte-boutons">
-        <BoutonPreparer libelle={PROPOSITION.oui} />
-        <BoutonPasMaintenant libelle={PROPOSITION.non} />
+    <div className="ia-halo ch-arc">
+      <div className="ia-cadre">
+        <div className="ia-carte">
+          <div className="ia-carte-tete">
+            <span className="ia-signe"><Signe /></span>
+            <span>{PROPOSITION.etiquette}</span>
+          </div>
+          <p className="ia-carte-constat">{PROPOSITION.constat}</p>
+          <p className="ia-carte-question">{PROPOSITION.question}</p>
+          <p className="ia-carte-note">{PROPOSITION.note}</p>
+          <div className="ia-carte-boutons">
+            <BoutonPreparer libelle={PROPOSITION.oui} />
+            <BoutonPasMaintenant libelle={PROPOSITION.non} />
+          </div>
+        </div>
       </div>
     </div>
   );
