@@ -1,3 +1,37 @@
+# Le sujet, c'est le produit, et chaque plan part d'une de ses vidéos (22/12, soir)
+
+Deux retours de Teo le même soir :
+1. devant l'histoire de Claire : « ok mais j'aime pas le sujet ». **Le héros est le produit**, pas la semaine d'une employée. Les sept histoires écrites plus bas sont suspendues ; leurs règles d'écriture restent utiles ;
+2. devant les planches des films 3 (panneaux violets, bureau orange) et 10 (store) : « ça ressemble en rien à toutes les vidéos d'inspiration que je t'ai montrées ».
+
+**Règle : on choisit UNE de ses vidéos par film, on la découpe, et chaque plan du nôtre part d'un plan précis de la sienne** (l'instant est écrit dans le code). On garde sa composition, sa densité, sa lumière, sa taille de texte. On change les mots, les données, le paysage et les objets : tout est à nous. On compare côte à côte avant de montrer.
+
+## Le film de présentation, d'après Commas
+
+Images : `livraisons/presentation.jpg`. Code : `kit/src/videos/Presentation.tsx`, pièces : `kit/src/kit/Lumiere.tsx`, décor et objet 3D : `decor/vallee.py`. En attente de l'avis de Teo.
+
+| Commas | Phrase | À l'écran |
+|---|---|---|
+| 1,8 s | Votre logiciel enregistre le travail. | la vallée |
+| 2,6 s | Omega le fait. | la vallée, en grand |
+| 5,9 s | Voici Omega. | l'activité, dans la lumière bleue |
+| 8,4 s | Vos ventes, reliées à votre stock. | deux gélules et les deux anneaux du symbole, en verre |
+| 9,9 s | Un agent lit… | un jeton |
+| 12,6 s | Ensemble, toute une équipe. | des essaims de jetons |
+| 15,2 s | Une commande. Quatre tâches faites. | verre dépoli sur le paysage |
+| 18,6 s | Toutes vos ventes. | le logiciel entier dans sa fenêtre de verre |
+| 25,8 s | Le paiement retrouve sa facture. | relevé, libellé, facture reliés au paiement |
+| 29,6 s | Un seul endroit. | les mots découpés dans le paysage |
+| 31,2 s | Devis accepté | la notification |
+| 33,3 s | Chaque pièce à sa place. | la ligne bleue sort du tableau |
+| 38,2 s | Chaque paiement contrôlé. | la ligne verte ; le RIB modifié est suspendu |
+| 39,4 s | Vous validez. | le gros bouton bleu |
+| 42,8 s | Omega. Le logiciel qui fait le travail. | la signature |
+
+Toutes les données sont déjà publiées sur le site. Si Teo accepte, chaque autre film prend une autre de ses vidéos et une seule capacité du produit.
+
+---
+
 # Les histoires et les textes
 
 22/12/2026, après le retour de Teo : le visuel lui va, « les textes et l'histoire sont pas bonnes, il faut faire un vrai travail là-dessus ». **Ce fichier remplace les textes de `scripts/`.** La DA est celle de l'étalon (`FINITIONS.md`, en tête) : une interface de logiciel, jamais un objet réel.
@@ -86,7 +120,7 @@ Tous finissent par : **Omega. Le logiciel qui travaille pour vous.** Réserver u
 | « Douze », disent les deux. | deux réponses, le même chiffre |
 | Vous en promettez douze. | le devis : 12, disponible |
 
-### 3. Claire · univers `nuages` et touches · **c'est l'étalon, déjà en images**
+### 3. Claire · univers `nuages` et blanc · **c'est l'étalon, déjà en images**
 
 | Phrase | À l'écran |
 |---|---|
@@ -96,6 +130,7 @@ Tous finissent par : **Omega. Le logiciel qui travaille pour vous.** Réserver u
 | Mercredi, un client a appelé. Claire n'a pas décroché. | un appel manqué |
 | // | la liste de Claire apparaît |
 | Omega s'occupe du reste. | la liste se coche ligne après ligne |
+| // | la roue tourne d'une tâche à l'autre et finit sur le client |
 | Jeudi, un client a appelé. Claire a décroché. | le même client, en ligne |
 | Vous l'aviez embauchée pour ça. | paysage net |
 

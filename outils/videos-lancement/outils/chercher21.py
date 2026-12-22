@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """chercher21.py "<requête en anglais>" [nb] : liste identifiant, nom, description des composants 21st.dev.
-La clé est posée par le réseau de l'environnement : ne jamais ajouter d'en-tête ni en demander une. Deux requêtes à la fois au plus. Fonction `create` (IA payante) : ne pas l'appeler."""
+La clé est posée par le réseau de l'environnement : ne jamais ajouter d'en-tête ni en demander une. Une requête à la fois. Sur un contrôle anti-robot, on s'arrête, on n'insiste pas. Fonction `create` (IA payante) : ne pas l'appeler."""
 import json,subprocess,sys,re
 def call(outil,args):
     import time
@@ -11,6 +11,7 @@ def call(outil,args):
             j=json.loads(r)
             if "result" in j: return j["result"]
         except ValueError: j=r[:200]
+        if 'challenge' in r: break
         time.sleep(3+4*k)
     raise SystemExit(f"21st.dev : {str(j)[:300]}")
 if __name__=="__main__":
