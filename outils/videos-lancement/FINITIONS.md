@@ -21,6 +21,8 @@ La règle, pour chaque plan avec une interface :
 5. **Un tableau n'est permis que s'il sert de fond** : gris, coupé ou flou, avec une seule ligne en couleur qui en sort.
 6. **La carte vient d'un composant 21st.dev lu avant**, avec ses tailles et ses marges ; son numéro est écrit dans le code. `Sobre.tsx` en contient déjà six.
 
+**Une seule couleur par film.** Teo, devant l'arc-en-ciel du film 2 (22/12, 21 h 32) : « il y a trop de couleurs, il faut plus de sobriété ». Un noir, deux gris, une teinte et ses clairs, du premier au dernier plan ; la lumière, le symbole, le bouton et la ligne choisie sont de cette teinte-là. Quand la vidéo suivie est multicolore (Holo, Evey), on garde ses formes, sa lumière et son rythme, pas ses couleurs. Le paysage garde les siennes, deux ou trois fois par film au plus.
+
 Contrôle : regarder l'image une seconde, fermer les yeux. Si on ne sait pas dire ce qu'elle montrait, on enlève.
 
 ---
