@@ -29,7 +29,7 @@ export const Grain: React.FC<{ o?: number }> = ({ o = 0.05 }) => <svg width="192
 export const Points: React.FC<{ o?: number }> = ({ o = 0.3 }) => <AbsoluteFill style={{ backgroundImage: `radial-gradient(circle at 50% 50%, rgba(255,255,255,${o}) 0 1.9px, rgba(255,255,255,0) 3.1px)`, backgroundSize: "14.16px 14.16px" }} />;
 /** Fond des plans d'interface : ciel presque blanc, collines du matin très floues en bas, en verts doux. */
 export const HAUT = "#f1f5fc";
-export const Clairiere: React.FC = () => (<AbsoluteFill><Paysage nom="jour" flou={56} zoom={1.3} dy={225} /><AbsoluteFill style={{ background: `linear-gradient(180deg,${HAUT} 0%,rgba(241,245,252,.98) 36%,rgba(241,246,252,.58) 66%,rgba(240,246,248,.34) 100%)` }} /></AbsoluteFill>);
+export const Clairiere: React.FC<{ dx?: number }> = ({ dx = 0 }) => (<AbsoluteFill><Paysage nom="jour" flou={56} zoom={1.3} dx={dx} dy={225} /><AbsoluteFill style={{ background: `linear-gradient(180deg,${HAUT} 0%,rgba(241,245,252,.98) 36%,rgba(241,246,252,.58) 66%,rgba(240,246,248,.34) 100%)` }} /></AbsoluteFill>);
 
 /* ───────── la marque ───────── */
 export const Tuile: React.FC<{ t: number; style?: React.CSSProperties }> = ({ t, style }) => (
