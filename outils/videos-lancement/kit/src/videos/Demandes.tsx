@@ -31,7 +31,7 @@ const Butte: React.FC<{ bas?: number; flou?: number; dx?: number; zoom?: number 
 /** Nuages et herbe. Net et tramé pour la révélation, très flou derrière les cartes. Le ciel est agrandi : de gros nuages, comme la référence. */
 const Nuages: React.FC<{ flou?: number; trame?: boolean; ciel?: string; sol?: number }> = ({ flou = 0, trame, ciel = "none", sol = 0 }) => {
   const st: React.CSSProperties = { position: "absolute", inset: "-9%", width: "118%", height: "118%" };
-  return (<AbsoluteFill style={{ background: "#7fa3b4", overflow: "hidden" }}><AbsoluteFill style={{ filter: flou ? `blur(${flou}px)` : undefined, transform: flou ? "scale(1.06)" : undefined }}>
+  return (<AbsoluteFill style={{ background: "#7fa3b4", overflow: "hidden" }}><AbsoluteFill style={{ filter: flou ? `blur(${flou}px)` : undefined, transform: flou ? `scale(${1 + 0.0025 * flou})` : undefined }}>
     <Img src={staticFile("decor/cumulus-ciel.webp")} style={{ ...st, transform: ciel }} />{trame ? <Img src={staticFile("decor/cumulus-ciel-trame.webp")} style={{ ...st, transform: ciel }} /> : null}
     <Img src={staticFile("decor/nuages-sol.webp")} style={{ ...st, transform: `translateY(${sol}px)`, filter: trame ? "saturate(.66) sepia(.12) brightness(1.4) contrast(.92) drop-shadow(0 -4px 1px rgba(255,255,255,.92)) drop-shadow(0 -3px 1px rgba(255,255,255,.75))" : "saturate(.56) sepia(.1) brightness(1.3) contrast(.84)" }} />
   </AbsoluteFill></AbsoluteFill>);
@@ -100,14 +100,14 @@ const Tape: React.FC<{ t: Morceau[]; de: number; cad?: number; fin?: number; cla
 
 /* ————— les fonds, du début à la fin ————— */
 /** Les nuages que la caméra traverse : elle descend au début, elle remonte à la fin. */
-const Voile: React.FC<{ y: number; flou: number; bas: number }> = ({ y, flou, bas }) => { const m = `linear-gradient(180deg,#000 ${bas}%,transparent ${bas + 40}%)`; return <AbsoluteFill style={{ transform: `translateY(${y}px)`, ...(bas < 100 ? { maskImage: m, WebkitMaskImage: m } : {}) }}><AbsoluteFill style={{ overflow: "hidden" }}><Img src={staticFile("decor/cumulus-fin.webp")} style={{ position: "absolute", inset: "-9%", width: "118%", height: "118%", filter: `blur(${flou}px) brightness(1.09)` }} /></AbsoluteFill></AbsoluteFill>; };
+const Voile: React.FC<{ y: number; flou: number; bas: number }> = ({ y, flou, bas }) => { const m = `linear-gradient(180deg,#000 ${bas}%,transparent ${bas + 40}%)`; return <div style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 1176, overflow: "hidden", transform: `translateY(${y}px)`, ...(bas < 100 ? { maskImage: m, WebkitMaskImage: m } : {}) }}><Img src={staticFile("decor/cumulus-fin.webp")} style={{ position: "absolute", left: -172.8, top: -97.2, width: 2265.6, height: 1274.4, filter: `blur(${flou}px) brightness(1.09)` }} /></div>; };
 const Fond = () => {
   const f = useF();
-  const g = etape(f, { bas: 620, flou: 0, dx: 0 }, [[34, 34, { bas: 0 }, E.arrivee], [87, 18, { bas: 620 }, E.recul], [190, 0.01, { bas: 20, flou: 17 }], [1170, 0.01, { bas: 0, flou: 20 }], [1194, 22, { flou: 0 }, E.doux], [1244, 16, { bas: 64, dx: -6 }], [1294, 23, { bas: 1100 }, E.chute]]);
-  const papier = etape(f, { o: 0 }, [[96, 9, { o: 1 }, lin], [206, 16, { o: 0 }, E.doux], [262, 12, { o: 1 }, E.doux], [380, 0.01, { o: 0 }]]).o;
+  const g = etape(f, { bas: 620, flou: 0, dx: 0 }, [[34, 34, { bas: 0 }, E.arrivee], [87, 18, { bas: 620 }, E.recul], [190, 0.01, { bas: 20, flou: 17 }], [1170, 0.01, { bas: 0, flou: 20 }], [1187, 20, { flou: 0 }, E.doux], [1244, 16, { bas: 64, dx: -6 }], [1294, 23, { bas: 1100 }, E.chute]]);
+  const papier = etape(f, { o: 0 }, [[96, 9, { o: 1 }, lin], [206, 16, { o: 0 }, E.doux], [262, 12, { o: 1 }, E.doux], [388, 0.01, { o: 0 }]]).o;
   const nuages = f >= 361 && f < 1198, flou = 24 * p(f, 394, 20, E.doux), net = p(f, 396, 18, E.doux);
   return (<>
-    {!nuages || f < 380 || f > 1180 ? <Butte bas={g.bas} flou={g.flou} dx={g.dx} /> : null}
+    {!nuages || f < 388 || f > 1180 ? <Butte bas={g.bas} flou={g.flou} dx={g.dx} /> : null}
     {f < 26 ? <Voile y={-1290 * p(f, 0, 26, E.jet)} flou={13} bas={62} /> : null}
     {papier > 0 ? <AbsoluteFill style={{ background: "#f3f2ee", opacity: papier }} /> : null}
     {nuages ? <AbsoluteFill style={{ opacity: 1 - p(f, 1182, 15, E.doux) }}>
@@ -156,7 +156,7 @@ const Ouverture = () => {
 
 /* ————— 100 à 216 : « demain… », puis les dix demandes ————— */
 /** Les messages entrent tous de la droite et freinent, les proches plus vite que les lointains. */
-const glisse = (f: number, loin: number) => loin * (1500 * Math.exp(-(f - 150) / 7) + 330 * Math.exp(-(f - 150) / 14));
+const glisse = (f: number, loin: number) => loin * (1050 * Math.exp(-(f - 150) / 4.6) + 330 * Math.exp(-(f - 150) / 14));
 type V = { x: number; y: number; k: number; w: number; nom: string; t: string; flou?: number; o?: number };
 const VOLS: V[] = [
   { x: 760, y: 40, k: 0.5, w: 880, nom: "James Whitfield", t: "Opening hours on Saturday?", flou: 5, o: 0.6 }, { x: -150, y: 470, k: 0.56, w: 800, nom: "Paul Girard", t: "Rappelez-moi.", flou: 5, o: 0.6 }, { x: 1650, y: 452, k: 0.56, w: 800, nom: "Nouveau message", t: "J’ai pris les mesures.", flou: 5, o: 0.6 }, { x: 1560, y: -30, k: 0.5, w: 760, nom: "Sophie Garnier", t: "Le volet est tombé.", flou: 6, o: 0.5 }, { x: 40, y: 985, k: 0.5, w: 700, nom: "Karim B.", t: "C’est combien ?", flou: 6, o: 0.5 }, { x: 800, y: 950, k: 0.5, w: 760, nom: "Bernard", t: "Un rendez-vous ?", flou: 5, o: 0.6 },
@@ -178,7 +178,7 @@ const Milieu = () => { const f = useF(); if (f < 218 || f > 372) return null; re
   <Vue de={222} a={258} ds={4} dy={0} flou={0} style={{ left: 204, top: 374 }}><div className="mono" style={{ ...MONO, fontSize: 30, letterSpacing: ".12em", color: "#fff", whiteSpace: "pre" }}>{[..."21 h 47 · COURRIEL DE MARIE DURAND"].map((c, i) => <span key={i} className="mono" style={{ opacity: p(f, 222 + 0.55 * i, 3, lin) }}>{c}</span>)}</div></Vue>
   <Phrase y={532} taille={44} de={268} a={318} m={["Voilà votre", trou(<Past h={98} style={CREUX}><span style={{ width: 186 }} /></Past>, 2), "matinée."]} />
   <Phrase y={641} taille={29} graisse={500} opacite={0.5} de={281} a={317} m={["Entre-temps, le client a écrit ailleurs."]} />
-  <Phrase y={532} taille={51} de={326} a={350} sortie="flou" m={["Et si tout tenait dans", trou(<Past h={98} w={162}>.</Past>, 2), "un seul logiciel ?"]} /></>); };
+  <Phrase y={532} taille={51} de={326} a={353} sortie="flou" m={["Et si tout tenait dans", trou(<Past h={98} w={162}>.</Past>, 2), "un seul logiciel ?"]} /></>); };
 
 /* ————— 198 à 456 : le message de Marie devient la barre, la pastille, le nom, puis la carte ————— */
 const Marie = () => {
@@ -231,11 +231,12 @@ const Macro = () => {
 const TACHES = [{ nom: "Lire la question", debut: 502, fin: 518 }, { nom: "Trouver la fiche des horaires", debut: 518, fin: 535 }, { nom: "Rédiger la réponse", debut: 535, fin: 1e9 }];
 const LaListe = () => {
   const f = useF(); if (f < 492 || f > 576) return null; const q = p(f, 561, 11, E.doux);
-  const g = etape<R>(f, { ...R0, x: 891, y: 393, w: 316, h: 316, r: 71, k: 1, sa: 0.2 }, [[492, 17, { x: 410, y: 318, w: 1100, h: 537.6, r: 51, sa: 0.42 }], [496, 8, { k: 0 }, lin]]);
-  const bas = 118 * p(f, 502, 12, E.jet), m = `linear-gradient(180deg,#000 ${bas - 18}%,transparent ${bas}%)`;
+  const g = etape<R>(f, { ...R0, x: 891, y: 393, w: 316, h: 316, r: 71, k: 1, sa: 0.2 }, [[492, 17, { x: 410, y: 318, w: 1100, h: 537.6, r: 51, sa: 0.42 }], [496, 0.01, { k: 0 }]]);
+  const reste = 1 - p(f, 497, 13, E.doux), m = `linear-gradient(180deg,#000 ${125 * reste - 25}%,transparent ${125 * reste}%)`;
   return <AbsoluteFill style={{ opacity: 1 - q, filter: q > 0.02 ? `blur(${18 * q}px)` : undefined, transform: q > 0 ? `scale(${1 - 0.04 * q})` : undefined }}><Boite g={g}>
     <Vue de={0} a={493} ds={4} dy={0} style={{ left: g.w / 2 - 104, top: g.h / 2 - 104 }}><Img src={staticFile("logo/omega-blanc.png")} style={{ width: 208, height: 208 }} /></Vue>
-    {f >= 502 ? <div style={{ position: "absolute", left: 0, top: 0, ...(bas < 118 ? { maskImage: m, WebkitMaskImage: m } : {}) }}><Liste w={1100} k={3.2} titre="La question de Marie" taches={TACHES} /></div> : null}
+    {f >= 496 ? <div style={{ position: "absolute", left: 0, top: 0, transformOrigin: "0 0", transform: `scale(${g.w / 1100})` }}><Liste w={1100} k={3.2} titre="La question de Marie" taches={TACHES} /></div> : null}
+    {f >= 496 && reste > 0 ? <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,#ff411f 0%,#ff2700 34%)", maskImage: m, WebkitMaskImage: m }} /> : null}
   </Boite></AbsoluteFill>;
 };
 
@@ -262,8 +263,8 @@ const Carte = () => {
   return (<>
     {f >= 857 ? <Boite g={luc}><Avis nom="Luc Martin" k={1.08} droite={<Coche de={884} t={50} c={S.clair} />}>Un devis pour ma cuisine en chêne ?</Avis></Boite> : null}
     <Boite g={g}>
-      {f < 572 ? <div style={{ position: "absolute", left: 0, top: 0, display: "flex", alignItems: "center", gap: 32, height: 118.4, padding: "0 48px", fontSize: 44.8, fontWeight: 500, letterSpacing: "-0.02em", opacity: 1 - p(f, 564, 6, lin), whiteSpace: "nowrap" }}><svg width={64} height={64} viewBox="0 0 24 24" fill="none" style={{ flex: "none" }}><circle cx="12" cy="12" r="9" stroke={S.filet} strokeWidth="1.5" /><circle cx="12" cy="12" r="9" stroke={ROUGE} strokeWidth="2" strokeLinecap="round" strokeDasharray={`${2 * Math.PI * 9 * 0.68} 60`} transform="rotate(-90 12 12)" /></svg>Rédiger la réponse</div> : null}
-      <Vue de={568} a={646} style={{ left: 66, top: 50, whiteSpace: "nowrap" }}><div style={{ fontSize: 52, fontWeight: 600, letterSpacing: "-.045em" }}>Ouverts samedi ?</div></Vue><Vue de={571} a={646} style={{ left: 66, top: 50 + 66 + 8, fontSize: 36, color: S.gris, whiteSpace: "nowrap" }}>À Marie Durand</Vue>
+      {f < 572 ? <div style={{ position: "absolute", left: 0, top: 0, display: "flex", alignItems: "center", gap: 32, height: 118.4, padding: "0 48px", fontSize: 44.8, fontWeight: 500, letterSpacing: "-0.02em", opacity: 1 - p(f, 563, 5, lin), whiteSpace: "nowrap" }}><svg width={64} height={64} viewBox="0 0 24 24" fill="none" style={{ flex: "none" }}><circle cx="12" cy="12" r="9" stroke={S.filet} strokeWidth="1.5" /><circle cx="12" cy="12" r="9" stroke={ROUGE} strokeWidth="2" strokeLinecap="round" strokeDasharray={`${2 * Math.PI * 9 * 0.68} 60`} transform="rotate(-90 12 12)" /></svg>Rédiger la réponse</div> : null}
+      <Vue de={569} a={646} style={{ left: 66, top: 50, whiteSpace: "nowrap" }}><div style={{ fontSize: 52, fontWeight: 600, letterSpacing: "-.045em" }}>Ouverts samedi ?</div></Vue><Vue de={573} a={646} style={{ left: 66, top: 50 + 66 + 8, fontSize: 36, color: S.gris, whiteSpace: "nowrap" }}>À Marie Durand</Vue>
       {f >= 572 && f < 652 ? <div style={{ position: "absolute", left: 0, top: 212, height: 2, width: `${100 * p(f, 573, 12, E.jet)}%`, background: S.filet, opacity: 1 - p(f, 646, 5, lin) }} /> : null}
       <Vue de={578} a={646} dy={0} flou={4} style={{ left: 66, top: 258, fontSize: 44, lineHeight: 1.42, whiteSpace: "nowrap" }}><Tape de={579} cad={0.46} fin={616} t={["Bonjour,\nOui, l’atelier vous accueille le samedi\nde 9 h à 12 h."]} trait={3} /></Vue>
       <Vue de={608} a={646} s0={0.9} style={{ right: 48, bottom: 46 }}><Noir>Valider</Noir></Vue>
@@ -283,12 +284,12 @@ const DEVANT = { x: 412, y: 368, w: 1096, h: 197, r: 48, o: 1 }, SECOND = { x: 4
 const Pile = () => {
   const f = useF(); if (f < 926 || f > 1072) return null;
   const q = p(f, 1060, 10, E.doux), base = { sy: 6, sb: 18, ss: 0, sa: 0.1 };
-  const suite: [number, number, Partial<R>][][] = [[[988, 17, TROIS], [1038, 14, SECOND]], [[986, 17, DEVANT], [1038, 14, TROIS]], [[990, 17, SECOND], [1038, 14, DEVANT]], [[992, 17, { x: 426, y: 668, w: 84, h: 84, r: 42 }]]];
+  const suite: [number, number, Partial<R>][][] = [[[989, 17, TROIS], [1038, 14, SECOND]], [[987, 17, DEVANT], [1038, 14, TROIS]], [[990, 17, SECOND], [1038, 14, DEVANT]], [[992, 17, { x: 426, y: 668, w: 84, h: 84, r: 42 }]]];
   const G = COMPTES.map(([, , x, w], i) => etape<R>(f, { ...R0, x, y: 624, w, h: 88, r: 44, ...base }, suite[i])), ordre = f < 1040 ? [0, 2, 1, 3] : [1, 0, 2, 3], fond = p(f, 994, 14, E.recul);
   return <AbsoluteFill style={{ opacity: 1 - q, filter: q > 0.02 ? `blur(${16 * q}px)` : undefined, transform: q > 0 ? `scale(${1 - 0.04 * q})` : undefined }}>
     {fond > 0 ? <Boite fond="#f1f1f1" g={{ ...R0, x: 380, y: 336 + 60 * (1 - fond), w: 1160, h: 462, r: 72, o: fond, sa: 0.42 * fond }} /> : null}
     {ordre.map((i) => { const [genre, t] = COMPTES[i], a = 932 + 5 * i, n = p(f, a, 11), g = G[i], rouge = i === 3 ? p(f, 996, 9, lin) : 0; if (n <= 0 || (i === 2 && f >= 1060)) return null; return <div key={i} style={{ position: "absolute", inset: 0, opacity: p(f, a, 5, lin), transform: n < 1 ? `translateY(${22 * (1 - n)}px)` : undefined, filter: n < 0.97 ? `blur(${8 * (1 - n)}px)` : undefined }}><Boite g={g} fond={i === 3 ? melange("#ffffff", ROUGE, rouge) : "#fff"}>
-      <Vue de={0} a={986 + 2 * i} dy={0} style={{ left: 26, top: 0, height: 88, display: "flex", alignItems: "center", gap: 16, fontSize: 38, fontWeight: 500, letterSpacing: "-.035em", whiteSpace: "nowrap" }}><Canal t={42} genre={genre} />{t}</Vue>
+      <Vue de={0} a={984} ds={4} dy={0} style={{ left: 26, top: 0, height: 88, display: "flex", alignItems: "center", gap: 16, fontSize: 38, fontWeight: 500, letterSpacing: "-.035em", whiteSpace: "nowrap" }}><Canal t={42} genre={genre} />{t}</Vue>
       {i === 1 ? <Vue de={1002} a={1034} style={{ left: 0, top: 0, width: 1096 }}><Avis nom="Luc Martin" k={1.12}>Notre agenceur revient vers vous.</Avis></Vue> : null}
       {i === 2 ? <Vue de={1043} style={{ left: 0, top: 0, width: 1096 }}><Avis nom="Marie Durand" k={1.12}>Oui, le samedi de 9 h à 12 h.</Avis></Vue> : null}
       {i === 3 ? <Vue de={1003} dy={8} style={{ inset: 0, display: "grid", placeItems: "center", color: "#fff", fontSize: 44, fontWeight: 600 }}>4</Vue> : null}
@@ -304,7 +305,7 @@ const Valide = () => {
   const k = mix(1.12, 1.16, p(f, 1060, 16, E.recul)), clic = p(f, 1099, 3) * (1 - p(f, 1102, 6)), N = 2 * Math.PI * 246, v = etape(f, { v: 0 }, [[1129, 24, { v: 32 }, E.doux], [1160, 8, { v: 33 }, E.recul]]).v;
   return (<><Boite g={g}>
       <Vue de={0} a={1116} style={{ left: 0, top: (g.h - 176 * k) / 2, width: Math.max(1096, g.w) }}><Avis nom="Marie Durand" k={k} droite={f >= 1068 ? <span style={{ opacity: p(f, 1068, 6, lin), transform: `scale(${mix(0.9, 1, p(f, 1068, 11)) * (1 - 0.06 * clic)})`, position: "relative", display: "inline-flex" }}><Noir h={122}><span style={{ opacity: 1 - p(f, 1103, 3, lin) }}>Valider</span></Noir><span style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center" }}><Coche de={1105} t={60} c="#fff" e={2.6} /></span></span> : null}>Oui, le samedi de 9 h à 12 h.</Avis></Vue>
-      <Vue de={1122} dy={0} s0={0.94} style={{ left: 80, top: 80, width: 600, height: 600 }}><svg width={600} height={600} viewBox="-300 -300 600 600"><circle r={246} fill="none" stroke="#efefef" strokeWidth={40} />{v > 0 ? <circle r={246} fill="none" stroke={ROUGE} strokeWidth={40} strokeLinecap="round" strokeDasharray={`${(N * v) / 41} ${N}`} transform="rotate(-90)" /> : null}</svg>
+      <Vue de={1122} dy={0} s0={0.94} style={{ left: g.w / 2 - 300, top: g.h / 2 - 300, width: 600, height: 600 }}><svg width={600} height={600} viewBox="-300 -300 600 600"><circle r={246} fill="none" stroke="#efefef" strokeWidth={40} />{v > 0 ? <circle r={246} fill="none" stroke={ROUGE} strokeWidth={40} strokeLinecap="round" strokeDasharray={`${(N * v) / 41} ${N}`} transform="rotate(-90)" /> : null}</svg>
         <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}><span style={{ fontSize: 190, fontWeight: 600, letterSpacing: "-.065em", lineHeight: 1 }}>{Math.round(v)}</span><span style={{ fontSize: 46, color: S.gris, marginTop: 6 }}>sur 41</span></div></Vue>
     </Boite>
     <Curseur taille={78} de={1078} a={1112} clics={[1102]} cles={[{ f: 1078, x: 1790, y: 960 }, { f: 1096, x: 1508, y: 616 }]} /></>);
@@ -354,15 +355,17 @@ const Relais: React.FC<{ de: number; fondu?: boolean; children: React.ReactNode 
 /* ————— 1196 à la fin ————— */
 const FIN = 1392;
 const Fin = () => {
-  const f = useF(); if (f < 1196) return null; const bas = etape(f, { y: 0 }, [[1294, 21, { y: 1050 }, E.chute]]).y, clic = p(f, 1287, 3) * (1 - p(f, 1290, 6));
-  const t = etape(f, { x: 663, y: 467, t: 64 }, [[1291, 10, { x: 536, y: 318, t: 104 }, E.jet], [1301, 25, { x: 816, y: 281.5, t: 288 }, E.recul]]), ecrin = p(f, 1327, 12), reflet = p(f, 1344, 20, E.doux);
+  const f = useF(); if (f < 1192) return null; const bas = etape(f, { y: 0 }, [[1294, 21, { y: 1050 }, E.chute]]).y, clic = p(f, 1287, 3) * (1 - p(f, 1290, 6)), ouvre = p(f, 1260, 15, E.recul);
+  const t = etape(f, { x: 663, y: 467, t: 64 }, [[1291, 11, { x: 482, y: 292, t: 132 }, E.jet], [1300, 25, { x: 816, y: 281.5, t: 288 }, E.recul]]), ecrin = p(f, 1327, 12), reflet = p(f, 1344, 20, E.doux);
   return (<>
-    <Phrase clair y={308} taille={43} de={1198} a={1242} m={["Reçue à 21 h."]} /><Phrase clair y={364} taille={43} de={1212} a={1243} m={["Prête à 21 h."]} />
+    <Phrase clair y={308} taille={43} de={1193} a={1242} m={["Reçue à 21 h."]} /><Phrase clair y={364} taille={43} de={1207} a={1243} m={["Prête à 21 h."]} />
     {f < 1322 ? <AbsoluteFill style={{ transform: `translateY(${bas}px)`, filter: bas > 60 && bas < 1050 ? "blur(3px)" : undefined }}>
       <Phrase clair y={280} taille={43} de={1248} m={["Répondez à vos clients"]} /><Phrase clair y={338} taille={43} de={1254} opacite={0.6} m={["même après la fermeture."]} />
-      <Vue de={1259} s0={0.86} d={13} style={{ left: 0, top: 429, width: 1920, display: "flex", justifyContent: "center" }}><Past verre h={140} style={{ padding: "0 66px 0 68px", gap: 28, margin: 0, fontSize: 43, letterSpacing: "-0.045em", transform: `scale(${1 - 0.03 * clic})` }}><Tuile taille={64} eclat={0.2} style={{ opacity: f < 1291 ? 1 : 0 }} />Réserver un appel<span style={{ width: 2, height: 46, background: "rgba(255,255,255,.4)", marginLeft: -2 }} /><span style={{ color: "rgba(255,255,255,.72)", fontWeight: 500 }}>Offert</span></Past></Vue>
-      <Phrase clair y={641} taille={30} graisse={500} de={1266} m={["omegaai.fr"]} />
-      <Curseur taille={54} de={1266} clics={[1290]} cles={[{ f: 1266, x: 1560, y: 860 }, { f: 1284, x: 1216, y: 536 }]} /></AbsoluteFill> : null}
+      {f >= 1257 ? <div style={{ position: "absolute", left: 0, top: 429, width: 1920, display: "flex", justifyContent: "center" }}><Past verre h={140} w={mix(150, 730, ouvre)} style={{ padding: `0 0 0 ${mix(43, 68, ouvre)}px`, gap: 28, margin: 0, fontSize: 43, letterSpacing: "-0.045em", justifyContent: "flex-start", overflow: "hidden", opacity: 1, transform: `scale(${(1 - 0.03 * clic) * mix(0.5, 1, p(f, 1257, 9, E.jet))})` }}>
+        <span style={{ position: "relative", display: "inline-flex", flex: "none", opacity: p(f, 1257, 3, lin) }}><Tuile taille={64} eclat={0.2} style={{ opacity: f < 1291 ? 1 : 0 }} />{f >= 1292 ? <span style={{ position: "absolute", inset: 4, borderRadius: 99, background: "#fff", display: "grid", placeItems: "center", transform: `scale(${p(f, 1292, 9)})` }}><Coche de={1294} t={34} c={ROUGE} e={3} /></span> : null}</span>
+        <span style={{ flex: "none", whiteSpace: "nowrap", opacity: p(f, 1265, 7, lin) }}>Réserver un appel</span><span style={{ flex: "none", width: 2, height: 46, background: "rgba(255,255,255,.4)", marginLeft: -2, opacity: p(f, 1269, 6, lin) }} /><span style={{ flex: "none", color: "rgba(255,255,255,.72)", fontWeight: 500, opacity: p(f, 1269, 7, lin) }}>Offert</span></Past></div> : null}
+      <Phrase clair y={641} taille={30} graisse={500} de={1270} m={["omegaai.fr"]} />
+      <Curseur taille={54} de={1270} clics={[1290]} cles={[{ f: 1270, x: 1560, y: 860 }, { f: 1284, x: 1216, y: 536 }]} /></AbsoluteFill> : null}
     {ecrin > 0 ? <div style={{ position: "absolute", left: 751, top: 217, width: 418, height: 418, borderRadius: 116, opacity: Math.min(1, ecrin * 1.3), transform: `scale(${mix(0.86, 1, ecrin)})`, background: "linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.2))", border: "1.5px solid rgba(255,255,255,.55)", boxSizing: "border-box", backdropFilter: "blur(20px)", boxShadow: "0 30px 70px rgba(10,40,55,.25)" }} /> : null}
     {f >= 1291 ? <div style={{ position: "absolute", left: t.x, top: t.y, width: t.t, height: t.t, borderRadius: t.t * 0.225, overflow: "hidden", boxShadow: `0 ${t.t * 0.09}px ${t.t * 0.3}px rgba(255,39,0,.18), 0 ${t.t * 0.02}px ${t.t * 0.06}px rgba(255,39,0,.13)` }}><Tuile taille={t.t} eclat={0} />{reflet > 0 && reflet < 1 ? <div style={{ position: "absolute", top: "-30%", bottom: "-30%", width: "34%", left: `${mix(-50, 120, reflet)}%`, transform: "rotate(18deg)", background: "linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent)" }} /> : null}</div> : null}
     <Vue de={1336} dy={0} flou={0} style={{ left: 0, right: 0, top: 704 - 48 * 0.58, textAlign: "center", ...geist, letterSpacing: "-0.045em", fontSize: 48, fontWeight: 600, lineHeight: 1.16, filter: "drop-shadow(0 2px 12px rgba(10,40,60,.26))" }}><Tape clair de={1337} cad={1.5} trait={3} t={["omegaai.fr"]} /></Vue>
