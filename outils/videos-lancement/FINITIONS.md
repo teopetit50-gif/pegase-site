@@ -1,3 +1,128 @@
+# Avant tout : l'étalon (22/12, 20 h 30)
+
+Teo, devant nos planches : « c'est pas le même design et la même DA que les vidéos d'exemple », puis « ça n'a rien à voir ». Il avait raison. La consigne « un objet réel, une matière » écrite plus bas était une erreur : elle a produit des natures mortes en papier. **Elle est annulée**, ici et partout où elle apparaît dans ce fichier, dans `BRIEF.md` et dans les scripts.
+
+**L'étalon : `livraisons/etalon.jpg`, code dans `kit/src/videos/Etalon.tsx`.** Huit images dans la DA de ses exemples, avec l'histoire du film 3. On part de ce fichier, on ne recommence pas de zéro.
+
+| | Oui | Non |
+|---|---|---|
+| **Ce qu'on voit** | une interface de logiciel, nette : formulaire, liste, recherche, appel, fiche | papier, colis, tiroir, céramique, perle, bureau, calendrier en carton |
+| **La phrase** | centrée, au-dessus de la carte, 96 px, graisse 600, serrée ; un mot dans une pastille blanche | à gauche, petite, ou posée dans l'image |
+| **Le fond** | touches claires (creux #efeeea) ou paysage flou ; paysage net pour la première et la dernière phrase | dégradé vide, table, mur, scène d'objets |
+| **La carte** | une seule, 1 000 à 1 160 px de large, blanche, ombre longue ; cadre de verre sur paysage | plusieurs cartes, ou une carte qui remplit l'écran |
+| **Dans la carte** | des lignes entières ; chaque ligne porte une icône pleine en couleur, un petit dessin, une valeur, un état | des lignes vides, des pictogrammes gris |
+| **L'accent** | rouge : le champ actif, le bouton, la tuile Omega | une seconde couleur vive |
+| **La police** | Inter pour le titre et les cartes sur touches ; Fira Sans dans les cartes de verre | un mélange dans une même image |
+
+Une seule idée de la suite reste entière : peu de choses à l'écran, un seul geste à la fois, du calme.
+
+**Six références validées par Teo le 22/12 à 20 h 19 et 20 h 20** (ses mots : « oui top », puis « holo aussi, mon exemple 1, mon exemple 2 aussi, note tout ça, commas aussi ») : [Evey](https://www.instagram.com/reels/DfZiBU0o2Cp/), [acme](https://www.instagram.com/reels/Ded5mkEMC_V/), [Spark](https://www.motionstash.io/home/spark.mp4), [T0](https://x.com/MarkKnd/status/2095477905845547492), [Commas](https://www.motionstash.io/v2/films/commas.mp4), [Holo](https://www.motionstash.io/v2/films/holo.mp4). Elles valent pour la seconde équipe (films 7 à 10) et, pour l'enchaînement des plans, pour tous les films. Lecture image par image : `recherche/gout-de-teo.md`, branche `claude/omega-recherche-reels`.
+
+Ce qu'elles ajoutent à l'étalon :
+
+- **chaque plan naît d'un élément du plan d'avant** (une ligne grandit et devient la carte suivante, une pastille devient la scène) ; les passages sont construits par la session de recherche, dans `kit/src/kit/Passages.tsx` ;
+- **une lumière vit derrière l'écran** : un dégradé très flou, d'une seule teinte, sur blanc. Pour la seconde équipe, il remplace les touches ;
+- **on voit parfois le logiciel entier**, avec son menu, puis on s'approche d'une ligne ;
+- pour la seconde équipe seulement, la phrase peut se poser à gauche d'une grande fenêtre, et un passage sombre est permis si la lumière y vit. Teo préfère le clair.
+
+Pas pour nous : la personne filmée (Spark), la mascotte et les photos de produits (Holo).
+
+**Densité : ne plus s'en servir pour juger une image, sauf pour le film 6.** Mesuré à taille égale, l'indice de `outils/densite.py` va de 1,0 à 14,8 sur dix-huit images des cinq exemples de Teo, et un logo seul sur blanc fait 4,3 : il réagit aux grandes lettres noires, pas au désordre. Le plafond de 3,0 venait de Dayflow seul. À l'œil : une carte, une phrase. L'outil reste utile sur un film entier, pour l'agitation (la référence 5 : 21 % de calme et 3,8 grands gestes par 10 s ; Dayflow : 40 % et 3,1).
+
+**Contrôle avant de montrer quoi que ce soit :** coller l'image à droite d'une image d'exemple, à la même taille. Si quelqu'un qui ne sait rien devine laquelle vient d'un autre film, on recommence. Les planches passent d'abord par la session qui coordonne ; aucune session n'en envoie à Teo.
+
+---
+
+# À lire d'abord : le retour du 22/12 au soir
+
+Teo a vu les films 2 et 4 finis : « j'aime pas les finitions, c'est mal fini ».
+Les contrôles techniques étaient pourtant tous bons (aucun clignotement, aucun
+gel, son réglé). **Le défaut n'est donc pas dans le rendu, il est dans l'image
+et dans la mise en scène.** Tout ce qui suit passe avant le reste du fichier.
+
+## Ce qui manquait, mesuré contre la vidéo que Teo aime (Dayflow)
+
+| | Dayflow | Notre film 2 | Notre film 4 |
+|---|---|---|---|
+| Détails par image (indice moyen, `outils/densite.py`) | 1,4 | 4,0 | 3,4 |
+| Grands mouvements par 10 s | 3,1 | 4,0 | 6,2 |
+| Part du film au calme | 40 % | 34 % | 20 % |
+
+À l'œil, en plein écran, côte à côte :
+
+- **Trop de choses.** Dayflow montre un objet et une phrase. Le film 2 montre
+  dix cartes à 8,6 s, puis six tableaux d'un coup à 31 s, traversés par un trait
+  rouge.
+- **Rien ne se transforme.** Chez Dayflow, un seul objet traverse le film : la
+  pile d'écrans devient des lignes, les lignes un agenda, l'agenda une feuille,
+  la feuille un écran, l'écran des marches. Chez nous, des cartes arrivent et
+  repartent.
+- **La même carte partout** : carré de couleur avec un pictogramme, titre, ligne
+  grise, pastille. C'est à ça qu'on reconnaît un film fait par une IA.
+- **Le fond et l'objet ne vont pas ensemble.** Paysages étirés, striés, ciel
+  chargé ; texte noir plat posé dessus ; cinq couleurs de pictogrammes à la fois.
+
+## Ce que disent ceux dont c'est le métier
+
+- Olaf Klimasz, motion designer : une animation paraît chère quand elle est
+  retenue : peu d'éléments, des courbes constantes, du temps. Deux ou trois
+  éléments bougent à la fois, jamais tout. Un texte reste assez pour être lu
+  deux fois. Une image chargée fait bon marché « même quand elle a pris des
+  heures ». <https://olafmotion.com/tutorials/how-to-create-expensive-brand-animations/>
+- Jake Moran, vidéos de lancement faites en code : ne montrer que ce dont la
+  scène a besoin, reconstruire juste le morceau concerné, environ 1,8 fois plus
+  grand, sur un fond propre. « Un carré de couleur à la place d'une icône est
+  refusé en relecture. » Une image fixe par scène, validée AVANT d'animer.
+  <https://x.com/jake11moran/status/2102878602316652828>
+- Matt Epstein, studio de lancements : images fixes d'abord, puis une dizaine de
+  versions complètes ; on jette une scène qu'on aimait si elle ne sert plus.
+  <https://x.com/mattepstein/article/2077486346181226800>
+  (Il conseille aussi de ne jamais s'arrêter de bouger. Pas ici : Teo veut
+  « posé ». Un fond qui dérive lentement suffit à garder l'image vivante.)
+- Yann Lhomme (podcast School of Motion) : autant de soin à la vidéo qu'au
+  produit, parce que c'est la même expérience.
+  <https://www.schoolofmotion.com/blog/yann-lhomme-podcast>
+- Emil Kowalski : ce qui cloche se voit au ralenti, image par image ; chaque
+  chose naît de l'endroit qui l'a causée.
+  <https://emilkowal.ski/ui/good-vs-great-animations>
+
+## Les huit règles
+
+1. **Un objet, une phrase.** Trois choses au plus à l'écran : le fond, l'objet,
+   la phrase. Jamais une grille de cartes, jamais un tableau de bord entier.
+2. **Le morceau, pas l'écran.** On ne montre que ce dont parle la phrase, 1,8 fois
+   plus grand. Dans l'objet : cinq lignes au plus, une douzaine de mots.
+3. **Un seul objet traverse le film et se transforme.** Écrire la chaîne avant de
+   coder (« le devis devient la ligne de stock, qui devient… »). Une carte qui
+   entre et une carte qui sort = scène à refaire. Pendant la
+   transformation, **une donnée ne quitte jamais l'écran** (le montant, le nom) et
+   fait le lien : l'image du milieu n'est jamais un panneau vide. Exemple
+   qui marche : composition `Pose` (`kit/src/videos/DemoPose.tsx`), images 170 à 380.
+4. **Un pictogramme dans un carré de couleur : un par film, pas un par carte.**
+   À la place, la vraie matière : le papier du devis, la signature, la ligne de
+   relevé, le message tel qu'il s'écrit.
+5. **Une seule lumière.** Deux teintes et un neutre, communs au fond et à l'objet.
+   Fond flou, calme, sans strie ni étirement (`<Lumiere>` dans `kit/src/kit/Pose.tsx`).
+   Le texte se pose sur une zone unie.
+6. **Un geste, puis le calme.** Trois grands mouvements par dix secondes, 0,6 s
+   d'arrêt au moins après chacun, deux ou trois éléments en mouvement à la fois.
+   Chaque phrase reste le temps d'être lue deux fois (`tempsDeLecture`). Logo final immobile 1 s.
+7. **La phrase garde sa place** et sa façon d'entrer d'un bout à l'autre.
+8. **Pas de pictogramme, d'ombre ni de reflet pour remplir.** Un vide est une
+   décision, pas un oubli.
+
+## La nouvelle façon de travailler : l'image avant le mouvement
+
+1. Écrire la chaîne de transformations en six étapes.
+2. Rendre **six images fixes**, une par étape, en 1920×1080.
+3. Les monter chacune à côté d'une image de la référence, en grand.
+4. `python3 -I outils/densite.py <images>` : indice de détail sous 3,0.
+5. Les envoyer à la session qui coordonne. **Aucune animation, aucun rendu long
+   avant que Teo ait dit oui à ces images.**
+6. Animer, regarder au ralenti (0,25×), corriger, recommencer.
+
+---
+
 # Finitions : cartes, chiffres, tableaux de bord
 
 Retour de Teo du 22/12/2026 sur nos cartes : « pas assez bien fini. Le design et les polices ne sont pas aussi finis que leur dashboard. » Ce fichier dit ce qui manquait, ce que le kit fournit maintenant, et comment aller plus loin avec 21st.dev.
