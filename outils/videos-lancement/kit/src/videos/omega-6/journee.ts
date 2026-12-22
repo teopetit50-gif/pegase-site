@@ -1,5 +1,5 @@
 import { Feuille, M, M4, rvb, Scene } from "../../kit/Verre";
-import { av, doux, dur, mel, ombre, PAPIER, pose, soleil } from "./outils";
+import { av, doux, dur, flotte, mel, ombre, PAPIER, pose, pousse, soleil } from "./outils";
 /**
  * Plans 2 et 3 : une journée. Quatre pièces de verre arrivent l'une devant l'autre (une par temps), la caméra recule,
  * le paquet bascule sur la tranche, puis chaque tranche se rouvre en ligne d'une seule page.
@@ -23,7 +23,7 @@ export const journee = (f: number): Scene => {
   PIECES.forEach((p, i) => {
     const t = f - i * PAS; if (t < -1) return;
     const a = av(t, 0, 22, pose); // arrivée depuis l'avant, par la droite
-    let rang = 0; for (let j = i + 1; j < 4; j++) rang += av(f - j * PAS, -2, 20, pose);
+    let rang = 0; for (let j = i + 1; j < 4; j++) rang += av(f - j * PAS, -5, 20, pousse);
     const derive = Math.sin(f / 40 + i) * 5, x0 = X + 40 + rang * mel(150, 236, recul) - recul * 190 + (1 - a) * 1000, y0 = -30 + rang * mel(96, 122, recul) - (1 - a) * 260 + derive - recul * 120, z0 = -rang * mel(230, 300, recul) + (1 - a) * 760;
     if (bascule < 1) {
       // couchée, la pièce a exactement l'épaisseur, la profondeur et la couleur de la ligne qui va se rouvrir à sa place
@@ -38,8 +38,8 @@ export const journee = (f: number): Scene => {
     feuilles.push({ m: M.t(X, 14 + 382 - (1 - t) * 40, 2), l: 1060, h: 120, r: 0, e: 0, corps: 0, lisere: 0, contenu: "p-tete", contenuA: t, contenuFlou: (1 - t) * 4 });
     feuilles.push({ m: M.t(X + 530 - 105, 14 + 382 - (1 - t) * 40, 3), l: 210, h: 64, r: 0, e: 0, corps: 0, lisere: 0, contenu: "p-classee", contenuA: c, contenuFlou: (1 - c) * 4 });
   }
-  const lacet = mel(-30, 0, replie) + Math.sin(f / 70) * 1.2 * (1 - replie), site = mel(9, 0, replie);
-  return { cam: { x: mel(60 * recul, X, replie), dx: X * replie, y: 0, dist: mel(mel(2230, 2620, recul), 2150, replie) + Math.sin(replie * Math.PI) * 460 - f * 0.5 * (1 - replie), focale: 2150, lacet, site }, fond: { papier: PAPIER, lum: 0.8 }, soleil: soleil(f), feuilles };
+  const lacet = mel(-30, 0, replie) + Math.sin(f / 70) * 1.2 * (1 - replie), site = mel(9, 0, replie), o = flotte(f, av(f, PLI + 4, PLI + 40, doux));
+  return { cam: { x: mel(60 * recul, X, replie), dx: X * replie, y: 0, dist: mel(mel(2230, 2620, recul), 2150, replie) + Math.sin(replie * Math.PI) * 460 - f * 0.5 * (1 - replie) + o.dist, focale: 2150, lacet: lacet + o.lacet, site: site + o.site }, fond: { papier: PAPIER, lum: 0.8 }, soleil: soleil(f), feuilles };
 };
 /** La page finie, posée dans un repère quelconque (elle va se coucher). `v` : ce qu'il reste de ses lignes. */
 export const pageDuJour = (B: M4, v: number, plein = 0): Feuille[] => [

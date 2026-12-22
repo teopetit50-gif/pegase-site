@@ -33,6 +33,7 @@ export type Feuille = {
   /** dégradé : numéro de l'image dans omega6/art, intensité 0..1, cadrage [décalage x, y, zoom, rotation] et temps (il coule lentement) */ art?: number; artA?: number; artCadre?: [number, number, number, number]; artT?: number; /** flou du dégradé, en niveaux de réduction */ artFlou?: number;
   /** teinte unie, mélangée par-dessus le dégradé */ teinte?: RVB; teinteA?: number;
   /** lait : voile blanc */ voile?: number;
+  /** adoucit le contenu en mouvement (calculé par `flou.ts`) */ doux?: number;
   /** image posée dessus (omega6/tex/<nom>.webp), son opacité, son flou (niveaux) */ contenu?: string; contenuA?: number; contenuFlou?: number; /** portion de l'image montrée [x0,y0,x1,y1] */ contenuCadre?: [number, number, number, number];
   contenu2?: string; mix2?: number;
   /** flou de l'arrière-plan vu à travers, en px ; 0 = simple transparence */ givre?: number;
@@ -54,7 +55,7 @@ in vec3 a; in vec3 n; uniform mat4 V, O; uniform vec4 P; uniform vec2 D; out vec
 void main(){ vec4 w = O*vec4(a,1.); vL=a; vW=w.xyz; vN=mat3(O)*n; vec4 q=V*w; gl_Position=vec4(q.x*P.x - D.x*q.z, q.y*P.y - D.y*q.z, -q.z-100., -q.z); }`;
 const COMMUN = `#version 300 es
 precision highp float; precision highp sampler2D; in vec3 vL, vW, vN; out vec4 o;
-uniform vec2 R, T; uniform float ray, aa, opac, artA, artFlou, artT, teinteA, voile, corps, givre, lisere, lum, jour, ombreF, ombreA, cA, cFlou, mix2, coupe; uniform vec4 cad, cCad; uniform vec3 teinte, ombreC, sC; uniform vec4 sol; uniform vec2 refl; uniform vec4 filet; uniform float filetA;
+uniform vec2 R, T; uniform float ray, aa, opac, artA, artFlou, artT, teinteA, voile, corps, givre, lisere, lum, jour, ombreF, ombreA, cA, cFlou, doux, mix2, coupe; uniform vec4 cad, cCad; uniform vec3 teinte, ombreC, sC; uniform vec4 sol; uniform vec2 refl; uniform vec4 filet; uniform float filetA;
 uniform sampler2D art, fond, net, contenu, contenu2, gobo; uniform int aCont, aCont2;
 float sdf(vec2 p, vec2 b, float r){ vec2 q=abs(p)-b+r; return length(max(q,0.))+min(max(q.x,q.y),0.)-r; }
 /* le soleil : on suit le rayon jusqu'au point, deux feuilles à des profondeurs différentes reçoivent donc deux morceaux différents du feuillage */
@@ -71,7 +72,7 @@ void main(){
   else { c = mix(mat, teinte, teinteA); if(artA<=0.) c=teinte; c = mix(c, vec3(1.), voile); a=corps; }
   c = eclaire(c, vW, lum); c *= jour;
   if(filetA>0.){ float fx = 1.-smoothstep(-w,w, (p.x+T.x*.5)-filet.x); c=mix(c, filet.yzw, fx*filetA); a=max(a,fx*filetA); }
-  if(aCont==1){ vec2 q=mix(cCad.xy,cCad.zw,uv); vec4 k = cFlou>0. ? textureLod(contenu,q,cFlou) : texture(contenu,q,-.35); if(aCont2==1){ vec4 k2=cFlou>0.?textureLod(contenu2,q,cFlou):texture(contenu2,q,-.35); k=mix(k,k2,mix2);} k*=cA; k.rgb = mix(k.rgb, eclaire(k.rgb/max(k.a,.001), vW, lum*.7)*k.a, step(.001,k.a)); float a0=a; a = k.a + a0*(1.-k.a); c = (k.rgb*jour + c*a0*(1.-k.a))/max(a,.001); }
+  if(aCont==1){ vec2 q=mix(cCad.xy,cCad.zw,uv); vec4 k = cFlou>0. ? textureLod(contenu,q,cFlou) : texture(contenu,q,doux); if(aCont2==1){ vec4 k2=cFlou>0.?textureLod(contenu2,q,cFlou):texture(contenu2,q,doux); k=mix(k,k2,mix2);} k*=cA; k.rgb = mix(k.rgb, eclaire(k.rgb/max(k.a,.001), vW, lum*.7)*k.a, step(.001,k.a)); float a0=a; a = k.a + a0*(1.-k.a); c = (k.rgb*jour + c*a0*(1.-k.a))/max(a,.001); }
   /* reflet doux en travers, puis filet de lumière sur l'arête */
   float rf = exp(-pow((uv.x*.8+uv.y*.35-refl.x)*4.2,2.))*refl.y; c += (1.-c)*rf; 
   float li = exp(-pow((d+1.1*max(1.,w))/max(.9,w*1.1),2.))*lisere*(.65+.35*smoothstep(-.5,.5,p.y/T.y)); c = mix(c, vec3(1.), li); a=max(a, li);
@@ -174,7 +175,7 @@ export class Verre {
       if (hors) continue;
       if ((a.givre ?? 0) > 0) { gl.disable(gl.DEPTH_TEST); this.depoli((a.givre ?? 0) * K, bx); if (z) gl.enable(gl.DEPTH_TEST); }
       if (e > 0) { const p = this.pr.tranche, g = this.mur(a.l, a.h, Math.min(r, a.l / 2, a.h / 2), e); regle(p, a.m); gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); gl.frontFace(gl.CCW); gl.bindVertexArray(g.v); gl.drawArrays(gl.TRIANGLES, 0, g.n); gl.disable(gl.CULL_FACE); }
-      const p = this.pr.face; regle(p, a.m); const c1 = a.contenu ? this.tx.get(a.contenu) : undefined, c2 = a.contenu2 ? this.tx.get(a.contenu2) : undefined; gl.uniform1i(this.u(p, "aCont"), c1 && (a.contenuA ?? 1) > 0 ? 1 : 0); gl.uniform1i(this.u(p, "aCont2"), c2 ? 1 : 0); this.lie(p, "contenu", 3, c1); this.lie(p, "contenu2", 4, c2); gl.uniform1f(this.u(p, "cA"), a.contenuA ?? 1); gl.uniform1f(this.u(p, "cFlou"), a.contenuFlou ?? 0); gl.uniform1f(this.u(p, "mix2"), a.mix2 ?? 0); gl.uniform4f(this.u(p, "cCad"), ...(a.contenuCadre ?? [0, 0, 1, 1]));
+      const p = this.pr.face; regle(p, a.m); const c1 = a.contenu ? this.tx.get(a.contenu) : undefined, c2 = a.contenu2 ? this.tx.get(a.contenu2) : undefined; gl.uniform1i(this.u(p, "aCont"), c1 && (a.contenuA ?? 1) > 0 ? 1 : 0); gl.uniform1i(this.u(p, "aCont2"), c2 ? 1 : 0); this.lie(p, "contenu", 3, c1); this.lie(p, "contenu2", 4, c2); gl.uniform1f(this.u(p, "cA"), a.contenuA ?? 1); gl.uniform1f(this.u(p, "cFlou"), a.contenuFlou ?? 0); gl.uniform1f(this.u(p, "doux"), a.doux ?? -0.35); gl.uniform1f(this.u(p, "mix2"), a.mix2 ?? 0); gl.uniform4f(this.u(p, "cCad"), ...(a.contenuCadre ?? [0, 0, 1, 1]));
       this.carre(a.l / 2 + mg, a.h / 2 + mg);
     }
     gl.disable(gl.DEPTH_TEST); gl.depthMask(true);

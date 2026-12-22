@@ -1,7 +1,7 @@
 import { Easing } from "remotion";
 import { Cam, Feuille, M, M4, RVB, rvb, Scene } from "../../kit/Verre";
 import { ESC, marche, N, ton } from "./final";
-import { av, doux, dur, mel, ombre, PAPIER, part, pose, soleil } from "./outils";
+import { av, doux, dur, flotte, mel, ombre, PAPIER, part, pose, soleil } from "./outils";
 import { FIN, pageDuJour, X } from "./journee";
 /**
  * Plans 4 à 7, sans coupe : la page se couche, les trente autres jours glissent dessous, la pile se resserre, se relève et devient un solde ;
@@ -71,7 +71,8 @@ export const mois = (f: number): Scene => {
   // ——— l'escalier : la pile rangée en contient le mois entier
   const cam: Cam = { x: 0, y: 0, dist: 2150, focale: 2150, dx: 300, lacet: 0, site: 0 };
   cam.lacet = 30 * couchee; cam.site = 24 * couchee; cam.dist = mel(2150, 3050, couchee); cam.y = -20 * couchee;
-  cam.x = zoom * 40; cam.y! += zoom * (RANGS[0] - 60); cam.dist -= zoom * 690; cam.dx = mel(300, 60, zoom); if (couchee === 0) cam.dist -= Math.sin(f / 60) * 14;
+  cam.x = zoom * 40; cam.y! += zoom * (RANGS[0] - 60); cam.dist -= zoom * 690; cam.dx = mel(300, 60, zoom);
+  const o = flotte(f + FIN, (1 - 0.7 * couchee) * (1 - av(f, T.ouvre - 20, T.ouvre + 20, doux))); cam.dist += o.dist; cam.lacet += o.lacet; cam.site += o.site;
   // la feuille du solde finit de se tourner vers nous, sans jamais s'arrêter : on voit l'épaisseur du mois sur sa tranche
   cam.lacet += 11 * leve * (1 - av(f, T.leve + 14, T.tranche + 4, (x) => 1 - (1 - x) ** 1.6)); cam.site += 5 * leve * (1 - av(f, T.leve + 14, T.tranche + 4, doux));
   // il ne reste presque rien : la caméra descend vers la pile et s'en approche
@@ -82,7 +83,7 @@ export const mois = (f: number): Scene => {
       const k = av(f, T.ouvre + 2 + i * 0.36, T.ouvre + 33 + i * 0.72, pose), q = marche(i, k, ESC, 1060, 300, SOL - 6, 5.8);
       feuilles.push({ ...q, r: mel(18, 14, k), e: mel(4.1, ESC.e, k), art: 16, artA: 1 - k, artCadre: [0.1, 0.05, 1.1, 0], teinte: ton(i), teinteA: mel(0.62, 0.86, k), voile: mel(0.14, 0.05, k), reflet: [av(f, T.ouvre - 2, T.ouvre + 26, doux) * 1.6 - 0.3, 0.45 * (1 - k)], corps: mel(0.95, 0.72, k), givre: 10, lisere: 1, ombre: ombre(0.24 * k, 0.8), jour: 1.03 + mel(0.035, 0.13, Math.min(1, i / 20)) * k * (vague(f - T.ouvre - 57 - i * 0.7) + vague(f - T.ouvre - 128 - i * 0.7) + vague(f - T.ouvre - 214 - i * 0.7)), lum: mel(1, 0.7, k) });
     }
-    cam.site = 14 * m; cam.y = mel(cam.y!, 150 + lent * 7.1, m); cam.dist = mel(cam.dist, 3350 - lent * 4, m); cam.lacet = mel(0, 2 - lent, m); cam.dx = mel(cam.dx!, 60, m);
+    cam.site = mel(cam.site!, 14, m); cam.y = mel(cam.y!, 150 + lent * 7.1, m); cam.dist = mel(cam.dist, 3350 - lent * 4, m); cam.lacet = mel(cam.lacet!, 2 - lent, m); cam.dx = mel(cam.dx!, 60, m);
   }
   const large = av(f, T.tranche - 4, T.tranche + 14, dur) * (1 - av(f, T.range + 12, T.range + 40, dur)); cam.dist += large * 520;
   cam.x += X; // même monde que la journée : le soleil ne saute pas
