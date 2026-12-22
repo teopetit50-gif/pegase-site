@@ -32,7 +32,7 @@ def icone(m):
     if m[1] == "cc": return '<span class="st">ST</span>'
     if f'id="i-{m[1]}"' not in symboles: raise SystemExit(f"icône inconnue : {m[1]}")
     t = m[2] or 16
-    return f'<svg class="solar" style="width:{t}px;height:{t}px"><use href="#i-{m[1]}"/></svg>'
+    return f'<svg class="solar {m[3] or ''}" style="width:{t}px;height:{t}px"><use href="#i-{m[1]}"/></svg>'
 
 # ── la fenêtre : barre du haut, menu, fil d'Ariane (balisage de SxFiche.tsx)
 MENU = [("home-smile-bold", "Accueil", ""), ("inbox-line-bold", "À valider", '<em class="is-badge">3</em>')]
@@ -46,7 +46,7 @@ def fenetre(m):
     fil = a["fil"].split("|")
     ariane = "{{alt-arrow-right-outline 12}}".join(f'<li{" aria-current=page" if i == len(fil) - 1 else ""}>{x}</li>' for i, x in enumerate(fil))
     return f'''<section data-ecran="{a["ecran"]}" class="platform-section"><div class="platform-illustration sb-stage"><div class="sb-visual"><div class="platform-glass sb-glass"><div class="platform-app sb-app">
-<div class="sb-topbar"><div class="sb-window-controls"><span class="sb-traffic"><i></i><i></i><i></i></span></div></div>
+<div class="sb-topbar"><div class="sb-window-controls"><span class="sb-traffic"><i></i><i></i><i></i></span>{{{{panel-right-outline 16 sb-topbar-toggle}}}}<span class="sb-history">{{{{alt-arrow-left-outline 16}}}}{{{{alt-arrow-right-outline 16 is-disabled}}}}</span></div></div>
 <aside class="sb-sidebar">
   <div class="sb-workspace"><span class="sb-workspace-mark">L</span><strong>Maison Laurent</strong>{{{{sort-vertical-bold 14}}}}</div>
   <div class="sb-search">{{{{magnifier-outline 15}}}}<span>Rechercher</span><kbd>⌘K</kbd></div>
@@ -57,13 +57,13 @@ def fenetre(m):
     <div class="sb-user"><span class="sb-user-avatar"><img src="../../public/accueil-sx/avatar-{sigle}.svg" alt=""></span><div><strong>{qui}</strong><small>{poste}</small></div></div></div>
 </aside>
 <div class="sb-app-main"><div class="sb-record">
-  <div class="platform-panel-header sb-record-header"><ol class="sb-breadcrumb">{ariane}</ol><div class="platform-payroll-tools"><button class="platform-ask-ai">{BULLE}Demander à l'IA</button></div></div>
+  <div class="platform-panel-header sb-record-header"><ol class="sb-breadcrumb">{ariane}</ol><div class="platform-payroll-tools"><button>{{{{question-circle-outline 18}}}}</button><span class="platform-tool-divider"></span><button class="platform-ask-ai">{BULLE}Demander à l'IA</button></div></div>
   <div class="contenu">{m[2]}</div>
 </div></div></div></div></div></div></section>'''
 
 corps = (ICI / "plans.html").read_text(encoding="utf8")
 corps = re.sub(r"<ecran ([^>]*)>(.*?)</ecran>", fenetre, corps, flags=re.S)
-corps = re.sub(r"\{\{([\w-]+)(?: (\d+))?\}\}", icone, corps)
+corps = re.sub(r"\{\{([\w-]+)(?: (\d+))?(?: ([\w-]+))?\}\}", icone, corps)
 # espaces insécables : ponctuation double, guillemets, montants (texte seul)
 def insecable(m):
     t = re.sub(r" ([:;?!»€])", "\u00a0\\1", m[0]).replace("« ", "«\u00a0")

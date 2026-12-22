@@ -24,20 +24,29 @@ site à l'autre : un catalogue de cours en vignettes, la page du cours, la leço
 en grand avec la liste des leçons à côté, des questions, puis un document de
 fin. Les six écrans suivent cet ordre.
 
-Deux règles à tenir :
+**Cinquième passage : l'échelle et la finition.** Teo : « c trop zoommé, c mal
+fini ». La fenêtre faisait 1060 px de large et l'image la grossissait ; le plan
+fait maintenant 1440 × 900, et la fenêtre garde la taille qu'elle a sur
+l'accueil. Les vignettes dessinées à la main sont remplacées par de **vraies
+captures** des panneaux de l'accueil (`vues.mjs`).
+
+Trois règles à tenir :
 
 - **Rien n'est imité.** `formation.css` charge la feuille du site
-  (`components/accueil-sx/sx.css`), et `construire.py` lit les icônes dans ses
-  composants. Une pièce qui existe sur l'accueil se reprend de là.
-- **Une ou deux pièces par écran, jamais plus.** Le menu perd les sociétés et
-  la barre du haut ne garde que « Demander à l'IA ».
+  (`components/accueil-sx/sx.css`), `construire.py` lit les icônes dans ses
+  composants, et `vues.mjs` photographie ses panneaux. Une pièce qui existe sur
+  l'accueil se reprend de là.
+- **L'échelle de l'accueil, pas plus gros.** Texte courant en 13 px dans un
+  plan de 1440.
+- **Peu de pièces, mais finies.** Une page composée jusqu'en bas vaut mieux
+  qu'une grosse carte seule au milieu du vide.
 
 | image (`public/formation/ecrans/`) | ce qu'elle montre | place prévue sur `/formation` |
 |---|---|---|
 | `catalogue.webp` | six cours en vignettes, triés par poste | sous le film |
-| `cours.webp` | « Rapprocher la banque » : quatre leçons et un exercice | 02, « Chaque geste a sa vidéo » |
+| `cours.webp` | « Envoyer les relances » : cinq leçons et un exercice | 02, « Chaque geste a sa vidéo » |
 | `lecon.webp` | la vidéo en grand, les leçons à côté | 02, à la place de l'extrait provisoire |
-| `exercice.webp` | deux clients, le même montant : quelle facture ? | section nouvelle |
+| `exercice.webp` | une relance en litige : que faites-vous ? | section nouvelle |
 | `attestation.webp` | le document de fin de cours | section nouvelle |
 | `equipe.webp` | où en est chaque personne | 03, le suivi |
 
@@ -49,7 +58,8 @@ Trois points à tenir avant de les publier :
   mots sont encadrés en France, et rien n'est déposé.
 - **Le nombre de leçons est une proposition.** Les sept scripts écrits
   (`docs/formation/SCRIPTS-ERX-COMPTABLE.md`) ne sont pas encore découpés en
-  leçons, et « Lire ses chiffres » n'a pas de script.
+  leçons. « Suivre la trésorerie » et « Répondre à un client » n'ont pas de
+  script ; « Préparer la TVA », qui en a un, n'est pas montré faute de capture.
 - **Le suivi par personne, les exercices et l'attestation** restent à
   construire dans l'app : à voir avec Yacer.
 
@@ -70,11 +80,13 @@ GARDER=1 node outils/ecrans-formation/rendre.mjs lecon
 
 - `plans.html` : le contenu des six plans. `<ecran>` reçoit la fenêtre et le
   menu ; `{{shield-check-bold 16}}` pose une icône du site, `{{etoile}}` et
-  `{{coche}}` ses deux marques, `{{curseur}}` son curseur « Vous ».
+  `{{coche}}` ses deux marques, `{{curseur-seul}}` son
+  curseur.
 - `formation.css` : le cadre de la photo, et les rares pièces que l'accueil n'a
-  pas (vignettes des cours, lecteur, question, attestation).
+  pas (catalogue, lecteur, question, attestation).
 - `construire.py` : assemble `ecrans.html` (fabriqué, non versionné).
+- `vues.mjs` : refait les captures de `vues/` depuis le site lancé en local.
 - `rendre.mjs` : s'arrête en erreur si un texte déborde ou se coupe.
 - `ruban.webp` : une photo du ruban de couleur de l'accueil (`RubanFibre`, qui
   est un shader et ne s'anime pas ici).
-- `icones-en-plus.html` : trois icônes Solar que le site n'a pas encore.
+- `icones-en-plus.html` : des icônes Solar que le site n'a pas encore.
