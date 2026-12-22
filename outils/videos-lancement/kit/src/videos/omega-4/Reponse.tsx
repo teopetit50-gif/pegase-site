@@ -6,7 +6,7 @@ import { E, GEIST, amorti, melange, mix, ms, p, useF } from "../../kit/theme";
 import { Tuile } from "../../kit/Objets";
 import { LANTERNE } from "./Fin";
 import { ARTICLES, EcartMini, Euros, MATIERE, Pastille, TableauxFlous } from "./cartes4";
-import { ACCENT, Fleche, Onde, Reflet, Soir, Titre } from "./pieces";
+import { ACCENT, Fleche, Reflet, Soir, Titre } from "./pieces";
 
 /** Le plan clé puis la réponse : la même pilule, du papier au bouton, du bouton à la liste des prix. */
 const PIL = { x: 1012, y: 549, w: 404, h: 122, r: 61 }, PAN = { x: 300, y: 132, w: 1320, h: 816, r: 56 };
@@ -82,7 +82,6 @@ export const Reponse: React.FC = () => {
           <span style={{ paddingLeft: 54, display: "flex", alignItems: "center", gap: 22, position: "relative" }}><span style={{ flex: 1, height: 16, borderRadius: 8, background: "#f0ede8", boxShadow: "inset 0 1px 2px rgba(40,30,20,.09)" }}><span style={{ display: "block", height: 16, borderRadius: 8, background: "linear-gradient(90deg,#ff9b58,#ec6420)", boxShadow: "inset 0 1.5px 0 rgba(255,255,255,.35)", width: `${100 * mix(0.16, o.marge, p(f, d, 18))}%` }} /></span><Avancee debut={d - 3} fin={d + 16} taille={48} /></span></div>; })}
         <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 126, background: "linear-gradient(180deg,#fbf9f6,#f6f2ed)", borderTop: "1.5px solid #ece8e2", display: "flex", alignItems: "center", gap: 22, padding: "0 64px" }}><Tuile taille={64} eclat={0} /><span style={{ fontSize: 33, fontWeight: 600, letterSpacing: "-0.024em", flex: 1 }}>Préparé par Omega, validé par vous.</span><span style={{ fontSize: 27, fontWeight: 500, color: "#8b857d" }}>À l’instant</span></div>
       </div></div></div> : null}
-    {f < 1014 ? <Onde de={clic} x={px} y={py} r={250} /> : null}
     {f > 983 && f < 1022 ? <Fleche x={px} y={py} s={mix(1.4, 3.1, mac)} appui={app} op={1 - p(f, 1011.5, 3.5, E.doux)} /> : null}
   </AbsoluteFill>;
 };

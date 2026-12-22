@@ -43,10 +43,6 @@ export const Soir: React.FC<{ o?: number; vif?: number; sud?: number }> = ({ o =
 export const Reflet: React.FC<{ de: number; duree?: number; force?: number }> = ({ de, duree = 16, force = 0.75 }) => { const f = useF(), t = p(f, de, duree, E.doux); if (t <= 0 || t >= 1) return null;
   return <div style={{ position: "absolute", top: "-60%", bottom: "-60%", width: "26%", left: `${mix(-40, 125, t)}%`, transform: "rotate(18deg)", background: `linear-gradient(90deg, transparent, rgba(255,255,255,${force}), transparent)`, filter: "blur(6px)" }} />; };
 
-/** Onde de clic : disque plein qui s'ouvre, puis s'efface. */
-export const Onde: React.FC<{ de: number; x: number; y: number; r?: number; couleur?: string; duree?: number }> = ({ de, x, y, r = 120, couleur = ACCENT, duree = 13 }) => { const f = useF(), t = p(f, de, duree, E.arrivee), s = p(f, de + 3, duree - 1, E.doux); if (f < de || s >= 1) return null; const R = mix(r * 0.18, r, t);
-  return <div style={{ position: "absolute", left: x - R, top: y - R, width: 2 * R, height: 2 * R, borderRadius: "50%", background: alpha(couleur, 0.28 * (1 - s)), boxShadow: `inset 0 0 0 ${mix(5, 2, t)}px ${alpha(couleur, 0.95 * (1 - s))}, 0 0 ${r * 0.4}px ${alpha(couleur, 0.35 * (1 - s))}` }} />; };
-
 /** Curseur : la flèche noire à liseré blanc de la référence. */
 export const Fleche: React.FC<{ x: number; y: number; s?: number; appui?: number; op?: number }> = ({ x, y, s = 1, appui = 0, op = 1 }) => <svg width={44 * s} height={52 * s} viewBox="0 0 44 52" style={{ position: "absolute", left: x - 5 * s, top: y - 4 * s, opacity: op, transform: `scale(${1 - 0.14 * appui})`, transformOrigin: "12% 10%", filter: `drop-shadow(0 ${5 * s}px ${8 * s}px rgba(0,0,0,.32))` }}><path d="M5 4 L5 38.5 L13.6 30.6 L19.4 44.4 L26.2 41.5 L20.4 28 L32.4 27.4 Z" fill="#0c0c0d" stroke="#fff" strokeWidth="3.2" strokeLinejoin="round" /></svg>;
 
