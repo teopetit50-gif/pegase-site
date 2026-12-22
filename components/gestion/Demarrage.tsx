@@ -29,7 +29,7 @@ const ICONES: Record<string, LucideIcon> = {
 export function Demarrage() {
   return (
     <Bloc id="demarrage">
-      <div className="px-4 pt-4 md:px-8 md:pt-8 lg:px-12 lg:pt-12">
+      <div className="border-b border-stone-200 p-4 md:p-8 lg:p-12">
         <GrandePhoto src="/secteurs-groupes/carte-operations.jpg" cadrage="50% 40%" />
       </div>
       <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between lg:gap-16">

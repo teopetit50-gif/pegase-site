@@ -495,9 +495,9 @@
   background: #202322;
   color: #fff;
 }
-.charte .ch-appel-texte { position: relative; max-width: 720px; }
+.charte .ch-appel-texte { position: relative; max-width: 500px; }
 .charte .ch-appel-texte .ch-titre, .charte .ch-appel-texte .ch-titre > span { color: #fff; }
-.charte .ch-appel-texte p { margin-top: 16px; max-width: 46ch; font-size: 18px; line-height: 1.45; text-wrap: pretty; }
+.charte .ch-appel-texte p { margin-top: 16px; max-width: 42ch; font-size: 18px; line-height: 1.45; text-wrap: pretty; }
 .charte .ch-appel-texte .ch-actions { margin-top: 28px; }
 .charte .ch-appel-texte ul { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 20px 0 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.4; }
 @media (max-width: 760px) {
