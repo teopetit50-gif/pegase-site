@@ -58,7 +58,7 @@ export const HEROS = {
 export const PROPOSITION = {
   etiquette: "Analyse",
   constat: "Sur les trois derniers mois, vous relancez vos clients en moyenne 10 jours après l'échéance.",
-  question: "Je prépare ces relances chaque jour, à J+10 ?",
+  question: "Je prépare ces relances chaque jour, à J+10 ?",
   note: "Chaque relance attend votre validation avant de partir.",
   oui: "Oui, préparer",
   non: "Pas maintenant",
@@ -183,14 +183,14 @@ export const TRAVAIL = {
     { nom: "Compter", note: "Factures et banque", taches: [3, 4] },
   ],
   lien: "En savoir plus",
-  autre: "Votre tâche n'est pas dans la liste ?",
+  autre: "Votre tâche n'est pas dans la liste ?",
   autreLien: { texte: "Nous la construisons dans votre ERX.", href: "/sur-mesure" },
 };
 
 export const CONNAIT = {
   pastille: "02 — Il comprend",
   titre: "Il comprend comment tourne votre entreprise.",
-  chapo: "Ventes, achats, banque, comptabilité, mails : tout passe par le même ERX. Il relie ce que des logiciels séparés ne relient jamais.",
+  chapo: "Ventes, achats, banque, comptabilité, mails : tout passe par le même ERX. Il relie ce que des logiciels séparés ne relient jamais.",
   /* les sources, puis pour chaque savoir celles qui le nourrissent (rangs) */
   sourcesNom: "Ce qui passe par l'ERX",
   sources: ["Ventes", "Achats", "Banque", "Comptabilité", "Mails"],
@@ -222,17 +222,17 @@ export const PROPOSE = {
   chapo: "Ce qu'il a vu, ce qu'il ferait, en une phrase. Vous répondez d'un clic.",
   cartes: [
     {
-      question: "Ce fournisseur a augmenté ses prix depuis mars, vos prix de vente n'ont pas bougé. Je prépare la mise à jour ?",
+      question: "Ce fournisseur a augmenté ses prix depuis mars, vos prix de vente n'ont pas bougé. Je prépare la mise à jour ?",
       titre: "Reprendre une marge",
       texte: "Avant qu'elle ne fonde sur toute l'année.",
     },
     {
-      question: "Ce client commandait chaque mois, plus rien depuis trois mois. Je prépare un message ?",
+      question: "Ce client commandait chaque mois, plus rien depuis trois mois. Je prépare un message ?",
       titre: "Garder un client",
       texte: "Avant qu'il ne parte chez un autre.",
     },
     {
-      question: "Ce client paie de plus en plus tard. J'avance ses relances ?",
+      question: "Ce client paie de plus en plus tard. J'avance ses relances ?",
       titre: "Être payé plus tôt",
       texte: "Avant que le retard ne devienne une habitude.",
     },
@@ -242,7 +242,7 @@ export const PROPOSE = {
 export const DECIDE = {
   pastille: "05 — Il s'adapte",
   titre: "Il travaille à votre façon.",
-  chapo: "Vos délais, vos seuils, vos validations : il reprend vos règles telles quelles. Il fait seul ce qui se calcule, et tout ce qui engage l'entreprise attend votre clic.",
+  chapo: "Vos délais, vos seuils, vos validations : il reprend vos règles telles quelles. Il fait seul ce qui se calcule, et tout ce qui engage l'entreprise attend votre clic.",
   liste: "Vos règles",
   seul: "Exécuter seul",
   valider: "Préparer à valider",

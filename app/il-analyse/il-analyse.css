@@ -213,6 +213,15 @@
   outline: none;
 }
 .charte .ia-segment-boutons button:focus-visible { box-shadow: inset 0 0 0 1.5px #121212; }
+@media (max-width: 760px) {
+  /* le bouton à deux positions prend la largeur de la carte, sans la dépasser */
+  .charte .ia-scene-large { padding: 14px; }
+  .charte .ia-liste .ia-segment { display: block; width: 100%; }
+  .charte .ia-liste .ia-segment-case { padding: 7px 0; font-size: 12.5px; letter-spacing: -0.01em; }
+}
+@media (max-width: 380px) {
+  .charte .ia-liste .ia-segment-case { font-size: 11.5px; letter-spacing: -0.02em; }
+}
 @media (prefers-reduced-motion: reduce) {
   .charte .ia-preparer-texte, .charte .ia-anneau, .charte .ia-coche { animation: none; }
   .charte .ia-anneau-trait { animation-duration: 0.01s; }
@@ -458,7 +467,7 @@
 .charte .ia-signaux li:nth-child(4n + 3) { grid-column: span 5; }
 .charte .ia-signal-rond { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #f1f1ec; color: #202322; }
 .charte .ia-signaux h3 { margin-top: 18px; color: #202322; font-size: 22px; font-weight: 500; line-height: 1.2; letter-spacing: -0.03em; }
-.charte .ia-signaux h3 + p { max-width: 42ch; margin-top: 6px; color: #6d7068; font-size: 16px; line-height: 1.45; text-wrap: pretty; }
+.charte .ia-signaux h3 + p { max-width: 58ch; margin-top: 6px; color: #6d7068; font-size: 16px; line-height: 1.45; text-wrap: pretty; }
 .charte .ia-signal-vue { display: flex; flex: 1; flex-direction: column; justify-content: flex-end; margin-top: 22px; padding: 26px 24px 18px; border: 1px solid #ecece8; border-radius: 16px; background: #fbfbf9; }
 .charte .ia-trace { display: block; width: 100%; height: 190px; overflow: visible; }
 .charte .ia-trace path { fill: none; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
