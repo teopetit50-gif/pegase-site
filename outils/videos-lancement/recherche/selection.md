@@ -1,5 +1,7 @@
 # Cinq nouvelles vidéos : les références retenues
 
+> **Avis de Teo, 22/12/2026 : seule la vidéo 6 (Dayflow) est validée.** Il rejette les références 7, 8, 9 et 10 : « trop IA », « mal fait », « jeux vidéo ». Ne rien produire dans leur style. La raison, le tri à appliquer et les quatre remplaçantes proposées sont dans [`gout-de-teo.md`](gout-de-teo.md). Les sections 7 à 10 ci-dessous restent pour leurs mesures de mouvement, pas pour leur style.
+
 Deuxième version du 22/12/2026. Choisies parmi les 181 vidéos du [`catalogue.md`](catalogue.md). Ce fichier se suffit : il donne pour chaque référence l'adresse, la commande, la charte mesurée, les gestes, **les transitions image par image**, le rythme et une histoire neuve. Le `../BRIEF.md` reste la règle commune.
 
 | N° | Référence | Style en trois mots | Notre histoire | Note |
@@ -77,7 +79,11 @@ Relevé sur une quarantaine de passages. C'est là que se joue l'écart avec nos
 
 Départs de courbe pour Remotion, à ajuster à l'œil : sortie accélérée `Easing.bezier(0.7, 0, 0.84, 0)` ; entrée ralentie `Easing.bezier(0.16, 1, 0.3, 1)` ; déplacement complet `Easing.bezier(0.65, 0, 0.35, 1)`. Flou de mouvement : `@remotion/motion-blur` sur les seules images rapides, ou un flou directionnel réglé sur la vitesse.
 
-Dans les tableaux qui suivent, « im. » veut dire image de la source, à sa cadence d'origine.
+Dans les tableaux de transitions, « im. » veut dire image de la source, à sa cadence d'origine.
+
+## Les cartes : le même niveau partout
+
+Chaque vidéo a une rubrique « Finition des cartes », mesurée à 1920×1080 : cadre, ombres, taille des chiffres, ce qui remplit le bas. Le niveau visé, les pièces du kit et le contrôle final sont dans `outils/videos-lancement/FINITIONS.md` (branche `claude/elegant-goodall-b8go28`). **Quand la référence fait moins bien que ces règles, ce sont les règles qui gagnent** : c'est le cas des textes de la 6, des chiffres de la 8 et des mentions de la 9.
 
 ---
 
@@ -99,6 +105,11 @@ Dans les tableaux qui suivent, « im. » veut dire image de la source, à sa cad
 | Rayons | presque nuls sur les lignes (2 à 4 px) ; pilules rondes pour les réglages (40 px de haut) |
 | Ombres | courtes et froides : 4 à 6 px plus bas, 10 px de flou, gris violacé vers 25 % |
 | Polices | titres et texte : **Figtree** 600 et 500 ; le seul mot sérif (« Aujourd'hui ») : **Instrument Serif**. Titres petits : 45 px environ |
+
+### Finition des cartes
+
+- **Relevé** : feuille d'agenda de 920 × 870 px environ, posée sans cadre de verre, avec un filet rosé de 3 px (`#e8d0ca`). Ombre à peine visible autour de la feuille ; sous chaque ligne, une ombre courte de 6 px qui la décolle. **Aucun grand chiffre**, et des textes trop petits (18 à 20 px). Le bas s'arrête sur la dernière ligne, avec 78 px de vide dessous.
+- **Chez nous** : reprendre le filet teinté et l'ombre courte par ligne, pas la taille des textes : 26 px au moins. Donner le grand chiffre qui manque, `54 210,36 €` à 70 px de haut ou plus, et fermer la feuille par un pied : « 9 lignes sur 12 rapprochées » avec sa jauge à douze crans.
 
 ### Gestes signature
 
@@ -161,6 +172,11 @@ La fin du mois est un mur parce que tout s'y accumule. Ici, chaque jour laisse u
 | Rayons | fiche centrale 24 px ; filtre 22 px pour 88 px de haut ; ligne de liste 14 px ; pilule dans la phrase 8 px pour 38 px de haut ; vignette 14 px |
 | Ombres | noires, larges, très douces ; halo jaune-vert autour des points retenus |
 | Polices | phrases et nombres : **Geist Pixel** Square ; textes : **Figtree** 500 et 600 ; étiquettes et numéros : **Geist Mono** (déjà dans le kit) |
+
+### Finition des cartes
+
+- **Relevé** : filet gris de 2 px (`#39383a`) sur fond presque identique, coins de 20 px environ, **aucune ombre dans le tableau** : la profondeur vient du seul écart de gris. Chiffre pixelisé de 89 à 96 px de haut, seul grand élément de sa carte, avec son unité en dessous. Le bas est toujours tenu : mois sous les barres à 30 px du bord, dernière ligne à 38 px ; à droite de chaque donnée, sa source et une coche.
+- **Chez nous** : c'est la référence la plus proche du niveau visé. Garder un seul grand chiffre par carte (`38` articles, `54 210,36 €`), une ligne en jaune-vert parmi des grises, et la source de chaque donnée du bon `BL-0871` : banque, stock, messages. Aucune carte ne finit sur du vide.
 
 ### Gestes signature
 
@@ -227,6 +243,11 @@ Dans une entreprise, la réponse existe toujours. Elle est dans un dossier, un t
 | Ombres | aucune. Le relief vient du trait |
 | Polices | titres : **Schibsted Grotesk** 600, interlettrage −0,035 em ; étiquettes : **Geist Mono** 400 (déjà dans le kit) |
 
+### Finition des cartes
+
+- **Relevé** : **le cadre est la finition** : filet beige de 3 px, angles droits, poignées carrées de 20 px aux coins et au milieu des côtés, aucune ombre. Chiffres petits, 23 px de haut, en chasse fixe dans une phrase. Le bas de la courbe touche le bord du cadre ; le panneau de texte, lui, laisse 120 px vides, et une ligne pointillée traverse toute la carte pour tenir l'espace.
+- **Chez nous** : garder poignées et filet, qui remplacent l'ombre. Grossir le chiffre : `128 400 €` à 70 px de haut, posé sur le repère pointillé de la courbe. Dans les boîtes, de vraies vues denses, avec un pied (total ou dernière ligne coupée par le cadre), jamais les cadres vides en pointillés de la source.
+
 ### Gestes signature
 
 1. **Le tracé de construction** (0 à 3 s) : axes en pointillés, cercles, rectangle ; la forme se dessine puis se remplit.
@@ -290,6 +311,11 @@ Quand une entreprise grandit, la paperasse grandit avec elle. On dessine son pla
 | Papier froissé | `#cfc6b4` à `#ded5c2`, encre `#362d21`, vert d'impression `#156645` ; plis et griffures visibles |
 | Écran final | dégradé horizontal : turquoise `#3098b4`, rose poudré `#ceb0a1`, ocre `#ba865b`, vert ; lignes de balayage par-dessus |
 | Polices | écran : **Courier Prime** 700 ; mots d'affiche : **Archivo** 900, largeur normale ; interface : **Geist** (déjà dans le kit) |
+
+### Finition des cartes
+
+- **Relevé** : fiches noires dessinées comme des affiches techniques : double filet bleu nuit, repères aux coins, titre épais sur 80 à 90 % de la largeur, un dessin vivant au centre. **Le bas est tenu par trois filets**, une petite flèche et une mention minuscule. Le panneau central a un filet turquoise de 2 px (`#85d3ca`). Pas d'ombre : la profondeur vient de huit bords décalés derrière la carte. Aucun grand chiffre.
+- **Chez nous** : reprendre la structure titre, dessin, filets, mention, mais avec des mentions lisibles à 20 px au moins. Un chiffre par fiche, aussi large que le titre : `12` factures, `6` relances, `3` réponses, `8` messages ; en pied, ce qui attend votre accord. Le bon `BL-0871` garde ses vraies lignes dans toutes les matières.
 
 ### Gestes signature
 
@@ -355,6 +381,11 @@ Un logiciel de gestion passe sa vie à attendre qu'on tape. Le curseur clignote.
 | Ombres | aucune sur le noir ; sur le papier, une ombre claire et large, décalée en bas à droite |
 | Lueur | titre blanc entouré d'un halo court d'une dizaine de pixels |
 | Polices | titres de l'acte 1 : **Baskervville** ; dans l'original, une sérif de la même famille, un peu plus grasse. Interface et champs : **Inter**. Bulles et saisie en macro : **Geist**, plus large. Code : **Geist Mono**. Les trois sont déjà dans le kit |
+
+### Finition des cartes
+
+- **Relevé** : la fenêtre de code est posée sur **un cadre en dégradé turquoise de 90 px**, bien plus large que nos 17 px de verre. Une seule ombre sur le papier, large et claire, décalée en bas à droite : cinq pour cent de gris au plus sombre, fondue sur 120 à 130 px, rien à gauche. Chiffre `1,284` de 65 px de haut, graisse normale, entre un petit libellé et une phrase grise. Bas tenus : semaines sous la courbe à 58 px du bord, sources numérotées sous un filet à 53 px.
+- **Chez nous** : garder le cadre en dégradé pour la lettre de relance et l'ombre décalée pour la livraison, en y ajoutant l'ombre de contact du kit. Chiffre `54 210,36 €` à 70 px ou plus, centimes et unité en retrait. Trois documents, trois pieds différents : les semaines sous la courbe de banque, un filet et les pièces citées sous la lettre, un total sous les factures.
 
 ### Gestes signature
 
