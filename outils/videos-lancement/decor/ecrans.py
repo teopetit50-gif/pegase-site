@@ -1,5 +1,5 @@
 """Film 1 : les appareils qu'on interroge avant Omega, à la place de la personne filmée de la référence. Pièce sombre, lumière chaude.
-usage : venv/bin/python ecrans.py <une|tel|portable> <dossier des écrans (ecrans.cjs)> <dossier de sortie> [--essai]
+usage : venv/bin/python ecrans.py <une|tel|portable|carton> <dossier des écrans (ecrans.cjs)> <dossier de sortie> [--essai]
 Matière première CC0 (Poly Haven, python3 polyhaven.py modele … objets) : potted_plant_02, potted_plant_04, desk_lamp_arm_01."""
 import sys, math, pathlib, time, os
 import numpy as np, bpy
@@ -52,9 +52,19 @@ if QUOI == "portable":
     for p, r, f in (((-.42, 1.40, .475), .055, 26), ((.30, 1.45, .40), .070, 24)):
         bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=p); o = bpy.context.object; o.data.materials.append(D.uni("#ffdcae", .5, f * .22)); bpy.ops.object.shade_smooth(); s = bpy.data.lights.new("l", "POINT"); s.energy = f * .55; s.shadow_soft_size = r * 1.1; s.color = lin("#ffb06a"); q = bpy.data.objects.new("l", s); OBJ.link(q); q.location = p; o.visible_shadow = False
     aire((-.9, .5, .75), (0, 0, .1), .5, .4, 13, "#ffb07a"); aire((.9, .3, .6), (0, 0, .1), .3, .5, 8, "#ff9a60"); aire((0, -.8, .9), (0, 0, .1), .8, .4, 2.0, "#ffd2ac"); camera((.10, -.66, .235), (.0, .06, .122), 50, (0, .10, .12), 4.2); L, H = 1836, 1032
+if QUOI == "carton":   # l'objet en relief qui dépasse de la fiche de stock : dessus clair, flancs orange
+    sc.render.film_transparent = True; monde("#fff1e6", .40); g = D.groupe(0, 0, 0, 34); W, P, H = .30, .30, .20
+    flanc, clair, ruban = D.uni("#ff7a2b", .5), D.uni("#ffffff", .5), D.uni("#ff6a14", .4)
+    b(0, 0, H / 2, W, P, H, flanc, parent=g, arr=.012)
+    for s_ in (-1, 1): b(s_ * W / 4, 0, H + .006, W / 2 - .003, P + .008, .014, clair, parent=g, arr=.005)
+    b(0, 0, H + .0145, .052, P + .012, .004, ruban, parent=g, arr=.0015)
+    for s_ in (-1, 1): b(0, s_ * (P / 2 + .0025), H - .030, .052, .004, .078, ruban, parent=g, arr=.0015)
+    b(.082, -P / 2 - .002, .062, .084, .003, .062, clair, parent=g, arr=.001)
+    for i, l_ in enumerate((.060, .044, .052)): b(.082 - (.060 - l_) / 2, -P / 2 - .0042, .078 - i * .015, l_, .001, .006, ruban, parent=g, arr=0)
+    aire((-.7, -.9, 1.3), (0, 0, .1), .8, .8, 40, "#fff6ee"); aire((1.1, -.2, .7), (0, 0, .1), .5, .7, 5, "#ffd9bd"); camera((0, -1.55, 1.02), (0, 0, .098), 85); L, H = 900, 760
 sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"; k = float(os.environ.get("ECHELLE", .5 if essai else 1)); sc.render.resolution_x, sc.render.resolution_y = int(L * k), int(H * k); sc.cycles.samples = 48 if essai else 130; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = .015; sc.cycles.use_denoising = True; sc.cycles.max_bounces = 7; sc.cycles.sample_clamp_indirect = 3
 sc.view_settings.view_transform = "Raw"; sc.render.image_settings.file_format = "OPEN_EXR"; sc.render.image_settings.color_mode = "RGBA"; sc.render.image_settings.color_depth = "16"; OUT.mkdir(parents=True, exist_ok=True); sc.render.filepath = str(OUT / f"{QUOI}.exr"); bpy.ops.render.render(write_still=True)
 im = bpy.data.images.load(sc.render.filepath); im.colorspace_settings.name = "Non-Color"; a = np.empty(len(im.pixels), np.float32); im.pixels.foreach_get(a); a = a.reshape(im.size[1], im.size[0], 4)[::-1]; pathlib.Path(sc.render.filepath).unlink()
 al = np.clip(a[..., 3:], 0, 1); x = np.maximum(a[..., :3] / np.maximum(al, 1e-4), 0); p = x.max(-1, keepdims=True); q = np.where(p < .7, p, 1 - .09 / (p + .3 - .7)); y = x * q / np.maximum(p, 1e-6); g = 1 - 1 / (.18 * np.maximum(p - q, 0) + 1); y = y * (1 - g) + q * g; y = np.where(y <= .0031308, y * 12.92, 1.055 * np.maximum(y, 1e-9) ** (1 / 2.4) - .055)
 from PIL import Image
-v = np.concatenate([y, al], -1) if QUOI == "une" else y; Image.fromarray((np.clip(v, 0, 1) * 255 + .5).astype(np.uint8)).save(OUT / f"{QUOI}.png"); print(f"{QUOI} : {time.time() - t0:.0f} s")
+v = np.concatenate([y, al], -1) if QUOI in ("une", "carton") else y; Image.fromarray((np.clip(v, 0, 1) * 255 + .5).astype(np.uint8)).save(OUT / f"{QUOI}.png"); print(f"{QUOI} : {time.time() - t0:.0f} s")
