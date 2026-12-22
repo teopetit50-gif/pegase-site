@@ -34,11 +34,13 @@ captures** des panneaux de l'accueil (`vues.mjs`).
 personne qui explique, dans un carré posé **sur** l'écran. La place est prête
 dans la leçon, et sur un tableau de bord entier (écran `visite`) :
 
-    VISAGE=chemin/de/la/photo.jpg SORTIE=/un/dossier/ailleurs node outils/ecrans-formation/rendre.mjs lecon visite
+    VISAGE=outils/ecrans-formation/visages/a.jpg SORTIE=/un/dossier/ailleurs node outils/ecrans-formation/rendre.mjs lecon visite
 
-Sans `VISAGE`, le carré n'est pas dessiné et `visite` n'est pas rendu. Le
-visage doit venir de Muse (Meta) ; il n'est pas encore choisi. Un visage
-fabriqué ne se présente jamais comme quelqu'un de l'équipe.
+Sans `VISAGE`, le carré n'est pas dessiné et `visite` n'est pas rendu. Trois
+visages d'exemple sont dans `visages/`, libres de droits (Pexels, voir
+`CREDITS.txt`) ; Teo n'a pas encore choisi. Il a écarté les visages fabriqués
+par une IA (« mal faits »). Une personne d'une banque d'images ne se présente
+jamais comme quelqu'un de l'équipe.
 
 Trois règles à tenir :
 
