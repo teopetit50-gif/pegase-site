@@ -44,7 +44,7 @@ export const Recherche: React.FC = () => {
       <div style={{ position: "absolute", left: mix(g[0] + g[2] / 2 - 54, xc, pr(t, 7.06, 7.3)), top: 540 - 46 * e, width: 5.5 * e, height: 92 * e, borderRadius: 3, background: ROUGE, opacity: (clig ? 1 : 0) * pr(t, 7.06, 7.12, lin) }} />
     </div></Entre>
     <Entre de={7.34} a={8.9}><div style={{ position: "absolute", inset: 0, opacity: 1 - pr(t, 8.6, 8.74, lin) }}><Numero /></div></Entre>
-    <Entre de={8.92} a={11.02}><Carrousel g={g} /></Entre>
+    <Entre de={8.92} a={11.3}><Carrousel g={g} /></Entre>
   </AbsoluteFill>);
 };
 const Numero: React.FC = () => { const t = useT(), u = pr(t, 7.72, 7.98, E.recul), T = 28, w = T * 0.8, txt = "22 H 47 · FICHIER N° ", y = 396 - pr(t, 7.4, 8.6, lin) * 3;
@@ -56,10 +56,11 @@ const T6 = 46, G6 = "Tout est", D6 = "éparpillé.", S6 = "Et c’est vous qui f
 export const VIDE = (() => { const f = () => 960 + ((mesure(G7, STY).w - mesure(D7, STY).w) * T7) / 2; return { cx: f }; })();
 const Carrousel: React.FC<{ g: number[] }> = ({ g }) => {
   const t = useT(), w6g = mesure(G6, STY).w * T6, w6d = mesure(D6, STY).w * T6, c6 = 960 + (w6g - w6d) / 2, c7 = VIDE.cx(), z = 1 + 0.03 * pr(t, 9.0, 10.1, lin);
-  const q = t < 10 ? [mix(g[0], c6, pr(t, 8.9, 9.1, E.doux)), g[2], g[3]] : suit(t, [[10.0, c6, 330, 94], [10.1, mix(c6, c7, 0.45), 200, 90], [10.2, c7, 136, 90], [10.35, c7, 146, 96], [10.6, c7, 162, 101], [10.8, c7, 164, 102], [11.02, c7 - 4, 172, 106]]);
+  const q = t < 10 ? [mix(g[0], c6, pr(t, 8.9, 9.1, E.doux)), g[2], g[3]] : suit(t, [[10.0, c6, 330, 94], [10.1, mix(c6, c7, 0.45), 200, 90], [10.2, c7, 136, 90], [10.35, c7, 146, 96], [10.6, c7, 162, 101], [10.8, c7, 164, 102], [11.3, 928, 192, 115]]);
   const noir = pr(t, 8.92, 9.06, lin) * (1 - pr(t, 10.04, 10.2, lin)), defil = (t - 8.9) * 150 + 40 * pr(t, 8.9, 9.6), vide = pr(t, 10.1, 10.36), h = q[2], bord = 5.5, esp = 26, lm = 78, pas = lm + esp;
   const flotte = (k: number) => Math.sin(t * 3.1 + k * 0.9) * 5.5 * pr(t, 10.5, 10.9, lin), x6g = q[0] - 330 / 2 * 1 - 14 - w6g;
-  const mots = (txt: string, x: number, cote: -1 | 1) => { const m = mesure(txt, STY), l = [...txt], mot = l.map((_, i) => txt.slice(0, i).split(" ").length); return <Phrase txt={txt} x={x} y={541} taille={T7} couleur={C.encre} {...STY} anim={(i) => { const d = cote < 0 ? 1 - m.x[i] / m.w : m.x[i] / m.w, u = pr(t, 10.06 + d * 0.2, 10.36 + d * 0.2), s = pr(t, 11.0, 11.2, lin); return { o: Math.min(1, u * 1.3) * (1 - s), y: (1 - u) * (cote < 0 ? -0.35 : 0.35) + flotte(mot[i] + (cote > 0 ? 6 : 0)) / T7, flou: (1 - u) * 0.1 + s * 0.24 }; }} />; };
+  const glisse = t > 10.8 ? q[0] - c7 : 0;
+  const mots = (txt: string, x: number, cote: -1 | 1) => { const m = mesure(txt, STY), l = [...txt], mot = l.map((_, i) => txt.slice(0, i).split(" ").length); return <Phrase txt={txt} x={x + glisse} y={541} taille={T7} couleur={C.encre} {...STY} anim={(i) => { const d = cote < 0 ? 1 - m.x[i] / m.w : m.x[i] / m.w, u = pr(t, 10.06 + d * 0.2, 10.36 + d * 0.2), s = pr(t, 11.02, 11.22, lin); return { o: Math.min(1, u * 1.3) * (1 - s), y: (1 - u) * (cote < 0 ? -0.35 : 0.35) + flotte(mot[i] + (cote > 0 ? 6 : 0)) / T7, flou: (1 - u) * 0.1 + s * 0.24 }; }} />; };
   return (<AbsoluteFill style={{ transform: t < 10.05 ? `scale(${z})` : `scale(${mix(1.03, 1.0, pr(t, 10.0, 10.3)) + 0.03 * pr(t, 10.3, 11.1, lin)})`, transformOrigin: "960px 540px" }}>
     {t > 9.02 && t < 10.4 ? <>
       <Phrase txt={G6} x={x6g} y={541} taille={T6} couleur={C.encre} {...STY} anim={puis(entre(t, 9.04, { cad: 0.012, d: 0.3, dy: 0.2 }), (i) => { const u = pr(t, 10.0 + (G6.length - i) * 0.007, 10.14 + (G6.length - i) * 0.007, E.sortie); return { o: 1 - u, y: u * 0.4, flou: u * 0.12 }; })} />

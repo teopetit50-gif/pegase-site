@@ -90,7 +90,7 @@ haut = ss(haut * (1 + bruit(5) * .14 + bruit(22) * .14), .42, .70)
 A2 = np.maximum(bord, haut)[..., None]; ST = np.concatenate([sg * al + hexa("#eeebdf") * (1 - al), A2], -1)
 
 im = lambda a, m: Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8), m)
-im(ciel, "RGB").save(d / "film-ciel.webp", quality=92, method=5); im(tr, "RGB").save(d / "film-ciel-trame.webp", quality=88, method=5)
+# le ciel vient de cumulus.py, à lancer ensuite
 im(SA, "RGBA").save(d / "film-sol.webp", quality=90, method=5); im(ST, "RGBA").save(d / "film-sol-trame.webp", quality=88, method=5)
 def ecran(c, s):
     a = np.asarray(Image.fromarray((np.clip(c, 0, 1) * 255).astype(np.uint8))).astype(np.float32) / 255; o = a * (1 - s[..., 3:]) + s[..., :3] * s[..., 3:]

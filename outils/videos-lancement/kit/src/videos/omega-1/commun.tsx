@@ -114,10 +114,11 @@ export const Bulle: React.FC<{ de: number; a?: number; x: number; y: number; w: 
   </div>);
 };
 /** Curseur noir bordé de blanc. `cles` : [[instant, x, y], …] = pointe du curseur. */
-export const Pointeur: React.FC<{ cles: number[][]; de?: number; a?: number; clics?: number[]; taille?: number; anneau?: string; rAnneau?: number }> = ({ cles, de = cles[0][0], a = 1e9, clics = [], taille = 50, anneau, rAnneau = 46 }) => {
-  const t = useT(), c = useCharte().clic, [x, y] = suit(t, cles), v = vitesse(t, cles), o = pr(t, de, de + 0.12, lin) * (1 - pr(t, a, a + 0.15, lin)), col = anneau ?? c; if (o <= 0) return null;
-  const appui = clics.reduce((m, k) => Math.max(m, t < k ? pr(t, k - 0.1, k, lin) : 1 - pr(t, k, k + 0.22)), 0), vit = Math.hypot(v[0], v[1]);
+export const Pointeur: React.FC<{ cles: number[][]; de?: number; a?: number; clics?: number[]; taille?: number; tailles?: number[][]; /** cercle rose qui reste posé sous la pointe, de … à … */ tenus?: number[][]; anneau?: string; rAnneau?: number }> = ({ cles, de = cles[0][0], a = 1e9, clics = [], tenus = [], taille: taille0 = 50, tailles, anneau, rAnneau = 46 }) => {
+  const t = useT(), taille = tailles ? suit(t, tailles)[0] : taille0, c = useCharte().clic, [x, y] = suit(t, cles), v = vitesse(t, cles), o = pr(t, de, de + 0.12, lin) * (1 - pr(t, a, a + 0.15, lin)), col = anneau ?? c; if (o <= 0) return null;
+  const appui = [...clics, ...tenus.map((k) => k[0])].reduce((m, k) => Math.max(m, t < k ? pr(t, k - 0.1, k, lin) : 1 - pr(t, k, k + 0.22)), 0), vit = Math.hypot(v[0], v[1]);
   return (<>
+    {tenus.map(([k, q]) => { const u = pr(t, k, k + 0.3), w = pr(t, q - 0.14, q, lin), b = 0.5 + 0.5 * Math.sin((t - k) * 6.5); return u > 0 && w < 1 ? <div key={k} style={{ position: "absolute", left: x - rAnneau, top: y - rAnneau, width: 2 * rAnneau, height: 2 * rAnneau, borderRadius: 999, transform: `scale(${mix(0.35, 1.05 + 0.05 * b, u)})`, background: alpha(col, 0.1), border: `2px solid ${alpha(col, 0.55)}`, boxShadow: `0 0 0 ${9 + 4 * b}px ${alpha(col, 0.1)}`, opacity: Math.min(1, u * 1.5) * (1 - w), boxSizing: "border-box" }} /> : null; })}
     {clics.map((k) => { const u = pr(t, k, k + 0.42); return u > 0 && u < 1 ? <div key={k} style={{ position: "absolute", left: x - rAnneau, top: y - rAnneau, width: 2 * rAnneau, height: 2 * rAnneau, borderRadius: 999, transform: `scale(${mix(0.35, 1.1, u)})`, background: anneau ? "rgba(255,255,255,.12)" : alpha(col, 0.13), border: `2px solid ${anneau ?? alpha(col, 0.75)}`, boxShadow: anneau ? undefined : `0 0 0 14px ${alpha(col, 0.06)}`, opacity: 1 - u * u }} /> : null; })}
     <svg viewBox="0 0 24 24" style={{ position: "absolute", left: x - taille * 0.18, top: y - taille * 0.12, width: taille, height: taille, opacity: o, overflow: "visible", transform: `scale(${1 - 0.14 * appui})`, transformOrigin: "18% 12%", filter: `${vit > 9 ? `blur(${Math.min(5, vit * 0.09)}px) ` : ""}drop-shadow(0 4px 5px rgba(0,0,0,.25))` }}>
       <path d="M4.300 2.700 L4.300 18.900 L8 15.400 L10.700 21.300 L13.900 19.900 L11.300 14.100 L16.600 13.700 Z" fill="#0b0b0c" stroke="#fff" strokeWidth="1.45" strokeLinejoin="round" /></svg></>);
@@ -134,19 +135,20 @@ export const Roule: React.FC<{ v: (t: number) => number; n: number; taille: numb
 };
 
 /* ---------- Le titre des plans de démonstration : la pilule reste, les mots changent autour d'elle ---------- */
-export type Etape = { de: number; avant?: string; apres?: string; w: number; contenu: React.ReactNode };
+export type Etape = { de: number; avant?: string; apres?: string; w: number; contenu: React.ReactNode; /** même contenu que l'étape d'avant : il ne bouge pas */ garde?: boolean; /** bloc dessiné à la main, à gauche de la pilule */ bloc?: { w: number; rendu: (x0: number, de: number) => React.ReactNode } };
+/** Titres des plans de démonstration : plus gras et plus serrés que les phrases sur le ciel. */ const GT = { graisse: 650, chasse: -0.053 };
 export const TitrePilule: React.FC<{ etapes: Etape[]; fin?: number; y?: number; taille?: number; h?: number; cx?: number; couleur?: string; couper?: (x: number) => string; marge?: number }> = ({ etapes, fin = 1e9, y = 125, taille = 59, h = 76, cx = 960, couleur = "#fff", couper, marge = 0.24 }) => {
   const t = useT(), g = marge * taille;
-  const geo = etapes.map((e) => { const wa = e.avant ? mesure(e.avant).w * taille : 0, wb = e.apres ? mesure(e.apres).w * taille : 0, tot = wa + (wa ? g : 0) + e.w + (wb ? g : 0) + wb, x0 = cx - tot / 2; return { xa: x0, xp: x0 + (wa ? wa + g : 0), xb: x0 + tot - wb }; });
+  const geo = etapes.map((e) => { const wa = e.bloc ? e.bloc.w : e.avant ? mesure(e.avant, GT).w * taille : 0, wb = e.apres ? mesure(e.apres, GT).w * taille : 0, tot = wa + (wa ? g : 0) + e.w + (wb ? g : 0) + wb, x0 = cx - tot / 2; return { xa: x0, xp: x0 + (wa ? wa + g : 0), xb: x0 + tot - wb }; });
   const px = suit(t, etapes.flatMap((e, i) => (i ? [[e.de, geo[i - 1].xp, etapes[i - 1].w], [e.de + 0.34, geo[i].xp, e.w]] : [[e.de, geo[0].xp, e.w]])));
   const n0 = pr(t, etapes[0].de + 0.06, etapes[0].de + 0.4), s = pr(t, fin, fin + 0.2, E.sortie), ombre = couleur === "#fff" ? "0 3px 16px rgba(20,40,55,.22)" : undefined;
   return (<>
-    {etapes.map((e, i) => { const suiv = etapes[i + 1]?.de ?? fin; if (t < e.de || t > suiv + 0.5) return null; const an = puis(entre(t, i ? e.de + 0.14 : e.de, { cad: 0.014, d: 0.34 }), sort(t, suiv, { cad: 0.007, d: 0.17 })), nb = e.avant ? e.avant.length + 3 : 2, col = (x0: number, txt: string): Anim => (k, n, x) => ({ ...an(k, n, x), c: couper ? couper(x0 + mesure(txt).x[k] * taille) : undefined });
-      const an2: Anim = puis(entre(t, (i ? e.de + 0.14 : e.de) + nb * 0.014, { cad: 0.014, d: 0.34 }), sort(t, suiv + 0.03, { cad: 0.007, d: 0.17 }));
-      return (<React.Fragment key={i}>{e.avant ? <Phrase txt={e.avant} x={geo[i].xa} y={y} taille={taille} couleur={couleur} ombre={ombre} anim={col(geo[i].xa, e.avant)} /> : null}
-        {e.apres ? <Phrase txt={e.apres} x={geo[i].xb} y={y} taille={taille} couleur={couleur} ombre={ombre} anim={an2} /> : null}</React.Fragment>); })}
+    {etapes.map((e, i) => { const suiv = etapes[i + 1]?.de ?? fin; if (t < e.de || t > suiv + 0.5) return null; const an = puis(entre(t, i ? e.de + 0.14 : e.de, { cad: 0.012, d: 0.3 }), sort(t, suiv - 0.03, { cad: 0.004, d: 0.15 })), nb = e.avant ? e.avant.length + 3 : 2, col = (x0: number, txt: string): Anim => (k, n, x) => ({ ...an(k, n, x), c: couper ? couper(x0 + mesure(txt, GT).x[k] * taille) : undefined });
+      const an2: Anim = puis(entre(t, (i ? e.de + 0.14 : e.de) + nb * 0.011, { cad: 0.012, d: 0.3 }), sort(t, suiv, { cad: 0.004, d: 0.15 }));
+      return (<React.Fragment key={i}>{e.bloc ? e.bloc.rendu(geo[i].xa, e.de) : null}{e.avant ? <Phrase txt={e.avant} x={geo[i].xa} y={y} taille={taille} {...GT} couleur={couleur} ombre={ombre} anim={col(geo[i].xa, e.avant)} /> : null}
+        {e.apres ? <Phrase txt={e.apres} x={geo[i].xb} y={y} taille={taille} {...GT} couleur={couleur} ombre={ombre} anim={an2} /> : null}</React.Fragment>); })}
     {n0 > 0 && s < 1 ? <div style={{ position: "absolute", left: px[0], top: y - h / 2 - 1, width: px[1], height: h, borderRadius: h / 2, background: "#fff", boxShadow: ombrePilule, overflow: "hidden", opacity: Math.min(1, n0 * 1.8) * (1 - s), transform: `translateY(${(1 - n0) * 30}px) scale(${mix(0.7, 1, n0)})`, filter: flou((1 - n0) * 8 + s * 8) }}>
-      {etapes.map((e, i) => { const suiv = etapes[i + 1]?.de ?? 1e9, u = pr(t, e.de + (i ? 0.12 : 0.1), e.de + (i ? 0.46 : 0.42)), v = pr(t, suiv - 0.02, suiv + 0.16, E.sortie); if (t < e.de || v >= 1) return null;
+      {etapes.map((e, i) => { const s1 = etapes[i + 1], suiv = s1?.de ?? 1e9, u = e.garde ? 1 : pr(t, e.de + (i ? 0.12 : 0.1), e.de + (i ? 0.46 : 0.42)), v = s1?.garde ? (t >= suiv ? 1 : 0) : pr(t, suiv - 0.02, suiv + 0.16, E.sortie); if (t < e.de || v >= 1) return null;
         return <div key={i} style={{ position: "absolute", left: 0, top: 0, width: e.w, height: h, display: "flex", alignItems: "center", justifyContent: "center", gap: h * 0.17, fontFamily: GEIST, fontWeight: 600, fontSize: taille * 0.68, letterSpacing: "-0.04em", color: "#101012", whiteSpace: "nowrap", transform: `translateY(${(1 - u) * h * 0.8 - v * h * 0.8}px)`, opacity: Math.min(1, u * 1.5) * (1 - v), filter: flou((1 - u) * 6 + v * 6) }}>{e.contenu}</div>; })}
     </div> : null}
   </>);
