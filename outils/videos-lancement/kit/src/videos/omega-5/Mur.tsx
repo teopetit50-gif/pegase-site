@@ -12,7 +12,7 @@ export const Ouverture: React.FC = () => {
   const t = useT(), jour = q(t, 5.4, 0.9, E.doux), o = 1 - q(t, 6.46, 0.12, (x) => x), L1 = ["Un ", "logiciel ", "standard ", "est ", "fait ", "pour ", "tout ", "le ", "monde."], ombre = "0 0 26px rgba(249,247,245,.95), 0 0 60px rgba(249,247,245,.8)";
   return (<AbsoluteFill style={{ opacity: o }}>
     <Suite nom="ouverture" n={t * 60} max={N_OUV} />
-    <AbsoluteFill style={{ opacity: 1 - jour, background: t < 2.7 ? "radial-gradient(62% 78% at 100% 0%, #fdfcfb 0%, rgba(252,251,250,.86) 34%, rgba(252,251,250,0) 100%), linear-gradient(0deg,rgba(248,246,244,.96) 0%,rgba(248,246,244,.86) 20%,rgba(248,246,244,0) 50%)" : "linear-gradient(90deg,rgba(248,246,244,.95) 0%,rgba(248,246,244,.84) 30%,rgba(248,246,244,0) 58%)" }} />
+    <AbsoluteFill style={{ opacity: 1 - jour, background: t < 2.7 ? "linear-gradient(225deg,#fdfcfb 0%,#fdfcfb 16%,rgba(252,251,250,.9) 21%,rgba(252,251,250,.34) 29%,rgba(252,251,250,0) 40%), linear-gradient(0deg,rgba(248,246,244,.96) 0%,rgba(248,246,244,.86) 20%,rgba(248,246,244,0) 50%)" : "linear-gradient(90deg,rgba(248,246,244,.95) 0%,rgba(248,246,244,.84) 30%,rgba(248,246,244,0) 58%)" }} />
     {t < 2.7 ? <Phrase x={960} cap={884} taille={58} ombre={ombre} mots={L1.map((m, i) => ({ t: m, de: 0.35 + i * 0.133 }))} /> : <>
       <Phrase x={120} cap={404} taille={104} aligne="left" ombre={ombre} mots={[{ t: "Donc ", de: 2.84, a: 4.98 }, { t: "jamais", de: 2.97, a: 5.01 }]} />
       <Phrase x={120} cap={520} taille={104} aligne="left" ombre={ombre} mots={[{ t: "vraiment ", de: 3.42, a: 5.04 }]} />
