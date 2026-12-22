@@ -1,5 +1,7 @@
 # Cinq nouvelles vidéos : les références retenues
 
+> **Avis de Teo, 22/12/2026 : seule la vidéo 6 (Dayflow) est validée.** Il rejette les références 7, 8, 9 et 10 : « trop IA », « mal fait », « jeux vidéo ». Ne rien produire dans leur style. La raison, le tri à appliquer et les quatre remplaçantes proposées sont dans [`gout-de-teo.md`](gout-de-teo.md). Les sections 7 à 10 ci-dessous restent pour leurs mesures de mouvement, pas pour leur style.
+
 Deuxième version du 22/12/2026. Choisies parmi les 181 vidéos du [`catalogue.md`](catalogue.md). Ce fichier se suffit : il donne pour chaque référence l'adresse, la commande, la charte mesurée, les gestes, **les transitions image par image**, le rythme et une histoire neuve. Le `../BRIEF.md` reste la règle commune.
 
 | N° | Référence | Style en trois mots | Notre histoire | Note |
