@@ -71,7 +71,7 @@ void main(){
   else { c = mix(mat, teinte, teinteA); if(artA<=0.) c=teinte; c = mix(c, vec3(1.), voile); a=corps; }
   c = eclaire(c, vW, lum); c *= jour;
   if(filetA>0.){ float fx = 1.-smoothstep(-w,w, (p.x+T.x*.5)-filet.x); c=mix(c, filet.yzw, fx*filetA); a=max(a,fx*filetA); }
-  if(aCont==1){ vec2 q=mix(cCad.xy,cCad.zw,uv); vec4 k = cFlou>0. ? textureLod(contenu,q,cFlou) : texture(contenu,q,-.35); if(aCont2==1){ vec4 k2=cFlou>0.?textureLod(contenu2,q,cFlou):texture(contenu2,q,-.35); k=mix(k,k2,mix2);} k*=cA; k.rgb = mix(k.rgb, eclaire(k.rgb/max(k.a,.001), vW, lum*.7)*k.a, step(.001,k.a)); c = k.rgb*jour + c*(1.-k.a); a = k.a + a*(1.-k.a); }
+  if(aCont==1){ vec2 q=mix(cCad.xy,cCad.zw,uv); vec4 k = cFlou>0. ? textureLod(contenu,q,cFlou) : texture(contenu,q,-.35); if(aCont2==1){ vec4 k2=cFlou>0.?textureLod(contenu2,q,cFlou):texture(contenu2,q,-.35); k=mix(k,k2,mix2);} k*=cA; k.rgb = mix(k.rgb, eclaire(k.rgb/max(k.a,.001), vW, lum*.7)*k.a, step(.001,k.a)); float a0=a; a = k.a + a0*(1.-k.a); c = (k.rgb*jour + c*a0*(1.-k.a))/max(a,.001); }
   /* reflet doux en travers, puis filet de lumière sur l'arête */
   float rf = exp(-pow((uv.x*.8+uv.y*.35-refl.x)*4.2,2.))*refl.y; c += (1.-c)*rf; 
   float li = exp(-pow((d+1.1*max(1.,w))/max(.9,w*1.1),2.))*lisere*(.65+.35*smoothstep(-.5,.5,p.y/T.y)); c = mix(c, vec3(1.), li); a=max(a, li);
