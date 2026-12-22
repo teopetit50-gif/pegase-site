@@ -1,4 +1,4 @@
-import { ArrowUp, CalendarDays, Check, FileSpreadsheet, FileText, Landmark, type LucideIcon, Package, Plus, Sparkles, Truck, Upload } from "lucide-react";
+import { ArrowUp, CalendarDays, FileSpreadsheet, FileText, Landmark, type LucideIcon, Package, Plus, Sparkles, Truck, Upload } from "lucide-react";
 import React from "react";
 import { AbsoluteFill, staticFile } from "remotion";
 import { Boule, Bouton, Cam, Grain, Ligne, Main, MotLumiere, Onde, texte, Titre, Verre } from "../kit/Nuit";
@@ -8,9 +8,8 @@ import { AvecCharte, GEIST, Plan } from "../kit/theme";
 /**
  * FILM 4, « IL COMPREND VOTRE ENTREPRISE ». Chaque plan suit un plan précis de la vidéo donnée par Teo (Evey : l'instant est noté à côté) :
  * place, lumière et mouvement viennent d'elle. Ce qui se lit suit la règle « une seule chose à lire » (FINITIONS.md) : une carte,
- * trois lignes au plus, une seule couleur, un seul bouton, 34 px au moins. Les cartes des plans 6, 7, 12, 13, 16 à 19 et 21 partent de
- * six composants 21st.dev dont le code a été lu (23792, 38984, 7714, 43111, 641, 34745) ; leurs mesures sont au-dessus du plan, avec les
- * nôtres. Les autres plans (1, 8, 10, 11, 15, 20) n'en ont pas : ils suivent un instant de film, noté lui aussi.
+ * trois lignes au plus, une seule couleur, un seul bouton, 34 px au moins. Chaque carte s'appuie sur un composant 21st.dev dont le code a été
+ * lu ; son numéro et ses mesures sont au-dessus du plan. Seuls les plans 1 et 11 n'en ont pas : la vidéo suivie donne tout.
  * UN SEUL FIL : un devis demande 24 cartouches, il en reste 12, 200 arrivent jeudi. Données : la page Gestion du site
  * (components/gestion/visuels.tsx : D-0314, BC-0119, F-2053, F-2048, BL-0871, planning de la semaine du 23 novembre 2026).
  */
@@ -45,16 +44,16 @@ const Six = () => (<><Onde rampe="coin" angle={128} amp={0.045} phase={1.8} /><V
   <Gros t={66} style={abs(64, 54)}>Vos règles</Gros>
   {REGLES.map(([g, d], i) => <Ligne key={g} style={{ ...abs(44, 186 + i * 182, 1364, 160), borderRadius: 34, padding: "0 44px", justifyContent: "space-between", background: i ? undefined : VIOLET, boxShadow: i ? "inset 0 0 0 2px rgba(255,255,255,.1)" : "0 30px 70px rgba(70,56,240,.4)" }}><Gros t={52} c={i ? "#a5a6b6" : "#fff"}>{g}</Gros><Gros t={44} c={i ? "#74758a" : "rgba(255,255,255,.82)"}>{d}</Gros></Ligne>)}</Verre></>);
 
-/* ═══ 10,8 s ═══ ce qu'il lit. 21st.dev 38984 (ligne : haut 36, angle 8, texte 13), × 4, texte × 5 : une ligne prise, les autres s'effacent ; la ligne prise dépasse de la carte */
+/* ═══ 10,8 s ═══ ce qu'il lit. 21st.dev 38984 (ligne : haut 36, angle 8, texte 13), × 4, texte × 5,8 : une ligne prise, les autres s'effacent ; la ligne prise dépasse de la carte */
 const Sept = () => (<><Onde rampe="nuit2" amp={0.075} phase={3.4} decale={0.16} /><Verre x={420} y={96} w={1080} h={1130} r={74} cadre={26} fond="linear-gradient(180deg,#131117 0%,#141319 40%,rgba(20,27,52,.93) 66%,rgba(40,40,52,.8) 84%,rgba(140,96,26,.62) 100%)">
   <div style={abs(20, -20, 940, 940, { background: "radial-gradient(50% 50% at 50% 50%,transparent 78%,rgba(190,212,190,.46) 88%,rgba(236,206,120,.14) 94%,transparent 99%)", filter: "blur(12px)", maskImage: "conic-gradient(from 100deg at 50% 50%,transparent 0deg,#000 26deg,#000 52deg,transparent 92deg)" })} />
   <Gros t={66} style={abs(56, 56)}>Ce qu’il lit</Gros>
-  {["", "Vos devis", "Vos factures", "Votre stock", "Vos plannings"].map((t, i) => <Gros key={i} t={62} style={{ ...abs(56, 226 + i * 140), opacity: [1, 0.66, 0.44, 0.26, 0.14][i] }}>{t}</Gros>)}</Verre>
-  <div style={abs(372, 312, 1176, 146, { borderRadius: 34, background: VIOLET, boxShadow: "0 34px 80px rgba(60,46,240,.5), inset 0 2px 0 rgba(255,255,255,.22)", padding: "0 0 0 130px", display: "flex", alignItems: "center" })}><Gros t={66}>Vos commandes</Gros></div><Main x={1262} y={398} t={176} /></>);
+  {["", "Vos devis", "Vos factures", "Votre stock", "Vos plannings"].map((t, i) => <Gros key={i} t={76} style={{ ...abs(56, 226 + i * 176), opacity: [1, 0.62, 0.36, 0.13, 0.06][i] }}>{t}</Gros>)}</Verre>
+  <div style={abs(372, 312, 1176, 146, { borderRadius: 34, background: VIOLET, boxShadow: "0 34px 80px rgba(60,46,240,.5), inset 0 2px 0 rgba(255,255,255,.22)", padding: "0 0 0 130px", display: "flex", alignItems: "center" })}><Gros t={76}>Vos commandes</Gros></div><Main x={1262} y={398} t={176} /></>);
 
-/* ═══ 11,3 s ═══ le fichier déposé */
+/* ═══ 11,3 s ═══ le fichier déposé. 21st.dev 47199 (titre 14, précision 12, tuile 40) : une zone en tirets, une tuile, un titre, une précision ; × 4,3 et × 3,3, tuile × 6,4 */
 const Huit = () => (<><Onde rampe="nuit" angle={13} amp={0.045} phase={2.6} decale={0.05} /><Verre x={426} y={170} w={1080} h={734} r={52} cadre={18} tourne="perspective(2400px) rotateY(-3deg) rotateX(1.500deg)">
-  <div style={abs(394, 142, 256, 256, { borderRadius: 64, background: "linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025))", display: "grid", placeItems: "center" })}><Upload size={150} strokeWidth={2.2} color="#fff" style={{ marginLeft: 18 }} /></div>
+  <svg width={1044} height={698} style={abs(0, 0)}><rect x={34} y={34} width={976} height={630} rx={40} fill="none" stroke="rgba(255,255,255,.2)" strokeWidth={3} strokeDasharray="20 18" strokeLinecap="round" /></svg><div style={abs(394, 142, 256, 256, { borderRadius: 64, background: "linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025))", display: "grid", placeItems: "center" })}><Upload size={150} strokeWidth={2.2} color="#fff" style={{ marginLeft: 18 }} /></div>
   <div style={{ ...texte, ...abs(0, 440, 1044), textAlign: "center", fontFamily: GEIST, fontSize: 60, fontWeight: 500, letterSpacing: "-0.04em" }}>Déposez vos fichiers.</div><div style={{ ...texte, ...abs(0, 530, 1044), textAlign: "center", fontFamily: GEIST, fontSize: 40, color: "#9aa0ba" }}>Clients, articles, factures en cours</div></Verre>
   <div style={abs(776, 366, 140, 172, { borderRadius: 18, background: "linear-gradient(180deg,#26d067,#12a94b)", display: "grid", placeItems: "center", transform: "rotate(-7deg)", boxShadow: "0 26px 50px rgba(0,0,0,.4), inset 0 2px 0 rgba(255,255,255,.3)" })}><FileSpreadsheet size={90} color="#fff" strokeWidth={1.7} /></div><Main x={806} y={478} t={164} saisit /></>);
 
@@ -65,7 +64,8 @@ const Neuf = () => (<><Onde rampe="ouverture" amp={0.012} phase={0.2} decale={-0
   <Gelule x={212} y={260} w={1496} h={548} fond="linear-gradient(90deg,rgba(50,62,62,.55),rgba(140,84,154,.8) 26%,rgba(196,106,202,.9) 40%,rgba(204,110,208,.9) 58%,rgba(140,100,166,.8) 74%,rgba(44,44,54,.6))" bord={0.34} /><div style={abs(560, 280, 800, 508, { background: "radial-gradient(closest-side,rgba(246,120,240,.75),rgba(206,112,222,.35) 60%,transparent)", filter: "blur(14px)" })} />
   <Boule x={960} y={536} d={366} tour={-60} /><Gelule x={488} y={450} w={944} h={172} fond="linear-gradient(90deg,rgba(150,140,160,.3),rgba(240,120,236,.5) 42%,rgba(232,126,238,.5) 56%,rgba(140,130,160,.26))" flou={26} bord={0.5}><span style={{ ...texte, fontFamily: GEIST, fontSize: 60, fontWeight: 600, letterSpacing: "-0.035em", color: "rgba(255,248,255,.95)", textShadow: "0 2px 18px rgba(130,20,150,.4)" }}>Relier mes données</span></Gelule><Main x={1286} y={546} t={176} teinte="#f1eef8" /></>);
 
-/* ═══ 15,0 s ═══ la phrase à gauche, trois pièces à droite ; celle du milieu porte la couleur, celles d'avant et d'après sortent de l'image */
+/* ═══ 15,0 s ═══ la phrase à gauche, trois pièces à droite ; celle du milieu porte la couleur, celles d'avant et d'après sortent de l'image.
+   21st.dev 1600 (gélule : marge 12, écart 8), × 5,8 et × 4,5 : une icône, un nom, une valeur */
 const PIECES: [string, LucideIcon, string][] = [["Facture", FileText, ""], ["Devis", FileText, "24 cartouches"], ["Stock", Package, "12 cartouches"], ["Commande", Truck, "200 cartouches"], ["Planning", CalendarDays, ""]];
 const Dix = () => (<><Onde rampe="flanc" angle={64} amp={0.03} phase={0.9} />
   {PIECES.map(([n, I, v], i) => { const vif = i === 2, loin = i === 0 || i === 4; return <div key={n} style={abs(vif ? 736 : 806, -64 + i * 244, vif ? 1130 : 1030, 204, { borderRadius: 102, background: vif ? "linear-gradient(96deg,#f4a932,#e08d12)" : "linear-gradient(96deg,rgba(16,17,28,.93),rgba(22,26,46,.86))", boxShadow: vif ? "0 40px 90px rgba(180,100,0,.45), inset 0 2px 1px rgba(255,240,200,.7)" : "inset 0 0 0 2px rgba(255,255,255,.1)", opacity: loin ? 0.5 : 1, display: "flex", alignItems: "center", gap: 36, padding: "0 70px" })}><I size={74} strokeWidth={1.6} color={vif ? "#1c1204" : "#9698ab"} /><Gros t={vif ? 66 : 58} c={vif ? "#1c1204" : "#c3c5d4"} style={{ fontWeight: vif ? 500 : 400 }}>{n}</Gros><Gros t={vif ? 56 : 50} c={vif ? "#3b2706" : "#85879a"} style={{ marginLeft: "auto" }}>{v}</Gros></div>; })}
@@ -82,14 +82,16 @@ const Onze = () => { const cw = 430, ch = 262, x0 = 260, y0 = 210; return (<><On
     <div style={{ ...texte, ...abs(x0 + 2 * cw + 36, y0 + ch + 44), fontFamily: GEIST, fontSize: 63, fontWeight: 500, letterSpacing: "-0.045em", lineHeight: 1.12 }}>Il sait qui<br />est là jeudi.</div>
   </div></>); };
 
-/* ═══ 19,0 s ═══ ce qu'il lit. 21st.dev 7714 (marge 24, titre 20, barre 10, écart 6, angle 16), × 2,7, chiffre × 7 : un nom, un grand chiffre, une jauge en dix parts (12 sur un seuil de 40) */
+/* ═══ 19,0 s ═══ le document qu'il lit. Page de 21st.dev 12023 (le texte y est remplacé par des barres arrondies, grises, de longueurs inégales),
+   surlignage de 21st.dev 27942 (fond à 20 %, penché d'un degré) : une seule ligne est écrite, celle qu'il retient */
+const Barres: React.FC<{ y: number; l: number[][]; o?: number }> = ({ y, l, o = 1 }) => <div style={{ ...abs(76, y), opacity: o }}>{l.map((r, i) => <Ligne key={i} g={22} style={{ marginBottom: 30 }}>{r.map((w, k) => <span key={k} style={{ width: w, height: 20, borderRadius: 20, background: "#e5e2ee" }} />)}</Ligne>)}</div>;
 const Douze = () => (<><Onde rampe="nuit" angle={-8} amp={0.05} phase={5.2} />
-  <div style={abs(116, 98, 1688, 884, { borderRadius: 44, overflow: "hidden", boxShadow: "0 40px 90px rgba(0,0,0,.4)" })}><div style={abs(-116, -98, 1920, 1080)}><Paysage nom="vallee" zoom={1.06} nuance="saturate(1.08) brightness(.96) sepia(.08)" /></div><div style={abs(0, 0, 1688, 884, { background: "linear-gradient(180deg,rgba(10,8,30,.05),rgba(10,8,30,.3))" })} /></div>
-  <div style={abs(420, 238, 1080, 604, { borderRadius: 46, background: "#fff", boxShadow: "0 50px 100px rgba(14,10,50,.4)", padding: "58px 64px" })}>
-    <Ligne style={{ justifyContent: "space-between" }}><Gros t={54} c="#17151d" style={{ fontWeight: 500 }}>Cartouche d’encre noire</Gros><Gros t={42} c="#8b8895">Seuil : 40</Gros></Ligne>
-    <Ligne g={26} style={{ alignItems: "baseline", marginTop: 34 }}><Gros t={250} c="#17151d" style={{ fontWeight: 500, letterSpacing: "-0.065em", lineHeight: 1.06 }}>12</Gros><Gros t={54} c="#8b8895">en stock</Gros></Ligne>
-    <Ligne g={16} style={{ marginTop: 42 }}>{Array.from({ length: 10 }, (_, i) => <span key={i} style={{ flex: 1, height: 28, borderRadius: 28, background: i < 3 ? "#6157f6" : "#eceaf3" }} />)}</Ligne></div>
-  <Boule x={392} y={862} d={216} tour={30} net symbole sombre /></>);
+  <div style={abs(116, 98, 1688, 884, { borderRadius: 44, overflow: "hidden", boxShadow: "0 40px 90px rgba(0,0,0,.4)" })}><div style={abs(-116, -98, 1920, 1080)}><Paysage nom="vallee" zoom={1.06} nuance="saturate(1.08) brightness(.96) sepia(.08)" /></div><div style={abs(0, 0, 1688, 884, { background: "linear-gradient(180deg,rgba(10,8,30,.05),rgba(10,8,30,.3))" })} />
+    <div style={abs(344, 92, 1000, 1000, { borderRadius: 40, background: "#fff", boxShadow: "0 50px 100px rgba(14,10,50,.4)" })}>
+      <Gros t={54} c="#8b8895" style={abs(76, 66)}>Commande BC-0119</Gros><Barres y={190} l={[[330, 210], [250, 390]]} />
+      <span style={abs(48, 330, 904, 156, { borderRadius: 26, background: "rgba(97,87,246,.2)", transform: "rotate(-1deg)" })} /><Gros t={76} c="#17151d" style={{ ...abs(76, 362), fontWeight: 500 }}>200 cartouches, jeudi</Gros>
+      <Barres y={556} l={[[420, 180], [260, 300, 120], [360, 230], [200, 340]]} /></div></div>
+  <Boule x={470} y={842} d={230} tour={30} net symbole sombre /></>);
 /* ═══ 22,0 s ═══ sa question, votre réponse, ce qu'il en fait. Place, taille du texte (68 px) et champ d'après Lovable, 14,0 s et 20,3 s ;
    verre et filet de 21st.dev 43111. La seule couleur est sur ce qu'il en fait. */
 const Treize = () => (<><Onde rampe="nuit" angle={-22} amp={0.06} phase={5.2} decale={0.06} />
@@ -101,10 +103,11 @@ const Treize = () => (<><Onde rampe="nuit" angle={-22} amp={0.06} phase={5.2} de
 /* ═══ 24,8 s ═══ */
 const Quatorze = () => (<><Onde rampe="nuit2" amp={0.06} phase={2.1} /><Titre y={484} m={["Puis vous voyez tout."]} /></>);
 
-/* ═══ 26,6 s ═══ le tableau n'est qu'un fond, gris et flou, coupé par l'image ; une ligne en sort, comme dans le film de présentation */
+/* ═══ 26,6 s ═══ le tableau n'est qu'un fond, gris et flou, coupé par l'image ; une ligne en sort, comme dans le film de présentation.
+   Colonnes de 21st.dev 25157 : le nom clair, le détail pâle, le montant à droite en chiffres de même largeur */
 const RANGS = [["Livraison BL-0871", "Lemaire SAS", "38 articles"], ["Facture F-2053", "Roux Conseil", "1 920,00 €"], ["Commande BC-0119", "Papeteries Dumas", "2 496,00 €"], ["", "", ""], ["Facture F-2048", "Bertin & Cie", "1 240,00 €"], ["Facture F-2049", "Roux Conseil", "3 860,40 €"], ["Facture F-2044", "Lemaire SAS", "684,00 €"]];
 const Quinze = () => (<><Onde rampe="nuit2" amp={0.055} phase={3} /><div style={{ position: "absolute", inset: 0, filter: "blur(3.500px)" }}><Verre x={210} y={-90} w={1500} h={1260} r={64} cadre={20}>
-  {RANGS.map((r, i) => <React.Fragment key={i}><div style={abs(0, 60 + i * 164, 1460, 2, { background: "rgba(255,255,255,.07)" })} />{r.map((t, c) => <Gros key={c} t={46} c="#6d6f82" style={{ ...abs([70, 640, 1010][c], 112 + i * 164, c === 2 ? 380 : undefined), textAlign: c === 2 ? "right" : "left" }}>{t}</Gros>)}</React.Fragment>)}</Verre></div>
+  {RANGS.map((r, i) => <React.Fragment key={i}><div style={abs(0, 60 + i * 164, 1460, 2, { background: "rgba(255,255,255,.07)" })} />{r.map((t, c) => <Gros key={c} t={46} c="#6d6f82" style={{ ...abs([70, 640, 1010][c], 112 + i * 164, c === 2 ? 380 : undefined), textAlign: c === 2 ? "right" : "left", fontVariantNumeric: "tabular-nums" }}>{t}</Gros>)}</React.Fragment>)}</Verre></div>
   <div style={abs(110, 466, 1700, 184, { borderRadius: 40, background: VIOLET, boxShadow: "0 44px 100px rgba(60,46,240,.55), inset 0 2px 0 rgba(255,255,255,.24)" })}>{["Devis D-0314", "Bertin & Cie", "1 384,32 €"].map((t, c) => <Gros key={t} t={66} style={{ ...abs([84, 740, 1200][c], 52, c === 2 ? 416 : undefined), textAlign: c === 2 ? "right" : "left", color: c === 1 ? "rgba(255,255,255,.76)" : "#fff" }}>{t}</Gros>)}</div><Main x={620} y={594} t={176} teinte="#f1efff" /></>);
 
 /* ═══ 28,3 s ═══ le devis et où il en est. 21st.dev 7714 encore (grand chiffre, barre en segments), chiffre × 5 ; les segments
@@ -118,11 +121,12 @@ const FondFiche: React.FC<{ d?: number }> = ({ d = 0.1 }) => <Onde rampe="nuit2"
 /** La lumière de l'onde passe devant la fiche, comme dans la vidéo suivie : bleue au milieu, ambre au pied. */
 const Reflet: React.FC<{ k?: number }> = ({ k = 1 }) => <AbsoluteFill style={{ opacity: k, mixBlendMode: "screen", background: "linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(26,44,96,.5) 62%,rgba(60,58,70,.42) 82%,rgba(168,104,14,.62) 100%)" }} />;
 const Seize = () => (<><FondFiche /><Fiche /><Reflet k={0.42} /></>);
-/* ═══ 29,8 s ═══ ce qu'il a compris : deux lignes déjà dites, pâles, la dernière nette (Lovable, 38,1 s) ; coches de 21st.dev 641 (24), × 3,5 */
-const COMPRIS = ["Le devis demande 24 cartouches.", "Il en reste 12 en stock.", "200 arrivent jeudi."];
+/* ═══ 29,8 s ═══ ce qu'il a compris : les phrases montent et s'effacent, la dernière est nette (Lovable, 38,1 s).
+   21st.dev 19160 (« AI Thinking » : un titre avec son signe, le texte dessous, fondu en haut), texte 14 × 5,1 puis × 7,4 */
 const DixSept = () => (<><FondFiche d={0.2} /><Verre x={250} y={-90} w={1420} h={1030} r={74} cadre={22} fond="linear-gradient(180deg,#111015 0%,#131217 46%,rgba(17,21,40,.95) 70%,rgba(24,38,80,.86) 100%)" style={{ background: "linear-gradient(180deg,rgba(214,172,92,.62),rgba(170,196,214,.44) 50%,rgba(180,140,70,.4))" }}>
-  <Ligne g={24} style={abs(76, 176)}><Sparkles size={50} color="#8d8ea2" strokeWidth={1.6} /><Gros t={48} c="#8d8ea2">Ce que l’agent a compris</Gros></Ligne>
-  {COMPRIS.map((t, i) => <Ligne key={t} g={40} style={abs(76, 336 + i * 186)}><span style={{ width: 84, height: 84, borderRadius: 84, display: "grid", placeItems: "center", background: i === 2 ? "#25b45c" : undefined, boxShadow: i === 2 ? "0 0 60px rgba(37,180,92,.5)" : "inset 0 0 0 3px rgba(255,255,255,.16)" }}><Check size={48} color={i === 2 ? "#fff" : "#666879"} strokeWidth={2.4} /></span><Gros t={i === 2 ? 84 : 68} c={i === 2 ? "#fff" : "#6f7184"} style={{ fontWeight: i === 2 ? 500 : 400 }}>{t}</Gros></Ligne>)}</Verre><Reflet k={0.5} /></>);
+  <Ligne g={24} style={abs(84, 172)}><Sparkles size={50} color="#8d8ea2" strokeWidth={1.6} /><Gros t={48} c="#8d8ea2">Ce que l’agent a compris</Gros></Ligne>
+  <Gros t={72} c="#4b4c5d" style={abs(84, 344)}>Le devis demande 24 cartouches.</Gros><Gros t={72} c="#77798d" style={abs(84, 484)}>Il en reste 12 en stock.</Gros>
+  <Gros t={104} style={{ ...abs(80, 646), fontWeight: 500, letterSpacing: "-0.045em" }}>200 arrivent <span style={{ color: "#4be08a" }}>jeudi.</span></Gros></Verre><Reflet k={0.5} /></>);
 /* ═══ 31,4 s ═══ la main sur le seul bouton */
 const DixHuit = () => (<><FondFiche d={0.6} /><Cam cx={1010} cy={452} s={1.42}><Fiche survol /></Cam><Reflet k={0.5} /><Main x={1650} y={326} t={196} /></>);
 
@@ -130,7 +134,7 @@ const DixHuit = () => (<><FondFiche d={0.6} /><Cam cx={1010} cy={452} s={1.42}><
 const Boite: React.FC<{ y: number; h: number; bord: string; halo: string; titre: string; bouton: string; fond: string; encre?: string; children: React.ReactNode }> = ({ y, h, bord, halo, titre, bouton, fond, encre, children }) => <div style={abs(400, y, 1120, h, { borderRadius: 56, padding: "62px 66px", background: "linear-gradient(180deg,#1a181e,#17171f 60%,#1a1d2e)", boxShadow: `0 0 0 3px ${bord}, 0 0 90px ${halo}, 0 60px 120px rgba(0,0,0,.6)` })}><Gros t={68} style={{ fontWeight: 500 }}>{titre}</Gros>{children}<Bouton t={46} h={116} fond={fond} couleur={encre} style={{ position: "absolute", right: 60, bottom: 56, padding: "0 56px", borderRadius: 36, fontFamily: GEIST, letterSpacing: "-0.03em" }}>{bouton}</Bouton></div>;
 const Derriere: React.FC<{ children: React.ReactNode }> = ({ children }) => <><div style={{ position: "absolute", inset: 0, filter: "blur(16px)" }}><FondFiche d={0.4} /><Cam cx={960} cy={540} s={1.3}><Fiche /></Cam></div><AbsoluteFill style={{ background: "rgba(8,8,14,.5)" }} />{children}</>;
 const Dix9 = () => <Derriere><Boite y={260} h={560} bord="#e29a22" halo="rgba(226,154,34,.3)" titre="Relisez avant l’envoi." bouton="Valider" fond={AMBRE} encre="#1d1203"><Gros t={52} c="#a4a3b0" style={{ marginTop: 40, lineHeight: 1.4 }}>Le devis de Bertin & Cie est prêt.<br />Rien ne part sans vous.</Gros></Boite></Derriere>;
-/* ═══ 34,6 s ═══ la main sur une barre, la bulle avec le chiffre (Lovable, 35,6 s) */
+/* ═══ 34,6 s ═══ la main sur une barre, la bulle avec le chiffre (Lovable, 35,6 s). Bulle et barres de 21st.dev 47763 (texte 12, angle 8), × 4,3 et × 6,5 */
 const Vingt = () => (<><FondFiche /><Verre x={230} y={-100} w={1460} h={1050} r={74} cadre={22} fond="linear-gradient(180deg,#111015 0%,#131217 46%,rgba(17,21,40,.95) 70%,rgba(24,38,80,.86) 100%)">
   <Gros t={48} c="#8d8ea2" style={abs(80, 160)}>Cartouche d’encre noire</Gros><div style={abs(80, 868, 1256, 2, { background: "rgba(255,255,255,.1)" })} />
   <div style={abs(210, 288, 400, 580, { borderRadius: "44px 44px 0 0", background: "linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.07))", display: "grid", justifyItems: "center", paddingTop: 34 })}><Gros t={96} c="#9b9cad" style={{ fontWeight: 500 }}>24</Gros></div><div style={abs(806, 578, 400, 290, { borderRadius: "44px 44px 0 0", background: "linear-gradient(180deg,#f8b244,#e08d12)", boxShadow: "0 0 90px rgba(226,150,34,.35)" })} />
