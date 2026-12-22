@@ -1,110 +1,103 @@
-import { Droplet, FileText, Monitor, Warehouse } from "lucide-react";
+import { ArrowUp, LucideIcon, Moon, Search, Sun } from "lucide-react";
 import React from "react";
-import { AbsoluteFill } from "remotion";
-import { base, Bouton, Etat, Feuille, Initiales, MENTION, OMBRE, Puce, TITRE, Ton } from "../kit/Cartes";
-import { Mots, Morceau } from "../kit/Mots";
-import { Curseur, Pilule, Tuile } from "../kit/Objets";
-import { Papier } from "../kit/Scene";
-import { alpha, AvecCharte, C, INTER, melange, Plan, useCharte } from "../kit/theme";
+import { AbsoluteFill, Img, staticFile } from "remotion";
+import { borne, Boule, courbe, decale, doux, Forme, N, OUTFIT, Peinture, pli, Titre } from "../kit/Plis";
+import { AFFICHES, Commande, Devis, EcranMobile, Fiche, MOUVEMENTS, Outil, Telephone, txt, Vue } from "../kit/Stock";
+import { AvecCharte, Plan } from "../kit/theme";
 
 /**
- * FILM 2, « Il nous en reste combien ? » : une image posée par ligne de HISTOIRES.md, plus la signature. Construit sur l'étalon.
- * Univers de la référence 5 : touches serrées, papier rosé, rouge laqué. L'article et ses 12 unités sont ceux de la démonstration publiée (CE-N01).
+ * FILM 2, « UN SEUL STOCK » : une image posée par plan de Holo, dans son ordre. L'instant de Holo est écrit devant chaque plan.
+ * Gardé : composition, lumière plissée, densité, rythme des tailles. Changé : les mots, les données (article CE-N01, publiées sur le site), les objets.
+ * Sa mascotte devient le symbole d'Omega en volume, ses photos de produits deviennent des écrans et des affiches.
  */
 const T = 80;
-const inter: React.CSSProperties = { fontFamily: INTER, letterSpacing: "-0.02em", fontFeatureSettings: '"tnum" 0' };
-/** Mélange de deux couleurs [r, v, b], puis d'une troisième. */
-const teinte = (x: number[], y: number[], t: number, z: number[] = x, u = 0) => `rgb(${x.map((v, i) => { const m = v + (y[i] - v) * t; return (m + (z[i] - m) * u).toFixed(1); }).join(",")})`;
-const Titre: React.FC<{ m: Morceau[]; y?: number; taille?: number }> = ({ m, y = 84, taille = 96 }) => <div style={{ position: "absolute", left: 0, right: 0, top: y, display: "flex", justifyContent: "center" }}><Mots de={0} taille={taille} interligne={1.18} morceaux={m} /></div>;
-const Centre: React.FC<{ y: number; children: React.ReactNode }> = ({ y, children }) => <div style={{ position: "absolute", left: 0, right: 0, top: y, display: "flex", justifyContent: "center" }}>{children}</div>;
-/** Le mot dans sa pastille blanche, avec l'icône de la carte qu'il désigne. */
-const Mot: React.FC<{ h?: number; icone: React.ReactNode; children: React.ReactNode }> = ({ h = 116, icone, children }) => <Pilule h={h} halo={0.35} style={{ marginLeft: h * 0.09, fontSize: h * 0.76, gap: h * 0.17, padding: `0 ${h * 0.34}px 0 ${h * 0.18}px` }}>{icone}{children}</Pilule>;
+const img = (n: string) => staticFile(`volumes/${n}.webp`);
+const Objet: React.FC<{ n: string; x: number; y: number; t: number; r?: number; flou?: number; o?: number }> = ({ n, x, y, t, r = 0, flou = 0, o = 1 }) => <Img src={img(n)} style={{ position: "absolute", left: x - t / 2, top: y - t / 2, width: t, height: t, opacity: o, transform: `rotate(${r}deg)`, filter: `${flou ? `blur(${flou}px) ` : ""}brightness(1.16) drop-shadow(0 ${t * 0.05}px ${t * 0.07}px rgba(60,10,70,.22))` }} />;
+const Carre: React.FC<{ x: number; y: number; w: number; h?: number; r?: number; ombre?: boolean; children: React.ReactNode; k?: number }> = ({ x, y, w, h = w, r = 38, ombre, children, k = 1 }) => <div style={{ position: "absolute", left: x, top: y, width: w / k, height: h / k, borderRadius: r / k, overflow: "hidden", transform: `scale(${k})`, transformOrigin: "0 0", boxShadow: ombre ? "0 24px 60px rgba(40,20,80,.14)" : undefined }}>{children}</div>;
+const Blanc: React.FC<{ children: React.ReactNode }> = ({ children }) => <AbsoluteFill style={{ background: "#fff" }}>{children}</AbsoluteFill>;
+const police = (c: CanvasRenderingContext2D, t: number, g = 600, chasse = -0.02) => { c.font = `${g} ${t}px Outfit`; c.letterSpacing = `${chasse * t}px`; c.textAlign = "center"; c.textBaseline = "alphabetic"; };
 
-/** Touches serrées, relevées sur la référence 5 : pas de 121 px, côté 106, rayon 21, creux #efedec. La lumière passe par plaques, jamais uniforme. */
-const Clavier: React.FC<{ rose?: [number, number, number] }> = ({ rose }) => {
-  const PAS = 121, COTE = 106, out: React.ReactNode[] = [];
-  for (let i = -1; i < 17; i++) for (let j = -1; j < 10; j++) {
-    const x = i * PAS + 56, y = j * PAS + 4, u = 0.5 + 0.28 * Math.sin(i * 0.62 + j * 0.41 + 0.6) + 0.22 * Math.sin(i * 0.35 - j * 0.83 + 2.1), n = Math.min(1, Math.max(0, u + 0.14 * Math.sin(i * 12.9 + j * 78.2))) ** 2;
-    const r = rose ? Math.exp(-(((x + 53 - rose[0]) ** 2 + (y + 53 - rose[1]) ** 2) / rose[2] ** 2)) * (0.55 + 0.45 * Math.sin(i * 7.1 + j * 3.7)) : 0;
-    out.push(<div key={`${i},${j}`} style={{ position: "absolute", left: x, top: y, width: COTE, height: COTE, borderRadius: 21, background: teinte([242, 240, 238], [251, 251, 249], n, [208, 0, 44], 0.05 * Math.max(0, r)), boxShadow: `2px 4px 9px rgba(96,76,72,${0.07 + 0.09 * n}), 0 0 3px rgba(255,255,255,${0.3 + 0.5 * n}), inset 0 1px 2px rgba(255,255,255,${0.3 + 0.6 * n})` }} />);
-  }
-  return <Papier fond="#efedec"><AbsoluteFill style={{ background: "#efedec" }} />{out}</Papier>;
-};
+/** L'éclat plissé : une tache de lumière derrière la phrase. Bords de plis, décalages et chute de la lumière mesurés à 1,05 s. */
+const CHUTE: [number, number][] = [[0, 0.98], [0.2, 0.95], [0.38, 0.88], [0.6, 0.74], [0.82, 0.55], [0.92, 0.44], [1.02, 0.29], [1.14, 0.12], [1.28, 0]];
+const eclat = (x: number, y: number) => { const q = pli(x, 245, 1, 853), X = Math.abs(x - 967) / 660, Y = Math.abs(y - 540 - [0, 0, -12, -5, 42, 88, 60][borne(q.k + 3, 0, 6)] - decale(q, 58)) / 385; return courbe(CHUTE, Math.pow(X ** 2.2 + Y ** 2.2, 1 / 2.2)); };
+/** La pastille de lumière du plan 3 et ses plis. */
+const goutte = (w: number, h: number) => (x: number, y: number) => { const q = pli(x, 216, 1, w / 2 + 108), X = Math.abs(x - w / 2) / (w * 0.6), Y = Math.abs(y - h / 2 - (q.k % 2 ? 26 : -20) + decale(q, 74)) / (h * 0.94); return courbe(CHUTE, Math.pow(X ** 2.6 + Y ** 2, 1 / 2.2)) * 1.02; };
 
-/** Les deux endroits. Une icône, une teinte, un nom : les mêmes dans la phrase, sur la carte et dans la discussion. */
-const LIEU = { depot: { ton: "ambre" as Ton, Icone: Warehouse, titre: "Stock du dépôt", sous: "Compté sur place", quand: "Ce matin, 8 h", n: 12 }, bureau: { ton: "bleu" as Ton, Icone: Monitor, titre: "Stock du bureau", sous: "Relevé à l’écran", quand: "Vendredi, 17 h", n: 15 } };
-type Lieu = keyof typeof LIEU;
-const Icone: React.FC<{ lieu: Lieu; taille?: number }> = ({ lieu, taille = 70 }) => { const l = LIEU[lieu]; return <Puce taille={taille} ton={l.ton}><l.Icone size={taille * 0.54} strokeWidth={2.2} /></Puce>; };
+/* 0,55 s · « You » géant, rempli de lumière */
+const Un = () => (<Blanc><Forme dessine={(c) => { police(c, 640); c.fillText("Vous", 960, 765); }} f={(x, y) => 0.8 + 0.3 * Math.sin(x / 175 - y / 330 + 1.9) + 0.2 * Math.sin(y / 105 + x / 420 + 2.2) - 0.75 * doux(1250, 1640, x) * doux(430, 700, y)} bord={(x, y) => 0.5 + 0.1 * Math.sin(x / 150 + y / 90)} fonte={(x, y) => 0.9 * doux(1430, 1620, x) + 0.9 * (1 - doux(300, 470, x)) * (1 - doux(300, 520, y))} flou={19} /></Blanc>);
+/* 1,05 s · « You built », blanc sur l'éclat plissé */
+const Deux = () => (<Blanc><Peinture w={1920} h={1080} f={eclat} /><Titre m={["Vous vendez."]} couleur="#fff" graisse={600} /></Blanc>);
+/* 1,95 s · « something » dans la pastille */
+const Trois = () => (<Blanc><div style={{ position: "absolute", left: 420, top: 405, width: 1080, height: 270, borderRadius: 140, overflow: "hidden" }}><Peinture w={1080} h={270} f={goutte(1080, 270)} ry={0.5} /></div><Titre m={["Vous achetez."]} couleur="#fff" graisse={600} /></Blanc>);
+/* 3,4 s · « A business », le téléphone et les tuiles sur le grand dégradé plissé */
+const mur = (x: number, y: number) => { const q = pli(x, 250, 1.35), X = (q.x - 960) / 960, d = y / 1080; return 1.03 - 1.08 * doux(0.02, 0.98, d - 0.17 * X * X + 0.085 + decale(q, 0.045)); };
+const Quatre = () => (<Blanc><Peinture w={1920} h={1080} f={mur} /><Titre m={["Votre stock bouge."]} y={92} couleur="#fff" graisse={600} />
+  <Objet n="tuile-warehouse" x={650} y={330} t={150} flou={1.5} /><Objet n="tuile-receipt-text" x={1290} y={345} t={140} flou={1.5} r={8} />
+  <div style={{ position: "absolute", inset: 0, perspective: 1500, perspectiveOrigin: "50% 30%" }}><Telephone transform="translate(702px,236px) rotateX(24deg) scale(1.06)" ombre="0 60px 120px rgba(70,10,80,.5)"><EcranMobile /></Telephone></div>
+  <Objet n="tuile-package" x={395} y={520} t={236} /><Objet n="tuile-truck" x={1500} y={530} t={226} /><Objet n="tuile-shopping-cart" x={572} y={800} t={264} r={-6} /><Objet n="tuile-store" x={1362} y={770} t={206} r={4} /><Objet n="tuile-clipboard-check" x={1622} y={850} t={250} />
+  <Objet n="symbole-chute" x={235} y={880} t={430} flou={5} /><Objet n="symbole-envol" x={1812} y={300} t={250} flou={4} /></Blanc>);
+/* 5,9 s · « Worth knowing about », entourée de photos et d'étiquettes grises : ici huit outils, huit chiffres */
+const Gris: React.FC<{ x: number; y: number; children: React.ReactNode }> = ({ x, y, children }) => <span style={{ position: "absolute", left: x, top: y, transform: "translate(-50%,-50%)", background: "#cbc8ce", color: "#fff", borderRadius: 40, padding: "13px 27px 15px", fontFamily: OUTFIT, fontSize: 27, fontWeight: 500, whiteSpace: "nowrap" }}>{children}</span>;
+const Cinq = () => { const c: [Outil, string, number, number][] = [["message", "24", 330, 36], ["tableur", "36", 850, -116], ["caisse", "66", 1392, -40], ["site", "24", 1636, 244], ["appel", "6", 14, 372], ["rayon", "12", 108, 736], ["devis", "36", 520, 884], ["etiquette", "66", 1498, 596]];
+  return (<Blanc>{c.map(([o, n, x, y]) => <Carre key={o} x={x} y={y} w={300}><Vue o={o} n={n} /></Carre>)}<div style={{ position: "absolute", left: 1130, top: 892, width: 300, height: 300, borderRadius: 38, overflow: "hidden" }}>{AFFICHES[1]}</div>
+    <Gris x={756} y={262}>Tableur</Gris><Gris x={1262} y={258}>Caisse</Gris><Gris x={1412} y={676}>Étiquette</Gris><Gris x={484} y={672}>Téléphone</Gris><Gris x={950} y={846}>Devis</Gris>
+    <Titre m={["Chaque outil a son chiffre."]} /></Blanc>); };
+/* 7,6 s · « Now » géant, orangé en haut, blanc en bas */
+const Six = () => (<Blanc><Forme dessine={(c) => { police(c, 560); c.fillText("Un seul", 960, 735); }} f={(x, y) => 1.1 - 1.25 * doux(0.28, 1.02, (y - 330) / 420 + 0.1 * Math.sin(x / 130)) + 0.06 * Math.sin(x / 70)} fonte={(x, y) => 0.95 * doux(1500, 1700, x) * doux(380, 700, y)} flou={19} bord={(x, y) => 0.44 + 0.16 * (1 - doux(330, 560, y)) + 0.05 * Math.sin(x / 90)} /></Blanc>);
+/* 9,4 s · la boule et les villes : ici, tous les endroits qui lisent le même stock */
+const Sept = () => { const l: [string, string, number, number, number, number][] = [["Dépôt nord", "8", 838, 425, 34, 1], ["Dépôt sud", "4", 1452, 540, 32, 1], ["Ventes", "", 486, 205, 25, 0.95], ["Achats", "", 1300, 172, 25, 0.9], ["Comptoir", "", 326, 484, 28, 0.95], ["Site", "", 1000, 222, 23, 0.9], ["Livraisons", "", 1500, 186, 27, 0.85], ["Retours", "", 488, 566, 22, 0.8], ["Inventaire", "", 762, 572, 24, 0.95], ["Comptabilité", "", 1560, 712, 26, 0.9], ["Devis", "", 640, 890, 23, 0.8], ["Factures", "", 1010, 906, 24, 0.9], ["Réassort", "", 1276, 938, 23, 0.8], ["Fournisseurs", "", 1370, 768, 21, 0.75]];
+  return (<Blanc><Boule cx={960} cy={540} r={388} tour={0.35} />{l.map(([n, v, x, y, t, o]) => <span key={n} style={{ position: "absolute", left: x, top: y, transform: "translate(-50%,-50%)", display: "flex", alignItems: "center", gap: t * 0.36, background: "rgba(120,112,132,.42)", color: "#fff", borderRadius: 40, padding: `${t * 0.36}px ${t * 0.62}px ${t * 0.42}px ${v ? t * 0.36 : t * 0.62}px`, fontFamily: OUTFIT, fontSize: t, fontWeight: 500, whiteSpace: "nowrap", opacity: o, lineHeight: 1 }}>{v ? <span style={{ background: "#fff", color: N.encre, borderRadius: 30, minWidth: t * 1.28, height: t * 1.28, display: "grid", placeItems: "center", fontSize: t * 0.86, fontWeight: 600 }}>{v}</span> : null}{n}</span>)}</Blanc>); };
+/* 11,2 s · le nom, seul, petit, au centre */
+const Marque: React.FC<{ t?: number }> = ({ t = 104 }) => <div style={{ display: "flex", alignItems: "center", gap: t * 0.2, fontFamily: OUTFIT, fontWeight: 600, fontSize: t, letterSpacing: "-0.045em", color: N.encre, lineHeight: 1 }}><Img src={staticFile("logo/omega-noir.png")} style={{ width: t * 0.98, height: t * 0.98 }} />Omega</div>;
+const Huit = () => (<Blanc><div style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center" }}><Marque /></div></Blanc>);
+/* 12,6 s · la recherche tapée, en très gros plan, dans la lumière */
+const bain = (x: number, y: number) => { const q = pli(x, 122.5, 1.06), X = (q.x - 700) / 1420, Y = (y - 560) / 980; return 0.92 - 0.72 * doux(0.2, 1.05, Math.sqrt(X * X + Y * Y) + 0.1 * Math.sin(y / 250 + 1.2) * doux(200, 1500, x) - 0.05 * Math.cos(x / 300)); };
+const Neuf = () => (<AbsoluteFill><Peinture w={1920} h={1080} f={bain} /><div style={{ position: "absolute", left: 366, top: 296, width: 1900, height: 488, borderRadius: 250, border: "2.5px solid rgba(255,255,255,.5)", background: "linear-gradient(90deg,rgba(255,255,255,.1),rgba(255,255,255,.2))" }} /><Search size={128} strokeWidth={1.9} color="#fff" style={{ position: "absolute", left: 512, top: 476 }} /><div style={{ position: "absolute", left: 706, top: 432, fontFamily: OUTFIT, fontWeight: 400, fontSize: 184, letterSpacing: "-0.03em", color: "#fff", lineHeight: 1.18, whiteSpace: "nowrap", display: "flex", alignItems: "center" }}>encre no<span style={{ width: 7, height: 196, background: "#fff", marginLeft: 14 }} /></div></AbsoluteFill>);
+/* 14,4 s · la mascotte et le champ : ici le symbole en volume et l'article trouvé */
+const Dix = () => (<Blanc><Peinture w={1920} h={1080} f={(x, y) => { const s = 0.5 + 0.5 * Math.cos((y - 200) / 62.5), X = (x - 960) / (800 + 210 * s * s), Y = (y - 540) / 830; return 0.95 - 0.97 * doux(0.2, 1.02, Math.sqrt(X * X + Y * Y)); }} rx={0.5} ry={0.5} /><Objet n="symbole-envol" x={960} y={545} t={1230} />
+  <div style={{ position: "absolute", left: 560, top: 476, width: 800, height: 136, borderRadius: 80, background: "rgba(255,255,255,.34)", backdropFilter: "blur(26px)", border: "2px solid rgba(255,255,255,.75)", boxShadow: "0 30px 70px rgba(120,20,80,.22)" }} /><div style={{ position: "absolute", left: 612, top: 476, height: 136, display: "flex", alignItems: "center", fontFamily: OUTFIT, fontSize: 50, fontWeight: 500, letterSpacing: "-0.025em", color: N.encre, whiteSpace: "nowrap" }}>Cartouche d'encre noire</div><div style={{ position: "absolute", left: 1244, top: 494, width: 100, height: 100, borderRadius: 60, background: "linear-gradient(170deg,#86a6fb,#5f7ff0)", display: "grid", placeItems: "center" }}><ArrowUp size={52} color="#fff" strokeWidth={2.4} /></div></Blanc>);
 
-/** Quinze places, comme quinze touches. Pleine : l'article est là. Pointillée : la place est vide. Rouge : l'écart. */
-const Places: React.FC<{ n: number; ecart?: number; c?: number }> = ({ n, ecart = 0, c = 52 }) => { const a = useCharte().accent; return (
-  <div style={{ display: "grid", gridTemplateColumns: `repeat(5, ${c}px)`, gap: c * 0.22 }}>{Array.from({ length: 15 }, (_, i) => { const plein = i < n, rouge = plein && i >= n - ecart; return <span key={i} style={{ width: c, height: c, boxSizing: "border-box", borderRadius: c * 0.27, ...(plein ? { background: rouge ? `linear-gradient(180deg,${melange(a, "#ffffff", 0.2)},${a})` : "linear-gradient(180deg,#414147,#18181b)", boxShadow: `inset 0 1.5px 0 rgba(255,255,255,.26), 0 ${c * 0.14}px ${c * 0.24}px -${c * 0.08}px ${rouge ? alpha(a, 0.55) : "rgba(20,20,26,.42)"}` } : { background: "#f8f7f5", border: "2.5px dashed #d6d4d1" }) }} />; })}</div>); };
+/* 16,0 s et 19,0 s · la liste à gauche, un mot actif avec sa pastille ; à droite, la plaque de lumière et l'écran */
+const Point: React.FC<{ t?: number }> = ({ t = 58 }) => <span style={{ width: t, height: t, borderRadius: t, background: "radial-gradient(circle at 42% 40%,#ff7f61 0%,#f2609c 38%,#a487ee 72%,#b9cbfb 100%)", filter: "blur(1.2px)", flex: "none" }} />;
+const Liste: React.FC<{ actif: number }> = ({ actif }) => <div style={{ position: "absolute", left: 200, top: 540 - 4 * 62, fontFamily: OUTFIT, fontWeight: 400, fontSize: 84, letterSpacing: "-0.035em", lineHeight: "124px", color: "#c8c6cb", whiteSpace: "nowrap" }}>{["Ventes", "Achats", "Stock", "Comptabilité"].map((m, i) => <div key={m} style={{ display: "flex", alignItems: "center", gap: 26, color: i === actif ? N.encre : undefined, fontWeight: i === actif ? 500 : 400 }}>{i === actif ? <Point t={50} /> : null}{m}</div>)}</div>;
+const plaque = (sens: number) => (x: number, y: number) => { const w = 880, h = 940, r = 110, dx = Math.max(r - x, x - w + r, 0), dy = Math.max(r - y, y - h + r, 0), bord = Math.min(x, w - x, y, h - y, r - Math.hypot(dx, dy)), v = sens ? doux(-0.22, 0.82, (0.68 * x) / w + (0.42 * y) / h) : doux(0.12, 1, y / h); return borne((v * 1.05 + 0.1 * Math.sin(x / 190 + y / 260)) * (0.42 + 0.58 * doux(0, 120, bord)) * (sens ? 1 : doux(-0.1, 0.5, y / h))); };
+const Cadre: React.FC<{ sens: number; children: React.ReactNode }> = ({ sens, children }) => <div style={{ position: "absolute", left: 960, top: 70, width: 880, height: 940, borderRadius: 110, overflow: "hidden" }}><Peinture w={880} h={940} f={plaque(sens)} rx={0.5} ry={0.5} />{children}</div>;
+const Onze = () => (<Blanc><Liste actif={0} /><Cadre sens={0}><div style={{ position: "absolute", left: 84, right: 84, top: 78, bottom: 78, borderRadius: 58, background: "rgba(255,255,255,.3)", border: "1.5px solid rgba(255,255,255,.65)" }} /><div style={{ position: "absolute", left: 104, right: 104, top: 98, bottom: 98, borderRadius: 42, background: "#fff", padding: "38px 48px", boxShadow: "0 20px 50px rgba(120,20,90,.12)" }}><Devis k={1.045} /></div></Cadre></Blanc>);
+const Douze = () => (<Blanc><Liste actif={2} /><Cadre sens={1}><div style={{ position: "absolute", left: 62, right: 62, top: 92, bottom: 92, borderRadius: 52, background: "rgba(255,255,255,.26)", border: "1.5px solid rgba(255,255,255,.55)" }} /><div style={{ position: "absolute", left: 80, right: 80, top: 110, display: "flex", flexDirection: "column", gap: 13 }}>{MOUVEMENTS.map((m) => <div key={m.quand} style={{ ...txt, height: 133, borderRadius: 32, background: "#fff", display: "flex", alignItems: "center", gap: 24, padding: "0 32px 0 20px" }}><span style={{ width: 94, height: 94, borderRadius: 24, background: "#f4f2f8", display: "grid", placeItems: "center", flex: "none" }}><m.icone size={42} strokeWidth={2} color={m.c} /></span><span style={{ flex: 1 }}><span style={{ display: "block", fontSize: 30, fontWeight: 650, letterSpacing: "-0.03em" }}>{m.q === "—" ? m.quoi : `${m.quoi} ${m.ref}`}</span><span style={{ display: "block", fontSize: 23, color: N.gris, marginTop: 5 }}>{m.quand} · {m.q === "—" ? "deux dépôts comptés" : `${m.q} cartouches`}</span></span><span style={{ fontFamily: OUTFIT, fontSize: 58, fontWeight: 600, letterSpacing: "-0.04em" }}>{m.reste}</span></div>)}</div></Cadre></Blanc>);
+/* 22,8 s · « Autopilot » et son interrupteur, au milieu d'un mur d'images */
+const Treize = () => { const t = 330, p: [number, number][] = [[-24, 30], [268, -150], [606, -96], [944, -160], [1282, -104], [1614, 22], [-84, 368], [1660, 360], [-24, 706], [286, 812], [624, 858], [962, 806], [1300, 852], [1622, 700]];
+  return (<Blanc>{p.map(([x, y], i) => <Carre key={i} x={x} y={y} w={t} r={34}>{AFFICHES[i]}</Carre>)}<Titre m={["Votre stock est à jour", { el: <span style={{ width: 150, height: 76, borderRadius: 50, background: "#9be59b", display: "block", position: "relative", marginLeft: 8, top: 5 }}><span style={{ position: "absolute", right: 7, top: 7, width: 62, height: 62, borderRadius: 40, background: "#fff", boxShadow: "0 3px 8px rgba(20,60,30,.2)" }} /></span> }]} /></Blanc>); };
+/* 24,3 s et 25,3 s · « All Day », « All Night » : l'écran au milieu d'une grande image à coins ronds. Ici la vallée, de jour puis de nuit */
+const Paysage: React.FC<{ nuit?: boolean; pres?: boolean; children: React.ReactNode }> = ({ nuit, pres, children }) => <Blanc><div style={{ position: "absolute", left: 44, top: 44, right: 44, bottom: 44, borderRadius: 76, overflow: "hidden", background: "#0b1230" }}><Img src={staticFile("decor/vallee-plein.webp")} style={{ position: "absolute", left: "-3%", top: "-3%", width: "106%", height: "106%", objectFit: "cover", transform: pres ? "scale(-1.55,1.55)" : undefined, transformOrigin: "50% 88%", filter: nuit ? "brightness(.36) saturate(1.05) contrast(1.16) hue-rotate(18deg)" : "saturate(1.04)" }} />{nuit ? <AbsoluteFill style={{ background: "radial-gradient(46% 58% at 50% 46%,rgba(120,150,255,.26),rgba(14,22,84,.34) 66%,rgba(5,8,40,.66))" }} /> : null}{children}</div></Blanc>;
+const Ecran: React.FC<{ icone: LucideIcon; c: string; nuit?: boolean; children: React.ReactNode }> = ({ icone: I, c, nuit, children }) => <div style={{ position: "absolute", left: 916 - 372, top: 496 - 220, width: 744, height: 440, borderRadius: 44, padding: 12, background: "rgba(255,255,255,.34)", backdropFilter: "blur(14px)", border: "1.5px solid rgba(255,255,255,.6)", boxShadow: nuit ? "0 0 160px rgba(190,206,255,.42)" : "0 50px 110px rgba(20,40,60,.3)" }}><div style={{ width: "100%", height: "100%", borderRadius: 33, background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", gap: 20, fontFamily: OUTFIT, fontSize: 78, fontWeight: 500, letterSpacing: "-0.035em", color: N.encre }}>{children}<I size={74} strokeWidth={1.9} color={c} fill={c} /></div></div>;
+const Quatorze = () => <Paysage><Ecran icone={Sun} c="#ffb02e">Le jour</Ecran></Paysage>;
+const Quinze = () => <Paysage nuit><Ecran nuit icone={Moon} c="#8ea2f5">La nuit</Ecran></Paysage>;
+/* 26,9 s · la liste qui défile sur la droite, en arc, une ligne active */
+const Seize = () => { const l = ["Une facture se règle.", "Un retour rentre.", "Une vente part.", "Une commande arrive.", "Un inventaire se clôt.", "Une livraison est signée.", "Un transfert part."];
+  return (<Blanc>{l.map((t, i) => { const d = i - 3, a = Math.abs(d); return <div key={t} style={{ position: "absolute", left: 940 + 13 * a * a + 5 * a, top: 540 + d * 152 - 55, display: "flex", alignItems: "center", fontFamily: OUTFIT, fontSize: 84, fontWeight: 500, letterSpacing: "-0.03em", lineHeight: "110px", color: ["#08080a", "#8b8890", "#c6c4ca", "#d6d4d9"][a], whiteSpace: "nowrap" }}>{d === 0 ? <span style={{ position: "absolute", left: -98, display: "flex" }}><Point t={62} /></span> : null}{t}</div>; })}</Blanc>); };
+/* 29,5 s · la mosaïque : les mêmes outils que tout à l'heure, le même chiffre partout */
+const Mosaique: React.FC = () => { const x0 = 440, y0 = 140, c = 252, g = 13, p = (i: number) => i * (c + g), carre: [Outil, number, number, number, number][] = [["site", 2, 0, 1, 1], ["message", 3, 0, 1, 1], ["devis", 2, 1, 1, 1], ["rayon", 3, 1, 1, 1], ["caisse", 0, 2, 1, 1], ["etiquette", 1, 2, 1, 1], ["tableur", 2, 2, 1, 1], ["appel", 3, 2, 1, 1]];
+  return <><div style={{ position: "absolute", left: x0, top: y0, width: 2 * c + g, height: 2 * c + g, borderRadius: 38, overflow: "hidden", background: "#fff", border: `2px solid ${N.filet}`, padding: "38px 40px" }}><Fiche k={1.03} n={3} pied={false} /></div>{carre.map(([o, i, j]) => <Carre key={o} x={x0 + p(i)} y={y0 + p(j)} w={c} r={38} k={c / 300}><Vue o={o} n="12" /></Carre>)}</>; };
+const DixSept = () => <Blanc><Mosaique /></Blanc>;
+/* 30,9 s · « Generating » et une vignette */
+const DixHuit = () => (<Blanc><Titre m={["Omega tient le compte", { el: <span style={{ width: 116, height: 116, borderRadius: 26, overflow: "hidden", position: "relative", display: "block", marginLeft: 10 }}><Peinture w={116} h={116} f={(x, y) => 1.05 - 0.75 * doux(0, 1.2, (x * 0.5 + y) / 116)} ry={1} /><span style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", color: "#fff", fontFamily: OUTFIT, fontWeight: 600, fontSize: 66, letterSpacing: "-0.05em" }}>12</span></span> }]} /></Blanc>);
+/* 33,4 s · de grandes images qui flottent autour de celle du centre : ici les écrans du logiciel */
+const Pose: React.FC<{ x: number; y: number; w: number; h: number; f: (x: number, y: number) => number; children: React.ReactNode }> = ({ x, y, w, h, f, children }) => <div style={{ position: "absolute", left: x, top: y, width: w, height: h, borderRadius: 56, overflow: "hidden" }}><Peinture w={w} h={h} f={f} rx={0.5} ry={0.5} /><div style={{ position: "absolute", left: 38, right: 38, top: 38, bottom: 38, borderRadius: 32, background: "#fff", padding: "32px 34px", boxShadow: "0 18px 46px rgba(80,10,80,.14)", overflow: "hidden" }}>{children}</div></div>;
+const DixNeuf = () => (<Blanc>
+  <Pose x={660} y={150} w={600} h={764} f={(x, y) => 1.03 - 0.34 * doux(0, 1, y / 764) - 0.12 * Math.sin(x / 200)}><Fiche k={0.99} n={5} /></Pose>
+  <Pose x={-196} y={372} w={640} h={520} f={(x, y) => 0.3 + 0.24 * (y / 560) + 0.05 * Math.sin(x / 150)}><Commande k={1.06} /></Pose>
+  <Pose x={1476} y={250} w={620} h={730} f={(x, y) => 0.52 + 0.24 * (y / 730)}><Devis k={0.93} /></Pose>
+  <Carre x={250} y={-160} w={330} r={44}>{AFFICHES[6]}</Carre><Carre x={1370} y={-196} w={330} r={44}>{AFFICHES[0]}</Carre><Carre x={470} y={1000} w={330} r={44}>{AFFICHES[3]}</Carre>
+</Blanc>);
+/* 36,6 s · le téléphone posé au milieu de la grande image */
+const Vingt = () => (<Paysage pres><div style={{ position: "absolute", inset: 0, perspective: 2600 }}><Telephone transform="translate(658px,-22px) rotateX(10deg) scale(.9)" ombre="0 60px 120px rgba(10,40,30,.55)"><EcranMobile /></Telephone></div></Paysage>);
+/* 38,9 s · trois mots et deux petits personnages glissés entre eux : ici le symbole en volume et la vignette */
+const VingtEtUn = () => (<Blanc><Titre m={["Un seul", { el: <span style={{ width: 124, height: 100, position: "relative", display: "block" }}><Img src={img("symbole-face")} style={{ position: "absolute", left: -22, top: -32, width: 168, filter: "brightness(1.2) saturate(1.25) drop-shadow(0 9px 11px rgba(90,50,130,.26))" }} /></span> }, "stock, le même", { el: <span style={{ width: 138, height: 100, position: "relative", display: "block" }}><Img src={img("tuile-package")} style={{ position: "absolute", left: -10, top: -30, width: 160, filter: "brightness(1.2) saturate(1.25) drop-shadow(0 9px 11px rgba(90,50,130,.24))" }} /></span> }, "partout."]} /></Blanc>);
+/* 40,5 s · le nombre géant devant l'escalier de lumière : le stock monte à mesure que la livraison est comptée */
+const VingtDeux = () => { const h = [872, 760, 646, 530, 420, 318, 214], X = (i: number) => 52 + i * 292; return (<Blanc><div style={{ position: "absolute", inset: 0, overflow: "hidden" }}><Forme w={2160} h={1300} style={{ left: -120 }} dessine={(c) => h.forEach((y, i) => { const x = X(i), r = 36; c.beginPath(); c.moveTo(x - 8, 1400); c.lineTo(x + 10, y + r); c.quadraticCurveTo(x + 12, y, x + 12 + r, y); c.lineTo(x + 246 - r, y); c.quadraticCurveTo(x + 246, y, x + 248, y + r); c.lineTo(x + 270, 1400); c.fill(); })} f={(x, y) => { const i = borne(Math.floor((x - 40) / 292), 0, 6); return 0.75 + 0.29 * doux(0, 1, (y - h[i] - 40) / 520); }} flou={26} halo={17} fonte={() => 1} bord={() => 0.41} /></div><div style={{ position: "absolute", left: 190, top: 196, fontFamily: OUTFIT, color: "#000", lineHeight: 1 }}><div style={{ fontSize: 84, fontWeight: 500, letterSpacing: "-0.035em", marginLeft: 12 }}>En stock</div><div style={{ fontSize: 480, fontWeight: 700, letterSpacing: "-0.045em", marginTop: -18 }}>212</div></div></Blanc>); };
+/* 42,5 s · l'adresse, seule */
+const VingtTrois = () => (<Blanc><Titre m={["omegaai.fr"]} taille={80} /></Blanc>);
 
-const Article: React.FC<{ children?: React.ReactNode; h?: number }> = ({ children, h = 88 }) => <div style={{ height: h, borderRadius: 20, background: "#f5f4f2", display: "flex", alignItems: "center", gap: 20, padding: "0 24px 0 18px" }}><Puce taille={h * 0.62} ton="noir"><Droplet size={h * 0.34} strokeWidth={2.3} fill="#fff" /></Puce><span style={{ flex: 1, fontSize: 30, fontWeight: 600, letterSpacing: "-0.024em" }}>Cartouche d’encre noire</span>{children ?? <span style={{ fontSize: 25, fontWeight: 500, color: C.gris }}>CE-N01</span>}</div>;
-/** LA carte du film : un article, un endroit, un nombre. `k` : échelle. */
-const Stock: React.FC<{ lieu?: Lieu; k?: number; n?: number; ecart?: number; chiffre?: React.ReactNode; unite?: React.ReactNode; tete?: React.ReactNode; quand?: React.ReactNode; places?: React.ReactNode; style?: React.CSSProperties }> = ({ lieu = "depot", k = 1, n, ecart, chiffre, unite = "en stock", tete, quand, places, style }) => { const l = LIEU[lieu], v = n ?? l.n; return (
-  <div style={{ zoom: k }}><Feuille w={820} style={{ ...inter, padding: "36px 40px 40px", ...style }}>
-    <div style={{ display: "flex", alignItems: "center", gap: 22, height: 74, marginBottom: 28 }}>{tete ?? <><Icone lieu={lieu} /><div style={{ flex: 1 }}><div style={{ fontSize: 36, ...TITRE }}>{l.titre}</div><div style={{ fontSize: 25, color: C.gris, marginTop: 5 }}>{l.sous}</div></div></>}{quand ?? <Etat ton="gris" taille={24}>{l.quand}</Etat>}</div>
-    <Article />
-    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 34, height: 180, paddingRight: 6 }}>
-      <div style={{ display: "flex", alignItems: "baseline", gap: 20 }}><span style={{ fontSize: 216, fontWeight: 600, letterSpacing: "-0.055em", lineHeight: "180px" }}>{chiffre ?? v}</span><span style={{ fontSize: 29, fontWeight: 500, color: C.gris }}>{unite}</span></div>
-      {places ?? <Places n={v} ecart={ecart} />}
-    </div>
-  </Feuille></div>); };
-
-/** La question. La bulle remplace les guillemets ; l'article cité au-dessus dit de quoi on parle. */
-const Question: React.FC<{ y?: number; pied: React.ReactNode }> = ({ y = 330, pied }) => { const a = useCharte().accent; return (
-  <Centre y={y}><div style={{ ...base, ...inter, position: "relative" }}>
-    <div style={{ background: "#fff", borderRadius: "76px 76px 22px 76px", padding: "44px 78px 54px 66px", boxShadow: `${OMBRE.carte}, 0 30px 90px -20px ${alpha(a, 0.16)}` }}>
-      <div style={{ display: "inline-flex", alignItems: "center", gap: 16, height: 66, padding: "0 28px 0 11px", borderRadius: 22, background: "#f5f4f2", fontSize: 29, fontWeight: 600, color: C.gris2 }}><Puce taille={46} ton="noir"><Droplet size={25} fill="#fff" /></Puce>Cartouche d’encre noire</div>
-      <div style={{ marginTop: 26, marginLeft: 6 }}><Mots de={0} taille={112} interligne={1.1} aligne="left" morceaux={["Il nous en reste combien\u00a0?"]} /></div>
-    </div>
-    <div style={{ display: "flex", justifyContent: "flex-end", alignItems: "center", gap: 14, marginTop: 26, paddingRight: 16, fontSize: 31, fontWeight: 500, color: "#77757b" }}>{pied}</div>
-  </div></Centre>); };
-
-/** Le devis. Même carte au début et à la fin : seuls changent le nombre et ce qui l'attend. */
-const Devis: React.FC<{ numero: string; etat: React.ReactNode; n: number; dispo?: boolean; children: React.ReactNode }> = ({ numero, etat, n, dispo, children }) => (
-  <Feuille w={1100} style={{ ...inter, padding: "44px 50px 46px" }}>
-    <div style={{ display: "flex", alignItems: "center", gap: 26, marginBottom: 34 }}><Puce taille={84} ton="rouge"><FileText size={45} strokeWidth={2.1} /></Puce><div style={{ flex: 1 }}><div style={{ fontSize: 44, ...TITRE }}>Devis {numero}</div><div style={{ fontSize: 29, color: C.gris, marginTop: 6 }}>Roux Conseil</div></div>{etat}</div>
-    <div style={{ height: 148, borderRadius: 26, background: "#f5f4f2", display: "flex", alignItems: "center", gap: 26, padding: "0 40px 0 28px" }}><Puce taille={80} ton="noir"><Droplet size={43} fill="#fff" /></Puce><div style={{ flex: 1 }}><div style={{ fontSize: 38, fontWeight: 600, letterSpacing: "-0.026em" }}>Cartouche d’encre noire</div><div style={{ fontSize: 27, color: C.gris, marginTop: 5 }}>CE-N01</div></div>{dispo ? <Etat taille={28}>Disponible</Etat> : null}<span style={{ fontSize: 116, fontWeight: 600, letterSpacing: "-0.06em", lineHeight: 1, marginLeft: 14 }}>{n}</span></div>
-    {children}
-  </Feuille>);
-const Signature = () => { const a = useCharte().accent; return <svg width="430" height="150" viewBox="0 0 430 150" fill="none" stroke={a} strokeLinecap="round" strokeLinejoin="round" style={{ overflow: "visible" }}><path strokeWidth="5.5" d="M40 118C52 84 66 46 74 14c2-8 9-7 7 2C73 52 62 88 58 122M66 70c22-12 44-12 46-34 2-18-22-20-34-6M84 66c14 14 22 40 42 46 16 4 22-26 34-26 10 0-2 28 10 28 14 0 12-28 22-28 8 0-2 26 8 26 12 0 14-24 24-26 6 0 2 22 14 22 22 0 50-26 142-44" /><path strokeWidth="4" d="M66 142C150 126 250 122 338 128" /></svg>; };
-
-const Un = () => (<><Clavier rose={[960, 620, 560]} /><Question pied="Vous, 10 h 40" /></>);
-const Deux = () => (<><Clavier /><Titre m={["«\u00a0Douze\u00a0», dit le", { el: <Mot icone={<Icone lieu="depot" taille={80} />}>dépôt.</Mot>, poids: 4 }]} /><Centre y={300}><Stock lieu="depot" k={1.28} /></Centre></>);
-const Paire: React.FC<{ y: number; g?: React.ReactNode; d?: React.ReactNode }> = ({ y, g, d }) => <Centre y={y}><div style={{ display: "flex", gap: 48 }}>{g ?? <Stock lieu="depot" />}{d ?? <Stock lieu="bureau" />}</div></Centre>;
-const Trois = () => (<><Clavier /><Titre m={["«\u00a0Quinze\u00a0», dit le", { el: <Mot icone={<Icone lieu="bureau" taille={80} />}>bureau.</Mot>, poids: 4 }]} /><Paire y={356} /></>);
-const Quatre = () => (<><Clavier rose={[1240, 520, 620]} /><Titre y={62} taille={88} m={["Et vous venez d’en promettre quatorze\nà un client."]} />
-  <Centre y={320}><Devis numero="D-0318" n={14} etat={<Etat taille={31}>Signé</Etat>}>
-    <div style={{ marginTop: 30, display: "flex", alignItems: "flex-end", justifyContent: "space-between", padding: "0 10px 0 6px" }}><div><div style={{ fontSize: 22, ...MENTION }}>Bon pour accord</div><div style={{ display: "flex", alignItems: "center", gap: 18, marginTop: 20 }}><Initiales nom="Hélène Roux" taille={62} k={3} rond /><div><div style={{ fontSize: 31, fontWeight: 600, letterSpacing: "-0.024em" }}>Hélène Roux</div><div style={{ fontSize: 26, color: C.gris, marginTop: 3 }}>10 h 42</div></div></div></div><Signature /></div>
-  </Devis></Centre></>);
-const Cinq = () => (<><Clavier /><Titre y={62} taille={88} m={[{ t: "Personne ne ment.\n", couleur: "#9d9ba0" }, "Personne ne regarde au même endroit."]} />
-  <Paire y={356} d={<Stock lieu="bureau" ecart={3} />} /><Curseur taille={64} cles={[{ f: 0, x: 1742, y: 446 }]} /></>);
-/** Le passage muet : la carte du bureau recouvre celle du dépôt, son nombre roule de 15 à 12. */
-const Six = () => { const a = useCharte().accent, W = 0.6; return (<><Clavier rose={[760, 540, 520]} />
-  <div style={{ position: "absolute", left: 236, top: 226 }}><Stock lieu="depot" k={1.25} unite={null} /></div>
-  <div style={{ position: "absolute", left: 690, top: 276 }}><Stock lieu="bureau" k={1.25} style={{ boxShadow: "0 0 0 1px rgba(24,24,32,.05), -50px 50px 110px -20px rgba(24,24,32,.34), 0 4px 10px rgba(24,24,32,.05)" }} chiffre={<span style={{ display: "inline-flex" }}>1<span style={{ position: "relative", display: "inline-block", width: `${W}em`, height: 180, overflow: "hidden", verticalAlign: "bottom", maskImage: "linear-gradient(180deg,transparent,#000 26%,#000 74%,transparent)" }}>{[["3", -98], ["2", 74]].map(([d, y]) => <span key={d} style={{ position: "absolute", left: 0, top: y as number, filter: "url(#roule)" }}>{d}</span>)}</span></span>} places={<Places n={14} ecart={2} />} /></div>
-  <svg width="0" height="0"><filter id="roule" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="0 7" /></filter></svg>
-  <div style={{ position: "absolute", left: 690 - 74, top: 616 }}><Tuile taille={116} eclat={1.2} style={{ boxShadow: `0 0 0 10px #fff, 0 26px 60px ${alpha(a, 0.42)}` }} /></div></>); };
-const Sept = () => (<><Clavier /><Titre y={62} taille={88} m={["Avec", { el: <span style={{ display: "inline-flex", alignItems: "center", marginRight: -14 }}><Mot h={106} icone={<Tuile taille={72} />}>Omega</Mot><span style={{ marginLeft: 3 }}>,</span></span>, poids: 5 }, " le dépôt et le bureau\nvoient la même chose."]} />
-  <Centre y={330}><Stock k={1.22} tete={<div style={{ flex: 1, display: "flex", alignItems: "center", gap: 14 }}>{(["depot", "bureau"] as const).map((l) => <span key={l} style={{ display: "inline-flex", alignItems: "center", gap: 14, height: 70, padding: "0 26px 0 11px", borderRadius: 24, background: "#fff", boxShadow: OMBRE.case, fontSize: 31, ...TITRE }}><Icone lieu={l} taille={48} />{l === "depot" ? "Dépôt" : "Bureau"}</span>)}</div>} quand={<Etat taille={25}>À l’instant</Etat>} /></Centre></>);
-const Huit = () => (<><Clavier rose={[960, 620, 560]} /><Question pied={<>Lu par<Icone lieu="depot" taille={46} /><Icone lieu="bureau" taille={46} /></>} /></>);
-const Neuf = () => { const a = useCharte().accent; return (<><Clavier /><Titre m={["«\u00a0Douze\u00a0», disent les deux."]} />
-  <Centre y={300}><Feuille w={1100} style={{ ...inter, padding: "46px 50px 50px" }}>
-    <div style={{ display: "flex", justifyContent: "flex-end" }}><span style={{ background: a, color: "#fff", borderRadius: "34px 34px 10px 34px", padding: "25px 38px 27px", fontSize: 38, fontWeight: 600, letterSpacing: "-0.026em" }}>Il nous en reste combien ?</span></div>
-    {(["depot", "bureau"] as const).map((l, i) => <div key={l} style={{ display: "flex", alignItems: "flex-end", gap: 24, marginTop: i ? 24 : 32, paddingRight: 150 }}><Icone lieu={l} taille={84} /><div style={{ flex: 1, background: "#f4f3f1", borderRadius: "40px 40px 40px 12px", padding: "24px 42px 26px 38px", display: "flex", alignItems: "center", gap: 30 }}><span style={{ fontSize: 124, fontWeight: 600, letterSpacing: "-0.055em", lineHeight: 0.96 }}>12</span><div style={{ flex: 1 }}><div style={{ fontSize: 34, ...TITRE }}>{l === "depot" ? "Dépôt" : "Bureau"}</div><div style={{ fontSize: 28, fontWeight: 500, color: C.gris, marginTop: 5 }}>en stock</div></div><Places n={12} c={31} /></div></div>)}
-  </Feuille></Centre></>); };
-const Dix = () => (<><Clavier /><Titre m={["Vous en promettez douze."]} />
-  <Centre y={300}><Devis numero="D-0319" n={12} dispo etat={<Etat ton="gris" taille={31}>Prêt</Etat>}><div style={{ display: "flex", justifyContent: "flex-end", gap: 22, marginTop: 40 }}><Bouton h={88} style={{ background: "#f0efec", boxShadow: "none", borderRadius: 48, color: C.gris2, padding: "0 46px" }}>Enregistrer</Bouton><Bouton h={88} principal style={{ borderRadius: 48, padding: "0 52px" }}>Envoyer au client</Bouton></div></Devis></Centre>
-  <Curseur type="main" taille={66} cles={[{ f: 0, x: 1398, y: 712 }]} /></>);
-const Fin = () => { const a = useCharte(); return (<><Papier />
-  <Centre y={268}><div style={{ display: "flex", alignItems: "center", gap: 44, fontFamily: a.titre, fontWeight: 600, fontSize: 208, letterSpacing: "-0.055em", lineHeight: 1 }}><Tuile taille={196} />Omega</div></Centre>
-  <Titre y={514} taille={72} m={["Le logiciel qui travaille pour vous."]} />
-  <Centre y={676}><Pilule h={112} halo={0.7} style={{ fontSize: 46, gap: 24, padding: "0 46px 0 26px" }}><Tuile taille={66} eclat={0.2} />Réserver un appel<span style={{ width: 2, height: 44, background: "#dedde1" }} /><span style={{ color: a.accent }}>Offert</span></Pilule></Centre>
-  <Centre y={826}><span style={{ fontFamily: a.titre, fontSize: 32, color: C.gris, letterSpacing: "-0.02em" }}>omegaai.fr</span></Centre>
-  <Curseur type="main" taille={58} cles={[{ f: 0, x: 1310, y: 756 }]} /></>); };
-
-const P = [Un, Deux, Trois, Quatre, Cinq, Six, Sept, Huit, Neuf, Dix, Fin];
+const P = [Un, Deux, Trois, Quatre, Cinq, Six, Sept, Huit, Neuf, Dix, Onze, Douze, Treize, Quatorze, Quinze, Seize, DixSept, DixHuit, DixNeuf, Vingt, VingtEtUn, VingtDeux, VingtTrois];
 export const DUREE_CADRES2 = T * P.length;
-export const Cadres2: React.FC = () => <AbsoluteFill><AvecCharte charte="ref5">{P.map((X, i) => <Plan key={i} de={i * T} duree={T}><X /></Plan>)}</AvecCharte></AbsoluteFill>;
+export const Cadres2: React.FC = () => <AbsoluteFill><AvecCharte charte="ref1">{P.map((X, i) => <Plan key={i} de={i * T} duree={T}><X /></Plan>)}</AvecCharte></AbsoluteFill>;
