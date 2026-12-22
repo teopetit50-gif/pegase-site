@@ -32,7 +32,7 @@ def sol(cam, h):
     e, rgb, g = H[h]["sol"]; b = passe(f"{cam}-{h}")
     if b is None: return
     al = b[..., 3:]; base = b[..., :3] * np.array(rgb, np.float32) * e; fini = lambda x: np.concatenate([x, al], -1)
-    jour = grade(ton(base / np.maximum(al, .02)), **g); S = {"": jour}; la, ec = passe(f"{cam}-lampe"), passe(f"{cam}-ecran")
+    jour = grade(ton(base / np.maximum(al, .02)), **g); S = {"": jour}; la, ec = (None if x is None else x if x.shape == b.shape else cv2.resize(x, b.shape[1::-1], interpolation=cv2.INTER_AREA) for x in (passe(f"{cam}-lampe"), passe(f"{cam}-ecran")))
     if la is not None and H[h]["lampe"]: S["-lampe"] = ajoute(jour, la[..., :3] / np.maximum(al, .02) * H[h]["lampe"])
     if ec is not None and h == "nuit": S["-ecran"] = ajoute(jour, ec[..., :3] / np.maximum(al, .02) * .9)
     for k, x in S.items():

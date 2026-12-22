@@ -79,8 +79,8 @@ export const Basculement: React.FC = () => {
     {t < T.proche ? <Bureau t={t} vue={vueLarge} heures={[["nuit", 1]]} ecran={t < T.allume ? 0 : Math.max(0.001, allume)} derive={12 - (t - T.iris) * 7} surEcran={t >= T.allume ? <div style={{ opacity: allume, position: "absolute", inset: 0 }}><Veille de={T.allume - 0.1} /></div> : null} />
       : <Bureau t={t} cam="B" vue={vueProche} heures={[["nuit", 1]]} ecran={1} derive={-8 - (t - T.iris) * 7} surEcran={<Veille de={T.allume - 0.4} />} />}
     {s < 1 ? <AbsoluteFill style={{ transform: s > 0 ? `scale(${1 + s * 0.5})` : `scale(${1 + (t - T.question) * 0.006})`, transformOrigin: "60% 60%", filter: flou(s * 10) }}>
-      <Phrase txt={L1} x={640} y={190} taille={108} {...TITRE} couleur="#fff" ombre={ombreCiel} anim={an(T.question)} />
-      <Phrase txt={L2} x={640} y={314} taille={108} {...TITRE} couleur="#fff" ombre={ombreCiel} anim={an(T.question + 0.42)} /></AbsoluteFill> : null}
+      <Phrase txt={L1} x={588} y={190} taille={108} {...TITRE} couleur="#fff" ombre={ombreCiel} anim={an(T.question)} />
+      <Phrase txt={L2} x={588} y={314} taille={108} {...TITRE} couleur="#fff" ombre={ombreCiel} anim={an(T.question + 0.42)} /></AbsoluteFill> : null}
   </AbsoluteFill>{k > 0 && r < 1300 ? rond(r, { boxShadow: `inset 0 0 0 1.5px rgba(255,255,255,.55), inset 0 ${Math.min(20, r * 0.1)}px ${Math.min(50, r * 0.3)}px rgba(12,30,60,.22)` }) : null}</>);
 };
 export { versEcran };
