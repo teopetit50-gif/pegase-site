@@ -1,5 +1,7 @@
 # Vidéo 9 · Il attend
 
+> **EN ATTENTE, ne pas produire.** Cette référence est éliminée au tri le 22/12 (`recherche/gout-de-teo.md`). Le film pour Linear est noir 100 % du temps, avec une lueur violette et des icônes en orbite. L'histoire peut rester ; la référence et tout l'habillage décrits ci-dessous seront remplacés après l'accord de Teo.
+
 **Référence de style** : `ref9`, le film pour Linear par `john.schnei`, 27 s, 1920×1080, 30 i/s : <https://www.instagram.com/reel/DgNlicJgISM/>. **Durée** : 32 à 36 s. **Fichier** : `omega-9-il-attend-v1.mp4`
 
 > Cette référence **remplace Tesseract**, le vieil ordinateur en 3D de `recherche/selection.md` : trop loin du style demandé par Teo. On garde l'idée de l'histoire, pas son décor.
