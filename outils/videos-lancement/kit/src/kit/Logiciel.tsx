@@ -23,10 +23,10 @@ export const Fenetre: React.FC<{ w: number; h: number; menu: { icone: React.Reac
 
 /** Liste que les agents parcourent : chaque ligne s'allume, tourne, se coche. `debut` : image où l'agent arrive sur la ligne. `vignette` : toujours un petit graphique (Batonnets, Courbe, Initiales), jamais du vide. */
 export type Tache_ = { icone: React.ReactNode; nom: string; detail: React.ReactNode; vignette?: React.ReactNode; ton?: Ton; debut: number; fin: number };
-export const ListeAgents: React.FC<{ w: number; titre: React.ReactNode; etiquette: string; etat: string; avancement: number; taches: Tache_[]; pas?: number; hLigne?: number }> = ({ w, titre, etiquette, etat, avancement, taches, pas = 118, hLigne = 104 }) => {
+export const ListeAgents: React.FC<{ w: number; titre: React.ReactNode; etiquette: string; etat: string; avancement: number; taches: Tache_[]; pas?: number; hLigne?: number; /** INTER sur les touches (réf. 1 et 5), Fira Sans par défaut */ police?: string }> = ({ w, titre, etiquette, etat, avancement, taches, pas = 118, hLigne = 104, police }) => {
   const f = useF(), charte = useCharte(), a = charte.accent, e = avancement < 1 ? a : "#148052";
   return (
-    <div style={{ ...base, width: w, padding: "32px 38px 26px", boxSizing: "border-box" }}>
+    <div style={{ ...base, ...(police ? { fontFamily: police } : {}), width: w, padding: "32px 38px 26px", boxSizing: "border-box" }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 34, ...TITRE }}><span style={{ display: "flex", alignItems: "center", gap: 15 }}>{titre}</span><span style={{ display: "flex", alignItems: "center", gap: 11, fontSize: 23, letterSpacing: "-0.015em", color: e, background: alpha(e, 0.09), boxShadow: `inset 0 0 0 1px ${alpha(e, 0.12)}`, borderRadius: 14, padding: "10px 17px 10px 14px" }}>{avancement < 1 ? <svg width="22" height="22" viewBox="0 0 22 22" style={{ transform: `rotate(${f * 12}deg)` }}><circle cx="11" cy="11" r="8" fill="none" stroke={alpha(a, 0.25)} strokeWidth="3" /><circle cx="11" cy="11" r="8" fill="none" stroke={a} strokeWidth="3" strokeLinecap="round" strokeDasharray="15 60" /></svg> : <Check size={22} strokeWidth={3} />}{etat}</span></div>
       <div style={{ height: 5, borderRadius: 5, background: "#eeeef0", margin: "22px 0 20px" }}><div style={{ height: 5, width: `${avancement * 100}%`, background: a, borderRadius: 5, boxShadow: `0 0 12px ${alpha(a, 0.55)}` }} /></div>
       <div style={{ fontSize: 20, ...MENTION, marginBottom: 14 }}>{etiquette}</div>
@@ -35,10 +35,10 @@ export const ListeAgents: React.FC<{ w: number; titre: React.ReactNode; etiquett
         return (
           <div key={t.nom} style={{ height: hLigne, marginBottom: pas - hLigne, borderRadius: 24, padding: "0 26px 0 22px", display: "flex", alignItems: "center", gap: 22, background: melange("#f5f4f2", "#ffffff", actif), boxShadow: actif > 0.01 ? `0 0 0 ${1.5 * actif}px ${alpha(a, 0.2 * actif)}, 0 ${20 * actif}px ${36 * actif}px -${12 * actif}px rgba(40,34,20,${0.24 * actif}), 0 2px 5px rgba(40,34,20,${0.05 * actif})` : undefined, transform: `scale(${1 + 0.014 * actif})`, position: "relative", overflow: "hidden" }}>
             <div style={{ opacity: mix(O, 1, on), filter: on < 1 ? `saturate(${on})` : undefined }}><Puce taille={62} ton={t.ton ?? "noir"}>{t.icone}</Puce></div>
-            <div style={{ fontSize: 34, ...TITRE, minWidth: 190, color: melange("#a3a2a8", C.encre, on) }}>{t.nom}</div>
+            <div style={{ fontSize: 36, ...TITRE, fontWeight: 500, width: 320, whiteSpace: "nowrap", color: on < 1 ? melange("#b4b3b8", C.encre, on) : melange(C.encre, "#74737a", ok) }}>{t.nom}</div>
             <div style={{ flex: 1, opacity: p(f, t.debut + 3, 9), display: "flex", alignItems: "center" }}>{t.vignette}</div>
-            <div style={{ fontSize: 28, fontWeight: 600, letterSpacing: "-0.02em", opacity: p(f, t.debut + 7, 9), transform: `translateX(${(1 - p(f, t.debut + 7, 11)) * 22}px)`, whiteSpace: "nowrap" }}>{t.detail}</div>
-            <Avancee debut={t.debut} fin={t.fin} taille={44} />
+            <div style={{ fontSize: 31, fontWeight: 600, letterSpacing: "-0.025em", opacity: p(f, t.debut + 7, 9), transform: `translateX(${(1 - p(f, t.debut + 7, 11)) * 22}px)`, whiteSpace: "nowrap" }}>{t.detail}</div>
+            <Avancee debut={t.debut} fin={t.fin} taille={50} />
             {actif > 0 ? <div style={{ position: "absolute", top: 0, bottom: 0, width: 300, left: mix(-300, w, p(f, t.debut, 22, E.doux)), background: `linear-gradient(90deg,transparent,${alpha(a, 0.1)},transparent)` }} /> : null}
           </div>);
       })}
