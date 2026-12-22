@@ -1,11 +1,13 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
-import { Boxes, Check, FileText, Landmark, Search } from "lucide-react";
+import { Boxes, Check, Landmark } from "lucide-react";
 import { Mots } from "../kit/Mots";
 import { Curseur, Ecrin, Pilule, Rouleau, Tuile } from "../kit/Objets";
 import { Grain, Papier, Paysage, Tache } from "../kit/Scene";
 import { AutourDe, Chute, ClicQuiOuvre, CoupeEnVitesse, Derive, FlouMouvement, Iris, MiseAuPoint, MotQuiSOuvre, Naissance, RelaisFlou, vitesse } from "../kit/Transitions";
-import { amorti, AvecCharte, C, CARTE, CHIFFRE, E, mix, MONO, ms, p, Plan, useCharte, useF } from "../kit/theme";
+import { OMBRE } from "../kit/Cartes";
+import { CarteFactures } from "../kit/CartesOmega";
+import { amorti, AvecCharte, C, CARTE, E, mix, MONO, ms, p, Plan, useCharte, useF } from "../kit/theme";
 
 /**
  * BANDE D'ESSAI DES TRANSITIONS : dix gestes de 45 images (base 30), chacun calé sur la même horloge que la référence
@@ -15,15 +17,9 @@ const centre: React.CSSProperties = { alignItems: "center", justifyContent: "cen
 const Plein: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => <AbsoluteFill style={{ ...centre, ...style }}>{children}</AbsoluteFill>;
 
 /** Une vraie carte : elle sert de matière aux transitions. */
-const Factures: React.FC<{ w?: number; h?: number; nu?: boolean }> = ({ w = 1180, h = 700, nu }) => {
-  const l = [["Menuiserie Lormont", "FA-2841", "4 280 €", "Rapprochée"], ["Atelier Brenne", "FA-2842", "1 960 €", "À valider"], ["Carrelages Vidal", "FA-2843", "12 400 €", "Rapprochée"], ["Garage Souchet", "FA-2844", "860 €", "Relance prête"], ["Domaine Artigue", "FA-2845", "3 115 €", "Rapprochée"]];
-  return <div style={{ width: w, height: h, background: "#fff", borderRadius: 34, boxShadow: "0 40px 90px rgba(20,30,40,.18), 0 3px 10px rgba(20,30,40,.07)", fontFamily: CARTE, overflow: "hidden", color: C.encre }}>
-    <div style={{ display: "flex", alignItems: "center", gap: 16, padding: "30px 40px 24px", fontSize: 32, fontWeight: 600 }}><Tuile taille={42} eclat={0} />Factures clients{nu ? null : <span style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 10, fontSize: 22, fontWeight: 500, color: C.gris, background: C.champ, borderRadius: 14, padding: "12px 20px" }}><Search size={22} />Rechercher</span>}</div>
-    {l.map((r, i) => <div key={r[1]} style={{ display: "grid", gridTemplateColumns: "64px 1fr 190px 190px 220px", alignItems: "center", height: 104, margin: "0 40px", borderTop: `1.5px solid ${C.filet}`, fontSize: 27, fontWeight: 500 }}>
-      <span style={{ width: 44, height: 44, borderRadius: 12, background: C.champ, display: "flex", ...centre }}><FileText size={23} color={C.gris2} /></span><span>{r[0]}</span><span style={{ color: C.gris, fontFamily: CHIFFRE, fontSize: 23 }}>{r[1]}</span><span style={{ fontFamily: CHIFFRE, fontWeight: 700 }}>{r[2]}</span>
-      <span style={{ justifySelf: "end", fontSize: 21, fontWeight: 600, padding: "9px 17px", borderRadius: 12, color: i % 2 ? "#9a5b00" : C.vert, background: i % 2 ? "#fdf1dc" : C.vertFond }}>{r[3]}</span></div>)}
-  </div>;
-};
+const Factures: React.FC<{ w?: number; h?: number; nu?: boolean }> = ({ w = 1180, h = 700, nu }) => (
+  <div style={{ width: w, height: h, background: "#fff", borderRadius: 34, boxShadow: OMBRE.carte, overflow: "hidden" }}><div style={{ width: 1220, transform: `scale(${w / 1220})`, transformOrigin: "0 0" }}><CarteFactures de={-90} nu={nu} /></div></div>
+);
 
 /** 1. Le nombre devient pilule, la phrase en sort. Réf. 2 à 0,75 s. */
 const NombrePilule = () => {
@@ -56,8 +52,8 @@ const ChuteTache = () => {
 /** 4. Le titre s'efface, la fenêtre pousse, on coupe dans la poussée. Réf. 2 à 14,25 s. */
 const Detail = () => { const f = useF(), a = p(f, ms(700), ms(120), E.jet); return <AbsoluteFill style={{ fontFamily: CARTE, color: C.encre }}><div style={{ position: "absolute", inset: -500, background: "linear-gradient(180deg,#f3f3f1 42.5%,#fff 42.5%)" }} />
   <div style={{ position: "absolute", left: -500, right: -500, top: 300, height: 3, background: C.filet }} /><div style={{ position: "absolute", left: -500, right: -500, top: 820, height: 3, background: C.filet }} />
-  <div style={{ position: "absolute", left: -190, top: 480, fontFamily: CHIFFRE, fontSize: 150, color: C.gris, whiteSpace: "nowrap" }}>FA-2842</div><div style={{ position: "absolute", left: 560, top: 478, fontFamily: CHIFFRE, fontWeight: 700, fontSize: 156, whiteSpace: "nowrap" }}>1 960 €</div>
-  <div style={{ position: "absolute", left: 1290, top: 448, padding: "46px 70px", borderRadius: 58, fontSize: 116, fontWeight: 600, color: "#9a5b00", background: "#fdf1dc", boxShadow: `0 0 0 ${26 * a}px rgba(154,91,0,.1)`, whiteSpace: "nowrap" }}>À valider</div>
+  <div style={{ position: "absolute", left: -190, top: 480, fontSize: 150, letterSpacing: "-0.03em", color: C.gris, whiteSpace: "nowrap" }}>F-2031</div><div style={{ position: "absolute", left: 560, top: 478, fontWeight: 600, fontSize: 156, letterSpacing: "-0.03em", whiteSpace: "nowrap" }}>2 150 €</div>
+  <div style={{ position: "absolute", left: 1290, top: 448, padding: "46px 70px", borderRadius: 58, fontSize: 116, fontWeight: 600, color: "#9a5b00", background: "#fdf1dc", boxShadow: `0 0 0 ${26 * a}px rgba(154,91,0,.1)`, whiteSpace: "nowrap" }}>Relance prête</div>
   <Curseur cles={[{ f: 0, x: 1760, y: 900 }, { f: 20, x: 1580, y: 650 }]} type="main" taille={130} /></AbsoluteFill>; };
 const Macro = () => {
   const f = useF(), c = ms(250);
@@ -69,14 +65,14 @@ const Macro = () => {
 const Clic = () => {
   const f = useF(), T = { x: 1428, y: 214 }, k = (q: number) => p(q, ms(180), ms(860), E.milieu), s = (q: number) => Math.exp(mix(Math.log(3.3), 0, k(q))), X = (q: number) => mix(960, T.x, k(q)), Y = (q: number) => mix(400, T.y, k(q));
   const vx = vitesse((q) => X(q) + (960 - T.x) * s(q), f), vy = vitesse((q) => Y(q) + (640 - T.y) * s(q), f);
-  const l = [["Virement reçu", "+ 4 280 €"], ["Loyer atelier", "- 1 450 €"], ["Carte, fournitures", "- 212 €"], ["Virement reçu", "+ 860 €"]];
+  const l = [["Menuiserie Roux", "+3 860 €"], ["Atelier Bertin", "+1 240 €"], ["Loyer du dépôt", "−2 300 €"], ["Carburant", "−86 €"]];
   return <><Paysage nom="calme" flou={34} voile={0.35} zoom={mix(1.2, 1, k(f))} />
     <FlouMouvement vx={vx * 0.55} vy={vy * 0.55} style={{ position: "absolute", inset: 0, transformOrigin: `${T.x}px ${T.y}px`, transform: `translate(${X(f) - T.x}px,${Y(f) - T.y}px) scale(${s(f)})` }}><div style={{ position: "absolute", left: 340, top: 160 }}><Factures w={1240} h={760} nu /></div></FlouMouvement>
     <div style={{ position: "absolute", inset: 0, transformOrigin: `${T.x}px ${T.y}px`, transform: `translate(${X(f) - T.x}px,${Y(f) - T.y}px) scale(${s(f)})` }}>
       <ClicQuiOuvre clic={ms(100)} tuile={{ x: T.x, y: T.y, w: 74, h: 74, r: 19 }} fenetre={{ x: T.x + 60, y: T.y + 240, w: 400, h: 560, r: 28 }} entete={86} symbole={<Landmark size={38} color="#fff" strokeWidth={2.2} />} tete={<div style={{ display: "flex", alignItems: "center", gap: 14, height: 86, padding: "0 26px", color: "#fff", fontFamily: CARTE, fontWeight: 600, fontSize: 27 }}><Landmark size={28} />Banque</div>}>
-        <div style={{ padding: "22px 26px", fontFamily: CARTE, color: C.encre }}><div style={{ fontSize: 19, color: C.gris, fontWeight: 500 }}>Solde ce matin</div><div style={{ fontFamily: CHIFFRE, fontWeight: 700, fontSize: 46, margin: "4px 0 16px" }}>54 210 €</div>
+        <div style={{ padding: "22px 26px", fontFamily: CARTE, color: C.encre }}><div style={{ fontSize: 19, color: C.gris, fontWeight: 500 }}>Solde ce matin</div><div style={{ fontWeight: 600, letterSpacing: "-0.03em", fontSize: 48, margin: "4px 0 16px" }}>54 210 €</div>
           <svg width="348" height="96" style={{ display: "block", marginBottom: 14 }}><path d="M2 82 C50 78 70 60 110 62 S180 44 214 48 S300 14 346 8" fill="none" stroke={useCharte().accent} strokeWidth="4" strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p(f, ms(480), ms(520), E.milieu)} /></svg>
-          {l.map((r, i) => <div key={i} style={{ display: "flex", justifyContent: "space-between", padding: "13px 0", borderTop: `1.5px solid ${C.filet}`, fontSize: 21, fontWeight: 500 }}><span>{r[0]}</span><span style={{ fontFamily: CHIFFRE, fontWeight: 700, color: r[1][0] === "+" ? C.vert : C.encre }}>{r[1]}</span></div>)}</div></ClicQuiOuvre>
+          {l.map((r, i) => <div key={i} style={{ display: "flex", justifyContent: "space-between", padding: "13px 0", borderTop: `1.5px solid ${C.filet}`, fontSize: 21, fontWeight: 500 }}><span>{r[0]}</span><span style={{ fontWeight: 600, letterSpacing: "-0.02em", color: r[1][0] === "+" ? C.vert : C.encre }}>{r[1]}</span></div>)}</div></ClicQuiOuvre>
       <Curseur cles={[{ f: -10, x: T.x + 60, y: T.y + 60 }, { f: 0, x: T.x + 22, y: T.y + 22 }, { f: 9, x: T.x + 22, y: T.y + 22 }, { f: 24, x: T.x + 190, y: T.y + 130 }]} a={17} type="main" taille={mix(34, 46, k(f))} />
     </div>
     <Plein style={{ paddingBottom: 900 }}><Mots mode="mot" de={ms(700)} cadence={ms(67)} taille={76} morceaux={["La banque est à jour."]} /></Plein></>;

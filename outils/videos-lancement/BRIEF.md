@@ -64,6 +64,8 @@ Leurs gestes, à maîtriser :
 
 > « Les transitions, la manière de faire n'était pas bonne du tout. Il faut découper milliseconde par milliseconde. En général tu te trompes, ou alors les trucs n'apparaissent pas de la même manière que dans les vidéos qu'eux font. »
 
+**Lire `FINITIONS.md` avant de dessiner la moindre carte** (cartes, chiffres, tableaux de bord, 21st.dev) : c'est le retour de Teo du 22/12, « pas assez bien fini ».
+
 **Lire `TRANSITIONS.md` en entier avant d'en coder une.** Les gestes y sont mesurés image par image sur les références ; `kit/src/kit/Transitions.tsx` les fournit, `kit/src/videos/DemoTransitions.tsx` les montre. Trois lois :
 
 1. **Ce qui entre commence avant que ce qui sort ait fini** (100 à 200 ms de recouvrement). Jamais d'écran vide entre deux idées.
