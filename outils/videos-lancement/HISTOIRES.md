@@ -8,7 +8,7 @@ Deux retours de Teo le même soir :
 
 ## Le film de présentation, d'après Commas
 
-Images : `livraisons/presentation.jpg`. Code : `kit/src/videos/Presentation.tsx`, pièces : `kit/src/kit/Lumiere.tsx`, décor et objet 3D : `decor/vallee.py`. En attente de l'avis de Teo.
+Images : `livraisons/presentation.jpg`. Code : `kit/src/videos/Presentation.tsx`, pièces : `kit/src/kit/Lumiere.tsx`, décor et objet 3D : `decor/vallee.py`. Images validées par Teo le 22/12 (« magnifique »), textes réduits ensuite (« un tout petit peu trop gros »). Film animé et sonorisé : 1 266 images à 30 i/s, 42,2 s, son `outils/son-presentation.json` ; avis de Teo attendu sur le mouvement.
 
 | Commas | Phrase | À l'écran |
 |---|---|---|
