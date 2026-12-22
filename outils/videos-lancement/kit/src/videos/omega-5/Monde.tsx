@@ -86,7 +86,7 @@ const Mots5: React.FC = () => {
     <Phrase x={x0} cap={y1} taille={C1} aligne="left" mots={[{ t: "C’est ", de: 17.62, a: S0 }, ...(saut ? [] : [{ t: "votre", de: 17.75 }])]} />
     <Phrase x={x0} cap={y2} taille={C1} aligne="left" mots={saut ? [] : [{ t: "entreprise.", de: 17.88 }]} />
     <Phrase x={x0} cap={y3} taille={C1} aligne="left" mots={[{ t: "Au ", de: 18.5, a: S0 + 0.04, couleur: ROUGE }, { t: "complet.", de: 18.63, a: S0 + 0.08, couleur: ROUGE }]} />
-    {saut && t < T.titre ? <>{vole(k > 0.7 ? "Votre" : "votre", x0 + 220 + 8, y1, 0, 0)}{vole("entreprise", x0, y2, 95, 0.04)}</> : null}
+    {saut && t < T.titre ? <>{vole(k > 0.7 ? "Votre" : "votre", x0 + 220 + 8, y1, 0, 0)}{vole("entreprise", x0, y2, 79, 0.04)}</> : null}
     <Phrase x={112} cap={176} taille={82} aligne="left" mots={m(["Gardez", "votre", "logiciel,"], 27.72, 29.84)} />
     <Phrase x={112} cap={270} taille={82} aligne="left" mots={m(["ou", "remplacez-le."], REMPLACE - 0.06, 29.9, 0.12)} />
   </>);
