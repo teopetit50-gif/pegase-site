@@ -3,8 +3,8 @@ import { AbsoluteFill } from "remotion";
 import { Banknote, BookOpen, Calculator, Check, FileText, Landmark, LucideIcon, Package, ReceiptText, Ruler, Search, ShoppingCart, Stamp, Store, Tags, Truck, Warehouse } from "lucide-react";
 import { MORCEAUX } from "../kit/morceaux";
 import { AvecCharte, GEIST, MONO, Plan } from "../kit/theme";
-import { ARCHI, GROS, Metier, TACHES } from "./regle/metiers";
-import { C, Carte, Case, Champ, Equerres, Fiche, Fleche, Grain, Grille, HL, Jour, K, LC, LigneCarte, Matiere, milieu, MotMatiere, Onglet, plein, Rond, Roule, Signe, Symbole, SymboleMatiere, ToucheNoire, txt, Vue } from "./regle/pieces";
+import { ARCHI, GROS, TACHES } from "./regle/metiers";
+import { C, Carte, Case, Champ, Equerres, Fiche, Fleche, Grain, Grille, HL, Inter, Jour, K, LC, LigneCarte, Matiere, milieu, Onde, Onglet, plein, Points, Rond, Roule, Symbole, SymboleMatiere, ToucheNoire, txt, Vue } from "./regle/pieces";
 
 /**
  * FILM 5 · « RÉGLÉ SUR VOUS ». acme en est la colonne (ordre, grille, noir, orange) ; zapier donne la matière, le trop-plein et la liste ;
@@ -91,25 +91,25 @@ const Neuf = () => (<><Matiere zoom={1.5} dx={-120} dy={40} /><Champ s={2.61} x=
 
 /* ———— Les cartes. Une carte, une chose à lire. Le métier choisi est une ligne de matière qui dépasse : elle reste, le reste change autour. ———— */
 const X0 = (1920 - LC) / 2;
-const Pres: React.FC<{ s?: number; children: React.ReactNode }> = ({ s = 1.16, children }) => <Vue s={s} x={960 * (1 - s)} y={540 * (1 - s)}>{children}</Vue>;
+const Pres: React.FC<{ s?: number; children: React.ReactNode }> = ({ s = 1.06, children }) => <Vue s={s} x={960 * (1 - s)} y={540 * (1 - s)}>{children}</Vue>;
 const EnTete: React.FC<{ t?: number }> = ({ t = 0 }) => <Case h={HL * 1.12}><Symbole taille={20 * K} couleur="#fff" style={{ margin: `0 ${-2 * K}px` }} /><span style={{ display: "flex", alignItems: "center", gap: "0.24em", flex: 1 }}>Omega pour<Roule t={t} h={HL} flou={0.05} style={{ flex: 1 }} a={GROS.pour} b={ARCHI.pour} /></span></Case>;
-const Reglage: React.FC<{ etats: (0 | 1 | 2)[]; t?: number[]; titre?: number }> = ({ etats, t = [0, 0, 0], titre }) => (<><EnTete t={titre} />
-  {etats.map((e, i) => <LigneCarte key={i} filet={i > 0} ton={e === 1 ? "noir" : e === 2 ? "gris" : "clair"}><Signe etat={e} /><Roule t={t[i]} h={HL - 4} flou={0.05} style={{ flex: 1 }} a={GROS.reglages[i]} b={ARCHI.reglages[i]} /></LigneCarte>)}</>);
-/** Le résultat : une tâche, un chiffre. D'après 21st.dev 7498 (libellé gris de 18, chiffre de 48 en gras dessous) ; le chiffre est agrandi : c'est la seule chose à lire. */
-const Resultat: React.FC<{ m: Metier }> = ({ m: { fait: [I, nom, h, n, suite] } }) => <div style={{ padding: `${20 * K}px ${20 * K}px ${22 * K}px` }}>
-  <div style={{ display: "flex", alignItems: "center", gap: 10 * K, color: C.gris, fontSize: 13 * K }}><I size={17 * K} strokeWidth={1.7} />{nom}<span style={{ marginLeft: "auto", color: "#b9b5be" }}>{h}</span></div>
-  <div style={{ display: "flex", alignItems: "baseline", gap: 7 * K, marginTop: 14 * K, fontSize: 20 * K, fontWeight: 460, letterSpacing: "-0.045em" }}><MotMatiere taille={92 * K}>{n}</MotMatiere>{suite}</div></div>;
+/** Trois réglages, trois interrupteurs ; un seul est en noir, celui qui s'allume. */
+const Reglage: React.FC<{ etats: [number, number, number]; t?: number[]; titre?: number }> = ({ etats, t = [0, 0, 0], titre }) => { const n = etats.findIndex((e) => e > 0 && e < 1); return (<><EnTete t={titre} />
+  {etats.map((e, i) => <LigneCarte key={i} filet={i > 0} ton={i === n ? "noir" : e === 1 ? "gris" : "clair"}><Roule t={t[i]} h={HL - 4} flou={0.05} style={{ flex: 1 }} a={GROS.reglages[i]} b={ARCHI.reglages[i]} /><Inter t={e} pale={i !== n} /></LigneCarte>)}</>); };
+/** Le résultat d'un réglage : une ligne à lire, une forme dans la matière. */
+const Resultat: React.FC<{ titre: string; note: string; children: React.ReactNode }> = ({ titre, note, children }) => <div style={{ padding: `${20 * K}px ${20 * K}px ${21 * K}px` }}><div style={{ display: "flex", alignItems: "baseline", fontSize: 18 * K, fontWeight: 540, letterSpacing: "-0.045em", marginBottom: 17 * K }}>{titre}<span style={{ marginLeft: "auto", color: "#a5a1a9", fontSize: 14 * K, fontWeight: 400, letterSpacing: "-0.03em" }}>{note}</span></div>{children}</div>;
+const Descente: React.FC<{ archi?: boolean; y: number; children: React.ReactNode }> = ({ archi, y, children }) => (<><Jour dx={-120} dy={-90} /><Vue s={1.04} x={-38} y={y}><Carte x={X0} y={224} flou={5} o={0.75}><Reglage etats={[1, 1, 1]} titre={archi ? 1 : 0} t={archi ? [1, 1, 1] : undefined} /></Carte><Carte x={X0} y={920}>{children}</Carte></Vue></>);
 
 /* 10 · d'après hercules 6,2 s (le champ devient une carte) et 21st.dev 28339 : trois métiers, un choisi. */
-const Dix = () => (<><Jour /><Pres><Carte x={X0} y={(1080 - 3 * HL) / 2}><Case><Rond choisi />{GROS.nom}</Case><LigneCarte><Rond />BTP</LigneCarte><LigneCarte filet><Rond />{ARCHI.nom}</LigneCarte></Carte></Pres><Fleche x={1560} y={356} taille={112} r={-8} /></>);
-/* 11 · d'après hercules 6,6 s (les tâches se cochent) et 21st.dev 28423 : la ligne choisie est montée en tête, les réglages se font dessous. */
-const Onze = () => (<><Jour dx={-60} dy={-40} /><Pres><Carte x={X0} y={224}><Reglage etats={[2, 1, 0]} /></Carte></Pres></>);
-/* 12 · d'après hercules 7,4 à 8,4 s : sans coupe, la caméra descend de la carte des réglages à la suivante ; un chiffre. */
-const Douze = () => (<><Jour dx={-120} dy={-90} /><Vue s={1.08} x={-77} y={-790}><Carte x={X0} y={224} flou={5} o={0.75}><Reglage etats={[2, 2, 2]} /></Carte><Carte x={X0} y={920}><Resultat m={GROS} /></Carte></Vue></>);
+const Dix = () => (<><Jour /><Pres><Carte x={X0} y={(1080 - 3 * HL) / 2}><Case><Rond choisi />{GROS.nom}</Case><LigneCarte><Rond />BTP</LigneCarte><LigneCarte filet><Rond />{ARCHI.nom}</LigneCarte></Carte></Pres><Fleche x={1494} y={376} taille={112} r={-8} /></>);
+/* 11 · d'après hercules 6,6 s (les tâches se cochent) et 21st.dev 29793 : la ligne choisie est montée en tête, les réglages s'allument dessous. */
+const Onze = () => (<><Jour dx={-60} dy={-40} /><Pres><Carte x={X0} y={224}><Reglage etats={[1, 0.8, 0]} /></Carte></Pres></>);
+/* 12 · d'après hercules 7,4 à 8,4 s : sans coupe, la caméra descend de la carte des réglages à la suivante. 312 lignes, 312 points. */
+const Douze = () => <Descente y={-790}><Resultat titre="312 lignes pointées" note="8 h"><Points cols={26} rangs={12} pas={(LC - 40 * K) / 26} r={12} /></Resultat></Descente>;
 /* 13 · d'après granola 2,0 s (le contenu du bloc roule) : la carte ne bouge pas ; le métier roule dans sa case, puis chaque réglage à son tour. */
-const Treize = () => (<><Jour dx={-60} dy={-40} /><Pres><Carte x={X0} y={224}><Reglage etats={[2, 1, 0]} titre={1} t={[1, 0.86, 0]} /></Carte></Pres></>);
-/* 14 · d'après hercules 7,4 s, plus près : le même mouvement, l'autre métier. */
-const Quatorze = () => (<><Jour dx={-120} dy={-90} /><Vue s={1.08} x={-77} y={-790}><Carte x={X0} y={224} flou={5} o={0.75}><Reglage etats={[2, 2, 2]} titre={1} t={[1, 1, 1]} /></Carte><Carte x={X0} y={920}><Resultat m={ARCHI} /></Carte></Vue></>);
+const Treize = () => (<><Jour dx={-60} dy={-40} /><Pres><Carte x={X0} y={224}><Reglage etats={[1, 0.8, 0]} titre={1} t={[1, 0.86, 0]} /></Carte></Pres></>);
+/* 14 · d'après hercules 7,4 s : le même mouvement, l'autre métier. La visite est dictée, l'onde se remplit. */
+const Quatorze = () => <Descente archi y={-744}><Resultat titre="Visite de chantier dictée" note="6 min"><Onde w={LC - 40 * K} h={330} n={54} joue={0.7} /></Resultat></Descente>;
 
 /* 15 · d'après zapier 17,3 s : la liste du début revient sur la matière et se barre ligne par ligne. */
 const Quinze = () => { const L = [["Faire le devis du comptoir", 1], ["Appliquer les tarifs du client", 1], ["Pointer le conteneur", 1], ["Facturer la phase validée", 0.62], ["Rédiger le compte rendu", 0]] as [string, number][]; return (<><Matiere />
