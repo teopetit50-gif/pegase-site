@@ -16,6 +16,19 @@ Teo, devant nos planches : « c'est pas le même design et la même DA que les v
 
 Une seule idée de la suite reste entière : peu de choses à l'écran, un seul geste à la fois, du calme.
 
+**Six références validées par Teo le 22/12 à 20 h 19 et 20 h 20** (ses mots : « oui top », puis « holo aussi, mon exemple 1, mon exemple 2 aussi, note tout ça, commas aussi ») : [Evey](https://www.instagram.com/reels/DfZiBU0o2Cp/), [acme](https://www.instagram.com/reels/Ded5mkEMC_V/), [Spark](https://www.motionstash.io/home/spark.mp4), [T0](https://x.com/MarkKnd/status/2095477905845547492), [Commas](https://www.motionstash.io/v2/films/commas.mp4), [Holo](https://www.motionstash.io/v2/films/holo.mp4). Elles valent pour la seconde équipe (films 7 à 10) et, pour l'enchaînement des plans, pour tous les films. Lecture image par image : `recherche/gout-de-teo.md`, branche `claude/omega-recherche-reels`.
+
+Ce qu'elles ajoutent à l'étalon :
+
+- **chaque plan naît d'un élément du plan d'avant** (une ligne grandit et devient la carte suivante, une pastille devient la scène) ; les passages sont construits par la session de recherche, dans `kit/src/kit/Passages.tsx` ;
+- **une lumière vit derrière l'écran** : un dégradé très flou, d'une seule teinte, sur blanc. Pour la seconde équipe, il remplace les touches ;
+- **on voit parfois le logiciel entier**, avec son menu, puis on s'approche d'une ligne ;
+- pour la seconde équipe seulement, la phrase peut se poser à gauche d'une grande fenêtre, et un passage sombre est permis si la lumière y vit. Teo préfère le clair.
+
+Pas pour nous : la personne filmée (Spark), la mascotte et les photos de produits (Holo).
+
+**Densité.** Le plafond de 3,0 par image venait de Dayflow seul ; la référence 5 de Teo mesure 4,2. Pour les films 1 à 5 : 4,2 au plus par image, 20 % de calme au moins, 4 grands gestes au plus par 10 s. Pour le film 6, le plafond de 3,0 reste.
+
 **Contrôle avant de montrer quoi que ce soit :** coller l'image à droite d'une image d'exemple, à la même taille. Si quelqu'un qui ne sait rien devine laquelle vient d'un autre film, on recommence. Les planches passent d'abord par la session qui coordonne ; aucune session n'en envoie à Teo.
 
 ---
