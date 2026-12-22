@@ -1,0 +1,23 @@
+{ "duree": 36.6, "ips": 30, "bpm": 90.5, "graine": 22, "fondu_fin": 1.1,
+  "accords": [["A1","E3","C#4","G#4","B4"],["F#1","C#3","A3","E4","G#4"],["D2","A2","F#3","C#4","E4"],["E1","B2","G#3","D4","F#4"]],
+  "sections": [
+    {"de":0,"a":4.9,"nappe":0.4,"arpege":0.16,"basse":0,"batterie":0},
+    {"de":4.9,"a":9.4,"nappe":0.52,"arpege":0.38,"basse":0.22,"batterie":0},
+    {"de":9.4,"a":13.26,"nappe":0.66,"arpege":0.55,"basse":0.45,"batterie":0.12},
+    {"de":13.26,"a":29.8,"nappe":0.8,"arpege":0.72,"basse":0.95,"batterie":0.8},
+    {"de":29.8,"a":31.5,"nappe":0.95,"arpege":0.85,"basse":1,"batterie":0.85},
+    {"de":31.5,"a":34.5,"nappe":0.85,"arpege":0.7,"basse":0.8,"batterie":0.6},
+    {"de":34.5,"a":36.6,"nappe":0.7,"arpege":0.35,"basse":0.2,"batterie":0}],
+  "evenements": [
+    {"img":2,"type":"impact","vol":0.45},{"img":6,"type":"rouleau","n":20,"d":1.2,"vol":0.9},{"img":46,"type":"cloche","vol":0.8},{"img":70,"type":"souffle","d":0.5,"vol":0.7},
+    {"img":77,"type":"frappe","n":22,"pas":1.05,"vol":0.8},{"img":101,"type":"frappe","n":8,"pas":1.0,"vol":0.8},{"img":112,"type":"pop"},{"img":126,"type":"frappe","n":8,"pas":1.0,"vol":0.7},
+    {"img":149,"type":"souffle","d":0.6},{"img":160,"type":"pop","vol":0.7},{"img":172,"type":"frappe","n":36,"pas":1.05,"vol":0.85},{"img":219,"type":"clic"},{"img":231,"type":"souffle","d":0.6},
+    {"img":240,"type":"rouleau","n":12,"d":0.9,"vol":0.8},{"img":279,"type":"souffle","d":0.7},{"img":288,"type":"frappe","n":40,"pas":1.0,"vol":0.55},
+    {"img":399,"type":"montee","d":1.6,"vol":0.8},{"img":399,"type":"impact","vol":0.95},{"img":401,"type":"cloche"},{"img":420,"type":"pop"},{"img":452,"type":"souffle","d":0.6,"vol":0.8},
+    {"img":478,"type":"frappe","n":26,"pas":1.0,"vol":0.45},{"img":506,"type":"clic"},{"img":511,"type":"coche"},{"img":528,"type":"souffle","d":0.7,"vol":0.8},
+    {"img":594,"type":"souffle","d":0.5,"vol":0.55},{"img":615,"type":"clic","vol":0.8},{"img":637,"type":"clic","vol":0.6},{"img":642,"type":"pop","vol":0.8},
+    {"img":658,"type":"souffle","d":0.5,"vol":0.55},{"img":672,"type":"clic","vol":0.7},{"img":692,"type":"pop","vol":0.8},{"img":718,"type":"souffle","d":0.5,"vol":0.55},{"img":735,"type":"clic","vol":0.7},{"img":752,"type":"pop","vol":0.8},
+    {"img":778,"type":"souffle","d":0.5,"vol":0.55},{"img":795,"type":"clic","vol":0.7},{"img":812,"type":"pop","vol":0.8},{"img":836,"type":"souffle","d":0.5,"vol":0.55},{"img":846,"type":"clic","vol":0.7},{"img":862,"type":"coche","vol":1},
+    {"img":892,"type":"souffle","d":0.8},{"img":898,"type":"pop","vol":0.7},{"img":903,"type":"pop","vol":0.6},{"img":908,"type":"pop","vol":0.6},{"img":913,"type":"pop","vol":0.6},{"img":933,"type":"cloche","vol":0.9},
+    {"img":945,"type":"souffle","d":0.6},{"img":956,"type":"frappe","n":15,"pas":0.9,"vol":0.7},{"img":970,"type":"frappe","n":20,"pas":0.9,"vol":0.7},
+    {"img":1029,"type":"souffle","d":0.6,"vol":0.8},{"img":1036,"type":"pop","vol":0.7},{"img":1053,"type":"clic"},{"img":1055,"type":"impact","vol":0.7},{"img":1057,"type":"cloche","vol":1}] }
