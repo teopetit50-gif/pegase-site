@@ -44,37 +44,41 @@ const Interieur: React.FC = () => {
   </>);
 };
 
+/** La plaque vue par la caméra du mur (decor/mur.py, `vue_plaque`) : largeur, centre, inclinaison. Le dessin prend le relais de la 3D à 7,74, en plein mouvement, au même endroit. */
+const plaque5 = (t: number) => { const d = (x: number) => { const u = Math.min(1, Math.max(0, x)); return u * u * u * (u * (6 * u - 15) + 10); }, k = d((t - 7.5) / 0.62); return { k, w: mix(1130 * (1 + 0.012 * (t - 6.45)), 150, k), cx: mix(960, 598, k), inc: 27 * (1 - d((t - 7.4) / 0.34)) }; };
+/** La question, écrite sur la plaque : même perspective qu'elle. */
+export const Question: React.FC = () => { const t = useT(), { inc } = plaque5(t), m = (mots: string[], de: number, a: number, pas: number) => mots.map((x, i) => ({ t: i < mots.length - 1 ? x + " " : x, de: de + i * pas, a: a + i * 0.024 })); return (
+  <AbsoluteFill style={{ perspective: 2667 }}><AbsoluteFill style={{ transform: `rotateX(${inc}deg) scale(${1 + 0.012 * (t - 6.45)})` }}><Phrase x={960} cap={437} taille={110} couleur="#fff" mots={m(["Et", "si", "c’était", "à", "lui"], 6.42, 7.4, 0.085)} /><Phrase x={960} cap={559} taille={110} couleur="#fff" mots={m(["de", "s’adapter ?"], 6.86, 7.44, 0.12)} /></AbsoluteFill></AbsoluteFill>); };
 /** L'enseigne : la plaque rétrécit et devient la tuile, le nom sort de derrière elle. */
 const Enseigne: React.FC = () => {
-  const t = useT(), k = q(t, 7.63, 0.56, E.milieu), v = (q(t + 1 / 120, 7.63, 0.56, E.milieu) - q(t - 1 / 120, 7.63, 0.56, E.milieu)), P = ecran(t, 115, -620), tx = P.x, der = 1 + 0.012 * (t - 6.45);
-  const w = mix(1164 * der, 150, k), h = mix(660 * der, 150, k), cx = mix(960, 598, k), cy = mix(538, 540, k), nom = q(t, 7.95, 0.5), rentre = q(t, 8.86, 0.24, E.chute), bad = q(t, 8.14, 0.42), sort = q(t, 8.8, 0.18, E.doux), rouge = q(t, 7.5, 0.5, E.doux), bord = t < 8.25 ? cx + w / 2 - 6 : tx + 42 * P.s - 4;
+  const t = useT(), V = plaque5(t), v = (plaque5(t + 1 / 120).k - plaque5(t - 1 / 120).k), P = ecran(t, 115, -620), tx = P.x, { k, w, cx } = V, kh = q(t, 7.72, 0.4, E.milieu), h = w * mix(1 / 1.76, 1, kh), cy = 540;
+  const nom = q(t, 7.95, 0.5), rentre = q(t, 8.86, 0.24, E.chute), bad = q(t, 8.14, 0.42), sort = q(t, 8.8, 0.18, E.doux), rouge = q(t, 7.76, 0.34, E.doux), bord = t < 8.25 ? cx + w / 2 - 6 : tx + 42 * P.s - 4;
   return (<>
     {t > 7.9 && t < 9.2 ? <>
       <div style={{ position: "absolute", left: bord, top: 430, width: 1100, height: 220, overflow: "hidden" }}><div style={{ position: "absolute", left: 111 - (bord - tx) + (nom - 1) * 480 - rentre * 540, top: 30, height: 150, lineHeight: "150px", fontFamily: "'Inter', sans-serif", fontWeight: 600, fontSize: 150, letterSpacing: "-0.055em", color: C.encre, filter: nom < 0.96 ? `blur(${(1 - nom) * 9}px)` : undefined }}>Omega</div></div>
       <div style={{ position: "absolute", left: tx + 598, top: 540 - 54, opacity: bad * (1 - sort), transform: `translateX(${(bad - 1) * 60 - sort * 90}px) scale(${0.8 + 0.2 * bad})`, filter: bad < 0.96 || sort > 0 ? `blur(${(1 - bad) * 8 + sort * 8}px)` : undefined }}><Badge taille={70}>ERX</Badge></div></> : null}
-    {t < 8.25 ? <FlouMouvement vx={v * 700} vy={v * 260} style={{ position: "absolute", left: cx - w / 2, top: cy - h / 2, width: w, height: h }}>
-      <div style={{ position: "absolute", inset: 0, borderRadius: mix(106 * der, 34, k), background: `linear-gradient(180deg,${melange("#ec3f3c", "#ee2f1f", rouge)} 0%,${melange("#ea302d", TUILE, rouge)} 38%)`, boxShadow: `0 ${mix(26, 12, k)}px ${mix(70, 44, k)}px rgba(214,30,20,${mix(0.2, 0.2, k)}), inset 0 2px 0 rgba(255,255,255,${0.28 * (1 - k)}), inset 0 -3px 0 rgba(120,0,0,${0.14 * (1 - k)})` }} />
+    {t > 7.7 && t < 8.25 ? <FlouMouvement vx={v * 700} vy={v * 260} style={{ position: "absolute", left: cx - w / 2, top: cy - h / 2, width: w, height: h }}>
+      <div style={{ position: "absolute", inset: 0, borderRadius: w * mix(0.0909, 34 / 150, kh), background: `linear-gradient(${mix(150, 180, rouge)}deg,${melange("#f65350", "#ee2f1f", rouge)} 0%,${melange("#f13a37", TUILE, rouge)} ${mix(60, 38, rouge)}%)`, boxShadow: `${mix(26, 0, k)}px ${mix(30, 12, k)}px ${mix(44, 44, k)}px rgba(150,60,50,${mix(0.26, 0.2, k)}), 0 0 ${mix(60, 20, k)}px rgba(240,60,50,${0.2 * (1 - k)}), inset 2px 2px 0 rgba(255,255,255,${0.2 * (1 - k)}), inset 0 -3px 0 rgba(120,0,0,${0.14 * (1 - k)})` }} />
       <div style={{ position: "absolute", left: w / 2 - 75, top: h / 2 - 75, opacity: q(t, 7.9, 0.2, E.doux), transform: `scale(${mix(1.6, 1, q(t, 7.88, 0.3))})` }}><Tuile taille={150} eclat={0} style={{ background: "none", boxShadow: "none" }} /></div></FlouMouvement> : null}
   </>);
 };
 
 /** Les mots écrits à l'écran, hors du monde. */
 const Mots5: React.FC = () => {
-  const t = useT(), s = 1 + 0.012 * (t - 6.45) - 0.3 * q(t, 7.63, 0.34, E.chute), m = (mots: string[], de: number, a: number, pas = 0.1) => mots.map((x, i) => ({ t: i < mots.length - 1 ? x + " " : x, de: de + i * pas, a: a + i * 0.028 }));
+  const t = useT();
   const px = "Vos réglages", np = (t - 12.02) / 0.05, sp = q(t, 13.93, 0.14, E.doux);
   // « votre entreprise » : les deux mots quittent la phrase et vont s'écrire dans le bandeau
-  const S0 = 19.72, DV = 0.64, saut = t >= S0;
+  const S0 = 19.6, saut = t >= S0;
   const y1 = 384, y2 = 492, y3 = 600, x0 = 112, C1 = 98;
-  // une étiquette blanche les porte : elle se soulève, survole la fenêtre et se fond dans le bandeau, blanc lui aussi. Les mots s'y croisent sur deux lignes avant de n'en faire qu'une.
+  // une étiquette blanche les porte : les mots se rangent sur une ligne, l'étiquette monte dans la marge vide, à gauche de la fenêtre, puis glisse le long du bandeau, vide lui aussi, et s'y fond
   const vol = () => {
-    const g = (x: number) => q(x, S0, DV, E.recul), k = g(t), v = (g(t + 1 / 120) - g(t - 1 / 120)) * 60, H = ecran(t, TITRE5.x, TITRE5.y), sz = mix(C1, TITRE5.taille * H.s, k), croise = q(t, S0, 0.26, E.milieu), ligne = q(t, S0 + 0.16, 0.3, E.milieu), f = q(t, S0 + 0.2, 0.16, E.doux), pose = q(t, S0, 0.12, E.doux), leve = Math.sin(Math.min(1, k) * Math.PI);
-    const X = mix(x0, H.x, k), Y = mix(y1, H.y + 8.2 * H.s, k), xv = 2.33 * (1 - croise), xe = 2.5 * croise, ye = 1.102 * (1 - ligne), px = 0.42, py = 0.4, c: React.CSSProperties = { position: "absolute", left: 0, fontWeight: 600, lineHeight: 1, whiteSpace: "pre" };
-    const mot = (a: string, b: string, x: number, y: number) => <div style={{ position: "absolute", left: x * sz, top: y * sz, width: 0, height: 0, color: C.encre }}>{f < 1 ? <span style={{ ...c, top: -0.137 * sz, fontSize: sz * mix(1, 0.948, f), fontFamily: "'Inter', sans-serif", letterSpacing: "-0.045em", opacity: 1 - f }}>{a}</span> : null}{f > 0 ? <span style={{ ...c, top: -0.146 * sz, fontSize: sz, fontFamily: CARTE, letterSpacing: "-0.028em", opacity: f }}>{b}</span> : null}</div>;
-    return <FlouMouvement vx={v * 2.2} vy={v * 1.2} style={{ position: "absolute", left: X, top: Y }}>
-      <div style={{ position: "absolute", left: -px * sz, top: -py * sz, width: (Math.max(xv + 2.2, xe + 4.45) + 2 * px) * sz, height: (ye + 0.72 + 2 * py) * sz, borderRadius: 0.36 * sz, background: "#fff", opacity: pose, boxShadow: `0 0 0 1px rgba(24,24,32,${0.05 * leve}), 0 ${10 * leve}px ${24 * leve}px rgba(40,20,26,${0.1 * leve}), 0 ${46 * leve}px ${80 * leve}px -18px rgba(40,20,26,${0.34 * leve})` }} />
-      {mot("votre", "Votre", xv, 0)}{mot("entreprise", "entreprise", xe, ye)}</FlouMouvement>; };
+    const monte = (x: number) => q(x, S0, 0.4, E.recul), glisse = (x: number) => q(x, S0 + 0.2, 0.56, E.recul), k = monte(t), g = glisse(t), vy = (monte(t + 1 / 120) - monte(t - 1 / 120)) * 60, vx = (glisse(t + 1 / 120) - glisse(t - 1 / 120)) * 60, H = ecran(t, TITRE5.x, TITRE5.y), sz = mix(C1, TITRE5.taille * H.s, k), croise = q(t, S0, 0.15, E.milieu), ligne = q(t, S0 + 0.07, 0.15, E.milieu), fira = t > S0 + 0.24, leve = q(t, S0, 0.16, E.doux) * (1 - q(t, S0 + 0.5, 0.24, E.doux));
+    const X = mix(x0, H.x, g), Y = mix(y1, H.y + 8.2 * H.s, k), xv = 2.33 * (1 - croise), xe = 2.5 * croise, ye = 1.102 * (1 - ligne), px = 0.46, py = 0.42, c: React.CSSProperties = { position: "absolute", left: 0, fontWeight: 600, lineHeight: 1, whiteSpace: "pre" };
+    const mot = (a: string, b: string, x: number, y: number) => <div style={{ position: "absolute", left: x * sz, top: y * sz, width: 0, height: 0, color: C.encre }}>{fira ? <span style={{ ...c, top: -0.146 * sz, fontSize: sz, fontFamily: CARTE, letterSpacing: "-0.028em" }}>{b}</span> : <span style={{ ...c, top: -0.137 * sz, fontSize: sz, fontFamily: "'Inter', sans-serif", letterSpacing: "-0.045em" }}>{a}</span>}</div>;
+    return <div style={{ position: "absolute", left: X, top: Y }}>
+      <div style={{ position: "absolute", left: -px * sz, top: -py * sz, width: (Math.max(xv + 2.2, xe + 4.45) + 2 * px) * sz, height: (ye + 0.74 + 2 * py) * sz, borderRadius: 0.4 * sz, background: "#fff", boxShadow: `0 0 0 1px rgba(24,24,32,${0.05 * leve}), 0 ${8 * leve}px ${20 * leve}px rgba(40,20,26,${0.1 * leve}), 0 ${40 * leve}px ${70 * leve}px -16px rgba(40,20,26,${0.36 * leve})` }} />
+      <FlouMouvement vx={vx * 1.6} vy={vy * 0.8} style={{ position: "absolute", left: 0, top: 0 }}>{mot("votre", "Votre", xv, 0)}{mot("entreprise", "entreprise", xe, ye)}</FlouMouvement></div>; };
   return (<>
-    {t < 8.2 ? <AbsoluteFill style={{ transform: `scale(${s})` }}><Phrase x={960} cap={437} taille={112} couleur="#fff" mots={m(["Et", "si", "c’était", "à", "lui"], 6.42, 7.56, 0.085)} /><Phrase x={960} cap={559} taille={112} couleur="#fff" mots={m(["de", "s’adapter ?"], 6.86, 7.6, 0.12)} /></AbsoluteFill> : null}
     {t > 11.9 && sp < 1 ? <div style={{ position: "absolute", left: 100, top: 478 - 10 * (t - 12), display: "flex", alignItems: "center", height: 124, fontFamily: "'Inter', sans-serif", fontWeight: 600, fontSize: 104, letterSpacing: "-0.045em", lineHeight: 1, whiteSpace: "pre", opacity: 1 - sp, filter: sp > 0 ? `blur(${sp * 14}px)` : undefined, transform: `translateX(${-90 * sp}px)` }}>{[...px].map((c, i) => { const u = np - i; return u < 0 ? null : <span key={i} style={{ display: "inline-block", color: melange(ROUGE, C.encre, Math.min(1, u / 5)), opacity: Math.min(1, 0.3 + u / 2), transform: u < 2 ? `translateY(${(1 - u / 2) * 9}px)` : undefined }}>{c}</span>; })}{np > -2 && (np < px.length + 1 || Math.floor(t * 2.2) % 2) ? <span style={{ width: 6, height: 100, borderRadius: 3, background: ROUGE, marginLeft: 8 }} /> : null}</div> : null}
     <Phrase x={1396} cap={478} taille={108} aligne="left" mots={[{ t: "en ", de: 15.62, a: 17.06 }, { t: "direct.", de: 15.75, a: 17.1 }]} />
     <Phrase x={x0} cap={y1} taille={C1} aligne="left" mots={[{ t: "C’est ", de: 17.62, a: S0 }, ...(saut ? [] : [{ t: "votre", de: 17.75 }])]} />

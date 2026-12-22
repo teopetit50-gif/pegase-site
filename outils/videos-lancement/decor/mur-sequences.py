@@ -35,7 +35,7 @@ def soixante(d, n, a, b):
     return [S[k] for k in range(2 * (b - a) + 1)]
 def monter(src):
     o, f = src / "ouverture", src / "fin"; A = soixante(o, "ouverture", 0, 80); A += [A[-1]] * (162 - len(A))
-    film(A + soixante(o, "ouverture", 81, 201), ICI / "mur-ouverture.mp4"); film(soixante(f, "fin", 0, 160), ICI / "mur-fin.mp4")
+    film(A + soixante(o, "ouverture", 81, 236), ICI / "mur-ouverture.mp4"); film(soixante(f, "fin", 0, 160), ICI / "mur-fin.mp4")
 def poser():
     for n in ("ouverture", "fin"):
         d = KIT / n; d.mkdir(parents=True, exist_ok=True); r = subprocess.Popen(["ffmpeg", "-v", "error", "-i", str(ICI / f"mur-{n}.mp4"), "-vf", "scale=in_color_matrix=bt709", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE); k = 0

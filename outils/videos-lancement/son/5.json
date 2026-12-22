@@ -83,7 +83,7 @@
     {"img": 523.5, "type": "souffle", "d": 0.95, "vol": 1.1},
     {"img": 528.0, "type": "rouleau", "n": 22, "d": 1.0, "vol": 0.7},
     {"img": 556.5, "type": "cloche", "vol": 0.35},
-    {"img": 600.0, "type": "souffle", "d": 0.7, "vol": 0.7},
+    {"img": 597.0, "type": "souffle", "d": 0.7, "vol": 0.7},
     {"img": 610.8, "type": "coche", "vol": 0.6},
     {"img": 616.5, "type": "souffle", "d": 0.5, "vol": 0.4},
     {"img": 645.9, "type": "frappe", "n": 12, "pas": 0.55, "vol": 0.65},

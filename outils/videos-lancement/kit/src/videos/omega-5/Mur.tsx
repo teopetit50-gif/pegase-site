@@ -5,11 +5,12 @@ import { alpha, C, E, Main5, melange, Phrase, q, ROUGE, useT } from "./base5";
 
 /** Le mur de fenêtres identiques, calculé en 3D (decor/mur.py), à 60 images par seconde. */
 const Suite: React.FC<{ nom: string; n: number; max: number }> = ({ nom, n, max }) => <Img src={staticFile(`decor/omega5/${nom}/${String(Math.max(0, Math.min(max, Math.round(n)))).padStart(4, "0")}.webp`)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />;
-export const N_OUV = 401, N_FIN = 320, FIN0 = 30.95;
+export const N_OUV = 472, N_FIN = 320, FIN0 = 30.95;
 
-/** 0 → 6,7 s. Une lumière de matin sur le logiciel standard ; la plaque rouge qui n'y entre pas ; le mur s'écarte. */
+/** 0 → 7,8 s. Une lumière de matin sur le logiciel standard ; la plaque rouge qui n'y entre pas ; le mur s'écarte et la laisse seule. */
 export const Ouverture: React.FC = () => {
-  const t = useT(), jour = q(t, 5.4, 0.9, E.doux), o = 1 - q(t, 6.46, 0.12, (x) => x), L1 = ["Un ", "logiciel ", "standard ", "est ", "fait ", "pour ", "tout ", "le ", "monde."], ombre = "0 0 26px rgba(249,247,245,.95), 0 0 60px rgba(249,247,245,.8)";
+  const t = useT(), jour = q(t, 5.4, 0.9, E.doux), o = 1 - q(t, 7.74, 0.12, (x) => x), L1 = ["Un ", "logiciel ", "standard ", "est ", "fait ", "pour ", "tout ", "le ", "monde."], ombre = "0 0 26px rgba(249,247,245,.95), 0 0 60px rgba(249,247,245,.8)";
+  if (o <= 0) return null;
   return (<AbsoluteFill style={{ opacity: o }}>
     <Suite nom="ouverture" n={t * 60} max={N_OUV} />
     <AbsoluteFill style={{ opacity: 1 - jour, background: t < 2.7 ? "linear-gradient(225deg,#fdfcfb 0%,#fdfcfb 16%,rgba(252,251,250,.9) 21%,rgba(252,251,250,.34) 29%,rgba(252,251,250,0) 40%), linear-gradient(0deg,rgba(248,246,244,.96) 0%,rgba(248,246,244,.86) 20%,rgba(248,246,244,0) 50%)" : "linear-gradient(90deg,rgba(248,246,244,.95) 0%,rgba(248,246,244,.84) 30%,rgba(248,246,244,0) 58%)" }} />

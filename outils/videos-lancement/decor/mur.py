@@ -127,8 +127,11 @@ CIEL = lin("#f7f8f9")
 T0 = (0, 2)                                                  # la place vide
 CX, CY = T0[0] * PX, T0[1] * PY
 
+def vue_plaque(t):
+    """5,0 → 7,8 : où la caméra veut voir la plaque. Largeur en pixels (écran de 1920), centre en x, inclinaison. Les mêmes formules sont dans Monde.tsx (`plaque5`) : la tuile dessinée prend le relais à 7,76, en plein mouvement."""
+    k = doux((t - 7.5) / .62); return mix(1130 * (1 + .012 * (t - 6.45)), 150, k), mix(960, 598, k), math.radians(27) * (1 - doux((t - 7.4) / .34))
 def ouverture(m, t):
-    """0 → 2,7 : le champ de fenêtres. 2,7 → 5,0 : la plaque n'entre pas. 5,0 → 6,7 : la rangée s'écarte, la lumière monte, la grille se vide."""
+    """0 → 2,7 : le champ de fenêtres. 2,7 → 5,0 : la plaque n'entre pas. 5,0 → 7,8 : la rangée s'écarte, la grille se vide, la plaque reste seule sur le blanc, vue de trois quarts ; puis la caméra passe à l'aplomb et s'éloigne."""
     A = t < 2.7; ec = doux((t - 5.0) / .6); jour = doux((t - 5.4) / 1.05); W = EP
     for (i, j), o in m.t.items():
         x, y = i * PX, j * PY
@@ -147,15 +150,15 @@ def ouverture(m, t):
         k = t / 2.7; av = t * .62 + 1.1 * max(0, (t - 2.35) / .35) ** 3; c.lens = 40; p = (-4.6 + av * .72, -9.2 + av, 2.55 - .1 * t); v = (p[0] + 3.0, p[1] + 9, -1.35); viser(m.cam, p, v, 5 + k); c.dof.focus_distance = 7.2; c.dof.aperture_fstop = .55
     else:
         u = doux((t - 5.0) / 1.5); fr = math.exp(-(t - 2.7) / .2); der = (t - 2.7) * .05
-        p0 = Vector((CX - 1.55 - 2.6 * fr + der, CY - 4.7 - 1.6 * fr + der, 4.05)); v0 = Vector((CX - .82 - 2.1 * fr + der, CY - .1 - 1.2 * fr, 0)); p1 = Vector((CX, CY - .001, 4.25)); v1 = Vector((CX, CY, 0))
+        p0 = Vector((CX - 1.55 - 2.6 * fr + der, CY - 4.7 - 1.6 * fr + der, 4.05)); v0 = Vector((CX - .82 - 2.1 * fr + der, CY - .1 - 1.2 * fr, 0)); w, ex, inc2 = vue_plaque(t); D = 50 / 36 * 1920 * PLAQUE[0] / w; v1 = Vector((CX + (960 - ex) / (50 / 36 * 1920) * D, CY, EP + .02)); p1 = v1 + Vector((0, -D * math.sin(max(inc2, .0003)), D * math.cos(inc2)))
         p = p0.lerp(p1, u); v = v0.lerp(v1, u); c.lens = 50; viser(m.cam, p, v, mix(-1, 0, u)); c.dof.focus_distance = (p - Vector((CX, CY, .3))).length; c.dof.aperture_fstop = mix(.7, 5, u)
     # lumière : un trait rasant qui glisse ; puis le plein jour
     n = 1 - jour; bal = t * .55
     if A: viser(m.cle, (-12 + bal * 1.6, 15, 3.0), (-1 + bal * 1.6, 2, 0)); m.cle.data.energy = 11800
-    else: viser(m.cle, (CX - 7.5 + (t - 2.7) * .5, CY + 6.5, 2.7), (CX - .3, CY, 0)); m.cle.data.energy = 2900 * n
+    else: viser(m.cle, (CX - 7.5 + (t - 2.7) * .5, CY + 6.5, 2.7), (CX - .3, CY, 0)); m.cle.data.energy = 2900 * n + 2300 * jour
     viser(m.froid, (13, 3 if A else 9, 6), (0, 3, 0)); m.froid.data.energy = (700 if A else 300) * n
     viser(m.rase, (CX + 5.2, CY + 4.4, 2.2), (CX, CY, .3)); m.rase.data.energy = (0 if A else 210) * n
-    viser(m.haut, (CX - 12, CY + 9, 13), (CX, CY, 0)); m.haut.data.energy = 3300 * jour; viser(m.haut2, (CX + 13, CY + 3, 12), (CX, CY, 0)); m.haut2.data.energy = 1900 * jour
+    viser(m.haut, (CX - 12, CY + 9, 13), (CX, CY, 0)); m.haut.data.energy = 1500 * jour; viser(m.haut2, (CX + 13, CY + 3, 12), (CX, CY, 0)); m.haut2.data.energy = 700 * jour
     m.rouge(lin("#e00f06") * n + lin("#cf0d04") * jour); m.teinte(MATIN * n + BLANC * jour, SOL * n + PAPIER * jour, (CIEL * n + np.ones(3) * jour, mix(.68 if A else .5, .62, jour)))
 
 def fin(m, t):
