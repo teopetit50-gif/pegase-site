@@ -23,7 +23,7 @@ export const Vient: React.FC<{ de: number; d?: number; flou?: number; children: 
 export const Balaye: React.FC<{ de: number; a?: number; children: React.ReactNode }> = ({ de, a = 1e9, children }) => {
   const f = useF(); if (f < de || f >= a + 5) return null;
   const v = f < a ? mix(20, 96, p(f, de, 6, lin)) : mix(20, 96, p(f, a, 5, lin)), m = f >= a ? `linear-gradient(90deg,transparent ${v - 11}%,#000 ${v}%)` : v < 96 ? `linear-gradient(90deg,#000 ${v - 11}%,transparent ${v}%)` : undefined;
-  return <AbsoluteFill style={{ maskImage: m, WebkitMaskImage: m }}>{children}</AbsoluteFill>;
+  return <AbsoluteFill data-titre style={{ maskImage: m, WebkitMaskImage: m }}>{children}</AbsoluteFill>;
 };
 
 /**
@@ -43,11 +43,11 @@ export const Dites: React.FC<{ lignes: Morceau[][]; de: number; cad?: number; y:
 };
 
 export type Cadre = { x: number; y: number; w: number; h: number; r: number; bleu?: boolean };
-/** LA MÊME CARTE CHANGE DE TAILLE. `t` : avancement déjà courbé. Le contenu qui part se floute dans la première moitié, celui qui vient se met au point dans la seconde (référence, 19,43 à 19,73 s). */
+/** LA MÊME CARTE CHANGE DE TAILLE. `t` : avancement déjà courbé. L'ancien contenu part pendant que la carte bouge ; le nouveau commence avant qu'il ait fini, et il est là quand elle freine (référence, 19,43 à 19,73 s ; FINITIONS.md, « Une carte ne se vide jamais avant de changer »). */
 export const Relais: React.FC<{ a: Cadre; b: Cadre; t: number; A?: React.ReactNode; B?: React.ReactNode }> = ({ a, b, t, A, B }) => {
   if (t <= 0) return <>{A}</>; if (t >= 1) return <>{B}</>;
-  const m = (k: "x" | "y" | "w" | "h" | "r") => mix(a[k], b[k], t), w = m("w"), bl = mix(a.bleu ? 1 : 0, b.bleu ? 1 : 0, t), oA = Math.max(0, 1 - t / 0.5), oB = Math.max(0, (t - 0.45) / 0.55);
-  const dans = (c: Cadre, o: number, X: React.ReactNode) => o > 0 && X ? <div style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 1080, transformOrigin: "0 0", transform: `scale(${w / c.w}) translate(${-c.x}px,${-c.y}px)`, opacity: o, filter: o < 1 ? `blur(${13 * (1 - o)}px)` : undefined }}>{X}</div> : null;
+  const m = (k: "x" | "y" | "w" | "h" | "r") => mix(a[k], b[k], t), w = m("w"), bl = mix(a.bleu ? 1 : 0, b.bleu ? 1 : 0, t), oA = Math.max(0, 1 - (t / 0.66) ** 1.7), oB = Math.min(1, Math.max(0, (t - 0.22) / 0.5)) ** 0.8;
+  const dans = (c: Cadre, o: number, X: React.ReactNode) => o > 0 && X ? <div style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 1080, transformOrigin: "0 0", transform: `scale(${w / c.w}) translate(${-c.x}px,${-c.y}px)`, opacity: o, filter: o < 1 ? `blur(${10 * (1 - o)}px)` : undefined }}>{X}</div> : null;
   return <div style={{ ...abs(m("x"), m("y"), w, m("h")), borderRadius: m("r"), overflow: "hidden", background: "#fff", boxShadow: RELIEF }}>{bl > 0 ? <AbsoluteFill style={{ background: BLEU, opacity: bl }} /> : null}{dans(a, oA, A)}{dans(b, oB, B)}</div>;
 };
 

@@ -3,8 +3,8 @@ import React from "react";
 import { AbsoluteFill, random } from "remotion";
 import { freine, part, Plongee, Saisie } from "../../kit/Mouvement";
 import { amorti, AvecCharte, E, GEANT, INTER, melange, mix, p, PIXEL, Plan, suivre, useF } from "../../kit/theme";
-import { Accord, Agents, Avis, Bulles, Fiche, Lue, Prepare, Registre, Total } from "./Cartes";
-import { Atelier, Brume, Ciel, Depot, Feuille, Lumiere, Lune, MOTS, Relief } from "./Exemples";
+import { Accord, Agents, Avis, Bulles, Fiche, Prepare, Registre, Total } from "./Cartes";
+import { Atelier, Brume, Ciel, Depot, Feuille, Lumiere, Lune, MOTS, Relief, ZoneMots } from "./Exemples";
 import { Balaye, Cadre, chute, Dites, elan, LeJour, lin, Maree, Ondes, Part, Relais, serie, TuileVol, Vient } from "./Passages";
 import { abs, Badge, Clairiere, Dans, Fleche, Grain, HAUT, Mot, N, Onde, Paysage, Points, Titre, titre, Tuile } from "./Pieces";
 
@@ -13,7 +13,8 @@ import { abs, Badge, Clairiere, Dans, Fleche, Grain, HAUT, Mot, N, Onde, Paysage
  * Chaque plan posé est l'image fixe validée ; les passages viennent de Passages.tsx. Tout est en base 30.
  * Huit scènes ; à l'intérieur d'une scène, aucune coupe. Entre deux scènes, l'écran est déjà de la couleur de la suivante.
  */
-export const DUREES = [72, 60, 96, 54, 36, 72, 42, 54, 24, 54, 60, 60, 36, 60, 45, 33, 54, 57, 51, 51, 63, 54, 42, 33, 63, 81, 75];
+/** Une durée par plan. Le plan 19 est retiré (il redisait le 8) ; les autres gardent leur numéro. */
+export const DUREES = [72, 64, 96, 54, 36, 72, 46, 54, 27, 54, 60, 60, 36, 60, 45, 39, 54, 57, 0, 51, 63, 54, 42, 33, 63, 81, 75];
 export const DEBUTS = serie(DUREES), DUREE_FILM10 = DUREES.reduce((a, b) => a + b, 0);
 /** Début du plan n, compté depuis le début de la scène qui commence au plan s. */
 const dans = (n: number, s: number) => (n > DUREES.length ? DUREE_FILM10 : DEBUTS[n - 1]) - DEBUTS[s - 1];
@@ -66,17 +67,18 @@ const S3: React.FC = () => {
 /* ───────── 6 : la barre s'ouvre (référence, 5,0 à 5,3 s) · 6 → 7 : elle se ramasse en zone de dépôt · 7 → 8 : la feuille jaillit (ramp, 3,3 à 3,9 s) · 8 → 9 : on plonge dans la bande bleue ───────── */
 const ZONE: Cadre = { x: 620, y: 231, w: 680, h: 622, r: 9 };
 const S4: React.FC = () => {
-  const f = useF(), a = dans(7, 6), F = dans(8, 6), z = dans(9, 6), o = amorti(f, 2, 3), dx = 720 * (1 - p(f, 17, 25, E.doux)), cl = 64, m = p(f, a - 4, 10, E.milieu), net = 1 - p(f, a - 5, 5, lin);
+  const f = useF(), a = dans(7, 6), F = dans(8, 6), z = dans(9, 6), o = amorti(f, 2, 3), dx = 720 * (1 - p(f, 17, 25, E.doux)), cl = 64, m = p(f, a - 4, 10, E.milieu), net = 1 - p(f, a - 4, 6, lin);
   const barre: Cadre = { x: mix(720, -400 + dx, o), y: mix(500, 368, o), w: mix(480, 2070, o), h: mix(120, 378, o), r: mix(60, 86, o) }, c = (k: "x" | "y" | "w" | "h" | "r") => mix(barre[k], ZONE[k], m);
-  const vol = p(f, a + 12, 14, E.arrivee), lache = p(f, F - 9, 4, E.chute), serre = 1 - 0.14 * p(f, F - 7, 8, (t) => t * t), s8 = 1 + 0.245 * freine(f, F, 4), k6 = freine(f, 0, 5);
+  const vol = p(f, a + 9, 14, E.arrivee), lache = p(f, F - 9, 4, E.chute), serre = 1 - 0.14 * p(f, F - 7, 8, (t) => t * t), s8 = 1 + 0.245 * freine(f, F, 4), k6 = freine(f, 0, 5);
   return (<Plongee fin={z} d={12} x={1040} y={771} s={16} flou={0}><Paysage nom="nuit" flou={13 + 14 * m} zoom={1.12 + 0.22 * k6} dy={190} /><Points o={0.36 * (1 - m)} />{m > 0 ? <AbsoluteFill style={{ opacity: p(f, a - 4, 9, lin) }}><Brume /></AbsoluteFill> : null}
     {f > 2 && m < 1 ? <div style={{ ...abs(c("x"), c("y"), c("w"), c("h")), borderRadius: c("r"), opacity: p(f, 2, 3, lin), background: `rgba(${[mix(255, 206, m), mix(255, 216, m), mix(255, 232, m)].map(Math.round).join(",")},${mix(0.47, 0.7, m)})`, boxShadow: `inset 0 0 0 1.5px rgba(255,255,255,${0.55 * (1 - m)}), 0 30px 70px rgba(20,32,52,${0.2 * (1 - m)})`, backdropFilter: m < 0.6 ? "blur(20px)" : undefined }}><div style={{ position: "absolute", left: 33 * o, right: 33 * o, top: 32 * o, height: mix(120, 218, o), borderRadius: 60, background: "#fafbfe", opacity: net }} /></div> : null}
+    {m > 0 && m < 1 ? <ZoneMots cx={c("x") + c("w") / 2} cy={c("y") + c("h") / 2} o={p(f, a - 1, 6, lin)} /> : null}
     {net > 0 && f > 6 ? <AbsoluteFill style={net < 1 ? { opacity: net, filter: `blur(${10 * (1 - net)}px)` } : undefined}>
       <div style={{ ...titre, position: "absolute", left: -85.3 + dx, top: 468, fontSize: 79, fontWeight: 500 }}><Saisie de={8} cad={0.95}>Préparez le travail de demain matin</Saisie></div>
       <div style={{ ...titre, ...abs(1196 + dx, 437, 396, 145), borderRadius: 34, background: "linear-gradient(180deg,#33343b,#25262b)", color: "#fff", display: "grid", placeItems: "center", fontSize: 55, boxShadow: "0 10px 22px rgba(20,24,34,.25)", transform: `scale(${1 - 0.05 * appui(f, cl)})` }}>Confier</div>
       <div style={{ ...titre, position: "absolute", right: 1920 - 1452 - dx, top: 660, display: "flex", gap: 58, fontSize: 42, fontWeight: 500, color: "#4a4e55" }}>{([[MessageSquare, "Demandes"], [FileText, "Factures"], [UserRoundCheck, "Clients"]] as const).map(([I, t]) => <span key={t} style={{ display: "flex", alignItems: "center", gap: 14 }}><I size={38} strokeWidth={2} />{t}</span>)}</div>
       <Ondes2 x={1394} y={510} r={120} c={cl} /><Fleche {...suivre(f, [{ f: 24, x: 1770, y: 1120 }, { f: 44, x: 1440, y: 534 }], E.recul)} t={86} /></AbsoluteFill> : null}
-    {m >= 1 && f < F + 2 ? <AbsoluteFill style={{ opacity: 1 - p(f, F, 2, lin) }}><Depot nu z={serre} o={p(f, a + 5, 6, lin)} bleu={p(f, a + 21, 4, lin)} fx={(1 - vol) * 60} fy={(1 - vol) * 520} fs={1 - lache} /></AbsoluteFill> : null}
+    {m >= 1 && f < F + 2 ? <AbsoluteFill style={{ opacity: 1 - p(f, F, 2, lin) }}><Depot nu z={serre} o={p(f, a + 5, 6, lin)} bleu={p(f, a + 18, 4, lin)} fx={(1 - vol) * 60} fy={(1 - vol) * 520} fs={1 - lache} /></AbsoluteFill> : null}
     {f >= F ? <AbsoluteFill style={{ opacity: p(f, F, 3, lin), transform: `scale(${s8})`, transformOrigin: "967px 430px" }}><Feuille nu lu={p(f, F + 13, 8, E.doux)} note={p(f, F + 22, 8, E.arrivee)} /></AbsoluteFill> : null}
     <Voile c={N.vif} o={1 - p(f, 0, 4, lin)} /></Plongee>);
 };
@@ -113,7 +115,7 @@ const S6: React.FC = () => {
         {Array.from({ length: 11 }, (_, i) => { const e = i - 2 - tour, q = Math.min(4, Math.abs(e)), J = ROUE[i % 4], s = mix(114, 104, Math.min(1, q)), b = Math.floor(q), y = (l: number[]) => mix(l[b], l[Math.min(4, b + 1)], q - b); return q >= 4 || (i === 2 && f >= g) ? null : <span key={i} style={{ ...abs(960 - s / 2, 598 - s / 2 + e * 149, s, s), borderRadius: s, background: "#fff", display: "grid", placeItems: "center", opacity: y([1, 0.86, 0.5, 0.25, 0]), filter: q > 0.05 ? `blur(${y([0, 0.8, 2.4, 4, 6])}px)` : undefined, boxShadow: "0 12px 28px rgba(50,70,120,.18)" }}><J size={s * 0.47} strokeWidth={2.1} color={melange("#8b929c", N.vif, i === 2 ? v : 0)} /></span>; })}</AbsoluteFill></AbsoluteFill> : null}
     {f >= T - 3 && t < 2 ? <AbsoluteFill style={{ opacity: p(f, T - 3, 8, lin) * (1 - p(t, 0, 2, lin)), transform: `translateY(${ty - 376}px)` }}>{Array.from({ length: 70 }, (_, i) => { const y = 252 - 200 * random(`y${i}`) ** 1.5, e = 1 - (252 - y) / 235, x = 960 + 62 * (random(`x${i}`) - 0.5) * e; return <span key={i} style={{ ...abs(Math.round(x / 7) * 7, Math.round(y / 7) * 7, 6, 6), background: i % 3 ? "#5b97ff" : "#a9c9ff", opacity: 0.9 * e * e * (0.55 + 0.45 * random(`s${i}-${Math.floor(f / 2)}`)) }} />; })}</AbsoluteFill> : null}
     {u > 0.45 && t < 5 ? <div style={{ ...abs(960 - 190 * u, 628, 380 * u, 30), borderRadius: "50%", background: "rgba(150,190,255,.55)", filter: "blur(16px)", opacity: p(u, 0.45, 0.5, lin) * (1 - p(t, 0, 5, lin)) }} /> : null}
-    {t > 3 ? <Part a={z - 8} d={5} s={1.05}><AbsoluteFill style={{ opacity: p(t, 10, 7, lin) }}><AnneauxPoses /></AbsoluteFill>
+    {t > 3 ? <Part a={z - 6} d={5} s={1.05}><AbsoluteFill style={{ opacity: p(t, 10, 7, lin) }}><AnneauxPoses /></AbsoluteFill>
       <div style={{ ...abs(960 - w / 2, 539 - h / 2, w, h), borderRadius: h / 2, opacity: p(t, 4, 2, lin), background: "linear-gradient(180deg,rgba(255,255,255,.68),rgba(248,250,244,.56))", backdropFilter: "blur(20px) saturate(1.2)", boxShadow: "inset 0 0 0 1.5px rgba(255,255,255,.75), 0 26px 60px rgba(40,60,50,.2)" }} />
       <div style={{ ...titre, ...abs(556, 442, 808, 194), display: "flex", alignItems: "center", justifyContent: "center", gap: 32, fontSize: 122 }}><span style={{ display: "flex", opacity: posee ? 1 : 0 }}><Tuile t={120} /></span><span>{OMEGA.map((c, i) => { const q = p(t, 9 + i * 1.6, 3, lin); return <span key={i} style={{ opacity: q }}>{c}</span>; })}</span><span style={{ display: "flex", opacity: p(t, 19, 3, lin), transform: `scale(${mix(0.6, 1, p(t, 19, 8, E.arrivee))})` }}><Badge t={54}>6 h</Badge></span></div></Part> : null}
     {f >= g && !posee ? <TuileVol x={mix(960, 669, r)} y={ty} t={tt} r={mix(f < T ? mix(0.5, 0.22, d) : 0.22, 0.2, r)} rx={22 * bal * Math.cos(u * 4.2)} ry={-15 * bal * Math.cos(u * 5)} rz={-7 * bal * Math.cos(u * 6)} volume={vol} halo={vol} face={f < T ? <AbsoluteFill style={{ background: "#fff", display: "grid", placeItems: "center", opacity: 1 - p(f, g + 1, 4, lin) }}><FileText size={tt * 0.47} strokeWidth={2.1} color={N.vif} /></AbsoluteFill> : undefined} /> : null}</>);
@@ -121,38 +123,37 @@ const S6: React.FC = () => {
 const AnneauxPoses: React.FC = React.memo(() => { const o: React.ReactNode[] = []; for (let j = 0; j < 40; j++) for (let i = 0; i < 100; i++) { const x = 252 + i * 14.16, y = 262 + j * 14.16, dx = (x - 960) / 640, dy = (y - 540) / 252, r = Math.hypot(dx, dy), a = Math.abs(dx) / Math.max(r, 0.01), v = Math.exp(-(((r - 0.9) / 0.13) ** 2)) * Math.min(1, Math.max(0, (a - 0.22) / 0.5)); if (v > 0.07) o.push(<circle key={`${i}-${j}`} cx={x} cy={y} r={5.7 * Math.sqrt(v)} fill="#2a6cf0" opacity={0.22 + 0.6 * v} />); } return <svg width="1920" height="1080" style={{ position: "absolute" }}>{o}</svg>; });
 
 /* ───────── 15 à 25 : le matin. Une seule carte, qui change de taille d'un plan à l'autre ───────── */
-const R15: Cadre = { x: 370, y: 400, w: 1180, h: 206, r: 54 }, R17: Cadre = { x: 500, y: 320, w: 920, h: 388, r: 46 }, R18: Cadre = { x: 480, y: 236, w: 960, h: 640, r: 44 }, R19: Cadre = { x: 480, y: 300, w: 960, h: 486, r: 44 }, R20: Cadre = { x: 548, y: 214, w: 824, h: 824, r: 412 };
+const R15: Cadre = { x: 370, y: 400, w: 1180, h: 206, r: 54 }, R17: Cadre = { x: 500, y: 320, w: 920, h: 388, r: 46 }, R18: Cadre = { x: 480, y: 236, w: 960, h: 640, r: 44 }, R20: Cadre = { x: 548, y: 214, w: 824, h: 824, r: 412 };
 const R21: Cadre = { x: 204, y: 420, w: 989, h: 169, r: 89 }, R21R: Cadre = { x: 753, y: 635, w: 963, h: 169, r: 89, bleu: true }, R22: Cadre = { x: 420, y: 344, w: 1080, h: 372, r: 50 }, R23: Cadre = { x: 134, y: 512, w: 1866, h: 216, r: 34, bleu: true }, R24: Cadre = { x: -1881, y: 326, w: 3695, h: 428, r: 67, bleu: true }, R25: Cadre = { x: 656, y: 455, w: 608, h: 170, r: 85 };
 const NOEUDS: [string, number, 1 | -1][] = [["12 factures", 76, -1], ["17 messages", 1454, 1]];
 /** Le paysage du jour monte et se met au point pendant que la carte sort par le haut (référence, 31,55 à 31,95 s). Le geste enjambe la coupe. */
 const Leve: React.FC<{ u: number }> = ({ u }) => { const o = 1 - p(u, 0.15, 0.6, lin); return <><Paysage nom="jour" flou={Math.max(0.01, 56 * (1 - u))} zoom={mix(1.3, 1, u)} dx={mix(46, 0, u)} dy={mix(225, 0, u)} />{u > 0.72 ? <AbsoluteFill style={{ opacity: p(u, 0.72, 0.24, lin) }}><Paysage nom="jour" trame zoom={mix(1.3, 1, u)} dx={mix(46, 0, u)} dy={mix(225, 0, u)} /></AbsoluteFill> : null}<AbsoluteFill style={{ opacity: o, background: `linear-gradient(180deg,${HAUT} 0%,rgba(241,245,252,.98) 36%,rgba(241,246,252,.58) 66%,rgba(240,246,248,.34) 100%)` }} /></>; };
 const S7: React.FC = () => {
-  const f = useF(), [a16, a17, a18, a19, a20, a21, a22, a23, a24, a25, z] = [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26].map((n) => dans(n, 15));
-  const k1 = p(f, a16 - 9, 22, elan) - p(f, a17 - 5, 24, E.milieu), s1 = 3.1 ** k1, k2 = p(f, a24 - 9, 22, elan), s2 = 1.98 ** k2, c16 = a16 + 19, c22 = a23 - 9, pres = f >= a16 && f < a17 + 4;
-  const r = (a: number, d = 10) => p(f, a - 2, d, E.milieu), t17 = p(f, a17 + 1, 13, E.milieu), t18 = r(a18), t19 = r(a19), t20 = r(a20), t21 = r(a21), t22 = r(a22), t23 = r(a23), t25 = p(f, a25 - 3, 11, E.milieu), leve = p(f, z - 9, 18, E.milieu), monte = part(f, z + 1, 11);
+  const f = useF(), [a16, a17, a18, a20, a21, a22, a23, a24, a25, z] = [16, 17, 18, 20, 21, 22, 23, 24, 25, 26].map((n) => dans(n, 15));
+  const k1 = p(f, a16 - 9, 22, elan) - p(f, a17 - 5, 24, E.milieu), s1 = 3.1 ** k1, k2 = p(f, a24 - 9, 22, elan), s2 = 1.98 ** k2, c16 = a16 + 25, c22 = a23 - 9, pres = f >= a16 && f < a17 + 4;
+  const r = (a: number, d = 10) => p(f, a - 2, d, E.milieu), t17 = p(f, a17 + 1, 13, E.milieu), t18 = r(a18), t20 = r(a20), t21 = r(a21), t22 = r(a22), t23 = r(a23), t25 = p(f, a25 - 3, 11, E.milieu), leve = p(f, z - 9, 18, E.milieu), monte = part(f, z + 1, 11);
   const fle = suivre(f, [{ f: 12, x: 1720, y: 1130, t: 64 }, { f: 34, x: 1424, y: 524, t: 64 }], E.recul), X = (x: number) => 1500 + (x - 1500) * s1, Y = (y: number) => 470 + (y - 470) * s1, va = p(f, a17 + 2, 16, E.recul);
   const fl2 = suivre(f, [{ f: a22 + 14, x: 1690, y: 1120 }, { f: c22 - 4, x: 1396, y: 634 }], E.recul);
   return (<>{leve > 0 ? <Leve u={leve} /> : <Clairiere dx={mix(-46, 46, Math.min(1, f / (z - 9)))} />}{f < 9 ? <Vers15 /> : null}
     {/* 15, 16, 17 : on entre dans le bouton, on clique, on ressort sur la liste. Même zoom, aucune coupe. */}
-    {f >= 1 && t18 <= 0 ? <Arrive de={1}><AbsoluteFill style={{ transform: s1 === 1 ? undefined : `scale(${s1})`, transformOrigin: "1500px 470px" }}><Relais a={R15} b={R17} t={t17} A={<Avis x={370} y={400} pres={pres} pile={1 - p(f, a17 - 1, 5, lin)} appui={appui(f, c16)} />} B={<Prepare x={500} y={320} t={f - a17 - 13} />} /></AbsoluteFill></Arrive> : null}
+    {t18 <= 0 ? <Arrive de={0}><AbsoluteFill style={{ transform: s1 === 1 ? undefined : `scale(${s1})`, transformOrigin: "1500px 470px" }}><Relais a={R15} b={R17} t={t17} A={<Avis x={370} y={400} pres={pres} pile={1 - p(f, a17 - 1, 5, lin)} appui={appui(f, c16)} />} B={<Prepare x={500} y={320} t={f - a17 + 2} />} /></AbsoluteFill></Arrive> : null}
     <Voile c={`linear-gradient(180deg,${HAUT} 0,${HAUT} 186px,rgba(241,245,252,0) 224px)`} o={Math.min(1, k1 * 3)} />
-    <Balaye de={3} a={a16 - 6}><Titre>Le matin, vous ouvrez Omega</Titre></Balaye><Balaye de={a16 + 1} a={a17 - 1}><Titre>Un clic suffit</Titre></Balaye>
-    <Balaye de={a17 + 6} a={a18 - 3}><Titre><Dans icone={<Tuile t={50} style={{ boxShadow: "none" }} />}>Omega</Dans>a préparé <Mot>29 éléments</Mot></Titre></Balaye>
+    <Balaye de={3} a={a16 - 4}><Titre>Le matin, vous ouvrez Omega</Titre></Balaye><Balaye de={a16 - 2} a={a17 - 1}><Titre>Un clic suffit</Titre></Balaye>
+    <Balaye de={a17 + 1} a={a18 - 3}><Titre><Dans icone={<Tuile t={50} style={{ boxShadow: "none" }} />}>Omega</Dans>a préparé <Mot>29 éléments</Mot></Titre></Balaye>
     <Ondes2 x={1180} y={572} r={196} c={c16} fort />{f > 12 && va < 1 ? <AbsoluteFill style={{ opacity: 1 - p(va, 0.5, 0.5, lin) }}><Fleche x={X(fle.x) + 190 * va} y={Y(fle.y) + 330 * va} t={mix(64, 120, Math.max(0, k1))} /></AbsoluteFill> : null}
-    {/* 18 à 22 : la même carte, cinq contenus */}
-    {t18 > 0 && t19 <= 0 ? <Relais a={R17} b={R18} t={t18} A={<Prepare x={500} y={320} />} B={<Total x={480} y={236} t={f - a18 - 6} />} /> : null}
-    {t19 > 0 && t20 <= 0 ? <Relais a={R18} b={R19} t={t19} A={<Total x={480} y={236} />} B={<Lue x={480} y={300} t={f - a19 - 6} />} /> : null}
-    {t20 > 0 && t21 <= 0 ? <Relais a={R19} b={R20} t={t20} A={<Lue x={480} y={300} />} B={<Roue20 choix={-0.5 * (1 - p(f, a20 + 8, 13, E.recul))} />} /> : null}
-    {t21 > 0 && t22 <= 0 ? <Relais a={R20} b={R21} t={t21} A={<Roue20 choix={0} />} B={<Reponses t={f - a21 - 6} />} /> : null}
-    {t22 > 0 && t23 <= 0 ? <>{t22 < 1 ? <AbsoluteFill style={{ opacity: 1 - Math.min(1, t22 * 2.2), filter: `blur(${14 * t22}px)` }}><div style={{ clipPath: "inset(0 0 470px 0)", position: "absolute", inset: 0 }}><Reponses t={99} /></div></AbsoluteFill> : null}<Relais a={R21R} b={R22} t={t22} A={<Reponses t={99} />} B={<Accord x={420} y={344} t={f - a22 - 6} appui={appui(f, c22)} />} /></> : null}
-    <Balaye de={a18 + 3} a={a19 - 3}><Titre>Le travail, heure par heure</Titre></Balaye><Balaye de={a19 + 3} a={a20 - 3}><Titre>Vos factures, déjà lues</Titre></Balaye><Balaye de={a20 + 3} a={a21 - 3}><Titre>Chacun a fait sa part</Titre></Balaye>
-    <Balaye de={a21 + 3} a={a22 - 3}><Titre>Chaque réponse est rédigée</Titre></Balaye><Balaye de={a22 + 3} a={a23 - 3}><Titre>Rien ne part <Mot>sans vous</Mot></Titre></Balaye>
+    {/* 18 à 22 : la même carte, quatre contenus. Aucun moment vide : seul le chiffre, la courbe ou le bouton bouge encore quand elle s'arrête. */}
+    {t18 > 0 && t20 <= 0 ? <Relais a={R17} b={R18} t={t18} A={<Prepare x={500} y={320} />} B={<Total x={480} y={236} t={f - a18} />} /> : null}
+    {t20 > 0 && t21 <= 0 ? <Relais a={R18} b={R20} t={t20} A={<Total x={480} y={236} />} B={<Roue20 choix={-0.5 * (1 - p(f, a20 + 1, 13, E.recul))} />} /> : null}
+    {t21 > 0 && t22 <= 0 ? <Relais a={R20} b={R21} t={t21} A={<Roue20 choix={0} />} B={<Reponses t={f - a21 - 1} />} /> : null}
+    {t22 > 0 && t23 <= 0 ? <>{t22 < 1 ? <AbsoluteFill style={{ opacity: 1 - Math.min(1, t22 * 2.2), filter: `blur(${14 * t22}px)` }}><div style={{ clipPath: "inset(0 0 470px 0)", position: "absolute", inset: 0 }}><Reponses t={99} /></div></AbsoluteFill> : null}<Relais a={R21R} b={R22} t={t22} A={<Reponses t={99} />} B={<Accord x={420} y={344} t={f - a22 + 4} appui={appui(f, c22)} />} /></> : null}
+    <Balaye de={a18 - 1} a={a20 - 3}><Titre>Le travail, heure par heure</Titre></Balaye><Balaye de={a20 - 1} a={a21 - 3}><Titre>Chacun a fait sa part</Titre></Balaye>
+    <Balaye de={a21 - 1} a={a22 - 3}><Titre>Chaque réponse est rédigée</Titre></Balaye><Balaye de={a22 - 1} a={a23 - 3}><Titre>Rien ne part <Mot>sans vous</Mot></Titre></Balaye>
     <Ondes2 x={1311} y={611} r={92} c={c22} />{f > a22 + 14 && f < a23 + 3 ? <AbsoluteFill style={{ opacity: 1 - p(f, a23 - 3, 5, lin) }}><Fleche x={fl2.x} y={fl2.y} t={64} /></AbsoluteFill> : null}
     {/* 23, 24 : la carte validée devient une ligne, le tableau s'ouvre autour d'elle, puis on entre dedans */}
     {t23 > 0 && f < a25 + 2 ? <AbsoluteFill style={{ opacity: 1 - p(f, a25 - 3, 4, lin), transform: s2 === 1 ? undefined : `scale(${s2})`, transformOrigin: "2190px 702px" }}>{t23 < 1 ? <Relais a={R22} b={R23} t={t23} A={<Accord x={420} y={344} />} B={<Registre />} /> : <Ouvre q={p(f, a23 + 8, 12, E.arrivee)}><Registre /></Ouvre>}</AbsoluteFill> : null}
     {/* 25 : la ligne se referme sur le nom, les deux pilules sortent de derrière ; puis tout monte */}
-    {t25 > 0 ? <AbsoluteFill style={monte > 0 ? { transform: `translateY(${-980 * monte}px)` } : undefined}><Liens f={f - a25 - 10} fin={z - a25 - 10 - 15} />{t25 < 1 ? <Relais a={R24} b={R25} t={t25} B={<Coeur />} /> : <Coeur />}
-      <div style={{ position: "absolute", inset: 0 }}><Balaye de={a25 + 5}><Titre y={114} t={62}><span>Tout est prêt. Vous <Mot>validez.</Mot></span></Titre></Balaye></div></AbsoluteFill> : null}</>);
+    {t25 > 0 ? <AbsoluteFill style={monte > 0 ? { transform: `translateY(${-980 * monte}px)` } : undefined}><Liens f={f - a25 - 10} fin={z - a25 - 10 - 15} />{t25 < 1 ? <Relais a={R24} b={R25} t={t25} A={<div style={{ position: "absolute", inset: 0, transform: "scale(1.98)", transformOrigin: "2190px 702px" }}><Registre /></div>} B={<Coeur />} /> : <Coeur />}
+      <div style={{ position: "absolute", inset: 0 }}><Balaye de={a25 + 1}><Titre y={114} t={62}><span>Tout est prêt. Vous <Mot>validez.</Mot></span></Titre></Balaye></div></AbsoluteFill> : null}</>);
 };
 /** 14 → 15 : le paysage est resté seul deux images ; il se floute après l'arrivée de la carte, pas avant (référence, 15,22 à 15,55 s). */
 const Vers15: React.FC = () => { const f = useF(); return <AbsoluteFill style={{ opacity: 1 - p(f, 2.5, 6, lin) }}><Paysage nom="matin" trame flou={10 * p(f, 1.5, 5, lin)} /></AbsoluteFill>; };
@@ -168,12 +169,12 @@ const Liens: React.FC<{ f: number; fin: number }> = ({ f, fin }) => { const u = 
 
 /* ───────── 26 et 27 : le paysage finit de monter, la phrase s'écrit ; elle laisse la place au nom (référence, 34,2 à 35,0 s) ───────── */
 const S8: React.FC = () => {
-  const f = useF(), a = dans(27, 26), leve = p(f, -9, 18, E.milieu), q = p(f, a - 3, 6, lin) * (1 - p(f, a + 5, 9, lin)), dy = -26 * p(f, a - 2, 22, E.doux), b = p(f, a + 13, 10, E.arrivee);
+  const f = useF(), a = dans(27, 26), leve = p(f, -9, 18, E.milieu), q = p(f, a - 3, 6, lin) * (1 - p(f, a + 5, 9, lin)), dy = -26 * p(f, a - 2, 22, E.doux), b = p(f, a + 9, 10, E.arrivee);
   return (<>{leve < 1 ? <Leve u={leve} /> : <><Paysage nom="jour" trame dy={dy} />{q > 0 ? <AbsoluteFill style={{ opacity: Math.min(1, q * 1.6) }}><Paysage nom="jour" flou={9 * q + 0.01} dy={dy} /></AbsoluteFill> : null}</>}
     <Part a={a - 3}><Dites lignes={[["La nuit, Omega prépare."], ["Le matin, vous validez."]]} de={8} cad={5} y={196} t={84} pas={1.1} c={N.encre} blocReste /></Part>
-    <Vient de={a + 5}><div style={{ ...titre, position: "absolute", left: 0, right: 0, top: 108, height: 110, display: "flex", alignItems: "center", justifyContent: "center", gap: 22, fontSize: 96 }}><Tuile t={92} />Omega</div></Vient>
-    <Vient de={a + 10}><div style={{ ...titre, position: "absolute", left: 0, right: 0, top: 250, textAlign: "center", fontSize: 58, fontWeight: 500, letterSpacing: "-0.035em" }}>omegaai.fr</div></Vient>
-    {b > 0 ? <div style={{ ...titre, ...abs(960 - 275 * mix(0.5, 1, b), 392, 550 * mix(0.5, 1, b), 138), overflow: "hidden", opacity: Math.min(1, b * 3), borderRadius: 69, background: "linear-gradient(180deg,#4585f8,#2a6cf0)", boxShadow: "inset 0 0 0 2px rgba(255,255,255,.4), inset 0 3px 10px rgba(255,255,255,.25), 0 22px 46px rgba(30,70,150,.3)", color: "#fff", display: "grid", placeItems: "center", fontSize: 52 }}><span style={{ opacity: p(f, a + 16, 5, lin) }}>Réserver un appel</span></div> : null}</>);
+    <Vient de={a + 1}><div style={{ ...titre, position: "absolute", left: 0, right: 0, top: 108, height: 110, display: "flex", alignItems: "center", justifyContent: "center", gap: 22, fontSize: 96 }}><Tuile t={92} />Omega</div></Vient>
+    <Vient de={a + 6}><div style={{ ...titre, position: "absolute", left: 0, right: 0, top: 250, textAlign: "center", fontSize: 58, fontWeight: 500, letterSpacing: "-0.035em" }}>omegaai.fr</div></Vient>
+    {b > 0 ? <div style={{ ...titre, ...abs(960 - 275 * mix(0.5, 1, b), 392, 550 * mix(0.5, 1, b), 138), overflow: "hidden", opacity: Math.min(1, b * 3), borderRadius: 69, background: "linear-gradient(180deg,#4585f8,#2a6cf0)", boxShadow: "inset 0 0 0 2px rgba(255,255,255,.4), inset 0 3px 10px rgba(255,255,255,.25), 0 22px 46px rgba(30,70,150,.3)", color: "#fff", display: "grid", placeItems: "center", fontSize: 52 }}><span style={{ opacity: p(f, a + 11, 5, lin) }}>Réserver un appel</span></div> : null}</>);
 };
 
 /** Les huit scènes : [premier plan, dernier plan, scène]. */

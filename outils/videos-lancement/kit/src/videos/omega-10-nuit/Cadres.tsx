@@ -3,7 +3,7 @@ import React from "react";
 import { AbsoluteFill, random } from "remotion";
 import { AvecCharte, GEANT, INTER, PIXEL, Plan } from "../../kit/theme";
 import { abs, Badge, Bloc, Clairiere, Dans, Fleche, Grain, Mot, N, Onde, Paysage, Points, Titre, titre, Tuile } from "./Pieces";
-import { Accord, Agents, Avis, Bulles, Fiche, Lue, Prepare, Total } from "./Cartes";
+import { Accord, Agents, Avis, Bulles, Fiche, Prepare, Total } from "./Cartes";
 import { Atelier, Blanc, Bleu, Depot, Feuille, Tableau } from "./Exemples";
 
 /**
@@ -58,8 +58,6 @@ const C9 = () => (<><Clairiere /><div style={{ position: "absolute", inset: 0, t
 const C10 = () => (<><Clairiere /><Titre><Dans icone={<Tuile t={50} style={{ boxShadow: "none" }} />}>Omega</Dans>a préparé <Mot>29 éléments</Mot></Titre><Prepare x={500} y={320} /></>);
 // d'après playbook 3, 21,0 s
 const C11 = () => (<><Clairiere /><Titre>Le travail, heure par heure</Titre><Total x={480} y={236} /></>);
-// d'après playbook 3, 23,2 s
-const C12 = () => (<><Clairiere /><Titre>Vos factures, déjà lues</Titre><Lue x={480} y={300} /></>);
 // d'après playbook 3, 25,2 s
 const C13 = () => (<><Clairiere /><Titre>Chacun a fait sa part</Titre><div style={{ position: "absolute", left: 0, right: 0, top: 206, display: "grid", placeItems: "center" }}><Agents R={368} /></div></>);
 // d'après playbook 3, 27,2 s
@@ -99,6 +97,6 @@ const E8 = () => <Tableau />;
 const E9 = () => <Tableau z={1.98} x={-2147} y={-688} />;
 
 /** L'ordre du film : la vidéo suivie garde la colonne, les exemples s'y insèrent. */
-const P = [C1, C2, E1, E2, E3, C3, E4, E5, E6, E7, C4, C5, C6, C7, C8, C9, C10, C11, C12, C13, C14, C15, E8, E9, C16, C17, C18];
+const P = [C1, C2, E1, E2, E3, C3, E4, E5, E6, E7, C4, C5, C6, C7, C8, C9, C10, C11, C13, C14, C15, E8, E9, C16, C17, C18];
 export const DUREE_NUIT = T * P.length;
 export const Cadres10: React.FC = () => <AbsoluteFill style={{ fontFamily: INTER, letterSpacing: "-0.018em", color: N.encre, whiteSpace: "nowrap", lineHeight: 1.2, fontWeight: 500 }}><AvecCharte charte="nuit">{P.map((X, i) => <Plan key={i} de={i * T} duree={T}><X /></Plan>)}</AvecCharte></AbsoluteFill>;
