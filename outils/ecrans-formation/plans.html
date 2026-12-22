@@ -2,7 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8"><title>Écrans · page Formation de l'app</title>
 <link rel="stylesheet" href="formation.css"></head>
 <body class="sx">
-<!-- Six maquettes de la page Formation de l'app, qui n'existe pas encore.
+<!-- Les maquettes de la page Formation de l'app, qui n'existe pas encore.
      La fenêtre et le menu sont ajoutés par construire.py.
      Données d'exemple : société, clients, fournisseurs et personnes inventés. -->
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -10,77 +10,62 @@
 </defs></svg>
 
 <!-- ═══ 1 · LE CATALOGUE ═══ -->
-<ecran data-ecran="catalogue" data-actif="Formation" data-qui="Alice Morel|Administration|am" data-fil="Formation|Cours">
-  <div class="sb-record-bar"><div class="sb-record-identity"><span class="sb-icon-tile">{{square-academic-cap-outline 18}}</span><div><div class="sb-record-name"><strong>Formation</strong></div><p>Apprendre Omega, à votre rythme</p></div></div><nav class="sb-record-tabs"><span class=is-active>Cours</span><span>Attestations</span></nav></div>
-  <div class="corps">
-    <div class="tri"><span class="on">Pour votre poste</span><span>Tous</span><span>Ventes</span><span>Achats</span><span>Banque</span><label>{{magnifier-outline 15}}Chercher un cours</label></div>
-    <div class="grille"><div class="cours"><span class="vue"><img src="vues/tableau.webp" alt="" style="width:560px;left:26px;top:24px"></span><b>Bien démarrer</b><p>Se connecter, importer, inviter un collègue</p><small><em class="ok">{{check-circle-bold 14}}Terminé</em></small></div><div class="cours"><span class="vue"><img src="vues/relances.webp" alt="" style="width:470px;left:26px;top:24px"></span><b>Envoyer les relances</b><p>Relire, écarter, valider</p><small><em><u><i style="width:60%"></i></u>3 leçons sur 5</em></small></div><div class="cours"><span class="vue"><img src="vues/facture.webp" alt="" style="width:530px;left:26px;top:24px"></span><b>Valider une facture</b><p>Contrôler ce qu'Omega a lu</p><small>5 leçons</small></div><div class="cours"><span class="vue"><img src="vues/banque.webp" alt="" style="width:560px;left:26px;top:24px"></span><b>Rapprocher la banque</b><p>Donner sa pièce à chaque ligne</p><small>4 leçons</small></div><div class="cours"><span class="vue"><img src="vues/tresorerie.webp" alt="" style="width:470px;left:26px;top:24px"></span><b>Suivre la trésorerie</b><p>Lire ce qui entre et ce qui sort</p><small>3 leçons</small></div><div class="cours"><span class="vue"><img src="vues/demande.webp" alt="" style="width:470px;left:26px;top:24px"></span><b>Répondre à un client</b><p>Relire la réponse avant l'envoi</p><small>3 leçons</small></div></div>
+<ecran data-ecran="catalogue" data-actif="Formation" data-qui="Alice Morel|Administration|am" data-fil="Formation">
+  <div class="corps accueil">
+    <div class="titre"><h1>Formation</h1><p>Apprenez Omega en vidéo, un geste à la fois.</p><label>{{magnifier-outline 15}}Chercher une vidéo</label></div>
+    <div class="une"><span class="couv"><img class="photo" src="visages/demarrer-large.jpg" alt=""><i class="jouer grand">{{play-bold 22}}</i></span>
+      <div><small>Pour commencer</small><h2>Prenez Omega en main</h2><p>Le tableau de bord, les demandes à valider et vos réglages. Tout ce qu'il faut pour le premier jour.</p><span class="bouton noir">{{play-bold 11}}Regarder</span></div></div>
+    <div class="cartes"><div class="carte"><span class="couv "><img class="photo" src="visages/relances-large.jpg" alt=""><i class="jouer">{{play-bold 15}}</i><u><i style="width:60%"></i></u></span><b>Envoyer les relances</b><p>Relire, écarter, valider</p><small>3 vidéos sur 5</small></div><div class="carte"><span class="couv "><img class="photo" src="visages/facture-large.jpg" alt=""><i class="jouer">{{play-bold 15}}</i></span><b>Valider une facture</b><p>Contrôler ce qu'Omega a lu</p><small>5 vidéos</small></div><div class="carte"><span class="couv "><img class="photo" src="visages/banque-large.jpg" alt=""><i class="jouer">{{play-bold 15}}</i></span><b>Rapprocher la banque</b><p>Donner sa pièce à chaque ligne</p><small>4 vidéos</small></div></div>
   </div>
 </ecran>
 
 <!-- ═══ 2 · LA PAGE D'UN COURS ═══ -->
-<ecran data-ecran="cours" data-actif="Formation" data-qui="Alice Morel|Administration|am" data-fil="Formation|Cours|Envoyer les relances">
-  <div class="corps">
-    <div class="tete"><div><h2>Envoyer les relances</h2><p>Relisez chaque relance, écartez celles qui ne doivent pas partir, validez les autres.</p>
-        <div class="choix"><span class="bouton noir">{{play-bold 11}}Reprendre la leçon 4</span></div>
-        <div class="avancee"><u><i style="width:60%"></i></u>3 leçons sur 5</div></div>
-      <span class="vue"><img src="vues/relances.webp" alt="" style="width:540px;left:34px;top:30px"></span></div>
-    <div><h3>Au programme</h3><ol class="programme"><li><s class="fait">{{coche}}</s><b>La liste du jour</b><span>Une relance par client, avec toutes ses factures en retard.</span>{{play-circle-outline 18}}</li><li><s class="fait">{{coche}}</s><b>Vérifier la banque d'abord</b><span>Pour ne pas relancer un client qui a payé hier.</span>{{play-circle-outline 18}}</li><li><s class="fait">{{coche}}</s><b>Lire avant de valider</b><span>Le client, les factures, les jours de retard, le message.</span>{{play-circle-outline 18}}</li><li class=ici><s>4</s><b>Un client conteste sa facture</b><span>Modifier le message, ou refuser la relance.</span><em>Reprendre</em>{{play-circle-outline 18}}</li><li><s>5</s><b>La mise en demeure</b><span>À voir avec votre dirigeant avant de la valider.</span>{{play-circle-outline 18}}</li><li><s>{{clipboard-check-outline 13}}</s><b>Exercice</b><span>Quatre cas à trancher, sur des données d'exemple.</span>{{alt-arrow-right-outline 16}}</li></ol></div>
+<ecran data-ecran="cours" data-actif="Formation" data-qui="Alice Morel|Administration|am" data-fil="Formation|Envoyer les relances">
+  <div class="corps fiche">
+    <div class="bandeau"><div><h1>Envoyer<br>les relances</h1><p>Relisez chaque relance, écartez celles qui ne doivent pas partir, validez les autres.</p><span class="bouton">{{play-bold 11}}Reprendre la vidéo 4</span></div><img class="ecran-pose" src="vues/relances.webp" alt=""></div>
+    <div class="deux"><div><h3>Au programme<span>5 vidéos</span></h3><ol class="videos"><li class="vu"><s class=fait>{{coche}}</s><div><b>La liste du jour</b><p>Une relance par client, avec toutes ses factures en retard.</p></div>{{play-circle-outline 18}}</li><li class="vu"><s class=fait>{{coche}}</s><div><b>Vérifier la banque d'abord</b><p>Pour ne pas relancer un client qui a payé hier.</p></div>{{play-circle-outline 18}}</li><li class="vu"><s class=fait>{{coche}}</s><div><b>Lire avant de valider</b><p>Le client, les factures, les jours de retard, le message.</p></div>{{play-circle-outline 18}}</li><li class="ici"><s>4</s><div><b>Un client conteste sa facture</b><p>Modifier le message, ou refuser la relance.</p></div><em>Reprendre</em>{{play-circle-outline 18}}</li><li class=""><s>5</s><div><b>La mise en demeure</b><p>À voir avec votre dirigeant avant de la valider.</p></div>{{play-circle-outline 18}}</li></ol></div>
+      <div class="acquis"><h3>À la fin, vous savez</h3><ul><li>{{coche}}Repérer un client qui a déjà payé</li><li>{{coche}}Écarter une facture contestée</li><li>{{coche}}Changer le ton d'un message</li><li>{{coche}}Quand prévenir votre dirigeant</li></ul></div></div>
   </div>
 </ecran>
 
 <!-- ═══ 3 · UNE LEÇON PAR COURS : une personne sur trois d'entre elles, les autres montrent l'écran seul ═══ -->
-<lecon data-ecran="lecon" data-qui="Alice Morel|Administration|am" data-cours="Envoyer les relances" data-vue="relances" data-visage="relances" data-curseur="648|224" data-rang="4"
+<lecon data-ecran="lecon" data-qui="Alice Morel|Administration|am" data-cours="Envoyer les relances" data-vue="relances" data-curseur="846|300" data-visage="relances" data-rang="4"
   data-lecons="La liste du jour|Vérifier la banque d'abord|Lire avant de valider|Un client conteste sa facture|La mise en demeure"
   data-dit="Un litige en cours. Un délai accordé au téléphone.">Vous savez des choses qu'Omega ne sait pas : un litige en cours, un délai accordé au téléphone. Dans ce cas, modifiez le message, ou refusez la relance.</lecon>
 
-<lecon data-ecran="lecon-facture" data-qui="Alice Morel|Administration|am" data-cours="Valider une facture" data-vue="facture" data-visage="facture" data-curseur="597|306" data-rang="2"
+<lecon data-ecran="lecon-facture" data-qui="Alice Morel|Administration|am" data-cours="Valider une facture" data-vue="facture" data-curseur="742|431" data-visage="facture" data-rang="2"
   data-lecons="La facture d'origine|Contrôler les montants|Un doublon possible|Un RIB qui change|Corriger, puis valider"
   data-dit="Comparez cinq points, toujours dans le même ordre.">Ouvrez la facture d'origine et comparez cinq points : le fournisseur, la date, le montant hors taxes, la TVA, le total. Une erreur ? Corrigez-la, puis validez.</lecon>
 
-<lecon data-ecran="lecon-banque" data-qui="Alice Morel|Administration|am" data-cours="Rapprocher la banque" data-vue="banque" data-visage="banque" data-curseur="618|326" data-rang="3"
+<lecon data-ecran="lecon-banque" data-qui="Alice Morel|Administration|am" data-cours="Rapprocher la banque" data-vue="banque" data-curseur="800|440" data-visage="banque" data-rang="3"
   data-lecons="Lire son relevé|Nom, montant, référence|Un paiement sans pièce|Un règlement partiel"
   data-dit="Ne forcez jamais un rapprochement.">Parfois, aucune pièce ne correspond. La ligne reste à vérifier, et c'est normal. Cherchez le justificatif, sans rien forcer.</lecon>
 
-<lecon data-ecran="lecon-tresorerie" data-qui="Paul Girard|Direction|pg" data-cours="Suivre la trésorerie" data-vue="tresorerie" data-curseur="480|166" data-rang="2"
+<lecon data-ecran="lecon-tresorerie" data-qui="Paul Girard|Direction|pg" data-cours="Suivre la trésorerie" data-vue="tresorerie" data-curseur="570|226" data-rang="2"
   data-lecons="Ce qui est entré|Où va cet argent|Ce qui reste en réserve"
   data-dit="À gauche, l'argent encaissé. À droite, ce qu'il va payer.">Suivez une couleur de gauche à droite : vous voyez quels encaissements vont payer les loyers, les fournisseurs et les salaires.</lecon>
 
-<lecon data-ecran="lecon-client" data-qui="Alice Morel|Administration|am" data-cours="Répondre à un client" data-vue="demande" data-curseur="402|282" data-rang="2"
+<lecon data-ecran="lecon-client" data-qui="Alice Morel|Administration|am" data-cours="Répondre à un client" data-vue="demande" data-curseur="520|366" data-rang="2"
   data-lecons="Lire la demande|Vérifier l'agenda|Relire avant l'envoi"
   data-dit="Maya est libre de mardi à jeudi.">Omega a rédigé la réponse et regardé l'agenda. Vérifiez que la date convient à la personne qui s'y rend, puis validez la réponse.</lecon>
 
-<!-- ═══ 4 · L'EXERCICE ═══ -->
-<ecran data-ecran="exercice" data-actif="Formation" data-qui="Alice Morel|Administration|am" data-fil="Formation|Envoyer les relances|Exercice">
-  <div class="corps question">
-    <div class="avance"><div class="crans"><i class="ok"></i><i class="ok"></i><i></i><i></i></div>Cas 2 sur 4</div>
-    <h2>Cette relance attend votre accord.<br>Que faites-vous ?</h2>
-    <div class="cas"><div class="qui"><img src="../../public/accueil-sx/avatar-fe.svg" alt=""><div><b>Fanny Estève</b><small>Facture échue · J+3</small></div><strong>3 620 €</strong><span class="platform-status is-warning"><i></i>Litige ouvert</span></div>
-      <p>Bonjour, sauf erreur de notre part, votre facture reste à régler. Vous la trouverez en pièce jointe.</p></div>
-    <ol class="reponses"><li><s>A</s>Je la valide, la facture est en retard.</li><li class="juste"><s>B</s>Je la refuse, le litige n'est pas réglé.{{check-circle-bold 18}}</li><li><s>C</s>Je valide toute la liste, je verrai après.</li></ol>
-    <div class="retour"><p><b>C'est juste.</b> On ne relance pas une facture contestée. Réglez d'abord le litige.</p><span class="bouton noir">Cas suivant</span></div>
-  </div>
-</ecran>
-
 <!-- ═══ 5 · L'ATTESTATION ═══ -->
 <ecran data-ecran="attestation" data-actif="Formation" data-qui="Alice Morel|Administration|am" data-fil="Formation|Attestations|Envoyer les relances">
-  <div class="sb-record-bar"><div class="sb-record-identity"><span class="sb-icon-tile">{{square-academic-cap-outline 18}}</span><div><div class="sb-record-name"><strong>Formation</strong></div><p>Apprendre Omega, à votre rythme</p></div></div><nav class="sb-record-tabs"><span>Cours</span><span class=is-active>Attestations</span></nav></div>
   <div class="corps remise">
     <div class="table-lumineuse"><div class="papier"><div class="entete"><span><img src="../../public/logo-pegase.png" alt="">Omega</span><small>Attestation de suivi</small></div>
       <div class="nom"><small>Délivrée à</small><h2>Alice Morel</h2><p>pour avoir suivi le cours <b>Envoyer les relances</b></p></div>
-      <div class="pied"><div><small>Contenu</small>5 leçons, 1 exercice</div><div><small>Société</small>Maison Laurent SAS</div><div><small>Date</small>22 décembre 2026</div></div><i class="lisere"></i></div></div>
-    <div class="fini"><span class="sb-icon-tile">{{medal-ribbon-outline 18}}</span><h2>Cours terminé</h2><p>Votre attestation est prête. Elle reste ici, avec les autres.</p>
-      <dl><div><dt>Leçons suivies</dt><dd>5 sur 5</dd></div><div><dt>Exercice</dt><dd>4 cas sur 4</dd></div></dl>
+      <div class="pied"><div><small>Contenu</small>5 vidéos</div><div><small>Société</small>Maison Laurent SAS</div><div><small>Date</small>22 décembre 2026</div></div><i class="lisere"></i></div></div>
+    <div class="fini"><h2>Cours terminé</h2><p>Votre attestation est prête. Elle reste ici, avec les autres.</p>
+      
       <span class="bouton noir">{{download-minimalistic-outline 15}}Télécharger</span><span class="bouton">Cours suivant</span></div>
   </div>
 </ecran>
 
 <!-- ═══ 6 · L'ÉQUIPE ═══ -->
 <ecran data-ecran="equipe" data-actif="Formation" data-qui="Paul Girard|Direction|pg" data-fil="Formation|Équipe">
-  <div class="sb-record-bar"><div class="sb-record-identity"><span class="sb-icon-tile">{{square-academic-cap-outline 18}}</span><div><div class="sb-record-name"><strong>Formation</strong></div><p>Où en est chacun</p></div></div><nav class="sb-record-tabs"><span class=is-active>Équipe</span><span>Cours</span><span>Attestations</span></nav></div>
-  <div class="corps">
-    <div class="chiffres"><div><small>Cours terminés</small><b>8 sur 17</b></div><div><small>Leçons suivies cette semaine</small><b>14</b></div><div><small>Attestations</small><b>8</b></div><span class="bouton noir">Proposer un cours</span></div>
-    <table class="table"><thead><tr><th>Personne</th><th>Poste</th><th>Cours terminés</th><th>En ce moment</th><th>Dernière leçon</th></tr></thead><tbody>
+  <div class="corps equipe">
+    <div class="titre"><h1>Votre équipe</h1><p>Où en est chacun, et ce qu'il regarde en ce moment.</p><span class="bouton noir">Proposer un cours</span></div>
+    <table class="table"><thead><tr><th>Personne</th><th>Poste</th><th>Cours terminés</th><th>En ce moment</th><th>Dernière vidéo</th></tr></thead><tbody>
       <tr><td><span class="pers"><img src="../../public/accueil-sx/avatar-am.svg" alt="">Alice Morel</span></td><td class="gris">Administration</td><td><span class="jauge"><span class="sb-kpi-bar"><i style="width:33%"></i></span>2 sur 6</span></td><td>Valider une facture</td><td class="gris">Aujourd'hui</td></tr>
       <tr><td><span class="pers"><img src="../../public/accueil-sx/avatar-ab.svg" alt="">Adam Benali</span></td><td class="gris">Ventes</td><td><span class="jauge"><span class="sb-kpi-bar"><i style="width:100%"></i></span>3 sur 3</span></td><td><span class="platform-status"><i></i>Parcours terminé</span></td><td class="gris">Hier</td></tr>
       <tr><td><span class="pers"><img src="../../public/accueil-sx/avatar-rl.svg" alt="">Rémi Lambert</span></td><td class="gris">Ventes</td><td><span class="jauge"><span class="sb-kpi-bar"><i style="width:67%"></i></span>2 sur 3</span></td><td>Répondre à un client</td><td class="gris">Hier</td></tr>

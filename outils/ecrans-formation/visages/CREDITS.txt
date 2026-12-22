@@ -1,4 +1,6 @@
-Quatre personnes, une par image, dans le carré vidéo (22/12/2026). Photos recadrées au carré.
+Quatre personnes (22/12/2026). <nom>.jpg : au carré, pour la petite vidéo posée
+sur l'écran, une par image. <nom>-large.jpg : la même photo en largeur, pour les
+vignettes du catalogue. Seulement recadrées.
 Source : Pexels, https://www.pexels.com/license/ : usage commercial gratuit,
 crédit facultatif. Interdit : laisser croire que la personne recommande Omega
 ou travaille pour nous. Ne jamais lui donner un nom ni un poste de l'équipe.

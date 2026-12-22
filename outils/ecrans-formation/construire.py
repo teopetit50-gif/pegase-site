@@ -62,25 +62,20 @@ def fenetre(m):
   <div class="contenu">{m[2]}</div>
 </div></div></div></div></div></div></section>'''
 
-# ── une leçon : la vidéo, la liste des leçons à côté, et data-visage si quelqu'un l'explique
+# ── une leçon : la vidéo prend toute la page, la suivante attend dessous.
+# data-visage : la personne qui explique, dans un carré posé sur l'écran.
 def lecon(m):
     a = dict(re.findall(r'data-([a-z]+)="([^"]*)"', m[1]))
     noms, rang = a["lecons"].split("|"), int(a["rang"])
-    def rangee(i, nom):
-        if i < rang: return f'<li class="vu"><s class="fait">{{{{coche}}}}</s><b>{nom}</b></li>'
-        return f'<li{" class=ici" if i == rang else ""}><s>{i}</s><b>{nom}</b></li>'
     x, y = a["curseur"].split("|")
-    return f'''<ecran data-ecran="{a["ecran"]}" data-actif="Formation" data-qui="{a["qui"]}" data-fil="Formation|{a["cours"]}|Leçon {rang}">
+    return f'''<ecran data-ecran="{a["ecran"]}" data-actif="Formation" data-qui="{a["qui"]}" data-fil="Formation|{a["cours"]}|{noms[rang - 1]}">
   <div class="corps regarde">
-    <div>
-      <div class="lecteur"><span class="film {a["vue"]}"><img src="vues/{a["vue"]}.webp" alt=""></span><span class="curseur" style="left:{x}px;top:{y}px">{{{{curseur-seul}}}}</span>
-        <p class="sous-titre">{a["dit"]}</p>
-        {"{{facecam " + a["visage"] + "}}" if "visage" in a else ""}
-        <div class="commandes">{{{{pause-bold 15}}}}<u><i></i></u>{{{{volume-loud-bold 16}}}}{{{{subtitles-bold 16}}}}{{{{full-screen-outline 15}}}}</div></div>
-      <div class="sous-lecteur"><h2>{noms[rang - 1]}</h2><span class="bouton">Précédente</span><span class="bouton noir">Leçon suivante</span></div>
-      <p class="texte">{m[2]}</p>
-    </div>
-    <div class="cote"><h3>{a["cours"]}<span>{rang} sur {len(noms)}</span></h3><ol>{"".join(rangee(i, n) for i, n in enumerate(noms, 1))}<li><s>{{{{clipboard-check-outline 13}}}}</s><b>Exercice</b></li></ol></div>
+    <div class="video"><span class="film {a["vue"]}"><img src="vues/{a["vue"]}.webp" alt=""></span><span class="curseur" style="left:{x}px;top:{y}px">{{{{curseur-seul}}}}</span>
+      {"{{facecam " + a["visage"] + "}}" if "visage" in a else ""}
+      <p class="sous-titre">{a["dit"]}</p>
+      <div class="commandes">{{{{pause-bold 17}}}}<u><i></i></u>{{{{volume-loud-bold 17}}}}{{{{subtitles-bold 17}}}}{{{{full-screen-outline 16}}}}</div></div>
+    <div class="dessous"><div><h2>{noms[rang - 1]}</h2><p>{m[2]}</p></div>
+      <div class="suite"><span class="couv {a["vue"]}"><img class="ecran-pose" src="vues/{a["vue"]}.webp" alt=""><i class="jouer">{{{{play-bold 12}}}}</i></span><div><small>À suivre</small><b>{noms[rang]}</b></div></div></div>
   </div>
 </ecran>'''
 

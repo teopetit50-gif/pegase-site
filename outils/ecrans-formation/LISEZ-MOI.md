@@ -1,6 +1,6 @@
 # L'atelier des écrans de la page Formation (dans l'app)
 
-Onze maquettes de la page **Formation** de l'app Omega, dessinées le
+Dix maquettes de la page **Formation** de l'app Omega, dessinées le
 22/12/2026 à la demande de Teo, pour illustrer `/formation`. **Cette page
 n'existe pas encore dans l'app** : ces images montrent ce qu'on veut
 construire. Avant d'en mettre une en ligne, vérifier que l'app sait le faire,
@@ -22,7 +22,7 @@ formations marchent et sont montrées ». Relevé le 22/12/2026 chez
 et [Pennylane](https://academy.pennylane.com/). Le déroulé se ressemble d'un
 site à l'autre : un catalogue de cours en vignettes, la page du cours, la leçon
 en grand avec la liste des leçons à côté, des questions, puis un document de
-fin. Les six écrans suivent cet ordre.
+fin. (Contenu remplacé au septième passage.)
 
 **Cinquième passage : l'échelle et la finition.** Teo : « c trop zoommé, c mal
 fini ». La fenêtre faisait 1060 px de large et l'image la grossissait ; le plan
@@ -43,8 +43,33 @@ chemise, bureau derrière, regard vers la caméra. Une
 personne d'une banque d'images ne se présente jamais comme quelqu'un de
 l'équipe : ni nom, ni poste, ni « nos formateurs ».
 
+**Septième passage : plus de questionnaire, et la vidéo d'abord.** Teo : « les
+questionnaires, pas besoin » et « la manière de présenter la formation est mal
+faite, trouve des exemples sur internet ». L'exercice est supprimé partout,
+**ne pas le remettre**. La présentation est refaite d'après des pages
+photographiées le 22/12/2026 :
+
+- [Framer Academy](https://www.framer.com/academy/lessons) : la personne en
+  grand sur chaque vignette ; dans une [leçon](https://www.framer.com/academy/lessons/framer-interface),
+  la vidéo prend toute la largeur, le titre et deux lignes dessous, la suite à
+  côté. Repris pour `catalogue` et `lecon*`.
+- [Linear Learn](https://linear.app/learn/daily-workflows) : une grande vidéo,
+  les commandes posées dessus.
+- [Clay University](https://university.clay.com/courses) : une couverture en
+  couleur par cours, avec un très grand titre ; et, dans la
+  [leçon](https://university.clay.com/lessons/ai-knowledge-hub), l'écran avec la
+  personne en petit dans le coin. Repris pour `cours` et la vidéo.
+- [Webflow University](https://university.webflow.com/videos) et
+  [HubSpot Academy](https://academy.hubspot.com/) : des visages sur les
+  vignettes.
+
+Les quatre personnes sont donc aussi en grand sur `catalogue`
+(`visages/*-large.jpg`, les mêmes photos). La couleur des couvertures et du
+fond des vidéos est celle du ruban de l'accueil.
+
 Une leçon s'écrit avec la balise `<lecon …>` de `plans.html` : le cours, la vue
-filmée, le visage s'il y en a un, le curseur, la liste des leçons, le sous-titre.
+filmée, le visage s'il y en a un, le curseur, la liste des vidéos (celle d'après
+s'affiche en « À suivre »), le sous-titre.
 
 Trois règles à tenir :
 
@@ -59,12 +84,11 @@ Trois règles à tenir :
 
 | image (`public/formation/ecrans/`) | ce qu'elle montre | place prévue sur `/formation` |
 |---|---|---|
-| `catalogue.webp` | six cours en vignettes, triés par poste | sous le film |
-| `cours.webp` | « Envoyer les relances » : cinq leçons et un exercice | 02, « Chaque geste a sa vidéo » |
-| `lecon.webp` | la vidéo en grand, les leçons à côté | 02, à la place de l'extrait provisoire |
+| `catalogue.webp` | une vidéo pour commencer, puis trois cours, une personne par cours | sous le film |
+| `cours.webp` | « Envoyer les relances » : la couverture, les cinq vidéos, ce qu'on sait à la fin | 02, « Chaque geste a sa vidéo » |
+| `lecon.webp` | la vidéo en grand, deux lignes dessous, la suivante | 02, à la place de l'extrait provisoire |
 | `lecon-facture.webp`, `lecon-banque.webp`, `lecon-tresorerie.webp`, `lecon-client.webp` | la même page pour quatre autres cours | 02, une par métier |
 | `visite.webp` | le tableau de bord entier, avec la personne qui le présente | en ouverture |
-| `exercice.webp` | une relance en litige : que faites-vous ? | section nouvelle |
 | `attestation.webp` | le document de fin de cours | section nouvelle |
 | `equipe.webp` | où en est chaque personne | 03, le suivi |
 
@@ -74,11 +98,11 @@ Trois points à tenir avant de les publier :
 
 - **« Attestation de suivi », jamais « certification » ni « diplôme »** : ces
   mots sont encadrés en France, et rien n'est déposé.
-- **Le nombre de leçons est une proposition.** Les sept scripts écrits
+- **Le nombre de vidéos est une proposition.** Les sept scripts écrits
   (`docs/formation/SCRIPTS-ERX-COMPTABLE.md`) ne sont pas encore découpés en
-  leçons. « Suivre la trésorerie » et « Répondre à un client » n'ont pas de
+  vidéos. « Suivre la trésorerie » et « Répondre à un client » n'ont pas de
   script ; « Préparer la TVA », qui en a un, n'est pas montré faute de capture.
-- **Le suivi par personne, les exercices et l'attestation** restent à
+- **Le suivi par personne et l'attestation** restent à
   construire dans l'app : à voir avec Yacer.
 
 Tout est inventé : la société, ses clients, ses fournisseurs. Les personnes
@@ -96,12 +120,12 @@ node outils/ecrans-formation/rendre.mjs
 GARDER=1 node outils/ecrans-formation/rendre.mjs lecon
 ```
 
-- `plans.html` : le contenu des six plans. `<ecran>` reçoit la fenêtre et le
+- `plans.html` : le contenu des plans. `<ecran>` reçoit la fenêtre et le
   menu ; `{{shield-check-bold 16}}` pose une icône du site, `{{etoile}}` et
   `{{coche}}` ses deux marques, `{{curseur-seul}}` son
   curseur.
 - `formation.css` : le cadre de la photo, et les rares pièces que l'accueil n'a
-  pas (catalogue, lecteur, question, attestation).
+  pas (couvertures, lecteur vidéo, attestation).
 - `construire.py` : assemble `ecrans.html` (fabriqué, non versionné).
 - `vues.mjs` : refait les captures de `vues/` depuis le site lancé en local.
 - `rendre.mjs` : s'arrête en erreur si un texte déborde ou se coupe.

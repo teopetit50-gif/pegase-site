@@ -7,11 +7,14 @@
    (2560 × 1600). Même principe que ../ecrans-erx/rendre.mjs. Le plan fait
    1440 × 900 : la fenêtre y garde la taille qu'elle a sur l'accueil. */
 import { mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
-import { execFileSync } from "node:child_process";
+import { execFile, execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { promisify } from "node:util";
+
+const enWebp = promisify(execFile);
 
 const { chromium } = createRequire(import.meta.url)("playwright");
 const ICI = dirname(fileURLToPath(import.meta.url));
@@ -27,8 +30,9 @@ const tmp = mkdtempSync(join(tmpdir(), "ecrans-formation-"));
 const navigateur = await chromium.launch();
 let echecs = 0;
 try {
-  const page = await (await navigateur.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2560 / 1440 })).newPage();
-  for (const nom of voulus) {
+  const contexte = await navigateur.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2560 / 1440 });
+  const file = [...voulus];
+  const photographier = async () => { const page = await contexte.newPage(); for (let nom; (nom = file.shift()); ) {
     await page.goto(`${pathToFileURL(join(ICI, "ecrans.html")).href}?seul=${nom}`, { waitUntil: "load" });
     const defauts = await page.locator(`[data-ecran="${nom}"]`).evaluate(async (plan) => {
       await document.fonts.ready;
@@ -37,7 +41,7 @@ try {
       const c = plan.querySelector(".contenu"), rc = c.getBoundingClientRect();
       const pb = parseFloat(getComputedStyle(c).paddingBottom);
       for (const e of c.querySelectorAll("*")) {
-        if (e.closest("svg, .vue")) continue;
+        if (e.closest("svg, .couv, .video, .bandeau")) continue;
         const r = e.getBoundingClientRect();
         if (r.bottom > rc.bottom - pb + 1 || r.right > rc.right + 1) out.push(`déborde : ${e.className || e.tagName} (${Math.round(r.bottom - rc.bottom + pb)} px)`);
         if (!e.children.length && e.scrollWidth > e.clientWidth + 1 && e.clientWidth && getComputedStyle(e).display !== "inline") out.push(`trop large : ${e.className || e.tagName} « ${e.textContent.trim().slice(0, 40)} »`);
@@ -48,9 +52,10 @@ try {
     const png = join(tmp, `${nom}.png`);
     await page.screenshot({ path: png, clip: { x: 0, y: 0, width: 1440, height: 900 } });
     const webp = join(SORTIE, `${nom}.webp`);
-    execFileSync("python3", ["-c", "import sys\nfrom PIL import Image\nImage.open(sys.argv[1]).convert('RGB').save(sys.argv[2], 'WEBP', quality=88, method=6)", png, webp]);
+    await enWebp("python3", ["-c", "import sys\nfrom PIL import Image\nImage.open(sys.argv[1]).convert('RGB').save(sys.argv[2], 'WEBP', quality=88, method=6)", png, webp]);
     console.log("→", relative(RACINE, webp));
-  }
+  } };
+  await Promise.all([1, 2, 3, 4].map(photographier));
 } finally {
   await navigateur.close();
   rmSync(tmp, { recursive: true, force: true });
