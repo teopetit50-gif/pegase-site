@@ -1,7 +1,7 @@
 import { Banknote, Check, CreditCard, FileCheck2, FileText, Landmark, Link2, Paperclip, Reply, Warehouse, Zap } from "lucide-react";
 import React from "react";
 import { AbsoluteFill } from "remotion";
-import { base, Etat, Fantome, Initiales, MENTION, Montant, Niveau, OMBRE, Puce, TITRE as TC, Ton, Verre } from "../../kit/Cartes";
+import { base, Etat, Fantome, Initiales, MENTION, Montant, OMBRE, Puce, TITRE as TC, Ton, Verre } from "../../kit/Cartes";
 import { Tuile } from "../../kit/Objets";
 import { C, useCharte } from "../../kit/theme";
 import { Arriere, cadre, CENTRE_ECRAN, ECRAN, HeureRoule } from "./bureau";
@@ -122,7 +122,7 @@ const vueRep = (t: number) => { const a = pr(t, T.file + 0.06, T.reponse + 0.44)
 /** L'intérieur blanc du message, à l'écran : c'est lui qui deviendra le papier du plan suivant. */
 const CO = { x: 17 + 26, y: 17 + 300, w: RW - 52, h: 440, r: 26 };
 const Reponse: React.FC = () => {
-  const t = useT(), v = vueRep(t), a = useCharte().accent, vit = (vueRep(t + 0.008).y - vueRep(t - 0.008).y), de = T.reponse + 0.42, cad = 0.0205, total = RTEXTE.length, tape = Math.floor((t - de) / cad), fini = de + total * cad, pret = pr(t, fini + 0.05, fini + 0.4), joint = pr(t, fini - 0.35, fini + 0.05), s = pr(t, T.blanc - 0.02, T.blanc + 0.2, lin);
+  const t = useT(), v = vueRep(t), a = useCharte().accent, vit = (vueRep(t + 0.008).y - vueRep(t - 0.008).y), de = T.reponse + 0.42, cad = 0.0205, total = RTEXTE.length, tape = Math.floor((t - de) / cad), fini = de + total * cad, pret = pr(t, fini + 0.05, fini + 0.4), joint = pr(t, fini - 0.35, fini + 0.05);
   if (t < T.file + 0.06) return null; let n = 0;
   return (<div style={{ position: "absolute", left: 0, top: 0, transformOrigin: "0 0", transform: `translate(${v.x}px,${v.y}px) scale(${v.s})`, filter: flouV(vit * 0.4) }}><Verre w={RW + 34} h={RH} r={34} style={{ opacity: 1 }}>
     <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,#f7f7f9,#f1f1f4)" }} />
@@ -133,7 +133,7 @@ const Reponse: React.FC = () => {
       <div style={{ position: "absolute", left: 44, bottom: 34, height: 74, display: "flex", alignItems: "center", gap: 15, padding: "0 26px 0 20px", borderRadius: 20, background: "#f6f6f8", boxShadow: "inset 0 0 0 1.5px #e7e7eb", fontSize: 29, fontWeight: 600, letterSpacing: "-0.02em", opacity: Math.min(1, joint * 1.5), transform: `translateY(${(1 - joint) * 22}px) scale(${mix(0.92, 1, joint)})`, transformOrigin: "0 50%" }}><Paperclip size={30} strokeWidth={2.3} color={C.gris2} />Devis, 40 prises 2P+T</div>
     </div>
     <div style={{ position: "absolute", left: 40, right: 40, bottom: 0, height: RH - 34 - 300 - CO.h, display: "flex", alignItems: "center", gap: 18, fontSize: 29, fontWeight: 500, color: C.gris2 }}><Tuile taille={46} eclat={0.15} /><span style={{ flex: 1 }}>{pret > 0.4 ? "Rédigée par Omega cette nuit." : "Omega rédige la réponse…"}</span><span style={{ opacity: pret, transform: `scale(${mix(0.8, 1, pret)})` }}><Etat ton="vert" taille={28}>Prête à valider</Etat></span></div>
-  </Verre>{s > 0 ? null : null}</div>);
+  </Verre></div>);
 };
 /** Le blanc de la réponse s'étend jusqu'aux bords : il devient le papier du plan clé, dont la phrase s'écrit déjà dedans. */
 export const boitePapier = (t: number) => { const u = pr(t, T.blanc, T.blanc + 0.4, (x) => x * x * (3 - 2 * x) * 0.6 + (1 - (1 - x) ** 3) * 0.4), v = vueRep(T.blanc);

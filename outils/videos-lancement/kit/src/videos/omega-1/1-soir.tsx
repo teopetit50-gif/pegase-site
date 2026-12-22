@@ -5,7 +5,7 @@ import { Puce, Ton } from "../../kit/Cartes";
 import { Tuile } from "../../kit/Objets";
 import { Papier } from "../../kit/Scene";
 import { Bureau, cadre, CENTRE_ECRAN, Horloge, versEcran } from "./bureau";
-import { borne, E, entre, flou, flouV, lin, melange, mesure, mix, Phrase, pr, puis, sort, suit, useT } from "./commun";
+import { borne, E, entre, flou, flouV, lin, melange, mesure, mix, Phrase, pr, puis, suit, useT } from "./commun";
 import { T } from "./temps";
 
 const TITRE = { graisse: 620, chasse: -0.05 } as const, ENCRE = "#101012";

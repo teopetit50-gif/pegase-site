@@ -108,7 +108,7 @@ const Regle: React.FC = () => {
 const vueJour = (t: number) => cadre(t, [{ t: T.range, s: 2.5, f: BUREAU, p: [1240, 640] }, { t: T.range + 0.95, s: 1.44, f: BUREAU, p: [1322, 752], e: E.recul }, { t: T.fin, s: 1.385, f: BUREAU, p: [1284, 742] }]);
 export const Fin: React.FC = () => {
   const t = useT(), a = useCharte(), net = pr(t, T.range, T.range + 0.42, E.doux), u = pr(t, T.range, T.range + 0.82, E.milieu), b = boiteFenetre(T.range), c = vueJour(t), e = ECRAN.A, d = { x: c.x + e.x * 1920 * c.s, y: c.y + e.y * 1080 * c.s, w: e.w * 1920 * c.s, h: e.h * 1080 * c.s }, k = (p: "x" | "y" | "w" | "h") => mix(b[p], d[p], u), arc = Math.sin(Math.PI * u) * -70;
-  const s = pr(t, T.clicFin + 0.04, T.clicFin + 0.26, E.sortie), n = pr(t, T.bouton, T.bouton + 0.45), P = 122, XG = 140, an = (de: number) => puis(entre(t, de, { cad: 0.015, d: 0.44, dy: 0.55 }), sort(t, T.clicFin + 0.04, { cad: 0.003, d: 0.2 }));
+  const n = pr(t, T.bouton, T.bouton + 0.45), P = 122, XG = 140, an = (de: number) => puis(entre(t, de, { cad: 0.015, d: 0.44, dy: 0.55 }), sort(t, T.clicFin + 0.04, { cad: 0.003, d: 0.2 }));
   // le bouton rouge se referme sur la tuile rouge, puis l'adresse sort de derrière elle
   const g = pr(t, T.clicFin + 0.02, T.clicFin + 0.42, E.milieu), WB = 500, HB = 108, TA = 148, YS = 330, xt = XG, tx = pr(t, T.clicFin + 0.34, T.clicFin + 0.86, E.recul), x = mix(XG, xt, tx), w = mix(WB, TA, g), y = mix(566 - HB / 2, YS - TA / 2, g), h = mix(HB, TA, g), r = mix(HB / 2, TA * 0.225, g), appui = t < T.clicFin ? pr(t, T.clicFin - 0.09, T.clicFin, lin) : 1 - pr(t, T.clicFin, T.clicFin + 0.14);
   return (<AbsoluteFill>
