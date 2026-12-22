@@ -62,7 +62,7 @@ def fenetre(m):
   <div class="contenu">{m[2]}</div>
 </div></div></div></div></div></div></section>'''
 
-# ── une leçon : la vidéo, la personne qui l'explique, la liste des leçons à côté
+# ── une leçon : la vidéo, la liste des leçons à côté, et data-visage si quelqu'un l'explique
 def lecon(m):
     a = dict(re.findall(r'data-([a-z]+)="([^"]*)"', m[1]))
     noms, rang = a["lecons"].split("|"), int(a["rang"])
@@ -75,7 +75,7 @@ def lecon(m):
     <div>
       <div class="lecteur"><span class="film {a["vue"]}"><img src="vues/{a["vue"]}.webp" alt=""></span><span class="curseur" style="left:{x}px;top:{y}px">{{{{curseur-seul}}}}</span>
         <p class="sous-titre">{a["dit"]}</p>
-        {{{{facecam {a["visage"]}}}}}
+        {"{{facecam " + a["visage"] + "}}" if "visage" in a else ""}
         <div class="commandes">{{{{pause-bold 15}}}}<u><i></i></u>{{{{volume-loud-bold 16}}}}{{{{subtitles-bold 16}}}}{{{{full-screen-outline 15}}}}</div></div>
       <div class="sous-lecteur"><h2>{noms[rang - 1]}</h2><span class="bouton">Précédente</span><span class="bouton noir">Leçon suivante</span></div>
       <p class="texte">{m[2]}</p>

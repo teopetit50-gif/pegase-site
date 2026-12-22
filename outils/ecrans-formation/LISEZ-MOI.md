@@ -32,9 +32,11 @@ captures** des panneaux de l'accueil (`vues.mjs`).
 
 **Sixième passage : des visages.** Teo a voulu une petite vidéo de la personne
 qui explique, dans un carré posé **sur** l'écran, puis « plusieurs visages, un
-par photo ». Chaque cours a donc sa personne, la même dans le catalogue, sur la
-page du cours et dans la leçon : `visages/<cours>.jpg`, placée par
-`{{facecam <cours>}}`. Les photos sont libres de droits (Pexels, voir
+par photo ». Après tri, il en reste
+quatre, une par image : `visite` (demarrer), `lecon` (relances),
+`lecon-facture` et `lecon-banque`. Toutes les autres images montrent la
+fonctionnalité seule, sans personne : c'est la règle de Teo. Le visage se place
+par `{{facecam <nom>}}`, ou par `data-visage` dans une leçon. Les photos sont libres de droits (Pexels, voir
 `visages/CREDITS.txt`) ; Teo a écarté les visages fabriqués par une IA.
 Il a ensuite demandé des gens « plus pro, genre dans un bureau » : veste ou
 chemise, bureau derrière, regard vers la caméra. Une
@@ -42,7 +44,7 @@ personne d'une banque d'images ne se présente jamais comme quelqu'un de
 l'équipe : ni nom, ni poste, ni « nos formateurs ».
 
 Une leçon s'écrit avec la balise `<lecon …>` de `plans.html` : le cours, la vue
-filmée, le visage, le curseur, la liste des leçons, le sous-titre.
+filmée, le visage s'il y en a un, le curseur, la liste des leçons, le sous-titre.
 
 Trois règles à tenir :
 
