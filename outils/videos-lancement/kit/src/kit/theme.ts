@@ -41,6 +41,7 @@ export const CHARTES = {
   /** réf. 4 : mer au couchant, blanc pur, orange */ ref4: { titre: GEIST, accent: "#f0702c", papier: "#ffffff", haut: "#ffffff", bord: "#ffffff", tuile: "#ff2700", badge: "#f0702c", clic: "#e5484d" },
   /** réf. 10 : aurore rouge puis turquoise, sérif lumineuse, cartes de verre */ ref10: { titre: LUMIERE, accent: "#0cb3b0", papier: "#f9f8f6", haut: "#fbfaf8", bord: "#f7f6f3", tuile: "#ffffff", badge: "#c95c0a", clic: "#0cb3b0" },
   /** réf. 5 : papier rosé, touches serrées, laque rouge sombre */ ref5: { titre: INTER, accent: "#d0002c", papier: "#f6f4f2", haut: "#f8f6f4", bord: "#f0ebea", tuile: "#ec1000", badge: "#d0002c", clic: "#d0002c" },
+  /** film 10 : les collines de la réf. 3, le bleu d'Omega */ nuit: { titre: INTER, accent: "#2f74f5", papier: "#f7f8fa", haut: "#fafbfc", bord: "#f1f3f7", tuile: "#2f74f5", badge: "#2f74f5", clic: "#2f74f5" },
 } satisfies Record<string, Charte>;
 const Ctx = createContext<Charte>(CHARTES.ref1);
 export const useCharte = () => useContext(Ctx);
