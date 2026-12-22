@@ -328,7 +328,7 @@ function CarteGardeFous() {
                   juste » se coupait en « …ne tombent p… ». On laisse le
                   texte passer à la ligne. */}
               <span className="text-xs leading-snug text-[#2b2b2b]">{r}</span>
-              <span className="shrink-0 rounded-full border border-[#171717]/[0.14] bg-[#171717]/[0.05] px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#5f5f5f]">
+              <span className="shrink-0 text-xs text-[#5f5f5f]">
                 {e}
               </span>
             </li>

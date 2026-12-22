@@ -24,7 +24,7 @@ function Carte({ heure, canal, texte, issue, dehors, transfert }: Demande) {
         <span className="text-neutral-300">·</span>
         <span className="font-mono text-[11px] uppercase text-neutral-500">{canal}</span>
         {dehors && (
-          <span className="ml-auto rounded-full bg-neutral-900 px-2 py-0.5 font-mono text-[10px] uppercase text-white">
+          <span className="ml-auto font-mono text-[11px] uppercase text-neutral-900">
              outside opening hours </span>
         )}
       </div>

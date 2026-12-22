@@ -906,9 +906,9 @@ export function PanneauCalculateur() {
                               <span className="font-medium text-[7px] text-tir-foreground leading-[10px] tracking-[-0.14px] lg:text-[14px] lg:leading-5 lg:tracking-[-0.28px]">
                                 {"Valeur perdue par mois"}
                               </span>
-                              <span className="inline-flex items-center text-nowrap rounded-sm border-[#C7F4D3] border-[0.5px] bg-[#DDF9E4] px-[2.5px] py-[0.5px] pl-[3px]! font-medium text-[#075A39] text-[6px] leading-[8px] tracking-normal lg:rounded-lg lg:border lg:px-[5px] lg:py-px lg:text-[12px] lg:leading-4 dark:border-emerald-400/30 dark:bg-emerald-400/15 dark:text-emerald-300">
+                              <span className="inline-flex items-center text-nowrap font-medium text-tir-foreground text-[6px] leading-[8px] tracking-normal lg:text-[12px] lg:leading-4">
                                 <svg aria-hidden="true" role="presentation" width={12} height={12} viewBox="0 0 12 12" fill="none" className="mr-px size-1.5 lg:mr-0.5 lg:size-3">
-                                  <path d="M3.1715 8.82896L8.82835 3.1721M8.82835 3.1721L8.92937 7.31373M8.82835 3.1721L4.68673 3.07109" stroke="#075A39" strokeLinecap="round" strokeLinejoin="round" />
+                                  <path d="M3.1715 8.82896L8.82835 3.1721M8.82835 3.1721L8.92937 7.31373M8.82835 3.1721L4.68673 3.07109" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
                                 </svg>
                                 {"41 %"}
                               </span>
@@ -1697,7 +1697,7 @@ export function PanneauParcours() {
                     <div className="relative flex flex-col rounded-xl border bg-tir-card px-[11px] py-[9px] border-[#E7F6EF] bg-[linear-gradient(263deg,rgba(15,194,123,0.08)_6.86%,rgba(15,194,123,0.02)_96.69%)] dark:border-emerald-500/20">
                       <div className="absolute top-[9px] right-[11px]">
                         <svg width={14} height={14} fill="none" aria-hidden="true">
-                          <g opacity=".6" stroke="#075A39" strokeWidth="1.1">
+                          <g opacity=".6" stroke="currentColor" strokeWidth="1.1">
                             <path d="m4.75 7.295.277.439c.425.67.637 1.006.91 1.124a.96.96 0 0 0 .746.006c.275-.113.492-.446.927-1.11L9.25 5.25" strokeLinecap="round" strokeLinejoin="round" />
                             <circle cx="7" cy="7" r="5.5" />
                           </g>

@@ -264,7 +264,7 @@ export default function Fonctionnement() {
                             <span
                               data-slot="badge"
                               data-variant="inverted"
-                              className="group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border border-transparent px-2 py-0.5 text-xs font-medium whitespace-nowrap transition-all focus-visible:border-[#a1a1a1] focus-visible:ring-[3px] focus-visible:ring-[#a1a1a1]/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-[#e40014] aria-invalid:ring-[#e40014]/20 [&>svg]:pointer-events-none [&>svg]:size-3! bg-[#171717] text-[#f5f5f5]"
+                              className="shrink-0 whitespace-nowrap text-xs font-medium text-[#171717]"
                             >
                               Nouveau
                             </span>
@@ -460,7 +460,7 @@ export default function Fonctionnement() {
                             <span
                               data-slot="badge"
                               data-variant="success"
-                              className="group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border border-transparent px-2 py-0.5 text-xs font-medium whitespace-nowrap transition-all focus-visible:border-[#a1a1a1] focus-visible:ring-[3px] focus-visible:ring-[#a1a1a1]/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-[#e40014] aria-invalid:ring-[#e40014]/20 [&>svg]:pointer-events-none [&>svg]:size-3! bg-[#0a0a0a]/10 text-[#0a0a0a]/60"
+                              className="shrink-0 whitespace-nowrap text-xs text-[#737373]"
                             >
                               Prêt
                             </span>
@@ -601,7 +601,7 @@ export default function Fonctionnement() {
                                 <span
                                   data-slot="badge"
                                   data-variant="default"
-                                  className="group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border border-transparent px-2 py-0.5 text-xs font-medium whitespace-nowrap transition-all focus-visible:border-[#a1a1a1] focus-visible:ring-[3px] focus-visible:ring-[#a1a1a1]/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-[#e40014] aria-invalid:ring-[#e40014]/20 [&>svg]:pointer-events-none [&>svg]:size-3! bg-[#171717] [a]:hover:bg-[#171717]/80 bg-linear-to-r from-zinc-700 via-zinc-300 to-zinc-700 text-black"
+                                  className="shrink-0 whitespace-nowrap text-xs font-medium text-[#171717]"
                                 >
                                   Complet
                                 </span>
@@ -630,7 +630,7 @@ export default function Fonctionnement() {
                                 <span
                                   data-slot="badge"
                                   data-variant="default"
-                                  className="group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border border-transparent px-2 py-0.5 text-xs font-medium whitespace-nowrap transition-all focus-visible:border-[#a1a1a1] focus-visible:ring-[3px] focus-visible:ring-[#a1a1a1]/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-[#e40014] aria-invalid:ring-[#e40014]/20 [&>svg]:pointer-events-none [&>svg]:size-3! bg-[#171717] [a]:hover:bg-[#171717]/80 bg-linear-to-r from-zinc-700 via-zinc-300 to-zinc-700 text-black"
+                                  className="shrink-0 whitespace-nowrap text-xs font-medium text-[#171717]"
                                 >
                                   À vérifier
                                 </span>
@@ -659,7 +659,7 @@ export default function Fonctionnement() {
                                 <span
                                   data-slot="badge"
                                   data-variant="default"
-                                  className="group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border border-transparent px-2 py-0.5 text-xs font-medium whitespace-nowrap transition-all focus-visible:border-[#a1a1a1] focus-visible:ring-[3px] focus-visible:ring-[#a1a1a1]/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-[#e40014] aria-invalid:ring-[#e40014]/20 [&>svg]:pointer-events-none [&>svg]:size-3! bg-[#171717] [a]:hover:bg-[#171717]/80 bg-linear-to-r from-zinc-700 via-zinc-300 to-zinc-700 text-black"
+                                  className="shrink-0 whitespace-nowrap text-xs font-medium text-[#171717]"
                                 >
                                   Écart
                                 </span>
@@ -1189,7 +1189,7 @@ export default function Fonctionnement() {
                                 <span
                                   data-slot="badge"
                                   data-variant="secondary"
-                                  className="group/badge inline-flex h-5 w-fit shrink-0 items-center gap-1 overflow-hidden rounded-4xl border border-transparent py-0.5 font-medium whitespace-nowrap transition-all focus-visible:border-[#a1a1a1] focus-visible:ring-[3px] focus-visible:ring-[#a1a1a1]/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-[#e40014] aria-invalid:ring-[#e40014]/20 [&>svg]:pointer-events-none [&>svg]:size-3! bg-[#f5f5f5] text-[#171717] [a]:hover:bg-[#f5f5f5]/80 min-w-5 justify-center px-1 text-[10px]"
+                                  className="shrink-0 whitespace-nowrap text-xs text-[#737373]"
                                 >
                                   12
                                 </span>
@@ -1212,7 +1212,7 @@ export default function Fonctionnement() {
                                 <span
                                   data-slot="badge"
                                   data-variant="secondary"
-                                  className="group/badge inline-flex h-5 w-fit shrink-0 items-center gap-1 overflow-hidden rounded-4xl border border-transparent py-0.5 font-medium whitespace-nowrap transition-all focus-visible:border-[#a1a1a1] focus-visible:ring-[3px] focus-visible:ring-[#a1a1a1]/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-[#e40014] aria-invalid:ring-[#e40014]/20 [&>svg]:pointer-events-none [&>svg]:size-3! bg-[#f5f5f5] text-[#171717] [a]:hover:bg-[#f5f5f5]/80 min-w-5 justify-center px-1 text-[10px]"
+                                  className="shrink-0 whitespace-nowrap text-xs text-[#737373]"
                                 >
                                   9
                                 </span>
@@ -1233,7 +1233,7 @@ export default function Fonctionnement() {
                                 <span
                                   data-slot="badge"
                                   data-variant="secondary"
-                                  className="group/badge inline-flex h-5 w-fit shrink-0 items-center gap-1 overflow-hidden rounded-4xl border border-transparent py-0.5 font-medium whitespace-nowrap transition-all focus-visible:border-[#a1a1a1] focus-visible:ring-[3px] focus-visible:ring-[#a1a1a1]/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-[#e40014] aria-invalid:ring-[#e40014]/20 [&>svg]:pointer-events-none [&>svg]:size-3! bg-[#f5f5f5] text-[#171717] [a]:hover:bg-[#f5f5f5]/80 min-w-5 justify-center px-1 text-[10px]"
+                                  className="shrink-0 whitespace-nowrap text-xs text-[#737373]"
                                 >
                                   7
                                 </span>
@@ -1254,7 +1254,7 @@ export default function Fonctionnement() {
                                 <span
                                   data-slot="badge"
                                   data-variant="secondary"
-                                  className="group/badge inline-flex h-5 w-fit shrink-0 items-center gap-1 overflow-hidden rounded-4xl border border-transparent py-0.5 font-medium whitespace-nowrap transition-all focus-visible:border-[#a1a1a1] focus-visible:ring-[3px] focus-visible:ring-[#a1a1a1]/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-[#e40014] aria-invalid:ring-[#e40014]/20 [&>svg]:pointer-events-none [&>svg]:size-3! bg-[#f5f5f5] text-[#171717] [a]:hover:bg-[#f5f5f5]/80 min-w-5 justify-center px-1 text-[10px]"
+                                  className="shrink-0 whitespace-nowrap text-xs text-[#737373]"
                                 >
                                   8
                                 </span>
@@ -1275,7 +1275,7 @@ export default function Fonctionnement() {
                                 <span
                                   data-slot="badge"
                                   data-variant="secondary"
-                                  className="group/badge inline-flex h-5 w-fit shrink-0 items-center gap-1 overflow-hidden rounded-4xl border border-transparent py-0.5 font-medium whitespace-nowrap transition-all focus-visible:border-[#a1a1a1] focus-visible:ring-[3px] focus-visible:ring-[#a1a1a1]/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-[#e40014] aria-invalid:ring-[#e40014]/20 [&>svg]:pointer-events-none [&>svg]:size-3! bg-[#f5f5f5] text-[#171717] [a]:hover:bg-[#f5f5f5]/80 min-w-5 justify-center px-1 text-[10px]"
+                                  className="shrink-0 whitespace-nowrap text-xs text-[#737373]"
                                 >
                                   5
                                 </span>
@@ -1288,7 +1288,7 @@ export default function Fonctionnement() {
                               <span
                                 data-slot="badge"
                                 data-variant="secondary"
-                                className="group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border border-transparent py-0.5 font-medium whitespace-nowrap transition-all focus-visible:border-[#a1a1a1] focus-visible:ring-[3px] focus-visible:ring-[#a1a1a1]/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-[#e40014] aria-invalid:ring-[#e40014]/20 [&>svg]:pointer-events-none [&>svg]:size-3! bg-[#f5f5f5] text-[#171717] [a]:hover:bg-[#f5f5f5]/80 px-2 text-[10px]"
+                                className="shrink-0 whitespace-nowrap text-xs text-[#737373]"
                               >
                                 41 points
                               </span>

@@ -59,14 +59,14 @@ export default function ToutLeCabinet() {
                       <line x1="725" y1="280" x2="750" y2="280" className="stroke-tir-border" strokeWidth="1.2" strokeDasharray="2 3" strokeLinecap="round" />
                     </svg>
                     <div className="absolute" style={{ top: "140px", left: "120px", width: "240px", height: "80px" }}>
-                      <div className="flex h-5 items-center gap-1 rounded-md border border-emerald-500/40 bg-emerald-500/10 px-1.5 -top-6 absolute right-0">
+                      <div className="flex h-5 items-center gap-1 -top-6 absolute right-0">
                         <svg width={12} height={12} viewBox="0 0 12 12" fill="none" aria-hidden="true">
                           <title>
                             {"completed"}
                           </title>
-                          <path d="M3 5.727 3.742 6.9c.442.699.663 1.048.947 1.17a1 1 0 0 0 .778.007c.286-.118.512-.464.965-1.156L9 3" className="stroke-emerald-600 dark:stroke-emerald-400" strokeLinecap="round" strokeLinejoin="round" />
+                          <path d="M3 5.727 3.742 6.9c.442.699.663 1.048.947 1.17a1 1 0 0 0 .778.007c.286-.118.512-.464.965-1.156L9 3" className="stroke-tir-foreground" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
-                        <span className="font-medium text-[11px] text-emerald-700 dark:text-emerald-400">
+                        <span className="font-medium text-[11px] text-tir-foreground">
                           {"Chaque matin"}
                         </span>
                       </div>
@@ -99,25 +99,25 @@ export default function ToutLeCabinet() {
                         </div>
                       </div>
                     </div>
-                    <div className="-translate-x-1/2 -translate-y-1/2 absolute flex h-5 items-center justify-center rounded-md border border-emerald-500/40 bg-tir-background px-1.5" style={{ top: "230px", left: "420px" }}>
-                      <span className="whitespace-nowrap font-medium text-[11px] text-emerald-700 dark:text-emerald-400">
+                    <div className="-translate-x-1/2 -translate-y-1/2 absolute flex h-5 items-center justify-center bg-tir-background px-1.5" style={{ top: "230px", left: "420px" }}>
+                      <span className="whitespace-nowrap font-medium text-[11px] text-tir-foreground">
                         {"Annulation reçue"}
                       </span>
                     </div>
-                    <div className="-translate-x-1/2 -translate-y-1/2 absolute flex h-5 items-center justify-center rounded-md border border-tir-border bg-tir-background px-1.5 opacity-60" style={{ top: "130px", left: "420px" }}>
+                    <div className="-translate-x-1/2 -translate-y-1/2 absolute flex h-5 items-center justify-center bg-tir-background px-1.5" style={{ top: "130px", left: "420px" }}>
                       <span className="whitespace-nowrap font-medium text-[11px] text-tir-muted-foreground">
                         {"Lecture seule"}
                       </span>
                     </div>
                     <div className="absolute" style={{ top: "240px", left: "480px", width: "240px", height: "80px" }}>
-                      <div className="flex h-5 items-center gap-1 rounded-md border border-blue-500/40 bg-blue-500/10 px-1.5 -top-6 absolute right-0">
+                      <div className="flex h-5 items-center gap-1 -top-6 absolute right-0">
                         <svg width={12} height={12} viewBox="0 0 12 12" fill="none" aria-hidden="true">
                           <title>
                             {"in progress"}
                           </title>
-                          <circle cx="6" cy="6" r="4" className="stroke-blue-600 dark:stroke-blue-400" strokeWidth="1.5" strokeDasharray="6 4" strokeLinecap="round" />
+                          <circle cx="6" cy="6" r="4" className="stroke-tir-muted-foreground" strokeWidth="1.5" strokeDasharray="6 4" strokeLinecap="round" />
                         </svg>
-                        <span className="font-medium text-[11px] text-blue-700 dark:text-blue-400">
+                        <span className="font-medium text-[11px] text-tir-muted-foreground">
                           {"En direct"}
                         </span>
                       </div>
@@ -517,7 +517,7 @@ export default function ToutLeCabinet() {
                         </div>
                         <div className="ml-1 rounded-md border border-tir-border bg-tir-card p-2.5 shadow-sm">
                           <div className="flex items-center justify-between">
-                            <span className="inline-flex items-center gap-0.5 rounded-md bg-emerald-100 px-1.5 py-px font-medium text-[10px] text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400">
+                            <span className="inline-flex items-center gap-1 font-medium text-[10px] text-tir-foreground">
                               <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-badge-check size-2.5">
                                 <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
                                 <path d="m9 12 2 2 4-4" />

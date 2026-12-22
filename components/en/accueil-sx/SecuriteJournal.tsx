@@ -81,7 +81,7 @@ export default function SecuriteJournal() {
                 <span className="mt-0.5 block text-[12px] text-[#84877f]">{detail}</span>
               </span>
             </div>
-            <span className="shrink-0 rounded-md bg-[#f1f1ee] px-2 py-0.5 text-[11px] font-medium text-[#3d3d3d]">{etat}</span>
+            <span className="shrink-0 text-[12px] font-medium text-[#171717]">{etat}</span>
           </div>
           <div className="relative mt-2.5 flex gap-1.5 pl-11">
             {mots.map((m) => (

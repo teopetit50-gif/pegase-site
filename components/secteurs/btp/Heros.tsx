@@ -400,7 +400,7 @@ function Details({ c }: { c: Chantier }) {
       <Ligne
         icone={<AtSign className={i} strokeWidth={1.75} />}
         label={L.equipe}
-        valeur={<span className="inline-flex w-fit rounded-lg border border-blue-300/70 px-1.5 pb-px font-medium text-blue-500 text-sm tracking-tight">{c.equipe}</span>}
+        valeur={c.equipe}
       />
       <Ligne icone={<MapPin className={i} strokeWidth={1.75} />} label={L.adresse} valeur={c.location} />
       <Ligne

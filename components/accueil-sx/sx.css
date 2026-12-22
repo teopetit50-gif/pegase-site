@@ -529,10 +529,12 @@
 :where(.sx) .avatar-2{color:#817396;background:#e7e4f0}
 :where(.sx) .avatar-3{color:#647b8b;background:#e0e8ef}
 :where(.sx) .avatar-4{color:#9a7760;background:#f1e6df}
-:where(.sx) .platform-status{color:#57734b;white-space:nowrap;background:#f0f5eb;border-radius:4px;align-items:center;gap:5px;padding:3px 6px;font-size:9px;font-weight:500;display:inline-flex}
-:where(.sx) .platform-status i{background:#87a377;border-radius:50%;width:4px;height:4px}
-:where(.sx) .platform-status.is-warning{color:#a77934;background:#fff6e5}
-:where(.sx) .platform-status.is-warning i{background:#dba65d}
+/* Les états : Du texte simple, ni fond ni pastille ni couleur (Teo, 22/12/2026). */
+:where(.sx) .platform-status{color:#171717;white-space:nowrap;align-items:center;font-size:11px;font-weight:500;display:inline-flex}
+:where(.sx) .platform-status i{display:none}
+:where(.sx) .platform-status:is(.is-warning,.is-muted){color:#737373;font-weight:400}
+:where(.sx) :is(.platform-leave-note,.platform-agent-note) .platform-status{color:#fff}
+:where(.sx) :is(.platform-leave-note,.platform-agent-note) .platform-tags{gap:4px 16px;flex-wrap:wrap}
 :where(.sx) .platform-agent{background:#f7f9f3;border:1px solid #e1e6d9;border-radius:7px;margin:16px;padding:17px}
 :where(.sx) .platform-agent-label{color:#667659;align-items:center;gap:6px;font-size:10px;font-weight:550;display:flex}
 :where(.sx) .platform-agent-label svg{flex:none;width:16px;height:16px}
@@ -593,9 +595,6 @@
 :where(.sx) .platform-payroll-filters{border-bottom:1px solid #e5e5e5;flex-wrap:wrap;gap:8px;padding:12px 14px;display:flex}
 :where(.sx) .platform-payroll-filter{color:#525252;border:1px solid #e5e5e5;border-radius:6px;align-items:center;gap:6px;padding:6px 9px;font-size:12px;line-height:1.2;display:inline-flex}
 :where(.sx) .platform-payroll-filter svg{flex-shrink:0}
-:where(.sx) .platform-payroll-table .platform-status{color:#16a34a;background:#16a34a1a;border-radius:5px;padding-top:4px;padding-bottom:4px;font-size:10px}
-:where(.sx) .platform-payroll-table .platform-status.is-warning{color:#f06a00;background:#f06a001a}
-:where(.sx) .platform-payroll-table .platform-status i{background:currentColor}
 :where(.sx) .platform-payroll-table tbody tr[data-selected=true],:where(.sx) .platform-payroll-table thead th{background-color:#fff}
 :where(.sx) .platform-payroll-table{--background:#fff;--foreground:#202020;--border:#e5e5e5;--muted:#f5f5f5;--muted-foreground:#737373;--primary:#262626;--primary-foreground:#fff;color:#202020}
 :where(.sx) .platform-payroll-table .platform-avatar{color:#737373;background:#ededed}
@@ -642,9 +641,6 @@
 :where(.sx) .platform-illustration .platform-app{color:#202020;border:0;box-shadow:0 12px 40px -12px #2023221f}
 :where(.sx) .platform-illustration .platform-panel-header{border-color:var(--illustration-line);flex-wrap:wrap;gap:12px;padding:12px 20px 12px 14px}
 :where(.sx) .platform-illustration .platform-panel-header p{color:var(--illustration-muted)}
-:where(.sx) .platform-illustration .platform-status{color:#16a34a;background:#16a34a1a;border-radius:5px;padding:4px 6px;font-size:10px}
-:where(.sx) .platform-illustration .platform-status.is-warning{color:#f06a00;background:#f06a001a}
-:where(.sx) .platform-illustration .platform-status i{background:currentColor}
 :where(.sx) .platform-checklist{padding:0 14px}
 :where(.sx) .platform-checklist>div{border-color:var(--illustration-line);min-height:36px;padding:8px 0;font-size:12px}
 :where(.sx) .platform-checklist small,:where(.sx) .platform-progress{color:var(--illustration-muted);font-size:11px}
@@ -727,8 +723,6 @@
 :where(.sx) .platform-calendar-row:nth-child(7)>span{border-top:1px solid #e5e5e5}
 :where(.sx) .platform-calendar-row:last-child>span{border-bottom-color:#e5e5e5}
 :where(.sx) .platform-leave-summary .platform-tags{gap:6px;margin-top:10px}
-:where(.sx) .platform-illustration .platform-leave-summary .platform-status{color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);background:#20101dc4;border:1px solid #ffffff2e;border-radius:999px;gap:6px;padding:5px 10px 5px 8px;font-size:11px;font-weight:500;line-height:1.2}
-:where(.sx) .platform-illustration .platform-leave-summary .platform-status i{background:#4ade80;width:6px;height:6px;box-shadow:0 0 0 2px #4ade8040}
 :where(.sx) .platform-available{color:#737373;align-items:center;gap:5px;font-size:10px;font-weight:450;display:inline-flex}
 :where(.sx) .platform-available i{background:#22c55e;border-radius:50%;flex:none;width:5px;height:5px;box-shadow:0 0 0 2px #22c55e26}
 :where(.sx) .platform-calendar-row>span.platform-leave-span{padding:0}
@@ -736,20 +730,15 @@
 :where(.sx) .platform-leave-note{background:#20101dc4;border-radius:4px;width:fit-content;max-width:100%;margin-top:4px;padding:8px 9px 9px}
 :where(.sx) .platform-leave-summary .platform-leave-note p{color:#fff;margin:0;font-size:12px;line-height:1.5}
 :where(.sx) .platform-leave-summary .platform-leave-note .platform-tags{margin-top:8px}
-:where(.sx) .platform-illustration .platform-leave-summary .platform-leave-note .platform-status{color:#262626;-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff;border:0}
-:where(.sx) .platform-illustration .platform-leave-summary .platform-leave-note .platform-status i{background:#16a34a;box-shadow:0 0 0 2px #16a34a2e}
-:where(.sx) .platform-leave-summary .platform-leave-note .platform-tags{gap:5px;margin-top:12px}
-:where(.sx) .platform-illustration .platform-leave-summary .platform-leave-note .platform-status{gap:4px;padding:3px 7px 3px 6px;font-size:10px}
-:where(.sx) .platform-illustration .platform-leave-summary .platform-leave-note .platform-status i{width:5px;height:5px;box-shadow:0 0 0 1.5px #16a34a2e}
+:where(.sx) .platform-leave-summary .platform-leave-note .platform-tags{gap:4px 16px;margin-top:12px}
 :where(.sx) .platform-section .platform-decision button.platform-suggest{align-items:center;gap:6px;display:inline-flex}
 :where(.sx) .platform-suggest svg{flex:none;width:13px;height:13px}
 :where(.sx) .platform-section .platform-decision button.platform-suggest{isolation:isolate;border-color:#0000;position:relative}
 :where(.sx) .platform-suggest:before{content:"";border-radius:inherit;pointer-events:none;-webkit-mask-composite:xor;-webkit-mask-source-type:auto,auto;-webkit-mask-composite:xor;-webkit-mask-source-type:auto,auto;background:linear-gradient(110deg,#2d00f7,#f4001d,#f21a00,#dd3700,#f06a00,#f28900);padding:1px;position:absolute;inset:-1px;-webkit-mask-image:linear-gradient(#fff 0 0),linear-gradient(#fff 0 0);mask-image:linear-gradient(#fff 0 0),linear-gradient(#fff 0 0);-webkit-mask-position:0 0,0 0;mask-position:0 0,0 0;-webkit-mask-size:auto,auto;mask-size:auto,auto;-webkit-mask-repeat:repeat,repeat;mask-repeat:repeat,repeat;-webkit-mask-clip:content-box,border-box;mask-clip:content-box,border-box;-webkit-mask-origin:content-box,border-box;mask-origin:content-box,border-box;-webkit-mask-composite:xor;mask-composite:exclude;-webkit-mask-source-type:auto,auto;mask-mode:match-source,match-source}
 :where(.sx) .platform-section .platform-actions button.platform-approve{align-items:center;gap:6px;display:inline-flex}
 :where(.sx) .platform-approve svg{flex:none}
-:where(.sx) .platform-header-pill{color:#525252;white-space:nowrap;background:#fafafa;border:1px solid #e5e5e5;border-radius:999px;align-items:center;gap:5px;padding:3px 9px 3px 7px;font-size:11px;font-weight:500;line-height:1.2;display:inline-flex}
+:where(.sx) .platform-header-pill{color:#737373;white-space:nowrap;align-items:center;gap:5px;font-size:12px;line-height:1.2;display:inline-flex}
 :where(.sx) .platform-header-pill svg{color:#8c8c8c;flex:none}
-:where(.sx) .platform-illustration .platform-status.is-muted{color:#737373;background:#f5f5f5}
 :where(.sx) .platform-data-table{--background:#fff;--foreground:#202020;--border:#e5e5e5;--muted:#f5f5f5;--muted-foreground:#737373;--primary:#262626;--primary-foreground:#fff;color:#202020}
 :where(.sx) .platform-data-table>div{overflow:hidden}
 :where(.sx) .platform-data-table thead th{background-color:#fff}
@@ -760,9 +749,7 @@
 :where(.sx) .platform-data-table .platform-date small{letter-spacing:.04em;font-size:7px}
 :where(.sx) .platform-agent-note{background:#20101dc4;border-radius:4px;width:fit-content;max-width:100%;margin-top:4px;padding:8px 9px 9px}
 :where(.sx) .platform-agent-note p{color:#fff;margin:0;font-size:12px;line-height:1.5}
-:where(.sx) .platform-agent-note .platform-tags{gap:5px;margin-top:12px}
-:where(.sx) .platform-illustration .platform-agent-note .platform-status{color:#262626;background:#fff;border-radius:999px;gap:4px;padding:3px 7px 3px 6px;font-size:10px;font-weight:500;line-height:1.2}
-:where(.sx) .platform-illustration .platform-agent-note .platform-status i{background:#16a34a;width:5px;height:5px;box-shadow:0 0 0 1.5px #16a34a2e}
+:where(.sx) .platform-agent-note .platform-tags{gap:4px 16px;margin-top:12px}
 :where(.sx) .platform-shared-review-content .platform-agent-note dl.platform-agent-breakdown{background:0 0;border-radius:0;margin-top:10px;padding:0}
 :where(.sx) .platform-agent-breakdown>div{border-top:1px solid #ffffff24;justify-content:space-between;gap:24px;padding:6px 0;font-size:12px;display:flex}
 :where(.sx) .platform-agent-breakdown>div:last-child dd{font-weight:600}
@@ -837,7 +824,6 @@
 :where(.sx) .sb-record-identity{align-items:center;gap:10px;min-width:0;display:flex}
 :where(.sx) .sb-record-identity strong{letter-spacing:-.02em;font-size:15px;font-weight:600;display:block}
 :where(.sx) .sb-record-name{align-items:center;gap:8px;display:flex}
-:where(.sx) .sb-record-name .platform-status{padding:2px 5px;line-height:1.2}
 :where(.sx) .sb-record-identity p{font-size:11.5px;margin-top:2px!important}
 :where(.sx) .sb-record-avatar{flex:none;overflow:hidden;box-shadow:0 0 0 2px #fff,0 0 0 3px #e5e5e5;border-radius:999px!important;width:36px!important;height:36px!important}
 :where(.sx) .sb-record-tabs{border-bottom:1px solid var(--illustration-line);color:#737373;scrollbar-width:none;gap:18px;padding:0 18px;font-size:12px;display:flex;overflow-x:auto}
@@ -855,7 +841,7 @@
 :where(.sx) .sb-upcoming strong{font-size:12px;font-weight:550}
 :where(.sx) .sb-upcoming p{color:#737373;white-space:nowrap;text-overflow:ellipsis;margin-top:2px;font-size:11px;overflow:hidden}
 :where(.sx) .sb-icon-tile{color:#f06a00;background:#fff4eb;border-radius:7px;flex:none;place-items:center;width:30px;height:30px;display:grid}
-:where(.sx) .sb-when{color:#525252;background:#f5f5f5;border-radius:5px;flex:none;margin-left:auto;padding:3px 7px;font-size:10px;font-weight:500}
+:where(.sx) .sb-when{color:#737373;white-space:nowrap;flex:none;margin-left:auto;font-size:11px}
 :where(.sx) .sb-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;display:grid}
 :where(.sx) .sb-card{border:1px solid var(--illustration-line);border-radius:8px;min-width:0;padding:12px}
 :where(.sx) .sb-doc{background:#fafafa;border-radius:6px;align-items:center;gap:10px;margin-bottom:8px;padding:8px;display:flex}

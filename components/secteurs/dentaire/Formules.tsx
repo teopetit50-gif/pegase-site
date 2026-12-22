@@ -28,7 +28,7 @@ function Carte({ f, rang, annuel, large }: { f: Formule; rang: number; annuel: b
       <div className="relative p-8">
         <div className="flex items-center gap-2">
           <span className="inline-flex items-center rounded-lg border border-[#E0DCFE] bg-[#F1ECFE] px-[5px] py-px font-medium text-[#6B47D8] text-[12px] leading-4">{String(rang + 1).padStart(2, "0")}</span>
-          {f.conseillee && <span className="inline-flex items-center gap-0.5 rounded-md bg-emerald-100 px-1.5 py-px font-medium text-[10px] text-emerald-700">Le plus complet</span>}
+          {f.conseillee && <span className="text-[12px] text-tir-muted-foreground">Le plus complet</span>}
         </div>
         <h3 className="mt-3 font-semibold text-tir-foreground text-lg leading-tight">{f.nom}</h3>
         <p className="mt-2 text-base text-tir-foreground/75 leading-relaxed">{f.texte}</p>
@@ -64,7 +64,7 @@ function Carte({ f, rang, annuel, large }: { f: Formule; rang: number; annuel: b
                 <div key={d.libelle} className="ml-1 flex items-center gap-1.5 text-[11px]">
                   {d.inclus ? <Check className="size-3.5 shrink-0 text-emerald-500" aria-hidden="true" /> : <X className="size-3.5 shrink-0 text-tir-muted-foreground/40" aria-hidden="true" />}
                   <span className={d.inclus ? "text-tir-foreground" : "text-tir-muted-foreground"}>{d.libelle}</span>
-                  {d.indice && <span className="inline-flex items-center rounded-full bg-blue-500 px-1.5 py-px font-medium text-[10px] text-white leading-none">{d.indice}</span>}
+                  {d.indice && <span className="text-[11px] text-tir-muted-foreground">{d.indice}</span>}
                 </div>
               ))}
             </div>
@@ -128,7 +128,7 @@ export default function Formules() {
                     {annuel ? "Mensuel" : "Annuel"}
                   </div>
                 </div>
-                <span className="inline-flex items-center rounded-full bg-blue-500 px-1.5 py-px font-medium text-[10px] text-white leading-none">Prix fixé à l&apos;audit</span>
+                <span className="text-[11px] text-tir-muted-foreground">Prix fixé à l&apos;audit</span>
               </div>
             </div>
           </div>

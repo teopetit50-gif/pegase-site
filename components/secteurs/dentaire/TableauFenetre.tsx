@@ -37,14 +37,8 @@ export type Tableau = {
   pied: [string, string, string, string, string, string];
 };
 
-const PASTILLE: Record<Teinte, string> = {
-  vert: "border-[#D4F4DC] bg-[#EDFAF0] text-[#1A7A4C] dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-300",
-  bleu: "border-[#DEEAFF] bg-[#EEF3FF] text-[#2D5BB2] dark:border-blue-400/20 dark:bg-blue-400/10 dark:text-blue-300",
-  orange: "border-[#FFE8D4] bg-[#FFF4EB] text-[#9A5A1A] dark:border-orange-400/20 dark:bg-orange-400/10 dark:text-orange-300",
-  violet: "border-[#EDE5FE] bg-[#F8F5FF] text-[#6B3FA0] dark:border-purple-400/20 dark:bg-purple-400/10 dark:text-purple-300",
-  teal: "border-[#D1F0F9] bg-[#E8F7FC] text-[#1A7A8A] dark:border-teal-400/20 dark:bg-teal-400/10 dark:text-teal-300",
-  ambre: "border-[#FFEEBD] bg-[#FFF8E0] text-[#8A6A00] dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-300",
-};
+/** Les états : Du texte simple, ni fond ni pastille ni couleur (Teo, 22/12/2026). Noir pour ce qui est acquis, gris sinon. */
+const ETAT = (t: Teinte) => (t === "vert" ? "font-medium text-tir-foreground" : "text-tir-muted-foreground");
 const POINT = { vert: "bg-emerald-500", bleu: "bg-blue-500", orange: "bg-orange-400" } as const;
 
 /* Les suites de couleurs de la référence, ligne par ligne. */
@@ -104,7 +98,7 @@ const ENTETE = "flex items-center gap-1 px-2 font-medium text-[11px] text-tir-mu
 
 function Badge({ texte }: { texte: string }) {
   return (
-    <span className="ml-1 inline-flex items-center rounded-[4px] border border-tir-border bg-tir-muted px-1 py-px font-medium text-[10px] text-tir-muted-foreground leading-none lg:text-[10px]">
+    <span className="ml-1 text-[10px] text-tir-muted-foreground">
       {texte}
     </span>
   );
@@ -196,24 +190,16 @@ function Ligne({ lettre, fond, nom, secteur, etiquettes, avis, montant, signal }
         </span>
       </div>
       <div className={`${CELLULE} border-r border-b`}>
-        <span className="inline-flex min-w-0 max-w-full items-center overflow-hidden rounded-lg border border-[#B8D0FF] bg-tir-card px-2 py-0.5 font-medium text-[#407FF2] text-[11px] leading-none lg:text-xs dark:border-blue-400/25 dark:bg-blue-400/10 dark:text-blue-300">
-          <span className="truncate">{secteur}</span>
-        </span>
+        <span className="truncate text-[11px] text-tir-foreground lg:text-xs">{secteur}</span>
       </div>
       <div className={`${CELLULE} border-r border-b`}>
-        <span className="flex items-center gap-1 overflow-hidden">
-          {etiquettes.map((e) => (
-            <span key={e} className="shrink-0 truncate rounded-lg border border-tir-border bg-tir-muted px-2 py-0.5 font-medium text-[11px] text-tir-foreground lg:text-xs">
-              {e}
-            </span>
-          ))}
-        </span>
+        <span className="truncate text-[11px] text-tir-foreground lg:text-xs">{etiquettes.join(" · ")}</span>
       </div>
       <div className={`${CELLULE} border-r border-b bg-tir-muted/40`}>
-        <span className={`inline-flex items-center whitespace-nowrap rounded-lg border px-2 py-0.5 font-medium text-[11px] leading-none lg:text-xs ${PASTILLE[avis.teinte]}`}>{avis.texte}</span>
+        <span className={`whitespace-nowrap text-[11px] lg:text-xs ${ETAT(avis.teinte)}`}>{avis.texte}</span>
       </div>
       <div className={`${CELLULE} border-r border-b bg-tir-muted/40`}>
-        <span className={`inline-flex items-center whitespace-nowrap rounded-lg border px-2 py-0.5 font-medium text-[11px] leading-none lg:text-xs ${PASTILLE[montant.teinte]}`}>{montant.texte}</span>
+        <span className={`whitespace-nowrap text-[11px] lg:text-xs ${ETAT(montant.teinte)}`}>{montant.texte}</span>
       </div>
       <div className={`${CELLULE} border-b`}>
         <span className="inline-flex items-center gap-1 text-[11px] text-tir-foreground lg:text-xs">

@@ -58,10 +58,7 @@ export default function SecuriteEngagements() {
               <span className="block text-[12px] text-[#84877f]">Quatre engagements écrits</span>
             </span>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#16a34a]/25 bg-[#16a34a]/[0.06] px-2.5 py-1 text-[11px] font-medium text-[#15803d]">
-            <span className="size-1.5 animate-pulse rounded-full bg-[#16a34a]" />
-            Protégées
-          </span>
+          <span className="text-[12px] font-medium text-[#171717]">Protégées</span>
         </div>
 
         <div className="grid grid-cols-2 gap-2.5">

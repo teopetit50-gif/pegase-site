@@ -87,23 +87,18 @@
 }
 .charte .fo-commande:hover { border-color: #c6c6c2; background: #fafaf8; }
 
-/* ─── les états, communs aux écrans montrés ──────────────────────────── */
+/* ─── les états, communs aux écrans montrés ────────────────────────────
+   Du texte simple : gris tant que c'est à faire, noir quand c'est fait. Ni
+   fond, ni pastille, ni couleur (Teo, 22/12/2026 : « arrête de les faire »). */
 .charte .fo-etat {
   flex: none;
-  padding: 4px 10px 5px;
-  border-radius: 999px;
-  background: #efefec;
-  color: #5a5a56;
-  font-size: 13px;
+  color: #6d7068;
+  font-size: 14px;
   font-style: normal;
-  font-weight: 500;
-  line-height: 1.25;
+  line-height: 1.3;
   white-space: nowrap;
-  transition: background-color 0.3s ease, color 0.3s ease;
 }
-.charte .fo-etat[data-ton="vert"] { background: #e6f5eb; color: #1a6d3b; }
-.charte .fo-etat[data-ton="ambre"] { background: #fdf0de; color: #96500a; }
-.charte .fo-etat[data-ton="bleu"] { background: #e9eefc; color: #2c55c9; }
+.charte .fo-etat[data-ton="vert"] { color: #121212; font-weight: 500; }
 
 /* ─── 01 · la facture qui avance ────────────────────────────────────── */
 .charte .fo-reflexe-scene {
@@ -207,7 +202,6 @@
   transition: background-color 0.3s ease, opacity 0.3s ease;
 }
 .charte [data-etat="0"] .fo-facture-bouton { opacity: 0.3; }
-.charte [data-etat="2"] .fo-facture-bouton { background: #1a7a40; }
 .charte .fo-curseur { position: absolute; top: 58%; left: 58%; opacity: 0; fill: #121212; stroke: #fff; }
 .charte [data-marche][data-etat="1"] .fo-curseur { animation: fo-curseur 3.8s var(--ch-ease) both; }
 .charte [data-marche][data-etat="1"] .fo-facture-bouton { animation: fo-appui 3.8s linear both; }
@@ -401,9 +395,9 @@
 .charte .fo-fiche li b { flex: 1; min-width: 0; font-weight: 450; }
 .charte .fo-fiche li.fo-fiche-grand { border-top: 0; font-size: 20px; }
 .charte .fo-fiche li.fo-fiche-grand b { font-weight: 600; }
-.charte .fo-coche { display: grid; flex: none; place-items: center; width: 26px; height: 26px; border-radius: 999px; background: #1a7a40; color: #fff; }
+.charte .fo-coche { display: grid; flex: none; place-items: center; width: 26px; height: 26px; border-radius: 999px; background: #121212; color: #fff; }
 .charte .fo-qui { flex: none; padding: 6px 12px 7px; border: 1px solid #dcdcda; border-radius: 9px; font-size: 15px; font-style: normal; font-weight: 500; }
-.charte .fo-bascule { position: relative; flex: none; width: 52px; height: 30px; border-radius: 999px; background: #1a7a40; }
+.charte .fo-bascule { position: relative; flex: none; width: 52px; height: 30px; border-radius: 999px; background: #121212; }
 .charte .fo-bascule::after { content: ""; position: absolute; top: 3px; right: 3px; width: 24px; height: 24px; border-radius: 999px; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25); }
 .charte .fo-fiche-message { text-wrap: pretty; padding: 14px 0 18px; border-top: 1px solid #ebebe8; font-size: 16px; line-height: 1.5; }
 .charte .fo-fiche-pied { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }

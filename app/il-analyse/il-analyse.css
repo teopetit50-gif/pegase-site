@@ -286,15 +286,13 @@
 .charte .ia-poste-ecran strong { display: block; color: #202322; font-size: 16px; font-weight: 500; line-height: 1.3; }
 .charte .ia-poste-ecran small { display: block; margin-top: 2px; color: #6d7068; font-size: 14px; line-height: 1.35; }
 .charte .ia-poste-ecran em {
+  /* Du texte simple, ni fond ni pastille ni couleur (Teo, 22/12/2026). */
   display: inline-flex;
   flex: none;
   align-items: center;
   gap: 5px;
-  padding: 5px 10px;
-  border-radius: 8px;
-  background: #121212;
-  color: #fff;
-  font-size: 13px;
+  color: #121212;
+  font-size: 14px;
   font-style: normal;
   font-weight: 500;
   white-space: nowrap;
