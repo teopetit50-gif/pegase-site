@@ -382,7 +382,7 @@ Un logiciel de gestion passe sa vie à attendre qu'on tape. Le curseur clignote.
 
 ### Finition des cartes
 
-- **Relevé** : la fenêtre de code est posée sur **un cadre en dégradé turquoise de 90 px**, bien plus large que nos 17 px de verre. Une seule ombre sur le papier, large et claire, décalée en bas à droite : cinq pour cent de gris au plus sombre, fondue sur 120 à 130 px, rien à gauche. Chiffre `1,284` de 70 px de haut, graisse normale, entre un petit libellé et une phrase grise. Bas tenus : semaines sous la courbe à 58 px du bord, sources numérotées sous un filet à 53 px.
+- **Relevé** : la fenêtre de code est posée sur **un cadre en dégradé turquoise de 90 px**, bien plus large que nos 17 px de verre. Une seule ombre sur le papier, large et claire, décalée en bas à droite : cinq pour cent de gris au plus sombre, fondue sur 120 à 130 px, rien à gauche. Chiffre `1,284` de 65 px de haut, graisse normale, entre un petit libellé et une phrase grise. Bas tenus : semaines sous la courbe à 58 px du bord, sources numérotées sous un filet à 53 px.
 - **Chez nous** : garder le cadre en dégradé pour la lettre de relance et l'ombre décalée pour la livraison, en y ajoutant l'ombre de contact du kit. Chiffre `54 210,36 €` à 70 px ou plus, centimes et unité en retrait. Trois documents, trois pieds différents : les semaines sous la courbe de banque, un filet et les pièces citées sous la lettre, un total sous les factures.
 
 ### Gestes signature
