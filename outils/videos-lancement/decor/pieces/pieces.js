@@ -18,7 +18,7 @@ const css = base + `
 .papier .l{display:flex;justify-content:space-between;font-size:30px;font-weight:480;color:#5c4a42;padding:22px 0;border-bottom:1.5px solid #f5ebe4}
 .papier .l b{font-weight:560;color:#2a2422}.papier .t{display:flex;justify-content:space-between;font-size:34px;font-weight:650;padding-top:30px;letter-spacing:-.015em}
 #vente{--c:#f0560f;--g:#9a6a52;--p1:rgb(255 255 255/.86);--p2:rgb(255 255 255/.5);--pr:#fff;--pb:rgb(255 255 255/.5)}
-#achat{--c:#4b1c5a;--g:rgb(240 214 250/.72);color:#fff;--p1:rgb(255 255 255/.26);--p2:rgb(255 255 255/.1);--pr:rgb(255 255 255/.55);--pb:rgb(255 255 255/.2)}
+#achat{--c:#4b1c5a;--g:#f4e6fb;color:#fff;--p1:rgb(255 255 255/.26);--p2:rgb(255 255 255/.1);--pr:rgb(255 255 255/.55);--pb:rgb(255 255 255/.2)}
 #virement{--c:#3c56d8;--g:#6b779c;color:#1e2542;--p1:rgb(255 255 255/.9);--p2:rgb(255 255 255/.55);--pr:#fff;--pb:rgb(110 130 220/.22)}
 #livraison{--c:#0f8a8e;--g:#56807f;color:#15302f;--p1:rgb(255 255 255/.9);--p2:rgb(255 255 255/.55);--pr:#fff;--pb:rgb(40 140 140/.2)}
 .et{position:absolute;left:52px;display:flex;align-items:center;gap:28px;font-size:38px;font-weight:560;letter-spacing:-.01em}
