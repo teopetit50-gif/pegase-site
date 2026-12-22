@@ -1,6 +1,23 @@
 # Ce que Teo aime, ce qu'il rejette, et comment trier
 
-22/12/2026, troisième version. À lire **avant** de choisir une référence ou de rendre un plan. Ce fichier passe avant les notes de `catalogue.md` et avant la version 2 de `selection.md`.
+22/12/2026, quatrième version. À lire **avant** de choisir une référence ou de rendre un plan. Ce fichier passe avant les notes de `catalogue.md` et avant la version 2 de `selection.md`.
+
+## Les six références validées par Teo
+
+« Oui top » à Spark, T0 et Commas, puis « Holo aussi, mon exemple 1, mon exemple 2 aussi, note tout ça, Commas aussi ». **Toute vidéo Omega part de ces six films, et d'aucun autre.**
+
+| | Film | Ce qu'on lui prend |
+|---|---|---|
+| 1 | [Evey](https://www.instagram.com/reels/DfZiBU0o2Cp/), exemple 1 de Teo | la lumière floue qui vit derrière tout le film et change le fond |
+| 2 | [acme](https://www.instagram.com/reels/Ded5mkEMC_V/), exemple 2 de Teo | une forme qui en devient une autre, du logo au plan suivant |
+| 3 | [Spark](https://www.motionstash.io/home/spark.mp4) | la pastille de la phrase qui grandit et devient la scène ; l'écran de logiciel sobre, une seule couleur |
+| 4 | [T0](https://x.com/MarkKnd/status/2095477905845547492) | le trait qui guide l'œil d'un mot au suivant ; la case du tableau qui remplit l'écran |
+| 5 | [Commas](https://www.motionstash.io/v2/films/commas.mp4) | les lettres en vrac qui se rangent ; le panneau qui se remplit de lumière avant son contenu |
+| 6 | [Holo](https://www.motionstash.io/v2/films/holo.mp4) | un même dégradé qui remplit les lettres, puis une image, puis un bouton |
+
+**Ce qui domine, planches côte à côte :** un fond noir ou blanc, presque jamais gris, jamais de touches de clavier ; une teinte vive qui éclaire ; une grande linéale serrée, une phrase courte ; un vrai écran de logiciel à filets fins ; un objet qui passe d'un plan au suivant. Seul Commas s'appuie sur un paysage, et il le transforme aussitôt.
+
+**L'étalon du mouvement** applique tout cela à Omega : `kit/src/videos/EtalonPassages.tsx`, avec ses composants dans `kit/src/kit/Passages.tsx`. Voir la fin de ce fichier.
 
 ## Les deux exemples parfaits
 
@@ -39,9 +56,9 @@ Un « non » à l'une des quatre premières élimine la référence, ou le plan.
 6. Y a-t-il une seule teinte d'accent, et une lumière qui vit derrière ?
 7. Une entreprise sérieuse signerait-elle ce film ? Teo a rejeté ce qui fait « jeux vidéo » : chiffres en gros pixels, écran cathodique, carte en points, tout qui clignote en même temps.
 
-## Cinq films dans la même famille, à valider par Teo
+## Comment ces films ont été trouvés, et leurs mesures
 
-Chemin suivi : comparaison par ressemblance d'image entre les deux exemples et 4 419 affiches de films de lancement. Elle a retrouvé Evey, publié aussi par le studio [Motionstash](https://www.motionstash.io/), puis d'autres films du même studio. 56 films regardés en planches, six image par image. **Ne rien produire dessus avant l'accord de Teo.**
+Chemin suivi : comparaison par ressemblance d'image entre les deux exemples et 4 419 affiches de films de lancement. Elle a retrouvé Evey, publié aussi par le studio [Motionstash](https://www.motionstash.io/), puis d'autres films du même studio. 56 films regardés en planches, six image par image. Spark, T0, Commas et Holo sont validés. **Blackbox ne l'est pas : ne rien produire dessus.**
 
 | | Film | Durée | Clair / sombre | Secousses | Changements | Départ / freinage |
 |---|---|---|---|---|---|---|
@@ -139,3 +156,36 @@ Chemin suivi : les pages publiques de john.schnei et de qasim.motion, puis les c
 **En réserve.** [Getflip, par creativelasse](https://www.instagram.com/reel/DgLEHNTIAsm/) : une très belle ouverture, un bureau clair avec un tableau de liège et des notes jaunes, puis une carte en pixels et du bleu vif. [Parloa, par joe.motions](https://www.instagram.com/reel/Dgs_VmfIa3j/) : très posé, mais presque vide. [Stoa, par ab.nasirr](https://www.instagram.com/reel/DgnbMN_Ooce/) : bon usage du vert et des lettres à empattements, mais 45 % du temps dans le sombre.
 
 **Non vus** (Instagram demande une connexion) : [wix.motion.studio, Studio Two](https://www.instagram.com/reel/Df2zSIPtyS6/), [stepan.straufvfx](https://www.instagram.com/reel/DgxqmcPNBpq/), [leonjoelboeseleger](https://www.instagram.com/reel/DR-T9IwjUq4/), [addimotions](https://www.instagram.com/reel/Dgh7xH-srKR/).
+
+## Nos premières vidéos, relues avec la même règle
+
+Regardées en planches le 22/12/2026, au moment où Teo les a refusées. « Changements » : comptés comme pour les références (Evey : 28 en 48 s).
+
+| Vidéo | Changements | Ce qui ne va pas | À garder |
+|---|---|---|---|
+| 1 | film non livré, planche seule | un bureau posé dans l'herbe, quatre ciels, une couleur par icône ; douze plans sans objet commun | l'histoire : la nuit travaille, le matin on valide. L'étalon la reprend |
+| 2, film | 15 en 38 s | dix petites fenêtres sur dix morceaux de paysage ; une couleur par icône ; texte minuscule dans les cartes | le fil rouge qui relie les écrans |
+| 2 et 3, nouvelles images | | du papier, un colis, un carnet : le logiciel a disparu ; petite phrase isolée à gauche | rien |
+| 4 | 18 en 42 s | mer et phare, une carte postale ; les plans se suivent sans naître l'un de l'autre | la courbe des commandes qui s'arrête |
+| 5 | 16 en 36 s | touches grises, plaque rouge en relief, tableau de bord de six couleurs | la phrase tapée qui règle l'écran |
+| 6 | **1 en 39 s** | la plus propre, mais aucun rythme : tout glisse à la même vitesse ; pastel sans teinte forte | les lignes, sobres et lisibles |
+| 10 | 14 en 36 s | lettres à empattements, rouge puis turquoise ; style déjà refusé | la liste du matin qui se coche |
+
+## L'étalon du mouvement
+
+« Le travail de la nuit », 22 secondes. L'écran, les plages horaires et les 29 éléments sont ceux de la page Gestion du site.
+
+**Un seul objet orange, du début à la fin :** le point de la phrase « Vous dormez. » → l'heure qui avance sur la frise → le « 29 » → tout l'écran → la pastille de la liste → le bouton Valider → tout l'écran → le zéro, qui devient le logo.
+
+| Images (30 i/s) | Passage | Composant |
+|---|---|---|
+| 46 à 68 | le point quitte la phrase et devient l'heure ; la caméra plonge avec lui | `forme()` |
+| 66 à 168 | la nuit passe, la lueur monte du bas : c'est le jour qui arrive, pas un décor | `Lumiere` |
+| 180 à 199 | l'heure devient le « 29 » et remplit l'écran | `forme()` |
+| 231 à 251 | l'écran orange se retire dans la pastille : dessous, il fait jour | `forme()` |
+| 322 à 354 | la ligne cliquée se soulève et se déplie en facture ; l'icône, le nom et le montant ne quittent jamais l'écran | `Flou` sur ce qui sort |
+| 372 à 401 | un fil part du total et trouve la ligne de banque | tracé |
+| 434 à 506 | le bouton remplit l'écran, 29 tombe à 0 | `Rouleaux` |
+| 516 à 541 | le zéro devient un anneau, puis deux, puis le symbole ; l'écran se referme sur lui | `forme()` |
+
+**Pour l'employer dans une autre vidéo :** écrire d'abord la vie de l'objet, en une seule liste (`VIE`), avant de dessiner le moindre écran. Si deux plans n'ont pas d'objet commun, il manque une idée, pas une transition.

@@ -1,6 +1,6 @@
 # Cinq nouvelles vidéos : les références retenues
 
-> **Avis de Teo, 22/12/2026 : seule la vidéo 6 (Dayflow) est validée.** Il rejette les références 7, 8, 9 et 10 : « trop IA », « mal fait », « jeux vidéo ». Ne rien produire dans leur style. Il a donné ensuite **deux exemples parfaits**, Evey et acme : ils sont dans [`gout-de-teo.md`](gout-de-teo.md), avec leurs transitions lues image par image, la règle qui en sort et cinq films de la même famille à valider. Les sections 7 à 10 ci-dessous restent pour leurs mesures de mouvement, pas pour leur style.
+> **Ce fichier n'est plus la liste des références.** Teo a refusé les 7, 8, 9 et 10 ; la 6 (Dayflow) lui plaît. Les six films qu'il a validés ensuite, et ce qu'on prend à chacun, sont dans [`gout-de-teo.md`](gout-de-teo.md) : Evey, acme, Spark, T0, Commas, Holo. Les sections 7 à 10 ci-dessous ne servent plus que pour leurs mesures de mouvement.
 
 Deuxième version du 22/12/2026. Choisies parmi les 181 vidéos du [`catalogue.md`](catalogue.md). Ce fichier se suffit : il donne pour chaque référence l'adresse, la commande, la charte mesurée, les gestes, **les transitions image par image**, le rythme et une histoire neuve. Le `../BRIEF.md` reste la règle commune.
 

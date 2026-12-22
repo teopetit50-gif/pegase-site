@@ -1,0 +1,10 @@
+{ "duree": 22, "ips": 30, "bpm": 113.684, "graine": 11, "fondu_fin": 1.6,
+  "accords": [["D2","A2","E3","F#3","A3"],["B1","F#2","D3","A3","C#4"],["G1","D3","A3","B3","F#4"],["A1","E3","B3","C#4","E4"]],
+  "sections": [{"de":0,"a":2.2,"nappe":0.45,"arpege":0,"basse":0,"batterie":0},{"de":2.2,"a":6.33,"nappe":0.6,"arpege":0.42,"basse":0.25,"batterie":0},{"de":6.33,"a":14.77,"nappe":0.7,"arpege":0.5,"basse":0.7,"batterie":0.3},{"de":14.77,"a":19,"nappe":0.75,"arpege":0.6,"basse":0.8,"batterie":0.38},{"de":19,"a":22,"nappe":0.7,"arpege":0.25,"basse":0.3,"batterie":0}],
+  "evenements": [
+    {"img":14,"type":"pop","vol":0.7},{"img":55,"type":"souffle","vol":0.55,"d":0.7},{"img":70,"type":"pop","vol":0.5},
+    {"img":71,"type":"coche","vol":0.6},{"img":117,"type":"coche","vol":0.6},{"img":121,"type":"souffle","vol":0.5,"d":0.7},{"img":133,"type":"coche","vol":0.6},{"img":140,"type":"coche","vol":0.6},{"img":155,"type":"coche","vol":0.7},
+    {"img":190,"type":"montee","vol":0.55,"d":1.2},{"img":190,"type":"impact","vol":0.55},{"img":241,"type":"souffle","vol":0.7},
+    {"img":316,"type":"clic","vol":0.9},{"img":340,"type":"souffle","vol":0.75},{"img":383,"type":"souffle","vol":0.25,"d":0.5},{"img":393,"type":"coche","vol":0.8},
+    {"img":426,"type":"clic","vol":1},{"img":443,"type":"impact","vol":0.6},{"img":455,"type":"rouleau","n":24,"d":1.5,"vol":0.8},{"img":505,"type":"cloche","vol":0.55},
+    {"img":531,"type":"souffle","vol":0.75},{"img":566,"type":"souffle","vol":0.45,"d":0.6},{"img":600,"type":"pop","vol":0.4}] }
