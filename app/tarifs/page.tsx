@@ -9,7 +9,7 @@ import Proposition from "@/components/tarifs/Proposition";
 import Parcours from "@/components/tarifs/Parcours";
 import FaqDeuxColonnes from "@/components/tarifs/FaqDeuxColonnes";
 import AppelCarte from "@/components/tarifs/AppelCarte";
-import { COMPRIS, META, PROPOSITION } from "@/components/tarifs/textes";
+import { COMPRIS, META } from "@/components/tarifs/textes";
 import "./tarifs.css";
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -26,10 +26,12 @@ import "./tarifs.css";
    components/tarifs/ avec ses écarts en tête :
      1. wrapcoders · split-hero-pricing          → HerosOffre
      2. vora-aryan · prestige-marquee-rows       → ToutCompris
-     3. xevrion · xevrion-feature-spotlight      → Proposition
+     3. kedhareswer · dot-matrix-feature-accordion → Proposition
      4. floodesign · process-stepper-line-art    → Parcours
      5. shadcn · dual-column-faq                 → FaqDeuxColonnes
      6. my · cta-section (karaui)                → AppelCarte
+   Le 22/12, le bloc 3 a changé (le premier, xevrion · feature-spotlight,
+   zoomait dans un document flou) et tous les textes ont été réécrits.
    Les textes et leurs sources : components/tarifs/textes.ts. Aucun
    montant (décision du 07/12).
 
@@ -64,8 +66,7 @@ export default function TarifsPage() {
           </Section>
 
           <Section id="proposition">
-            <EnTeteSection pastille={PROPOSITION.pastille} titre={PROPOSITION.titre} chapo={PROPOSITION.chapo} />
-            <div className="ch-contenu tf-sans-bas">
+            <div className="ch-contenu tf-propo">
               <Proposition />
             </div>
           </Section>

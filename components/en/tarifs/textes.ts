@@ -1,30 +1,34 @@
 /* GÉNÉRÉ par outils/en/traduire.mjs depuis components/tarifs/textes.ts — ne pas éditer :
    changer la page française ou outils/en/fr-en.json, puis relancer. */
 /* ══════════════════════════════════════════════════════════════════════
-   /tarifs — textes (21/12/2026)
+   /tarifs — textes (22/12/2026, deuxième écriture)
 
-   Teo, 21/12 : « Il faut refaire la page tarif d'Omega. J'aime pas du tout.
-   […] même DA […] mais avec des différences, avec des sections que tu vas
-   récupérer sur 21st.dev ». Les pages se ressemblaient (en-tête à
-   pastille + grille de cartes partout) : celle-ci garde la charte (Cadre,
-   Google Sans, filets, encre #121212, gris #84877f) et change de blocs.
+   Teo, 22/12 : « toute la page tarif est mal écrite […] regarde sur toutes
+   les autres startups comment ils écrivent ». Dix-sept pages lues (Rillet,
+   Campfire, DualEntry, Light, DOSS, Puzzle, Rippling, Ramp, Sierra, Linear,
+   Attio, Stripe, Pennylane, Qonto, Mercury, Odoo, Scale). Ce qu'elles font
+   et que la première version ne faisait pas :
+   · le titre dit ce que le client y gagne, pas le mode de facturation ;
+   · une phrase parle de lui, de son équipe et de sa journée, jamais du
+     document (« Elle s'ouvre sur… ») ;
+   · les mots sont les siens : plus de seuil, de référent, de jeu de
+     règles, de « Temps 1 » ;
+   · chaque étape dit ce qu'il a en main à la fin ;
+   · une réponse de FAQ commence par oui ou non et tient en deux phrases ;
+   · une chose est dite une seule fois sur la page.
 
    Les règles qui tiennent toujours :
-   · aucun montant d'Omega (décision du 07/12) : un mot ou une barre grise
-     à la place du chiffre, jamais « à partir de » ;
+   · aucun montant d'Omega (décision du 07/12), jamais « à partir de » ;
    · ce que Teo a tranché le 13/12 : forfait par société, utilisateurs
      illimités, IA de tous les jours comprise ; installation à prix fixe
-     écrite à la signature (acompte, puis solde le jour où vos équipes
-     travaillent dans l'ERX) ; la proposition s'ouvre sur un travail fait
-     et ses critères de réussite ; le délai se promet en trois temps ;
-   · la manière Scale AI (19/12) : titres courts, « nous » agit, un seul
-     bouton « Réserver un appel » ;
-   · le parcours client (09/12) : appel, démonstration sur vos données,
-     proposition, signature (accès et référent demandés le même jour),
-     installation testée sur vos vrais cas à côté de l'ancien logiciel,
-     démarrage.
+     (acompte à la signature, solde le jour où l'équipe travaille dans
+     l'ERX) ; la proposition s'ouvre sur le résultat visé et la façon de le
+     vérifier ; trois dates : données reprises, équipe dans l'ERX, agents ;
+   · un seul bouton, « Réserver un appel » ; la rassurance (une heure,
+     offert, sans engagement) est dite une fois, à la fin ;
+   · le parcours client (09/12).
    Les quinze modules sont ceux de l'ERX réel (commit 2d5ff398, 20/12) ;
-   la rangée « L'analyse » redit la page /il-analyse.
+   la rangée « Pour décider » redit la page /il-analyse.
    ══════════════════════════════════════════════════════════════════════ */
 
 export const RESERVER = "/en/reserver-un-audit";
@@ -33,18 +37,18 @@ export const BOUTON = "Book a call";
 export const META = {
   titre: "Pricing",
   description:
-    "A monthly flat fee per company, unlimited users and everyday AI included, and an installation at a fixed price. The amounts are written in your proposal.",
+    "One flat fee for your whole team and a fixed-price installation. The amount depends on your volumes, and you get it in writing before you sign.",
 };
 
 /* ── 1 · Le héros coupé en deux (wrapcoders · split-hero-pricing) ── */
 export const HEROS = {
   pastille: "Pricing",
-  titre: "One flat fee per company.",
-  suite: "A fixed price for installation.",
+  titre: "One flat fee",
+  suite: "for your whole team.",
   chapo:
-    "Unlimited users, everyday AI included. We set the amounts based on your numbers and write them in your proposal.",
-  note: "The call lasts one hour. It is free, with no commitment.",
-  lienNote: { texte: "Need something not listed? We build it to measure.", href: "/en/sur-mesure" },
+    "Sales, purchasing, stock, banking, accounting: your team does it all in one place, and AI takes on the repetitive work.",
+  note: "The amount depends on your volumes.",
+  lienNote: { texte: "See what a proposal contains", href: "#proposition" },
 };
 
 export type Offre = {
@@ -61,53 +65,53 @@ export type Offre = {
 export const OFFRES: Offre[] = [
   {
     cle: "erx",
-    bascule: "The ERX",
-    etiquette: "All included",
+    bascule: "Every month",
+    etiquette: "For the whole company",
     nom: "The Omega ERX",
-    description: "Every module of your business management, on the same data.",
+    description: "AI prepares the work, your team decides.",
     points: [
       { texte: "Unlimited users", icone: "utilisateurs" },
-      { texte: "All fifteen modules included", icone: "modules" },
-      { texte: "Everyday AI included", icone: "ia" },
-      { texte: "Data stored in Paris", icone: "lieu" },
-      { texte: "Backups and monitoring", icone: "bouclier" },
-      { texte: "50 GB of documents", icone: "dossier" },
-      { texte: "Every approval logged", icone: "trace" },
-      { texte: "Full export, no fees", icone: "export" },
+      { texte: "All fifteen modules", icone: "modules" },
+      { texte: "Everyday AI", icone: "ia" },
+      { texte: "Your data kept in Paris", icone: "lieu" },
+      { texte: "Backups", icone: "bouclier" },
+      { texte: "50 GB for your documents", icone: "dossier" },
+      { texte: "Who approved what, and when", icone: "trace" },
+      { texte: "Your data, ready to export", icone: "export" },
     ],
-    mot: "Monthly",
+    mot: "One flat fee",
     precision: "per company",
   },
   {
     cle: "installation",
-    bascule: "The installation",
-    etiquette: "One-time",
+    bascule: "Just once",
+    etiquette: "We take care of everything",
     nom: "The installation",
-    description: "We install the ERX at your company, until the day your teams work in it.",
+    description: "We come to you, and we stay until your team is working in the ERX.",
     points: [
-      { texte: "On-site audit", icone: "lieu" },
-      { texte: "Your modules configured", icone: "modules" },
+      { texte: "An on-site visit", icone: "lieu" },
+      { texte: "The ERX set up around your work", icone: "modules" },
       { texte: "Your tools connected", icone: "lien" },
-      { texte: "Your threshold set", icone: "seuil" },
-      { texte: "Tested on your real cases", icone: "test" },
-      { texte: "Your teams trained", icone: "utilisateurs" },
+      { texte: "Your limits set for the AI", icone: "seuil" },
+      { texte: "Testing on your real files", icone: "test" },
+      { texte: "Your team trained", icone: "utilisateurs" },
       { texte: "A deposit at signing", icone: "trace" },
       { texte: "The balance at go-live", icone: "calendrier" },
     ],
     mot: "Fixed price",
-    precision: "written down at signing",
+    precision: "known when you sign",
   },
 ];
 
-/* ── 2 · Tout est compris (vora-aryan · prestige-marquee-rows) ── */
+/* ── 2 · Ce qu'un collègue trouve (vora-aryan · prestige-marquee-rows) ── */
 export const COMPRIS = {
   pastille: "Included",
-  titre: "Everything is in the flat fee.",
-  suite: "No add-ons to buy.",
-  chapo: "The fee does not change with headcount. Add a colleague, and they have an account the same day.",
+  titre: "Your team grows,",
+  suite: "your fee stays the same.",
+  chapo: "A new colleague gets an account the same day. Here is what they find in it.",
   rangees: [
     {
-      nom: "The modules",
+      nom: "To get work done",
       elements: [
         "Customers",
         "Sales",
@@ -127,175 +131,179 @@ export const COMPRIS = {
       ],
     },
     {
-      nom: "The analysis",
+      nom: "To decide",
       elements: [
         "The morning briefing",
         "Shrinking margins",
         "Customers drifting away",
         "Idle stock",
         "Late payments",
-        "A proposed fix",
-        "You decide in one click",
+        "What to do about it",
+        "Your answer in one click",
       ],
     },
     {
-      nom: "The service",
+      nom: "For peace of mind",
       elements: [
-        "Unlimited users",
-        "Data stored in Paris",
-        "Backups",
-        "Monitoring",
-        "Updates",
-        "50 GB of documents",
         "One account per person",
-        "Full export",
+        "Updates",
+        "Backups",
+        "Service monitoring",
+        "Your documents filed",
+        "A full export",
       ],
     },
   ],
 };
 
-/* ── 3 · La proposition (xevrion · xevrion-feature-spotlight) ── */
+/* ── 3 · La proposition (kedhareswer · dot-matrix-feature-accordion) ── */
 export const PROPOSITION = {
-  pastille: "Proposal",
-  titre: "Your price, written line by line.",
-  chapo: "After the demonstration, we send you a proposal. Every amount is written in it before you sign.",
+  pastille: "Your proposal",
+  titre: "You see everything before you sign.",
+  chapo: "After the demo, we write you a proposal in five parts, amounts included.",
   lignes: [
     {
-      spot: "objectif",
-      titre: "The work done, and how to measure it",
-      texte: "It opens with what we will have done at your company, and the criteria that will say it worked.",
+      cle: "resultat",
+      titre: "The result we are aiming for",
+      texte: "It comes first, along with how you can check that we got there.",
     },
     {
-      spot: "forfait",
-      titre: "The ERX fee",
-      texte: "One amount per month for your company. Unlimited users, everyday AI included.",
+      cle: "forfait",
+      titre: "Your monthly fee",
+      texte: "One amount per month for the whole company, with no user count.",
     },
     {
-      spot: "packs",
-      titre: "Your automation packs",
-      texte: "Reminders, inactive customers, customer requests, supplier invoices: 3, 6 or 10 automations per pack.",
+      cle: "taches",
+      titre: "The tasks we take off your hands",
+      texte: "Reminders, inactive customers, customer requests, supplier invoices: you choose where to start.",
     },
     {
-      spot: "installation",
-      titre: "The installation, at a fixed price",
-      texte: "A deposit at signing, the balance on the day your teams work in the ERX. Never billed by the hour.",
+      cle: "installation",
+      titre: "The installation price",
+      texte: "It is fixed: we do not bill by the hour.",
     },
     {
-      spot: "delai",
-      titre: "The timeline, in three stages",
-      texte: "Three dates, written before signing. You know when each part goes live.",
+      cle: "dates",
+      titre: "The three dates",
+      texte: "You know when your data is moved over, when your team starts and when your agents arrive.",
     },
   ],
-  /* le document dessiné : aucun montant, des barres grises à la place */
-  document: {
+  /* la feuille dessinée : un exemple, sans montant */
+  feuille: {
     entete: "Proposal",
-    pour: "For: your company",
-    objectif: "Goal",
-    objectifTexte: "Your reminders go out on their own, and your supplier invoices are read and matched.",
-    criteres: ["No overdue invoice without a reminder", "Every invoice checked against its order"],
-    lignes: [
-      { libelle: "ERX fee", detail: "Per company, monthly", spot: "forfait" },
-      { libelle: "Reminders pack", detail: "6 automations", spot: "packs" },
-      { libelle: "Supplier invoices pack", detail: "3 automations", spot: "packs" },
-      { libelle: "Installation", detail: "Fixed price · deposit, then balance", spot: "installation" },
-    ],
-    temps: ["Stage 1", "Stage 2", "Stage 3"],
-    signature: "Approved",
+    exemple: "Example",
+    resultat: {
+      nom: "The result",
+      points: ["Every overdue invoice is chased", "Every supplier invoice is checked"],
+    },
+    forfait: { nom: "The Omega ERX", detail: "The whole company", quand: "Every month" },
+    taches: { nom: "Your automations", detail: "Reminders and supplier invoices", quand: "You choose" },
+    installation: { nom: "The installation", detail: "Visit, setup, training", quand: "One-time" },
+    dates: { nom: "The dates", points: ["Your data", "Your team", "Your agents"] },
+    signature: "Your signature",
   },
 };
 
 /* ── 4 · Le parcours (floodesign · process-stepper-line-art) ── */
 export const PARCOURS = {
-  titre: "Six steps,",
-  suite: "from the first call to the first month.",
+  titre: "We are with you",
+  suite: "from the first call to go-live.",
+  recu: "At the end, you have",
   etapes: [
     {
       titre: "The call",
-      texte: "One hour, free. You tell us about your day, your tools and what costs you time.",
+      texte: "You tell us about your day and what takes up your time.",
+      recu: "A written list of your problems",
     },
     {
       titre: "The demonstration",
-      texte: "We show you the ERX on your own data, with answers to what you told us.",
+      texte: "We show you the ERX filled with your customers, your invoices and your stock.",
+      recu: "Your ERX, with your numbers",
     },
     {
       titre: "The proposal",
-      texte: "Your price, written line by line, with the work to do and its success criteria.",
+      texte: "We write down the result to reach, the price and the dates.",
+      recu: "Your price, in writing",
     },
     {
       titre: "The signing",
-      texte: "A deposit. The same day, you give us access and name a point of contact.",
+      texte: "You give us access and name the person who will answer our questions.",
+      recu: "Your launch date",
     },
     {
       titre: "The installation",
-      texte: "We come on site. We test on your real cases, alongside your current software.",
+      texte: "We come to you. Your current software keeps running while we test.",
+      recu: "A trained team",
     },
     {
-      titre: "The first month",
-      texte: "Your teams work in the ERX. The balance is paid that day, then the fee each month.",
+      titre: "Go-live",
+      texte: "Your team works in the ERX. You pay the balance, then the fee each month.",
+      recu: "A follow-up every month",
     },
   ],
   scenes: {
-    appel: { titre: "Call · 1 h", jour: "Tuesday", heure: "10:00", mot: "Free" },
-    demo: { titre: "Your ERX", lignes: ["Your customers", "Your invoices", "Your stock", "Your follow-ups"], note: "On your data" },
-    signature: ["Deposit paid", "Access granted", "Contact named", "Export received"],
-    installation: ["On site", "Tested on your real cases", "Teams trained"],
-    mois: { titre: "ERX fee", detail: "Per company · unlimited users", mot: "Every month" },
+    appel: { titre: "Call with Omega", jour: "Tuesday", heure: "10:00", mot: "Your problems, in writing" },
+    demo: { titre: "Your ERX", lignes: ["Your customers", "Your invoices", "Your stock", "Your follow-ups"], note: "Your data" },
+    proposition: { titre: "Your proposal", lignes: ["The result", "The flat fee", "The installation", "The dates"] },
+    signature: ["Proposal signed", "Access granted", "Contact named", "Launch date set"],
+    installation: ["On-site visit", "Tests on your real files", "Team trained"],
+    mois: { titre: "Your team is in the ERX", detail: "Today's reminders are ready", mot: "Monthly check-in" },
   },
 };
 
 /* ── 5 · La FAQ sur deux colonnes (shadcn · dual-column-faq) ── */
 export const FAQ = {
   pastille: "Questions",
-  titre: "Questions about pricing.",
-  chapo: "A question that isn't here?",
+  titre: "What people ask us about price.",
+  chapo: "Have another question?",
   lien: { texte: "Write to us", href: "/en/contact" },
   questions: [
     {
-      q: "How much does Omega cost?",
-      r: "The ERX is paid through a monthly flat fee per company, unlimited users and everyday AI included. The installation has a fixed price. We set the amounts on your figures, and you receive them in writing before any commitment.",
+      q: "Why is the price not shown?",
+      r: "Because it depends on your volumes. We go through them with you, then you get your price in writing.",
     },
     {
-      q: "Why is no price shown?",
-      r: "Two companies of the same size have neither the same tasks nor the same volumes. Your price is therefore calculated on your figures, and you receive it in writing.",
+      q: "Do we pay per user?",
+      r: "No. The fee covers the whole company, so add whoever you like.",
     },
     {
-      q: "What's in a pack?",
-      r: "Ten automations around one task: unpaid invoice reminders, inactive customers, customer requests or supplier invoices. You take 3, 6 or all 10, and add more later. A need outside these packs is built to measure, on quote.",
+      q: "Does AI cost extra?",
+      r: "No, everyday AI is included. Only the automations you choose have their own price.",
     },
     {
-      q: "Is AI included in the price?",
-      r: "Yes: everyday AI is part of the fee. The work of the agents you choose is priced in your proposal.",
+      q: "What is in an automation pack?",
+      r: "Ten automations for a single task, such as reminders or supplier invoices. Take three, six or all ten, and add more whenever you like.",
     },
     {
-      q: "How is the ERX billed?",
-      r: "Through a monthly flat fee per company. Unlimited users, every module included, no percentage of your receipts. 50 GB of documents are included; beyond that, storage is billed in blocks, at the price written in your proposal.",
+      q: "Can we keep our current software?",
+      r: "Yes, the ERX can work alongside it. If it replaces it, you switch only when your team is ready.",
     },
     {
-      q: "What are the payment terms?",
-      r: "Card or SEPA direct debit. A deposit at signing covers the on-site audit; the installation balance is paid on the day your teams work in the ERX. Prices exclude tax, VAT added at the applicable rate.",
+      q: "What if our need is not covered?",
+      r: "We build it for you. You get a quote before we start.",
     },
     {
-      q: "What does the installation include?",
-      r: "The on-site audit, the setup of your modules and automations, the setting of your threshold, the connection of your tools, tests on your real cases and the training of your teams. A specific connection or a history migration is priced before any commitment.",
+      q: "Can there be extra costs?",
+      r: "Yes, in three cases: an unusual integration, moving over a long history, and storage beyond 50 GB. You know the price of each before you sign.",
     },
     {
-      q: "What happens if the offer isn't right for us?",
-      r: "You receive the full export of your data, free of charge. The exit terms are written in your proposal, before any commitment.",
+      q: "How do we pay?",
+      r: "By card or SEPA direct debit. Prices exclude tax.",
     },
     {
-      q: "Does the Chèque TIC grant apply here?",
-      r: "The Chèque TIC, funded by the Guadeloupe Region, can cover part of the installation, not the subscription. If you qualify, we prepare the application with you.",
+      q: "Can we leave with our data?",
+      r: "Yes. We hand you a full export, free of charge.",
     },
     {
-      q: "Several departments approve at our company: does the price change?",
-      r: "The ERX fee stays the same. The installation counts one set of rules per approving department: we record your volumes department by department, and the proposal follows from them.",
+      q: "Can the Chèque TIC help us?",
+      r: "Yes, if you are eligible. This grant from the Guadeloupe Region can fund part of the installation, and we put the application together with you.",
     },
   ],
 };
 
 /* ── 6 · L'appel final (karaui · cta-section) ── */
 export const APPEL = {
-  titre: "It all starts with a call.",
-  chapo: "You walk us through your day. You then receive your price in writing.",
+  titre: "Tell us what takes up your time.",
+  chapo: "We will tell you frankly whether the ERX can help you, and how.",
   points: ["One hour", "Free", "No commitment"],
 };

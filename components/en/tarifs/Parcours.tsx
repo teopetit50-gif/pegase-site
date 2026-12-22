@@ -93,23 +93,16 @@ function SceneEtape({ n }: { n: number }) {
     return (
       <div className={carte}>
         <Pose i={0}>
-          <p className="text-[12px] font-medium uppercase tracking-[0.04em] text-[#84877f]">Proposal</p>
+          <p className="text-[15px] font-medium text-[#121212]">{s.proposition.titre}</p>
         </Pose>
-        {["ERX fee", "Packs chosen", "Installation"].map((l, k) => (
+        {s.proposition.lignes.map((l, k) => (
           <Pose key={l} i={k + 1}>
             <div className="mt-2.5 flex items-center justify-between border-t border-[#ecece8] pt-2.5 text-[14px]">
               <span className="text-[#202322]">{l}</span>
-              <span className="h-2.5 w-16 rounded-full bg-[#e3e3dc]" />
+              <Coche />
             </div>
           </Pose>
         ))}
-        <Pose i={4}>
-          <div className="mt-4 flex gap-1.5">
-            {[0, 1, 2].map((k) => (
-              <span key={k} className="h-1.5 flex-1 rounded-full bg-[#121212]" style={{ opacity: 1 - k * 0.3 }} />
-            ))}
-          </div>
-        </Pose>
       </div>
     );
   if (n === 3)
@@ -367,7 +360,12 @@ export default function Parcours() {
                     <h3 className="row-start-3 text-[22px] leading-[1.2] font-medium tracking-[-0.02em] text-[#121212]">
                       <Mots texte={s.titre} />
                     </h3>
-                    <p className="row-start-4 max-w-[34ch] text-[16px] leading-[1.5] text-pretty text-[#202322]/80">{s.texte}</p>
+                    <div className="row-start-4 flex flex-col gap-3 min-[768px]:gap-5">
+                      <p className="max-w-[34ch] text-[16px] leading-[1.5] text-pretty text-[#202322]/80">{s.texte}</p>
+                      <p className="tf-recu">
+                        {PARCOURS.recu} <strong>{s.recu}</strong>
+                      </p>
+                    </div>
                   </div>
                   <div
                     className={`tf-dessin relative grid w-full place-items-center overflow-hidden rounded-2xl p-4 min-[768px]:aspect-[616/420] min-[768px]:max-h-[46svh] min-[768px]:p-6 ${on ? "bg-[#121212]/[0.04]" : ""}`}

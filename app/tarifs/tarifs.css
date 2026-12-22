@@ -64,7 +64,6 @@
 
 /* ─── les retraits des blocs posés hors en-tête ───────────────────── */
 .charte .tf-v5 .tf-haut { padding-top: 85px; padding-bottom: 80px; }
-.charte .tf-v5 .tf-sans-bas { padding-bottom: 0; }
 .charte .tf-v5 .tf-cote { padding-inline: clamp(24px, 4vw, 64px); }
 .charte .tf-v5 .tf-faq { padding-top: 88px; padding-bottom: 96px; }
 .charte .tf-v5 .tf-appel { padding-top: 72px; padding-bottom: 96px; }
@@ -93,3 +92,122 @@
   .charte .tf-dessin { padding: 10px; }
   .charte .tf-dessin > * { zoom: 0.8; }
 }
+
+/* ─── la proposition : la feuille entière, et la partie qui se soulève ─ */
+.charte .tf-proposition .ch-titre { max-width: 11em; }
+.charte .tf-proposition .ch-chapo { margin-top: 18px; max-width: 40ch; }
+.charte .tf-feuille {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  margin-inline: auto;
+  padding: 22px 0 24px;
+  border-radius: 14px;
+  background: #fff;
+  color: #121212;
+  box-shadow: 0 1px 2px rgba(18, 18, 18, 0.05), 0 18px 44px -26px rgba(18, 18, 18, 0.28);
+}
+.charte .tf-f-tete { display: flex; align-items: baseline; justify-content: space-between; padding: 0 26px 14px; }
+.charte .tf-f-titre { font-size: 22px; font-weight: 500; letter-spacing: -0.03em; }
+.charte .tf-f-partie {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 14px 26px;
+  text-align: left;
+  color: #84877f;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.charte .tf-f-partie::before {
+  content: "";
+  position: absolute;
+  inset: 0 26px auto;
+  height: 1px;
+  background: #ecece8;
+  transition: opacity 0.3s;
+}
+.charte .tf-f-partie[data-on="true"] { color: #121212; }
+.charte .tf-f-partie[data-on="true"]::before,
+.charte .tf-f-partie[data-on="true"] + .tf-f-partie::before { opacity: 0; }
+.charte .tf-f-nom { display: block; font-size: 15px; line-height: 1.35; font-weight: 500; letter-spacing: -0.01em; }
+.charte .tf-f-detail { display: block; margin-top: 2px; font-size: 14px; line-height: 1.4; color: #84877f; }
+.charte .tf-f-partie[data-on="true"] .tf-f-detail { color: #4a4d47; }
+.charte .tf-f-coche { display: flex; align-items: center; gap: 8px; margin-top: 7px; }
+.charte .tf-f-case {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border-radius: 5px;
+  background: #c9c9c1;
+  color: #fff;
+  transition: background-color 0.3s;
+}
+.charte .tf-f-partie[data-on="true"] .tf-f-case { background: #121212; }
+.charte .tf-f-quand {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f5f5f2;
+  font-size: 13px;
+  line-height: 1.3;
+  white-space: nowrap;
+  transition: background-color 0.3s, color 0.3s;
+}
+.charte .tf-f-partie[data-on="true"] .tf-f-quand { background: #121212; color: #fff; }
+.charte .tf-f-dates { position: relative; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; margin-top: 10px; }
+.charte .tf-f-dates .tf-f-detail { position: relative; padding-top: 16px; }
+.charte .tf-f-dates .tf-f-detail::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #c9c9c1;
+  transition: background-color 0.3s;
+}
+.charte .tf-f-partie[data-on="true"] .tf-f-dates .tf-f-detail::before { background: #121212; }
+.charte .tf-f-pied { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 18px 26px 0; }
+.charte .tf-f-pied::before { content: ""; position: absolute; inset: 0 26px auto; height: 1px; background: #ecece8; }
+.charte .tf-f-trait { width: 132px; height: 1px; margin-bottom: 5px; background: #cfcfc8; }
+/* la plaque déborde de la feuille : c'est elle qu'on soulève */
+.charte .tf-plaque {
+  position: absolute;
+  top: 0;
+  left: -14px;
+  right: -14px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(18, 18, 18, 0.08), 0 14px 32px -10px rgba(18, 18, 18, 0.28);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.charte .tf-avance {
+  position: absolute;
+  bottom: 0;
+  left: 18px;
+  right: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: #121212;
+  transform-origin: left;
+  animation: tf-avance 5s linear both;
+}
+@keyframes tf-avance { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.charte .tf-v5 .tf-propo { padding-top: 88px; padding-bottom: 96px; }
+@media (max-width: 760px) {
+  .charte .tf-v5 .tf-propo { padding-top: 56px; padding-bottom: 56px; }
+  .charte .tf-f-tete, .charte .tf-f-partie, .charte .tf-f-pied { padding-inline: 20px; }
+  .charte .tf-f-partie::before, .charte .tf-f-pied::before { inset-inline: 20px; }
+  .charte .tf-plaque { left: -10px; right: -10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .charte .tf-plaque { transition: none; }
+}
+
+/* ce que le client a en main à la fin de chaque étape */
+.charte .tf-recu { font-size: 15px; line-height: 1.4; color: #84877f; }
+.charte .tf-recu strong { display: block; font-weight: 500; color: #121212; }
