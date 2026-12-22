@@ -1,4 +1,4 @@
-import { Check, CreditCard, FileText, Landmark, Paperclip, ReceiptEuro, Users, Zap } from "lucide-react";
+import { Clock3, Check, CreditCard, FileText, Landmark, Paperclip, ReceiptEuro, Users, Zap } from "lucide-react";
 import React from "react";
 import { Avancee, base, Coche, Etat, Fantome, Feuille, Initiales, Montant, Niveau, OMBRE, Puce, TITRE, Ton } from "../../kit/Cartes";
 import { FlouMouvement, vitesse } from "../../kit/Transitions";
@@ -55,25 +55,27 @@ export const FicheLue: React.FC<{ de: number; lu: readonly number[]; fini: numbe
 /** ─────────── LE RELEVÉ : la banque à gauche, les pièces à droite, en désordre. Chaque pièce rejoint son mouvement et s'y accroche. ─────────── */
 const BANQUE: [string, string, React.ReactNode, Ton][] = [["VIR ATELIER BERTIN", "+1 240,00", <Landmark key="a" size={25} />, "vert"], ["VIR MENUISERIE ROUX", "+3 860,40", <Landmark key="b" size={25} />, "vert"], ["PRLV STÉ ÉLECTRA", "−1 032,48", <Zap key="c" size={24} fill="#fff" strokeWidth={0} />, "ambre"], ["VIR LEMAIRE SAS", "+684,00", <Landmark key="d" size={25} />, "vert"], ["CB CARBURANT", "−86,40", <CreditCard key="e" size={24} />, "gris"]];
 const PIECES: [string, string, number, string][] = [["F-2048", "Atelier Bertin", 2, "1 240,00"], ["F-2049", "Menuiserie Roux", 0, "3 860,40"], ["8841", "Sté Électra", 3, "1 032,48"], ["F-2044", "Lemaire SAS", 1, "684,00"], ["Note de frais", "Carburant", 4, "86,40"]];
+/** Les trois premières lignes sont rapprochées, les deux dernières proposées : elles attendent un accord. [trait, fond] */
+const lie = (i: number) => (i < 3 ? ["#1f8a57", "#eef8f2"] : ["#d48a1c", "#fef8ec"]);
 export const RELEVE = { w: 1180, h: 806, y0: 196, pas: 118 };
 export const Releve: React.FC<{ de: number; liens: readonly number[]; accueil?: number; fini: number }> = ({ de, liens, accueil = de, fini }) => {
-  const f = useF(), n = liens.filter((l) => f >= l + 6).length, k = p(f, fini, 9);
+  const f = useF(), n = liens.slice(0, 3).filter((l) => f >= l + 6).length, k = p(f, fini, 9);
   return (
     <Feuille w={RELEVE.w} h={RELEVE.h}>
-      <div style={{ display: "flex", alignItems: "center", gap: 22, padding: "34px 44px 0" }}><Puce taille={68} ton="vert"><Landmark size={36} /></Puce><span style={{ flex: 1 }}><span style={{ ...TITRE, display: "block", fontSize: 46 }}>Relevé de novembre</span></span><span style={{ position: "relative", width: 230, height: 46 }}><span style={{ position: "absolute", right: 0, opacity: 1 - k }}><Etat ton="bleu" taille={24}>{n} sur 5</Etat></span><span style={{ position: "absolute", right: 0, opacity: k }}><Etat ton="vert" taille={24}>Rapproché</Etat></span></span></div>
+      <div style={{ display: "flex", alignItems: "center", gap: 22, padding: "34px 44px 0" }}><Puce taille={68} ton="vert"><Landmark size={36} /></Puce><span style={{ flex: 1 }}><span style={{ ...TITRE, display: "block", fontSize: 46 }}>Relevé de novembre</span></span><span style={{ position: "relative", width: 230, height: 46 }}><span style={{ position: "absolute", right: 0, opacity: 1 - k }}><Etat ton="bleu" taille={24}>{n} sur 5</Etat></span><span style={{ position: "absolute", right: 0, opacity: k }}><Etat ton="ambre" taille={24}>2 à confirmer</Etat></span></span></div>
       <div style={{ position: "absolute", left: 44, right: 44, top: 142, display: "flex", fontSize: 24, fontWeight: 500, color: doux }}><span style={{ width: 578 }}>Banque</span><span>Pièces</span></div>
       {BANQUE.map(([l, m, ic, ton], i) => { const t = p(f, de + i * 2, 11), u = p(f, liens[i] + 4, 9), y = RELEVE.y0 + i * RELEVE.pas; return (
         <div key={l} style={{ position: "absolute", left: 34, top: y, width: 566, height: 98 }}>
           <Fantome t={t} formes={[[18, 24, 50, 50], [88, 38, 230, 22], [-24, 36, 120, 26]]} />
-          <div style={{ position: "absolute", inset: 0, borderRadius: 24, background: melange("#ffffff", "#eef8f2", u), boxShadow: u > 0.02 ? `inset 0 0 0 2px ${alpha("#1f8a57", 0.28 * u)}` : OMBRE.case, display: "flex", alignItems: "center", gap: 18, padding: "0 26px 0 22px", opacity: t }}><Puce taille={50} ton={ton}>{ic}</Puce><span style={{ flex: 1, fontSize: 25, fontWeight: 600, letterSpacing: "-0.01em", whiteSpace: "nowrap" }}>{l}</span><Montant valeur={m} unite="€" taille={29} couleur={m[0] === "+" ? "#157a49" : C.encre} doux={m[0] === "+" ? "#7bb597" : undefined} /></div>
+          <div style={{ position: "absolute", inset: 0, borderRadius: 24, background: melange("#ffffff", lie(i)[1], u), boxShadow: u > 0.02 ? `inset 0 0 0 2px ${alpha(lie(i)[0], 0.3 * u)}` : OMBRE.case, display: "flex", alignItems: "center", gap: 18, padding: "0 26px 0 22px", opacity: t }}><Puce taille={50} ton={ton}>{ic}</Puce><span style={{ flex: 1, fontSize: 25, fontWeight: 600, letterSpacing: "-0.01em", whiteSpace: "nowrap" }}>{l}</span><Montant valeur={m} unite="€" taille={29} couleur={m[0] === "+" ? "#157a49" : C.encre} doux={m[0] === "+" ? "#7bb597" : undefined} /></div>
         </div>); })}
       {PIECES.map(([r, c, place, m], i) => { const t = p(f, (i === 2 ? accueil : de + 4 + place * 2), 11), g = p(f, liens[i], ms(400), E.milieu), u = p(f, liens[i] + 9, 7), y = mix(RELEVE.y0 + place * RELEVE.pas, RELEVE.y0 + i * RELEVE.pas, g), arc = Math.sin(g * Math.PI), vy = vitesse((x) => mix(place, i, p(x, liens[i], ms(400), E.milieu)) * RELEVE.pas, f); return (
         <FlouMouvement key={r} vy={vy} style={{ position: "absolute", left: mix(620, 598, g) + 18 * arc, top: y, width: mix(526, 548, g), height: 98, zIndex: g > 0 && g < 1 ? 5 : 1 }}>
           {i === 2 ? null : <Fantome t={t} formes={[[24, 38, 190, 22], [-24, 36, 110, 26]]} />}
-          <div style={{ position: "absolute", inset: 0, borderRadius: 24, background: melange("#ffffff", "#eef8f2", u), boxShadow: u > 0.02 ? `inset 0 0 0 2px ${alpha("#1f8a57", 0.28 * u)}` : arc > 0.05 ? OMBRE.carte : OMBRE.case, display: "flex", alignItems: "center", gap: 18, padding: "0 28px", opacity: t }}>
-            <FileText size={30} color={melange("#a3a2a9", "#1f8a57", u)} strokeWidth={2.1} /><span style={{ flex: 1, whiteSpace: "nowrap" }}><span style={{ display: "block", fontSize: 26, fontWeight: 600, letterSpacing: "-0.02em", lineHeight: 1.15 }}>{r}</span><span style={{ fontSize: 22, color: doux }}>{c}</span></span><Montant valeur={m} unite="€" taille={27} couleur="#55545b" />
+          <div style={{ position: "absolute", inset: 0, borderRadius: 24, background: melange("#ffffff", lie(i)[1], u), boxShadow: u > 0.02 ? `inset 0 0 0 2px ${alpha(lie(i)[0], 0.3 * u)}` : arc > 0.05 ? OMBRE.carte : OMBRE.case, display: "flex", alignItems: "center", gap: 18, padding: "0 28px", opacity: t }}>
+            <FileText size={30} color={melange("#a3a2a9", lie(i)[0], u)} strokeWidth={2.1} /><span style={{ flex: 1, whiteSpace: "nowrap" }}><span style={{ display: "block", fontSize: 26, fontWeight: 600, letterSpacing: "-0.02em", lineHeight: 1.15 }}>{r}</span><span style={{ fontSize: 22, color: doux }}>{c}</span></span>{i > 2 && u > 0 ? <span style={{ opacity: u, transform: `translateX(${(1 - u) * 14}px)` }}><Etat ton="ambre" taille={21}>Proposée</Etat></span> : null}<Montant valeur={m} unite="€" taille={27} couleur="#55545b" />
           </div>
-          {u > 0 ? <div style={{ position: "absolute", left: -21, top: 27, transform: `scale(${mix(0.3, 1, u)})`, opacity: Math.min(1, u * 2) }}><Coche t={p(f, liens[i] + 10, 9)} taille={42} couleur="#1f8a57" rond /></div> : null}
+          {u > 0 ? <div style={{ position: "absolute", left: -21, top: 27, transform: `scale(${mix(0.3, 1, u)})`, opacity: Math.min(1, u * 2) }}>{i > 2 ? <span style={{ width: 42, height: 42, borderRadius: 21, background: "#fff", boxShadow: "inset 0 0 0 3px #e39a2e", display: "grid", placeItems: "center" }}><Clock3 size={24} color="#b8730f" strokeWidth={2.6} /></span> : <Coche t={p(f, liens[i] + 10, 9)} taille={42} couleur="#1f8a57" rond />}</div> : null}
         </FlouMouvement>); })}
     </Feuille>
   );

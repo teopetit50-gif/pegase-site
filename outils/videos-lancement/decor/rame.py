@@ -57,8 +57,9 @@ def page_carnet(nom, lignes):
     for y in range(190, 1330, 62): g.line((90, y, 930, y), fill=(214, 210, 200), width=2); g.line((1070, y, 1910, y), fill=(214, 210, 200), width=2)
     main = ASSETS / "main.ttf"
     if main.exists():
-        F = ImageFont.truetype(str(main), 250)
-        for (x, y, t) in lignes: g.text((x, y), t, fill=(34, 44, 84), font=F, anchor="ls")
+        # à l'encre foncée, le trait appuyé, les lettres étirées en hauteur : la page est toujours vue de biais
+        F = ImageFont.truetype(str(main), 252); ET = 1.42
+        for (x, y, t) in lignes: q = Image.new("L", (1000, 420), 0); ImageDraw.Draw(q).text((20, 270), t, fill=255, font=F, anchor="ls", stroke_width=4); q = q.resize((1000, int(420 * ET)), Image.LANCZOS); im.paste((9, 11, 30), (x - 20, y - int(270 * ET)), q)
     p = ASSETS / "pages" / f"{nom}.png"; p.parent.mkdir(exist_ok=True); im.save(p); m = bpy.data.materials.new(nom); m.use_nodes = True; n = m.node_tree.nodes; i = n.new("ShaderNodeTexImage"); i.image = bpy.data.images.load(str(p)); m.node_tree.links.new(i.outputs[0], n["Principled BSDF"].inputs["Base Color"]); n["Principled BSDF"].inputs["Roughness"].default_value = .75; return m
 
 def carnet(x, y, z, rot, mat, w=.30, h=.21):
@@ -127,7 +128,7 @@ def soir(s):
         B.COURANT[0] = f"r{k + 1}"; o, zz = rame(dx, dy, z, h, .297, .21, r, 40 + k, encre(m, .297, .076, k)); z += zz
 
 def matin(s):
-    piece(s); plateau(s); portable(s); carnet(-.02, -.085, TOP, -5, page_carnet("carnet-matin", [(120, 480, "Conseiller."), (140, 830, "Vendre."), (120, 1180, "Décider.")])); stylo(.155, -.115, TOP + .001, 74); tasse(.285, .03, TOP, rot=-35)
+    piece(s); plateau(s); portable(s); carnet(-.02, -.085, TOP, -5, page_carnet("carnet-matin", [(74, 430, "Conseiller."), (92, 830, "Vendre."), (80, 1230, "Décider.")])); stylo(.155, -.115, TOP + .001, 74); tasse(.285, .03, TOP, rot=-35)
 
 def tuile(x, y, z, c=.062, e=.011, incl=-7):
     """la tuile du logo, en émail : elle a une épaisseur, un arrondi, un reflet"""

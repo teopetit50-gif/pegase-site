@@ -75,7 +75,7 @@ export const Mur: React.FC = () => {
 const Phrase: React.FC<{ cadre: Cadre; sy: number }> = ({ cadre, sy }) => {
   const f = useF(), X = 960 + (1080 - cadre.x) * cadre.s, Y = 540 + (612 - cadre.y) * cadre.s + sy, w = 392 * cadre.s;
   return (
-    <div style={{ position: "absolute", left: X, top: Y, width: 0, height: 0, fontFamily: INTER, fontWeight: 600, fontSize: 126, letterSpacing: "-0.05em", color: "#25130b", lineHeight: 1 }}>
+    <div style={{ position: "absolute", left: X, top: Y, width: 0, height: 0, fontFamily: INTER, fontWeight: 600, fontSize: 126, letterSpacing: "-0.05em", color: "#25130b", lineHeight: 1, opacity: 1 - q(f, T.envol + 0.15, T.envol + 0.27, lin) /* les feuilles l'ont recouverte : aucune lettre ne reste dans un coin */ }}>
       <Bord de={im(T.tuile) + ms(30)} cote={-1} x={w / 2 + 34}>Confiez-le à</Bord>
       <Bord de={im(T.tuile) + ms(110)} cote={1} x={w / 2 + 30}>Omega.</Bord>
     </div>

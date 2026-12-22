@@ -58,11 +58,12 @@ const Verbe: React.FC<{ de: number; x: number; y: number; taille: number; tuile?
 /** Verbes, fiche, compteur : ils s'effacent quand les cartes partent vers le tableau. */
 const Annexe: React.FC<{ children: React.ReactNode }> = ({ children }) => { const f = useF(), t = q(f, T.board - 0.06, T.board + 0.16, E.doux); return t >= 1 ? null : <div style={{ opacity: 1 - t, filter: t > 0 ? `blur(${t * 34}px)` : undefined }}>{children}</div>; };
 
-/** Poste 1 : la facture. Elle couvre l'écran (elle sort de la 3D), puis on recule en la lisant. */
+/** Poste 1 : la facture. Elle reprend la feuille 3D à la même taille, à la même place (CALE) et avec le même élan, puis on recule en la lisant. */
+const CALE = [0.5, -14];
 const Poste1: React.FC<{ carte: boolean }> = ({ carte }) => {
-  const f = useF(), r = q(f, T.couvre + 0.3, T.couvre + 1.02, E.recul), a = q(f, T.couvre, T.couvre + 0.5, E.doux), s = mix(mix((0.7235 / 0.255) * cadreMur(im(T.couvre)).s, 2.66, a), 1.25, r), sx = mix(960 - 455 * s, 836, r), sy = mix(540 - mix(330, 262, a) * s, -150, r) - 120 * q(f, T.couvre + 0.9, T.couvre + 2.3, E.doux) - (f > im(T.bilan) ? 150 : 0); /* vue de loin, elle laisse de l'air à la lettre du dessous */
+  const f = useF(), r = q(f, T.couvre + 0.3, T.couvre + 1.02, E.recul), a = q(f, T.couvre, T.couvre + 0.5, E.doux), n = Math.max(0, f - im(T.couvre)) * 2, elan = 104 * (1 - Math.exp(-n / 5.2)), s = mix(mix(1.047 * (0.7235 / 0.255) * cadreMur(im(T.couvre)).s, 2.66, a), 1.25, r), sx = mix(960 + CALE[0] - 455 * s, 836, r), sy = mix(540 + CALE[1] + elan - mix(330, 301, a) * s, -150, r) - 120 * q(f, T.couvre + 0.9, T.couvre + 2.3, E.doux) - (f > im(T.bilan) ? 150 : 0); /* vue de loin, elle laisse de l'air à la lettre du dessous */
   return (<>
-    {carte ? <div style={{ position: "absolute", left: 0, top: 0, transformOrigin: "0 0", transform: `translate(${sx}px,${sy}px) scale(${s})` }}><Facture lu={lu} /></div> : null}
+    {carte ? <FlouMouvement vy={(20 * Math.exp(-n / 5.2)) / s} style={{ position: "absolute", left: 0, top: 0, transformOrigin: "0 0", transform: `translate(${sx}px,${sy}px) scale(${s})` }}><Facture lu={lu} /></FlouMouvement> : null}
     <Annexe><Verbe de={im(T.couvre + 0.62)} x={104} y={208} taille={158}>Il lit.</Verbe>
     <div style={{ position: "absolute", left: 104, top: 424 }}><FicheLue de={im(T.couvre + 0.66)} lu={lu.map((x, i) => (i < 2 ? im(T.couvre + 0.86 + i * 0.1) : x))} fini={im(T.couvre + 1.95)} /></div></Annexe>
   </>);
@@ -82,7 +83,7 @@ const Lettre: React.FC = () => {
 const ecrit = (f: number) => Math.min(LONG, Math.max(0, (f - im(T.redige + 0.7)) * (LONG / im(1.04))));
 const ARR = [[0.2, 0.62], [0.36, 0.86], [T.versRange + 0.84 - T.range], [0.48, 1.02]].map((l) => l.map((x) => im(T.range + x)));
 
-const SOIR = "#e9dad2";
+const SOIR = "#efe7e4";
 /** 10,4 → 20,3 s : les quatre postes. */
 export const Travail: React.FC = () => {
   const f = useF(), v = vueA(f), g = f > im(T.bilan), vx = vitesse((x) => vueA(x).x, f) * v.s, vy = vitesse((x) => vueA(x).y, f) * v.s, voit = (i: number, a: number, b: number) => (f >= im(a) && f < im(b)) || g;
@@ -95,7 +96,7 @@ export const Travail: React.FC = () => {
         {voit(1, T.versRapproche, T.versRedige + 0.7) ? <div style={{ position: "absolute", left: POSTE[1][0], top: POSTE[1][1] }}>
           {part(1) ? <div style={{ position: "absolute", left: 46, top: 150 }}><Releve de={im(T.rapproche - 0.12)} liens={liens} accueil={im(T.rapproche + 0.38)} fini={im(T.rapproche + 1.62)} /></div> : null}
           <Annexe><Verbe de={im(T.rapproche + 0.02)} x={1290} y={420} taille={106}>Il rapproche.</Verbe>
-          <div style={{ position: "absolute", left: 1296, top: 574 }}><Compte de={im(T.rapproche + 0.1)} v={4 + liens.reduce((n, x) => n + p(f, x + 5, 12), 0)} sur={12} texte="lignes rapprochées sur 12" /></div></Annexe>
+          <div style={{ position: "absolute", left: 1296, top: 574 }}><Compte de={im(T.rapproche + 0.1)} v={6 + liens.slice(0, 3).reduce((n, x) => n + p(f, x + 5, 12), 0)} sur={12} texte="lignes rapprochées sur 12" /></div></Annexe>
         </div> : null}
         {voit(2, T.versRedige, T.versRange + 0.7) ? <div style={{ position: "absolute", left: POSTE[2][0], top: POSTE[2][1] }}>
           {part(2) ? <div style={{ position: "absolute", left: 838, top: 66, transformOrigin: "0 0", transform: `scale(${K3})`, opacity: g || f < im(T.versRange - 0.1) ? 1 : 0 }}><Deplie de={im(T.versRedige + 0.33)} w={COURRIER.w} h={COURRIER.h}><Courrier de={-99} ecrit={ecrit(f)} joint={im(T.redige + 1.5)} fini={im(T.redige + 1.8)} /></Deplie></div> : null}
@@ -111,6 +112,8 @@ export const Travail: React.FC = () => {
     </FlouMouvement>
     {/* la page sort de la lumière du soir : la teinte de la dernière image 3D s'efface en une demi-seconde */}
     {f < im(T.couvre + 0.6) ? <AbsoluteFill style={{ background: SOIR, mixBlendMode: "multiply", opacity: 1 - q(f, T.couvre + 0.04, T.couvre + 0.58, E.doux) }} /> : null}
+    {/* l'encre photographiée est plus claire que l'encre à l'écran : elle fonce en un quart de seconde */}
+    {f < im(T.couvre + 0.4) ? <AbsoluteFill style={{ background: "#ece4e1", opacity: 0.42 * (1 - q(f, T.couvre, T.couvre + 0.36, E.doux)) }} /> : null}
   </>);
 };
 
