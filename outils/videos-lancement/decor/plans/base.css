@@ -1,0 +1,5 @@
+@font-face{font-family:R;src:url(polices/RethinkSans.woff2);font-weight:400 800}
+@font-face{font-family:S;src:url(polices/InstrumentSerif.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:R;color:#2b2a2c;-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 0}
+svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}

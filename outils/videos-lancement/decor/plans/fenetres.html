@@ -1,0 +1,70 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body{background:transparent}
+.f{width:1000px;height:820px;position:relative;overflow:hidden;border-radius:14px;margin-bottom:40px;font-size:21px;font-weight:500}
+.tete{height:96px;display:flex;align-items:center;padding:0 34px;gap:18px;font-size:34px;font-weight:650;letter-spacing:-.02em}
+.tete svg{width:46px;height:46px}.tete .d{margin-left:auto;display:flex;gap:10px}
+.b{height:44px;border-radius:12px;padding:0 20px;display:grid;place-items:center;font-size:20px;font-weight:600;background:#fff;letter-spacing:0}.b.n{background:#2d2b2e;color:#fff}
+.cote{position:absolute;left:0;top:96px;bottom:0;width:260px;padding:22px 34px}.cote p{height:50px;display:flex;align-items:center;gap:14px;opacity:.75}.cote svg{width:22px;height:22px}
+.g{color:#8b858c}
+.lg{display:flex;justify-content:space-between;align-items:center;height:78px;border-bottom:1.5px solid rgba(60,40,60,.09)}
+</style>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="doc" viewBox="0 0 24 24"><path d="M6 2.5h8l5 5v14H6zM14 2.5v5h5M9.5 12.500h6M9.5 16.500h6"/></symbol>
+<symbol id="msg" viewBox="0 0 24 24"><path d="M3 5.500h18v13H3zM3.500 6l8.500 7 8.500-7"/></symbol>
+<symbol id="bq" viewBox="0 0 24 24"><path d="M3 9.500 12 4l9 5.500zM5 10v8M10 10v8M14 10v8M19 10v8M3 20.500h18"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><path d="M4 5h16v16H4zM4 10h16M8 2.500v4M16 2.500v4"/></symbol>
+<symbol id="dos" viewBox="0 0 24 24"><path d="M3 6h7l2 2.500h9V20H3z"/></symbol>
+<symbol id="tab" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 9.500h18M3 15h18M9 4v16"/></symbol>
+</defs></svg>
+
+<div class="f" id="factures" style="background:#fbede2">
+  <div class="tete" style="color:#c9502c"><svg class="i"><use href="#doc"/></svg><span style="color:#3a2a26">Factures</span><span class="d"><span class="b">Copier</span><span class="b n">Saisir</span></span></div>
+  <div style="position:absolute;left:34px;top:110px;width:520px">
+    <div class="lg"><span>Sté Électra</span><b style="font-weight:650">1 032,48 €</b></div><div class="lg g"><span>Date</span><span>à saisir</span></div><div class="lg g"><span>Compte</span><span>à saisir</span></div><div class="lg g"><span>Échéance</span><span>à saisir</span></div>
+    <div style="margin-top:40px;height:200px;border-radius:16px;background:#fff9f3;border:1.5px solid rgba(120,60,30,.12);padding:26px;color:#8b7a72">Ajouter une note…</div></div>
+  <div class="nappe" data-n="flamme" style="position:absolute;left:590px;top:96px;right:0;bottom:0"></div>
+  <div style="position:absolute;left:668px;top:230px;width:250px;height:350px;background:#fffdfb;border-radius:6px;transform:rotate(-4deg);box-shadow:0 30px 60px rgba(120,30,10,.28);padding:28px 26px"><b style="font-size:24px">Facture 8841</b><p class="g" style="margin-top:6px;font-size:17px">Sté Électra</p><p style="margin-top:170px;font-size:29px;font-weight:650;letter-spacing:-.02em">1 032,48 €</p></div>
+</div>
+
+<div class="f" id="messages" style="background:#f3f6fb">
+  <div class="cote" style="background:#e9eff8;top:0;padding-top:138px"><p><svg class="i"><use href="#msg"/></svg>Reçus</p><p><svg class="i"><use href="#doc"/></svg>Brouillons</p><p><svg class="i"><use href="#dos"/></svg>Dossiers</p></div>
+  <div class="tete" style="color:#3a62c4;position:relative"><svg class="i"><use href="#msg"/></svg><span style="color:#26304a">Messages</span></div>
+  <div style="position:absolute;left:462px;top:26px;background:#fff;border-radius:26px;padding:18px 28px;font-size:23px;line-height:1.35;box-shadow:0 2px 8px rgba(40,70,140,.08)">Avez-vous un prix pour nos 40 prises ?</div>
+  <div style="position:absolute;left:320px;top:150px;width:600px;line-height:1.65;color:#59627a"><b style="color:#26304a;font-weight:650">Atelier Bertin</b><br>Le message attend une réponse.</div>
+  <div style="position:absolute;left:320px;right:50px;bottom:50px;height:150px;border-radius:20px;background:#fff;border:1.5px solid rgba(60,90,160,.14);padding:26px 30px;color:#98a1b8">Écrire une réponse…</div>
+</div>
+
+<div class="f" id="banque" style="background:#fdf1ea">
+  <div class="tete" style="color:#e0452b"><svg class="i"><use href="#bq"/></svg><span style="color:#38211c">Banque</span><span style="width:420px;height:46px;border-radius:23px;background:#fff;margin-left:70px;border:1.5px solid rgba(160,60,30,.12)"></span></div>
+  <div class="nappe" data-n="braise" style="position:absolute;left:0;top:96px;right:0;height:310px"></div>
+  <div style="position:absolute;left:44px;top:250px;color:#fff;font-size:30px;font-weight:600">Relevé du mois<br><span style="font-size:21px;opacity:.85">trois lignes à rapprocher</span></div>
+  <div style="position:absolute;left:44px;right:44px;top:424px;font-size:24px"><div class="lg"><span>PRLV STE ELECTRA</span><b style="font-weight:650">− 1 032,48</b></div><div class="lg"><span>VIR ATELIER BERTIN</span><b style="font-weight:650">+ 1 240,00</b></div><div class="lg"><span>VIR LEMAIRE SAS</span><b style="font-weight:650">+ 684,00</b></div></div>
+</div>
+
+<div class="f" id="agenda" style="background:#e4e2f5">
+  <div class="cote"><p style="font-weight:650;opacity:1">Ce mois-ci</p><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:12px 0;font-size:15px;color:#77728f;margin-top:8px" id="mois"></div></div>
+  <div class="tete" style="color:#4a4bd6"><svg class="i"><use href="#cal"/></svg><span style="color:#2a2848">Agenda</span><span class="d"><span class="b">Jour</span><span class="b">Semaine</span></span></div>
+  <div style="position:absolute;left:290px;right:30px;top:104px;bottom:0;border-radius:16px 16px 0 0;background:#efedfb;border:1.5px solid rgba(80,70,160,.14)">
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);height:62px;align-items:center;text-align:center;font-size:17px;color:#6d6890;border-bottom:1.5px solid rgba(80,70,160,.14)"><span>Lun.</span><span>Mar.</span><span>Mer.</span><span>Jeu.</span><span>Ven.</span></div>
+    <div style="position:absolute;top:0;bottom:0;left:20%;width:60%;border:solid rgba(80,70,160,.14);border-width:0 1.5px"></div><div style="position:absolute;top:0;bottom:0;left:40%;width:20%;border:solid rgba(80,70,160,.14);border-width:0 1.5px"></div>
+    <div style="position:absolute;left:1%;width:18%;top:78px;height:120px;background:#f2b632;border-radius:8px"></div><div style="position:absolute;left:81%;width:18%;top:110px;height:190px;background:#5a55ea;border-radius:8px"></div><div style="position:absolute;left:41%;width:18%;top:240px;height:160px;background:#4b8df0;border-radius:8px"></div><div style="position:absolute;left:21%;width:18%;top:420px;height:120px;background:#ef7a56;border-radius:8px"></div><div style="position:absolute;left:61%;width:18%;top:470px;height:150px;background:#f2b632;border-radius:8px"></div></div>
+</div>
+
+<div class="f" id="dossiers" style="background:#9a62b0">
+  <div class="tete" style="color:#fff"><svg class="i"><use href="#dos"/></svg><span>Dossiers</span><span style="width:430px;height:42px;border-radius:12px;background:rgba(255,255,255,.26);margin-left:60px"></span></div>
+  <div style="position:absolute;left:34px;right:20px;top:96px;bottom:20px;background:#451c50;border-radius:12px;color:#e9d9ee"><div style="position:absolute;left:0;top:0;bottom:0;width:290px;border-right:1.5px solid rgba(255,255,255,.12);padding:26px 30px;line-height:2.5"><b style="color:#fff;font-size:24px">Clients</b><br>Atelier Bertin<br>Lemaire SAS<br><span style="opacity:.6">Sans dossier</span></div>
+  <div style="position:absolute;left:326px;top:26px;right:30px;line-height:2.5"><b style="color:#fff;font-size:24px">À classer</b><br>Facture 8841<br>Demande de 40 prises<br>Relevé du mois</div></div>
+</div>
+
+<div class="f" id="tableau" style="background:#4c5fc4">
+  <div class="tete" style="color:#fff"><svg class="i"><use href="#tab"/></svg><span>Tableau</span></div>
+  <div style="position:absolute;left:24px;right:24px;top:96px;bottom:24px;border-radius:12px;background:#33438f;overflow:hidden" id="cases"></div>
+</div>
+<script type="module">
+import { nappe, NAPPES } from "./matiere.js";
+document.querySelector("#mois").innerHTML = Array.from({ length: 35 }, (_, i) => `<span style="text-align:center">${i < 1 || i > 31 ? "" : i}</span>`).join("");
+document.querySelector("#cases").innerHTML = Array.from({ length: 48 }, (_, i) => { const x = i % 4, y = Math.floor(i / 4); return `<div style="position:absolute;left:${x * 25}%;top:${y * 58}px;width:25%;height:58px;border:solid rgba(255,255,255,.12);border-width:0 1.500px 1.500px 0;padding:18px 20px"><div style="height:14px;border-radius:7px;width:${[70, 45, 60, 35][(x * 3 + y * 5) % 4]}%;background:rgba(255,255,255,${x === 0 ? .5 : .22})"></div></div>`; }).join("");
+for (const e of document.querySelectorAll(".nappe")) { const c = nappe(e.offsetWidth, e.offsetHeight, NAPPES[e.dataset.n]); e.append(c); }
+await document.fonts.ready; window.pret = true;
+</script>

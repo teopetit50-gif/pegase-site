@@ -1,0 +1,101 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body{width:1920px;height:1080px;overflow:hidden;position:relative;background:#f6f4f2}
+canvas.p{position:absolute;inset:0}
+.t{position:absolute;font-size:49px;font-weight:560;letter-spacing:-.022em;line-height:1.22;white-space:nowrap;color:#2d2b2d}
+.t.c{left:0;right:0;text-align:center}
+body>div{position:absolute}
+</style><body></body>
+<script type="module">
+import { nappe, NAPPES, trame, surQuad, verre } from "./matiere.js";
+const N = new URLSearchParams(location.search).get("plan"), B = document.body, W = 1920, H = 1080;
+const toile = () => { const c = document.createElement("canvas"); c.width = W; c.height = H; c.className = "p"; B.append(c); return c.getContext("2d"); };
+const el = (h, s = "", c = "") => { const d = document.createElement("div"); d.className = c; d.style.cssText = s; d.innerHTML = h; B.append(d); return d; };
+const image = s => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = s; });
+const ic = (n, c, t = 20) => `<svg class="i" viewBox="0 0 24 24" style="width:${t}px;height:${t}px;color:${c};flex:none">${{ doc: '<path d="M6 2.5h8l5 5v14H6zM14 2.5v5h5M9.5 12.500h6M9.5 16.500h6"/>', msg: '<path d="M3 5.500h18v13H3zM3.500 6l8.500 7 8.500-7"/>', bq: '<path d="M3 9.500 12 4l9 5.500zM5 10v8M10 10v8M14 10v8M19 10v8M3 20.500h18"/>', cal: '<path d="M4 5h16v16H4zM4 10h16M8 2.500v4M16 2.500v4"/>', dos: '<path d="M3 6h7l2 2.500h9V20H3z"/>', g: '<path d="M15 5l-7 7 7 7"/>', d: '<path d="M9 5l7 7-7 7"/>', cr: '<path d="M4 20l1-5L16 4l4 4L9 19z"/>' }[n]}</svg>`;
+const fond = q => B.append(Object.assign(nappe(W, H, q), { className: "p" }));
+await document.fonts.load("560 49px R"); await document.fonts.load("40px S");
+const F = {}; for (const n of ["factures", "messages", "banque", "agenda", "dossiers", "tableau"]) F[n] = await image(`fenetres/${n}.png`);
+
+const PLANS = {
+  // les fenêtres de travail, une pile de vitres qui s'éloigne
+  vitres() {
+    const X = toile(); X.fillStyle = "#f6f4f2"; X.fillRect(0, 0, W, H);
+    const T = { factures: ["#fbeadd", "#f3cdb4", .5, .86], messages: ["#f7f9fd", "#e9eef6", .34, .42], banque: ["#fdf3ec", "#efe6e0", .5, .9], agenda: ["#f8f7fd", "#eeecf8", .32, .5], dossiers: ["#8a4fa3", "#a56fc0", .55, .86], tableau: ["#4c5fc4", "#6d80dd", .5, .84] };
+    const suite = ["banque", "dossiers", "agenda", "factures", "messages", "agenda", "banque", "tableau", "messages", "factures", "agenda", "banque", "dossiers", "messages", "factures"], n = suite.length, w = 344, h = 290, pente = .225;
+    let x = 1330, y = 92; const pas = [0, 58, 74, 88, 72, 50, 78, 82, 64, 80, 74, 62, 84, 70, 66];
+    verre(X, W, H, suite.map((s, i) => { x -= pas[i]; y += pas[i] * .455; const [teinte, tranche, voile, face] = T[s]; return { img: F[s], x, y, teinte, tranche, voile, face }; }), { w, h, pente, ep: 9, flou: 8 });
+    el("Vos équipes ont un métier. Ce n’est pas celui-là.", "top:962px", "t c");
+  },
+  // les mêmes fenêtres, ramenées à une bande chacune
+  bandes() {
+    const L = 700, x = (W - L) / 2, B_ = [["factures", 122, -4, "#f3d9cb"], ["messages", 96, 0, "#d5dff2"], ["banque", 92, 0, "#f3cfc0"], ["agenda", 138, -4, "#cfcdec"], ["dossiers", 128, -4, "#a56bbb"]]; let y = (H - 122 - 96 - 92 - 138 - 128 - 4 * 23) / 2;
+    for (const [n, h, dec, bord] of B_) { el(`<div style="position:absolute;inset:4px;border-radius:7px;overflow:hidden"><img src="fenetres/${n}.png" style="width:${L - 8}px;position:absolute;top:${dec}px"></div>`, `left:${x}px;top:${y}px;width:${L}px;height:${h}px;border-radius:10px;background:${bord};box-shadow:0 0 0 1.500px rgba(255,255,255,.8),0 6px 16px rgba(110,80,140,.16),0 1px 3px rgba(80,50,110,.14)`); y += h + 23; }
+  },
+  // la matinée : cinq lignes, et les quatre verbes à la place des heures
+  matinee() {
+    fond({ fond: "#f6f4f2", graine: 1.2, torsion: .05, exposant: 2, foyers: [[.0, .5, .34, "#fbe2d8", 1.1, .8], [.5, .5, .5, "#f6f4f2", 1.8, 1.1], [1, .95, .4, "#fbd8c8", 1.2, .9], [1, .1, .3, "#faece6", 1, .9], [.12, 0, .3, "#f7f3f0", 1, 1.3]] });
+    const x = 456, y = 96, w = 1008, h = 888; el("", `left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:14px;background:linear-gradient(115deg,rgba(251,232,226,.75),rgba(249,244,241,.85) 45%,rgba(248,240,236,.7));border:1.500px solid rgba(244,176,160,.6);box-shadow:0 24px 70px rgba(200,110,80,.09),0 0 24px rgba(180,190,240,.16)`);
+    const g = x + 150;
+    el(`${ic("g", "#2d2b2d", 22)}${ic("d", "#2d2b2d", 22)}<span style="width:46px;height:46px;border-radius:23px;background:#ece3df;display:grid;place-items:center">${ic("cal", "#2d2b2d", 22)}</span><span style="display:flex;background:#e9dfdb;border-radius:23px;height:46px;align-items:center;font-size:20px;font-weight:560"><span style="background:#fbf3f0;border-radius:23px;padding:0 20px;height:46px;display:grid;place-items:center;box-shadow:0 1px 3px rgba(80,40,30,.12)">Jour</span><span style="padding:0 20px;color:#6f6664">Semaine</span></span><span style="font-family:S;font-size:46px;letter-spacing:-.02em;margin-left:6px">Ce matin</span>`, `left:${x + 74}px;top:${y + 50}px;display:flex;align-items:center;gap:14px`);
+    el([["Factures", "#b97be6"], ["Banque", "#6b93f0"], ["Réponses", "#5a50c8"], ["Dossiers", "#6cc6dc"]].map(([t, c]) => `<span style="background:rgba(255,255,255,.85);border-radius:8px;height:36px;padding:0 14px;display:flex;align-items:center;gap:9px;font-size:18px;font-weight:520;box-shadow:0 0 0 1px rgba(120,70,60,.07)"><i style="width:9px;height:9px;border-radius:5px;background:${c}"></i>${t}</span>`).join(""), `left:${g}px;top:${y + 126}px;display:flex;gap:9px`);
+    const L = [["Il lit", 210, 112, "#bf7be8", "#f4e9fb", "doc", "Facture Sté Électra, lue et vérifiée.", "1 032,48 €"], ["Il rapproche", 352, 112, "#6f97f2", "#e9effc", "bq", "Prélèvement Sté Électra, rapproché de la facture 8841.", "− 1 032,48 €"], ["", 474, 80, "#f2704e", "#f9dfd8", "bq", "Virement Atelier Bertin, rapproché.", "+ 1 240,00 €"], ["Il rédige", 584, 98, "#5b4fc4", "#eae5fa", "msg", "Réponse à Atelier Bertin pour ses 40 prises, prête à valider.", ""], ["Il range", 712, 82, "#77cbe0", "#e6f4f7", "dos", "Demande d’Atelier Bertin, classée dans son dossier.", ""]];
+    for (const [v, dy, hh, c, fo, i, t, d] of L) {
+      if (v) { el("", `left:${g}px;top:${y + dy - 13}px;width:${w - 190}px;height:1.500px;background:rgba(90,60,60,.11)`); el(v, `left:${x + 20}px;width:112px;text-align:right;top:${y + dy - 1}px;font-size:18px;font-weight:540;color:#4a4345`); }
+      el(`<span style="display:flex;align-items:center;gap:10px">${ic(i, c, 21)}${t}</span><span style="color:#9a9198;font-size:18px">${d}</span>`, `left:${g}px;top:${y + dy + 4}px;width:${w - 190}px;height:${hh}px;background:${fo};border-left:12px solid ${c};border-radius:3px;padding:17px 18px;display:flex;justify-content:space-between;align-items:flex-start;font-size:20.500px;font-weight:530;letter-spacing:-.008em;box-shadow:0 3px 5px rgba(90,60,120,.13),0 0 0 1px ${c}22`); }
+    el("Ce qui prenait<br>la journée", "left:92px;top:480px", "t"); el("est fait avant<br>qu’elle<br>commence.", "left:1556px;top:450px", "t");
+  },
+  // les jours qui se posent à plat, et une porte ouverte
+  porte() {
+    fond({ fond: "#ecebee", graine: 2, torsion: .05, exposant: 2, foyers: [[.5, .2, .5, "#f4eae6", 1.2, 1.3], [.02, .95, .5, "#e2e7f4", 1.2, 1.2], [1, .85, .5, "#e3e9f5", 1.2, 1.2], [.02, .1, .35, "#ebe8ee", 1], [1, .1, .35, "#ece8ee", 1]] });
+    el("", "left:852px;top:52px;width:216px;height:292px;border-radius:112px 112px 6px 6px;background:#fff;filter:blur(20px);opacity:.95");
+    const P = el("", "left:862px;top:62px;width:196px;height:272px;border-radius:98px 98px 3px 3px;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.9)"); P.append(nappe(196, 272, NAPPES.porte));
+    for (const [n, x0, x1, y0, x2, x3, y1] of [["d", 806, 1114, 384, 1176, 744, 450], ["c", 730, 1190, 494, 1278, 642, 590], ["b", 642, 1278, 652, 1408, 512, 786], ["a", 516, 1404, 838, 1576, 344, 1028]]) {
+      const q = [[x0, y0], [x1, y0], [x2, y1], [x3, y1]]; const o = el("", `left:0;top:0;width:1200px;height:760px;transform-origin:0 0;transform:${surQuad(1200, 760, q.map(([a, b]) => [a, b + 9]))};background:#8fb4e2;filter:blur(9px);opacity:.5`);
+      const s = el("", `left:0;top:0;width:1200px;height:760px;transform-origin:0 0;transform:${surQuad(1200, 760, q)};border-radius:14px;overflow:hidden`); s.append(nappe(1200, 760, NAPPES[n])); s.insertAdjacentHTML("beforeend", `<div style="position:absolute;inset:0;border-radius:14px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.65),inset 0 -9px 0 rgba(255,255,255,.35)"></div>`); }
+    el("Il leur reste", "right:1120px;top:176px", "t"); el("l’essentiel.", "left:1120px;top:176px", "t");
+  },
+  // le cube, et une coche faite de points
+  accord() {
+    fond(NAPPES.ciel);
+    const V = { a: [214, 330], b: [642, 208], c: [960, 392], d: [952, 764], e: [506, 914], f: [214, 700], g: [508, 552] }, tour = ["a", "b", "c", "d", "e", "f"], n = nappe(800, 760, NAPPES.cube), X = toile();
+    const forme = (C, k) => { C.beginPath(); k.forEach((p, i) => C[i ? "lineTo" : "moveTo"](...V[p])); C.closePath(); };
+    const M = document.createElement("canvas"); M.width = W; M.height = H; const Y = M.getContext("2d"); forme(Y, tour); Y.fill(); Y.globalCompositeOperation = "source-in"; Y.drawImage(n, 190, 190); Y.globalCompositeOperation = "source-atop";
+    // les trois faces, à peine distinctes
+    let gr = Y.createLinearGradient(508, 552, 960, 560); gr.addColorStop(0, "rgba(58,80,232,.55)"); gr.addColorStop(1, "rgba(96,160,246,.12)"); Y.fillStyle = gr; forme(Y, ["g", "c", "d", "e"]); Y.fill(); gr = Y.createLinearGradient(600, 210, 620, 560); gr.addColorStop(0, "rgba(120,170,240,.38)"); gr.addColorStop(1, "rgba(90,110,235,0)"); Y.fillStyle = gr; forme(Y, ["a", "b", "c", "g"]); Y.fill();
+    X.save(); X.filter = "blur(26px)"; X.globalAlpha = .55; X.drawImage(M, 0, 0); X.filter = "blur(8px)"; X.globalAlpha = 1; X.drawImage(M, 0, 0); X.restore();
+    X.save(); X.lineWidth = 2; X.strokeStyle = "rgba(255,255,255,.13)"; X.filter = "blur(1px)"; X.beginPath(); X.moveTo(...V.a); X.lineTo(...V.g); X.lineTo(...V.c); X.moveTo(...V.g); X.lineTo(...V.e); X.stroke(); X.restore();
+    // la coche : une médaille épaisse, en points, tournée comme la face de droite
+    const Z = toile(), R = 98, ep = 34, lac = .52, tan = -.2, cx = 742, cy = 672, pt = (x, y, z, a, r = 1.15) => { const X1 = x * Math.cos(lac) + z * Math.sin(lac), Z1 = -x * Math.sin(lac) + z * Math.cos(lac), Y1 = y * Math.cos(tan) - Z1 * Math.sin(tan); Z.globalAlpha = a; Z.beginPath(); Z.arc(cx + X1, cy + Y1, r, 0, 7); Z.fill(); };
+    const seg = (x, y, [ax, ay], [bx, by]) => { const t = Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2))); return Math.hypot(x - ax - t * (bx - ax), y - ay - t * (by - ay)); }, co = [[-40, 2], [-12, 32], [44, -32]], dist = (x, y) => Math.min(seg(x, y, co[0], co[1]), seg(x, y, co[1], co[2])); Z.fillStyle = "#fff";
+    for (let y = -R; y <= R; y += 4.2) for (let x = -R; x <= R; x += 4.2) { const r = Math.hypot(x, y), k = dist(x, y); if (r > R - 2) continue; const lu = .5 + .5 * (-x * .5 - y * .8) / R; if (k < 11) pt(x, y, ep / 2 + 9, .98, 1.55); else pt(x, y, ep / 2, .16 + .24 * lu); }
+    for (let a = 0; a < 360; a += 1.7) { const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180), vu = -.487 * c - .199 * s > -.02; pt(c * R, s * R, ep / 2, .8); pt(c * (R - 11), s * (R - 11), ep / 2, .34); if (vu) for (let z = -ep / 2; z < ep / 2; z += 4.4) pt(c * R, s * R, z, .22 + .3 * Math.max(0, -s)); if (vu) pt(c * R, s * R, -ep / 2, .62); }
+    X.fillStyle = "#fff"; for (const k in V) { X.beginPath(); X.arc(...V[k], 7, 0, 7); X.fill(); }
+    el("Rien ne part<br>sans votre accord.", "left:1096px;top:474px;font-size:52px", "t");
+  },
+  // l'écran de l'ordinateur posé sur le bureau (texture du décor 3D)
+  ecran() { B.append(Object.assign(nappe(W, H, { fond: "#f6b36a", graine: 2.4, torsion: .09, exposant: 1.8, foyers: [[.5, .45, .3, "#ef6a2a", 1.8, 1.5], [.5, .75, .2, "#f39a3c", 1.2, 1.6], [.08, .3, .3, "#fbe3b8", 1.3], [.95, .4, .3, "#fbdcae", 1.3], [.1, .95, .25, "#fdf0d8", 1.2, 1.6], [.9, .95, .25, "#fbe6c8", 1.2, 1.6], [.3, .02, .2, "#f7c078", 1], [.8, .02, .2, "#f3a65c", 1]] }), { className: "p" })); el(`<span style="width:170px;height:170px;background:#fff;-webkit-mask:url(omega-blanc.png) center/contain no-repeat"></span><span style="font-size:176px;font-weight:600;letter-spacing:-.035em;color:#fff">Omega</span>`, "left:0;right:0;top:432px;display:flex;justify-content:center;align-items:center;gap:40px"); },
+  // la phrase, seule
+  phrase() { fond(NAPPES.ciel); el("Vos équipes font leur métier.<br>Omega fait le reste.", "top:466px;font-size:68px;line-height:1.2", "t c"); },
+  // la fin : l'escalier, le nom
+  fin() {
+    B.append(Object.assign(nappe(W, H, { fond: "#fdf7f5", graine: 3.3, torsion: .05, foyers: [[.5, 0, .5, "#fefefe", 1.5], [.1, .5, .4, "#fdf1f0", 1], [.9, .55, .4, "#fdf0f1", 1], [.1, 1, .4, "#fbdccd", 1.2], [.9, 1, .4, "#fbd9cb", 1.2], [.5, .8, .4, "#fdeee6", 1]] }), { className: "p" }));
+    const X = toile(), n = 15, z = i => 1 + .105 * i + .0055 * i * i, larg = i => 1150 / z(i), bord = i => 1012 - 104 * (1 - .872 ** i) / .128;
+    const tapis = (C, x, w) => { const g = C.createLinearGradient(x, 0, x + w, 0); for (const [k, c] of [[0, "#fbf3e6"], [.055, "#fbf0de"], [.085, "#efb02f"], [.12, "#eea312"], [.19, "#ee8a22"], [.29, "#ee6229"], [.5, "#ef4a1b"]]) { g.addColorStop(k, c); g.addColorStop(1 - k, c); } return g; };
+    for (let i = n; i >= -1; i--) {
+      const l = larg(i), x = 960 - l / 2, y = bord(i), l1 = larg(i + 1), x1 = 960 - l1 / 2, y1 = bord(i + 1), fond = y1 + (.6 + .02 * Math.max(0, i)) * (y - y1), bas = i > -1 ? bord(i - 1) - (bord(i - 1) - y) * (1 - (.6 + .02 * (i - 1))) : H + 90, a = Math.max(0, Math.min(1, 1.12 - (i / n) ** 1.25));
+      const T = document.createElement("canvas"); T.width = W; T.height = H; const C = T.getContext("2d");
+      // le dessus de la marche : le tapis y file vers le fond, voilé de lumière
+      const D = document.createElement("canvas"); D.width = 1200; D.height = 1; const d = D.getContext("2d"); d.fillStyle = tapis(d, 0, 1200); d.fillRect(0, 0, 1200, 1);
+      for (let k = Math.floor(fond); k < y; k++) { const q = (k - fond) / (y - fond), u = l1 + (l - l1) * q; C.drawImage(D, 960 - u / 2, k, u, 1.6); } C.globalCompositeOperation = "source-atop"; C.fillStyle = "rgba(255,247,236,.30)"; C.fillRect(0, 0, W, H); C.globalCompositeOperation = "source-over";
+      // la contremarche
+      C.fillStyle = tapis(C, x, l); C.fillRect(x, y, l, bas - y + 1); const o = C.createLinearGradient(0, y, 0, bas); o.addColorStop(0, "rgba(255,255,255,.12)"); o.addColorStop(.35, "rgba(255,255,255,0)"); o.addColorStop(1, "rgba(214,120,40,.07)"); C.fillStyle = o; C.fillRect(x, y, l, bas - y + 1); C.fillStyle = "rgba(255,252,246,.6)"; C.fillRect(x, y - 1, l, 2);
+      X.globalAlpha = a; X.drawImage(T, 0, 0);
+    }
+    const vo = X.createLinearGradient(0, 330, 0, 900); vo.addColorStop(0, "rgba(254,250,248,.72)"); vo.addColorStop(.5, "rgba(254,246,242,.22)"); vo.addColorStop(1, "rgba(254,246,242,0)"); X.globalAlpha = 1; X.fillStyle = vo; X.fillRect(0, 0, W, H);
+    el(`<span style="width:78px;height:78px;background:#ee5a2c;-webkit-mask:url(omega-blanc.png) center/contain no-repeat"></span><span style="font-size:76px;font-weight:600;letter-spacing:-.035em;color:#ee5a2c">Omega</span>`, "left:0;right:0;top:284px;display:flex;justify-content:center;align-items:center;gap:20px");
+    el("Réserver un appel", "top:811px;color:#fff;font-size:52px", "t c"); el("omegaai.fr", "top:917px;color:#fff;font-size:35px;font-weight:500", "t c");
+  },
+};
+PLANS[N](); await document.fonts.ready; await Promise.all([...document.images].map(i => i.decode())); window.pret = true;
+</script>
