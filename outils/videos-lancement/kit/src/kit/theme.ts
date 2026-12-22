@@ -6,7 +6,8 @@ import { Easing, interpolate, Sequence, staticFile, useCurrentFrame, useVideoCon
  * LA CHARTE EST CELLE DES VIDÉOS DE RÉFÉRENCE, relevée au pixel (sources 1080p). Ce n'est PAS celle du site d'Omega.
  * D'Omega, il ne reste que le nom, le symbole et le contenu.
  */
-const police = (family: string, fichier: string, weight: string, plus: object = {}) => loadFont({ family, url: staticFile(`polices/${fichier}.woff2`), weight, ...plus });
+const enCours: Promise<unknown>[] = [];
+const police = (family: string, fichier: string, weight: string, plus: object = {}) => { enCours.push(loadFont({ family, url: staticFile(`polices/${fichier}.woff2`), weight, ...plus })); };
 police("Inter", "Inter", "100 900");
 police("Geist", "Geist", "100 900");
 police("Geist Mono", "GeistMono", "100 900");
@@ -14,6 +15,8 @@ police("Noto Serif Display", "NotoSerifDisplay-Italic", "100 900", { style: "ita
 police("Departure Mono", "DepartureMono", "400");
 for (const w of ["400", "500", "600", "700"]) police("Fira Sans", `FiraSans-${w}`, w);
 for (const w of ["500", "700"]) police("Fira Mono", `FiraMono-${w}`, w);
+
+/** Résolue quand toutes les polices sont prêtes : à attendre avant de mesurer un texte. */ export const policesPretes = Promise.all(enCours);
 
 export const INTER = "'Inter', sans-serif";
 export const GEIST = "'Geist', sans-serif";
