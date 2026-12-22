@@ -33,14 +33,14 @@ export const Bureau: React.FC<{
   return (<AbsoluteFill style={{ overflow: "hidden", background: "#7d93a3" }}>{Array.from({ length: n }, (_, i) => {
     const c = n === 1 ? c0 : vue(t + (i / (n - 1) - 0.5) * 0.022), k = 1 + (c.s - 1) * 0.42, cx = c.x + 960 * c.s - 960, cy = c.y + 540 * c.s - 540;
     const ciel: React.CSSProperties = { position: "absolute", left: "-6%", top: "-10%", width: "112%", height: "112%", objectFit: "cover", transform: `translate(${cx * 0.42 + derive}px,${cy * 0.42 + monte * 0.3}px) scale(${k})` };
-    const sol: React.CSSProperties = { position: "absolute", left: c.x, top: c.y + monte, width: 1920 * c.s, height: 1080 * c.s };
+    const sol: React.CSSProperties = { position: "absolute", left: 0, top: 0, width: 1920, height: 1080, transformOrigin: "0 0", transform: `translate(${c.x}px,${c.y + monte}px) scale(${c.s})` };   // jamais left/top : le navigateur les arrondit au pixel et la dérive lente saccade
     return (<AbsoluteFill key={i} style={{ opacity: 1 / (i + 1) }}>
       {heures.map(([h, o]) => (o > 0 ? <Img key={h} src={src(`ciel-${h}`)} style={{ ...ciel, opacity: o }} /> : null))}
       {derriere}
       {heures.map(([h, o]) => (o > 0 ? <React.Fragment key={h}><Img src={src(`${cam}-${h}`)} style={{ ...sol, opacity: o }} />{suffixe(h) ? <Img src={src(`${cam}-${h}${suffixe(h)}`)} style={{ ...sol, opacity: o * borne(force(h)) }} /> : null}</React.Fragment> : null))}
       {lampe > 0 ? <Halo x={c.x + lx * 1920 * c.s} y={c.y + monte + ly * 1080 * c.s} r={(cam === "A" ? 210 : 470) * c.s} o={0.62 * lampe} c="255,196,128" /> : null}
       {ecran > 0 ? <Halo x={c.x + (e.x + e.w / 2) * 1920 * c.s} y={c.y + monte + (e.y + e.h / 2) * 1080 * c.s} r={(cam === "A" ? 190 : 520) * c.s} o={0.5 * ecran} c="255,226,205" /> : null}
-      {surEcran ? <div style={{ position: "absolute", left: c.x + e.x * 1920 * c.s, top: c.y + monte + e.y * 1080 * c.s, width: e.w * 1920 * c.s, height: e.h * 1080 * c.s, overflow: "hidden", borderRadius: 2.2 * c.s }}><div style={{ width: 1000, height: 625, transformOrigin: "0 0", transform: `scale(${(e.w * 1920 * c.s) / 1000},${(e.h * 1080 * c.s) / 625})`, position: "relative" }}>{surEcran}</div></div> : null}
+      {surEcran ? <div style={{ position: "absolute", left: 0, top: 0, width: 1000, height: 625, overflow: "hidden", borderRadius: 8, transformOrigin: "0 0", transform: `translate(${c.x + e.x * 1920 * c.s}px,${c.y + monte + e.y * 1080 * c.s}px) scale(${(e.w * 1920 * c.s) / 1000},${(e.h * 1080 * c.s) / 625})` }}>{surEcran}</div> : null}
     </AbsoluteFill>);
   })}</AbsoluteFill>);
 };

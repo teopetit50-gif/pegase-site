@@ -88,7 +88,7 @@ export const Matin: React.FC = () => {
     <Phrase txt="8 h. Tout est prêt." x={150} y={232} taille={138} {...GT} couleur="#14181f" anim={puis(entre(t, T.huit, { cad: 0.02, d: 0.46, dy: 0.55 }), sort(t, T.tableau - 0.06, { cad: 0.005, d: 0.2 }))} />
     {rouge > 0 ? <AbsoluteFill style={{ background: a, opacity: rouge }} /> : null}
     {lettres < 1 ? <Phrase txt="ERX" x={f.x + f.w / 2} ancre="c" y={f.y + f.h / 2} taille={TC1 * 0.82 * poussee(T.ouvre) * (1 + lettres * 0.8)} {...GT} couleur="#fff" anim={(i) => ({ o: 1 - lettres, x: (i - 1) * lettres * 0.5, flou: lettres * 0.12 })} /> : null}
-    {t >= T.tableau ? <div style={{ position: "absolute", inset: 0, perspective: 2200 }}><div style={{ position: "absolute", left: 0, top: 0, transformOrigin: "0 0", transform: `translate(${v.x}px,${v.y}px) scale(${v.s}) rotateX(${bascule}deg)`, filter: flouV(vit * 0.3) }}>
+    {t >= T.tableau ? <div style={{ position: "absolute", inset: 0, perspective: 2200 }}><div style={{ position: "absolute", left: 0, top: 0, transformOrigin: "0 0", transform: `translate(${v.x}px,${v.y}px) scale(${v.s}) rotateX(${bascule}deg)`, filter: flouV(Math.min(6, vit * 0.11)) }}>
       {t < T.revele ? <div style={{ position: "absolute", left: -18, top: -18 }}><Verre w={TW + 36} h={TH + 36} bord={18} r={30}><Tableau /></Verre></div> : <div style={{ position: "absolute", left: -TX, top: -TY }}><Logiciel /></div>}</div></div> : null}
     <Pointeur cles={[[T.macro + 0.02, 1500, 1130], [T.macro + 0.62, clic[0] + 40, clic[1] + 60], [T.clic - 0.12, clic[0], clic[1]], [T.clic + 0.2, clic[0] + 1, clic[1] + 2], [T.revele - 0.02, 2010, clic[1] + 150]]} de={T.macro + 0.02} a={T.revele} clics={[T.clic]} taille={74} rAnneau={60} />
     <Regle />
@@ -114,7 +114,7 @@ export const Fin: React.FC = () => {
   return (<AbsoluteFill>
     <Arriere heures={[["aube", 1]]} zoom={1.12 + (T.range - T.tableau) * 0.004} voile={0.1} />
     <AbsoluteFill style={{ opacity: net }}><Bureau t={t} vue={vueJour} heures={[["jour", 1]]} derive={26 - (t - T.range) * 9} /></AbsoluteFill>
-    {u < 1 ? <div style={{ position: "absolute", left: k("x"), top: k("y") + arc, width: FW, height: FHH, transformOrigin: "0 0", transform: `scale(${k("w") / FW},${k("h") / FHH})` }}><Logiciel /></div> : <div style={{ position: "absolute", left: d.x, top: d.y, width: d.w, height: d.h, overflow: "hidden", borderRadius: 2 }}><div style={{ width: FW, height: FHH, transformOrigin: "0 0", transform: `scale(${d.w / FW},${d.h / FHH})` }}><Logiciel /></div></div>}
+    {u < 1 ? <div style={{ position: "absolute", left: 0, top: 0, width: FW, height: FHH, transformOrigin: "0 0", transform: `translate(${k("x")}px,${k("y") + arc}px) scale(${k("w") / FW},${k("h") / FHH})` }}><Logiciel /></div> : <div style={{ position: "absolute", left: 0, top: 0, width: FW, height: FHH, overflow: "hidden", borderRadius: 18, transformOrigin: "0 0", transform: `translate(${d.x}px,${d.y}px) scale(${d.w / FW},${d.h / FHH})` }}><Logiciel /></div>}
     <Phrase txt="Parlons de" x={XG} y={168} taille={P} {...GT} couleur="#fff" ombre={ombreCiel} anim={an(T.parlons)} />
     <Phrase txt="votre entreprise." x={XG} y={304} taille={P} {...GT} couleur="#fff" ombre={ombreCiel} anim={an(T.parlons + 0.16)} />
     <Phrase txt="Une heure, offerte." x={XG + 4} y={424} taille={62} graisse={560} chasse={-0.04} couleur="#fff" ombre={ombreCiel} anim={an(T.parlons + 0.62)} />
