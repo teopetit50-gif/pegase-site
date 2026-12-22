@@ -13,7 +13,7 @@ Déjà essayé en image fixe, donc disponible pour la nouvelle histoire :
 - un galet allongé qui porte un mot court (« Oui ») ;
 - un ciel tiède, froid ou de fin de journée derrière le même objet.
 
-Limites : un mot tient dans le verre, une phrase non ; en dessous de 80 px, une perle n'est plus qu'un point.
+Limites : un mot court tient dans le verre, une phrase non. Une image en qualité finale demande 3 à 4 min de calcul : mieux vaut peu de transformations, courtes, et de longs temps posés.
 
 ## L'objet
 
