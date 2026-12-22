@@ -1,10 +1,33 @@
 # Vidéos de lancement d'Omega : le brief commun
 
-Cinq vidéos de présentation, une par session. Chacune calque **une** vidéo de référence, plan par plan. Lire ce brief en entier, puis son script dans `scripts/`.
+Des vidéos de présentation, une par session. Chacune part d'une **référence de style** et raconte **notre** histoire. Lire ce brief en entier, puis son script dans `scripts/`.
 
 ## Ce que Teo a demandé, dans ses mots
 
-> « J'adore la DA, je veux exactement la même. » · « J'aime pas [que] tu utilises la DA de Omega, les couleurs. Tu dois utiliser leurs couleurs, leur DA, etc. » · « Je veux exactement dans le même style. » · « Il ne faut pas que tu sois en mode : Omega, relance de facture. Non. Un produit exceptionnel, un ERX, un truc qui va décharger toutes les équipes, qui va permettre de centraliser tout au même endroit. De vraies vidéos de présentation, comme les startups. »
+> « J'adore la DA, je veux exactement la même. » · « J'aime pas [que] tu utilises la DA de Omega, les couleurs. Tu dois utiliser leurs couleurs, leur DA. »
+> « Tu ne dois pas copier les vidéos. Il faut que tu voies exactement comment ils font : leur niveau de détail, qu'est-ce qu'ils montrent, les finitions, les composants, pour que tu fasses dans le même style, avec le même niveau de finition. »
+> « Tu dois reprendre leurs idées. S'il y a des trucs qui sont bien faits, tu peux les reprendre. »
+> Sur la vidéo actuelle de la page d'accueil : « Le texte, je trouve un petit peu bien, mais le design, ça fait beaucoup trop Claude Code. »
+> « Un produit exceptionnel, un ERX, un truc qui va décharger toutes les équipes, qui va permettre de centraliser tout au même endroit. De vraies vidéos de présentation, comme les startups. »
+
+En clair : **leur style, leurs idées de mise en scène et leur niveau de finition ; notre histoire, nos scènes, notre contenu.**
+
+## Ce qui fait « Claude Code », et ce qu'ils font à la place
+
+Regarder `public/accueil/omega-video-16x9-son.mp4` (la vidéo actuelle) à côté de la référence avant d'écrire un plan. À chaque plan, se demander dans quelle colonne il tombe.
+
+| Vidéo actuelle, à ne pas refaire | Les références |
+|---|---|
+| Fond crème uni sur trente plans, ou noir avec un ruban bleu décoratif | Un **monde** : ciel, colline, mer, photo ; net pour raconter, très flou derrière les cartes ; le papier ne sert qu'aux phrases |
+| Toujours la même page : titre centré en haut, bloc arrondi dessous. Une suite de diapositives | Le cadrage change à chaque plan : phrase seule, macro sur un bouton, carte décalée à gauche avec sa bulle à droite, fenêtre entière, retour au paysage |
+| Mot-clé en dégradé rouge et orange dans chaque titre, bordures en dégradé, carte « Résumé de l'IA » en dégradé avec étincelle | Texte noir ou blanc, **une** couleur d'accent, rare. L'accent est porté par un objet : pilule, icône, trait, curseur |
+| Cartes vides : une icône, une ligne, une étiquette verte « Fait » | Cartes **denses et vraies** : titres, onglets, chiffres, graphiques, vignettes, dates, états, défilement. On pourrait s'en servir |
+| L'interface entière, petite, illisible | On entre dedans : zoom macro sur **un** détail, clic, puis recul |
+| Caméra fixe, chaque élément apparaît en fondu à sa place | Caméra toujours en mouvement ; un objet passe d'un plan à l'autre et se transforme ; flou de mouvement |
+| Tout à la même taille | Contrastes forts : un nombre qui remplit l'écran, puis une phrase petite au milieu du vide |
+| Sous-titres en boîte grise qui répètent le titre | Aucun doublon : la phrase à l'écran est la seule voix |
+| Ornements abstraits : rubans, orbites de logos, halos, coches vertes | Des objets concrets, avec une matière, une ombre, une lumière |
+| Vingt idées en quatre-vingt-dix secondes | Une idée, tenue trente à quarante secondes |
 
 ## Règle n° 1 : LEUR direction artistique, pas celle d'Omega
 
@@ -20,18 +43,22 @@ Couleurs, polices, fonds, ambiances, ombres, rythme : tout vient de la référen
 
 Dans les cartes : Fira Sans, chiffres en Fira Mono. Ces relevés sont un point de départ : l'image de la référence a toujours raison.
 
-## Règle n° 2 : la même vidéo, pas une vidéo inspirée
+## Règle n° 2 : leur niveau, notre vidéo
 
-Mêmes plans, même ordre, mêmes durées, mêmes transitions, mêmes cadrages. Le script donne, plan par plan, l'instant de la référence et ce qui le remplace. Le skill `motion-design-omega` (plugin) donne la méthode ; le charger s'il est disponible. Là où il parle de la charte d'Omega ou des modules FILED/CASHD, c'est ce brief qui l'emporte.
+**Étudier** la référence comme un artisan : ce qu'elle montre à chaque plan, combien de détails dans une carte, comment un mot arrive, combien de temps il reste, comment on passe au plan suivant, quelles ombres, quels rayons, quels flous. Reprendre leurs bonnes idées et leurs composants.
 
-Ce que l'on reconnaît dans les cinq références, et qui doit se voir :
+**Ne pas la refaire** : pas la même suite de plans, pas les mêmes scènes, pas leurs images reconstruites, pas leurs phrases traduites. Quelqu'un qui connaît leur vidéo doit dire « c'est le même studio », pas « c'est la même vidéo ».
 
-- les mots montent **lettre par lettre** de sous la ligne de base, flous puis nets, en vague ; ou se tapent avec un bloc curseur, en couleur, puis se posent ;
+Leurs gestes, à maîtriser :
+
+- les mots montent **lettre par lettre** de sous la ligne de base, flous puis nets, en vague ; ou se tapent, les derniers caractères en couleur, puis se posent ;
 - **un seul objet** traverse les plans en changeant de forme : nombre → pilule → carte → pilule → logo ; presque jamais de coupe sèche ;
 - des pilules blanches ou de verre **dans** les phrases, avec une icône ; un reflet passe dessus ;
-- la caméra n'est **jamais immobile** : poussée lente, puis zoom macro sur le clic, puis recul ; flou sur les gestes rapides ;
-- paysage net ou tramé, puis très flou derrière des cartes blanches à liseré épais translucide ; bulle d'explication à droite, avec un point rouge ;
-- compteurs à rouleaux avec flou vertical ; curseur avec ondes de clic ; révélation du paysage par une tache aux bords flous.
+- la caméra n'est **jamais immobile** : poussée lente, zoom macro sur le clic, recul ; flou sur les gestes rapides ;
+- paysage net ou tramé, puis très flou derrière des cartes blanches à liseré épais translucide ; bulle d'explication à côté, avec un point de couleur ;
+- compteurs à rouleaux avec flou vertical ; curseur qui agit vraiment, avec ondes de clic ; un paysage révélé par une tache aux bords flous.
+
+**Une image qui ne fait pas professionnelle se jette.** Un décor 3D qui a l'air d'un jouet, un objet naïf, une métaphore au premier degré (deux panneaux routiers « garder » ou « remplacer », par exemple) : on trouve autre chose. Pour les décors, au choix : une photo libre de droits (Poly Haven CC0, licences Unsplash ou Pexels ; ni personne ni marque ; source notée dans `sources.md`), souvent plus crédible, ou une 3D Blender si elle tient vraiment le plein écran.
 
 ## Règle n° 3 : le texte
 
@@ -40,16 +67,16 @@ Ce que l'on reconnaît dans les cinq références, et qui doit se voir :
 - « système », « logiciel » ou « ERX » ; jamais « moteur ». Ne pas nommer FILED, CASHD, REPUT, OFFLOAD.
 - Aucune marque tierce : ni logiciel concurrent, ni banque, ni messagerie, ni modèle ou fournisseur d'IA. Icônes `lucide-react` à la place des logos.
 - Les chiffres sont ceux de la démonstration publiée sur omegaai.fr et déjà posés dans les scripts. Ne pas en inventer d'autres, ni de client, ni de résultat.
-- Les scripts sont relus : une formulation peut s'améliorer, l'idée du plan ne change pas.
+- Le script donne l'histoire, l'image forte et les phrases. Le découpage est à toi : ajoute, retire, déplace des plans si la vidéo y gagne. Le texte de la vidéo actuelle de la page d'accueil plaît à Teo : s'en servir comme base de ton.
 
 ## Règle n° 4 : ce qui ne se reprend jamais
 
-Aucun fichier de la référence dans la vidéo ni dans le dépôt : ni image, ni logo, ni son, ni extrait. Aucune personne réelle, aucun personnage, aucune image de film. Leurs photos deviennent des images 3D originales (`decor/`). Leur musique devient une musique originale (`outils/son.py`), calée sur le même tempo et les mêmes accents.
+Aucun fichier de la référence dans la vidéo ni dans le dépôt : ni image, ni logo, ni son, ni extrait. Aucune personne réelle, aucun personnage, aucune image de film. Leurs photos sont remplacées par nos propres décors. Leur musique devient une musique originale (`outils/son.py`).
 
 ## Le dossier
 
 - `kit/` : projet Remotion. `src/kit/` : `theme` (chartes, `useF`, `Plan`), `Mots`, `Objets` (Tuile, Ecrin, Badge, Pilule, Morph, Bulle, Curseur, Rouleau), `Scene` (Camera, Poussee, Paysage, Papier, Touches, Tache, Grain), `Logiciel` (Fenetre, ListeAgents, Reseau, TableauDeBord). `src/videos/Demo.tsx` montre chaque pièce en situation. Le kit est une base : le corriger et l'étendre dès que la référence montre mieux.
-- `kit/public/decor/` : décors 3D prêts : `calme`, `nuages`, `collines`, `mer` (ciel et sol séparés, versions tramées pour `nuages` et `collines`) et `panneaux.webp`. Recettes dans `decor/decor.py`, à recadrer au besoin. **Ils arrivent un par un** sur la branche `claude/elegant-goodall-b8go28` : s'il en manque un, `git fetch origin claude/elegant-goodall-b8go28 && git checkout FETCH_HEAD -- outils/videos-lancement/kit/public/decor`.
+- `kit/public/decor/` : paysages vides, prêts à recevoir nos scènes : `calme` (une butte, grand ciel), `nuages` (deux versants, gros nuages), `collines` (net et tramé), `mer` (couchant). Ciel et sol séparés. Recettes dans `decor/decor.py`, à recadrer, à éclairer autrement, à meubler. S'il en manque un : `git fetch origin claude/elegant-goodall-b8go28 && git checkout FETCH_HEAD -- outils/videos-lancement/kit/public/decor`.
 - `outils/` : `references.sh` (télécharge et découpe les références), `images.sh` (images isolées), `comparer.py` (planches référence/rendu), `rendre.sh` (rendu complet + son), `son.py` et `son-exemple.json`.
 
 **60 images par seconde**, comme les références. Dans le code tout se règle en base 30 : `useF()` à la place de `useCurrentFrame()`, `<Plan de duree>` à la place de `<Sequence>`. La composition se déclare avec `fps={60}` et le double d'images.
@@ -57,12 +84,12 @@ Aucun fichier de la référence dans la vidéo ni dans le dépôt : ni image, ni
 ## Marche à suivre
 
 1. `cd kit && npm ci` (1 min). En parallèle : `bash outils/references.sh ~/ref N` (30 s). Pour modeler un décor : `cd decor && bash installer.sh`, puis `python3 polyhaven.py ciel kloofendal_48d_partly_cloudy_puresky objets 4k`, puis `venv/bin/python decor.py <scene> rendus --essai` (10 s) avant le plein format (2 à 5 min, en arrière-plan).
-2. **Disséquer** : regarder toute la vidéo en planches, puis chaque transition à 10 images par seconde. Écrire le découpage (image de début et de fin de chaque mouvement, tailles, graisses, positions en fraction d'écran, flous, fonds) dans `decoupages/N.md`. Rien ne se code avant.
-3. **Construire** un fichier par plan dans `kit/src/videos/omega-N/`, la vidéo dans `kit/src/videos/OmegaN.tsx`, sa composition dans `Root.tsx`. Poser `<AvecCharte charte="refN">` une fois autour de tout.
-4. **Comparer** : `images.sh` sur l'image posée de chaque plan et le milieu de chaque transition, puis `comparer.py`, et regarder les planches **en grand**. Lister les écarts (place, taille, graisse, couleur, ombre, fond, instant), corriger, recommencer. Trois tours au moins. Vérifier aussi : aucun texte coupé, aucun chevauchement, aucune ligne qui déborde, accents et apostrophes corrects.
-5. **Son** : relever le tempo et les accents de la référence, écrire `son/N.json`, produire le `.wav`. −14 LUFS, crête sous −1 dB. Pas de voix.
+2. **Étudier** : toute la vidéo en planches, puis les meilleurs moments à 10 images par seconde. Écrire dans `etudes/N.md` ce qu'on en retient : gestes, composants (contenu, tailles, rayons, ombres), rythme, transitions, et les idées qu'on reprend.
+3. **Écrire notre découpage** dans `decoupages/N.md` : l'histoire du script, plan par plan, avec pour chaque plan le cadrage, ce qui bouge, l'objet qui passe au plan suivant. Le relire contre le tableau « Claude Code » : tout plan « titre en haut, bloc au milieu » se réinvente.
+4. **Construire** un fichier par plan dans `kit/src/videos/omega-N/`, la vidéo dans `kit/src/videos/OmegaN.tsx`, sa composition dans `Root.tsx`. Poser `<AvecCharte charte="refN">` une fois autour de tout. Puis **confronter le niveau** : `images.sh` sur chaque plan et le milieu de chaque transition, planche à côté d'images de la référence du même genre (une carte contre une carte, une phrase contre une phrase), **en grand**. Question : si les deux images étaient dans la même vidéo, laquelle semblerait moins finie ? Corriger, recommencer, trois tours au moins. Vérifier aussi : aucun texte coupé, aucun chevauchement, accents et apostrophes corrects.
+5. **Son** : relever le tempo de la référence, composer le nôtre, écrire `son/N.json`, produire le `.wav`. −14 LUFS, crête sous −1 dB. Pas de voix.
 6. **Rendre** avec `rendre.sh` en arrière-plan. Extraire ensuite des images du fichier final, une par demi-seconde, et les regarder toutes. Corriger, ne refaire que les tronçons touchés.
-7. **Livrer** dans `livraisons/` : `omega-N-<sujet>-v1.mp4` (1920×1080, 60 i/s, 25 Mo au plus), `omega-N-<sujet>-comparaison-v1.jpg` (une dizaine d'instants, référence en haut), `omega-N-<sujet>-affiche.webp`. Les envoyer aussi avec `SendUserFile`.
+7. **Livrer** dans `livraisons/` : `omega-N-<sujet>-v1.mp4` (1920×1080, 60 i/s, 25 Mo au plus), `omega-N-<sujet>-comparaison-v1.jpg` (une dizaine de nos plans, à côté d'un plan de même nature de la référence), `omega-N-<sujet>-affiche.webp`. Les envoyer aussi avec `SendUserFile`.
 
 ## Dépôt
 
@@ -73,4 +100,4 @@ Aucun fichier de la référence dans la vidéo ni dans le dépôt : ni image, ni
 
 ## Le message de fin
 
-Court, en tutoyant Teo : ce que montre la vidéo, ce qui diffère encore de la référence plan par plan, ce qui n'a pas été vérifié (le son n'a pas été écouté, la lecture en continu n'a pas été regardée). Ne jamais présenter comme finie une vidéo dont une planche montre encore un écart visible.
+Court, en tutoyant Teo : ce que raconte la vidéo, les plans qui n'atteignent pas encore leur niveau, ce qui n'a pas été vérifié (le son n'a pas été écouté, la lecture en continu n'a pas été regardée). Ne jamais présenter comme finie une vidéo dont un plan tombe encore dans la colonne de gauche.
