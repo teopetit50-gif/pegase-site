@@ -43,6 +43,19 @@ Couleurs, polices, fonds, ambiances, ombres, rythme : tout vient de la référen
 
 Dans les cartes : Fira Sans, chiffres en Fira Mono. Ces relevés sont un point de départ : l'image de la référence a toujours raison.
 
+### Deuxième équipe : vidéos 6 à 10
+
+> **Le 22/12, Teo a tranché : seule la référence de la vidéo 6, Dayflow, lui plaît.** Les autres sont, dans ses mots, « trop IA », « mal faites ». Les vidéos 7 à 10 sont arrêtées ; leurs scripts attendent de nouvelles références, montrées à Teo avant tout lancement.
+>
+> Ce qui sépare Dayflow des autres, à l'image : une vraie scène éclairée, pas un fond noir avec une lueur ; une matière lumineuse, pas des formes plates ; de la profondeur ; très peu de texte.
+
+Teo : « lance une autre panel de sous-sessions qui vont s'inspirer de ça. » Ces cinq vidéos prennent leur direction artistique à **leur propre référence**, décrite dans `recherche/selection.md` et choisie parmi 181 vidéos ; pas à playbook-gtm, pas à Omega. Tout le reste de ce brief s'applique : niveau, transitions, finitions, texte, données publiées, méthode, dépôt.
+
+- **Lire son script d'abord** (`scripts/6` à `10`) : là où il diffère de `selection.md`, c'est lui qui compte. La 9 change de référence, la 10 change d'histoire.
+- Ajouter sa charte à `CHARTES` dans `theme.ts`, et ses polices libres dans `kit/public/polices/`.
+- `Cartes.tsx` est dessiné en clair. Sur fond noir, garder ses proportions et ses règles, pas ses couleurs : panneau à peine plus clair que le fond, filet de 1 à 1,5 px, reflet d'un pixel en haut, texte blanc et gris, une seule couleur vive.
+- Pas plus de trois éclairs par seconde, même si la référence en a.
+
 ## Règle n° 2 : leur niveau, notre vidéo
 
 **Étudier** la référence comme un artisan : ce qu'elle montre à chaque plan, combien de détails dans une carte, comment un mot arrive, combien de temps il reste, comment on passe au plan suivant, quelles ombres, quels rayons, quels flous. Reprendre leurs bonnes idées et leurs composants.
@@ -63,6 +76,8 @@ Leurs gestes, à maîtriser :
 ## Règle n° 2 bis : les transitions, à la milliseconde
 
 > « Les transitions, la manière de faire n'était pas bonne du tout. Il faut découper milliseconde par milliseconde. En général tu te trompes, ou alors les trucs n'apparaissent pas de la même manière que dans les vidéos qu'eux font. »
+
+**Lire `FINITIONS.md` avant de dessiner la moindre carte** (cartes, chiffres, tableaux de bord, 21st.dev) : c'est le retour de Teo du 22/12, « pas assez bien fini ».
 
 **Lire `TRANSITIONS.md` en entier avant d'en coder une.** Les gestes y sont mesurés image par image sur les références ; `kit/src/kit/Transitions.tsx` les fournit, `kit/src/videos/DemoTransitions.tsx` les montre. Trois lois :
 

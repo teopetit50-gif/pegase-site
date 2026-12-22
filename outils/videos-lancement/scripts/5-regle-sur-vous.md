@@ -15,5 +15,6 @@
 | Les réglages | `Vos réglages`, en direct. | de chaque pilule part un réglage : [grossistes] → plan comptable, 42 comptes ; [deux dépôts] → stock, dépôt nord et dépôt sud ; curseurs, interrupteurs, listes qui basculent, macro |
 | Le logiciel | C'est votre entreprise. Au complet. | les cartes s'assemblent en une vraie fenêtre, dense |
 | **Le plan clé** | Nous sommes un cabinet d'architectes. | on efface, on retape ; la **même** fenêtre se recompose : stock et dépôts s'en vont, dossiers, planches et honoraires arrivent |
-| Le choix | Gardez votre logiciel, ou remplacez-le. | la fenêtre existante se relie à Omega ; ou s'efface derrière lui. Sobre, deux gestes, aucune métaphore |
 | La fin | L'ERX réglé sur votre entreprise. | tuile, Réserver un appel · Offert, omegaai.fr |
+
+**Retiré le 22/12** : le moment « Gardez votre logiciel, ou remplacez-le. » Teo a refusé cette image (« pas assez professionnel »). Son temps va à la transformation d'un métier à l'autre.
