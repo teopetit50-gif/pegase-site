@@ -33,8 +33,7 @@ captures** des panneaux de l'accueil (`vues.mjs`).
 **Sixième passage : des visages.** Teo a voulu une petite vidéo de la personne
 qui explique, dans un carré posé **sur** l'écran, puis « plusieurs visages, un
 par photo ». Après tri, il en reste
-quatre, une par image : `visite` (demarrer), `lecon` (relances),
-`lecon-facture` et `lecon-banque`. Toutes les autres images montrent la
+trois, une par image : `visite` (demarrer), `lecon-facture` et `lecon-banque`. Toutes les autres images montrent la
 fonctionnalité seule, sans personne : c'est la règle de Teo. Le visage se place
 par `{{facecam <nom>}}`, ou par `data-visage` dans une leçon. Les photos sont libres de droits (Pexels, voir
 `visages/CREDITS.txt`) ; Teo a écarté les visages fabriqués par une IA.
@@ -63,9 +62,20 @@ photographiées le 22/12/2026 :
   [HubSpot Academy](https://academy.hubspot.com/) : des visages sur les
   vignettes.
 
-Les quatre personnes sont donc aussi en grand sur `catalogue`
+Les trois personnes sont donc aussi en grand sur `catalogue`
 (`visages/*-large.jpg`, les mêmes photos). La couleur des couvertures et du
 fond des vidéos est celle du ruban de l'accueil.
+
+**Huitième passage : l'attestation et l'équipe.** Teo : « la certification, elle
+est mal faite, pas assez professionnelle », « votre équipe, pas assez propre,
+pas assez de détails ». L'attestation est un vrai document A4 : cadre double,
+numéro, contenu du cours, signature, cachet, et des traits fins comme sur un
+billet (`anneau()` dans `construire.py`). Elle s'ouvre dans un lecteur, avec ses
+détails et le cours suivant à côté. La page équipe reprend les pièces du tableau
+de bord (cases, « Résumé de l'IA », états) et ses chiffres se recoupent : 8
+cours terminés = 8 attestations, 14 vidéos = la somme des jours = la somme des
+personnes. Si l'on en change un, changer les autres. La personne à la barbe
+grise est retirée ; son cours montre l'écran seul.
 
 Une leçon s'écrit avec la balise `<lecon …>` de `plans.html` : le cours, la vue
 filmée, le visage s'il y en a un, le curseur, la liste des vidéos (celle d'après
@@ -89,8 +99,8 @@ Trois règles à tenir :
 | `lecon.webp` | la vidéo en grand, deux lignes dessous, la suivante | 02, à la place de l'extrait provisoire |
 | `lecon-facture.webp`, `lecon-banque.webp`, `lecon-tresorerie.webp`, `lecon-client.webp` | la même page pour quatre autres cours | 02, une par métier |
 | `visite.webp` | le tableau de bord entier, avec la personne qui le présente | en ouverture |
-| `attestation.webp` | le document de fin de cours | section nouvelle |
-| `equipe.webp` | où en est chaque personne | 03, le suivi |
+| `attestation.webp` | le document de fin de cours, dans son lecteur | section nouvelle |
+| `equipe.webp` | où en est chaque personne, et le résumé de l'IA | 03, le suivi |
 
 Chaque image fait 2560 × 1600. **Aucune n'est encore posée sur la page.**
 
@@ -127,6 +137,8 @@ GARDER=1 node outils/ecrans-formation/rendre.mjs lecon
 - `formation.css` : le cadre de la photo, et les rares pièces que l'accueil n'a
   pas (couvertures, lecteur vidéo, attestation).
 - `construire.py` : assemble `ecrans.html` (fabriqué, non versionné).
+- `signature.woff2` : la police de la signature, Mrs Saint Delafield (licence
+  libre OFL, paquet `@fontsource/mrs-saint-delafield`).
 - `vues.mjs` : refait les captures de `vues/` depuis le site lancé en local.
 - `rendre.mjs` : s'arrête en erreur si un texte déborde ou se coupe.
 - `ruban.webp` : une photo du ruban de couleur de l'accueil (`RubanFibre`, qui

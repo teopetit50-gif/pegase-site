@@ -1,4 +1,4 @@
-Quatre personnes (22/12/2026). <nom>.jpg : au carré, pour la petite vidéo posée
+Trois personnes (22/12/2026). <nom>.jpg : au carré, pour la petite vidéo posée
 sur l'écran, une par image. <nom>-large.jpg : la même photo en largeur, pour les
 vignettes du catalogue. Seulement recadrées.
 Source : Pexels, https://www.pexels.com/license/ : usage commercial gratuit,
@@ -8,10 +8,9 @@ ou travaille pour nous. Ne jamais lui donner un nom ni un poste de l'équipe.
 Deuxième série, « plus pro, dans un bureau » (Teo, 22/12/2026) :
 
 demarrer.jpg    https://www.pexels.com/photo/man-in-white-long-sleeve-shirt-smiling-7793741/
-relances.jpg    https://www.pexels.com/photo/confident-businessman-in-office-environment-37409495/
 facture.jpg     https://www.pexels.com/photo/woman-in-orange-blazer-sitting-behind-her-desk-8190818/
 banque.jpg      https://www.pexels.com/photo/a-businessman-with-his-hands-together-on-a-desk-7643737/
 
 La première série, plus décontractée (à la maison), est dans le commit 75e2083.
 Écartés par Teo le même jour, ne pas les remettre : 5467560, 8135873 (vidéo),
-7794008, 7648246, 7648247. Il ne veut pas qu'on en cherche d'autres.
+7794008, 7648246, 7648247, 37409495. Il ne veut pas qu'on en cherche d'autres.

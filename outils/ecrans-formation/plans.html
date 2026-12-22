@@ -15,7 +15,7 @@
     <div class="titre"><h1>Formation</h1><p>Apprenez Omega en vidéo, un geste à la fois.</p><label>{{magnifier-outline 15}}Chercher une vidéo</label></div>
     <div class="une"><span class="couv"><img class="photo" src="visages/demarrer-large.jpg" alt=""><i class="jouer grand">{{play-bold 22}}</i></span>
       <div><small>Pour commencer</small><h2>Prenez Omega en main</h2><p>Le tableau de bord, les demandes à valider et vos réglages. Tout ce qu'il faut pour le premier jour.</p><span class="bouton noir">{{play-bold 11}}Regarder</span></div></div>
-    <div class="cartes"><div class="carte"><span class="couv "><img class="photo" src="visages/relances-large.jpg" alt=""><i class="jouer">{{play-bold 15}}</i><u><i style="width:60%"></i></u></span><b>Envoyer les relances</b><p>Relire, écarter, valider</p><small>3 vidéos sur 5</small></div><div class="carte"><span class="couv "><img class="photo" src="visages/facture-large.jpg" alt=""><i class="jouer">{{play-bold 15}}</i></span><b>Valider une facture</b><p>Contrôler ce qu'Omega a lu</p><small>5 vidéos</small></div><div class="carte"><span class="couv "><img class="photo" src="visages/banque-large.jpg" alt=""><i class="jouer">{{play-bold 15}}</i></span><b>Rapprocher la banque</b><p>Donner sa pièce à chaque ligne</p><small>4 vidéos</small></div></div>
+    <div class="cartes"><div class="carte"><span class="couv "><img class="ecran-pose" src="vues/relances.webp" alt=""><i class="jouer">{{play-bold 15}}</i><u><i style="width:60%"></i></u></span><b>Envoyer les relances</b><p>Relire, écarter, valider</p><small>3 vidéos sur 5</small></div><div class="carte"><span class="couv "><img class="photo" src="visages/facture-large.jpg" alt=""><i class="jouer">{{play-bold 15}}</i></span><b>Valider une facture</b><p>Contrôler ce qu'Omega a lu</p><small>5 vidéos</small></div><div class="carte"><span class="couv "><img class="photo" src="visages/banque-large.jpg" alt=""><i class="jouer">{{play-bold 15}}</i></span><b>Rapprocher la banque</b><p>Donner sa pièce à chaque ligne</p><small>4 vidéos</small></div></div>
   </div>
 </ecran>
 
@@ -29,7 +29,7 @@
 </ecran>
 
 <!-- ═══ 3 · UNE LEÇON PAR COURS : une personne sur trois d'entre elles, les autres montrent l'écran seul ═══ -->
-<lecon data-ecran="lecon" data-qui="Alice Morel|Administration|am" data-cours="Envoyer les relances" data-vue="relances" data-curseur="846|300" data-visage="relances" data-rang="4"
+<lecon data-ecran="lecon" data-qui="Alice Morel|Administration|am" data-cours="Envoyer les relances" data-vue="relances" data-curseur="894|300" data-rang="4"
   data-lecons="La liste du jour|Vérifier la banque d'abord|Lire avant de valider|Un client conteste sa facture|La mise en demeure"
   data-dit="Un litige en cours. Un délai accordé au téléphone.">Vous savez des choses qu'Omega ne sait pas : un litige en cours, un délai accordé au téléphone. Dans ce cas, modifiez le message, ou refusez la relance.</lecon>
 
@@ -52,26 +52,42 @@
 <!-- ═══ 5 · L'ATTESTATION ═══ -->
 <ecran data-ecran="attestation" data-actif="Formation" data-qui="Alice Morel|Administration|am" data-fil="Formation|Attestations|Envoyer les relances">
   <div class="corps remise">
-    <div class="table-lumineuse"><div class="papier"><div class="entete"><span><img src="../../public/logo-pegase.png" alt="">Omega</span><small>Attestation de suivi</small></div>
-      <div class="nom"><small>Délivrée à</small><h2>Alice Morel</h2><p>pour avoir suivi le cours <b>Envoyer les relances</b></p></div>
-      <div class="pied"><div><small>Contenu</small>5 vidéos</div><div><small>Société</small>Maison Laurent SAS</div><div><small>Date</small>22 décembre 2026</div></div><i class="lisere"></i></div></div>
-    <div class="fini"><h2>Cours terminé</h2><p>Votre attestation est prête. Elle reste ici, avec les autres.</p>
-      
-      <span class="bouton noir">{{download-minimalistic-outline 15}}Télécharger</span><span class="bouton">Cours suivant</span></div>
+    <div class="titre"><h1>Envoyer les relances</h1><p>Cours terminé. Votre attestation est prête.</p><div class="gestes"><span class="bouton">{{square-share-line-outline 15}}Partager</span><span class="bouton noir">{{download-minimalistic-outline 15}}Télécharger en PDF</span></div></div>
+    <div class="visionneuse"><div class="barre">{{document-text-outline 15}}<b>Attestation Alice Morel.pdf</b><span>1 sur 1</span></div>
+      <div class="papier"><div class="fond"><span>{{rosace}}</span></div><i class="cadre"></i>
+        <div class="entete"><span><img src="../../public/logo-pegase.png" alt="">Omega</span><small>N° OM-2026-0147</small></div>
+        <h2>Attestation de suivi</h2>
+        <p class="qui">Omega atteste que</p>
+        <strong>Alice Morel</strong>
+        <p class="quoi">de la société Maison Laurent SAS, a regardé en entier les cinq vidéos du cours <b>Envoyer les relances</b>, entre le 15 et le 22 décembre 2026.</p>
+        <ol><li><i>1</i>La liste du jour</li><li><i>2</i>Vérifier la banque d'abord</li><li><i>3</i>Lire avant de valider</li><li><i>4</i>Un client conteste sa facture</li><li><i>5</i>La mise en demeure</li></ol>
+        <div class="pied"><div><em class="date">22 décembre 2026</em><b>Date de remise</b><small>Par Omega</small></div><div><em class="signature">Paul Girard</em><b>Paul Girard</b><small>Direction, Maison Laurent SAS</small></div></div>
+        <div class="sceau">{{sceau}}</div></div></div>
+    <div class="cote"><section><h3>Détails</h3><dl><div><dt>Remise à</dt><dd>Alice Morel</dd></div><div><dt>Poste</dt><dd>Administration</dd></div><div><dt>Vidéos suivies</dt><dd>5 sur 5</dd></div><div><dt>Date</dt><dd>22 déc. 2026</dd></div><div><dt>Numéro</dt><dd>OM-2026-0147</dd></div></dl></section>
+      <section><h3>Vos attestations<span>2 sur 6</span></h3><ul>
+        <li class="ici"><span class="mini"><i></i></span><div><b>Envoyer les relances</b><small>22 décembre 2026</small></div></li>
+        <li><span class="mini"><i></i></span><div><b>Prenez Omega en main</b><small>14 décembre 2026</small></div></li></ul></section>
+      <section class="apres"><span class="couv facture"><img class="ecran-pose" src="vues/facture.webp" alt=""></span><div><small>Cours suivant</small><b>Valider une facture</b></div><span class="bouton">{{play-bold 10}}Reprendre</span></section></div>
   </div>
 </ecran>
 
 <!-- ═══ 6 · L'ÉQUIPE ═══ -->
 <ecran data-ecran="equipe" data-actif="Formation" data-qui="Paul Girard|Direction|pg" data-fil="Formation|Équipe">
   <div class="corps equipe">
-    <div class="titre"><h1>Votre équipe</h1><p>Où en est chacun, et ce qu'il regarde en ce moment.</p><span class="bouton noir">Proposer un cours</span></div>
-    <table class="table"><thead><tr><th>Personne</th><th>Poste</th><th>Cours terminés</th><th>En ce moment</th><th>Dernière vidéo</th></tr></thead><tbody>
-      <tr><td><span class="pers"><img src="../../public/accueil-sx/avatar-am.svg" alt="">Alice Morel</span></td><td class="gris">Administration</td><td><span class="jauge"><span class="sb-kpi-bar"><i style="width:33%"></i></span>2 sur 6</span></td><td>Valider une facture</td><td class="gris">Aujourd'hui</td></tr>
-      <tr><td><span class="pers"><img src="../../public/accueil-sx/avatar-ab.svg" alt="">Adam Benali</span></td><td class="gris">Ventes</td><td><span class="jauge"><span class="sb-kpi-bar"><i style="width:100%"></i></span>3 sur 3</span></td><td><span class="platform-status"><i></i>Parcours terminé</span></td><td class="gris">Hier</td></tr>
-      <tr><td><span class="pers"><img src="../../public/accueil-sx/avatar-rl.svg" alt="">Rémi Lambert</span></td><td class="gris">Ventes</td><td><span class="jauge"><span class="sb-kpi-bar"><i style="width:67%"></i></span>2 sur 3</span></td><td>Répondre à un client</td><td class="gris">Hier</td></tr>
-      <tr><td><span class="pers"><img src="../../public/accueil-sx/avatar-mm.svg" alt="">Maya Martin</span></td><td class="gris">Ventes</td><td><span class="jauge"><span class="sb-kpi-bar"><i style="width:33%"></i></span>1 sur 3</span></td><td>Envoyer les relances</td><td class="gris">18 déc.</td></tr>
-      <tr><td><span class="pers"><img src="../../public/accueil-sx/avatar-pg.svg" alt="">Paul Girard</span></td><td class="gris">Direction</td><td><span class="jauge"><span class="sb-kpi-bar"><i style="width:0%"></i></span>0 sur 2</span></td><td>Suivre la trésorerie</td><td class="gris">15 déc.</td></tr>
-    </tbody></table>
+    <div class="titre"><h1>Votre équipe</h1><p>Qui a appris quoi, et où chacun en est.</p><div class="gestes"><span class="bouton">{{download-minimalistic-outline 15}}Exporter</span><span class="bouton noir">Proposer un cours</span></div></div>
+    <div class="cases">
+      <section><h3>{{notebook-outline 16}}Cours terminés</h3><p class="gros">8<span>sur 17</span></p><div class="traits"><i class="fait"></i><i class="fait"></i><i class="fait"></i><i class="fait"></i><i class="fait"></i><i class="fait"></i><i class="fait"></i><i class="fait"></i><i class="ici"></i><i class="ici"></i><i class="ici"></i><i class="ici"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><ul class="legende"><li><i class="fait"></i>8 terminés</li><li><i class="ici"></i>4 en cours</li><li><i></i>5 à commencer</li></ul></section>
+      <section class="semaine"><h3>{{play-circle-outline 16}}Vidéos regardées</h3><p class="gros">14<span>en 7 jours</span></p><ul class="barres"><li><b>2</b><i style="height:26px"></i><small>mer.</small></li><li><b>3</b><i style="height:39px"></i><small>jeu.</small></li><li><b>3</b><i style="height:39px"></i><small>ven.</small></li><li><b></b><i style="height:0px"></i><small>sam.</small></li><li><b></b><i style="height:0px"></i><small>dim.</small></li><li><b>4</b><i style="height:52px"></i><small>lun.</small></li><li><b>2</b><i style="height:26px"></i><small>mar.</small></li></ul></section>
+      <section class="resume"><div class="chip">{{etoile}}Résumé de l'IA</div><p>Adam a terminé son parcours. Alice et Rémi avancent. Maya n'a rien regardé depuis le 15 décembre.</p></section>
+    </div>
+    <div class="liste"><div class="outils"><span class="est">Toute l'équipe<em>5</em></span><span>Ventes<em>3</em></span><span>Administration<em>1</em></span><span>Direction<em>1</em></span><label>{{magnifier-outline 14}}Chercher une personne</label></div>
+    <table class="table"><thead><tr><th>Personne</th><th>Cours terminés</th><th>En ce moment</th><th class="num">Vidéos, 7 jours</th><th>Attestations</th><th>Dernière vidéo</th><th></th></tr></thead><tbody>
+      <tr><td><span class="pers"><img src="../../public/accueil-sx/avatar-am.svg" alt=""><span><b>Alice Morel</b><small>Administration</small></span></span></td><td><span class="etapes"><span><i class="fait"></i><i class="fait"></i><i class="ici"><u style=width:20%></u></i><i class=""></i><i class=""></i><i class=""></i></span>2 sur 6</span></td><td><span class="cours-ici"><span class="couv facture"><img class="ecran-pose" src="vues/facture.webp" alt=""></span><span><b>Valider une facture</b><small>Vidéo 2 sur 5</small></span></span></td><td class="num">5</td><td><span class="med">{{medal-ribbon-outline 16}}2</span></td><td class="gris">Aujourd'hui</td><td class="plus"><span>{{points}}</span></td></tr>
+<tr><td><span class="pers"><img src="../../public/accueil-sx/avatar-ab.svg" alt=""><span><b>Adam Benali</b><small>Ventes</small></span></span></td><td><span class="etapes"><span><i class="fait"></i><i class="fait"></i><i class="fait"></i></span>3 sur 3</span></td><td><span class="platform-status"><i></i>Parcours terminé</span></td><td class="num">3</td><td><span class="med">{{medal-ribbon-outline 16}}3</span></td><td class="gris">Hier</td><td class="plus"><span>{{points}}</span></td></tr>
+<tr><td><span class="pers"><img src="../../public/accueil-sx/avatar-rl.svg" alt=""><span><b>Rémi Lambert</b><small>Ventes</small></span></span></td><td><span class="etapes"><span><i class="fait"></i><i class="fait"></i><i class="ici"><u style=width:33%></u></i></span>2 sur 3</span></td><td><span class="cours-ici"><span class="couv demande"><img class="ecran-pose" src="vues/demande.webp" alt=""></span><span><b>Répondre à un client</b><small>Vidéo 2 sur 3</small></span></span></td><td class="num">4</td><td><span class="med">{{medal-ribbon-outline 16}}2</span></td><td class="gris">Hier</td><td class="plus"><span>{{points}}</span></td></tr>
+<tr><td><span class="pers"><img src="../../public/accueil-sx/avatar-mm.svg" alt=""><span><b>Maya Martin</b><small>Ventes</small></span></span></td><td><span class="etapes"><span><i class="fait"></i><i class="ici"><u style=width:40%></u></i><i class=""></i></span>1 sur 3</span></td><td><span class="cours-ici"><span class="couv relances"><img class="ecran-pose" src="vues/relances.webp" alt=""></span><span><b>Envoyer les relances</b><small>Vidéo 3 sur 5</small></span></span></td><td class="num zero">0</td><td><span class="med">{{medal-ribbon-outline 16}}1</span></td><td class="gris"><span class="platform-status is-warning"><i></i>15 déc.</span></td><td class="plus"><span>{{points}}</span></td></tr>
+<tr><td><span class="pers"><img src="../../public/accueil-sx/avatar-pg.svg" alt=""><span><b>Paul Girard</b><small>Direction</small></span></span></td><td><span class="etapes"><span><i class="ici"><u style=width:33%></u></i><i class=""></i></span>0 sur 2</span></td><td><span class="cours-ici"><span class="couv tresorerie"><img class="ecran-pose" src="vues/tresorerie.webp" alt=""></span><span><b>Suivre la trésorerie</b><small>Vidéo 2 sur 3</small></span></span></td><td class="num">2</td><td><span class="med zero">{{medal-ribbon-outline 16}}0</span></td><td class="gris">18 déc.</td><td class="plus"><span>{{points}}</span></td></tr>
+    </tbody></table></div>
   </div>
 </ecran>
 

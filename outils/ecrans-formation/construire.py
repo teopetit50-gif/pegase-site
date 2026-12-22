@@ -3,7 +3,7 @@
 Rien n'est imité. La feuille de style est celle du site
 (components/accueil-sx/sx.css), les icônes sont lues dans ses composants
 (components/accueil-sx/gen/*.tsx), sauf trois (icones-en-plus.html). Si l'accueil change, relancer rendre.mjs."""
-import pathlib, re
+import math, pathlib, re
 ICI = pathlib.Path(__file__).resolve().parent
 GEN = ICI / "../../components/accueil-sx/gen"
 
@@ -24,7 +24,23 @@ def en_html(jsx):
 BULLE = en_html(re.search(r"platform-ask-ai.*?(<svg.*?</svg>)", (GEN / "SxFiche.tsx").read_text(encoding="utf8"), re.S)[1])
 CURSEUR = en_html(re.search(r'"ft-cursor.*?(<svg.*?</svg>)', (GEN / "SxAgents.tsx").read_text(encoding="utf8"), re.S)[1])
 
+# ── les traits fins de l'attestation, tracés comme sur un billet : une courbe, tournée n fois
+def anneau(r, creux, pointes, n, trait):
+    pts = " ".join(f"{q * math.cos(t):.1f},{q * math.sin(t):.1f}" for k in range(721)
+                   for t in [k * math.pi / 360] for q in [r * (1 - creux + creux * math.cos(pointes * t))])
+    return "".join(f'<polyline points="{pts}" transform="rotate({360 / pointes / n * i:.3f})" stroke-width="{trait}"/>' for i in range(n))
+OMEGA = '<stop offset="{}" stop-color="#2d00f7"/><stop offset="{}" stop-color="#f4001d"/><stop offset="{}" stop-color="#f28900"/>'
+ROSACE = (f'<svg viewBox="-250 -250 500 500"><defs><radialGradient id="rg" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="246">{OMEGA.format(".22", ".62", "1")}</radialGradient></defs>'
+          f'<g fill="none" stroke="url(#rg)">{anneau(246, .13, 18, 12, .5)}{anneau(186, .16, 14, 12, .5)}{anneau(126, .22, 10, 12, .5)}{anneau(70, .34, 8, 10, .5)}</g></svg>')
+def dent(r, creux, n): return " ".join(f"{(r + creux * math.cos(n * t)) * math.cos(t):.2f},{(r + creux * math.cos(n * t)) * math.sin(t):.2f}" for k in range(720) for t in [k * math.pi / 360])
+SCEAU = (f'<svg viewBox="-60 -60 120 120"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1">{OMEGA.format("0", ".55", "1")}</linearGradient><path id="tour" d="M0 41.5A41.5 41.5 0 1 1 .01 41.5"/></defs>'
+         f'<polygon points="{dent(56, 1.5, 44)}" fill="url(#sg)"/><g fill="none" stroke="#fff"><circle r="50.5" stroke-width=".7"/><circle r="35" stroke-width=".7"/><g stroke-opacity=".38">{anneau(34, .2, 12, 8, .4)}</g></g>'
+         f'<circle r="21" fill="url(#sg)"/><circle r="21" fill="none" stroke="#fff" stroke-width=".7"/><text fill="#fff" font-size="7.6" font-weight="600" textLength="252" lengthAdjust="spacing"><textPath href="#tour">OMEGA  •  ATTESTATION DE SUIVI  •  2026  •</textPath></text>'
+         f'<image href="../../public/logo-pegase.png" x="-12" y="-12" width="24" height="24" style="filter:brightness(0) invert(1)"/></svg>')
+POINTS = '<svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><circle cx="2" cy="7" r="1.2"/><circle cx="7" cy="7" r="1.2"/><circle cx="12" cy="7" r="1.2"/></svg>'
+
 def icone(m):
+    if m[1] in ("rosace", "sceau", "points"): return {"rosace": ROSACE, "sceau": SCEAU, "points": POINTS}[m[1]]
     if m[1] == "curseur": return f'<span class="ft-cursor">{CURSEUR}<b>Vous</b></span>'
     if m[1] == "curseur-seul": return f'<span class="ft-cursor">{CURSEUR}</span>'
     if m[1] == "facecam": return f'<span class="facecam"><img src="visages/{m[3]}.jpg" alt=""></span>'

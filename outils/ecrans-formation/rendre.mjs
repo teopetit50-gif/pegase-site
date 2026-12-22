@@ -41,7 +41,7 @@ try {
       const c = plan.querySelector(".contenu"), rc = c.getBoundingClientRect();
       const pb = parseFloat(getComputedStyle(c).paddingBottom);
       for (const e of c.querySelectorAll("*")) {
-        if (e.closest("svg, .couv, .video, .bandeau")) continue;
+        if (e.closest("svg, .couv, .video, .bandeau, .fond")) continue;
         const r = e.getBoundingClientRect();
         if (r.bottom > rc.bottom - pb + 1 || r.right > rc.right + 1) out.push(`déborde : ${e.className || e.tagName} (${Math.round(r.bottom - rc.bottom + pb)} px)`);
         if (!e.children.length && e.scrollWidth > e.clientWidth + 1 && e.clientWidth && getComputedStyle(e).display !== "inline") out.push(`trop large : ${e.className || e.tagName} « ${e.textContent.trim().slice(0, 40)} »`);
