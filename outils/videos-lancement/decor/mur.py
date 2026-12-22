@@ -1,8 +1,9 @@
-"""Décor de la vidéo 5 « Réglé sur vous » : un mur de fenêtres de logiciel identiques, en céramique grise, et une plaque rouge qui n'y entre pas.
+"""Décor de la vidéo 5 « Réglé sur vous » : un mur de fenêtres de logiciel identiques, en céramique blanche, dans une lumière rasante de matin, et une plaque rouge qui n'y entre pas.
 usage : venv/bin/python mur.py <ouverture|fin> <dossier de sortie> --images a-b[:pas] [--taille LxH] [--rayons n] [--demi]   (--demi : l'instant entre deux images, pour passer à 60 i/s là où ça va vite)
 Une image = 1/30 s. Tout est modelé ici ; aucune image extérieure, sauf le symbole d'Omega (kit/public/logo).
 """
-import sys, math, time, pathlib
+import sys, math, time, pathlib, warnings
+warnings.filterwarnings("ignore", category=DeprecationWarning)
 import numpy as np
 import bpy
 from mathutils import Vector, Euler, Matrix
@@ -115,13 +116,14 @@ class Mur:
         p = bpy.data.objects.new("p", maille("p", S, [self.fond])); bpy.context.collection.objects.link(p); self.plan = p
         S = ([], []); w, h = (1.0, 1.0) if fin else PLAQUE; galet(S, 0, 0, w, h, .225 if fin else .16, 0, EP + (.03 if fin else .0), .03, 14, 7)
         self.pl = bpy.data.objects.new("plaque", maille("plaque", S, [email(fin)])); bpy.context.collection.objects.link(self.pl)
-        self.cle, self.froid, self.haut, self.rase = lampe(1, "#fff1e2", 9, 1.6), lampe(1, "#5fa3ae", 14, 9), lampe(1, "#ffffff", 16, 16), lampe(1, "#ffd9cf", 6, .5); self.haut2 = lampe(1, "#ffffff", 14, 14)
+        self.cle, self.froid, self.haut, self.rase = lampe(1, "#fff5ea", 7, 2.4), lampe(1, "#e6edf2", 14, 9), lampe(1, "#ffffff", 16, 16), lampe(1, "#ffd9cf", 6, .5); self.haut2 = lampe(1, "#ffffff", 14, 14)
     def rouge(self, c): self.pl.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*c, 1)
     def teinte(self, c, fond, monde):
         self.cer.node_tree.nodes["teinte"].outputs[0].default_value = (*c, 1); self.bf.inputs["Base Color"].default_value = (*fond, 1)
         b = self.s.world.node_tree.nodes["Background"]; b.inputs[0].default_value = (*monde[0], 1); b.inputs[1].default_value = monde[1]
 
-GRIS, NOIR, BLANC, PAPIER = lin("#8b9094"), lin("#0c0d0f"), lin("#f1efed"), lin("#f6f4f2")
+MATIN, SOL, BLANC, PAPIER = lin("#efedeb"), lin("#e6e3e0"), lin("#f1efed"), lin("#f6f4f2")      # tout est clair : l'épaisseur vient de l'ombre, pas du noir
+CIEL = lin("#f7f8f9")
 T0 = (0, 2)                                                  # la place vide
 CX, CY = T0[0] * PX, T0[1] * PY
 
@@ -149,27 +151,28 @@ def ouverture(m, t):
         p = p0.lerp(p1, u); v = v0.lerp(v1, u); c.lens = 50; viser(m.cam, p, v, mix(-1, 0, u)); c.dof.focus_distance = (p - Vector((CX, CY, .3))).length; c.dof.aperture_fstop = mix(.7, 5, u)
     # lumière : un trait rasant qui glisse ; puis le plein jour
     n = 1 - jour; bal = t * .55
-    if A: viser(m.cle, (-12 + bal * 1.6, 15, 3.0), (-1 + bal * 1.6, 2, 0)); m.cle.data.energy = 7000
-    else: viser(m.cle, (CX - 7.5 + (t - 2.7) * .5, CY + 6.5, 2.7), (CX - .3, CY, 0)); m.cle.data.energy = 2300 * n
-    viser(m.froid, (13, 3 if A else 9, 6), (0, 3, 0)); m.froid.data.energy = (1700 if A else 700) * n
+    if A: viser(m.cle, (-12 + bal * 1.6, 15, 3.0), (-1 + bal * 1.6, 2, 0)); m.cle.data.energy = 11800
+    else: viser(m.cle, (CX - 7.5 + (t - 2.7) * .5, CY + 6.5, 2.7), (CX - .3, CY, 0)); m.cle.data.energy = 2900 * n
+    viser(m.froid, (13, 3 if A else 9, 6), (0, 3, 0)); m.froid.data.energy = (700 if A else 300) * n
     viser(m.rase, (CX + 5.2, CY + 4.4, 2.2), (CX, CY, .3)); m.rase.data.energy = (0 if A else 210) * n
     viser(m.haut, (CX - 12, CY + 9, 13), (CX, CY, 0)); m.haut.data.energy = 3300 * jour; viser(m.haut2, (CX + 13, CY + 3, 12), (CX, CY, 0)); m.haut2.data.energy = 1900 * jour
-    m.rouge(lin("#e00f06") * n + lin("#cf0d04") * jour); g = GRIS * n + BLANC * jour; m.teinte(g, NOIR * n + PAPIER * jour, (lin("#0b1416") * n + np.ones(3) * jour, mix(.5, .62, jour)))
+    m.rouge(lin("#e00f06") * n + lin("#cf0d04") * jour); m.teinte(MATIN * n + BLANC * jour, SOL * n + PAPIER * jour, (CIEL * n + np.ones(3) * jour, mix(.68 if A else .5, .62, jour)))
 
 def fin(m, t):
-    """Même cadrage que la plaque qui n'entrait pas, lumière inversée : la tuile d'Omega tombe et entre exactement. 0,55 : elle se pose. La gauche reste sombre : le texte y vit."""
-    TI = .55; k = chute((t - .12) / (TI - .12)); m.pl.location = (CX - .1 * (1 - k), CY + .5 * (1 - k), mix(2.9, .0, k)); m.pl.rotation_euler = (math.radians(-9 * (1 - k)), math.radians(12 * (1 - k)), math.radians(-14 * (1 - k)))
+    """Même cadrage que la plaque qui n'entrait pas, soleil de l'autre côté : la tuile d'Omega descend, ralentit et glisse exactement dans sa place. 0,92 : elle est posée. La gauche est noyée de lumière : le texte y vit."""
+    TI = .92; z = cles(t, [(.05, 2.9), (.46, .62), (TI, 0)]); k = doux((t - .02) / .56)
+    m.pl.location = (CX - .1 * (1 - k), CY + .5 * (1 - k), z); m.pl.rotation_euler = (math.radians(-9 * (1 - k)), math.radians(12 * (1 - k)), math.radians(-14 * (1 - k)))
     choc = math.exp(-max(0, t - TI) / .22) * (t >= TI)
     for (i, j), o in m.t.items():
         x, y = i * PX, j * PY
         if j == T0[1]: x -= math.copysign((TW - 1.0) / 2, i)
-        d = math.hypot(x - CX, y - CY); q = max(0, t - TI - d * .04); o.location = (x, y, -.07 * math.sin(min(q, .6) * 13) * math.exp(-q * 6) * math.exp(-d * .16) if q > 0 else 0); o.hide_render = False
+        d = math.hypot(x - CX, y - CY); q = max(0, t - TI - d * .04); o.location = (x, y, -.022 * math.sin(min(q, .6) * 11) * math.exp(-q * 6) * math.exp(-d * .16) if q > 0 else 0); o.hide_render = False
     c = m.cam.data; u = 1 - math.exp(-max(0, t) / .9); der = t * .035
     p = Vector((CX - 1.9 + .35 * u + der, CY - 4.3 - .25 * u, 3.75 + .2 * u)); v = Vector((CX - 1.02 + .16 * u + der, CY - .16, 0)); c.lens = 50; viser(m.cam, p, v, -1); c.dof.focus_distance = (p - Vector((CX, CY, .3))).length; c.dof.aperture_fstop = .7
     lum = doux((t + .15) / .6)
-    viser(m.cle, (CX + 7.2 - t * .32, CY + 6.2, 2.6), (CX + .5, CY + .2, 0)); m.cle.data.energy = 2300 * lum; viser(m.froid, (CX - 11, CY + 7, 5), (CX - 2, CY, 0)); m.froid.data.energy = 330 * lum
-    viser(m.rase, (CX + 1.6, CY - 1.5, 2.6), (CX, CY, .3)); m.rase.data.energy = (26 + 120 * choc) * lum; m.haut.data.energy = m.haut2.data.energy = 0
-    m.rouge(lin("#ec1000")); m.teinte(GRIS, NOIR, (lin("#0b1416"), .4))
+    viser(m.cle, (CX + 7.2 - t * .32, CY + 6.2, 2.6), (CX + .5, CY + .2, 0)); m.cle.data.energy = 2900 * lum; viser(m.froid, (CX - 11, CY + 7, 5), (CX - 2, CY, 0)); m.froid.data.energy = 420
+    viser(m.rase, (CX + 1.6, CY - 1.5, 2.6), (CX, CY, .3)); m.rase.data.energy = (26 + 30 * choc) * lum; m.haut.data.energy = m.haut2.data.energy = 0
+    m.rouge(lin("#ec1000")); m.teinte(MATIN, SOL, (CIEL, .5 + .5 * (1 - lum)))
 
 if __name__ == "__main__":
     a = sys.argv; nom, dos = a[1], pathlib.Path(a[2]); dos.mkdir(parents=True, exist_ok=True); op = lambda k, d: a[a.index(k) + 1] if k in a else d

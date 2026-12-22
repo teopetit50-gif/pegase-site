@@ -58,19 +58,19 @@ export const Papier5: React.FC<{ children?: React.ReactNode }> = ({ children }) 
 );
 
 /**
- * Les touches : grille serrée en relief, vivante. Des vagues lentes les soulèvent ; un clic les fait basculer en cercle depuis le point touché.
+ * Les touches : un relief très pâle, loin derrière. Une vague lente les soulève ; un clic les rosit à peine, en cercle. Rien ne bascule : le sujet est devant.
  * `clics` : [instant, x, y, force de la teinte]. `cx`, `cy` : déplacement de la caméra (parallaxe), `s` : grossissement. `entree` : elles naissent en cercle depuis le centre.
  */
-export const Touches5: React.FC<{ clics?: [number, number, number, number?][]; opacite?: number; cx?: number; cy?: number; s?: number; entree?: number }> = ({ clics = [], opacite = 1, cx: dx = 0, cy: dy = 0, s = 1, entree = -9 }) => {
+export const Touches5: React.FC<{ clics?: [number, number, number, number?][]; opacite?: number; cx?: number; cy?: number; s?: number; entree?: number }> = ({ clics = [], opacite = 0.5, cx: dx = 0, cy: dy = 0, s = 1, entree = -9 }) => {
   const t = useT(), P = 118 * s, K = 107 * s, out: React.ReactNode[] = [], ox0 = ((-dx % P) + P) % P, oy0 = ((-dy % P) + P) % P, i0 = Math.floor(dx / P), j0 = Math.floor(dy / P);
   const nx = Math.ceil(1920 / P) + 2, ny = Math.ceil(1080 / P) + 2;
   for (let i = -1; i < nx; i++) for (let j = -1; j < ny; j++) {
     const x = i * P + ox0 - P * 0.45, y = j * P + oy0 - P * 0.95, cx = x + K / 2, cy = y + K / 2, I = i + i0, J = j + j0;
     const v = 0.5 + 0.5 * Math.sin((I * 118) / 260 - t * 1.25 + 1.2 * Math.sin((J * 118) / 330 + t * 0.4) + (J * 118) / 420), haut = v * v;
-    let sx = 1, sy = 1, teinte = 0;
-    clics.forEach(([tc, ox, oy, force = 1], c) => { const dt = t - tc; if (dt <= 0 || dt > 1.5) return; const d = Math.hypot(cx - ox, cy - oy), r = 1700 * dt * (1 - 0.18 * dt), u = (r - d) / 230, h = (((I * 7 + J * 3 + c) % 3) + 3) % 3; if (u > 0 && u < 1) { const b = Math.abs(Math.cos(u * Math.PI)); if (h === 0) sx = Math.max(0.06, b); else if (h === 1) sy = Math.max(0.06, b); else sx = sy = 0.86 + 0.14 * b; } teinte += force * Math.exp(-(((d - r + 60) / 170) ** 2)) * Math.max(0, 1 - dt / 1.3); });
+    let teinte = 0;
+    clics.forEach(([tc, ox, oy, force = 1]) => { const dt = t - tc; if (dt <= 0 || dt > 1.5) return; const d = Math.hypot(cx - ox, cy - oy), r = 1700 * dt * (1 - 0.18 * dt); teinte += force * Math.exp(-(((d - r + 60) / 170) ** 2)) * Math.max(0, 1 - dt / 1.3); });
     const nait = entree < 0 ? 1 : q(t, entree + Math.hypot(cx - 960, cy - 540) / 2600, 0.4); if (nait <= 0) continue;
-    out.push(<div key={`${i}-${j}`} style={{ position: "absolute", left: x, top: y, width: K, height: K, borderRadius: 26 * s, opacity: nait, background: `linear-gradient(180deg, ${melange("#f3f1ef", "#fbfaf9", haut)}, ${melange("#f1efed", "#f7f5f4", haut)})`, boxShadow: `0 ${2 + 5 * haut}px ${7 + 9 * haut}px rgba(74,58,54,${0.065 + 0.095 * haut}), 0 0 5px rgba(74,58,54,.055), inset 0 1.5px 0 rgba(255,255,255,.9)`, transform: sx < 1 || sy < 1 ? `scale(${sx},${sy})` : `translateY(${-1.6 * haut}px) scale(${0.8 + 0.2 * nait})` }}>{teinte > 0.01 ? <div style={{ position: "absolute", inset: 0, borderRadius: "inherit", background: "#f5b9c3", opacity: Math.min(0.75, teinte * 0.62), boxShadow: `0 5px 14px rgba(208,0,44,${0.12 * Math.min(1, teinte)})` }} /> : null}</div>);
+    out.push(<div key={`${i}-${j}`} style={{ position: "absolute", left: x, top: y, width: K, height: K, borderRadius: 26 * s, opacity: nait, background: `linear-gradient(180deg, ${melange("#f3f1ef", "#fbfaf9", haut)}, ${melange("#f1efed", "#f7f5f4", haut)})`, boxShadow: `0 ${2 + 5 * haut}px ${7 + 9 * haut}px rgba(74,58,54,${0.065 + 0.095 * haut}), 0 0 5px rgba(74,58,54,.055), inset 0 1.5px 0 rgba(255,255,255,.9)`, transform: `translateY(${-1.6 * haut}px) scale(${0.8 + 0.2 * nait})` }}>{teinte > 0.01 ? <div style={{ position: "absolute", inset: 0, borderRadius: "inherit", background: "#f5b9c3", opacity: Math.min(0.4, teinte * 0.36), boxShadow: `0 5px 14px rgba(208,0,44,${0.12 * Math.min(1, teinte)})` }} /> : null}</div>);
   }
   return <AbsoluteFill style={{ opacity: opacite, overflow: "hidden" }}>{out}<AbsoluteFill style={{ background: "radial-gradient(70% 62% at 50% 46%, rgba(248,246,244,.45) 0%, rgba(248,246,244,0) 100%)" }} /></AbsoluteFill>;
 };
