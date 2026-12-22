@@ -1,7 +1,7 @@
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronsUpDown, Eye, FileText, Landmark, LayoutDashboard, BookOpen, LucideIcon, Package, PanelLeft, Plus, Minus, Maximize, ReceiptText, Search, ShoppingCart, Warehouse } from "lucide-react";
 import React from "react";
 import { AbsoluteFill, getInputProps, Img, staticFile } from "remotion";
-import { Craie, CREME, Croix, Feuille, Mot, NUIT, Prise, Repere, ROSE, VERT } from "../kit/Craie";
+import { Craie, CREME, Feuille, Mot, NUIT, Prise, Repere, ROSE, VERT } from "../kit/Craie";
 import { Curseur } from "../kit/Objets";
 import { INTER, MONO, Plan } from "../kit/theme";
 
@@ -12,22 +12,22 @@ import { INTER, MONO, Plan } from "../kit/theme";
  */
 const T = 60, K = Number(getInputProps().k ?? 0.92);
 const Fond: React.FC<{ c: string }> = ({ c }) => <AbsoluteFill style={{ background: c }} />;
+const ENCRE = "#04130c";
 const petit: React.CSSProperties = { fontFamily: INTER, fontWeight: 450, letterSpacing: "-0.01em" };
 const Note: React.FC<{ x: number; y: number; ancre?: "start" | "middle" | "end"; c?: string; g?: number; children: string }> = ({ x, y, ancre = "middle", c = CREME, g = 450, children }) => <text x={x} y={y} textAnchor={ancre} fill={c} style={{ ...petit, fontSize: 36, fontWeight: g }}>{children}</text>;
 
-/* 0,7 s */ const Un = () => { const m = "Vous grandissez", p = { x: 960, y: 648, taille: 236 * K, couleur: "#1a1a1a", ancre: "middle" as const }; return <><Fond c={CREME} /><Feuille>
-  <Mot {...p}>{m}</Mot>
-  <Craie graine="hausse" w={42} sec={0.05} droit pts={[[330, 868], [890, 372], [972, 742], [1392, 316]]} />
-  <Craie graine="hausse-b" w={40} sec={0.05} pts={[[1210, 366], [1290, 344], [1396, 312]]} /><Craie graine="hausse-c" w={40} sec={0.05} pts={[[1396, 312], [1350, 384], [1318, 462]]} />
-  <Mot {...p} seuls={[6, 7, 9]}>{m}</Mot>
-</Feuille></>; };
+/* 0,7 s ; geste d'après granola 1,2 à 2,4 s : le cadre en tirets se referme sur le mot, le mot passe sur un bloc plein */
+const Un = () => <><Fond c={CREME} /><Feuille><Repere jour force={0.8} d="M0 412H1920M0 712H1920M642 0V1080M1740 0V1080" /><Repere jour force={0.32} d="M1610 0V1080" /><Repere jour force={0.16} d="M1500 0V1080" />
+  <Mot x={181} y={618} taille={218 * K} couleur="#1a1a1a">Vous</Mot><rect x={642} y={412} width={1098} height={300} fill={VERT} /><Mot x={1191} y={618} taille={236 * K} couleur={ENCRE} ancre="middle">grandissez</Mot></Feuille></>;
 
-/* 1,45 s */ const Deux = () => { const m = "Grandir", p = { x: 960, y: 706, taille: 466 * K, ancre: "middle" as const }; return <><Fond c={NUIT} /><Feuille>
-  <Repere force={0.4} d="M0 356Q960 288 1920 356M0 728Q960 796 1920 728M282 0Q216 540 282 1080M1638 0Q1704 540 1638 1080" />
-  <Mot {...p}>{m}</Mot>
-  <Craie graine="fleche" w={96} sec={0.05} pts={[[440, 1130], [900, 652], [1440, 84]]} /><Craie graine="fleche-b" w={82} sec={0.05} pts={[[1040, 196], [1230, 160], [1444, 82]]} /><Craie graine="fleche-c" w={82} sec={0.05} pts={[[1446, 82], [1380, 240], [1336, 410]]} />
-  <Mot {...p} seuls={[4, 5]}>{m}</Mot>
-</Feuille></>; };
+/* 1,45 s ; la grille s'écarte quand le mot grandit : plus on s'éloigne du mot, plus les repères se serrent. Quatre poignées tiennent le cadre. */
+const Deux = () => <><Fond c={NUIT} /><Feuille>
+  <Repere force={0.5} d="M0 356Q960 288 1920 356M0 728Q960 796 1920 728M282 0Q216 540 282 1080M1638 0Q1704 540 1638 1080" />
+  <Repere force={0.3} d="M0 206Q960 128 1920 206M0 878Q960 956 1920 878M150 0Q84 540 150 1080M1770 0Q1836 540 1770 1080" />
+  <Repere force={0.18} d="M0 108Q960 52 1920 108M0 976Q960 1032 1920 976M64 0Q18 540 64 1080M1856 0Q1902 540 1856 1080" />
+  <Mot x={960} y={706} taille={466 * K} ancre="middle">Grandir</Mot>
+  {[[253.5, 340.4], [1666.5, 340.4], [253.7, 743.6], [1666.3, 743.6]].map(([x, y]) => <rect key={`${x}${y}`} x={x - 13} y={y - 13} width={26} height={26} fill={VERT} />)}
+</Feuille></>;
 
 /* 2,75 s */ const Trois = () => {
   const m = "Grandir", ta = 181 * K * 1.02, rang = [[330, 0, 288, 498, 1392], [447, 300, 436, 436, 1474], [600, 440, 660, 354, 1556], [760, 660, 790, 436, 1474], [858, 806, 912, 498, 1392]];
@@ -40,22 +40,25 @@ const Note: React.FC<{ x: number; y: number; ancre?: "start" | "middle" | "end";
     <Note x={1160} y={966}>86 fournisseurs</Note><Note x={1530} y={842}>achats</Note><Note x={1700} y={764}>9 factures</Note><Note x={1770} y={626}>14 870,40 €</Note><Note x={1764} y={506}>à payer</Note>
   </Feuille></>; };
 
-/* 3,9 s */ const Quatre = () => <><Fond c={CREME} />
+/* 3,9 s ; trait d'après zapier 16 à 17,3 s : droit, 0,067 fois la taille du texte, il dépasse un peu à droite */ const Quatre = () => <><Fond c={CREME} />
   <div style={{ position: "absolute", left: 318, top: 312, width: 2000, height: 1200, borderRadius: 236, background: "linear-gradient(180deg,#e9e7e5,#e5e3e1)", boxShadow: "inset 0 0 0 3px #dedcd8, inset 0 0 0 11px #f4f2ef, inset 0 0 0 13px #e2e0dc" }} />
-  <Feuille><Mot x={450} y={600} taille={176 * K} couleur="#050505" graisse={450} chasse={-0.028}>Saisir une écriture</Mot><Croix graine="refus" x={752} y={612} k={1.16} /></Feuille></>;
+  <Feuille><Mot x={450} y={600} taille={176 * K} couleur="#4b4844" graisse={450} chasse={-0.028}>Saisir une écriture</Mot><rect x={456} y={548} width={1236} height={11} fill={VERT} /></Feuille></>;
 
 const Rond: React.FC<{ x: number; r?: number; plein?: "tout" | "droite" }> = ({ x, r = 462, plein }) => <>
   {plein !== "tout" ? <Repere d={`M${x - r} 540a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`} /> : null}{plein ? null : <Repere d={`M${x} 0V1080`} />}
   {plein ? <path d={plein === "tout" ? `M${x - r} 540a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0M${x} ${540 - r}V${540 + r}` : `M${x} ${540 - r}A${r} ${r} 0 0 1 ${x} ${540 + r}Z`} fill="none" stroke="#fff" strokeWidth={6} /> : null}</>;
+/** Un demi-disque ou un disque plein, au bord exact du cercle. */
+const Plein: React.FC<{ x: number; r: number; cote: "gauche" | "droite" | "tout"; c?: string }> = ({ x, r, cote, c = VERT }) => cote === "tout" ? <circle cx={x} cy={540} r={r} fill={c} /> : <path d={`M${x} ${540 - r}A${r} ${r} 0 0 ${cote === "droite" ? 1 : 0} ${x} ${540 + r}Z`} fill={c} />;
 
 /* 4,6 s */ const Cinq = () => <><Fond c={NUIT} /><Feuille><Repere d="M-20 132L514 238M-20 948L514 842M514 238V842M1390 0V1080" /><Repere d="M212 540a302 302 0 1 0 604 0a302 302 0 1 0 -604 0M1088 540a302 302 0 1 0 604 0a302 302 0 1 0 -604 0" />
   <Mot x={960} y={600} taille={206 * K} ancre="middle">mais vos comptes</Mot><Note x={1390} y={214}>saisie</Note><Note x={1390} y={896}>tableurs</Note></Feuille></>;
-/* 6,4 s */ const Six = () => <><Fond c={NUIT} /><Feuille><Repere d="M-20 32L244 86M-20 1048L244 994" /><Rond x={244} r={454} plein="droite" /><Rond x={1576} r={454} />
-  <Mot x={304} y={588} taille={200 * K}>sont</Mot><Craie graine="va" w={30} bouts={[0.7, 0.35]} ventre={0.3} sec={0.75} pts={[[456, 694], [560, 746], [720, 818], [880, 884]]} /><Craie graine="va-b" w={18} bouts={[0.3, 0.7]} sec={0.9} pts={[[846, 800], [872, 832], [890, 872]]} /><Craie graine="va-c" w={18} bouts={[0.7, 0.4]} sec={0.9} pts={[[882, 892], [846, 908], [804, 914]]} /></Feuille></>;
-/* 6,9 s */ const Tenus = () => <><Fond c={NUIT} /><Feuille><Rond x={-240} r={461} plein="tout" /><Repere d="M1103 77A461 461 0 0 1 1103 1001" /><path d="M1103 77A461 461 0 0 0 1103 1001M1103 74V1080" fill="none" stroke="#fff" strokeWidth={6} />
-  <Mot x={184} y={588} taille={200 * K} ancre="end">sont</Mot><Mot x={692} y={588} taille={166 * K}>tenus</Mot><Craie graine="vers" w={30} bouts={[0.95, 0.35]} ventre={0.2} sec={0.75} pts={[[838, 786], [980, 724], [1130, 660], [1262, 602]]} /><Craie graine="vers-b" w={18} bouts={[0.7, 0.4]} sec={0.7} pts={[[1262, 596], [1206, 578], [1136, 580]]} /><Craie graine="vers-c" w={18} bouts={[0.7, 0.3]} sec={0.7} pts={[[1268, 604], [1226, 656], [1180, 708]]} /></Feuille></>;
-/* 8,2 s */ const Sept = () => <><Fond c={NUIT} /><Feuille><path d="M76 0V1080M1426 78L1880 -14M1426 1002L1880 1094" stroke="#fff" strokeWidth={6} /><Rond x={76} plein="tout" /><Rond x={1426} plein="tout" />
-  <Mot x={34} y={586} taille={192 * K} ancre="end">tenus</Mot><Mot x={190} y={586} taille={192 * K}>par</Mot><Mot x={576} y={586} taille={192 * K}>vous</Mot><Croix graine="non" couleur={ROSE} x={1430} y={536} /></Feuille></>;
+/* 6,4 s */ const Six = () => <><Fond c={NUIT} /><Feuille><Repere d="M-20 32L244 86M-20 1048L244 994" /><Plein x={244} r={454} cote="droite" /><Rond x={244} r={454} plein="droite" /><Rond x={1576} r={454} />
+  <Mot x={304} y={588} taille={200 * K} couleur={ENCRE}>sont</Mot></Feuille></>;
+/* 6,9 s */ const Tenus = () => <><Fond c={NUIT} /><Feuille><Rond x={-240} r={461} plein="tout" /><Repere d="M1103 77A461 461 0 0 1 1103 1001" /><Plein x={1103} r={462} cote="gauche" /><path d="M1103 77A461 461 0 0 0 1103 1001M1103 74V1080" fill="none" stroke="#fff" strokeWidth={6} />
+  <Mot x={184} y={588} taille={200 * K} ancre="end">sont</Mot><Mot x={692} y={588} taille={166 * K} couleur={ENCRE}>tenus</Mot></Feuille></>;
+/* 8,2 s ; le cercle suivant est plein, et c'est vous */
+const Sept = () => <><Fond c={NUIT} /><Feuille><path d="M76 0V1080M1426 78L1880 -14M1426 1002L1880 1094" stroke="#fff" strokeWidth={6} /><Rond x={76} plein="tout" /><Plein x={1426} r={464} cote="tout" c={ROSE} />
+  <Mot x={34} y={586} taille={192 * K} ancre="end">tenus</Mot><Mot x={190} y={586} taille={192 * K}>par</Mot><Mot x={1426} y={594} taille={236 * K} ancre="middle" couleur="#fff">vous</Mot></Feuille></>;
 
 const Case: React.FC<{ x: number; y: number; w: number; h: number; c?: string; t?: string; encre?: string; f?: string; angle?: number }> = ({ x, y, w, h, c = VERT, t, encre = "#04130c", f = INTER, angle = 0 }) => <g transform={`rotate(${angle} ${x + w / 2} ${y + h / 2})`}><rect x={x} y={y} width={w} height={h} fill={c} />{t ? <text x={x + w / 2} y={y + h / 2 + 13} textAnchor="middle" fill={encre} style={{ fontFamily: f, fontSize: 38, fontWeight: 480, letterSpacing: "-0.005em" }}>{t}</text> : null}</g>;
 const Filets: React.FC<{ d: string; jour?: boolean }> = ({ d, jour }) => <path d={d} fill="none" stroke={jour ? "#3c3c3c" : "#cfcfcf"} strokeWidth={2} />;
@@ -87,25 +90,28 @@ const Logo: React.FC<{ h: number; y: number }> = ({ h, y }) => <div style={{ pos
 </Feuille></>;
 
 /**
- * LE PLAN AJOUTÉ, entre 15,6 et 15,7 s : une pièce est lue, puis rangée. T0 n'en a pas. Le tableur de 9,4 s revient, au jour, sans main :
- * la case verte lue dans la facture est celle qui se range sur sa ligne.
+ * LE PLAN AJOUTÉ, entre 15,6 et 15,7 s : une pièce est lue, puis rangée. T0 n'en a pas. Le tableur de 9,4 s revient, au jour, sans main.
+ * Les champs qui se remplissent : rampcompta 28,9 à 31,1 s (largeur 756, une barre claire tant que le champ se lit, puis la valeur sur gris). Le cadre en tirets : granola 1,6 s.
  */
-const N = "#0b0b0b", GR = "#8b8b8b";
-const Piece: React.FC<{ x: number }> = ({ x }) => <g transform={`translate(${x} 0)`}><Filets jour d="M0 1090V460H856V1090M44 664H812M44 890H812" />
-  <text x={44} y={546} fill={N} style={{ ...petit, fontSize: 46, fontWeight: 620, letterSpacing: "-0.03em" }}>Papeteries Dumas</text><Note x={812} y={546} ancre="end" c={GR}>Facture reçue</Note><Note x={812} y={616} ancre="end" c={N} g={600}>8841</Note>
-  {[[300, 96], [386, 118], [236, 84]].map(([a, b], i) => <g key={i} fill="#dcdcdc"><rect x={44} y={712 + i * 60} width={a} height={12} rx={6} /><rect x={812 - b} y={712 + i * 60} width={b} height={12} rx={6} /></g>)}<Note x={44} y={966} ancre="start" c={N}>Total TTC</Note></g>;
-/* +0,0 s */ const Lue = () => <><Fond c="#fff" /><Feuille><Repere jour d="M208 0V460M0 360H1920M1064 0V460M1064 534H1370M1064 604H1370M1064 953H1370" />
-  <Mot x={238} y={318} taille={204 * K} couleur={N}>chaque pièce, lue</Mot><Piece x={208} /><Case x={764} y={902} w={256} h={102} t="1 032,48 €" />
-  <Craie graine="lit" w={13} sec={0.4} bouts={[0.4, 0.5]} pts={[[560, 480], [380, 478], [246, 500], [228, 542], [330, 582], [500, 584], [650, 560], [672, 520], [580, 486], [440, 468]]} />
-  <Craie graine="lit-b" w={13} sec={0.4} bouts={[0.5, 0.4]} pts={[[926, 640], [980, 637], [1034, 628]]} />
-  {([["Tiers", 546], ["Pièce", 616], ["Montant", 966]] as [string, number][]).map(([t, y]) => <Note key={t} x={1400} y={y} ancre="start" c={N}>{t}</Note>)}</Feuille></>;
-/* +0,7 s */ const Passe = () => <><Fond c="#fff" /><Feuille><Repere jour d="M0 360H1920" /><Mot x={520} y={318} taille={204 * K} couleur={N} ancre="end">chaque pièce, lue</Mot><Mot x={930} y={332} taille={204 * K} couleur={N}>puis rangée</Mot>
-  <Piece x={-560} /><Filets jour d="M900 460H1920M760 558H1920M660 658H1850M900 760H1780M1090 460V1080M1500 460V1080M1740 460V1080" /><Case x={560} y={782} w={300} h={102} t="1 032,48 €" /></Feuille></>;
-/* +1,2 s */ const Rangee = () => { const X = [208, 484, 904, 1124, 1444], L = [["F-2053", "Roux Conseil", "Ventes", "1 920,00 €"], ["8841", "Papeteries Dumas", "Achats", "1 032,48 €"], ["BC-0119", "Papeteries Dumas", "Achats", "2 496,00 €"], ["D-0314", "Bertin & Cie", "Ventes", "1 384,32 €"]]; return <><Fond c="#fff" /><Feuille><Repere jour d="M208 0V460M0 360H1920" />
-  <Mot x={238} y={318} taille={204 * K} couleur={N}>puis rangée</Mot><Filets jour d={`M208 460H1890M208 558H1890M208 658H1920M208 760H1890M208 860H1890M208 960H1890${X.map((x) => `M${x} 460V1080`).join("")}`} />
-  {["Pièce", "Tiers", "Module", "Montant"].map((t, i) => <Note key={t} x={X[i] + 30} y={522} ancre="start" c={GR}>{t}</Note>)}<Case x={1124} y={658} w={320} h={102} />
-  {L.map((l, r) => l.map((t, i) => <Note key={`${r}${i}`} x={i === 3 ? X[4] - 30 : X[i] + 30} y={622 + r * 100} ancre={i === 3 ? "end" : "start"} c={r === 1 ? N : GR} g={r === 1 ? 560 : 430}>{t}</Note>))}
-  <Craie graine="fait" w={20} sec={0.62} bouts={[0.6, 0.9]} pts={[[1500, 706], [1520, 722], [1536, 742]]} /><Craie graine="fait-b" w={20} sec={0.62} bouts={[0.9, 0.35]} pts={[[1534, 744], [1566, 698], [1616, 646]]} /></Feuille></>; };
+const N = "#0b0b0b", GR = "#8b8b8b", BANDE = [460, 640, 820, 1000];
+const Texte: React.FC<{ x: number; y: number; t: number; g?: number; c?: string; ancre?: "start" | "middle" | "end"; children: string }> = ({ x, y, t, g = 560, c = N, ancre = "start", children }) => <text x={x} y={y} textAnchor={ancre} fill={c} style={{ ...petit, fontSize: t, fontWeight: g, letterSpacing: "-0.025em" }}>{children}</text>;
+/** La facture, en trois bandes : chacune fait face au champ qu'elle remplit. */
+const Piece: React.FC<{ x: number; cadre: number }> = ({ x, cadre }) => <g transform={`translate(${x} 0)`}><Filets jour d={`M0 460H756V1000H0ZM40 640H716M40 820H716`} />
+  <Texte x={40} y={BANDE[0] + 84} t={48} g={620}>Papeteries Dumas</Texte><g fill="#dcdcdc"><rect x={40} y={BANDE[0] + 114} width={250} height={11} rx={5.5} /><rect x={40} y={BANDE[0] + 138} width={176} height={11} rx={5.5} /></g>
+  <Texte x={40} y={BANDE[1] + 105} t={40} g={450}>Facture reçue</Texte><Texte x={716} y={BANDE[1] + 105} t={44} ancre="end">8841</Texte><Texte x={40} y={BANDE[2] + 105} t={40} g={450}>Total TTC</Texte><Texte x={716} y={BANDE[2] + 105} t={44} ancre="end">1 032,48 €</Texte>
+  <path d={cadre === 1 ? `M602 ${BANDE[1] + 48}H738V${BANDE[1] + 132}H602Z` : `M490 ${BANDE[2] + 48}H738V${BANDE[2] + 132}H490Z`} fill="none" stroke={N} strokeWidth={2.5} strokeDasharray="13 9" /></g>;
+const Champs: React.FC<{ x: number; lus: number; dernier?: boolean }> = ({ x, lus, dernier = true }) => <g transform={`translate(${x} 0)`}><linearGradient id="lit"><stop offset="0" stopColor="#7ff0c0" /><stop offset="0.4" stopColor="#12d983" /><stop offset="1" stopColor="#b4f7da" /></linearGradient>
+  {[["Tiers", "Papeteries Dumas"], ["Pièce", "8841"], ["Montant", "1 032,48 €"]].map(([l, v], i) => i === 2 && !dernier ? null : <g key={l} transform={`translate(0 ${BANDE[i] + 28})`}><rect width={756} height={124} fill={i >= lus ? "#e0fbee" : i === 2 ? VERT : "#f2f1ef"} /><Texte x={40} y={76} t={40} g={450} c={i === 2 && i < lus ? ENCRE : "#77746f"}>{l}</Texte>{i < lus ? <Texte x={250} y={77} t={44} c={i === 2 ? ENCRE : N}>{v}</Texte> : <rect x={250} y={56} width={i === lus ? 338 : 210} height={13} rx={6.5} fill="url(#lit)" opacity={i === lus ? 1 : 0.45} />}</g>)}</g>;
+const Lecture: React.FC<{ lus: number }> = ({ lus }) => <><Fond c="#fff" /><Feuille><Repere jour d="M208 0V460M964 360V460M1030 360V1080M1786 360V1080M208 1000V1080M964 1000V1080M0 360H1920M0 460H208M964 460H1920M964 640H1920M964 820H1920M964 1000H1920M0 640H208M0 820H208M0 1000H208" />
+  <Mot x={238} y={318} taille={204 * K} couleur={N}>chaque pièce, lue</Mot><Piece x={208} cadre={lus === 3 ? 2 : lus} /><Champs x={1030} lus={lus} /></Feuille></>;
+/* +0,0 s */ const Lit = () => <Lecture lus={1} />;
+/* +0,7 s */ const Lue = () => <Lecture lus={3} />;
+/* +1,2 s */ const Passe = () => <><Fond c="#fff" /><Feuille><Repere jour d="M0 360H1920" /><Mot x={520} y={318} taille={204 * K} couleur={N} ancre="end">chaque pièce, lue</Mot><Mot x={930} y={332} taille={204 * K} couleur={N}>puis rangée</Mot>
+  <Champs x={-330} lus={3} dernier={false} /><Filets jour d="M900 460H1920M760 558H1920M660 658H1850M900 760H1780M1090 460V1080M1500 460V1080M1740 460V1080" /><Case x={480} y={796} w={440} h={112} t="1 032,48 €" /></Feuille></>;
+/* +1,7 s */ const Rangee = () => { const X = [208, 484, 904, 1124, 1444, 1712], L = [["F-2053", "Roux Conseil", "Ventes", "1 920,00 €", "Envoyée"], ["8841", "Papeteries Dumas", "Achats", "1 032,48 €", "Payée"], ["BC-0119", "Papeteries Dumas", "Achats", "2 496,00 €", "Envoyée"], ["D-0314", "Bertin & Cie", "Ventes", "1 384,32 €", "Brouillon"]]; return <><Fond c="#fff" /><Feuille><Repere jour d="M208 0V460M0 360H1920" /><Repere jour force={0.6} d="M0 658H208M0 760H208M1712 658H1920M1712 760H1920" />
+  <Mot x={238} y={318} taille={204 * K} couleur={N}>puis rangée</Mot><Filets jour d={`M208 460H1712M208 558H1712M208 658H1712M208 760H1712M208 860H1712M208 960H1712${X.map((x) => `M${x} 460V1080`).join("")}`} />
+  {["Pièce", "Tiers", "Module", "Montant", "État"].map((t, i) => <Note key={t} x={i === 3 ? X[4] - 30 : X[i] + 30} y={522} ancre={i === 3 ? "end" : "start"} c={GR}>{t}</Note>)}<Case x={1124} y={658} w={320} h={102} />
+  {L.map((l, r) => l.map((t, i) => <Note key={`${r}${i}`} x={i === 3 ? X[4] - 30 : X[i] + 30} y={622 + r * 100} ancre={i === 3 ? "end" : "start"} c={r === 1 ? N : GR} g={r === 1 ? 560 : 430}>{t}</Note>))}</Feuille></>; };
 
 /* La fenêtre du logiciel, dessinée à l'échelle 1 (1 724 × 925), puis approchée. */
 const G = "#6d7178", LI = "#e7e8ec";
@@ -155,6 +161,6 @@ const Fenetre: React.FC<{ x: number; y: number; k: number; doigt: [number, numbe
 /* 21,0 s */ const Retour = () => <><Fond c="#fff" /><Feuille><Craie graine="boucle" w={19} sec={0.42} bouts={[0.35, 0.55]} pts={[[767, 486], [892, 445], [1026, 416], [1153, 403], [1256, 407], [1323, 429], [1344, 465], [1318, 510], [1247, 560], [1140, 608], [1011, 647], [876, 673], [753, 683], [656, 674], [598, 649], [587, 610], [624, 563], [699, 512], [815, 465], [950, 427]]} /></Feuille><Logo h={138} y={466} /></>;
 /* 22,0 s */ const DixHuit = () => <><Fond c="#fff" /><Feuille><Mot x={972} y={582} taille={168 * K} couleur="#050505" ancre="middle" graisse={540}>omegaai.fr</Mot><text x={560} y={446} textAnchor="start" fill="#050505" style={{ ...petit, fontSize: 40 }}>rendez-vous sur</text></Feuille></>;
 
-const P = [Un, Deux, Trois, Quatre, Cinq, Six, Tenus, Sept, Huit, Neuf, Dix, Onze, Douze, Treize, Lue, Passe, Rangee, Quatorze, Quinze, Tenez, Seize, DixSept, Retour, DixHuit];
+const P = [Un, Deux, Trois, Quatre, Cinq, Six, Tenus, Sept, Huit, Neuf, Dix, Onze, Douze, Treize, Lit, Lue, Passe, Rangee, Quatorze, Quinze, Tenez, Seize, DixSept, Retour, DixHuit];
 export const DUREE_COMPTA_6 = T * P.length;
 export const Compta6: React.FC = () => <AbsoluteFill>{P.map((X, i) => <Plan key={i} de={i * T} duree={T}><X /></Plan>)}</AbsoluteFill>;
