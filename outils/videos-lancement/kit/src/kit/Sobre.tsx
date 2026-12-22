@@ -121,3 +121,22 @@ export const BoutonRond: React.FC<{ icone: React.ReactNode; accent?: boolean; ch
   const a = useCharte().accent;
   return <div style={{ height: 108, borderRadius: 54, background: accent ? melangeHex(a, 0.12) : S.plein, color: accent ? a : S.encre, display: "flex", alignItems: "center", gap: 24, padding: "0 48px 0 42px", fontSize: 38, fontWeight: 600 }}>{icone}{children}</div>;
 };
+
+/** Le logiciel entier : un menu, une page. Le menu en gris, la page ouverte en noir. */
+export const Ecran: React.FC<{ w: number; h: number; menu: { icone: React.ReactNode; nom: string }[]; ici: number; marque: React.ReactNode; titre: string; droite?: React.ReactNode; children: React.ReactNode }> = ({ w, h, menu, ici, marque, titre, droite, children }) => (
+  <Carte w={w} r={36} style={{ height: h, display: "flex", overflow: "hidden", borderBottom: "none", borderRadius: "36px 36px 0 0" }}>
+    <div style={{ width: 366, boxSizing: "border-box", padding: "36px 22px", background: "#fafafa", borderRight: `2px solid ${S.filet}` }}>
+      <div style={{ padding: "0 20px 30px", fontSize: 38, fontWeight: 600, letterSpacing: "-0.035em", display: "flex", alignItems: "center", gap: 16 }}>{marque}</div>
+      {menu.map((m, i) => <div key={m.nom} style={{ display: "flex", alignItems: "center", gap: 20, height: 74, borderRadius: 18, padding: "0 20px", fontSize: 32, fontWeight: 500, color: i === ici ? S.encre : S.gris, background: i === ici ? "#ededed" : undefined }}>{m.icone}{m.nom}</div>)}
+    </div>
+    <div style={{ flex: 1, padding: "42px 52px" }}><div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", fontSize: 48, fontWeight: 600, letterSpacing: "-0.035em", marginBottom: 20 }}>{titre}<span style={{ fontSize: 32, fontWeight: 400, letterSpacing: "-0.02em", color: S.gris }}>{droite}</span></div>{children}</div>
+  </Carte>
+);
+/** Une tâche d'agent (53727) : chaque ligne dans son filet, le nom, une étiquette grise, l'état à droite. */
+export const Agent: React.FC<{ nom: string; ou: string; etat: string; debut: number; fin: number; avancement?: number }> = ({ nom, ou, etat, debut, fin, avancement }) => {
+  const f = useF(), attend = f < debut;
+  return <div style={{ ...texte, height: 128, boxSizing: "border-box", borderRadius: 32, border: `2px solid ${S.filet}`, background: "#fff", display: "flex", alignItems: "center", gap: 28, padding: "0 40px", fontSize: 40 }}><Signe taille={54} debut={debut} fin={fin} avancement={avancement} /><span style={{ fontWeight: 600, color: attend ? S.clair : S.encre }}>{nom}</span><span style={{ fontSize: 30, color: S.gris, background: S.champ, borderRadius: 12, padding: "8px 16px" }}>{ou}</span><span style={{ marginLeft: "auto", fontSize: 36, color: attend ? S.clair : S.gris }}>{etat}</span></div>;
+};
+/** Une question à droite, dans une bulle grise ; la réponse à gauche, sans bulle. */
+export const Question: React.FC<{ children: React.ReactNode }> = ({ children }) => <div style={{ ...texte, alignSelf: "flex-end", background: S.plein, borderRadius: 40, padding: "26px 40px", fontSize: 42 }}>{children}</div>;
+export const BoutonGris: React.FC<{ h?: number; r?: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ h = 100, r = 24, children, style }) => <div style={{ ...texte, height: h, borderRadius: r, background: S.plein, display: "flex", alignItems: "center", justifyContent: "center", fontSize: h * 0.36, fontWeight: 600, padding: "0 44px", ...style }}>{children}</div>;

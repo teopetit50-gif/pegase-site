@@ -1,3 +1,28 @@
+# Le sujet, c'est le produit (22/12, 20 h 45)
+
+Teo, devant l'histoire de Claire : « ok mais j'aime pas le sujet ». Le dessin est accepté, l'histoire non. Son film d'accueil, dont il trouvait le texte « un petit peu bien », et les films qu'il a validés (Commas, Spark) ont le même sujet : **le produit**. Une phrase sur ce qui existe, le nom, puis une capacité par plan. Personne n'y raconte la semaine d'une employée. **Les sept histoires écrites plus bas sont donc suspendues** ; leur recherche et leurs règles d'écriture restent utiles.
+
+## Le film de présentation
+
+Images : `livraisons/presentation.jpg`, code : `kit/src/videos/Presentation.tsx`. En attente de l'avis de Teo.
+
+| Phrase | À l'écran |
+|---|---|
+| Votre logiciel enregistre le travail. | paysage net |
+| Omega le fait. | le logiciel entier, ce qui a été fait ce matin |
+| Toute votre entreprise, au même endroit. | la roue : ventes, achats, stock, banque, comptabilité, documents |
+| Une commande arrive. Tout suit. | stock, bon de livraison, facture, écriture : la liste avance seule |
+| Ses agents font le travail qui revient. | quatre agents, un par tâche |
+| Même la nuit. | 02:18 |
+| Rien ne part sans votre accord. | 2 140 € suspendus, « Vérifier le RIB » |
+| Posez-lui une question. | combien de cartouches noires ? 12, sur deux dépôts |
+| Vos équipes retrouvent leur métier. | paysage net |
+| Omega. Le logiciel qui fait le travail. | Réserver un appel, 30 minutes offertes, omegaai.fr |
+
+Toutes les données sont déjà publiées sur le site. Si Teo accepte ce sujet, chaque autre film prend **une seule** de ces capacités et la montre en entier.
+
+---
+
 # Les histoires et les textes
 
 22/12/2026, après le retour de Teo : le visuel lui va, « les textes et l'histoire sont pas bonnes, il faut faire un vrai travail là-dessus ». **Ce fichier remplace les textes de `scripts/`.** La DA est celle de l'étalon (`FINITIONS.md`, en tête) : une interface de logiciel, jamais un objet réel.
