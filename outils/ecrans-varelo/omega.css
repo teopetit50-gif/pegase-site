@@ -1,0 +1,29 @@
+/* Chargé en dernier, après ../ecrans-erx/actuel.css (22/12/2026) : ces écrans
+   prennent la charte du logiciel Omega. Restent ici les exceptions. */
+
+/* un fichier de réglages et un journal se lisent en police de code */
+[data-ecran="systemes-europe"],
+[data-ecran="systemes-validation"] {
+  --v-mono: "Geist Mono", ui-monospace, monospace;
+}
+[data-ecran="systemes-europe"] .mono {
+  font-family: var(--v-mono);
+}
+/* la fiche d'un client, sans les outils d'édition qui recouvraient son nom */
+.rf-outils,
+.rf-menu,
+.rf-mini,
+.rf-etiq {
+  display: none !important;
+}
+.rf-cadre {
+  border-color: transparent !important;
+}
+.rf-qui,
+.rf-bloc.sel,
+.rf-bloc.pointille {
+  border: 1px solid var(--v-filet) !important;
+}
+.sv-alerte span {
+  color: var(--v-gris);
+}
