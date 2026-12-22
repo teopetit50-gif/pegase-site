@@ -10,22 +10,26 @@ export { abs };
 
 /* ───────── les fonds ───────── */
 /**
- * Une seule teinte par film (FINITIONS) : hors des trois moments où il garde ses couleurs (22 h, 6 h, la fin), le paysage n'est plus qu'une lumière bleue.
- * On garde ses formes et ses valeurs, on remplace ses couleurs par une rampe du même bleu. Deux rampes : la nuit et le jour.
+ * Les couleurs du décor (FINITIONS, « Une seule couleur par film ») : on garde les pixels et les formes, on remplace les couleurs par une rampe selon la valeur.
+ * La nuit, ciel et collines en bleus. Le matin, ciel bleu très pâle et collines en verts doux. Rien d'autre.
  */
-const RAMPES = { soir: ["0.03 0.09 0.20 0.42 0.76 1", "0.12 0.23 0.39 0.61 0.87 1", "0.31 0.50 0.76 0.94 1 1"], clair: ["0.38 0.50 0.63 0.78 0.90 0.97", "0.58 0.68 0.77 0.87 0.94 0.98", "0.97 0.98 0.99 1 1 1"] } as const;
-const Rampe: React.FC<{ nom: keyof typeof RAMPES }> = ({ nom }) => <svg width="0" height="0" style={{ position: "absolute" }}><filter id={`rampe-${nom}`} colorInterpolationFilters="sRGB" x="0" y="0" width="100%" height="100%"><feColorMatrix type="matrix" values=".3 .59 .11 0 0 .3 .59 .11 0 0 .3 .59 .11 0 0 0 0 0 1 0" /><feComponentTransfer><feFuncR type="table" tableValues={RAMPES[nom][0]} /><feFuncG type="table" tableValues={RAMPES[nom][1]} /><feFuncB type="table" tableValues={RAMPES[nom][2]} /></feComponentTransfer></filter></svg>;
-/** Les collines du film : tramées et nettes, ou lisses et floues. Le sol bouge plus que le ciel. `bleu` : voir au-dessus. */
-export const Paysage: React.FC<{ nom: "nuit" | "matin" | "jour"; trame?: boolean; flou?: number; zoom?: number; dx?: number; dy?: number; nuance?: string; bleu?: keyof typeof RAMPES }> = ({ nom, trame, flou = 0, zoom = 1, dx = 0, dy = 0, nuance, bleu }) => (
-  <AbsoluteFill style={{ overflow: "hidden", background: nom === "nuit" ? "#738cab" : "#c5d8e8" }}>{bleu ? <Rampe nom={bleu} /> : null}<AbsoluteFill style={{ filter: [flou ? `blur(${flou}px)` : "", nuance ?? "", bleu ? `url(#rampe-${bleu})` : ""].join(" ").trim() || undefined }}>{(["ciel", "sol"] as const).map((c) => { const k = c === "sol" ? 1 : 0.45; return <Img key={c} src={staticFile(`decor/${nom}-${c}${trame ? "-trame" : ""}.webp`)} style={{ position: "absolute", inset: "-9%", width: "118%", height: "118%", objectFit: "cover", transform: `translate(${dx * k}px,${dy * k}px) scale(${1 + (zoom - 1) * k})` }} />; })}</AbsoluteFill></AbsoluteFill>
+const RAMPES = {
+  nuit: ["0.03 0.09 0.20 0.42 0.76 1", "0.12 0.23 0.39 0.61 0.87 1", "0.31 0.50 0.76 0.94 1 1"],
+  ciel: ["0.30 0.42 0.55 0.67 0.79 0.98", "0.50 0.61 0.71 0.80 0.885 0.99", "0.80 0.87 0.93 0.97 0.99 1"],
+  pres: ["0.17 0.27 0.42 0.59 0.76 0.94", "0.36 0.48 0.63 0.765 0.875 0.97", "0.28 0.37 0.49 0.62 0.755 0.92"],
+} as const;
+const Rampe: React.FC<{ nom: keyof typeof RAMPES }> = ({ nom }) => <filter id={`rampe-${nom}`} colorInterpolationFilters="sRGB" x="0" y="0" width="100%" height="100%"><feColorMatrix type="matrix" values=".3 .59 .11 0 0 .3 .59 .11 0 0 .3 .59 .11 0 0 0 0 0 1 0" /><feComponentTransfer><feFuncR type="table" tableValues={RAMPES[nom][0]} /><feFuncG type="table" tableValues={RAMPES[nom][1]} /><feFuncB type="table" tableValues={RAMPES[nom][2]} /></feComponentTransfer></filter>;
+/** Les collines du film : tramées et nettes, ou lisses et floues. Le sol bouge plus que le ciel. */
+export const Paysage: React.FC<{ nom: "nuit" | "matin" | "jour"; trame?: boolean; flou?: number; zoom?: number; dx?: number; dy?: number; nuance?: string }> = ({ nom, trame, flou = 0, zoom = 1, dx = 0, dy = 0, nuance }) => (
+  <AbsoluteFill style={{ overflow: "hidden", background: nom === "nuit" ? "#4a7bd6" : "#c4dbf8" }}><svg width="0" height="0" style={{ position: "absolute" }}><Rampe nom="nuit" /><Rampe nom="ciel" /><Rampe nom="pres" /></svg><AbsoluteFill style={{ filter: [flou ? `blur(${flou}px)` : "", nuance ?? ""].join(" ").trim() || undefined }}>{(["ciel", "sol"] as const).map((c) => { const k = c === "sol" ? 1 : 0.45; return <Img key={c} src={staticFile(`decor/${nom}-${c}${trame ? "-trame" : ""}.webp`)} style={{ position: "absolute", inset: "-9%", width: "118%", height: "118%", objectFit: "cover", transform: `translate(${dx * k}px,${dy * k}px) scale(${1 + (zoom - 1) * k})`, filter: `url(#rampe-${nom === "nuit" ? "nuit" : c === "ciel" ? "ciel" : "pres"})` }} />; })}</AbsoluteFill></AbsoluteFill>
 );
 /** Grain très léger : casse les anneaux que laisse un grand flou pâle. */
 export const Grain: React.FC<{ o?: number }> = ({ o = 0.05 }) => <svg width="1920" height="1080" style={{ position: "absolute", left: 0, top: 0, opacity: o }}><filter id="grain10"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" /><feColorMatrix type="saturate" values="0" /><feComponentTransfer><feFuncA type="discrete" tableValues="1" /></feComponentTransfer></filter><rect width="1920" height="1080" filter="url(#grain10)" /></svg>;
 /** Points de la trame, quand le paysage derrière est flou : la grille reste nette, comme dans la référence. */
 export const Points: React.FC<{ o?: number }> = ({ o = 0.3 }) => <AbsoluteFill style={{ backgroundImage: `radial-gradient(circle at 50% 50%, rgba(255,255,255,${o}) 0 1.9px, rgba(255,255,255,0) 3.1px)`, backgroundSize: "14.16px 14.16px" }} />;
-/** Fond des plans d'interface : ciel presque blanc, collines du matin très floues en bas, dans la seule teinte du film. */
+/** Fond des plans d'interface : ciel presque blanc, collines du matin très floues en bas, en verts doux. */
 export const HAUT = "#f1f5fc";
-export const Clairiere: React.FC = () => (<AbsoluteFill><Paysage nom="jour" flou={56} zoom={1.3} dy={225} bleu="clair" /><AbsoluteFill style={{ background: `linear-gradient(180deg,${HAUT} 0%,rgba(241,245,252,.98) 36%,rgba(240,245,253,.5) 66%,rgba(236,243,254,.22) 100%)` }} /></AbsoluteFill>);
+export const Clairiere: React.FC = () => (<AbsoluteFill><Paysage nom="jour" flou={56} zoom={1.3} dy={225} /><AbsoluteFill style={{ background: `linear-gradient(180deg,${HAUT} 0%,rgba(241,245,252,.98) 36%,rgba(241,246,252,.58) 66%,rgba(240,246,248,.34) 100%)` }} /></AbsoluteFill>);
 
 /* ───────── la marque ───────── */
 export const Tuile: React.FC<{ t: number; style?: React.CSSProperties }> = ({ t, style }) => (

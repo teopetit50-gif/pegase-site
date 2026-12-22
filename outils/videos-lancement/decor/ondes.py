@@ -40,9 +40,9 @@ def paysage(nom, graine, collines, ciel, pal, sens, sortie, grain=1., nuage=None
     trame(fond, np.ones_like(al)).convert("RGB").save(o / f"{nom}-ciel-trame.webp", quality=88); trame(img, al).save(o / f"{nom}-sol-trame.webp", quality=88)
 
 def trame(a, al, c=15):
-    """Une case = un aplat, un joint fin, un point clair au centre. Relevé sur la référence : 14,5 px par case en 1920."""
+    """Une case = un aplat, un joint fin, un point clair au centre. Relevé sur la référence : 14,5 px par case en 1920. Une encoche d'une seule case dans la crête se comble : elle se lirait comme un défaut."""
     h, w = H * 2 // c, W * 2 // c; i = ((np.arange(h) + .5) * C).astype(int); j = ((np.arange(w) + .5) * C).astype(int); f = gaussian_filter(a * al[..., None], (1.6, 1.6, 0)) / np.maximum(gaussian_filter(al, 1.6), .02)[..., None]
-    q = np.clip(f[i][:, j], 0, 1); m = (al[i][:, j] > .5).astype(np.float32); O = np.repeat(np.repeat(q, c, 0), c, 1); M = np.repeat(np.repeat(m, c, 0), c, 1); fl = lambda z: gaussian_filter(z, (c * .36, c * .36) + (0,) * (z.ndim - 2)); O = .35 * O + .65 * fl(O * M[..., None]) / np.maximum(fl(M), .05)[..., None]; yy, xx = np.mgrid[0:h * c, 0:w * c]; u = (xx % c + .5) / c - .5; v = (yy % c + .5) / c - .5
+    q = np.clip(f[i][:, j], 0, 1); m = (al[i][:, j] > .5).astype(np.float32); m = np.maximum(m, np.minimum(np.roll(m, 1, 1), np.roll(m, -1, 1))); O = np.repeat(np.repeat(q, c, 0), c, 1); M = np.repeat(np.repeat(m, c, 0), c, 1); fl = lambda z: gaussian_filter(z, (c * .36, c * .36) + (0,) * (z.ndim - 2)); O = .35 * O + .65 * fl(O * M[..., None]) / np.maximum(fl(M), .05)[..., None]; yy, xx = np.mgrid[0:h * c, 0:w * c]; u = (xx % c + .5) / c - .5; v = (yy % c + .5) / c - .5
     lum = (O @ np.array([.3, .59, .11], np.float32))[..., None]; joint = (np.maximum(abs(u), abs(v)) > .5 - 1.02 / c)[..., None]; pt = np.clip((.215 - np.hypot(u, v)) * c * .8, 0, 1)[..., None]
     O = O * (1 - .13 * joint * (lum > .5)) * (1 - .20 * joint * (lum <= .5)); O = O + (1 - O) * pt * (.54 - .2 * pas(.45, .75, lum))
     return Image.fromarray((np.clip(np.dstack([O, M]), 0, 1) * 255).astype(np.uint8), "RGBA")
