@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>La page Formation dans l'app — atelier des écrans</title>
+<link rel="stylesheet" href="../ecrans-erx/atelier.css" />
+<link rel="stylesheet" href="../ecrans-erx/ecrans.css" />
+<link rel="stylesheet" href="../ecrans-erx/actuel.css" />
+<link rel="stylesheet" href="formation.css" />
+</head>
+<body>
+<!-- Six maquettes de la page Formation de l'app, qui n'existe pas encore.
+     Données d'exemple : société, clients, fournisseurs et personnes inventés. -->
+<svg width="0" height="0" style="position:absolute"><defs>
+<!--ICONES-->
+<symbol id="i-formation" viewBox="0 0 24 24"><path d="M12 5 2.5 9.5 12 14l9.5-4.5zM6.5 11.5V16c1.5 1.6 3.4 2.4 5.5 2.4s4-.8 5.5-2.4v-4.5M21.5 9.5V15"/></symbol>
+<symbol id="i-croix" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-son" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></symbol>
+<symbol id="i-plein" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+<symbol id="i-alerte" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4zM12 10v4.5M12 17.2v.1"/></symbol>
+</defs></svg>
+
+<!-- ═══ 1 · MON PARCOURS ═══ -->
+<section data-ecran="parcours" class="opaque">
+<div class="omega-app" data-actif="formation" data-qui="nadia" data-banque="4"><div class="contenu">
+  <div class="titre-page"><div><h1>Bonjour Nadia</h1><p>Votre formation, pour le poste de comptable</p></div></div>
+  <div class="f-onglets"><span class="on">Mon parcours</span><span>Mes gestes</span><span>Permis de valider</span><span>Nouveautés</span></div>
+  <div class="f-bandeau">{{cadenas}}<span><b>Vos envois sont fermés.</b> Entraînez-vous sur vos vrais dossiers : rien ne part chez vos clients.</span></div>
+  <div class="f-parcours">
+    <div class="f-gauche">
+      <div class="f-prochain">
+        <div class="f-affiche">
+          <div class="f-fen" style="left:92px;right:92px;top:44px;bottom:-4px">
+            <div class="t"><i></i><i></i><i></i></div>
+            <div class="l"><u style="width:120px"></u><u class="p" style="width:70px"></u><u class="v" style="width:54px"></u></div>
+            <div class="l"><u style="width:92px"></u><u class="p" style="width:84px"></u><u class="v" style="width:54px"></u></div>
+            <div class="l"><u style="width:136px"></u><u class="p" style="width:58px"></u><u class="a" style="width:62px"></u></div>
+            <div class="l"><u style="width:104px"></u><u class="p" style="width:76px"></u><u class="v" style="width:54px"></u></div>
+            <div class="l"><u style="width:120px"></u><u class="p" style="width:64px"></u><u class="a" style="width:62px"></u></div>
+            <div class="l"><u style="width:98px"></u><u class="p" style="width:70px"></u><u class="v" style="width:54px"></u></div>
+            <div class="l"><u style="width:128px"></u><u class="p" style="width:60px"></u><u class="v" style="width:54px"></u></div>
+            <div class="l"><u style="width:88px"></u><u class="p" style="width:80px"></u><u class="v" style="width:54px"></u></div>
+            <div class="l"><u style="width:112px"></u><u class="p" style="width:66px"></u><u class="v" style="width:54px"></u></div>
+          </div>
+          <span class="f-lire">{lire}</span>
+        </div>
+        <div class="bas">
+          <div><small>Votre prochain geste</small><h2>Rapprocher la banque</h2><p>4 lignes du relevé vous attendent.</p></div>
+          <span class="btn haut">Ouvrir la banque</span><span class="btn haut noir">Voir la vidéo</span>
+        </div>
+      </div>
+      <div class="f-faits">
+        <div><span class="f-coche">{{ok}}</span><div><b>Première connexion</b><small>Double authentification</small></div></div>
+        <div><span class="f-coche">{{ok}}</span><div><b>Importer un fichier</b><small>48 clients importés</small></div></div>
+        <div><span class="f-coche">{{ok}}</span><div><b>Inviter un collègue</b><small>Hugo a rejoint l'équipe</small></div></div>
+      </div>
+    </div>
+    <div class="f-chemin">
+      <div class="compte">3<s> sur 7</s></div>
+      <small>gestes faits dans Omega</small>
+      <div class="f-crans"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i></i><i></i><i></i><i></i></div>
+      <ul class="f-etapes">
+        <li><span class="f-coche">{{ok}}</span><div><b>Pour commencer</b><small>3 gestes communs à toute l'équipe</small></div></li>
+        <li><span class="f-coche ici"></span><div><b>Votre poste</b><small>La banque, les factures fournisseurs, les relances, la TVA</small></div></li>
+        <li class="loin"><span class="f-coche vide"></span><div><b>Permis de valider</b><small>12 factures d'entraînement, des erreurs glissées dedans</small></div></li>
+        <li class="loin"><span class="f-coche vide"></span><div><b>Ouverture de vos envois</b><small>Élise, votre dirigeante, décide du jour</small></div></li>
+      </ul>
+      <p class="f-mot">Un geste compte quand il est fait, pas quand la vidéo est vue.</p>
+    </div>
+  </div>
+</div></div>
+</section>
+
+<!-- ═══ 2 · MES GESTES ═══ -->
+<section data-ecran="gestes" class="opaque">
+<div class="omega-app" data-actif="formation" data-qui="nadia"><div class="contenu">
+  <div class="titre-page"><div><h1>Mes gestes</h1><p>Les sept gestes de votre poste, et rien d'autre</p></div><span class="pousse"></span></div>
+  <div class="f-onglets"><span>Mon parcours</span><span class="on">Mes gestes</span><span>Permis de valider</span><span>Nouveautés</span></div>
+  <div class="f-regle">Un geste compte quand il est fait. <span>Pas quand la vidéo est vue.</span></div>
+  <div class="f-liste">
+    <div class="tete"></div><div class="tete">Geste</div><div class="tete">Vidéo</div><div class="tete">Dans Omega</div><div class="tete"></div>
+    <div class="groupe" style="padding-top:2px">Pour commencer <small>3 sur 3</small></div>
+    <div class="rang-g"><span class="f-mini">{lire}</span><div><h4>Votre première connexion</h4><p>Entrer, et ouvrir une décision en attente</p></div><span class="f-vue">{{ok}}Vue</span><div class="f-etat"><span class="f-coche">{{ok}}</span><div>Fait lundi</div></div><span></span></div>
+    <div class="rang-g"><span class="f-mini">{lire}</span><div><h4>Importer un fichier</h4><p>Autant de lignes entrées que dans le fichier</p></div><span class="f-vue non">Pas vue</span><div class="f-etat"><span class="f-coche">{{ok}}</span><div>Fait lundi<small>48 clients importés</small></div></div><span></span></div>
+    <div class="rang-g"><span class="f-mini">{lire}</span><div><h4>Inviter un collègue</h4><p>La personne s'est connectée, avec le bon rôle</p></div><span class="f-vue">{{ok}}Vue</span><div class="f-etat"><span class="f-coche">{{ok}}</span><div>Fait mardi<small>Hugo, commercial</small></div></div><span></span></div>
+    <div class="groupe">Votre poste <small>0 sur 4</small></div>
+    <div class="rang-g ici"><span class="f-mini vive">{lire}</span><div><h4>Rapprocher la banque</h4><p>Plus aucune ligne du jour sans décision</p></div><span class="f-vue">{{ok}}Vue</span><div class="f-etat"><span class="f-coche ici"></span><div>2 lignes sur 4<div class="f-lignes"><i class="ok"></i><i class="ok"></i><i></i><i></i></div></div></div><span class="act btn noir">Continuer</span></div>
+    <div class="rang-g"><span class="f-mini">{lire}</span><div><h4>Valider une facture fournisseur</h4><p>Trois factures comparées à leur original</p></div><span class="f-vue">{{ok}}Vue</span><div class="f-etat"><span class="f-coche vide"></span><div>Pas encore fait</div></div><span class="act btn">Commencer</span></div>
+    <div class="rang-g"><span class="f-mini">{lire}</span><div><h4>Faire partir les relances du jour</h4><p>Chaque relance ouverte, puis décidée</p></div><span class="f-vue non">Pas vue</span><div class="f-etat"><span class="f-coche vide"></span><div>Pas encore fait</div></div><span class="act btn">Commencer</span></div>
+    <div class="rang-g" style="border-bottom:0"><span class="f-mini">{lire}</span><div><h4>Préparer la déclaration de TVA</h4><p>Les trois montants retrouvés, ou l'écart expliqué</p></div><span class="f-vue non">Pas vue</span><div class="f-etat"><span class="f-coche vide"></span><div>Pas encore fait</div></div><span class="act btn">Commencer</span></div>
+  </div>
+</div></div>
+</section>
+
+<!-- ═══ 3 · LA VIDÉO À CÔTÉ DE L'ÉCRAN ═══ -->
+<section data-ecran="video-et-ecran" class="opaque">
+<div class="omega-app" data-actif="banque" data-qui="nadia"><div class="contenu f-double">
+  <div class="f-cote-a-cote">
+    <div class="f-travail">
+      <div class="titre-page"><div><h1>Banque et trésorerie</h1><p>Le relevé de ce matin</p></div><span class="pousse pastille p-ambre">2 lignes à décider</span></div>
+      <div class="cartes-solde">
+        <div class="chiffre"><small>Solde bancaire</small><b>33 403,60 €</b></div>
+        <div class="chiffre"><small>Point bas prévu, sur huit semaines</small><b>10 762,00 €</b></div>
+      </div>
+      <div class="f-ops">
+        <div class="f-op"><div><b>Virement Serres du Vallon</b><br><small>Facture FAC-0415</small></div><div><div class="m">+ 1 260,00 €</div><div class="d"><small style="color:var(--v-vert)">Validée par vous</small></div></div></div>
+        <div class="f-op"><div><b>Prélèvement Fournitures du Canal</b><br><small>Facture F-2291</small></div><div><div class="m">− 248,40 €</div><div class="d"><small style="color:var(--v-vert)">Validée par vous</small></div></div></div>
+        <div class="f-op ici">
+          <div><b>Virement Garage du Lac</b><br><small>Libellé de la banque : « VIR GARAGE DU LAC FAC 0428 »</small></div><div class="m">+ 640,00 €</div>
+          <div class="prop"><div><small>Omega propose</small><b>FAC-0428 · Garage du Lac</b><small>640,00 €, du 4 décembre</small></div><div class="actions"><span class="btn">Changer</span><span class="btn noir">Valider</span></div></div>
+          <div class="alerte">{{alerte}}Une autre facture a le même montant : FAC-0433, Imprimerie du Canal.</div>
+        </div>
+        <div class="f-op" style="border-bottom:0"><div><b>Paiement par carte</b><br><small>Aucune pièce trouvée</small></div><div><div class="m">− 86,20 €</div><div class="d"><small style="color:var(--v-ambre)">À vérifier</small></div></div></div>
+      </div>
+      <div class="f-bandeau" style="margin-top:auto">{{cadenas}}<span><b>Vos envois sont fermés.</b> Rien ne part chez vos clients.</span></div>
+    </div>
+    <aside class="f-volet">
+      <div class="haut">{{formation}}Formation<span class="pousse">{{croix}}</span></div>
+      <div class="f-lecteur">
+        <div class="f-fen" style="left:40px;right:40px;top:24px;bottom:-6px">
+          <div class="t"><i></i><i></i><i></i></div>
+          <div class="l"><u style="width:84px"></u><u class="p" style="width:44px"></u><u class="v" style="width:42px"></u></div>
+          <div class="l" style="background:#fdf6ea"><u style="width:98px;background:#c9c9c3"></u><u class="p" style="width:52px"></u><u class="a" style="width:48px"></u></div>
+          <div class="l"><u style="width:76px"></u><u class="p" style="width:48px"></u><u class="v" style="width:42px"></u></div>
+          <div class="l"><u style="width:90px"></u><u class="p" style="width:40px"></u><u class="v" style="width:42px"></u></div>
+        </div>
+        <div style="position:absolute;inset:auto 0 0 0;height:96px;background:linear-gradient(transparent,rgba(20,6,12,.72))"></div>
+        <span class="cc">Ne validez pas sur le montant seul.</span>
+        <div class="cmd"><svg viewBox="0 0 24 24" class="plein"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><div><i></i></div>{{son}}{{plein}}</div>
+      </div>
+      <h2>Rapprocher la banque</h2>
+      <ul class="f-pas">
+        <li><span class="f-coche">{{ok}}</span>Lire la pièce proposée</li>
+        <li class="on"><span class="f-coche ici"></span>Comparer le nom, le montant, la référence</li>
+        <li class="loin"><span class="f-coche vide"></span>Laisser en attente ce qui n'a pas de pièce</li>
+      </ul>
+      <div class="f-avous">
+        <b>À vous</b>
+        <p>Décidez des quatre lignes de ce matin. La vidéo reste ouverte à côté.</p>
+        <div class="f-crans"><i class="ok"></i><i class="ok"></i><i></i><i></i></div>
+        <small>2 lignes sur 4</small>
+      </div>
+      <div class="f-ensuite"><span class="f-mini">{lire}</span><div><small>Ensuite</small><b>Valider une facture fournisseur</b></div></div>
+    </aside>
+  </div>
+</div></div>
+</section>
+
+<!-- ═══ 4 · LE PERMIS DE VALIDER ═══ -->
+<section data-ecran="permis" class="opaque">
+<div class="omega-app" data-actif="formation" data-qui="nadia"><div class="contenu">
+  <div class="titre-page"><div><h1>Permis de valider</h1><p>12 factures inventées. 6 contiennent une erreur. À vous de les trouver.</p></div><span class="pousse pastille p-vert">Permis obtenu</span></div>
+  <div class="f-onglets"><span>Mon parcours</span><span>Mes gestes</span><span class="on">Permis de valider</span><span>Nouveautés</span></div>
+  <div class="f-permis">
+    <div class="f-lot">
+      <div class="compte">5<s> sur 6</s></div>
+      <small>erreurs repérées du premier coup.<br>La sixième, avec un indice.</small>
+      <ul>
+        <li><span class="f-coche">{{ok}}</span><div><b>TVA mal lue</b><small>96,00 € au lieu de 69,00 €</small></div></li>
+        <li><span class="f-coche">{{ok}}</span><div><b>Facture en double</b><small>Même facture, autre numéro</small></div></li>
+        <li><span class="f-coche">{{ok}}</span><div><b>Coordonnées bancaires changées</b><small>Arrêtée, dirigeante prévenue</small></div></li>
+        <li><span class="f-coche">{{ok}}</span><div><b>Mauvais fournisseur</b><small>Deux noms presque pareils</small></div></li>
+        <li><span class="f-coche">{{ok}}</span><div><b>Quantité non livrée</b><small>8 facturées, 6 reçues</small></div></li>
+        <li class="ici"><span class="f-coche indice">{{ok}}</span><div><b>Date inversée</b><small>Trouvée avec un indice</small></div></li>
+      </ul>
+    </div>
+    <div class="f-manquee">
+      <div><h2>Celle qui vous a échappé</h2><p class="sous">Le jour et le mois étaient inversés. Tous les montants étaient justes, c'est ce qui la rend difficile à voir.</p></div>
+      <div class="f-paire">
+        <div><small>La facture d'origine</small>
+          <div class="f-papier">
+            <div class="ent"><b>Aciers du Plateau</b><span>Facture F-1042</span></div>
+            <div class="f-kv bon"><span>Date</span><b>03/12/2026</b></div>
+            <div style="display:grid;gap:3px"><div class="f-kv"><span>Tube acier 40 × 40, 12 barres</span><b>540,00 €</b></div><div class="f-kv"><span>Livraison</span><b>80,00 €</b></div></div>
+            <div class="tot"><div class="f-kv"><span>Hors taxes</span><b>620,00 €</b></div><div class="f-kv"><span>TVA 20 %</span><b>124,00 €</b></div><div class="f-kv"><span>Total</span><b>744,00 €</b></div></div>
+          </div>
+        </div>
+        <div><small>Ce qui était proposé, erreur comprise</small>
+          <div class="f-fiche">
+            <div class="f-kv"><span>Fournisseur</span><b>Aciers du Plateau</b></div>
+            <div class="f-kv faux"><span>Date</span><b>12/03/2026</b></div>
+            <div class="f-kv"><span>Hors taxes</span><b>620,00 €</b></div>
+            <div class="f-kv"><span>TVA</span><b>124,00 €</b></div>
+            <div class="f-kv"><span>Total</span><b>744,00 €</b></div>
+            <div class="f-kv"><span>Compte</span><b>Marchandises</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="f-lecon">
+        <div><b>Ce que l'erreur aurait changé</b>L'achat de décembre serait parti dans les comptes de mars.</div>
+        <div><b>Le réflexe à garder</b>L'original ouvert, cinq points dans l'ordre : fournisseur, date, hors taxes, TVA, total.</div>
+      </div>
+    </div>
+  </div>
+  <div class="f-bandeau">{{bouclier}}<span><b>Dossier d'entraînement.</b> Rien de ce que vous validez ici n'entre dans vos comptes.</span><span class="pousse">Prochaine étape : Élise ouvre vos envois</span></div>
+</div></div>
+</section>
+
+<!-- ═══ 5 · MON ÉQUIPE ═══ -->
+<section data-ecran="equipe" class="opaque">
+<div class="omega-app" data-actif="formation" data-qui="elise"><div class="contenu">
+  <div class="titre-page"><div><h1>Mon équipe</h1><p>Qui est prêt, qui bloque, et à qui vous ouvrez les envois</p></div><span class="pousse btn haut">{{plus}}Inviter une personne</span></div>
+  <div class="f-onglets"><span>Mon parcours</span><span>Mes gestes</span><span>Permis de valider</span><span>Nouveautés</span><span class="on">Mon équipe<em>6</em></span></div>
+  <div class="f-equipe">
+    <div class="tete"><span>Personne</span><span>Gestes faits</span><span>Permis</span><span>Où en est la personne</span><span style="text-align:right">Envois</span></div>
+    <div class="p pret"><div class="nom"><span class="f-rond">NR</span><div><b>Nadia</b><small>Comptable</small></div></div><div class="av">7 sur 7<div class="f-crans"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i></div></div><div><span class="pastille p-vert">Obtenu</span></div><div class="ou">Prête. Il ne manque que votre accord.</div><div class="env"><span class="btn haut noir">Ouvrir ses envois</span></div></div>
+    <div class="p"><div class="nom"><span class="f-rond">HB</span><div><b>Hugo</b><small>Commercial</small></div></div><div class="av">4 sur 6<div class="f-crans"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i></i><i></i></div></div><div><span class="pastille p-gris">Pas encore</span></div><div class="ou"><span style="color:var(--v-ambre)">Bloqué depuis trois jours</span><small>Établir une situation de chantier</small></div><div class="env"><span class="btn">Demander la visio</span></div></div>
+    <div class="p"><div class="nom"><span class="f-rond">IV</span><div><b>Inès</b><small>Commerciale</small></div></div><div class="av">1 sur 6<div class="f-crans"><i class="ok"></i><i></i><i></i><i></i><i></i><i></i></div></div><div><span class="pastille p-gris">Pas encore</span></div><div class="ou">Arrivée ce matin<small>Se forme seule, avec les vidéos de son poste</small></div><div class="env">Fermés</div></div>
+    <div class="p"><div class="nom"><span class="f-rond">KT</span><div><b>Karim</b><small>Technicien</small></div></div><div class="av">4 sur 4<div class="f-crans"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i></div></div><div style="color:var(--v-pale)">Sans objet</div><div class="ou">Autonome sur ses bons d'intervention</div><div class="env">Aucun à ce poste</div></div>
+    <div class="p"><div class="nom"><span class="f-rond">PM</span><div><b>Paul</b><small>Expert-comptable, en cabinet</small></div></div><div class="av">5 sur 6<div class="f-crans"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i></i></div></div><div style="color:var(--v-pale)">Sans objet</div><div class="ou">Reste l'export vers son logiciel</div><div class="env">Aucun à ce poste</div></div>
+    <div class="p"><div class="nom"><span class="f-rond noir">EL</span><div><b>Élise, vous</b><small>Dirigeante</small></div></div><div class="av">7 sur 7<div class="f-crans"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i></div></div><div><span class="pastille p-vert">Obtenu</span></div><div class="ou">Vos gestes de dirigeante sont faits</div><div class="env"><span class="f-inter">Ouverts<i></i></span></div></div>
+  </div>
+  <div class="f-deux">
+    <div><h4>Les erreurs qui échappent le plus à votre équipe</h4>
+      <div class="f-err"><span>Le jour et le mois inversés sur une facture</span><span>2 personnes</span></div>
+      <div class="f-err"><span>Deux clients qui doivent le même montant</span><span>1 personne</span></div>
+    </div>
+    <div><h4>Vous gardez la main</h4><p>Une urgence ? Vous pouvez ouvrir les envois d'une personne avant son permis. Et chacun sait ce que vous voyez : ses gestes et son permis. Les erreurs sont comptées sans les noms.</p></div>
+  </div>
+</div></div>
+</section>
+
+<!-- ═══ 6 · NOUVEAUTÉS ═══ -->
+<section data-ecran="nouveautes" class="opaque">
+<div class="omega-app" data-actif="formation" data-qui="nadia"><div class="contenu">
+  <div class="titre-page"><div><h1>Nouveautés</h1><p>Ce qui a changé pour votre poste, et seulement ça</p></div></div>
+  <div class="f-onglets"><span>Mon parcours</span><span>Mes gestes</span><span>Permis de valider</span><span class="on">Nouveautés<em>1</em></span></div>
+  <div class="f-neuf">
+    <div class="f-affiche">
+      <div class="f-avap">
+        <div class="avant"><small>Avant</small>
+          <div class="r"><b>Comptoir du Midi</b><span>FAC-0412 · 1 840,00 €</span></div>
+          <div class="r"><b>Comptoir du Midi</b><span>FAC-0420 · 310,00 €</span></div>
+          <div class="r"><b>Comptoir du Midi</b><span>FAC-0426 · 95,00 €</span></div>
+        </div>
+        <div><small>Maintenant</small>
+          <div class="r"><b>Comptoir du Midi</b><span>Une relance, trois factures</span><hr><div class="li"><span>FAC-0412</span>1 840,00 €</div><div class="li"><span>FAC-0420</span>310,00 €</div><div class="li"><span>FAC-0426</span>95,00 €</div></div>
+          <div class="r"><b>Le message est prêt</b><span>Il attend votre validation</span></div>
+        </div>
+      </div>
+      <span class="f-lire">{lire}</span>
+    </div>
+    <div class="dit">
+      <span><span class="pastille p-bleu">Nouveau</span></span>
+      <h2>Une seule relance par client</h2>
+      <p>Toutes les factures en retard d'un client sont maintenant dans le même message. La vidéo montre ce qui change, et rien d'autre.</p>
+      <div class="refaire"><b>Un geste à refaire une fois.</b> « Faire partir les relances du jour » a changé. Les six autres restent acquis.</div>
+      <div class="actions"><span class="btn haut noir">Voir la vidéo</span><span class="btn haut">Ouvrir les relances</span></div>
+    </div>
+  </div>
+  <div class="f-autres">
+    <div class="f-autre"><span class="f-mini">{lire}</span><div><h4>Le solde prévu va jusqu'à huit semaines</h4><p>Banque et trésorerie</p></div><span class="acquis">Rien à refaire</span><span class="f-vue">{{ok}}Vue</span></div>
+    <div class="f-autre" style="border-bottom:0"><span class="f-mini">{lire}</span><div><h4>Un doublon possible s'affiche avant la validation</h4><p>Factures fournisseurs</p></div><span class="acquis">Geste refait mardi</span><span class="f-vue">{{ok}}Vue</span></div>
+  </div>
+  <div class="f-pied">{{formation}}Deux autres nouveautés concernent d'autres postes. Elles ne vous sont pas montrées.</div>
+</div></div>
+</section>
+
+<script>
+  /* la fenêtre et le menu : ceux de ../ecrans-erx, avec l'entrée Formation.
+     Le menu suit le rôle : chacun ne voit que ce qui concerne son poste. */
+  const MENU = [
+    ["", [["accueil", "Tableau de bord", "i-accueil"]]],
+    ["Pilotage IA", [["boite", "Boîte mail", "i-courrier", 7], ["journal", "Journal des décisions", "i-journal"], ["assistant", "Assistant", "i-bulle"]]],
+    ["Commercial", [["ventes", "Ventes", "i-clients"], ["espace", "Espace pro", "i-boutique"]]],
+    ["Achats et stock", [["achats", "Achats", "i-camion", 3], ["stock", "Articles et stock", "i-stock"]]],
+    ["Finance", [["recouvrement", "Recouvrement", "i-horloge", 7], ["banque", "Banque et trésorerie", "i-banque", 2], ["compta", "Comptabilité", "i-devis"]]],
+    ["RH", [["temps", "Temps et planning", "i-agenda"]]],
+    ["Outils", [["auto", "Automatisations", "i-eclair"], ["formation", "Formation", "i-formation"]]],
+  ];
+  const QUI = {
+    nadia: { rond: "NR", nom: "Nadia", role: "Comptable", voit: ["accueil", "boite", "journal", "assistant", "achats", "recouvrement", "banque", "compta", "formation"] },
+    elise: { rond: "EL", nom: "Élise", role: "Dirigeante", noir: true },
+  };
+  for (const app of document.querySelectorAll(".omega-app")) {
+    const actif = app.dataset.actif, qui = QUI[app.dataset.qui], lignes = app.dataset.banque;
+    let nav = '<div class="logo"><span class="signe"><img src="../../public/logo-pegase-blanc.png" alt=""></span>Omega</div>';
+    for (const [titre, entrees] of MENU) {
+      const vues = entrees.filter(([cle]) => !qui.voit || qui.voit.includes(cle));
+      if (!vues.length) continue;
+      if (titre) nav += `<h6>${titre === "Achats et stock" && vues.length === 1 ? "Achats" : titre}</h6>`;
+      for (const [cle, nom, ico, n] of vues)
+        nav += `<a class="${cle === actif ? "on" : ""}"><svg><use href="#${ico}"/></svg>${nom}${n ? `<em>${cle === "banque" && lignes ? lignes : n}</em>` : ""}</a>`;
+    }
+    nav += `<div class="f-qui"><span class="f-rond${qui.noir ? " noir" : ""}">${qui.rond}</span><div><b>${qui.nom}</b><small>${qui.role}</small></div></div>`;
+    const contenu = app.querySelector(".contenu");
+    app.innerHTML = '<div class="chrome"><i></i><i></i><i></i>Maison Laurent SAS · Négoce et distribution<span class="pousse">Données d\'exemple</span></div><div class="corps"><nav class="cote">' + nav + "</nav></div>";
+    app.querySelector(".corps").append(contenu);
+  }
+  /* ?seul=nom : n'afficher qu'un plan, collé en haut à gauche (rendre.mjs) */
+  const seul = new URLSearchParams(location.search).get("seul");
+  if (seul) {
+    document.body.classList.add("seul");
+    document.querySelector(`[data-ecran="${seul}"]`)?.classList.add("choisi");
+  }
+</script>
+</body>
+</html>
