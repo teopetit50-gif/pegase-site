@@ -100,7 +100,7 @@ export default function PageCybersecurite() {
             </div>
           </Section>
 
-          <Section blocClassName="ch-bloc--nuit">
+          <Section blocClassName="ch-bloc--nuit cy-nuit">
             <EnTeteSection pastille={INCIDENT.pastille} titre={INCIDENT.titre} suite={INCIDENT.suite} />
             <Incident />
           </Section>

@@ -145,13 +145,27 @@ export function FauxRib() {
 
 /* ─── 04 · les vingt-quatre heures ──────────────────────────────────── */
 
+/* le cadran passe du bleu clair au bleu franc, comme le ruban de l'accueil */
+const DEBUT = [154, 220, 247];
+const FIN = [47, 123, 255];
+const teinteHeure = (i: number) =>
+  "#" + DEBUT.map((d, c) => Math.round(d + ((FIN[c] - d) * i) / 23).toString(16).padStart(2, "0")).join("");
+
 export function Incident() {
   return (
     <div className="cy-incident">
       <div className="cy-cadran">
         <svg viewBox="0 0 320 320" aria-hidden="true" focusable="false">
           {Array.from({ length: 24 }, (_, i) => (
-            <line key={i} x1="160" y1="8" x2="160" y2={i % 6 === 0 ? 34 : 24} transform={`rotate(${i * 15} 160 160)`} />
+            <line
+              key={i}
+              x1="160"
+              y1="8"
+              x2="160"
+              y2={i % 6 === 0 ? 34 : 24}
+              transform={`rotate(${i * 15} 160 160)`}
+              style={{ stroke: teinteHeure(i) }}
+            />
           ))}
         </svg>
         <p>

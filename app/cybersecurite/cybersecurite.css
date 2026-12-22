@@ -2,10 +2,64 @@
    /cybersecurite — les dessins de la page (22/12/2026)
 
    Tout le reste vient de la charte (components/charte/charte.css). Fond de
-   carte blanc, encre #202322, gris #84877f, filet #dcdcda. Une seule
-   couleur en plus : l'orange du focus de l'accueil (#df512b), réservé à
-   ce qui doit alerter (le RIB différent). Préfixe `cy-`.
+   carte blanc, encre #202322, gris #84877f, filet #dcdcda. Préfixe `cy-`.
+
+   Trois couleurs, un sens chacune (Teo, 22/12 : « de la couleur pro et
+   bien placée, pas trop, des petits détails ») :
+     bleu    celui du ruban de l'accueil : ce qui est actif, ce qui est à vous
+     vert    celui des statuts de l'accueil : ouvert, vérifié
+     orange  celui des alertes : le RIB différent, le paiement arrêté
+   Trois dégradés, pas un de plus, dans l'esprit de la galerie de 21st.dev
+   (« Workflow », « Atelier », « Prism Wake ») et aux couleurs de la maison :
+   le halo bleu du héros, le halo orange du faux RIB, la lueur de la section
+   sombre. Aucun texte n'est posé sur les deux premiers. Ni titre ni bouton
+   ne se colorent.
    ══════════════════════════════════════════════════════════════════════ */
+
+.charte .cy {
+  --cy-bleu: #0a55ff;
+  --cy-bleu-texte: #0b45d9;
+  --cy-bleu-voile: #e8efff;
+  --cy-vert: #16a34a;
+  --cy-vert-texte: #13783a;
+  --cy-orange: #f06a00;
+  --cy-orange-texte: #ad4400;
+  --cy-orange-voile: #fff0e3;
+}
+
+/* ─── les trois dégradés ────────────────────────────────────────────── */
+.charte .cy .cy-scene-heros,
+.charte .cy .cy-scene-rib { isolation: isolate; }
+.charte .cy .cy-scene-heros {
+  border-color: #cfe0f5;
+  background:
+    radial-gradient(46% 74% at 80% 26%, #0a55ff 0%, #1f74ffd9 22%, #4a9dff94 46%, #8cc6ff3d 72%, #bfe0ff00 100%),
+    radial-gradient(52% 78% at 16% 86%, #229ffad1 0%, #4db6fb9c 28%, #8fd3fa4d 60%, #c9e9fb00 100%),
+    #e3effa;
+}
+.charte .cy .cy-scene-rib {
+  border-color: #f3dfcd;
+  background:
+    radial-gradient(44% 76% at 82% 24%, #f06a00b8 0%, #f586307d 30%, #f9b47d47 60%, #fde3cc00 100%),
+    radial-gradient(46% 70% at 14% 92%, #f2890080 0%, #f7ab4d52 34%, #fbd5a529 66%, #fdeedd00 100%),
+    #fbeee2;
+}
+/* un grain très fin : sans lui, un grand dégradé fait des bandes */
+.charte .cy .cy-scene-heros::before,
+.charte .cy .cy-scene-rib::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
+  opacity: 0.28;
+  mix-blend-mode: soft-light;
+}
+.charte .ch-bloc--nuit.cy-nuit {
+  background-image:
+    radial-gradient(58% 70% at 4% 104%, #0a55ff8c 0%, #0b46d652 34%, #0d2f7a24 66%, #16171500 100%),
+    radial-gradient(34% 40% at 30% 108%, #67caf23d 0%, #229ffa1a 50%, #16171500 100%);
+}
 
 .charte .cy-etiquette {
   color: #6f726b;
@@ -22,7 +76,7 @@
   border: 1px solid #e6e6e0;
   border-radius: 16px;
   background: #fff;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 18px 40px -24px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 1px 2px rgba(6, 32, 92, 0.06), 0 24px 56px -24px rgba(6, 40, 130, 0.4);
 }
 .charte .cy-acces ul { margin-top: 12px; }
 .charte .cy-acces li {
@@ -44,6 +98,8 @@
   font-size: 15px;
   font-weight: 500;
 }
+.charte .cy-acces li:nth-child(1) .cy-avatar { background: var(--cy-bleu-voile); color: var(--cy-bleu-texte); }
+.charte .cy-acces li:nth-child(2) .cy-avatar { background: var(--cy-orange-voile); color: var(--cy-orange-texte); }
 .charte .cy-avatar img { transition: opacity 0.25s ease; }
 .charte .cy-acces li.is-coupe .cy-avatar img { opacity: 0.45; }
 .charte .cy-acces-qui strong {
@@ -64,7 +120,7 @@
   color: #202322;
   font-size: 14px;
 }
-.charte .cy-acces-etat em { font-style: normal; }
+.charte .cy-acces-etat em { color: var(--cy-vert-texte); font-style: normal; }
 .charte .cy-acces li.is-coupe .cy-acces-etat em { color: #6f726b; }
 .charte .cy-bascule {
   position: relative;
@@ -89,7 +145,7 @@
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
   transition: transform 0.25s var(--ch-ease);
 }
-.charte .cy-bascule[aria-checked="true"] { background: #121212; }
+.charte .cy-bascule[aria-checked="true"] { background: var(--cy-bleu); }
 .charte .cy-bascule[aria-checked="true"] > span { transform: translateX(18px); }
 .charte .cy-bascule:focus-visible { outline: 2px solid #121212; outline-offset: 3px; }
 .charte .cy-acces-journal {
@@ -147,7 +203,7 @@
   font-size: 15px;
   font-style: normal;
 }
-.charte .cy-code i.is-actif { border-color: #121212; box-shadow: 0 0 0 1px #121212; }
+.charte .cy-code i.is-actif { border-color: var(--cy-bleu); box-shadow: 0 0 0 1px var(--cy-bleu), 0 0 0 4px var(--cy-bleu-voile); }
 .charte .cy-mini--liste { padding-block: 8px; }
 .charte .cy-mini--liste li {
   display: flex;
@@ -158,7 +214,9 @@
   white-space: pre;
 }
 .charte .cy-mini--liste li + li { border-top: 1px solid #ecece8; }
-.charte .cy-mini--liste li.is-ferme { color: #6f726b; }
+.charte .cy-mini--liste svg { color: var(--cy-vert); }
+.charte .cy-mini--liste li.is-ferme,
+.charte .cy-mini--liste li.is-ferme svg { color: #6f726b; }
 /* le fil qui relie les quatre temps */
 .charte .cy-connexion-point { display: block; position: relative; height: 1px; margin: 32px -28px 26px 0; background: #bfc1b9; }
 .charte .cy-connexion-point::before {
@@ -169,7 +227,7 @@
   width: 11px;
   height: 11px;
   border-radius: 999px;
-  background: #121212;
+  background: var(--cy-bleu);
   box-shadow: 0 0 0 5px var(--ch-fond);
 }
 .charte .cy-connexion li:last-child .cy-connexion-point { margin-right: 0; background: linear-gradient(90deg, #bfc1b9, #bfc1b900); }
@@ -217,17 +275,20 @@
   line-height: 1.3;
   transition: color 0.25s ease;
 }
-.charte .cy-boite.is-actif { border-color: #121212; box-shadow: 0 0 0 1px #121212; }
-.charte .cy-boite.is-actif > span { color: #121212; font-weight: 500; }
+.charte .cy-boite.is-actif { border-color: var(--cy-bleu); box-shadow: 0 0 0 1px var(--cy-bleu); }
+.charte .cy-boite.is-actif > span { color: var(--cy-bleu-texte); font-weight: 500; }
 .charte .cy-coeur { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .charte .cy-coeur li {
   padding: 14px 16px;
   border-radius: 9px;
-  background: #202322;
-  color: #f5f5f2;
+  background: linear-gradient(120deg, #1d1fd0, #0b3df5 45%, #0a68ff) 0 0 / 200% 200%;
+  color: #fff;
   font-size: 15px;
   line-height: 1.3;
 }
+/* un seul dégradé, vu à travers les quatre cases */
+.charte .cy-coeur li:nth-child(even) { background-position-x: 100%; }
+.charte .cy-coeur li:nth-child(n + 3) { background-position-y: 100%; }
 .charte .cy-couches-texte { display: flex; flex-direction: column; }
 .charte .cy-couches-texte ul { flex: 1; display: grid; }
 .charte .cy-couches-texte li { display: grid; border-bottom: 1px solid var(--ch-filet); }
@@ -245,7 +306,7 @@
   position: absolute;
   inset: -1px auto -1px -1px;
   width: 2px;
-  background: #121212;
+  background: var(--cy-bleu);
   opacity: 0;
   transition: opacity 0.2s ease;
 }
@@ -296,9 +357,10 @@
 .charte .cy-piece dd { margin-top: 4px; color: #202322; font-size: 16px; font-variant-numeric: tabular-nums; }
 .charte .cy-piece b { font-weight: 600; }
 .charte .cy-piece em { display: block; margin-top: 12px; color: #6f726b; font-size: 14px; font-style: normal; }
-.charte .cy-piece.is-alerte { border-color: #df512b; }
+.charte .cy-piece em { color: var(--cy-vert-texte); }
+.charte .cy-piece.is-alerte { border-color: var(--cy-orange); }
 .charte .cy-piece.is-alerte b,
-.charte .cy-piece.is-alerte em { color: #b93a17; }
+.charte .cy-piece.is-alerte em { color: var(--cy-orange-texte); }
 .charte .cy-rib-signe {
   display: grid;
   place-items: center;
@@ -306,7 +368,7 @@
   width: 36px;
   height: 36px;
   border-radius: 999px;
-  background: #202322;
+  background: var(--cy-orange);
   color: #fff;
   font-size: 18px;
   line-height: 1;
@@ -328,7 +390,7 @@
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: #ffffff1f;
+  background: var(--cy-orange);
 }
 .charte .cy-rib-verdict strong { display: block; font-size: 17px; font-weight: 500; letter-spacing: -0.01em; }
 .charte .cy-rib-verdict strong > span { white-space: nowrap; }
@@ -348,7 +410,8 @@
 }
 .charte .cy-cadran { position: relative; display: grid; place-items: center; aspect-ratio: 1; width: min(100%, 380px); }
 .charte .cy-cadran svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.charte .cy-cadran line { stroke: #f5f5f2; stroke-width: 2; stroke-linecap: round; }
+/* la couleur de chaque heure est posée par le dessin (Sections.tsx) */
+.charte .cy-cadran line { stroke-width: 2; stroke-linecap: round; }
 .charte .cy-cadran p { width: 62%; text-align: center; }
 .charte .cy-cadran strong {
   display: block;
@@ -379,6 +442,8 @@
 .charte .cy-ecrit h3 { color: #202322; font-size: 22px; font-weight: 450; line-height: 1.25; letter-spacing: -0.03em; }
 .charte .cy-ecrit p { max-width: 560px; color: #6f726b; font-size: 16px; line-height: 1.5; }
 .charte .cy-ecrit .ch-lien { white-space: nowrap; }
+.charte .cy-ecrit .ch-lien span,
+.charte .cy-couches-texte .ch-lien span { color: var(--cy-bleu); }
 
 /* ─── tablette ──────────────────────────────────────────────────────── */
 @media (max-width: 1000px) {
@@ -422,9 +487,10 @@
 
   .charte .cy-scene-rib { padding: 28px 12px; }
   .charte .cy-rib-pieces { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .charte .cy-rib-signe { margin: -8px 0; z-index: 1; box-shadow: 0 0 0 5px #edeee8; }
+  .charte .cy-rib-signe { margin: -8px 0; z-index: 1; box-shadow: 0 0 0 5px #fbeee2; }
   .charte .cy-rib-verdict { align-items: flex-start; padding: 18px; }
 
+  .charte .ch-bloc--nuit.cy-nuit { background-image: radial-gradient(130% 26% at 0% 102%, #0a55ff80 0%, #0b46d64a 36%, #0d2f7a20 68%, #16171500 100%); }
   .charte .cy-incident { padding: 32px 20px 40px; }
   .charte .cy-cadran { width: min(100%, 300px); margin-inline: auto; }
   .charte .cy-incident h3 { font-size: 21px; }
