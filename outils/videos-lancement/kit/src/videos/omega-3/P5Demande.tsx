@@ -11,7 +11,7 @@ const T = 105, S = { taille: T, graisse: 600, chasse: -0.053, police: INTER }, A
 export const TitreDemande: React.FC = () => {
   const t = useT(); if (t < 13.86 || t > 16.08) return null;
   const a = mesurer(A, S).w + T * 0.2, b = mesurer(B, S).w, x0 = 960 - (a + b) / 2, n = t < 13.95 ? 0 : ((t - 13.94) / 0.26) * A.length, k = q(t, 15.92, 16.05, E.doux);
-  return (<div style={{ position: "absolute", inset: 0, opacity: 1 - k, transform: `translateY(${-10 * q(t, 15.3, 15.95, E.doux)}px) scale(${1 + 0.007 * (t - 14)})`, transformOrigin: "960px 150px" }}>
+  return (<div style={{ position: "absolute", inset: 0, opacity: 1 - k, transform: `scale(${1 + 0.0225 * Math.max(0, t - 14.4)})`, transformOrigin: "960px 800px" }}>
     <Saisie x={x0} base={181} texte={A} n={n} taille={T} graisse={600} chasse={-0.053} traitVisible={t < 14.24} epais={3} />
     <Ligne x={x0 + a} base={181} texte={B} {...S} couleur={ROUGE} lettre={nait(t, [14.58, 14.67, 14.76], 0.22)} />
   </div>);

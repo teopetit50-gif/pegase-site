@@ -43,12 +43,12 @@ export const ImageHeures: React.FC = () => {
 /** 8,7–11,35 s : la phrase se pose autour de la pilule ; dans la pilule, le mot roule lettre à lettre et devient Omega. */
 export const Phrase: React.FC = () => {
   const t = useT(), g = phrase(), b = cadre(t), S = { taille: T_PHRASE, graisse: 600, chasse: -0.05 }, y0 = B1 - T_PHRASE * 0.364 - H_PILULE / 2;
-  const x = t < 10.9 ? b[0] - g.e - g.a : g.x2, z = 1 + 0.0062 * (t - 8.7), part1 = q(t, 11.15, 11.235, lin), part2 = q(t, 11.35, 11.45, lin), rose = 0.36 * q(t, 9.32, 9.5, E.doux) * (1 - q(t, 9.7, 10.2, E.doux)), rose2 = q(t, 11.1, 11.35, E.doux) * (1 - q(t, 11.5, 11.8, E.doux));
+  const x = t < 10.9 ? b[0] - g.e - g.a : g.x2, z = 1 + 0.02 * q(t, 10.1, 10.93, (x) => x * x * (3 - 2 * x) * 0.4 + x * 0.6), part1 = q(t, 11.15, 11.235, lin), part2 = q(t, 11.35, 11.45, lin), rose = 0.36 * q(t, 9.32, 9.5, E.doux) * (1 - q(t, 9.7, 10.2, E.doux)), rose2 = q(t, 11.1, 11.35, E.doux) * (1 - q(t, 11.5, 11.8, E.doux));
   const ic = 72, pop = q(t, 9.28, 9.46), batt = 1 + 0.1 * Math.sin(Math.PI * borne((t - 10.68) / 0.22)), sm = { taille: 66, graisse: 700, chasse: -0.035, police: INTER }, so = { taille: 74, graisse: 600, chasse: -0.05, police: INTER }, o0 = mesurer("Omega", so).w;
   const cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;
   const gauche = t < 11 ? (g.p2 - (ic + 22 + o0)) / 2 : b[2] - b[0] - (g.p2 + ic + 22 + o0) / 2, morph = t >= 11.0, dec = morph ? 0 : 1;
   return (
-    <div style={{ position: "absolute", inset: 0, transformOrigin: "960px 520px", transform: dec ? `scale(${z})` : `scale(${mix(1 + 0.0062 * 2.3, 1, q(t, 11, 11.12, lin))})` }}>
+    <div style={{ position: "absolute", inset: 0, transformOrigin: `${g.x2 + g.a + g.e + g.p2 / 2}px 446px`, transform: `scale(${dec ? z : mix(1.02, 1, q(t, 11, 11.14, E.doux))})` }}>
       {part1 < 1 ? <div style={{ position: "absolute", inset: 0, clipPath: t > 11.013 ? `inset(0 ${1920 - b[0] - 34}px 0 0)` : undefined }}><Ligne x={x} base={B1} texte="Alors nous avons confié à" {...S} lettre={t < 9.4 ? monte(t, 8.75, T_PHRASE, { pas: 0.062 }) : part1 > 0 ? () => ({ o: 1 - part1 }) : undefined} masque={part1 > 0 ? false : 0.3} /></div> : null}
       {t > 9.5 && part2 < 1 ? <Ligne x={960} ancre="c" base={B2} texte="le travail qui revient." {...S} lettre={part2 > 0 ? () => ({ o: 1 - part2 }) : monte(t, 9.57, T_PHRASE, { pas: 0.08 })} masque={part2 > 0 ? false : 0.3} /> : null}
       {rose > 0 ? <div style={{ position: "absolute", left: cx - 520, top: cy - 300, width: 1040, height: 600, background: `radial-gradient(closest-side,${alpha(ROUGE, 0.2)},${alpha(ROUGE, 0.07)} 55%,${alpha(ROUGE, 0)})`, opacity: rose }} /> : null}

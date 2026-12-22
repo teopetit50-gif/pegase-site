@@ -11,8 +11,8 @@ const V1 = "Rapprocher la banque.", V2 = "Tout ce qui part chez un client.";
 
 /** 11,35–13,95 s : « Vous lui donnez [vos règles]. », puis le titre est surligné et effacé comme un texte qu'on remplace. */
 export const TitreRegles: React.FC = () => {
-  const t = useT(), a = mesurer("Vous lui donnez", S).w, m = mesurer("vos règles.", S).w, ic = 80, P = m + ic + 22 + 24 + 44, e = 24, tot = a + e + P, x0 = 960 - tot / 2, n = q(t, 11.67, 11.87), y = mix(0, -43, q(t, 12.4, 12.8, E.recul));
-  const sel = q(t, 13.49, 13.67, E.doux), ote = q(t, 13.69, 13.92, E.doux), z = 1 + 0.004 * (t - 11.4), dx0 = x0 - 14, dx1 = x0 + tot + 10;
+  const t = useT(), a = mesurer("Vous lui donnez", S).w, m = mesurer("vos règles.", S).w, ic = 80, P = m + ic + 22 + 24 + 44, e = 24, tot = a + e + P, x0 = 960 - tot / 2, n = q(t, 11.67, 11.87), y = piste(t, [[12.24, 0], [12.3, -3], [12.6, -25], [12.9, -49], [13.2, -54], [13.4, -57], [13.6, -60], [13.65, -61], [13.7, -56], [13.75, -42], [13.8, -23], [13.85, -4], [13.9, 0]])[0];
+  const sel = q(t, 13.49, 13.67, E.doux), ote = q(t, 13.69, 13.92, E.doux), z = 1, dx0 = x0 - 14, dx1 = x0 + tot + 10;
   const g = mix(dx0, 425, ote), d = mix(mix(dx0, dx1, sel), 428, ote);
   if (t >= 13.92) return null;
   return (

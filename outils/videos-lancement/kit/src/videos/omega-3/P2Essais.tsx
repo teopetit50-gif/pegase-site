@@ -15,7 +15,7 @@ export const TitreEssais: React.FC = () => {
   const mot = (icone: React.ReactNode, texte: string) => <div style={{ height: H, display: "flex", alignItems: "center", gap: 20, paddingLeft: 46, fontFamily: INTER, fontSize: T, fontWeight: 600, letterSpacing: "-0.05em", color: ENCRE, whiteSpace: "nowrap", boxSizing: "border-box" }}>{icone}<span style={{ position: "relative", top: -2 }}>{texte}</span></div>;
   const tuile = (fond: string, el: React.ReactNode) => <div style={{ width: ic, height: ic, borderRadius: 16, background: fond, display: "grid", placeItems: "center", color: "#fff", flexShrink: 0 }}>{el}</div>;
   return (
-    <Zoom s={1 + 0.004 * (t - 3.7)} cx={960} cy={300} style={{ opacity: 1 - sort, transformOrigin: "960px 300px" }}>
+    <Zoom s={1} cx={960} cy={300} style={{ opacity: 1 - sort, transformOrigin: "960px 300px" }}>
       <Ligne x={x0} base={184} texte="Vous avez essayé" {...S} lettre={nait(t, [3.7, 3.755, 3.81], 0.18)} />
       {n > 0 ? <div style={{ position: "absolute", left: x0 + a + e, top: y - H / 2, width: P, height: H, borderRadius: H / 2, background: "#fff", overflow: "hidden", opacity: borne(n * 1.5), transform: `translateY(${(1 - n) * 16}px) scale(${mix(0.9, 1, n)})`, filter: n < 0.95 ? `blur(${(1 - n) * 4}px)` : undefined, boxShadow: `0 16px 40px rgba(46,40,34,.1), 0 3px 9px rgba(46,40,34,.05), 0 18px 46px ${alpha(ROUGE, 0.1 * u)}` }}>
         <Roule u={u} h={H} flou={5} avant={mot(tuile("#1b1a1c", <Table2 size={38} strokeWidth={2.2} />), "les tableurs.")} apres={mot(tuile(ROUGE, <AppWindow size={38} strokeWidth={2.2} />), "un logiciel de plus.")} />
