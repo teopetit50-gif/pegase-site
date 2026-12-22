@@ -73,7 +73,7 @@ const PLANS: [number, Nom, number, number, number][] = [
   [19.15, "stock", 232, 326, 1.27], [20.35, "stock", 246, 328, 1.31],
   [21.35, "commande", 706, 316, 1.27], [22.65, "commande", 694, 318, 1.31],
   [23.6, "facture", 226, 326, 1.33], [24.7, "facture", 232, 330, 1.37],
-  [25.65, "banque", 452, 250, 1.2], [26.8, "banque", 448, 252, 1.235],
+  [25.65, "banque", 676, 286, 1.33], [26.8, "banque", 668, 290, 1.37],
   [27.7, "compta", 584, 498, 1.5], [29.5, "compta", 572, 490, 1.45],
 ];
 const W2 = { x: (FEN.gauche + FEN.droite) / 2, y: (FEN.haut + FEN.bas) / 2, s: 0.53 };

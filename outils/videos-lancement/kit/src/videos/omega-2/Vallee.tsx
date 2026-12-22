@@ -41,12 +41,11 @@ export const Morceau: React.FC<{ r: readonly [number, number, number, number]; v
   return <canvas ref={ref} width={Math.round(w * k)} height={Math.round(h * k)} style={{ width: w, height: h, display: "block", ...style }} />;
 };
 
-/** Le paysage plein cadre. `onde` : rayon en pixels d'un cercle de points clairs qui s'élargit depuis (ox, oy), `force` son intensité. */
-export const Paysage2: React.FC<{ vue: VueFond; onde?: number; force?: number; ox?: number; oy?: number; flou?: number; voile?: number; teinte?: string }> = ({ vue, onde, force = 1, ox = 960, oy = 540, flou = 0, voile = 0, teinte = "#f3f5f5" }) => {
+/** Le paysage plein cadre. */
+export const Paysage2: React.FC<{ vue: VueFond; flou?: number; voile?: number; teinte?: string }> = ({ vue, flou = 0, voile = 0, teinte = "#f3f5f5" }) => {
   const ok = useVallee(), ref = useRef<HTMLCanvasElement>(null);
   useLayoutEffect(() => {
-    const g = ref.current?.getContext("2d"); if (!g || !ok) return; composer(vue); g.drawImage(NET!, 0, 0); if (onde === undefined || force <= 0.01) return;
-    const pas = 20; for (let i = 0; i <= 96; i++) for (let j = 0; j <= 54; j++) { const X = i * pas, Y = j * pas, d = Math.hypot(X - ox, (Y - oy) * 1.7), a = Math.exp(-(((d - onde) / 120) ** 2)) * force; if (a < 0.03) continue; const c = 7 * Math.sqrt(a); g.fillStyle = `rgba(255,255,255,${0.85 * a})`; g.beginPath(); g.roundRect(X - c / 2, Y - c / 2, c, c, 1.6); g.fill(); }
+    const g = ref.current?.getContext("2d"); if (!g || !ok) return; composer(vue); g.drawImage(NET!, 0, 0);
   });
   return (<AbsoluteFill style={{ background: "#d5e0e4", overflow: "hidden" }}>
     <canvas ref={ref} width={1920} height={1080} style={{ position: "absolute", inset: 0, filter: flou > 0.3 ? `blur(${flou}px)` : undefined, transform: flou > 0.3 ? `scale(${1 + flou / 330})` : undefined }} />

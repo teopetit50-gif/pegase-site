@@ -14,15 +14,17 @@ import { Morceau, VueFond } from "./Vallee";
  */
 export const REUNION: [number, number] = [10.4, 11.55];
 export const vueDebut = (t: number): VueFond => ({ px: mix(-26, 0, q(t, 0, 11.4, E.doux)), py: 0, zoom: 1.02 + 0.02 * q(t, 11.4, 15.4, (x) => x) });
-const pose = Easing.bezier(0.6, 0.02, 0.08, 1);
+const pose = Easing.bezier(0.52, 0.02, 0.14, 1);
 const T1 = [-1230, -560], T2 = [0, -842], T3 = [1300, -540], B1 = [-1290, 610], B2 = [30, 806], B3 = [1310, 640];
 const CAM: CleVue[] = [
-  [0, T1[0] - 246, T1[1] - 25, 1.47], [1.3, T1[0] - 232, T1[1] - 25, 1.51, (x) => x], [1.98, B3[0] + 262, B3[1] + 2, 1.45, pose], [2.6, B3[0] + 252, B3[1] + 2, 1.48, (x) => x], [3.24, T3[0], T3[1] + 170, 1.72, pose], [4.0, T3[0], T3[1] + 166, 1.76, (x) => x],
+  [0, T1[0] - 246, T1[1] - 25, 1.47], [1.3, T1[0] - 232, T1[1] - 25, 1.51, (x) => x], [2.06, B3[0] + 262, B3[1] + 2, 1.45, pose], [2.6, B3[0] + 252, B3[1] + 2, 1.48, (x) => x], [3.3, T3[0], T3[1] + 170, 1.72, pose], [4.0, T3[0], T3[1] + 166, 1.76, (x) => x],
   [4.95, 0, 0, 0.5, E.milieu], [7.2, 0, 0, 0.512, (x) => x], [REUNION[0], 0, 0, 0.5, E.doux], [REUNION[1], 0, 0, 1, E.milieu],
 ];
+/** Flou de mouvement, contenu : au milieu du trajet on reconnaît encore les deux morceaux du même paysage. */
+const file = (d: number) => 7 * (1 - Math.exp((-d * 0.12) / 7));
 /** Entre deux logiciels la caméra prend du recul puis replonge : l'un est encore à l'écran quand l'autre arrive. */
 const creux = (t: number, a: number, b: number, d: number) => { const u = Math.min(1, Math.max(0, (t - a) / (b - a))); return 1 - d * Math.sin(Math.PI * (u + 0.7 * u * (1 - u))) ** 2; };
-export const camOuverture = (t: number) => { const v = vueA(t, CAM); return { ...v, s: v.s * creux(t, 1.3, 2.02, 0.5) * creux(t, 2.6, 3.28, 0.36) }; };
+export const camOuverture = (t: number) => { const v = vueA(t, CAM); return { ...v, s: v.s * creux(t, 1.3, 2.06, 0.54) * creux(t, 2.6, 3.32, 0.42) }; };
 
 type Cel = { r: readonly [number, number, number, number]; c: number[]; soude?: "d" | "g" | "b" | "h"; quand?: number; /** apparaît avec la division */ tard?: boolean; nom: string; ton: Ton; ic: React.ReactNode };
 const HUIT = 5.65, DIX = 6.5, I = (X: typeof Mail) => <X size={46} strokeWidth={2.2} />;
@@ -62,7 +64,7 @@ const Appli: React.FC<{ x: number; y: number; w: number; h: number; ton: Ton; ic
 const Ecrans: React.FC<{ t: number }> = ({ t }) => (<>
   <Appli x={T1[0] - 312} y={T1[1] + 146} w={430} h={262} ton="bleu" ic={<TrendingUp size={21} strokeWidth={2.4} />} nom="Ventes" droite="Novembre" vers={CELS[0]}><div style={{ padding: "20px 24px", display: "flex", alignItems: "flex-end", justifyContent: "space-between" }}><div><div style={{ fontSize: 15, ...MENTION }}>Facturé</div><Montant valeur="128 400" unite="€" taille={56} de={-12} style={{ marginTop: 3 }} /><div style={{ fontSize: 20, color: C.gris2, marginTop: 10 }}>42 factures ce mois</div></div><Batonnets h={112} valeurs={[38, 64, 66, 100]} de={9} couleur="#2f6fe0" large={19} /></div></Appli>
   <Appli x={B3[0] + 212} y={B3[1] + 118} w={440} h={278} ton="ambre" ic={<Boxes size={21} strokeWidth={2.4} />} nom="Stock" droite="2 dépôts" vers={CELS[8]}><div style={{ padding: "20px 24px" }}><div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}><span style={{ fontSize: 24, fontWeight: 600, letterSpacing: "-0.02em" }}>Cartouche d’encre noire</span><span style={{ fontSize: 18, color: C.gris }}>CE-N01</span></div><div style={{ display: "flex", alignItems: "center", gap: 10, margin: "8px 0 12px" }}><Montant valeur="12" taille={56} /><span style={{ fontSize: 23, color: C.gris2, marginTop: 14 }}>en stock</span></div><Niveau w={392} h={12} v={0.18} seuil={0.6} de={44} couleurs={["#f7b04e", "#e27d10"]} /><div style={{ display: "flex", justifyContent: "space-between", marginTop: 14, fontSize: 19, color: C.gris2 }}><span>Nord 8 · Sud 4</span><span>Seuil 40</span></div></div></Appli>
-  {t > 2.35 ? <Appli x={T3[0]} y={T3[1] + 88} w={440} h={272} ton="violet" ic={<Landmark size={21} strokeWidth={2.3} />} nom="Banque" droite="Compte courant" vers={CELS[4]}><div style={{ padding: "14px 24px" }}><Montant valeur="54 210,36" unite="€" taille={50} />{[["VIR ROUX CONSEIL", "+3 860,40"], ["VIR BERTIN ET CIE", "+1 240,00"], ["PRLV STE ELECTRA", "−1 032,48"]].map(([n, v]) => <div key={n} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", height: 41, fontSize: 19, boxShadow: "inset 0 1px 0 #efeff2" }}><span style={{ fontWeight: 500 }}>{n}</span><b style={{ fontWeight: 600, color: v[0] === "+" ? "#177a4b" : C.gris2 }}>{v}</b></div>)}</div></Appli> : null}
+  {t > 2.35 ? <Appli x={T3[0]} y={T3[1] + 88} w={440} h={272} ton="violet" ic={<Landmark size={21} strokeWidth={2.3} />} nom="Banque" droite="Compte courant" vers={CELS[4]}><div style={{ padding: "14px 24px" }}><Montant valeur="54 210,36" unite="€" taille={50} />{[["VIR ROUX CONSEIL", "+3 860,40"], ["VIR BERTIN ET CIE", "+1 240,00"], ["PRLV PAPETERIES DUMAS", "−1 032,48"]].map(([n, v]) => <div key={n} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", height: 41, fontSize: 19, boxShadow: "inset 0 1px 0 #efeff2" }}><span style={{ fontWeight: 500 }}>{n}</span><b style={{ fontWeight: 600, color: v[0] === "+" ? "#177a4b" : C.gris2 }}>{v}</b></div>)}</div></Appli> : null}
 </>);
 /** Phrase posée dans le monde, à côté de son morceau : la caméra la trouve en arrivant. */
 const Dite: React.FC<{ x: number; y: number; taille: number; aligne?: "left" | "center"; a: number; children: string; de?: number }> = ({ x, y, taille, aligne = "left", a, children, de }) => { const t = useT(); if (t > a + 0.4) return null; return <div style={{ position: "absolute", left: x, top: y, transform: aligne === "center" ? "translateX(-50%)" : undefined }}><Mots morceaux={[children]} de={de ?? -60} a={im(a)} sortie="flou" mode="mot" taille={taille} aligne={aligne} interligne={1.08} /></div>; };
@@ -95,7 +97,7 @@ export const Ouverture: React.FC = () => {
   const t = useT(); if (t > REUNION[1]) return null; const v = camOuverture(t), a = camOuverture(t - 1 / 120), b = camOuverture(t + 1 / 120), z = (n: number, s: number) => n / s;
   return (<AbsoluteFill>
     <Papier />
-    <Flou sx={Math.abs(b.x - a.x) * v.s * 0.2} sy={Math.abs(b.y - a.y) * v.s * 0.2} style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
+    <Flou sx={file(Math.abs(b.x - a.x) * v.s)} sy={file(Math.abs(b.y - a.y) * v.s)} style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
       <AbsoluteFill style={{ transformOrigin: "0 0", transform: `translate(${960 - v.x * v.s}px,${540 - v.y * v.s}px) scale(${v.s})` }}>
         {[true, false].map((ombre) => CELS.map((k, i) => { const p = place(k, t), X = p.w + 400; return (p.x + X - v.x) * v.s < -1060 || (p.x - p.w / 2 - v.x) * v.s > 1060 || (p.y + p.h + 300 - v.y) * v.s < -700 || (p.y - p.h / 2 - v.y) * v.s > 700 ? null : <Piece key={`${i}${ombre}`} k={k} ombre={ombre} />; }))}
         {t > 3.3 ? CELS.map((k, i) => <Etiquette key={i} k={k} />) : null}

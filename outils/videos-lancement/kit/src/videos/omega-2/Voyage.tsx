@@ -33,7 +33,8 @@ export const Voyage: React.FC = () => {
   const vue = (x: number, y: number, w: number, h: number) => (x - v.x) * v.s < 1010 && (x + w - v.x) * v.s > -1010 && (y - v.y) * v.s < 600 && (y + h - v.y) * v.s > -600;
   const dehors = ORDRE.reduce((m, k) => { const o = origine(k, e); return Math.min(m, 1 - Math.min(lisse(-90, -10, hx - o.x), lisse(-90, -10, o.x + CW - hx), lisse(-90, -10, hy - o.y), lisse(-90, -10, o.y + CH - hy))); }, 1), roule = t > 18.2 && s < L - 40, porte = q(t, ROUTE[0], ROUTE[0] + 0.15) * (1 - q(t, ROUTE[1] - 0.05, ROUTE[1] + 0.15));
   const couche = (dessus: boolean) => ORDRE.map((k) => { const o = origine(k, e), K = CARTES[k]; return vue(o.x, o.y, CW, CH) ? <div key={k} style={{ position: "absolute", left: o.x, top: o.y }}><Coque dessus={dessus}><K dessus={dessus} /></Coque></div> : null; });
-  const monde: React.CSSProperties = { transformOrigin: "0 0", transform: `translate(${960 - v.x * v.s}px,${540 - v.y * v.s}px) scale(${v.s})` }, flou = (enfants: React.ReactNode) => <Flou sx={vx * 0.2} sy={vy * 0.2} style={{ position: "absolute", inset: 0, overflow: "hidden" }}><AbsoluteFill style={monde}>{enfants}</AbsoluteFill></Flou>;
+  const monde: React.CSSProperties = { transformOrigin: "0 0", transform: `translate(${960 - v.x * v.s}px,${540 - v.y * v.s}px) scale(${v.s})` }, flou = (enfants: React.ReactNode) => <Flou sx={vx * 0.2} sy={vy * 0.2} style={{ position: "absolute", inset: 0, overflow: t > RECUL[1] ? "visible" : "hidden" }}><AbsoluteFill style={monde}>{enfants}</AbsoluteFill></Flou>;
+  // Une fois la fenêtre posée elle s'incline : rogner le calque couperait son ombre d'un trait droit.
   // La caméra suit la tête du trait : elle reste nette, c'est le monde qui file.
   return (<>
     {flou(<>
