@@ -1,6 +1,19 @@
 # Vidéo 4, deuxième version : une seule matière, une seule ligne
 
-Reprise complète après le retour de Teo du 22/12 sur la v1 (« j'aime pas, c'est mal fini »). **Étape en cours : six images fixes à valider. Rien n'est animé.** Planche : `livraisons/cadres-4.jpg`.
+Reprise complète après le retour de Teo du 22/12 sur la v1 (« j'aime pas, c'est mal fini »). **État au 22/12 au soir : la matière et la lumière sont prêtes, l'histoire et les textes sont en cours de réécriture par la coordination.** La chaîne, les phrases et les données ci-dessous sont une proposition en attente, pas un texte validé. Rien n'est animé.
+
+Deux images sans texte, en 1920 × 1080 : `livraisons/omega-4-matiere-perle.jpg` et `livraisons/omega-4-matiere-baguette.jpg`.
+
+## Ce que la matière sait faire
+
+Déjà essayé en image fixe, donc disponible pour la nouvelle histoire :
+
+- une perle seule, en grand ; une rangée de perles régulières ; des places vides creusées dans la surface ;
+- une baguette épaisse qui s'amincit jusqu'au fil ; un fil qui traverse l'image, avec ou sans perle dessus ;
+- un galet allongé qui porte un mot court (« Oui ») ;
+- un ciel tiède, froid ou de fin de journée derrière le même objet.
+
+Limites : un mot tient dans le verre, une phrase non ; en dessous de 80 px, une perle n'est plus qu'un point.
 
 ## L'objet
 
