@@ -36,7 +36,7 @@ export const journee = (f: number): Scene => {
   if (page > 0) {
     const t = av(f, OUVRE + 10, OUVRE + 30, pose), c = av(f, OUVRE + 26, OUVRE + 42, pose);
     feuilles.push({ m: M.t(X, 14 + 382 - (1 - t) * 40, 2), l: 1060, h: 120, r: 0, e: 0, corps: 0, lisere: 0, contenu: "p-tete", contenuA: t, contenuFlou: (1 - t) * 4 });
-    feuilles.push({ m: M.t(X + 530 - 104, 14 + 382 - (1 - t) * 40, 3), l: 207, h: 64, r: 0, e: 0, corps: 0, lisere: 0, contenu: "p-classee", contenuA: c, contenuFlou: (1 - c) * 4 });
+    feuilles.push({ m: M.t(X + 530 - 105, 14 + 382 - (1 - t) * 40, 3), l: 210, h: 64, r: 0, e: 0, corps: 0, lisere: 0, contenu: "p-classee", contenuA: c, contenuFlou: (1 - c) * 4 });
   }
   const lacet = mel(-30, 0, replie) + Math.sin(f / 70) * 1.2 * (1 - replie), site = mel(9, 0, replie);
   return { cam: { x: mel(60 * recul, X, replie), dx: X * replie, y: 0, dist: mel(mel(2230, 2620, recul), 2150, replie) + Math.sin(replie * Math.PI) * 460 - f * 0.5 * (1 - replie), focale: 2150, lacet, site }, fond: { papier: PAPIER, lum: 0.8 }, soleil: soleil(f), feuilles };
@@ -45,5 +45,5 @@ export const journee = (f: number): Scene => {
 export const pageDuJour = (B: M4, v: number, plein = 0): Feuille[] => [
   { m: M.x(B, M.t(0, 0, -26)), l: 1190, h: 960, r: 34, e: 10, art: 3, artA: mel(0.24, 1, plein), artCadre: [0, 0, 1.3, 0], teinte: rvb("#fffdfb"), teinteA: mel(0.7, 0.9, plein), voile: 0.4, corps: mel(0.9, 1, plein), givre: plein < 1 ? 26 : 0, plein: plein >= 1, lisere: 1, ombre: ombre(0.3, 1.1) },
   ...(v > 0 ? [...PIECES.map((p, i): Feuille => ({ m: M.x(B, M.t(0, Y[i] - 14, -26 + 26 * v)), l: 1060, h: 152, r: 24, e: 12 * v, art: p.bArt, artA: 1, artCadre: p.bCadre, artT: 4, artFlou: 1, teinte: rvb(p.bT), teinteA: 0.66, voile: 0.12, corps: 0.92, givre: 12, lisere: 1, filet: [9, rvb(p.filet), 1], contenu: `b-${p.n}`, contenuA: v, contenuFlou: (1 - v) * 4, opac: v, ombre: ombre(0.2 * v, 0.4) })),
-    { m: M.x(B, M.t(0, 382, 2)), l: 1060, h: 120, r: 0, e: 0, corps: 0, lisere: 0, contenu: "p-tete", contenuA: v } as Feuille, { m: M.x(B, M.t(426, 382, 3)), l: 207, h: 64, r: 0, e: 0, corps: 0, lisere: 0, contenu: "p-classee", contenuA: v } as Feuille] : []),
+    { m: M.x(B, M.t(0, 382, 2)), l: 1060, h: 120, r: 0, e: 0, corps: 0, lisere: 0, contenu: "p-tete", contenuA: v } as Feuille, { m: M.x(B, M.t(425, 382, 3)), l: 210, h: 64, r: 0, e: 0, corps: 0, lisere: 0, contenu: "p-classee", contenuA: v } as Feuille] : []),
 ];

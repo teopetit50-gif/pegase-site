@@ -4,28 +4,28 @@ const css = base + `
 .piece{width:1200px;height:800px;padding:52px 48px 48px 56px;display:grid;grid-template-columns:1fr 548px;gap:44px}
 .tete{display:flex;align-items:center;gap:22px}
 .tuile{width:76px;height:76px;border-radius:22px;display:grid;place-items:center;color:#fff;box-shadow:inset 0 1.5px 1px rgb(255 255 255/.6),inset 0 -3px 6px rgb(0 0 0/.14),0 14px 26px -12px var(--c)}
-.nom{font-size:42px;font-weight:600;letter-spacing:-.02em;line-height:1.05}.ref{font-size:30px;font-weight:500;color:var(--g);margin-top:3px}
+.nom{font-size:44px;font-weight:600;letter-spacing:-.02em;line-height:1.05}.ref{font-size:36px;font-weight:500;color:var(--g);margin-top:3px}
 .gauche{display:flex;flex-direction:column}.bas{margin-top:auto}
-.tiers{font-size:36px;font-weight:500;color:var(--g)}.somme{font-size:98px;font-weight:600;letter-spacing:-.045em;line-height:1.08;margin-left:-4px;white-space:nowrap}
+.tiers{font-size:40px;font-weight:500;color:var(--g)}.somme{font-size:98px;font-weight:600;letter-spacing:-.045em;line-height:1.08;margin-left:-4px;white-space:nowrap}
 .somme small{font-size:62px;font-weight:500;letter-spacing:-.02em;margin-left:12px;opacity:.72}
-.puce{display:inline-flex;align-items:center;gap:12px;height:58px;padding:0 24px 0 18px;border-radius:29px;font-size:30px;font-weight:550;margin-top:26px;white-space:nowrap;
+.puce{display:inline-flex;align-items:center;gap:12px;height:66px;padding:0 28px 0 20px;border-radius:33px;font-size:35px;font-weight:550;margin-top:26px;white-space:nowrap;
  background:linear-gradient(180deg,var(--p1),var(--p2));box-shadow:inset 0 1px 1px var(--pr),inset 0 0 0 1px var(--pb),0 8px 16px -10px rgb(60 20 10/.35)}
 .pan{position:relative;border-radius:26px;overflow:hidden;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.4),inset 0 2px 2px rgb(255 255 255/.5),0 22px 44px -26px var(--c)}
 .pan:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.34),inset 0 1px 0 1px rgb(255 255 255/.4);pointer-events:none}
-.papier{position:absolute;left:52px;right:52px;top:64px;bottom:-14px;background:linear-gradient(176deg,#fffefc,#fff7f0);border-radius:18px 18px 0 0;padding:38px 36px;box-shadow:0 1px 0 #fff inset,0 2px 4px rgb(120 40 0/.12),0 34px 60px -18px rgb(120 30 0/.5)}
-.papier .h{display:flex;justify-content:space-between;align-items:center;font-size:32px;font-weight:650;letter-spacing:-.01em;padding-bottom:26px;border-bottom:2px solid #f0e2d8}
+.papier{position:absolute;left:36px;right:36px;top:56px;bottom:-14px;background:linear-gradient(176deg,#fffefc,#fff7f0);border-radius:18px 18px 0 0;padding:38px 36px;box-shadow:0 1px 0 #fff inset,0 2px 4px rgb(120 40 0/.12),0 34px 60px -18px rgb(120 30 0/.5)}
+.papier .h{display:flex;justify-content:space-between;align-items:center;font-size:37px;font-weight:650;letter-spacing:-.01em;padding-bottom:26px;border-bottom:2px solid #f0e2d8}
 .papier .h i{width:44px;height:44px;border-radius:13px;background:url(${art(2)}) center/cover}
-.papier .l{display:flex;justify-content:space-between;font-size:30px;font-weight:480;color:#5c4a42;padding:22px 0;border-bottom:1.5px solid #f5ebe4}
-.papier .l b{font-weight:560;color:#2a2422}.papier .t{display:flex;justify-content:space-between;font-size:34px;font-weight:650;padding-top:30px;letter-spacing:-.015em}
-#vente{--c:#f0560f;--g:#9a6a52;--p1:rgb(255 255 255/.86);--p2:rgb(255 255 255/.5);--pr:#fff;--pb:rgb(255 255 255/.5)}
+.papier .l{display:flex;justify-content:space-between;font-size:35px;font-weight:480;color:#54423a;padding:20px 0;border-bottom:1.5px solid #f5ebe4}
+.papier .l b{font-weight:560;color:#2a2422}.papier .t{display:flex;justify-content:space-between;font-size:39px;font-weight:650;padding-top:26px;letter-spacing:-.015em}
+#vente{--c:#f0560f;--g:#824f36;--p1:rgb(255 255 255/.86);--p2:rgb(255 255 255/.5);--pr:#fff;--pb:rgb(255 255 255/.5)}
 #achat{--c:#4b1c5a;--g:#f4e6fb;color:#fff;--p1:rgb(255 255 255/.26);--p2:rgb(255 255 255/.1);--pr:rgb(255 255 255/.55);--pb:rgb(255 255 255/.2)}
-#virement{--c:#3c56d8;--g:#6b779c;color:#1e2542;--p1:rgb(255 255 255/.9);--p2:rgb(255 255 255/.55);--pr:#fff;--pb:rgb(110 130 220/.22)}
-#livraison{--c:#0f8a8e;--g:#56807f;color:#15302f;--p1:rgb(255 255 255/.9);--p2:rgb(255 255 255/.55);--pr:#fff;--pb:rgb(40 140 140/.2)}
-.et{position:absolute;left:52px;display:flex;align-items:center;gap:28px;font-size:38px;font-weight:560;letter-spacing:-.01em}
+#virement{--c:#3c56d8;--g:#525d85;color:#1e2542;--p1:rgb(255 255 255/.9);--p2:rgb(255 255 255/.55);--pr:#fff;--pb:rgb(110 130 220/.22)}
+#livraison{--c:#0f8a8e;--g:#3b6263;color:#15302f;--p1:rgb(255 255 255/.9);--p2:rgb(255 255 255/.55);--pr:#fff;--pb:rgb(40 140 140/.2)}
+.et{position:absolute;left:52px;display:flex;align-items:center;gap:28px;font-size:40px;font-weight:560;letter-spacing:-.01em}
 .et i{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#ffb98a,#fc6428);box-shadow:inset 0 1.5px 1px rgb(255 255 255/.7),0 10px 22px -8px #fc6428;color:#fff}
 .et.a i{background:#3a1c47;box-shadow:inset 0 0 0 2.5px rgb(255 255 255/.34)}.et.a{color:rgb(255 255 255/.6)}
 .jet{position:absolute;left:44px;right:44px;border-radius:22px;padding:28px 30px;background:linear-gradient(176deg,#fff,#f1f4ff);box-shadow:0 1px 0 #fff inset,0 2px 4px rgb(20 30 120/.1),0 30px 50px -18px rgb(20 30 130/.5)}
-.jet .s{font-size:30px;color:#6b779c;font-weight:500}.jet .g{font-size:38px;font-weight:620;letter-spacing:-.02em;margin-top:4px;white-space:nowrap}
+.jet .s{font-size:35px;color:#525d85;font-weight:500}.jet .g{font-size:42px;font-weight:620;letter-spacing:-.02em;margin-top:4px;white-space:nowrap}
 .noeud{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(180deg,#8fa6ff,#4a63e6);box-shadow:inset 0 1.5px 1px rgb(255 255 255/.7),0 0 0 9px rgb(255 255 255/.34),0 18px 34px -10px #2a3fc0}
 `;
 const piece = (id, icone, nom, ref, tiers, somme, puceIco, puce, pan, degrade) => `<div class="piece" id="${id}"><div class="gauche"><div class="tete"><div class="tuile" style="background:${degrade}">${ico(icone, 40, 2.1)}</div><div><div class="nom">${nom}</div><div class="ref">${ref}</div></div></div><div class="bas"><div class="tiers">${tiers}</div><div class="somme">${somme}</div><div class="puce">${ico(puceIco, 30, 2.4, 'var(--ic,currentColor)')}${puce}</div></div></div>${pan}</div>`;

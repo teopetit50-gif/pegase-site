@@ -5,7 +5,7 @@ import argparse, math, sys
 import bpy, bmesh
 from mathutils import Matrix, Vector
 P = argparse.ArgumentParser(); P.add_argument("objets"); P.add_argument("carte"); P.add_argument("sortie"); P.add_argument("--l", type=int, default=960); P.add_argument("--spp", type=int, default=64)
-P.add_argument("--cadre", default=""); P.add_argument("--echelle", type=float, default=1); P.add_argument("--soleil", type=float, default=0); P.add_argument("--passe", default="tout"); P.add_argument("--net", action="store_true"); P.add_argument("--gobo", action="store_true", help="seulement la lumiere : fenetre et feuillage, sur un ecran blanc"); P.add_argument("--arbre", default="-.55,.62,-1.62,2.9,1.1,3.0")
+P.add_argument("--cadre", default=""); P.add_argument("--echelle", type=float, default=1); P.add_argument("--soleil", type=float, default=0); P.add_argument("--passe", default="tout"); P.add_argument("--net", action="store_true"); P.add_argument("--gobo", action="store_true", help="seulement la lumiere : fenetre et feuillage, sur un ecran blanc"); P.add_argument("--arbre", default="-.1,.34,-3.0,2.6,1.4,3.6")
 A = P.parse_args(); O = A.objets
 bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene; D = bpy.data
 r3 = lambda *a: tuple(math.radians(v) for v in a)
@@ -52,10 +52,10 @@ def modele(ident, lieu, haut=None, rot=0, garde=None, incl=(0, 0), k=None):
     print(ident, [o.name for o in ms][:12], tuple(round(v * e, 3) for v in ma - mi)); return ms
 
 # ———— la pièce
-mur = pbr("mur", "plastered_wall_03", 1 / 1.5, teinte=(2.15, 1.20, .84), mixe=1, relief=.5, brille=.15, gamma=.82)
+mur = pbr("mur", "plastered_wall_03", 1 / 1.5, teinte=(2.35, 1.92, 1.56), mixe=1, relief=.5, brille=.15, gamma=.45)
 bpy.ops.mesh.primitive_plane_add(size=1, location=(0, .52, .5), rotation=r3(90, 0, 0)); m = bpy.context.object; m.scale = (6, 4, 1); bpy.ops.object.transform_apply(location=False, rotation=False, scale=True); m.data.materials.append(mur)
 for l in m.data.uv_layers.active.data: l.uv = (l.uv[0] * 6, l.uv[1] * 4)
-bois = pbr("bois", "walnut_veneer_02", 1, 0, teinte=(1.12, .84, .62), relief=.6, rug=(.24, .5), brille=.45, vernis=.12)
+bois = pbr("bois", "walnut_veneer_02", 1, 0, teinte=(1.5, 1.22, .98), relief=.6, rug=(.24, .5), brille=.45, vernis=.12)
 boite("plateau", (2.6, .74, .034), (0, .14, -.017), bois, .005, uv=1.0)
 sol = uni("sol", (.10, .055, .035), .7); bpy.ops.mesh.primitive_plane_add(size=8, location=(0, 0, -.74)); bpy.context.object.data.materials.append(sol)
 
@@ -118,7 +118,7 @@ crayon(.3, .30, .175, (.90, .20, .06)); crayon(1.7, .26, .158, (.92, .55, .14));
 # ———— la lumière : un soleil bas à travers une fenêtre et un arbre, le ciel en appoint
 az, el = math.radians(-52), math.radians(24)
 dirs = Vector((math.cos(el) * math.sin(-az) * 1, math.cos(el) * math.cos(az), -math.sin(el)))  # la lumière va vers +x (droite), +y (mur), bas
-so = D.lights.new("soleil", "SUN"); so.energy = 10.5; so.angle = math.radians(.6); so.color = (1, .81, .60); oo = D.objects.new("soleil", so); S.collection.objects.link(oo); oo.rotation_euler = dirs.to_track_quat("-Z", "Y").to_euler()
+so = D.lights.new("soleil", "SUN"); so.energy = 13; so.angle = math.radians(.8); so.color = (1, .86, .68); oo = D.objects.new("soleil", so); S.collection.objects.link(oo); oo.rotation_euler = dirs.to_track_quat("-Z", "Y").to_euler()
 cible = Vector((.05, .5, .22)); noir = uni("cadre", (.02, .02, .02), 1)
 def dans_fenetre(d, u, v, lu, lv, e=.03):   # barre perpendiculaire au soleil, à la distance d de la scène
     c = cible - dirs * d; M = dirs.to_track_quat("-Z", "Y").to_matrix().to_4x4(); o = boite("barre", (lu, lv, e), (0, 0, 0), noir, 0); o.matrix_world = Matrix.Translation(c) @ M @ Matrix.Translation((u, v, 0)); o.visible_camera = False; o.visible_diffuse = False; o.visible_glossy = False; return o
@@ -128,10 +128,10 @@ dans_fenetre(1.9, 0, 1.75, 6, 2.2); dans_fenetre(1.9, -2.42, 0, 3, 6); dans_fene
 AR = list(map(float, A.arbre.split(",")))
 arbre = modele("tree_small_02", (0, 0, 0), haut=AR[5], rot=AR[4]); c = cible - dirs * AR[3]
 for o in arbre: o.matrix_world = Matrix.Translation(c + Vector(AR[:3])) @ Matrix.Rotation(math.radians(1.6 * A.soleil), 4, dirs) @ Matrix.Rotation(math.radians(.9 * A.soleil), 4, "Z") @ o.matrix_world; o.visible_camera = False; o.visible_diffuse = False; o.visible_glossy = False
-w = D.worlds.new("w"); S.world = w; w.use_nodes = True; w.node_tree.nodes["Background"].inputs[0].default_value = (.62, .74, 1, 1); w.node_tree.nodes["Background"].inputs[1].default_value = .16
+w = D.worlds.new("w"); S.world = w; w.use_nodes = True; w.node_tree.nodes["Background"].inputs[0].default_value = (.62, .74, 1, 1); w.node_tree.nodes["Background"].inputs[1].default_value = .3
 def nappe(nom, lieu, vers, taille, e, c):
     l = D.lights.new(nom, "AREA"); l.shape = "RECTANGLE"; l.size, l.size_y = taille; l.energy = e; l.color = c; o = D.objects.new(nom, l); S.collection.objects.link(o); o.location = lieu; o.rotation_euler = (Vector(vers) - Vector(lieu)).to_track_quat("-Z", "Y").to_euler(); o.visible_camera = False; return o
-ciel = nappe("fenetre", (-1.7, -1.0, 1.0), (0, .3, .1), (1.3, 1.5), 15, (.80, .89, 1)); rebond = nappe("rebond", (1.5, -1.2, .5), (.1, .3, .1), (1.5, 1.2), 5, (1, .76, .58))
+ciel = nappe("fenetre", (-1.7, -1.0, 1.0), (0, .3, .1), (1.3, 1.5), 22, (.86, .91, 1)); rebond = nappe("rebond", (1.5, -1.2, .5), (.1, .3, .1), (1.5, 1.2), 16, (1, .84, .74))
 if A.passe == "ambiance": so.energy = 0
 if A.passe == "soleil": ciel.data.energy = rebond.data.energy = 0; w.node_tree.nodes["Background"].inputs[1].default_value = 0
 
@@ -141,7 +141,7 @@ ca.dof.use_dof = not A.net; ca.dof.focus_object = CARTE; ca.dof.aperture_fstop =
 S.render.engine = "CYCLES"; C = S.cycles; C.samples = A.spp; C.use_adaptive_sampling = True; C.adaptive_threshold = .012; C.use_denoising = True; C.denoiser = "OPENIMAGEDENOISE"; C.max_bounces = 8; C.diffuse_bounces = 5; C.sample_clamp_indirect = 6; C.caustics_reflective = C.caustics_refractive = False
 S.render.resolution_x = A.l; S.render.resolution_y = round(A.l * 9 / 16); S.render.resolution_percentage = round(100 * A.echelle)
 if A.cadre: x0, y0, x1, y1 = map(float, A.cadre.split(",")); R = S.render; R.use_border = R.use_crop_to_border = True; R.border_min_x, R.border_max_x, R.border_min_y, R.border_max_y = x0, x1, 1 - y1, 1 - y0
-S.view_settings.view_transform = "AgX"; S.view_settings.look = "AgX - Medium High Contrast"; S.view_settings.exposure = .15
+S.view_settings.view_transform = "AgX"; S.view_settings.look = "AgX - High Contrast"; S.view_settings.exposure = .5
 if A.sortie.endswith(".exr"): S.render.image_settings.file_format = "OPEN_EXR"; S.render.image_settings.color_depth = "16"
 else: S.render.image_settings.file_format = "PNG"; S.render.image_settings.color_depth = "16"
 # où tombe la case du 1 (fractions de l'image) : sert au plongeon de la caméra

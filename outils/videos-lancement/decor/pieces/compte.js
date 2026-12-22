@@ -8,10 +8,10 @@ const css = base + segCss + `
 .k{margin-top:auto;font-size:44px;font-weight:540;color:#6b544a;letter-spacing:-.015em}.s{font-size:186px;font-weight:620;letter-spacing:-.06em;line-height:1.06;margin-left:-9px;white-space:nowrap}.s small{font-size:112px;font-weight:480;letter-spacing:-.02em;margin-left:22px;color:#8d7468}
 .j{margin-top:auto;display:flex;gap:12px}.j i{flex:1;height:58px;border-radius:15px;background:linear-gradient(180deg,#ffa36a,#fb6529);box-shadow:inset 0 1.5px 1px rgb(255 255 255/.65),inset 0 -2px 4px rgb(160 40 0/.16),0 10px 18px -10px #fb6529}
 .j i.a{background:rgb(255 255 255/.55);box-shadow:inset 0 0 0 2.5px rgb(251 101 41/.5)}
-.jl{margin-top:26px;font-size:36px;font-weight:540;letter-spacing:-.015em;color:#5d4a42}
+.jl{margin-top:24px;font-size:38px;font-weight:540;letter-spacing:-.015em;color:#5d4a42}
 .l{width:1060px;height:152px;padding:0 38px 0 44px;display:flex;align-items:center;gap:28px}
 .tuile{width:78px;height:78px;border-radius:22px;display:grid;place-items:center;color:#fff;box-shadow:inset 0 1.5px 1px rgb(255 255 255/.65),inset 0 -3px 6px rgb(0 0 0/.12),0 12px 22px -10px var(--c)}
-.n{font-size:40px;font-weight:620;letter-spacing:-.02em;line-height:1.14;white-space:nowrap}.r{font-size:31px;font-weight:500;color:#76675f;margin-top:2px}
+.n{font-size:40px;font-weight:620;letter-spacing:-.02em;line-height:1.14;white-space:nowrap}.r{font-size:34px;font-weight:520;color:#64544b;margin-top:2px}
 .m{margin-left:auto;font-size:46px;font-weight:620;letter-spacing:-.035em;white-space:nowrap}
 .e{width:58px;height:58px;border-radius:50%;margin-left:4px;display:grid;place-items:center;box-shadow:inset 0 0 0 4px rgb(252 100 40/.55);background:rgb(255 255 255/.6)}.e.ok{color:#fff;background:linear-gradient(180deg,#5fd08a,#27a35a);box-shadow:inset 0 1.5px 1px rgb(255 255 255/.65),0 10px 20px -8px #27a35a}
 #prop{width:1060px;height:214px;padding:0 44px;display:flex;align-items:center;gap:28px}
