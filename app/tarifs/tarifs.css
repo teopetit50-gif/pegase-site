@@ -1,0 +1,95 @@
+/* ══════════════════════════════════════════════════════════════════════
+   /tarifs — v5 (21/12/2026) : ce que les utilitaires Tailwind ne disent
+   pas. Tout le reste est dans les composants de components/tarifs/ ;
+   la charte (fond, police, titres, bouton) vient de components/charte.
+   Préfixe `tf-`.
+   ══════════════════════════════════════════════════════════════════════ */
+
+.charte .tf-heros .ch-chapo { margin-top: 24px; }
+.charte .tf-heros .ch-titre--page { margin-top: 18px; }
+.charte .tf-carte { animation: tf-carte 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes tf-carte {
+  from { opacity: 0; transform: translateY(8px) scale(0.99); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ─── le parcours : la règle et le panneau ─────────────────────────── */
+.charte .tf-grads line {
+  stroke: #cfcfc8;
+  stroke-width: 1;
+  stroke-linecap: round;
+  transition: stroke 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.charte .tf-grads line.is-passe { stroke: rgba(18, 18, 18, 0.55); }
+
+.charte .tf-point {
+  border: 1px solid #dcdcda;
+  background: #f5f5f2;
+  color: #84877f;
+  cursor: pointer;
+  transition: background-color 0.28s, color 0.28s, border-color 0.28s;
+}
+.charte .tf-point:hover { border-color: #121212; color: #121212; }
+.charte .tf-point.is-passe { border-color: #121212; background: #121212; color: #fff; }
+.charte .tf-point:focus-visible { outline: 2px solid #121212; outline-offset: 2px; }
+
+.charte .tf-texte { opacity: 0; transition: opacity 0.16s cubic-bezier(0.22, 1, 0.36, 1); }
+.charte .tf-texte[data-on="true"] { opacity: 1; transition-duration: 0.24s; }
+.charte .tf-texte[data-on="true"] .tf-mot {
+  animation: tf-mot 0.64s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--w) * 36ms + 60ms) backwards;
+}
+@keyframes tf-mot {
+  from { opacity: 0; filter: blur(6px); }
+  to { opacity: 1; filter: blur(0); }
+}
+
+.charte .tf-dessin {
+  transform: scale(0.98);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s;
+}
+.charte .tf-dessin[data-on="true"] { transform: none; transition-duration: 0.6s; transition-delay: 60ms; }
+.charte .tf-dessin .tf-pose { display: block; opacity: 0; transform: translateY(6px); }
+.charte .tf-dessin[data-on="true"] .tf-pose {
+  animation: tf-pose 0.5s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 90ms + 120ms) forwards;
+}
+@keyframes tf-pose {
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .charte .tf-carte,
+  .charte .tf-dessin[data-on="true"] .tf-pose,
+  .charte .tf-texte[data-on="true"] .tf-mot { animation-duration: 1ms; animation-delay: 0s; }
+}
+
+/* ─── les retraits des blocs posés hors en-tête ───────────────────── */
+.charte .tf-v5 .tf-haut { padding-top: 85px; padding-bottom: 80px; }
+.charte .tf-v5 .tf-sans-bas { padding-bottom: 0; }
+.charte .tf-v5 .tf-cote { padding-inline: clamp(24px, 4vw, 64px); }
+.charte .tf-v5 .tf-faq { padding-top: 88px; padding-bottom: 96px; }
+.charte .tf-v5 .tf-appel { padding-top: 72px; padding-bottom: 96px; }
+@media (max-width: 760px) {
+  .charte .tf-v5 .tf-haut { padding-top: 56px; padding-bottom: 48px; }
+  .charte .tf-v5 .tf-cote { padding-inline: 16px; }
+  .charte .tf-v5 .tf-faq { padding-top: 56px; padding-bottom: 56px; }
+  .charte .tf-v5 .tf-appel { padding-top: 40px; padding-bottom: 56px; }
+}
+
+/* un seul dessin visible : les six panneaux partagent la même case */
+.charte .tf-dessin > * { opacity: 0; transition: opacity 0.16s cubic-bezier(0.22, 1, 0.36, 1); }
+.charte .tf-dessin[data-on="true"] > * { opacity: 1; transition-duration: 0.3s; transition-delay: 80ms; }
+
+/* titre du héros : une demi-page de large, la première phrase tient sur une ligne */
+@media (min-width: 1280px) {
+  .charte .tf-heros .ch-titre--page { font-size: 54px; }
+}
+
+/* l'appel final révèle son titre mot à mot : les mots restent noirs */
+.charte .tf-appel .ch-titre > span { color: inherit; }
+
+/* la frise tient dans l'écran d'un téléphone court */
+@media (max-width: 767px) and (max-height: 760px) {
+  .charte .tf-parcours .ch-titre { font-size: 24px; }
+  .charte .tf-dessin { padding: 10px; }
+  .charte .tf-dessin > * { zoom: 0.8; }
+}
