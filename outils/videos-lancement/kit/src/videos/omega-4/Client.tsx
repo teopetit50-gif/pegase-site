@@ -65,9 +65,8 @@ export const Client: React.FC = () => {
     <div style={{ position: "absolute", inset: 0 }}>
       <svg width="1920" height="1080" style={{ position: "absolute", inset: 0, overflow: "visible" }}><defs><linearGradient id="sous" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={ACCENT} stopOpacity={0.2 + 0.12 * v.t} /><stop offset="1" stopColor={ACCENT} stopOpacity="0" /></linearGradient></defs>
         {ouvre > 0 ? <path d={`${chemin(pts)} L${pts[8].x} ${v.y + v.s * BAS} L${pts[0].x} ${v.y + v.s * BAS} Z`} fill="url(#sous)" opacity={ouvre} /> : null}
-        <path d={chemin(pts)} pathLength={1} fill="none" stroke={ACCENT} strokeWidth={larg * 2.6} strokeLinecap="round" strokeDasharray={`${trace} 2`} opacity={mix(0.55, 0.0, ouvre)} style={{ filter: "blur(11px)" }} />
         {v.t > 0 ? <path d={chemin(pts)} fill="none" stroke={ACCENT} strokeWidth={9} strokeLinecap="round" opacity={0.42 * v.t} transform="translate(0 6)" style={{ filter: "blur(8px)" }} /> : null}
-        <path d={chemin(pts)} pathLength={1} fill="none" stroke={ouvre < 0.5 ? "#ff8a45" : ACCENT} strokeWidth={larg + 1.7 * v.t} strokeLinecap="round" strokeDasharray={`${trace} 2`} opacity={trace > 0 ? 1 : 0} />
+        <path d={chemin(pts)} pathLength={1} fill="none" stroke={ACCENT} strokeWidth={larg + 1.7 * v.t} strokeLinecap="round" strokeDasharray={`${trace} 2`} opacity={trace > 0 ? 1 : 0} />
         {pts.map((q, i) => { const s = p(f, 398 + i * 0.8, 12), d = i === 8, r = (d ? 7.4 + 2 * v.t : 5.4 + 0.7 * v.t) * v.s * s; return <circle key={i} cx={q.x} cy={q.y} r={r} fill="#fff" stroke={ACCENT} strokeWidth={(2.5 + 0.7 * v.t) * v.s * s} />; })}
         {choc > 0 && choc < 1 ? <circle cx={dern.x} cy={dern.y} r={mix(8, 74, choc) * (v.s / 2.3) + 6} fill="none" stroke={ACCENT} strokeWidth={5 * (1 - choc)} opacity={1 - choc} /> : null}
       </svg>

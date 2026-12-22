@@ -96,7 +96,7 @@ const prepare = async (cv: HTMLCanvasElement): Promise<Gl> => {
 };
 
 export const Mer: React.FC<{ t: number; cam: Cam; feux?: Feu[]; phare?: Phare; ronds?: Ronds[]; /** 0 couchant doré → 1 crépuscule */ nuit?: number; /** 0 soir → 1 matin */ jour?: number; expo?: number; /** voile clair, 0..1 */ voile?: number; /** force des vagues, 1 = brise */ vagues?: number; flou?: number; /** finesse du calcul (1 = 1080p) */ finesse?: number; style?: React.CSSProperties }> = ({ t, cam, feux = [], phare, ronds = [], nuit = 0, jour = 0, expo = 1, voile = 0, vagues = 1, flou = 0, finesse = 1, style }) => {
-  const ref = React.useRef<HTMLCanvasElement>(null), g = React.useRef<Gl | null>(null), [pret, setPret] = React.useState(false), [prise] = React.useState(() => delayRender("mer"));
+  const ref = React.useRef<HTMLCanvasElement>(null), g = React.useRef<Gl | null>(null), lache = React.useRef(false), [pret, setPret] = React.useState(false), [prise] = React.useState(() => delayRender("mer"));
   React.useEffect(() => { prepare(ref.current!).then((x) => { g.current = x; setPret(true); }).catch((e) => cancelRender(e)); }, []);
   const w = Math.round(1920 * finesse), h = Math.round(1080 * finesse);
   React.useLayoutEffect(() => {
@@ -108,7 +108,9 @@ export const Mer: React.FC<{ t: number; cam: Cam; feux?: Feu[]; phare?: Phare; r
     gl.uniform1i(u("uN"), vus.length); gl.uniform4fv(u("uL[0]"), A); gl.uniform4fv(u("uK[0]"), B);
     const O = new Float32Array(32), rv = ronds.filter((r) => r.t > 0 && r.t < 4).slice(-8); rv.forEach((r, k) => O.set([r.x, r.z, r.t, (r.i ?? 1) * Math.exp(-r.t * 0.9)], k * 4)); gl.uniform1i(u("uM"), rv.length); gl.uniform4fv(u("uO[0]"), O);
     gl.uniform3f(u("uP"), phare?.x ?? 0, phare?.y ?? 0, phare?.z ?? 0); gl.uniform3f(u("uA"), phare?.a ?? 0, phare?.i ?? 0, phare?.ouvre ?? 0.035);
-    gl.drawArrays(gl.TRIANGLES, 0, 3); gl.finish(); continueRender(prise);
+    gl.drawArrays(gl.TRIANGLES, 0, 3); gl.finish();
+    // la mer vient d’apparaître : on laisse au navigateur le temps de peindre ce qui est posé dessus (phare, phrase), sinon la première capture peut les manquer
+    if (!lache.current) { lache.current = true; let n = 4; const suite = () => (n-- > 0 ? requestAnimationFrame(suite) : continueRender(prise)); document.fonts.ready.then(suite); }
   });
   return <canvas ref={ref} width={w} height={h} style={{ position: "absolute", inset: 0, width: 1920, height: 1080, filter: flou > 0.3 ? `blur(${flou}px)` : undefined, transform: flou > 0.3 ? `scale(${1 + flou / 420})` : undefined, ...style }} />;
 };

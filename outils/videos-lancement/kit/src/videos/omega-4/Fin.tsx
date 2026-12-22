@@ -23,7 +23,7 @@ export const Fin: React.FC = () => {
   const entre = (t: number, dy = 40): React.CSSProperties => ({ opacity: Math.min(1, t * 1.8), transform: `translateY(${(1 - t) * dy}px)`, filter: t < 0.9 ? `blur(${(1 - t) * 9}px)` : undefined });
   return <AbsoluteFill style={{ overflow: "hidden", background: "#f0c9b2" }}>
     <Mer t={T + 2} cam={cam} feux={feux} phare={phare.i > 0.002 ? phare : undefined} nuit={0.26 * (1 - jour)} jour={jour} vagues={0.75} />
-    <Tour cam={cam} x={PX} z={PZ} H={PH} o={1 - 0.7 * eclat} jour={jour} lampe={1 - 0.75 * jour} />
+    <Tour cam={cam} x={PX} z={PZ} H={PH} jour={jour} eclat={eclat} lampe={1 - 0.75 * jour} />
     {feuD > 0 && f > 1086 ? <div style={{ position: "absolute", inset: 0, opacity: feuD * p(f, 1086, 8, E.doux), background: `radial-gradient(circle at ${pos.x}px ${pos.y}px, rgba(255,214,164,.85) 0, rgba(255,190,136,.34) 170px, rgba(255,180,120,0) 640px)` }} /> : null}
     <Titre lignes={[["Vous dirigez."], ["Omega veille."]]} de={[1096, 1115]} a={1167} taille={156} couleur={ENCRE} style={{ left: 132, top: 196 }} />
     {tuile > 0 ? <div style={{ position: "absolute", left: 132, top: 150, transformOrigin: "50% 50%", ...entre(tuile), transform: `scale(${mix(0.6, 1, tuile)})` }}><Tuile taille={138} eclat={0.4} /></div> : null}

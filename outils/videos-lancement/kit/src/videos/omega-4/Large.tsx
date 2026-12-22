@@ -40,7 +40,7 @@ export const Large: React.FC = () => {
   return <AbsoluteFill style={{ background: "#f0c9b2", overflow: "hidden" }}>
     <Mer t={T + 4} cam={cam} feux={feux} phare={ph.i > 0.002 ? ph : undefined} nuit={nuit} ronds={ronds} />
     {/* la tour du phare, silhouette au loin */}
-    {f > 299 ? <Tour cam={cam} x={ph.x} z={ph.z} H={ph.y} o={p(f, 299, 12, E.doux) * (1 - p(f, 366, 18, E.doux)) * (1 - 0.86 * Math.exp(-Math.pow((f - 342) / 6, 2)))} lampe={p(f, 308, 6, E.doux)} /> : null}
+    {f > 299 ? <Tour cam={cam} x={ph.x} z={ph.z} H={ph.y} o={p(f, 299, 12, E.doux)} eclat={Math.exp(-Math.pow((f - 342) / 6, 2))} lampe={p(f, 308, 6, E.doux)} /> : null}
     {f < 160 ? <Titre lignes={[["Une entreprise parle"], ["toute la journée."]]} de={[32, 44]} a={132} taille={112} couleur={ENCRE} style={{ left: 116, top: 132 }} /> : null}
 
     {/* les quatre mots posés sur l'eau, et leur reflet */}
