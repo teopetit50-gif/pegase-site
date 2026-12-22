@@ -9,7 +9,7 @@ const L = 860, H = 1216;
 // prix unitaires et total publiés sur le site ; aucune quantité affichée, le site n’en donne pas
 const LIGNES: [string, string, string][] = [["Ramette A4, carton de 5", "Papier", "48,00"], ["Classeur à levier", "Rangement", "2,40"], ["Cartouche d’encre noire", "Impression", "6,20"]];
 /** La facture 8841, dessinée comme une vraie pièce. copie : la seconde, numérisée, un peu grise. */
-const Feuille: React.FC<{ copie?: boolean }> = ({ copie }) => <div style={{ position: "absolute", width: L, height: H, background: copie ? "linear-gradient(170deg,#f1eee8,#e6e2da)" : "linear-gradient(170deg,#fffefb,#faf7f1)", borderRadius: 5, fontFamily: CARTE, color: copie ? "#38342f" : "#1d1a17", overflow: "hidden", boxShadow: "0 1px 0 rgba(255,255,255,.7) inset" }}>
+const Feuille: React.FC<{ copie?: boolean }> = ({ copie }) => <div style={{ position: "absolute", left: -8, top: -8, padding: 8, width: L, height: H, willChange: "transform" }}><div style={{ position: "absolute", left: 8, top: 8, width: L, height: H, background: copie ? "linear-gradient(170deg,#f1eee8,#e6e2da)" : "linear-gradient(170deg,#fffefb,#faf7f1)", borderRadius: 5, fontFamily: CARTE, color: copie ? "#38342f" : "#1d1a17", boxShadow: `0 0 2.2px 0.4px ${copie ? "#e6e2da" : "#fbf8f2"}` }}>
   <div style={{ position: "absolute", left: 66, right: 66, top: 62, display: "flex", justifyContent: "space-between" }}>
     <div><div style={{ display: "flex", alignItems: "center", gap: 14 }}><span style={{ width: 50, height: 50, borderRadius: 12, background: copie ? "#5b6664" : "#2f4643", display: "grid", placeItems: "center" }}><FileStack size={26} color="#f4efe6" /></span><b style={{ fontSize: 30, fontWeight: 600, letterSpacing: "-0.01em" }}>Papeteries Dumas</b></div><p style={{ margin: "20px 0 0", fontSize: 18, lineHeight: 1.5, color: "#847d74" }}>Fournitures de bureau<br />Service facturation</p></div>
     <div style={{ textAlign: "right" }}><b style={{ fontSize: 40, fontWeight: 600, letterSpacing: "0.01em" }}>Facture</b><p style={{ margin: "8px 0 0", fontSize: 19, lineHeight: 1.55, color: "#847d74" }}>N° <span style={{ fontFamily: CHIFFRE, color: copie ? "#38342f" : "#1d1a17" }}>8841</span><br />12 novembre 2026<br />Échéance : 12 décembre 2026</p></div>
@@ -27,8 +27,8 @@ const Feuille: React.FC<{ copie?: boolean }> = ({ copie }) => <div style={{ posi
     <span><span style={{ display: "block", fontSize: 18, color: "#847d74", marginBottom: 7 }}>À régler à</span><b style={{ fontSize: 34, fontWeight: 600, letterSpacing: "-0.01em" }}>Papeteries Dumas</b></span>
     <span style={{ textAlign: "right" }}><span style={{ display: "block", fontSize: 18, color: "#847d74", marginBottom: 7 }}>Net à payer</span><b style={{ fontSize: 40, fontWeight: 700, fontFamily: CHIFFRE, letterSpacing: "-0.03em" }}>1 032,48 €</b></span>
   </div>
-  {copie ? <div style={{ position: "absolute", inset: 0, background: "linear-gradient(94deg, rgba(60,50,40,.10), transparent 5%, transparent 96%, rgba(60,50,40,.12))" }} /> : null}
-</div>;
+  {copie ? <div style={{ position: "absolute", inset: 0, borderRadius: 5, background: "linear-gradient(94deg, rgba(60,50,40,.10), transparent 5%, transparent 96%, rgba(60,50,40,.12))" }} /> : null}
+</div></div>;
 const Puce: React.FC<{ I: typeof Mail; t: string; s: string; o: number }> = ({ I, t, s, o }) => <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "11px 24px 11px 12px", borderRadius: 40, color: "#fff", fontFamily: GEIST, whiteSpace: "nowrap", opacity: o, transform: `translateY(${(1 - o) * 22}px)`, ...verre(0.3, 16) }}><span style={{ width: 50, height: 50, borderRadius: 25, background: "rgba(255,255,255,.95)", display: "grid", placeItems: "center" }}><I size={24} color="#1d1a17" /></span><span><b style={{ display: "block", fontSize: 23, fontWeight: 600, letterSpacing: "-0.02em", lineHeight: 1.15 }}>{t}</b><span style={{ fontSize: 19, opacity: 0.85 }}>{s}</span></span></div>;
 
 /** partie : le fond seul, ou les feuilles seules, pour glisser la fiche client entre les deux pendant le passage. */
@@ -37,7 +37,7 @@ export const Facture: React.FC<{ partie: "fond" | "feuilles" }> = ({ partie }) =
   const a = p(f, 567, 24, E.arrivee), b = p(f, 593, 24, E.arrivee), mac = p(f, 634, 24, E.recul), part = p(f, 680, 16, E.sortie), fin = p(f, 692, 12, E.doux), lent = Math.max(0, f - 594) * 0.00045;
   // caméra : (ox, oy) = point de la feuille placé au centre de l'écran
   const s = mix(0.86, 2.02, mac) * (1 + lent) * (1 + 0.05 * fin), ox = mix(700, 452, mac), oy = mix(620, 1150, mac);
-  const tr = (dx: number, dy: number, rz: number, plat: number) => `translate(960px,540px) scale(${s}) translate(${-ox + dx}px,${-oy + dy}px) perspective(2600px) rotateY(${mix(13, 0, plat)}deg) rotateX(${mix(7, 0, plat)}deg) rotateZ(${rz}deg)`;
+  const tr = (dx: number, dy: number, rz: number, plat: number) => `translate(960px,540px) scale(${s}) translate(${-ox + dx}px,${-oy + dy}px) perspective(2600px) translateZ(0.01px) rotateY(${mix(13, 0, plat)}deg) rotateX(${mix(7, 0, plat)}deg) rotateZ(${rz}deg)`;
   const vit = (t: number, v: number) => (1 - t) * v; const pan = -6 * (1 - p(f, 570, 34, E.arrivee)) + (f - 640) * 0.01;
   const lien = (k: number) => p(f, 652 + k * 9, 13, E.recul), tenir = 1 - p(f, 676, 8, E.doux);
   const bx = mix(1700, mix(176, 46, mac), b), by = mix(150, 214, mac) + part * 700;

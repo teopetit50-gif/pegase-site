@@ -15,7 +15,7 @@ export const Titre: React.FC<{ lignes: Bout[][]; de: number | number[]; a?: numb
   ({ lignes, de, a, taille, couleur = "#fff", graisse = 600, aligne = "left", interligne = 1.12, cadence = 0.62, course = 14, ombre, style }) => {
     const f = useF(); let mots = 0;
     const masque: React.CSSProperties = { display: "inline-block", whiteSpace: "pre", clipPath: "inset(-14% -14% -4% -14%)", paddingBottom: "0.16em", marginBottom: "-0.16em", verticalAlign: "top" };
-    return <div style={{ position: "absolute", fontFamily: GEIST, fontSize: taille, fontWeight: graisse, letterSpacing: "-0.043em", lineHeight: interligne, color: couleur, textAlign: aligne, whiteSpace: "nowrap", textShadow: ombre, ...style }}>
+    return <div style={{ position: "absolute", fontFamily: GEIST, fontSize: taille, fontWeight: graisse, letterSpacing: "-0.043em", lineHeight: interligne, color: couleur, textAlign: aligne, whiteSpace: "nowrap", filter: ombre ? `drop-shadow(${ombre})` : undefined, ...style }}>
       {lignes.map((bouts, il) => { let n = 0; const d0 = Array.isArray(de) ? de[il] ?? de[de.length - 1] : de + il * 7;
         return <div key={il} style={{ height: `${interligne}em` }}>{bouts.map((b, ib) => {
           if (typeof b !== "string" && "el" in b) { const d = d0 + n * cadence; n += b.l ?? 6; const im = mots++, t = p(f, d, course + 4), s = a === undefined ? 0 : p(f, a + im * 1.1, 8, E.sortie);
