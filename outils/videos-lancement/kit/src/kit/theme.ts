@@ -11,6 +11,8 @@ police("Inter", "Inter", "100 900");
 police("Geist", "Geist", "100 900");
 police("Geist Mono", "GeistMono", "100 900");
 police("Noto Serif Display", "NotoSerifDisplay-Italic", "100 900", { style: "italic", stretch: "62.5% 100%" });
+police("Baskervville", "Baskervville", "400 700");
+police("Bodoni Moda", "BodoniModa", "400 900");
 police("Departure Mono", "DepartureMono", "400");
 for (const w of ["400", "500", "600", "700"]) police("Fira Sans", `FiraSans-${w}`, w);
 for (const w of ["500", "700"]) police("Fira Mono", `FiraMono-${w}`, w);
@@ -23,6 +25,8 @@ export const GEIST = "'Geist', sans-serif";
 /** Le mot géant de la référence 3 : style={GEANT}. */
 export const SERIF = "'Noto Serif Display', serif";
 export const GEANT = { fontFamily: SERIF, fontStyle: "italic", fontWeight: 600, fontStretch: "62.5%", letterSpacing: "-0.01em", lineHeight: 0.95 } as const;
+/** La phrase lumineuse sur l'aurore (référence 10). */ export const LUMIERE = "'Baskervville', serif";
+/** Les titres imprimés à l'intérieur des documents (référence 10). */ export const IMPRIME = "'Bodoni Moda', serif";
 /** Quelques mots en pixels (références 3 et 5). */ export const PIXEL = "'Departure Mono', monospace";
 
 /** Couleurs communes aux cinq références. */
@@ -35,6 +39,7 @@ export const CHARTES = {
   /** réf. 2 : ciel bleu canard, papier #f4f2ef, corail */ ref2: { titre: GEIST, accent: "#ee3d33", papier: "#f4f2ef", haut: "#f5f3f0", bord: "#f2f0ec", tuile: "#ff2700", badge: "#ee3d33", clic: "#ee3d33" },
   /** réf. 3 : collines tramées, papier froid, rose cramoisi */ ref3: { titre: INTER, accent: "#dc1230", papier: "#f7f7f9", haut: "#fafafb", bord: "#f3f3f6", tuile: "#ec1100", badge: "#ec1846", clic: "#dc1230" },
   /** réf. 4 : mer au couchant, blanc pur, orange */ ref4: { titre: GEIST, accent: "#f0702c", papier: "#ffffff", haut: "#ffffff", bord: "#ffffff", tuile: "#ff2700", badge: "#f0702c", clic: "#e5484d" },
+  /** réf. 10 : aurore rouge puis turquoise, sérif lumineuse, cartes de verre */ ref10: { titre: LUMIERE, accent: "#0cb3b0", papier: "#f9f8f6", haut: "#fbfaf8", bord: "#f7f6f3", tuile: "#ffffff", badge: "#c95c0a", clic: "#0cb3b0" },
   /** réf. 5 : papier rosé, touches serrées, laque rouge sombre */ ref5: { titre: INTER, accent: "#d0002c", papier: "#f6f4f2", haut: "#f8f6f4", bord: "#f0ebea", tuile: "#ec1000", badge: "#d0002c", clic: "#d0002c" },
 } satisfies Record<string, Charte>;
 const Ctx = createContext<Charte>(CHARTES.ref1);
