@@ -62,10 +62,10 @@ import "./avocats.css";
      (public/photos/avocats-palais-facade.jpg, Slavan / Unsplash) passée
      au même traitement par outils/fond-ascii.py (scratchpad de la
      session) ;
-   · dashboard.png → ecrans/tableau.png : une vraie capture de
-     /espace2/tamila (thème clair, données d'exemple, 1440 × 900 à ×2),
-     prise sur le build local ; ecrans/arrivees.png, la page des arrivées,
-     est prise en même temps pour la suite ;
+   · dashboard.png → ecrans/omega-echeances.webp : le logiciel Omega
+     d'aujourd'hui avec le menu d'un cabinet (outils/ecrans-erx, plan
+     secteur-avocats-echeances, données d'exemple) ; il remplace depuis le
+     22/12/2026 une capture de /espace2, que Teo a refusée ;
    · logos de clients et de modèles → aucun (règle maison) : pictogrammes
      lucide ; portraits → le signe de Tamila ou les initiales d'un rôle ;
    · sceaux AICPA / SAML → deux sceaux SVG (Souverainete.tsx).

@@ -56,16 +56,15 @@ export default function Produit() {
                   data-reveal="1"
                   style={{ "--reveal-y": "16px" } as React.CSSProperties}
                 >
-                  {/* 11/11/2026 — Teo : « quand tu montres un exemple, montre des captures du dashboard client à la place des
-                      faux écrans ». La maquette en HTML de la source (liste des contrôles, menus) est remplacée par la vue
-                      d'ensemble de LORANI, capturée sur /espace2/lorani en thème clair, sur les données d'exemple
-                      (public/secteurs-architectes/ecrans/, 2880 × 1800 à deviceScaleFactor 2). */}
+                  {/* 22/12/2026 — Teo, devant les captures de /espace2 : « c'est pas ça notre design ». L'écran est celui
+                      du logiciel Omega d'aujourd'hui, avec le menu d'une agence : deux pièces lues ensemble, comme le dit
+                      le titre à côté (outils/ecrans-erx, plan secteur-architectes-controle ; données d'exemple). */}
                   <div className="w-full overflow-hidden rounded-[14px] bg-[#ffffff] shadow-lg shadow-black/[0.06] ring-1 ring-[#0a0a0a]/[0.08]">
                     <Image
-                      src="/secteurs-architectes/ecrans/dashboard-vue-d-ensemble.png"
+                      src="/secteurs-architectes/ecrans/omega-controle.webp"
                       width={2880}
-                      height={1800}
-                      alt="La vue d'ensemble de Lorani&nbsp;: les permis d'une agence, avec leur santé, leur chef de projet, leur prochaine date et leur avancement."
+                      height={1400}
+                      alt="Le contrôle des pièces dans Lorani&nbsp;: le CCTP demande 160&nbsp;mm d'isolant, le DPGF en compte 140, et la correction est prête à valider."
                       sizes="(max-width: 768px) 100vw, 50vw"
                     />
                   </div>

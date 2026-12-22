@@ -17,15 +17,14 @@ import Image from "next/image";
 import { ECRANS, ONGLETS_ECRANS } from "./textes";
 
 const DUREE = 16000;
-/* 11/11/2026 — Teo : « montre des captures du dashboard client à la place des faux écrans ».
-   Les quatre fenêtres fabriquées en HTML (Panneaux.tsx) sont remplacées par quatre vraies
-   captures de TIROMA (/espace2/tiroma, /creneaux, /fauteuils, /plans ; thème clair, données
-   d'exemple, 2880 × 1800), dans le même cadre de fenêtre que la référence. */
+/* 22/12/2026 — Teo, devant les captures de /espace2 : « c'est pas ça notre design ».
+   Les quatre écrans sont ceux du logiciel Omega d'aujourd'hui, avec le menu d'un cabinet
+   dentaire (outils/ecrans-erx, plans secteur-dentaire-* ; données d'exemple, 2880 × 1800). */
 const CAPTURES = [
-  { src: "/secteurs-dentaire/ecrans/dashboard-point-du-matin.png", alt: "Le point du matin de Tiroma\u00a0: trois décisions, les créneaux à sauver et les plans sans rendez-vous." },
-  { src: "/secteurs-dentaire/ecrans/dashboard-creneaux.png", alt: "Les créneaux et appels de Tiroma\u00a0: chaque créneau libéré avec les patients à appeler, dans l'ordre." },
-  { src: "/secteurs-dentaire/ecrans/dashboard-fauteuils.png", alt: "La charge des fauteuils de Tiroma, jour par jour." },
-  { src: "/secteurs-dentaire/ecrans/dashboard-plans.png", alt: "Les plans de traitement signés sans rendez-vous, avec leur montant et leur ancienneté." },
+  { src: "/secteurs-dentaire/ecrans/omega-matin.webp", alt: "Le point du matin\u00a0: trois décisions, les fauteuils du jour et ce qui a été préparé avant l'arrivée de l'équipe." },
+  { src: "/secteurs-dentaire/ecrans/omega-creneaux.webp", alt: "Un créneau libéré ce matin, avec les trois patients à appeler, dans l'ordre, et le message prêt à relire." },
+  { src: "/secteurs-dentaire/ecrans/omega-fauteuils.webp", alt: "La journée des trois fauteuils, heure par heure, avec deux soins que Tiroma propose de déplacer." },
+  { src: "/secteurs-dentaire/ecrans/omega-plans.webp", alt: "Les plans de traitement signés sans rendez-vous, du plus ancien au plus récent, avec leur montant et le créneau trouvé." },
 ];
 function PanneauCapture({ src, alt }: { src: string; alt: string }) {
   return (
