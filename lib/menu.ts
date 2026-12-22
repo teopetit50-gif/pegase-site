@@ -230,6 +230,11 @@ export const MENU: Rubrique[] = [
         texte: "Hébergement, cloisonnement et réversibilité, en détail.",
       },
       {
+        href: "/cybersecurite",
+        label: "Cybersécurité",
+        texte: "Les accès, les contrôles, et ce que nous faisons en cas d'attaque.",
+      },
+      {
         href: "/reserver-un-audit",
         label: "Réserver un appel",
         texte: "Une heure, offerte, pour nous raconter votre journée.",

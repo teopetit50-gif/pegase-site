@@ -1,0 +1,438 @@
+/* ══════════════════════════════════════════════════════════════════════
+   /cybersecurite — les dessins de la page (22/12/2026)
+
+   Tout le reste vient de la charte (components/charte/charte.css). Fond de
+   carte blanc, encre #202322, gris #84877f, filet #dcdcda. Une seule
+   couleur en plus : l'orange du focus de l'accueil (#df512b), réservé à
+   ce qui doit alerter (le RIB différent). Préfixe `cy-`.
+   ══════════════════════════════════════════════════════════════════════ */
+
+.charte .cy-etiquette {
+  color: #6f726b;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+/* ─── héros : la liste des accès ────────────────────────────────────── */
+.charte .cy-scene-heros { min-height: 480px; padding: 56px 24px; }
+.charte .cy-acces {
+  width: min(100%, 720px);
+  padding: 26px 28px 0;
+  overflow: hidden;
+  border: 1px solid #e6e6e0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 18px 40px -24px rgba(0, 0, 0, 0.18);
+}
+.charte .cy-acces ul { margin-top: 12px; }
+.charte .cy-acces li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1.1fr) minmax(0, 1.2fr) 104px;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 0;
+  border-top: 1px solid #ecece8;
+}
+.charte .cy-avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: #eeeee8;
+  color: #202322;
+  font-size: 15px;
+  font-weight: 500;
+}
+.charte .cy-avatar img { transition: opacity 0.25s ease; }
+.charte .cy-acces li.is-coupe .cy-avatar img { opacity: 0.45; }
+.charte .cy-acces-qui strong {
+  display: block;
+  color: #202322;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.charte .cy-acces-qui small,
+.charte .cy-acces-droits { color: #6f726b; font-size: 14px; line-height: 1.35; }
+.charte .cy-acces-etat {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  color: #202322;
+  font-size: 14px;
+}
+.charte .cy-acces-etat em { font-style: normal; }
+.charte .cy-acces li.is-coupe .cy-acces-etat em { color: #6f726b; }
+.charte .cy-bascule {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 26px;
+  border-radius: 999px;
+  background: #cfd0c9;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+/* la zone du doigt : 44 px de haut, sans grossir le dessin */
+.charte .cy-bascule::after { content: ""; position: absolute; inset: -9px 0; }
+.charte .cy-bascule > span {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  transition: transform 0.25s var(--ch-ease);
+}
+.charte .cy-bascule[aria-checked="true"] { background: #121212; }
+.charte .cy-bascule[aria-checked="true"] > span { transform: translateX(18px); }
+.charte .cy-bascule:focus-visible { outline: 2px solid #121212; outline-offset: 3px; }
+.charte .cy-acces-journal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0 -28px;
+  padding: 14px 28px;
+  border-top: 1px solid #ecece8;
+  background: #fafaf8;
+  color: #202322;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.charte .cy-acces-journal > span:first-child,
+.charte .cy-acces-journal small { color: #6f726b; font-size: 14px; }
+.charte .cy-acces-journal small { margin-left: auto; }
+
+/* ─── 01 : les quatre temps d'une connexion ─────────────────────────── */
+.charte .cy-connexion {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 48px clamp(24px, 4vw, 64px) 56px;
+}
+@media (min-width: 1280px) {
+  .charte .cy-connexion { padding-left: max(clamp(24px, 4vw, 64px), var(--ch-retrait)); }
+}
+.charte .cy-connexion li { position: relative; padding-right: 28px; }
+.charte .cy-connexion-vue { display: flex; align-items: flex-end; height: 132px; }
+.charte .cy-mini {
+  width: min(100%, 210px);
+  padding: 14px 16px;
+  border: 1px solid #e0e0da;
+  border-radius: 12px;
+  background: #fff;
+  color: #202322;
+  font-size: 14px;
+}
+.charte .cy-mini small { display: block; margin-bottom: 8px; color: #6f726b; font-size: 13px; }
+.charte .cy-champ {
+  display: block;
+  padding: 7px 10px;
+  border: 1px solid #dcdcda;
+  border-radius: 8px;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+}
+.charte .cy-code { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; }
+.charte .cy-code i {
+  display: grid;
+  place-items: center;
+  height: 32px;
+  border: 1px solid #dcdcda;
+  border-radius: 7px;
+  font-size: 15px;
+  font-style: normal;
+}
+.charte .cy-code i.is-actif { border-color: #121212; box-shadow: 0 0 0 1px #121212; }
+.charte .cy-mini--liste { padding-block: 8px; }
+.charte .cy-mini--liste li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+  line-height: 1.3;
+  white-space: pre;
+}
+.charte .cy-mini--liste li + li { border-top: 1px solid #ecece8; }
+.charte .cy-mini--liste li.is-ferme { color: #6f726b; }
+/* le fil qui relie les quatre temps */
+.charte .cy-connexion-point { display: block; position: relative; height: 1px; margin: 32px -28px 26px 0; background: #bfc1b9; }
+.charte .cy-connexion-point::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: #121212;
+  box-shadow: 0 0 0 5px var(--ch-fond);
+}
+.charte .cy-connexion li:last-child .cy-connexion-point { margin-right: 0; background: linear-gradient(90deg, #bfc1b9, #bfc1b900); }
+.charte .cy-connexion h3,
+.charte .cy-incident h3 {
+  color: var(--ch-encre-section);
+  font-size: 20px;
+  font-weight: 450;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+.charte .cy-connexion h3 + p {
+  max-width: 260px;
+  margin-top: 8px;
+  color: #6f726b;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+/* ─── 02 : les protections emboîtées ────────────────────────────────── */
+.charte .cy-couches { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+.charte .cy-couches-dessin {
+  display: grid;
+  align-items: center;
+  padding: 48px clamp(24px, 4vw, 64px);
+  border-right: 1px solid var(--ch-filet);
+}
+@media (min-width: 1280px) {
+  .charte .cy-couches-dessin { padding-left: max(clamp(24px, 4vw, 64px), var(--ch-retrait)); }
+}
+.charte .cy-boite {
+  padding: 14px 18px 18px;
+  border: 1px solid #cfd0c9;
+  border-radius: 20px;
+  background: #ffffff59;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.charte .cy-boite .cy-boite { border-radius: 16px; }
+.charte .cy-boite .cy-boite .cy-boite { border-radius: 12px; }
+.charte .cy-boite > span {
+  display: block;
+  margin-bottom: 14px;
+  color: #6f726b;
+  font-size: 14px;
+  line-height: 1.3;
+  transition: color 0.25s ease;
+}
+.charte .cy-boite.is-actif { border-color: #121212; box-shadow: 0 0 0 1px #121212; }
+.charte .cy-boite.is-actif > span { color: #121212; font-weight: 500; }
+.charte .cy-coeur { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.charte .cy-coeur li {
+  padding: 14px 16px;
+  border-radius: 9px;
+  background: #202322;
+  color: #f5f5f2;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.charte .cy-couches-texte { display: flex; flex-direction: column; }
+.charte .cy-couches-texte ul { flex: 1; display: grid; }
+.charte .cy-couches-texte li { display: grid; border-bottom: 1px solid var(--ch-filet); }
+.charte .cy-couches-texte button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 26px clamp(24px, 3vw, 48px);
+  text-align: left;
+  cursor: pointer;
+}
+.charte .cy-couches-texte button::before {
+  content: "";
+  position: absolute;
+  inset: -1px auto -1px -1px;
+  width: 2px;
+  background: #121212;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.charte .cy-couches-texte button[aria-pressed="true"]::before { opacity: 1; }
+.charte .cy-couches-texte button:focus-visible { outline: 2px solid #121212; outline-offset: -4px; }
+.charte .cy-couches-texte strong {
+  display: block;
+  color: #202322;
+  font-size: 20px;
+  font-weight: 450;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+.charte .cy-couches-texte button span {
+  display: block;
+  max-width: 440px;
+  margin-top: 6px;
+  color: #6f726b;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.charte .cy-couches-texte .ch-lien { align-self: flex-start; margin: 22px clamp(24px, 3vw, 48px) 28px; }
+
+/* ─── 03 : le faux RIB ──────────────────────────────────────────────── */
+.charte .cy-scene-rib { min-height: 0; padding: 56px 24px; }
+.charte .cy-rib { width: min(100%, 780px); }
+.charte .cy-rib-pieces {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr);
+  align-items: center;
+}
+.charte .cy-piece {
+  padding: 22px 24px;
+  border: 1px solid #e0e0da;
+  border-radius: 14px;
+  background: #fff;
+}
+.charte .cy-piece > strong {
+  display: block;
+  margin-top: 14px;
+  color: #202322;
+  font-size: 22px;
+  font-weight: 450;
+  letter-spacing: -0.03em;
+}
+.charte .cy-piece dl { margin-top: 18px; padding-top: 14px; border-top: 1px solid #ecece8; }
+.charte .cy-piece dt { color: #6f726b; font-size: 13px; }
+.charte .cy-piece dd { margin-top: 4px; color: #202322; font-size: 16px; font-variant-numeric: tabular-nums; }
+.charte .cy-piece b { font-weight: 600; }
+.charte .cy-piece em { display: block; margin-top: 12px; color: #6f726b; font-size: 14px; font-style: normal; }
+.charte .cy-piece.is-alerte { border-color: #df512b; }
+.charte .cy-piece.is-alerte b,
+.charte .cy-piece.is-alerte em { color: #b93a17; }
+.charte .cy-rib-signe {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: #202322;
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+}
+.charte .cy-rib-verdict {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+  padding: 18px 24px;
+  border-radius: 14px;
+  background: #202322;
+  color: #f5f5f2;
+}
+.charte .cy-rib-cadenas {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #ffffff1f;
+}
+.charte .cy-rib-verdict strong { display: block; font-size: 17px; font-weight: 500; letter-spacing: -0.01em; }
+.charte .cy-rib-verdict strong > span { white-space: nowrap; }
+.charte .cy-rib-verdict p > span { display: block; margin-top: 2px; color: #c3c5be; font-size: 15px; line-height: 1.4; }
+.charte .cy-conseil { max-width: 680px; margin-top: 24px; color: #6f726b; font-size: 16px; line-height: 1.5; }
+
+/* ─── 04 : les vingt-quatre heures (section sombre) ─────────────────── */
+.charte .cy-incident {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 96px);
+  padding: 56px clamp(24px, 4vw, 64px) 72px;
+}
+@media (min-width: 1280px) {
+  .charte .cy-incident { padding-left: var(--ch-retrait); }
+}
+.charte .cy-cadran { position: relative; display: grid; place-items: center; aspect-ratio: 1; width: min(100%, 380px); }
+.charte .cy-cadran svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.charte .cy-cadran line { stroke: #f5f5f2; stroke-width: 2; stroke-linecap: round; }
+.charte .cy-cadran p { width: 62%; text-align: center; }
+.charte .cy-cadran strong {
+  display: block;
+  color: #fff;
+  font-size: clamp(56px, 5.4vw, 76px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+.charte .cy-cadran span { display: block; margin-top: 14px; color: #b9bcb4; font-size: 15px; line-height: 1.4; text-wrap: balance; }
+.charte .cy-incident li { padding: 26px 0; border-top: 1px solid var(--ch-filet); }
+.charte .cy-incident li:first-child { border-top: 0; }
+.charte .cy-incident h3 { font-size: 24px; }
+.charte .cy-incident li p { max-width: 520px; margin-top: 8px; color: #b9bcb4; font-size: 16px; line-height: 1.5; }
+
+/* ─── 05 : les engagements et leur clause ───────────────────────────── */
+.charte .cy-ecrit li {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr) auto;
+  align-items: baseline;
+  gap: 8px 40px;
+  padding: 28px clamp(24px, 4vw, 64px);
+}
+@media (min-width: 1280px) {
+  .charte .cy-ecrit li { padding-left: max(clamp(24px, 4vw, 64px), var(--ch-retrait)); }
+}
+.charte .cy-ecrit li + li { border-top: 1px solid var(--ch-filet); }
+.charte .cy-ecrit h3 { color: #202322; font-size: 22px; font-weight: 450; line-height: 1.25; letter-spacing: -0.03em; }
+.charte .cy-ecrit p { max-width: 560px; color: #6f726b; font-size: 16px; line-height: 1.5; }
+.charte .cy-ecrit .ch-lien { white-space: nowrap; }
+
+/* ─── tablette ──────────────────────────────────────────────────────── */
+@media (max-width: 1000px) {
+  .charte .cy-connexion { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+  .charte .cy-connexion li:nth-child(2) .cy-connexion-point { margin-right: 0; background: linear-gradient(90deg, #bfc1b9, #bfc1b900); }
+  .charte .cy-couches { grid-template-columns: minmax(0, 1fr); }
+  .charte .cy-couches-dessin { padding: 40px clamp(24px, 4vw, 64px); border-right: 0; border-bottom: 1px solid var(--ch-filet); }
+  .charte .cy-couches-texte ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .charte .cy-couches-texte li:nth-child(odd) { border-right: 1px solid var(--ch-filet); }
+  .charte .cy-incident { grid-template-columns: minmax(0, 1fr); }
+  .charte .cy-cadran { width: min(100%, 340px); }
+  .charte .cy-ecrit li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) auto; column-gap: 24px; }
+}
+
+/* ─── téléphone ─────────────────────────────────────────────────────── */
+@media (max-width: 760px) {
+  .charte .cy-scene-heros { min-height: 0; padding: 28px 12px; }
+  .charte .cy-acces { padding: 20px 18px 0; }
+  .charte .cy-acces li { grid-template-columns: 40px minmax(0, 1fr) auto; gap: 4px 12px; }
+  .charte .cy-acces-droits { grid-column: 2 / -1; grid-row: 2; }
+  /* l'interrupteur et le journal disent déjà l'état */
+  .charte .cy-acces li.is-omega .cy-acces-etat em { display: none; }
+  .charte .cy-acces-journal { margin: 0 -18px; padding: 14px 18px; }
+  .charte .cy-acces-journal small { margin-left: 0; }
+
+  .charte .cy-connexion { grid-template-columns: minmax(0, 1fr); row-gap: 36px; padding: 32px 20px 40px; }
+  .charte .cy-connexion li { padding-right: 0; }
+  .charte .cy-connexion-vue { height: auto; }
+  .charte .cy-mini { width: min(100%, 260px); }
+  .charte .cy-connexion-point,
+  .charte .cy-connexion li:nth-child(2) .cy-connexion-point { margin: 22px 0 20px; background: linear-gradient(90deg, #bfc1b9, #bfc1b900); }
+
+  .charte .cy-couches-dessin { padding: 28px 16px; }
+  .charte .cy-couches-texte ul { grid-template-columns: minmax(0, 1fr); }
+  .charte .cy-couches-texte li:nth-child(odd) { border-right: 0; }
+  .charte .cy-boite { padding: 12px 12px 12px; }
+  .charte .cy-boite > span { margin-bottom: 10px; }
+  .charte .cy-coeur li { padding: 12px; }
+  .charte .cy-couches-texte button { padding: 20px; }
+  .charte .cy-couches-texte .ch-lien { margin: 20px 20px 26px; }
+
+  .charte .cy-scene-rib { padding: 28px 12px; }
+  .charte .cy-rib-pieces { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .charte .cy-rib-signe { margin: -8px 0; z-index: 1; box-shadow: 0 0 0 5px #edeee8; }
+  .charte .cy-rib-verdict { align-items: flex-start; padding: 18px; }
+
+  .charte .cy-incident { padding: 32px 20px 40px; }
+  .charte .cy-cadran { width: min(100%, 300px); margin-inline: auto; }
+  .charte .cy-incident h3 { font-size: 21px; }
+
+  .charte .cy-ecrit li { grid-template-columns: minmax(0, 1fr); padding: 24px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .charte .cy *,
+  .charte .cy *::before { transition: none !important; }
+}

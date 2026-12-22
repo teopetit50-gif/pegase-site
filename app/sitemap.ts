@@ -61,6 +61,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
        vend rien : c'est celle qu'on cherche avant de signer, et elle répond
        à une question à laquelle aucune autre page du site ne répond. */
     { url: "/vos-donnees", priorite: 0.8, frequence: "monthly" },
+    /* 22/12/2026 — « Cybersécurité », sa voisine : comment un client est
+       protégé, quand /vos-donnees dit où sont ses données. */
+    { url: "/cybersecurite", priorite: 0.8, frequence: "monthly" },
     { url: "/blog", priorite: 0.7, frequence: "weekly" },
     { url: "/mentions-legales", priorite: 0.2, frequence: "yearly" },
     /* 27/11/2026 — les conditions générales et l'accord de sous-traitance (article 28 du RGPD). */

@@ -232,6 +232,11 @@ export const MENU: Rubrique[] = [
         texte: "Hosting, isolation and reversibility, in detail.",
       },
       {
+        href: "/en/cybersecurite",
+        label: "Cybersecurity",
+        texte: "Access, controls, and what we do if there is an attack.",
+      },
+      {
         href: "/en/reserver-un-audit",
         label: "Book a call",
         texte: "One hour, on us, to walk us through your day.",
