@@ -1,25 +1,34 @@
-# Le sujet, c'est le produit (22/12, 20 h 45)
+# Le sujet, c'est le produit, et chaque plan part d'une de ses vidéos (22/12, soir)
 
-Teo, devant l'histoire de Claire : « ok mais j'aime pas le sujet ». Le dessin est accepté, l'histoire non. Son film d'accueil, dont il trouvait le texte « un petit peu bien », et les films qu'il a validés (Commas, Spark) ont le même sujet : **le produit**. Une phrase sur ce qui existe, le nom, puis une capacité par plan. Personne n'y raconte la semaine d'une employée. **Les sept histoires écrites plus bas sont donc suspendues** ; leur recherche et leurs règles d'écriture restent utiles.
+Deux retours de Teo le même soir :
+1. devant l'histoire de Claire : « ok mais j'aime pas le sujet ». **Le héros est le produit**, pas la semaine d'une employée. Les sept histoires écrites plus bas sont suspendues ; leurs règles d'écriture restent utiles ;
+2. devant les planches des films 6 (panneaux violets, bureau orange) et 10 (store) : « ça ressemble en rien à toutes les vidéos d'inspiration que je t'ai montrées ».
 
-## Le film de présentation
+**Règle : on choisit UNE de ses vidéos par film, on la découpe, et chaque plan du nôtre part d'un plan précis de la sienne** (l'instant est écrit dans le code). On garde sa composition, sa densité, sa lumière, sa taille de texte. On change les mots, les données, le paysage et les objets : tout est à nous. On compare côte à côte avant de montrer.
 
-Images : `livraisons/presentation.jpg`, code : `kit/src/videos/Presentation.tsx`. En attente de l'avis de Teo.
+## Le film de présentation, d'après Commas
 
-| Phrase | À l'écran |
-|---|---|
-| Votre logiciel enregistre le travail. | paysage net |
-| Omega le fait. | le logiciel entier, ce qui a été fait ce matin |
-| Toute votre entreprise, au même endroit. | la roue : ventes, achats, stock, banque, comptabilité, documents |
-| Une commande arrive. Tout suit. | stock, bon de livraison, facture, écriture : la liste avance seule |
-| Ses agents font le travail qui revient. | quatre agents, un par tâche |
-| Même la nuit. | 02:18 |
-| Rien ne part sans votre accord. | 2 140 € suspendus, « Vérifier le RIB » |
-| Posez-lui une question. | combien de cartouches noires ? 12, sur deux dépôts |
-| Vos équipes retrouvent leur métier. | paysage net |
-| Omega. Le logiciel qui fait le travail. | Réserver un appel, 30 minutes offertes, omegaai.fr |
+Images : `livraisons/presentation.jpg`. Code : `kit/src/videos/Presentation.tsx`, pièces : `kit/src/kit/Lumiere.tsx`, décor et objet 3D : `decor/vallee.py`. En attente de l'avis de Teo.
 
-Toutes les données sont déjà publiées sur le site. Si Teo accepte ce sujet, chaque autre film prend **une seule** de ces capacités et la montre en entier.
+| Commas | Phrase | À l'écran |
+|---|---|---|
+| 1,8 s | Votre logiciel enregistre le travail. | la vallée |
+| 2,6 s | Omega le fait. | la vallée, en grand |
+| 5,9 s | Voici Omega. | l'activité, dans la lumière bleue |
+| 8,4 s | Vos ventes, reliées à votre stock. | deux gélules et les deux anneaux du symbole, en verre |
+| 9,9 s | Un agent lit… | un jeton |
+| 12,6 s | Ensemble, toute une équipe. | des essaims de jetons |
+| 15,2 s | Une commande. Quatre tâches faites. | verre dépoli sur le paysage |
+| 18,6 s | Toutes vos ventes. | le logiciel entier dans sa fenêtre de verre |
+| 25,8 s | Le paiement retrouve sa facture. | relevé, libellé, facture reliés au paiement |
+| 29,6 s | Un seul endroit. | les mots découpés dans le paysage |
+| 31,2 s | Devis accepté | la notification |
+| 33,3 s | Chaque pièce à sa place. | la ligne bleue sort du tableau |
+| 38,2 s | Chaque paiement contrôlé. | la ligne verte ; le RIB modifié est suspendu |
+| 39,4 s | Vous validez. | le gros bouton bleu |
+| 42,8 s | Omega. Le logiciel qui fait le travail. | la signature |
+
+Toutes les données sont déjà publiées sur le site. Si Teo accepte, chaque autre film prend une autre de ses vidéos et une seule capacité du produit.
 
 ---
 

@@ -1,3 +1,20 @@
+# D'abord, sa vidéo (22/12, soir). Ceci passe avant tout le reste du fichier
+
+Teo, devant le store du film 10 et les panneaux du film 6 : « j'ai l'impression que les vidéos que je t'ai envoyées, tu ne les utilises pas, ça ressemble en rien à toutes les vidéos d'inspiration ». Le dessin sobre décrit plus bas était propre mais **vide** : ni lumière, ni paysage dans les plans d'interface, ni logiciel plein.
+
+**Le modèle est maintenant `livraisons/presentation.jpg`** (code `kit/src/videos/Presentation.tsx`, pièces `kit/src/kit/Lumiere.tsx`), construit plan par plan sur Commas. Ce qu'on y a relevé et qui manquait :
+
+1. **Un logiciel plein.** Menu, filtres, quatre chiffres, une courbe, un tableau de huit lignes et six colonnes. Texte d'écran de 18 à 28 px : on voit un vrai produit, la grande phrase dit quoi regarder.
+2. **Une lumière d'une seule teinte** sur presque blanc (#fafcfc) : voiles bleus très flous (`Lumiere`), marée qui monte du bas (`Maree`), brume qui porte la phrase blanche (`Brume`). Jamais un fond blanc nu derrière une interface, sauf pour un tableau ou une notification seuls.
+3. **Une chose sort du plan** : la ligne bleue dépasse du tableau de 80 px de chaque côté (`Tableau sortie`), le gros bouton et ses ondes (`GrosBouton`), le lien en verre.
+4. **Le paysage est net et clair**, ciel cyan, collines à perte de vue (`decor/vallee.py`) ; l'interface s'y pose dans une fenêtre à bord de verre (`FenetreOmega`, `Depoli`).
+5. **Un mot en bleu par phrase**, Geist 600, 92 à 112 px, interlettrage -0,045.
+6. **Des ombres froides et larges**, presque invisibles au bord (`RELIEF`).
+
+Méthode : choisir une de ses vidéos, extraire une image par plan, écrire l'instant dans le code, monter nos images à droite des siennes, corriger, puis seulement montrer. Tout ce qu'on affiche est à nous : aucun texte, image, logo ou son repris.
+
+---
+
 # Avant tout : l'étalon (22/12, 20 h 30)
 
 Teo, devant nos planches : « c'est pas le même design et la même DA que les vidéos d'exemple », puis « ça n'a rien à voir ». Il avait raison. La consigne « un objet réel, une matière » écrite plus bas était une erreur : elle a produit des natures mortes en papier. **Elle est annulée**, ici et partout où elle apparaît dans ce fichier, dans `BRIEF.md` et dans les scripts.
