@@ -5,9 +5,9 @@ import { cancelRender, continueRender, delayRender, staticFile } from "remotion"
  * La mer de la vidéo 4, calculée image par image : ciel photographié (plaque CC0 étalonnée), eau dont chaque pixel
  * reflète ce ciel et les lumières posées dessus, faisceau de phare volumétrique. Unités en mètres, z vers l'horizon.
  */
-export type Cam = { x: number; y: number; z: number; /** hauteur de l'horizon à l'écran (px, base 1080) */ h: number; /** focale (px) */ F: number; lacet?: number };
+export type Cam = { x: number; y: number; z: number; /** hauteur de l’horizon à l’écran (px, base 1080) */ h: number; /** focale (px) */ F: number; lacet?: number };
 export type Feu = { x: number; y: number; z: number; /** 0..n */ i: number; c?: [number, number, number]; /** rayon du point, en m */ r?: number };
-export type Phare = { x: number; y: number; z: number; /** direction, en radians (0 = vers l'horizon, π = vers nous) */ a: number; i: number; ouvre?: number };
+export type Phare = { x: number; y: number; z: number; /** direction, en radians (0 = vers l’horizon, π = vers nous) */ a: number; i: number; ouvre?: number };
 
 export type Ronds = { x: number; z: number; /** âge en secondes */ t: number; i?: number };
 export const BLANC: [number, number, number] = [1, 0.74, 0.44], ORANGE: [number, number, number] = [1, 0.36, 0.1];
@@ -32,7 +32,7 @@ vec3 bruit(vec2 x){ vec2 i = floor(x), f = fract(x), u = f*f*f*(f*(f*6.-15.)+10.
 vec3 ciel(vec3 d, float lod){ float az = atan(d.x, d.z) * 1.55 + uV.z, el = degrees(asin(clamp(d.y, -1., 1.))) * 1.75;
   vec2 uv = vec2(.5 + az / radians(120.), clamp((45. - el) / 46., .004, .975)); uv.x = abs(uv.x); uv.x = 1. - abs(1. - uv.x);
   vec3 c = pow(textureLod(uCiel, uv, lod).rgb, vec3(2.2));
-  float bas = exp(-max(el, 0.) / 7.); vec3 n = mix(vec3(.085, .125, .175), vec3(.40, .33, .34), bas); return c * mix(vec3(1.), n, uNuit); }
+  float bas = exp(-max(el, 0.) / 6.); vec3 n = mix(vec3(.062, .108, .180), vec3(.62, .36, .29), bas); return c * mix(vec3(1.), n, uNuit); }
 // pentes de l'eau : houle, vagues, risées ; ce que le pixel ne peut plus montrer devient de la rugosité
 vec2 eau(vec2 p, vec2 pied, out float rug){ vec2 s = vec2(0.); rug = 0.; float l = 17., a = .024; vec2 dir = vec2(.25, 1.);
   float rafale = .55 + .9 * bruit(p * vec2(.012, .028) + vec2(uT * .02, uT * .05)).x;
@@ -57,14 +57,14 @@ void main(){
     float brume = 1. - exp(-t / 1500.); col = mix(col, ciel(vec3(cadre.x, .012, cadre.z), 4.) * .60, brume * .42); col *= 1. - .16 * exp(-pow((t - 900.) / 700., 2.));
     for (int i = 0; i < uN; i++) { float I = uL[i].w; if (I < .004) continue; vec3 l = uL[i].xyz - P; float lar = 3. + abs(l.z) * .34; if (abs(l.x) > lar) continue;
       float d2 = dot(l, l); vec3 hv = normalize(l / sqrt(d2) + v); vec2 e = -hv.xz / hv.y - s; e.x *= .62; float g = rug * 1.2 + .0014;
-      float D = exp(-dot(e, e) / (2. * g)) / g; col += uK[i].rgb * I * D * fr * .046 / (d2 + 3.0); }
+      float D = exp(-dot(e, e) / (2. * g)) / g; col += uK[i].rgb * I * D * fr * .046 / (d2 + 3.0) * (uK[i].w > .3 ? 480. : 1.); }
     if (uA.y > .001) { vec3 b = vec3(sin(uA.x), 0., cos(uA.x)); vec3 q = P - vec3(uP.x, 0., uP.z); float w = dot(q, b); float r = 1.2 + max(w, 0.) * uA.z; float ro = length(q - b * w);
       float f = exp(-pow(ro / r, 2.) * 1.6) * smoothstep(-4., 12., w); vec3 l = uP - P; float d2 = dot(l, l); vec3 hv = normalize(l / sqrt(d2) + v); vec2 e = -hv.xz / hv.y - s; float g = rug + .004;
       float D = exp(-dot(e, e) / (2. * g)) / g; col += FAIS * uA.y * f * (D * fr * .10 / (1. + d2 * .0006) + .030 * (.6 + 1.2 * clamp(.5 + s.y * 9., 0., 1.)) / (1. + w * .012)); }
   }
   // le faisceau dans l'air
   if (uA.y > .001) { vec3 b = normalize(vec3(sin(uA.x), -.012, cos(uA.x))); vec3 w0 = uC - uP; float B = dot(dm, b), D = dot(dm, w0), E = dot(b, w0), den = max(1. - B * B, 1e-4);
-    float u = (B * E - D) / den; u = clamp(u, 0., min(t, 900.)); vec3 A = uC + dm * u; float w = max(dot(A - uP, b), 0.); vec3 Q = uP + b * w; float ro = length(A - Q), r = 1.1 + w * uA.z;
+    float u = (B * E - D) / den; u = clamp(u, 0., min(t, 900.)); vec3 A = uC + dm * u; float w = max(dot(A - uP, b), 0.); vec3 Q = uP + b * w; float ro = length(A - Q), r = .10 + .9 * (1. - exp(-w / 9.)) + w * uA.z;
     float g = exp(-pow(ro / r, 2.) * 2.1); float voile = .55 + .9 * bruit(vec2(A.x * .045 + A.z * .05 + uT * .12, A.y * .16 - uT * .05)).x * bruit(vec2(A.x * .016 - uT * .05, A.z * .02)).x * 2.;
     float c = -B; float ph = .22 / pow(1.6 - 1.36 * clamp(c, -1., 1.), 1.1); float ep = min(1. / sqrt(den), 7.);
     col += FAIS * vec3(1.) * uA.y * g * voile * ph * min(ep, 3.2) * 1.15 / (1. + w * .016);
@@ -73,7 +73,7 @@ void main(){
   for (int i = 0; i < uN; i++) { float I = uL[i].w; if (I < .004) continue; vec3 l = uL[i].xyz - uC; vec2 lp = vec2(l.x * cy - l.z * sy, l.x * sy + l.z * cy); if (lp.y < .2) continue; float e = F / lp.y; vec2 c = vec2(960. + lp.x * e, H - l.y * e); vec2 dq = px - c; float dd = length(dq); 
     float ray = max(uK[i].w * e, 1.3); if (dd > 620.) continue; float coeur = exp(-pow(dd / ray, 1.35) * 1.75); float halo = .085 / (1. + pow(dd / (ray * 2.2), 2.)) + .020 * exp(-dd / (ray * 8. + 10.)); halo *= smoothstep(620., 120., dd);
     col += uK[i].rgb * I * halo * 1.6 + mix(uK[i].rgb, vec3(1., .95, .86), .62) * I * coeur * 3.4; }
-  col *= uExpo; vec2 vg = (px - vec2(960., 540.)) / vec2(1250., 900.); col *= 1. - .34 * smoothstep(.25, 1.35, length(vg));
+  float lu = dot(col, vec3(.3, .59, .11)); col = max(mix(vec3(lu), col, 1. + .22 * uNuit), 0.); col *= uExpo; vec2 vg = (px - vec2(960., 540.)) / vec2(1250., 900.); col *= 1. - .34 * smoothstep(.25, 1.35, length(vg));
   col = mix(col, vec3(.93, .80, .66), uVoile);
   float m = max(col.r, max(col.g, col.b)), mm = m < .55 ? m : .55 + .45 * (1. - exp(-(m - .55) / .45)); col *= mm / max(m, 1e-4); col = mix(col, vec3(mm) * vec3(1., .965, .90), smoothstep(.9, 7., m)); col = pow(max(col, 0.), vec3(1. / 2.2));
   col += (h21(gl_FragCoord.xy + fract(uT) * 311.) - .5) / 128.; o = vec4(col, 1.); }`;

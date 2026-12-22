@@ -6,7 +6,7 @@ import { Fond } from "./Fond";
 import { ACCENT, Titre, verre } from "./pieces";
 
 const L = 860, H = 1216;
-const LIGNES: [string, string, string, string][] = [["Ramette A4, carton de 5", "10", "48,00", "480,00"], ["Classeur à levier", "50", "2,40", "120,00"], ["Cartouche d'encre noire", "42", "6,20", "260,40"]];
+const LIGNES: [string, string, string, string][] = [["Ramette A4, carton de 5", "10", "48,00", "480,00"], ["Classeur à levier", "50", "2,40", "120,00"], ["Cartouche d’encre noire", "42", "6,20", "260,40"]];
 /** La facture 8841, dessinée comme une vraie pièce. copie : la seconde, numérisée, un peu grise. */
 const Feuille: React.FC<{ copie?: boolean }> = ({ copie }) => <div style={{ position: "absolute", width: L, height: H, background: copie ? "linear-gradient(170deg,#f1eee8,#e6e2da)" : "linear-gradient(170deg,#fffefb,#faf7f1)", borderRadius: 5, fontFamily: CARTE, color: copie ? "#38342f" : "#1d1a17", overflow: "hidden", boxShadow: "0 1px 0 rgba(255,255,255,.7) inset" }}>
   <div style={{ position: "absolute", left: 66, right: 66, top: 62, display: "flex", justifyContent: "space-between" }}>
@@ -19,7 +19,7 @@ const Feuille: React.FC<{ copie?: boolean }> = ({ copie }) => <div style={{ posi
     {LIGNES.map((l) => <div key={l[0]} style={{ display: "grid", gridTemplateColumns: "1fr 80px 120px 140px", fontSize: 21, padding: "19px 0", borderBottom: "1.5px solid rgba(40,34,28,.10)" }}><span>{l[0]}</span>{l.slice(1).map((c, i) => <span key={i} style={{ textAlign: "right", fontFamily: CHIFFRE, fontSize: 19.5, color: i === 2 ? undefined : "#847d74" }}>{c}</span>)}</div>)}
   </div>
   <div style={{ position: "absolute", right: 66, top: 700, width: 340, fontSize: 20, lineHeight: 1.95 }}>{[["Total HT", "860,40 €"], ["TVA 20 %", "172,08 €"]].map(([a, b]) => <div key={a} style={{ display: "flex", justifyContent: "space-between", color: "#847d74" }}><span>{a}</span><span style={{ fontFamily: CHIFFRE }}>{b}</span></div>)}</div>
-  <div style={{ position: "absolute", left: 66, top: 716, fontSize: 16.5, lineHeight: 1.55, color: "#9a938a" }}>Marchandise livrée le 12 novembre.<br />Merci d'indiquer le numéro de la facture<br />dans le libellé du virement.</div>
+  <div style={{ position: "absolute", left: 66, top: 716, fontSize: 16.5, lineHeight: 1.55, color: "#9a938a" }}>Marchandise livrée le 12 novembre.<br />Merci d’indiquer le numéro de la facture<br />dans le libellé du virement.</div>
   {/* le talon : fournisseur et montant, ce que la macro compare */}
   <div style={{ position: "absolute", left: 0, right: 0, top: 960, borderTop: "2px dashed rgba(40,34,28,.22)" }} />
   <div style={{ position: "absolute", left: 66, right: 66, top: 1004, display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
@@ -41,7 +41,7 @@ export const Facture: React.FC = () => {
   const bx = mix(1700, mix(176, 46, mac), b), by = mix(150, 214, mac) + part * 700;
   return <AbsoluteFill style={{ overflow: "hidden" }}>
     <AbsoluteFill style={{ opacity: p(f, 568, 8, E.doux) }}><Fond nuit={0.5} pan={pan} graine="d" h={500} flou={26 + 8 * mac} /></AbsoluteFill>
-    <AbsoluteFill style={{ opacity: 1 - fin }}>
+    <AbsoluteFill style={{ opacity: 1 - fin, filter: fin > 0.02 && f < 706 ? `blur(${fin * 22}px)` : undefined }}>
       {/* la copie, glissée dessous */}
       <div style={{ position: "absolute", left: 0, top: 0, transformOrigin: "0 0", transform: tr(bx, by, mix(9, mix(4.6, 0, mac), b), mac), filter: vit(b, 1) > 0.03 || part > 0.02 ? `blur(${vit(b, 18) + part * 10}px)` : undefined, opacity: b > 0 ? 1 - part : 0 }}>
         <div style={{ position: "absolute", left: 20, top: 34, width: L - 40, height: H - 30, boxShadow: `0 60px 110px 12px rgba(16,10,6,${0.5 * (1 - mac * 0.3)})` }} /><Feuille copie />

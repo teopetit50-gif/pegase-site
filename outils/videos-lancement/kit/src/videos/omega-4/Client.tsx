@@ -71,6 +71,6 @@ export const Client: React.FC = () => {
     {/* la bulle */}
     {f > 536 ? (() => { const t = p(f, 538, 15), s = v.s2; return <div style={{ position: "absolute", left: 1432 - s * 2400, top: 486, width: 446, boxSizing: "border-box", padding: "28px 26px 30px 68px", background: "#fff", borderRadius: 28, boxShadow: "0 26px 70px rgba(30,18,10,.30), 0 4px 14px rgba(30,18,10,.10)", opacity: Math.min(1, t * 2), transform: `translateX(${(1 - t) * -46}px) scale(${mix(0.86, 1, t)})`, transformOrigin: "0% 50%", filter: s > 0.02 ? `blur(${s * 16}px)` : t < 0.9 ? `blur(${(1 - t) * 8}px)` : undefined, fontFamily: GEIST }}>
       <span style={{ position: "absolute", left: 32, top: 44, width: 15, height: 15, borderRadius: 8, background: ACCENT, boxShadow: `0 0 0 ${7 + 3 * pouls}px rgba(240,112,44,.20)` }} />
-      <b style={{ fontSize: 40, fontWeight: 600, letterSpacing: "-0.035em", lineHeight: 1.12, color: "#0f0f10", display: "block" }}>Ce client s'éloigne.</b><span style={{ fontSize: 25, color: "#8a857e", letterSpacing: "-0.015em", lineHeight: 1.3, display: "block", marginTop: 7 }}>Il commandait chaque mois. Omega l'a remarqué.</span></div>; })() : null}
+      <b style={{ fontSize: 40, fontWeight: 600, letterSpacing: "-0.035em", lineHeight: 1.12, color: "#0f0f10", display: "block" }}>Ce client s’éloigne.</b><span style={{ fontSize: 25, color: "#8a857e", letterSpacing: "-0.015em", lineHeight: 1.3, display: "block", marginTop: 7 }}>Il commandait chaque mois. Omega l’a remarqué.</span></div>; })() : null}
   </AbsoluteFill>;
 };

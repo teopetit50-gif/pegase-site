@@ -15,7 +15,8 @@ export const fil = <T extends Record<string, number>>(f: number, cles: ({ f: num
 /** Caméra des trois premiers plans (images base 30). */
 export const camLarge = (f: number): Cam => fil(f, [
   { f: -10, x: 0.0, y: 1.15, z: 0.4, h: 210, F: 2300 }, { f: 16, x: 0.0, y: 1.3, z: 0.1, h: 262, F: 2300 }, { f: 84, x: 0.1, y: 3.5, z: -3.6, h: 652, F: 2300 }, { f: 136, x: 0.2, y: 3.7, z: -3.4, h: 668, F: 2300 },
-  { f: 160, x: 0.1, y: 2.9, z: 9, h: 610, F: 2200 }, { f: 198, x: 0, y: 2.5, z: 42, h: 590, F: 2150 }, { f: 218, x: 0, y: 2.7, z: 53, h: 586, F: 2200 }, { f: 262, x: 0, y: 7.6, z: 56, h: 440, F: 2300 }, { f: 306, x: 0, y: 8.6, z: 58, h: 428, F: 2300 },
+  // la caméra ralentit devant chaque mot, puis bondit au suivant
+  { f: 148, x: 0.1, y: 3.2, z: 7.4, h: 628, F: 2240 }, { f: 159, x: 0.1, y: 2.95, z: 10, h: 612, F: 2200 }, { f: 166, x: 0, y: 2.8, z: 21.2, h: 606, F: 2190 }, { f: 177, x: 0, y: 2.7, z: 24.2, h: 600, F: 2180 }, { f: 184, x: 0, y: 2.6, z: 36.6, h: 596, F: 2170 }, { f: 195, x: 0, y: 2.55, z: 39.8, h: 592, F: 2170 }, { f: 202, x: 0, y: 2.55, z: 51.6, h: 589, F: 2180 }, { f: 218, x: 0, y: 2.7, z: 53.8, h: 586, F: 2200 }, { f: 262, x: 0, y: 7.6, z: 56, h: 440, F: 2300 }, { f: 306, x: 0, y: 8.6, z: 58, h: 428, F: 2300 },
   { f: 342, x: 0, y: 5.4, z: 60, h: 560, F: 2300 }, { f: 380, x: 0, y: 4.6, z: 62, h: 600, F: 2300 }, { f: 420, x: 0, y: 4.2, z: 66, h: 615, F: 2300 },
 ]);
 
@@ -23,7 +24,7 @@ export type Signal = { I: LucideIcon; t: string; s: string };
 export const SIGNAUX: Signal[] = [
   { I: ShoppingCart, t: "Commande reçue", s: "Bertin & Cie" }, { I: FileText, t: "Devis D-0314", s: "1 384,32 €" }, { I: Landmark, t: "Relevé bancaire", s: "Novembre" }, { I: Truck, t: "Livraison", s: "Jeudi 26 novembre" },
   { I: ReceiptText, t: "Facture 8841", s: "Papeteries Dumas" }, { I: MessageSquare, t: "Message client", s: "Hier, 21 h 04" }, { I: Package, t: "Stock bas", s: "12 cartouches" }, { I: Banknote, t: "Règlement", s: "Roux Conseil" },
-  { I: CalendarClock, t: "Retard", s: "32 jours" }, { I: Tag, t: "Prix d'achat", s: "Ramette A4" }, { I: Phone, t: "Appel manqué", s: "Dépôt nord" }, { I: Percent, t: "TVA à déclarer", s: "Novembre" },
+  { I: CalendarClock, t: "Retard", s: "32 jours" }, { I: Tag, t: "Prix d’achat", s: "Ramette A4" }, { I: Phone, t: "Appel manqué", s: "Dépôt nord" }, { I: Percent, t: "TVA à déclarer", s: "Novembre" },
   { I: Wallet, t: "Facture F-2031", s: "2 150,00 €" }, { I: Inbox, t: "Mail non lu", s: "Papeteries Dumas" }, { I: UserRound, t: "Nouveau contact", s: "Dépôt nord" }, { I: Box, t: "Commande BC-0119", s: "2 496,00 €" },
 ];
 
@@ -42,5 +43,5 @@ export const LUMIERES: Lum[] = [
 ];
 /** Les quatre mots posés sur l'eau, avec leur lumière. */
 export const MOTS4 = [
-  { t: "Une commande.", de: 145, x: -1.9, z: 21.5 }, { t: "Un prix.", de: 164, x: 3.1, z: 35.5 }, { t: "Un retard.", de: 182, x: -3.0, z: 51 }, { t: "Un silence.", de: 200, x: 0, z: 66.5 },
+  { t: "Une commande.", de: 143, x: -0.15, z: 22.3 }, { t: "Un prix.", de: 161, x: 1.7, z: 35.5 }, { t: "Un retard.", de: 179, x: -1.5, z: 51 }, { t: "Un silence.", de: 197, x: 0, z: 66.5 },
 ];

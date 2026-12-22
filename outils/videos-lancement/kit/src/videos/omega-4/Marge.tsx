@@ -34,10 +34,10 @@ export const Marge: React.FC = () => {
     <div style={{ opacity: fini }}>{MOIS.map((m, i) => { const x = 150 + i * 178; return <span key={m} style={{ position: "absolute", left: x - 60, width: 120, textAlign: "center", top: 1010, fontFamily: GEIST, fontSize: 25, fontWeight: 500, color: "#fff", letterSpacing: "-0.01em", opacity: (tete > x ? 0.95 : 0.4) * p(f, 704 + i * 2, 12) }}>{m}</span>; })}
       {tete > 260 ? <span style={{ position: "absolute", left: motX, top: h + haut / 2, transform: "translate(-50%,-54%)", fontFamily: GEIST, fontWeight: 600, fontSize: fEcr, letterSpacing: "-0.05em", lineHeight: 1, color: "#fff", opacity: p(tete, 260, 160), whiteSpace: "nowrap" }}>Marge</span> : null}
       <Etiquette x={tete + 26} y={h - 8} s={0.9} o={p(f, 726, 16, (t) => t)} I={Tag} titre="Prix de vente" sous="Inchangé" tige={30} cote={0} />
-      <Etiquette x={tete + 26} y={Math.min(1000, Y(tete) + 154)} s={0.9} o={p(f, 733, 16, (t) => t)} I={Truck} titre="Prix d'achat" sous="Papeteries Dumas" tige={0} cote={0} orange />
+      <Etiquette x={tete + 26} y={Math.min(1000, Y(tete) + 154)} s={0.9} o={p(f, 733, 16, (t) => t)} I={Truck} titre="Prix d’achat" sous="Papeteries Dumas" tige={0} cote={0} orange />
     </div>
     <Titre lignes={[["Ce fournisseur a augmenté ses prix."]]} de={706} a={764} taille={98} style={{ left: 112, top: 108 }} ombre="0 2px 30px rgba(20,12,6,.35)" />
-    {f > 768 ? <Titre lignes={[["Vos prix de vente n'ont pas bougé."]]} de={773} a={824} taille={98} style={{ left: 112, top: 108 }} ombre="0 2px 30px rgba(20,12,6,.35)" /> : null}
+    {f > 768 ? <Titre lignes={[["Vos prix de vente n’ont pas bougé."]]} de={773} a={824} taille={98} style={{ left: 112, top: 108 }} ombre="0 2px 30px rgba(20,12,6,.35)" /> : null}
     {/* l'écart refermé s'ouvre en page blanche */}
     {blanc > 0 ? <div style={{ position: "absolute", left: -60, right: -60, top: h - mix(3, 760, blanc), height: mix(6, 1700, blanc), background: "#fff", boxShadow: `0 0 ${mix(20, 90, blanc)}px ${mix(6, 40, blanc)}px rgba(255,${Math.round(mix(150, 246, blanc))},${Math.round(mix(80, 236, blanc))},.9)` }} /> : null}
   </AbsoluteFill>;

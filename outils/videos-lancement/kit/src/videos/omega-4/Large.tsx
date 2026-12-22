@@ -4,6 +4,7 @@ import { E, mix, p, useF } from "../../kit/theme";
 import { BLANC, Feu, Mer, ORANGE, projette } from "./Mer";
 import { camLarge, LUMIERES, MOTS4, SIGNAUX } from "./monde";
 import { Etiquette, Titre } from "./pieces";
+import { Tour } from "./Phare";
 import { pointCourbe } from "./Client";
 
 const m3 = (a: number[], b: number[], t: number) => a.map((v, i) => mix(v, b[i], t)) as [number, number, number];
@@ -13,7 +14,7 @@ export const Large: React.FC = () => {
   const nuit = 0.95 * p(f, 120, 190, E.doux) + 0.0;
   const eteint = p(f, 298, 9, E.doux), passage = 342;
   // le faisceau : il vient de la droite, nous éblouit sur le temps, repart
-  const ph = { x: 62, y: 14, z: cam.z + 165, a: 3.5010 + (passage - f) * 0.05, i: p(f, 312, 8, E.doux) * (1 - p(f, 366, 10, E.doux)) * 1.0, ouvre: 0.034 };
+  const ph = { x: 54, y: 15, z: cam.z + 165, a: 3.4580 + (passage - f) * 0.05, i: p(f, 312, 8, E.doux) * (1 - p(f, 366, 10, E.doux)) * 1.0, ouvre: 0.034 };
   const lums = LUMIERES.map((l, k) => {
     const all = p(f, l.n, 7, E.arrivee), bob = 0.05 * Math.sin(T * 1.7 + k * 1.9), scint = 1 + 0.07 * Math.sin(T * 5.1 + k * 2.7) + 0.05 * Math.sin(T * 8.7 + k);
     let i = all * l.i * scint * (1 + 1.6 * Math.exp(-Math.pow((f - l.n - 3) / 4, 2))); i *= 1 - 0.72 * eteint;
@@ -21,6 +22,7 @@ export const Large: React.FC = () => {
     return { l, k, i, or, e, y: 0.28 + bob };
   });
   const feux: Feu[] = lums.filter(({ e, i }) => e.z > 0.8 && i > 0.01 && e.x > -260 && e.x < 2180 && e.y < 1330).sort((a, b) => a.e.z - b.e.z).slice(0, 58).map(({ l, i, or, y }) => ({ x: l.x, y, z: l.z, i, c: m3(BLANC, ORANGE, or), r: 0.075 }));
+  if (ph.i > 0.01) feux.push({ x: ph.x, y: ph.y, z: ph.z, i: ph.i * 2.6, c: ORANGE, r: 0.42 });
   // la lumière de chaque mot
   MOTS4.forEach((m, k) => { const i = p(f, m.de - 3, 6) * (k === 3 ? 1 - p(f, 210, 5, E.doux) : 1) * (1 - 0.8 * eteint); if (i > 0.01 && projette(cam, m.x, 0.28, m.z).z > 0.8 && f < 330) feux.push({ x: m.x, y: 0.24, z: m.z + 0.3, i: i * 1.25, c: BLANC, r: 0.085 }); });
   // les lumières qui s'alignent en courbe : du champ vers leur place dans l'air
@@ -34,6 +36,8 @@ export const Large: React.FC = () => {
   const recouvre = p(f, 258, 38, E.doux);
   return <AbsoluteFill style={{ background: "#241f1c", overflow: "hidden" }}>
     <Mer t={T + 4} cam={cam} feux={feux} phare={ph.i > 0.002 ? ph : undefined} nuit={nuit} ronds={ronds} />
+    {/* la tour du phare, silhouette au loin */}
+    {f > 299 ? <Tour cam={cam} x={ph.x} z={ph.z} H={ph.y} o={p(f, 299, 12, E.doux) * (1 - 0.86 * Math.exp(-Math.pow((f - 342) / 6, 2)))} lampe={p(f, 308, 6, E.doux)} /> : null}
     {f < 160 ? <Titre lignes={[["Une entreprise parle"], ["toute la journée."]]} de={[32, 44]} a={132} taille={112} style={{ left: 116, top: 132 }} ombre="0 2px 34px rgba(50,30,16,.22)" /> : null}
 
     {/* les quatre mots posés sur l'eau, et leur reflet */}
