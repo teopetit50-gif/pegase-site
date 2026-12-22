@@ -532,6 +532,7 @@
 /* Les états : Du texte simple, ni fond ni pastille ni couleur (Teo, 22/12/2026). */
 :where(.sx) .platform-status{color:#171717;white-space:nowrap;align-items:center;font-size:11px;font-weight:500;display:inline-flex}
 :where(.sx) .platform-status i{display:none}
+:where(.sx) :is(.platform-data-table,.platform-payroll-table) .platform-status{font-size:13px}
 :where(.sx) .platform-status:is(.is-warning,.is-muted){color:#737373;font-weight:400}
 :where(.sx) :is(.platform-leave-note,.platform-agent-note) .platform-status{color:#fff}
 :where(.sx) :is(.platform-leave-note,.platform-agent-note) .platform-tags{gap:4px 16px;flex-wrap:wrap}

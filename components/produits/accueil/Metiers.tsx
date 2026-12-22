@@ -58,12 +58,11 @@ export function Metiers() {
                   <p className="mt-5 text-xl max-sm:text-[17px] font-medium -tracking-[0.2px] text-neutral-900">
                     « {s.demande} »
                   </p>
-                  <figcaption className="mt-5 flex items-center gap-2 text-base max-sm:text-[15px] text-neutral-500">
-                    <span
-                      className={`size-1.5 shrink-0 rounded-full ${
-                        s.transfert ? "bg-neutral-900" : "bg-emerald-500"
-                      }`}
-                    />
+                  <figcaption
+                    className={`mt-5 text-base max-sm:text-[15px] ${
+                      s.transfert ? "font-medium text-neutral-900" : "text-neutral-500"
+                    }`}
+                  >
                     {s.issue}
                   </figcaption>
                 </figure>

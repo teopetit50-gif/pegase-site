@@ -66,7 +66,7 @@
 .p-location .AgentUxPreview_avatarLg{width:2.5rem;height:2.5rem;font-size:.78rem}
 .p-location .AgentUxPreview_iconBox{display:grid;width:1.25rem;height:1.25rem;flex:0 0 auto;place-items:center;border:1px solid var(--line);border-radius:var(--r-xs);background:var(--canvas);color:var(--muted);font-size:.42rem;font-weight:600}
 /* Les états : Du texte simple, ni fond ni pastille ni couleur (Teo, 22/12/2026). */
-.p-location .AgentUxPreview_tag{display:inline-flex;width:-moz-fit-content;width:fit-content;align-items:center;color:var(--ink);font-size:.7rem;font-weight:550;letter-spacing:-.01em;line-height:1;white-space:nowrap}
+.p-location .AgentUxPreview_tag{display:inline-flex;width:-moz-fit-content;width:fit-content;min-height:1.4rem;align-items:center;color:var(--ink);font-size:.7rem;font-weight:550;letter-spacing:-.01em;line-height:1;white-space:nowrap}
 .p-location .AgentUxPreview_tagNeutral{color:var(--muted);font-weight:450}
 .p-location .AgentUxPreview_tagBlue{color:var(--ink)}
 .p-location .AgentUxPreview_tagGreen{color:var(--ink)}
@@ -320,7 +320,7 @@
 .p-location .AgentUxPreview_opsTable .AgentUxPreview_cellPrimary strong{font-size:.78rem}
 .p-location .AgentUxPreview_opsTable .AgentUxPreview_cellMuted,.p-location .AgentUxPreview_opsTable .AgentUxPreview_cellPrimary small{font-size:.68rem}
 .p-location .AgentUxPreview_opsTable .AgentUxPreview_iconBox{width:1.45rem;height:1.45rem;font-size:.55rem}
-.p-location .AgentUxPreview_opsTable .AgentUxPreview_tag{font-size:.65rem}
+.p-location .AgentUxPreview_opsTable .AgentUxPreview_tag{min-height:1.35rem;font-size:.65rem}
 .p-location .AgentUxPreview_opsInspector{gap:.5rem;padding:.75rem .8rem .85rem}
 .p-location .AgentUxPreview_opsInspector .AgentUxPreview_inspectorTop h4{font-size:.9rem}
 .p-location .AgentUxPreview_opsInspector .AgentUxPreview_inspectorTop small{font-size:.7rem}
@@ -392,7 +392,7 @@
 .p-location .AgentUxPreview_processStep[data-state=current]{color:var(--ink)}
 .p-location .AgentUxPreview_processStep[data-variant=inbox][data-state=current]{color:var(--ink)}
 .p-location .AgentUxPreview_processDot{display:grid;width:1rem;height:1rem;flex-shrink:0;place-items:center;border-radius:999px;background:rgba(17,19,18,.06);font-size:.55rem;font-weight:700}
-.p-location .AgentUxPreview_processStep[data-state=current] .AgentUxPreview_processDot,.p-location .AgentUxPreview_processStep[data-state=done] .AgentUxPreview_processDot{background:currentColor;color:#fff;font-size:.5rem}
+.p-location .AgentUxPreview_processStep[data-state=current] .AgentUxPreview_processDot,.p-location .AgentUxPreview_processStep[data-state=done] .AgentUxPreview_processDot{background:var(--ink);color:#fff;font-size:.5rem}
 .p-location .AgentUxPreview_processLabel{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.58rem;font-weight:650;letter-spacing:-.01em}
 .p-location .AgentUxPreview_storyBanner{display:flex;align-items:center;gap:.65rem;border:1px solid var(--line);border-radius:var(--r);padding:.55rem .65rem;background:var(--surface);box-shadow:0 6px 16px rgba(17,24,39,.04)}
 .p-location .AgentUxPreview_storyBanner[data-tone=score]{border-color:rgba(59,91,219,.22);background:linear-gradient(135deg,#eef1ff,#fff 70%)}

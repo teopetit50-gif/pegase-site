@@ -116,20 +116,15 @@ function Fenetre({ children }: { children: React.ReactNode }) {
 function EnTete({
   gauche,
   droite,
-  point = false,
 }: {
   gauche: string;
   droite: string;
-  point?: boolean;
 }) {
   return (
     <div className="flex items-center justify-between border-b border-[#171717]/[0.08] px-[18px] py-[11px]">
-      <div className="flex items-center gap-[7px]">
-        {point && <span className="inline-block size-[6px] rounded-full bg-emerald-500" />}
-        <span className="font-mono text-[10px] leading-tight tracking-[0.1em] text-[#737373]">
-          {gauche}
-        </span>
-      </div>
+      <span className="font-mono text-[10px] leading-tight tracking-[0.1em] text-[#737373]">
+        {gauche}
+      </span>
       <span className="shrink-0 whitespace-nowrap font-mono text-[10px] text-[#8f8f8f]">
         {droite}
       </span>
@@ -161,7 +156,7 @@ function CartePercours() {
 
   return (
     <Fenetre>
-      <EnTete gauche="JOURNEY OF A DOCUMENT · LIVE" droite="5 steps · 0 lost" point />
+      <EnTete gauche="JOURNEY OF A DOCUMENT · LIVE" droite="5 steps · 0 lost" />
       <div className="relative p-5">
         <svg
           className="pointer-events-none absolute left-[30px] top-6 h-[calc(100%-3rem)] w-3"
@@ -362,7 +357,7 @@ function CarteFile() {
 
   return (
     <Fenetre>
-      <EnTete gauche="TO APPROVE · LIVE" droite="4 waiting" point />
+      <EnTete gauche="TO APPROVE · LIVE" droite="4 waiting" />
       <div className="flex flex-col gap-2 p-5">
         {FILE.map(([t, d, q], i) => (
           <div
