@@ -11,7 +11,7 @@ export const Toile: React.FC<{ scene: (f: number) => Scene; rapide?: [number, nu
   const br = !!(getInputProps() as { brouillon?: boolean }).brouillon, echelle = br ? 0.5 : ech; // --props='{"brouillon":true}' : moitié moins de points, flou de mouvement grossier
   const im = useCurrentFrame(), { fps, width, height } = useVideoConfig(), cv = useRef<HTMLCanvasElement>(null), v = useRef<Verre | null>(null), { delayRender, continueRender, cancelRender } = useDelayRender();
   useLayoutEffect(() => {
-    const h = delayRender(`matière ${im}`), f = (im * 30) / fps, r = rapide.find(([a, b]) => f >= a && f < b), K = r ? (br ? Math.ceil(r[2] / 4) : r[2]) : 1, pas = 30 / fps; let fini = false;
+    const h = delayRender(`matière ${im}`, { timeoutInMilliseconds: 180000 }), f = (im * 30) / fps, r = rapide.find(([a, b]) => f >= a && f < b), K = r ? (br ? Math.ceil(r[2] / 4) : r[2]) : 1, pas = 30 / fps; let fini = false;
     const go = async () => {
       if (!v.current) v.current = new Verre(cv.current!);
       const S = Array.from({ length: K }, (_, i) => scene(f + (K > 1 ? ((i + 0.5) / K - 0.5) * pas : 0))), n = new Set<string>(); S.forEach((s) => besoins(s).forEach((x) => n.add(x)));
