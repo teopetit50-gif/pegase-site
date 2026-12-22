@@ -1,8 +1,9 @@
 import React from "react";
 import { GEIST, C, E, p, mix, useF, alpha, ms } from "../../kit/theme";
-import type { LucideIcon } from "lucide-react";
 
 export const ACCENT = "#f0702c";
+/** Les titres posés sur la mer : de l’encre dans la lumière, jamais du blanc sur du sombre. */
+export const ENCRE = "#1b1512";
 /** Un temps de la musique (100 à la minute), en images base 30. */
 export const TEMPS = 18;
 
@@ -34,9 +35,6 @@ export const Flou: React.FC<{ x?: number; y?: number; children: React.ReactNode;
   return <div style={{ position: "absolute", inset: 0, filter: actif ? `url(#${id})` : undefined, ...style }}>{actif ? <svg width="0" height="0" style={{ position: "absolute" }}><filter id={id} x="-20%" y="-20%" width="140%" height="140%" colorInterpolationFilters="sRGB"><feGaussianBlur stdDeviation={`${Math.abs(x).toFixed(2)} ${Math.abs(y).toFixed(2)}`} /></filter></svg> : null}{children}</div>;
 };
 
-/** Verre : fond clair translucide, liseré fin plus vif en haut, ombre large et douce. */
-export const verre = (force = 0.26, flou = 18): React.CSSProperties => ({ background: `linear-gradient(180deg, rgba(255,250,242,${force + 0.08}), rgba(255,246,234,${force - 0.05}))`, backdropFilter: flou ? `blur(${flou}px) saturate(1.15)` : undefined, boxShadow: `inset 0 0 0 1.5px rgba(255,255,255,.42), inset 0 1.5px 0 rgba(255,255,255,.5), 0 18px 50px rgba(24,16,10,.20), 0 3px 10px rgba(24,16,10,.12)` });
-
 /** La lumière du soir sur le papier : les plans clairs gardent celle de la mer. o : présence ; vif : plus chaude juste après l’éclat. */
 export const Soir: React.FC<{ o?: number; vif?: number; sud?: number }> = ({ o = 1, vif = 0, sud = 58 }) => { const f = useF(), d = Math.sin(f / 46) * 3, k = 1 + 0.55 * vif; if (o <= 0.002) return null;
   return <div style={{ position: "absolute", inset: 0, opacity: o, background: `radial-gradient(1500px 640px at ${sud + d}% 111%, rgba(255,138,66,${0.46 * k}), rgba(255,178,124,${0.25 * k}) 42%, transparent 78%), radial-gradient(1250px 720px at ${97 - d}% -12%, rgba(255,176,122,${0.36 * k}), rgba(255,206,168,${0.16 * k}) 46%, transparent 76%), radial-gradient(900px 620px at -6% 30%, rgba(255,206,172,${0.3 * k}), transparent 74%), #fffdfb` }} />; };
@@ -44,18 +42,6 @@ export const Soir: React.FC<{ o?: number; vif?: number; sud?: number }> = ({ o =
 /** Un reflet qui traverse : à poser dans un parent en overflow hidden. */
 export const Reflet: React.FC<{ de: number; duree?: number; force?: number }> = ({ de, duree = 16, force = 0.75 }) => { const f = useF(), t = p(f, de, duree, E.doux); if (t <= 0 || t >= 1) return null;
   return <div style={{ position: "absolute", top: "-60%", bottom: "-60%", width: "26%", left: `${mix(-40, 125, t)}%`, transform: "rotate(18deg)", background: `linear-gradient(90deg, transparent, rgba(255,255,255,${force}), transparent)`, filter: "blur(6px)" }} />; };
-
-/** Étiquette de verre au bout d'une tige, plantée sur une lumière. (x,y) = la lumière à l'écran, s = échelle, o = ouverture 0..1. */
-export const Etiquette: React.FC<{ x: number; y: number; s: number; o: number; I: LucideIcon; titre: string; sous: string; tige?: number; verre?: boolean; op?: number; orange?: boolean; cote?: -1 | 0 | 1 }> = ({ x, y, s, o, I, titre, sous, tige = 92, verre: v = true, op = 1, orange, cote = 0 }) => {
-  if (o <= 0.001 || op <= 0.004) return null; const t1 = Math.min(1, o / 0.4), t2 = Math.max(0, (o - 0.3) / 0.7), k = 1 - Math.pow(1 - t2, 3), h = tige * t1, larg = 34 + Math.max(titre.length * 15.4, sous.length * 12.2) + 112, demi = larg / 2, dx = cote * (demi - 52);
-  return <div style={{ position: "absolute", left: x, top: y, transform: `scale(${s})`, transformOrigin: "0 0", opacity: op }}>
-    <div style={{ position: "absolute", left: -1, top: -h, width: 2, height: Math.max(0, h - 9), background: `linear-gradient(180deg, rgba(255,255,255,.75), rgba(255,255,255,.12))` }} />
-    <div style={{ position: "absolute", left: -demi + dx, top: -h - 96, width: larg, height: 96, borderRadius: 48, overflow: "hidden", clipPath: k < 1 ? `inset(0 ${(1 - k) * (larg - 96)}px 0 0 round 48px)` : undefined, transform: k < 1 ? `translateX(${(1 - k) * (demi - 48 - dx)}px) scale(${mix(0.3, 1, Math.min(1, t2 * 3.2))})` : undefined, transformOrigin: "48px 100%", display: "flex", alignItems: "center", gap: 18, padding: "0 30px 0 14px", boxSizing: "border-box", color: "#fff", fontFamily: GEIST, ...verre(orange ? 0.3 : 0.24, v ? 14 : 0) }}>
-      <span style={{ width: 68, height: 68, borderRadius: 34, flex: "none", background: orange ? ACCENT : "rgba(255,255,255,.94)", display: "grid", placeItems: "center", boxShadow: "0 4px 12px rgba(30,18,10,.18)" }}><I size={32} strokeWidth={2.1} color={orange ? "#fff" : "#1d1a17"} /></span>
-      <span style={{ display: "flex", flexDirection: "column", gap: 3, opacity: Math.min(1, t2 * 1.6), textShadow: "0 1px 10px rgba(40,24,12,.35)" }}><b style={{ fontSize: 29, fontWeight: 600, letterSpacing: "-0.025em", lineHeight: 1.08, whiteSpace: "nowrap" }}>{titre}</b><span style={{ fontSize: 23.5, fontWeight: 450, letterSpacing: "-0.015em", opacity: 0.86, lineHeight: 1.1, whiteSpace: "nowrap" }}>{sous}</span></span>
-    </div>
-  </div>;
-};
 
 /** Onde de clic : disque plein qui s'ouvre, puis s'efface. */
 export const Onde: React.FC<{ de: number; x: number; y: number; r?: number; couleur?: string; duree?: number }> = ({ de, x, y, r = 120, couleur = ACCENT, duree = 13 }) => { const f = useF(), t = p(f, de, duree, E.arrivee), s = p(f, de + 3, duree - 1, E.doux); if (f < de || s >= 1) return null; const R = mix(r * 0.18, r, t);
