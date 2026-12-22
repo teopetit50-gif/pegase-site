@@ -24,7 +24,7 @@ const CARTES: { id: string; a?: R; b?: R; de: number; part?: number; el: (t: num
 ];
 /** Le menu : une entrée qui part se referme, une entrée qui arrive ouvre sa place. */
 const MENU: { nom: string; I: typeof Home; part?: number; de?: number; n?: number }[] = [
-  { nom: "Tableau de bord", I: Home }, { nom: "Dossiers", I: FolderKanban, de: Z + 0.14 }, { nom: "Planches", I: DraftingCompass, de: Z + 0.2, n: 42 }, { nom: "Honoraires", I: Wallet, de: Z + 0.26 }, { nom: "Permis", I: Stamp, de: Z + 0.32 },
+  { nom: "Tableau de bord", I: Home }, { nom: "Dossiers", I: FolderKanban, de: Z + 0.14 }, { nom: "Planches", I: DraftingCompass, de: Z + 0.2 }, { nom: "Honoraires", I: Wallet, de: Z + 0.26 }, { nom: "Permis", I: Stamp, de: Z + 0.32 },
   { nom: "Ventes", I: ReceiptEuro, part: T.sansNegoce + 0.05 }, { nom: "Achats", I: ShoppingCart, part: T.sansNegoce + 0.1 }, { nom: "Stock", I: Boxes, part: T.sansDepots + 0.03 }, { nom: "Dépôts", I: Warehouse, part: T.sansDepots, n: 2 },
   { nom: "Banque", I: Landmark }, { nom: "Comptabilité", I: BookOpen }, { nom: "Documents", I: FileText }, { nom: "Équipe", I: UsersRound },
 ];

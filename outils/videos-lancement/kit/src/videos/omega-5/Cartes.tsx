@@ -104,7 +104,7 @@ export const Stock: React.FC<{ d: number; appui?: number }> = ({ d, appui = 0 })
 const MOIS = ["juin", "juil.", "août", "sept.", "oct.", "nov."], VENTES = [64, 69, 47, 75, 81, 86];
 /** Ventes (428 × 304) : la courbe prend la hauteur qui reste. */
 export const Ventes: React.FC<{ d: number }> = ({ d }) => { const im = useIm(), t = useT(); return (<div style={{ padding: "24px 26px 0" }}>
-  <Tete petit I={TrendingUp} ton="rouge" titre="Ventes" droite={<Compte>42 factures</Compte>} />
+  <Tete petit I={TrendingUp} ton="rouge" titre="Ventes" droite={<Compte>Ce mois</Compte>} />
   <div style={{ marginTop: 12, height: 68 }}><Montant valeur="128 400" unite="€" taille={60} de={im(d)} /></div>
   <Fantome t={q(t, d + 0.25, 0.3)} formes={[[26, 176, 376, 14], [26, 262, 376, 18]]} />
   <div style={{ marginTop: 6 }}><Courbe w={376} h={128} points={VENTES} min={34} max={88} de={im(d + 0.12)} duree={26} epais={5} xs={MOIS} taille={18} couleur={ROUGE} /></div>
@@ -131,10 +131,10 @@ export const AValider: React.FC<{ d: number }> = ({ d }) => { const im = useIm()
 const feuille: React.CSSProperties = { borderRadius: 14, background: "linear-gradient(180deg,#ffffff,#fcfcfd)", boxShadow: OMBRE.case, boxSizing: "border-box" };
 /** Planches (790 × 476) : le plan se trace, puis la coupe et la façade. */
 export const Planches: React.FC<{ d: number }> = ({ d }) => {
-  const t = useT(), im = useIm(), l = (x: number) => x, k = q(t, d + 0.3, 3.1, l);
+  const t = useT(), im = useIm(), l = (x: number) => x, k = q(t, d + 0.3, 3.1, l), relu = q(t, d + 2.55, 0.3, E.doux);
   const Vig: React.FC<{ nom: string; de: number; children: React.ReactNode }> = ({ nom, de, children }) => <Pose d={de} dy={22}><div style={{ ...feuille, height: 128, padding: "10px 12px" }}>{children}</div><div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", height: 42, fontSize: 20, fontWeight: 600, letterSpacing: "-0.02em", padding: "0 4px" }}><span>{nom}</span><span style={{ color: C.gris, fontWeight: 500, fontSize: 18 }}>ind. C</span></div></Pose>;
   return (<div style={{ padding: "26px 28px 0" }}>
-    <Tete I={DraftingCompass} ton="noir" titre="Planches" sous="Maison Lemoine · permis déposé" droite={<span style={{ display: "flex", alignItems: "flex-start", gap: 10 }}><Montant valeur="42" taille={64} de={im(d + 0.2)} /><Mot grand={64}>planches</Mot></span>} />
+    <Tete I={DraftingCompass} ton="noir" titre="Planches" sous="Maison Lemoine · permis déposé" droite={<span style={{ position: "relative", height: 40, width: 180 }}><span style={{ position: "absolute", right: 0, top: 0, opacity: 1 - relu, filter: relu > 0 ? `blur(${relu * 5}px)` : undefined }}><Compte>Indice C</Compte></span>{relu > 0 ? <span style={{ position: "absolute", right: 0, top: 0, opacity: relu, transform: `scale(${mix(0.86, 1, am(t, d + 2.55, 0.1))})`, transformOrigin: "100% 50%" }}><Etat ton="vert" taille={22}>Toutes relues</Etat></span> : null}</span>} />
     <div style={{ display: "flex", gap: 22, marginTop: 18 }}>
       <div style={{ ...feuille, width: 504, height: 348, padding: 12, position: "relative", overflow: "hidden" }}><span style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(#f1f1f5 1px,transparent 1px),linear-gradient(90deg,#f1f1f5 1px,transparent 1px)", backgroundSize: "24px 24px", backgroundPosition: "-1px -1px", maskImage: "radial-gradient(75% 80% at 50% 50%,#000 40%,transparent 100%)" }} /><div style={{ position: "relative", height: "100%" }}><PlanMaison k={k} coupe={q(t, d + 1.7, 1.3, l)} /></div></div>
       <div style={{ flex: 1 }}><Vig nom="Coupe AA" de={d + 0.34}><Coupe k={q(t, d + 0.5, 2.1, l)} /></Vig><div style={{ height: 8 }} /><Vig nom="Façade sud" de={d + 0.46}><Facade k={q(t, d + 0.75, 2.3, l)} /></Vig></div>
