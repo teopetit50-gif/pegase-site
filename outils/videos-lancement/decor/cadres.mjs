@@ -1,0 +1,9 @@
+// Pose la phrase sur les six étapes de la plaque. usage : node cadres.mjs <images de plaque.py> <dossier de sortie>
+import { createRequire } from "module"; const { chromium } = createRequire(import.meta.url)("playwright"); import fs from "fs"; import path from "path";
+const [,, dos, out] = process.argv, P = ["Un logiciel standard est fait pour tout le monde.", "Et si c’était à lui de s’adapter ?", "Dites-lui qui vous êtes.", "Il se règle sur vos mots.", "Pour un autre métier, il prend une autre forme.", "L’ERX réglé sur votre entreprise."];
+const b = await chromium.launch(), pg = await b.newPage({ viewport: { width: 1920, height: 1080 } });
+for (let i = 1; i <= 6; i++) { const f = path.join(dos, `e${i}.png`); if (!fs.existsSync(f)) continue;
+  const fin = i === 6 ? `<div style="position:absolute;left:0;right:0;top:944px;display:flex;justify-content:center;align-items:center;gap:30px"><div style="display:flex;align-items:center;height:70px;border-radius:70px;padding:0 9px 0 30px;gap:22px;background:#dc201b;color:#fff;font-size:30px;font-weight:600;letter-spacing:-.022em;box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 14px 26px -12px rgba(150,16,10,.5)">Réserver un appel<span style="height:52px;display:flex;align-items:center;padding:0 22px;border-radius:52px;background:rgba(255,255,255,.17);font-size:27px">Offert</span></div><span style="font-size:32px;font-weight:500;letter-spacing:-.02em;color:#6f6967">omegaai.fr</span></div>` : "";
+  await pg.setContent(`<body style="margin:0;font-family:'Inter Display';background:url(data:image/png;base64,${fs.readFileSync(f).toString("base64")}) 0 0/1920px 1080px"><div style="position:absolute;left:0;right:0;top:${848}px;text-align:center;font-size:54px;line-height:70px;font-weight:600;letter-spacing:-.032em;color:#1b1a1c">${P[i - 1]}</div>${fin}</body>`);
+  await pg.waitForTimeout(150); await pg.screenshot({ path: path.join(out, `cadre-${i}.png`) }); }
+await b.close();
