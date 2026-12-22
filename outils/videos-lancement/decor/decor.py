@@ -163,24 +163,6 @@ def boite(x, y, z, dx, dy, dz, mat, rx=0, ry=0, rz=0, parent=None, arr=.006):
 def groupe(x, y, z, rz=0, e=1):
     v = bpy.data.objects.new("groupe", None); bpy.context.collection.objects.link(v); v.location = (x, y, z); v.rotation_euler = (0, 0, math.radians(rz)); v.scale = (e,) * 3; return v
 
-def bati_calme(s):
-    H = s["relief"]; h = lambda x, y: float(H(np.array([x]), np.array([y]))[0])
-    blanc = uni("#e9e6dc", .55); bois = uni("#6b5038", .6)
-    # fauteuil bas : dossier incliné à lattes horizontales, assise, accoudoirs, quatre pieds
-    f = groupe(1.0, -.2, h(1.0, -.2) + .06, -118, 1.12); P = lambda *a, **k: boite(*a, blanc, parent=f, **k)
-    for y in (-.33, .33):
-        P(.34, y, .19, .05, .05, .44, ry=-6); P(-.36, y, .15, .05, .05, .36, ry=14)
-        P(-.02, y, .36, .74, .045, .06, ry=7); P(.0, y * 1.12, .58, .7, .075, .035, ry=4); P(.31, y * 1.1, .47, .045, .045, .24)
-        P(-.5, y, .72, .05, .06, .88, ry=-20)
-    for i in range(7): P(.28 - i * .095, 0, .405 - i * .0118, .075, .64, .022, ry=7)
-    for i in range(8): z = .44 + i * .1; P(-.405 - (z - .40) * .364, 0, z, .022, .64, .072, ry=-20)
-    # petite table
-    t = groupe(-1.05, .1, h(-1.05, .1) + .05, 14, 1.05)
-    for i in range(5): boite(0, -.24 + i * .12, .43, .86, .112, .032, bois, parent=t)
-    boite(0, -.26, .385, .78, .03, .06, bois, parent=t); boite(0, .26, .385, .78, .03, .06, bois, parent=t)
-    for x in (-.36, .36):
-        for y in (-.24, .24): boite(x, y, .19, .04, .04, .42, bois, ry=4 * (1 if x > 0 else -1), parent=t)
-
 def bati_mer(s):
     # la mer : grand plan, vagues courtes en relief, reflet du ciel
     bpy.ops.mesh.primitive_plane_add(size=1); o = bpy.context.object; o.scale = (900, 900, 1); o.location = (0, 440, 0)
@@ -190,40 +172,6 @@ def bati_mer(s):
     bu = n.new("ShaderNodeBump"); bu.inputs["Strength"].default_value = .9; bu.inputs["Distance"].default_value = .5
     l.new(tc.outputs["Object"], mp.inputs[0]); l.new(mp.outputs[0], no.inputs["Vector"]); l.new(no.outputs[0], bu.inputs["Height"]); l.new(bu.outputs[0], b.inputs["Normal"]); o.data.materials.append(m)
     bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
-    # le banc rouge, vu de dos, vide
-    r = uni("#9c2417", .55); g = groupe(0, s["y_banc"], s["z_banc"], 0, 1)
-    for i in range(3): boite(0, 0, .56 + i * .17, 2.5, .035, .145, r, parent=g, rx=-6)
-    boite(0, .0, .93, 2.62, .075, .06, r, parent=g)
-    for x in (-1.24, 1.24): boite(x, 0, .5, .085, .085, .98, r, parent=g)
-    for i in range(4): boite(0, .12 + i * .12, .42, 2.45, .1, .035, r, parent=g)
-    for x in (-1.24, 1.24): boite(x, .3, .64, .07, .55, .045, r, parent=g)
-
-def bati_panneaux(s):
-    from mathutils import Matrix
-    noir = uni("#0b0b0c", .5); jaune = uni("#f0b400", .8); poteau = uni("#b9bcc0", .5, metal=.6)
-    fonte = bpy.data.fonts.load(s["fonte"]) if s.get("fonte") else None
-    for x, sens, lignes in s["panneaux"]:
-        g = groupe(x, 0, 0, 0, 1); boite(0, .05, .6, .1, .05, 2.6, poteau, parent=g)
-        boite(0, 0, 1.95, 1.3, .03, 1.3, jaune, ry=45, parent=g, arr=.09); 
-        for a in (0, 90, 180, 270):
-            o = boite(0, 0, 0, 1.12, .012, .03, noir, arr=.004); o.matrix_world = Matrix.Translation((x, -.02, 1.95)) @ Matrix.Rotation(math.radians(45 + a), 4, "Y") @ Matrix.Translation((0, 0, .58))
-        boite(x + sens * .03, -.03, 2.3, .52, .012, .075, noir, arr=0)
-        me = bpy.data.meshes.new("fl"); k = sens; me.from_pydata([(k * .5, 0, 0), (k * .24, 0, .15), (k * .24, 0, -.15)], [], [(0, 1, 2)]); fo = bpy.data.objects.new("fl", me); fo.data.materials.append(noir); fo.location = (x, -.04, 2.3); bpy.context.collection.objects.link(fo)
-        for i, (t, taille) in enumerate(lignes):
-            cu = bpy.data.curves.new("txt", "FONT"); cu.body = t; cu.size = taille; cu.align_x = "CENTER"; cu.align_y = "CENTER"; cu.extrude = .004
-            if fonte: cu.font = fonte
-            o = bpy.data.objects.new("txt", cu); o.data.materials.append(noir); o.location = (x, -.035, 1.98 - i * .25); o.rotation_euler = (math.pi / 2, 0, 0); bpy.context.collection.objects.link(o)
-    # sol mouillé, façade éteinte, guirlandes et halo rouge au loin
-    boite(0, 20, -.72, 80, 60, .02, uni("#0a0a0c", .28), arr=0)
-    boite(5.4, 13, 2.1, 9, .1, 3.4, uni("#ffd9e2", 1, lum=.42), arr=0); boite(-7, 13, 1.1, 8, .1, 2.6, uni("#c4002a", 1, lum=.5), arr=0); boite(0, 14, 7.6, 60, .1, 7, uni("#050506", 1), arr=0)
-    rng = np.random.default_rng(4)
-    for k in range(9):  # troncs et haies en contre-jour
-        x = [-9, -4.6, -2.9, -.4, .7, 2.6, 6.1, 8.4, 10.5][k]; boite(x, 11.5 + rng.random(), 2.4, .16 + .2 * rng.random(), .2, 7, uni("#060407", 1), rz=0, ry=rng.normal(0, 3), arr=0)
-    for k in range(60): boite(rng.uniform(-13, 13), 11 + rng.random(), rng.uniform(-.6, .5), rng.uniform(.4, 1.3), .5, rng.uniform(.4, 1.2), uni("#070508", 1), ry=rng.uniform(0, 90), arr=0)
-    for k in range(70): 
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=.045, segments=8, ring_count=6, location=(-6.4 + rng.normal(0, .5) + (k % 3) * 1.1, 11, .6 + rng.random() * 3)); bpy.context.object.data.materials.append(uni("#fff4d8", 1, lum=9))
-    def lampe(x, y, z, e, c, t): L = bpy.data.lights.new("l", "AREA"); L.energy = e; L.color = lin(c); L.size = t; o = bpy.data.objects.new("l", L); o.location = (x, y, z); o.rotation_euler = (Vector((0, 0, 1.7)) - o.location).to_track_quat("-Z", "Y").to_euler(); bpy.context.collection.objects.link(o)
-    lampe(-1.5, -6, 4.6, 260, "#fff2dc", 1.2); lampe(-6, 3, 3, 420, "#ff0038", 3); lampe(7, 5, 3, 260, "#ff5a78", 3)
 
 def rendre(nom, sortie, essai=False):
     s = SCENES[nom]; t0 = time.time(); bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
@@ -268,7 +216,7 @@ SCENES = {
     "calme": dict(
         relief=lambda x, y: 3.2 * G(x, y, 0, 0, 9, 9) + .06 * fbm(x * .9, y * .9, 3, 2), camera=(-.2, -13, 2.0), vise=(-.2, 0, 6.35), focale=36, profondeur=26, ouverture=.75,
         hdri="kloofendal_48d_partly_cloudy_puresky", rot_ciel=200, expo=0, herbe=["#38501a", "#566f22", "#7d8c36", "#667529"], ech_couleur=.35, brins=900_000, tassement=1.0, herbe_jusqua=.62,
-        haut_herbe=.1, large_herbe=.011, ref_dist=11, vent=.25, soleil=(3.4, 58, -62, "#ffeccb"), bati=bati_calme,
+        haut_herbe=.1, large_herbe=.011, ref_dist=11, vent=.25, soleil=(3.4, 58, -62, "#ffeccb"),
         ciel_peint=[(0, ["#5c8da6", "#51899d", "#4c8397"]), (.25, ["#6595aa", "#6494a8", "#518b9f"]), (.5, ["#6d9cad", "#6897aa", "#5d92a5"]), (.7, ["#79a3b3", "#6f9ead", "#6a99aa"]), (1, ["#8aadb9", "#80a7b3", "#7ca4b1"])]),
     # Réf. 2, révélation, démonstration (très flou) et dernier plan : deux versants d'herbe et de gros nuages crème.
     "nuages": dict(
@@ -277,15 +225,10 @@ SCENES = {
         soleil=(3.0, 54, -48, "#ffeccb"), ciel_etalonne=[(0, "#4a8298"), (.3, "#5a8da5"), (.55, "#86a9b8"), (.78, "#c4ccc4"), (1, "#ece7d8")]),
     # Réf. 4 : la mer au couchant, un banc rouge vide, vu de dos. L'horizon est à 77 % de la hauteur.
     "mer": dict(
-        camera=(0, -7.6, 1.62), vise=(0, 0, 2.62), focale=42, bati=bati_mer, y_banc=-2.4, z_banc=.44, eau="#5a7470", expo=.05, look="AgX - Base Contrast",
+        camera=(0, -7.6, 1.62), vise=(0, 0, 2.62), focale=42, bati=bati_mer, eau="#5a7470", expo=.05, look="AgX - Base Contrast",
         monde=[(0, "#6d6a60"), (1, "#7a7a6c"), (.5, "#b48f74"), (.62, "#9a866f")], force_ciel=1.0, soleil=(1.6, 74, 150, "#ffc79a"),
         ciel_peint=[(0, ["#747468", "#7c7a6d", "#817d6d"]), (.2, ["#7e7566", "#877f70", "#8a806f"]), (.4, ["#8e806f", "#938673", "#98846f"]), (.6, ["#99816b", "#a58a73", "#b88c6a"]), (.76, ["#a0836b", "#a2846b", "#ac8667"]), (1, ["#a0836b", "#a2846b", "#ac8667"])],
         nuages_peints=[("#b98a72", .5, 1.3, 9, .55, 3, .06, .5), ("#6a675e", .3, .9, 7, .56, 8, .0, .4)]),
-    # Réf. 5 : la route de nuit, deux panneaux jaunes. Une seule image (pas de calques).
-    "panneaux": dict(
-        camera=(0, -6.6, 1.35), vise=(0, 0, 1.6), focale=44, bati=bati_panneaux, plein=True, monde=[(0, "#000000"), (1, "#0a0508")], force_ciel=.3, diaph=(6.6, .5), look="AgX - High Contrast", expo=.2,
-        fonte="/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
-        panneaux=[(-1.15, -1, [("GARDER", .25), ("MON LOGICIEL", .165)]), (1.15, 1, [("REMPLACER", .23), ("MON LOGICIEL", .165)])]),
     # Collines en fleurs à perte de vue.
     "collines": dict(
         relief=lambda x, y: 5.2 * fbm(x * .05 + 3, y * .045, 2, 21) * np.clip((y + 14) / 26, .25, 1) + np.clip(y, 0, 90) * .05 + 1.9 * np.sin(x * .08 + y * .1) * np.clip((y + 6) / 30, 0, 1), camera=(0, -14, 6.2), vise=(0, 22, 5.6), focale=30, profondeur=120, ouverture=.95,

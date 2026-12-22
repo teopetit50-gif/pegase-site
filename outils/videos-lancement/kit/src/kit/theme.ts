@@ -61,7 +61,14 @@ export const E = {
   /** changement de cadre, recul, transformation d'un objet */ recul: Easing.bezier(0.5, 0, 0.15, 1),
   /** sortie */ sortie: Easing.bezier(0.7, 0, 0.84, 0),
   /** balancement de caméra */ doux: Easing.bezier(0.37, 0, 0.63, 1),
+  /** ce qui s'ouvre d'un coup : tache, iris (mesuré : départ immédiat) */ jet: Easing.bezier(0.33, 1, 0.68, 1),
+  /** ce qui tombe ou part : accélère jusqu'au bout, s'arrête net */ chute: Easing.bezier(0.32, 0, 0.67, 0),
+  /** ce qui se transforme sans quitter l'écran : nombre → pilule, fond → papier */ milieu: Easing.bezier(0.65, 0, 0.35, 1),
 };
+/** Millisecondes → images en base 30. Les transitions se règlent en millisecondes : ms(117). */
+export const ms = (m: number) => (m * 30) / 1000;
+/** Arrivée amortie : 63 % du chemin en `tau` images, puis une fin très longue. C'est la courbe des cartes de la référence (tau = 120 ms). */
+export const amorti = (f: number, de: number, tau = ms(120)) => (f <= de ? 0 : 1 - Math.exp(-(f - de) / tau));
 export const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 /** Progression 0→1 entre deux images (base 30). */
