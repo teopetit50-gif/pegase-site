@@ -3,12 +3,12 @@ import { AbsoluteFill } from "remotion";
 import { Banknote, BookOpen, Calculator, Check, FileText, Landmark, LucideIcon, Package, ReceiptText, Ruler, Search, ShoppingCart, Stamp, Store, Tags, Truck, Warehouse } from "lucide-react";
 import { MORCEAUX } from "../kit/morceaux";
 import { AvecCharte, GEIST, MONO, Plan } from "../kit/theme";
-import { TACHES } from "./regle/metiers";
-import { C, Champ, Coche, Equerres, Fiche, Fleche, Grain, Grille, Logiciel, LW, Matiere, milieu, Onglet, plein, Roule, Symbole, SymboleMatiere, ToucheNoire, txt, Vue } from "./regle/pieces";
+import { ARCHI, GROS, Metier, TACHES } from "./regle/metiers";
+import { C, Carte, Case, Champ, Equerres, Fiche, Fleche, Grain, Grille, HL, Jour, K, LC, LigneCarte, Matiere, milieu, MotMatiere, Onglet, plein, Rond, Roule, Signe, Symbole, SymboleMatiere, ToucheNoire, txt, Vue } from "./regle/pieces";
 
 /**
  * FILM 5 · « RÉGLÉ SUR VOUS ». acme en est la colonne (ordre, grille, noir, orange) ; zapier donne la matière, le trop-plein et la liste ;
- * hercules, le logiciel qui s'ouvre et la caméra qui descend. Chaque plan porte son modèle, à la seconde.
+ * hercules, le champ qui devient une carte et la caméra qui descend. Chaque plan porte son modèle, à la seconde.
  * Phrases, modules et données : page Métiers d'omegaai.fr. L'histoire : les tâches des deux métiers ouvrent le film, et reviennent barrées.
  */
 const T = 80;
@@ -28,12 +28,12 @@ const Un = () => {
 const petit: React.CSSProperties = { fontSize: 23, fontWeight: 520 };
 const Deux = () => (<><Matiere nuit force={0.72} />
   <Onglet x={1064} y={194} w={206} h={44} flou={0.8} ton="clair" /><Onglet x={-40} y={433} w={170} h={56} flou={1} ton="clair" /><Onglet x={240} y={-18} w={224} h={42} flou={4} ton="pale" /><Onglet x={1504} y={-14} w={248} h={40} flou={4} ton="rouge" /><Onglet x={1856} y={280} w={90} h={48} flou={5} ton="pale" /><Onglet x={130} y={1048} w={176} h={34} flou={9} ton="clair" /><Onglet x={836} y={1040} w={112} h={26} flou={9} ton="pale" /><Onglet x={1512} y={1022} w={236} h={44} flou={6} ton="clair" /><Onglet x={760} y={668} w={90} h={22} flou={7} ton="pale" o={0.8} /><Onglet x={1890} y={690} w={90} h={52} flou={4} ton="rouge" />
-  <Fiche x={-16} y={84} w={590} h={330} r={2}><div style={{ padding: "26px 34px", display: "flex", alignItems: "center", gap: 14, color: C.gris, fontSize: 24, borderBottom: `1.5px solid ${C.filet}` }}><Search size={22} />Stock du dépôt</div>{[["Ciment 35 kg", "120 sacs"], ["Tôle ondulée 3 m", "À recommander"], ["Tube PVC 100", "86 barres"], ["Vis inox 5×50", "Arrive jeudi"]].map(([a, b], i) => <div key={a} style={{ ...petit, display: "flex", justifyContent: "space-between", padding: "17px 34px 0" }}>{a}<span style={{ color: i === 1 ? "#e24a00" : C.gris, fontWeight: i === 1 ? 560 : 400 }}>{b}</span></div>)}</Fiche>
-  <Fiche x={1330} y={88} w={620} h={146} r={-2}><div style={{ display: "flex", gap: 22, padding: "28px 30px" }}><span style={{ width: 62, height: 62, borderRadius: 40, background: C.peche, display: "grid", placeItems: "center" }}><Tags size={29} color="#c13d00" strokeWidth={2} /></span><span style={{ ...petit, lineHeight: 1.45 }}>Carrelages Marie<br /><span style={{ color: C.gris, fontWeight: 400 }}>Remise inhabituelle · 12 %</span></span><span style={{ marginLeft: "auto", color: C.gris, fontSize: 21 }}>4 060 €</span></div></Fiche>
-  <Fiche x={1262} y={832} w={600} h={128} r={1}><div style={{ display: "flex", gap: 22, padding: "26px 30px" }}><span style={{ width: 62, height: 62, borderRadius: 16, background: C.orange, display: "grid", placeItems: "center" }}><BookOpen size={29} color="#fff" strokeWidth={2} /></span><span style={{ ...petit, lineHeight: 1.45 }}>Visite du 12 décembre<br /><span style={{ color: C.gris, fontWeight: 400 }}>8 réserves, 3 photos</span></span><span style={{ marginLeft: "auto", color: C.gris, fontSize: 21 }}>10 h</span></div></Fiche>
+  <Fiche x={-16} y={84} w={590} h={278} r={2} flou={1.6} o={0.94}><div style={{ padding: "26px 34px", display: "flex", alignItems: "center", gap: 14, color: C.gris, fontSize: 24, borderBottom: `1.5px solid ${C.filet}` }}><Search size={22} />Stock du dépôt</div>{["Ciment 35 kg", "Tôle ondulée 3 m", "Tube PVC 100"].map((a) => <div key={a} style={{ ...petit, padding: "22px 34px 0" }}>{a}</div>)}</Fiche>
+  <Fiche x={1330} y={88} w={560} h={130} r={-2} flou={1.2}><div style={{ ...petit, lineHeight: 1.45, padding: "28px 34px" }}>Carrelages Marie<br /><span style={{ color: C.gris, fontWeight: 400 }}>Remise inhabituelle</span></div></Fiche>
+  <Fiche x={1320} y={836} w={540} h={130} r={1}><div style={{ ...petit, lineHeight: 1.45, padding: "28px 34px" }}>Visite du 12 décembre<br /><span style={{ color: C.gris, fontWeight: 400 }}>8 réserves, 3 photos</span></div></Fiche>
   <Fiche x={690} y={940} w={420} h={170} r={-3} flou={2.5} o={0.95}><div style={{ ...petit, padding: "26px 30px", lineHeight: 1.5 }}>PC Pôle enfance<br /><span style={{ color: C.gris, fontWeight: 400 }}>Instruction · 21 janv.</span></div></Fiche>
-  <Onglet x={668} y={62} w={372} t="Devis · 42 réf." i={ReceiptText} r={-4} /><Onglet x={1510} y={362} w={352} t="Conteneur reçu" i={Truck} r={3} ton="clair" /><Onglet x={1428} y={462} w={430} t="Phase non validée" i={Ruler} r={-4} ton="rouge" /><Onglet x={36} y={652} w={396} t="Tarifs par client" i={Tags} r={1} ton="clair" /><Onglet x={150} y={766} w={424} t="Stock à vérifier" i={Warehouse} r={-3} ton="rouge" /><Onglet x={506} y={884} w={400} t="Pièces à fournir" i={Stamp} r={2} /><Onglet x={980} y={778} w={392} t="Montant à vérifier" i={Banknote} r={9} flou={4} />
-  <ToucheNoire x={250} y={474} taille={112} icone={Calculator} flou={3} o={0.9} /><ToucheNoire x={384} y={470} taille={112} icone={FileText} flou={3} o={0.9} r={2} /><ToucheNoire x={1144} y={618} taille={150} r={-9} icone={ShoppingCart} flou={2} /><ToucheNoire x={1322} y={582} taille={150} r={-9} icone={Stamp} />
+  <Onglet x={668} y={62} w={372} t="Devis · 42 réf." i={ReceiptText} r={-4} /><Onglet x={1510} y={362} w={352} t="Conteneur reçu" i={Truck} r={3} ton="clair" /><Onglet x={1428} y={462} w={430} t="Phase non validée" i={Ruler} r={-4} ton="rouge" /><Onglet x={36} y={652} w={396} t="Tarifs par client" i={Tags} r={1} ton="clair" /><Onglet x={150} y={766} w={424} t="Stock à vérifier" i={Warehouse} r={-3} ton="rouge" /><Onglet x={506} y={884} w={400} t="Pièces à fournir" i={Stamp} r={2} /><Onglet x={940} y={800} w={392} t="Montant à vérifier" i={Banknote} r={9} flou={4} />
+  <ToucheNoire x={250} y={474} taille={112} icone={Calculator} flou={3} o={0.9} /><ToucheNoire x={384} y={470} taille={112} icone={FileText} flou={3} o={0.9} r={2} /><ToucheNoire x={1170} y={650} taille={150} r={-9} icone={ShoppingCart} flou={2} /><ToucheNoire x={1348} y={612} taille={150} r={-9} icone={Stamp} />
   {/* les plus proches de la caméra */}<Onglet x={-150} y={940} w={620} h={132} r={-6} flou={18} ton="vif" /><Onglet x={1650} y={560} w={520} h={120} r={5} flou={16} ton="clair" /><Onglet x={980} y={-70} w={430} h={110} r={3} flou={15} ton="rouge" />
   <div style={{ ...milieu, ...txt, fontSize: 150, fontWeight: 540, letterSpacing: "-0.05em", color: C.blanc, textShadow: "0 0 60px rgba(0,0,0,.7)" }}>Votre métier</div>
 </>);
@@ -52,26 +52,26 @@ const Quatre = () => (<><Matiere nuit zoom={1.7} dx={-90} dy={-60} /><Mentions a
   <div style={{ position: "absolute", left: -260, top: -159, width: 1800, height: 1400, background: "radial-gradient(closest-side,rgba(253,93,0,.42),rgba(226,64,0,.24) 22%,rgba(150,34,0,.11) 48%,rgba(60,12,0,.04) 74%,transparent)" }} /><Grain force={0.16} /><SymboleMatiere x={640} y={541} taille={124} zoom={0.34} dx={-300} />
   <div style={{ position: "absolute", left: 728, top: 541, transform: "translateY(-54%)", ...txt, fontSize: 88, color: C.blanc }}>se règle sur vous.</div></>);
 
-/* 5 · d'après acme 5,4 s : la grille, le symbole au trait au centre ; les cases portent les modules, et quelques-unes s'ouvrent déjà sur la matière. */
+/* 5 · d'après acme 5,4 s : la grille, le symbole au trait au centre ; les cases portent les modules, en gris ; une seule s'ouvre sur la matière, celle du métier : elle devient la pastille « Comptoir » du plan suivant. */
 const HAUT = [["Comptabilité", "Ventes", "Achats", "Stock", "Boîte de réception"], ["Recouvrement", "Clients", "Banque", "Paiements", "Encaissements"]];
-const BAS = [["Interventions", "Chantiers", "Trésorerie", "Documents", "Immobilisations"], ["Reprise des données", "", "Assistant", "", "Journal d’activité"]];
+const BAS = [["Interventions", "Chantiers", "Trésorerie", "Documents", "Immobilisations"], ["Reprise des données", "Comptoir", "Assistant", "", "Journal d’activité"]];
 const Cinq = () => {
-  const X = [276, 650, 858, 1067, 1276, 1646], h = 398, y0 = 541 - h / 2, y1 = 541 + h / 2, Y = [y0 - 348, y0 - 174, y1, y1 + 180], HT = [174, 174, 180, 180], LIT = [[1, 0], [3, 0], [4, 1], [0, 2], [2, 2], [4, 3]], lit = (i: number, j: number) => LIT.some(([a, b]) => a === i && b === j);
+  const X = [276, 650, 858, 1067, 1276, 1646], h = 398, y0 = 541 - h / 2, y1 = 541 + h / 2, Y = [y0 - 348, y0 - 174, y1, y1 + 180], HT = [174, 174, 180, 180], LIT = [[1, 3]], lit = (i: number, j: number) => LIT.some(([a, b]) => a === i && b === j);
   const etoile = (x: number, y: number) => <path key={`${x}${y}`} d={`M${x} ${y - 17} Q${x} ${y} ${x + 17} ${y} Q${x} ${y} ${x} ${y + 17} Q${x} ${y} ${x - 17} ${y} Q${x} ${y} ${x} ${y - 17}Z`} fill="#8f8c93" stroke="#8f8c93" strokeWidth={2} />;
   return (<><AbsoluteFill style={{ background: C.blanc }} />
     <div style={{ position: "absolute", left: 276, width: 1370, top: 0, height: y0, background: C.cellule }} /><div style={{ position: "absolute", left: 276, width: 1370, top: y1, bottom: 0, background: C.cellule }} />
     <div style={{ position: "absolute", left: 0, width: 276, top: y0, height: h, background: C.cellule }} /><div style={{ position: "absolute", left: 1646, right: 0, top: y0, height: h, background: C.cellule }} />
-    <AbsoluteFill style={{ clipPath: `path("${LIT.map(([i, j]) => `M${X[i]} ${Y[j]}H${X[i + 1]}V${Y[j] + HT[j]}H${X[i]}Z`).join("")}M0 ${y0}H114V541H0ZM1811 541H1920V${y1}H1811Z")` }}><Matiere /></AbsoluteFill>
+    <AbsoluteFill style={{ clipPath: `path("${LIT.map(([i, j]) => `M${X[i]} ${Y[j]}H${X[i + 1]}V${Y[j] + HT[j]}H${X[i]}Z`).join("")}")` }}><Matiere zoom={1.5} dx={420} dy={330} /></AbsoluteFill>
     <svg width={1920} height={1080} style={plein} stroke="#c5c2c8" strokeWidth={1.8} fill="none"><path d={X.map((x) => `M${x} 0V${y0}M${x} ${y1}V1080`).join("") + `M276 ${y0}V${y1}M1646 ${y0}V${y1}M0 ${y0}H1920M0 ${y1}H1920M276 ${y0 - 174}H1646M276 ${y1 + 180}H1646M0 541H276M1646 541H1920M114 ${y0}V${y1}M1811 ${y0}V${y1}`} />{etoile(276, y0)}{etoile(1646, y0)}{etoile(276, y1)}{etoile(1646, y1)}</svg>
-    {[...HAUT, ...BAS].map((l, j) => l.map((n, i) => n ? <span key={n} style={{ ...txt, letterSpacing: "-0.03em", position: "absolute", left: X[i] + 24, top: Y[j] + 24, fontSize: 30, fontWeight: lit(i, j) ? 520 : 380, color: lit(i, j) ? "#fff" : C.gris }}>{n}</span> : null))}
+    {[...HAUT, ...BAS].map((l, j) => l.map((n, i) => n ? <span key={n} style={{ ...txt, letterSpacing: "-0.03em", position: "absolute", left: X[i] + 24, top: Y[j] + 24, fontSize: 30, fontWeight: lit(i, j) ? 520 : 380, color: lit(i, j) ? "#fff" : "#a5a1a9" }}>{n}</span> : null))}
     <div style={{ position: "absolute", left: 276, width: 1370, top: y0, height: h, ...txt, fontSize: 76, color: C.encre, display: "grid", gridTemplateColumns: "1fr 236px 1fr", alignItems: "center" }}><span style={{ textAlign: "right" }}>Votre métier</span><Symbole taille={112} couleur={C.encre} trait={3.2} style={{ margin: "0 auto" }} /><span>Votre logiciel</span></div>
   </>);
 };
 
 /* 6 · d'après acme 7,5 s : les cercles et les pastilles ; celles du métier sont dans la matière, celles du premier plan sont floues. */
 const Pilule: React.FC<{ a: number; r: number; n: string; icone: LucideIcon; metier?: boolean; k?: number; flou?: number }> = ({ a, r, n, icone: I, metier, k = 1, flou }) => (
-  <div style={{ ...txt, letterSpacing: "-0.03em", position: "absolute", left: 960 + r * Math.cos((a * Math.PI) / 180), top: 541 + r * Math.sin((a * Math.PI) / 180), transform: `translate(-50%,-50%) scale(${k})`, filter: flou ? `blur(${flou}px)` : undefined, height: 94, borderRadius: 47, boxSizing: "border-box", border: metier ? undefined : "2px solid #dedbe0", overflow: "hidden", background: C.blanc, boxShadow: metier ? "0 22px 44px rgba(240,80,10,.28)" : "0 16px 34px rgba(40,20,30,.07)", display: "flex", alignItems: "center", gap: 20, padding: "0 36px 0 14px", fontSize: 34, fontWeight: metier ? 500 : 400, color: metier ? "#fff" : C.encre }}>
-    {metier ? <Matiere zoom={2.6} dx={-60 - a / 4} grain={0.26} /> : null}<span style={{ position: "relative", width: 64, height: 64, borderRadius: 64, background: metier ? "#fff" : C.encre, display: "grid", placeItems: "center" }}><I size={34} strokeWidth={1.8} color={metier ? C.orange : "#fff"} /></span><span style={{ position: "relative" }}>{n}</span></div>
+  <div style={{ ...txt, letterSpacing: "-0.03em", position: "absolute", left: 960 + r * Math.cos((a * Math.PI) / 180), top: 541 + r * Math.sin((a * Math.PI) / 180), transform: `translate(-50%,-50%) scale(${k})`, filter: flou ? `blur(${flou}px)` : undefined, height: 94, borderRadius: 47, boxSizing: "border-box", border: metier ? undefined : "2px solid #dedbe0", overflow: "hidden", background: C.blanc, boxShadow: metier ? "0 22px 44px rgba(240,80,10,.28)" : "0 16px 34px rgba(40,20,30,.07)", display: "flex", alignItems: "center", gap: 18, padding: "0 38px 0 32px", fontSize: 34, fontWeight: metier ? 500 : 400, color: metier ? "#fff" : "#a5a1a9" }}>
+    {metier ? <Matiere zoom={2.6} dx={-60 - a / 4} grain={0.26} /> : null}<I size={36} strokeWidth={1.8} style={{ position: "relative" }} /><span style={{ position: "relative" }}>{n}</span></div>
 );
 const Six = () => (<><AbsoluteFill style={{ background: C.blanc }} /><div style={{ position: "absolute", left: 960 - 850, top: 541 - 850, width: 1700, height: 1700, borderRadius: 900, background: "radial-gradient(closest-side,rgba(253,140,80,.34),rgba(251,180,142,.20) 34%,rgba(253,238,228,.5) 62%,transparent)" }} />
   <svg width={1920} height={1080} style={plein} fill="none" strokeWidth={2}>{[211, 368, 527, 688, 850, 1012].map((r, i) => <circle key={r} cx={960} cy={541} r={r} stroke={["#f3d9cc", "#ecd3c8", "#e2cdc5", "#d6c8c4", "#cbc3c4", "#c0bcc0"][i]} />)}</svg>
@@ -89,25 +89,27 @@ const Huit = () => (<><Matiere /><Champ s={1.3} x={-5} y={-126} saisie="Commerce
 /* 9 · d'après zapier 7,9 s : la caméra est sur le champ, le bouton blanc s'ouvre, la flèche clique. */
 const Neuf = () => (<><Matiere zoom={1.5} dx={-120} dy={40} /><Champ s={2.61} x={-1333} y={-724} saisie="Commerce de gros et quincaillerie" bouton={1} flou={1} /><Fleche x={1470} y={596} taille={176} r={20} /></>);
 
-/* 10 · d'après hercules 6,2 à 6,5 s : le champ est devenu une carte, le logiciel s'ouvre derrière et se remplit. */
-const Papier = () => (<><AbsoluteFill style={{ background: "#f4f0f3" }} /><Grille pas={96} x={20} y={12} couleur="#e9e4e8" /></>);
-const Dix = () => (<><Papier /><Vue s={1.06} x={430} y={96}><Logiciel sansMenu /></Vue>
-  <div style={{ position: "absolute", left: 104, top: 236, width: 640, height: 640, borderRadius: 30, background: "#fff", boxShadow: "0 0 0 1.5px #e4e1e6, 0 50px 110px rgba(70,30,20,.20)", ...txt, letterSpacing: "-0.028em", color: C.encre }}>
-    <div style={{ position: "absolute", right: 30, top: 30, width: 400, height: 116, borderRadius: 22, overflow: "hidden" }}><Matiere zoom={2.2} dx={-60} grain={0.26} /><div style={{ ...plein, padding: "17px 26px", fontSize: 33, lineHeight: 1.24, fontWeight: 500, color: "#fff" }}>Commerce de gros<br />et quincaillerie</div></div>
-    {["Comptoir et devis aux artisans", "Arrivages et achats fournisseurs", "Tarifs par client", "Stock de milliers de références"].map((n, i) => <div key={n} style={{ position: "absolute", left: 30, right: 30, top: 176 + i * 86, height: 74, borderRadius: 16, border: `1.5px solid ${C.filet}`, background: "#fdfbfd", display: "flex", alignItems: "center", gap: 18, padding: "0 24px", fontSize: 29, fontWeight: 460, opacity: [1, 1, 1, 0.4][i] }}><Coche taille={34} fait={i < 2} pale={i === 3} />{n}</div>)}
-    <div style={{ position: "absolute", left: 30, right: 30, bottom: 28, height: 68, borderRadius: 16, border: `1.5px solid ${C.filet}`, display: "flex", alignItems: "center", padding: "0 24px", fontSize: 25, color: "#a29da6" }}>Omega y ajoute ce que votre métier demande.</div>
-  </div><Fleche x={656} y={826} taille={84} r={-8} /></>);
-/* 11 · d'après hercules 7,4 s : sans coupe, la caméra est sur la première carte ; le chiffre finit de monter. */
-const Onze = () => (<><Papier /><Vue s={1.72} x={-1536} y={7}><Logiciel /></Vue></>);
-/* 12 · d'après hercules 8,4 s : elle descend sur la suivante. */
-const Douze = () => (<><Papier /><Vue s={1.72} x={-1536} y={-690}><Logiciel /></Vue></>);
+/* ———— Les cartes. Une carte, une chose à lire. Le métier choisi est une ligne de matière qui dépasse : elle reste, le reste change autour. ———— */
+const X0 = (1920 - LC) / 2;
+const Pres: React.FC<{ s?: number; children: React.ReactNode }> = ({ s = 1.16, children }) => <Vue s={s} x={960 * (1 - s)} y={540 * (1 - s)}>{children}</Vue>;
+const EnTete: React.FC<{ t?: number }> = ({ t = 0 }) => <Case h={HL * 1.12}><Symbole taille={20 * K} couleur="#fff" style={{ margin: `0 ${-2 * K}px` }} /><span style={{ display: "flex", alignItems: "center", gap: "0.24em", flex: 1 }}>Omega pour<Roule t={t} h={HL} flou={0.05} style={{ flex: 1 }} a={GROS.pour} b={ARCHI.pour} /></span></Case>;
+const Reglage: React.FC<{ etats: (0 | 1 | 2)[]; t?: number[]; titre?: number }> = ({ etats, t = [0, 0, 0], titre }) => (<><EnTete t={titre} />
+  {etats.map((e, i) => <LigneCarte key={i} filet={i > 0} ton={e === 1 ? "noir" : e === 2 ? "gris" : "clair"}><Signe etat={e} /><Roule t={t[i]} h={HL - 4} flou={0.05} style={{ flex: 1 }} a={GROS.reglages[i]} b={ARCHI.reglages[i]} /></LigneCarte>)}</>);
+/** Le résultat : une tâche, un chiffre. D'après 21st.dev 7498 (libellé gris de 18, chiffre de 48 en gras dessous) ; le chiffre est agrandi : c'est la seule chose à lire. */
+const Resultat: React.FC<{ m: Metier }> = ({ m: { fait: [I, nom, h, n, suite] } }) => <div style={{ padding: `${20 * K}px ${20 * K}px ${22 * K}px` }}>
+  <div style={{ display: "flex", alignItems: "center", gap: 10 * K, color: C.gris, fontSize: 13 * K }}><I size={17 * K} strokeWidth={1.7} />{nom}<span style={{ marginLeft: "auto", color: "#b9b5be" }}>{h}</span></div>
+  <div style={{ display: "flex", alignItems: "baseline", gap: 7 * K, marginTop: 14 * K, fontSize: 20 * K, fontWeight: 460, letterSpacing: "-0.045em" }}><MotMatiere taille={92 * K}>{n}</MotMatiere>{suite}</div></div>;
 
-/* 13 · d'après hercules 2,4 s (le mot dans sa pastille) et granola 2,0 s (le contenu du bloc roule) : le métier change, chaque mot roule dans sa case, de gauche à droite. */
-const vague = (front: number) => (x: number, y: number) => { const t = (front - x - (y % 170) * 0.5) / 640; return t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t); };
-const Treize = () => (<><Papier /><Vue s={0.94} x={(1920 - LW * 0.94) / 2} y={262}><Logiciel t={vague(1230)} /></Vue>
-  <div style={{ position: "absolute", left: 0, right: 0, top: 86, height: 112, display: "flex", justifyContent: "center", alignItems: "center", gap: 26, ...txt, fontSize: 76, fontWeight: 460, color: C.encre }}>Omega pour<span style={{ position: "relative", width: 740, height: 112, overflow: "hidden", borderRadius: 20 }}><Matiere zoom={1.7} dx={-120} grain={0.28} /><Roule t={0.85} h={112} flou={0.05} style={{ position: "absolute", left: 0, right: 0, top: 0, color: "#fff", fontWeight: 500 }} a={<span style={{ width: "100%", textAlign: "center" }}>le commerce de gros</span>} b={<span style={{ width: "100%", textAlign: "center" }}>les architectes</span>} /></span></div></>);
-/* 14 · d'après hercules 6,6 s (le logiciel en plein cadre, la caméra avance) et acme 11,7 s (la case pêche et ses équerres) : le même écran, réglé pour les architectes. */
-const Quatorze = () => (<><Papier /><Vue s={1.18} x={-338} y={-8}><Logiciel t={() => 1} /></Vue></>);
+/* 10 · d'après hercules 6,2 s (le champ devient une carte) et 21st.dev 28339 : trois métiers, un choisi. */
+const Dix = () => (<><Jour /><Pres><Carte x={X0} y={(1080 - 3 * HL) / 2}><Case><Rond choisi />{GROS.nom}</Case><LigneCarte><Rond />BTP</LigneCarte><LigneCarte filet><Rond />{ARCHI.nom}</LigneCarte></Carte></Pres><Fleche x={1560} y={356} taille={112} r={-8} /></>);
+/* 11 · d'après hercules 6,6 s (les tâches se cochent) et 21st.dev 28423 : la ligne choisie est montée en tête, les réglages se font dessous. */
+const Onze = () => (<><Jour dx={-60} dy={-40} /><Pres><Carte x={X0} y={224}><Reglage etats={[2, 1, 0]} /></Carte></Pres></>);
+/* 12 · d'après hercules 7,4 à 8,4 s : sans coupe, la caméra descend de la carte des réglages à la suivante ; un chiffre. */
+const Douze = () => (<><Jour dx={-120} dy={-90} /><Vue s={1.08} x={-77} y={-790}><Carte x={X0} y={224} flou={5} o={0.75}><Reglage etats={[2, 2, 2]} /></Carte><Carte x={X0} y={920}><Resultat m={GROS} /></Carte></Vue></>);
+/* 13 · d'après granola 2,0 s (le contenu du bloc roule) : la carte ne bouge pas ; le métier roule dans sa case, puis chaque réglage à son tour. */
+const Treize = () => (<><Jour dx={-60} dy={-40} /><Pres><Carte x={X0} y={224}><Reglage etats={[2, 1, 0]} titre={1} t={[1, 0.86, 0]} /></Carte></Pres></>);
+/* 14 · d'après hercules 7,4 s, plus près : le même mouvement, l'autre métier. */
+const Quatorze = () => (<><Jour dx={-120} dy={-90} /><Vue s={1.08} x={-77} y={-790}><Carte x={X0} y={224} flou={5} o={0.75}><Reglage etats={[2, 2, 2]} titre={1} t={[1, 1, 1]} /></Carte><Carte x={X0} y={920}><Resultat m={ARCHI} /></Carte></Vue></>);
 
 /* 15 · d'après zapier 17,3 s : la liste du début revient sur la matière et se barre ligne par ligne. */
 const Quinze = () => { const L = [["Faire le devis du comptoir", 1], ["Appliquer les tarifs du client", 1], ["Pointer le conteneur", 1], ["Facturer la phase validée", 0.62], ["Rédiger le compte rendu", 0]] as [string, number][]; return (<><Matiere />

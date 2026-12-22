@@ -1,21 +1,8 @@
-import { Banknote, BookOpen, Calculator, FolderOpen, Landmark, LucideIcon, ReceiptText, Ruler, ShoppingCart, Stamp, Store, Tags, Truck, Warehouse } from "lucide-react";
+import { Banknote, BookOpen, LucideIcon, Ruler, Store, Tags, Truck } from "lucide-react";
 
-/** Les données des deux métiers : page Métiers d'omegaai.fr (`components/metiers/textes.ts`), recopiées sans rien ajouter. */
-/** nom, pièce, montant, reste, statut, à voir */
-export type Ligne = [string, string, string, string, string, boolean?];
-export type Metier = {
-  nom: string; pour: string; titre: string; filtre: string; cols: string[]; lignes: Ligne[]; plus: [LucideIcon, string][]; regard: string; voir: string; valider: string;
-  /** carte du haut : libellé, chiffre, suite, puis heure, nom, état, en couleur */ a: { nom: string; chiffre: string; suite: string; lignes: [string, string, string, boolean?][] };
-  /** carte du bas : nom, part, note, à voir */ b: { nom: string; suite: string; lignes: [string, number, string, boolean?][] };
-};
-export const GROS: Metier = { nom: "Commerce de gros", pour: "le commerce de gros", titre: "Devis du comptoir", filtre: "Tous les artisans", cols: ["Client", "Montant", "Remise", "Statut"], plus: [[Store, "Comptoir"], [Truck, "Arrivages"], [Tags, "Tarifs par client"]], regard: "Deux devis demandent un regard.", voir: "Voir les 2 devis", valider: "Envoyer les devis",
-  lignes: [["Menuiserie Laurent", "Devis · 42 réf.", "3 180 €", "8 %", "Prêt"], ["Plomberie Ramos", "Devis · 17 réf.", "1 240 €", "5 %", "Prêt"], ["Joseph Bâtiment", "Devis · 64 réf.", "7 920 €", "10 %", "Stock à vérifier", true], ["Électricité Hugues", "Devis · 23 réf.", "2 310 €", "5 %", "Prêt"], ["Carrelages Marie", "Devis · 31 réf.", "4 060 €", "12 %", "Remise inhabituelle", true], ["Terrassement Marc", "Devis · 9 réf.", "980 €", "3 %", "Prêt"], ["Atelier Rosier", "Devis · 12 réf.", "1 560 €", "5 %", "Prêt"], ["Bâti Services", "Devis · 28 réf.", "3 740 €", "8 %", "Prêt"]],
-  a: { nom: "Arrivages", chiffre: "312", suite: "lignes pointées", lignes: [["8 h", "Conteneur", "Reçu"], ["9 h", "2 écarts", "Signalés au fournisseur", true], ["10 h", "Stock", "À jour"]] },
-  b: { nom: "Stock", suite: "Référence par référence", lignes: [["Ciment 35 kg", 72, "120 sacs"], ["Tôle ondulée 3 m", 18, "À recommander", true], ["Tube PVC 100", 55, "86 barres"], ["Vis inox 5×50", 34, "Arrive jeudi"]] } };
-export const ARCHI: Metier = { nom: "Architectes", pour: "les architectes", titre: "Honoraires de décembre", filtre: "Tous les projets", cols: ["Projet", "Honoraires", "Reste dû", "Statut"], plus: [[Ruler, "Phases"], [BookOpen, "Visites de chantier"], [Stamp, "Permis"]], regard: "Deux factures demandent un regard.", voir: "Voir les 2 factures", valider: "Envoyer les factures",
-  lignes: [["Pôle enfance", "APD · validée", "12 400 €", "12 400 €", "Prête"], ["Maison Lemoine", "PC · déposé", "6 800 €", "3 400 €", "Prête"], ["Groupe scolaire", "DCE · en cours", "21 600 €", "21 600 €", "Phase non validée", true], ["Villa Bellevue", "APS · validée", "4 200 €", "4 200 €", "Prête"], ["Clôture Martin", "DP · accordée", "1 100 €", "1 100 €", "Montant à vérifier", true], ["Immeuble Les Alizés", "Esquisse · validée", "3 900 €", "3 900 €", "Prête"], ["Extension Rolland", "APS · validée", "2 700 €", "1 350 €", "Prête"], ["Surélévation Dubois", "PC · déposé", "5 300 €", "5 300 €", "Prête"]],
-  a: { nom: "Visite de chantier", chiffre: "8", suite: "réserves, 3 photos", lignes: [["9 h", "Visite du 12 décembre", "Dictée · 6 min"], ["10 h", "Compte rendu", "Prêt", true], ["11 h", "Entreprises", "Envoyé"]] },
-  b: { nom: "Calendrier des permis", suite: "Chaque délai", lignes: [["PC Pôle enfance", 64, "Instruction · 21 janv."], ["PCMI Maison Lemoine", 86, "Pièces à fournir", true], ["DP Clôture Martin", 100, "Accord tacite"], ["PC Surélévation Dubois", 22, "Déposé · 2 déc."]] } };
-export const MENU: [LucideIcon, string][] = [[ReceiptText, "Ventes"], [ShoppingCart, "Achats"], [Warehouse, "Stock"], [Landmark, "Banque"], [Banknote, "Trésorerie"], [Calculator, "Comptabilité"], [FolderOpen, "Documents"]];
+/** Les données des deux métiers : page Métiers d'omegaai.fr (`components/metiers/textes.ts`). Trois lignes par carte, une seule chose à lire. */
+export type Metier = { nom: string; pour: string; reglages: [string, string, string]; /** ce qu'on lit une fois le réglage fait : tâche, heure, chiffre, suite */ fait: [LucideIcon, string, string, string, string] };
+export const GROS: Metier = { nom: "Commerce de gros et quincaillerie", pour: "le commerce de gros", reglages: ["Comptoir et devis aux artisans", "Arrivages et achats fournisseurs", "Tarifs par client"], fait: [Truck, "Conteneur reçu", "8 h", "312", "lignes pointées"] };
+export const ARCHI: Metier = { nom: "Architectes", pour: "les architectes", reglages: ["Honoraires facturés par phase", "Visite de chantier dictée", "Calendrier des permis"], fait: [BookOpen, "Compte rendu prêt", "10 h", "8", "réserves, 3 photos"] };
 /** Les tâches des deux métiers : la liste ouvre le film et revient barrée à la fin. */
 export const TACHES: [LucideIcon, string][] = [[Store, "Faire le devis du comptoir"], [Tags, "Appliquer les tarifs du client"], [Truck, "Pointer le conteneur"], [Ruler, "Facturer la phase validée"], [BookOpen, "Rédiger le compte rendu"], [Banknote, "Relancer les impayés"]];
