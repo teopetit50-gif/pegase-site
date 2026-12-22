@@ -3,7 +3,7 @@
 Rien n'est imité. La feuille de style est celle du site
 (components/accueil-sx/sx.css), les icônes sont lues dans ses composants
 (components/accueil-sx/gen/*.tsx), sauf trois (icones-en-plus.html). Si l'accueil change, relancer rendre.mjs."""
-import pathlib, re
+import os, pathlib, re
 ICI = pathlib.Path(__file__).resolve().parent
 GEN = ICI / "../../components/accueil-sx/gen"
 
@@ -22,11 +22,14 @@ COCHE = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="cur
 def en_html(jsx):
     return re.sub(r'(\w+)=\{"([^"]*)"\}', lambda a: (a[1] if a[1] == "viewBox" else re.sub("[A-Z]", lambda x: "-" + x[0].lower(), a[1])) + f'="{a[2]}"', jsx)
 BULLE = en_html(re.search(r"platform-ask-ai.*?(<svg.*?</svg>)", (GEN / "SxFiche.tsx").read_text(encoding="utf8"), re.S)[1])
+# la personne qui explique : VISAGE=chemin/de/la/photo. Sans photo, le carré n'est pas dessiné.
+VISAGE = os.environ.get("VISAGE") and pathlib.Path(os.environ["VISAGE"]).resolve().as_uri()
 CURSEUR = en_html(re.search(r'"ft-cursor.*?(<svg.*?</svg>)', (GEN / "SxAgents.tsx").read_text(encoding="utf8"), re.S)[1])
 
 def icone(m):
     if m[1] == "curseur": return f'<span class="ft-cursor">{CURSEUR}<b>Vous</b></span>'
     if m[1] == "curseur-seul": return f'<span class="ft-cursor">{CURSEUR}</span>'
+    if m[1] == "facecam": return f'<span class="facecam"><img src="{VISAGE}" alt=""></span>' if VISAGE else ""
     if m[1] == "etoile": return ETOILE
     if m[1] == "coche": return COCHE
     if m[1] == "cc": return '<span class="st">ST</span>'

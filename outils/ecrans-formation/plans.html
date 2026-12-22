@@ -35,6 +35,7 @@
     <div>
       <div class="lecteur"><span class="film"><img src="vues/relances.webp" alt=""></span><span class="curseur">{{curseur-seul}}</span>
         <p class="sous-titre">Un litige en cours. Un délai accordé au téléphone.</p>
+        {{facecam}}
         <div class="commandes">{{pause-bold 15}}<u><i></i></u>{{volume-loud-bold 16}}{{subtitles-bold 16}}{{full-screen-outline 15}}</div></div>
       <div class="sous-lecteur"><h2>Un client conteste sa facture</h2><span class="bouton">Précédente</span><span class="bouton noir">Leçon suivante</span></div>
       <p class="texte">Vous savez des choses qu'Omega ne sait pas : un litige en cours, un délai accordé au téléphone. Dans ce cas, modifiez le message, ou refusez la relance.</p>
@@ -82,6 +83,13 @@
     </tbody></table>
   </div>
 </ecran>
+
+<!-- ═══ 7 · PAR-DESSUS LE TABLEAU DE BORD (essai) : à photographier avec VISAGE= ═══ -->
+<section data-ecran="visite" class="platform-section"><div class="platform-illustration sb-stage"><div class="contenu visite">
+  <img class="fenetre" src="vues/tableau.webp" alt=""><span class="curseur">{{curseur-seul}}</span>
+  <p class="sous-titre">Vous lisez ici ce qu'Omega a déjà fait.</p>
+  <div class="bulle-video">{{facecam}}<div class="commandes">{{pause-bold 14}}<u><i></i></u>{{full-screen-outline 13}}</div></div>
+</div></div></section>
 
 <script>
   /* ?seul=nom : n'afficher qu'un plan, collé en haut à gauche (rendre.mjs) */

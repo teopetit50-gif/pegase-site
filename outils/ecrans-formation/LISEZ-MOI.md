@@ -30,6 +30,16 @@ fait maintenant 1440 × 900, et la fenêtre garde la taille qu'elle a sur
 l'accueil. Les vignettes dessinées à la main sont remplacées par de **vraies
 captures** des panneaux de l'accueil (`vues.mjs`).
 
+**Sixième passage, en cours : un visage.** Teo veut une petite vidéo de la
+personne qui explique, dans un carré posé **sur** l'écran. La place est prête
+dans la leçon, et sur un tableau de bord entier (écran `visite`) :
+
+    VISAGE=chemin/de/la/photo.jpg SORTIE=/un/dossier/ailleurs node outils/ecrans-formation/rendre.mjs lecon visite
+
+Sans `VISAGE`, le carré n'est pas dessiné et `visite` n'est pas rendu. Le
+visage doit venir de Muse (Meta) ; il n'est pas encore choisi. Un visage
+fabriqué ne se présente jamais comme quelqu'un de l'équipe.
+
 Trois règles à tenir :
 
 - **Rien n'est imité.** `formation.css` charge la feuille du site

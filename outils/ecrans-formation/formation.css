@@ -91,6 +91,19 @@ body { --font-google-sans: "Google Sans"; font: 400 16px/1.5 "Google Sans", Aria
 .commandes { position: absolute; inset: auto 12px 12px; height: 34px; padding: 0 13px; display: flex; align-items: center; gap: 14px; border-radius: 8px; background: #1c1c1c; color: #fff; }
 .commandes u { flex: 1; height: 3px; background: #ffffff33; }
 .commandes u i { width: 46%; background: linear-gradient(90deg, #2d00f7, #f4001d 45%, #f06a00 80%, #f28900); }
+/* la personne qui explique, posée sur l'écran */
+.facecam { position: absolute; right: 18px; bottom: 58px; width: 126px; height: 126px; overflow: hidden; border-radius: 14px; background: #ddd; box-shadow: 0 0 0 3px #fff, 0 0 0 4px #20232214, 0 18px 34px -12px #20232280; }
+.facecam img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.visite { position: absolute; inset: 0; }
+.visite .fenetre { position: absolute; left: 92px; top: 41px; width: 1256px; border-radius: 14px; box-shadow: 0 30px 60px -30px #20232259; }
+.visite .curseur { left: 772px; top: 262px; }
+.bulle-video { position: absolute; right: 118px; bottom: 66px; width: 214px; height: 214px; overflow: hidden; border-radius: 18px; box-shadow: 0 0 0 4px #fff, 0 0 0 5px #20232217, 0 30px 60px -16px #20232299; }
+.bulle-video .facecam { inset: 0; width: auto; height: auto; border-radius: 0; box-shadow: none; }
+.bulle-video .commandes u { display: block; overflow: hidden; border-radius: 9px; }
+.bulle-video .commandes u i { display: block; height: 100%; }
+.bulle-video .commandes { inset: auto 9px 9px; height: 30px; padding: 0 11px; gap: 10px; background: #1c1c1cd9; }
+.visite .sous-titre { left: 658px; bottom: 60px; padding: 8px 14px; font-size: 14px; }
+
 .sous-lecteur { display: flex; align-items: center; gap: 8px; margin: 20px 0 10px; }
 .sous-lecteur h2 { flex: 1; font-size: 21px; line-height: 28px; }
 .texte { max-width: 600px; color: #737373; font-size: 13.5px; line-height: 21px; }
