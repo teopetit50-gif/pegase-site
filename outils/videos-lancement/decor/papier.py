@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Vidéo 3, après rame.py et feuilles.py : étalonne le papier et écrit les webp du kit.
-usage : python3 papier.py mur | suite <depli|envol> <nombre d'images> | copie <nom> …
+usage : python3 papier.py soir | mur | suite <depli|envol> <nombre d'images> | copie <nom> …
+  soir  : le bureau et les rames (soir-e0 à e4, soir-r1 à r4) dans le même papier que le mur
   mur   : mur-fond, mur-e5, mur-e6, mur-e7, mur-r6, et les cinq bandes mur-r1 à mur-r5 découpées dans e5 (elles tombent l'une après l'autre, puis e5 prend leur place)
   suite : une suite d'images à fond transparent ; le bord, granuleux parce que calculé avec peu d'échantillons, est adouci d'un demi-pixel
   copie : les autres images, telles quelles"""
@@ -12,6 +13,8 @@ def papier(i):
     P = np.asarray(i.convert("RGBA"), dtype=np.float32) / 255; c = P[..., :3]; mx = c.max(-1, keepdims=True); s = (mx - c.min(-1, keepdims=True)) / np.maximum(mx, 1e-4)
     w = 1 - np.clip((s - .34) / .2, 0, 1); w = w * w * (3 - 2 * w); y = (c * [.3, .59, .11]).sum(-1, keepdims=True); d = 1 - (1 - np.clip(y + (c - y) * .60, 0, 1)) ** 1.16
     return Image.fromarray((np.concatenate([c * (1 - w) + d * w, P[..., 3:]], -1) * 255).round().clip(0, 255).astype(np.uint8))
+def soir():
+    for q in ("e0", "e1", "e2", "e3", "e4", "r1", "r2", "r3", "r4"): papier(Image.open(R / f"soir-{q}.png")).save(K / f"soir-{q}.webp", quality=92, method=5)
 def mur():
     Image.open(R / "mur-fond.png").save(K / "mur-fond.webp", quality=90, method=5)
     for q in ("e5", "e6", "e7", "r6"): papier(Image.open(R / f"mur-{q}.png")).save(K / f"mur-{q}.webp", quality=94, method=5)
@@ -28,6 +31,7 @@ def suite(n, N):
             co = np.stack([np.where(ab > 1, pm[c] * 255 / np.maximum(ab, 1), P[..., c]) for c in range(3)], -1); i = Image.fromarray(np.concatenate([P[..., :3] * (1 - bord[..., None]) + co * bord[..., None], (P[..., 3] * (1 - bord) + ab * bord)[..., None]], -1).round().clip(0, 255).astype(np.uint8))
         i.save(K / n / f"{k:03d}.webp", quality=86, method=4)
 a = sys.argv
-if a[1] == "mur": mur()
+if a[1] == "soir": soir()
+elif a[1] == "mur": mur()
 elif a[1] == "suite": suite(a[2], int(a[3]))
 else: [Image.open(R / f"{n}.png").save(K / f"{n}.webp", quality=90, method=5) for n in a[2:]]
