@@ -1,6 +1,6 @@
 # Cinq nouvelles vidéos : les références retenues
 
-Choisies parmi les 174 vidéos du [`catalogue.md`](catalogue.md). Ce fichier se suffit : il donne pour chaque référence l'adresse, la commande, la charte mesurée, les gestes, le rythme et une histoire neuve. Le `../BRIEF.md` reste la règle commune.
+Deuxième version du 22/12/2026. Choisies parmi les 181 vidéos du [`catalogue.md`](catalogue.md). Ce fichier se suffit : il donne pour chaque référence l'adresse, la commande, la charte mesurée, les gestes, **les transitions image par image**, le rythme et une histoire neuve. Le `../BRIEF.md` reste la règle commune.
 
 | N° | Référence | Style en trois mots | Notre histoire | Note |
 |---|---|---|---|---|
@@ -8,15 +8,17 @@ Choisies parmi les 174 vidéos du [`catalogue.md`](catalogue.md). Ce fichier se 
 | 7 | [Treg](https://x.com/treg_ai/status/2128097126182010957) | nuit, points, jaune-vert | **Demandez.** : une question, le bon dossier | 9,5 |
 | 8 | [Cloudflare](https://x.com/tjcages/status/1976657115633868884) | orange, tracé, trame | **Le plan s'agrandit** : l'activité monte, le système suit | 9 |
 | 9 | [Tesseract](https://x.com/trymirage/status/2102429594804429138) | vieil écran, phosphore, photo | **Il attend** : l'ancien logiciel et son curseur | 9 |
-| 10 | [Cardinal](https://contra.com/p/sccglZNe-cardinal-ai-launch-video-motion-graphics) | papier découpé, aplats, encre | **Vingt-neuf pense-bêtes** | 8,5 |
+| 10 | [qasim.motion](https://www.instagram.com/reel/DhFiJwqNVvX/) et son modèle, [john.schnei](https://www.instagram.com/reel/DfaTo2rAh1I/) | aurore, rouge puis turquoise, métamorphose | **L'alerte** : elle devient le travail fait | 9,5 |
 
-**Réserve honnête sur la 10.** Cardinal est la plus différente de tout ce que nous avons, et ses plans de 7,7 s à 24,4 s sont au niveau des références. Le reste est en dessous : titres centrés sur beige, deux plans d'archives avec des personnes. S'en tenir à cette fenêtre. Si Teo la trouve trop simple, la remplaçante est la table de travail de `kimi_moonshot-7467` (catalogue), avec une autre histoire : celle des pense-bêtes ne s'y transpose pas telle quelle.
+**Ce qui change depuis la première version.** La 10 était Cardinal (papier découpé). Teo a signalé le compte Instagram `qasim.motion` : son film pour Perplexity prend la place. Les numéros 6 à 9 et leurs histoires ne bougent pas ; chacune gagne son relevé de transitions.
 
-**Comment les mesures ont été prises.** Couleurs : images extraites de la vidéo, converties en bt709 (sauf Treg, livrée en pleine échelle bt601), puis couleurs dominantes ; à quatre unités près. Rayons et tailles : en pixels, sur des extraits à l'échelle 1920×1080. Ombres : estimées à l'œil. Polices : les équivalents libres ont été affichés à côté de l'original ; les noms d'origine ne sont pas connus. Ruptures : changements brusques d'une image à l'autre, coupes et transitions très rapides confondues. **Tempo : calculé sur le signal, non écouté** ; deux valeurs quand le calcul hésite. La lecture en continu n'a pas été regardée.
+**À savoir sur la 10.** Le film de `qasim.motion` est une reprise presque plan pour plan de celui de `john.schnei`, qu'il cite dans sa légende. L'original est mieux fini (vrai 1920×1080, titres, anneau d'icônes, logo). **Travailler sur l'original, et prendre à `qasim.motion` son flou de mouvement.** Raison de plus pour ne reprendre ni les textes, ni les plans tels quels : deux films se ressemblent déjà.
+
+**Comment les mesures ont été prises.** Couleurs : images extraites de la vidéo, converties en bt709 (sauf Treg, livrée en pleine échelle bt601), puis couleurs dominantes ; à cinq unités près. Rayons et tailles : en pixels, sur des extraits à l'échelle 1920×1080. Ombres : estimées à l'œil. Polices : les équivalents libres ont été affichés à côté de l'original ; les noms d'origine ne sont pas connus. Ruptures : changements brusques d'une image à l'autre, coupes et transitions très rapides confondues. **Tempo : calculé sur le signal, non écouté** ; deux valeurs quand le calcul hésite. La lecture en continu n'a pas été regardée. **Transitions** : lues image par image sur les numéros d'images de la source ; les courbes sont déduites de l'écart entre images successives.
 
 ## Préparer le travail
 
-Les cinq commandes ont été rejouées le 22/12/2026 : quatre fichiers en 1920×1080, le cinquième en 2000×1124.
+Toutes ces commandes ont fonctionné le 22/12/2026. Fichiers en 1920×1080, sauf la reprise de `qasim.motion` (1916×1080).
 
 ```bash
 pip install -q --break-system-packages yt-dlp
@@ -26,18 +28,20 @@ yt-dlp -N 8 -f "$F" --merge-output-format mp4 -o "$R/ref6.mp4" https://x.com/jer
 yt-dlp -N 8 -f "$F" --merge-output-format mp4 -o "$R/ref7.mp4" https://x.com/treg_ai/status/2128097126182010957
 yt-dlp -N 8 -f "$F" --merge-output-format mp4 -o "$R/ref8.mp4" https://x.com/tjcages/status/1976657115633868884
 yt-dlp -N 8 -f "$F" --merge-output-format mp4 -o "$R/ref9.mp4" https://x.com/trymirage/status/2102429594804429138
-curl -L -o "$R/ref10.mp4" "https://media.contra.com/video/upload/fl_progressive/q_auto:best,w_2000/bttcxythronz5kzsxhxs.mp4"
+yt-dlp -f "bv*+ba/b" --merge-output-format mp4 -o "$R/ref10.mp4" https://www.instagram.com/reel/DfaTo2rAh1I/     # l'original
+yt-dlp -f "bv*+ba/b" --merge-output-format mp4 -o "$R/ref10-qasim.mp4" https://www.instagram.com/reel/DhFiJwqNVvX/   # la reprise
+# Instagram limite les accès sans compte : si « rate-limit » s'affiche, attendre quelques minutes, ne pas insister
 
 # planches horodatées (2 images par seconde), pour N = 6 à 10
 N=6; ffmpeg -v error -y -i "$R/ref$N.mp4" -vf "fps=2,scale=480:-2,drawtext=text='%{pts\:hms}':x=6:y=6:fontsize=16:fontcolor=yellow:box=1:boxcolor=black@0.6,tile=4x6:padding=4" "$R/planche-$N-%02d.jpg"
-# un passage à 10 images par seconde (ici de 17 s à 22 s)
-ffmpeg -v error -y -ss 17 -t 5 -i "$R/ref$N.mp4" -vf fps=10 -q:v 3 "$R/passage-$N-%03d.jpg"
+# une transition image par image, numérotée (ici les images 453 à 470)
+A=453; B=470; ffmpeg -v error -y -i "$R/ref$N.mp4" -vf "select='between(n,$A,$B)',scale=480:-2,drawtext=text='%{n}':start_number=$A:x=6:y=6:fontsize=18:fontcolor=yellow:box=1:boxcolor=black@0.6,tile=6x3:padding=3" -fps_mode vfr -frames:v 1 "$R/transition-$N-$A.jpg"
 ```
 
 Polices libres (à placer en `.woff2` dans `kit/public/polices/`, à déclarer dans `theme.ts`) :
 
 ```bash
-npm i --no-save geist @fontsource/figtree @fontsource/instrument-serif @fontsource/instrument-sans @fontsource/schibsted-grotesk @fontsource/courier-prime @fontsource-variable/newsreader @fontsource-variable/archivo
+npm i --no-save geist @fontsource/figtree @fontsource/instrument-serif @fontsource/instrument-sans @fontsource/schibsted-grotesk @fontsource/courier-prime @fontsource/baskervville @fontsource-variable/archivo
 ```
 
 Chartes à ajouter à `CHARTES` (mêmes champs que les cinq premières ; une charte ne suffit pas, lire aussi la section de la vidéo) :
@@ -47,10 +51,33 @@ ref6:  { titre: "'Figtree', sans-serif",           accent: "#fc6428", papier: "#
 ref7:  { titre: "'Geist Pixel', monospace",        accent: "#dcfc34", papier: "#0b0b0b", haut: "#1f1f1f", bord: "#090909", tuile: "#dcfc34", badge: "#dcfc34", clic: "#dcfc34" },
 ref8:  { titre: "'Schibsted Grotesk', sans-serif", accent: "#ff4801", papier: "#fef9f4", haut: "#fffefa", bord: "#fcf6f0", tuile: "#ff4801", badge: "#0c94fc", clic: "#ff4801" },
 ref9:  { titre: "'Courier Prime', monospace",      accent: "#cbede1", papier: "#041c04", haut: "#0e130f", bord: "#050605", tuile: "#cbede1", badge: "#3098b4", clic: "#ffffff" },
-ref10: { titre: "'Newsreader', serif",             accent: "#ff5221", papier: "#ff5221", haut: "#ff5221", bord: "#ff5221", tuile: "#fee91f", badge: "#8cd6e1", clic: "#1c1c1c" },
+ref10: { titre: "'Baskervville', serif",           accent: "#0cb3b0", papier: "#050505", haut: "#052323", bord: "#050505", tuile: "#ffffff", badge: "#c95c0a", clic: "#0cb3b0" },
 ```
 
 Rappels du brief qui valent pour les cinq : 60 images par seconde, aucune marque ni logo tiers à l'écran, aucune personne, aucun fichier de la référence repris, chiffres de la démonstration publiée uniquement.
+
+## Les transitions : ce que les cinq ont en commun
+
+Relevé sur une quarantaine de passages. C'est là que se joue l'écart avec nos vidéos.
+
+1. **La coupe se cache dans la vitesse.** Le plan qui sort accélère, la coupe tombe sur son image la plus rapide, le plan qui entre arrive déjà en mouvement et ralentit. Jamais une coupe entre deux plans immobiles.
+2. **Un élément survit toujours.** Le mot, le curseur, la carte ou le fond passe d'un plan à l'autre au même endroit de l'écran. L'œil suit l'objet, il ne voit pas la coupe.
+3. **Sortie plus courte que l'entrée.** Sortie en 4 à 10 images, entrée en 12 à 20, avec 2 à 6 images de recouvrement. Le nouveau commence avant que l'ancien ait fini.
+4. **Le contenu arrive pendant que la boîte grandit encore**, jamais après.
+5. **Le flou suit la vitesse** : nul à l'arrêt, fort sur 2 à 4 images au plus rapide. Un flou posé sur un objet lent fait amateur.
+6. **La couleur change avec le sens**, sur le fond, en 8 à 10 images.
+
+| Durée relevée (30 i/s) | Dans notre rendu (60 i/s) | En temps |
+|---|---|---|
+| 3 images | 6 | 0,10 s |
+| 6 images | 12 | 0,20 s |
+| 10 images | 20 | 0,33 s |
+| 16 images | 32 | 0,53 s |
+| 24 images | 48 | 0,80 s |
+
+Départs de courbe pour Remotion, à ajuster à l'œil : sortie accélérée `Easing.bezier(0.7, 0, 0.84, 0)` ; entrée ralentie `Easing.bezier(0.16, 1, 0.3, 1)` ; déplacement complet `Easing.bezier(0.65, 0, 0.35, 1)`. Flou de mouvement : `@remotion/motion-blur` sur les seules images rapides, ou un flou directionnel réglé sur la vitesse.
+
+Dans les tableaux qui suivent, « im. » veut dire image de la source, à sa cadence d'origine.
 
 ---
 
@@ -80,6 +107,22 @@ Rappels du brief qui valent pour les cinq : 60 images par seconde, aucune marque
 3. **Le classeur** (15 à 19 s) : un panneau se relève vers nous comme un écran, d'autres dépassent derrière lui.
 4. **Les feuilles deviennent des marches** (20 à 23 s) : elles se couchent en perspective et mènent à une porte de ciel. Même matière du début à la fin.
 5. **Le bloc qui se tranche** (28 à 31 s) : un volume bleu flou, sommets marqués de points blancs, se sépare en couches fines à liseré clair.
+
+### Transitions, image par image
+
+Source à 29,97 i/s.
+
+| Passage | Durée | Ce qui sort | Ce qui entre | Recouvrement | Courbe et flou |
+|---|---|---|---|---|---|
+| De l'écran à la pièce, im. 80 à 87 | 8 im. | l'image plein écran, qui rapetisse | la pièce autour de l'ordinateur | total : c'est un seul recul | accélère jusqu'à l'arrêt net ; flou radial croissant, maximal im. 86, nul im. 87 |
+| De la pièce à l'écran, im. 130 à 141 | 12 im. | la pièce, poussée lente sur 8 im. | le blanc d'une fenêtre, en 3 im. | aucun | très forte accélération, flou de zoom sur 138 à 140, puis blanc |
+| Respiration, im. 141 à 161 | 20 im. | rien | blanc cassé presque vide | sans objet | un silence avant la pile : à garder |
+| L'éventail, im. 162 à 177 | 15 im., puis 1 s de dérive | la pile fermée | une dizaine de feuilles en profondeur ; légende à partir de l'im. 169 | 8 im. | part vite, ralentit longuement ; aucun flou |
+| Le repli, im. 212 à 221 | 10 im. | l'éventail | la pile serrée, prête à s'écraser | total | départ lent, fin rapide |
+| Du jour à la semaine, im. 453 à 469 | 16 im. | les deux textes s'effacent en 7 im. | un panneau pastel entre par le bas à l'im. 456, couché, et se relève face à nous ; deux autres se glissent dessous aux im. 465 et 466 | 3 im. | ralentie sur la fin ; aucun flou, le relief suffit |
+| Fermeture du classeur, im. 562 à 577 | 11 im., puis 5 | le couvercle se rabat | la tranche des feuilles, qui s'écartent aussitôt | 5 im. avec le texte | accélère jusqu'au claquement ; le texte ne s'efface qu'après |
+
+**Pour nous** : le relèvement des feuilles (453 à 469) devient l'arrivée de chaque semaine ; le claquement du classeur devient la clôture du mois.
 
 ### Rythme
 
@@ -127,6 +170,22 @@ La fin du mois est un mur parce que tout s'y accumule. Ici, chaque jour laisse u
 4. **Le compteur qui baisse** (16 à 23 s) : 523, 167, 92 ; chaque case cochée éteint des points sur le plan et réduit la liste au même instant.
 5. **La fiche au centre, ses dix liens** (26 à 30 s) : un trait part vers chaque carte, qui se remplit puis se coche ; jauge « 10 / 10 » sous la photo.
 6. **La fiche à onglets** (33 à 45 s) : même en-tête fixe, contenu dense différent par onglet : anneau, barres, réseau, texte.
+
+### Transitions, image par image
+
+Source à 30 i/s.
+
+| Passage | Durée | Ce qui sort | Ce qui entre | Recouvrement | Courbe et flou |
+|---|---|---|---|---|---|
+| La question se range, im. 193 à 208 | 15 im. | la question quitte le centre, réduite d'environ un tiers | le globe grossit et descend ; une première carte im. 208 | 3 im. | ralentie ; aucun flou |
+| Les cartes s'ouvrent, im. 208 à 217 | 9 im. | rien | trois, cinq, puis sept cartes, du centre vers les bords | continu | ralentie ; les cartes du bord restent sombres |
+| Changer de question, im. 331 à 349 | 18 im. | premier mot, puis second, 2 im. plus tard ; l'arc de cartes tourne | les nouveaux mots montent par le bas ; les cartes sont remplacées pendant le flou | total | flou fort sur 339 à 345 seulement, net à 349 |
+| De la ligne à la fiche, im. 699 à 726 | 27 im. | la liste s'éteint en 6 im. | la ligne cliquée se détache, sa photo se déplie en hauteur, le texte suit ; elle va au centre pendant que le plan zoome | 6 im. | départ vif, très long ralenti |
+| La ligne s'ouvre dans le tableau, im. 950 à 962 | 12 im. | les lignes suivantes sont poussées vers le bas | la fiche à onglets, déjà remplie | total | ralentie ; la page ne défile qu'ensuite, sur 15 im. |
+| Le retour en arrière, im. 1302 à 1346 | 44 im. | les quatre onglets, parcourus à rebours | le tableau du départ | continu | lente, rapide au milieu, lente |
+| La fin, im. 1397 à 1417 | 20 im. | le tableau s'éteint en 6 im. | un point blanc im. 1401, carré arrondi, qui remplit l'écran | 2 à 4 im. | accélère sans cesse : quelques pixels, puis tout l'écran ; aucun flou |
+
+**Pour nous** : la ligne qui se déplie en fiche est la transition du dossier `BL-0871`. Le retour en arrière sert de rappel avant la phrase de fin.
 
 ### Rythme
 
@@ -177,6 +236,22 @@ Dans une entreprise, la réponse existe toujours. Elle est dans un dossier, un t
 5. **La courbe qui part** (34 à 37 s) : pics rouges irréguliers, puis un point, et tout ce qui suit est plat et calme.
 6. **Avant contre après** (38 à 42 s) : deux panneaux, l'orange pousse le crème hors du cadre.
 
+### Transitions, image par image
+
+Source à 30 i/s.
+
+| Passage | Durée | Ce qui sort | Ce qui entre | Recouvrement | Courbe et flou |
+|---|---|---|---|---|---|
+| Le bouton grossit, im. 285 à 330 | 3 im., puis 42 | le fond orange, repoussé | le bouton grandit de 60 % d'un coup, puis avance lentement ; ses bords puis les lettres des extrémités se changent en carrés à partir de l'im. 303 | total | saut, puis dérive : la tension vient de la lenteur |
+| Le bouton devient papier, im. 330 à 351 | 21 im. | deux lettres géantes, nettes puis floues, qui s'écartent | le schéma suivant, flou puis net, déjà en place au centre | 15 im. | coupe im. 333, puis mise au point qui passe d'un plan à l'autre |
+| D'une boîte à l'autre, im. 419 à 459 | 40 im. | la boîte précédente sort à gauche | la suivante se dessine en entrant : cadre, icônes, nom, liaison | permanent | la caméra ne s'arrête jamais : elle file vers la boîte suivante, puis ralentit dessus |
+| Du texte à l'image, im. 766 à 769 | 3 im. | le texte, coupé net | l'image en une soixantaine de gros carrés, puis fins, puis nette | aucun | résolution en 3 paliers, très rapide |
+| Plus près, im. 815 à 816 | 1 im. | le globe entier | le même, plus de deux fois plus grand, titre déjà en place | aucun | coupe franche sur le même axe |
+| L'orange pousse le crème, im. 1193 à 1197 | 4 im. | le panneau crème | le panneau orange | total | plus de la moitié du trajet dès la première image, puis ralenti |
+| Retour au soleil, im. 1253 à 1258 | 5 im. | le panneau, qui grandit et se floute | gros carrés orange, puis le titre | 1 im. | léger flou sur 3 im., coupe im. 1256, résolution en 3 im. |
+
+**Pour nous** : la mise au point qui glisse (330 à 351) relie « Entre chaque boîte, quelqu'un recopie » à la suite. La résolution en gros carrés ouvre chaque vue du logiciel.
+
 ### Rythme
 
 Neuf ruptures en 55 s, groupées aux changements de fond (9,6 ; 11,1 ; 25,6 ; 27,2 ; 28,7 ; 31,1 ; 32 ; 39,8 ; 41,9). L'orange n'occupe que trois moments : début, milieu, fin. Tempo calculé incertain : 150 ou 75.
@@ -224,6 +299,21 @@ Quand une entreprise grandit, la paperasse grandit avec elle. On dessine son pla
 4. **Les panneaux en suspension** (13 à 20 s) : fiches à titre énorme autour d'un champ de saisie, reliées par des fils, au-dessus d'un sol quadrillé.
 5. **Le retour** (24 à 28 s) : on ressort de l'écran, la pièce est la même, l'image dedans ne l'est plus.
 
+### Transitions, image par image
+
+Source à 24 i/s.
+
+| Passage | Durée | Ce qui sort | Ce qui entre | Recouvrement | Courbe et flou |
+|---|---|---|---|---|---|
+| Entrée dans l'écran, 0 à 7 s | 170 im. environ | la pièce sort du cadre par les bords | l'écran seul | total | une poussée continue, qui ralentit à l'arrivée |
+| Le clic, im. 218 à 219 | 1 im. | le dessin au phosphore | la console pleine de texte | aucun | coupe franche, justifiée par le clic |
+| Plongée dans le texte, im. 262 à 278 | 16 im. | la console, étirée en rayons | un point de lumière im. 271, qui remplit l'écran im. 278 | 7 im. | accélère ; flou radial de plus en plus long |
+| Changement de matière, im. 507 à 524 | 2 à 4 im. par matière | la matière précédente | la même silhouette, au même endroit, dans la suite de sa course | aucun | coupes franches ; parfois une image intermédiaire presque effacée |
+| Du panneau au plein cadre, im. 486 à 496 | 10 im. | le sol quadrillé, le cadre du panneau | son contenu | total | rapide, puis ralentie ; aucun flou |
+| Le retour, im. 614 à 643 | plus de 30 im. | l'écran, qui s'éloigne | la pièce | total | recul lent et constant, pendant que l'image change toutes les 2 à 6 im. |
+
+**Pour nous** : le bon `BL-0871` garde exactement sa place pendant qu'il change de matière, sinon l'effet tombe. **Ne pas reprendre l'éclair des im. 278 à 282**, qui alterne blanc, noir et blanc : pas plus de trois éclairs par seconde, pour les personnes sensibles.
+
 ### Rythme
 
 Très contrasté : **neuf secondes sans coupe**, puis une rafale de 9 à 14 s, un palier calme jusqu'à 19,5 s, une seconde rafale de 21 à 27 s (jusqu'à cinq images par seconde), puis cinq secondes immobiles. Quarante-six ruptures au total. Tempo calculé : 120, net.
@@ -247,58 +337,101 @@ Un logiciel de gestion passe sa vie à attendre qu'on tape. Le curseur clignote.
 
 ---
 
-## Vidéo 10 · Vingt-neuf pense-bêtes
+## Vidéo 10 · L'alerte
 
-**Référence de style** : Cardinal, par Andrey Ramirez, 31 s, 2000×1124, 30 i/s, **fichier sans piste son**. **Durée visée** : 30 à 34 s. **Fichier** : `omega-10-pense-betes-v1.mp4`
+**Référence de style** : film pour Perplexity, par `john.schnei`, 31 s, 1920×1080, 25 i/s, repris par `qasim.motion`, 31 s, 1916×1080, 30 i/s. **Durée visée** : 32 à 36 s. **Fichier** : `omega-10-l-alerte-v1.mp4`
 
 ### Charte
 
 | Élément | Relevé |
 |---|---|
-| Aplats | rouge orangé `#ff5221`, jaune `#fee91f`, bleu `#8cd6e1`, bleu grisé `#a1d0d7` |
-| Neutres | noir `#1c1c1c`, blanc cassé `#f8f6f2`, sable `#d0c4b4` ; le beige `#ede4db` est à éviter en fond uni |
-| Filets | grille à 1 px, blanc à 30 % sur le rouge et le bleu |
-| Carrés | pense-bête à motif : angles vifs ; pense-bête à icône : rayon 8 à 10 px ; inclinés de 2 à 10 degrés, souvent un second carré dépasse dessous |
-| Encre | trait noir de 4 px, bouclé, coupé par le bord du carré ; flèches rouges de 5 px, à boucle, pointe ouverte |
-| Étapes | pilules jaunes de 96 px de haut, entièrement rondes, décalées en escalier |
-| Ombres | aucune dans la source. Nous en ajouterons une, courte et nette, sous le coin décollé : c'est là que nous pouvons faire mieux |
-| Polices | titres et pense-bêtes : **Newsreader** 300 à 400, grand corps optique, interlettrage −0,03 em ; pilules et tampons : **Instrument Sans** 500 et 600 |
+| Fond, acte 1 | noir `#050505`, rouges `#2d0505` à `#730f05`, orange `#c95c0a` en haut à droite |
+| Fond, acte 2 | noir `#050505`, vert nuit `#052323`, turquoise `#0cb3b0` en haut à droite ; la même forme, seule la teinte change |
+| Forme du fond | de grandes ombres noires très floues qui dérivent devant une lumière, comme derrière un verre cannelé ; plus de la moitié de l'image reste noire |
+| Papier | `#faf8f6`, pour la saisie en macro et la livraison |
+| Cartes | blanches ; en erreur `#f8dfe0` à `#ffe1e1` avec filet rouge ; de verre sombre pour les messages reçus |
+| Texte vivant | noir, dont les derniers mots sont turquoise, jusqu'à `#0fd7cd` sur le curseur ; il noircit en vieillissant |
+| Rayons (à 1080p) | champ de saisie 44 px ; carte d'erreur 68 px ; carte en gros plan 82 px ; pastille de statut entièrement ronde. Un filet clair translucide de 5 à 8 px entoure les cartes posées sur l'aurore |
+| Ombres | aucune sur le noir ; sur le papier, une ombre claire et large, décalée en bas à droite |
+| Lueur | titre blanc entouré d'un halo court d'une dizaine de pixels |
+| Polices | titres de l'acte 1 : **Baskervville** ; dans l'original, une sérif de la même famille, un peu plus grasse. Interface et champs : **Inter**. Bulles et saisie en macro : **Geist**, plus large. Code : **Geist Mono**. Les trois sont déjà dans le kit |
 
 ### Gestes signature
 
-1. **Les lettres découpées** (8 à 10 s) : chaque lettre sur son papier de couleur, éparpillée, puis alignée sur une bande blanche.
-2. **Le carré qui change** (7,7 s puis 12 à 14 s) : il reste au centre, son icône et sa couleur changent à chaque temps.
-3. **L'avalanche** (14,3 à 15 s) : en moins d'une seconde, étoiles, macarons et bandeaux couvrent l'écran. Une rupture par image, puis tout s'efface.
-4. **L'escalier d'étapes** (15,5 à 19,8 s) : pilules en diagonale, reliées par des flèches qui se tracent.
-5. **Trois aplats, trois phrases** (19,8 à 22 s) : rouge, bleu, jaune, un temps chacun.
-6. **Le grand recul** (22,4 à 24,4 s) : un pense-bête au centre, puis neuf, puis quinze, chacun à sa place dans la grille.
+1. **Le fond raconte.** Rouge tant que rien n'est fait, turquoise dès que le travail commence. Un seul changement dans le film.
+2. **Un seul objet, du début à la fin** : carte, champ, disque, fenêtre, pastille, point, carte. Il ne disparaît jamais.
+3. **La saisie en macro** (7 à 9 s) : lettres de 200 px environ, bord gauche fondu, le curseur mène la caméra.
+4. **La liste qui se construit** (9 à 12 s) : chaque étape arrive dans le noir, la caméra glisse vers le bas avec elle.
+5. **Le point qui tombe sur la courbe** (20 à 22 s) : l'icône devient disque, suit un arc et s'accroche à la ligne qui se trace.
+6. **La livraison** (23 à 25 s) : une petite fiche centrale se coche, trois vrais documents surgissent derrière elle et tournent autour.
+
+### Transitions, image par image
+
+Original de `john.schnei`, à 25 i/s.
+
+| Passage | Durée | Ce qui sort | Ce qui entre | Recouvrement | Courbe et flou |
+|---|---|---|---|---|---|
+| Du mot géant à la phrase, im. 14 à 24 | 10 im. | le mot file à gauche, de plus en plus vite | la phrase entière, bien plus petite, au centre, sur un rouge plus clair | aucun | coupe im. 20 à 21, au plus rapide. `qasim.motion` ajoute 2 à 3 im. de flou horizontal avant la coupe |
+| Du dialogue à l'erreur, im. 66 à 76 | 10 im. | trois bulles qui montent lentement | la carte, déjà grande ; un mot par image environ ; la pastille remonte le bord droit en 3 im. | aucun | coupe im. 69 à 70 ; la carte continue la montée |
+| **Du rouge au turquoise**, im. 86 à 95 | 9 im. | la pastille se referme en point, la carte se floute, pâlit, monte | le turquoise gagne par la droite ; les lettres suivantes montent du bas, une par image environ | 2 im. | fondu de teinte sur 8 im. ; lettres floues puis nettes en 8 im. |
+| Du mot au champ, im. 109 à 119 | 10 im. | les deux mots s'écartent, effacés du centre vers les bords | un rectangle turquoise naît dans l'intervalle et s'élargit ; il blanchit quand son texte arrive | 3 im. | départ lent, puis vif ; bords latéraux flous les 2 premières im. |
+| Entrée en macro, im. 171 à 172 | 1 im. | le champ, presque immobile ; `qasim.motion` le fait filer à gauche, flou sur 3 im. | la même phrase, au même mot, beaucoup plus grande, sur papier | aucun | coupe franche, cachée par la frappe qui ne s'arrête pas |
+| Sortie de macro, im. 226 à 232 | 4 im., puis 3 | la phrase pâlit pendant qu'elle s'écrit encore | le noir ; les nouveaux mots apparaissent de droite à gauche | aucun | coupe im. 229 à 230 sur une image presque vide |
+| Du disque à la fenêtre, im. 338 à 355 | 17 im. | l'icône s'efface ; le trait oblique se redresse et traverse l'écran | le disque s'élargit en pastille, puis en fenêtre ; son contenu s'écrit dès l'im. 353 | 6 im. | accélère, sans rebond ; un second panneau turquoise se décolle derrière |
+| Le fichier emporté, im. 413 à 418 | 5 im. | le code pâlit, sauf le mot saisi | la carte de saisie ; le curseur tient toujours l'objet | total sur le curseur | coupe im. 417 à 418 ; le curseur saute d'un quart de largeur vers la gauche et rapetisse. **À améliorer chez nous : le garder au même endroit** |
+| De la carte à la courbe, im. 486 à 518 | 12 im., puis 20 | la carte devient transparente | l'icône du fichier reste, blanchit, s'arrondit, tombe en arc ; la courbe se trace, le compteur monte | total | fondu régulier ; chute accélérée, léger flou |
+| Du point à la fiche, im. 552 à 574 | 22 im. | la courbe tombe hors du cadre, sans le point | le fond blanchit en 10 im. ; le point noir grisonne, gonfle et devient la fiche | total | accélérée à la sortie, ralentie à l'arrivée |
+| Les trois documents, im. 591 à 599 | 8 im. | rien | un document toutes les 2 im., d'abord aplat turquoise, puis son contenu balayé | permanent | très vive, longue dérive ensuite |
+| Le rangement, im. 631 à 640 | 9 im. | les documents repassent en aplat et rentrent derrière la fiche, qui se réduit à son titre | le curseur | 2 im. | accélérée |
+| Du papier à la nuit, im. 672 à 687 | 15 im. | le bouton pâlit en 3 im. | un trou flou s'ouvre au centre et ramène l'aurore, avec deux anneaux d'icônes de vitesses différentes | 2 im. | vive, puis ralentie ; bord très flou |
+| La fin, im. 734 à 754 | 10 im., puis 10 | l'anneau sort par les bords, la phrase s'efface de gauche à droite | le symbole, ses traits de construction, le nom de gauche à droite | aucun | accélérée, puis ralentie |
+
+**Les deux à réussir absolument** : du rouge au turquoise, et du point à la fiche. Elles portent le sens.
 
 ### Rythme
 
-Vingt-cinq ruptures en 31 s, franches, sur le temps ; 38 % d'images presque immobiles entre deux gestes, ce qui donne l'effet papier découpé. Pas de tempo à relever : en composer un, vers 110, sec et joueur.
+Une idée toutes les 1,5 à 2 s, et **aucun plan vraiment immobile** : le fond dérive même quand l'objet se pose. Trois respirations seulement : le titre d'ouverture, la phrase tapée, la fin. Six coupes franches relevées, toutes cachées dans un mouvement ou une frappe.
+
+**Son, calculé sur le signal et non écouté.** Les deux films portent la même bande-son, à quelques centièmes de seconde près.
+
+- **Tempo probable : 120 battements par minute**, soit 30 images à 60 i/s ; le calcul hésite, à confirmer à l'oreille.
+- **Le niveau raconte aussi** : bas pendant les 8 premières secondes (vers −20 dB), il monte de 10 dB à 9 s, quand on quitte la saisie et que le travail commence. Il retombe sur le logo.
+- **La frappe s'entend lettre par lettre** : une attaque toutes les 3 images de 5,9 à 6,8 s, puis toutes les 2 images.
+- **Chaque coupe a son attaque**, à 2 images près. Les attaques sont si serrées (six par seconde) que cette coïncidence prouve peu, mais la règle est bonne à prendre.
+
+Pour nous : musique ténue tant que l'alerte est rouge, entrée franche sur le turquoise, un bruit discret par lettre tapée, un souffle court avant chaque coupe. Sons libres de droits uniquement.
 
 ### Histoire
 
-Beaucoup d'entreprises tiennent grâce à des petits carrés collés partout. Omega les lit, les trie, les fait, et les rend un par un à signer. **L'image forte** : vingt-neuf carrés en désordre qui se rangent par couleur ; le compte exact de la démonstration.
+Un logiciel sait prévenir : retard, écart, rupture. Puis il laisse le travail à quelqu'un. Ici l'alerte ne s'affiche pas, elle **se transforme** : la carte rouge devient l'enquête, puis la lettre, puis la réponse prête à valider. **L'image forte** : la même carte, rouge au début, blanche et signée à la fin.
 
 | Moment | Texte | À l'écran |
 |---|---|---|
-| L'accroche | Rappeler Lemaire. | un seul carré jaune, écriture à l'encre, plein écran rouge ; il se colle avec un petit rebond |
-| Le débordement | Relancer. Vérifier. Classer. Répondre. | un carré par temps fort, puis avalanche de tampons : « Urgent », « À relancer », « Demain », « Vu ? » |
-| Le constat | Votre entreprise tient sur des pense-bêtes. | recul : ils couvrent tout l'écran |
-| Le tri | Omega les lit tous. | ils se retournent, prennent quatre couleurs, glissent dans la grille : `3` réponses, `6` relances, `12` factures, `8` messages |
-| La méthode | Lire. Rapprocher. Rédiger. Vous demander. | escalier de pilules, flèches à l'encre, sur bleu |
-| Le détail | Rien ne part sans votre accord. | macro : un carré se déplie en vraie relance, dense et lisible ; « Valider » ; le carré se décolle et s'envole |
-| Le compte | `29` | le nombre plein écran descend à mesure que les carrés partent |
-| La fin | Il en reste un. Le vôtre. | un dernier carré vierge, un trait d'encre y dessine le symbole ; Omega · Les agents font le travail. Vous gardez la main. · Réserver un appel · omegaai.fr |
+| L'accroche | Votre logiciel vous prévient. | aurore rouge ; les mots en grand, puis la phrase entière |
+| Le problème | Facture en retard. Écart de banque. Stock bas. | trois cartes de verre arrivent ; la première grossit : « Facture échue », pastille « En retard » |
+| Le creux | Et après ? | la carte reste là, seule ; personne ne répond ; le fond s'assombrit |
+| La bascule | Omega s'en charge. | le rouge vire au turquoise ; les mots s'écartent, la carte renaît blanche entre eux |
+| Le travail | (aucun titre) | étapes qui s'écrivent : Retrouver la facture. Vérifier la banque. Relire les échanges. Rédiger la relance. |
+| La lettre | « Bonjour, sauf erreur de notre part… » | saisie en macro sur papier, le curseur mène la caméra |
+| Le reste | Et les autres suivent. | le point tombe sur la courbe de banque ; `54 210,36 €` ; il devient la fiche « Prêt à valider » : `6` relances, `12` factures, `3` réponses, avec trois vrais documents derrière |
+| La main | Vous relisez. Vous validez. | le curseur clique ; la fiche se réduit à une coche discrète |
+| La fin | L'alerte est devenue un travail fait. | la nuit turquoise revient ; Omega · Les agents font le travail. Vous gardez la main. · Réserver un appel · omegaai.fr |
 
-**Faisable avec** : SVG et CSS, textures de papier libres, tracés à l'encre animés ; aucune 3D. **À éviter** : archives, logos de réseaux, titres centrés sur beige. Soigner ce qui manque à la source : grain du papier, coin qui se soulève, ombre portée, carte vraiment dense quand un carré s'ouvre. **Ne double pas** : la 3 pèse une pile de papier sous une lumière de bureau ; ici tout est graphique, plat, coloré et compté.
+**Faisable avec** : un fond en canvas ou en nuanceur (trois ou quatre taches floues animées par un bruit lent, vues au travers de fines bandes), le reste en CSS et SVG. `qasim.motion` affirme, à propos d'un autre film du même style, qu'une IA l'a entièrement réalisé ; nous ne l'avons pas vérifié, mais rien ici ne dépasse nos outils. **À éviter** : les textes et l'ordre exact de la source, l'anneau d'icônes tel quel, les noms de modèles, un fond trop clair, les coches vertes. **Ne double pas** : la 4 rassemble des signaux dispersés ; ici on suit une seule alerte jusqu'au bout. La 7 part d'une question que vous posez ; ici personne ne demande rien.
+
+---
+
+## En réserve
+
+- **Première remplaçante : `john.schnei`, marque de café**, <https://www.instagram.com/reel/Dg9-v7UA5yC/>, 47 s, 1920×1080. Blanc pur et photos de produits, sur un tout autre registre. Idée : suivre un article du catalogue, de la photo à la vente.
+- **Son film pour Linear**, <https://www.instagram.com/reel/DgNlicJgISM/>, 27 s, 1920×1080 : à regarder pour les transitions sombres de la 7.
+- **Cardinal**, retirée de la sélection : <https://contra.com/p/sccglZNe-cardinal-ai-launch-video-motion-graphics>, fichier direct `https://media.contra.com/video/upload/fl_progressive/q_auto:best,w_2000/bttcxythronz5kzsxhxs.mp4`. Son histoire reste disponible : **Vingt-neuf pense-bêtes**, collés partout, qui se rangent par couleur en `3` réponses, `6` relances, `12` factures et `8` messages, puis partent un par un. Charte : rouge `#ff5221`, jaune `#fee91f`, bleu `#8cd6e1`, sérif fine Newsreader, encre noire.
 
 ---
 
 ## Ordre de production conseillé
 
-1. **La 7 et la 8** d'abord : tout se dessine en code, le niveau des sources est haut, le risque faible.
-2. **La 6** ensuite : la matière des feuilles demande des essais.
-3. **La 10** : simple à monter, exigeante sur le papier et l'encre.
+1. **La 10** d'abord : c'est le style que Teo a montré du doigt, et tout se dessine en code. Elle fixe la qualité des transitions pour les autres.
+2. **La 7 et la 8** : sources de haut niveau, risque faible.
+3. **La 6** : la matière des feuilles demande des essais.
 4. **La 9** en dernier, avec du temps pour la 3D : la pièce doit tenir le plein écran.

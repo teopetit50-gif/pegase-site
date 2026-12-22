@@ -1,6 +1,6 @@
 # Vidéos de lancement : le catalogue des trouvailles
 
-Recherche du 22/12/2026. **174 vidéos téléchargées et regardées en planches de 24 images** (169 films distincts), les finalistes en 40 images horodatées puis en plein format. **63 fiches complètes**, 58 vidéos en appui, 52 écartées. Les cinq retenues sont détaillées dans [`selection.md`](selection.md).
+Recherche du 22/12/2026. **181 vidéos téléchargées et regardées en planches d'au moins 24 images** (175 films distincts), les finalistes en 40 images horodatées puis en plein format. **68 fiches complètes**, 60 vidéos en appui, 52 écartées. Les cinq retenues sont détaillées dans [`selection.md`](selection.md).
 
 **Ce qui n'a pas été fait.** Les vidéos ont été vues en images fixes, pas en lecture continue, et aucun son n'a été écouté. Les gestes décrits se déduisent des images successives. Les notes sur 10 jugent la finition à l'image ; sur la même échelle, les cinq références de Teo se placent autour de 9.
 
@@ -17,7 +17,7 @@ La même commande marche pour X, TikTok, Vimeo (lecteur) et les fichiers `.mp4` 
 
 | Plateforme | Résultat |
 |---|---|
-| **Instagram** | **La découverte est fermée, le téléchargement ne l'est pas.** Profils, exploration et pages d'intégration renvoient vers la connexion ; les moteurs de recherche ne donnent que des profils, jamais d'adresse de reel. En revanche un reel public dont on a l'adresse se télécharge sans compte (vérifié sur un reel quelconque). **Aucun reel n'est donc dans ce catalogue.** Si Teo envoie des liens de reels (bouton Partager, Copier le lien), ils sont exploitables tels quels. |
+| **Instagram** | **Ouvert en partie, sans compte.** La page `https://www.instagram.com/<compte>/embed/` donne les six dernières publications d'un compte public ; `yt-dlp` télécharge ensuite le reel par son adresse, jusqu'en 1920×1080. Après deux ou trois vidéos, Instagram impose une pause : nous l'avons respectée. Les publications plus anciennes et les épinglées restent invisibles : il faut leur lien. |
 | X | Ouvert. Source principale, souvent en 1080p, parfois 60 i/s. Beaucoup de créateurs y publient les mêmes films que sur Instagram. |
 | Sites de studios | Ouverts : Airform, Vizionary (français), Flowjam, Relate, Intently, Motion, Really Good Videos. Fichiers directs. |
 | TikTok | Ouvert, mais 576 px de large et souvent des écrans filmés. |
@@ -26,7 +26,18 @@ La même commande marche pour X, TikTok, Vimeo (lecteur) et les fichiers `.mp4` 
 | Vimeo | Lecteur ouvert pour certaines vidéos, pages publiques fermées. |
 | Dribbble, Behance, LinkedIn | Dribbble : recherche vide. Behance et LinkedIn : aucune vidéo exploitée. |
 
-Profils Instagram repérés par la recherche, à ouvrir depuis un téléphone pour en tirer des liens : `saasflash`, `ag_motiondesigns`, `motionbyakash`, `lyov.aleksanyan`, `ma.motion`, `ping.motiondesign`, `motionxpart`, `flowjamHQ`, `motion_so`, `flashmotion.agency`, `saasdesigners`, `maverick.frame`, `the.branx`, `joemotion.studio`, `studiohuncho`. Leurs vidéos n'ont pas été vues.
+**Comptes Instagram regardés le 22/12/2026** (vignettes des dernières publications, et vidéos pour les deux premiers) :
+
+- **À suivre** : `john.schnei`, `qasim.motion`. À regarder ensuite : `studiohuncho`, `ping.motiondesign`, `lyov.aleksanyan`, `the.branx`.
+- **Hors sujet d'après leurs vignettes** : `ag_motiondesigns` (tutoriels de logos), `motionxpart` (montage de podcasts), `saasflash` et `motion_so` (actualités, personnes), `motionbyakash`, `saasdesigners`, `ma.motion`, `maverick.frame` (rien d'exploitable dans les dernières publications).
+- **Page fermée** : `flashmotion.agency`, `joemotion.studio`.
+
+Pour relire un compte :
+
+```bash
+curl -sL "https://www.instagram.com/<compte>/embed/" | grep -oE 'shortcode[^A-Za-z0-9_-]+[A-Za-z0-9_-]{11}' | sort -u
+yt-dlp -f "bv*+ba/b" --merge-output-format mp4 -o "<dossier hors dépôt>/<nom>.mp4" "https://www.instagram.com/reel/<code>/"
+```
 
 ## Ce que ces films ont en commun
 
@@ -34,6 +45,7 @@ Profils Instagram repérés par la recherche, à ouvrir depuis un téléphone po
 - **Le texte n'est plus centré.** Les meilleurs le posent de part et d'autre de l'objet (Dayflow), à gauche d'une fenêtre inclinée (One), ou éparpillent les mots parmi les objets (Reception).
 - **On part d'une macro, on recule une fois.** Pixels d'un écran, onglet, bouton : la fenêtre entière n'arrive qu'à la fin (Linear, Rex, Airform).
 - **Peu de coupes, ou beaucoup d'un coup.** Dayflow n'a que trois ruptures franches en 42 s ; Tesseract en concentre une quarantaine dans deux passages de quelques secondes.
+- **La coupe se cache dans la vitesse.** Le mouvement s'accélère, la coupe tombe au plus rapide, le même objet continue dans le plan suivant. Relevé image par image dans `selection.md`.
 - **30 à 60 s.** Au-delà de 80 s, même les bons films se répètent.
 
 ## Fiches
@@ -67,11 +79,38 @@ Pour Omega : Le plan de l'entreprise tracé en direct, qui s'agrandit quand l'ac
 Remarquable : Bureau de nuit et vieil ordinateur, entrée dans l'écran, texte au phosphore qui se tape, même silhouette déclinée en au moins huit matières en rafale, retour au poste transformé.  
 Pour Omega : L'ancien logiciel qui attend une saisie, puis le curseur qui travaille seul.
 
-**Cardinal, outil commercial** · Andrey Ramirez · **8,5/10**  
-<https://media.contra.com/video/upload/fl_progressive/q_auto:best,w_2000/bttcxythronz5kzsxhxs.mp4>  
-`contra-cardinal` · 31 s · 16:9 · 2000×1124, 30 i/s  
-Remarquable : Aplats rouge, jaune, bleu ; lettres découpées, autocollants, pilules reliées par des flèches dessinées à la main, recul sur une grille de quinze carrés. Deux plans d'archives avec personnes et des titres centrés sur beige : à ne pas reprendre.  
-Pour Omega : Les pense-bêtes de l'entreprise, triés puis faits un par un.
+**Exercice pour Perplexity, l'original** · john.schnei (Instagram) · **9,5/10**  
+<https://www.instagram.com/reel/DfaTo2rAh1I/>  
+`ig-schnei-DfaTo2rAh1I` · 31 s · 16:9 · 1920×1080, 25 i/s · 06/11/2026  
+Remarquable : Fond d'aurore rouge qui vire au turquoise au moment où le propos change ; un seul objet se transforme sans arrêt : carte, champ, disque, courbe, point, carte ; coupes cachées dans la vitesse ; saisie en macro.  
+Pour Omega : L'alerte rouge qui devient le travail fait. Repris presque plan pour plan par `qasim.motion`, que Teo a signalé.
+
+
+### Instagram : `qasim.motion` et `john.schnei`
+
+**Exercice pour Linear** · john.schnei · **9,5/10**  
+<https://www.instagram.com/reel/DgNlicJgISM/>  
+`ig-schnei-DgNlicJgISM` · 27 s · 16:9 · 1920×1080, 30 i/s · 26/11/2026  
+Remarquable : Noir et bleu violet, icônes en orbite autour des mots, tickets qui tombent en paquet et se rangent dans une fenêtre, bouton rond en macro, « Approve » qui passe au vert, nombre vert avec son double flou derrière, puis barres.  
+Pour Omega : La pile de demandes qui se range, le bouton de validation en gros plan. Trop proche de Treg pour être une sixième référence.
+
+**Marque de café, exercice pour OpenAI** · john.schnei · **9,5/10**  
+<https://www.instagram.com/reel/Dg9-v7UA5yC/>  
+`ig-schnei-Dg9-v7UA5yC` · 47 s · 16:9 · 1920×1080, 30 i/s · 15/12/2026  
+Remarquable : Blanc pur et belles photos de produits : lettres d'un mot sur des photos en escalier, carrousel autour d'un mot, photo révélée par des pastilles, fiche produit, paiement, courbe de la semaine. 47 s.  
+Pour Omega : Le meilleur modèle pour du blanc : ce sont les photos d'objets qui portent la couleur. **Première remplaçante.**
+
+**Perplexity, sa version** · qasim.motion · **9/10**  
+<https://www.instagram.com/reel/DhFiJwqNVvX/>  
+`ig-qasim-DhFiJwqNVvX` · 31 s · 16:9 · 1916×1080, 30 i/s · 18/12/2026  
+Remarquable : Reprise assumée du film de `john.schnei` (il le cite dans sa légende), avec des chaises à la place du café. Ajoute un flou de mouvement de 2 à 4 images avant chaque coupe. Fond un peu plus tramé, fin plus simple.  
+Pour Omega : Même histoire que l'original ; à regarder pour le flou de mouvement.
+
+**Grammarly** · qasim.motion · **9/10**  
+<https://www.instagram.com/reel/Dg-kqchtb3-/>  
+`ig-qasim-Dg-kqchtb3-` · 14 s · 16:9 · 1916×1080, 30 i/s · 15/12/2026  
+Remarquable : Forme du logo cernée de lumière verte sur noir, texte bombé dans une loupe, nuée de pastilles qui se range en fenêtre, saisie en macro avec le mot fautif en rouge, bouton qui devient pastille de chargement puis logo. 13,6 s.  
+Pour Omega : La nuée de points qui devient une fenêtre ; le bouton qui reste seul quand tout s'éteint.
 
 
 ### Papier, collage, objets photographiés
@@ -80,13 +119,13 @@ Pour Omega : Les pense-bêtes de l'entreprise, triés puis faits un par un.
 <https://x.com/Kimi_Moonshot/status/2077821890207547467>  
 `kimi_moonshot-7467` · 57 s · 16:9 · 1920×1080, 30 i/s · 16/07/2026  
 Remarquable : Table lumineuse vue de dessus, papiers kraft et bleu pétrole, ciseaux, étiquettes ivoire façon étiqueteuse, macro sur le bouton d'envoi, mot sérif dont le chiffre est un morceau de papier, pile de feuilles tamponnées en plusieurs langues. Une main dessine au début ; une trentaine de secondes de jeux et d'objets 3D au milieu.  
-Pour Omega : L'étiquette ivoire posée sur un écran ; la table de travail comme décor de départ. **Première remplaçante.**
+Pour Omega : L'étiquette ivoire posée sur un écran ; la table de travail comme décor de départ. **Deuxième remplaçante.**
 
 **Accueil téléphonique** · ElevenLabs · **9/10**  
 <https://x.com/ElevenLabs/status/2100262886916358361>  
 `elevenlabs-8361` · 33 s · 16:9 · 1920×1080, 30 i/s · 16/09/2026  
 Remarquable : Mots éparpillés parmi des objets détourés dans des carrés gris (casque, clavier, tasse, cône), carrés qui dévorent l'écran, téléphones sur fond bleu tramé, disque lumineux, dégradés verts derrière des bulles de verre.  
-Pour Omega : La phrase dont chaque mot est posé à côté de l'objet qu'il nomme. **Deuxième remplaçante**, trame trop proche de la référence 3.
+Pour Omega : La phrase dont chaque mot est posé à côté de l'objet qu'il nomme. **Troisième remplaçante**, trame trop proche de la référence 3.
 
 **Annonce produit** · Anthropic · **9/10**  
 <https://x.com/claudeai/status/2064394146916229443>  
@@ -99,6 +138,12 @@ Pour Omega : Un même signe composé de matières du métier : cartons, pièces,
 `claudeai-7483` · 27 s · 1:1 · 1080×1080, 24 i/s · 01/09/2026  
 Remarquable : Un oiseau sur une branche, puis des vues rondes à la loupe et au microscope, la lune, le ciel, et le même oiseau. Raccords de forme sur forme.  
 Pour Omega : La loupe ronde qui passe d'un tampon à une pièce, puis à un cadran.
+
+**Cardinal, outil commercial** · Andrey Ramirez · **8,5/10**  
+<https://media.contra.com/video/upload/fl_progressive/q_auto:best,w_2000/bttcxythronz5kzsxhxs.mp4>  
+`contra-cardinal` · 31 s · 16:9 · 2000×1124, 30 i/s  
+Remarquable : Aplats rouge, jaune, bleu ; lettres découpées, autocollants, pilules reliées par des flèches dessinées à la main, recul sur une grille de quinze carrés. Deux plans d'archives avec personnes et des titres centrés sur beige : à ne pas reprendre.  
+Pour Omega : Les pense-bêtes de l'entreprise, triés puis faits un par un. Retirée des cinq le 22/12/2026 au profit d'Instagram ; idée gardée dans `selection.md`.
 
 **Applications hébergées** · @bot · **8/10**  
 <https://x.com/bot/status/2132582066567123369>  
@@ -464,6 +509,8 @@ Moins fortes, trop courtes, trop petites ou trop proches de ce que nous avons d�
 | [Intently · EthenaPay](https://framerusercontent.com/assets/elc31RATqodkO4dXmrcOpJVqTTY.mp4) | 8 | 16 s, 16:9, 1920×1080 | œil en macro puis pièces de monnaie ; extrait de 15 s |
 | [Intently · Fomo](https://framerusercontent.com/assets/6ieICZ4Gw2QJrq3PuoUFMcdQ6fg.mp4) | 8 | 8 s, 16:9, 1920×1080 | carte bleue en macro ; extrait de 8 s |
 | [Yunis · Corti](https://media.contra.com/video/upload/fl_progressive/w_400/qxjaxdhkuebzoznvvjwz.mp4) | 8 | 20 s, 16:9, 400×224 | isométrie filaire noire et verte ; aperçu en 400 px seulement |
+| [qasim.motion · agents vocaux, filmé sur écran](https://www.instagram.com/reel/DhNumY-gF6M/) | 8 | 17 s, 9:16, 720×1280 | même film que le suivant ; carré en dégradé entouré d'étiquettes, vert d'eau. L'auteur affirme qu'une IA l'a entièrement réalisé ; non vérifié |
+| [qasim.motion · agents vocaux, coulisses](https://www.instagram.com/reel/DhM7MFvNt9E/) | 8 | 17 s, 9:16, 720×1280 | le même film dans le logiciel de montage, filmé au téléphone |
 | [Giga · ligne de commande](https://x.com/GigaAI/status/2077032048037106015) | 7,5 | 69 s, 16:9, 1920×1080 | terminal noir, texte tapé |
 | [Vizionary · Clickway, développement (en français)](https://vizionary-videos.b-cdn.net/gb%20clickway.mp4) | 7,5 | 38 s, 16:9, 1920×1080 | noir, violet, jaune, pilules empilées |
 | [Vizionary · DeepIP, brevets](https://vizionary-videos.b-cdn.net/deepip.mp4) | 7,5 | 71 s, 16:9, 1280×720 | indigo d'une seule teinte ; 720p |
@@ -568,6 +615,13 @@ Repérées mais **jamais vues** : rien n'est affirmé sur leur contenu.
 
 | Adresse | Pourquoi |
 |---|---|
+| <https://www.instagram.com/reel/DhQEMIxAuvH/>, <https://www.instagram.com/reel/DhLS_x2tVw0/> | `qasim.motion`, refusés par la limite de débit |
+| `qasim.motion`, les trois publications épinglées (dunes au couchant, planète bleue, halo vert) | adresses inconnues : il faut les liens |
+| <https://www.instagram.com/reel/DdrVZn6xccv/> | `john.schnei`, refusé par la limite de débit |
+| <https://www.instagram.com/reel/DfraSYxARF8/>, <https://www.instagram.com/reel/Dft9fKQAEGu/> | `john.schnei`, non tentés ; vignettes du film déjà retenu |
+| <https://www.instagram.com/reel/DcLM87dsvYW/>, <https://www.instagram.com/reel/DcaSyoQMoV1/> | `studiohuncho`, vignette seule |
+| <https://www.instagram.com/reel/DhNwAneMhXZ/>, <https://www.instagram.com/reel/Dgc_MNqsXl9/> | `lyov.aleksanyan`, vignette seule |
+| <https://www.instagram.com/reel/DehLzz2uJ87/> | `ping.motiondesign`, vignette seule |
 | <https://x.com/lexifinadotcom/status/2129733723381706938> | téléchargement en échec |
 | <https://www.youtube.com/watch?v=fDW3ruHOa80> | YouTube, 403 |
 | <https://www.youtube.com/watch?v=Rf_jYOCLM5U> | YouTube, 403 |
