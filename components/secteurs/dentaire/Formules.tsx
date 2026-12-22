@@ -27,7 +27,7 @@ function Carte({ f, rang, annuel, large }: { f: Formule; rang: number; annuel: b
       <div className="pointer-events-none absolute inset-0 text-tir-foreground/[0.06] [background-image:radial-gradient(currentColor_1px,transparent_1px)] [background-size:14px_14px]" />
       <div className="relative p-8">
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center rounded-lg border border-[#E0DCFE] bg-[#F1ECFE] px-[5px] py-px font-medium text-[#6B47D8] text-[12px] leading-4">{String(rang + 1).padStart(2, "0")}</span>
+          <span className="inline-flex items-center font-medium text-[12px] leading-4 text-tir-muted-foreground">{String(rang + 1).padStart(2, "0")}</span>
           {f.conseillee && <span className="text-[12px] text-tir-muted-foreground">Le plus complet</span>}
         </div>
         <h3 className="mt-3 font-semibold text-tir-foreground text-lg leading-tight">{f.nom}</h3>
@@ -101,7 +101,7 @@ export default function Formules() {
           <div className="relative flex min-h-[540px] flex-col overflow-hidden rounded-2xl border border-tir-border bg-tir-background">
             <div className="pointer-events-none absolute inset-0 text-tir-foreground/[0.06] [background-image:radial-gradient(currentColor_1px,transparent_1px)] [background-size:14px_14px]" />
             <div className="relative p-8">
-              <span className="inline-flex items-center rounded-lg border border-[#C7F4D3] bg-[#DDF9E4] px-[5px] py-px font-medium text-[#075A39] text-[12px] leading-4">Inclus dans chaque formule</span>
+              <span className="inline-flex items-center font-medium text-[12px] leading-4 text-tir-muted-foreground">Inclus dans chaque formule</span>
               <h3 className="mt-3 font-semibold text-tir-foreground text-lg leading-tight">Le point du matin arrive là où vous êtes</h3>
               <p className="mt-2 text-base text-tir-foreground/75 leading-relaxed">
                 Chaque jour ouvré à 7 h, par WhatsApp ou par e-mail, sur le téléphone du titulaire et de l&apos;assistante. Rien à ouvrir, rien à installer.

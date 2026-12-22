@@ -249,7 +249,7 @@ function CarteSemaine() {
             7 derniers jours
           </span>
         </div>
-        <span className="shrink-0 whitespace-nowrap rounded-full border border-[#171717]/[0.14] bg-[#171717]/[0.05] px-2 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[#5f5f5f]">
+        <span className="shrink-0 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.14em] text-[#5f5f5f]">
           6 pièces
         </span>
       </div>

@@ -88,7 +88,7 @@ export default function ToutLeCabinet() {
                                 {"Créneau de 10 h 30 repris"}
                               </p>
                             </div>
-                            <span className="inline-flex shrink-0 items-center rounded-md border border-tir-border bg-tir-muted/50 px-1.5 py-px font-normal text-[11px] text-tir-muted-foreground">
+                            <span className="shrink-0 font-normal text-[11px] text-tir-muted-foreground">
                               {"Agenda"}
                             </span>
                           </div>
@@ -136,7 +136,7 @@ export default function ToutLeCabinet() {
                                 {"Proposition à l'assistante"}
                               </p>
                             </div>
-                            <span className="inline-flex shrink-0 items-center rounded-md border border-tir-border bg-tir-muted/50 px-1.5 py-px font-normal text-[11px] text-tir-muted-foreground">
+                            <span className="shrink-0 font-normal text-[11px] text-tir-muted-foreground">
                               {"Fauteuils"}
                             </span>
                           </div>
@@ -163,7 +163,7 @@ export default function ToutLeCabinet() {
                                 {"Appel du patient"}
                               </p>
                             </div>
-                            <span className="inline-flex shrink-0 items-center rounded-md border border-tir-border bg-tir-muted/50 px-1.5 py-px font-normal text-[11px] text-tir-muted-foreground">
+                            <span className="shrink-0 font-normal text-[11px] text-tir-muted-foreground">
                               {"Présences"}
                             </span>
                           </div>
