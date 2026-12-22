@@ -33,7 +33,7 @@ export const Large: React.FC = () => {
   const ronds = [LUMIERES[0], LUMIERES[1], LUMIERES[2], LUMIERES[3], LUMIERES[4]].map((l) => ({ x: l.x, z: l.z, t: (f - l.n - 1) / 30, i: 1.1 })).concat(MOTS4.map((m) => ({ x: m.x, z: m.z, t: (f - m.de) / 30, i: 1.4 })));
 
   const etiquettes = lums.filter(({ l, e }) => l.sig !== undefined && f > l.o! - 1 && e.z > 3.5 && e.x > -300 && e.x < 2220).sort((a, b) => b.e.z - a.e.z);
-  const recouvre = p(f, 258, 38, E.doux);
+  const recouvre = p(f, 268, 28, E.doux);
   // la nuit : chaque étiquette se replie dans sa lumière, de gauche à droite, vers le phare
   const repli = (x: number) => p(f, 297 + 7 * Math.min(1, Math.max(0, x / 1920)), ms(190), E.doux);
   return <AbsoluteFill style={{ background: "#241f1c", overflow: "hidden" }}>
@@ -51,12 +51,12 @@ export const Large: React.FC = () => {
         <div style={{ position: "absolute", left: bas.x, top: bas.y + (bas.y - q.y) * 0.9, transform: `scale(${taille / 100}, ${(-taille / 100) * 1.05})`, transformOrigin: "0 0", opacity: op * 0.3, filter: `blur(${3 + fl}px)`, maskImage: "linear-gradient(0deg,#000 0%, transparent 95%)" }}>{mot}</div>
       </React.Fragment>; })}
 
-    {f > 218 && f < 312 ? <Titre lignes={[["Personne ne peut"], ["tout entendre."]]} de={[221, 229]} a={299} taille={150} aligne="center" style={{ left: 0, width: 1920, top: 300, opacity: 1 - 0.62 * recouvre, filter: recouvre > 0.03 ? `blur(${recouvre * 7}px)` : undefined }} ombre="0 2px 40px rgba(20,14,10,.35)" /> : null}
-
     {etiquettes.map(({ l, k, e }) => { const o = p(f, l.o!, 15, (x) => x) * (1 - repli(e.x)), foule = l.o! > 200, s = foule ? 0.34 + 0.0052 * e.e : 0.32 + 0.0033 * e.e, proche = Math.min(1, Math.max(0, (e.z - 3.5) / 5));
       return <Etiquette key={k} x={e.x} y={e.y} s={Math.min(1.35, s)} o={o} I={SIGNAUX[l.sig!].I} titre={SIGNAUX[l.sig!].t} sous={SIGNAUX[l.sig!].s} tige={l.tige} cote={l.cote} verre={!foule} op={proche * (foule ? 1 : 1 - p(f, 136, 14, E.doux)) * (foule ? Math.min(1, 0.55 + e.e / 120) : 1)} />; })}
+    {/* la phrase : une seconde seule avant que le bruit ne passe devant */}
+    {f > 218 && f < 312 ? <Titre lignes={[["Personne ne peut"], ["tout entendre."]]} de={[221, 229]} a={299} taille={150} aligne="center" style={{ left: 0, width: 1920, top: 300, opacity: 1 - 0.62 * recouvre, filter: recouvre > 0.03 ? `blur(${recouvre * 7}px)` : undefined }} ombre="0 2px 40px rgba(20,14,10,.35)" /> : null}
     {/* celles qui passent devant la phrase */}
-    {f > 246 && f < 312 ? Array.from({ length: 40 }, (_, k) => { const o0 = 250 + 44 * Math.pow((k + 0.5) / 40, 0.7), t = p(f, o0, 14); if (t <= 0) return null; const s = 0.62 + 0.62 * random(`s${k}`), x = 120 + 1680 * ((k * 0.618) % 1), y = 250 + 560 * random(`y${k}`), g = SIGNAUX[(k * 5 + 1) % 16];
+    {f > 260 && f < 312 ? Array.from({ length: 40 }, (_, k) => { const o0 = 263 + 31 * Math.pow((k + 0.5) / 40, 0.8), t = p(f, o0, 14); if (t <= 0) return null; const s = 0.62 + 0.62 * random(`s${k}`), x = 120 + 1680 * ((k * 0.618) % 1), y = 250 + 560 * random(`y${k}`), g = SIGNAUX[(k * 5 + 1) % 16];
       return <Etiquette key={`d${k}`} x={x + (f - o0) * (random(`v${k}`) - 0.5) * 1.2} y={y + 120 - (f - o0) * 0.55} s={s * mix(0.9, 1, t)} o={p(f, o0, 13, (z) => z) * (1 - repli(x))} I={g.I} titre={g.t} sous={g.s} tige={0} verre={s > 0.8} />; }) : null}
 
     {/* l'arrivée */}

@@ -44,6 +44,6 @@ export const Marge: React.FC = () => {
     <Titre lignes={[["Ce fournisseur a augmenté ses prix."]]} de={709} a={766} taille={98} style={{ left: 112, top: 108 }} ombre="0 2px 30px rgba(20,12,6,.35)" />
     {f > 769 ? <Titre lignes={[["Vos prix de vente n’ont pas bougé."]]} de={770} a={831} taille={98} style={{ left: 112, top: 108 }} ombre="0 2px 30px rgba(20,12,6,.35)" /> : null}
     {/* l'écart refermé s'ouvre en page blanche */}
-    {blanc > 0 ? <div style={{ position: "absolute", left: -60, right: -60, top: h - mix(3, 760, blanc), height: mix(6, 1700, blanc), background: "#fff", boxShadow: `0 0 ${mix(20, 90, blanc)}px ${mix(6, 40, blanc)}px rgba(255,${Math.round(mix(150, 246, blanc))},${Math.round(mix(80, 236, blanc))},.9)` }} /> : null}
+    {blanc > 0 ? <div style={{ position: "absolute", left: -60, right: -60, top: h - mix(3, 760, blanc), height: mix(6, 1700, blanc), background: "linear-gradient(180deg, #ffc79f 12%, #fff6ee 32%, #ffffff 44%, #fff3e8 58%, #ffb988 82%)", boxShadow: `0 0 ${mix(20, 90, blanc)}px ${mix(6, 40, blanc)}px rgba(255,${Math.round(mix(150, 246, blanc))},${Math.round(mix(80, 236, blanc))},.9)` }} /> : null}
   </AbsoluteFill>;
 };

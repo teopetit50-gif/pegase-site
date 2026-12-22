@@ -5,8 +5,8 @@ import { Avancee, Etat, Puce, TITRE, base } from "../../kit/Cartes";
 import { E, GEIST, amorti, melange, mix, ms, p, useF } from "../../kit/theme";
 import { Tuile } from "../../kit/Objets";
 import { LANTERNE } from "./Fin";
-import { ARTICLES, EcartMini, Euros, MATIERE, Pastille } from "./cartes4";
-import { ACCENT, Fleche, Onde, Reflet, Titre } from "./pieces";
+import { ARTICLES, EcartMini, Euros, MATIERE, Pastille, TableauxFlous } from "./cartes4";
+import { ACCENT, Fleche, Onde, Reflet, Soir, Titre } from "./pieces";
 
 /** Le plan clé puis la réponse : la même pilule, du papier au bouton, du bouton à la liste des prix. */
 const PIL = { x: 1012, y: 549, w: 404, h: 122, r: 61 }, PAN = { x: 300, y: 132, w: 1320, h: 816, r: 56 };
@@ -32,11 +32,13 @@ export const Reponse: React.FC = () => {
   const Z = mix(1, 1.4, suit) * (1 + Math.max(0, f - 1020) * 0.0009), px0 = mix(960, 948, suit), py0 = mix(540, LY(0) + 40 + rang * 118, suit), inc = suit;
   const plie = p(f, 1080, 11, E.chute), iris = p(f, 1085, 13, E.milieu);
   const pan = { x: mix(r0.x, PAN.x, k), y: mix(r0.y, PAN.y, kh), w: mix(r0.w, PAN.w, k), h: mix(r0.h, PAN.h, kh), r: mix(61 * z, PAN.r, k) }, dw = PAN.w - pan.w, noir = p(f, 936, 6, E.jet), dedans = p(f, 940, 7, E.doux);
-  const px = mix(1560, b.x + b.w * 0.58, p(f, 984, 21, E.recul)), py = mix(1190, b.y + b.h * 0.60, p(f, 984, 21, E.recul));
+  const px = mix(1560, b.x + b.w * 0.665, p(f, 984, 21, E.recul)), py = mix(1190, b.y + b.h * 0.63, p(f, 984, 21, E.recul));
   const msg = (d: number) => { const t = p(f, d, 14); return { opacity: Math.min(1, t * 2), transform: `translateY(${(1 - t) * 34}px) scale(${mix(0.94, 1, t)})`, transformOrigin: "0 100%", filter: t < 0.9 ? `blur(${(1 - t) * 7}px)` : undefined } as React.CSSProperties; };
   const COL = "1fr 190px 256px 300px", faits = Math.min(3, Math.max(0, Math.floor((f - 1044) / 12) + 1));
-  return <AbsoluteFill style={{ background: f < 850 ? undefined : "#fff", overflow: "hidden", clipPath: iris > 0 ? `circle(${mix(1240, 7, iris)}px at ${mix(960, LANTERNE.x, iris)}px ${mix(540, LANTERNE.y, iris)}px)` : undefined }}>
+  return <AbsoluteFill style={{ background: f < 854 ? undefined : "#fff", overflow: "hidden", clipPath: iris > 0 ? `circle(${mix(1240, 7, iris)}px at ${mix(960, LANTERNE.x, iris)}px ${mix(540, LANTERNE.y, iris)}px)` : undefined }}>
     {flot < 1 ? <AbsoluteFill>
+      <Soir o={p(f, 847, 7)} vif={1 - p(f, 850, 40)} />
+      <TableauxFlous de={849} fin={886} />
       <Ouverture />
       {f > 903 ? <div style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 1080, transformOrigin: "0 0", transform: `translate(${960 - S * cx}px,${540 - S * cy}px) scale(${S})` }}>
         <div style={{ position: "absolute", left: pan.x, top: pan.y, width: pan.w, height: pan.h, borderRadius: pan.r, overflow: "hidden", background: noir <= 0 ? "#fff" : noir >= 1 ? "#0e0d0c" : `radial-gradient(circle at ${mix(62 * z, 97, k)}px ${mix(61 * z, 81, k)}px, #0e0d0c ${noir * 1500}px, #fff ${noir * 1500 + 60}px)`, boxShadow: `0 0 0 1.5px rgba(20,14,8,${0.07 * (1 - noir)}), 0 ${mix(14, 60, k)}px ${mix(38, 130, k)}px rgba(40,26,14,${mix(0.13, 0.32, k)}), 0 3px 8px rgba(40,26,14,.07)`, opacity: Math.min(1, ap * 2), transform: `translateY(${(1 - ap) * 74}px) scale(${mix(0.72, 1, ap)})`, filter: ap < 0.95 ? `blur(${(1 - ap) * 10}px)` : undefined }}>

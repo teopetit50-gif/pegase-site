@@ -5,7 +5,7 @@ import { Etat, Puce, TITRE } from "../../kit/Cartes";
 import { CARTE, CHIFFRE, E, GEIST, mix, p, useF } from "../../kit/theme";
 import { Bulle, Euros, Lecture, Matiere, MATIERE, Pastille } from "./cartes4";
 import { fil } from "./monde";
-import { ACCENT, Titre } from "./pieces";
+import { ACCENT, Titre, Soir } from "./pieces";
 
 const MOIS = ["Déc.", "Janv.", "Févr.", "Mars", "Avr.", "Mai", "Juin", "Juil.", "Août", "Sept.", "Oct.", "Nov."];
 const V = [0.44, 0.6, 0.5, 0.7, 0.56, 0.66, 0.6, 0.8, 0.7], BAS = 474;
@@ -35,6 +35,8 @@ export const Client: React.FC = () => {
     {ouvre > 0 ? <div style={{ position: "absolute", inset: 0, opacity: p(f, 405, 8, E.doux) }}>
       <div style={{ position: "absolute", left: 0, top: 0, width: 1256, height: 1240, transformOrigin: "0 0", transform: `translate(${v.x}px,${v.y}px) scale(${v.s})`, borderRadius: 44, background: "#fff", boxShadow: `0 0 0 1px rgba(60,40,24,${0.08 * carte}), 0 0 0 ${16 * carte}px rgba(255,246,234,${0.40 * carte}), 0 0 0 ${17.4 * carte}px rgba(255,255,255,${0.34 * carte}), 0 70px 110px -20px rgba(30,18,10,${0.55 * carte})`, fontFamily: CARTE, color: "#1d1a17" }}>
         {v.t < 0.02 ? <div style={{ position: "absolute", left: -3000, top: -2000, width: 7000, height: 6000, background: "#fff" }} /> : null}
+        {/* le papier garde la lumière du couchant, puis blanchit quand la fiche recule */}
+        {f < 536 ? <div style={{ position: "absolute", inset: 0, borderRadius: 44, overflow: v.t < 0.02 ? "visible" : "hidden" }}><div style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 1080, transformOrigin: "0 0", transform: `scale(${1 / v.s}) translate(${-v.x}px,${-v.y}px)` }}><Soir o={1 - p(f, 518, 17, E.doux)} vif={1 - p(f, 408, 26)} sud={66} /></div></div> : null}
         {/* en-tête */}
         <div style={{ position: "absolute", left: 52, right: 52, top: 36, display: "flex", alignItems: "center", gap: 24, opacity: Math.max(0, v.t * 2 - 0.6) }}>
           <Puce taille={90} couleurs={MATIERE.eau}><span style={{ fontSize: 46, fontWeight: 600, letterSpacing: "-0.02em" }}>L</span></Puce>

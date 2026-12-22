@@ -1,6 +1,6 @@
 import React from "react";
 import { FileText, FolderClosed, LucideIcon, Printer } from "lucide-react";
-import { Montant, Puce } from "../../kit/Cartes";
+import { Anneau, Courbe, Montant, Puce } from "../../kit/Cartes";
 import { CARTE, C, E, GEIST, mix, p, useF } from "../../kit/theme";
 import { ACCENT } from "./pieces";
 
@@ -42,3 +42,15 @@ export const Note: React.FC<{ x: number; y: number; sens: -1 | 1; de: number; I:
       <Pastille I={I} m={m} taille={68} /><span style={{ flex: 1, whiteSpace: "nowrap" }}><b style={{ display: "block", fontSize: 31, fontWeight: 600, letterSpacing: "-0.035em", lineHeight: 1.12, color: C.encre }}>{titre}</b><span style={{ fontSize: 24.5, fontWeight: 450, letterSpacing: "-0.02em", color: "#8d877f" }}>{sous}</span></span>
       {dessin ? <svg width="84" height="44" viewBox="0 0 84 44" style={{ overflow: "visible" }}><path d={D} pathLength={1} strokeDasharray={`${tr} 2`} fill="none" stroke={dessin === "monte" ? ACCENT : "#8a847c"} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" /><circle cx="79" cy={dessin === "monte" ? 6 : 22} r={7.5 * p(f, de + 21, 6)} fill="#fff" stroke={dessin === "monte" ? ACCENT : "#8a847c"} strokeWidth="4.500" /></svg> : null}
     </div></div>; };
+
+const Barre: React.FC<{ w: number | string; h?: number; c?: string }> = ({ w, h = 20, c = "#e9e4dd" }) => <span style={{ display: "block", width: w, height: h, borderRadius: h, background: c }} />;
+/** « Il ne vous montre pas un tableau. » : ce qu’il écarte. Des morceaux de tableau de bord, hors du point, sans aucun chiffre, qui quittent l’écran dès que la phrase est lue. */
+export const TableauxFlous: React.FC<{ de: number; fin: number }> = ({ de, fin }) => { const f = useF(); if (f < de || f > fin + 24) return null;
+  const C5: { x: number; y: number; w: number; h: number; z: number; r: number; el: React.ReactNode }[] = [
+    { x: -70, y: 26, w: 600, h: 330, z: 1.1, r: -5, el: <><Barre w={190} h={26} c="#d5cfc7" /><div style={{ marginTop: 34 }}><Courbe w={520} h={186} points={[2, 3.4, 2.8, 4.6, 4.1, 6.2, 5.6, 7.8]} de={de - 2} duree={26} epais={8} couleur={ACCENT} point={false} /></div></> },
+    { x: 676, y: -168, w: 560, h: 340, z: 0.6, r: 2, el: <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 18, paddingTop: 118 }}>{[0.7, 0.5, 0.85].map((v) => <div key={v} style={{ borderRadius: 20, background: "#f6f2ec", padding: 22, display: "grid", gap: 16 }}><Barre w="60%" h={14} /><Barre w={`${v * 100}%`} h={34} c="#cfc8bf" /></div>)}</div> },
+    { x: 1424, y: -40, w: 560, h: 390, z: 1.25, r: 6, el: <div style={{ display: "flex", alignItems: "center", gap: 40, paddingTop: 34 }}><Anneau taille={250} parts={[{ v: 46, c: ACCENT }, { v: 30, c: "#4f8088" }, { v: 24, c: "#d8b594" }]} de={de} /><div style={{ display: "grid", gap: 26, flex: 1 }}>{["80%", "62%", "72%"].map((w) => <Barre key={w} w={w} />)}</div></div> },
+    { x: 40, y: 742, w: 690, h: 420, z: 1.2, r: 4, el: <div style={{ display: "grid", gap: 24 }}>{[0.42, 0.55, 0.36, 0.5].map((v, i) => <div key={i} style={{ display: "flex", alignItems: "center", gap: 24, borderBottom: "2px solid #f0ece6", paddingBottom: 22 }}><span style={{ width: 56, height: 56, borderRadius: 16, background: ["#4f8088", ACCENT, "#d8b594", "#45464c"][i] }} /><span style={{ flex: 1 }}><Barre w={`${v * 100}%`} h={22} c="#d5cfc7" /></span><Barre w={96} h={22} /></div>)}</div> },
+    { x: 1190, y: 730, w: 720, h: 430, z: 0.95, r: -4, el: <><Barre w={210} h={26} c="#d5cfc7" /><div style={{ display: "flex", alignItems: "flex-end", gap: 26, height: 260, marginTop: 34 }}>{[0.42, 0.6, 0.5, 0.78, 0.66, 0.9, 0.74].map((v, i) => <span key={i} style={{ flex: 1, height: `${100 * v * p(f, de + 3 + i * 1.6, 16)}%`, borderRadius: 14, background: i === 5 ? `linear-gradient(180deg,#ff9b58,${ACCENT})` : "#eadfd3" }} />)}</div></> }];
+  return <>{C5.map((k, i) => { const t = p(f, de + i * 1.8, 16), s = p(f, fin + i * 1.3, 13, E.chute), cx = k.x + k.w / 2 - 960, cy = k.y + k.h / 2 - 540, n = Math.hypot(cx, cy), d = (f - de) * 0.35 * k.z;
+    return s >= 1 || t <= 0 ? null : <div key={i} style={{ position: "absolute", left: k.x, top: k.y, width: k.w, height: k.h, boxSizing: "border-box", padding: 40, borderRadius: 40, background: "rgba(255,255,255,.94)", boxShadow: "0 0 0 1.5px rgba(120,70,36,.07), 0 40px 80px -24px rgba(140,74,30,.36)", opacity: t * 0.92 * (1 - s * 0.5), filter: `blur(${mix(18, 4.5 * k.z, t) + s * 16}px)`, transform: `translate(${(cx / n) * (s * 760 - d - (1 - t) * 90)}px,${(cy / n) * (s * 760 - d - (1 - t) * 90)}px) scale(${mix(0.9, 1, t) * (1 + 0.16 * s)}) rotate(${k.r * (1 + s)}deg)` }}>{k.el}</div>; })}</>; };

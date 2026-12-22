@@ -37,6 +37,10 @@ export const Flou: React.FC<{ x?: number; y?: number; children: React.ReactNode;
 /** Verre : fond clair translucide, liseré fin plus vif en haut, ombre large et douce. */
 export const verre = (force = 0.26, flou = 18): React.CSSProperties => ({ background: `linear-gradient(180deg, rgba(255,250,242,${force + 0.08}), rgba(255,246,234,${force - 0.05}))`, backdropFilter: flou ? `blur(${flou}px) saturate(1.15)` : undefined, boxShadow: `inset 0 0 0 1.5px rgba(255,255,255,.42), inset 0 1.5px 0 rgba(255,255,255,.5), 0 18px 50px rgba(24,16,10,.20), 0 3px 10px rgba(24,16,10,.12)` });
 
+/** La lumière du soir sur le papier : les plans clairs gardent celle de la mer. o : présence ; vif : plus chaude juste après l’éclat. */
+export const Soir: React.FC<{ o?: number; vif?: number; sud?: number }> = ({ o = 1, vif = 0, sud = 58 }) => { const f = useF(), d = Math.sin(f / 46) * 3, k = 1 + 0.55 * vif; if (o <= 0.002) return null;
+  return <div style={{ position: "absolute", inset: 0, opacity: o, background: `radial-gradient(1500px 640px at ${sud + d}% 111%, rgba(255,138,66,${0.46 * k}), rgba(255,178,124,${0.25 * k}) 42%, transparent 78%), radial-gradient(1250px 720px at ${97 - d}% -12%, rgba(255,176,122,${0.36 * k}), rgba(255,206,168,${0.16 * k}) 46%, transparent 76%), radial-gradient(900px 620px at -6% 30%, rgba(255,206,172,${0.3 * k}), transparent 74%), #fffdfb` }} />; };
+
 /** Un reflet qui traverse : à poser dans un parent en overflow hidden. */
 export const Reflet: React.FC<{ de: number; duree?: number; force?: number }> = ({ de, duree = 16, force = 0.75 }) => { const f = useF(), t = p(f, de, duree, E.doux); if (t <= 0 || t >= 1) return null;
   return <div style={{ position: "absolute", top: "-60%", bottom: "-60%", width: "26%", left: `${mix(-40, 125, t)}%`, transform: "rotate(18deg)", background: `linear-gradient(90deg, transparent, rgba(255,255,255,${force}), transparent)`, filter: "blur(6px)" }} />; };
