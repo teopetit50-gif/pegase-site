@@ -1,23 +1,29 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
-import { AvecCharte } from "../kit/theme";
-import { Fond } from "./omega-2/Trame";
-import { P1Nombre } from "./omega-2/P1Nombre";
-import { P2Pilule } from "./omega-2/P2Pilule";
-import { P3Barre } from "./omega-2/P3Barre";
-import { P4Cascade } from "./omega-2/P4Cascade";
-import { P5Roue } from "./omega-2/P5Roue";
-import { P6Tuile } from "./omega-2/P6Tuile";
-import { P7Logiciel } from "./omega-2/P7Logiciel";
-import { Demonstration } from "./omega-2/Demonstration";
-import { P15Reseau } from "./omega-2/P15Reseau";
-import { P16Fin } from "./omega-2/P16Fin";
-import { Souris } from "./omega-2/Souris";
+import { Grain } from "../kit/Scene";
+import { AvecCharte, E, mix } from "../kit/theme";
+import { CARTE_NAIT, Centre, decoupe, IMPACT, OUI } from "./omega-2/Centre";
+import { camera } from "./omega-2/fil";
+import { Fin, Phrases, REPLI, styleFenetre } from "./omega-2/Fin";
+import { Ouverture, REUNION, vueDebut } from "./omega-2/Ouverture";
+import { q, useT } from "./omega-2/outils";
+import { Paysage2 } from "./omega-2/Vallee";
+import { Voyage } from "./omega-2/Voyage";
 
-/** Vidéo 2 : « Tout au même endroit ». Chaque plan se règle en secondes absolues ; le découpage est dans decoupages/2.md. */
-export const DUREE2 = 36.6;
-export const Omega2: React.FC = () => (
-  <AvecCharte charte="ref3"><AbsoluteFill style={{ background: "#8ea2b8", overflow: "hidden" }}>
-    <Fond /><P1Nombre /><P2Pilule /><P3Barre /><P4Cascade /><P5Roue /><P6Tuile /><P7Logiciel /><Demonstration /><P15Reseau /><P16Fin /><Souris />
-  </AbsoluteFill></AvecCharte>
-);
+/** Vidéo 2 : « Tout au même endroit ». Chaque moment se règle en secondes absolues ; le découpage est dans decoupages/2.md. */
+export const DUREE2 = 37.8;
+/** Le même paysage de la réunion des morceaux jusqu'à la fin : net, puis flou sous les cartes, puis net. */
+const Fond: React.FC = () => {
+  const t = useT(), v = camera(Math.max(CARTE_NAIT, t)), v0 = camera(CARTE_NAIT), f = q(t, OUI - 0.1, OUI + 0.7, E.doux) * (1 - q(t, REPLI[0], REPLI[1] + 0.5, E.doux)), fin = q(t, REPLI[0], REPLI[1] + 0.9, E.doux), d = vueDebut(t);
+  return <Paysage2 vue={{ px: mix(-(v.x - v0.x) * 0.02, 190, fin), py: mix(-(v.y - v0.y) * 0.03, 96, fin), zoom: d.zoom + 0.012 * q(t, REPLI[1], 38, (x) => x), trace: Math.round((1 - f) * 50) / 50, chemin: q(t, 34.7, 36.3, E.milieu) }} flou={17 * f} voile={0.55 * f} onde={t > IMPACT && t < IMPACT + 1.6 ? 60 + 2300 * q(t, IMPACT, IMPACT + 1.6, E.jet) : undefined} oy={606} force={1 - q(t, IMPACT + 0.5, IMPACT + 1.6, (x) => x)} />;
+};
+const Film: React.FC = () => {
+  const t = useT();
+  return (<AbsoluteFill style={{ background: "#f7f7f9", overflow: "hidden" }}>
+    {t < REUNION[1] ? <Ouverture /> : <Fond />}
+    {t >= CARTE_NAIT && t < REPLI[0] + 0.55 ? <AbsoluteFill style={{ clipPath: decoupe(t), ...styleFenetre(t) }}><Voyage /></AbsoluteFill> : null}
+    <Centre /><Phrases /><Fin />
+    <Grain force={0.03} />
+  </AbsoluteFill>);
+};
+export const Omega2: React.FC = () => <AvecCharte charte="ref3"><Film /></AvecCharte>;
