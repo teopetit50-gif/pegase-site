@@ -6,7 +6,8 @@ import { Fond } from "./Fond";
 import { ACCENT, Titre, verre } from "./pieces";
 
 const L = 860, H = 1216;
-const LIGNES: [string, string, string, string][] = [["Ramette A4, carton de 5", "10", "48,00", "480,00"], ["Classeur à levier", "50", "2,40", "120,00"], ["Cartouche d’encre noire", "42", "6,20", "260,40"]];
+// prix unitaires et total publiés sur le site ; aucune quantité affichée, le site n’en donne pas
+const LIGNES: [string, string, string][] = [["Ramette A4, carton de 5", "Papier", "48,00"], ["Classeur à levier", "Rangement", "2,40"], ["Cartouche d’encre noire", "Impression", "6,20"]];
 /** La facture 8841, dessinée comme une vraie pièce. copie : la seconde, numérisée, un peu grise. */
 const Feuille: React.FC<{ copie?: boolean }> = ({ copie }) => <div style={{ position: "absolute", width: L, height: H, background: copie ? "linear-gradient(170deg,#f1eee8,#e6e2da)" : "linear-gradient(170deg,#fffefb,#faf7f1)", borderRadius: 5, fontFamily: CARTE, color: copie ? "#38342f" : "#1d1a17", overflow: "hidden", boxShadow: "0 1px 0 rgba(255,255,255,.7) inset" }}>
   <div style={{ position: "absolute", left: 66, right: 66, top: 62, display: "flex", justifyContent: "space-between" }}>
@@ -15,8 +16,8 @@ const Feuille: React.FC<{ copie?: boolean }> = ({ copie }) => <div style={{ posi
   </div>
   <div style={{ position: "absolute", left: 66, right: 66, top: 292, display: "flex", gap: 60, fontSize: 18, color: "#847d74", lineHeight: 1.5 }}><span>Facturé à<br /><b style={{ color: copie ? "#38342f" : "#1d1a17", fontWeight: 600, fontSize: 20 }}>Votre entreprise</b></span><span>Livré à<br /><b style={{ color: copie ? "#38342f" : "#1d1a17", fontWeight: 600, fontSize: 20 }}>Dépôt nord</b></span><span>Règlement<br /><b style={{ color: copie ? "#38342f" : "#1d1a17", fontWeight: 600, fontSize: 20 }}>Virement à 30 jours</b></span></div>
   <div style={{ position: "absolute", left: 66, right: 66, top: 408 }}>
-    <div style={{ display: "grid", gridTemplateColumns: "1fr 80px 120px 140px", fontSize: 17, color: "#847d74", padding: "0 0 13px", borderBottom: "2px solid rgba(40,34,28,.75)" }}><span>Désignation</span><span style={{ textAlign: "right" }}>Qté</span><span style={{ textAlign: "right" }}>PU HT</span><span style={{ textAlign: "right" }}>Total HT</span></div>
-    {LIGNES.map((l) => <div key={l[0]} style={{ display: "grid", gridTemplateColumns: "1fr 80px 120px 140px", fontSize: 21, padding: "19px 0", borderBottom: "1.5px solid rgba(40,34,28,.10)" }}><span>{l[0]}</span>{l.slice(1).map((c, i) => <span key={i} style={{ textAlign: "right", fontFamily: CHIFFRE, fontSize: 19.5, color: i === 2 ? undefined : "#847d74" }}>{c}</span>)}</div>)}
+    <div style={{ display: "grid", gridTemplateColumns: "1fr 190px 150px", fontSize: 17, color: "#847d74", padding: "0 0 13px", borderBottom: "2px solid rgba(40,34,28,.75)" }}><span>Désignation</span><span>Famille</span><span style={{ textAlign: "right" }}>Prix unitaire HT</span></div>
+    {LIGNES.map((l) => <div key={l[0]} style={{ display: "grid", gridTemplateColumns: "1fr 190px 150px", alignItems: "center", fontSize: 22, padding: "18px 0", borderBottom: "1.5px solid rgba(40,34,28,.10)" }}><span>{l[0]}</span><span style={{ fontSize: 19, color: "#847d74" }}>{l[1]}</span><span style={{ textAlign: "right", fontFamily: CHIFFRE, fontSize: 20.5 }}>{l[2]} €</span></div>)}
   </div>
   <div style={{ position: "absolute", right: 66, top: 700, width: 340, fontSize: 20, lineHeight: 1.95 }}>{[["Total HT", "860,40 €"], ["TVA 20 %", "172,08 €"]].map(([a, b]) => <div key={a} style={{ display: "flex", justifyContent: "space-between", color: "#847d74" }}><span>{a}</span><span style={{ fontFamily: CHIFFRE }}>{b}</span></div>)}</div>
   <div style={{ position: "absolute", left: 66, top: 716, fontSize: 16.5, lineHeight: 1.55, color: "#9a938a" }}>Marchandise livrée le 12 novembre.<br />Merci d’indiquer le numéro de la facture<br />dans le libellé du virement.</div>
