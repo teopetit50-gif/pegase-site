@@ -89,7 +89,7 @@ const Onze = () => { const cw = 430, ch = 262, x0 = 260, y0 = 210; return (<><On
     {["7 h", "8 h", "9 h", "10 h"].map((h, i) => <div key={h} style={{ ...texte, ...abs(150, y0 + i * ch - 16), fontSize: 25, color: "#777a8c" }}>{h}</div>)}
     {CASES.map(([c, l, h, t, I], k) => <div key={k} style={{ ...texte, ...abs(x0 + c * cw + 12, y0 + (l - 1) * ch + (l === 1 ? 78 : 14), cw - 26, ch - (l === 1 ? 92 : 30)), borderLeft: "6px solid rgba(214,222,250,.72)", background: "rgba(74,94,150,.2)", padding: "14px 20px", fontSize: 33, lineHeight: 1.24, whiteSpace: "normal", color: "#dfe3f3" }}><span style={{ display: "flex", gap: 12, alignItems: "center" }}>{h}{I ? <I size={28} strokeWidth={2} /> : null}</span>{t}</div>)}
     <div style={{ ...texte, ...abs(x0 + cw + 6, y0 + ch + 4, cw - 12, ch - 10), border: "4px solid #46b4ff", background: "linear-gradient(180deg,#07080c,#0b0e18)", boxShadow: "0 0 26px 4px rgba(50,150,255,.85), 0 0 90px 10px rgba(30,110,255,.42)", padding: "24px 26px", fontSize: 36, lineHeight: 1.24, whiteSpace: "normal", color: "#e8f2ff" }}><span style={{ display: "flex", gap: 14, alignItems: "center" }}>9 h 00<Mail size={32} strokeWidth={2} color="#7cc6ff" /></span>Vague de relances</div>
-    <div style={{ ...texte, ...abs(x0 + 2 * cw + 34, y0 + ch + 34), fontFamily: GEIST, fontSize: 84, fontWeight: 500, letterSpacing: "-0.045em", lineHeight: 1.12 }}>La vague part<br />mardi à 9 h.</div>
+    <div style={{ ...texte, ...abs(x0 + 2 * cw + 36, y0 + ch + 44), fontFamily: GEIST, fontSize: 63, fontWeight: 500, letterSpacing: "-0.045em", lineHeight: 1.12 }}>La vague part<br />mardi à 9 h.</div>
   </div></>); };
 
 /* ═══ 19,0 s et 22,0 s ═══ le message s'écrit à gauche, les consignes à droite */

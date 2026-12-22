@@ -38,7 +38,8 @@ La vidéo suivie dure 48,4 s et reste hors du dépôt. Les instants ci-dessous s
 
 ## Réglages
 
-- Titres : 76 à 84 px sur 1920 (89 à 126 px dans la vidéo suivie).
+- Titres : 76 à 84 px sur 1920 (89 à 126 px dans la vidéo suivie). La phrase en biais du plan 11 est à 63 px avant la
+  perspective, pour rester à la taille de la sienne.
 - Aucun visage : une pastille à icône de métier à la place de chaque portrait, un message qui s'écrit à la place
   de l'entretien filmé.
 - La boule porte le symbole Omega dans la fiche « Agent Omega » et sur la signature.
