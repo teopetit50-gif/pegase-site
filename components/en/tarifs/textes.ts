@@ -245,6 +245,13 @@ export const PARCOURS = {
     },
   ],
   scenes: {
+    appel: {
+      jour: "Tuesday",
+      titre: "Call with Omega",
+      heure: "10:00",
+      mot: "What takes up your time",
+      problemes: ["Monday's payment reminders", "Stock counted by hand again"],
+    },
     demo: {
       titre: "Your ERX",
       note: "Your data",
@@ -256,6 +263,8 @@ export const PARCOURS = {
       ],
     },
     proposition: { titre: "Your proposal", lignes: ["The result", "The flat fee", "The installation", "The dates"] },
+    signature: ["Proposal signed", "Access granted", "Contact named", "Launch date set"],
+    installation: ["On-site visit", "Tests on your real files", "Team trained"],
     mois: {
       titre: "Your team is in the ERX",
       lignes: [

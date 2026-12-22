@@ -505,8 +505,6 @@
   .charte .ch-appel-photo { padding: 8px; }
   .charte .ch-appel-cadre { min-height: 520px; padding: 24px 20px; border-radius: 12px; }
   .charte .ch-appel-texte p { font-size: 17px; }
-  /* !important : next/image pose sa taille en style direct */
-  .charte .ch-appel-cadre[data-telephone] > img { top: auto !important; height: 125% !important; object-position: var(--ch-tel) 100% !important; }
 }
 
 /* ══════════════════════════════════════════════════════════════════════

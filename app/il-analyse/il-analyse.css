@@ -426,6 +426,7 @@
   .charte .ia-trace { height: 150px; }
 }
 
+/* la grande photo de « Il comprend », puis le schéma */
 .charte .ia-sous-photo { margin-top: 48px; }
 @media (max-width: 760px) { .charte .ia-sous-photo { margin-top: 28px; } }
 
@@ -437,9 +438,9 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   align-items: center;
-  gap: 32px 40px;
+  gap: 32px 56px;
   min-height: 340px;
-  padding: 12px 12px 12px clamp(24px, 4vw, 64px);
+  padding: 40px clamp(24px, 4vw, 64px);
   border: 1px solid #dddcd4;
   border-radius: 16px;
   background: #eeeee8;
@@ -449,15 +450,13 @@
 .charte .ia-pile > li:nth-child(3) { background: #dddfd5; }
 .charte .ia-pile-texte h3 { color: var(--ch-encre-section); font-size: clamp(28px, 3.2vw, 44px); font-weight: 450; line-height: 1.08; letter-spacing: -0.04em; }
 .charte .ia-pile-texte p { margin-top: 14px; color: #5f625b; font-size: 18px; line-height: 1.4; }
-/* la photo est seule à droite ; la question se lit à gauche, sous le titre */
-.charte .ia-pile-photo { position: relative; align-self: stretch; min-height: 400px; overflow: hidden; border-radius: 10px; }
-.charte .ia-pile .ia-bulle { width: 100%; max-width: 480px; margin-top: 28px; padding: 22px; }
-.charte .ia-pile .ia-bulle p { margin-top: 0; color: #202322; font-size: 17px; }
+.charte .ia-pile .ia-bulle { width: 100%; max-width: 520px; padding: 26px; justify-self: end; }
+.charte .ia-pile .ia-bulle p { font-size: 19px; }
 @media (max-width: 760px) {
   .charte .ia-pile { gap: 14px; }
-  .charte .ia-pile > li { position: static; grid-template-columns: minmax(0, 1fr); gap: 20px; min-height: 0; padding: 26px 10px 10px; }
-  .charte .ia-pile-texte { padding-inline: 8px; }
-  .charte .ia-pile-photo { min-height: 260px; }
+  .charte .ia-pile > li { position: static; grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 26px 18px 18px; }
+  .charte .ia-pile .ia-bulle { padding: 20px; }
+  .charte .ia-pile .ia-bulle p { font-size: 17px; }
 }
 
 /* ─── 06 · avant, avec Omega, en lignes pleines ────────────────────── */

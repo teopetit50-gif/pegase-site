@@ -24,7 +24,6 @@ import Link from "next/link";
 import { useId, useState } from "react";
 import { Bulle } from "./Ecrans";
 import { ANALYSE, CONNAIT, CONSEIL, MAIN, MATIN, PROPOSE, TRAVAIL } from "./textes";
-import Photo from "@/components/charte/Photo";
 
 function Coche() {
   return (
@@ -238,13 +237,6 @@ export function Signaux() {
 
 /* ─── 04 · les propositions qui s'empilent ──────────────────────────── */
 
-/* un atelier, une cliente devant sa voiture, un dossier qu'on remplit */
-const PHOTOS_PILE = [
-  { src: "/photos/regle-execution.jpg", cadrage: "60% 30%" },
-  { src: "/accueil-secteurs/location-automobile.jpg", cadrage: "50% 66%" },
-  { src: "/secteurs-groupes/carte-juridique.jpg", cadrage: "50% 40%" },
-];
-
 export function Pile() {
   return (
     <ol className="ia-pile">
@@ -253,11 +245,8 @@ export function Pile() {
           <div className="ia-pile-texte">
             <h3>{c.titre}</h3>
             <p>{c.texte}</p>
-            <Bulle texte={c.question} />
           </div>
-          <div className="ia-pile-photo">
-            <Photo {...PHOTOS_PILE[i]} sizes="(max-width: 760px) 100vw, 620px" />
-          </div>
+          <Bulle texte={c.question} />
         </li>
       ))}
     </ol>

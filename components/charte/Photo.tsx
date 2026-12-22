@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import Image from "next/image";
 
 /* Les photos de la vitrine, placées comme chez Scale AI (relevé du 22/12/2026
@@ -11,6 +11,9 @@ import Image from "next/image";
       seulement (AppelPhoto).
    JAMAIS une carte, un écran ou un dessin posé sur une photo : Teo l'a refusé
    le 22/12 (« tu peux pas mettre une image derrière un composant comme ça »).
+
+   UNE SEULE photo par page (Teo, le même jour, devant treize photos : « t'en as
+   trop mis »). Une page qui en a déjà une n'en reçoit pas d'autre.
 
    Le choix des photos suit la règle du 14/08 (public/photos/CREDITS.txt) :
    architecture ou geste de travail, pas de marque, pas de texte lisible. Elles
@@ -56,25 +59,17 @@ export function AppelPhoto({
   chapo,
   points,
   actions,
-  telephone,
 }: Omit<Cliche, "sizes" | "tot"> & {
   titre: ReactNode;
   suite?: ReactNode;
   chapo?: ReactNode;
   points?: readonly string[];
   actions: ReactNode;
-  /** au téléphone, la photo est agrandie d'un quart et calée en bas : le texte
-      tombe alors sur la partie sombre. La valeur est le cadrage horizontal. */
-  telephone?: string;
 }) {
   return (
     <section className="ch-section">
       <div className="ch-bloc ch-appel-photo" data-gutter-guide="bottom">
-        <div
-          className="ch-appel-cadre"
-          data-telephone={telephone ? "" : undefined}
-          style={telephone ? ({ "--ch-tel": telephone } as CSSProperties) : undefined}
-        >
+        <div className="ch-appel-cadre">
           <Photo src={src} cadrage={cadrage} sizes="(max-width: 760px) 250vw, (max-width: 1280px) 100vw, 1280px" />
           <div className="ch-appel-texte">
             <h2 className="ch-titre">

@@ -18,7 +18,7 @@ import CartesSystemes from "@/components/en/integrations/CartesSystemes";
 import Cadre from "@/components/charte/Cadre";
 import Section from "@/components/charte/Section";
 import EnTeteSection from "@/components/charte/EnTeteSection";
-import { AppelPhoto } from "@/components/charte/Photo";
+import Appel from "@/components/charte/Appel";
 import Bouton from "@/components/charte/Bouton";
 import Faq, { type QuestionFaq } from "@/components/charte/Faq";
 import { Carte, GrilleCartes, Scene } from "@/components/charte/Cartes";
@@ -296,10 +296,8 @@ export default function Integrations() {
           />
 
           {/* ════════ 8 · L'APPEL ════════ */}
-          <AppelPhoto
-            src="/photos/regle-execution.jpg"
-            cadrage="30% 60%"
-            telephone="82%"
+          <Appel
+            pastille="Audit"
             titre="Let's list your tools."
             chapo={
               <>

@@ -85,7 +85,7 @@
 @media (max-width: 767px) and (max-height: 760px) {
   .charte .tf-parcours .ch-titre { font-size: 24px; }
   .charte .tf-dessin { padding: 10px; }
-  .charte .tf-dessin > *:not(img) { zoom: 0.76; }
+  .charte .tf-dessin > * { zoom: 0.76; }
   .charte .tf-recu > span { display: none; }
 }
 
