@@ -161,7 +161,7 @@ const LIGNES: Ligne[] = [
    valeur de gris. */
 const TONS: Record<Etat, { barre: string; texte: string; piste: string }> = {
   fait: {
-    barre: "linear-gradient(90deg, rgba(23,23,23,0.22), rgba(23,23,23,0.88))",
+    barre: "linear-gradient(90deg, rgba(10,85,255,0.22), rgba(10,85,255,0.95))",
     texte: "text-[#171717]",
     piste: "bg-[#171717]/[0.07]",
   },
@@ -334,7 +334,7 @@ export function PanneauTableau() {
               {BARRES.map((b) => (
                 <div key={b.c} className="flex flex-1 flex-col items-center gap-1.5">
                   <div
-                    className="w-full rounded-t-[2px] bg-[#171717]/[0.30]"
+                    className="w-full rounded-t-[2px] bg-[#0a55ff]/60"
                     style={{ height: `${(b.v / max) * 84}px` }}
                   />
                   <span className="font-mono text-[11px] text-[#5f5f5f]">{b.c}</span>
@@ -363,9 +363,9 @@ export function PanneauTableau() {
                       style={{
                         width: `${(v / t.p) * 100}%`,
                         background: [
-                          "rgba(23,23,23,.72)",
-                          "rgba(23,23,23,.40)",
-                          "rgba(23,23,23,.16)",
+                          "rgba(10,85,255,.90)",
+                          "rgba(10,85,255,.45)",
+                          "rgba(10,85,255,.18)",
                         ][i],
                       }}
                     />

@@ -178,7 +178,7 @@ function CartePercours() {
               >
                 <span
                   className={`flex size-5 shrink-0 items-center justify-center rounded-full font-mono text-[10px] transition-colors duration-500 ${
-                    est ? "bg-[#171717] text-white" : "bg-[#171717]/[0.07] text-[#5f5f5f]"
+                    est ? "bg-[var(--omega-bleu)] text-white" : "bg-[#171717]/[0.07] text-[#5f5f5f]"
                   }`}
                 >
                   {i + 1}
@@ -214,7 +214,7 @@ const PIECES = [
     etat: "CLASSÉE",
     gauche: 8,
     large: 43,
-    degrade: "from-cyan-200 via-cyan-400 to-cyan-600/80",
+    degrade: "from-[#cfe1ff] via-[#5b95ff] to-[#0a55ff]",
   },
   {
     nom: "Armor Énergie",
@@ -222,7 +222,7 @@ const PIECES = [
     etat: "TRANSMISE",
     gauche: 28,
     large: 27,
-    degrade: "from-emerald-200 via-emerald-400 to-emerald-600/80",
+    degrade: "from-[#cfe1ff] via-[#5b95ff] to-[#0a55ff]",
   },
   {
     nom: "Loc'Outils Ouest",
@@ -230,7 +230,7 @@ const PIECES = [
     etat: "À VALIDER",
     gauche: 54,
     large: 31,
-    degrade: "from-violet-200 via-violet-400 to-violet-600/80",
+    degrade: "from-[#dbe9ff] via-[#9cc2ff] to-[#5b95ff]",
   },
 ];
 

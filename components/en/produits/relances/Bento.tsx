@@ -43,7 +43,7 @@ function Frise() {
                 <span
                   className={`flex size-9 shrink-0 items-center justify-center rounded-full border font-medium font-mono text-[11px] ${
                     dernier
-                      ? "border-[#171717]/20 bg-[#171717] text-[#ffffff]"
+                      ? "border-[var(--omega-bleu)] bg-[var(--omega-bleu)] text-[#ffffff]"
                       : "border-[#e6e6e6] bg-[#ffffff] text-[#171717]"
                   }`}
                 >

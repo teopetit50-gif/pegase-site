@@ -1,0 +1,108 @@
+/* ══════════════════════════════════════════════════════════════════════
+   La touche de couleur du site (22/12/2026)
+
+   Teo, après la page Cybersécurité : « le reste des pages aussi, cette
+   idée de couleurs, sans avoir des trucs multicolores ; les pages où il
+   n'y a pas de couleur, un petit peu de couleur par-ci par-là ».
+
+   LA RÈGLE
+     · une seule couleur : le bleu d'Omega, jamais deux teintes ensemble ;
+     · deux à quatre endroits par page, pas plus : un halo derrière l'écran
+       principal, puis de petits détails (ce qui est actif, ce qui est
+       fait, un chiffre) ;
+     · jamais un titre, jamais un bouton d'appel ;
+     · aucun texte posé sur la partie vive du halo.
+
+   Chargée par PageShell. Le `html` en tête des sélecteurs les fait passer
+   devant les feuilles des pages, quel que soit l'ordre de chargement.
+   Les pages écrites en utilitaires (Gestion, Logiciel, Relances, Factures)
+   lisent ces mêmes variables dans leurs composants.
+   ══════════════════════════════════════════════════════════════════════ */
+:root {
+  --omega-bleu: #0a55ff;
+  --omega-bleu-texte: #0b45d9;
+  --omega-bleu-voile: #e8efff;
+  --omega-bleu-bord: #cfe0f5;
+  /* derrière un grand écran */
+  --omega-halo:
+    radial-gradient(46% 78% at 86% 12%, #0a55ffcc 0%, #1f74ffa6 22%, #4a9dff73 46%, #8cc6ff33 72%, #bfe0ff00 100%),
+    radial-gradient(50% 74% at 8% 100%, #229ffa80 0%, #4db6fb5c 28%, #8fd3fa2e 60%, #c9e9fb00 100%),
+    #e6f0fa;
+  /* dans une petite carte */
+  --omega-lueur:
+    radial-gradient(95% 150% at 96% -4%, #0a55ff8a 0%, #4a9dff59 32%, #a9d3ff2b 64%, #d6eaff00 100%),
+    #e6f0fa;
+  /* une grande surface qui porte du texte, ou un écran déjà coloré */
+  --omega-lueur-pale:
+    radial-gradient(80% 62% at 104% -6%, #0a55ff66 0%, #4a9dff38 36%, #a9d3ff1f 66%, #d6eaff00 100%),
+    #eaf1fa;
+}
+
+/* ─── Métiers ─────────────────────────────────────────────────────── */
+html .charte .m-page .m-onglet[aria-current="page"] { border-color: var(--omega-bleu); background: var(--omega-bleu); }
+html .charte .m-page .m-scene-ecran { border-color: var(--omega-bleu-bord); background: var(--omega-halo); }
+html .charte .m-page .m21-faisceau { stroke: var(--omega-bleu); }
+/* le tableau de l'accueil : ses dégradés orange et violet passent au bleu */
+html .charte .m-page .platform-payroll-review > [aria-hidden="true"]:first-child { display: none; }
+html .charte .m-page .platform-payroll-review::before {
+  background-color: #0a55ff;
+  background-image: linear-gradient(90deg, #0a3fd0, #0a55ff 34%, #2f86ff 68%, #6fb4ff);
+}
+html .charte .m-page .platform-payroll-review .platform-review-copy { background: #0b1f52c4; }
+html .charte .m-page .platform-payroll-review .platform-actions button { color: #0b2f8f; }
+html .charte .m-page .platform-payroll-review .platform-actions button:hover { background: #eaf1ff; }
+html .charte .m-page .platform-payroll-review .platform-actions button.is-primary { border-color: #0b1f52; background: #0b1f52; color: #fff; }
+html .charte .m-page .platform-ask-ai::before { background: linear-gradient(110deg, #0a3fd0, #0a55ff 45%, #6fb4ff); }
+html .charte .m-page .platform-panel-header .solar-calculator-bold { color: var(--omega-bleu); }
+
+/* ─── Intégrations ────────────────────────────────────────────────── */
+html .charte .it-page .it-scene-icone { border-color: var(--omega-bleu-bord); background: var(--omega-lueur); color: var(--omega-bleu-texte); }
+html .charte .it-page .frs-fil-plein { background: var(--omega-bleu); }
+html .charte .it-page .frs-jalon-on { border-color: var(--omega-bleu); background: var(--omega-bleu); }
+html .charte .it-page .it-famille[aria-checked="true"] { box-shadow: 0 0 0 1px var(--omega-bleu); }
+html .charte .it-page .it-famille[aria-checked="true"] .it-famille-nb { color: var(--omega-bleu-texte); }
+
+/* ─── Service client ──────────────────────────────────────────────── */
+html .charte .ct-page .ct-voie-scene { border-color: var(--omega-bleu-bord); background: var(--omega-lueur); }
+html .charte .ct-page .vc-num { border-color: var(--omega-bleu-bord); background: var(--omega-bleu-voile); color: var(--omega-bleu-texte); }
+html .charte .ct-page .rv-champ:focus { border-color: var(--omega-bleu); }
+
+/* ─── Réserver un appel ───────────────────────────────────────────── */
+/* scène pleine de texte : le bleu reste pâle, les légendes foncent */
+html .charte .rdv .rdv-scene {
+  border-color: var(--omega-bleu-bord);
+  background: var(--omega-lueur-pale);
+}
+html .charte .rdv .rdv-scene .rdv-marque-nom,
+html .charte .rdv .rdv-scene .rdv-signature span:last-child { color: #575c57; }
+html .charte .rdv .rdv-scene .rdv-filet { background: var(--omega-bleu-bord); }
+html .charte .rdv .rdv-champ:focus,
+html .charte .rdv .rdv-menu-bouton[aria-expanded="true"] { border-color: var(--omega-bleu); }
+
+/* ─── Secteurs ────────────────────────────────────────────────────── */
+html .charte .sc-page .sc-vitrine { border-color: var(--omega-bleu-bord); background: var(--omega-halo); }
+html .charte .sc-page .sc-pilier__picto { background-color: var(--omega-bleu) !important; }
+
+/* ─── ERX ─────────────────────────────────────────────────────────── */
+/* l'écran photographié porte déjà un bandeau orangé : le halo reste léger */
+html .charte .erx-charte .erx-ch-heros-fond { border-color: var(--omega-bleu-bord); background: var(--omega-lueur-pale); }
+html .charte .erx-charte .erx-ch-heros .grp-heros-verre { display: none; }
+html .charte .erx-charte .grp-survol-entree.grp-actif svg { color: var(--omega-bleu); }
+
+/* ─── Logiciel : le voile gris du héros prend la teinte ────────────── */
+html .charte .p-offres {
+  --hero-10-glow-wash: linear-gradient(to bottom, #dfeafa 0%, #edf3fb 48%, #f8fafd 100%);
+  --hero-10-glow-bloom: radial-gradient(ellipse 85% 90% at 50% 0%, #0a55ff24 0%, #7fb3fb1f 48%, transparent 76%);
+  --hero-10-glow-mid: #0a55ff14;
+  --hero-10-glow-wide: #7fb3fb14;
+  --omega-globe-1: linear-gradient(to right, #d8e8fb 16.8%, #fff0 36.9%, #fff0 63.3%, #d8e8fb 83.2%);
+  --omega-globe-2: linear-gradient(to bottom, #fff0 0%, #b5d3fa 44.5%);
+  --omega-globe-3: linear-gradient(to bottom, #fff0 0%, #7fb3fb 63.6%);
+}
+
+/* ─── Gestion et Relances : les coches et les jauges des écrans ───────
+   Pièces communes (components/vignettes/briques.tsx), aussi employées à
+   l'accueil : le bleu se pose ici, sur ces deux pages seulement. */
+html .charte .p-gestion li > .rounded-full.bg-\[\#0a0a0a\],
+html .charte .p-gestion .h-1\.5 > .rounded-full.bg-\[\#0a0a0a\],
+html .p-relances .h-1\.5 > .rounded-full.bg-\[\#0a0a0a\] { background: var(--omega-bleu); }

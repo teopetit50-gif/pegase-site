@@ -53,7 +53,7 @@ export function Offre() {
                   {c.points.map((p) => (
                     <li key={p} className="flex items-start gap-2 text-sm leading-snug text-stone-500">
                       <span
-                        className="mt-1 flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[4px] bg-[#403630]/40 text-[#403630]"
+                        className="mt-1 flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[4px] bg-[var(--omega-bleu-voile)] text-[var(--omega-bleu-texte)]"
                         aria-hidden="true"
                       >
                         <CheckCheck className="h-2.5 w-2.5" strokeWidth={3} />

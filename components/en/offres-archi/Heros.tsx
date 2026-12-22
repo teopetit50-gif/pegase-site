@@ -26,7 +26,7 @@ import Lien from "@/components/Lien";
 import { HERO, LIENS } from "@/components/en/offres-archi/textes";
 
 const PIXELS = {
-  colors: ["#404040", "#525252CC", "#73737399", "#A3A3A3"],
+  colors: ["#0a55ff", "#2f7dffcc", "#5aa2ff99", "#9cc8ff"],
   appearFrom: "top" as const,
   trigger: "auto" as const,
   position: "top" as const,
@@ -160,9 +160,9 @@ function Fonds() {
               backgroundColor="transparent"
               boxSize={80}
               borderWidth={1}
-              borderColor="#d4d4d4"
+              borderColor="#c9dcf5"
               rotate={{ x: 0, y: 50 }}
-              colors={["#e5e5e5", "#d4d4d4", "#bdbdbd", "#a3a3a3"]}
+              colors={["#e2edfb", "#cfe1fa", "#b3d0f8", "#93bdf6"]}
               style={{ width: "100%", height: "100%" }}
             />
           </div>

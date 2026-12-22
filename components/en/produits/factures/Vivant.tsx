@@ -39,7 +39,7 @@ export function JaugeScan({
 }) {
   return (
     <div className={`relative h-1.5 w-full overflow-hidden rounded-full bg-[#171717]/[0.07] ${className}`}>
-      <div className="h-full rounded-full bg-[#171717]/85" style={{ width: `${valeur}%` }} />
+      <div className="h-full rounded-full bg-[var(--omega-bleu)]" style={{ width: `${valeur}%` }} />
       <span
         aria-hidden="true"
         /* 11/09 — LA LUEUR RESTE CLAIRE, contre l'instinct. Elle balaie

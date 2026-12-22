@@ -30,10 +30,10 @@ import StarButton from "@/components/offres-archi/bouton-etoile";
 import ParticleSphere from "@/components/offres-archi/sphere";
 import { EN_LIGNE, HERO, LIENS } from "@/components/en/offres-archi/textes";
 
-const T = "rgba(255,255,255,0)";
-const G1 = `linear-gradient(to right, #e5e5e5 16.8%, ${T} 36.9%, ${T} 63.3%, #e5e5e5 83.2%)`;
-const G2 = `linear-gradient(to bottom, ${T} 0%, #d4d4d4 44.5%)`;
-const G3 = `linear-gradient(to bottom, ${T} 0%, #c4c4c4 63.6%)`;
+/* les trois lueurs du globe : --omega-globe-* dans components/charte/couleur.css */
+const G1 = "var(--omega-globe-1)";
+const G2 = "var(--omega-globe-2)";
+const G3 = "var(--omega-globe-3)";
 const PLEIN = "absolute inset-y-0 left-1/2 w-full -translate-x-1/2";
 
 function Globe() {
@@ -78,7 +78,7 @@ function Globe() {
               cursorOn
               cursorRadiusUI={rayon}
               cursorStrengthUI={10}
-              sphereColor="#737373"
+              sphereColor="#1f66f0"
             />
           </div>
         </div>

@@ -110,7 +110,7 @@ export default function Onglets({ titre, onglets }: { titre: ReactNode; onglets:
                       aria-controls={`panneau-${o.id}`}
                       tabIndex={actif ? 0 : -1}
                       onClick={() => choisir(i)}
-                      className={`relative inline-flex h-12 flex-1 cursor-pointer items-center justify-center gap-1.5 border-stone-200 px-2 text-center text-sm font-medium transition-all max-sm:leading-tight outline-none after:absolute after:inset-x-0 after:bottom-[-5px] after:hidden after:h-0.5 after:bg-[#1e1a16] after:transition-opacity hover:bg-stone-50 hover:text-stone-900 focus-visible:ring-[3px] focus-visible:ring-[#78716c]/50 max-sm:odd:border-r max-sm:[&:nth-child(n+3)]:border-t sm:h-[calc(100%-1px)] sm:border-r sm:px-5 sm:whitespace-nowrap sm:last:border-r-0 sm:after:block ${
+                      className={`relative inline-flex h-12 flex-1 cursor-pointer items-center justify-center gap-1.5 border-stone-200 px-2 text-center text-sm font-medium transition-all max-sm:leading-tight outline-none after:absolute after:inset-x-0 after:bottom-[-5px] after:hidden after:h-0.5 after:bg-[var(--omega-bleu)] after:transition-opacity hover:bg-stone-50 hover:text-stone-900 focus-visible:ring-[3px] focus-visible:ring-[#78716c]/50 max-sm:odd:border-r max-sm:[&:nth-child(n+3)]:border-t sm:h-[calc(100%-1px)] sm:border-r sm:px-5 sm:whitespace-nowrap sm:last:border-r-0 sm:after:block ${
                         actif
                           ? "text-stone-900 after:opacity-100 max-sm:bg-stone-100"
                           : "text-stone-600 after:opacity-0"
