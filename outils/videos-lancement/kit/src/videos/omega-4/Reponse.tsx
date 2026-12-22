@@ -37,7 +37,7 @@ export const Reponse: React.FC = () => {
   const COL = "1fr 190px 256px 300px", faits = Math.min(3, Math.max(0, Math.floor((f - 1044) / 12) + 1));
   return <AbsoluteFill style={{ background: f < 854 ? undefined : "#fff", overflow: "hidden", clipPath: iris > 0 ? `circle(${mix(1240, 7, iris)}px at ${mix(960, LANTERNE.x, iris)}px ${mix(540, LANTERNE.y, iris)}px)` : undefined }}>
     {flot < 1 ? <AbsoluteFill>
-      <Soir o={p(f, 847, 7)} vif={1 - p(f, 850, 40)} />
+      <Soir o={p(f, 845.5, 8.5, E.doux)} vif={1 - p(f, 850, 40)} />
       <TableauxFlous de={849} fin={886} />
       <Ouverture />
       {f > 903 ? <div style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 1080, transformOrigin: "0 0", transform: `translate(${960 - S * cx}px,${540 - S * cy}px) scale(${S})` }}>
