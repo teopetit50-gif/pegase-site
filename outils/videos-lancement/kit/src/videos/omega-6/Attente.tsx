@@ -9,7 +9,7 @@ export const Attente: React.FC = () => {
   const f = useCurrentFrame(), vues = React.useRef(0), avant = React.useRef(-99);
   React.useLayoutEffect(() => {
     if (!getRemotionEnvironment().isRendering) return;
-    const h = delayRender("peinture de l'image"), saut = Math.abs(f - avant.current) > 12, long = saut || vues.current < 4;
+    const h = delayRender("peinture de l'image", { timeoutInMilliseconds: 180000 }), saut = Math.abs(f - avant.current) > 12, long = saut || vues.current < 4;
     vues.current = saut ? 0 : vues.current + 1; avant.current = f;
     let n = long ? 6 : 2, fini = false; const suite = () => { if (fini) return; if (n-- > 0) requestAnimationFrame(suite); else { fini = true; continueRender(h); } };
     const m = setTimeout(() => document.fonts.ready.then(suite), long ? 300 : 0);

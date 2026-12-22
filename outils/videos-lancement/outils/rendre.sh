@@ -6,7 +6,7 @@ C=$1; T=$(($2*2)); O=$3; S=$4; F=$5; PAS=${PAS:-60}; mkdir -p "$O"; : > "$O/list
 P="/tmp/paquet-$C"; npx remotion bundle src/index.ts --log=error --out-dir="$P" > /dev/null || exit 1
 i=0; for a in $(seq 0 $PAS $((T-1))); do b=$((a+PAS-1)); [ $b -ge $T ] && b=$((T-1)); p=$(printf "p%03d" $i)
   for essai in 4 2 1; do [ -s "$O/$p.mp4" ] && break
-    timeout 900 npx remotion render "$P" "$C" "$O/tmp-$p.mp4" --frames=$a-$b --muted --crf=14 --jpeg-quality=95 --concurrency=$essai --log=error > "$O/$p.log" 2>&1 && mv "$O/tmp-$p.mp4" "$O/$p.mp4"; done
+    timeout 1700 npx remotion render "$P" "$C" "$O/tmp-$p.mp4" --timeout=180000 --frames=$a-$b --muted --crf=14 --jpeg-quality=95 --concurrency=$essai --log=error > "$O/$p.log" 2>&1 && mv "$O/tmp-$p.mp4" "$O/$p.mp4"; done
   [ -s "$O/$p.mp4" ] && e=ok || e=ECHEC; echo "$(date +%T) $p images $((a/2))-$((b/2)) $e" >> "$O/rendu.log"; echo "file '$p.mp4'" >> "$O/liste.txt"; i=$((i+1)); done
 grep -q ECHEC "$O/rendu.log" && { echo "tronçons en échec" >> "$O/rendu.log"; exit 1; }
 ffmpeg -y -v error -f concat -safe 0 -i "$O/liste.txt" -c copy "$O/muet.mp4"

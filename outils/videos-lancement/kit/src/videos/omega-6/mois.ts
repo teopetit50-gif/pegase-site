@@ -80,7 +80,7 @@ export const mois = (f: number): Scene => {
     const m = av(f, T.ouvre, T.ouvre + 56, doux), lent = Math.max(0, f - T.monte) * 0.115;
     if (f >= T.ouvre + 2) for (let i = 0; i < N; i++) {
       const k = av(f, T.ouvre + 2 + i * 0.36, T.ouvre + 33 + i * 0.72, pose), q = marche(i, k, ESC, 1060, 300, SOL - 6, 5.8);
-      feuilles.push({ ...q, r: mel(18, 14, k), e: mel(4.1, ESC.e, k), art: 16, artA: 1 - k, artCadre: [0.1, 0.05, 1.1, 0], teinte: ton(i), teinteA: mel(0.62, 0.86, k), voile: mel(0.14, 0.05, k), reflet: [av(f, T.ouvre - 2, T.ouvre + 26, doux) * 1.6 - 0.3, 0.45 * (1 - k)], corps: mel(0.95, 0.72, k), givre: 10, lisere: 1, ombre: ombre(0.24 * k, 0.8), jour: 1.03 + 0.13 * k * (vague(f - T.ouvre - 57 - i * 0.7) + vague(f - T.ouvre - 128 - i * 0.7) + vague(f - T.ouvre - 214 - i * 0.7)), lum: mel(1, 0.7, k) });
+      feuilles.push({ ...q, r: mel(18, 14, k), e: mel(4.1, ESC.e, k), art: 16, artA: 1 - k, artCadre: [0.1, 0.05, 1.1, 0], teinte: ton(i), teinteA: mel(0.62, 0.86, k), voile: mel(0.14, 0.05, k), reflet: [av(f, T.ouvre - 2, T.ouvre + 26, doux) * 1.6 - 0.3, 0.45 * (1 - k)], corps: mel(0.95, 0.72, k), givre: 10, lisere: 1, ombre: ombre(0.24 * k, 0.8), jour: 1.03 + mel(0.035, 0.13, Math.min(1, i / 20)) * k * (vague(f - T.ouvre - 57 - i * 0.7) + vague(f - T.ouvre - 128 - i * 0.7) + vague(f - T.ouvre - 214 - i * 0.7)), lum: mel(1, 0.7, k) });
     }
     cam.site = 14 * m; cam.y = mel(cam.y!, 150 + lent * 7.1, m); cam.dist = mel(cam.dist, 3350 - lent * 4, m); cam.lacet = mel(0, 2 - lent, m); cam.dx = mel(cam.dx!, 60, m);
   }
