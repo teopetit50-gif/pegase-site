@@ -15,10 +15,9 @@
                    de largeurs croisées sur une lueur
      04 Pile       les propositions qui s'empilent au défilement
      06 AvantApres les lignes pleine largeur, sans carte
-     07 NuitMatin  la nuit (le noir éclairé d'AetherFlow), puis le ciel du
-                   matin (celui de Folio), sans photo
+     07 NuitMatin  la nuit bleue, puis le ciel du matin
      –  Chaine     AetherFlow, « Built for teams » : un grand dessin au trait
-                   par carte, en dégradé orange
+                   par carte, en dégradé bleu
    Styles : app/il-analyse/il-analyse.css (préfixe `ia-`).
    ══════════════════════════════════════════════════════════════════════ */
 
@@ -219,15 +218,15 @@ export function Liens() {
 /* ─── 03 · les signaux, quatre cartes sur une lueur ─────────────────── */
 
 /* deux courbes, une aire en dégradé sous la première, comme les graphiques
-   d'AetherFlow : le bleu est ce qui ne bouge pas, l'orange ce qui dérive */
+   d'AetherFlow : le bleu pâle est ce qui ne bouge pas, le bleu vif ce qui dérive */
 function Marge() {
   const id = useId();
   return (
     <svg viewBox="0 0 520 200" className="ia-trace" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#4a86e0" stopOpacity="0.26" />
-          <stop offset="1" stopColor="#4a86e0" stopOpacity="0" />
+          <stop offset="0" stopColor="#0a55ff" stopOpacity="0.22" />
+          <stop offset="1" stopColor="#0a55ff" stopOpacity="0" />
         </linearGradient>
       </defs>
       <path className="ia-trace-grille" d="M0 40H520M0 90H520M0 140H520M0 190H520" />
@@ -420,9 +419,9 @@ export function Chaine() {
           <svg viewBox={`${BORDS[i]} 0 124 124`} aria-hidden="true" focusable="false">
             <defs>
               <linearGradient id={`${id}-${i}`} gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="116">
-                <stop offset="0" stopColor="#ffb566" />
-                <stop offset="0.55" stopColor="#f06a00" />
-                <stop offset="1" stopColor="#dd3700" />
+                <stop offset="0" stopColor="#4cc4ff" />
+                <stop offset="0.55" stopColor="#0a55ff" />
+                <stop offset="1" stopColor="#1d1fd0" />
               </linearGradient>
             </defs>
             <path d={DESSINS[i]} stroke={`url(#${id}-${i})`} />

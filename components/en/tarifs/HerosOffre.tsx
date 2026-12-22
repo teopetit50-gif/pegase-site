@@ -12,9 +12,10 @@
      public depuis le 07/12 ;
    · pas de « Most popular » : ce sont les deux choses qu'on paie, pas deux
      formules à choisir ;
-   · le violet et le rose deviennent le bleu et l'orange de la charte
-     (.ch-teinte, .ch-lueur), les boutons noirs en pilule le bouton blanc
-     d'Omega, les coches des pictogrammes de couleur (Folio) ;
+   · le violet et le rose deviennent les bleus de la charte (« la couleur »,
+     charte.css) : le forfait sur la nuit et son arc de lumière,
+     l'installation sur le clair ; les boutons noirs en pilule deviennent le
+     bouton blanc d'Omega, les coches des pictogrammes (Folio) ;
    · le titre reste à gauche, comme sur toutes nos pages.
    La version du 21/12 (bascule entre deux cartes) est dans l'historique git.
    ══════════════════════════════════════════════════════════════════════ */
@@ -81,7 +82,7 @@ export default function HerosOffre() {
         <span className="ch-lueur tf-prix-lueur" aria-hidden="true" />
         {OFFRES.map((o) => (
           <article key={o.cle} className="tf-prix-carte">
-            <div className="tf-prix-panneau ch-teinte">
+            <div className={`tf-prix-panneau ${o.lien ? "ch-teinte" : "ch-arc"}`}>
               <h2>{o.nom}</h2>
               <p>{o.description}</p>
               <p className="tf-prix-mot">

@@ -20,12 +20,12 @@ function Signe() {
   );
 }
 
-/* La grande carte du héros : un halo de couleur derrière un cadre translucide,
-   comme l'écran du héros d'AetherFlow. Un halo, jamais une photo. */
+/* La grande carte du héros, dans un cadre translucide (AetherFlow), sur la
+   nuit et l'arc de lumière du fond de conversation de Teo. Un dégradé, jamais
+   une photo. */
 export function CarteProposition() {
   return (
-    <div className="ia-halo">
-      <span className="ia-halo-nuage" aria-hidden="true" />
+    <div className="ia-halo ch-arc">
       <div className="ia-cadre">
         <div className="ia-carte">
           <div className="ia-carte-tete">
