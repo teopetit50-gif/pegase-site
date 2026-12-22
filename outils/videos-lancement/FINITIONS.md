@@ -21,6 +21,8 @@ Teo, devant le store du film 10 et les panneaux du film 3 : « j'ai l'impression
 - Les mots montent un par un, pâles puis pleins (`Dit`). Un panneau se remplit de lumière avant d'être plein de chiffres (`Remplit`). Les montants finissent de monter (`monte`).
 - Contrôle : douze images autour de chaque coupe, la référence et nous, avant tout rendu complet.
 
+**Des exemples pour chaque film, à la seconde près : `EXEMPLES.md`.** Chaque plan part d'un plan précis d'une vidéo qui existe ; un plan inventé de tête se refait.
+
 Méthode : choisir une de ses vidéos, extraire une image par plan, écrire l'instant dans le code, monter nos images à droite des siennes, corriger, puis seulement montrer. Tout ce qu'on affiche est à nous : aucun texte, image, logo ou son repris.
 
 ---
