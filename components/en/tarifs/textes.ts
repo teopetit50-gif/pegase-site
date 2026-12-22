@@ -44,7 +44,7 @@ export const META = {
 export const HEROS = {
   pastille: "Pricing",
   titre: "One flat fee",
-  suite: "for your whole team.",
+  suite: "for the whole team.",
   chapo:
     "Sales, purchasing, stock, banking, accounting: your team does it all in one place, and AI takes on the repetitive work.",
   note: "The amount depends on your volumes.",
@@ -84,10 +84,10 @@ export const OFFRES: Offre[] = [
   },
   {
     cle: "installation",
-    bascule: "Just once",
+    bascule: "Up front",
     etiquette: "We take care of everything",
     nom: "The installation",
-    description: "We come to you, and we stay until your team is working in the ERX.",
+    description: "We stay until your team is working in it.",
     points: [
       { texte: "An on-site visit", icone: "lieu" },
       { texte: "The ERX set up around your work", icone: "modules" },
@@ -99,7 +99,7 @@ export const OFFRES: Offre[] = [
       { texte: "The balance at go-live", icone: "calendrier" },
     ],
     mot: "Fixed price",
-    precision: "known when you sign",
+    precision: "paid once",
   },
 ];
 
@@ -143,7 +143,7 @@ export const COMPRIS = {
       ],
     },
     {
-      nom: "For peace of mind",
+      nom: "Day to day",
       elements: [
         "One account per person",
         "Updates",
@@ -197,7 +197,7 @@ export const PROPOSITION = {
       points: ["Every overdue invoice is chased", "Every supplier invoice is checked"],
     },
     forfait: { nom: "The Omega ERX", detail: "The whole company", quand: "Every month" },
-    taches: { nom: "Your automations", detail: "Reminders and supplier invoices", quand: "You choose" },
+    taches: { nom: "Your automations", detail: "Reminders, supplier invoices", quand: "You choose" },
     installation: { nom: "The installation", detail: "Visit, setup, training", quand: "One-time" },
     dates: { nom: "The dates", points: ["Your data", "Your team", "Your agents"] },
     signature: "Your signature",
@@ -206,8 +206,8 @@ export const PROPOSITION = {
 
 /* ── 4 · Le parcours (floodesign · process-stepper-line-art) ── */
 export const PARCOURS = {
-  titre: "We are with you",
-  suite: "from the first call to go-live.",
+  titre: "We guide you",
+  suite: "every step of the way.",
   recu: "At the end, you have",
   etapes: [
     {
@@ -242,12 +242,34 @@ export const PARCOURS = {
     },
   ],
   scenes: {
-    appel: { titre: "Call with Omega", jour: "Tuesday", heure: "10:00", mot: "Your problems, in writing" },
-    demo: { titre: "Your ERX", lignes: ["Your customers", "Your invoices", "Your stock", "Your follow-ups"], note: "Your data" },
+    appel: {
+      jour: "Tuesday",
+      titre: "Call with Omega",
+      heure: "10:00",
+      mot: "What takes up your time",
+      problemes: ["Monday's payment reminders", "Stock counted by hand again"],
+    },
+    demo: {
+      titre: "Your ERX",
+      note: "Your data",
+      lignes: [
+        { nom: "Your customers", mot: "to win back" },
+        { nom: "Your invoices", mot: "to chase" },
+        { nom: "Your stock", mot: "to reorder" },
+        { nom: "Your bank", mot: "to reconcile" },
+      ],
+    },
     proposition: { titre: "Your proposal", lignes: ["The result", "The flat fee", "The installation", "The dates"] },
     signature: ["Proposal signed", "Access granted", "Contact named", "Launch date set"],
     installation: ["On-site visit", "Tests on your real files", "Team trained"],
-    mois: { titre: "Your team is in the ERX", detail: "Today's reminders are ready", mot: "Monthly check-in" },
+    mois: {
+      titre: "Your team is in the ERX",
+      lignes: [
+        { nom: "Today's reminders", mot: "ready" },
+        { nom: "The bank statement", mot: "reconciled" },
+        { nom: "Our review together", mot: "monthly" },
+      ],
+    },
   },
 };
 

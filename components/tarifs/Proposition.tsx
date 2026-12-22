@@ -44,8 +44,8 @@ function useMouvementReduit() {
 
 function Bloc({ nom, detail, quand }: { nom: string; detail: string; quand: string }) {
   return (
-    <span className="flex items-center justify-between gap-3">
-      <span className="min-w-0">
+    <span className="tf-f-ligne">
+      <span>
         <span className="tf-f-nom">{nom}</span>
         <span className="tf-f-detail">{detail}</span>
       </span>
@@ -212,7 +212,7 @@ export default function Proposition() {
         </header>
 
         <div
-          className="relative overflow-hidden rounded-[24px] bg-[#e9e9e2] px-6 py-9 @[34rem]:px-12 @[34rem]:py-14 @[56rem]:col-start-2 @[56rem]:row-span-2 @[56rem]:row-start-1 @[56rem]:grid @[56rem]:place-items-center"
+          className="relative overflow-hidden rounded-[24px] bg-[#e9e9e2] px-4 py-8 @[34rem]:px-12 @[34rem]:py-14 @[56rem]:col-start-2 @[56rem]:row-span-2 @[56rem]:row-start-1 @[56rem]:grid @[56rem]:place-items-center"
           onPointerEnter={(e) => e.pointerType === "mouse" && setDessus(true)}
           onPointerLeave={(e) => e.pointerType === "mouse" && setDessus(false)}
           aria-hidden="true"
@@ -282,13 +282,13 @@ export default function Proposition() {
                 <div
                   id={id}
                   role="region"
-                  className="grid transition-[grid-template-rows] duration-[360ms] ease-[cubic-bezier(.3,.7,.2,1)] motion-reduce:transition-none"
-                  style={{ gridTemplateRows: on ? "1fr" : "0fr" }}
+                  className="grid transition-[grid-template-rows,margin-top] duration-[360ms] ease-[cubic-bezier(.3,.7,.2,1)] motion-reduce:transition-none"
+                  style={{ gridTemplateRows: on ? "1fr" : "0fr", marginTop: on ? -10 : 0 }}
                 >
                   <div className="min-h-0 overflow-hidden">
                     <p
                       data-texte=""
-                      className={`-mt-2 max-w-[46ch] px-[18px] pb-[18px] text-[16px] leading-[1.5] text-pretty text-[#202322]/80 transition-opacity motion-reduce:transition-none ${on ? "opacity-100 delay-75 duration-300" : "opacity-0 duration-150"}`}
+                      className={`max-w-[46ch] px-[18px] pb-[18px] text-[16px] leading-[1.5] text-pretty text-[#202322]/80 transition-opacity motion-reduce:transition-none ${on ? "opacity-100 delay-75 duration-300" : "opacity-0 duration-150"}`}
                     >
                       {l.texte}
                     </p>

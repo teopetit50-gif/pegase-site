@@ -45,6 +45,22 @@ function Coche() {
   return <span className="grid size-5 shrink-0 place-items-center rounded-[5px] bg-[#121212] text-[11px] text-white">✓</span>;
 }
 
+/* une ligne de l'ERX : ce que c'est, et où on en est */
+function Etats({ lignes }: { lignes: { nom: string; mot: string }[] }) {
+  return (
+    <>
+      {lignes.map((l, k) => (
+        <Pose key={l.nom} i={k + 1}>
+          <div className="mt-2.5 flex items-center justify-between gap-3 border-t border-[#ecece8] pt-2.5 text-[14px] whitespace-nowrap">
+            <span className="text-[#202322]">{l.nom}</span>
+            <span className="text-[#84877f]">{l.mot}</span>
+          </div>
+        </Pose>
+      ))}
+    </>
+  );
+}
+
 function SceneEtape({ n }: { n: number }) {
   const s = PARCOURS.scenes;
   const carte = "w-[min(100%,340px)] rounded-[14px] border border-[#e6e6e0] bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_18px_40px_-24px_rgba(0,0,0,0.18)]";
@@ -61,11 +77,16 @@ function SceneEtape({ n }: { n: number }) {
           </div>
         </Pose>
         <Pose i={2}>
-          <div className="mt-2 h-10 rounded-[10px] border border-dashed border-[#dcdcda]" />
+          <p className="mt-5 text-[15px] font-medium text-[#121212]">{s.appel.mot}</p>
         </Pose>
-        <Pose i={3}>
-          <p className="mt-4 text-[22px] font-medium tracking-[-0.03em] text-[#121212]">{s.appel.mot}</p>
-        </Pose>
+        {s.appel.problemes.map((l, k) => (
+          <Pose key={l} i={k + 3}>
+            <div className="mt-2.5 flex items-center gap-3 border-t border-[#ecece8] pt-2.5 text-[14px] text-[#202322]">
+              <span className="grid size-5 shrink-0 place-items-center rounded-full border border-[#dcdcda] text-[11px] tabular-nums text-[#121212]">{k + 1}</span>
+              {l}
+            </div>
+          </Pose>
+        ))}
       </div>
     );
   if (n === 1)
@@ -77,14 +98,7 @@ function SceneEtape({ n }: { n: number }) {
             <span className="ml-2 whitespace-nowrap rounded-full bg-[#eeeee7] px-2 py-0.5 text-[12px] text-[#202322]">{s.demo.note}</span>
           </div>
         </Pose>
-        {s.demo.lignes.map((l, k) => (
-          <Pose key={l} i={k + 1}>
-            <div className="mt-2.5 flex items-center justify-between border-t border-[#ecece8] pt-2.5 text-[14px]">
-              <span className="text-[#202322]">{l}</span>
-              <span className="h-2 rounded-full bg-[#e3e3dc]" style={{ width: 40 + ((k * 23) % 50) }} />
-            </div>
-          </Pose>
-        ))}
+        <Etats lignes={s.demo.lignes} />
       </div>
     );
   if (n === 2)
@@ -139,15 +153,7 @@ function SceneEtape({ n }: { n: number }) {
       <Pose i={0}>
         <p className="text-[15px] font-medium text-[#121212]">{s.mois.titre}</p>
       </Pose>
-      <Pose i={1}>
-        <p className="mt-1 text-[14px] text-[#84877f]">{s.mois.detail}</p>
-      </Pose>
-      <Pose i={2}>
-        <div className="mt-4 flex items-end justify-between border-t border-[#ecece8] pt-4">
-          <span className="whitespace-nowrap text-[22px] font-medium tracking-[-0.03em] text-[#121212]">{s.mois.mot}</span>
-          <span className="mb-2 ml-3 h-3 w-16 rounded-full bg-[#e3e3dc]" />
-        </div>
-      </Pose>
+      <Etats lignes={s.mois.lignes} />
     </div>
   );
 }
@@ -361,7 +367,7 @@ export default function Parcours() {
                     <div className="row-start-4 flex flex-col gap-3 min-[768px]:gap-5">
                       <p className="max-w-[34ch] text-[16px] leading-[1.5] text-pretty text-[#202322]/80">{s.texte}</p>
                       <p className="tf-recu">
-                        {PARCOURS.recu} <strong>{s.recu}</strong>
+                        <span>{PARCOURS.recu}</span> <strong>{s.recu}</strong>
                       </p>
                     </div>
                   </div>

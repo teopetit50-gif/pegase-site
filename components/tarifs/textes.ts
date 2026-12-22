@@ -42,7 +42,7 @@ export const META = {
 export const HEROS = {
   pastille: "Tarifs",
   titre: "Un seul forfait",
-  suite: "pour toute votre équipe.",
+  suite: "pour toute l'équipe.",
   chapo:
     "Ventes, achats, stock, banque, comptabilité : votre équipe fait tout au même endroit, et l'IA prend le travail qui revient.",
   note: "Le montant dépend de vos volumes.",
@@ -82,10 +82,10 @@ export const OFFRES: Offre[] = [
   },
   {
     cle: "installation",
-    bascule: "Une seule fois",
+    bascule: "Au départ",
     etiquette: "Nous nous occupons de tout",
     nom: "L'installation",
-    description: "Nous venons chez vous et nous restons jusqu'à ce que votre équipe travaille dans l'ERX.",
+    description: "Nous restons jusqu'à ce que votre équipe travaille dedans.",
     points: [
       { texte: "Une visite sur place", icone: "lieu" },
       { texte: "L'ERX réglé sur votre travail", icone: "modules" },
@@ -97,7 +97,7 @@ export const OFFRES: Offre[] = [
       { texte: "Le solde au démarrage", icone: "calendrier" },
     ],
     mot: "Prix fixe",
-    precision: "connu à la signature",
+    precision: "payé une fois",
   },
 ];
 
@@ -141,7 +141,7 @@ export const COMPRIS = {
       ],
     },
     {
-      nom: "Pour être tranquille",
+      nom: "Au quotidien",
       elements: [
         "Un compte par personne",
         "Les mises à jour",
@@ -195,7 +195,7 @@ export const PROPOSITION = {
       points: ["Chaque facture échue est relancée", "Chaque facture d'achat est vérifiée"],
     },
     forfait: { nom: "L'ERX Omega", detail: "Toute la société", quand: "Chaque mois" },
-    taches: { nom: "Vos automatisations", detail: "Relances et factures d'achat", quand: "Au choix" },
+    taches: { nom: "Vos automatisations", detail: "Relances, factures d'achat", quand: "Au choix" },
     installation: { nom: "L'installation", detail: "Visite, réglages, formation", quand: "Une fois" },
     dates: { nom: "Les dates", points: ["Vos données", "Votre équipe", "Vos agents"] },
     signature: "Votre signature",
@@ -204,8 +204,8 @@ export const PROPOSITION = {
 
 /* ── 4 · Le parcours (floodesign · process-stepper-line-art) ── */
 export const PARCOURS = {
-  titre: "Nous vous accompagnons",
-  suite: "du premier appel au démarrage.",
+  titre: "Nous vous guidons",
+  suite: "à chaque étape.",
   recu: "À la fin, vous avez",
   etapes: [
     {
@@ -240,12 +240,34 @@ export const PARCOURS = {
     },
   ],
   scenes: {
-    appel: { titre: "Appel avec Omega", jour: "Mardi", heure: "10:00", mot: "Vos problèmes, par écrit" },
-    demo: { titre: "Votre ERX", lignes: ["Vos clients", "Vos factures", "Votre stock", "Vos relances"], note: "Vos données" },
+    appel: {
+      jour: "Mardi",
+      titre: "Appel avec Omega",
+      heure: "10:00",
+      mot: "Ce qui vous prend du temps",
+      problemes: ["Les relances du lundi", "Le stock recompté à la main"],
+    },
+    demo: {
+      titre: "Votre ERX",
+      note: "Vos données",
+      lignes: [
+        { nom: "Vos clients", mot: "à faire revenir" },
+        { nom: "Vos factures", mot: "à relancer" },
+        { nom: "Votre stock", mot: "à commander" },
+        { nom: "Votre banque", mot: "à rapprocher" },
+      ],
+    },
     proposition: { titre: "Votre proposition", lignes: ["Le résultat", "Le forfait", "L'installation", "Les dates"] },
     signature: ["Proposition signée", "Accès ouverts", "Contact nommé", "Lancement daté"],
     installation: ["Visite sur place", "Essais sur vos vrais dossiers", "Équipe formée"],
-    mois: { titre: "Votre équipe est dans l'ERX", detail: "Les relances du jour sont prêtes", mot: "Suivi chaque mois" },
+    mois: {
+      titre: "Votre équipe est dans l'ERX",
+      lignes: [
+        { nom: "Les relances du jour", mot: "prêtes" },
+        { nom: "Le relevé de banque", mot: "rapproché" },
+        { nom: "Notre point ensemble", mot: "chaque mois" },
+      ],
+    },
   },
 };
 
