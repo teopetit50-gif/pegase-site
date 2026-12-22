@@ -15,7 +15,7 @@ const larg = (n: number) => { const x = Math.min(34, n), i = Math.min(33, Math.f
 
 export const P3Barre: React.FC = () => {
   const t = useT(); if (!entre(t, 4.88, 8.12)) return null;
-  const r = q(t, 6.44, 7.0, E.recul), K = mix(1.78, 1, r) * mix(0.62, 1, q(t, 4.92, 5.3)) * (1 - 0.012 * q(t, 7, 8, lin)), KT = mix(110, 78, r), n = frappe(t), so = q(t, 7.93, 8.1, E.sortie);
+  const r = q(t, 6.44, 7.0, E.recul), K = mix(1.78, 1, r) * mix(0.62, 1, q(t, 4.92, 5.3)) * (1 - 0.012 * q(t, 7, 8, lin)), KT = mix(110, 78, r), n = frappe(t), so = q(t, 7.945, 8.1, E.doux);
   // la caméra suit la saisie : moyenne glissante de la position du mot tapé
   let suivi = 0; for (let i = 0; i < 9; i++) suivi += Math.min(340, 1110 - larg(frappe(t + (i - 4) * 0.045)) * 110) / 9;
   const xt = mix(suivi, 974 - W[34] * 78, r), cy = mix(454, 512, r), gx = xt - 179 * K, bx = xt + W[34] * KT + mix(340, 216, r), dx = bx + 395 * K + 40 * K, gauche = mix(-10, 0, q(t, 5.1, 5.4));

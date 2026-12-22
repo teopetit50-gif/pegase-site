@@ -11,13 +11,13 @@ const FIN = 11, PAS = 149;
 const tour = (t: number) => cles(t, [[10.44, 0], [10.6, 1], [10.84, 1], [10.97, 2], [11.03, 2], [11.12, 3], [11.15, 3.1], [11.5, FIN]], E.doux) + (t > 11.5 ? -0.05 * Math.sin((t - 11.5) * 26) * Math.exp(-(t - 11.5) * 16) : 0);
 export const P5Roue: React.FC = () => {
   const t = useT(); if (!entre(t, 9.62, 12.02)) return null;
-  const g = tour(t), v = Math.abs(tour(t + 1 / 120) - tour(t - 1 / 120)) * PAS, ent = q(t, 9.84, 10.14), so = q(t, 11.62, 11.94, E.doux), n = Math.round(g), nom = n >= FIN ? "Omega" : ITEMS[((n % 6) + 6) % 6][0];
+  const g = tour(t), v = Math.abs(tour(t + 1 / 120) - tour(t - 1 / 120)) * PAS, ent = 0.1 * q(t, 9.64, 9.74, lin) + 0.9 * q(t, 9.92, 10.12, E.doux), vo = q(t, 9.62, 9.82, lin), so = q(t, 11.62, 11.94, E.doux), n = Math.round(g), nom = n >= FIN ? "Omega" : ITEMS[((n % 6) + 6) % 6][0];
   const lt = Math.abs(g - n), lev = q(t, 11.66, 11.9, E.recul);
-  return (<div style={{ position: "absolute", inset: 0, opacity: 1 - q(t, 11.66, 11.96, E.doux) }}><Papier>
+  return (<div style={{ position: "absolute", inset: 0, opacity: q(t, 9.62, 9.68, lin) * (1 - q(t, 11.66, 11.96, E.doux)), maskImage: vo < 1 ? `linear-gradient(90deg,transparent ${mix(40, -760, vo)}px,#000 ${mix(640, 0, vo)}px)` : undefined }}><Papier>
     <div style={{ position: "absolute", inset: 0, opacity: 1 - so, filter: so > 0.02 ? `blur(${so * 30}px)` : undefined }}>
       <div style={{ position: "absolute", left: 470, top: 420, width: 520, height: 380, borderRadius: 400, background: "radial-gradient(closest-side,rgba(255,190,206,.52),rgba(255,190,206,0))", opacity: ent }} />
       <div style={{ position: "absolute", left: 1010, top: 330, width: 640, height: 500, borderRadius: 400, background: "radial-gradient(closest-side,rgba(206,198,250,.50),rgba(206,198,250,0))", opacity: ent }} />
-      <div style={{ position: "absolute", left: 960, top: 601, width: 0, height: 0, opacity: ent, transform: `translateY(${(1 - ent) * 60}px) scale(${mix(0.94, 1, ent)})`, filter: ent < 0.97 ? `blur(${(1 - ent) * 16}px)` : undefined }}>
+      <div style={{ position: "absolute", left: 960, top: 601, width: 0, height: 0, opacity: ent, transform: `translateY(${(1 - ent) * 60}px) scale(${mix(0.94, 1, ent)})`, filter: ent < 0.97 ? `blur(${(1 - ent) * 9}px)` : undefined }}>
         <div style={{ position: "absolute", left: -288, top: -77, width: 716, height: 154, borderRadius: 44, background: "linear-gradient(90deg,rgba(255,247,249,.92),rgba(255,255,255,.86) 40%,rgba(248,247,255,.9))", boxShadow: "0 26px 60px rgba(120,96,170,.14), 0 5px 16px rgba(60,50,80,.09), inset 0 0 0 1px rgba(255,255,255,.95)" }} />
         <div style={{ position: "absolute", left: -124, top: -77, width: 1, height: 154, background: "rgba(200,190,214,.35)" }} />
         <Blocks size={64} strokeWidth={1.7} color="#2a2a2f" style={{ position: "absolute", left: -237, top: -34 }} />
@@ -31,8 +31,8 @@ export const P5Roue: React.FC = () => {
         </Flou>
         <Flou sx={0} sy={v * 0.3} style={{ position: "absolute", left: 95, top: -36, fontFamily: INTER, fontWeight: 600, fontSize: 55, lineHeight: "72px", letterSpacing: "-.045em", color: "#17171a", opacity: 1 - Math.min(0.75, lt * 2), transform: `translateY(${(n - g) * 46}px)`, whiteSpace: "pre" }}>{nom}</Flou>
       </div>
-      <Frappe taille={66} couleur="#141416" chaud="#dc1230" interligne={1.18} style={{ position: "absolute", left: 0, right: 0, top: 63 }} lignes={[
-        [{ t: "Et", de: 9.84 }, { t: "si", de: 9.96 }, { t: "tout", de: 10.05 }, { t: "tenait", de: 10.14 }],
+      <Frappe taille={66} couleur="#141416" chaud="#dc1230" interligne={1.18} style={{ position: "absolute", left: 0, right: 0, top: 63, opacity: mix(0.3, 1, q(t, 9.92, 10.02, lin)) }} lignes={[
+        [{ t: "Et", de: 9.78 }, { t: "si", de: 9.98 }, { t: "tout", de: 10.05 }, { t: "tenait", de: 10.14 }],
         [{ t: "dans", de: 10.27 }, { t: "un", de: 10.4 }, { t: "seul", de: 10.52 }, { t: "logiciel ?", de: 10.66 }],
       ]} />
     </div>

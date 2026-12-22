@@ -17,7 +17,7 @@ const Chiffre: React.FC<{ v: number; vit: number; l?: number }> = ({ v, vit, l =
 export const P1Nombre: React.FC = () => {
   const t = useT(); if (!entre(t, 0, 2.66)) return null;
   const so = q(t, 2.34, 2.62, E.sortie), val = (x: number) => 1 + 9 * q(x, 0.36, 1.3, E.doux), v = val(t), vit = v - val(t - 1 / 60);
-  const diz = q(t, 1.1, 1.32), tr = q(t, 0, 1.28, E.doux), k = Math.round(tr * (bez.length - 1)), tete = bez[k];
+  const diz = q(t, 1.1, 1.32), place = q(t, 0.98, 1.36, E.doux), tr = q(t, 0, 1.28, E.doux), k = Math.round(tr * (bez.length - 1)), tete = bez[k];
   const lettre = (ch: string, i: number) => { const d = 0.3 + i * 0.043, a = q(t, d, d + 0.62); return <span key={i} style={{ display: "inline-block", whiteSpace: "pre", opacity: Math.min(1, a * 2), transform: `translateY(${(1 - a) * 250}px)`, filter: a < 0.97 ? `blur(${(1 - a) * 20}px)` : undefined }}>{ch}</span>; };
   const ph = "Votre entreprise tourne avec";
   return (<div style={{ position: "absolute", inset: 0 }}>
@@ -30,7 +30,7 @@ export const P1Nombre: React.FC = () => {
       <div style={{ position: "absolute", left: 0, right: 0, top: 213 - 38, textAlign: "center", fontFamily: INTER, fontWeight: 600, fontSize: 60, letterSpacing: "-.045em", lineHeight: "76px", color: "#fff", whiteSpace: "pre" }}>{[...ph].map((ch, i) => { const d = 0.06 + i * 0.011, a = q(t, d, d + 0.3, E.doux), acc = i > 5 && i < 16, r = acc ? courbe(t, [[0.1, 1], [0.36, 1], [0.62, 0]]) : 0; return <span key={i} style={{ display: "inline-block", whiteSpace: "pre", opacity: a, color: acc ? melange("#ffffff", "#f0303a", r) : "#fff", filter: a < 0.97 ? `blur(${(1 - a) * 12}px)` : undefined }}>{ch}</span>; })}</div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 203, height: H, display: "flex", justifyContent: "center", ...GEANT, lineHeight: `${H}px`, fontSize: TAILLE, color: "#fff", whiteSpace: "pre", textShadow: "0 12px 46px rgba(24,36,56,.30), 0 3px 10px rgba(24,36,56,.16)" }}>
         <span style={{ display: "inline-flex", transform: `translateY(${(1 - q(t, 0.26, 0.9)) * 240}px)`, opacity: q(t, 0.26, 0.5, lin), filter: t < 0.8 ? `blur(${(1 - q(t, 0.26, 0.8)) * 18}px)` : undefined }}>
-          <span style={{ display: "inline-block", width: LC * diz, overflow: "visible", opacity: diz, transform: `translateY(${(1 - diz) * 130}px)`, filter: diz < 0.97 ? `blur(${(1 - diz) * 16}px)` : undefined }}>1</span>
+          <span style={{ display: "inline-block", width: LC * place, overflow: "visible", opacity: diz, transform: `translateY(${(1 - diz) * 130}px)`, filter: diz < 0.97 ? `blur(${(1 - diz) * 16}px)` : undefined }}>1</span>
           <Chiffre v={v >= 10 ? 0 : v} vit={vit} />
         </span>
         {[..." logiciels"].map(lettre)}
