@@ -173,7 +173,9 @@ Regardées en planches le 22/12/2026, au moment où Teo les a refusées. « Chan
 
 ## L'étalon du mouvement
 
-« Le travail de la nuit », 22 secondes. L'écran, les plages horaires et les 29 éléments sont ceux de la page Gestion du site.
+« Le travail de la nuit », 22 secondes. L'écran, les plages horaires et les 29 éléments sont ceux de la page Gestion du site. La vidéo : `livraisons/etalon-mouvement.mp4`. **Pas encore validée par Teo.**
+
+Rythme mesuré : 6 grands changements en 22 s, un toutes les 2,2 s. C'est proche d'acme (7 en 18 s) et plus calme que les cinq autres (un toutes les 1 à 1,5 s). Si Teo la trouve lente, raccourcir la nuit et la liste du matin.
 
 **Un seul objet orange, du début à la fin :** le point de la phrase « Vous dormez. » → l'heure qui avance sur la frise → le « 29 » → tout l'écran → la pastille de la liste → le bouton Valider → tout l'écran → le zéro, qui devient le logo.
 
