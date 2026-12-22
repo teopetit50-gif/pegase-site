@@ -1,3 +1,89 @@
+# À lire d'abord : le retour du 22/12 au soir
+
+Teo a vu les films 2 et 4 finis : « j'aime pas les finitions, c'est mal fini ».
+Les contrôles techniques étaient pourtant tous bons (aucun clignotement, aucun
+gel, son réglé). **Le défaut n'est donc pas dans le rendu, il est dans l'image
+et dans la mise en scène.** Tout ce qui suit passe avant le reste du fichier.
+
+## Ce qui manquait, mesuré contre la vidéo que Teo aime (Dayflow)
+
+| | Dayflow | Notre film 2 | Notre film 4 |
+|---|---|---|---|
+| Détails par image (indice moyen, `outils/densite.py`) | 1,4 | 4,0 | 3,4 |
+| Grands mouvements par 10 s | 3,1 | 4,0 | 6,2 |
+| Part du film au calme | 40 % | 34 % | 20 % |
+
+À l'œil, en plein écran, côte à côte :
+
+- **Trop de choses.** Dayflow montre un objet et une phrase. Le film 2 montre
+  dix cartes à 8,6 s, puis six tableaux d'un coup à 31 s, traversés par un trait
+  rouge.
+- **Rien ne se transforme.** Chez Dayflow, un seul objet traverse le film : la
+  pile d'écrans devient des lignes, les lignes un agenda, l'agenda une feuille,
+  la feuille un écran, l'écran des marches. Chez nous, des cartes arrivent et
+  repartent.
+- **La même carte partout** : carré de couleur avec un pictogramme, titre, ligne
+  grise, pastille. C'est à ça qu'on reconnaît un film fait par une IA.
+- **Le fond et l'objet ne vont pas ensemble.** Paysages étirés, striés, ciel
+  chargé ; texte noir plat posé dessus ; cinq couleurs de pictogrammes à la fois.
+
+## Ce que disent ceux dont c'est le métier
+
+- Olaf Klimasz, motion designer : une animation paraît chère quand elle est
+  retenue : peu d'éléments, des courbes constantes, du temps. Deux ou trois
+  éléments bougent à la fois, jamais tout. Un texte reste assez pour être lu
+  deux fois. Une image chargée fait bon marché « même quand elle a pris des
+  heures ». <https://olafmotion.com/tutorials/how-to-create-expensive-brand-animations/>
+- Jake Moran, vidéos de lancement faites en code : ne montrer que ce dont la
+  scène a besoin, reconstruire juste le morceau concerné, environ 1,8 fois plus
+  grand, sur un fond propre. « Un carré de couleur à la place d'une icône est
+  refusé en relecture. » Une image fixe par scène, validée AVANT d'animer.
+  <https://x.com/jake11moran/status/2102878602316652828>
+- Matt Epstein, studio de lancements : images fixes d'abord, puis une dizaine de
+  versions complètes ; on jette une scène qu'on aimait si elle ne sert plus.
+  <https://x.com/mattepstein/article/2077486346181226800>
+  (Il conseille aussi de ne jamais s'arrêter de bouger. Pas ici : Teo veut
+  « posé ». Un fond qui dérive lentement suffit à garder l'image vivante.)
+- Yann Lhomme (podcast School of Motion) : autant de soin à la vidéo qu'au
+  produit, parce que c'est la même expérience.
+  <https://www.schoolofmotion.com/blog/yann-lhomme-podcast>
+- Emil Kowalski : ce qui cloche se voit au ralenti, image par image ; chaque
+  chose naît de l'endroit qui l'a causée.
+  <https://emilkowal.ski/ui/good-vs-great-animations>
+
+## Les huit règles
+
+1. **Un objet, une phrase.** Trois choses au plus à l'écran : le fond, l'objet,
+   la phrase. Jamais une grille de cartes, jamais un tableau de bord entier.
+2. **Le morceau, pas l'écran.** On ne montre que ce dont parle la phrase, 1,8 fois
+   plus grand. Dans l'objet : cinq lignes au plus, une douzaine de mots.
+3. **Un seul objet traverse le film et se transforme.** Écrire la chaîne avant de
+   coder (« le devis devient la ligne de stock, qui devient… »). Une carte qui
+   entre et une carte qui sort = scène à refaire.
+4. **Un pictogramme dans un carré de couleur : un par film, pas un par carte.**
+   À la place, la vraie matière : le papier du devis, la signature, la ligne de
+   relevé, le message tel qu'il s'écrit.
+5. **Une seule lumière.** Deux teintes et un neutre, communs au fond et à l'objet.
+   Fond flou, calme, sans strie ni étirement. Le texte se pose sur une zone unie.
+6. **Un geste, puis le calme.** Trois grands mouvements par dix secondes, 0,6 s
+   d'arrêt au moins après chacun, deux ou trois éléments en mouvement à la fois.
+   Chaque phrase reste le temps d'être lue deux fois. Logo final immobile 1 s.
+7. **La phrase garde sa place** et sa façon d'entrer d'un bout à l'autre.
+8. **Pas de pictogramme, d'ombre ni de reflet pour remplir.** Un vide est une
+   décision, pas un oubli.
+
+## La nouvelle façon de travailler : l'image avant le mouvement
+
+1. Écrire la chaîne de transformations en six étapes.
+2. Rendre **six images fixes**, une par étape, en 1920×1080.
+3. Les monter chacune à côté d'une image de la référence, en grand.
+4. `python3 -I outils/densite.py <images>` : indice de détail sous 3,0.
+5. Les envoyer à la session qui coordonne. **Aucune animation, aucun rendu long
+   avant que Teo ait dit oui à ces images.**
+6. Animer, regarder au ralenti (0,25×), corriger, recommencer.
+
+---
+
 # Finitions : cartes, chiffres, tableaux de bord
 
 Retour de Teo du 22/12/2026 sur nos cartes : « pas assez bien fini. Le design et les polices ne sont pas aussi finis que leur dashboard. » Ce fichier dit ce qui manquait, ce que le kit fournit maintenant, et comment aller plus loin avec 21st.dev.
