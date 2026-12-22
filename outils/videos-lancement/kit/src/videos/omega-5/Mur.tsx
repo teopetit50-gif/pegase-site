@@ -36,7 +36,7 @@ export const Fin: React.FC = () => {
       <span style={{ position: "relative" }}><Tuile taille={56} eclat={0} /></span><span style={{ position: "relative" }}>Réserver un appel</span>
       <span style={{ position: "relative", height: 68, borderRadius: 50, display: "inline-flex", alignItems: "center", padding: "0 26px", fontSize: 33, color: melange(ROUGE, "#ffffff", q(plein, 0.3, 0.4, E.doux)), background: plein > 0.5 ? "rgba(255,255,255,.2)" : alpha(ROUGE, 0.1), opacity: of, transform: `scale(${0.7 + 0.3 * of})` }}>Offert</span>
     </div>
-    <div style={{ position: "absolute", left: 146, top: 834, fontFamily: "'Inter', sans-serif", fontWeight: 500, fontSize: 40, letterSpacing: "-0.03em", color: C.gris2, opacity: u, transform: `translateY(${(1 - u) * 16}px)`, filter: u < 0.96 ? `blur(${(1 - u) * 6}px)` : undefined }}>omegaai.fr</div>
+    <div style={{ position: "absolute", left: 118, top: 834, fontFamily: "'Inter', sans-serif", fontWeight: 500, fontSize: 40, letterSpacing: "-0.03em", color: C.gris2, opacity: u, transform: `translateY(${(1 - u) * 16}px)`, filter: u < 0.96 ? `blur(${(1 - u) * 6}px)` : undefined }}>omegaai.fr</div>
     <Main5 cle={[[33.6, 860, 1120], [34.2, 442, 762], [34.6, 442, 760], [35.6, 470, 800]]} clics={[clic]} de={33.65} a={35.3} taille={62} />
   </AbsoluteFill>);
 };
