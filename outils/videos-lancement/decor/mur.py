@@ -1,5 +1,5 @@
 """Décor de la vidéo 5 « Réglé sur vous » : un mur de fenêtres de logiciel identiques, en céramique grise, et une plaque rouge qui n'y entre pas.
-usage : venv/bin/python mur.py <ouverture|fin> <dossier de sortie> --images a-b[:pas] [--taille LxH] [--rayons n]
+usage : venv/bin/python mur.py <ouverture|fin> <dossier de sortie> --images a-b[:pas] [--taille LxH] [--rayons n] [--demi]   (--demi : l'instant entre deux images, pour passer à 60 i/s là où ça va vite)
 Une image = 1/30 s. Tout est modelé ici ; aucune image extérieure, sauf le symbole d'Omega (kit/public/logo).
 """
 import sys, math, time, pathlib
@@ -174,12 +174,12 @@ def fin(m, t):
 if __name__ == "__main__":
     a = sys.argv; nom, dos = a[1], pathlib.Path(a[2]); dos.mkdir(parents=True, exist_ok=True); op = lambda k, d: a[a.index(k) + 1] if k in a else d
     W, H = map(int, op("--taille", "1920x1080").split("x")); pl = op("--images", "0-0"); pas = int(pl.split(":")[1]) if ":" in pl else 1; x, y = map(int, pl.split(":")[0].split("-"))
-    m = Mur(W, H, int(op("--rayons", "40")), 15, -9, 24, T0, nom == "fin"); f = {"ouverture": ouverture, "fin": fin}[nom]; coupe = 81
+    m = Mur(W, H, int(op("--rayons", "40")), 15, -9, 24, T0, nom == "fin"); dec = .5 if "--demi" in a else 0; f = {"ouverture": ouverture, "fin": fin}[nom]; coupe = 81
     for i in range(x, y + 1, pas):
         s = m.s; d = time.time(); s.frame_set(i)
         # flou de mouvement : on pose deux clés, début et fin d'obturation ; jamais à cheval sur la coupe
         for o in [m.cam, m.pl]: o.animation_data_clear()
         for q in (i, i + 1):
-            f(m, (q if not (nom == "ouverture" and i < coupe <= q) else i + .999) / 30)
+            f(m, (q + dec if not (nom == "ouverture" and i + dec < coupe <= q + dec) else i + .999) / 30)
             for o in [m.cam, m.pl]: o.keyframe_insert("location", frame=q); o.keyframe_insert("rotation_euler", frame=q)
-        f(m, i / 30); s.render.filepath = str(dos / f"{nom}-{i:04d}.png"); bpy.ops.render.render(write_still=True); print(f"{nom} {i} {time.time() - d:.1f} s", flush=True)
+        f(m, (i + dec) / 30); s.render.filepath = str(dos / (f"{nom}-{i:04d}" + ("d" if dec else "") + ".png")); bpy.ops.render.render(write_still=True); print(f"{nom} {i} {time.time() - d:.1f} s", flush=True)
