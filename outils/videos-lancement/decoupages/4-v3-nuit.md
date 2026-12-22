@@ -47,38 +47,45 @@ de `Nuit.tsx` : `teint` ramène une couleur au bleu à clarté égale, `choix` d
 
 ## Passages (écrits, rien n'est animé)
 
-Relevés sur la vidéo suivie toutes les 0,3 s ; à remesurer image par image avant d'animer. Les durées sont les siennes.
-Règle du kit (`Mouvement.tsx`) : le plan accélère avant la coupe, le suivant repart dans le même sens et freine ; jamais
-de coupe sur un plan arrêté, jamais de fondu au blanc. Entre deux plans de nuit, l'onde continue sans sauter.
+Mesurés image par image sur la vidéo suivie, à 30 images par seconde, numérotées à partir de 0. Le kit en compte 60 par
+seconde : doubler les nombres. « Élan » : images où le plan part avant la coupe ; « Arrivée » : images où le suivant freine.
+Bornes tirées de l'écart entre deux images voisines ; là où l'image est trop sombre pour cela (3 → 4, 14 → 15, 15 → 16,
+22 → 23, 24 → 25, 25 → 26), lues à l'œil sur les planches, à une ou deux images près.
 
-| De → à | Vers | Passage |
-|---|---|---|
-| 1 → 2 | 1,7 s | Les pièces filent vers les bords, le devis en dernier. Les mots arrivent un par un, en grand ; la caméra recule et l'onde monte du bas. |
-| 2 → 3 | 3,1 s | « relie. » éclaire l'image, coupe sur le blanc. La boule entre par la droite et pousse les mots. |
-| 3 → 4 | 4,3 s | La boule grossit sur place jusqu'au centre ; « Omega. » s'efface, la phrase s'écrit devant elle. |
-| 4 → 5 | 5,5 s | Coupe franche sur la nuit, l'onde déjà en marche. Les mots un par un. |
-| 5 → 6 | 7,0 s | La carte entre par la droite, tournée, et se redresse. Les trois règles s'écrivent, la première s'allume. |
-| 6 → 7 | 9,0 s | La carte part en haut à gauche ; la caméra plonge sur la liste vide, puis recule pendant qu'elle se remplit. La main monte jusqu'à « Vos commandes ». |
-| 7 → 8 | 10,9 s | La main appuie, la ligne se referme sur elle et devient le fichier qu'elle tient. |
-| 8 → 9 | 12,4 s | Le fichier entre dans la tuile, la carte recule ; la lumière remonte sur les côtés et le bouton de verre s'ouvre. |
-| 9 → 10 | 13,6 s | La main appuie, un reflet traverse le bouton. Les pièces sortent de lui une à une, montent, et celle du milieu s'allume. |
-| 10 → 11 | 15,4 s | La caméra bascule : la pièce « Planning » vient devant et devient la grille. La case de Julie s'allume. |
-| 11 → 12 | 16,9 s | La caméra file à gauche, le cadre de verre arrive de droite. La page monte, le surlignage se pose de gauche à droite. |
-| 12 → 13 | 20,3 s | La caméra pousse vers la boule et la dépasse. La conversation défile vers le haut, une réplique après l'autre. |
-| 13 → 14 | 23,4 s | La conversation descend sous l'onde, il ne reste que la lumière. Les mots un par un. |
-| 14 → 15 | 25,0 s | Le tableau monte du bas, se remplit, devient flou ; la ligne du devis en sort et dépasse. |
-| 15 → 16 | 27,4 s | La main appuie : plongée dans la ligne, qui remplit l'image et devient la carte du devis. Le montant monte. |
-| 16 → 17 | 28,7 s | La caméra pousse dans « Stock ». Chaque phrase chasse la précédente vers le haut. |
-| 17 → 18 | 30,8 s | La caméra remonte jusqu'au bouton, la main arrive par le bas, le bouton s'allume. |
-| 18 → 19 | 31,7 s | La fenêtre naît du bouton ; la carte derrière passe au flou. |
-| 19 → 20 | 33,1 s | « Valider », la fenêtre se referme. La caméra descend, les deux barres poussent ; la bulle sort sous la main. |
-| 20 → 21 | 35,3 s | La main appuie sur la barre, la fenêtre de la consigne s'ouvre à cet endroit. La phrase se tape. |
-| 21 → 22 | 37,7 s | « Enregistrer » grossit et devient la pastille noire ; les câbles partent d'elle vers les bords. |
-| 22 → 23 | 38,6 s | Les câbles se replient dans la pastille, qui se ferme en médaillon. La coche se trace. |
-| 23 → 24 | 40,4 s | La boule jaillit du médaillon, trop grande, puis recule à sa taille. La question s'écrit, les pièces éteintes arrivent. |
-| 24 → 25 | 42,5 s | Les lettres de la question roulent et deviennent la réponse ; les trois pièces s'allument l'une après l'autre. |
-| 25 → 26 | 44,3 s | Les trois pièces tombent dans la phrase et passent à la place du « o » l'une après l'autre ; la dernière reste. |
-| 26 → 27 | 45,8 s | La boule descend du haut, la lentille s'ouvre derrière elle, le nom monte. Tout s'éteint à partir de 47,6 s. |
+- 18 coupes nettes, 8 passages d'un seul mouvement de caméra (3, 12, 16, 17, 18, 19, 20 et 24). Aucun fondu, sauf le dernier.
+- Le geste qui revient : le plan recule de quelques images, coupe, le suivant arrive trop grand et recule dans le même sens.
+- Ailleurs la caméra file à gauche (5, 9, 11, 13), ou pousse dans l'image avant un vide (1, 25).
+- L'arrivée fait environ les trois quarts du chemin en 4 images ; le reste se pose lentement.
+- Entre deux plans de nuit, l'onde continue sans sauter.
+
+| De → à | Images | Élan | Arrivée | Passage |
+|---|---|---|---|---|
+| 1 → 2 | coupe 49 (1,63 s) | 11 | 2 images noires, mot à 51 | La caméra pousse dans « Vos outils ne se parlent pas. » jusqu'à ce que la phrase déborde ; les pièces sortent par les bords. Noir, puis les mots un par un, en grand, un toutes les 5 images. |
+| 2 → 3 | coupe 94 (3,13 s) | 6 | 9, dont 70 % en 4 | La phrase recule, l'onde monte et le noir s'éclaircit. Coupe : la boule et « Voici » arrivent trop grands et reculent. |
+| 3 → 4 | sans coupe, 122 à 134 | 5 | 8 | « Voici Omega. » s'efface de droite à gauche en 5 images ; la boule glisse au centre et grossit. Premier mot à 130, un toutes les 5 images. |
+| 4 → 5 | coupe 166 (5,53 s) | 5 | 4 | La phrase recule, l'onde du haut descend. Coupe sur la nuit : l'onde arrive haute et redescend. Premier mot à 168, un toutes les 3 images. |
+| 5 → 6 | coupe 214 (7,13 s) | 6 | 6, dont 76 % en 4 | Toute l'image penche et file à gauche. Coupe : la carte entre par la droite, tournée, et se redresse. Les règles s'écrivent dès 218. |
+| 6 → 7 | coupe 270 (9,00 s) | 7 | 7, dont 71 % en 4 | La carte monte vers la gauche. Coupe : la liste vide monte du bas, en grand, puis recule pendant qu'elle se remplit. |
+| 7 → 8 | coupe 327 (10,90 s) | 2, la main seule | 6, dont 84 % en 4 | La main quitte la ligne et sort par la droite. Coupe : elle rentre par la gauche avec le fichier, la carte vient à sa rencontre par la droite. |
+| 8 → 9 | coupe 369 (12,30 s) | 5 | 8, dont 76 % en 4 | La carte recule. Coupe : la boule et le bouton de verre arrivent trop grands et reculent ; les deux contours se posent autour. La main entre à 370. |
+| 9 → 10 | coupe 406 (13,53 s) | 3 | 26, sans freiner net | Un reflet traverse le bouton, la forme glisse à gauche. Coupe : une première pièce, puis une toutes les 3 images ; la colonne monte. « Stock » s'allume quand elle s'arrête. |
+| 10 → 11 | coupe 466 (15,53 s) | 6 | 5, dont 86 % en 4 | La colonne remonte et recule. Coupe : le planning arrive trop près et recule. Le tour de la case s'allume de 468 à 474. |
+| 11 → 12 | coupe 511 (17,03 s) | 7 | 13, dont 49 % en 4 | Le planning file à gauche. Coupe : le cadre de verre entre par la droite et freine longuement. Le surlignage se pose ensuite. |
+| 12 → 13 | sans coupe, 602 à 621 | 9 | 10, dont 63 % en 4 | Un seul coup de caméra vers la droite, le plus vite à 611. La conversation est déjà posée à côté du cadre ; elle défile vers le haut. |
+| 13 → 14 | coupe 709 (23,63 s) | 7 | 2 | La conversation file à gauche. Coupe sur l'onde seule, qui se creuse. Premier mot à 711, un toutes les 5 images. |
+| 14 → 15 | coupe 752 (25,07 s) | 4 | 9 | La phrase recule. Coupe : le tableau vide arrive trop grand et recule. Les lignes entrent une par une, puis tout passe au flou sauf la ligne du devis. |
+| 15 → 16 | coupe 829 (27,63 s) | 4 | 5 | La main appuie, le tableau recule. Coupe : la carte vide, plus grande que l'image, recule à sa taille. Le contenu arrive à 832 et le montant monte. |
+| 16 → 17 | sans coupe, 855 à 870 | 10 | 5, dont 86 % en 4 | La caméra pousse vers le bas à droite, le plus vite à 865. |
+| 17 → 18 | sans coupe, 913 à 940 | 17 | 10, dont 58 % en 4 | La caméra remonte jusqu'au bouton, le plus vite à 930. La main apparaît à 925 et touche le bouton à 933. |
+| 18 → 19 | sans coupe, 946 à 957 | 4 | 7, dont 76 % en 4 | La main appuie, la caméra descend un peu. La fenêtre naît du bouton à 950 et grandit ; la carte passe au flou. |
+| 19 → 20 | sans coupe, 986 à 1000 | 4 | 10, dont 51 % en 4 | La fenêtre rétrécit et sort par le haut pendant que la caméra descend. Les barres poussent à l'arrivée. |
+| 20 → 21 | sans coupe, 1050 à 1065 | 10 | 5, dont 88 % en 4 | La caméra pousse vers la main. La fenêtre de la consigne naît sous elle à 1056. |
+| 21 → 22 | coupe 1131 (37,70 s) | 7 | 6, dont 74 % en 4 | La fenêtre recule. Coupe : la pastille noire, cernée de lumière. Les câbles partent d'elle vers les bords de 1132 à 1138. |
+| 22 → 23 | coupe 1159 (38,63 s) | 5 | 7 | La pastille recule, les câbles sont au plus clair. Coupe : le médaillon part petit et grandit. La coche se trace de 1162 à 1166. |
+| 23 → 24 | coupe 1216 (40,53 s) | 4 | 9, dont 72 % en 4 | Le médaillon recule. Coupe : la boule et la question arrivent trop grandes, les lettres décalées, et reculent en s'alignant. |
+| 24 → 25 | sans coupe, 1271 à 1285 | — | 15 | Les lettres roulent de la question à la réponse. Les pièces s'allument une par une, toutes les 2 images, à partir de 1272. |
+| 25 → 26 | coupe 1329 (44,30 s) | 5 | 1 image vide, pastille à 1330 | La caméra pousse dans la boule. Coupe sur l'onde vide : la pastille se pose, la phrase s'écrit autour dès 1331 ; les trois pièces passent à la place du « o ». |
+| 26 → 27 | coupe 1378 (45,93 s) | 4 | 4 | La phrase recule. Coupe : la boule et la lentille descendent du haut, le bouton monte du bas. Le nom s'écrit lettre par lettre dès 1379, toutes les 2 à 3 images. Tout s'éteint de 1427 à 1445. |
 
 ## Réglages
 
