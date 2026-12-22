@@ -157,48 +157,51 @@ export const COMPRIS = {
 /* ── 3 · La proposition (kedhareswer · dot-matrix-feature-accordion) ── */
 export const PROPOSITION = {
   pastille: "Votre proposition",
-  titre: "Vous voyez tout avant de signer.",
-  chapo: "Après la démonstration, nous vous écrivons une proposition en cinq parties, montants compris.",
-  lignes: [
+  titre: "Vous voyez tout",
+  suite: "avant de signer.",
+  chapo: "Après la démonstration, nous vous écrivons une proposition en quatre parties, montants compris.",
+  /* `mot` : le rythme de cette partie, écrit en grand sur la carte au repos */
+  parties: [
     {
       cle: "resultat",
-      titre: "Le résultat que nous visons",
+      mot: "Le but",
+      titre: "Le résultat visé",
       texte: "Il est écrit en premier, avec la façon de vérifier que nous l'avons atteint.",
     },
     {
       cle: "forfait",
+      mot: "Par mois",
       titre: "Votre forfait mensuel",
-      texte: "Un montant par mois pour toute la société, sans compter les utilisateurs.",
+      texte: "Un seul montant pour toute la société, sans compter les utilisateurs.",
     },
     {
       cle: "taches",
-      titre: "Les tâches que nous vous enlevons",
-      texte: "Relances, clients inactifs, demandes clients, factures fournisseurs : vous choisissez par quoi commencer.",
+      mot: "Au choix",
+      titre: "Vos automatisations",
+      texte: "Vous choisissez les tâches que l'IA prend, et par laquelle commencer.",
     },
     {
       cle: "installation",
-      titre: "Le prix de l'installation",
-      texte: "Il est fixe : nous ne comptons pas nos heures.",
-    },
-    {
-      cle: "dates",
-      titre: "Les trois dates",
-      texte: "Vous savez quand vos données sont reprises, quand votre équipe commence et quand vos agents arrivent.",
+      mot: "Une fois",
+      titre: "Votre installation",
+      texte: "Son prix est fixe, et vos trois dates sont écrites.",
     },
   ],
-  /* la feuille dessinée : un exemple, sans montant */
-  feuille: {
-    entete: "Proposition",
-    exemple: "Exemple",
+  /* les quatre dessins : des exemples, sans montant */
+  dessins: {
     resultat: {
-      nom: "Le résultat",
-      points: ["Chaque facture échue est relancée", "Chaque facture d'achat est vérifiée"],
+      titre: "Nous vérifions",
+      exemple: "Exemple",
+      points: ["Factures relancées", "Achats contrôlés", "Stock à jour"],
     },
-    forfait: { nom: "L'ERX Omega", detail: "Toute la société", quand: "Chaque mois" },
-    taches: { nom: "Vos automatisations", detail: "Relances, factures d'achat", quand: "Au choix" },
-    installation: { nom: "L'installation", detail: "Visite, réglages, formation", quand: "Une fois" },
-    dates: { nom: "Les dates", points: ["Vos données", "Votre équipe", "Vos agents"] },
-    signature: "Votre signature",
+    forfait: { equipe: "Votre équipe", forfait: "Votre forfait", mois: ["Janvier", "Février", "Mars"] },
+    taches: [
+      { nom: "Relances", mis: true },
+      { nom: "Clients inactifs", mis: false },
+      { nom: "Demandes clients", mis: false },
+      { nom: "Factures fournisseurs", mis: true },
+    ],
+    installation: ["Vos données", "Votre équipe", "Vos agents"],
   },
 };
 

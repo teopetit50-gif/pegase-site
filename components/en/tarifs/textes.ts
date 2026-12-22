@@ -159,48 +159,51 @@ export const COMPRIS = {
 /* ── 3 · La proposition (kedhareswer · dot-matrix-feature-accordion) ── */
 export const PROPOSITION = {
   pastille: "Your proposal",
-  titre: "You see everything before you sign.",
-  chapo: "After the demo, we write you a proposal in five parts, amounts included.",
-  lignes: [
+  titre: "You see everything",
+  suite: "before signing.",
+  chapo: "After the demo, we write you a proposal in four parts, amounts included.",
+  /* `mot` : le rythme de cette partie, écrit en grand sur la carte au repos */
+  parties: [
     {
       cle: "resultat",
-      titre: "The result we are aiming for",
+      mot: "The goal",
+      titre: "The target result",
       texte: "It comes first, along with how you can check that we got there.",
     },
     {
       cle: "forfait",
+      mot: "Monthly",
       titre: "Your monthly fee",
-      texte: "One amount per month for the whole company, with no user count.",
+      texte: "A single amount for the whole company, with no user count.",
     },
     {
       cle: "taches",
-      titre: "The tasks we take off your hands",
-      texte: "Reminders, inactive customers, customer requests, supplier invoices: you choose where to start.",
+      mot: "You choose",
+      titre: "Your automations",
+      texte: "You choose which tasks AI takes on, and which one comes first.",
     },
     {
       cle: "installation",
-      titre: "The installation price",
-      texte: "It is fixed: we do not bill by the hour.",
-    },
-    {
-      cle: "dates",
-      titre: "The three dates",
-      texte: "You know when your data is moved over, when your team starts and when your agents arrive.",
+      mot: "One-time",
+      titre: "Your installation",
+      texte: "The price is fixed, and your three dates are in writing.",
     },
   ],
-  /* la feuille dessinée : un exemple, sans montant */
-  feuille: {
-    entete: "Proposal",
-    exemple: "Example",
+  /* les quatre dessins : des exemples, sans montant */
+  dessins: {
     resultat: {
-      nom: "The result",
-      points: ["Every overdue invoice is chased", "Every supplier invoice is checked"],
+      titre: "We check",
+      exemple: "Example",
+      points: ["Invoices chased", "Purchases checked", "Stock up to date"],
     },
-    forfait: { nom: "The Omega ERX", detail: "The whole company", quand: "Every month" },
-    taches: { nom: "Your automations", detail: "Reminders, supplier invoices", quand: "You choose" },
-    installation: { nom: "The installation", detail: "Visit, setup, training", quand: "One-time" },
-    dates: { nom: "The dates", points: ["Your data", "Your team", "Your agents"] },
-    signature: "Your signature",
+    forfait: { equipe: "Your team", forfait: "Your flat fee", mois: ["January", "February", "March"] },
+    taches: [
+      { nom: "Follow-ups", mis: true },
+      { nom: "Inactive customers", mis: false },
+      { nom: "Customer requests", mis: false },
+      { nom: "Supplier invoices", mis: true },
+    ],
+    installation: ["Your data", "Your team", "Your agents"],
   },
 };
 

@@ -26,12 +26,12 @@ import "./tarifs.css";
    components/tarifs/ avec ses écarts en tête :
      1. wrapcoders · split-hero-pricing          → HerosOffre
      2. vora-aryan · prestige-marquee-rows       → ToutCompris
-     3. kedhareswer · dot-matrix-feature-accordion → Proposition
+     3. systra-tools · lifted-step-deck          → Proposition
      4. floodesign · process-stepper-line-art    → Parcours
      5. shadcn · dual-column-faq                 → FaqDeuxColonnes
      6. my · cta-section (karaui)                → AppelCarte
-   Le 22/12, le bloc 3 a changé (le premier, xevrion · feature-spotlight,
-   zoomait dans un document flou) et tous les textes ont été réécrits.
+   Le 22/12, tous les textes ont été réécrits et le bloc 3 a changé deux
+   fois (raisons en tête de Proposition.tsx).
    Les textes et leurs sources : components/tarifs/textes.ts. Aucun
    montant (décision du 07/12).
 
