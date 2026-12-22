@@ -304,6 +304,7 @@ export default function Integrations() {
           <AppelPhoto
             src="/photos/regle-execution.jpg"
             cadrage="30% 60%"
+            telephone="82%"
             titre="Faisons la liste de vos outils."
             chapo={
               <>

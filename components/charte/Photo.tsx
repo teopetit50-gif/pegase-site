@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 
 /* Les photos de la vitrine, placées comme chez Scale AI (relevé du 22/12/2026
@@ -56,18 +56,26 @@ export function AppelPhoto({
   chapo,
   points,
   actions,
+  telephone,
 }: Omit<Cliche, "sizes" | "tot"> & {
   titre: ReactNode;
   suite?: ReactNode;
   chapo?: ReactNode;
   points?: readonly string[];
   actions: ReactNode;
+  /** au téléphone, la photo est agrandie d'un quart et calée en bas : le texte
+      tombe alors sur la partie sombre. La valeur est le cadrage horizontal. */
+  telephone?: string;
 }) {
   return (
     <section className="ch-section">
       <div className="ch-bloc ch-appel-photo" data-gutter-guide="bottom">
-        <div className="ch-appel-cadre">
-          <Photo src={src} cadrage={cadrage} sizes="(max-width: 1280px) 100vw, 1280px" />
+        <div
+          className="ch-appel-cadre"
+          data-telephone={telephone ? "" : undefined}
+          style={telephone ? ({ "--ch-tel": telephone } as CSSProperties) : undefined}
+        >
+          <Photo src={src} cadrage={cadrage} sizes="(max-width: 760px) 250vw, (max-width: 1280px) 100vw, 1280px" />
           <div className="ch-appel-texte">
             <h2 className="ch-titre">
               {titre}
