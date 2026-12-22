@@ -3,7 +3,7 @@ import React from "react";
 import { AbsoluteFill, random } from "remotion";
 import { IMPRIME, INTER, MONO } from "../../kit/theme";
 import { Registre } from "./Cartes";
-import { abs, Grain, N, Paysage, titre } from "./Pieces";
+import { abs, Clairiere, Grain, N, Paysage, titre } from "./Pieces";
 
 /**
  * LES PLANS PRIS AUX EXEMPLES (EXEMPLES.md) : tables, ramp, northline. Places, largeurs, tailles, rayons et filets relevés sur eux,
@@ -43,8 +43,8 @@ export const Blanc: React.FC<{ reste?: boolean }> = ({ reste }) => (<AbsoluteFil
 /* ───────── ramp : le fond, la zone de dépôt, la feuille ───────── */
 /** Leur grand curseur : une pointe sans tige, cernée de blanc. */
 const Pointe: React.FC<{ x: number; y: number; t: number }> = ({ x, y, t }) => <svg viewBox="0 0 40 46" width={t} height={t * 1.15} style={{ position: "absolute", left: x, top: y, overflow: "visible", filter: "drop-shadow(0 7px 9px rgba(12,20,40,.32))" }}><path d="M4 3 L35 23.500 Q37 26 33.500 26.800 L21.500 29 L15.500 40.500 Q13.200 43 12 39.500 L2 5.200 Q1.800 2.400 4 3 Z" fill="#101216" stroke="#fff" strokeWidth="8" strokeLinejoin="round" paintOrder="stroke" /></svg>;
-const Brume: React.FC<{ jour?: boolean }> = ({ jour }) => (<><Paysage nom="nuit" flou={150} zoom={1.5} dy={120} nuance={jour ? "brightness(.86)" : "brightness(.95)"} />
-  <AbsoluteFill style={{ background: jour ? "radial-gradient(70% 90% at 14% 0%, rgba(214,228,242,.75), rgba(214,228,242,0) 70%), linear-gradient(100deg,rgba(70,96,132,.42),rgba(44,66,100,.62))" : "radial-gradient(60% 80% at 34% 16%, rgba(160,186,222,.42), rgba(160,186,222,0) 72%), linear-gradient(98deg,rgba(66,92,138,.5) 0%,rgba(92,120,166,.42) 46%,rgba(26,42,76,.82) 100%), linear-gradient(180deg,rgba(24,38,70,0) 60%,rgba(24,38,70,.4) 100%)" }} />
+const Brume: React.FC = () => (<><Paysage nom="nuit" flou={150} zoom={1.5} dy={120} nuance="brightness(.95)" />
+  <AbsoluteFill style={{ background: "radial-gradient(60% 80% at 34% 16%, rgba(160,186,222,.42), rgba(160,186,222,0) 72%), linear-gradient(98deg,rgba(66,92,138,.5) 0%,rgba(92,120,166,.42) 46%,rgba(26,42,76,.82) 100%), linear-gradient(180deg,rgba(24,38,70,0) 60%,rgba(24,38,70,.4) 100%)" }} />
   <svg width="1920" height="1080" style={{ position: "absolute" }}>{Array.from({ length: 64 * 22 }, (_, k) => { const i = k % 64, j = (k / 64) | 0, x = 20 + i * 30, y = 440 + j * 30, bas = j / 21, v = random(`p${k}`); return v < 0.07 + bas * 0.46 ? <circle key={k} cx={x} cy={y} r="2.300" fill="#fff" opacity={(0.16 + 0.5 * random(`o${k}`)) * (0.35 + bas * 0.65)} /> : null; })}</svg><Grain o={0.05} /></>);
 export const Depot: React.FC = () => (<><Brume />
   <div style={{ ...ui, ...abs(620, 231, 680, 622), background: "rgba(186,206,243,.86)", borderRadius: 9 }}><svg width="680" height="622" style={{ position: "absolute" }}><rect x="1" y="1" width="678" height="620" rx="8" fill="none" stroke="#33415c" strokeWidth="2" strokeDasharray="7 5.500" /></svg><Upload size={62} strokeWidth={2.1} color="#5a657a" style={{ position: "absolute", left: 309, top: 250 }} /><div style={{ position: "absolute", left: 0, right: 0, top: 334, textAlign: "center", fontSize: 37, letterSpacing: "-0.03em", fontWeight: 450, color: "#5a657a" }}>Déposez vos factures</div></div>
@@ -55,14 +55,14 @@ const LIGNES = [["Cartouche d’encre noire", "1 240,00 €"], ["Ramette A4, car
 /** La feuille s'ouvre ; tout est pâle, sauf la ligne lue. Une étiquette s'y accroche. */
 export const Feuille: React.FC = () => (<><Brume />
   <div style={{ ...abs(381, 152, 1172, 1000), fontFamily: "'Baskervville', serif", fontFeatureSettings: '"lnum","tnum"', background: "#fff", boxShadow: "0 30px 80px rgba(16,28,56,.34)", color: "#b3b8c0", fontSize: 38, whiteSpace: "nowrap" }}>
-    <div style={{ textAlign: "center", fontFamily: IMPRIME, fontWeight: 700, fontSize: 50, marginTop: 92, letterSpacing: "0.02em", color: "#8d949e" }}>PAPETERIES DUMAS</div><div style={{ textAlign: "center", marginTop: 14, fontSize: 34 }}>Facture</div>
+    <div style={{ textAlign: "center", fontFamily: IMPRIME, fontWeight: 800, fontVariationSettings: '"opsz" 6', fontSize: 48, marginTop: 92, letterSpacing: "0.03em", color: "#767d88" }}>PAPETERIES DUMAS</div><div style={{ textAlign: "center", marginTop: 14, fontSize: 34 }}>Facture</div>
     <div style={{ margin: "66px 100px 0" }}>{LIGNES.map(([a, b]) => <div key={a} style={{ display: "flex", justifyContent: "space-between", padding: "17px 0 19px", borderBottom: "2px solid #eceef2" }}><span>{a}</span><span>{b}</span></div>)}</div>
     <div style={{ margin: "46px 72px 0", padding: "20px 28px 24px", background: "#cfe0fe", color: "#0f1a33", display: "flex", justifyContent: "space-between", fontSize: 50, fontWeight: 700 }}><span>Total à régler</span><span>2 496,00 €</span></div>
     <div style={{ margin: "54px 100px 0", fontSize: 34, lineHeight: 1.6, color: "#d3d7dd" }}>Règlement à trente jours, par virement.<br />Marchandise livrée au dépôt nord.</div></div>
   <div style={{ ...ui, ...abs(1446, 800, undefined, 92), background: "#fff", borderRadius: 18, boxShadow: "0 14px 34px rgba(24,38,70,.22), 0 1px 5px rgba(24,38,70,.14)", display: "flex", alignItems: "center", gap: 20, padding: "0 32px 0 27px", fontSize: 40, fontWeight: 600 }}><Sparkle size={34} color={N.vif} fill={N.vif} strokeWidth={1.5} />Montant lu</div></>);
 
 /* ───────── ramp : le tableau, puis la ligne en plein cadre ───────── */
-export const Tableau: React.FC<{ z?: number; x?: number; y?: number }> = ({ z = 1, x = 0, y = 0 }) => (<><Brume jour /><div style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 1080, transform: `translate(${x}px,${y}px) scale(${z})`, transformOrigin: "0 0" }}><Registre /></div></>);
+export const Tableau: React.FC<{ z?: number; x?: number; y?: number }> = ({ z = 1, x = 0, y = 0 }) => (<><Clairiere /><div style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 1080, transform: `translate(${x}px,${y}px) scale(${z})`, transformOrigin: "0 0" }}><Registre /></div></>);
 
 /* ───────── northline : la carte arrive vide, puis se remplit ───────── */
 /** Un croissant en relief : le trait blanc dessus, la tranche bleue dessous. */
