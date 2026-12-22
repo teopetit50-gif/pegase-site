@@ -1,5 +1,7 @@
 # Vidéo 8 · Le plan s'agrandit
 
+> **EN ATTENTE, ne pas produire.** Teo a rejeté cette référence le 22/12 (`recherche/gout-de-teo.md`). Le plan tracé à l'encre orange est à réinventer : il vient du film rejeté. L'histoire peut rester ; la référence et tout l'habillage décrits ci-dessous seront remplacés après l'accord de Teo.
+
 **Référence de style** : `ref8`, Cloudflare (`recherche/selection.md`, section « Vidéo 8 »). **Durée** : 36 à 40 s. **Fichier** : `omega-8-le-plan-s-agrandit-v1.mp4`
 
 **L'histoire.** Quand une entreprise grandit, la paperasse grandit avec elle. On dessine son plan, on relie ses pièces, puis on l'agrandit : le trait suit.

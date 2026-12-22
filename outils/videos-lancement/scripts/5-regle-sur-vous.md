@@ -13,7 +13,7 @@
 | Le renversement | Et si c'était à lui de s'adapter ? | la grille se vide, il ne reste qu'une barre de demande ; Omega [ERX] |
 | La phrase | Nous sommes grossistes, avec deux dépôts. | saisie en grand ; chaque mot utile devient une pilule |
 | Les réglages | `Vos réglages`, en direct. | de chaque pilule part un réglage : [grossistes] → plan comptable, 42 comptes ; [deux dépôts] → stock, dépôt nord et dépôt sud ; curseurs, interrupteurs, listes qui basculent, macro |
-| Le logiciel | C'est votre entreprise. Au complet. | les cartes s'assemblent en une vraie fenêtre, dense |
+| Le logiciel | C'est votre entreprise. Au complet. | le même objet, réglé, complet |
 | **Le plan clé** | Nous sommes un cabinet d'architectes. | on efface, on retape ; la **même** fenêtre se recompose : stock et dépôts s'en vont, dossiers, planches et honoraires arrivent |
 | La fin | L'ERX réglé sur votre entreprise. | tuile, Réserver un appel · Offert, omegaai.fr |
 

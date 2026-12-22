@@ -1,5 +1,7 @@
 # Vidéo 10 · Du travail en moins
 
+> **EN ATTENTE, ne pas produire.** Teo a rejeté cette référence le 22/12 (`recherche/gout-de-teo.md`). L'histoire peut rester ; la référence et tout l'habillage décrits ci-dessous seront remplacés après l'accord de Teo.
+
 **Référence de style** : `ref10`, le film de `john.schnei` pour Perplexity, et sa reprise par `qasim.motion`, le compte que Teo a montré (`recherche/selection.md`, section « Vidéo 10 » : adresses, charte, gestes, quatorze transitions mesurées). Travailler sur l'original ; prendre à `qasim.motion` son flou de mouvement. **Durée** : 32 à 36 s. **Fichier** : `omega-10-du-travail-en-moins-v1.mp4`
 
 > **L'histoire de `selection.md` est remplacée.** Elle suivait une facture en retard et sa relance. Teo, dès le premier jour : « Il ne faut pas que tu sois en mode Omega, relance de facture. Il faut que tu aies l'idée. » L'idée : la plupart des logiciels ajoutent du travail, celui-ci en retire.
