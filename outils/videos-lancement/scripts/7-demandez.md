@@ -1,5 +1,7 @@
 # Vidéo 7 · Demandez.
 
+> **EN ATTENTE, ne pas produire.** Teo a rejeté cette référence le 22/12 (`recherche/gout-de-teo.md`). La carte de nuit est à réinventer : elle vient du film rejeté. L'histoire peut rester ; la référence et tout l'habillage décrits ci-dessous seront remplacés après l'accord de Teo.
+
 **Référence de style** : `ref7`, Treg (`recherche/selection.md`, section « Vidéo 7 »). **Durée** : 36 à 40 s. **Fichier** : `omega-7-demandez-v1.mp4`
 
 **L'histoire.** Dans une entreprise, la réponse existe toujours. Elle est dans un dossier, un tableau, une tête. Ici on la demande, et on voit le système la trouver.
