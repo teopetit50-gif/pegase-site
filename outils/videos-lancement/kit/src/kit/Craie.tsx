@@ -67,7 +67,7 @@ export const Croix: React.FC<{ x: number; y: number; k?: number; couleur?: strin
 /** Le plan de travail : une scène en SVG, où chaque mot est posé sur sa ligne. */
 export const Feuille: React.FC<{ children: React.ReactNode }> = ({ children }) => <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{ position: "absolute", left: 0, top: 0, overflow: "hidden" }}>{children}</svg>;
 /** Un filet de construction, en tirets gris. */
-export const Repere: React.FC<{ d: string; force?: number; jour?: boolean }> = ({ d, force = 0.24, jour }) => <path d={d} fill="none" stroke={jour ? "#000" : "#fff"} strokeOpacity={force} strokeWidth={2} strokeDasharray="17 13" />;
+export const Repere: React.FC<{ d: string; force?: number; jour?: boolean }> = ({ d, force = 0.24, jour }) => <path d={d} fill="none" stroke={jour ? "#000" : "#fff"} strokeOpacity={force} strokeWidth={2} strokeDasharray="17 13" vectorEffect="non-scaling-stroke" />;
 /** Un mot, posé sur sa ligne de base. `seuls` : ne montrer que ces lettres (pour repasser devant un trait de craie). */
 export const Mot: React.FC<{ x: number; y: number; taille: number; couleur?: string; graisse?: number; ancre?: "start" | "middle" | "end"; seuls?: number[]; chasse?: number; children: string }> = ({ x, y, taille, couleur = CREME, graisse = 560, ancre = "start", seuls, chasse = -0.035, children }) => (
   <text x={x} y={y} textAnchor={ancre} fill={couleur} style={{ fontFamily: INTER, fontSize: taille, fontWeight: graisse, letterSpacing: `${chasse}em`, whiteSpace: "pre" }}>{seuls ? [...children].map((c, i) => <tspan key={i} fillOpacity={seuls.includes(i) ? 1 : 0}>{c}</tspan>) : children}</text>

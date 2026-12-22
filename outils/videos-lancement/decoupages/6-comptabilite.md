@@ -4,7 +4,7 @@
 
 **Ce que dit le film** : vous grandissez, mais vos comptes sont tenus par vous, chaque ligne, à la main. Voici Omega : chaque pièce, lue, puis rangée, et rapprochée. Tenez votre entreprise, pas vos comptes.
 
-**État** : images fixes (`livraisons/cadres-6.jpg`, vingt-cinq instants, de gauche à droite). Code : `kit/src/videos/Compta6.tsx`, tirets et mots : `kit/src/kit/Craie.tsx`. Rien n'est animé.
+**État** : planche acceptée par Teo (« Anime le 3 et le 6 », le 22/12 au soir), `livraisons/cadres-6.jpg`, vingt-cinq instants. L'animation part de cette planche. Code : `kit/src/videos/Compta6.tsx`, tirets et mots : `kit/src/kit/Craie.tsx`, courbes : `kit/src/kit/Mouvement.tsx`.
 
 | Instant | Fond | La référence montre | Nous montrons | On lit | Vers le plan suivant |
 |---|---|---|---|---|---|
@@ -30,6 +30,37 @@
 | 19,1 à 20,2 s | blanc | trois mots | pareil | pas vos comptes | |
 | 20,3 à 21,2 s | blanc | le logo se remonte, une boucle de craie l'entoure | le logo dans son cadre en tirets à poignées ; deux repères pâles de chaque côté : le cadre va s'ouvrir | Omega | le cadre s'ouvre à la largeur de l'adresse |
 | 21,3 à 22,8 s | blanc | l'adresse, « try it » en petit | notre adresse | rendez-vous sur omegaai.fr | |
+
+## Les passages : ce qui devient quoi
+
+Relevé sur T0, douze images autour de chaque coupe : départs et arrêts très secs, aucun flou, aucun fondu. L'image file dans un sens, le plan suivant repart dans le même sens et freine en trois ou quatre images. Nos passages gardent ce rythme ; les fils ci-dessous évitent la plupart des coupes.
+
+**Le fil du film, la case verte 1 032,48 €** : « vous », dans son disque rose, se resserre et devient la case du tableur ; la case est traînée à la main, tombe, l'erreur se répand autour d'elle, tout s'efface sauf elle ; elle grandit et devient le fond vert du logo ; elle revient comme montant lu sur la facture, se pose dans le tableau, puis s'aplatit et devient le trait qui relie la facture au relevé.
+
+| Passage | T0 | Ce qui devient quoi | Sens |
+|---|---|---|---|
+| Vous grandissez → Grandir | 0,77 s | les quatre coins du bloc vert sont les quatre poignées du cadre noir, au même endroit et à la même taille | on avance |
+| Grandir → Grandir répété | 1,65 s | sans coupe : la grille bombée se redresse, le mot recule dans la case du milieu, ses copies sortent de derrière lui | on recule |
+| Grandir répété → Saisir une écriture | 3,07 s | la case du milieu se remplit de clair, la caméra plonge dedans : elle est la touche | on avance |
+| Saisir une écriture → mais vos comptes | 4,27 s | « écriture » devient « comptes » : même place, même taille | on avance |
+| comptes → sont → tenus → par vous | 5,3 à 8,3 s | sans coupe : une seule caméra glisse de cercle en cercle ; le vert entre par la gauche avec le mot et sort par la droite | vers la droite |
+| vous → chaque ligne | 8,37 s | sans coupe : le disque rose se resserre en une case, « vous » dedans, puis le vert et le montant la remplissent | vers la gauche |
+| chaque ligne → à la main → ### | 9,6 à 11,6 s | sans coupe : la main traîne la case, la caméra la suit, les filets du premier tableau glissent et deviennent ceux du second | vers la droite |
+| ### → la case seule | 12,9 s | sans coupe : le cadre en tirets se referme sur la case fautive, qui passe au vert | se resserre |
+| la case → Voici Omega | 13,7 s | sans coupe : la case remplit l'écran | s'ouvre |
+| Voici Omega → le logo cadré | 14,63 s | sans coupe : le vert se retire, son bord est le cadre en tirets | se resserre |
+| le logo → chaque pièce, lue | 15,45 s | sans coupe : le cadre glisse et devient celui de la facture, le logo sort par le haut, la facture monte du bas | vers le haut |
+| chaque pièce, lue → puis rangée | ajouté | sans coupe : le montant vert ne bouge presque pas, tout le reste file derrière lui jusqu'à ce que sa ligne arrive | vers la gauche |
+| puis rangée → et rapprochée | ajouté | sans coupe : le tableau se fend au milieu, une moitié est la facture, l'autre le relevé ; la case s'aplatit en trait | s'écarte |
+| et rapprochée → Rapprochée | 16,1 s | sans coupe : la caméra entre entre les deux, le mot se pose sur le trait | on avance |
+| Rapprochée → Tenez | 17,47 s | les deux pièces sortent par les côtés, le mot suivant est au centre | on avance |
+| Tenez → votre entreprise, → pas vos comptes | 17,8 et 19,1 s | les mots roulent vers le haut ; le cadre se referme sur « entreprise », puis le bloc se remplit | vers le haut |
+| pas vos comptes → le logo | 20,53 s | la phrase recule, le logo arrive de près et recule aussi, le cadre se referme dessus | on recule |
+| le logo → omegaai.fr | 21,47 s | sans coupe : le logo roule vers le haut dans son cadre, l'adresse monte lettre par lettre, le cadre s'ouvre et s'en va | vers le haut |
+
+Nos vingt-deux passages, douze images chacun, avec l'instant de T0 en regard : `livraisons/passages-6.jpg`. Le film dure 27 s, T0 22,8 s : les quatre secondes de plus sont le plan ajouté (la facture lue, rangée, rapprochée).
+
+Règles tenues partout : les cadres en tirets viennent des bords et se referment, ils n'apparaissent pas ; un bloc se remplit de gauche à droite ; le trait vert se tire d'un coup, à épaisseur constante ; rien ne rebondit.
 
 ## Les gestes
 
