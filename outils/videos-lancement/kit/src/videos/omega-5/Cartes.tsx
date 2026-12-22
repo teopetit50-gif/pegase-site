@@ -95,7 +95,7 @@ export const Stock: React.FC<{ d: number; appui?: number }> = ({ d, appui = 0 })
       {([["Dépôt nord", "8", 0, wN], ["Dépôt sud", "4", xS, wS]] as const).map(([n, v, x, w], i) => <span key={n} style={{ position: "absolute", left: x + 22, width: w - 44, bottom: 15, height: 42, display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 23, fontWeight: 600, letterSpacing: "-0.022em", opacity: nom, transform: `translateY(${(1 - nom) * 14}px)`, whiteSpace: "nowrap" }}><span>{n}</span>{t > F + 0.3 ? <Montant valeur={v} taille={38} couleur={ROUGE} de={im(F + 0.32 + i * 0.07)} /> : null}</span>)}
     </div>
     <div style={{ display: "flex", alignItems: "center", gap: 20, height: 82, marginTop: 20, padding: "0 20px", borderRadius: 20, boxShadow: `inset 0 0 0 1.5px #ececef`, whiteSpace: "nowrap" }}>
-      <span style={{ fontSize: 21, fontWeight: 500, letterSpacing: "-0.02em", color: C.gris2 }}>Seuil d’alerte</span><Reglette w={218} v={40 * s} max={60} prise={prise} niveau={12} />
+      <span style={{ fontSize: 21, fontWeight: 500, letterSpacing: "-0.02em", color: C.gris2 }}>Seuil d’alerte</span><span style={{ width: 0 }} /><Reglette w={200} v={40 * s} max={60} prise={prise} niveau={12} />
       <span style={{ position: "relative", flex: 1, height: 42 }}><span style={{ position: "absolute", right: 0, top: 2, opacity: 1 - q(t, d + 1.27, 0.1, E.doux) }}><Etat ton="gris" taille={21}>En stock</Etat></span>{bas > 0 ? <span style={{ position: "absolute", right: 0, top: 2, opacity: bas, transform: `scale(${mix(0.7, 1, am(t, d + 1.37, 0.07))})`, transformOrigin: "100% 50%" }}><Etat ton="ambre" taille={21}>À commander</Etat></span> : null}</span>
     </div>
   </div>);
