@@ -1,0 +1,4 @@
+{ "duree": 12, "ips": 30, "bpm": 100, "graine": 4, "fondu_fin": 1.5,
+  "accords": [["D2","A2","F#3","C#4","E4"],["B1","F#2","D3","A3","C#4"],["G1","D3","B3","F#4","A4"],["A1","E3","C#4","G4","B4"]],
+  "sections": [{"de":0,"a":4.8,"nappe":0.7,"arpege":0.35,"basse":0,"batterie":0},{"de":4.8,"a":12,"nappe":0.8,"arpege":0.7,"basse":0.9,"batterie":0.75}],
+  "evenements": [{"img":10,"type":"rouleau","n":18,"d":1.1},{"img":50,"type":"frappe","n":30},{"img":110,"type":"souffle"},{"img":144,"type":"montee"},{"img":144,"type":"impact"},{"img":150,"type":"cloche"},{"img":200,"type":"clic"},{"img":215,"type":"pop"},{"img":240,"type":"coche"}] }

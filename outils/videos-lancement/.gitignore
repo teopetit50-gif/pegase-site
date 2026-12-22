@@ -1,0 +1,7 @@
+kit/node_modules/
+kit/build/
+kit/out/
+decor/venv/
+decor/objets/
+decor/rendus/
+decor/__pycache__/
