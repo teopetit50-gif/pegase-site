@@ -1,6 +1,6 @@
 # D'abord, sa vidéo (22/12, soir). Ceci passe avant tout le reste du fichier
 
-Teo, devant le store du film 10 et les panneaux du film 6 : « j'ai l'impression que les vidéos que je t'ai envoyées, tu ne les utilises pas, ça ressemble en rien à toutes les vidéos d'inspiration ». Le dessin sobre décrit plus bas était propre mais **vide** : ni lumière, ni paysage dans les plans d'interface, ni logiciel plein.
+Teo, devant le store du film 10 et les panneaux du film 3 : « j'ai l'impression que les vidéos que je t'ai envoyées, tu ne les utilises pas, ça ressemble en rien à toutes les vidéos d'inspiration ». Le dessin sobre décrit plus bas était propre mais **vide** : ni lumière, ni paysage dans les plans d'interface, ni logiciel plein.
 
 **Le modèle est maintenant `livraisons/presentation.jpg`** (code `kit/src/videos/Presentation.tsx`, pièces `kit/src/kit/Lumiere.tsx`), construit plan par plan sur Commas. Ce qu'on y a relevé et qui manquait :
 
