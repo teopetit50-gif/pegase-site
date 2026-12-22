@@ -12,7 +12,7 @@
 | Le poids | Ressaisir. Vérifier. Répondre. Classer. | un mot par temps fort ; chaque mot tombe avec un paquet de feuilles, la caméra tressaute à peine |
 | Le constat | Ce n'est pas celui-là. | la pile occupe tout l'écran ; silence |
 | Le geste | Confiez-le à [Omega]. | la tuile se pose sur la pile ; les feuilles se soulèvent |
-| Le travail | Il lit. Il rapproche. Il rédige. Il range. | chaque feuille se déplie en carte dense, sur la grille de touches ; une macro par verbe ; l'onde dans les touches à chaque tâche finie |
+| Le travail | Il lit. Il rapproche. Il rédige. Il range. | chaque feuille se règle seule et quitte la pile ; une macro par verbe ; l'onde dans les touches à chaque tâche finie |
 | Le bilan | Ce qui prenait la journée est fait avant qu'elle commence. | `TableauDeBord` : 12 factures lues, 9 paiements rapprochés, 3 réponses rédigées, 8 messages |
 | Le contrôle | Rien ne part sans votre accord. | macro : le curseur lit, corrige un mot, valide |
 | La fin | Il leur reste l'essentiel : leur métier. | bureau au matin ; Omega · Les agents font le travail. Vous gardez la main. · Réserver un appel · omegaai.fr |
