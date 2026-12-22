@@ -2,13 +2,13 @@
 
 Deux retours de Teo le même soir :
 1. devant l'histoire de Claire : « ok mais j'aime pas le sujet ». **Le héros est le produit**, pas la semaine d'une employée. Les sept histoires écrites plus bas sont suspendues ; leurs règles d'écriture restent utiles ;
-2. devant les planches des films 6 (panneaux violets, bureau orange) et 10 (store) : « ça ressemble en rien à toutes les vidéos d'inspiration que je t'ai montrées ».
+2. devant les planches des films 3 (panneaux violets, bureau orange) et 10 (store) : « ça ressemble en rien à toutes les vidéos d'inspiration que je t'ai montrées ».
 
 **Règle : on choisit UNE de ses vidéos par film, on la découpe, et chaque plan du nôtre part d'un plan précis de la sienne** (l'instant est écrit dans le code). On garde sa composition, sa densité, sa lumière, sa taille de texte. On change les mots, les données, le paysage et les objets : tout est à nous. On compare côte à côte avant de montrer.
 
 ## Le film de présentation, d'après Commas
 
-Images : `livraisons/presentation.jpg`. Code : `kit/src/videos/Presentation.tsx`, pièces : `kit/src/kit/Lumiere.tsx`, décor et objet 3D : `decor/vallee.py`. En attente de l'avis de Teo.
+Images : `livraisons/presentation.jpg`. Code : `kit/src/videos/Presentation.tsx`, pièces : `kit/src/kit/Lumiere.tsx`, décor et objet 3D : `decor/vallee.py`. Images validées par Teo le 22/12 (« magnifique »), textes réduits ensuite (« un tout petit peu trop gros »). Film animé et sonorisé : 1 266 images à 30 i/s, 42,2 s, son `outils/son-presentation.json` ; avis de Teo attendu sur le mouvement.
 
 | Commas | Phrase | À l'écran |
 |---|---|---|
