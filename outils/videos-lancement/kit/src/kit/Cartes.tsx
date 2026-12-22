@@ -50,7 +50,7 @@ export const Initiales: React.FC<{ nom: string; taille?: number; k?: number; ron
  * Espace des milliers réduite, centimes et unité en retrait.
  * `de` : les chiffres roulent jusqu'à leur valeur, de gauche à droite, avec un flou vertical. valeur="54 210,36" unite="€".
  */
-export const Montant: React.FC<{ valeur: string; unite?: string; taille: number; de?: number; graisse?: number; couleur?: string; doux?: string; mono?: boolean; style?: React.CSSProperties }> = ({ valeur, unite, taille, de, mono, graisse = mono ? 700 : 600, couleur = C.encre, doux = "#96959c", style }) => {
+export const Montant: React.FC<{ valeur: string; unite?: string; taille: number; de?: number; graisse?: number; couleur?: string; doux?: string; mono?: boolean; serre?: boolean; style?: React.CSSProperties }> = ({ valeur, unite, taille, de, mono, serre, graisse = mono ? 700 : 600, couleur = C.encre, doux = "#96959c", style }) => {
   const f = useF(), W = 0.535, H = 1.14; let n = 0, apres = false;
   return (
     <span style={{ fontFamily: mono ? CHIFFRE : CARTE, fontFeatureSettings: '"tnum" 1, "lnum" 1', fontWeight: graisse, fontSize: taille, lineHeight: `${H}em`, height: `${H}em`, color: couleur, display: "inline-flex", alignItems: "flex-start", letterSpacing: 0, whiteSpace: "pre", ...style }}>
@@ -58,7 +58,7 @@ export const Montant: React.FC<{ valeur: string; unite?: string; taille: number;
         if (c === ",") apres = true;
         const col = apres ? doux : undefined;
         if (/[\s\u00a0\u202f]/.test(c)) return <span key={i} style={{ width: "0.17em" }} />;
-        if (!/\d/.test(c)) return <span key={i} style={{ width: /[.,]/.test(c) ? "0.3em" : /[MK]/.test(c) ? "0.6em" : "0.5em", textAlign: "center", display: "inline-block", opacity: de === undefined ? 1 : p(f, de + n * 1.3, 5), color: col, marginLeft: /[+−-]/.test(c) ? "-0.04em" : undefined, marginRight: /[+−-]/.test(c) ? "0.06em" : undefined }}><span style={{ marginLeft: /[.,]/.test(c) ? "-0.15em" : 0 }}>{c}</span></span>;
+        if (!/\d/.test(c)) return <span key={i} style={{ width: /[.,]/.test(c) ? (serre ? "0.235em" : "0.3em") : /[MK]/.test(c) ? "0.6em" : "0.5em", textAlign: "center", display: "inline-block", opacity: de === undefined ? 1 : p(f, de + n * 1.3, 5), color: col, marginLeft: /[+−-]/.test(c) ? "-0.04em" : undefined, marginRight: /[+−-]/.test(c) ? "0.06em" : undefined }}><span style={{ marginLeft: /[.,]/.test(c) && !serre ? "-0.15em" : 0 }}>{c}</span></span>;
         const k = n++, d = Number(c), t0 = de === undefined ? 0 : de + k * 1.3, g = (x: number) => { const t = de === undefined ? 1 : amorti(x, t0, ms(120)); return t > 0.9975 ? 0 : (1 - t) * (7 + k * 2); }, r = g(f), v = (g(f - 0.5) - r) * taille * H;
         if (de !== undefined && f <= t0) return <span key={i} style={{ width: `${W}em` }} />;
         return (

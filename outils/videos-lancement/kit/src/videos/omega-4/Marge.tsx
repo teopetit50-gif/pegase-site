@@ -4,7 +4,8 @@ import { Tag, Truck } from "lucide-react";
 import { E, GEIST, amorti, mix, ms, p, useF } from "../../kit/theme";
 import { Feu, Mer } from "./Mer";
 import { traitFacture } from "./Facture";
-import { ACCENT, Etiquette, Titre } from "./pieces";
+import { Note } from "./cartes4";
+import { ACCENT, Titre } from "./pieces";
 
 const H0 = 452, MOIS = ["Mars", "Avr.", "Mai", "Juin", "Juil.", "Août", "Sept.", "Oct.", "Nov."];
 const pas = (u: number, c: number, l = 0.13) => { const t = Math.min(1, Math.max(0, (u - c + l / 2) / l)); return t * t * (3 - 2 * t); };
@@ -20,7 +21,7 @@ export const Marge: React.FC = () => {
   const Y = (x: number) => h + ecart(x) * ferme * ouvre; const pts: string[] = []; for (let x = -40; x <= tete; x += 12) pts.push(`${x} ${Y(x).toFixed(1)}`); pts.push(`${tete.toFixed(1)} ${Y(tete).toFixed(1)}`);
   const haut = ecart(tete) * ferme * ouvre, fini = 1 - p(f, 826, 8, E.doux), arrive = 1 - amorti(f, COUPE2 - 1, ms(290)), aire = `M-40 ${h} L${tete} ${h} L${tete} ${Y(tete)} L${[...pts].reverse().join(" L")} Z`;
   const feux: Feu[] = [[-9, 60], [7.5, 48], [15, 95], [-19, 105], [2.5, 140], [-3.5, 36], [11.2, 33]].map(([x, z], i) => ({ x, y: 0.28, z, i: 0.5 + 0.12 * Math.sin(T * 2.2 + i * 2), r: 0.075 }));
-  const fEcr = Math.min(172, haut * 0.52), motX = Math.min(tete - fEcr * 1.62, tete - 40), blanc = p(f, 838, 12, E.milieu);
+  const fEcr = Math.max(1, Math.min(172, haut * 0.52, (tete - 64) / 2.84)), motX = tete - fEcr * 1.41 - 22, blanc = p(f, 838, 12, E.milieu);
   return <AbsoluteFill style={{ overflow: "hidden" }}>
     <AbsoluteFill style={{ display: f < COUPE2 ? "none" : undefined }}><Mer t={T + 5} cam={{ x: (f - 700) * 0.006, y: 4.6, z: -20 * arrive, h, F: 2300 * (1 - 0.42 * arrive) }} feux={feux} nuit={0.62} /></AbsoluteFill>
     {/* la coupe : la lumière du trait se répand sur l’eau */}
@@ -37,8 +38,8 @@ export const Marge: React.FC = () => {
     </svg>
     <div style={{ opacity: fini }}>{MOIS.map((m, i) => { const x = 150 + i * 178; return <span key={m} style={{ position: "absolute", left: x - 60, width: 120, textAlign: "center", top: 1010, fontFamily: GEIST, fontSize: 25, fontWeight: 500, color: "#fff", letterSpacing: "-0.01em", opacity: (tete > x ? 0.95 : 0.4) * p(f, 704 + i * 2, 12) }}>{m}</span>; })}
       {tete > 260 ? <span style={{ position: "absolute", left: motX, top: h + haut / 2, transform: "translate(-50%,-54%)", fontFamily: GEIST, fontWeight: 600, fontSize: fEcr, letterSpacing: "-0.05em", lineHeight: 1, color: "#fff", opacity: p(tete, 260, 160), whiteSpace: "nowrap" }}>Marge</span> : null}
-      <Etiquette x={tete + 26} y={h - 8} s={0.9} o={p(f, 726, 16, (t) => t)} I={Tag} titre="Prix de vente" sous="Inchangé" tige={30} cote={0} />
-      <Etiquette x={tete + 26} y={Math.min(1000, Y(tete) + 154)} s={0.9} o={p(f, 733, 16, (t) => t)} I={Truck} titre="Prix d’achat" sous="Papeteries Dumas" tige={0} cote={0} orange />
+      <Note x={tete} y={h - 40} sens={-1} de={726} I={Tag} m="nuit" titre="Prix de vente" sous="Inchangé" dessin="plat" w={416} />
+      <Note x={tete} y={Math.min(886, Y(tete) + 40)} sens={1} de={733} I={Truck} m="couchant" titre="Prix d’achat" sous="Papeteries Dumas" dessin="monte" w={452} />
     </div>
     <Titre lignes={[["Ce fournisseur a augmenté ses prix."]]} de={709} a={766} taille={98} style={{ left: 112, top: 108 }} ombre="0 2px 30px rgba(20,12,6,.35)" />
     {f > 769 ? <Titre lignes={[["Vos prix de vente n’ont pas bougé."]]} de={770} a={831} taille={98} style={{ left: 112, top: 108 }} ombre="0 2px 30px rgba(20,12,6,.35)" /> : null}

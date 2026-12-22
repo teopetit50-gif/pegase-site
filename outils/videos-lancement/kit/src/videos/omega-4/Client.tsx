@@ -1,7 +1,9 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
-import { Mail, MessageSquareOff, PhoneOff } from "lucide-react";
+import { ArrowRight, LucideIcon, Mail, MessageSquareOff, Package, PhoneOff } from "lucide-react";
+import { Etat, Puce, TITRE } from "../../kit/Cartes";
 import { CARTE, CHIFFRE, E, GEIST, mix, p, useF } from "../../kit/theme";
+import { Bulle, Euros, Lecture, Matiere, MATIERE, Pastille } from "./cartes4";
 import { fil } from "./monde";
 import { ACCENT, Titre } from "./pieces";
 
@@ -17,8 +19,10 @@ const vue = (f: number) => {
 export const pointCourbe = (i: number, f: number) => { const v = vue(f); return { x: v.x + v.s * cx(i), y: v.y + v.s * cy(V[i]) }; };
 const chemin = (pts: { x: number; y: number }[]) => { let d = `M${pts[0].x.toFixed(2)} ${pts[0].y.toFixed(2)}`; for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], b = pts[i + 1], k = (b.x - a.x) * 0.42; d += ` C${(a.x + k).toFixed(2)} ${a.y.toFixed(2)} ${(b.x - k).toFixed(2)} ${b.y.toFixed(2)} ${b.x.toFixed(2)} ${b.y.toFixed(2)}`; } return d; };
 
-const Ligne: React.FC<{ date: string; quoi: string; droite: string; fort?: boolean; t: number }> = ({ date, quoi, droite, fort, t }) => <div style={{ display: "flex", alignItems: "center", gap: 18, padding: "15px 0", borderTop: "1.5px solid #eeebe6", opacity: t, transform: `translateY(${(1 - t) * 14}px)` }}>
-  <span style={{ width: 78, color: "#8b857d", fontSize: 20 }}>{date}</span><span style={{ flex: 1, fontSize: 21, color: "#1d1a17", fontWeight: fort ? 600 : 400 }}>{quoi}</span><span style={{ fontSize: fort ? 20 : 19, fontFamily: fort ? CHIFFRE : CARTE, color: fort ? "#1d1a17" : "#8b857d" }}>{droite}</span></div>;
+const COMMANDES: [string, string][] = [["18 août", "Classeurs, ramettes A4, cartouches"], ["16 juillet", "Ramettes A4, enveloppes C4"], ["17 juin", "Classeurs, cartouches"], ["19 mai", "Ramettes A4, cartouches"]];
+const ECHANGES: [LucideIcon, string, string][] = [[Mail, "« Merci, tout est bien arrivé. »", "21 août"], [PhoneOff, "Aucun appel.", "Depuis le 21 août"], [MessageSquareOff, "Aucun message.", "Depuis le 21 août"], [Mail, "Aucun mail.", "Depuis le 21 août"]];
+const Ligne: React.FC<{ I: LucideIcon; m: Matiere; titre: string; sous: string; t: number; trait: boolean; children?: React.ReactNode }> = ({ I, m, titre, sous, t, trait, children }) => <div style={{ display: "flex", alignItems: "center", gap: 20, height: 92, boxSizing: "border-box", borderTop: trait ? "1.5px solid #eeebe6" : undefined, opacity: t, transform: `translateY(${(1 - t) * 16}px)`, filter: t < 0.9 ? `blur(${(1 - t) * 6}px)` : undefined }}>
+  <Pastille I={I} m={m} taille={58} /><span style={{ flex: 1, whiteSpace: "nowrap" }}><b style={{ display: "block", fontSize: 26.5, fontWeight: 600, letterSpacing: "-0.018em", lineHeight: 1.2, color: "#1d1a17" }}>{titre}</b><span style={{ fontSize: 23, fontWeight: 500, color: "#8b857d", letterSpacing: "-0.01em" }}>{sous}</span></span>{children}</div>;
 
 export const Client: React.FC = () => {
   const f = useF(), v = vue(f), pts = V.map((_, i) => pointCourbe(i, f)), trace = p(f, 368, 30, E.doux), ouvre = p(f, 397, 17, E.recul), carte = p(f, 520, 18, E.doux);
@@ -29,29 +33,30 @@ export const Client: React.FC = () => {
     {/* la lueur de la courbe grandit jusqu'à devenir le papier de la fiche */}
     {ouvre > 0 && f < 416 ? <svg width="1920" height="1080" style={{ position: "absolute", inset: 0, overflow: "visible", filter: `blur(${mix(14, 46, ouvre)}px)` }}><path d={chemin([{ x: pts[0].x - 500, y: pts[0].y }, ...pts, { x: pts[8].x + 500, y: pts[8].y }])} fill="none" stroke={ouvre < 0.25 ? "#ffd9b8" : "#fff"} strokeWidth={6 + 2500 * ouvre * ouvre} strokeLinecap="round" strokeLinejoin="round" /></svg> : null}
     {ouvre > 0 ? <div style={{ position: "absolute", inset: 0, opacity: p(f, 405, 8, E.doux) }}>
-      <div style={{ position: "absolute", left: 0, top: 0, width: 1256, height: 1240, transformOrigin: "0 0", transform: `translate(${v.x}px,${v.y}px) scale(${v.s})`, borderRadius: 44, background: "#fff", boxShadow: `0 0 0 ${16 * carte}px rgba(255,247,236,${0.3 * carte}), 0 50px 120px rgba(30,18,10,${0.34 * carte})`, fontFamily: CARTE, color: "#1d1a17" }}>
+      <div style={{ position: "absolute", left: 0, top: 0, width: 1256, height: 1240, transformOrigin: "0 0", transform: `translate(${v.x}px,${v.y}px) scale(${v.s})`, borderRadius: 44, background: "#fff", boxShadow: `0 0 0 1px rgba(60,40,24,${0.08 * carte}), 0 0 0 ${16 * carte}px rgba(255,246,234,${0.40 * carte}), 0 0 0 ${17.4 * carte}px rgba(255,255,255,${0.34 * carte}), 0 70px 110px -20px rgba(30,18,10,${0.55 * carte})`, fontFamily: CARTE, color: "#1d1a17" }}>
         {v.t < 0.02 ? <div style={{ position: "absolute", left: -3000, top: -2000, width: 7000, height: 6000, background: "#fff" }} /> : null}
         {/* en-tête */}
-        <div style={{ position: "absolute", left: 52, right: 52, top: 40, display: "flex", alignItems: "center", gap: 22, opacity: Math.max(0, v.t * 2 - 0.6) }}>
-          <span style={{ width: 76, height: 76, borderRadius: 22, background: "linear-gradient(160deg,#3b4a4c,#26302f)", color: "#f6efe4", display: "grid", placeItems: "center", fontSize: 34, fontWeight: 600 }}>L</span>
-          <span style={{ flex: 1 }}><b style={{ fontSize: 37, fontWeight: 600, letterSpacing: "-0.01em", display: "block", lineHeight: 1.1 }}>Lemaire SAS</b><span style={{ fontSize: 21, color: "#8b857d" }}>Client · livré par le dépôt nord</span></span>
-          <span style={{ fontSize: 20, fontWeight: 500, color: "#b04a16", background: "#fdeee3", borderRadius: 30, padding: "10px 20px" }}>Rien depuis trois mois</span>
+        <div style={{ position: "absolute", left: 52, right: 52, top: 36, display: "flex", alignItems: "center", gap: 24, opacity: Math.max(0, v.t * 2 - 0.6) }}>
+          <Puce taille={90} couleurs={MATIERE.eau}><span style={{ fontSize: 46, fontWeight: 600, letterSpacing: "-0.02em" }}>L</span></Puce>
+          <span style={{ flex: 1 }}><b style={{ ...TITRE, fontSize: 50, display: "block" }}>Lemaire SAS</b><span style={{ fontSize: 26, fontWeight: 500, color: "#8b857d", letterSpacing: "-0.012em" }}>Client, livré par le dépôt nord</span></span>
+          <Etat ton="ambre" taille={25}>Rien depuis trois mois</Etat>
         </div>
-        <div style={{ position: "absolute", left: 52, right: 52, top: 138, display: "flex", gap: 44, fontSize: 22, color: "#8b857d", borderBottom: "1.5px solid #eeebe6", opacity: Math.max(0, v.t * 2 - 0.7) }}>
-          {["Commandes", "Factures", "Échanges", "Contacts"].map((o, i) => <span key={o} style={{ padding: "0 2px 15px", color: i === 0 ? "#1d1a17" : undefined, fontWeight: i === 0 ? 600 : 400, boxShadow: i === 0 ? `0 3px 0 ${ACCENT}` : undefined }}>{o}</span>)}<span style={{ marginLeft: "auto", fontSize: 19 }}>12 derniers mois</span></div>
+        <div style={{ position: "absolute", left: 52, right: 52, top: 150, display: "flex", gap: 46, fontSize: 27, fontWeight: 600, letterSpacing: "-0.018em", color: "#958f87", borderBottom: "2px solid #ece9e4", opacity: Math.max(0, v.t * 2 - 0.7) }}>
+          {["Commandes", "Factures", "Échanges", "Contacts"].map((o, i) => <span key={o} style={{ padding: "0 3px 15px", position: "relative", color: i === 0 ? "#1d1a17" : undefined }}>{o}{i ? null : <i style={{ position: "absolute", left: 0, right: 0, bottom: -3, height: 4, borderRadius: 3, background: ACCENT }} />}</span>)}<span style={{ marginLeft: "auto", fontSize: 23, fontWeight: 500 }}>12 derniers mois</span></div>
+        {/* les trois mois sans rien : une zone, pas un trou */}
+        <div style={{ position: "absolute", left: cx(9) - 48, top: BAS - 172, width: 288 * p(f, 470, 30, E.recul), height: 171, background: "repeating-linear-gradient(135deg, rgba(240,112,44,.20) 0 2px, rgba(240,112,44,.06) 2px 11px)", maskImage: "linear-gradient(180deg, transparent, #000 62%)" }} />
         {/* la grille du graphique */}
         {[0, 1, 2, 3].map((k) => <div key={k} style={{ position: "absolute", left: 60, width: v.t > 0.004 ? 1136 : 2400, top: BAS - k * 72, height: 1, background: k ? "repeating-linear-gradient(90deg,#e9e5df 0 5px,transparent 5px 11px)" : "#dcd7cf" }} />)}
-        {MOIS.map((m, i) => { const vu = i > 8, actif = i <= 8 && f > 414 && Math.abs(v.x + v.s * cx(i) - 1050) < 160 && f < 480; return <span key={m} style={{ position: "absolute", left: cx(i) - 60, width: 120, textAlign: "center", top: BAS + 18, fontSize: 18.5, fontWeight: actif || vu ? 600 : 400, color: vu ? (carte > 0.5 ? "#b04a16" : "#1d1a17") : actif ? "#1d1a17" : "#9b958d", opacity: vu ? 0.25 + 0.75 * vide(i) : 1 }}>{m}</span>; })}
-        {[9, 10, 11].map((i) => <React.Fragment key={i}><div style={{ position: "absolute", left: cx(i) - 25, top: BAS - 58 - 25 + 0, width: 50, height: 50, borderRadius: 25, border: `2px dashed rgba(240,112,44,${(0.45 + 0.35 * pouls) * vide(i)})`, transform: `scale(${mix(0.5, 1, vide(i))})`, boxSizing: "border-box", display: "grid", placeItems: "center", fontFamily: CHIFFRE, fontWeight: 500, fontSize: 19, color: `rgba(176,74,22,${vide(i)})` }}>0</div></React.Fragment>)}
+        {MOIS.map((m, i) => { const vu = i > 8, actif = i <= 8 && f > 414 && Math.abs(v.x + v.s * cx(i) - 1050) < 160 && f < 480; return <span key={m} style={{ position: "absolute", left: cx(i) - 60, width: 120, textAlign: "center", top: BAS + 17, fontSize: 21, letterSpacing: "-0.012em", fontWeight: actif || vu ? 600 : 500, color: vu ? (carte > 0.5 ? "#b04a16" : "#1d1a17") : actif ? "#1d1a17" : "#9b958d", opacity: vu ? 0.25 + 0.75 * vide(i) : 1 }}>{m}</span>; })}
+        {[9, 10, 11].map((i) => <div key={i} style={{ position: "absolute", left: cx(i) - 28, top: BAS - 86, width: 56, height: 56, borderRadius: 28, background: "#fff", border: `2.5px dashed rgba(240,112,44,${0.5 + 0.35 * pouls})`, opacity: vide(i), transform: `scale(${mix(0.5, 1, vide(i))})`, boxSizing: "border-box", display: "grid", placeItems: "center", fontWeight: 600, fontSize: 26, color: "#b04a16" }}>0</div>)}
         {/* le bas de la fiche */}
-        <div style={{ position: "absolute", left: 52, top: 558, width: 610, opacity: Math.max(0, v.t * 2 - 0.8) }}>
-          <b style={{ fontSize: 24, fontWeight: 600, display: "block", marginBottom: 14 }}>Dernières commandes</b>
-          {([["18 août", "Classeurs, ramettes A4, cartouches", "421,20 €", true], ["16 juil.", "Ramettes A4, enveloppes C4", "Livrée"], ["17 juin", "Classeurs, cartouches", "Livrée"], ["19 mai", "Ramettes A4, cartouches", "Livrée"], ["16 avr.", "Classeurs, enveloppes C4", "Livrée"], ["18 mars", "Ramettes A4, classeurs", "Livrée"]] as [string, string, string, boolean?][]).map((l, i) => <Ligne key={i} date={l[0]} quoi={l[1]} droite={l[2]} fort={l[3]} t={p(f, 524 + i * 2.4, 12)} />)}
-        </div>
-        <div style={{ position: "absolute", left: 714, top: 558, width: 490, opacity: Math.max(0, v.t * 2 - 0.8) }}>
-          <b style={{ fontSize: 24, fontWeight: 600, display: "block", marginBottom: 14 }}>Derniers échanges</b>
-          {([[Mail, "21 août", "« Merci, tout est bien arrivé. »"], [PhoneOff, "Depuis", "Aucun appel."], [MessageSquareOff, "Depuis", "Aucun message."]] as const).map(([I, d, t], i) => <div key={i} style={{ display: "flex", alignItems: "center", gap: 18, padding: "14px 0", borderTop: "1.5px solid #eeebe6", opacity: p(f, 528 + i * 3, 12) }}><span style={{ width: 46, height: 46, borderRadius: 14, background: i ? "#fdeee3" : "#f3f0eb", display: "grid", placeItems: "center" }}><I size={22} color={i ? "#c2571d" : "#5c564e"} strokeWidth={2} /></span><span><span style={{ display: "block", fontSize: 18, color: "#8b857d" }}>{d}</span><span style={{ fontSize: 21.5, fontWeight: i ? 600 : 400 }}>{t}</span></span></div>)}
-        </div>
+        {([["Dernières commandes", 52, 640], ["Derniers échanges", 742, 462]] as [string, number, number][]).map(([t, x, w], c) => <div key={t} style={{ position: "absolute", left: x, top: 556, width: w, opacity: Math.max(0, v.t * 2 - 0.8) }}>
+          <div style={{ display: "flex", alignItems: "center", height: 48, marginBottom: 8 }}><b style={{ ...TITRE, fontSize: 31, flex: 1 }}>{t}</b>{c ? null : <span style={{ display: "flex", alignItems: "center", gap: 7, height: 46, padding: "0 16px 0 20px", borderRadius: 23, fontSize: 23, fontWeight: 600, letterSpacing: "-0.015em", color: "#3a3631", boxShadow: "0 0 0 1px rgba(40,30,20,.07), 0 2px 5px rgba(40,30,20,.10), 0 8px 16px -8px rgba(40,30,20,.20)" }}>Tout voir<ArrowRight size={21} strokeWidth={2.4} /></span>}</div>
+          {c === 0 ? COMMANDES.map((l, i) => <Ligne key={i} t={p(f, 523 + i * 2.4, 11)} I={Package} m={i ? "brume" : "couchant"} titre={l[1]} sous={l[0]} trait={i > 0}>{i ? <Etat ton="gris" taille={21}>Livrée</Etat> : <Euros v="421,20" taille={33} />}</Ligne>)
+            : ECHANGES.map((l, i) => <Ligne key={i} t={p(f, 526 + i * 2.4, 11)} I={l[0]} m={i ? "brume" : "eau"} titre={l[1]} sous={l[2]} trait={i > 0} />)}
+        </div>)}
+        {/* ce que dit le dernier point */}
+        <Lecture x={cx(8) + 30} y={cy(V[8]) - 98} t={p(f, 531, 10)} titre="Dernière commande">18 août<span style={{ width: 5, height: 5, borderRadius: 3, background: "#8d877f" }} /><Euros v="421,20" taille={27} couleur="#fff" doux="#c9c3bb" /></Lecture>
       </div>
     </div> : null}
     {/* la courbe : la même, de la mer à la fiche */}
@@ -66,9 +71,6 @@ export const Client: React.FC = () => {
     </div>
     {f > 404 && f < 490 ? <Titre lignes={[["Ce client commandait"], ["chaque mois."]]} de={[405, 412]} a={461} taille={120} couleur="#0f0f10" style={{ left: 112, top: 92 }} /> : null}
     {f > 466 && f < 524 ? <Titre lignes={[["Plus rien"], ["depuis trois mois."]]} de={[470, 478]} a={509} taille={120} couleur="#0f0f10" style={{ left: 880, top: 172 }} /> : null}
-    {/* la bulle */}
-    {f > 536 ? (() => { const t = p(f, 538, 15); return <div style={{ position: "absolute", left: 1432, top: 486, width: 446, boxSizing: "border-box", padding: "28px 26px 30px 68px", background: "#fff", borderRadius: 28, boxShadow: "0 26px 70px rgba(30,18,10,.30), 0 4px 14px rgba(30,18,10,.10)", opacity: Math.min(1, t * 2), transform: `translateX(${(1 - t) * -46}px) scale(${mix(0.86, 1, t)})`, transformOrigin: "0% 50%", filter: t < 0.9 ? `blur(${(1 - t) * 8}px)` : undefined, fontFamily: GEIST }}>
-      <span style={{ position: "absolute", left: 32, top: 44, width: 15, height: 15, borderRadius: 8, background: ACCENT, boxShadow: `0 0 0 ${7 + 3 * pouls}px rgba(240,112,44,.20)` }} />
-      <b style={{ fontSize: 40, fontWeight: 600, letterSpacing: "-0.035em", lineHeight: 1.12, color: "#0f0f10", display: "block" }}>Ce client s’éloigne.</b><span style={{ fontSize: 25, color: "#8a857e", letterSpacing: "-0.015em", lineHeight: 1.3, display: "block", marginTop: 7 }}>Il commandait chaque mois. Omega l’a remarqué.</span></div>; })() : null}
+    <Bulle x={1440} y={492} w={452} de={538} titre="Ce client s’éloigne.">Il commandait <span style={{ color: "#1d1a17" }}>chaque mois</span>.<br />Omega l’a remarqué.</Bulle>
   </AbsoluteFill>;
 };
