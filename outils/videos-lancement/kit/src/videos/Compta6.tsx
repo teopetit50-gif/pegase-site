@@ -176,13 +176,13 @@ const Titre: React.FC<{ x: number; de: number; a?: number; mots: [string, number
 
 const Lue = () => {
   const f = useF(), c = P3 * p(f, 45, 17, SEC), g = p(f, -3, 10, SEC), mont = 260 * (1 - p(f, 0, 9, E.arrivee)), cadre = boite(CADRE, FACTURE, g), oeil = [5, 14.5, 24.5].reduce((b, de, i) => boite(b, LECTURES[i + 1], p(f, de, 5, SEC)), LECTURES[0]);
-  const range = p(f, 46, 16, Easing.bezier(0.5, 0, 0.15, 1)), pris = f >= 45, fente = p(f, 88, 9, SEC), vide = p(f, 84, 6, E.recul), fini = f >= 96;
-  const bC = boite([1030, 848, 1786, 972], [1124, 658, 1444, 760], range), plat = p(f, 87, 9, SEC), trait0 = 134 + 90 * p(f, 99, 9, SEC);
+  const range = p(f, 46, 16, Easing.bezier(0.5, 0, 0.15, 1)), pris = f >= 45, vol = p(f, 81, 8, SEC), fente = p(f, 89, 8, SEC), vide = p(f, 81, 6, E.recul), fini = f >= 97;
+  const bC = boite([1030, 848, 1786, 972], [1124, 658, 1444, 760], range), plat = p(f, 88, 9, SEC), trait0 = 134 + 90 * p(f, 99, 9, SEC);
   const z = p(f, 120, 13, SEC), sorti = part(f, 162.5, 11), zoom = 2.6 ** sorti * (1 + 0.0005 * Math.max(0, f - 133));
-  const m1 = { x: mix(mix(1379.7, 1332.4, range), 465, plat), y: mix(mix(925, 722, range), 812, plat), t: mix(mix(44, 36, range), 92, plat) };
+  const m1 = { x: mix(mix(1379.7, 1332.4, range), 465, vol), y: mix(mix(925, 722, range), 812, vol), t: mix(mix(44, 36, range), 92, vol) };
   const D = (de: number, o = 60) => ({ opacity: p(f, de, 3, lin), transform: `translateY(${o * (1 - p(f, de, 7, E.arrivee))}px)` });
   /* les deux pièces : du plan large (15,95 s) au plan serré (17,4 s) */
-  const G: Boite = boite([208, 460, 848, 860], [-80, 250, 695, 830], z), Dr: Boite = boite([1072, 460, 1712, 860], [1165, 250, 2025, 830], z), mg = mix(48, 76, z), t = mix(44, 56, z), tm = mix(92, 110, z), fin = (l: number, corps: number) => mix(256 + l * corps, 619, z), ly = mix(660, 540, z), lh = mix(10, 12, z), l0 = mix(848, 695, z), l1 = mix(848 + trait0, 1165, z);
+  const G: Boite = boite([208, 460, 848, 860], [-80, 250, 695, 830], z), Dr: Boite = boite([1072, 460, 1712, 860], [1165, 250, 2025, 830], z), mg = mix(48, 76, z), t = mix(44, 56, z), tm = mix(92, 110, z), fin = (l: number, corps: number) => mix(256 + l * corps, 619, z), ly = mix(660, 540, z), lh = mix(10, 12, z), droite = -112 * (1 - fente), l0 = mix(848, 695, z), l1 = mix(848 + trait0, 1165, z);
   return <>{f < 63 ? <Feuille><g transform={`translate(${-c} 0)`}>
       <Titre x={238} de={2.5} mots={[["chaque", 0], ["pièce,", 3.33], ["lue", 5.981]]} />
       <Repere jour d={`M208 -20V460M208 1000V1100M964 ${croit(f, -2, 0, 360)}V460M964 1000V1100M1030 360V${croit(f, 1, 360, 1100)}M1786 360V${croit(f, 3, 360, 1100)}M0 360H${croit(f, -1, 0, 1920)}M0 460H208M0 640H208M0 820H208M0 1000H208${[460, 640, 820, 1000].map((y, i) => `M964 ${y}H${croit(f, i * 1.3, 964, 1920)}`).join("")}`} />
@@ -195,26 +195,26 @@ const Lue = () => {
         <Dans b={[0, 0, 756 * lu, 124]}><rect width={756} height={124} fill={der ? VERT : "#f2f1ef"} /><Texte x={40} y={76} t={40} g={450} c={der ? ENCRE : "#77746f"}>{l}</Texte><Texte x={250} y={77} t={44} c={der ? ENCRE : N}>{v}</Texte></Dans></g>; })}
     </g></Feuille> : null}
     {/* le tableau arrive de droite, puis se fend en deux */}
-    {f > 44 && f < 96 ? <Feuille><g transform={`translate(${P3 - c} 0)`}>
+    {f > 44 && f < 97 ? <Feuille><g transform={`translate(${P3 - c} 0)`}>
       <Titre x={238} de={44} a={92} mots={[["puis", 0], ["rangée", 1.932]]} /><Repere jour d="M208 -20V460M0 360H1920" />
       <Repere jour force={0.6} d={[658, 760].map((y) => `M${mix(208, 0, p(f, 62, 6, E.arrivee) * (1 - vide))} ${y}H208M1712 ${y}H${mix(1712, 1920, p(f, 62, 6, E.arrivee) * (1 - vide))}`).join("")} />
       <Filets jour d={[558, 658, 760, 960].map((y) => vide >= 1 ? "" : `M208 ${y}H${mix(1712, 208, vide)}`).join("") + X.slice(1, 5).map((x) => vide >= 1 ? "" : `M${x} 460V${mix(1100, 460, vide)}`).join("") + (fente > 0 ? "" : `M208 460H1712M208 860H1712`) + `M208 460V${mix(1100, 860, vide)}M1712 460V${mix(1100, 860, vide)}`} />
-      <g opacity={1 - p(f, 84, 4, lin)} transform={`translate(0 ${-26 * p(f, 84, 4, E.chute)})`}>{["Pièce", "Tiers", "Module", "Montant", "État"].map((h, i) => <Note key={h} x={i === 3 ? X[4] - 30 : X[i] + 30} y={522} ancre={i === 3 ? "end" : "start"} c={GR}>{h}</Note>)}
-        {LIGNES.map((l, r) => <Dans key={r} b={[208, 558 + r * 100, r === 1 ? 208 + 1504 * p(f, 59, 9, E.recul) : 1712, 662 + r * 100]}>{l.map((m, i) => r === 1 && i === 0 && f >= 84 ? null : <Note key={i} x={i === 3 ? X[4] - 30 : X[i] + 30} y={622 + r * 100} ancre={i === 3 ? "end" : "start"} c={r === 1 ? N : GR} g={r === 1 ? 560 : 430}>{m}</Note>)}</Dans>)}</g>
+      <g opacity={1 - p(f, 81, 2.5, lin)} transform={`translate(0 ${-26 * p(f, 81, 4, E.chute)})`}>{["Pièce", "Tiers", "Module", "Montant", "État"].map((h, i) => <Note key={h} x={i === 3 ? X[4] - 30 : X[i] + 30} y={522} ancre={i === 3 ? "end" : "start"} c={GR}>{h}</Note>)}
+        {LIGNES.map((l, r) => <Dans key={r} b={[208, 558 + r * 100, r === 1 ? 208 + 1504 * p(f, 59, 9, E.recul) : 1712, 662 + r * 100]}>{l.map((m, i) => r === 1 && i === 0 && f >= 81 ? null : <Note key={i} x={i === 3 ? X[4] - 30 : X[i] + 30} y={622 + r * 100} ancre={i === 3 ? "end" : "start"} c={r === 1 ? N : GR} g={r === 1 ? 560 : 430}>{m}</Note>)}</Dans>)}</g>
     </g></Feuille> : null}
     {/* 15,95 s : la moitié gauche est la facture, la moitié droite le relevé ; la case s'est aplatie en trait. 17,4 s : la caméra entre entre les deux. */}
-    {f >= 84 ? <Feuille><g transform={`translate(960 540) scale(${zoom}) translate(-960 -540)`}>
-      {f >= 96 ? <Repere jour d={`M208 -20V${G[1]}M0 ${mix(360, -260, z)}H1920`} /> : null}{fente > 0 ? <Repere jour d={[[G[0], -1], [G[2], 1], [Dr[0], -1], [Dr[2], 1]].map(([x], i) => `M${x} ${G[1]}V${mix(G[1], mix(360, -60, z), p(f, 91, 7, E.arrivee))}M${x} ${G[3]}V${mix(G[3], 1140, p(f, 91 + i, 7, E.arrivee))}`).join("") + [G[1], G[3]].map((y) => `M${G[0]} ${y}H${mix(G[0], -200, p(f, 91, 7, E.arrivee))}M${G[2]} ${y}H${Dr[0]}M${Dr[2]} ${y}H${mix(Dr[2], 2120, p(f, 91, 7, E.arrivee))}`).join("")} /> : null}
+    {f >= 81 ? <Feuille><g transform={`translate(960 540) scale(${zoom}) translate(-960 -540)`}>
+      {f >= 97 ? <Repere jour d={`M208 -20V${G[1]}M0 ${mix(360, -260, z)}H1920`} /> : null}{fente > 0 ? <Repere jour d={[[G[0], -1], [G[2], 1], [Dr[0], -1], [Dr[2], 1]].map(([x], i) => `M${x} ${G[1]}V${mix(G[1], mix(360, -60, z), p(f, 91, 7, E.arrivee))}M${x} ${G[3]}V${mix(G[3], 1140, p(f, 91 + i, 7, E.arrivee))}`).join("") + [G[1], G[3]].map((y) => `M${G[0]} ${y}H${mix(G[0], -200, p(f, 91, 7, E.arrivee))}M${G[2]} ${y}H${Dr[0]}M${Dr[2]} ${y}H${mix(Dr[2], 2120, p(f, 91, 7, E.arrivee))}`).join("")} /> : null}
       {fente > 0 ? [[208, mix(960, G[2], fente)], [mix(960, Dr[0], fente), 1712]].map(([a, b], i) => { const x0 = i ? a : G[0], x1 = i ? Dr[2] : b; return <g key={i}><rect x={x0} y={G[1]} width={x1 - x0} height={G[3] - G[1]} fill="#fff" /><Filets jour d={`M${x0} ${G[1]}H${x1}V${G[3]}H${x0}Z`} /></g>; }) : null}
       {f >= 92 && z < 1 ? <g transform={`translate(0 ${-560 * z})`}><Titre x={238} de={92} mots={[["et", 0], ["rapprochée", 1.018]]} /></g> : null}
-      <g style={D(93)}><Texte x={fin(5.735, 44)} y={G[1] + mg + t * 0.72} t={t} g={450} c="#77746f" ancre="end">Facture reçue</Texte></g>
-      <Texte x={mix(238 + 2.068 * 36, fin(2.068, 44), plat)} y={mix(722, G[1] + mg + t * 2.02, plat)} t={mix(36, t, plat)} ancre="end">8841</Texte>
-      <g style={D(95)}><Texte x={Dr[0] + mg} y={Dr[1] + mg + t * 0.72} t={t} g={450} c="#77746f">Relevé de novembre</Texte></g><g style={D(97)}><Texte x={Dr[0] + mg} y={Dr[1] + mg + t * 2.02} t={t}>Compte courant</Texte></g><Roule x={Dr[0] + mg} y={Dr[3] - mg} t={tm} g={580} de={98}>− 1 032,48 €</Roule>
+      <g style={D(88)}><Texte x={fin(5.735, 44)} y={G[1] + mg + t * 0.72} t={t} g={450} c="#77746f" ancre="end">Facture reçue</Texte></g>
+      <Texte x={mix(238 + 2.068 * 36, fin(2.068, 44), vol)} y={mix(722, G[1] + mg + t * 2.02, vol)} t={mix(36, t, vol)} ancre="end">8841</Texte>
+      <g transform={`translate(${droite} 0)`}><g style={D(91)}><Texte x={Dr[0] + mg} y={Dr[1] + mg + t * 0.72} t={t} g={450} c="#77746f">Relevé de novembre</Texte></g><g style={D(93)}><Texte x={Dr[0] + mg} y={Dr[1] + mg + t * 2.02} t={t}>Compte courant</Texte></g><Roule x={Dr[0] + mg} y={Dr[3] - mg} t={tm} g={580} de={96}>− 1 032,48 €</Roule></g>
       {fini ? <Texte x={fin(4.543, 92)} y={G[3] - mg} t={tm} g={580} ancre="end">1 032,48 €</Texte> : null}
       {f > 96 && z < 1 ? <Repere jour force={0.6} d={`M${l0} ${ly}H${Dr[0]}`} /> : null}{fini ? <><rect x={l0} y={ly - lh / 2} width={Math.max(0, l1 - l0)} height={lh} fill={VERT} /><Dans b={[752, 470, 752 + 356 * p(f, 131, 7, SEC), 610]}><rect x={752} y={478} width={356} height={124} fill={VERT} /><Texte x={930} y={559} t={56} c={ENCRE} ancre="middle">Rapprochée</Texte></Dans><Poignees t={p(f, 96, 4, E.arrivee)} pts={[[l0, ly], [l1, ly]]} /></> : null}
     </g></Feuille> : null}
     {/* la case verte, d'un bout à l'autre : le champ lu, la ligne du tableau, le trait */}
-    {pris && !fini ? <Feuille>{(() => { const b = boite(bC, [848, 655, 982, 665], plat); return <><rect x={b[0]} y={b[1]} width={b[2] - b[0]} height={b[3] - b[1]} fill={VERT} />{range < 0.5 ? <g opacity={1 - p(f, 45, 3, lin)}><Texte x={b[0] + 40} y={b[1] + 76} t={40} g={450} c={ENCRE}>Montant</Texte></g> : null}<Texte x={m1.x} y={m1.y} t={m1.t} g={mix(560, 580, plat)} ancre="middle" c={ENCRE}>1 032,48 €</Texte></>; })()}</Feuille> : null}</>;
+    {pris && !fini ? <Feuille>{(() => { const b = boite(bC, [848, 655, 982, 665], plat); return <><rect x={b[0]} y={b[1]} width={b[2] - b[0]} height={b[3] - b[1]} fill={VERT} />{range < 0.5 ? <g opacity={1 - p(f, 45, 3, lin)}><Texte x={b[0] + 40} y={b[1] + 76} t={40} g={450} c={ENCRE}>Montant</Texte></g> : null}<Texte x={m1.x} y={m1.y} t={m1.t} g={mix(560, 580, vol)} ancre="middle" c={ENCRE}>1 032,48 €</Texte></>; })()}</Feuille> : null}</>;
 };
 const Blanc = () => { return <><Voici /><Plan de={56} duree={162}><Lue /></Plan></>; };
 
