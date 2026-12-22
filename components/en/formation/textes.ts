@@ -7,8 +7,8 @@
    ou bien sur Omega […] réfléchis ». Puis : « c'est des formations qui
    ne seront pas sur place […] c'est une formation vidéo ». Les vidéos
    seront tournées face caméra, l'écran enregistré en même temps ; en
-   attendant, chaque case joue un extrait de 3 secondes (« on s'en fout,
-   c'est juste pour montrer que c'est à cet endroit-là qu'il y aura une
+   attendant, chaque geste joue un court extrait à la place de sa vidéo
+   (« c'est juste pour montrer que c'est à cet endroit-là qu'il y aura une
    vidéo »). Textes validés par Teo dans la conversation du 21/12.
 
    D'où vient ce qui est dit :
@@ -37,18 +37,23 @@
    de la page Formation ». Si une phrase de la page change, elle change
    aussi dans le film.
 
-   LES VIDÉOS PAR RÔLE. Chaque case lit `VIDEO_PROVISOIRE`. Le jour où une vidéo
-   est tournée, mettre son fichier dans `video` (et son affiche dans
-   `affiche`) sur la ligne du geste : rien d'autre ne change.
+   LES VIDÉOS PAR RÔLE. Chaque geste a son extrait muet de 4 secondes
+   (public/formation/gestes/<id>.mp4 et .jpg, en anglais dans gestes/en),
+   fabriqué par le même atelier que le film (gestes.mjs) avec des données
+   d'exemple. Le jour où une vidéo est tournée, remplacer le fichier du
+   geste : rien d'autre ne change.
    ══════════════════════════════════════════════════════════════════════ */
 
 export const NOM = "Training";
 export const CHEMIN = "/en/formation";
 export const RESERVER = "/en/reserver-un-audit";
 
-export const VIDEO_PROVISOIRE = { video: "/formation/case-video.mp4", affiche: "/formation/case-video.jpg" };
+/* Le dossier des extraits, un par geste. */
+export const EXTRAITS = {
+  dossier: "/formation/gestes/en",
+};
 
-export type Geste = { titre: string; video?: string; affiche?: string };
+export type Geste = { id: string; titre: string };
 export type Role = { id: string; nom: string; texte: string; gestes: Geste[] };
 
 export const META = {
@@ -81,13 +86,43 @@ export const REFLEXE = {
   titre: "Omega prepares.",
   suite: "You decide.",
   chapo: "It is the first thing our videos teach, whatever the job.",
-  jauge: { omega: "Omega", vous: "You" },
-  /* `omega` : la part de la barre tenue par Omega, un dessin et non une mesure */
   cartes: [
-    { titre: "It handles on its own what can be calculated.", texte: "VAT, balanced entries, sorting emails.", omega: 100 },
-    { titre: "It proposes what calls for judgement.", texte: "A bank match, a purchase entry, a reply.", omega: 62 },
-    { titre: "You decide what commits the company.", texte: "An invoice, a payment, an email sent.", omega: 22 },
+    { titre: "It handles on its own what can be calculated.", texte: "VAT, balanced entries, sorting emails." },
+    { titre: "It proposes what calls for judgement.", texte: "A bank match, a purchase entry, a reply." },
+    { titre: "You decide what commits the company.", texte: "An invoice, a payment, an email sent." },
   ],
+  /* La facture qui se prépare sous les yeux : données d'exemple, les mêmes
+     clients inventés que dans le film. 680 + 390 = 1 070 ; TVA 214 ; total 1 284. */
+  facture: {
+    exemple: "Example",
+    nom: "Invoice",
+    numero: "FAC-0421",
+    client: "Atelier des Tilleuls",
+    sous: "Fitting and connection",
+    echeance: "Due 15 January",
+    total: "€1,284.00",
+    lignes: [
+      { nom: "Fitting and connection", montant: "€680.00" },
+      { nom: "Supplies", montant: "€390.00" },
+      { nom: "VAT 20%", montant: "€214.00" },
+    ],
+    jalons: ["Omega calculates", "Omega proposes", "You decide"],
+    etats: [
+      { pastille: "Calculating", pied: "Omega calculates the VAT and the total." },
+      { pastille: "To approve", pied: "The invoice is ready. Nothing has been sent." },
+      { pastille: "Approved by you", pied: "The invoice goes to your customer." },
+    ],
+    bouton: "Approve",
+    fait: "Approved",
+  },
+  journal: {
+    titre: "Prepared by Omega",
+    lignes: [
+      { nom: "Email sorting", detail: "Filed by customer", etat: "Done", ton: "vert" },
+      { nom: "November VAT", detail: "Calculated and checked", etat: "Done", ton: "vert" },
+      { nom: "Transfer from Serres du Vallon", detail: "Match proposed", etat: "To check", ton: "ambre" },
+    ],
+  },
 };
 
 export const VIDEOS = {
@@ -95,23 +130,22 @@ export const VIDEOS = {
   titre: "Every task has its video.",
   chapo:
     "Short, filmed by our team, with the screen alongside. They live in your ERX, next to the screen they explain.",
-  onglets: "The videos, by role",
   roles: [
     {
       id: "tous",
       nom: "Everyone",
       texte: "Everyone starts here.",
-      gestes: [{ titre: "Your first sign-in" }, { titre: "Import a file" }, { titre: "Invite a colleague" }],
+      gestes: [{ id: "connexion", titre: "Your first sign-in" }, { id: "importer", titre: "Import a file" }, { id: "inviter", titre: "Invite a colleague" }],
     },
     {
       id: "dirigeant",
       nom: "Business owner",
       texte: "The decisions that commit the company.",
       gestes: [
-        { titre: "Approve a payment" },
-        { titre: "Decide on what Omega proposes" },
-        { titre: "Open or close our access" },
-        { titre: "Confirm a change of bank details" },
+        { id: "paiement", titre: "Approve a payment" },
+        { id: "decider", titre: "Decide on what Omega proposes" },
+        { id: "acces", titre: "Open or close our access" },
+        { id: "coordonnees", titre: "Confirm a change of bank details" },
       ],
     },
     {
@@ -119,10 +153,10 @@ export const VIDEOS = {
       nom: "Bookkeeper",
       texte: "The bank, purchases, entries, today's reminders.",
       gestes: [
-        { titre: "Reconcile the bank" },
-        { titre: "Approve a supplier invoice" },
-        { titre: "Send today's reminders" },
-        { titre: "Prepare the VAT return" },
+        { id: "banque", titre: "Reconcile the bank" },
+        { id: "fournisseur", titre: "Approve a supplier invoice" },
+        { id: "relances", titre: "Send today's reminders" },
+        { id: "tva", titre: "Prepare the VAT return" },
       ],
     },
     {
@@ -130,9 +164,9 @@ export const VIDEOS = {
       nom: "Sales",
       texte: "Quotes, invoices, customer follow-up, progress billing on site work.",
       gestes: [
-        { titre: "Prepare a quote" },
-        { titre: "Issue a progress bill" },
-        { titre: "Reply to a prepared email" },
+        { id: "devis", titre: "Prepare a quote" },
+        { id: "situation", titre: "Issue a progress bill" },
+        { id: "mail", titre: "Reply to a prepared email" },
       ],
     },
     {
@@ -140,16 +174,16 @@ export const VIDEOS = {
       nom: "Accountant",
       texte: "Reading the accounts, year-end entries, exporting to their software.",
       gestes: [
-        { titre: "Read the company's accounts" },
-        { titre: "Post year-end entries" },
-        { titre: "Export to their software" },
+        { id: "comptes", titre: "Read the company's accounts" },
+        { id: "inventaire", titre: "Post year-end entries" },
+        { id: "exporter", titre: "Export to their software" },
       ],
     },
     {
       id: "technicien",
       nom: "Technician",
       texte: "Their job sheets, on their phone.",
-      gestes: [{ titre: "Fill in a job sheet" }],
+      gestes: [{ id: "bon", titre: "Fill in a job sheet" }],
     },
   ] satisfies Role[],
 };
@@ -172,6 +206,39 @@ export const ETAPES = {
     },
     { titre: "Every new feature comes with its video.", texte: "When the ERX changes, the video follows." },
   ],
+  /* Ce que chaque étape laisse à l'écran, dans le même ordre. */
+  ecrans: {
+    dossier: {
+      titre: "Your account",
+      lignes: ["Data brought over", "Bank connected", "Settings done"],
+      etat: "Done",
+    },
+    regles: {
+      titre: "Who approves what",
+      lignes: [
+        { nom: "A payment", qui: "Business owner" },
+        { nom: "A supplier invoice", qui: "Bookkeeper" },
+        { nom: "A quote", qui: "Sales" },
+      ],
+    },
+    videos: { titre: "The bookkeeper's videos" },
+    essai: {
+      titre: "Reminder",
+      client: "Comptoir du Midi",
+      message: "Hello, your invoice FAC-0412 is still open. Could you give us a payment date?",
+      bouton: "Approve",
+      note: "Sending off: nothing goes out.",
+    },
+    envois: {
+      titre: "Sending",
+      etat: "On",
+      lignes: [
+        { nom: "Video call with the bookkeeper", etat: "Done" },
+        { nom: "Video call with the sales rep", etat: "Done" },
+      ],
+    },
+    nouveaute: { titre: "New in your ERX", bouton: "Watch the video" },
+  },
   but: "Our aim: by week four, everyone does their work in Omega on their own.",
 };
 

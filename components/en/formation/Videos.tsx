@@ -3,56 +3,22 @@
 /* GÉNÉRÉ par outils/en/traduire.mjs depuis components/formation/Videos.tsx — ne pas éditer :
    changer la page française ou outils/en/fr-en.json, puis relancer. */
 /* ══════════════════════════════════════════════════════════════════════
-   /formation — le film du héros et la liste de lecture par rôle (21/12/2026)
+   /formation — le film du héros et le programme des vidéos (21/12/2026)
 
    Le film (FILM, textes.ts) part seul, sans le son et en boucle, dès
    qu'on le voit ; il s'arrête hors de l'écran. Deux boutons sous l'image :
    pause et son. Avec « réduire les animations », il attend qu'on le lance.
 
-   La liste par rôle joue en boucle, sans le son, l'extrait provisoire de
-   3 secondes (VIDEO_PROVISOIRE, textes.ts) : il montre l'endroit où la
-   vraie vidéo viendra. Avec « réduire les animations », seule l'affiche
-   s'affiche. Styles : app/formation/formation.css (préfixe `fo-`).
+   Le programme (22/12) : les vidéos rangées par rôle, comme les leçons
+   d'un cours, et le lecteur à côté. Dessin repris du bloc
+   21st/mg-edu-curriculum de 21st.dev, porté à la main aux couleurs de la
+   charte. Le lecteur joue l'extrait du geste choisi (EXTRAITS, textes.ts).
+   Styles : app/formation/formation.css (préfixe `fo-`).
    ══════════════════════════════════════════════════════════════════════ */
 
 import { useEffect, useId, useRef, useState } from "react";
-import { Pause, Play, Volume2, VolumeX } from "lucide-react";
-import { FILM, VIDEO_PROVISOIRE, VIDEOS, type Geste, type Role } from "@/components/en/formation/textes";
-
-function useAnimationsPermises() {
-  const [permises, setPermises] = useState(false);
-  useEffect(() => {
-    const requete = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const lire = () => setPermises(!requete.matches);
-    lire();
-    requete.addEventListener("change", lire);
-    return () => requete.removeEventListener("change", lire);
-  }, []);
-  return permises;
-}
-
-function Extrait({ geste }: { geste?: Geste }) {
-  const animer = useAnimationsPermises();
-  const video = geste?.video ?? VIDEO_PROVISOIRE.video;
-  const affiche = geste?.affiche ?? VIDEO_PROVISOIRE.affiche;
-  if (!animer) {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img className="fo-extrait" src={affiche} alt="" loading="lazy" />;
-  }
-  return (
-    <video
-      className="fo-extrait"
-      src={video}
-      poster={affiche}
-      autoPlay
-      muted
-      loop
-      playsInline
-      preload="metadata"
-      aria-hidden="true"
-    />
-  );
-}
+import { ChevronDown, Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { EXTRAITS, FILM, VIDEOS, type Geste } from "@/components/en/formation/textes";
 
 /* Le film du héros. */
 export function Film({ titre }: { titre: string }) {
@@ -136,61 +102,130 @@ export function Film({ titre }: { titre: string }) {
   );
 }
 
-/* Les onglets par rôle, puis le lecteur et la liste de lecture du rôle
-   choisi (22/12/2026 : à la place d'une grille de cases). */
-export function VideosParRole() {
-  const [actif, setActif] = useState(VIDEOS.roles[0].id);
-  const [rang, setRang] = useState(0);
-  const base = useId();
-  const role: Role = VIDEOS.roles.find((r) => r.id === actif) ?? VIDEOS.roles[0];
-  const geste = role.gestes[rang] ?? role.gestes[0];
+/* L'extrait d'un geste : joue en boucle quand on le voit, un bouton pour l'arrêter. */
+function Extrait({ geste }: { geste: Geste }) {
+  const video = useRef<HTMLVideoElement>(null);
+  const arrete = useRef(false);
+  const [joue, setJoue] = useState(false);
+
+  useEffect(() => {
+    const v = video.current;
+    if (!v) return;
+    arrete.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const oeil = new IntersectionObserver(
+      ([vue]) => {
+        if (!vue.isIntersecting) v.pause();
+        else if (!arrete.current) v.play().catch(() => {});
+      },
+      { threshold: 0.25 },
+    );
+    oeil.observe(v);
+    return () => oeil.disconnect();
+  }, []);
+
+  function basculer() {
+    const v = video.current;
+    if (!v) return;
+    arrete.current = !v.paused;
+    if (v.paused) v.play().catch(() => {});
+    else v.pause();
+  }
 
   return (
-    <div className="fo-videos">
-      <div className="fo-onglets" role="tablist" aria-label={VIDEOS.onglets}>
-        {VIDEOS.roles.map((r) => (
-          <button
-            key={r.id}
-            type="button"
-            role="tab"
-            id={`${base}-onglet-${r.id}`}
-            aria-selected={r.id === actif}
-            aria-controls={`${base}-panneau`}
-            className="fo-onglet"
-            onClick={() => {
-              setActif(r.id);
-              setRang(0);
-            }}
-          >
-            {r.nom}
-          </button>
-        ))}
+    <div className="fo-ecran">
+      <video
+        ref={video}
+        className="fo-film"
+        src={`${EXTRAITS.dossier}/${geste.id}.mp4`}
+        poster={`${EXTRAITS.dossier}/${geste.id}.jpg`}
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-label={geste.titre}
+        onClick={basculer}
+        onPlay={() => setJoue(true)}
+        onPause={() => setJoue(false)}
+      />
+      <button type="button" className="fo-commande fo-commande--coin" aria-label={joue ? FILM.pause : FILM.lire} onClick={basculer}>
+        {joue ? <Pause size={17} strokeWidth={1.8} /> : <Play size={17} strokeWidth={1.8} />}
+      </button>
+    </div>
+  );
+}
+
+/* Le programme : un rôle ouvert à la fois, ses vidéos dessous, le lecteur à côté. */
+export function Programme() {
+  const [ouvert, setOuvert] = useState(0);
+  const [rang, setRang] = useState(0);
+  const lecteur = useRef<HTMLDivElement>(null);
+  const base = useId();
+  const role = VIDEOS.roles[ouvert];
+  const geste = role.gestes[rang];
+
+  function choisir(r: number, g: number) {
+    setOuvert(r);
+    setRang(g);
+  }
+
+  return (
+    <div className="fo-programme">
+      <div className="fo-programme-lecteur" ref={lecteur}>
+        <Extrait key={geste.id} geste={geste} />
+        <p className="fo-programme-role">{role.nom}</p>
+        <p className="fo-programme-titre" aria-live="polite">{geste.titre}</p>
       </div>
 
-      <div className="fo-panneau" role="tabpanel" id={`${base}-panneau`} aria-labelledby={`${base}-onglet-${role.id}`}>
-        <div className="fo-ecran fo-ecran--liste">
-          <Extrait key={`${role.id}-${rang}`} geste={geste} />
-          <span className="fo-jouer" aria-hidden="true">
-            <Play size={22} fill="currentColor" strokeWidth={0} />
-          </span>
-          <p className="fo-ecran-titre">{geste.titre}</p>
-        </div>
-        <div className="fo-lecture">
-          <p className="fo-role-texte">{role.texte}</p>
-          <ol>
-            {role.gestes.map((g, i) => (
-              <li key={g.titre}>
-                <button type="button" aria-current={i === rang ? "true" : undefined} onClick={() => setRang(i)}>
-                  <span className="fo-lecture-rang" aria-hidden="true">
-                    {i === rang ? <Play size={12} fill="currentColor" strokeWidth={0} /> : i + 1}
-                  </span>
-                  {g.titre}
+      <ol className="fo-modules">
+        {VIDEOS.roles.map((r, i) => {
+          const actif = i === ouvert;
+          return (
+            <li key={r.id} data-ouvert={actif || undefined}>
+              <h3>
+                <button type="button" aria-expanded={actif} aria-controls={`${base}-${r.id}`} onClick={() => choisir(i, 0)}>
+                  <span className="fo-module-rang" aria-hidden="true">{`0${i + 1}`}</span>
+                  {r.nom}
+                  <ChevronDown size={18} strokeWidth={1.8} aria-hidden="true" />
                 </button>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </div>
+              </h3>
+              <div className="fo-module-pli" id={`${base}-${r.id}`} inert={!actif}>
+                <div>
+                  <p>{r.texte}</p>
+                  <ul>
+                    {r.gestes.map((g, k) => {
+                      const joue = actif && k === rang;
+                      return (
+                        <li key={g.id}>
+                          <button
+                            type="button"
+                            aria-current={joue ? "true" : undefined}
+                            onClick={() => {
+                              choisir(i, k);
+                              lecteur.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+                            }}
+                          >
+                            <span className="fo-lecon-signe" aria-hidden="true">
+                              <Play size={11} fill="currentColor" strokeWidth={0} />
+                            </span>
+                            {g.titre}
+                            {joue ? (
+                              <span className="fo-barres" aria-hidden="true">
+                                <i />
+                                <i />
+                                <i />
+                              </span>
+                            ) : null}
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
     </div>
   );
 }
