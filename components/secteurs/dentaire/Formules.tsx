@@ -62,7 +62,7 @@ function Carte({ f, rang, annuel, large }: { f: Formule; rang: number; annuel: b
             <div className="mt-2 space-y-1.5">
               {f.detail.map((d) => (
                 <div key={d.libelle} className="ml-1 flex items-center gap-1.5 text-[11px]">
-                  {d.inclus ? <Check className="size-3.5 shrink-0 text-emerald-500" aria-hidden="true" /> : <X className="size-3.5 shrink-0 text-tir-muted-foreground/40" aria-hidden="true" />}
+                  {d.inclus ? <Check className="size-3.5 shrink-0 text-tir-foreground" aria-hidden="true" /> : <X className="size-3.5 shrink-0 text-tir-muted-foreground/40" aria-hidden="true" />}
                   <span className={d.inclus ? "text-tir-foreground" : "text-tir-muted-foreground"}>{d.libelle}</span>
                   {d.indice && <span className="text-[11px] text-tir-muted-foreground">{d.indice}</span>}
                 </div>

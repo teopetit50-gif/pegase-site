@@ -29,8 +29,11 @@ const CAPTURES = [
 function PanneauCapture({ src, alt }: { src: string; alt: string }) {
   return (
     <div className="overflow-hidden rounded-lg border border-tir-border bg-tir-card shadow-[0px_2px_6px_0px_rgba(28,40,64,0.06),0px_6px_20px_-2px_rgba(28,40,64,0.08)]">
-      <div className="relative h-[340px] w-full sm:h-[420px] md:h-[500px] lg:h-[600px]">
-        <Image src={src} alt={alt} fill sizes="(max-width: 1280px) 100vw, 1280px" className="object-cover object-left-top" />
+      {/* au téléphone, l'écran garde sa taille et la carte s'arrête sous la liste : pas de vide en bas */}
+      <div className="relative h-[262px] w-full overflow-hidden sm:h-[420px] md:h-[500px] lg:h-[600px]">
+        <div className="absolute inset-x-0 top-0 h-[340px] sm:h-full">
+          <Image src={src} alt={alt} fill sizes="(max-width: 1280px) 100vw, 1280px" className="object-cover object-left-top" />
+        </div>
       </div>
     </div>
   );
@@ -98,7 +101,7 @@ export default function Onglets() {
               </button>
             ))}
           </div>
-          <div className="relative mx-auto mt-14 h-[360px] sm:h-[440px] md:h-[520px] lg:h-[640px]">
+          <div className="relative mx-auto mt-14 h-[282px] sm:h-[440px] md:h-[520px] lg:h-[640px]">
             {PANNEAUX.map((Panneau, i) => (
               <div key={i} className="absolute inset-x-0" style={style(i)} aria-hidden={i !== actif}>
                 <Panneau />
@@ -109,7 +112,7 @@ export default function Onglets() {
         <div className="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
           {["Lecture seule", "Tiroma lit votre logiciel sans jamais y écrire.", "Accès journalisés, droits par rôle, vos données restent les vôtres."].map((t) => (
             <div key={t} className="flex items-center gap-2 text-tir-muted-foreground text-sm">
-              <span className="flex size-4 items-center justify-center rounded-full bg-emerald-500">
+              <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-tir-foreground">
                 <svg aria-hidden="true" className="size-2.5 text-white" viewBox="0 0 12 12" fill="none">
                   <path d="M2.5 6.5l2.5 2.5 4.5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>

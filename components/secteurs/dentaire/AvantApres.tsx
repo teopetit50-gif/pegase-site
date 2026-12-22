@@ -10,7 +10,7 @@ import Apparition, { GroupeApparition, MotsApparition } from "@/components/accue
 import { AVEC_TIROMA, SANS_TIROMA } from "./textes";
 
 function Fil({ items, teinte }: { items: string[]; teinte: "rose" | "vert" }) {
-  const pastille = teinte === "rose" ? "bg-rose-100 ring-1 ring-rose-200/60 text-rose-600" : "bg-emerald-100 ring-1 ring-emerald-200/60 text-emerald-700";
+  const pastille = teinte === "rose" ? "bg-tir-card ring-1 ring-tir-border text-tir-muted-foreground/50" : "bg-tir-foreground text-tir-background";
   return (
     <div className="relative flex-1">
       <div className="pointer-events-none relative flex h-full w-full select-none items-center justify-center overflow-hidden bg-tir-background p-4">
