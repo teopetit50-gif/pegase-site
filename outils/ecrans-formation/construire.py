@@ -1,16 +1,68 @@
-"""Écrit ecrans.html : les six plans, et les icônes reprises de ../ecrans-erx."""
+"""Écrit ecrans.html : les six plans dans la fenêtre du tableau de bord de l'accueil.
+
+Rien n'est imité. La feuille de style est celle du site
+(components/accueil-sx/sx.css), les icônes sont lues dans ses composants
+(components/accueil-sx/gen/*.tsx), sauf trois (icones-en-plus.html). Si l'accueil change, relancer rendre.mjs."""
 import pathlib, re
 ICI = pathlib.Path(__file__).resolve().parent
-erx = (ICI / "../ecrans-erx/ecrans.html").read_text(encoding="utf8")
-icones = "\n".join(re.findall(r"<symbol .*?</symbol>", erx, re.S))
+GEN = ICI / "../../components/accueil-sx/gen"
+
+# ── les icônes du site, du JSX vers le HTML
+icones = {}
+for f in sorted(GEN.glob("*.tsx")):
+    for m in re.finditer(r"<svg(.*?)>(.*?)</svg>", f.read_text(encoding="utf8"), re.S):
+        nom = re.search(r"solar solar-([a-z0-9-]+)", m[1])
+        if nom and nom[1] not in icones:
+            corps = re.sub(r'(\w+)=\{"([^"]*)"\}', lambda a: re.sub("[A-Z]", lambda x: "-" + x[0].lower(), a[1]) + f'="{a[2]}"', m[2])
+            icones[nom[1]] = f'<symbol id="i-{nom[1]}" viewBox="0 0 24 24" fill="none">{re.sub(chr(10) + " *", "", corps)}</symbol>'
+symboles = "\n".join(icones.values()) + (ICI / "icones-en-plus.html").read_text(encoding="utf8")
+
+ETOILE = '<svg viewBox="0 0 20 20" fill="none"><path d="M10 2c0 5-3 8-8 8 5 0 8 3 8 8 0-5 3-8 8-8-5 0-8-3-8-8Z" fill="currentColor"/></svg>'
+COCHE = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>'
+BULLE = re.sub(r'(\w+)=\{"([^"]*)"\}', lambda a: re.sub("[A-Z]", lambda x: "-" + x[0].lower() if a[1] != "viewBox" else x[0], a[1]) + f'="{a[2]}"',
+               re.search(r"platform-ask-ai.*?(<svg.*?</svg>)", (GEN / "SxFiche.tsx").read_text(encoding="utf8"), re.S)[1])
+
+def icone(m):
+    if m[1] == "etoile": return ETOILE
+    if m[1] == "coche": return COCHE
+    if f'id="i-{m[1]}"' not in symboles: raise SystemExit(f"icône inconnue : {m[1]}")
+    t = m[2] or 16
+    return f'<svg class="solar" style="width:{t}px;height:{t}px"><use href="#i-{m[1]}"/></svg>'
+
+# ── la fenêtre : barre du haut, menu, fil d'Ariane (balisage de SxFiche.tsx)
+MENU = [("home-smile-bold", "Accueil", ""), ("inbox-line-bold", "À valider", '<em class="is-badge">3</em>')]
+GESTION = [("users-group-rounded-bold", "Ventes"), ("wallet-money-bold", "Achats"), ("calendar-date-bold", "Stock"),
+           ("shield-check-bold", "Banque"), ("chart-2-bold", "Comptabilité"), ("document-text-bold", "Documents")]
+def ligne(i, nom, actif, plus=""):
+    return f'<li{" class=is-active" if nom == actif else ""}>{{{{{i}}}}}<span>{nom}</span>{plus}</li>'
+def fenetre(m):
+    a = dict(re.findall(r'data-([a-z]+)="([^"]*)"', m[1]))
+    qui, poste, sigle = a["qui"].split("|")
+    fil = a["fil"].split("|")
+    ariane = "{{alt-arrow-right-outline 12}}".join(f'<li{" aria-current=page" if i == len(fil) - 1 else ""}>{x}</li>' for i, x in enumerate(fil))
+    return f'''<section data-ecran="{a["ecran"]}" class="platform-section"><div class="platform-illustration sb-stage"><div class="sb-visual"><div class="platform-glass sb-glass"><div class="platform-app sb-app">
+<div class="sb-topbar"><div class="sb-window-controls"><span class="sb-traffic"><i></i><i></i><i></i></span></div></div>
+<aside class="sb-sidebar">
+  <div class="sb-workspace"><span class="sb-workspace-mark">L</span><strong>Maison Laurent</strong>{{{{sort-vertical-bold 14}}}}</div>
+  <div class="sb-search">{{{{magnifier-outline 15}}}}<span>Rechercher</span><kbd>⌘K</kbd></div>
+  <ul class="sb-nav">{"".join(ligne(i, n, a["actif"], p) for i, n, p in MENU)}<li class="sb-nav-ai">{ETOILE}<span>Demander à Omega</span></li></ul>
+  <p class="sb-nav-label">Gestion</p>
+  <ul class="sb-nav">{"".join(ligne(i, n, a["actif"]) for i, n in GESTION)}</ul>
+  <div class="sb-sidebar-foot"><ul class="sb-nav">{ligne("square-academic-cap-bold", "Formation", a["actif"])}{ligne("settings-minimalistic-bold", "Réglages", a["actif"])}</ul>
+    <div class="sb-user"><span class="sb-user-avatar"><img src="../../public/accueil-sx/avatar-{sigle}.svg" alt=""></span><div><strong>{qui}</strong><small>{poste}</small></div></div></div>
+</aside>
+<div class="sb-app-main"><div class="sb-record">
+  <div class="platform-panel-header sb-record-header"><ol class="sb-breadcrumb">{ariane}</ol><div class="platform-payroll-tools"><button class="platform-ask-ai">{BULLE}Demander à l'IA</button></div></div>
+  <div class="contenu">{m[2]}</div>
+</div></div></div></div></div></div></section>'''
+
 corps = (ICI / "plans.html").read_text(encoding="utf8")
-corps = re.sub(r"\{\{(\w[\w-]*)(?: ([^}]*))?\}\}", lambda m: f'<svg class="ico{" " + m[2] if m[2] else ""}"><use href="#i-{m[1]}"/></svg>', corps)
+corps = re.sub(r"<ecran ([^>]*)>(.*?)</ecran>", fenetre, corps, flags=re.S)
+corps = re.sub(r"\{\{([\w-]+)(?: (\d+))?\}\}", icone, corps)
 # espaces insécables : ponctuation double, guillemets, montants (texte seul)
-tete, script = corps.split("<script>", 1)
 def insecable(m):
-    t = re.sub(r" ([:;?!»€])", "\u00a0\\1", m[0])
-    t = t.replace("« ", "«\u00a0")
+    t = re.sub(r" ([:;?!»€])", "\u00a0\\1", m[0]).replace("« ", "«\u00a0")
     return re.sub(r"(?<=\d) (?=\d{3}\b)", "\u00a0", t)
+tete, script = corps.split("<script>", 1)
 corps = re.sub(r">[^<>]+<", insecable, tete) + "<script>" + script
-corps = corps.replace("{lire}", '<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>')
-(ICI / "ecrans.html").write_text(corps.replace("<!--ICONES-->", icones), encoding="utf8")
+(ICI / "ecrans.html").write_text(corps.replace("<!--ICONES-->", symboles), encoding="utf8")

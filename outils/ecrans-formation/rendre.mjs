@@ -4,7 +4,8 @@
 
    Reconstruit d'abord ecrans.html (construire.py), contrôle qu'aucun texte
    ne déborde ni ne se coupe, puis écrit public/formation/ecrans/<nom>.webp
-   à la densité 2 (2560 × 1600). Même principe que ../ecrans-erx/rendre.mjs. */
+   (2560 × 1600). Même principe que ../ecrans-erx/rendre.mjs. La page garde une
+   largeur de 1440 : sous 1100, la feuille du site passe au dessin de tablette. */
 import { mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
@@ -26,7 +27,7 @@ const tmp = mkdtempSync(join(tmpdir(), "ecrans-formation-"));
 const navigateur = await chromium.launch();
 let echecs = 0;
 try {
-  const page = await (await navigateur.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2 })).newPage();
+  const page = await (await navigateur.newContext({ viewport: { width: 1440, height: 800 }, deviceScaleFactor: 2560 / 1120 })).newPage();
   for (const nom of voulus) {
     await page.goto(`${pathToFileURL(join(ICI, "ecrans.html")).href}?seul=${nom}`, { waitUntil: "load" });
     const defauts = await page.locator(`[data-ecran="${nom}"]`).evaluate(async (plan) => {
@@ -36,7 +37,7 @@ try {
       const c = plan.querySelector(".contenu"), rc = c.getBoundingClientRect();
       const pb = parseFloat(getComputedStyle(c).paddingBottom);
       for (const e of c.querySelectorAll("*")) {
-        if (e.closest(".film, .img, .scene, svg")) continue;
+        if (e.closest("svg")) continue;
         const r = e.getBoundingClientRect();
         if (r.bottom > rc.bottom - pb + 1 || r.right > rc.right + 1) out.push(`déborde : ${e.className || e.tagName} (${Math.round(r.bottom - rc.bottom + pb)} px)`);
         if (!e.children.length && e.scrollWidth > e.clientWidth + 1 && e.clientWidth && getComputedStyle(e).display !== "inline") out.push(`trop large : ${e.className || e.tagName} « ${e.textContent.trim().slice(0, 40)} »`);
@@ -45,7 +46,7 @@ try {
     });
     if (defauts.length) { console.error("✗", nom, "\n   " + defauts.join("\n   ")); echecs++; }
     const png = join(tmp, `${nom}.png`);
-    await page.screenshot({ path: png, clip: { x: 0, y: 0, width: 1280, height: 800 } });
+    await page.screenshot({ path: png, clip: { x: 0, y: 0, width: 1120, height: 700 } });
     const webp = join(SORTIE, `${nom}.webp`);
     execFileSync("python3", ["-c", "import sys\nfrom PIL import Image\nImage.open(sys.argv[1]).convert('RGB').save(sys.argv[2], 'WEBP', quality=88, method=6)", png, webp]);
     console.log("→", relative(RACINE, webp));
