@@ -45,6 +45,10 @@ Dans les cartes : Fira Sans, chiffres en Fira Mono. Ces relevés sont un point d
 
 ### Deuxième équipe : vidéos 6 à 10
 
+> **Le 22/12, Teo a tranché : seule la référence de la vidéo 6, Dayflow, lui plaît.** Les autres sont, dans ses mots, « trop IA », « mal faites ». Les vidéos 7 à 10 sont arrêtées ; leurs scripts attendent de nouvelles références, montrées à Teo avant tout lancement.
+>
+> Ce qui sépare Dayflow des autres, à l'image : une vraie scène éclairée, pas un fond noir avec une lueur ; une matière lumineuse, pas des formes plates ; de la profondeur ; très peu de texte.
+
 Teo : « lance une autre panel de sous-sessions qui vont s'inspirer de ça. » Ces cinq vidéos prennent leur direction artistique à **leur propre référence**, décrite dans `recherche/selection.md` et choisie parmi 181 vidéos ; pas à playbook-gtm, pas à Omega. Tout le reste de ce brief s'applique : niveau, transitions, finitions, texte, données publiées, méthode, dépôt.
 
 - **Lire son script d'abord** (`scripts/6` à `10`) : là où il diffère de `selection.md`, c'est lui qui compte. La 9 change de référence, la 10 change d'histoire.
