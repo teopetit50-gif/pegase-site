@@ -2,7 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AbsoluteFill, continueRender, delayRender, staticFile } from "remotion";
 
 /**
- * LA VALLÉE, seul décor de la vidéo : quatre couches peintes (decor/vallee.py), superposées avec leur parallaxe dans un canvas partagé par toute l'image.
+ * LA VALLÉE, seul décor de la vidéo : quatre couches peintes (decor/vallee_peinte.py), superposées avec leur parallaxe dans un canvas partagé par toute l'image.
  * Les morceaux du début y découpent leur part ; la fin la montre entière. Les points ne sont qu'un détail : l'onde qui passe quand la tuile se pose.
  */
 const COUCHES: HTMLImageElement[] = []; let charge: Promise<void> | null = null;
