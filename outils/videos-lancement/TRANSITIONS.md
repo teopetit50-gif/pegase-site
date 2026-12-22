@@ -8,7 +8,7 @@ Relevé sur les références à 60 images par seconde (une image toutes les 16,7
 2. **Un objet fait le pont.** Ce qui suit naît de ce qui précède, à la même place : le nombre devient pilule, l'icône devient panneau, le mot s'ouvre en carte, la pilule se referme en curseur.
 3. **Une coupe tombe au pic de vitesse, jamais à l'arrêt.** Le plan suivant arrive dans le même sens et ralentit. C'est la seule coupe franche permise.
 
-Et une constante : **rien ne s'arrête**. Sur les références, 13 à 25 % des images sont presque fixes ; chez qasim.motion, 0 à 13 %. Un plan posé dérive encore d'environ 0,16 % par image (`<Derive>`, `<Poussee>`).
+**Corrigé le 22/12 au soir : un geste, puis le calme.** Cette ligne disait « rien ne s'arrête », et nos films en sont sortis agités. Dayflow, la vidéo que Teo aime, passe 40 % de son temps au calme et ne fait que trois grands mouvements par dix secondes. Après chaque geste, l'objet et la phrase restent en place 0,6 s au moins ; seul le fond dérive (`<Lumiere>`).
 
 ## Durées et courbes
 

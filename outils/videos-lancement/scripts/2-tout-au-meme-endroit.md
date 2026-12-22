@@ -13,7 +13,7 @@
 | Vous | Et au milieu, il y a vous. | phrase petite, seule ; le curseur va d'une fenêtre à l'autre et recopie le même montant |
 | La question | Et si tout tenait au même endroit ? | les morceaux se rejoignent ; la tuile se pose ; Omega [ERX] |
 | Le devis | Un client dit [oui]. | macro sur le devis D-0312, Lemaire SAS ; clic « Accepté » ; à partir d'ici, **plus aucune coupe** : la caméra suit la ligne |
-| Le voyage | Le stock est réservé. → La commande part chez le fournisseur. → La facture est prête. → La banque la reconnaît. → La comptabilité s'écrit. | cinq cartes denses reliées par un même trait ; à chaque arrêt, un détail change sous nos yeux ; bulles d'explication |
+| Le voyage | Le stock est réservé. → La commande part chez le fournisseur. → La facture est prête. → La banque la reconnaît. → La comptabilité s'écrit. | une seule feuille qui change de forme cinq fois ; à chaque arrêt, un détail change sous nos yeux ; bulles d'explication |
 | Le recul | Une saisie. Et tout suit. | on découvre d'un coup que les cinq cartes étaient une seule fenêtre |
 | La fin | Toute votre entreprise.⏎Au même endroit. | paysage entier, net ; Réserver un appel · Offert ; omegaai.fr |
 
