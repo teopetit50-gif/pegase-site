@@ -8,11 +8,15 @@ import { FIN, pageDuJour, X } from "./journee";
  */
 /** calé sur la musique : 124 à la minute, soit un temps toutes les 14,5 images */
 export const T = { couche: 0, arrive: 9, serre: 81, leve: 93, solde: 102, crans: 118, tranche: 182, range: 196, macro: 266, prop: 276, clic: 320, deux: 363, trois: 378, ouvre: 402, monte: 412, fin: 711 };
-const SOL = -486, bl = rvb("#fffdfb"), or = rvb("#fc6428");
+/** un éclat de soleil monte les marches, une à une */
+const vague = (x: number) => Math.exp(-((x / 5.5) ** 2));
+const SOL = -486, or = rvb("#fc6428");
 const arrivee = (j: number) => T.arrive + 50 * Math.pow(j / 30, 0.74);
 const RESTE = [2, 6, 9], NOMS = ["lemaire", "carburant", "loyer"], RANGS = [236, 44, -148];
 /** hauteur, dans la pile rangée, de la couche n (0 = en bas) */
 const couche = (n: number) => SOL + n * 15;
+/** cadrage du dégradé du solde pour une tranche dont le centre est à `y` du centre de la feuille : les douze tranches se raccordent */
+const aube = (y: number): [number, number, number, number] => [0.04, -0.02 - (y / 1190 / 1.35) * 1.6, 1.35, 0];
 export const mois = (f: number): Scene => {
   const feuilles: Feuille[] = [], leve = av(f, T.leve, T.leve + 18, dur), couche0 = av(f, T.couche, T.couche + 18, dur), couchee = couche0 * (1 - leve), serre = av(f, T.serre, T.serre + 13, dur), nb = Array.from({ length: 30 }, (_, j) => av(f, arrivee(j + 1), arrivee(j + 1) + 12, pose)).reduce((a, b) => a + b, 0);
   const ecart = mel(mel(24, 5.5, serre), 3.2, leve), hPile = nb * ecart;
@@ -25,6 +29,8 @@ export const mois = (f: number): Scene => {
     }
     const s = av(f, T.solde, T.solde + 18, doux), vide = av(f, T.serre + 2, T.serre + 20, doux);
     pageDuJour(B, 1 - vide, av(f, 0, T.arrive, doux)).forEach((x) => feuilles.push(x));
+    // la couleur du matin monte dans la feuille avant que le chiffre s'y pose
+    const teint = av(f, T.leve + 2, T.leve + 22, doux); if (teint > 0) feuilles.push({ m: M.x(B, M.t(0, 0, -25.5)), l: 1190, h: 960, r: 34, e: 0, art: 16, artA: 1, artCadre: aube(0), voile: 0.14, corps: 1, lisere: 1, opac: teint });
     if (s > 0) feuilles.push({ m: M.x(B, M.t(0, 0, -20)), l: 1190, h: 960, r: 34, e: 0, corps: 0, lisere: 0, contenu: "solde", contenuA: s, contenuFlou: (1 - s) * 5 });
     // les neuf crans se posent un à un dans la jauge
     if (s > 0) for (let i = 0; i < 9; i++) { const k = av(f, T.crans + i * 3.625, T.crans + i * 3.625 + 9, pose); if (k > 0) feuilles.push({ m: M.x(B, M.t(-527 + 38.4 + i * 88.83, -320, -18 + (1 - k) * 120), M.s(mel(1.25, 1, k))), l: 76.8, h: 58, r: 15, e: 6, art: 12, artA: 0.5, artCadre: [i * 0.03, 0, 1, 0], teinte: or, teinteA: 0.72, corps: 1, lisere: 0.9, opac: Math.min(1, k * 1.6), ombre: { a: 0.42 * k, d: [3, -9 - (1 - k) * 40, -6], flou: 16 + (1 - k) * 30, c: rvb("#e2531a") } }); }
@@ -36,20 +42,20 @@ export const mois = (f: number): Scene => {
     for (let i = 11; i >= 0; i--) {
       const y0 = 14 + 480 - 40 - i * 80 + (5.5 - i) * 15 * ouvre, r = RESTE.indexOf(i), cadre: [number, number, number, number] = [0, i / 12, 1, (i + 1) / 12];
       const ferme = [T.clic + 28, T.deux + 12, T.trois + 12][r] ?? 0;
-      const base: Partial<Feuille> = { r: mel(4, 18, ouvre), e: 12, givre: 10, lisere: 1, contenu: "solde-plein", contenuCadre: cadre };
+      const zz = -26 * (1 - ouvre), base: Partial<Feuille> = { r: mel(4, 18, ouvre), e: 12, voile: mel(0.14, 0, ouvre), givre: 10, lisere: 1, contenu: "solde-plein", contenuCadre: cadre };
       if (r < 0) {
         const k = n++, t = T.range + k * 1.7, a = av(f, t, t + 17, dur), tb = av(f, t, t + 9, part);
-        ranges.push({ ...base, m: M.x(M.t(0, mel(y0, couche(k), a), Math.sin(a * Math.PI) * 220), M.rx(-90 * a)), l: mel(1190, 1060, a), h: mel(80, 300, a), art: 12, artA: 0, teinte: [0, 1, 2].map((c) => mel(bl[c], ton(k * 2.6)[c], Math.max(0.0, Math.min(1, ouvre * 0.5 + a)))) as RVB, teinteA: 0.9, corps: 0.86, contenuA: 1 - tb, contenuFlou: tb * 4, ombre: ombre(0.14, 0.3) } as Feuille);
+        ranges.push({ ...base, m: M.x(M.t(0, mel(y0, couche(k), a), zz + Math.sin(a * Math.PI) * 220), M.rx(-90 * a)), l: mel(1190, 1060, a), h: mel(80, 300, a), art: 16, artA: 1, artCadre: aube(440 - i * 80), teinte: ton(k * 2.6), teinteA: Math.min(0.92, ouvre * 0.4 + a * 0.6), corps: mel(1, 0.86, ouvre), contenuA: 1 - tb, contenuFlou: tb * 4, ombre: ombre(0.14, 0.3) } as Feuille);
       } else {
         const v = av(f, T.range + 6 + r * 3, T.range + 28 + r * 3, dur), txt = av(f, T.range + 20 + r * 3, T.range + 36 + r * 3, doux), ok = av(f, [T.clic + 3, T.deux, T.trois][r], [T.clic + 9, T.deux + 5, T.trois + 5][r], doux), g = av(f, ferme, ferme + 17, dur), loin = r > 0 ? zoom : 0;
-        const y = mel(mel(y0, RANGS[r], v) - loin * 250, couche(9 + r), g), m = M.x(M.t(0, y, Math.sin(g * Math.PI) * 160), M.rx(-90 * g)), l = mel(1190, 1060, v), h = mel(mel(80, 152, v), 300, g), op = 1 - loin * 0.55;
-        const q: Feuille = { ...base, m, l, h, r: 24, art: [14, 12, 13][r], artA: 0.9 * v, artT: f / 60, teinte: r === 0 ? rvb("#eef1ff") : r === 1 ? rvb("#ffeade") : rvb("#f3e6fa"), teinteA: mel(0.9, 0.66, v), corps: 0.9, contenuA: 1 - av(f, T.range + 4, T.range + 14, doux), contenuFlou: v * 4, filet: [9, or, v * (1 - g)], opac: op, ombre: ombre(0.24 * (1 - g * 0.6), 0.5), reflet: [ok * 1.5 - 0.2, ok > 0 && ok < 1 ? 0.5 : 0] };
+        const y = mel(mel(y0, RANGS[r], v) - loin * 250, couche(9 + r), g), m = M.x(M.t(0, y, zz + Math.sin(g * Math.PI) * 160), M.rx(-90 * g)), l = mel(1190, 1060, v), h = mel(mel(80, 152, v), 300, g), op = 1 - loin * 0.55;
+        const q: Feuille = { ...base, m, l, h, r: 24, art: v < 0.5 ? 16 : [14, 12, 13][r], artA: 1, artCadre: v < 0.5 ? aube(440 - i * 80) : undefined, artT: f / 60, teinte: r === 0 ? rvb("#eef1ff") : r === 1 ? rvb("#ffeade") : rvb("#f3e6fa"), teinteA: v < 0.5 ? v * 2 : mel(1, 0.66, v * 2 - 1), corps: mel(1, 0.9, ouvre), contenuA: 1 - av(f, T.range + 4, T.range + 14, doux), contenuFlou: v * 4, filet: [9, or, v * (1 - g)], opac: op, ombre: ombre(0.24 * (1 - g * 0.6), 0.5), reflet: [ok * 1.5 - 0.2, ok > 0 && ok < 1 ? 0.5 : 0] };
         if (g > 0) { q.teinte = [0, 1, 2].map((c) => mel(q.teinte![c], ton(24 + r * 3)[c], g)) as RVB; q.teinteA = mel(0.66, 0.95, g); }
         const decal: Feuille = { m: M.x(m, M.t(0, 0, 1)), l: 1060, h: 152, r: 0, e: 0, corps: 0, lisere: 0, contenu: `l-${NOMS[r]}`, contenu2: `l-${NOMS[r]}-ok`, mix2: ok, contenuA: txt * op * (1 - av(f, ferme, ferme + 10, part)), contenuFlou: (1 - txt) * 5 + loin * 1.6 };
         restent.push(q, decal);
         if (r === 0) {
           // la pièce proposée glisse sous la ligne, on valide, elle rentre dedans
-          const p = av(f, T.prop, T.prop + 18, pose), rentre = av(f, T.clic + 14, T.clic + 28, dur), py = RANGS[0] - mel(20, 206, p) + rentre * 190, pm = M.t(0, py, -30 - (1 - p) * 60), clic = av(f, T.clic - 2, T.clic + 2, doux) * (1 - av(f, T.clic + 2, T.clic + 9, pose)), okb = av(f, T.clic + 3, T.clic + 8, doux);
+          const p = av(f, T.prop, T.prop + 18, pose), rentre = av(f, T.clic + 14, T.clic + 28, dur), py = RANGS[0] - mel(20, 206, p) + rentre * 190, pm = M.t(0, py, -30 - (1 - p) * 60), clic = av(f, T.clic - 2, T.clic + 2, doux) * (1 - av(f, T.clic + 2, T.clic + 9, pose)), okb = av(f, T.clic + 1.5, T.clic + 3, doux);
           if (p > 0 && rentre < 1) restent.unshift({ m: pm, l: mel(1000, 1060, p) - rentre * 60, h: 214, r: 28, e: 14, art: 12, artA: 0.5, artT: f / 60, teinte: rvb("#fff6f0"), teinteA: 0.7, voile: 0.12, corps: 0.86, givre: 20, lisere: 1, opac: Math.min(1, p * 3) * (1 - av(rentre, 0.7, 1)), contenu: "prop", contenuA: av(f, T.prop + 6, T.prop + 20, doux), ombre: ombre(0.26 * p, 0.7) },
             { m: M.x(pm, M.t(1060 / 2 - 44 - 145, 0, 4), M.s(1 - clic * 0.07)), l: 290, h: 104, r: 52, e: 0, corps: 0, lisere: 0, contenu: "btn", contenu2: "btn-ok", mix2: okb, contenuA: av(f, T.prop + 10, T.prop + 22, doux), contenuFlou: (1 - av(f, T.prop + 10, T.prop + 22, doux)) * 4, opac: 1 - av(rentre, 0.5, 0.9), ombre: { a: 0.4 * p * (1 - rentre), d: [6, -14, -4], flou: 26, c: okb > 0.5 ? rvb("#1f8f4c") : rvb("#e0480f") } });
         }
@@ -65,13 +71,15 @@ export const mois = (f: number): Scene => {
   cam.x = zoom * 40; cam.y! += zoom * (RANGS[0] - 60); cam.dist -= zoom * 690; cam.dx = mel(300, 60, zoom); if (couchee === 0) cam.dist -= Math.sin(f / 60) * 14;
   // la feuille du solde finit de se tourner vers nous, sans jamais s'arrêter : on voit l'épaisseur du mois sur sa tranche
   cam.lacet += 11 * leve * (1 - av(f, T.leve + 14, T.tranche + 4, (x) => 1 - (1 - x) ** 1.6)); cam.site += 5 * leve * (1 - av(f, T.leve + 14, T.tranche + 4, doux));
+  // il ne reste presque rien : la caméra descend vers la pile et s'en approche
+  const pres = av(f, T.deux - 4, T.ouvre + 6, doux); cam.y! -= 150 * pres; cam.dist -= 300 * pres;
   if (f >= T.ouvre - 2) {
     const m = av(f, T.ouvre, T.ouvre + 56, doux), lent = Math.max(0, f - T.monte) * 0.05;
     if (f >= T.ouvre + 2) for (let i = 0; i < N; i++) {
       const k = av(f, T.ouvre + 2 + i * 0.5, T.ouvre + 34 + i * 0.75, pose), q = marche(i, k, ESC, 1060, 300, SOL - 6, 5.8);
-      feuilles.push({ ...q, r: mel(18, 14, k), e: mel(7, ESC.e, k), art: 12 + (i % 1), artA: 0, teinte: ton(i), teinteA: 0.86, voile: 0.05, corps: mel(0.95, 0.72, k), givre: 10, lisere: 1, ombre: ombre(0.24 * k, 0.8), jour: 1.03, lum: mel(1, 0.7, k) });
+      feuilles.push({ ...q, r: mel(18, 14, k), e: mel(4.1, ESC.e, k), art: 12 + (i % 1), artA: 0, teinte: ton(i), teinteA: 0.86, voile: 0.05, corps: mel(0.95, 0.72, k), givre: 10, lisere: 1, ombre: ombre(0.24 * k, 0.8), jour: 1.03 + 0.13 * k * (vague(f - T.ouvre - 57 - i * 0.7) + vague(f - T.ouvre - 128 - i * 0.7)), lum: mel(1, 0.7, k) });
     }
-    cam.site = 14 * m; cam.y = mel(0, 150 + lent * 3, m); cam.dist = mel(cam.dist, 3350 - lent * 6, m); cam.lacet = mel(0, 2 - lent, m); cam.dx = mel(300, 60, m);
+    cam.site = 14 * m; cam.y = mel(cam.y!, 150 + lent * 3, m); cam.dist = mel(cam.dist, 3350 - lent * 6, m); cam.lacet = mel(0, 2 - lent, m); cam.dx = mel(300, 60, m);
   }
   const large = av(f, T.tranche - 4, T.tranche + 14, dur) * (1 - av(f, T.range + 12, T.range + 40, dur)); cam.dist += large * 520; cam.y! -= large * 0;
   cam.x += X; // même monde que la journée : le soleil ne saute pas

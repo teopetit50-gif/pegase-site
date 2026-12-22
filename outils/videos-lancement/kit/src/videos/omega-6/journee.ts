@@ -1,5 +1,5 @@
 import { Feuille, M, M4, rvb, Scene } from "../../kit/Verre";
-import { av, doux, dur, mel, ombre, PAPIER, part, pose, soleil } from "./outils";
+import { av, doux, dur, mel, ombre, PAPIER, pose, soleil } from "./outils";
 /**
  * Plans 2 et 3 : une journée. Quatre pièces de verre arrivent l'une devant l'autre (une par temps), la caméra recule,
  * le paquet bascule sur la tranche, puis chaque tranche se rouvre en ligne d'une seule page.
@@ -38,8 +38,7 @@ export const journee = (f: number): Scene => {
     feuilles.push({ m: M.t(X + 530 - 104, 14 + 382 - (1 - t) * 40, 3), l: 207, h: 64, r: 0, e: 0, corps: 0, lisere: 0, contenu: "p-classee", contenuA: c, contenuFlou: (1 - c) * 4 });
   }
   const lacet = mel(-30, 0, replie) + Math.sin(f / 70) * 1.2 * (1 - replie), site = mel(9, 0, replie);
-  void part;
-  return { cam: { x: mel(60 * recul, X, replie), dx: X * replie, y: 0, dist: mel(mel(2230, 2620, recul), 2150, replie) - f * 0.5 * (1 - replie), focale: 2150, lacet, site }, fond: { papier: PAPIER, lum: 0.8 }, soleil: soleil(f), feuilles };
+  return { cam: { x: mel(60 * recul, X, replie), dx: X * replie, y: 0, dist: mel(mel(2230, 2620, recul), 2150, replie) + Math.sin(replie * Math.PI) * 460 - f * 0.5 * (1 - replie), focale: 2150, lacet, site }, fond: { papier: PAPIER, lum: 0.8 }, soleil: soleil(f), feuilles };
 };
 /** La page finie, posée dans un repère quelconque (elle va se coucher). `v` : ce qu'il reste de ses lignes. */
 export const pageDuJour = (B: M4, v: number, plein = 0): Feuille[] => [
