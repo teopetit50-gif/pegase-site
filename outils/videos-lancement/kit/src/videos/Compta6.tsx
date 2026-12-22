@@ -19,6 +19,13 @@ const boite = (a: Boite, b: Boite, t: number) => a.map((v, i) => mix(v, b[i], t)
 const Fond: React.FC<{ c: string }> = ({ c }) => <AbsoluteFill style={{ background: c }} />;
 const Note: React.FC<{ x: number; y: number; ancre?: "start" | "middle" | "end"; c?: string; g?: number; o?: number; children: string }> = ({ x, y, ancre = "middle", c = CREME, g = 450, o = 1, children }) => o <= 0 ? null : <text x={x} y={y} textAnchor={ancre} fill={c} fillOpacity={o} style={{ ...petit, fontSize: 36, fontWeight: g }}>{children}</text>;
 const Texte: React.FC<{ x: number; y: number; t: number; g?: number; c?: string; ancre?: "start" | "middle" | "end"; children: string }> = ({ x, y, t, g = 560, c = N, ancre = "start", children }) => <text x={x} y={y} textAnchor={ancre} fill={c} style={{ ...petit, fontSize: t, fontWeight: g, letterSpacing: "-0.025em" }}>{children}</text>;
+/** `mercury` 20,9 à 22,3 s : le montant arrive chiffre par chiffre, d'en haut, de gauche à droite, dans sa ligne. Une fois posé, c'est un `Texte` ordinaire. */
+const Roule: React.FC<{ x: number; y: number; t: number; g: number; de: number; children: string }> = ({ x, y, t, g, de, children }) => {
+  const f = useF(), h = [...children].map((_, i) => -1.12 * t * (1 - p(f, de + i * 0.9, 5, E.arrivee)));
+  if (f <= de) return null;
+  if (h[h.length - 1] === 0) return <Texte x={x} y={y} t={t} g={g}>{children}</Texte>;
+  return <Dans b={[x - 20, y - 0.86 * t, x + 7 * t, y + 0.24 * t]}><text x={x} y={y} dy={h.map((v, i) => v - (i ? h[i - 1] : 0)).join(" ")} fill={N} style={{ ...petit, fontSize: t, fontWeight: g, letterSpacing: "-0.025em" }}>{children}</text></Dans>;
+};
 const Filets: React.FC<{ d: string; jour?: boolean }> = ({ d, jour }) => <path d={d} fill="none" stroke={jour ? "#3c3c3c" : "#cfcfcf"} strokeWidth={2} />;
 /** Les poignées d'un cadre qu'on redimensionne. */
 const Poignees: React.FC<{ pts: [number, number][]; t?: number }> = ({ pts, t = 1 }) => t <= 0 ? null : <>{pts.map(([x, y], i) => <rect key={i} x={x - 13 * t} y={y - 13 * t} width={26 * t} height={26 * t} fill={VERT} />)}</>;
@@ -28,7 +35,7 @@ const trait = ([a, b, c, d]: Boite) => `M${a} -200V1280M${c} -200V1280M-200 ${b}
 /** Ne montrer que l'intérieur d'une boîte. */
 const Dans: React.FC<{ b: Boite; children: React.ReactNode }> = ({ b: [x0, y0, x1, y1], children }) => { const id = `d${useId().replace(/[^a-z0-9]/gi, "")}`; return x1 <= x0 || y1 <= y0 ? null : <><clipPath id={id}><rect x={x0} y={y0} width={x1 - x0} height={y1 - y0} /></clipPath><g clipPath={`url(#${id})`}>{children}</g></>; };
 /** Un mot monte et se pose en six images. `a` : image où il est sorti par le haut, de `haut` pixels. */
-const Monte: React.FC<{ de: number; a?: number; haut?: number; dy?: number; children: React.ReactNode }> = ({ de, a = 1e9, haut = 460, dy = 48, children }) => { const f = useF(), t = p(f, de, 6, E.jet), q = part(f, a, 7); return f < de || q >= 1 ? null : <g transform={`translate(0 ${dy * (1 - t) - haut * q})`} opacity={Math.min(1, 0.4 + 0.6 * p(f, de, 4, lin))}>{children}</g>; };
+const Monte: React.FC<{ de: number; a?: number; haut?: number; dy?: number; nuit?: boolean; children: React.ReactNode }> = ({ de, a = 1e9, haut = 460, dy = 48, nuit, children }) => { const f = useF(), t = p(f, de, 6, E.jet), q = part(f, a, 7); return f < de || q >= 1 ? null : <g transform={`translate(0 ${dy * (1 - t) - haut * q})`} opacity={nuit ? 1 : Math.min(1, 0.4 + 0.6 * p(f, de, 4, lin))}>{children}</g>; };
 
 /* ------------------------------------------------------------------ 0 à 0,77 s */
 /* Geste d'après granola 1,2 à 2,4 s : le cadre se referme sur le mot, le bloc se remplit, puis le mot grandit dans sa case. Les repères pâles sont ses largeurs d'avant. */
@@ -51,7 +58,7 @@ const RANG = [[330, 0, 288, 498, 1392], [447, 300, 436, 436, 1474], [600, 440, 6
 const LEGENDES: [number, number, string][] = [[760, 142, "412 clients"], [392, 292, "ventes"], [226, 378, "42 factures"], [160, 506, "128 400 €"], [128, 626, "ce mois-ci"], [1764, 506, "à payer"], [1770, 626, "14 870,40 €"], [1700, 764, "9 factures"], [1530, 842, "achats"], [1160, 966, "86 fournisseurs"]];
 /* 0,77 s : le cadre part des coins du bloc vert et s'écarte. 1,65 s : la grille se redresse, le mot recule. 1,8 s : ses copies sortent. 2,85 s : on plonge dans la case du milieu, qui devient la touche. */
 const Deux = () => {
-  const f = useF(), s = mix(0.777, 1, 1 - freine(f, -0.5, 3)) * (1 + 0.0014 * f), u = p(f, 25, 8, SEC), q = part(f, 69.5, 11), z = 5.2 ** q, plein = p(f, 61, 5, E.recul);
+  const f = useF(), s = mix(0.777, 1, 1 - freine(f, -0.5, 3)) * (1 + 0.0014 * f), u = p(f, 25, 6, SEC), q = part(f, 69.5, 11), z = 5.2 ** q, plein = p(f, 61, 5, E.recul);
   const ta = 181 * K * 1.02, l = (3.089 * ta) / 2, sr = (r: number) => s ** (1 + 0.3 * r), pos = (a: number, c0: number, r: number) => c0 + (a - c0) * sr(r);
   const mot = (couleur?: string) => <Mot x={960} y={mix(540 + 166 * s, 600, u)} taille={mix(466 * K * s, ta, u)} ancre="middle" couleur={couleur}>Grandir</Mot>;
   const sort = (de: number) => p(f, de, 8, E.arrivee);
@@ -59,10 +66,10 @@ const Deux = () => {
     {GH.map(([a, c, v], i) => { const r = i >> 1; return <Repere key={i} force={mix([0.5, 0.3, 0.18][r], 0.24, u)} d={arcH(mix(pos(a, 540, r), v, u), mix(pos(c, 540, r), v, u))} />; })}
     {GV.map(([a, c, v], i) => { const r = i >> 1; return <Repere key={i} force={mix([0.5, 0.3, 0.18][r], 0.24, u)} d={arcV(mix(pos(a, 960, r), v, u), mix(pos(c, 960, r), v, u))} />; })}
     <Poignees t={1 - p(f, 24, 5, E.recul)} pts={coins([960 - 706.5 * s, 540 - 199.6 * s, 960 + 706.5 * s, 540 + 203.6 * s])} />
-    {f > 29.5 ? RANG.map(([y, a, b, g, d], i) => { const k = sort(29.5 + Math.abs(i - 2) * 2.5), c = sort(30 + Math.abs(i - 2) * 2.5), Y = mix(600, y, k); return <Dans key={i} b={[0, a, 1920, b]}>
+    {f > 28 ? RANG.map(([y, a, b, g, d], i) => { const k = sort(28 + Math.abs(i - 2) * 2.5), c = sort(28.4 + Math.abs(i - 2) * 2.5), Y = mix(600, y, k); return <Dans key={i} b={[0, a, 1920, b]}>
       {i === 2 ? null : <Dans b={[632, 0, 1288, 1080]}><Mot x={960} y={Y} taille={ta} ancre="middle">Grandir</Mot></Dans>}
       <Dans b={[0, 0, 608, 1080]}><Mot x={mix(960 - l, g, c)} y={Y} taille={ta}>Grandir</Mot></Dans><Dans b={[1312, 0, 1920, 1080]}><Mot x={mix(960 + l, d, c)} y={Y} taille={ta} ancre="end">Grandir</Mot></Dans></Dans>; }) : null}
-    {LEGENDES.map(([x, y, t], i) => <Note key={t} x={x} y={y} o={p(f, 36.5 + i * 1.4, 2, lin)}>{t}</Note>)}
+    {LEGENDES.map(([x, y, t], i) => <Note key={t} x={x} y={y} o={p(f, 35 + i * 1.4, 2, lin)}>{t}</Note>)}
     {u < 1 ? mot() : <Dans b={[632, mix(440, 456, plein), 1288, mix(660, 639, plein)]}><g transform={`translate(960 547.5) scale(${1 + 0.6 * q}) translate(-960 -547.5)`}>{mot()}</g>{plein > 0 ? <Dans b={[631, 456, 631 + 658 * plein, 639]}><rect x={631} y={456} width={658} height={183} fill="#e7e5e3" /><g transform={`translate(960 547.5) scale(${1 + 0.6 * q}) translate(-960 -547.5)`}>{mot("#4b4844")}</g></Dans> : null}</Dans>}
   </g></Feuille></>;
 };
@@ -96,14 +103,14 @@ const Cercles = () => {
   return <Feuille><g transform={`translate(${x - v} 540) scale(${s}) translate(0 -540)`}>
     <Repere d={`M0 ${540 - R}L-900 ${540 - R - 180}M0 ${540 + R}L-900 ${540 + R + 180}M0 ${540 - R}V${540 + R}`} /><Repere d={tour(0)} /><Repere d={tour(PAS)} /><Repere d={`M${PAS} -300V1380`} />{f > 60 ? <Repere d={`${tour(2 * PAS)}M${2 * PAS} ${540 - R}V${540 + R}M${2 * PAS} ${540 - R}L${2 * PAS + 900} ${540 - R - 180}M${2 * PAS} ${540 + R}L${2 * PAS + 900} ${540 + R + 180}`} /> : null}
     {f < 40 ? <g transform={`translate(${PAS} 540) scale(${1 / 0.651})`}><Note x={0} y={-326 - 260 * part(f, 34, 11)} o={p(f, 12, 2, lin)}>saisie</Note><Note x={0} y={356 + 260 * part(f, 34, 11)} o={p(f, 14, 2, lin)}>tableurs</Note></g> : null}
-    <Demi x={0} cote="d" a={p(f, 37, 7, E.recul)} b={p(f, 60, 8, E.recul)} mot={(c) => <Monte de={31.5}><Mot x={60} y={588} taille={200 * K} couleur={c}>sont</Mot></Monte>} />
+    <Demi x={0} cote="d" a={p(f, 37, 7, E.recul)} b={p(f, 60, 8, E.recul)} mot={(c) => <Monte de={31.5} nuit><Mot x={60} y={588} taille={200 * K} couleur={c}>sont</Mot></Monte>} />
     <Trace d={`M0 ${540 - R}V${540 + R}`} t={p(f, 35, 6, SEC)} /><Trace d={demi(0, "d")} t={p(f, 38, 9, SEC)} /><Trace d={demi(0, "g")} t={p(f, 60, 6, SEC)} />
-    <Demi x={PAS} cote="g" a={p(f, 69, 7, E.recul)} b={p(f, 86, 8, E.recul)} mot={(c) => <Monte de={64}><Mot x={PAS - 411} y={588} taille={166 * K} couleur={c}>tenus</Mot></Monte>} />
+    <Demi x={PAS} cote="g" a={p(f, 69, 7, E.recul)} b={p(f, 86, 8, E.recul)} mot={(c) => <Monte de={64} nuit><Mot x={PAS - 411} y={588} taille={166 * K} couleur={c}>tenus</Mot></Monte>} />
     <Trace d={`M${PAS} 1090V-20`} t={p(f, 63, 9, SEC)} /><Trace d={demi(PAS, "g")} t={p(f, 67, 9, SEC)} /><Trace d={demi(PAS, "d")} t={p(f, 100, 8, SEC)} />
-    <Monte de={88}><Mot x={PAS + 114} y={586} taille={192 * K}>par</Mot></Monte>
+    <Monte de={88} nuit><Mot x={PAS + 114} y={586} taille={192 * K}>par</Mot></Monte>
     <Trace d={`M${2 * PAS} ${540 - R}L${2 * PAS + 900} ${540 - R - 180}`} t={p(f, 110, 7, SEC)} /><Trace d={`M${2 * PAS} ${540 + R}L${2 * PAS + 900} ${540 + R + 180}`} t={p(f, 112, 7, SEC)} />
   </g>
-  {f < 38 ? <g>{phrase.map(([t, o, de, a]) => { const e = t === "comptes" ? 0.97 + 0.03 * (1 - freine(f, -0.5, 3)) : 1, X = g + o * ta; return <Monte key={t} de={de}><g transform={`translate(${parti(a)} 0) translate(960 600) scale(${e}) translate(-960 -600)`}><Mot x={X} y={600} taille={ta}>{t}</Mot></g></Monte>; })}</g> : null}</Feuille>;
+  {f < 38 ? <g>{phrase.map(([t, o, de, a]) => { const e = t === "comptes" ? 0.97 + 0.03 * (1 - freine(f, -0.5, 3)) : 1, X = g + o * ta; return <Monte key={t} de={de} nuit><g transform={`translate(${parti(a)} 0) translate(960 600) scale(${e}) translate(-960 -600)`}><Mot x={X} y={600} taille={ta}>{t}</Mot></g></Monte>; })}</g> : null}</Feuille>;
 };
 
 /** Le tableur commence ici, 8,37 s dans la référence. La caméra avance de 1340 pixels jusqu'au second tableau. */
@@ -119,7 +126,7 @@ const Tableur = () => {
   const m0 = p(f, 4, 15, E.recul), pose = p(f, 27, 7, E.recul), ra = (ang * Math.PI) / 180, main = { x: mix(1300, 1010, m0) - 8 * pose, y: mix(1140, 724, m0) - 14 * pose }, prise = { x: cX - c + 150 + 118 * Math.cos(ra) - 30 * Math.sin(ra) - 30, y: cY + 51 + 118 * Math.sin(ra) + 30 * Math.cos(ra) - 30 }, lache = p(f, 101, 12, E.doux), sort = p(f, 119, 10, E.sortie);
   const hauts = [460, 558, 658, 760], bas = [420, 520, 620, 720];
   if (f < 0) return <Feuille><Dans b={rempli < 1 ? [cx - R, 0, cx - R + 2 * R * rempli, 1080] : [0, 0, 1920, 1080]}><rect x={mix(cx - R - 2, 764, k)} y={mix(76, 658, k)} width={mix(928, 300, k)} height={mix(928, 102, k)} rx={mix(464, 0, k)} fill={ROSE} /></Dans>
-    <Monte de={103.5}><g transform={`translate(${mix(cx, 914, k)} ${mix(540, 709, k)}) scale(${mix(1, 0.3, k)})`}><Mot x={0} y={54} taille={236 * K} ancre="middle" couleur="#fff">vous</Mot></g></Monte></Feuille>;
+    <Monte de={103.5} nuit><g transform={`translate(${mix(cx, 914, k)} ${mix(540, 709, k)}) scale(${mix(1, 0.3, k)})`}><Mot x={0} y={54} taille={236 * K} ancre="middle" couleur="#fff">vous</Mot></g></Monte></Feuille>;
   const grille = <g transform={`translate(${-c} 0)`}>
     {/* le second tableau, qui attend à droite : ses filets sont ceux du premier, qui ont glissé */}
     <Filets d={hauts.map((y, i) => { const g = glisse(i), e = p(f, i * 1.3 - 1, 9, E.arrivee), a = mix(208, 532 + P2, g), b = mix(208 + 1682 * e, 1370 + P2, p(f, 40 + i * 3, 34, E.recul)); return `M${a} ${mix(y, bas[i], g)}H${b}`; }).join("")} />
@@ -127,16 +134,16 @@ const Tableur = () => {
     {f > 52 ? <Filets d={[532, 812, 1090, 1370].map((x, i) => `M${x + P2} 420V${420 + 680 * p(f, 54 + i * 5, 12, E.arrivee)}`).join("") + (f < 112 ? [820, 920, 1020].map((y, i) => `M${532 + P2} ${y}H${532 + P2 + 838 * p(f, 74 + i * 3, 9, E.arrivee)}`).join("") : "")} /> : null}
     {["A", "B", "C"].map((l, i) => <Note key={l} x={[624, 914, 1230][i]} y={522} o={p(f, 1 + i * 2, 1, lin)}>{l}</Note>)}{["1", "2", "3"].map((l, i) => <Note key={l} x={346} y={[622, 722, 824][i]} o={p(f, 6 + i * 2, 1, lin)}>{l}</Note>)}
     {["X", "Y", "Z"].map((l, i) => <Note key={l} x={672 + i * 280 + P2} y={484} o={p(f, 76 + i * 3, 1, lin)}>{l}</Note>)}
-    {f >= 94 ? TEINTES.map((h, r) => [0, 1, 2].map((q) => { if (r === 3 && q === 1) return null; const de = 96.5 + 3.7 * (Math.abs(r - 3) + 0.8 * Math.abs(q - 1)), o = p(f, de, 4, E.arrivee), x = 534 + q * 279 + P2, y = 522 + r * 100; return o <= 0 ? null : <g key={`${r}${q}`}><rect x={x - 3} y={y - 3} width={282} height={102} fill={NUIT} /><rect x={x + 138 * (1 - o) * 0.5} y={y + 48 * (1 - o) * 0.5} width={276 * (0.5 + 0.5 * o)} height={97 * (0.5 + 0.5 * o)} fill={h} />{f > de + 3 ? <text x={x + 138} y={y + 61} textAnchor="middle" fill={`rgba(90,0,36,${[0.3, 0.45, 1, 1, 1, 0.45][r] * (q === 1 || r === 3 ? 1 : 0.36)})`} style={{ fontFamily: MONO, fontSize: 38, fontWeight: 480 }}>###</text> : null}</g>; })) : null}
+    {f >= 94 ? TEINTES.map((h, r) => [0, 1, 2].map((q) => { if (r === 3 && q === 1) return null; const de = 94.6 + 3.7 * (Math.abs(r - 3) + 0.8 * Math.abs(q - 1)), o = p(f, de, 4, E.arrivee), x = 534 + q * 279 + P2, y = 522 + r * 100; return o <= 0 ? null : <g key={`${r}${q}`}><rect x={x - 3} y={y - 3} width={282} height={102} fill={NUIT} /><rect x={x + 138 * (1 - o) * 0.5} y={y + 48 * (1 - o) * 0.5} width={276 * (0.5 + 0.5 * o)} height={97 * (0.5 + 0.5 * o)} fill={h} />{f > de + 3 ? <text x={x + 138} y={y + 61} textAnchor="middle" fill={`rgba(90,0,36,${[0.3, 0.45, 1, 1, 1, 0.45][r] * (q === 1 || r === 3 ? 1 : 0.36)})`} style={{ fontFamily: MONO, fontSize: 38, fontWeight: 480 }}>###</text> : null}</g>; })) : null}
     {/* la case : elle naît de « vous », se remplit de vert, se fait taper, traîner, puis rougit */}
     <g transform={`translate(${cX} ${cY}) rotate(${ang} 150 51)`}>{rouge ? <><rect x={-3} y={-3} width={282} height={102} fill={NUIT} /><rect x={0} y={0} width={276} height={97} fill={ROSE} />{f > 97 ? <text x={138} y={61} textAnchor="middle" fill="#3d0019" style={{ fontFamily: MONO, fontSize: 38, fontWeight: 480 }}>###</text> : null}</>
       : <><Dans b={[300 * p(f, 7, 4, E.recul), 0, 300, 102]}><rect width={300} height={102} fill={ROSE} /><g transform="translate(150 51) scale(.3)"><Mot x={0} y={54} taille={236 * K} ancre="middle" couleur="#fff">vous</Mot></g></Dans><rect width={300 * p(f, 7, 4, E.recul)} height={102} fill={VERT} /><Montant n={Math.floor((f - 11) / 0.9) + 1} /></>}</g>
   </g>;
   return <><Feuille>
     <Repere d={`M${208 - c} 0V${460 * p(f, 0, 8, E.arrivee)}M0 ${mix(360, 420, glisse(1))}H1920`} />{f > 44 && serre <= 0 ? <Repere d={`M${524 + P2 - c} -20V1100M${1378 + P2 - c} -20V1100`} /> : null}
-    <g transform={`translate(${-c} 0)`}><Monte de={S0 - 1}><Mot x={238} y={318} taille={204 * K}>chaque</Mot></Monte><Monte de={S0 + 2}><Mot x={238 + 3.33 * 204 * K} y={318} taille={204 * K}>ligne</Mot></Monte></g>
-    {["à", "la", "main"].map((m, i) => <Monte key={m} de={S0 + 47 + i * 3} a={S0 + 94 + i * 1.5}><Mot x={mix(1705, 1949, p(f, 56, 30, E.recul)) - c + [0, 0.698, 1.587][i] * 204 * K} y={332} taille={204 * K}>{m}</Mot></Monte>)}
-    <Monte de={S0 + 97.5} a={S0 + 130}><Mot x={951} y={346} taille={232 * K} couleur="#fff" graisse={620} ancre="middle" chasse={0.02}>!!</Mot></Monte>
+    <g transform={`translate(${-c} 0)`}><Monte de={S0 - 1} nuit><Mot x={238} y={318} taille={204 * K}>chaque</Mot></Monte><Monte de={S0 + 2} nuit><Mot x={238 + 3.33 * 204 * K} y={318} taille={204 * K}>ligne</Mot></Monte></g>
+    {["à", "la", "main"].map((m, i) => <Monte key={m} de={S0 + 47 + i * 3} a={S0 + 91.5 + i * 1.2} nuit><Mot x={mix(1705, 1949, p(f, 56, 30, E.recul)) - c + [0, 0.698, 1.587][i] * 204 * K} y={332} taille={204 * K}>{m}</Mot></Monte>)}
+    <Monte de={S0 + 95.5} a={S0 + 130} nuit><Mot x={951} y={346} taille={232 * K} couleur="#fff" graisse={620} ancre="middle" chasse={0.02}>!!</Mot></Monte>
     {serre > 0 ? <><Dans b={cadre}><g transform={`translate(${der} ${dey})`}>{grille}</g></Dans>{n < 280 ? <Repere force={mix(0.24, 0.34, serre)} d={trait(cadre)} /> : null}{seule > 0 ? <rect x={820} y={852} width={280 * seule} height={104} fill={VERT} /> : null}</> : grille}</Feuille>
     {f < 35 ? <Main x={main.x} y={main.y} taille={58} /> : sort < 1 ? <Prise x={mix(prise.x, 1026, lache)} y={mix(prise.y, 1006, lache) + 140 * sort} /> : null}</>;
 };
@@ -202,7 +209,7 @@ const Lue = () => {
       {f >= 92 && z < 1 ? <g transform={`translate(0 ${-560 * z})`}><Titre x={238} de={92} mots={[["et", 0], ["rapprochée", 1.018]]} /></g> : null}
       <g style={D(93)}><Texte x={fin(5.735, 44)} y={G[1] + mg + t * 0.72} t={t} g={450} c="#77746f" ancre="end">Facture reçue</Texte></g>
       <Texte x={mix(238 + 2.068 * 36, fin(2.068, 44), plat)} y={mix(722, G[1] + mg + t * 2.02, plat)} t={mix(36, t, plat)} ancre="end">8841</Texte>
-      <g style={D(95)}><Texte x={Dr[0] + mg} y={Dr[1] + mg + t * 0.72} t={t} g={450} c="#77746f">Relevé de novembre</Texte></g><g style={D(97)}><Texte x={Dr[0] + mg} y={Dr[1] + mg + t * 2.02} t={t}>Compte courant</Texte></g><g style={D(99)}><Texte x={Dr[0] + mg} y={Dr[3] - mg} t={tm} g={580}>− 1 032,48 €</Texte></g>
+      <g style={D(95)}><Texte x={Dr[0] + mg} y={Dr[1] + mg + t * 0.72} t={t} g={450} c="#77746f">Relevé de novembre</Texte></g><g style={D(97)}><Texte x={Dr[0] + mg} y={Dr[1] + mg + t * 2.02} t={t}>Compte courant</Texte></g><Roule x={Dr[0] + mg} y={Dr[3] - mg} t={tm} g={580} de={98}>− 1 032,48 €</Roule>
       {fini ? <Texte x={fin(4.543, 92)} y={G[3] - mg} t={tm} g={580} ancre="end">1 032,48 €</Texte> : null}
       {f > 96 && z < 1 ? <Repere jour force={0.6} d={`M${l0} ${ly}H${Dr[0]}`} /> : null}{fini ? <><rect x={l0} y={ly - lh / 2} width={Math.max(0, l1 - l0)} height={lh} fill={VERT} /><Dans b={[752, 470, 752 + 356 * p(f, 131, 7, SEC), 610]}><rect x={752} y={478} width={356} height={124} fill={VERT} /><Texte x={930} y={559} t={56} c={ENCRE} ancre="middle">Rapprochée</Texte></Dans><Poignees t={p(f, 96, 4, E.arrivee)} pts={[[l0, ly], [l1, ly]]} /></> : null}
     </g></Feuille> : null}

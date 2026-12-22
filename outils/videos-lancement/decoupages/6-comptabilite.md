@@ -51,14 +51,14 @@ Relevé sur T0, douze images autour de chaque coupe : départs et arrêts très 
 | Voici Omega → le logo cadré | 14,63 s | sans coupe : le vert se retire, son bord est le cadre en tirets | se resserre |
 | le logo → chaque pièce, lue | 15,45 s | sans coupe : le cadre glisse et devient celui de la facture, le logo sort par le haut, la facture monte du bas | vers le haut |
 | chaque pièce, lue → puis rangée | ajouté | sans coupe : le montant vert ne bouge presque pas, tout le reste file derrière lui jusqu'à ce que sa ligne arrive | vers la gauche |
-| puis rangée → et rapprochée | ajouté | sans coupe : le tableau se fend au milieu, une moitié est la facture, l'autre le relevé ; la case s'aplatit en trait | s'écarte |
-| et rapprochée → Rapprochée | 16,1 s | sans coupe : la caméra entre entre les deux, le mot se pose sur le trait | on avance |
+| puis rangée → et rapprochée | ajouté | sans coupe : le tableau se fend au milieu, une moitié est la facture, l'autre le relevé ; la case s'aplatit en trait. Le montant du relevé tombe chiffre par chiffre, de gauche à droite (`mercury` 20,9 à 22,3 s), et le trait touche le relevé pendant ce temps | s'écarte |
+| et rapprochée → Rapprochée | 16,1 s | sans coupe : la caméra s'avance entre les deux, le mot se pose sur le trait | on avance |
 | Rapprochée → Tenez | 17,47 s | les deux pièces sortent par les côtés, le mot suivant est au centre | on avance |
 | Tenez → votre entreprise, → pas vos comptes | 17,8 et 19,1 s | les mots roulent vers le haut ; le cadre se referme sur « entreprise », puis le bloc se remplit | vers le haut |
 | pas vos comptes → le logo | 20,53 s | la phrase recule, le logo arrive de près et recule aussi, le cadre se referme dessus | on recule |
 | le logo → omegaai.fr | 21,47 s | sans coupe : le logo roule vers le haut dans son cadre, l'adresse monte lettre par lettre, le cadre s'ouvre et s'en va | vers le haut |
 
-Nos vingt-deux passages, douze images chacun, avec l'instant de T0 en regard : `livraisons/passages-6.jpg`. Le film dure 27 s, T0 22,8 s : les quatre secondes de plus sont le plan ajouté (la facture lue, rangée, rapprochée).
+Nos vingt-deux passages, douze images chacun, avec l'instant de T0 en regard : `livraisons/passages-6.jpg`. Le brouillon en demi-taille, sans son : `livraisons/brouillon-6.mp4`. Pour voir T0 à gauche et nous à droite : `python3 outils/passages-6.py <t0.mp4> livraisons/brouillon-6.mp4 <dossier hors dépôt>`. Le film dure 27 s, T0 22,8 s : les quatre secondes de plus sont le plan ajouté (la facture lue, rangée, rapprochée).
 
 Règles tenues partout : les cadres en tirets viennent des bords et se referment, ils n'apparaissent pas ; un bloc se remplit de gauche à droite ; le trait vert se tire d'un coup, à épaisseur constante ; rien ne rebondit.
 
