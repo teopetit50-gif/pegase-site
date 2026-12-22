@@ -37,8 +37,8 @@ export const Grille: React.FC<{ ondes?: Onde[]; naissance?: Onde; blanche?: numb
     }
     if (naissance) {
       const d = Math.hypot(cx - naissance.x, cy - naissance.y) || 1, a = naissance.t + d / (naissance.vitesse ?? 6400);
-      o = q(t, a, a + 0.07, E.doux); cerne = o * (1 - q(t, a + 0.04, a + 0.15, E.doux)); const k = impulsion(t, a, 0.05, 0.08) * (naissance.force ?? 1);
-      dx += ((cx - naissance.x) / d) * 13 * k; dy += ((cy - naissance.y) / d) * 13 * k; rose = Math.max(rose, 0.8 * k);
+      o = q(t, a, a + (blanche ? 0.11 : 0.07), E.doux); cerne = (naissance.teinte ?? 1) * o * (1 - q(t, a + 0.04, a + 0.15, E.doux)); const k = impulsion(t, a, 0.05, 0.08) * (naissance.force ?? 1);
+      dx += ((cx - naissance.x) / d) * 13 * k; dy += ((cy - naissance.y) / d) * 13 * k; rose = Math.max(rose, 0.8 * k * (naissance.teinte ?? 1));
     }
     if (o <= 0) continue;
     const souffle = 0.5 + 0.5 * Math.sin(t * 1.4 + random(`k${i}${j}`) * 6.28);

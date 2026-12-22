@@ -22,7 +22,7 @@ const Fond: React.FC = () => {
   return (<>
     <Papier3 />
     {t > 13.35 && t < 26.12 ? <AbsoluteFill style={{ opacity: 1 - sort }}><Grille naissance={t < 14.4 ? { t: 13.385, x: 1346, y: 823, vitesse: 10500 } : undefined} ondes={[{ t: 14.02, x: 960, y: 540 }, { t: 15.22, x: 960, y: 560, force: 0.75 }, { t: 20.42, x: 330, y: 700, force: 0.4, vitesse: 2600 }, { t: 21.3, x: 1400, y: 300, force: 0.6 }]} anneaux={[{ t: 15.95, x: 1542, y: 690, vitesse: 2620, large: 105 }]} /></AbsoluteFill> : null}
-    {t > 32.2 ? <Grille naissance={{ t: 32.22, x: 960, y: 684, vitesse: 3600 }} blanche={1} creux={0.6} /> : null}
+    {t > 32.2 ? <Grille naissance={{ t: 32.275, x: 960, y: 684, vitesse: 13000, force: 0.25, teinte: 0 }} blanche={1} creux={0.6} /> : null}
   </>);
 };
 const Film: React.FC = () => {
@@ -34,7 +34,7 @@ const Film: React.FC = () => {
     <Entre a={3.66} b={7.54}><TitreEssais /></Entre>
     <Entre a={8.7} b={11.5}><Phrase /></Entre>
     <Entre a={7.38} b={8.8}><ImageHeures /></Entre>
-    <Entre a={11.1} b={13.505}><Formulaire /></Entre>
+    <Entre a={11.04} b={13.505}><Formulaire /></Entre>
     <Entre a={11.34} b={13.93}><TitreRegles /></Entre>
     {t >= 16.22 && t < 16.46 ? <TuileActrice /> : null}
     <Entre a={13.42} b={16.46}><Barre efface={couvre} /></Entre>

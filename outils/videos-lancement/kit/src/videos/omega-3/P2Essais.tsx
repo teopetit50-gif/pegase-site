@@ -10,14 +10,14 @@ const T = 86, S = { taille: T, graisse: 600, chasse: -0.05, police: INTER };
 /** 3,7–7,45 s : « Vous avez essayé [ … ] ». La pilule ne bouge pas, son contenu roule. */
 export const TitreEssais: React.FC = () => {
   const t = useT(), a = mesurer("Vous avez essayé", S).w, m1 = mesurer("les tableurs.", S).w, m2 = mesurer("un logiciel de plus.", S).w;
-  const u = q(t, 4.69, 4.86, E.doux), H = 112, e = 22, ic = 62, p1 = m1 + ic + 20 + 96, p2 = m2 + ic + 20 + 96, P = mix(p1, p2, u), x0 = 960 - (a + e + P) / 2, sort = q(t, 7.37, 7.475, E.doux);
-  const n = q(t, 3.88, 4.14), y = 153;
+  const u = q(t, 4.69, 4.86, E.doux), H = 112, e = 22, ic = 62, p1 = m1 + ic + 20 + 96, p2 = m2 + ic + 20 + 96, P = mix(p1, p2, u), x0 = 960 - (a + e + P) / 2, sort = q(t, 7.366, 7.47, (x) => 1 - (1 - x) ** 1.6);
+  const n = q(t, 3.845, 4.02, E.doux), y = 153;
   const mot = (icone: React.ReactNode, texte: string) => <div style={{ height: H, display: "flex", alignItems: "center", gap: 20, paddingLeft: 46, fontFamily: INTER, fontSize: T, fontWeight: 600, letterSpacing: "-0.05em", color: ENCRE, whiteSpace: "nowrap", boxSizing: "border-box" }}>{icone}<span style={{ position: "relative", top: -2 }}>{texte}</span></div>;
   const tuile = (fond: string, el: React.ReactNode) => <div style={{ width: ic, height: ic, borderRadius: 16, background: fond, display: "grid", placeItems: "center", color: "#fff", flexShrink: 0 }}>{el}</div>;
   return (
     <Zoom s={1 + 0.004 * (t - 3.7)} cx={960} cy={300} style={{ opacity: 1 - sort, transformOrigin: "960px 300px" }}>
-      <Ligne x={x0} base={184} texte="Vous avez essayé" {...S} lettre={nait(t, [3.68, 3.76, 3.83], 0.2)} />
-      {n > 0 ? <div style={{ position: "absolute", left: x0 + a + e, top: y - H / 2, width: P, height: H, borderRadius: H / 2, background: "#fff", overflow: "hidden", opacity: borne(n * 1.5), transform: `translateY(${(1 - n) * 16}px) scale(${mix(0.9, 1, n)})`, filter: n < 0.95 ? `blur(${(1 - n) * 9}px)` : undefined, boxShadow: `0 16px 40px rgba(46,40,34,.1), 0 3px 9px rgba(46,40,34,.05), 0 18px 46px ${alpha(ROUGE, 0.1 * u)}` }}>
+      <Ligne x={x0} base={184} texte="Vous avez essayé" {...S} lettre={nait(t, [3.7, 3.755, 3.81], 0.18)} />
+      {n > 0 ? <div style={{ position: "absolute", left: x0 + a + e, top: y - H / 2, width: P, height: H, borderRadius: H / 2, background: "#fff", overflow: "hidden", opacity: borne(n * 1.5), transform: `translateY(${(1 - n) * 16}px) scale(${mix(0.9, 1, n)})`, filter: n < 0.95 ? `blur(${(1 - n) * 4}px)` : undefined, boxShadow: `0 16px 40px rgba(46,40,34,.1), 0 3px 9px rgba(46,40,34,.05), 0 18px 46px ${alpha(ROUGE, 0.1 * u)}` }}>
         <Roule u={u} h={H} flou={5} avant={mot(tuile("#1b1a1c", <Table2 size={38} strokeWidth={2.2} />), "les tableurs.")} apres={mot(tuile(ROUGE, <AppWindow size={38} strokeWidth={2.2} />), "un logiciel de plus.")} />
       </div> : null}
     </Zoom>
@@ -48,7 +48,7 @@ export const P2Logiciel: React.FC = () => {
   const t = useT(); if (t < 4.86) return null;
   const j = piste(t, [[4.9, 808, 512, 1280, 984, 223], [4.933, 845.5, 543.5, 1268.5, 966.5, 212], [4.967, 850, 552, 1254, 956, 202], [5.0, 834, 564, 1194, 924, 180], [5.033, 806, 581, 1078, 853, 136], [5.067, 748, 572, 940, 764, 96], [5.1, 681.5, 533.5, 814.5, 666.5, 67], [5.133, 623, 474, 721, 572, 49], [5.167, 585, 421, 657, 493, 36], [5.2, 568, 392, 634, 458, 33], [5.24, 562, 379, 626, 443, 32]]);
   const m = piste(t, [[4.98, 870, 590, 1230, 900, 150], [5.033, 799, 521, 1277, 944, 118], [5.067, 709, 466, 1316, 932, 47], [5.1, 627, 419, 1352, 921, 24], [5.133, 572, 384, 1375, 913, 16], [5.167, 545, 368, 1387, 909, 14], [5.2, 532, 359, F1, 904, 14], [5.25, F0, 357, F1, 903, 14]]);
-  const fen = q(t, 5.05, 5.18, E.doux), nuit = q(t, 5.13, 5.34, E.doux) * (1 - 0.75 * q(t, 7.45, 7.54, E.doux)), mo = q(t, 4.98, 5.04, lin), z = 1 + 0.0175 * Math.max(0, t - 5.3), blanc = q(t, 7.47, 7.61, E.doux), int = q(t, 5.14, 5.34, E.doux), pied = q(t, 5.28, 5.46), vif = q(t, 5.78, 5.92, E.doux);
+  const fen = q(t, 5.05, 5.18, E.doux), nuit = q(t, 5.13, 5.34, E.doux) * (1 - 0.85 * q(t, 7.37, 7.53, lin)), mo = q(t, 4.98, 5.04, lin), z = 1 + 0.0175 * Math.max(0, t - 5.3), blanc = q(t, 7.47, 7.61, E.doux), int = q(t, 5.14, 5.34, E.doux), pied = q(t, 5.28, 5.46), vif = q(t, 5.78, 5.92, E.doux);
   const c = piste(t, [[5.36, 1240, 690], [5.44, 1190, 640], [5.6, 640, 528], [5.68, 612, 520], [6.02, 616, 524], [6.5, 1130, 700], [7.2, 1150, 720]]), oc = q(t, 5.36, 5.42, lin) * (1 - q(t, 6.12, 6.3, lin)), clic = bosse(t, 5.64, 5.8);
   const iActif = t < 5.7 ? -1 : t < 6.17 ? 0 : t < 6.5 ? 1 : 2, X = F0 + 34, L = F1 - F0 - 68;
   return (
@@ -71,7 +71,7 @@ export const P2Logiciel: React.FC = () => {
             return (<div key={nom} style={{ opacity: app }}>
               <div style={{ position: "absolute", left: X, top: y, fontFamily: INTER, fontWeight: 600, fontSize: 18, letterSpacing: "-0.01em", color: "#6d6963" }}>{nom} *</div>
               <div style={{ position: "absolute", left: X, top: y + 28, width: L, height: 68, borderRadius: 12, background: on ? "#fff" : CHAMP, border: on ? `2.5px solid ${ENCRE}` : `2px solid ${fini ? "#dedbd5" : "#e7e4de"}`, boxSizing: "border-box" }} />
-              <Saisie x={X + 22} base={y + 74} texte={val} n={n} taille={36} graisse={500} chasse={-0.03} epais={final ? 5 : 3} trait={final ? "#ff5a2a" : ENCRE} lueur={final ? 22 : undefined} traitVisible={on && (n < val.length || final || Math.floor((t - b) * 3.5) % 2 === 0)} />
+              <Saisie x={X + 22} base={y + 74} texte={val} n={n} taille={36} graisse={500} chasse={-0.03} epais={final ? 5 : 3} trait={final ? "#ff5a2a" : ENCRE} lueur={final ? 22 : undefined} traitVisible={on && !(final && t >= 7.39) && (n < val.length || final || Math.floor((t - b) * 3.5) % 2 === 0)} />
             </div>);
           })}
         </div>
