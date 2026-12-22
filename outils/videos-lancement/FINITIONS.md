@@ -21,9 +21,22 @@ La règle, pour chaque plan avec une interface :
 5. **Un tableau n'est permis que s'il sert de fond** : gris, coupé ou flou, avec une seule ligne en couleur qui en sort.
 6. **La carte vient d'un composant 21st.dev lu avant**, avec ses tailles et ses marges ; son numéro est écrit dans le code. `Sobre.tsx` en contient déjà six.
 
+**Une seule couleur par film.** Teo, devant l'arc-en-ciel du film 2 (22/12, 21 h 32) : « il y a trop de couleurs, il faut plus de sobriété ». Un noir, deux gris, une teinte et ses clairs, du premier au dernier plan ; la lumière, le symbole, le bouton et la ligne choisie sont de cette teinte-là. Quand la vidéo suivie est multicolore (Holo, Evey), on garde ses formes, sa lumière et son rythme, pas ses couleurs. Le paysage garde les siennes, deux ou trois fois par film au plus.
+
 Contrôle : regarder l'image une seconde, fermer les yeux. Si on ne sait pas dire ce qu'elle montrait, on enlève.
 
 ---
+
+## Une carte ne se vide jamais avant de changer (22/12, 22 h)
+
+Vu sur le film 3 animé : la carte efface tout, bouge vide pendant un tiers de seconde, puis se remplit. Sept fois dans le film. L'œil voit un panneau blanc, et le lien entre les deux plans se perd. Dans les références, l'ancien contenu part pendant que la carte bouge, et le nouveau est déjà là quand elle freine.
+
+- **Deux images vides au plus** (base 30). Le nouveau texte commence avant que l'ancien ait fini de partir.
+- **Un titre se remplace mot sur mot**, au même endroit : le premier mot nouveau arrive pendant que les derniers anciens partent.
+- **Dans une pile, chaque carte garde son texte** : celle du dessus passe derrière avec le sien, la suivante monte avec le sien.
+- **Des éléments qui se déplacent en groupe ne se croisent pas.** Une rangée devient un cercle par ses deux bouts, qui remontent chacun de leur côté.
+
+Contrôle : `python3 -I outils/vide.py <images à 30 i/s>` donne les suites d'images vides ; `outils/passages.py` met douze images de chaque passage sous celles de la référence.
 
 # Sa vidéo (22/12, soir)
 
