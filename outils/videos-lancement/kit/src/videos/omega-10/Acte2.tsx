@@ -16,10 +16,10 @@ export const Enleve: React.FC = () => {
       <div style={{ filter: halo(0.8) }}>
         <Lettres texte={PH} taille={166} style={{ color: "#fff" }} pose={(i, n) => {
           /* les lettres ne viennent pas dans l'ordre : trois vagues entrelacées, comme des reflets qui se rassemblent */
-          const d = 233 + (i % 3) * 2.6 + i * 0.42, t = f <= d ? 0 : 1 - Math.exp(-(f - d) / 4), o = p(f, d, 5, lin), c = p(f, d + 4, 9, E.doux);
+          const d = 231.5 + (i % 3) * 2.1 + i * 0.32, t = f <= d ? 0 : 1 - Math.exp(-(f - d) / 3.6), o = p(f, d, 2.6, lin), c = p(f, d + 4, 8, E.doux);
           const vague = Math.sin(i * 0.82 + (f - 232) * 0.13) * 13 * Math.exp(-(f - d) / 15);
           const cote = i < 10 ? -1 : 1, ecart = cote * k * (150 + Math.abs(i - 10) * 26);
-          return { color: mel(T.turqVif, "#ffffff", c), opacity: o, filter: o < 1 ? `blur(${(1 - o) * 14}px)` : undefined, transform: `translate(${ecart}px, ${(1 - t) * (96 + (i % 4) * 26) + vague}px) rotate(${(1 - t) * (i % 2 ? 7 : -7)}deg)` };
+          return { color: mel(T.turqVif, "#ffffff", c), opacity: o, filter: o < 1 ? `blur(${(1 - o) * 10}px)` : undefined, transform: `translate(${ecart}px, ${(1 - t) * (96 + (i % 4) * 26) + vague}px) rotate(${(1 - t) * (i % 2 ? 7 : -7)}deg)` };
         }} />
       </div>
     </AbsoluteFill>
@@ -109,10 +109,10 @@ const Tete: React.FC<{ I: React.FC<{ size?: number; strokeWidth?: number; color?
 );
 /** 1 · la facture se lit : un trait turquoise descend, chaque valeur s'allume à son passage. */
 const Facture: React.FC<{ d: number }> = ({ d }) => {
-  const f = useF(), t = p(f, d + 3, 17, E.doux), y = 150 + t * 330, L = [["Hors taxes", "860,40 €"], ["TVA 20 %", "172,08 €"], ["Toutes taxes", "1 032,48 €"]];
+  const f = useF(), t = p(f, d + 2, 16, E.doux), y = 150 + t * 330, L = [["Hors taxes", "860,40 €"], ["TVA 20 %", "172,08 €"], ["Toutes taxes", "1 032,48 €"]];
   return (
     <VerreNuit w={LC} h={496} r={44} v={0.1}>
-      <Tete I={FileText} titre="Facture 8841" sous="Sté Électra" fait={p(f, d + 19, 8, lin)} etat="Lue" />
+      <Tete I={FileText} titre="Facture 8841" sous="Sté Électra" fait={p(f, d + 17, 7, lin)} etat="Lue" />
       {L.map(([a, b], i) => { const o = p(t, 0.2 + i * 0.27, 0.14, lin), fin = i === 2; return <div key={a} style={{ margin: "0 42px", height: 106, borderTop: filet, display: "flex", alignItems: "center", justifyContent: "space-between" }}><span style={{ ...etiq, fontSize: 36, color: fin ? "#fff" : etiq.color }}>{a}</span><span style={{ ...val, fontWeight: fin ? 620 : 480, color: mel("#4d5f61", mel("#ffffff", T.turqVif, 1 - p(t, 0.34 + i * 0.27, 0.3, lin)), o), filter: o < 1 ? `blur(${(1 - o) * 5}px)` : undefined }}>{b}</span></div>; })}
       {t > 0 && t < 1 ? <><div style={{ position: "absolute", left: 0, right: 0, top: y - 90, height: 90, background: "linear-gradient(180deg,transparent,rgba(63,227,221,.17))" }} /><div style={{ position: "absolute", left: 0, right: 0, top: y, height: 3, background: `linear-gradient(90deg,transparent,${T.turqVif} 12%,${T.turqVif} 88%,transparent)`, boxShadow: `0 0 22px ${T.turqVif}` }} /></> : null}
     </VerreNuit>
@@ -123,15 +123,15 @@ const Banque: React.FC<{ d: number }> = ({ d }) => {
   const f = useF(), P = [["Menuiserie Roux", "Virement", "F-2049", "3 860,40 €"], ["Atelier Bertin", "Virement", "F-2048", "1 240,00 €"]];
   return (
     <VerreNuit w={LC} h={500} r={44} v={0.1}>
-      <Tete I={Landmark} titre="Compte courant" sous="Virements reçus" fait={p(f, d + 20, 8, lin)} etat="Rapproché" />
+      <Tete I={Landmark} titre="Compte courant" sous="Virements reçus" fait={p(f, d + 15, 7, lin)} etat="Rapproché" />
       {P.map(([nom, a, ref, m], i) => {
-        const q = d + 3 + i * 6, g = p(f, q, 11, E.milieu), ok = p(f, q + 9, 7, lin), ec = (1 - g) * 70;
+        const q = d + 2 + i * 5, g = p(f, q, 10, E.milieu), ok = p(f, q + 8, 6, lin), ec = (1 - g) * 30;
         const bloc = (x: number, h: React.ReactNode, b: React.ReactNode, dr?: boolean) => <span style={{ flex: 1, height: 128, borderRadius: 26, padding: "0 28px", boxSizing: "border-box", background: `rgba(${Math.round(mix(255, 63, ok))},${Math.round(mix(255, 227, ok))},${Math.round(mix(255, 221, ok))},${0.07 + 0.07 * ok})`, boxShadow: `inset 0 0 0 1.6px rgba(${Math.round(mix(255, 63, ok))},227,221,${0.12 + 0.34 * ok})`, transform: `translateX(${x}px)`, display: "flex", flexDirection: "column", justifyContent: "center", gap: 5, textAlign: dr ? "right" : "left" }}>{h}{b}</span>;
         return (
           <div key={nom} style={{ position: "relative", margin: `${i ? 18 : 4}px 34px 0`, display: "flex", gap: 14 }}>
             {bloc(-ec, <span style={{ ...etiq, fontSize: 28 }}>{nom}</span>, <span style={{ ...val, fontSize: 40 }}>+{m}</span>)}
             {bloc(ec, <span style={{ ...etiq, fontSize: 28 }}>Facture {ref}</span>, <span style={{ ...val, fontSize: 40 }}>{m}</span>, true)}
-            <span aria-label={a} style={{ position: "absolute", left: "50%", top: "50%", width: 54, height: 54, marginLeft: -27, marginTop: -27, borderRadius: 40, background: "#0b1a1b", display: "grid", placeItems: "center", transform: `scale(${p(f, q + 8, 5, E.jet)})`, boxShadow: "0 0 0 2px rgba(63,227,221,.5)" }}><Coche10 t={p(f, q + 8, 8, lin)} taille={40} /></span>
+            <span aria-label={a} style={{ position: "absolute", left: "50%", top: "50%", width: 54, height: 54, marginLeft: -27, marginTop: -27, borderRadius: 40, background: "#0b1a1b", display: "grid", placeItems: "center", transform: `scale(${p(f, q + 7, 5, E.jet)})`, boxShadow: "0 0 0 2px rgba(63,227,221,.5)" }}><Coche10 t={p(f, q + 7, 8, lin)} taille={40} /></span>
           </div>
         );
       })}
@@ -143,7 +143,7 @@ const Stock: React.FC<{ d: number }> = ({ d }) => {
   const f = useF(), A: [string, string, number, number][] = [["Câble 2,5 mm²", "340 m", 0.82, 0.35], ["Disjoncteur 16 A", "12", 0.16, 0.38], ["Gaine ICTA 20", "150 m", 0.6, 0.3]];
   return (
     <VerreNuit w={LC} h={510} r={44} v={0.1}>
-      <Tete I={PackageCheck} titre="Stocks" sous="2 dépôts" fait={p(f, d + 20, 8, lin)} etat="Vérifiés" />
+      <Tete I={PackageCheck} titre="Stocks" sous="2 dépôts" fait={p(f, d + 16, 7, lin)} etat="Vérifiés" />
       {A.map(([n, q, v, s], i) => {
         const t = p(f, d + 3 + i * 3.2, 14, E.arrivee), bas = v < s, al = bas ? p(f, d + 13, 6, lin) : 0, c = bas ? mel("#2fc9c4", "#ffb35c", al) : "#2fc9c4";
         return (
@@ -184,7 +184,7 @@ export const Travail: React.FC = () => {
     <AbsoluteFill>
       <FlouMouvement vx={v} style={{ position: "absolute", inset: 0, transform: `translateX(${arr(f)}px)` }}>
         <div style={{ position: "absolute", left: 0, top: 0, right: 0, transform: `translateY(${-y}px)` }}>
-          <div style={{ ...UI, position: "absolute", left: X0, top: 176, fontSize: 58, fontWeight: 470, letterSpacing: "-0.034em", color: "#fff" }}><Balaye de={TRAVAIL - 6} duree={6} a={part} dureeSortie={8}>{DEMANDE}</Balaye></div>
+          <div style={{ ...UI, position: "absolute", left: X0, top: 176, fontSize: 58, fontWeight: 470, letterSpacing: "-0.034em", color: "#fff" }}><Balaye de={TRAVAIL - 6} duree={6} a={debutE(3) - 7} dureeSortie={9}>{DEMANDE}</Balaye></div>
           {VERBES.map((e, k) => {
             const d = debutE(k) - 5; if (f < d) return null;
             const pos = p(f, d + 9, 11, E.doux), bl = p(f, d + 11, 12, lin), fait = k < 3 && f > debutE(k + 1) - 6, dim = fait ? 0.62 : 1, x = (1 - amorti(f, d, 3.4)) * 46 + (1 - pos) * 26;
@@ -204,11 +204,12 @@ export const Travail: React.FC = () => {
         </div>
         {/* les cartes montent bien plus vite que le texte : elles sont plus près */}
         {CARTES.map((K, k) => {
-          const d = debutE(k) - 6, a = k < 3 ? debutE(k + 1) - 6 : part - 1;
-          if (f < d || f > a + 13) return null;
-          const g = (q: number) => (1 - amorti(q, d, 4.2)) * 560 - (q > a ? p(q, a, 12, E.chute) * 760 : 0) - (q - d) * 0.9, o = p(f, d, 5, lin) * (1 - p(f, a + 4, 8, lin)), rec = p(f, a, 12, lin);
+          /* la carte sortante part 120 ms avant l'entrante : jamais deux verres l'un sur l'autre */
+          const d = debutE(k) - 4.5, a = k < 3 ? debutE(k + 1) - 8 : part - 1;
+          if (f < d || f > a + 9) return null;
+          const g = (q: number) => (1 - amorti(q, d, 4.2)) * 560 - (q > a ? p(q, a, 9, (x) => x ** 2.2) * 780 : 0) - (q - d) * 0.9, o = p(f, d, 5, lin) * (1 - p(f, a + 2, 6, lin)), rec = p(f, a, 12, lin);
           return (
-            <FlouMouvement key={k} vy={vitesse(g, f) * 0.9} style={{ position: "absolute", right: 116, top: 540 - 252, width: LC, opacity: o, transform: `translateY(${g(f)}px) scale(${1 + (f - d) * 0.0011 - rec * 0.05})`, transformOrigin: "60% 50%" }}><K d={d + 5} /></FlouMouvement>
+            <FlouMouvement key={k} vy={vitesse(g, f) * 0.9} style={{ position: "absolute", right: 116, top: 540 - 252, width: LC, opacity: o, transform: `translateY(${g(f)}px) scale(${1 + (f - d) * 0.0011 - rec * 0.05})`, transformOrigin: "60% 50%" }}><K d={d + 2.5} /></FlouMouvement>
           );
         })}
       </FlouMouvement>

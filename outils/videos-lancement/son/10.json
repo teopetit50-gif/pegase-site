@@ -1,0 +1,796 @@
+{
+"duree": 36.0,
+"ips": 30,
+"bpm": 120,
+"graine": 10,
+"fondu_fin": 1.9,
+"accords": [
+[
+"D2",
+"A2",
+"D3",
+"F3",
+"A3"
+],
+[
+"A#1",
+"F2",
+"D3",
+"A3",
+"C4"
+],
+[
+"G1",
+"D3",
+"A#3",
+"F3",
+"A3"
+],
+[
+"A1",
+"E3",
+"G3",
+"D4",
+"A3"
+],
+[
+"F2",
+"C3",
+"A3",
+"E4",
+"G4"
+],
+[
+"C2",
+"G2",
+"E3",
+"B3",
+"D4"
+],
+[
+"D2",
+"A2",
+"F3",
+"C4",
+"E4"
+],
+[
+"A#1",
+"F3",
+"D4",
+"A4",
+"C4"
+],
+[
+"F2",
+"C3",
+"A3",
+"E4",
+"G4"
+],
+[
+"C2",
+"G3",
+"E4",
+"B3",
+"D4"
+],
+[
+"D2",
+"A2",
+"F3",
+"C4",
+"E4"
+],
+[
+"A#1",
+"F3",
+"D4",
+"A4",
+"C4"
+],
+[
+"F2",
+"C3",
+"A3",
+"E4",
+"G4"
+],
+[
+"C2",
+"G3",
+"E4",
+"B3",
+"D4"
+],
+[
+"A#1",
+"F3",
+"D4",
+"A4",
+"C4"
+],
+[
+"C2",
+"G3",
+"E4",
+"B3",
+"D4"
+],
+[
+"F2",
+"C3",
+"A3",
+"E4",
+"G4"
+],
+[
+"F2",
+"C3",
+"A3",
+"E4",
+"G4"
+]
+],
+"sections": [
+{
+"de": 0,
+"a": 7.4,
+"nappe": 0.62,
+"arpege": 0.0,
+"basse": 0,
+"batterie": 0
+},
+{
+"de": 7.4,
+"a": 9.5,
+"nappe": 0.7,
+"arpege": 0.45,
+"basse": 0,
+"batterie": 0
+},
+{
+"de": 9.5,
+"a": 14,
+"nappe": 0.6,
+"arpege": 0.6,
+"basse": 0.3,
+"batterie": 0
+},
+{
+"de": 14,
+"a": 21.3,
+"nappe": 0.62,
+"arpege": 0.66,
+"basse": 0.9,
+"batterie": 0.8
+},
+{
+"de": 21.3,
+"a": 23.3,
+"nappe": 0.85,
+"arpege": 0.35,
+"basse": 0.25,
+"batterie": 0
+},
+{
+"de": 23.3,
+"a": 29,
+"nappe": 0.62,
+"arpege": 0.7,
+"basse": 0.92,
+"batterie": 0.85
+},
+{
+"de": 29,
+"a": 32.4,
+"nappe": 0.7,
+"arpege": 0.72,
+"basse": 0.9,
+"batterie": 0.6
+},
+{
+"de": 32.4,
+"a": 36,
+"nappe": 0.8,
+"arpege": 0.32,
+"basse": 0.18,
+"batterie": 0
+}
+],
+"evenements": [
+{
+"img": 0,
+"type": "impact",
+"vol": 0.42
+},
+{
+"img": 30,
+"type": "souffle",
+"vol": 0.75,
+"d": 0.6
+},
+{
+"img": 70,
+"type": "pop",
+"vol": 0.5
+},
+{
+"img": 70,
+"type": "clic",
+"vol": 0.25
+},
+{
+"img": 87,
+"type": "pop",
+"vol": 0.6
+},
+{
+"img": 87,
+"type": "clic",
+"vol": 0.25
+},
+{
+"img": 104,
+"type": "pop",
+"vol": 0.75
+},
+{
+"img": 104,
+"type": "clic",
+"vol": 0.25
+},
+{
+"img": 134,
+"type": "souffle",
+"vol": 0.8,
+"d": 0.65
+},
+{
+"img": 135,
+"type": "impact",
+"vol": 0.4
+},
+{
+"img": 145,
+"type": "pop",
+"vol": 0.6
+},
+{
+"img": 161,
+"type": "clic",
+"vol": 0.4
+},
+{
+"img": 161.5,
+"type": "coche",
+"vol": 0.55
+},
+{
+"img": 167,
+"type": "clic",
+"vol": 0.4
+},
+{
+"img": 167.5,
+"type": "coche",
+"vol": 0.55
+},
+{
+"img": 173,
+"type": "clic",
+"vol": 0.4
+},
+{
+"img": 173.5,
+"type": "coche",
+"vol": 0.55
+},
+{
+"img": 190,
+"type": "rouleau",
+"vol": 0.8,
+"n": 7,
+"d": 0.28
+},
+{
+"img": 195,
+"type": "impact",
+"vol": 0.32
+},
+{
+"img": 231,
+"type": "montee",
+"vol": 0.55,
+"d": 1.0
+},
+{
+"img": 231,
+"type": "souffle",
+"vol": 0.8,
+"d": 0.9
+},
+{
+"img": 234,
+"type": "frappe",
+"vol": 0.22,
+"n": 21,
+"pas": 0.85
+},
+{
+"img": 236,
+"type": "cloche",
+"vol": 0.8
+},
+{
+"img": 288,
+"type": "souffle",
+"vol": 0.6,
+"d": 0.55
+},
+{
+"img": 291,
+"type": "pop",
+"vol": 0.5
+},
+{
+"img": 316.0,
+"type": "frappe",
+"vol": 0.85,
+"n": 1
+},
+{
+"img": 317.55,
+"type": "frappe",
+"vol": 0.85,
+"n": 1
+},
+{
+"img": 319.38,
+"type": "frappe",
+"vol": 0.85,
+"n": 1
+},
+{
+"img": 321.49,
+"type": "frappe",
+"vol": 0.85,
+"n": 1
+},
+{
+"img": 323.04,
+"type": "frappe",
+"vol": 0.85,
+"n": 1
+},
+{
+"img": 324.87,
+"type": "frappe",
+"vol": 0.85,
+"n": 1
+},
+{
+"img": 326.98,
+"type": "frappe",
+"vol": 0.85,
+"n": 1
+},
+{
+"img": 328.53,
+"type": "frappe",
+"vol": 0.85,
+"n": 1
+},
+{
+"img": 330.36,
+"type": "frappe",
+"vol": 0.85,
+"n": 1
+},
+{
+"img": 333.37,
+"type": "frappe",
+"vol": 0.85,
+"n": 1
+},
+{
+"img": 334.92,
+"type": "frappe",
+"vol": 0.85,
+"n": 1
+},
+{
+"img": 336.75,
+"type": "frappe",
+"vol": 0.85,
+"n": 1
+},
+{
+"img": 339.76,
+"type": "frappe",
+"vol": 0.85,
+"n": 1
+},
+{
+"img": 341.31,
+"type": "frappe",
+"vol": 0.85,
+"n": 1
+},
+{
+"img": 343.14,
+"type": "frappe",
+"vol": 0.85,
+"n": 1
+},
+{
+"img": 345,
+"type": "souffle",
+"vol": 0.5,
+"d": 0.4
+},
+{
+"img": 345.25,
+"type": "frappe",
+"vol": 1.0,
+"n": 1
+},
+{
+"img": 347.6,
+"type": "frappe",
+"vol": 1.0,
+"n": 1
+},
+{
+"img": 350.23,
+"type": "frappe",
+"vol": 1.0,
+"n": 1
+},
+{
+"img": 353.14,
+"type": "frappe",
+"vol": 1.0,
+"n": 1
+},
+{
+"img": 355.49,
+"type": "frappe",
+"vol": 1.0,
+"n": 1
+},
+{
+"img": 359.02,
+"type": "frappe",
+"vol": 1.0,
+"n": 1
+},
+{
+"img": 361.93,
+"type": "frappe",
+"vol": 1.0,
+"n": 1
+},
+{
+"img": 364.28,
+"type": "frappe",
+"vol": 1.0,
+"n": 1
+},
+{
+"img": 367.81,
+"type": "frappe",
+"vol": 1.0,
+"n": 1
+},
+{
+"img": 370.72,
+"type": "frappe",
+"vol": 1.0,
+"n": 1
+},
+{
+"img": 373.07,
+"type": "frappe",
+"vol": 1.0,
+"n": 1
+},
+{
+"img": 375.7,
+"type": "frappe",
+"vol": 1.0,
+"n": 1
+},
+{
+"img": 378.61,
+"type": "frappe",
+"vol": 1.0,
+"n": 1
+},
+{
+"img": 380.96,
+"type": "frappe",
+"vol": 1.0,
+"n": 1
+},
+{
+"img": 383.59,
+"type": "frappe",
+"vol": 1.0,
+"n": 1
+},
+{
+"img": 419,
+"type": "montee",
+"vol": 0.6,
+"d": 0.7
+},
+{
+"img": 420,
+"type": "souffle",
+"vol": 0.95,
+"d": 0.6
+},
+{
+"img": 420,
+"type": "impact",
+"vol": 0.6
+},
+{
+"img": 425,
+"type": "souffle",
+"vol": 0.32,
+"d": 0.4
+},
+{
+"img": 427,
+"type": "pop",
+"vol": 0.38
+},
+{
+"img": 445,
+"type": "coche",
+"vol": 0.5
+},
+{
+"img": 456,
+"type": "souffle",
+"vol": 0.32,
+"d": 0.4
+},
+{
+"img": 458,
+"type": "pop",
+"vol": 0.38
+},
+{
+"img": 466,
+"type": "clic",
+"vol": 0.35
+},
+{
+"img": 471,
+"type": "clic",
+"vol": 0.35
+},
+{
+"img": 476,
+"type": "coche",
+"vol": 0.5
+},
+{
+"img": 487,
+"type": "souffle",
+"vol": 0.32,
+"d": 0.4
+},
+{
+"img": 489,
+"type": "pop",
+"vol": 0.38
+},
+{
+"img": 508,
+"type": "coche",
+"vol": 0.5
+},
+{
+"img": 518,
+"type": "souffle",
+"vol": 0.32,
+"d": 0.4
+},
+{
+"img": 520,
+"type": "pop",
+"vol": 0.38
+},
+{
+"img": 543,
+"type": "coche",
+"vol": 0.5
+},
+{
+"img": 570,
+"type": "montee",
+"vol": 0.35,
+"d": 0.6
+},
+{
+"img": 583,
+"type": "impact",
+"vol": 0.4
+},
+{
+"img": 583,
+"type": "pop",
+"vol": 0.5
+},
+{
+"img": 600,
+"type": "coche",
+"vol": 0.6
+},
+{
+"img": 614,
+"type": "coche",
+"vol": 0.6
+},
+{
+"img": 630,
+"type": "coche",
+"vol": 0.6
+},
+{
+"img": 641,
+"type": "souffle",
+"vol": 0.85,
+"d": 0.8
+},
+{
+"img": 643,
+"type": "cloche",
+"vol": 0.55
+},
+{
+"img": 656,
+"type": "clic",
+"vol": 0.6
+},
+{
+"img": 700,
+"type": "montee",
+"vol": 0.4,
+"d": 0.45
+},
+{
+"img": 701,
+"type": "pop",
+"vol": 0.7
+},
+{
+"img": 716.0,
+"type": "coche",
+"vol": 0.62
+},
+{
+"img": 720.6,
+"type": "coche",
+"vol": 0.62
+},
+{
+"img": 725.2,
+"type": "coche",
+"vol": 0.62
+},
+{
+"img": 729.8,
+"type": "coche",
+"vol": 0.62
+},
+{
+"img": 735.0,
+"type": "pop",
+"vol": 0.42
+},
+{
+"img": 736.9,
+"type": "pop",
+"vol": 0.42
+},
+{
+"img": 738,
+"type": "souffle",
+"vol": 0.6,
+"d": 0.5
+},
+{
+"img": 738.8,
+"type": "pop",
+"vol": 0.42
+},
+{
+"img": 804,
+"type": "souffle",
+"vol": 0.6,
+"d": 0.5
+},
+{
+"img": 857,
+"type": "clic",
+"vol": 1.1
+},
+{
+"img": 867,
+"type": "coche",
+"vol": 0.7
+},
+{
+"img": 873,
+"type": "souffle",
+"vol": 1,
+"d": 1.0
+},
+{
+"img": 873,
+"type": "impact",
+"vol": 0.6
+},
+{
+"img": 886,
+"type": "coche",
+"vol": 0.6
+},
+{
+"img": 892,
+"type": "coche",
+"vol": 0.57
+},
+{
+"img": 896,
+"type": "coche",
+"vol": 0.54
+},
+{
+"img": 899,
+"type": "coche",
+"vol": 0.51
+},
+{
+"img": 901,
+"type": "coche",
+"vol": 0.48
+},
+{
+"img": 904,
+"type": "coche",
+"vol": 0.44999999999999996
+},
+{
+"img": 907,
+"type": "coche",
+"vol": 0.42
+},
+{
+"img": 976,
+"type": "montee",
+"vol": 0.5,
+"d": 0.9
+},
+{
+"img": 976,
+"type": "impact",
+"vol": 0.55
+},
+{
+"img": 978,
+"type": "cloche",
+"vol": 0.9
+},
+{
+"img": 1005,
+"type": "pop",
+"vol": 0.4
+}
+]
+}

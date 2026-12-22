@@ -1,11 +1,12 @@
 import React, { useLayoutEffect, useRef } from "react";
-import { AbsoluteFill, useVideoConfig } from "remotion";
+import { AbsoluteFill, getInputProps, useVideoConfig } from "remotion";
 
 /**
  * L'AURORE. Un champ de lumière qui vient du haut à droite, mangé par des lobes sombres festonnés :
  * bord net du côté de la lumière, fondu de l'autre. Relevé au pixel sur la référence 10.
  *  - teinte  0 = braise, 1 = turquoise. La nouvelle teinte gagne DEPUIS LA DROITE, comme un front (jamais un fondu général).
  *  - force   luminosité de l'ensemble (0,35 au premier plan, 1 après la coupe)
+ *  Essais rapides : --props='{"brouillon":true}' dessine l'aurore à 35 % de sa taille.
  *  - flou    0 = lobes bien dessinés, 1 = simple halo (derrière un texte ou une courbe)
  * Un seul contexte WebGL pour toute la vidéo ; chaque Aurore y dessine puis recopie dans son propre canevas.
  */
@@ -71,7 +72,7 @@ const contexte = (w: number, h: number) => {
   return commun;
 };
 
-export const Aurore: React.FC<Partial<Reglage> & { opacite?: number; echelle?: number; style?: React.CSSProperties }> = ({ t = 0, teinte = 0, force = 1, flou = 0, zoom = 1, dx = 0, dy = 0, opacite = 1, echelle = 1, style }) => {
+export const Aurore: React.FC<Partial<Reglage> & { opacite?: number; echelle?: number; style?: React.CSSProperties }> = ({ t = 0, teinte = 0, force = 1, flou = 0, zoom = 1, dx = 0, dy = 0, opacite = 1, echelle = getInputProps().brouillon ? 0.35 : 1, style }) => {
   const ref = useRef<HTMLCanvasElement>(null), { width, height } = useVideoConfig(), w = Math.round(width * echelle), h = Math.round(height * echelle);
   useLayoutEffect(() => {
     const { c, gl, u } = contexte(w, h);

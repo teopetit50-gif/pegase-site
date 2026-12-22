@@ -2,9 +2,9 @@ import React from "react";
 import { Check, PenLine } from "lucide-react";
 import { AbsoluteFill } from "remotion";
 import { E, IMPRIME, amorti, mix, p, suivre, useF } from "../../kit/theme";
-import { FlouMouvement, Iris, vitesse } from "../../kit/Transitions";
+import { FlouMouvement, vitesse } from "../../kit/Transitions";
 import { FIN_E, ICONE } from "./Acte2";
-import { Arc, Balaye, CHIF, Coche10, lin, mel, T, UI, VOIX } from "./Pieces";
+import { Arc, Balaye, CHIF, Coche10, Iris10, lin, mel, T, UI, VOIX } from "./Pieces";
 
 /* ───────── 552-650 · la banque ───────── */
 const VIRE = FIN_E + 1; /* 553 */
@@ -48,9 +48,9 @@ export const Banque: React.FC = () => {
       ) : null}
       {EV.slice(1, 4).map((e, i) => {
         const q = [598.5, 612.5, 628][i], x = e.x - cx, y = yv(e.v), bas = i === 1;
-        return f > q - 4 ? <div key={i} style={{ position: "absolute", left: x + (bas ? 30 : -14), top: bas ? y + 40 : y - 152, ...UI }}><div style={{ fontSize: 34, fontWeight: 430, color: "#93a0a1" }}><Balaye de={q - 3} duree={9} couleur="#93a0a1" flou={3}>{e.n}</Balaye></div><div style={{ fontSize: 50, fontWeight: 500, letterSpacing: "-0.03em", fontFeatureSettings: CHIF, color: "#fff" }}><Balaye de={q - 1} duree={10} flou={4}>{e.m}</Balaye></div></div> : null;
+        return f > q - 4 ? <div key={i} style={{ position: "absolute", left: x + (bas ? 30 : -14), top: bas ? y + 40 : y - 152, ...UI, opacity: p(x, 20, 190, lin) * (1 - p(f, PAPIER + 1, 4, lin)) }}><div style={{ fontSize: 34, fontWeight: 430, color: "#93a0a1" }}><Balaye de={q - 3} duree={9} couleur="#93a0a1" flou={3}>{e.n}</Balaye></div><div style={{ fontSize: 50, fontWeight: 500, letterSpacing: "-0.03em", fontFeatureSettings: CHIF, color: "#fff" }}><Balaye de={q - 1} duree={10} flou={4}>{e.m}</Balaye></div></div> : null;
       })}
-      <div style={{ ...UI, position: "absolute", left: 176, top: 128, color: "#fff" }}>
+      <div style={{ ...UI, position: "absolute", left: 176, top: 128, color: "#fff", opacity: 1 - p(f, PAPIER + 1, 4, lin) }}>
         <div style={{ fontSize: 44, fontWeight: 460 }}><Balaye de={567} duree={10}>Compte courant</Balaye></div>
         <div style={{ fontSize: 158, fontWeight: 330, letterSpacing: "-0.05em", lineHeight: 1.14, marginLeft: -6, fontFeatureSettings: CHIF, wordSpacing: "-0.08em" }}><Balaye de={570} duree={12} flou={10}>{euros(som)}</Balaye></div>
         <div style={{ fontSize: 38, fontWeight: 430, color: "#8d999a", marginTop: 4 }}><Balaye de={575} duree={11} couleur="#8d999a" flou={4}>Rapproché ligne à ligne</Balaye></div>
@@ -72,10 +72,10 @@ export const Pret: React.FC = () => {
   const f = useF(), d = point(f), a = disque(PAPIER), s = 1 + (f - PAPIER) * 0.0011;
   return (
     <>
-      <Iris de={PAPIER - 1} x={a.x} y={a.y}><AbsoluteFill style={{ background: T.papier }} /></Iris>
-      <AbsoluteFill style={{ background: T.papier, opacity: p(f, PAPIER + 2, 9, lin) }} />
+      <Iris10 de={PAPIER - 1} x={a.x} y={a.y} vite={1.25}><AbsoluteFill style={{ background: T.papier }} /></Iris10>
+      <AbsoluteFill style={{ background: T.papier, opacity: p(f, PAPIER + 9, 3, lin) }} />
       <AbsoluteFill style={{ transform: `scale(${s})` }}>
-        <div style={{ ...VOIX, position: "absolute", left: FX, top: BASE - TP * 0.95, fontSize: TP, lineHeight: 1.2, color: T.encre }}><Balaye de={PAPIER + 5} duree={14} a={GONFLE} dureeSortie={8} couleur={T.encre} teinte={T.turq} flou={12}>Tout est prêt</Balaye></div>
+        <div style={{ ...VOIX, position: "absolute", left: FX, top: BASE - TP * 0.95, fontSize: TP, lineHeight: 1.2, color: T.encre }}><Balaye de={PAPIER + 6} duree={13} a={GONFLE} dureeSortie={8} couleur={T.encre} teinte={T.turq} flou={12}>Tout est prêt</Balaye></div>
         {f < GONFLE ? <FlouMouvement vx={vitesse((q) => point(q).x, f) * 0.6} style={{ position: "absolute", left: d.x - d.c / 2, top: d.y - d.c / 2, width: d.c, height: d.c }}><div style={{ position: "absolute", inset: 0, borderRadius: "50%", background: mel("#f5f7f7", T.encre, p(f, PAPIER, 4, lin)) }} /></FlouMouvement> : null}
       </AbsoluteFill>
     </>
@@ -91,9 +91,10 @@ const ombre = "0 2px 5px rgba(40,34,24,.05), 0 18px 34px -10px rgba(60,50,36,.12
 /* ── les trois documents ── */
 const encre: React.CSSProperties = { ...UI, color: T.encre };
 const Ligne: React.FC<{ a: React.ReactNode; b: React.ReactNode; h?: number; fort?: boolean; doux?: boolean; haut?: boolean }> = ({ a, b, h = 62, fort, doux, haut }) => <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", height: h, borderTop: haut === false ? undefined : "1.5px solid #ecebe7", fontSize: fort ? 34 : 27, fontWeight: fort ? 600 : 440, color: doux ? "#807f7b" : T.encre }}><span>{a}</span><span style={{ fontFeatureSettings: CHIF }}>{b}</span></div>;
+/** Didone à pleins renforcés : à la taille d'affichage, ses déliés disparaissent. */ const PLEIN: React.CSSProperties = { fontVariationSettings: '"opsz" 20' };
 const DocFacture: React.FC = () => (
   <div style={{ ...encre, padding: "54px 52px 0" }}>
-    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}><span style={{ fontFamily: IMPRIME, fontSize: 84, fontWeight: 480, letterSpacing: "-0.02em", lineHeight: 1 }}>Facture</span><span style={{ fontSize: 30, fontWeight: 520 }}>F-2053</span></div>
+    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}><span style={{ fontFamily: IMPRIME, ...PLEIN, fontSize: 84, fontWeight: 500, letterSpacing: "-0.02em", lineHeight: 1 }}>Facture</span><span style={{ fontSize: 30, fontWeight: 520 }}>F-2053</span></div>
     <div style={{ margin: "34px 0 34px", fontSize: 27, color: "#807f7b", lineHeight: 1.42 }}>Client<br /><span style={{ color: T.encre, fontSize: 34, fontWeight: 560 }}>Atelier Bertin</span></div>
     <Ligne a="Câble 2,5 mm², couronne 100 m" b="1 240,00 €" h={74} /><Ligne a="Disjoncteur 16 A" b="480,00 €" h={74} /><Ligne a="Gaine ICTA 20, couronne 100 m" b="360,00 €" h={74} />
     <div style={{ height: 20 }} />
@@ -101,7 +102,7 @@ const DocFacture: React.FC = () => (
   </div>
 );
 const DocBanque: React.FC = () => {
-  const L = 696, H0 = 214, pt = (x: number) => ({ x: (x / 1760) * L, y: ((yx(x) - 600) / 290) * H0 }), d = Array.from({ length: 89 }, (_, i) => pt(i * 20)).map((q, i) => `${i ? "L" : "M"}${q.x.toFixed(1)} ${q.y.toFixed(1)}`).join("");
+  const L = 632, H0 = 214, pt = (x: number) => ({ x: (x / 1760) * L, y: ((yx(x) - 600) / 290) * H0 }), d = Array.from({ length: 89 }, (_, i) => pt(i * 20)).map((q, i) => `${i ? "L" : "M"}${q.x.toFixed(1)} ${q.y.toFixed(1)}`).join("");
   return (
     <div style={{ ...UI, color: "#fff", padding: "48px 52px" }}>
       <div style={{ fontSize: 34, fontWeight: 460 }}>Compte courant</div>
@@ -117,17 +118,16 @@ const DocBanque: React.FC = () => {
   );
 };
 const DocReponse: React.FC = () => (
-  <div style={{ ...encre, padding: "48px 54px" }}>
+  <div style={{ ...encre, padding: "72px 54px" }}>
     <div style={{ fontSize: 27, color: "#807f7b" }}>Réponse à une demande de devis</div>
-    <div style={{ fontFamily: IMPRIME, fontSize: 72, fontWeight: 480, letterSpacing: "-0.02em", lineHeight: 1.1, margin: "14px 0 26px" }}>Vos 40 prises,<br />notre proposition</div>
+    <div style={{ fontFamily: IMPRIME, ...PLEIN, fontSize: 72, fontWeight: 500, letterSpacing: "-0.02em", lineHeight: 1.1, margin: "14px 0 26px" }}>Vos 40 prises,<br />notre proposition</div>
     <div style={{ fontSize: 30, fontWeight: 440, lineHeight: 1.5, color: "#3b3b3d" }}>Bonjour, voici notre proposition<br />pour vos 40 prises.</div>
-    <div style={{ marginTop: 28, paddingLeft: 24, borderLeft: `5px solid ${T.turq}`, fontFamily: IMPRIME, fontStyle: "normal", fontSize: 36, lineHeight: 1.3 }}>« Pouvez-vous me faire<br />un devis pour 40 prises ? »</div>
   </div>
 );
 const PIECES = [
-  { K: DocFacture, x: -748, y: -58, w: 700, h: 868, r: 26, fond: "#ffffff", aplat: "#bfeeea", rot: -1.2 },
-  { K: DocBanque, x: 806, y: -196, w: 800, h: 640, r: 48, fond: "#07090a", aplat: "#0d7f7d", rot: 0.8 },
-  { K: DocReponse, x: 352, y: 486, w: 760, h: 600, r: 26, fond: "#ffffff", aplat: "#d5f4f1", rot: 0.6 },
+  { K: DocFacture, x: -806, y: -52, w: 700, h: 800, r: 26, fond: "#ffffff", aplat: "#bfeeea", rot: -1.2 },
+  { K: DocBanque, x: 782, y: -206, w: 736, h: 632, r: 48, fond: "#07090a", aplat: "#0d7f7d", rot: 0.8 },
+  { K: DocReponse, x: 330, y: 520, w: 760, h: 600, r: 26, fond: "#ffffff", aplat: "#d5f4f1", rot: 0.6 },
 ];
 
 const Curseur10: React.FC<{ x: number; y: number; appui: number; o: number }> = ({ x, y, appui, o }) => (
@@ -155,8 +155,8 @@ export const Fiche: React.FC = () => {
       <AbsoluteFill style={{ transform: `scale(${cam})` }}>
         {/* documents */}
         {PIECES.map((d, k) => {
-          const de = DOCS + k * 2.4, a = RANGE + k * 1.4; if (f < de || f > a + 7) return null;
-          const e = amorti(f, de, 2.6), z = p(f, a, 6.5, E.chute), n = e * (1 - z), c = p(f, de + 4 + k * 1.5, 16, E.jet) * (1 - p(f, a - 5, 5, lin));
+          const de = DOCS + k * 1.9, a = RANGE + k * 1.4; if (f < de || f > a + 7) return null;
+          const e = amorti(f, de, 2.6), z = p(f, a, 6.5, E.chute), n = e * (1 - z), c = p(f, de + 3.5 + k * 0.9, 14, E.jet) * (1 - p(f, a - 5, 5, lin));
           const px = d.x * Math.cos(tour) - d.y * Math.sin(tour), py = d.x * Math.sin(tour) + d.y * Math.cos(tour), masque = c < 1 ? `linear-gradient(100deg,#000 ${c * 140 - 40}%,transparent ${c * 140}%)` : undefined;
           return (
             <FlouMouvement key={k} vx={e < 0.97 ? Math.abs(px) * 0.09 * (1 - e) : z * 34} style={{ position: "absolute", left: 960 + px * n - d.w / 2, top: 540 + py * n - d.h / 2, width: d.w, height: d.h, transform: `rotate(${d.rot * n}deg) scale(${mix(0.55, 1, n)})`, opacity: p(f, de, 1.5, lin) }}>
@@ -169,16 +169,16 @@ export const Fiche: React.FC = () => {
           <div style={{ position: "absolute", inset: 0, borderRadius: r, background: fond, boxShadow: `0 0 0 1.5px rgba(60,50,36,${0.05 * m}), ${ombre}`, overflow: "hidden", opacity: 1 }}>
             {ferme > 0 ? <div style={{ position: "absolute", inset: 0, background: `linear-gradient(215deg,#63e6dd,#0a8f8d)`, opacity: p(f, CLIC + 6, 6, lin) }} /> : null}
             <div style={{ position: "absolute", left: "50%", top: 0, width: LF, height: HF2, marginLeft: -LF / 2, opacity: 1 - contenu }}>
-              <div style={{ ...UI, position: "absolute", left: 50, right: 50, top: 0, height: 122, display: "flex", alignItems: "center", fontSize: 50, fontWeight: 600, letterSpacing: "-0.035em", borderBottom: `2px solid rgba(20,20,20,${0.08 * p(f, GONFLE + 13, 8, lin)})` }}>
-                <Balaye de={GONFLE + 14} duree={11} couleur={T.encre} teinte={T.turq}>Prêt à valider</Balaye>
-                <span style={{ marginLeft: "auto", fontSize: 32, fontWeight: 440, letterSpacing: "-0.02em" }}><Balaye de={GONFLE + 15} duree={9} couleur="#8b8b90" teinte={T.turq} flou={3}>Mardi</Balaye></span>
+              <div style={{ ...UI, position: "absolute", left: 50, right: 50, top: 0, height: 122, display: "flex", alignItems: "center", fontSize: 50, fontWeight: 600, letterSpacing: "-0.035em", borderBottom: `2px solid rgba(20,20,20,${0.08 * p(f, GONFLE + 11, 8, lin)})` }}>
+                <Balaye de={GONFLE + 11} duree={11} couleur={T.encre} teinte={T.turq}>Prêt à valider</Balaye>
+                <span style={{ marginLeft: "auto", fontSize: 32, fontWeight: 440, letterSpacing: "-0.02em" }}><Balaye de={GONFLE + 12} duree={9} couleur="#8b8b90" teinte={T.turq} flou={3}>Mardi</Balaye></span>
               </div>
               {LIGNES.map(([n, a, b], i) => {
-                const q = 713 + i * 4.6, t = p(f, q, 9, lin), o = p(f, GONFLE + 13 + i * 1.5, 5, lin), sv = survol < 0 ? 0 : Math.max(0, 1 - Math.abs(survol - i) * 1.5);
+                const q = 713 + i * 4.6, t = p(f, q, 9, lin), o = p(f, GONFLE + 11 + i * 1.5, 5, lin), sv = survol < 0 ? 0 : Math.max(0, 1 - Math.abs(survol - i) * 1.5);
                 return (
                   <div key={i} style={{ ...UI, position: "absolute", left: 26, right: 26, top: 136 + i * 92, height: 92, borderRadius: 24, background: `rgba(12,179,176,${0.09 * sv})`, padding: "0 24px", display: "flex", alignItems: "center", gap: 26, fontSize: 46, fontWeight: 470, letterSpacing: "-0.034em", opacity: o }}>
                     <span style={{ width: 58, height: 58, display: "grid", placeItems: "center" }}>{t > 0.02 ? <Coche10 t={t} taille={58} /> : <Arc taille={46} couleur={T.turq} epais={3} />}</span>
-                    <span><span style={{ fontWeight: 640, color: T.encre, fontFeatureSettings: CHIF, display: "inline-block", width: 58, textAlign: "right", marginRight: 16 }}><Balaye de={GONFLE + 14 + i * 2} duree={8} couleur={T.encre} teinte={T.turq} flou={4}>{n}</Balaye></span><Balaye de={GONFLE + 15 + i * 2} duree={9} couleur={T.encre} teinte={T.turq} flou={4}>{a}</Balaye><span style={{ whiteSpace: "pre" }}> </span><Balaye de={q + 1} duree={14} couleur={T.encre} teinte={T.turqVif} bande={0.9} flou={4}>{b}</Balaye></span>
+                    <span><span style={{ fontWeight: 640, color: T.encre, fontFeatureSettings: CHIF, display: "inline-block", width: 58, textAlign: "right", marginRight: 16 }}><Balaye de={GONFLE + 12 + i * 2} duree={8} couleur={T.encre} teinte={T.turq} flou={4}>{n}</Balaye></span><Balaye de={GONFLE + 13 + i * 2} duree={9} couleur={T.encre} teinte={T.turq} flou={4}>{a}</Balaye><span style={{ whiteSpace: "pre" }}> </span><Balaye de={q + 1} duree={14} couleur={T.encre} teinte={T.turqVif} bande={0.9} flou={4}>{b}</Balaye></span>
                   </div>
                 );
               })}

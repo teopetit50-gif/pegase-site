@@ -46,7 +46,7 @@ const TACHES = [
   { I: Package, qui: "Dépôt", n: "38", quoi: "articles à vérifier.", h: "08:40", dx: 52 },
 ];
 export const COUPE2 = 135;
-const ARR = [67, 84, 101], HC = 226, PAS = HC + 26;
+const ARR = [67, 84, 101], HC = 212, PAS = HC + 26;
 export const Pile: React.FC = () => {
   const f = useF(), pose = (q: number, k: number) => amorti(q, ARR[k], 4.4);
   const n = (q: number) => pose(q, 0) + pose(q, 1) + pose(q, 2);
@@ -68,7 +68,7 @@ export const Pile: React.FC = () => {
               <div style={{ ...UI, position: "absolute", left: 46, top: 40, display: "flex", alignItems: "center", gap: 15, fontSize: 35, fontWeight: 430, color: blanc > 0 ? mel("#d8cfcb", "#a07c7a", blanc) : "rgba(255,255,255,.66)", opacity: 1 - blanc }}>
                 <c.I size={35} strokeWidth={1.7} /><Balaye de={d + 2} duree={8} couleur={"rgba(255,255,255,.66)"} teinte={T.braise} flou={3}>{c.qui}</Balaye>
               </div>
-              <div style={{ ...UI, position: "absolute", left: 44, top: 98, fontSize: 60, fontWeight: 480, letterSpacing: "-0.03em", color: "#fff", opacity: 1 - blanc }}><Balaye de={d + 4} duree={11} teinte={T.braise} flou={4}><b style={{ fontWeight: 620 }}>{c.n}</b> {c.quoi}</Balaye></div>
+              <div style={{ ...UI, position: "absolute", left: 44, top: 96, fontSize: 60, fontWeight: 480, letterSpacing: "-0.03em", color: "#fff", opacity: 1 - blanc }}><Balaye de={d + 4} duree={11} teinte={T.braise} flou={4}><b style={{ fontWeight: 620 }}>{c.n}</b> {c.quoi}</Balaye></div>
               <div style={{ ...UI, position: "absolute", right: 42, top: 44, fontSize: 28, fontWeight: 430, letterSpacing: 0, color: "rgba(255,255,255,.44)", opacity: (1 - blanc) * p(f, d + 9, 8, lin) }}>{c.h}</div>
             </VerreNuit>
           </FlouMouvement>
@@ -100,8 +100,8 @@ export const Journee: React.FC = () => {
   const fait = p(f, 175, 5, lin) * (1 - p(f, DEMAIN + 2, 3, lin));
   return (
     <AbsoluteFill style={{ transformOrigin: "960px 440px", transform: `scale(${pose * derive})` }}>
-      <div style={{ position: "absolute", left: 960 - L1 / 2, top: 118, width: L1, height: H1, transform: `translateY(${-mt * 420}px) rotate(${mt * -1.5}deg)`, opacity: (1 - part) * (1 - 0.35 * g), filter: g > 0 ? `blur(${g * 13}px)` : undefined }}>
-        <div style={{ position: "absolute", inset: 0, borderRadius: 72, background: fond, boxShadow: `0 0 0 5px ${mel("#f0b3a4", "#8d9293", g)}, 0 0 0 7px rgba(120,20,8,.35), 0 0 70px rgba(255,86,40,${0.34 * (1 - g) + 0.3 * pulse}), 0 50px 100px -30px rgba(0,0,0,.6)` }} />
+      <div style={{ position: "absolute", left: 960 - L1 / 2, top: 132, width: L1, height: H1, transform: `translateY(${-mt * 420}px) rotate(${mt * -1.5}deg)`, opacity: (1 - part) * (1 - 0.35 * g), filter: g > 0 ? `blur(${g * 13}px)` : undefined }}>
+        <div style={{ position: "absolute", inset: 0, borderRadius: 72, background: fond, boxShadow: `inset 0 0 0 3px ${mel("#f7cdc4", "#a4a9aa", g)}, 0 0 0 4px ${mel("#ec9d8b", "#8d9293", g)}, 0 0 0 6.5px rgba(150,34,14,.55), 0 0 70px rgba(255,86,40,${0.34 * (1 - g) + 0.3 * pulse}), 0 50px 100px -30px rgba(0,0,0,.6)` }} />
         <div style={{ position: "absolute", inset: 0, opacity: 1 - 0.85 * p(f, FERME, 6, lin) }}>
           <div style={{ ...UI, position: "absolute", left: 78, top: 56, fontSize: 62, fontWeight: 460, letterSpacing: "-0.03em", color: "#9c706d" }}>
             <Roule de={DEMAIN} duree={9} h={78} avant="Lundi" apres="Mardi" />
@@ -122,12 +122,12 @@ export const Journee: React.FC = () => {
         </div>
         {f >= 143 && pf < 1 ? (
           <FlouMouvement vy={pm < 1 ? 60 * (1 - pm) : 0} style={{ position: "absolute", left: px, top: py, width: 398, height: 120, transform: `rotate(${(1 - amorti(f, 143, 3)) * -9}deg) scale(${(1 - pf * 0.86) * (1 + 0.06 * pulse)}, ${1 - pf * 0.6})`, opacity: 1 - p(f, FERME + 3, 2, lin) }}>
-            <div style={{ position: "absolute", inset: 0, borderRadius: 60, background: `linear-gradient(100deg,${mel("#8c1606", "#7a4a44", fait)} 0%,${mel("#cf2a0c", "#8d5a53", fait)} 62%,${mel("#e4461a", "#9c675e", fait)} 100%)`, boxShadow: `0 0 0 4px ${mel("#ffb08a", "#d9b3aa", fait)}, 0 0 ${26 + 46 * pulse}px rgba(255,92,40,${0.55 * (1 - fait) + 0.4 * pulse}), 0 26px 44px -12px rgba(110,16,4,.5), inset 0 2px 0 rgba(255,220,190,.38)` }} />
-            <div style={{ ...UI, position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", gap: 20, fontSize: 48, fontWeight: 500, color: "#fff", opacity: (1 - pf * 2) * (1 - 0.35 * fait) }}><CircleAlert size={52} strokeWidth={1.9} color="#ffd2b8" />À faire</div>
+            <div style={{ position: "absolute", inset: 0, borderRadius: 60, background: `radial-gradient(90% 160% at 4% 108%,rgba(255,118,72,${0.5 * (1 - fait)}) 0%,transparent 46%),linear-gradient(98deg,${mel("#7c1204", "#744540", fait)} 0%,${mel("#b3240c", "#8d5a53", fait)} 55%,${mel("#d9421c", "#9c675e", fait)} 100%)`, boxShadow: `0 0 0 4px ${mel("#ffb08a", "#d9b3aa", fait)}, 0 0 ${26 + 46 * pulse}px rgba(255,92,40,${0.55 * (1 - fait) + 0.4 * pulse}), 0 26px 44px -12px rgba(110,16,4,.5), inset 0 2px 0 rgba(255,220,190,.38)` }} />
+            <div style={{ ...UI, position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", gap: 20, fontSize: 48, fontWeight: 500, color: "#fff", opacity: (1 - pf * 2) * (1 - 0.35 * fait) }}><CircleAlert size={52} strokeWidth={1.9} color={mel("#ff9d76", "#ffd2b8", fait)} />À faire</div>
           </FlouMouvement>
         ) : null}
       </div>
-      <div style={{ ...VOIX, position: "absolute", left: 0, right: 0, top: 790, textAlign: "center", fontSize: 128, color: "#fff", filter: halo(0.75) }}>
+      <div style={{ ...VOIX, position: "absolute", left: 0, right: 0, top: 800, textAlign: "center", fontSize: 128, color: "#fff", filter: halo(0.75) }}>
         <Balaye de={180} duree={17} a={FERME - 2} dureeSortie={9} teinte={T.braise} flou={8}>Et demain, il recommence.</Balaye>
       </div>
     </AbsoluteFill>

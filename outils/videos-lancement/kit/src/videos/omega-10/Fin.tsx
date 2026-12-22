@@ -2,20 +2,19 @@ import React from "react";
 import { ArrowRight } from "lucide-react";
 import { AbsoluteFill, Img, random, staticFile } from "remotion";
 import { amorti, E, mix, p, useF } from "../../kit/theme";
-import { Iris } from "../../kit/Transitions";
 import { NUIT } from "./Acte3";
-import { Balaye, Coche10, halo, lin, T, UI, VerreNuit, VOIX } from "./Pieces";
+import { Balaye, Coche10, halo, Iris10, lin, T, UI, VerreNuit, VOIX } from "./Pieces";
 
 /* ───────── 872-975 · « Du travail en moins. Pour tout le monde. » ───────── */
 /** Une tâche par équipe. z : profondeur (1 = net). `t` : image où elle se coche, puis elle s'efface. */
 const EQUIPES = [
   { n: "12", quoi: "factures à saisir", qui: "Comptabilité", x: 404, y: 190, z: 1, t: 886 },
-  { n: "38", quoi: "articles à vérifier", qui: "Dépôt", x: 1462, y: 890, z: 1.12, t: 895 },
-  { n: "8", quoi: "messages à traiter", qui: "Clients", x: 1512, y: 204, z: 0.88, t: 901 },
-  { n: "6", quoi: "relances à écrire", qui: "Commerce", x: 484, y: 906, z: 0.94, t: 907 },
-  { n: "14", quoi: "factures à payer", qui: "Achats", x: 962, y: 112, z: 0.66, t: 912 },
-  { n: "3", quoi: "demandes à lire", qui: "Accueil", x: 958, y: 1000, z: 0.68, t: 917 },
-  { n: "3", quoi: "virements à rapprocher", qui: "Trésorerie", x: 1846, y: 716, z: 0.6, t: 922 },
+  { n: "38", quoi: "articles à vérifier", qui: "Dépôt", x: 1424, y: 906, z: 1.12, t: 892 },
+  { n: "8", quoi: "messages à traiter", qui: "Clients", x: 1512, y: 204, z: 0.88, t: 896 },
+  { n: "6", quoi: "relances à écrire", qui: "Commerce", x: 470, y: 900, z: 0.94, t: 901 },
+  { n: "14", quoi: "factures à payer", qui: "Achats", x: 962, y: 112, z: 0.66, t: 907 },
+  { n: "3", quoi: "demandes à lire", qui: "Accueil", x: 856, y: 736, z: 0.68, t: 899 },
+  { n: "3", quoi: "virements à rapprocher", qui: "Trésorerie", x: 1664, y: 742, z: 0.6, t: 904 },
 ];
 const LE = 610, HE = 152;
 /** Montée d'une carte, décalage vertical compris : la coche volante s'en sert pour se poser juste. */
@@ -83,7 +82,7 @@ export const Signature: React.FC = () => {
 /** Le trou s'ouvre depuis la coche et ramène la nuit. La coche reste un instant devant, puis se pose sur la première tâche. */
 export const Trou: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const f = useF();
-  return f < NUIT + 24 ? <Iris de={NUIT} x={960} y={540}>{children}</Iris> : <>{children}</>;
+  return f < NUIT + 24 ? <Iris10 de={NUIT} x={960} y={540}>{children}</Iris10> : <>{children}</>;
 };
 export const CocheVole: React.FC = () => {
   const f = useF(), t = p(f, NUIT, 13, E.recul), e = EQUIPES[0];

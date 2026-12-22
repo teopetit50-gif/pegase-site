@@ -1,5 +1,6 @@
 import React from "react";
-import { E, INTER, LUMIERE, mix, ms, p, useF } from "../../kit/theme";
+import { AbsoluteFill } from "remotion";
+import { amorti, E, INTER, LUMIERE, mix, ms, p, useF } from "../../kit/theme";
 
 /** Les couleurs relevées sur la référence 10. */
 export const T = { turq: "#0cb3b0", turqVif: "#3fe3dd", turqClair: "#8ff2ee", braise: "#ff5a26", rouge: "#c01e05", rose: "#fde0e0", encre: "#0b0b0c", papier: "#f9f8f6", gris: "#8b8b90", nuit: "#030506" };
@@ -37,6 +38,15 @@ const CRENAGE: Record<string, number> = { Vo: -0.11, re: -0.01, ga: -0.02, vo: -
 export const Lettres: React.FC<{ texte: string; taille: number; pose: (i: number, n: number, ch: string) => React.CSSProperties; style?: React.CSSProperties }> = ({ texte, taille, pose, style }) => {
   const L = [...texte];
   return <div style={{ ...VOIX, fontSize: taille, ...style }}>{L.map((ch, i) => <span key={i} style={{ display: "inline-block", whiteSpace: "pre", marginRight: `${CRENAGE[ch + (L[i + 1] ?? "")] ?? 0}em`, ...pose(i, L.length, ch) }}>{ch}</span>)}</div>;
+};
+
+/** Le trou qui s'ouvre, réglé sur la référence : cœur plein tout de suite, bord flou étroit (le kit laisse un voile gris sur tout le cadre), plein écran en 500 ms. `vite` : multiplie le rayon. */
+export const Iris10: React.FC<{ de: number; x?: number; y?: number; vite?: number; children: React.ReactNode }> = ({ de, x = 960, y = 540, vite = 1, children }) => {
+  const f = useF(), t = f - de;
+  if (t <= 0) return null;
+  const R = vite * (500 * amorti(f, de, 1.3) + 46 * t + 760 * (t / 17) ** 3), s = (k: number, a: number) => `rgba(0,0,0,${a}) ${(R * k).toFixed(1)}px`;
+  const g = `radial-gradient(circle at ${x}px ${y}px, ${[s(0, 1), s(0.66, 1), s(0.76, 0.94), s(0.86, 0.78), s(0.96, 0.54), s(1.06, 0.28), s(1.17, 0.09), s(1.3, 0)].join(",")})`;
+  return <AbsoluteFill style={{ opacity: p(f, de, 1.5, (q) => q), ...(R < 2300 ? { maskImage: g, WebkitMaskImage: g } : {}) }}>{children}</AbsoluteFill>;
 };
 
 /** VERRE sur l'aurore : le fond est déjà flou, un voile suffit. Double filet intérieur, bas ombré, reflet qui suit la lumière (en haut à droite). `v` : opacité du voile. */
