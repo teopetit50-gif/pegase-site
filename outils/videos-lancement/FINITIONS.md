@@ -8,8 +8,18 @@ Teo, devant le store du film 10 et les panneaux du film 3 : « j'ai l'impression
 2. **Une lumière d'une seule teinte** sur presque blanc (#fafcfc) : voiles bleus très flous (`Lumiere`), marée qui monte du bas (`Maree`), brume qui porte la phrase blanche (`Brume`). Jamais un fond blanc nu derrière une interface, sauf pour un tableau ou une notification seuls.
 3. **Une chose sort du plan** : la ligne bleue dépasse du tableau de 80 px de chaque côté (`Tableau sortie`), le gros bouton et ses ondes (`GrosBouton`), le lien en verre.
 4. **Le paysage est net et clair**, ciel cyan, collines à perte de vue (`decor/vallee.py`) ; l'interface s'y pose dans une fenêtre à bord de verre (`FenetreOmega`, `Depoli`).
-5. **Un mot en bleu par phrase**, Geist 600, 92 à 112 px, interlettrage -0,045.
+5. **Un mot en bleu par phrase**, Geist 600, 76 à 90 px (Teo a trouvé 92 à 112 « un tout petit peu trop gros »), interlettrage -0,045.
 6. **Des ombres froides et larges**, presque invisibles au bord (`RELIEF`).
+
+**Le mouvement (`kit/src/kit/Mouvement.tsx`, film complet dans `Presentation.tsx`, son dans `outils/son-presentation.json`).** Relevé image par image sur Commas, à 30 i/s, sur ses vingt-huit changements de plan :
+
+- **Avant la coupe, tout le plan accélère pendant 8 à 11 images** (`part`, ou `fin` et `vers` de `Entree`), dans une seule direction. **Le plan suivant repart dans le même sens** et freine (`freine` : 63 % du chemin en 4 images), puis dérive à peine. On ne coupe jamais sur un plan arrêté, et on ne fond jamais au blanc entre deux plans.
+- **Le meilleur passage : un élément du plan devient le plan suivant.** La caméra plonge dessus et on coupe dedans (`Plongee`) : la ligne F-2048 du tableau devient la carte du paiement, le bouton « Payer » du tableau devient le gros bouton. Une main va d'abord se poser dessus.
+- **Entre deux écrans du même genre, un coup de caméra** : l'un file à gauche, l'autre arrive de droite, flou dans le sens du mouvement seulement (`File`).
+- **Flou** : Commas reste net à ses coupes ; les vidéos déjà faites pour Omega (`public/formation/bienvenue.mp4`, celles que Teo donne en exemple pour les passages) floutent au pic de vitesse. On floute les trois dernières images des plongées et des coups de caméra, rien d'autre.
+- **Quand le décor est le même des deux côtés, il ne saute pas** : le paysage finit le plan 9 au cadrage exact où le plan 10 commence, seule la carte s'envole. La marée du plan 4 monte déjà sous le panneau du plan 3.
+- Les mots montent un par un, pâles puis pleins (`Dit`). Un panneau se remplit de lumière avant d'être plein de chiffres (`Remplit`). Les montants finissent de monter (`monte`).
+- Contrôle : douze images autour de chaque coupe, la référence et nous, avant tout rendu complet.
 
 Méthode : choisir une de ses vidéos, extraire une image par plan, écrire l'instant dans le code, monter nos images à droite des siennes, corriger, puis seulement montrer. Tout ce qu'on affiche est à nous : aucun texte, image, logo ou son repris.
 

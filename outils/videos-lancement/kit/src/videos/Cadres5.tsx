@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { Banknote, BookOpen, Calculator, Check, FolderOpen, Landmark, LucideIcon, Package, ReceiptText, Ruler, ShoppingCart, Stamp, Store, Tags, Truck, Warehouse } from "lucide-react";
-import { MORCEAUX } from "../kit/symbole";
+import { MORCEAUX } from "../kit/morceaux";
 import { AvecCharte, GEIST, MONO, Plan } from "../kit/theme";
 
 /**
