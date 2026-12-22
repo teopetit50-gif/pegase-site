@@ -73,6 +73,19 @@ Leurs gestes, à maîtriser :
 
 **Une image qui ne fait pas professionnelle se jette.** Un décor 3D qui a l'air d'un jouet, un objet naïf, une métaphore au premier degré (deux panneaux routiers « garder » ou « remplacer », par exemple) : on trouve autre chose. Pour les décors, au choix : une photo libre de droits (Poly Haven CC0, licences Unsplash ou Pexels ; ni personne ni marque ; source notée dans `sources.md`), souvent plus crédible, ou une 3D Blender si elle tient vraiment le plein écran.
 
+## Ce que Teo aime : clair, fini, posé
+
+> « C'est pas que la couleur, c'est aussi le niveau de finition. Mais oui, le clair est mieux, ça c'est sûr et certain. Les autres sont trop un petit peu jeux vidéo. Elle fait plus pro, posé. » (22/12, à propos de Dayflow)
+
+Le détail, chiffré, et le tri en huit questions sont dans `recherche/gout-de-teo.md`. Pour **toutes** les vidéos :
+
+- **Clair.** Fond clair, ou scène dans une belle lumière. Pas de noir avec une lueur, pas de néon. Une scène de soir ou de nuit reste lumineuse, courte, et mène vers le jour.
+- **Fini.** Des objets qui ont une épaisseur et une ombre douce ; de vraies lignes de travail, lisibles en entier. Pas de contours, de pointillés, de grilles, de globes, d'icônes en orbite.
+- **Posé.** Un seul geste à la fois, long, qui ralentit avant de se poser. Du vide autour de l'objet. Une seule teinte franche, pour le bouton ou le chiffre.
+- **La question qui tranche** : une banque ou un cabinet sérieux signerait-il cette image arrêtée ?
+
+Vidéos 1 à 5 : la direction artistique de playbook-gtm.com ne change pas, Teo l'adore. Mais on n'en garde que le côté clair et soigné : les mots en pixels et la trame restent un détail, jamais la matière d'un plan ; pas de tableau de bord noir.
+
 ## Règle n° 2 bis : les transitions, à la milliseconde
 
 > « Les transitions, la manière de faire n'était pas bonne du tout. Il faut découper milliseconde par milliseconde. En général tu te trompes, ou alors les trucs n'apparaissent pas de la même manière que dans les vidéos qu'eux font. »
