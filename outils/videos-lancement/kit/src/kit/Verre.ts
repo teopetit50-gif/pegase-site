@@ -96,7 +96,7 @@ void main(){ float x=u.x,y=u.y; vec3 c=p0; c=mix(c,p1,smoothstep(.95,0.,length((
   float s=g(u); c=mix(c, mix(c*vec3(.945,.948,.968), 1.-(1.-c)*(1.-sC*.38), s), lum);
   if(ph.w>0.){ vec2 v=vec2(u.x,1.-u.y); vec2 p=ph.xy+(v-.5)/ph.z; vec3 k; float l=phb.y; vec4 c1=vec4(.507,.4854,.757,.7354), c2=vec4(.60075,.57915,.66325,.64165);
     k=textureLod(f0,p,max(0.,l)).rgb; vec2 m1=min(p-c1.xy,c1.zw-p), m2=min(p-c2.xy,c2.zw-p); float a1=smoothstep(.0,.012,min(m1.x,m1.y))*smoothstep(1.02,1.5,ph.z), a2=smoothstep(.0,.004,min(m2.x,m2.y))*smoothstep(4.,7.,ph.z); if(a1>0.) k=mix(k,prend(f1,p,c1,0.).rgb,a1); if(a2>0.) k=mix(k,prend(f2,p,c2,0.).rgb,a2);
-    vec3 r=mix(textureLod(j0,p,0.).rgb,textureLod(j1,p,0.).rgb,k01)*3.; vec3 kl=pow(k,vec3(2.2))*pow(r,vec3(2.2)); k=pow(min(kl/(1.+max(kl-.75,0.)*.6),1.),vec3(1./2.2)); k=mix(k,vec3(1.,.992,.984),phb.x); c=mix(c,k,ph.w); }
+    /* cartes de lumière, en logarithme : de 0,3 à 1,9 */ vec3 r=exp2(mix(textureLod(j0,p,0.).rgb,textureLod(j1,p,0.).rgb,k01)*2.7-1.75); vec3 kl=pow(k,vec3(2.2))*pow(r,vec3(2.2)); k=pow(min(kl/(1.+max(kl-.75,0.)*.6),1.),vec3(1./2.2)); k=mix(k,vec3(1.,.992,.984),phb.x); c=mix(c,k,ph.w); }
   if(ph2.w>0.){ vec2 v=vec2(u.x,1.-u.y); vec3 k=textureLod(f3, ph2.xy+(v-.5)/ph2.z, phb.z).rgb; c=mix(c,k,ph2.w); }
   o=vec4(c,1.); }`;
 const COPIE = `#version 300 es

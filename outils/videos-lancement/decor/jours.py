@@ -1,5 +1,5 @@
 """Prépare la photo du bureau pour la vidéo : la vue large et ses deux gros plans en webp, puis les cartes d'éclairage (chaque position du feuillage divisée par celle de la photo).
-usage : python3 jours.py <dossier des rendus> [k0.png k1.png ...]   (p0, p1, p2 et kref attendus dans le dossier)"""
+usage : python3 jours.py <dossier des rendus> [k0.png k1.png ...]   (p0, p1 et p2 attendus dans le dossier)"""
 import sys, os
 import numpy as np
 from PIL import Image
@@ -13,13 +13,13 @@ L = 1152; H = L * 9 // 16; G = np.asarray(lis("p0.png").resize((L, H), 3)).astyp
 def guide(r, k=7, e=6e-4):
     m = lambda x: U(x, k); a = (m(g * r) - m(g) * m(r)) / (m(g * g) - m(g) ** 2 + e); b = m(r) - a * m(g); return m(a) * g + m(b)
 prend = lambda n: np.asarray(lis(n).resize((L, H), 3)).astype(np.float64) + 6
-ref = prend("kref.png")
-# la lumière suit les bords au plus près ; là où elle arrive, sa couleur reste large et retenue : sinon l'ombre éclaircie se tache de jaune
-y = lambda a: a @ [.3, .6, .1]
+ref = prend("kref.png" if os.path.exists(f"{R}/kref.png") else "k9.png")  # la photo est prise au neuvième éclairage, juste avant le plongeon
+# une carte par position, en logarithme (de 0,3 à 1,9), sans perte : l'enduit reste lisse, sans bandes ni irisations.
+# Sur le mur et le papier, la couleur suit la clarté selon une loi mesurée sur ces rendus (le soleil réchauffe, l'ombre refroidit) ; les matières colorées gardent leur mesure exacte.
+y = lambda a: a @ [.3, .6, .1]; LOI = [.82, 1.08, 1.16]; vif = lambda a: (a.max(-1) - a.min(-1)) / a.max(-1)
 for i, n in enumerate(ks):
-    a = prend(n); clair = guide(median_filter(y(a) / y(ref), 5)); clair = np.where(clair > 1.7, 1.7 + (clair - 1.7) / (1 + (clair - 1.7) * .9), clair)
-    large = np.stack([gaussian_filter(a[..., c], 14) / gaussian_filter(ref[..., c], 14) for c in range(3)], -1); large = (large / y(large)[..., None]) ** .45
-    juste = np.stack([guide(median_filter(a[..., c] / ref[..., c], 5)) for c in range(3)], -1); juste = juste / np.maximum(y(juste), .02)[..., None]
-    w = np.clip((gaussian_filter(clair, 5) - .95) / .4, 0, 1)[..., None]; teinte = juste * (1 - w) + large * w  # l'ombre qui gagne garde sa vraie couleur
-    r = clair[..., None] * teinte; Image.fromarray((np.clip(r / 3, 0, 1) * 255).round().astype(np.uint8)).save(f"{O}/jour{i}.webp", quality=97, method=5)
+    a = prend(n); clair = guide(median_filter(y(a) / y(ref), 5)); s = gaussian_filter(np.maximum(vif(a), vif(ref)), 2); m = np.clip((s - .2) / .14, 0, 1); m = (m * m * (3 - 2 * m))[..., None]
+    loi = np.stack([clair ** p for p in LOI], -1); juste = np.stack([guide(median_filter(a[..., c] / ref[..., c], 5)) for c in range(3)], -1)
+    v = (np.log2(np.clip(loi * (1 - m) + juste * m, .3, 1.9)) + 1.75) / 2.7
+    Image.fromarray((np.clip(v, 0, 1) * 255).round().astype(np.uint8)).save(f"{O}/jour{i}.webp", lossless=True, method=6)
 print(len(ks), "éclairages")
