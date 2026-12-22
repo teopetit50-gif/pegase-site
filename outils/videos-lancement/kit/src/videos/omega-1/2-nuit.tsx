@@ -137,7 +137,7 @@ const Reponse: React.FC = () => {
 };
 /** Le blanc de la réponse s'étend jusqu'aux bords : il devient le papier du plan clé, dont la phrase s'écrit déjà dedans. */
 export const boitePapier = (t: number) => { const u = pr(t, T.blanc, T.blanc + 0.4, (x) => x * x * (3 - 2 * x) * 0.6 + (1 - (1 - x) ** 3) * 0.4), v = vueRep(T.blanc);
-  return { u, ...entreB({ x: v.x + CO.x * v.s, y: v.y + CO.y * v.s, w: CO.w * v.s, h: CO.h * v.s, r: CO.r * v.s }, { x: -40, y: -40, w: 2000, h: 1160, r: 0 }, u) }; };
+  return { u, ...entreB({ x: v.x + CO.x * v.s, y: v.y + CO.y * v.s, w: CO.w * v.s, h: CO.h * v.s, r: CO.r * v.s }, { x: -40, y: -40, w: 2000, h: 1160, r: 40 }, u) }; };
 export const VersPapier: React.FC = () => {
   const t = useT(), { u, ...b } = boitePapier(t); if (u <= 0 || u >= 1) return null;
   return <div style={{ ...pose(b), background: melange("#ffffff", "#f4f2ef", u), opacity: pr(t, T.blanc, T.blanc + 0.12, lin), boxShadow: `0 40px 90px -20px rgba(8,22,44,${0.4 * (1 - u)})` }} />;
