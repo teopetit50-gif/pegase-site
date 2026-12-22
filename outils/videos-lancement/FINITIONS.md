@@ -27,7 +27,7 @@ Ce qu'elles ajoutent à l'étalon :
 
 Pas pour nous : la personne filmée (Spark), la mascotte et les photos de produits (Holo).
 
-**Densité.** Le plafond de 3,0 par image venait de Dayflow seul ; la référence 5 de Teo mesure 4,2. Pour les films 1 à 5 : 4,2 au plus par image, 20 % de calme au moins, 4 grands gestes au plus par 10 s. Pour le film 6, le plafond de 3,0 reste.
+**Densité : ne plus s'en servir pour juger une image, sauf pour le film 6.** Mesuré à taille égale, l'indice de `outils/densite.py` va de 1,0 à 14,8 sur dix-huit images des cinq exemples de Teo, et un logo seul sur blanc fait 4,3 : il réagit aux grandes lettres noires, pas au désordre. Le plafond de 3,0 venait de Dayflow seul. À l'œil : une carte, une phrase. L'outil reste utile sur un film entier, pour l'agitation (la référence 5 : 21 % de calme et 3,8 grands gestes par 10 s ; Dayflow : 40 % et 3,1).
 
 **Contrôle avant de montrer quoi que ce soit :** coller l'image à droite d'une image d'exemple, à la même taille. Si quelqu'un qui ne sait rien devine laquelle vient d'un autre film, on recommence. Les planches passent d'abord par la session qui coordonne ; aucune session n'en envoie à Teo.
 
