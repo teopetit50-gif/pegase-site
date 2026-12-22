@@ -9,3 +9,5 @@
 | Musique et bruitages | Synthèse par `outils/son.py` à partir de `son/4.json` | À nous |
 
 Aucune image, aucun son et aucun texte ne vient d'une vidéo de référence.
+
+Le fichier son n'est pas versionné (8 Mo). Pour le refaire, depuis `kit/` : `python3 ../outils/son.py ../son/4.json /tmp/4.wav && ffmpeg -i /tmp/4.wav -af volume=-1.4dB ../son/4.wav`.
