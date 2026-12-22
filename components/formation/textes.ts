@@ -5,8 +5,8 @@
    ou bien sur Omega […] réfléchis ». Puis : « c'est des formations qui
    ne seront pas sur place […] c'est une formation vidéo ». Les vidéos
    seront tournées face caméra, l'écran enregistré en même temps ; en
-   attendant, chaque case joue un extrait de 3 secondes (« on s'en fout,
-   c'est juste pour montrer que c'est à cet endroit-là qu'il y aura une
+   attendant, chaque geste joue un court extrait à la place de sa vidéo
+   (« c'est juste pour montrer que c'est à cet endroit-là qu'il y aura une
    vidéo »). Textes validés par Teo dans la conversation du 21/12.
 
    D'où vient ce qui est dit :
@@ -35,18 +35,26 @@
    de la page Formation ». Si une phrase de la page change, elle change
    aussi dans le film.
 
-   LES VIDÉOS PAR RÔLE. Chaque case lit `VIDEO_PROVISOIRE`. Le jour où une vidéo
-   est tournée, mettre son fichier dans `video` (et son affiche dans
-   `affiche`) sur la ligne du geste : rien d'autre ne change.
+   LES VIDÉOS PAR RÔLE. Chaque geste a son extrait muet de 4 secondes
+   (public/formation/gestes/<id>.mp4 et .jpg, en anglais dans gestes/en),
+   fabriqué par le même atelier que le film (gestes.mjs) avec des données
+   d'exemple. Le jour où une vidéo est tournée, remplacer le fichier du
+   geste : rien d'autre ne change.
    ══════════════════════════════════════════════════════════════════════ */
 
 export const NOM = "Formation";
 export const CHEMIN = "/formation";
 export const RESERVER = "/reserver-un-audit";
 
-export const VIDEO_PROVISOIRE = { video: "/formation/case-video.mp4", affiche: "/formation/case-video.jpg" };
+/* Le dossier des extraits, un par geste. */
+export const EXTRAITS = {
+  // en:retirer-debut
+  dossier: "/formation/gestes",
+  // en:retirer-fin
+  // en:ajouter dossier: "/formation/gestes/en",
+};
 
-export type Geste = { titre: string; video?: string; affiche?: string };
+export type Geste = { id: string; titre: string };
 export type Role = { id: string; nom: string; texte: string; gestes: Geste[] };
 
 export const META = {
@@ -84,13 +92,43 @@ export const REFLEXE = {
   titre: "Omega prépare.",
   suite: "Vous décidez.",
   chapo: "C'est la première chose que nos vidéos apprennent, quel que soit le poste.",
-  jauge: { omega: "Omega", vous: "Vous" },
-  /* `omega` : la part de la barre tenue par Omega, un dessin et non une mesure */
   cartes: [
-    { titre: "Il fait seul ce qui se calcule.", texte: "La TVA, l'équilibre des écritures, le tri des mails.", omega: 100 },
-    { titre: "Il propose ce qui demande un jugement.", texte: "Un rapprochement, une écriture d'achat, une réponse.", omega: 62 },
-    { titre: "Vous décidez de ce qui engage l'entreprise.", texte: "Une facture, un paiement, un envoi.", omega: 22 },
+    { titre: "Il fait seul ce qui se calcule.", texte: "La TVA, l'équilibre des écritures, le tri des mails." },
+    { titre: "Il propose ce qui demande un jugement.", texte: "Un rapprochement, une écriture d'achat, une réponse." },
+    { titre: "Vous décidez de ce qui engage l'entreprise.", texte: "Une facture, un paiement, un envoi." },
   ],
+  /* La facture qui se prépare sous les yeux : données d'exemple, les mêmes
+     clients inventés que dans le film. 680 + 390 = 1 070 ; TVA 214 ; total 1 284. */
+  facture: {
+    exemple: "Exemple",
+    nom: "Facture",
+    numero: "FAC-0421",
+    client: "Atelier des Tilleuls",
+    sous: "Pose et raccordement",
+    echeance: "Échéance le 15 janvier",
+    total: "1 284,00 €",
+    lignes: [
+      { nom: "Pose et raccordement", montant: "680,00 €" },
+      { nom: "Fournitures", montant: "390,00 €" },
+      { nom: "TVA 20 %", montant: "214,00 €" },
+    ],
+    jalons: ["Omega calcule", "Omega propose", "Vous décidez"],
+    etats: [
+      { pastille: "Calcul en cours", pied: "Omega calcule la TVA et le total." },
+      { pastille: "À valider", pied: "La facture est prête. Rien n'est parti." },
+      { pastille: "Validée par vous", pied: "La facture part chez votre client." },
+    ],
+    bouton: "Valider",
+    fait: "Validée",
+  },
+  journal: {
+    titre: "Préparé par Omega",
+    lignes: [
+      { nom: "Tri des mails", detail: "Rangés par client", etat: "Fait", ton: "vert" },
+      { nom: "TVA de novembre", detail: "Calculée et contrôlée", etat: "Fait", ton: "vert" },
+      { nom: "Virement Serres du Vallon", detail: "Rapprochement proposé", etat: "À vérifier", ton: "ambre" },
+    ],
+  },
 };
 
 export const VIDEOS = {
@@ -98,23 +136,22 @@ export const VIDEOS = {
   titre: "Chaque geste a sa vidéo.",
   chapo:
     "Courtes, filmées par notre équipe, écran à l'appui. Elles sont dans votre ERX, à côté de l'écran qu'elles expliquent.",
-  onglets: "Les vidéos, par rôle",
   roles: [
     {
       id: "tous",
       nom: "Tout le monde",
       texte: "Chaque personne commence par là.",
-      gestes: [{ titre: "Votre première connexion" }, { titre: "Importer un fichier" }, { titre: "Inviter un collègue" }],
+      gestes: [{ id: "connexion", titre: "Votre première connexion" }, { id: "importer", titre: "Importer un fichier" }, { id: "inviter", titre: "Inviter un collègue" }],
     },
     {
       id: "dirigeant",
       nom: "Dirigeant",
       texte: "Les décisions qui engagent l'entreprise.",
       gestes: [
-        { titre: "Valider un paiement" },
-        { titre: "Décider de ce qu'Omega vous propose" },
-        { titre: "Ouvrir ou couper notre accès" },
-        { titre: "Confirmer un changement de coordonnées bancaires" },
+        { id: "paiement", titre: "Valider un paiement" },
+        { id: "decider", titre: "Décider de ce qu'Omega vous propose" },
+        { id: "acces", titre: "Ouvrir ou couper notre accès" },
+        { id: "coordonnees", titre: "Confirmer un changement de coordonnées bancaires" },
       ],
     },
     {
@@ -125,10 +162,10 @@ export const VIDEOS = {
       // en:ajouter nom: "Bookkeeper",
       texte: "La banque, les achats, les écritures, les relances du jour.",
       gestes: [
-        { titre: "Rapprocher la banque" },
-        { titre: "Valider une facture fournisseur" },
-        { titre: "Faire partir les relances du jour" },
-        { titre: "Préparer la déclaration de TVA" },
+        { id: "banque", titre: "Rapprocher la banque" },
+        { id: "fournisseur", titre: "Valider une facture fournisseur" },
+        { id: "relances", titre: "Faire partir les relances du jour" },
+        { id: "tva", titre: "Préparer la déclaration de TVA" },
       ],
     },
     {
@@ -136,9 +173,9 @@ export const VIDEOS = {
       nom: "Commercial",
       texte: "Les devis, les factures, le suivi des clients, les situations de chantier.",
       gestes: [
-        { titre: "Préparer un devis" },
-        { titre: "Établir une situation de chantier" },
-        { titre: "Répondre à un mail préparé" },
+        { id: "devis", titre: "Préparer un devis" },
+        { id: "situation", titre: "Établir une situation de chantier" },
+        { id: "mail", titre: "Répondre à un mail préparé" },
       ],
     },
     {
@@ -146,16 +183,16 @@ export const VIDEOS = {
       nom: "Expert-comptable",
       texte: "La lecture des comptes, les écritures d'inventaire, l'export vers son logiciel.",
       gestes: [
-        { titre: "Lire les comptes du dossier" },
-        { titre: "Passer les écritures d'inventaire" },
-        { titre: "Exporter vers son logiciel" },
+        { id: "comptes", titre: "Lire les comptes du dossier" },
+        { id: "inventaire", titre: "Passer les écritures d'inventaire" },
+        { id: "exporter", titre: "Exporter vers son logiciel" },
       ],
     },
     {
       id: "technicien",
       nom: "Technicien",
       texte: "Ses bons d'intervention, sur son téléphone.",
-      gestes: [{ titre: "Remplir un bon d'intervention" }],
+      gestes: [{ id: "bon", titre: "Remplir un bon d'intervention" }],
     },
   ] satisfies Role[],
 };
@@ -178,6 +215,45 @@ export const ETAPES = {
     },
     { titre: "Chaque nouveauté arrive avec sa vidéo.", texte: "Quand l'ERX évolue, la vidéo suit." },
   ],
+  /* Ce que chaque étape laisse à l'écran, dans le même ordre. */
+  ecrans: {
+    dossier: {
+      titre: "Votre dossier",
+      lignes: ["Données reprises", "Banque connectée", "Réglages faits"],
+      etat: "Fait",
+    },
+    regles: {
+      titre: "Qui valide quoi",
+      lignes: [
+        { nom: "Un paiement", qui: "Dirigeant" },
+        // en:retirer-debut
+        { nom: "Une facture fournisseur", qui: "Comptable" },
+        // en:retirer-fin
+        // en:ajouter { nom: "A supplier invoice", qui: "Bookkeeper" },
+        { nom: "Un devis", qui: "Commercial" },
+      ],
+    },
+    videos: { titre: "Les vidéos du comptable" },
+    essai: {
+      titre: "Relance",
+      client: "Comptoir du Midi",
+      message: "Bonjour, votre facture FAC-0412 reste ouverte. Pouvez-vous nous donner une date de règlement ?",
+      bouton: "Valider",
+      note: "Envois fermés : rien ne part.",
+    },
+    envois: {
+      // en:retirer-debut
+      titre: "Envois",
+      // en:retirer-fin
+      // en:ajouter titre: "Sending",
+      etat: "Ouverts",
+      lignes: [
+        { nom: "Visio avec le comptable", etat: "Faite" },
+        { nom: "Visio avec le commercial", etat: "Faite" },
+      ],
+    },
+    nouveaute: { titre: "Nouveau dans votre ERX", bouton: "Voir la vidéo" },
+  },
   but: "Notre but : en quatrième semaine, chacun fait son travail seul dans Omega.",
 };
 

@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="atelier.css" />
 <link rel="stylesheet" href="ecrans.css" />
 <link rel="stylesheet" href="actuel.css" />
+<link rel="stylesheet" href="secteurs.css" />
 </head>
 <body>
 <!-- Les neuf écrans peints de /erx. Données d'exemple : aucune société, aucun
@@ -41,6 +42,10 @@
     <symbol id="i-eclair" viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></symbol>
     <symbol id="i-boutique" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM9 20v-6h6v6"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-fauteuil" viewBox="0 0 24 24"><path d="M6 4v8.5a3 3 0 0 0 3 3h7M6 9h5.5a3 3 0 0 1 3 3v3.500M10 15.500V20M7 20h9"/></symbol>
+    <symbol id="i-balance" viewBox="0 0 24 24"><path d="M12 4v16M8 20h8M5 7h14M5 7l-2.500 6a3 3 0 0 0 5 0zM19 7l-2.500 6a3 3 0 0 0 5 0z"/></symbol>
+    <symbol id="i-plan" viewBox="0 0 24 24"><rect x="3.500" y="4" width="17" height="16" rx="1.500"/><path d="M10 4v7H3.500M10 15v5M14 11h6.500"/></symbol>
+    <symbol id="i-reseau" viewBox="0 0 24 24"><circle cx="5.500" cy="6" r="2.500"/><circle cx="5.500" cy="18" r="2.500"/><circle cx="18" cy="12" r="3"/><path d="M8 7l7.300 3.700M8 17l7.300-3.700"/></symbol>
     <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#8fb0f7"/><stop offset="1" stop-color="#f6c79a"/></linearGradient>
     <linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#8fb0f7"/><stop offset="1" stop-color="#9db9f8"/></linearGradient>
     <linearGradient id="g3" x1="0" x2="1"><stop offset="0" stop-color="#f6b98a"/><stop offset="1" stop-color="#9db9f8"/></linearGradient>
@@ -79,10 +84,10 @@
                 <tr><td class="mono gris">FAC-0415</td><td>Serres du Vallon</td><td class="gris">20/11/2026</td><td class="gris">05/12/2026</td><td class="n">1 260,00 €</td><td><span class="pastille p-rouge">En retard · 7 jours</span></td></tr>
                 <tr class="vue"><td class="mono gris">FAC-0412</td><td><b>Comptoir du Midi</b></td><td class="gris">18/11/2026</td><td class="gris">02/12/2026</td><td class="n"><b>1 840,00 €</b></td><td><span class="pastille p-rouge">En retard · 10 jours</span></td></tr>
                 <tr><td class="mono gris">FAC-0409</td><td>Imprimerie du Canal</td><td class="gris">14/11/2026</td><td class="gris">29/11/2026</td><td class="n">3 480,00 €</td><td><span class="pastille p-rouge">En retard · 13 jours</span></td></tr>
-                <tr><td class="mono gris">FAC-0404</td><td>Atelier des Tilleuls</td><td class="gris">10/11/2026</td><td class="gris">25/11/2026</td><td class="n">720,00 €</td><td><span class="pastille p-vert">Payée</span></td></tr>
-                <tr><td class="mono gris">FAC-0401</td><td>Garage du Lac</td><td class="gris">06/11/2026</td><td class="gris">21/11/2026</td><td class="n">1 150,00 €</td><td><span class="pastille p-vert">Payée</span></td></tr>
-                <tr><td class="mono gris">FAC-0398</td><td>Serres du Vallon</td><td class="gris">03/11/2026</td><td class="gris">18/11/2026</td><td class="n">2 090,00 €</td><td><span class="pastille p-vert">Payée</span></td></tr>
-                <tr><td class="mono gris">FAC-0395</td><td>Transports du Plateau</td><td class="gris">30/10/2026</td><td class="gris">14/11/2026</td><td class="n">560,00 €</td><td><span class="pastille p-vert">Payée</span></td></tr>
+                <tr><td class="mono gris">FAC-0404</td><td>Atelier des Tilleuls</td><td class="gris">10/11/2026</td><td class="gris">25/11/2026</td><td class="n">720,00 €</td><td><span class="pastille p-gris">Payée</span></td></tr>
+                <tr><td class="mono gris">FAC-0401</td><td>Garage du Lac</td><td class="gris">06/11/2026</td><td class="gris">21/11/2026</td><td class="n">1 150,00 €</td><td><span class="pastille p-gris">Payée</span></td></tr>
+                <tr><td class="mono gris">FAC-0398</td><td>Serres du Vallon</td><td class="gris">03/11/2026</td><td class="gris">18/11/2026</td><td class="n">2 090,00 €</td><td><span class="pastille p-gris">Payée</span></td></tr>
+                <tr><td class="mono gris">FAC-0395</td><td>Transports du Plateau</td><td class="gris">30/10/2026</td><td class="gris">14/11/2026</td><td class="n">560,00 €</td><td><span class="pastille p-gris">Payée</span></td></tr>
               </tbody>
             </table>
           </div>
@@ -620,6 +625,181 @@
   </div>
 </section>
 
+
+<!-- ═══ LES PAGES MÉTIER (22/12/2026) : le même logiciel, avec le menu du
+     métier. secteur-<page>-<vue> sort dans public/secteurs-<page>/ecrans/
+     omega-<vue>.webp. Personnes, sociétés et montants inventés. ═══ -->
+
+<section data-ecran="secteur-dentaire-matin" class="opaque" style="width:1440px;height:900px">
+  <div class="omega-app metier" data-menu="dentaire" data-actif="accueil" style="zoom:1.3;width:1107.69px;height:692.31px">
+    <div class="contenu">
+      <div class="titre-page"><div><h1>Aujourd'hui</h1><p>Mardi 1er décembre, premier patient à 9 h</p></div><span class="pousse btn"><svg class="ico"><use href="#i-cherche"/></svg>Rechercher</span></div>
+      <div class="m-jour">
+        <div class="m-pile">
+          <div class="resume">
+            <div class="texte">Un créneau s'est libéré à 9 h et trois patients peuvent le reprendre. Deux plans signés attendent encore leur rendez-vous.</div>
+          </div>
+          <div class="m-lignes">
+            <div><span class="m-num">1</span><span class="txt"><b>Reprendre le créneau de 9 h</b><span class="sous">Fauteuil 2, 45 minutes. Marguerite D. à appeler en premier.</span></span><span class="btn noir">Voir qui appeler</span></div>
+            <div><span class="m-num">2</span><span class="txt"><b>Poser la suite de deux plans signés</b><span class="sous">Gisèle A. attend depuis 39 jours, Patrice Z. depuis 35.</span></span><span class="btn">Voir les créneaux</span></div>
+            <div><span class="m-num">3</span><span class="txt"><b>Regrouper l'après-midi sur le fauteuil 3</b><span class="sous">Deux soins à déplacer. Le fauteuil 2 se libère dès 12 h 30.</span></span><span class="btn">Voir la journée</span></div>
+          </div>
+        </div>
+        <div class="m-pile">
+          <div class="bloc"><h3>Les fauteuils du jour</h3>
+            <div class="m-jauge"><div><b style="font-weight:500">Fauteuil 1</b><span>7 h 30 sur 9 h</span></div><i style="--p:83%"></i></div>
+            <div class="m-jauge"><div><b style="font-weight:500">Fauteuil 2</b><span>4 h sur 9 h</span></div><i style="--p:44%"></i></div>
+            <div class="m-jauge"><div><b style="font-weight:500">Fauteuil 3</b><span>3 h sur 9 h</span></div><i style="--p:33%"></i></div>
+          </div>
+          <div class="bloc"><h3>Préparé avant votre arrivée</h3>
+            <div class="m-nuit"><span>Deux accords de mutuelle rangés dans leur plan</span><span>La couronne d'Yves R. est revenue du laboratoire</span><span>Quatre rappels de contrôle prêts à relire</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-ecran="secteur-dentaire-creneaux" class="opaque" style="width:1440px;height:900px">
+  <div class="omega-app metier" data-menu="dentaire" data-actif="creneaux" style="zoom:1.3;width:1107.69px;height:692.31px">
+    <div class="contenu colle">
+      <div class="m-deux">
+        <div class="m-liste">
+          <h1>Créneaux libérés</h1>
+          <div class="on"><b>Aujourd'hui, 9 h</b><span class="sous">Fauteuil 2, 45 min. Annulé à 7 h 52</span></div>
+          <div><b>Jeudi 3, 15 h</b><span class="sous">Fauteuil 1, 30 min. Reporté hier</span></div>
+          <div><b>Vendredi 4, 14 h</b><span class="sous">Fauteuil 1, 30 min. Annulé hier</span></div>
+          <div><b>Vendredi 4, 10 h 30</b><span class="sous">Repris par Aurélie C.</span></div>
+          <div><b>Lundi 7, 11 h</b><span class="sous">Repris par Georges P.</span></div>
+        </div>
+        <div class="m-detail">
+          <div><h2>Aujourd'hui à 9 h, fauteuil 2</h2><p class="sous" style="margin-top:3px">45 minutes avec le docteur Lacour. À appeler dans cet ordre.</p></div>
+          <div class="m-lignes">
+            <div><span class="m-num">1</span><span class="txt"><b>Marguerite D.</b><span class="sous">Préparation de couronne, signée il y a 42 jours</span></span><span class="sous">Plan accepté</span><span class="btn noir">Noter sa réponse</span></div>
+            <div><span class="m-num">2</span><span class="txt"><b>Jean-Luc N.</b><span class="sous">Soin de 40 minutes, disponible le matin</span></span><span class="sous">Liste d'attente</span><span class="btn">Noter sa réponse</span></div>
+            <div><span class="m-num">3</span><span class="txt"><b>Sylvie R.</b><span class="sous">Dernière visite il y a quatorze mois</span></span><span class="sous">Contrôle dû</span><span class="btn">Noter sa réponse</span></div>
+          </div>
+          <div class="m-message">Bonjour Madame, un rendez-vous se libère ce matin à 9 h pour la suite de votre soin. Souhaitez-vous le prendre ? Le cabinet des Flamboyants.
+            <div class="bas"><span class="btn noir">Valider l'envoi</span><span class="btn">Modifier</span><span class="sous pousse">Prêt si elle ne décroche pas</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-ecran="secteur-dentaire-fauteuils" class="opaque" style="width:1440px;height:900px">
+  <div class="omega-app metier" data-menu="dentaire" data-actif="fauteuils" style="zoom:1.3;width:1107.69px;height:692.31px">
+    <div class="contenu">
+      <div class="titre-page"><div><h1>Fauteuils</h1><p>Mardi 1er décembre, de 9 h à 18 h</p></div><span class="pousse btn"><svg class="ico"><use href="#i-cherche"/></svg>Rechercher</span></div>
+      <div class="m-planning">
+        <div class="m-heures"><div style="border-right:1px solid var(--v-filet)"></div><div><span style="left:0.00%">9 h</span><span style="left:11.11%">10 h</span><span style="left:22.22%">11 h</span><span style="left:33.33%">12 h</span><span style="left:44.44%">13 h</span><span style="left:55.56%">14 h</span><span style="left:66.67%">15 h</span><span style="left:77.78%">16 h</span><span style="left:88.89%">17 h</span></div></div>
+        <div class="m-fauteuil"><div class="m-nom">Fauteuil 1<small>Dr Rousseau</small></div><div class="m-piste"><div class="m-soin " style="left:calc(0.000% + 3px);width:calc(16.667% - 6px)"><b>Line B.</b>Couronne</div><div class="m-soin " style="left:calc(16.667% + 3px);width:calc(8.333% - 6px)"><b>Paul V.</b>Contrôle</div><div class="m-soin " style="left:calc(25.000% + 3px);width:calc(13.889% - 6px)"><b>Raphaël M.</b>Racine</div><div class="m-soin " style="left:calc(50.000% + 3px);width:calc(16.667% - 6px)"><b>Clémence L.</b>Prothèse</div><div class="m-soin " style="left:calc(66.667% + 3px);width:calc(11.111% - 6px)"><b>Yves R.</b>Composite</div><div class="m-soin " style="left:calc(77.778% + 3px);width:calc(16.667% - 6px)"><b>Nadège H.</b>Implant</div></div></div>
+        <div class="m-fauteuil"><div class="m-nom">Fauteuil 2<small>Dr Lacour</small></div><div class="m-piste"><div class="m-soin libre" style="left:calc(0.000% + 3px);width:calc(8.333% - 6px)"><b>Libre</b>45 min</div><div class="m-soin " style="left:calc(11.111% + 3px);width:calc(11.111% - 6px)"><b>Inès T.</b>Composite</div><div class="m-soin " style="left:calc(22.222% + 3px);width:calc(16.667% - 6px)"><b>Firmin B.</b>Couronne</div><div class="m-soin part" style="left:calc(66.667% + 3px);width:calc(8.333% - 6px)"><b>Zoé C.</b>Contrôle</div><div class="m-soin part" style="left:calc(77.778% + 3px);width:calc(8.333% - 6px)"><b>Rose T.</b>Contrôle</div></div></div>
+        <div class="m-fauteuil"><div class="m-nom">Fauteuil 3<small>Dr Nérin</small></div><div class="m-piste"><div class="m-soin " style="left:calc(5.556% + 3px);width:calc(11.111% - 6px)"><b>Lola G.</b>Orthodontie</div><div class="m-soin " style="left:calc(50.000% + 3px);width:calc(11.111% - 6px)"><b>Noé P.</b>Orthodontie</div><div class="m-soin vient" style="left:calc(66.667% + 3px);width:calc(8.333% - 6px)"><b>Zoé C.</b>Contrôle</div><div class="m-soin vient" style="left:calc(77.778% + 3px);width:calc(8.333% - 6px)"><b>Rose T.</b>Contrôle</div><div class="m-soin " style="left:calc(86.111% + 3px);width:calc(11.111% - 6px)"><b>Maë D.</b>Orthodontie</div></div></div>
+      </div>
+      <div class="m-propose"><span class="txt"><b>Déplacer deux soins vers le fauteuil 3, aux mêmes heures</b><span class="sous">Le fauteuil 2 se libère dès 12 h 30. L'après-midi peut accueillir une chirurgie de trois heures.</span></span><span class="btn">Modifier</span><span class="btn noir">Valider</span></div>
+    </div>
+  </div>
+</section>
+
+<section data-ecran="secteur-dentaire-plans" class="opaque" style="width:1440px;height:900px">
+  <div class="omega-app metier" data-menu="dentaire" data-actif="plans" style="zoom:1.3;width:1107.69px;height:692.31px">
+    <div class="contenu">
+      <div class="titre-page"><div><h1>Plans signés sans rendez-vous</h1><p>8 plans, 13 450 € de soins acceptés. Le plus ancien d'abord.</p></div><span class="pousse btn noir">Proposer les créneaux</span></div>
+      <table class="tab"><thead><tr><th>Patient</th><th>Prochaine séance</th><th>Signé le</th><th>Attend depuis</th><th class="n">Montant</th><th>Créneau trouvé</th></tr></thead><tbody><tr><td><b>Marguerite D.</b></td><td class="gris">Préparation de couronne</td><td class="gris">20 octobre</td><td><span class="m-attente"><i style="--j:42"></i>42 jours</span></td><td class="n">1 180 €</td><td>Aujourd'hui, 9 h</td></tr><tr><td><b>Gisèle A.</b></td><td class="gris">Inlay-core et couronne</td><td class="gris">23 octobre</td><td><span class="m-attente"><i style="--j:39"></i>39 jours</span></td><td class="n">2 240 €</td><td>Jeudi 3, 14 h</td></tr><tr><td><b>Patrice Z.</b></td><td class="gris">Traitement de racine, séance 2</td><td class="gris">27 octobre</td><td><span class="m-attente"><i style="--j:35"></i>35 jours</span></td><td class="n">640 €</td><td>Vendredi 4, 16 h</td></tr><tr><td><b>Raphaël M.</b></td><td class="gris">Traitement de racine, séance 1</td><td class="gris">30 octobre</td><td><span class="m-attente"><i style="--j:32"></i>32 jours</span></td><td class="n">480 €</td><td>Lundi 7, 9 h 30</td></tr><tr><td><b>Clémence L.</b></td><td class="gris">Implant, chirurgie</td><td class="gris">4 novembre</td><td><span class="m-attente"><i style="--j:27"></i>27 jours</span></td><td class="n">3 850 €</td><td class=gris>Accord de mutuelle attendu</td></tr><tr><td><b>Line B.</b></td><td class="gris">Couronne zircone</td><td class="gris">6 novembre</td><td><span class="m-attente"><i style="--j:25"></i>25 jours</span></td><td class="n">1 420 €</td><td>Mardi 8, 10 h</td></tr><tr><td><b>Nadège H.</b></td><td class="gris">Bridge, préparation</td><td class="gris">12 novembre</td><td><span class="m-attente"><i style="--j:19"></i>19 jours</span></td><td class="n">2 950 €</td><td class=gris>Accord de mutuelle attendu</td></tr><tr><td><b>Rose T.</b></td><td class="gris">Deux composites</td><td class="gris">19 novembre</td><td><span class="m-attente"><i style="--j:12"></i>12 jours</span></td><td class="n">690 €</td><td>Jeudi 10, 11 h</td></tr></tbody></table>
+    </div>
+  </div>
+</section>
+
+<section data-ecran="secteur-avocats-echeances" class="opaque" style="width:1440px;height:900px">
+  <div class="omega-app metier" data-menu="avocats" data-actif="echeances" style="zoom:1.35;width:1066.67px;height:666.67px">
+    <div class="contenu">
+      <div class="titre-page"><div><h1>Échéances</h1><p>Ce que le cabinet doit faire, et pour quand</p></div><span class="pousse btn"><svg class="ico"><use href="#i-cherche"/></svg>Rechercher</span></div>
+      <div class="m-ech"><h3>Délais calculés, à confirmer</h3>
+        <div class="l"><span class="d"><b>4 déc.</b><small>dans 3 jours</small></span><span class="t"><b>Remettre ses conclusions, art. 908</b><small>Morel c/ Société Ardène</small></span><span class="sous">Me Caron</span><span class="fin"><span class="btn noir">Confirmer</span></span></div>
+        <div class="l"><span class="d"><b>11 déc.</b><small>dans 10 jours</small></span><span class="t"><b>Remettre ses conclusions, art. 909</b><small>Laurent c/ Clinique du Vallon</small></span><span class="sous">Me Joly</span><span class="fin"><span class="btn noir">Confirmer</span></span></div>
+        <div class="l"><span class="d"><b>21 févr.</b><small>dans 82 jours</small></span><span class="t"><b>Remettre ses conclusions, art. 908</b><small>SCI du Moulin c/ Bâti-Sud</small></span><span class="sous">Me Caron</span><span class="fin"><span class="btn noir">Confirmer</span></span></div>
+      </div>
+      <div class="m-ech"><h3>Sous quinze jours</h3>
+        <div class="l"><span class="d"><b>3 déc.</b><small>jeudi</small></span><span class="t"><b>Signifier la déclaration d'appel, art. 902</b><small>Transports du Plateau c/ Garage du Lac</small></span><span class="sous">Me Khelif</span><span class="fin"><span class="sous">Acte prêt</span></span></div>
+        <div class="l"><span class="d"><b>7 déc.</b><small>lundi</small></span><span class="t"><b>Recevoir le pré-rapport d'expertise</b><small>Lefèvre c/ Assurances du Plateau</small></span><span class="sous">Me Joly</span><span class="fin"><span class="sous">Expert relancé</span></span></div>
+        <div class="l"><span class="d"><b>9 déc.</b><small>mercredi</small></span><span class="t"><b>Audience de mise en état</b><small>Copropriété Les Tilleuls c/ Vinceo</small></span><span class="sous">Me Caron</span><span class="fin"><span class="sous">Dossier prêt</span></span></div>
+        <div class="l"><span class="d"><b>14 déc.</b><small>lundi</small></span><span class="t"><b>Obtenir les procès-verbaux d'assemblée</b><small>Copropriété Les Tilleuls c/ Vinceo</small></span><span class="sous">Me Caron</span><span class="fin"><span class="sous">Relance prête</span></span></div>
+        <div class="l"><span class="d"><b>15 déc.</b><small>mardi</small></span><span class="t"><b>Communiquer la pièce n° 12</b><small>SARL Horizon c/ Copropriété du Parc</small></span><span class="sous">Me Khelif</span><span class="fin"><span class="sous">À préparer</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-ecran="secteur-architectes-controle" class="opaque" style="width:1440px;height:700px">
+  <div class="omega-app metier" data-menu="architectes" data-actif="controle" style="zoom:1.6;width:900.00px;height:437.50px">
+    <div class="contenu">
+      <div class="titre-page"><div><h1>Contrôle des pièces</h1><p>Maison sur la crête, 14 pièces lues ensemble</p></div></div>
+      <div class="m-ecarts">
+        <div>
+          <div class="l on"><b>Isolation des murs</b><small>CCTP et DPGF</small></div>
+          <div class="l"><b>Porte d'entrée</b><small>Planche et notice d'accès</small></div>
+          <div class="l"><b>Surface de plancher</b><small>Notice et formulaire</small></div>
+          <div class="l"><b>Réservation de VMC</b><small>Planche et lot plomberie</small></div>
+        </div>
+        <div class="m-pile" style="gap:12px">
+          <div class="m-pieces"><div class="m-piece"><small>CCTP<br>Article 4.2, page 31</small><u style="width:92%"></u><u style="width:76%"></u><p>Laine de bois en deux couches, <b>160 mm</b></p><u style="width:76%;margin-top:12px"></u><u style="width:62%"></u></div><div class="m-piece"><small>DPGF<br>Lot 3, ligne 37</small><u style="width:84%"></u><u style="width:68%"></u><p>Laine de bois en deux couches, <b>140 mm</b></p><u style="width:68%;margin-top:12px"></u><u style="width:54%"></u></div></div>
+          <div class="m-message" style="padding:12px 14px;font-size:12.5px">La coupe PRO-12 demande aussi 160 mm. Le DPGF est la seule pièce à dire 140.
+            <div class="bas" style="margin-top:10px"><span class="btn noir">Corriger le DPGF</span><span class="btn">Laisser ainsi</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-ecran="secteur-groupes-matin" class="opaque" style="width:1440px;height:900px">
+  <div class="omega-app metier" data-menu="groupes" data-actif="accueil" style="zoom:1.4;width:1028.57px;height:642.86px">
+    <div class="contenu">
+      <div class="titre-page"><div><h1>Ce matin</h1><p>Le groupe sur une page, mardi 1er décembre</p></div><span class="pousse btn"><svg class="ico"><use href="#i-cherche"/></svg>Rechercher</span></div>
+      <div class="m-trois">
+        <div><span class="sous">Direction juridique</span><b>Dénoncer la location des deux chariots</b><span class="sous" style="line-height:1.45">Préavis de trois mois : la lettre doit partir avant le 18 décembre.</span><div class="bas"><span class="btn noir">Valider</span><span class="btn">Lire la lettre</span></div></div>
+        <div><span class="sous">Direction des opérations</span><b>Émettre une réserve sur une livraison</b><span class="sous" style="line-height:1.45">Trois cartons abîmés à Annecy. Il reste deux jours pour écrire.</span><div class="bas"><span class="btn noir">Valider</span><span class="btn">Lire la réserve</span></div></div>
+        <div><span class="sous">Direction financière</span><b>Relancer Comptoir du Midi une seule fois</b><span class="sous" style="line-height:1.45">8 450 € échus, répartis sur trois sociétés du groupe.</span><div class="bas"><span class="btn noir">Valider</span><span class="btn">Voir le détail</span></div></div>
+      </div>
+      <table class="tab"><thead><tr><th>Société</th><th>Ville</th><th class="n">Ventes de novembre</th><th class="n">Trésorerie</th><th style="padding-left:34px">À regarder</th></tr></thead><tbody><tr><td><b>Laurent Négoce</b></td><td class="gris">Lyon</td><td class="n">412 k€</td><td class="n">186 k€</td><td style="padding-left:34px">Location des chariots à dénoncer</td></tr><tr><td><b>Laurent Matériaux</b></td><td class="gris">Annecy</td><td class="n">268 k€</td><td class="n">94 k€</td><td style="padding-left:34px">Livraison abîmée le 30 novembre</td></tr><tr><td><b>Laurent Froid</b></td><td class="gris">Valence</td><td class="n">197 k€</td><td class="n">121 k€</td><td class=gris style="padding-left:34px">Rien à signaler</td></tr><tr><td><b>Laurent Services</b></td><td class="gris">Grenoble</td><td class="n">143 k€</td><td class="n">18 k€</td><td style="padding-left:34px">Trésorerie sous son plancher de 25 k€</td></tr><tr><td><b>Laurent Immobilier</b></td><td class="gris">Lyon</td><td class="n">64 k€</td><td class="n">210 k€</td><td class=gris style="padding-left:34px">Rien à signaler</td></tr><tr><td><b>Laurent Transport</b></td><td class="gris">Vienne</td><td class="n">118 k€</td><td class="n">57 k€</td><td style="padding-left:34px">Balance attendue depuis le 25 novembre</td></tr></tbody></table>
+    </div>
+  </div>
+</section>
+
+<section data-ecran="secteur-groupes-plan" class="opaque" style="width:1440px;height:760px">
+  <div class="omega-app metier" data-menu="groupes" data-actif="plan" style="zoom:1.25;width:1152.00px;height:608.00px">
+    <div class="contenu colle">
+      <div class="m-deux" style="grid-template-columns:232px minmax(0,1fr)">
+        <div class="m-liste">
+          <h1>Clients du groupe</h1>
+          <div class="on"><b>Comptoir du Midi</b><span class="sous">Trois sociétés, trois noms</span></div>
+          <div><b>Garage du Lac</b><span class="sous">Deux sociétés</span></div>
+          <div><b>Serres du Vallon</b><span class="sous">Deux sociétés</span></div>
+          <div><b>Imprimerie du Canal</b><span class="sous">Une société</span></div>
+          <div><b>Atelier des Tilleuls</b><span class="sous">Quatre sociétés</span></div>
+          <div><b>Transports du Plateau</b><span class="sous">Une société</span></div>
+        </div>
+        <div class="m-detail" style="gap:18px">
+          <div><h2>Comptoir du Midi</h2><p class="sous" style="margin-top:3px">Trois codes dans trois logiciels, réunis sous une seule fiche</p></div>
+          <div class="m-liens">
+            <div class="m-code" style="top:0px"><b>CPTOIR MIDI SARL</b><small>Laurent Négoce, code 41MIDI</small><em>21 960 €</em></div>
+            <div class="m-code" style="top:85px"><b>Comptoir Midi</b><small>Laurent Froid, code CLI-0877</small><em>10 640 €</em></div>
+            <div class="m-code" style="top:170px"><b>MIDI (comptoir)</b><small>Laurent Services, code MIDI</small><em>7 810 €</em></div>
+            <svg viewBox="0 0 100 236" preserveAspectRatio="none">
+              <path d="M0 4 C55 4 45 58 100 58 L100 130 C45 130 55 62 0 62 Z" fill="url(#g1)" opacity=".6"/>
+              <path d="M0 90 C55 90 45 130 100 130 L100 158 C45 158 55 146 0 146 Z" fill="url(#g3)" opacity=".6"/>
+              <path d="M0 175 C55 175 45 158 100 158 L100 180 C45 180 55 231 0 231 Z" fill="url(#g4)" opacity=".6"/>
+            </svg>
+            <div class="m-fiche"><b>Comptoir du Midi</b><small>Fiche C-00412</small><strong>40 410 €</strong><small>dus au groupe</small></div>
+          </div>
+          <div class="m-propose"><span class="txt"><b>Une quatrième fiche lui ressemble</b><span class="sous">« Cptoir du Midi » chez Laurent Matériaux, avec le même SIREN.</span></span><span class="btn">Garder à part</span><span class="btn noir">Réunir</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <script>
   /* la fenêtre et la barre latérale du dashboard actuel, posées dans chaque
      .omega-app ; data-actif désigne l'entrée allumée */
@@ -632,17 +812,44 @@
     ["RH", [["temps", "Temps et planning", "i-agenda", 3]]],
     ["Outils", [["auto", "Automatisations", "i-eclair", 2]]],
   ];
+  const METIERS = {
+    dentaire: ["Cabinet des Flamboyants · Chirurgie dentaire", [
+      ["", [["accueil", "Aujourd'hui", "i-accueil"]]],
+      ["Cabinet", [["creneaux", "Créneaux", "i-agenda", 3], ["fauteuils", "Fauteuils", "i-fauteuil"], ["plans", "Plans et devis", "i-devis", 8], ["avant", "Avant les rendez-vous", "i-horloge"]]],
+      ["Gestion", [["reglements", "Règlements", "i-banque"], ["labo", "Laboratoire", "i-camion"], ["docs", "Documents", "i-dossier"]]],
+      ["Pilotage IA", [["journal", "Journal des décisions", "i-journal"], ["assistant", "Assistant", "i-bulle"]]],
+    ]],
+    avocats: ["Cabinet du Parc · Avocats", [
+      ["", [["accueil", "Aujourd'hui", "i-accueil"]]],
+      ["Cabinet", [["echeances", "Échéances", "i-agenda", 8], ["dossiers", "Dossiers", "i-dossier"], ["arrivees", "Arrivées", "i-courrier", 5], ["audiences", "Audiences", "i-balance"]]],
+      ["Gestion", [["temps", "Temps passés", "i-horloge"], ["honoraires", "Honoraires", "i-facture"]]],
+      ["Pilotage IA", [["journal", "Journal des décisions", "i-journal"], ["assistant", "Assistant", "i-bulle"]]],
+    ]],
+    architectes: ["Agence des Pins · Architecture", [
+      ["", [["accueil", "Aujourd'hui", "i-accueil"]]],
+      ["Projets", [["projets", "Projets", "i-plan"], ["permis", "Permis", "i-valider"], ["controle", "Contrôle des pièces", "i-cherche", 4], ["courrier", "Courrier", "i-courrier"]]],
+      ["Gestion", [["honoraires", "Honoraires", "i-facture"], ["temps", "Temps passés", "i-horloge"]]],
+      ["Pilotage IA", [["assistant", "Assistant", "i-bulle"]]],
+    ]],
+    groupes: ["Groupe Laurent · 6 sociétés", [
+      ["", [["accueil", "Ce matin", "i-accueil", 3]]],
+      ["Le groupe", [["plan", "Plan du groupe", "i-reseau", 1], ["societes", "Sociétés", "i-boutique"], ["contrats", "Contrats", "i-devis"], ["operations", "Opérations", "i-camion"]]],
+      ["Finance", [["tresorerie", "Trésorerie", "i-banque"], ["encours", "Encours clients", "i-horloge"]]],
+      ["Pilotage IA", [["journal", "Journal des décisions", "i-journal"], ["assistant", "Assistant", "i-bulle"]]],
+    ]],
+  };
   for (const app of document.querySelectorAll(".omega-app")) {
+    const [societe, menu] = METIERS[app.dataset.menu] ?? ["Maison Laurent SAS · Négoce et distribution", MENU];
     const actif = app.dataset.actif;
     let nav = '<div class="logo"><span class="signe"><img src="../../public/logo-pegase-blanc.png" alt="" style="width:13px;height:13px"></span>Omega</div>';
-    for (const [titre, entrees] of MENU) {
+    for (const [titre, entrees] of menu) {
       if (titre) nav += `<h6>${titre}</h6>`;
       for (const [cle, nom, ico, n] of entrees) {
         nav += `<a class="${cle === actif ? "on" : ""}"><svg><use href="#${ico}"/></svg>${nom}${n ? `<em>${n}</em>` : ""}</a>`;
       }
     }
     const contenu = app.querySelector(".contenu");
-    app.innerHTML = '<div class="chrome"><i></i><i></i><i></i>Maison Laurent SAS · Négoce et distribution<span class="pousse">Données d\'exemple</span></div><div class="corps"><nav class="cote">' + nav + "</nav></div>";
+    app.innerHTML = '<div class="chrome"><i></i><i></i><i></i>' + societe + '<span class="pousse">Données d\'exemple</span></div><div class="corps"><nav class="cote">' + nav + "</nav></div>";
     app.querySelector(".corps").append(contenu);
   }
 </script>

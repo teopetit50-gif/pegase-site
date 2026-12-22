@@ -30,8 +30,8 @@ import { LIEN_AUDIT } from "@/components/espace2/portail";
    • aucune écriture dans les logiciels sources, aucun agent qui agit
      sans validation : c'est écrit tel quel.
 
-   Les écrans (`ecran`) : deux vraies captures de /espace2/varelo (thème
-   clair, données d'exemple) et les écrans peints en HTML dans
+   Les écrans (`ecran`) : le logiciel Omega d'aujourd'hui avec le menu d'un
+   groupe (outils/ecrans-erx/) et les écrans peints en HTML dans
    outils/ecrans-varelo/. Leurs rapports largeur/hauteur sont ceux des
    images de la référence, un pour un. Les mêmes images servent : ce
    qu'elles montrent (le groupe, le référentiel, les contrats, les
@@ -64,20 +64,20 @@ export const HEROS = {
   legende:
     "Le plan d'un groupe et ses sociétés, sur des données d'exemple.",
   /* leur 3.0-homepage-live-preview-hero.png (3200 × 1915) et config.webp
-     (3200 × 1973) ; deux vraies captures de /espace2/varelo (thème clair,
-     données d'exemple, 2880 × 1800) */
+     (3200 × 1973) ; depuis le 22/12/2026, le logiciel Omega d'aujourd'hui avec
+     le menu d'un groupe (outils/ecrans-erx, données d'exemple) */
   ecrans: [
     {
-      src: "/secteurs-groupes/ecrans/dashboard-groupe.png",
+      src: "/secteurs-groupes/ecrans/omega-matin.webp",
       l: 2880,
       h: 1800,
       alt: "La vue d'ensemble de Varelo\u00a0: le groupe sur une page, société par société, avec les propositions des agents pour chaque direction.",
     },
     {
-      src: "/secteurs-groupes/ecrans/dashboard-referentiel.png",
+      src: "/secteurs-groupes/ecrans/omega-plan.webp",
       l: 2880,
-      h: 1800,
-      alt: "Le plan du groupe dans Varelo\u00a0: les codes de chaque société rangés sous une seule fiche de client, de fournisseur ou d'article.",
+      h: 1520,
+      alt: "Le plan du groupe dans Varelo\u00a0: les codes de chaque société rangés sous une seule fiche de client, avec ce qu'il doit au groupe.",
     },
   ] as const,
 };
@@ -105,12 +105,12 @@ export const ENONCE_1 = {
     "Les sources ensuite. Chaque logiciel de gestion, chaque caisse, chaque tableur, chaque dossier est branché en lecture seule, avec ce qui est lu, par qui et depuis quand. Personne ne ressaisit rien, et rien n'est jamais écrit dans vos logiciels. Puis les actions\u00a0: sur une fiche de contrat, on peut le dénoncer\u00a0; sur une livraison, émettre une réserve\u00a0; sur un client, relancer. Chaque action dit qui a le droit, ce qu'elle change, et s'inscrit au journal.",
     "Les agents enfin. Ils lisent le plan en continu et proposent une action, avec la fiche, le calcul et la pièce\u00a0: la lettre de dénonciation prête, la réserve rédigée, la relance préparée. La personne responsable accepte, corrige ou refuse. Un agent ne fait jamais rien seul.",
   ],
-  /* la vraie page Référentiel de Varelo (/espace2/varelo/referentiel) : c'est le plan */
+  /* le plan du groupe : trois codes réunis sous une seule fiche */
   ecran: {
-    src: "/secteurs-groupes/ecrans/dashboard-referentiel.png",
+    src: "/secteurs-groupes/ecrans/omega-plan.webp",
     l: 2880,
-    h: 1800,
-    alt: "Le plan du groupe\u00a0: les codes de chaque société rangés sous une seule fiche de client, de fournisseur ou d'article, avec les rapprochements proposés et validés.",
+    h: 1520,
+    alt: "Le plan du groupe\u00a0: les codes de chaque société rangés sous une seule fiche de client, et un rapprochement proposé à valider.",
   },
 };
 
@@ -292,7 +292,7 @@ export const ACCORDEON = {
         "systemes-europe",
         2400,
         1600,
-        "Les réglages d'hébergement et le journal\u00a0: données dans l'Union européenne, chiffrées, chaque lecture tracée.",
+        "Les réglages d'hébergement et le journal\u00a0: données à Paris, chiffrées, chaque lecture tracée.",
       ),
     },
   ],

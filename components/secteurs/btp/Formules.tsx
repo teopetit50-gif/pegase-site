@@ -81,7 +81,7 @@ export function Pricing() {
                 <div className="flex items-center gap-x-2">
                   <h3 className="font-medium text-lg text-[#171717] tracking-tight">{p.name}</h3>
                   {avant ? (
-                    <span className="rounded-md border border-blue-200 bg-blue-50 px-2 py-0.5 text-blue-600 text-xs">{FORMULES.conseille}</span>
+                    <span className="text-neutral-500 text-sm">{FORMULES.conseille}</span>
                   ) : null}
                 </div>
                 <p className="mt-3 text-xl font-semibold text-[#171717]">{FORMULES.prix.replace(/,$/, "")}</p>

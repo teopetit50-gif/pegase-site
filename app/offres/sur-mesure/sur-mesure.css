@@ -1177,7 +1177,6 @@
   color: var(--smd-etiquette);
 }
 .smd .smd-trace-etat {
-  border: 1px solid var(--tr-ligne);
   font-family: var(--tr-mono);
   font-size: 0.6875rem;
   line-height: 1.45;

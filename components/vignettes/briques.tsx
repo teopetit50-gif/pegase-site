@@ -22,12 +22,11 @@ export const SOURD = "text-black/55";
 export const CARTE = "rounded-xl border border-black/[0.07] bg-[#fff]";
 export const FILET = "border-t border-black/[0.06]";
 
+/** Un état : noir quand il compte, gris sinon. Du texte simple, ni fond ni pastille ni couleur (Teo, 22/12/2026). */
 export function Pastille({ children, pleine = false }: { children: React.ReactNode; pleine?: boolean }) {
   return (
     <span
-      className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-md px-1.5 py-0.5 text-[10px] font-medium ${
-        pleine ? "bg-[#0a0a0a] text-[#fff]" : `bg-black/[0.05] ${ENCRE}`
-      }`}
+      className={`shrink-0 whitespace-nowrap text-[11px] ${pleine ? `font-medium ${ENCRE}` : SOURD}`}
     >
       {children}
     </span>
