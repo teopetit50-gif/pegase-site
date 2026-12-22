@@ -70,7 +70,7 @@ const G = "/sur-mesure/glyphes";
 
 export const ECRANS: Ecran[] = [
   {
-    id: "tableau", accentClass: "bg-orange-500", name: "Morning dashboard", role: "Yesterday's sales, by family",
+    id: "tableau", accentClass: "bg-blue-900", name: "Morning dashboard", role: "Yesterday's sales, by family",
     equipe: "Management", location: "Your business software", sujet: "Topic no. 9", reponse: "Gets built",
     lastInteraction: "this morning, 7:30 am", glyphe: `${G}/tableau.svg`, fil: "Yesterday's sales",
     summary: "Yesterday's sales are in the dashboard at 7:30 am, grouped by product family. No one copies the spreadsheet before the meeting anymore.",
@@ -83,7 +83,7 @@ export const ECRANS: Ecran[] = [
     ],
   },
   {
-    id: "relance", accentClass: "bg-emerald-500", name: "Quote follow-ups", role: "Unanswered quotes, follow-up prepared",
+    id: "relance", accentClass: "bg-sky-400", name: "Quote follow-ups", role: "Unanswered quotes, follow-up prepared",
     equipe: "Sales", location: "Your business software", sujet: "Topic no. 11", reponse: "Gets added",
     lastInteraction: "2 h ago", glyphe: `${G}/relance.svg`, fil: "6 unanswered quotes",
     summary: "Six quotes have gone unanswered for seven days. Each follow-up is written with your usual wording.",
@@ -109,7 +109,7 @@ export const ECRANS: Ecran[] = [
     ],
   },
   {
-    id: "documents", accentClass: "bg-rose-500", name: "Filed documents", role: "Documents received, renamed and filed",
+    id: "documents", accentClass: "bg-slate-400", name: "Filed documents", role: "Documents received, renamed and filed",
     equipe: "Administration", location: "Your inbox", sujet: "Topic no. 12", reponse: "Gets added",
     lastInteraction: "20 min ago", glyphe: `${G}/documents.svg`, fil: "14 documents filed today",
     summary: "Every document received is renamed according to your rule and filed in its customer's folder. When the folder isn't certain, the document stays aside until you file it.",

@@ -52,8 +52,7 @@
   --v-ombre: 0 1px 2px rgba(18, 18, 18, 0.04), 0 14px 36px rgba(18, 18, 18, 0.08);
   --v-ombre-forte: 0 2px 4px rgba(18, 18, 18, 0.05), 0 26px 64px rgba(18, 18, 18, 0.13);
   --v-mono: "Google Sans", system-ui, sans-serif;
-  --o-rouge: linear-gradient(140deg, #ff5a3c 0%, #e5261f 55%, #c8141c 100%);
-  --o-resume: linear-gradient(118deg, #5b31d6 0%, #a52aa8 30%, #e2283a 55%, #ee3d22 72%, #f39a1c 100%);
+  --o-resume: linear-gradient(118deg, #1d0fbf 0%, #0b36f0 28%, #0a55ff 52%, #0a78ff 74%, #46b4f6 100%);
 }
 
 body {
@@ -310,7 +309,7 @@ body {
   color: #fff;
 }
 .resume .texte {
-  background: rgba(40, 8, 16, 0.55);
+  background: rgba(8, 24, 66, 0.6);
   border-radius: 10px;
   padding: 11px 13px;
   font-size: 14px;

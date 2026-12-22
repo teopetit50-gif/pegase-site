@@ -65,7 +65,7 @@ export default function SxPlateforme() {
                   <div className={"platform-app platform-payroll"}>
                     <div className={"platform-panel-header"}>
                       <div className={"flex items-center gap-2"}>
-                        <svg xmlns={"http://www.w3.org/2000/svg"} fill={"none"} viewBox={"0 0 24 24"} aria-hidden={"true"} className={"solar solar-calculator-bold shrink-0 text-[#f06a00]"} style={{ "width": "20px", "height": "20px" } as CSSProperties} color={"var(--solar-color, currentColor)"} strokeWidth={"var(--solar-stroke-width, 1.5)"}>
+                        <svg xmlns={"http://www.w3.org/2000/svg"} fill={"none"} viewBox={"0 0 24 24"} aria-hidden={"true"} className={"solar solar-calculator-bold shrink-0 text-[#0a55ff]"} style={{ "width": "20px", "height": "20px" } as CSSProperties} color={"var(--solar-color, currentColor)"} strokeWidth={"var(--solar-stroke-width, 1.5)"}>
                           <path d={"M12 22C7.75736 22 5.63604 22 4.31802 20.5355C3 19.0711 3 16.714 3 12C3 7.28595 3 4.92893 4.31802 3.46447C5.63604 2 7.75736 2 12 2C16.2426 2 18.364 2 19.682 3.46447C21 4.92893 21 7.28595 21 12C21 16.714 21 19.0711 19.682 20.5355C18.364 22 16.2426 22 12 22ZM15 6H9C8.53501 6 8.30252 6 8.11177 6.05111C7.59413 6.18981 7.18981 6.59413 7.05111 7.11177C7 7.30252 7 7.53501 7 8C7 8.46499 7 8.69748 7.05111 8.88823C7.18981 9.40587 7.59413 9.81019 8.11177 9.94889C8.30252 10 8.53501 10 9 10H15C15.465 10 15.6975 10 15.8882 9.94889C16.4059 9.81019 16.8102 9.40587 16.9489 8.88823C17 8.69748 17 8.46499 17 8C17 7.53501 17 7.30252 16.9489 7.11177C16.8102 6.59413 16.4059 6.18981 15.8882 6.05111C15.6975 6 15.465 6 15 6ZM9 13C9 13.5523 8.55228 14 8 14C7.44772 14 7 13.5523 7 13C7 12.4477 7.44772 12 8 12C8.55228 12 9 12.4477 9 13ZM12 14C12.5523 14 13 13.5523 13 13C13 12.4477 12.5523 12 12 12C11.4477 12 11 12.4477 11 13C11 13.5523 11.4477 14 12 14ZM17 13C17 13.5523 16.5523 14 16 14C15.4477 14 15 13.5523 15 13C15 12.4477 15.4477 12 16 12C16.5523 12 17 12.4477 17 13ZM16 18C16.5523 18 17 17.5523 17 17C17 16.4477 16.5523 16 16 16C15.4477 16 15 16.4477 15 17C15 17.5523 15.4477 18 16 18ZM13 17C13 17.5523 12.5523 18 12 18C11.4477 18 11 17.5523 11 17C11 16.4477 11.4477 16 12 16C12.5523 16 13 16.4477 13 17ZM8 18C8.55228 18 9 17.5523 9 17C9 16.4477 8.55228 16 8 16C7.44772 16 7 16.4477 7 17C7 17.5523 7.44772 18 8 18Z"} fillRule={"evenodd"} clipRule={"evenodd"} fill={"currentColor"} />
                         </svg>
                         <strong>
@@ -960,7 +960,7 @@ export default function SxPlateforme() {
                   <div className={"platform-app"}>
                     <div className={"platform-panel-header"}>
                       <div className={"flex items-center gap-2"}>
-                        <svg xmlns={"http://www.w3.org/2000/svg"} fill={"none"} viewBox={"0 0 24 24"} aria-hidden={"true"} className={"solar solar-widget-2-bold shrink-0 text-[#f06a00]"} style={{ "width": "20px", "height": "20px" } as CSSProperties} color={"var(--solar-color, currentColor)"} strokeWidth={"var(--solar-stroke-width, 1.5)"}>
+                        <svg xmlns={"http://www.w3.org/2000/svg"} fill={"none"} viewBox={"0 0 24 24"} aria-hidden={"true"} className={"solar solar-widget-2-bold shrink-0 text-[#0a55ff]"} style={{ "width": "20px", "height": "20px" } as CSSProperties} color={"var(--solar-color, currentColor)"} strokeWidth={"var(--solar-stroke-width, 1.5)"}>
                           <path d={"M2 6.63415C2 4.07478 4.07478 2 6.63415 2C9.19351 2 11.2683 4.07478 11.2683 6.63415C11.2683 9.19351 9.19351 11.2683 6.63415 11.2683C4.07478 11.2683 2 9.19351 2 6.63415Z"} fillRule={"evenodd"} clipRule={"evenodd"} fill={"currentColor"} />
                           <path d={"M12.7317 17.3659C12.7317 14.8065 14.8065 12.7317 17.3659 12.7317C19.9252 12.7317 22 14.8065 22 17.3659C22 19.9252 19.9252 22 17.3659 22C14.8065 22 12.7317 19.9252 12.7317 17.3659Z"} fillRule={"evenodd"} clipRule={"evenodd"} fill={"currentColor"} />
                           <path d={"M2 17.5C2 15.3787 2 14.318 2.65901 13.659C3.31802 13 4.37868 13 6.5 13C8.62132 13 9.68198 13 10.341 13.659C11 14.318 11 15.3787 11 17.5C11 19.6213 11 20.682 10.341 21.341C9.68198 22 8.62132 22 6.5 22C4.37868 22 3.31802 22 2.65901 21.341C2 20.682 2 19.6213 2 17.5Z"} fill={"currentColor"} />
@@ -1201,12 +1201,12 @@ export default function SxPlateforme() {
                         <svg viewBox={"0 0 20 20"} fill={"none"} aria-hidden={"true"}>
                           <defs>
                             <linearGradient id={"_R_maehdavb_"} x1={"0"} y1={"0"} x2={"1"} y2={"1"}>
-                              <stop offset={"0"} stopColor={"#2D00F7"} />
-                              <stop offset={"0.2"} stopColor={"#F4001D"} />
-                              <stop offset={"0.4"} stopColor={"#F21A00"} />
-                              <stop offset={"0.6"} stopColor={"#DD3700"} />
-                              <stop offset={"0.8"} stopColor={"#F06A00"} />
-                              <stop offset={"1"} stopColor={"#F28900"} />
+                              <stop offset={"0"} stopColor={"#1D0FBF"} />
+                              <stop offset={"0.2"} stopColor={"#0B36F0"} />
+                              <stop offset={"0.4"} stopColor={"#0A55FF"} />
+                              <stop offset={"0.6"} stopColor={"#0A78FF"} />
+                              <stop offset={"0.8"} stopColor={"#229FFA"} />
+                              <stop offset={"1"} stopColor={"#67CAF2"} />
                             </linearGradient>
                           </defs>
                           <path d={"M10 2c0 5-3 8-8 8 5 0 8 3 8 8 0-5 3-8 8-8-5 0-8-3-8-8Z"} fill={"url(#_R_maehdavb_)"} />
@@ -1240,7 +1240,7 @@ export default function SxPlateforme() {
                   <div className={"platform-app"}>
                     <div className={"platform-panel-header"}>
                       <div className={"flex items-center gap-2"}>
-                        <svg xmlns={"http://www.w3.org/2000/svg"} fill={"none"} viewBox={"0 0 24 24"} aria-hidden={"true"} className={"solar solar-shield-check-bold shrink-0 text-[#f06a00]"} style={{ "width": "20px", "height": "20px" } as CSSProperties} color={"var(--solar-color, currentColor)"} strokeWidth={"var(--solar-stroke-width, 1.5)"}>
+                        <svg xmlns={"http://www.w3.org/2000/svg"} fill={"none"} viewBox={"0 0 24 24"} aria-hidden={"true"} className={"solar solar-shield-check-bold shrink-0 text-[#0a55ff]"} style={{ "width": "20px", "height": "20px" } as CSSProperties} color={"var(--solar-color, currentColor)"} strokeWidth={"var(--solar-stroke-width, 1.5)"}>
                           <path d={"M3.37752 5.08241C3 5.62028 3 7.21907 3 10.4167V11.9914C3 17.6294 7.23896 20.3655 9.89856 21.5273C10.62 21.8424 10.9807 22 12 22C13.0193 22 13.38 21.8424 14.1014 21.5273C16.761 20.3655 21 17.6294 21 11.9914V10.4167C21 7.21907 21 5.62028 20.6225 5.08241C20.245 4.54454 18.7417 4.02996 15.7351 3.00079L15.1623 2.80472C13.595 2.26824 12.8114 2 12 2C11.1886 2 10.405 2.26824 8.83772 2.80472L8.26491 3.00079C5.25832 4.02996 3.75503 4.54454 3.37752 5.08241ZM15.0595 10.4995C15.3353 10.1905 15.3085 9.71642 14.9995 9.44055C14.6905 9.16467 14.2164 9.19151 13.9405 9.50049L10.9286 12.8739L10.0595 11.9005C9.78358 11.5915 9.30947 11.5647 9.00049 11.8405C8.69151 12.1164 8.66467 12.5905 8.94055 12.8995L10.3691 14.4995C10.5114 14.6589 10.7149 14.75 10.9286 14.75C11.1422 14.75 11.3457 14.6589 11.488 14.4995L15.0595 10.4995Z"} fillRule={"evenodd"} clipRule={"evenodd"} fill={"currentColor"} />
                         </svg>
                         <div>
@@ -1681,12 +1681,12 @@ export default function SxPlateforme() {
                         <svg viewBox={"0 0 20 20"} fill={"none"} aria-hidden={"true"}>
                           <defs>
                             <linearGradient id={"_R_3aqmhdavb_"} x1={"0"} y1={"0"} x2={"1"} y2={"1"}>
-                              <stop offset={"0"} stopColor={"#2D00F7"} />
-                              <stop offset={"0.2"} stopColor={"#F4001D"} />
-                              <stop offset={"0.4"} stopColor={"#F21A00"} />
-                              <stop offset={"0.6"} stopColor={"#DD3700"} />
-                              <stop offset={"0.8"} stopColor={"#F06A00"} />
-                              <stop offset={"1"} stopColor={"#F28900"} />
+                              <stop offset={"0"} stopColor={"#1D0FBF"} />
+                              <stop offset={"0.2"} stopColor={"#0B36F0"} />
+                              <stop offset={"0.4"} stopColor={"#0A55FF"} />
+                              <stop offset={"0.6"} stopColor={"#0A78FF"} />
+                              <stop offset={"0.8"} stopColor={"#229FFA"} />
+                              <stop offset={"1"} stopColor={"#67CAF2"} />
                             </linearGradient>
                           </defs>
                           <path d={"M10 2c0 5-3 8-8 8 5 0 8 3 8 8 0-5 3-8 8-8-5 0-8-3-8-8Z"} fill={"url(#_R_3aqmhdavb_)"} />

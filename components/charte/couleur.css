@@ -41,19 +41,6 @@
 /* ─── Métiers ─────────────────────────────────────────────────────── */
 html .charte .m-page .m-onglet[aria-current="page"] { border-color: var(--omega-bleu); background: var(--omega-bleu); }
 html .charte .m-page .m-scene-ecran { border-color: var(--omega-bleu-bord); background: var(--omega-halo); }
-html .charte .m-page .m21-faisceau { stroke: var(--omega-bleu); }
-/* le tableau de l'accueil : ses dégradés orange et violet passent au bleu */
-html .charte .m-page .platform-payroll-review > [aria-hidden="true"]:first-child { display: none; }
-html .charte .m-page .platform-payroll-review::before {
-  background-color: #0a55ff;
-  background-image: linear-gradient(90deg, #0a3fd0, #0a55ff 34%, #2f86ff 68%, #6fb4ff);
-}
-html .charte .m-page .platform-payroll-review .platform-review-copy { background: #0b1f52c4; }
-html .charte .m-page .platform-payroll-review .platform-actions button { color: #0b2f8f; }
-html .charte .m-page .platform-payroll-review .platform-actions button:hover { background: #eaf1ff; }
-html .charte .m-page .platform-payroll-review .platform-actions button.is-primary { border-color: #0b1f52; background: #0b1f52; color: #fff; }
-html .charte .m-page .platform-ask-ai::before { background: linear-gradient(110deg, #0a3fd0, #0a55ff 45%, #6fb4ff); }
-html .charte .m-page .platform-panel-header .solar-calculator-bold { color: var(--omega-bleu); }
 
 /* ─── Intégrations ────────────────────────────────────────────────── */
 html .charte .it-page .it-scene-icone { border-color: var(--omega-bleu-bord); background: var(--omega-lueur); color: var(--omega-bleu-texte); }
@@ -84,7 +71,7 @@ html .charte .sc-page .sc-vitrine { border-color: var(--omega-bleu-bord); backgr
 html .charte .sc-page .sc-pilier__picto { background-color: var(--omega-bleu) !important; }
 
 /* ─── ERX ─────────────────────────────────────────────────────────── */
-/* l'écran photographié porte déjà un bandeau orangé : le halo reste léger */
+/* l'écran photographié porte déjà un bandeau bleu : le halo reste léger */
 html .charte .erx-charte .erx-ch-heros-fond { border-color: var(--omega-bleu-bord); background: var(--omega-lueur-pale); }
 html .charte .erx-charte .erx-ch-heros .grp-heros-verre { display: none; }
 html .charte .erx-charte .grp-survol-entree.grp-actif svg { color: var(--omega-bleu); }
