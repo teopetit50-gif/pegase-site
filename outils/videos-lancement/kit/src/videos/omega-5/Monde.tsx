@@ -12,7 +12,7 @@ import { BANDE, Fenetre5, HF, LF, T, TITRE5 } from "./Fenetre";
  * Tout le milieu de la vidéo (6,4 → 31,1 s) est UN SEUL monde : la barre de demande en haut, les réglages dessous, qui se révèlent être dans la fenêtre.
  * La caméra ne coupe jamais. Fenêtre : origine (0,0), 1640 × 980. Barre : (40,−695) au départ, (40,830) quand elle revient.
  */
-export const CLIC = 11.62, FERME = 24.36;
+export const CLIC = 11.62, SORT = 24.12;
 const CAM: VueCle[] = [
   [8.25, 317.7, -620, 1.786], [8.88, 316, -620, 1.8], [9.42, 482, -620, 1.92], [10.3, 700, -620, 1.92], [10.9, 1010, -616, 1.72], [11.5, 820, -474, 1.0], [11.74, 820, -466, 1.0],
   [12.44, 402, 716, 1.6], [13.95, 392, 724, 1.66], [14.6, 1534, 538, 3.9], [15.2, 1546, 534, 4.3], [15.98, 1455, 722, 1.68], [17.02, 1466, 716, 1.74],
@@ -36,13 +36,13 @@ const Vague: React.FC = () => { const t = useT(), k = q(t, T.archi - 0.02, 0.62,
 
 const Interieur: React.FC = () => {
   const t = useT(), n = am(t, 8.92, 0.12), appui = q(t, CLIC - 0.05, 0.05, E.jet) * (1 - q(t, CLIC + 0.02, 0.1, E.doux)), l1 = q(t, CLIC, 0.08) * (1 - q(t, CLIC + 0.4, 0.5, E.doux));
-  const monte = q(t, 20.4, 0.7), ferme = 1 - q(t, FERME, 0.34, E.milieu), vol = q(t, FERME + 0.18, 0.42, E.milieu), by = mix(mix(1420, 1012, monte), 42, vol), bx = mix(40, 28, vol), bs = mix(1, 0.571, vol), vb = (Math.abs(q(t + 1 / 120, FERME + 0.18, 0.42, E.milieu) - q(t - 1 / 120, FERME + 0.18, 0.42, E.milieu)) * 970 + Math.abs(q(t + 1 / 120, 20.4, 0.7) - q(t - 1 / 120, 20.4, 0.7)) * 500);
+  const monte = q(t, 20.4, 0.7), by = mix(1420, 1012, monte) + 260 * q(t, SORT, 0.6, E.chute), vb = Math.abs(q(t + 1 / 120, 20.4, 0.7) - q(t - 1 / 120, 20.4, 0.7)) * 500;
   return (<>
     {t > 11.6 ? <Fenetre5 /> : null}
     <Vague />
     <svg style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }} width={1} height={1}><Fil d={FIL1} de={CLIC + 0.06} duree={0.76} fin={14.2} /><Prise x={618} y={480} de={CLIC + 0.78} fin={14.2} /><Fil d={FIL2} de={14.12} duree={0.86} fin={16.2} ep={0.5} /></svg>
     {t < 13 ? <div style={{ position: "absolute", left: 820 - LB / 2, top: -620 - HB / 2 }}><Barre n={n} appui={appui} lueurs={[l1, l1, 0]} /></div> : null}
-    {t > 20.3 && vol < 1 ? <FlouMouvement vy={vb} style={{ position: "absolute", left: bx - 33 * bs * vol, top: by - 33 * bs * vol, width: LB, height: HB, transform: `scale(${bs})`, transformOrigin: "0 0" }}><Barre n={ferme} repli={1 - ferme} lueurs={[0, 0, q(t, T.archi, 0.1) * (1 - q(t, T.archi + 0.4, 0.5, E.doux))]} /></FlouMouvement> : null}
+    {t > 20.3 && t < SORT + 0.6 ? <FlouMouvement vy={vb} style={{ position: "absolute", left: 40, top: by, width: LB, height: HB }}><Barre n={1} lueurs={[0, 0, q(t, T.archi, 0.1) * (1 - q(t, T.archi + 0.4, 0.5, E.doux))]} /></FlouMouvement> : null}
     <Main5 cle={[[11.02, 1960, -190], [11.5, 1522, -612], [11.74, 1522, -610], [12.3, 1640, -480]]} clics={[CLIC]} de={11.05} a={11.95} taille={66} />
     <Main5 cle={[[T.clic - 0.62, 1700, 610], [T.clic - 0.1, 1570, 303], [T.clic + 0.1, 1570, 303], [T.clic + 0.6, 1704, 420]]} clics={[T.clic]} de={T.clic - 0.6} a={T.clic + 0.5} taille={46} />
   </>);
