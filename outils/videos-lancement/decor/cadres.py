@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image
 
 ICI = pathlib.Path(__file__).resolve().parent; R, S = pathlib.Path(sys.argv[1]).resolve(), pathlib.Path(sys.argv[2]).resolve(); S.mkdir(parents=True, exist_ok=True)
-PHRASES = [("devis", "Votre client dit oui."), ("reserve", "Le stock est réservé."), ("colis", "La livraison part."), ("facture", "La facture est prête."), ("releve", "La banque la reconnaît."), ("liasse", "Toute votre entreprise.<br>Au même endroit.")]
+PHRASES = [("devis", "Votre client dit oui."), ("reserve", "Le stock est réservé."), ("colis", "La livraison part."), ("facture", "La facture est prête."), ("releve", "La banque la reconnaît."), ("repli", "Toute votre entreprise.<br>Au même endroit.")]
 CSS = f"@font-face{{font-family:I;src:url('file://{(ICI / '../kit/public/polices').resolve()}/Inter.woff2');font-weight:100 900}}*{{margin:0}}body{{width:1920px;height:1080px;overflow:hidden;font-family:I;font-optical-sizing:auto}}div{{position:absolute;left:124px;top:400px;font-size:72px;font-weight:600;letter-spacing:-.045em;line-height:1.12;color:#1b1c21;white-space:nowrap}}"
 args, faits = [], []
 for nom, texte in PHRASES:

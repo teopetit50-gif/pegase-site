@@ -42,7 +42,7 @@ PAGES = {
       <div class="a t" style="left:160px;top:1300px;font-size:372px">{MONTANT}</div><div class="a g" style="left:172px;top:1760px;font-size:86px">Total TTC</div>
       <div class="l" style="top:2380px"><span>Lemaire SAS</span></div>"""),
     "colis": (1750, 920, """<div class="a t" style="left:104px;bottom:112px;font-size:196px;color:#fff">Lemaire SAS</div><div class="a" style="right:104px;bottom:138px;font-size:84px;font-weight:500;letter-spacing:-.02em;color:#ffffffe6">BL-0871</div>"""),
-    "liasse": (2100, 2970, f"""<img src="omega.png" style="position:absolute;left:176px;top:190px;width:360px"><div class="a t" style="left:180px;bottom:220px;font-size:300px">Omega</div>"""),
+    "repli-dessus": (1900, 1250, """<img src="omega.png" style="position:absolute;left:120px;top:120px;width:270px"><div class="a t" style="left:112px;bottom:118px;font-size:300px">Omega</div>"""),
     "releve": (6400, 620, f"""<div class="a g" style="left:1500px;top:236px;font-size:150px">Virement reçu</div><div class="a t" style="left:2760px;top:206px;font-size:206px;letter-spacing:-.04em">Lemaire SAS</div>
       <div class="a t" style="left:4350px;top:182px;font-size:260px">+&#8239;{MONTANT}</div>"""),
 }
@@ -74,6 +74,9 @@ for nom, (l, h, corps) in PAGES.items():
     args += [str(S / f"{nom}.html"), str(S / f"{nom}.png"), str(l), str(h)]
 subprocess.run(["node", str(ICI / "../outils/page.js"), *args], check=True)
 r = Image.open(S / "reserve.png").convert("RGB"); d = Image.new("RGB", (2100, 2970), "#fdfcfb"); d.paste(r, (0, 1485)); d.save(S / "reserve2.png")
+# la bande en accordéon : cinq volets, Omega sur le dernier
+b = Image.new("RGB", (9500, 1250), "#fdfcfb"); b.paste(Image.open(S / "repli-dessus.png").convert("RGB"), (7600, 0)); b.save(S / "repli.png")
+degrade(2375, 312, [(.3, .5, .05, hexa("#e23a50")), (.24, .5, .05, ROSE), (.37, .5, .05, PALE), (.68, .4, .06, hexa("#e23a50")), (.62, .6, .06, ROSE), (.78, .5, .05, PALE)], hexa("#ea6572"), 5).save(S / "verso-bande.png")
 # les quatre côtés du colis, bout à bout : gauche, avant, droite, arrière (1000 px par unité)
 t = Image.new("RGB", (6000, 920)); cote = Image.open(S / "colis-cote.png"); t.paste(cote.transpose(Image.FLIP_LEFT_RIGHT), (0, 0)); t.paste(Image.open(S / "colis.png").convert("RGB"), (1250, 0)); t.paste(cote, (3000, 0)); t.paste(Image.open(S / "verso-colis.png"), (4250, 0)); t.save(S / "colis-tour.png")
 print("fait")

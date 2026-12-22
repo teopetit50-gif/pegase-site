@@ -115,13 +115,11 @@ def releve():
     o = nappe("releve", pt, n, 6, papier("r5", "releve.png", passe=.2), VERSO); p = place([o], (0, 0, .003), (0, 0, 0)); return dict(cible=(-.35, .1, .93), haut=21, tour=0, large=5.9)
 
 
-def liasse():
-    """Toutes les feuilles en une seule liasse, tranches blanches et rouges."""
-    import random; rd = random.Random(4); objs = []; z = 0.0; n = 40; dessus = papier("r6", "liasse.png", passe=.03); rouge = papier("tr", None, (.62, .012, .035), .1)
-    for k in range(n):
-        der = k == n - 1; dx, dy, dr = [rd.gauss(0, s) for s in (.0045, .0045, .10)]; t = rouge if k % 12 == 5 else BLANC; ep = .0125
-        o = nappe(f"f{k}", lambda u, v: ((u - .5) * L, (v - .5) * H, 0), 1, 1, dessus if der else BLANC, BLANC, ep, t); o.location = (dx, dy, z + ep); o.rotation_euler.z = math.radians(dr); z += ep + .0005; objs.append(o)
-    place(objs, (0, 0, .002), (0, 0, 22)); return dict(cible=(-1.55, -.02, .22), haut=43, tour=0, large=7.45)
+def repli():
+    """La bande se replie en accordéon sur elle-même : une seule feuille, un seul endroit. Elle respire vers le haut."""
+    d, w = 1.9, 1.25; a = [1.2, 178.2, 2.6, 175.6, 7.0]; e = profil([d] * 5, [a[k + 1] - a[k] for k in range(4)], .055, 2600); r = math.radians(a[0])
+    def pt(u, v): x, z = e(u); return (x * math.cos(r) - z * math.sin(r) - d / 2, (v - .5) * w, x * math.sin(r) + z * math.cos(r))
+    o = nappe("repli", pt, 2000, 4, papier("r6", "repli.png"), papier("v6", "verso-bande.png", passe=.24)); p = place([o], (0, 0, 0), (0, 0, 17)); p.location.z = au_sol([o]); return dict(cible=(-1.32, .05, .26), haut=35, tour=0, large=5.85)
 
 
 def scene():
