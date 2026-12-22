@@ -1,126 +1,124 @@
-import { ArrowUp, ChevronDown, DraftingCompass, ListChecks, Package, ReceiptEuro, SlidersHorizontal, Warehouse, Zap } from "lucide-react";
 import React from "react";
-import { AbsoluteFill, Img, staticFile } from "remotion";
-import { base, Etat, Initiales, Niveau, Puce, TITRE, Ton, Verre } from "../kit/Cartes";
-import { Mots, Morceau } from "../kit/Mots";
-import { Curseur, Pilule, Tuile } from "../kit/Objets";
-import { Papier, Paysage } from "../kit/Scene";
-import { alpha, AvecCharte, C, melange, Plan, useCharte } from "../kit/theme";
+import { AbsoluteFill } from "remotion";
+import { Banknote, BookOpen, Calculator, Check, FolderOpen, Landmark, LucideIcon, Package, ReceiptText, Ruler, ShoppingCart, Stamp, Store, Tags, Truck, Warehouse } from "lucide-react";
+import { MORCEAUX } from "../kit/symbole";
+import { AvecCharte, GEIST, MONO, Plan } from "../kit/theme";
 
 /**
- * Vidéo 5, « Que faites-vous ? » : les dix images fixes, une par ligne du tableau de HISTOIRES.md, plus la signature.
- * Bâti sur Etalon.tsx. Deux clients, deux personnes, deux lumières : Julien (négoce) sur la colline au matin, Sarah (cabinet d'architectes) au bord de la mer le soir.
- * La pastille « votre façon de travailler » est la même à la première et à la neuvième image : c'est elle qui n'a pas bougé.
+ * FILM 5 · « RÉGLÉ SUR VOUS ». Il suit acme plan par plan (l'instant est noté à côté) : noir, blanc à peine lilas, un orange,
+ * une grille, des carrés qui remplacent une image par une autre. Le sujet : le même logiciel, réglé pour deux métiers.
+ * Phrases, modules et lignes : page Métiers d'omegaai.fr (commerce de gros, architectes). Textes un peu sous la taille d'acme.
  */
 const T = 80;
-const Titre: React.FC<{ m: Morceau[]; y?: number; taille?: number; clair?: boolean; interligne?: number }> = ({ m, y = 62, taille = 96, clair = true, interligne }) => (
-  <div style={{ position: "absolute", left: 0, right: 0, top: y, display: "flex", justifyContent: "center", filter: clair ? "drop-shadow(0 3px 18px rgba(8,36,52,.26))" : undefined }}><Mots de={0} taille={taille} interligne={interligne} couleur={clair ? "#ffffff" : C.encre} morceaux={m} /></div>
+const C = { noir: "#000", blanc: "#fcf9fd", encre: "#0b0a0c", gris: "#6e6b73", filet: "#e4e1e6", cellule: "#f0eef1", orange: "#fd5d00", peche: "#f8cab3", creme: "#fdeee4" };
+const txt: React.CSSProperties = { fontFamily: GEIST, fontWeight: 380, letterSpacing: "-0.034em", whiteSpace: "nowrap", lineHeight: 1.1 };
+const plein: React.CSSProperties = { position: "absolute", inset: 0 };
+const milieu: React.CSSProperties = { ...plein, display: "flex", alignItems: "center", justifyContent: "center" };
+const Noir = () => <AbsoluteFill style={{ background: C.noir }} />;
+const Blanc = () => <AbsoluteFill style={{ background: C.blanc }} />;
+
+/** Les deux petites mentions d'acme, en chasse fixe. */
+const Mentions: React.FC<{ a: number; b: number }> = ({ a, b }) => (<>{[[a, 46, "Gestion"], [b, 998, "par Omega"]].map(([x, y, t]) => <span key={t} style={{ position: "absolute", left: x, top: y, transform: "translateX(-50%)", fontFamily: MONO, fontSize: 23, letterSpacing: "-0.03em", color: "#d9d6db" }}>{t}</span>)}</>);
+const Symbole: React.FC<{ taille: number; couleur: string; trait?: number; style?: React.CSSProperties }> = ({ taille, couleur, trait, style }) => (
+  <svg width={taille} height={taille} viewBox="28 28 456 456" style={{ overflow: "visible", flex: "none", ...style }}>{MORCEAUX.map((d, i) => <path key={i} d={d} fill={trait ? "none" : couleur} stroke={trait ? couleur : undefined} strokeWidth={trait ? (trait * 456) / taille : undefined} strokeLinejoin="round" />)}</svg>
 );
-const Centre: React.FC<{ y: number; children: React.ReactNode }> = ({ y, children }) => <div style={{ position: "absolute", left: 0, right: 0, top: y, display: "flex", justifyContent: "center" }}>{children}</div>;
-const Mot: React.FC<{ h: number; children: React.ReactNode }> = ({ h, children }) => <Pilule h={h} halo={0.5} style={{ fontSize: h * 0.75, padding: `0 ${h * 0.34}px 0` }}>{children}</Pilule>;
-const Omega: React.FC<{ h: number }> = ({ h }) => <Pilule h={h} halo={0.5} style={{ fontSize: h * 0.75, padding: `0 ${h * 0.34}px 0 ${h * 0.17}px` }}><Tuile taille={h * 0.68} />Omega</Pilule>;
-const Trait: React.FC<{ h?: number }> = ({ h = 56 }) => <span style={{ display: "inline-block", width: 4, height: h, borderRadius: 3, background: C.encre }} />;
-/** Omega parle : sa tuile, puis ses mots. */
-const Parle: React.FC<{ texte: string; y?: number; taille?: number }> = ({ texte, y = 74, taille = 84 }) => <Titre y={y} taille={taille} m={[{ el: <span style={{ display: "inline-flex", marginRight: taille * 0.3 }}><Tuile taille={taille * 1.06} eclat={0.3} /></span>, poids: 2 }, texte]} />;
+const CENTRES = [[299, 168], [145, 207], [352, 296], [152, 378]];
+/** Les deux équerres d'acme aux coins d'une case. */
+const Equerres = () => (<svg width="100%" height="100%" style={{ ...plein, overflow: "visible" }} fill="none" stroke={C.encre} strokeWidth={3.4}><svg x="100%" y={0} overflow="visible"><path d="M-27 21 H-15 V33" /></svg><svg x={0} y="100%" overflow="visible"><path d="M16 -32 V-18 H29" /></svg></svg>);
+const Case: React.FC<{ x: number; y: number; w: number; h: number; peche?: boolean; taille?: number; children: React.ReactNode }> = ({ x, y, w, h, peche, taille = 74, children }) => (
+  <div style={{ ...txt, position: "absolute", left: x, top: y, width: w, height: h, background: peche ? C.peche : C.blanc, display: "flex", alignItems: "center", justifyContent: "center", gap: 18, fontSize: taille, color: C.encre }}>{children}<Equerres /></div>
+);
+const Grille: React.FC<{ pas: number; x?: number; y?: number }> = ({ pas, x = 0, y = 0 }) => <div style={{ ...plein, backgroundImage: `linear-gradient(90deg, ${C.filet} 2px, transparent 2px), linear-gradient(${C.filet} 2px, transparent 2px)`, backgroundSize: `${pas}px ${pas}px`, backgroundPosition: `${x - 1}px ${y - 1}px` }} />;
+const Trace: React.FC<{ d: string }> = ({ d }) => <svg width={1920} height={1080} style={plein}><path d={d} fill="none" stroke={C.encre} strokeWidth={3.4} /></svg>;
 
-/** Les deux lumières. */
-/** La colline est plus proche que dans <Paysage> : floutée, elle doit encore se voir derrière la carte. */
-const Colline: React.FC<{ net?: boolean; dx?: number }> = ({ net, dx = 0 }) => { const k = net ? 1.6 : 2.5, w = 1920 * k, h = w * 0.5625; return (
-  <AbsoluteFill style={{ overflow: "hidden", background: "#6f9fb1" }}><AbsoluteFill style={{ filter: net ? "blur(.6px) saturate(.9)" : "blur(34px)", transform: net ? undefined : "scale(1.1)" }}>
-    <Img src={staticFile("decor/calme-ciel.webp")} style={{ position: "absolute", inset: 0, width: 1920, height: 1080 }} />
-    <Img src={staticFile("decor/calme-sol.webp")} style={{ position: "absolute", left: 960 - w * 0.54 + dx, bottom: 0, width: w, height: h, filter: net ? "hue-rotate(8deg) saturate(.78) brightness(1.06)" : "hue-rotate(12deg) saturate(.6) brightness(1.16)" }} />
-  </AbsoluteFill></AbsoluteFill>); };
-const Mer = () => <Paysage nom="mer" flou={18} zoom={1.04} dy={-60} nuance="brightness(1.2) saturate(.95)" teinte="linear-gradient(180deg, rgba(150,172,160,.30), rgba(206,158,140,.26) 48%, rgba(206,158,140,.10) 72%, rgba(52,92,98,.42) 84%, rgba(44,80,88,.5))" />;
+/* 0,6 s */ const Un = () => (<><Noir /><Mentions a={712} b={1230} /><div style={{ ...milieu, ...txt, fontSize: 118, color: C.blanc }}>Votre logiciel</div></>);
+/* 1,8 s */ const Deux = () => (<><Noir /><Mentions a={960} b={960} /><div style={{ ...milieu, ...txt, fontSize: 74, color: C.blanc, transform: "translateX(-250px)" }}>Votre logiciel</div><svg width={1920} height={1080} style={plein}>{[[1, 1024, 541], [0, 1154, 468], [2, 1290, 541], [3, 1408, 541]].map(([i, x, y]) => <path key={i} d={MORCEAUX[i]} fill={C.blanc} transform={`translate(${x} ${y}) scale(.32) translate(${-CENTRES[i][0]} ${-CENTRES[i][1]})`} />)}</svg></>);
+/* 3,0 s */ const Trois = () => (<><Noir /><Mentions a={212} b={1730} /><div style={{ ...milieu, ...txt, fontSize: 74, color: C.blanc, gap: 26 }}><Symbole taille={92} couleur={C.orange} />se règle sur vous.</div></>);
 
-const JULIEN = { nom: "Julien Mercier", prenom: "Julien", k: 0 }, SARAH = { nom: "Sarah Vidal", prenom: "Sarah", k: 3 };
-type Qui = typeof JULIEN;
-
-/** 1. */
-const Un = () => (<><Colline net /><Titre y={286} taille={104} interligne={1.24} m={["Vous avez mis des années\nà trouver", { el: <span style={{ display: "inline-flex", marginLeft: 22 }}><Mot h={122}>votre façon de travailler.</Mot></span>, poids: 9 }]} /></>);
-
-/** 2. La page de réglages. Elle sort de l'écran : on n'en voit pas la fin. */
-const REGLAGES = ["Plan de comptes", "Codes des dépôts", "Familles d’articles", "Unités de vente", "Numérotation", "Règles d’arrondi", "Droits d’accès", "Modes de règlement"];
-const Choix: React.FC<{ nom: string; valeur?: string; h?: number }> = ({ nom, valeur = "À définir", h = 92 }) => { const a = useCharte().accent; return <div><div style={{ fontSize: 27, fontWeight: 500, color: C.gris2, marginBottom: 12 }}>{nom} <span style={{ color: a }}>*</span></div><div style={{ height: h, borderRadius: 18, background: "#f4f4f5", boxShadow: "inset 0 0 0 1.5px #e9e9ec", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 26px", fontSize: 33, color: "#8d8c93" }}>{valeur}<ChevronDown size={34} strokeWidth={2.4} color="#a5a4aa" /></div></div>; };
-const Deux = () => (<><Colline />
-  <Titre y={62} taille={88} m={["Un logiciel voudrait que vous en changiez\nen une semaine."]} />
-  <Centre y={326}><Verre w={1200} h={1000} bord={20} r={34}><div style={{ padding: "38px 74px 0 48px" }}>
-    <div style={{ display: "flex", alignItems: "center", gap: 24, marginBottom: 38 }}><Puce taille={74} ton="noir"><SlidersHorizontal size={38} strokeWidth={2.3} /></Puce><div style={{ flex: 1, fontSize: 44, ...TITRE }}>Réglages obligatoires</div><Etat ton="gris" taille={28}>Page 2 sur 48</Etat></div>
-    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "30px 30px" }}>{REGLAGES.map((r) => <Choix key={r} nom={r} />)}</div>
-  </div><div style={{ position: "absolute", right: 20, top: 26, bottom: 26, width: 12, borderRadius: 9, background: "#f0f0f2" }}><div style={{ width: 12, height: 74, borderRadius: 9, background: "#b9b8be", marginTop: 22 }} /></div></Verre></Centre><Curseur taille={58} cles={[{ f: 0, x: 1236, y: 594 }]} /></>);
-
-/** 3. Sans texte : les réglages se replient les uns derrière les autres, il ne reste qu'un champ. */
-const Trois = () => (<><Colline />
-  {REGLAGES.slice(0, 5).map((r, i) => { const n = 5 - i, w = 1120 - n * 58; return <Centre key={r} y={520 - n * 88 + n * n * 3.6}><div style={{ ...base, width: w, height: 190, borderRadius: 34, background: melange("#ffffff", "#7fa6b6", (n - 1) * 0.2), boxShadow: "0 -2px 0 rgba(255,255,255,.35), 0 24px 50px -18px rgba(12,34,44,.34), 0 0 0 1px rgba(30,40,60,.06)", filter: n > 3 ? `blur(${(n - 3) * 1.6}px)` : undefined, boxSizing: "border-box", padding: `${21 - n * 0.8}px 44px`, display: "flex", justifyContent: "space-between", fontSize: 35 - n * 1.6, fontWeight: 500, color: melange("#66656c", "#5f8090", (n - 1) * 0.22) }}><span>{r}</span><ChevronDown size={30} style={{ opacity: 0.6 }} /></div></Centre>; })}
-  <Centre y={520}><Verre w={1160} bord={20} r={34}><div style={{ height: 190, display: "flex", alignItems: "center", padding: "0 52px" }}><Trait h={76} /></div></Verre></Centre></>);
-
-/** Le champ : la même carte pour la question, pour Julien et pour Sarah. */
-const Question: React.FC<{ w?: number; qui?: Qui; heure?: string; children?: React.ReactNode; taille?: number }> = ({ w = 1160, qui, heure, children, taille = 60 }) => {
-  const a = useCharte().accent;
-  return (<Verre w={w} bord={20} r={34}><div style={{ padding: "40px 46px 40px" }}>
-    <div style={{ display: "flex", alignItems: "center", gap: 24 }}><Tuile taille={74} eclat={0.25} /><span style={{ fontSize: qui ? 42 : 60, ...TITRE, color: qui ? C.gris2 : C.encre }}>Que faites-vous ?</span>{qui ? <span style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 16, fontSize: 32, fontWeight: 600, letterSpacing: "-0.02em" }}><Initiales nom={qui.nom} taille={58} k={qui.k} rond />{qui.prenom}<span style={{ color: C.gris, fontWeight: 500 }}>{heure}</span></span> : null}</div>
-    <div style={{ marginTop: 32, minHeight: 148, borderRadius: 24, boxSizing: "border-box", background: "#fff", boxShadow: `inset 0 0 0 3px ${a}, 0 0 0 8px ${alpha(a, 0.1)}`, display: "flex", alignItems: "center", gap: 28, padding: children ? "34px 30px 34px 38px" : "0 30px 0 38px" }}>
-      <div style={{ flex: 1, fontSize: taille, lineHeight: children ? 1.2 : 1, display: children ? undefined : "flex", fontWeight: 600, letterSpacing: "-0.03em" }}>{children}<span style={{ display: children ? "inline-block" : "flex", verticalAlign: "-0.16em", marginLeft: children ? 8 : 0 }}><Trait h={taille * 1.08} /></span></div>
-      <Puce taille={92} rond ton={children ? "rouge" : undefined} couleurs={children ? undefined : ["#dedee2", "#d2d2d7"]} style={{ alignSelf: children ? "flex-end" : undefined, boxShadow: children ? undefined : "none" }}><ArrowUp size={48} strokeWidth={2.6} /></Puce>
-    </div>
-  </div></Verre>);
+const HAUT = [["Comptabilité", "Ventes", "Achats", "Stock", "Boîte de réception"], ["Recouvrement", "Clients", "Banque", "Paiements", "Encaissements"]];
+const BAS = [["Interventions", "Chantiers", "Trésorerie", "Documents", "Immobilisations"], ["Reprise des données", "", "Assistant", "", "Journal d’activité"]];
+/** La grille d'acme : autour de la phrase, ses cases vides deviennent les modules de la gestion. */
+const Modules: React.FC<{ h: number; noms?: boolean }> = ({ h, noms }) => {
+  const X = [276, 650, 858, 1067, 1276, 1646], y0 = 541 - h / 2, y1 = 541 + h / 2;
+  const nom = (n: string, x: number, y: number) => noms && n ? <span key={n} style={{ ...txt, letterSpacing: "-0.03em", position: "absolute", left: x + 24, top: y + 24, fontSize: 30, color: C.gris }}>{n}</span> : null;
+  const etoile = (x: number, y: number) => <path key={`${x}${y}`} d={`M${x} ${y - 17} Q${x} ${y} ${x + 17} ${y} Q${x} ${y} ${x} ${y + 17} Q${x} ${y} ${x - 17} ${y} Q${x} ${y} ${x} ${y - 17}Z`} fill="#8f8c93" stroke="#8f8c93" strokeWidth={2} />;
+  return (<><Blanc />
+    <div style={{ position: "absolute", left: 276, width: 1370, top: 0, height: y0, background: C.cellule }} /><div style={{ position: "absolute", left: 276, width: 1370, top: y1, bottom: 0, background: C.cellule }} />
+    <div style={{ position: "absolute", left: 0, width: 276, top: y0, height: h, background: C.cellule }} /><div style={{ position: "absolute", left: 1646, right: 0, top: y0, height: h, background: C.cellule }} />
+    <svg width={1920} height={1080} style={plein} stroke="#c5c2c8" strokeWidth={1.8} fill="none"><path d={X.map((x) => `M${x} 0V${y0}M${x} ${y1}V1080`).join("") + `M276 ${y0}V${y1}M1646 ${y0}V${y1}M0 ${y0}H1920M0 ${y1}H1920M276 ${y0 - 174}H1646M276 ${y1 + 180}H1646M0 541H276M1646 541H1920M114 ${y0}V${y1}M1811 ${y0}V${y1}`} />{etoile(276, y0)}{etoile(1646, y0)}{etoile(276, y1)}{etoile(1646, y1)}</svg>
+    {HAUT.map((l, j) => l.map((n, i) => nom(n, X[i], j ? y0 - 174 : y0 - 348)))}{BAS.map((l, j) => l.map((n, i) => nom(n, X[i], j ? y1 + 180 : y1)))}
+    <div style={{ position: "absolute", left: 276, width: 1370, top: y0, height: h, ...txt, fontSize: 74, color: C.encre, display: "grid", gridTemplateColumns: "1fr 180px 1fr", alignItems: "center" }}><span style={{ textAlign: "right" }}>Votre métier</span><Symbole taille={104} couleur={C.encre} trait={3.2} style={{ margin: "0 auto" }} /><span>Votre logiciel</span></div>
+  </>);
 };
-const Accent: React.FC<{ children: React.ReactNode }> = ({ children }) => <span style={{ color: useCharte().accent }}>{children}</span>;
+const carre = (cx: number, cy: number, w: number, h: number) => `M${cx - w / 2} ${cy - h / 2}h${w}v${h}h${-w}Z`;
+const OUVRE = carre(960, 541, 872, 462) + carre(960, 541, 524, 772) + [-1, 1].map((s) => carre(960, 541 + s * 464, 116, 102) + [-1, 1].map((t) => carre(960 + t * 174, 541 + s * 464, 58, 52) + carre(960 + t * 350, 541 + s * 309, 110, 96) + carre(960 + t * 524, 541 + s * 154, 5, 5)).join("") + carre(960 + s * 524, 541, 19, 17)).join("");
+/* 4,5 s */ const Quatre = () => (<><Noir /><Mentions a={960} b={960} /><AbsoluteFill style={{ clipPath: `path("${OUVRE}")` }}><Modules h={560} /></AbsoluteFill></>);
+/* 5,4 s */ const Cinq = () => <Modules h={398} noms />;
 
-/** 4. */
-const Quatre = () => (<><Colline /><Titre y={214} m={[{ el: <Omega h={120} />, poids: 4 }, "commence par une question."]} /><Centre y={452}><Question /></Centre></>);
-/** 5. La phrase, c'est la réponse : elle est dans le champ, en grand. */
-const Cinq = () => (<><Colline /><Centre y={316}><Question w={1420} qui={JULIEN} heure="9 h 10" taille={78}>Nous vendons du matériel électrique, depuis <Accent>deux dépôts.</Accent></Question></Centre><Curseur taille={62} cles={[{ f: 0, x: 1534, y: 686 }]} /></>);
-
-/** Le logiciel : un menu à gauche, ce que le menu ouvre à droite. */
-type Ligne = { nom: string; ton: Ton; icone: React.ReactNode; retrait?: boolean };
-const Logiciel: React.FC<{ qui: Qui; lignes: Ligne[]; actif: number; pret?: boolean; neuf?: number; children: React.ReactNode }> = ({ qui, lignes, actif, pret, neuf, children }) => {
-  const a = useCharte().accent;
-  return (<Verre w={1200} h={640} bord={20} r={34}>
-    <div style={{ height: 112, display: "flex", alignItems: "center", gap: 20, padding: "0 40px", borderBottom: "1.5px solid #ededf0" }}><Initiales nom={qui.nom} taille={62} k={qui.k} rond /><span style={{ flex: 1, fontSize: 40, ...TITRE }}>Le logiciel de {qui.prenom}</span>{pret ? <Etat taille={27}>Prêt</Etat> : <Etat ton="rouge" taille={27}>Se construit</Etat>}</div>
-    <div style={{ display: "flex", height: 488 }}>
-      <div style={{ width: 430, background: "#f8f8f9", borderRight: "1.5px solid #ededf0", padding: "30px 24px", boxSizing: "border-box" }}>{lignes.map((l, i) => <div key={l.nom} style={{ height: 104, marginBottom: 12, marginLeft: l.retrait ? 40 : 0, borderRadius: 24, display: "flex", alignItems: "center", gap: 20, padding: "0 20px", background: i === actif || i === neuf ? "#fff" : undefined, boxShadow: i === neuf ? `0 0 0 2.5px ${a}, 0 0 0 9px ${alpha(a, 0.1)}, 0 18px 34px -14px rgba(40,34,40,.3)` : i === actif ? "0 0 0 1.5px rgba(40,42,66,.07), 0 10px 22px -12px rgba(40,42,66,.24)" : undefined }}><Puce taille={62} ton={l.ton}>{l.icone}</Puce><span style={{ fontSize: 37, ...TITRE, fontWeight: 500 }}>{l.nom}</span></div>)}</div>
-      <div style={{ flex: 1, padding: "38px 44px", boxSizing: "border-box" }}>{children}</div>
-    </div>
-  </Verre>);
+const Pilule: React.FC<{ a: number; r: number; n: string; icone: LucideIcon; metier?: boolean }> = ({ a, r, n, icone: I, metier }) => (
+  <div style={{ ...txt, letterSpacing: "-0.03em", position: "absolute", left: 960 + r * Math.cos((a * Math.PI) / 180), top: 541 + r * Math.sin((a * Math.PI) / 180), transform: "translate(-50%,-50%)", height: 94, borderRadius: 47, boxSizing: "border-box", border: `2px solid ${metier ? C.peche : "#dedbe0"}`, background: metier ? C.peche : C.blanc, display: "flex", alignItems: "center", gap: 20, padding: "0 36px 0 14px", fontSize: 34, color: C.encre }}><span style={{ width: 64, height: 64, borderRadius: 64, background: metier ? C.orange : C.encre, display: "grid", placeItems: "center" }}><I size={34} strokeWidth={1.8} color="#fff" /></span>{n}</div>
+);
+const Cercles = () => (<><Blanc /><svg width={1920} height={1080} style={plein} fill="none" strokeWidth={2}>{[211, 368, 527, 688, 850, 1012].map((r, i) => <circle key={r} cx={960} cy={541} r={r} stroke={["#e6e3e8", "#dbd8dd", "#d0cdd3", "#c8c5cb", "#bfbcc2", "#b9b6bc"][i]} />)}</svg>
+  <div style={{ ...milieu, ...txt, fontSize: 74, color: C.encre }}>Omega, plus votre métier.</div>
+  <Pilule a={-97} r={470} n="Ventes" icone={ReceiptText} /><Pilule a={-41} r={440} n="Comptoir" icone={Store} metier /><Pilule a={12} r={527} n="Banque" icone={Landmark} /><Pilule a={62} r={455} n="Tarifs par client" icone={Tags} metier /><Pilule a={117} r={478} n="Achats" icone={ShoppingCart} /><Pilule a={167} r={540} n="Arrivages" icone={Truck} metier /><Pilule a={214} r={500} n="Stock" icone={Package} />
+</>);
+/* 7,5 s */ const Six = () => <Cercles />;
+/** Les carrés noirs qui grossissent de gauche à droite, 91 × 98. */
+const Trame: React.FC<{ de: number }> = ({ de }) => {
+  const k = [0.02, 0.08, 0.2, 0.36, 0.53, 0.71, 0.84, 0.93], P = 91.4, Q = 98.2, bout = [3, 3, 2, 2, 1, 1, 1, 2, 2, 3, 3];
+  return (<svg width={1920} height={1080} style={plein}>{bout.map((n, j) => <React.Fragment key={j}>
+    {k.map((s, i) => <rect key={i} x={de + i * P + (P * (1 - s)) / 2} y={j * Q + (Q * (1 - s)) / 2} width={P * s} height={Q * s * 0.97} />)}
+    <rect x={de + k.length * P} y={j * Q} width={1920} height={Q + 1} />{Array.from({ length: n }, (_, i) => <rect key={i} x={de + (k.length + i) * P} y={j * Q} width={P} height={Q} fill="none" stroke={["#dedbe0", "#6a686d", "#2e2d30"][i]} strokeWidth={[3, 2, 1.6][i]} />)}
+  </React.Fragment>)}</svg>);
 };
-const g = { size: 34, strokeWidth: 2.3 };
-const NEGOCE: Ligne[] = [{ nom: "Stock", ton: "ambre", icone: <Package {...g} /> }, { nom: "Dépôt nord", ton: "bleu", icone: <Warehouse {...g} />, retrait: true }, { nom: "Dépôt sud", ton: "vert", icone: <Warehouse {...g} />, retrait: true }];
-const CABINET: Ligne[] = [{ nom: "Projets", ton: "violet", icone: <DraftingCompass {...g} /> }, { nom: "Phases", ton: "bleu", icone: <ListChecks {...g} /> }, { nom: "Honoraires", ton: "vert", icone: <ReceiptEuro {...g} /> }];
-const Depot: React.FC<{ n: number; nom: string; couleurs: readonly [string, string] }> = ({ n, nom, couleurs }) => <div style={{ flex: n }}><div style={{ height: 34, borderRadius: 12, background: `linear-gradient(180deg,${couleurs[0]},${couleurs[1]})` }} /><div style={{ fontSize: 54, ...TITRE, marginTop: 18 }}>{n}</div><div style={{ fontSize: 28, color: C.gris2, marginTop: 4 }}>{nom}</div></div>;
-const Julien_: React.FC<{ pret?: boolean }> = ({ pret }) => (<Logiciel qui={JULIEN} lignes={NEGOCE} actif={0} pret={pret} neuf={pret ? undefined : 2}>
-  <div style={{ display: "flex", alignItems: "center", gap: 20 }}><Puce taille={66} ton="ambre"><Zap size={36} strokeWidth={2.3} /></Puce><div style={{ fontSize: 40, ...TITRE }}>Disjoncteur 16 A</div></div>
-  <div style={{ display: "flex", alignItems: "baseline", gap: 18, margin: "34px 0 34px" }}><span style={{ fontSize: 132, fontWeight: 600, letterSpacing: "-0.05em", lineHeight: 0.9 }}>12</span><span style={{ fontSize: 34, color: C.gris2 }}>en stock</span></div>
-  <div style={{ display: "flex", gap: 12 }}><Depot n={8} nom="au nord" couleurs={["#4a8cf0", "#2563d6"]} /><Depot n={4} nom="au sud" couleurs={["#35a877", "#187650"]} /></div>
-</Logiciel>);
-/** Le plan : murs pleins, fenêtres au trait fin, deux portes. */
-const Dessin = () => <svg width="248" height="164" viewBox="0 0 248 164" fill="none">
-  <path d="M28 8H4M4 4v156M4 156h22M80 156h164M244 160V4M244 8H196M128 8H88M100 8v48M100 92v64M100 96h36M172 96h72" stroke="#2b2d3b" strokeWidth="8" />
-  <path d="M28 5.5h60M28 10.5h60M128 5.5h68M128 10.5h68M26 153.5h54M26 158.5h54" stroke="#a3a5b3" strokeWidth="2.5" />
-  <path d="M100 56h-34a36 36 0 0 0 34 36M136 96v-36a36 36 0 0 1 36 36" stroke="#a3a5b3" strokeWidth="2.5" /></svg>;
-const Sarah_: React.FC<{ pret?: boolean }> = ({ pret }) => (<Logiciel qui={SARAH} lignes={CABINET} actif={0} pret={pret} neuf={pret ? undefined : 2}>
-  <div style={{ display: "flex", justifyContent: "space-between" }}><div><div style={{ fontSize: 46, ...TITRE }}>Maison Lemoine</div><div style={{ marginTop: 20 }}><Etat ton="bleu" taille={28}>Permis déposé</Etat></div></div><Dessin /></div>
-  <div style={{ display: "flex", gap: 10, margin: "36px 0 40px" }}>{(["Esquisse", "Avant-projet", "Permis", "Chantier"] as const).map((n, i) => <div key={n} style={{ width: 153 }}><div style={{ height: 20, borderRadius: 10, background: "#ececef" }}>{i < 3 ? <Niveau w={i < 2 ? 153 : 98} h={20} v={1} de={-60} couleurs={["#4a8cf0", "#2563d6"]} /> : null}</div><div style={{ fontSize: 26, marginTop: 13, letterSpacing: "-0.02em", fontWeight: i === 2 ? 600 : 400, color: i === 2 ? C.encre : C.gris }}>{n}</div></div>)}</div>
-  <div style={{ display: "flex", alignItems: "baseline", gap: 18 }}><span style={{ fontSize: 92, fontWeight: 600, letterSpacing: "-0.045em", lineHeight: 0.9 }}>6 800 €</span><span style={{ fontSize: 32, color: C.gris2 }}>d’honoraires</span></div>
-</Logiciel>);
+/* 8,1 s */ const Sept = () => (<><Cercles /><Trame de={500} /></>);
+const Geant: React.FC<{ x: number; children: React.ReactNode }> = ({ x, children }) => <div style={{ position: "absolute", left: x, top: 292, fontFamily: MONO, fontWeight: 400, fontSize: 396, lineHeight: 1.2, letterSpacing: "-0.065em", color: C.blanc, whiteSpace: "nowrap" }}>{children}</div>;
+/* 9,0 s */ const Huit = () => (<><Noir /><Geant x={196}>Un seul</Geant></>);
 
-/** 6. */
-const Six = () => (<><Colline /><Parle texte="« Deux dépôts. Donc deux stocks. »" /><Centre y={262}><Julien_ /></Centre></>);
-/** 7. Une autre personne, un autre lieu, une autre lumière. */
-const Sept = () => (<><Mer /><Titre y={186} m={["Ailleurs, le même jour."]} /><Centre y={400}><Question qui={SARAH} heure="18 h 40" taille={66}>Nous sommes un cabinet <Accent>d’architectes.</Accent></Question></Centre></>);
-/** 8. */
-const Huit = () => (<><Mer /><Parle texte="« Des phases, des honoraires. Pas de stock. »"/><Centre y={262}><Sarah_ /></Centre></>);
-/** 9. Les deux logiciels côte à côte. */
-const Neuf = () => (<><Colline dx={-40} />
-  <Titre y={70} taille={92} interligne={1.26} m={[{ el: <span style={{ display: "inline-flex", marginRight: 6 }}><Mot h={112}>Votre façon de travailler</Mot></span>, poids: 9 }, "n’a pas bougé.\nVotre logiciel, si."]} />
-  {[<Julien_ key="j" pret />, <Sarah_ key="s" pret />].map((x, i) => <div key={i} style={{ position: "absolute", left: i ? 984 : 72, top: 412, width: 1200, transform: "scale(.72)", transformOrigin: "0 0" }}>{x}</div>)}</>);
-/** 10. La signature de la série. */
-const Dix = () => { const a = useCharte(); return (<><Papier />
-  <Centre y={268}><div style={{ display: "flex", alignItems: "center", gap: 44, fontFamily: a.titre, fontWeight: 600, fontSize: 208, letterSpacing: "-0.055em", lineHeight: 1 }}><Tuile taille={196} />Omega</div></Centre>
-  <Titre clair={false} y={518} taille={72} m={["Le logiciel qui travaille pour vous."]} />
-  <Centre y={676}><Pilule h={112} halo={0.7} style={{ fontSize: 46, gap: 24, padding: "0 46px 0 26px" }}><Tuile taille={66} eclat={0.2} />Réserver un appel<span style={{ width: 2, height: 44, background: "#dedde1" }} /><span style={{ color: a.accent }}>Offert</span></Pilule></Centre>
-  <Centre y={826}><span style={{ fontFamily: a.titre, fontSize: 32, color: C.gris, letterSpacing: "-0.02em" }}>omegaai.fr</span></Centre>
-  <Curseur type="main" taille={58} cles={[{ f: 0, x: 1310, y: 756 }]} /></>); };
+/* ———————————— Le logiciel, réglé pour un métier. Un seul écran, deux jeux de données. ———————————— */
+type Ligne = [string, string, string, string, string, boolean?];
+type Metier = { nom: string; titre: string; filtre: string; cols: string[]; lignes: Ligne[]; plus: [LucideIcon, string][]; regard: string; voir: string; valider: string };
+const GROS: Metier = { nom: "Commerce de gros", titre: "Devis du comptoir", filtre: "Tous les artisans", cols: ["Client", "Pièce", "Montant", "Remise", "Statut"], plus: [[Store, "Comptoir"], [Truck, "Arrivages"], [Tags, "Tarifs par client"]], regard: "Deux devis demandent un regard.", voir: "Voir les 2 devis", valider: "Envoyer les devis",
+  lignes: [["Menuiserie Laurent", "Devis · 42 réf.", "3 180 €", "8 %", "Prêt"], ["Plomberie Ramos", "Devis · 17 réf.", "1 240 €", "5 %", "Prêt"], ["Joseph Bâtiment", "Devis · 64 réf.", "7 920 €", "10 %", "Stock à vérifier", true], ["Électricité Hugues", "Devis · 23 réf.", "2 310 €", "5 %", "Prêt"], ["Carrelages Marie", "Devis · 31 réf.", "4 060 €", "12 %", "Remise inhabituelle", true], ["Terrassement Marc", "Devis · 9 réf.", "980 €", "3 %", "Prêt"], ["Atelier Rosier", "Devis · 12 réf.", "1 560 €", "5 %", "Prêt"], ["Bâti Services", "Devis · 28 réf.", "3 740 €", "8 %", "Prêt"]] };
+const ARCHI: Metier = { nom: "Architectes", titre: "Honoraires de décembre", filtre: "Tous les projets", cols: ["Projet", "Phase", "Honoraires", "Reste dû", "Statut"], plus: [[Ruler, "Phases"], [BookOpen, "Visites de chantier"], [Stamp, "Permis"]], regard: "Deux factures demandent un regard.", voir: "Voir les 2 factures", valider: "Envoyer les factures",
+  lignes: [["Pôle enfance", "APD · validée", "12 400 €", "12 400 €", "Prête"], ["Maison Lemoine", "PC · déposé", "6 800 €", "3 400 €", "Prête"], ["Groupe scolaire", "DCE · en cours", "21 600 €", "21 600 €", "Phase non validée", true], ["Villa Bellevue", "APS · validée", "4 200 €", "4 200 €", "Prête"], ["Clôture Martin", "DP · accordée", "1 100 €", "1 100 €", "Montant à vérifier", true], ["Immeuble Les Alizés", "Esquisse · validée", "3 900 €", "3 900 €", "Prête"], ["Extension Rolland", "APS · validée", "2 700 €", "1 350 €", "Prête"], ["Surélévation Dubois", "PC · déposé", "5 300 €", "5 300 €", "Prête"]] };
+const MENU: [LucideIcon, string][] = [[ReceiptText, "Ventes"], [ShoppingCart, "Achats"], [Warehouse, "Stock"], [Landmark, "Banque"], [Banknote, "Trésorerie"], [Calculator, "Comptabilité"], [FolderOpen, "Documents"]];
+const COL = [480, 960, 1280, 1440, 1600, 1920];
+/** Tout tombe sur la grille : cases de 160, lignes de 80. */
+const Ecran: React.FC<{ m: Metier; vide?: boolean }> = ({ m, vide }) => {
+  const cel = (x: number, y: number, w: number, h: number, c: React.ReactNode, s?: React.CSSProperties) => <div style={{ ...txt, letterSpacing: "-0.028em", position: "absolute", left: x, top: y, width: w, height: h, boxSizing: "border-box", padding: "0 26px", display: "flex", alignItems: "center", gap: 18, fontSize: 31, color: C.encre, ...s }}>{c}</div>;
+  return (<AbsoluteFill style={{ background: C.blanc }}>
+    {vide ? null : m.plus.map(([, n], i) => <div key={n} style={{ position: "absolute", left: 0, top: 640 + i * 80, width: 480, height: 80, background: i === 0 ? C.peche : "#fdeade" }} />)}
+    {vide ? null : m.lignes.map((l, i) => l[5] ? <div key={i} style={{ position: "absolute", left: 1600, top: 320 + i * 80, width: 320, height: 80, background: "#fdeade" }} /> : null)}
+    <svg width={1920} height={1080} style={plein} stroke={C.filet} strokeWidth={2}><path d={vide ? Array.from({ length: 12 }, (_, i) => `M${i * 160} 0V1080M0 ${80 + i * 160}H1920`).join("") : Array.from({ length: 12 }, (_, i) => `M0 ${80 + i * 80}H1920`).join("") + COL.map((x) => `M${x} ${x === 480 ? 0 : 240}V${x === 480 ? 1080 : 960}`).join("") + "M1120 80V240"} /></svg>
+    {vide ? null : <><div style={{ position: "absolute", left: 1122, top: 158, width: 798, height: 4, background: C.blanc }} />
+    {cel(0, 0, 480, 80, <><Symbole taille={44} couleur={C.encre} />Omega</>, { fontSize: 36, fontWeight: 500 })}
+    {MENU.map(([I, n], i) => <React.Fragment key={n}>{cel(0, 80 + i * 80, 480, 80, <><I size={32} strokeWidth={1.7} />{n}</>)}</React.Fragment>)}
+    {m.plus.map(([I, n], i) => <React.Fragment key={n}>{cel(0, 640 + i * 80, 480, 80, <><I size={32} strokeWidth={1.7} />{n}</>)}</React.Fragment>)}
+    {cel(1120, 80, 800, 160, <span style={{ lineHeight: 1.35 }}>{m.titre}<br /><span style={{ fontSize: 31, color: C.gris, letterSpacing: "-0.028em" }}>{m.filtre}</span></span>, { fontSize: 46, letterSpacing: "-0.04em", padding: "0 40px" })}
+    {m.cols.map((c, k) => <React.Fragment key={c}>{cel(COL[k], 240, COL[k + 1] - COL[k], 80, c, { color: C.gris, fontSize: 28, padding: k === 2 || k === 3 ? "0 18px" : "0 26px", justifyContent: k === 2 || k === 3 ? "flex-end" : undefined })}</React.Fragment>)}
+    {m.lignes.map((l, i) => <React.Fragment key={l[0]}>{[0, 1, 2, 3, 4].map((k) => <React.Fragment key={k}>{cel(COL[k], 320 + i * 80, COL[k + 1] - COL[k], 80, k === 4 && !l[5] ? <><Check size={28} strokeWidth={2} color={C.gris} />{l[4]}</> : k === 4 ? <><span style={{ width: 13, height: 13, flex: "none", background: C.orange }} />{l[4]}</> : l[k as 0], { justifyContent: k === 2 || k === 3 ? "flex-end" : undefined, padding: k === 2 || k === 3 ? "0 18px" : "0 26px", fontWeight: k === 0 ? 500 : 400, fontSize: k === 4 ? 28.5 : 31, color: k === 1 ? C.gris : C.encre })}</React.Fragment>)}</React.Fragment>)}
+    {cel(480, 960, 800, 120, m.regard, { fontSize: 34 })}
+    {cel(1280, 960, 320, 120, m.voir, { justifyContent: "center" })}{cel(1600, 960, 320, 120, m.valider, { justifyContent: "center", background: C.orange, color: "#fff", fontWeight: 500 })}</>}
+    <Case x={480} y={80} w={640} h={160} peche taille={68}>{m.nom}</Case>
+  </AbsoluteFill>);
+};
+/** Le damier d'acme : quelles cases de 160 montrent déjà l'image suivante. */
+const damier = (l: string[]) => l.map((r, j) => [...r].map((c, i) => c === "x" ? `M${i * 160} ${j * 160 - 80}h160v160h-160Z` : "").join("")).join("");
+const FIL = "M330 0 V8 Q330 40 362 40 H768 Q800 40 800 72 V80";
+/* 10,8 s */ const Neuf = () => (<><Noir /><Geant x={92}>logiciel</Geant><AbsoluteFill style={{ clipPath: `path("${damier(["..xx....x..x", "x..xxxxx..x.", ".x.xx....xx.", "..........x.", "....x......x", ".xx..x..xx..", "x.x....x..xx", "..x.x..x.x.."])}")` }}><Ecran m={GROS} vide /><div style={{ position: "absolute", left: 480, top: -80, width: 160, height: 160, background: "#fbb48e" }} /></AbsoluteFill></>);
+/* 11,7 s */ const Dix = () => (<><Ecran m={GROS} /><Trace d={FIL} /></>);
+/* 13,2 s */ const Onze = () => (<><Blanc /><Grille pas={192} x={148} y={172} /><Trace d="M632 0 V37 Q632 77 672 77 H1183 Q1223 77 1223 117 V172" /><Case x={916} y={172} w={768} h={192} peche taille={76}>Du premier prix</Case><Case x={340} y={556} w={768} h={192} taille={76}>à la <Truck size={72} strokeWidth={1.35} /> livraison.</Case></>);
+/** La vague de carrés orange de 11,1 s, ligne par ligne : première case, puis les teintes (b blanc, p pêche, m moyen, o orange). À gauche le nouveau métier, à droite l'ancien. */
+const VAGUE: [number, string][] = [[10, "mo"], [7, "bmo"], [6, "mo"], [8, "po"], [3, "pmo"], [6, "mo"], [8, "mb"], [8, "mb"]];
+const TEINTE: Record<string, string> = { b: C.blanc, p: C.peche, m: "#fbb48e", o: C.orange };
+/* 11,1 s */ const Douze = () => (<><Ecran m={GROS} /><AbsoluteFill style={{ clipPath: `path("${VAGUE.map(([a], j) => `M0 ${j * 160 - 80}H${a * 160}v160H0Z`).join("")}")` }}><Ecran m={ARCHI} /></AbsoluteFill>
+  <svg width={1920} height={1080} style={plein}>{VAGUE.map(([a, t], j) => [...t].map((c, i) => <rect key={`${j}${i}`} x={(a + i) * 160 + (c === "b" ? 1 : 0)} y={j * 160 - 80 + (c === "b" ? 1 : 0)} width={160 - (c !== "b" ? 0 : i === t.length - 1 ? 2 : 1)} height={160 - (c === "b" && j < 6 ? 2 : 0)} fill={TEINTE[c]} />))}</svg></>);
+/* 11,7 s, second métier */ const Treize = () => (<><Ecran m={ARCHI} /><Trace d={FIL} /></>);
+/* 15,3 s */ const Quatorze = () => (<><Blanc /><Grille pas={160} x={0} y={-19} /><Case x={480} y={461} w={960} h={160} taille={64}>Omega, réglé pour votre métier.</Case></>);
+/* 16,9 s */ const Quinze = () => (<><AbsoluteFill style={{ background: C.orange }} /><div style={{ ...txt, position: "absolute", left: 186, top: 330, fontSize: 132, lineHeight: 1.14, color: C.blanc }}><span style={{ opacity: 0.3 }}>Choisissez votre métier.</span><br />Omega se règle.</div></>);
+/* 17,7 s */ const Seize = () => (<><AbsoluteFill style={{ background: C.creme }} /><div style={milieu}><Symbole taille={900} couleur="#b3a59b" trait={2} /></div><div style={{ ...milieu, fontFamily: MONO, fontSize: 46, letterSpacing: "-0.06em", color: C.encre }}>Omega</div></>);
 
-const P = [Un, Deux, Trois, Quatre, Cinq, Six, Sept, Huit, Neuf, Dix];
+const P = [Un, Deux, Trois, Quatre, Cinq, Six, Sept, Huit, Neuf, Dix, Onze, Douze, Treize, Quatorze, Quinze, Seize];
 export const DUREE_CADRES5 = T * P.length;
-export const Cadres5: React.FC = () => <AbsoluteFill><AvecCharte charte="ref1">{P.map((X, i) => <Plan key={i} de={i * T} duree={T}><X /></Plan>)}</AvecCharte></AbsoluteFill>;
+export const Cadres5: React.FC = () => <AbsoluteFill><AvecCharte charte="ref4">{P.map((X, i) => <Plan key={i} de={i * T} duree={T}><X /></Plan>)}</AvecCharte></AbsoluteFill>;
