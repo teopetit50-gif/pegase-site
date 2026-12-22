@@ -30,7 +30,14 @@
    juste avec le code d'aujourd'hui (tout est validé) comme avec le seuil
    tranché le 13/12.
 
-   LES VIDÉOS. Chaque case lit `VIDEO_PROVISOIRE`. Le jour où une vidéo
+   LE FILM DU HÉROS (22/12). 35 secondes de motion design, sans voix,
+   qui présente la formation : toutes ses phrases viennent de cette page.
+   Une version française, une anglaise. Son atelier (Remotion), son
+   prompt et ses masters sont dans « Omega - documents/2026-12-22 film
+   de la page Formation ». Si une phrase de la page change, elle change
+   aussi dans le film.
+
+   LES VIDÉOS PAR RÔLE. Chaque case lit `VIDEO_PROVISOIRE`. Le jour où une vidéo
    est tournée, mettre son fichier dans `video` (et son affiche dans
    `affiche`) sur la ligne du geste : rien d'autre ne change.
    ══════════════════════════════════════════════════════════════════════ */
@@ -57,6 +64,16 @@ export const HEROS = {
     "We install Omega, then each person gets the videos for their job and practises on your real files. Nothing reaches your customers until your team is ready.",
   bouton: "Book a call",
   lecteur: "Welcome to Omega",
+};
+
+export const FILM = {
+  video: "/formation/welcome-en.mp4",
+  leger: "/formation/welcome-en-720.mp4",
+  affiche: "/formation/welcome-en.jpg",
+  lire: "Play video",
+  pause: "Pause",
+  son: "Turn sound on",
+  muet: "Mute",
 };
 
 export const REFLEXE = {
@@ -99,7 +116,7 @@ export const VIDEOS = {
     },
     {
       id: "comptable",
-      nom: "Accountant",
+      nom: "Bookkeeper",
       texte: "The bank, purchases, entries, today's reminders.",
       gestes: [
         { titre: "Reconcile the bank" },

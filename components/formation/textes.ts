@@ -28,7 +28,14 @@
    juste avec le code d'aujourd'hui (tout est validé) comme avec le seuil
    tranché le 13/12.
 
-   LES VIDÉOS. Chaque case lit `VIDEO_PROVISOIRE`. Le jour où une vidéo
+   LE FILM DU HÉROS (22/12). 35 secondes de motion design, sans voix,
+   qui présente la formation : toutes ses phrases viennent de cette page.
+   Une version française, une anglaise. Son atelier (Remotion), son
+   prompt et ses masters sont dans « Omega - documents/2026-12-22 film
+   de la page Formation ». Si une phrase de la page change, elle change
+   aussi dans le film.
+
+   LES VIDÉOS PAR RÔLE. Chaque case lit `VIDEO_PROVISOIRE`. Le jour où une vidéo
    est tournée, mettre son fichier dans `video` (et son affiche dans
    `affiche`) sur la ligne du geste : rien d'autre ne change.
    ══════════════════════════════════════════════════════════════════════ */
@@ -55,6 +62,21 @@ export const HEROS = {
     "Nous installons Omega, puis chaque personne reçoit les vidéos de son poste et s'entraîne sur vos vrais dossiers. Rien ne part chez vos clients tant que votre équipe n'est pas prête.",
   bouton: "Réserver un appel",
   lecteur: "Bienvenue dans Omega",
+};
+
+export const FILM = {
+  // en:retirer-debut
+  video: "/formation/bienvenue.mp4",
+  leger: "/formation/bienvenue-720.mp4",
+  affiche: "/formation/bienvenue.jpg",
+  // en:retirer-fin
+  // en:ajouter video: "/formation/welcome-en.mp4",
+  // en:ajouter leger: "/formation/welcome-en-720.mp4",
+  // en:ajouter affiche: "/formation/welcome-en.jpg",
+  lire: "Lire la vidéo",
+  pause: "Mettre en pause",
+  son: "Activer le son",
+  muet: "Couper le son",
 };
 
 export const REFLEXE = {
@@ -97,7 +119,10 @@ export const VIDEOS = {
     },
     {
       id: "comptable",
+      // en:retirer-debut
       nom: "Comptable",
+      // en:retirer-fin
+      // en:ajouter nom: "Bookkeeper",
       texte: "La banque, les achats, les écritures, les relances du jour.",
       gestes: [
         { titre: "Rapprocher la banque" },

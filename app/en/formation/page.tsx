@@ -10,7 +10,7 @@ import Appel from "@/components/charte/Appel";
 import Bouton from "@/components/charte/Bouton";
 import { Scene } from "@/components/charte/Cartes";
 import { Frise, Partage, Raisons } from "@/components/en/formation/Sections";
-import { Lecteur, VideosParRole } from "@/components/en/formation/Videos";
+import { Film, VideosParRole } from "@/components/en/formation/Videos";
 import { APPEL, CHEMIN, ETAPES, HEROS, META, NOM, POURQUOI, REFLEXE, RESERVER, VIDEOS } from "@/components/en/formation/textes";
 import "@/app/formation/formation.css";
 
@@ -65,7 +65,7 @@ export default function PageFormation() {
             />
             <div className="ch-contenu">
               <Scene trame className="fo-scene-heros">
-                <Lecteur titre={HEROS.lecteur} />
+                <Film titre={HEROS.lecteur} />
               </Scene>
             </div>
           </Section>
