@@ -16,6 +16,10 @@ Teo, devant le film de présentation : « magnifique, top ». Devant les autres 
 
 ## Ce qu'il y a à prendre
 
+Quinze films de plus, choisis pour la règle « une seule chose à lire », avec les largeurs, les tailles de texte et les durées mesurées : **`recherche/exemples-2.md`**. À ouvrir en premier.
+
+Les secondes du tableau ci-dessous datent d'avant la correction de l'outil (22/12, 21 h 51) : l'image montrée est un peu plus tard, d'un quarantième de la durée du film. Ajouter 0,3 s à `northline` et `tables`, 0,4 à `hercules`, 0,6 à `granola` et `zapier`, 1 à `ramp`, `attio`, `notion` et `lovable`, 2,4 à `calendly` et `rampcompta`.
+
 | Nom | À quelle seconde | Ce qu'on copie |
 |---|---|---|
 | `northline` (12 s) | 0 à 1,2 | le logiciel arrive vide et pâle, puis se remplit ; le bleu ciel au milieu seulement (pas les trois colonnes, pas le menu) |
@@ -66,6 +70,18 @@ Teo, devant le film de présentation : « magnifique, top ». Devant les autres 
 | 5 | acme | `zapier`, `hercules` |
 | 6 | T0 | `granola`, `rampcompta` |
 | 10 | playbook, exemple 3 | `tables`, `northline`, `ramp` |
+
+Et dans `recherche/exemples-2.md`, un ou deux gestes par film, pas plus :
+
+| Film | Geste | Où |
+|---|---|---|
+| 1 | une ligne seule, puis la caméra recule et elle se range parmi les autres | `mercury` 14,6 à 18,1 ; `resend` 4,0 |
+| 2 | une carte se tasse sur une ligne et en devient trois | `bond` 6,7 à 8,0 |
+| 3 | la carte s'assombrit, le badge se pose, la coche | `stripe` 19,4 à 22,3 |
+| 4 | la question se tape, monte, la réponse tombe dessous | `mercury` 24,1 à 26,9 ; `bond` 4,3 à 6,5 |
+| 5 | la carte garde sa place, on passe d'un métier à l'autre dedans ; les services s'allument | `zerodrift` 80,1 à 82,1 |
+| 6 | l'écart roule jusqu'à 0,00, l'étiquette « rapproché » naît à côté | `mercury` 20,9 à 22,3 |
+| 10 | la carte arrive, la main clique, le bouton change de mot | `perplexity` 69,0 à 70,6 |
 
 ## Les gestes qui font pro, et les autres
 
