@@ -13,7 +13,7 @@ const ART: [string, string, string, string, number][] = [["Cartouche d’encre n
 
 const Ouverture: React.FC = () => { const f = useF(), gris = p(f, 890, 14, E.doux), m = p(f, 888, 20, E.recul), sort = p(f, 934, 10, E.sortie), z = 1 + Math.max(0, f - 850) * 0.00055;
   return <AbsoluteFill style={{ transform: `scale(${z})` }}>
-    <div style={{ position: "absolute", left: 0, width: 1920, top: mix(478, 396, m), opacity: 1 - sort, filter: sort > 0.02 ? `blur(${sort * 9}px)` : undefined, transform: `translateY(${-sort * 40}px)` }}><Titre lignes={[["Il ne vous montre pas un tableau."]]} de={852} taille={104} aligne="center" couleur={melange("#0f0f10", "#b4b0aa", gris)} style={{ left: 0, width: 1920 }} /></div>
+    <div style={{ position: "absolute", left: 0, width: 1920, top: mix(478, 396, m), opacity: 1 - sort, filter: sort > 0.02 ? `blur(${sort * 9}px)` : undefined, transform: `translateY(${-sort * 40}px)` }}><Titre lignes={[["Il ne vous montre pas un tableau."]]} de={847} taille={104} aligne="center" couleur={melange("#0f0f10", "#b4b0aa", gris)} style={{ left: 0, width: 1920 }} /></div>
     {f > 893 ? <div style={{ opacity: 1 - sort, filter: sort > 0.02 ? `blur(${sort * 9}px)` : undefined, transform: `translateX(${-sort * 60}px)` }}><Titre lignes={[["Il vous dit"]]} de={896} taille={104} aligne="right" couleur="#0f0f10" style={{ right: 1920 - 984, top: 552 }} /></div> : null}
   </AbsoluteFill>; };
 

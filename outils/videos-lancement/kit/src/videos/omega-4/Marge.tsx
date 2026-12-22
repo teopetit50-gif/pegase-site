@@ -19,8 +19,8 @@ export const Marge: React.FC = () => {
   const haut = ecart(tete) * ferme * ouvre, fini = 1 - p(f, 826, 8, E.doux), entre = p(f, 690, 14, E.doux), aire = `M-40 ${h} L${tete} ${h} L${tete} ${Y(tete)} L${[...pts].reverse().join(" L")} Z`;
   const feux: Feu[] = [[-9, 60], [7.5, 48], [15, 95], [-19, 105], [2.5, 140], [-3.5, 36], [11.2, 33]].map(([x, z], i) => ({ x, y: 0.28, z, i: 0.5 + 0.12 * Math.sin(T * 2.2 + i * 2), r: 0.075 }));
   const fEcr = Math.min(172, haut * 0.52), motX = Math.min(tete - fEcr * 1.62, tete - 40), blanc = p(f, 838, 16, E.recul);
-  return <AbsoluteFill style={{ overflow: "hidden", opacity: entre }}>
-    <Mer t={T + 5} cam={{ x: (f - 700) * 0.006, y: 4.6, z: 0, h, F: 2300 }} feux={feux} nuit={0.62} />
+  return <AbsoluteFill style={{ overflow: "hidden" }}>
+    <AbsoluteFill style={{ opacity: entre }}><Mer t={T + 5} cam={{ x: (f - 700) * 0.006, y: 4.6, z: 0, h, F: 2300 }} feux={feux} nuit={0.62} /></AbsoluteFill>
     <svg width="1920" height="1080" style={{ position: "absolute", inset: 0 }}><defs>
       <linearGradient id="ec" gradientUnits="userSpaceOnUse" x1="0" y1={h} x2="0" y2={h + 430}><stop offset="0" stopColor="#ff7a35" stopOpacity=".95" /><stop offset=".45" stopColor={ACCENT} stopOpacity=".72" /><stop offset="1" stopColor="#e2591c" stopOpacity=".46" /></linearGradient>
       <pattern id="tr" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 12 V0" stroke="#fff" strokeOpacity=".13" strokeWidth="1.5" /></pattern></defs>

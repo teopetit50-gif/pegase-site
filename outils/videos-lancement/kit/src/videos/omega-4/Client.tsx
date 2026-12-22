@@ -21,13 +21,13 @@ const chemin = (pts: { x: number; y: number }[]) => { let d = `M${pts[0].x.toFix
 const Ligne: React.FC<{ date: string; quoi: string; droite: string; fort?: boolean; t: number }> = ({ date, quoi, droite, fort, t }) => <div style={{ display: "flex", alignItems: "center", gap: 18, padding: "15px 0", borderTop: "1.5px solid #eeebe6", opacity: t, transform: `translateY(${(1 - t) * 14}px)` }}>
   <span style={{ width: 78, color: "#8b857d", fontSize: 20 }}>{date}</span><span style={{ flex: 1, fontSize: 21, color: "#1d1a17", fontWeight: fort ? 600 : 400 }}>{quoi}</span><span style={{ fontSize: fort ? 20 : 19, fontFamily: fort ? CHIFFRE : CARTE, color: fort ? "#1d1a17" : "#8b857d" }}>{droite}</span></div>;
 
-export const Client: React.FC = () => {
+export const Client: React.FC<{ sansFond?: boolean }> = ({ sansFond }) => {
   const f = useF(), v = vue(f), pts = V.map((_, i) => pointCourbe(i, f)), trace = p(f, 368, 30, E.doux), ouvre = p(f, 397, 17, E.recul), carte = p(f, 520, 18, E.doux);
   const vers = (x: number, y: number) => ({ left: v.x + v.s * x, top: v.y + v.s * y });
   const vide = (i: number) => p(f, 474 + (i - 9) * 7, 12), pouls = 0.5 + 0.5 * Math.sin((f - 480) / 5.2);
   const larg = 2.6 * v.s * mix(1, 1.18, 1 - ouvre), dern = pts[8], choc = p(f, 470, 26, E.arrivee);
   return <AbsoluteFill style={{ overflow: "hidden" }}>
-    {f > 505 ? <Fond nuit={0.12} pan={(f - 540) * 0.012 + v.s2 * 7} graine="c" h={520} flou={mix(24, 30, v.s2)} /> : null}
+    {f > 505 && !sansFond ? <Fond nuit={0.12} pan={(f - 540) * 0.012 + v.s2 * 7} graine="c" h={520} flou={mix(24, 30, v.s2)} /> : null}
     {/* la lueur de la courbe grandit jusqu'à devenir le papier de la fiche */}
     {ouvre > 0 && f < 416 ? <svg width="1920" height="1080" style={{ position: "absolute", inset: 0, overflow: "visible", filter: `blur(${mix(14, 46, ouvre)}px)` }}><path d={chemin([{ x: pts[0].x - 500, y: pts[0].y }, ...pts, { x: pts[8].x + 500, y: pts[8].y }])} fill="none" stroke={ouvre < 0.25 ? "#ffd9b8" : "#fff"} strokeWidth={6 + 2500 * ouvre * ouvre} strokeLinecap="round" strokeLinejoin="round" /></svg> : null}
     {ouvre > 0 ? <div style={{ position: "absolute", inset: 0, opacity: p(f, 405, 8, E.doux) }}>

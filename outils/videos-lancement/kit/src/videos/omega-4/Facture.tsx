@@ -30,7 +30,8 @@ const Feuille: React.FC<{ copie?: boolean }> = ({ copie }) => <div style={{ posi
 </div>;
 const Puce: React.FC<{ I: typeof Mail; t: string; s: string; o: number }> = ({ I, t, s, o }) => <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "11px 24px 11px 12px", borderRadius: 40, color: "#fff", fontFamily: GEIST, whiteSpace: "nowrap", opacity: o, transform: `translateY(${(1 - o) * 22}px)`, ...verre(0.3, 16) }}><span style={{ width: 50, height: 50, borderRadius: 25, background: "rgba(255,255,255,.95)", display: "grid", placeItems: "center" }}><I size={24} color="#1d1a17" /></span><span><b style={{ display: "block", fontSize: 23, fontWeight: 600, letterSpacing: "-0.02em", lineHeight: 1.15 }}>{t}</b><span style={{ fontSize: 19, opacity: 0.85 }}>{s}</span></span></div>;
 
-export const Facture: React.FC = () => {
+/** partie : le fond seul, ou les feuilles seules, pour glisser la fiche client entre les deux pendant le passage. */
+export const Facture: React.FC<{ partie: "fond" | "feuilles" }> = ({ partie }) => {
   const f = useF();
   const a = p(f, 567, 24, E.arrivee), b = p(f, 593, 24, E.arrivee), mac = p(f, 634, 24, E.recul), part = p(f, 680, 16, E.sortie), fin = p(f, 692, 12, E.doux), lent = Math.max(0, f - 594) * 0.00045;
   // caméra : (ox, oy) = point de la feuille placé au centre de l'écran
@@ -39,8 +40,8 @@ export const Facture: React.FC = () => {
   const vit = (t: number, v: number) => (1 - t) * v; const pan = -6 * (1 - p(f, 570, 34, E.arrivee)) + (f - 640) * 0.01;
   const lien = (k: number) => p(f, 652 + k * 9, 13, E.recul), tenir = 1 - p(f, 676, 8, E.doux);
   const bx = mix(1700, mix(176, 46, mac), b), by = mix(150, 214, mac) + part * 700;
+  if (partie === "fond") return <AbsoluteFill style={{ opacity: p(f, 566, 11, E.doux) }}><Fond nuit={0.5} pan={pan} graine="d" h={500} flou={26 + 8 * mac} /></AbsoluteFill>;
   return <AbsoluteFill style={{ overflow: "hidden" }}>
-    <AbsoluteFill style={{ opacity: p(f, 568, 8, E.doux) }}><Fond nuit={0.5} pan={pan} graine="d" h={500} flou={26 + 8 * mac} /></AbsoluteFill>
     <AbsoluteFill style={{ opacity: 1 - fin, filter: fin > 0.02 && f < 706 ? `blur(${fin * 22}px)` : undefined }}>
       {/* la copie, glissée dessous */}
       <div style={{ position: "absolute", left: 0, top: 0, transformOrigin: "0 0", transform: tr(bx, by, mix(9, mix(4.6, 0, mac), b), mac), filter: vit(b, 1) > 0.03 || part > 0.02 ? `blur(${vit(b, 18) + part * 10}px)` : undefined, opacity: b > 0 ? 1 - part : 0 }}>
@@ -51,14 +52,14 @@ export const Facture: React.FC = () => {
       </div>
       {/* d'où elles viennent */}
       <div style={{ position: "absolute", left: 58, top: 128, opacity: 1 - mac * 3 }}><Puce I={Mail} t="Reçue par mail" s="12 novembre" o={p(f, 584, 13)} /></div>
-      <div style={{ position: "absolute", left: 1262, top: 792, opacity: 1 - mac * 3 }}><Puce I={ScanLine} t="Reçue par courrier" s="24 novembre" o={p(f, 606, 13)} /></div>
-      <Titre lignes={[["Cette facture"], ["est arrivée"], ["deux fois."]]} de={[579, 587, 603]} a={632} taille={106} style={{ left: 1226, top: 318 }} ombre="0 2px 40px rgba(20,12,6,.4)" />
+      <div style={{ position: "absolute", left: 1228, top: 742, opacity: 1 - mac * 3 }}><Puce I={ScanLine} t="Reçue par courrier" s="24 novembre" o={p(f, 606, 13)} /></div>
+      <Titre lignes={[["Cette facture"], ["est arrivée"], ["deux fois."]]} de={[579, 587, 603]} a={625} taille={99} style={{ left: 1226, top: 330 }} ombre="0 2px 40px rgba(20,12,6,.4)" />
     </AbsoluteFill>
     {/* macro : ce qui est identique se relie, en orange */}
-    {f > 650 && f < 704 ? (() => { const X = (x: number) => 960 + s * (x - ox), Y = (y: number) => 540 + s * (y - oy), cote = (k: number, x0: number, x1: number, x2: number, x3: number, xl: number, txt: string) => { const t = lien(k), y1 = 1082, y2 = 1082 + 214 - 2, yv = 1082 + 214 - 82, o = k === 1 ? 1 : tenir; const g = mix(0, 1, Math.min(1, t * 2)), v = Math.max(0, t * 2 - 1);
+    {f > 650 && f < 704 ? (() => { const X = (x: number) => 960 + s * (x - ox), Y = (y: number) => 540 + s * (y - oy), cote = (k: number, x0: number, x1: number, x2: number, x3: number, xl: number, txt: string) => { const t = lien(k), y1 = 1082, y2 = 1082 + 214 - 2, yv = 1082 + 214 - 82, o = k === 1 ? (f < 688 ? 1 : 0) : tenir; const g = mix(0, 1, Math.min(1, t * 2)), v = Math.max(0, t * 2 - 1);
         return <g key={k} opacity={o}><path d={`M${X(x0)} ${Y(y1)} H${mix(X(x0), X(x1), g)}`} stroke={ACCENT} strokeWidth={7} strokeLinecap="round" opacity={t > 0 ? 1 : 0} /><g opacity={tenir}><path d={`M${X(x2)} ${Y(y2)} H${mix(X(x2), X(x3), g)}`} stroke={ACCENT} strokeWidth={7} strokeLinecap="round" opacity={t > 0 ? 1 : 0} /><path d={`M${X(xl)} ${Y(y1)} V${mix(Y(y1) + 14, Y(yv), v)}`} stroke={ACCENT} strokeWidth={4} strokeDasharray="2 13" strokeLinecap="round" opacity={v > 0 ? 1 : 0} /></g></g>; };
-      const etq = (k: number, x: number, txt: string) => { const t = p(f, 662 + k * 9, 12); return <div key={txt} style={{ position: "absolute", left: X(x), top: Y(1216), transform: `translate(-50%,-50%) scale(${mix(0.7, 1, t)})`, opacity: Math.min(1, t * 2) * tenir, background: ACCENT, color: "#fff", fontFamily: GEIST, fontWeight: 600, fontSize: 33, letterSpacing: "-0.02em", padding: "13px 26px", borderRadius: 40, boxShadow: "0 12px 30px rgba(120,50,14,.35)", whiteSpace: "nowrap" }}>{txt}</div>; };
-      return <><svg width="1920" height="1080" style={{ position: "absolute", inset: 0 }}>{cote(0, 66, 330, 112, 376, 220, "")}{cote(1, 566, 794, 612, 840, 704, "")}</svg>{etq(0, 220, "Même fournisseur")}{etq(1, 704, "Même montant")}</>; })() : null}
+      const etq = (k: number, x: number, txt: string) => { const t = p(f, 662 + k * 9, 12); return <div key={txt} style={{ position: "absolute", left: X(x), top: Y(1150), transform: `translate(-50%,-50%) scale(${mix(0.7, 1, t)})`, opacity: Math.min(1, t * 2) * tenir, background: ACCENT, color: "#fff", fontFamily: GEIST, fontWeight: 600, fontSize: 33, letterSpacing: "-0.02em", padding: "13px 26px", borderRadius: 40, boxShadow: "0 12px 30px rgba(120,50,14,.35)", whiteSpace: "nowrap" }}>{txt}</div>; };
+      return <><svg width="1920" height="1080" style={{ position: "absolute", inset: 0 }}>{cote(0, 66, 336, 112, 382, 220, "")}{cote(1, 566, 794, 612, 840, 704, "")}</svg>{etq(0, 220, "Même fournisseur")}{etq(1, 704, "Même montant")}</>; })() : null}
   </AbsoluteFill>;
 };
 /** Où se trouve, à l'image f, le trait orange sous le montant : il devient l'horizon du plan suivant. */
