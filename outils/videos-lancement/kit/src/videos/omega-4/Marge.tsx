@@ -40,7 +40,7 @@ export const Marge: React.FC = () => {
       <Note x={tete} y={h - 40} sens={-1} de={726} I={Tag} m="nuit" titre="Prix de vente" sous="Inchangé" dessin="plat" w={416} />
       <Note x={tete} y={Math.min(886, Y(tete) + 40)} sens={1} de={733} I={Truck} m="couchant" titre="Prix d’achat" sous="Papeteries Dumas" dessin="monte" w={452} />
     </div>
-    <Titre lignes={[["Ce fournisseur a augmenté ses prix."]]} de={701} a={766} taille={98} couleur={ENCRE} style={{ left: 112, top: 108 }} />
+    <Titre lignes={[["Ce fournisseur a augmenté ses prix."]]} de={COUPE2} a={766} taille={98} couleur={ENCRE} style={{ left: 112, top: 108 }} />
     {f > 769 ? <Titre lignes={[["Vos prix de vente n’ont pas bougé."]]} de={770} a={831} taille={98} couleur={ENCRE} style={{ left: 112, top: 108 }} /> : null}
     {/* l'écart refermé s'ouvre en page blanche */}
     {blanc > 0 ? <div style={{ position: "absolute", left: -60, right: -60, top: h - mix(3, 760, blanc), height: mix(6, 1700, blanc), background: "linear-gradient(180deg, #ff9a5c 0%, #ffbd90 12%, #ffe3cd 24%, #fff8f2 36%, #ffffff 45%, #fff6ef 56%, #ffdcc2 70%, #ffbd90 84%, #ff9a5c 100%)", maskImage: "linear-gradient(180deg, transparent, #000 15%, #000 85%, transparent)", boxShadow: `0 0 ${mix(20, 90, blanc)}px ${mix(6, 40, blanc)}px rgba(255,${Math.round(mix(150, 246, blanc))},${Math.round(mix(80, 236, blanc))},.9)` }} /> : null}
