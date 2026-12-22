@@ -5,6 +5,7 @@ import { Demo } from "./videos/Demo";
 import { DemoCartes, DUREE_CARTES } from "./videos/DemoCartes";
 import { DemoPose, DUREE_POSE } from "./videos/DemoPose";
 import { DemoTransitions, DUREE_TRANSITIONS } from "./videos/DemoTransitions";
+import { Cadres6, DUREE_CADRES_6 } from "./videos/Cadres6";
 import { DUREE_6, Omega6 } from "./videos/Omega6";
 /** 60 i/s, comme les références. Dans le code, tout se règle en base 30 (useF, Plan). */
 export const FPS = 60;
@@ -13,4 +14,5 @@ export const Root: React.FC = () => (<><Composition id="Demo" component={Demo} w
   <Composition id="Pose" component={DemoPose} width={1920} height={1080} fps={FPS} durationInFrames={DUREE_POSE * (FPS / 30)} />
   <Composition id="Transitions" component={DemoTransitions} width={1920} height={1080} fps={FPS} durationInFrames={DUREE_TRANSITIONS * (FPS / 30)} />
   <Composition id="Cartes" component={DemoCartes} width={1920} height={1080} fps={FPS} durationInFrames={DUREE_CARTES * (FPS / 30)} />
+  <Composition id="Cadres6" component={Cadres6} width={1920} height={1080} fps={FPS} durationInFrames={DUREE_CADRES_6 * (FPS / 30)} />
   <Composition id="Omega6" component={Omega6} width={1920} height={1080} fps={FPS} durationInFrames={DUREE_6 * (FPS / 30)} /></>);
