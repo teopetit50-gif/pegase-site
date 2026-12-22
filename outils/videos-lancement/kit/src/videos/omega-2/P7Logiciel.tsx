@@ -16,25 +16,27 @@ export const Rond: React.FC<{ x: number; y: number; de: number; a?: number; r?: 
     {o2 < 1 ? <div style={{ position: "absolute", left: -r * (0.7 + o2), top: -r * (0.7 + o2), width: 2 * r * (0.7 + o2), height: 2 * r * (0.7 + o2), borderRadius: 999, border: `1.8px solid ${alpha("#c81d40", 0.75 * (1 - o2))}`, boxSizing: "border-box" }} /> : null}
   </div>);
 };
-const zoom = (t: number) => t < 17 ? Math.exp(mix(0, Math.log(7.4), q(t, 16.5, 16.74, E.recul))) : Math.exp(cles(t, [[17.0, Math.log(7.4)], [17.2, Math.log(5.9)], [17.6, Math.log(2.62)], [17.9, Math.log(1.5)], [18.2, Math.log(1.075)], [18.55, 0]], lin));
-const lissee = (t: number) => { let s = 0; for (let i = -4; i <= 4; i++) s += zoom(t + i * 0.018); return t > 17.03 ? s / 9 : zoom(t); };
+/** la référence ne zoome pas ici : elle coupe net sur le bouton, puis recule */
+const COUPE = 16.58;
+const zoom = (t: number) => t < 17 ? (t < COUPE ? 1 : 7.4) : Math.exp(cles(t, [[17.0, Math.log(7.4)], [17.2, Math.log(5.9)], [17.6, Math.log(2.62)], [17.9, Math.log(1.5)], [18.2, Math.log(1.075)], [18.55, 0]], lin));
+const lissee = (t: number) => { let s = 0; for (let i = -4; i <= 4; i++) s += zoom(t + i * 0.018); return t > 16.8 ? s / 9 : zoom(t); };
 
 export const P7Logiciel: React.FC = () => {
   const t = useT(); if (!entre(t, 15.18, 19.95)) return null;
   const e = q(t, 15.22, 15.98), z = lissee(t), dz = Math.abs(lissee(t + 1 / 120) - lissee(t - 1 / 120)) / z, so = q(t, 19.36, 19.74, E.doux), signe = q(t, 16.96, 17.14, E.doux);
-  const pan = q(t, 17.04, 17.32), mf = t > 17 ? Math.min(3, dz * 26) : Math.min(26, dz * 170);
+  const pan = q(t, 17.02, 17.32, E.doux), mf = t > 16.8 ? Math.min(3, dz * 26) : 0;
   return (<div style={{ position: "absolute", inset: 0 }}>
     {/* la fenêtre : le coin haut droit ne bouge pas, tout grandit depuis lui */}
     <div style={{ position: "absolute", left: DROITE - LW, top: HAUT, width: LW, height: HW, opacity: q(t, 15.24, 15.42, lin) * (1 - so), filter: [e < 0.94 ? `blur(${(1 - e) ** 1.6 * 34}px)` : "", so > 0.02 ? `blur(${so * 40}px)` : ""].join(" ").trim() || undefined, transform: e > 0.9995 && so === 0 ? undefined : `perspective(2100px) translateY(${(1 - e) * 96}px) rotateX(${(1 - e) * 24}deg) rotateY(${(1 - e) * -9}deg) rotateZ(${(1 - e) * 1.6}deg) scale(${mix(0.96, 1, e) * (1 - so * 0.03)})` }}>
       <Flou sx={mf} sy={mf * 0.6} style={{ position: "absolute", inset: 0, transformOrigin: "100% 0", transform: `scale(${z})`, borderRadius: 13, background: "#dee1e6", boxShadow: `0 ${34 / z}px ${90 / z}px rgba(24,36,40,.32), 0 ${6 / z}px ${18 / z}px rgba(24,36,40,.16)` }}>
         <Ecran signe={signe} />
-        {pan > 0 ? <div style={{ position: "absolute", right: 29, top: 86, width: PW, height: PH, transform: `translateY(${(1 - pan) * -46}px) scale(${mix(0.86, 1, pan)},${mix(0.7, 1, pan)})`, transformOrigin: "78% 0", opacity: Math.min(1, pan * 2.4) }}><Panneau coche={[q(t, 17.86, 18.12), q(t, 18.12, 18.38), q(t, 18.38, 18.64)]} survol={q(t, 19.0, 19.2, E.doux)} /></div> : null}
+        {pan > 0 ? <div style={{ position: "absolute", right: 29, top: 86, width: PW, height: PH, transform: `translateY(${(1 - pan) * 14}px) scale(${mix(0.95, 1, pan)})`, transformOrigin: "78% 0", opacity: q(t, 17.02, 17.11, lin) }}><Panneau coche={[q(t, 17.86, 18.12), q(t, 18.12, 18.38), q(t, 18.38, 18.64)]} survol={q(t, 19.0, 19.2, E.doux)} /></div> : null}
       </Flou>
     </div>
     {/* anneaux du clic, à l'échelle du zoom */}
     <Rond x={DROITE - 84.5 * z} y={HAUT + 60 * z} de={16.8} r={mix(122, 160, q(t, 16.95, 17.2, lin)) * Math.min(1, z / 5.4)} tient={false} />
-    <Titre de={15.14} a={16.4} taille={64} morceaux={["Voici toute votre entreprise."]} />
-    <Titre de={16.56} a={17.56} taille={64} morceaux={["Un devis est ", { el: <PiluleMot>signé</PiluleMot> }, "."]} />
+    {t < COUPE ? <Titre de={15.14} taille={64} morceaux={["Voici toute votre entreprise."]} /> : null}
+    <Titre de={16.61} a={17.56} taille={64} morceaux={["Un devis est ", { el: <PiluleMot>signé</PiluleMot> }, "."]} />
     <Titre de={17.78} a={19.68} taille={64} morceaux={[{ el: <PiluleMot icone={<TuileMot c={50} />}>Omega</PiluleMot> }, " met tout à jour."]} />
   </div>);
 };

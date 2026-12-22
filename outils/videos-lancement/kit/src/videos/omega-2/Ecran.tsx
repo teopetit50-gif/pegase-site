@@ -25,8 +25,8 @@ export const Ecran: React.FC<{ signe: number }> = ({ signe }) => (
       <div style={{ position: "absolute", left: 104, right: 176, top: 6, height: 28, borderRadius: 14, background: "#eff1f4", display: "flex", alignItems: "center", padding: "0 14px", fontSize: 12, color: "#3b3c42", fontWeight: 450 }}>Ventes&nbsp; ›&nbsp; Devis&nbsp; ›&nbsp; Lemaire</div>
       <Printer size={16} strokeWidth={2} style={{ position: "absolute", right: 146, top: 12 }} />
       <div style={{ position: "absolute", right: 34, top: 7.5, width: 101, height: 25, borderRadius: 7, overflow: "hidden", background: "#ec1100", boxShadow: "0 1px 3px rgba(190,20,0,.3)", fontSize: 11, fontWeight: 600, color: "#fff" }}>
-        <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", opacity: 1 - signe, transform: `translateY(${-signe * 12}px)` }}>Marquer signé</div>
-        <div style={{ position: "absolute", inset: 0, background: "#1f8a4c", display: "flex", alignItems: "center", justifyContent: "center", gap: 5, opacity: signe }}><Check size={13} strokeWidth={3} />Signé</div>
+        <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", }}>Marquer signé</div>
+        <div style={{ position: "absolute", inset: 0, background: "#1f8a4c", display: "flex", alignItems: "center", justifyContent: "center", gap: 5, visibility: signe > 0 ? "visible" : "hidden", clipPath: `circle(${signe * 112}% at 66% 62%)` }}><Check size={13} strokeWidth={3} />Signé</div>
       </div>
       <EllipsisVertical size={17} strokeWidth={2.6} style={{ position: "absolute", right: 9, top: 11.5 }} />
     </div>
@@ -73,7 +73,7 @@ export const PW = 296, PH = 648;
 const LIGNES = [["Stock", "Réservé au dépôt nord", Boxes], ["Fournisseur", "Commande préparée", Truck], ["Comptabilité", "Écriture à valider", FileText]] as const;
 export const Panneau: React.FC<{ coche: number[]; survol: number }> = ({ coche, survol }) => {
   const t = useT();
-  return (<div style={{ position: "absolute", inset: 0, borderRadius: 10, overflow: "hidden", background: "radial-gradient(120% 60% at 88% 12%,#8c0a18 0%,#3a050c 34%,#0a0507 66%,#060506 100%)", fontFamily: INTER, color: "#fff", letterSpacing: "-.02em", boxShadow: "0 26px 60px rgba(0,0,0,.5)" }}>
+  return (<div style={{ position: "absolute", inset: 0, borderRadius: 10, overflow: "hidden", background: "radial-gradient(84% 44% at 94% 16%,#86091a 0%,#37050d 32%,#0c0406 62%,#050405 100%)", fontFamily: INTER, color: "#fff", letterSpacing: "-.02em", boxShadow: "0 26px 60px rgba(0,0,0,.5)" }}>
     <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "13px 14px 0" }}><Img src={staticFile("logo/omega-blanc.png")} style={{ width: 20 }} /><span style={{ fontSize: 13.5, fontWeight: 600 }}>Omega</span><X size={13} style={{ marginLeft: "auto" }} color="#c9c4c6" /></div>
     <div style={{ padding: "15px 15px 0", fontSize: 12.5, fontWeight: 600 }}>Devis Lemaire<div style={{ fontSize: 10.5, color: "#b9aeb1", fontWeight: 450, marginTop: 4 }}>Signé ce matin</div></div>
     <div style={{ position: "absolute", right: 17, top: 45, width: 46, height: 46, borderRadius: 12, background: "linear-gradient(160deg,#2a2224,#0c090a)", border: "1.5px solid #6b1520", display: "grid", placeItems: "center", transform: "rotate(8deg)" }}><Check size={24} strokeWidth={3} color="#fff" /></div>
