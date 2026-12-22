@@ -9,7 +9,8 @@ PAS=float(re.search(r'PAS = ([\d.]+)',open(b+'journee.ts').read()).group(1)); PL
 F=["F2","C3","A3","E4","G4"]; Dm=["D2","A2","F3","C4","E4"]; Bb=["A#1","F2","D3","A3","C4"]; C=["C2","G2","F3","A#3","D4"]; Am=["A1","E2","C3","G3","B3"]
 ev=lambda img,ty,**k: dict(img=round(img,1),type=ty,**k)
 E=[ev(113,'souffle',d=1.0,vol=.9), ev(PAPIER-6,'impact',vol=.34)]
-E+=[ev(J+i*PAS+4,'souffle',d=.42,vol=.34) for i in range(4)]+[ev(J+i*PAS+6,'pop',vol=.42) for i in range(4)]
+# la case se décolle du calendrier avant J ; les trois pièces suivantes arrivent sur leur temps
+E+=[ev(J-7,'souffle',d=.8,vol=.4), ev(J+4,'pop',vol=.42)]+[ev(J+i*PAS+4,'souffle',d=.42,vol=.34) for i in range(1,4)]+[ev(J+i*PAS+6,'pop',vol=.42) for i in range(1,4)]
 E+=[ev(J+PLI+7,'souffle',d=.7,vol=.6)]+[ev(J+OUVRE+3+i*2.4,'frappe',n=1,vol=.75) for i in range(4)]+[ev(J+OUVRE+58,'coche',vol=.8)]
 E+=[ev(MO+9,'souffle',d=.6,vol=.5)]+[ev(MO+T['arrive']+50*(j/30)**.74+9,'frappe',n=1,vol=.3+.25*j/30) for j in range(1,31)]
 E+=[ev(MO+T['serre']+8,'souffle',d=.5,vol=.6), ev(MO+T['serre']+13,'impact',vol=.3), ev(MO+T['leve']+9,'souffle',d=.6,vol=.5), ev(MO+T['solde']+6,'cloche',vol=.6)]

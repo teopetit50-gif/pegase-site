@@ -10,11 +10,11 @@
   {"de": 36.774, "a": 38.667, "nappe": 0.8, "arpege": 0.3, "basse": 0.3, "batterie": 0}], "evenements": [
   {"img": 113, "type": "souffle", "d": 1.0, "vol": 0.9}, 
   {"img": 118.0, "type": "impact", "vol": 0.34}, 
-  {"img": 144.0, "type": "souffle", "d": 0.42, "vol": 0.34}, 
+  {"img": 133.0, "type": "souffle", "d": 0.8, "vol": 0.4}, 
+  {"img": 144.0, "type": "pop", "vol": 0.42}, 
   {"img": 187.5, "type": "souffle", "d": 0.42, "vol": 0.34}, 
   {"img": 231.0, "type": "souffle", "d": 0.42, "vol": 0.34}, 
   {"img": 274.5, "type": "souffle", "d": 0.42, "vol": 0.34}, 
-  {"img": 146.0, "type": "pop", "vol": 0.42}, 
   {"img": 189.5, "type": "pop", "vol": 0.42}, 
   {"img": 233.0, "type": "pop", "vol": 0.42}, 
   {"img": 276.5, "type": "pop", "vol": 0.42}, 
