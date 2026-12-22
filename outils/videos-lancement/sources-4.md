@@ -2,7 +2,8 @@
 
 | Élément | Origine | Licence |
 |---|---|---|
-| Ciel du couchant (`kit/public/decor/mer4-ciel.webp`) | Poly Haven, « Industrial Sunset (Pure Sky) », `industrial_sunset_puresky.hdr`, étalonné et recadré par `decor/ciel4.py` | CC0 (domaine public) |
+| Ciel du couchant et du matin (`kit/public/decor/mer4-ciel.webp`, `mer4-jour.webp`) | Poly Haven, « Industrial Sunset (Pure Sky) », `industrial_sunset_puresky.hdr`, étalonné et recadré par `decor/ciel4.py` | CC0 (domaine public) |
+| Phare et îlot (`kit/public/decor/mer4-phare-soir.webp`, `mer4-phare-jour.webp`) | Modelés et rendus par `decor/phare4.py` (Blender) | À nous |
 | Mer, lumières, faisceau, ondes | Nuanceur WebGL écrit pour cette vidéo (`kit/src/videos/omega-4/Mer.tsx`) | À nous |
 | Icônes | `lucide-react` | ISC |
 | Polices | Geist, Fira Sans, Fira Mono (déjà dans le kit) | OFL |
