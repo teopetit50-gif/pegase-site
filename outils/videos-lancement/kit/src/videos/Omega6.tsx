@@ -7,6 +7,7 @@ import { bureau, FIN_B, PAPIER_A, PLONGE } from "./omega-6/bureau";
 import { FIN, journee, OUVRE, PAS, PLI } from "./omega-6/journee";
 import { mois, T } from "./omega-6/mois";
 import { Phrase } from "./omega-6/Phrase";
+import { Attente } from "./omega-6/Attente";
 /**
  * Vidéo 6 : « La clôture ». Réf. 6. Une seule prise du début à la fin : le bureau, la journée, le mois, l'escalier partagent le même soleil et le même papier.
  * J et M : instants où commencent la journée et le mois (base 30).
@@ -46,4 +47,4 @@ const Textes: React.FC = () => (
     </Plan>
   </>
 );
-export const Omega6: React.FC = () => <AvecCharte charte="ref6"><AbsoluteFill style={{ background: "#f8f6f4" }}><Toile scene={film} rapide={RAPIDE} /><Textes /></AbsoluteFill></AvecCharte>;
+export const Omega6: React.FC = () => <AvecCharte charte="ref6"><AbsoluteFill style={{ background: "#f8f6f4" }}><Toile scene={film} rapide={RAPIDE} /><Textes /><Attente /></AbsoluteFill></AvecCharte>;
