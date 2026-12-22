@@ -58,7 +58,7 @@ Relevé sur T0, douze images autour de chaque coupe : départs et arrêts très 
 | pas vos comptes → le logo | 20,53 s | la phrase recule, le logo arrive de près et recule aussi, le cadre se referme dessus | on recule |
 | le logo → omegaai.fr | 21,47 s | sans coupe : le logo roule vers le haut dans son cadre, l'adresse monte lettre par lettre, le cadre s'ouvre et s'en va | vers le haut |
 
-Nos vingt-deux passages, douze images chacun, avec l'instant de T0 en regard : `livraisons/passages-6.jpg`. Le brouillon en demi-taille, sans son : `livraisons/brouillon-6.mp4`. Pour voir T0 à gauche et nous à droite : `python3 outils/passages-6.py <t0.mp4> livraisons/brouillon-6.mp4 <dossier hors dépôt>`. Le film dure 27 s, T0 22,8 s : les quatre secondes de plus sont le plan ajouté (la facture lue, rangée, rapprochée).
+Nos vingt-deux passages, douze images chacun, avec l'instant de T0 en regard : `livraisons/passages-6.jpg`. Le brouillon en demi-taille : `livraisons/brouillon-6.mp4`. Le son est fabriqué, réglé dans `outils/son-6.json` : mêmes bruits que le film de présentation, 136,5 battements par minute, « Voici Omega » sur le premier temps d'une mesure. Pour voir T0 à gauche et nous à droite : `python3 outils/passages-6.py <t0.mp4> livraisons/brouillon-6.mp4 <dossier hors dépôt>`. Le film dure 27 s, T0 22,8 s : les quatre secondes de plus sont le plan ajouté (la facture lue, rangée, rapprochée).
 
 Règles tenues partout : les cadres en tirets viennent des bords et se referment, ils n'apparaissent pas ; un bloc se remplit de gauche à droite ; le trait vert se tire d'un coup, à épaisseur constante ; rien ne rebondit.
 
