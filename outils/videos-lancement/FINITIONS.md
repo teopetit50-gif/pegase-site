@@ -59,15 +59,19 @@ et dans la mise en scène.** Tout ce qui suit passe avant le reste du fichier.
    plus grand. Dans l'objet : cinq lignes au plus, une douzaine de mots.
 3. **Un seul objet traverse le film et se transforme.** Écrire la chaîne avant de
    coder (« le devis devient la ligne de stock, qui devient… »). Une carte qui
-   entre et une carte qui sort = scène à refaire.
+   entre et une carte qui sort = scène à refaire. Pendant la
+   transformation, **une donnée ne quitte jamais l'écran** (le montant, le nom) et
+   fait le lien : l'image du milieu n'est jamais un panneau vide. Exemple
+   qui marche : composition `Pose` (`kit/src/videos/DemoPose.tsx`), images 170 à 380.
 4. **Un pictogramme dans un carré de couleur : un par film, pas un par carte.**
    À la place, la vraie matière : le papier du devis, la signature, la ligne de
    relevé, le message tel qu'il s'écrit.
 5. **Une seule lumière.** Deux teintes et un neutre, communs au fond et à l'objet.
-   Fond flou, calme, sans strie ni étirement. Le texte se pose sur une zone unie.
+   Fond flou, calme, sans strie ni étirement (`<Lumiere>` dans `kit/src/kit/Pose.tsx`).
+   Le texte se pose sur une zone unie.
 6. **Un geste, puis le calme.** Trois grands mouvements par dix secondes, 0,6 s
    d'arrêt au moins après chacun, deux ou trois éléments en mouvement à la fois.
-   Chaque phrase reste le temps d'être lue deux fois. Logo final immobile 1 s.
+   Chaque phrase reste le temps d'être lue deux fois (`tempsDeLecture`). Logo final immobile 1 s.
 7. **La phrase garde sa place** et sa façon d'entrer d'un bout à l'autre.
 8. **Pas de pictogramme, d'ombre ni de reflet pour remplir.** Un vide est une
    décision, pas un oubli.
