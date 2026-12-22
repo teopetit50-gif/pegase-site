@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { AvecCharte } from "../kit/theme";
+import { Attente } from "./omega-5/Attente";
 import { Acte } from "./omega-5/base5";
 import { Envol, JOUR, Monde, Question } from "./omega-5/Monde";
 import { Fin, Ouverture } from "./omega-5/Mur";
@@ -13,4 +14,5 @@ export const Omega5: React.FC = () => (<AvecCharte charte="ref5"><AbsoluteFill s
   <Acte de={6.3} a={7.9} nom="La question"><Question /></Acte>
   <Acte de={30.95} a={36.2} nom="À sa place"><Fin /></Acte>
   <Acte de={JOUR} a={31.3} nom="La tuile s’envole"><Envol /></Acte>
+  <Attente />
 </AbsoluteFill></AvecCharte>);
