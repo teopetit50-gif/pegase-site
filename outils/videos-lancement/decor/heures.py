@@ -26,7 +26,7 @@ ajoute = lambda fini, lum: 1 - (1 - fini) * (1 - ton(lum))      # la lampe s'ajo
 def ecrire(nom, a, q=90): cv2.imwrite(str(K / nom), (np.clip(a, 0, 1) * 255 + np.random.default_rng(1).uniform(-.5, .5, a.shape)).clip(0, 255).astype(np.uint8)[..., [2, 1, 0, 3][:a.shape[-1]]], [cv2.IMWRITE_WEBP_QUALITY, q])
 def ciel(h):
     f, cap, site, champ, med, g = H[h]["ciel"]; W = L or 2560; im = cv2.imread(str(O / "8k" / f"{f}.hdr"), -1); im = np.minimum(im, np.percentile(im, 99.9) * 1.5) if h == "nuit" else im
-    a = np.maximum(redresse(im, cap, site, champ, W, W * 9 // 16), 0); a = np.where(a < cv2.medianBlur(a, 5) * .8, cv2.medianBlur(a, 5), a) if h == "nuit" else a; a = a / np.percentile(a @ np.array([.3, .59, .11], np.float32), 50) * med; a = grade(ton(a), **g); ecrire(f"bureau-ciel-{h}.webp", a); return a
+    a = np.maximum(redresse(im, cap, site, champ, W, W * 9 // 16), 0); a = np.minimum(a, cv2.medianBlur(a, 5) * 1.05) if h == "soir" else a; a = np.where(a < cv2.medianBlur(a, 5) * .8, cv2.medianBlur(a, 5), a) if h == "nuit" else a; a = a / np.percentile(a @ np.array([.3, .59, .11], np.float32), 50) * med; a = grade(ton(a), **g); ecrire(f"bureau-ciel-{h}.webp", a); return a
 def passe(n): f = P / f"{n}.npy"; return np.load(f).astype(np.float32) if f.exists() else None
 def sol(cam, h):
     e, rgb, g = H[h]["sol"]; b = passe(f"{cam}-{h}")

@@ -27,7 +27,7 @@ export const Bureau: React.FC<{
   t: number; cam?: "A" | "B"; vue: (t: number) => Cadre; /** heures superposées : la première est opaque, les suivantes montent par-dessus */ heures: [Heure, number][];
   /** lampe et écran allumés, 0 à 1 */ lampe?: number; ecran?: number; /** dérive du ciel, px */ derive?: number; /** entre le ciel et la colline */ derriere?: React.ReactNode; /** sur l'écran de l'ordinateur, dans un cadre de 1000 × 625 */ surEcran?: React.ReactNode; monte?: number;
 }> = ({ t, cam = "A", vue, heures, lampe = 0, ecran = 0, derive = 0, derriere, surEcran, monte = 0 }) => {
-  const c0 = vue(t), a = vue(t - 0.011), b = vue(t + 0.011), va = Math.max(Math.abs(b.x - a.x), Math.abs(b.y - a.y), Math.abs(b.x + 1920 * b.s - a.x - 1920 * a.s), Math.abs(b.y + 1080 * b.s - a.y - 1080 * a.s)), n = va < 5 ? 1 : Math.min(9, 3 + Math.floor(va / 16)), src = (s: string) => staticFile(`decor/bureau-${s}.webp`);
+  const c0 = vue(t), a = vue(t - 0.011), b = vue(t + 0.011), va = Math.max(Math.abs(b.x - a.x), Math.abs(b.y - a.y), Math.abs(b.x + 1920 * b.s - a.x - 1920 * a.s), Math.abs(b.y + 1080 * b.s - a.y - 1080 * a.s)), n = va < 3 ? 1 : Math.min(20, 3 + Math.floor(va / 7)), src = (s: string) => staticFile(`decor/bureau-${s}.webp`);
   const suffixe = (h: Heure) => (h === "soir" ? (lampe > 0 ? "-lampe" : "") : h === "nuit" ? (ecran > 0 ? "-ecran" : lampe > 0 ? "-lampe" : "") : ""), force = (h: Heure) => (h === "nuit" && ecran > 0 ? ecran : lampe);
   const [lx, ly] = LAMPE[cam], e = ECRAN[cam];
   return (<AbsoluteFill style={{ overflow: "hidden", background: "#7d93a3" }}>{Array.from({ length: n }, (_, i) => {

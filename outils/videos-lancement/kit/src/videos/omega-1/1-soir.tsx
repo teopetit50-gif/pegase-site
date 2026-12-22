@@ -24,7 +24,7 @@ export const Soir: React.FC = () => {
   // le nombre géant rentre dans la phrase
   const u = pr(t, T.recul, T.posee, E.milieu), g = 610, n = g * ((P * 0.76) / g) ** u, x = mix(960, xp + wp / 2, u), y = mix(432, Y1, u), v = (pr(t + 0.008, T.recul, T.posee, E.milieu) - pr(t - 0.008, T.recul, T.posee, E.milieu)) * 700;
   const bl = pr(t, T.posee - 0.2, T.posee + 0.06, lin), sortie = pr(t, T.plonge - 0.06, T.papier - 0.14, E.sortie), lampe = t < T.eteint ? 1 : borne(1 - (t - T.eteint) / 0.09) + (t > T.eteint + 0.09 && t < T.eteint + 0.14 ? 0.35 : 0), nuit = 0.34 * pr(t, T.eteint, T.eteint + 0.7, E.doux);
-  const nombre = (<div style={{ position: "absolute", left: x, top: y, transform: "translate(-50%,-50%)", filter: flouV(v * 0.5) }}>
+  const nombre = (<div style={{ position: "absolute", left: x, top: y, transform: "translate(-50%,-50%)", filter: flouV(Math.max(-12, Math.min(12, v * 0.2))) }}>
     {bl > 0 ? <div style={{ position: "absolute", left: "50%", top: "50%", width: wp, height: HP, borderRadius: HP / 2, transform: `translate(-50%,-50%) scale(${mix(1.35, 1, E.arrivee(bl))},${mix(1.2, 1, E.arrivee(bl))})`, background: "#fff", boxShadow: "0 14px 38px rgba(24,18,34,.28), 0 2px 5px rgba(24,18,34,.16)", opacity: Math.min(1, bl * 4) }} /> : null}
     <div style={{ position: "relative", filter: u < 0.6 ? "drop-shadow(0 10px 50px rgba(40,26,48,.22))" : undefined }}><Horloge m={minutes} t={t} taille={n} couleur={melange("#fffaf5", ENCRE, pr(t, T.posee - 0.18, T.posee - 0.09, lin))} graisse={620} /></div></div>);
   const anim = (de: number) => puis(entre(t, de, { cad: 0.016, d: 0.42, dy: 0.62 }), () => ({ o: 1 - sortie }));
