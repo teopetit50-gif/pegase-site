@@ -1,6 +1,6 @@
 # Étude du 22/12 au soir : huit plans dans la DA de Dayflow
 
-**Une étude, pas le film.** Faite juste avant l'étalon, elle reprend la vidéo d'exemple plan pour plan ; Teo ne veut pas de copie. Le film suit `HISTOIRES.md` et `livraisons/etalon.jpg`. Planche : `livraisons/etude-3.jpg`.
+**Une étude, pas encore le film.** Huit plans qui partent chacun d'un plan de Dayflow, avec nos mots, nos données et nos décors. C'est la méthode retenue le 22/12 à 21 h (tête de `HISTOIRES.md`) ; la vidéo à suivre pour le film 3 n'est pas encore attribuée. Les phrases sont celles de l'ancien script. Planche : `livraisons/etude-3.jpg`.
 
 Ce qui peut resservir ailleurs : la matière (`matiere.js` : nappes de couleur fonction du temps, vitres dépolies, feuilles en perspective), le bureau en bois calculé en 3D (`bureau.py`), les points qui dessinent un volume (plan `accord`).
 
