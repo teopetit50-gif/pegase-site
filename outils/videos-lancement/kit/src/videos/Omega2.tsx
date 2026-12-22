@@ -5,7 +5,7 @@ import { AvecCharte, E, mix } from "../kit/theme";
 import { Attente } from "./omega-2/Attente";
 import { CARTE_NAIT, Centre, decoupe, IMPACT, OmbreCarte, OUI } from "./omega-2/Centre";
 import { camera } from "./omega-2/fil";
-import { Fin, Phrases, REPLI, styleFenetre } from "./omega-2/Fin";
+import { DEDANS, Fin, Phrases, REPLI, styleFenetre } from "./omega-2/Fin";
 import { Ouverture, REUNION, vueDebut } from "./omega-2/Ouverture";
 import { q, useT } from "./omega-2/outils";
 import { Paysage2 } from "./omega-2/Vallee";
@@ -23,7 +23,7 @@ const Film: React.FC = () => {
   return (<AbsoluteFill style={{ background: "#f7f7f9", overflow: "hidden" }}>
     {t < REUNION[1] ? <Ouverture /> : <Fond />}
     <OmbreCarte />
-    {t >= CARTE_NAIT && t < REPLI[0] + 0.55 ? <AbsoluteFill style={{ clipPath: decoupe(t), ...styleFenetre(t) }}><Voyage /></AbsoluteFill> : null}
+    {t >= CARTE_NAIT && t < DEDANS ? <AbsoluteFill style={{ clipPath: decoupe(t), ...styleFenetre(t) }}><Voyage /></AbsoluteFill> : null}
     <Attente />
     <Centre /><Phrases /><Fin />
     <Grain force={0.03} />

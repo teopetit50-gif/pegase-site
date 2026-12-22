@@ -58,9 +58,9 @@
   {"img": 927.0, "type": "cloche", "vol": 0.8},
   {"img": 954.0, "type": "souffle", "d": 0.8, "vol": 0.5},
   {"img": 1015.8, "type": "souffle", "d": 0.7, "vol": 0.7},
-  {"img": 1025.4, "type": "pop", "vol": 0.6},
-  {"img": 1030.8, "type": "impact", "vol": 0.4},
-  {"img": 1032.0, "type": "cloche", "vol": 0.9},
+  {"img": 1021.2, "type": "pop", "vol": 0.6},
+  {"img": 1028.1, "type": "impact", "vol": 0.4},
+  {"img": 1029.3, "type": "cloche", "vol": 0.9},
   {"img": 1089.0, "type": "cloche", "vol": 0.4}
  ]
 }
