@@ -63,11 +63,16 @@ const Mots5: React.FC = () => {
   const t = useT(), s = 1 + 0.012 * (t - 6.45) - 0.3 * q(t, 7.63, 0.34, E.chute), m = (mots: string[], de: number, a: number, pas = 0.1) => mots.map((x, i) => ({ t: i < mots.length - 1 ? x + " " : x, de: de + i * pas, a: a + i * 0.028 }));
   const px = "Vos réglages", np = (t - 12.02) / 0.05, sp = q(t, 13.93, 0.14, E.doux);
   // « votre entreprise » : les deux mots quittent la phrase et vont s'écrire dans le bandeau
-  const S0 = 19.72, k = q(t, S0, 0.6, E.milieu), H = ecran(t, TITRE5.x, TITRE5.y), saut = t >= S0, dv = q(t + 1 / 120, S0, 0.6, E.milieu) - q(t - 1 / 120, S0, 0.6, E.milieu);
+  const S0 = 19.72, DV = 0.64, saut = t >= S0;
   const y1 = 384, y2 = 492, y3 = 600, x0 = 112, C1 = 98;
-  const vole = (mot: string, x: number, cap: number, dx: number, d: number) => { const kk = q(t, S0 + d, 0.6, E.milieu), sz = mix(C1, TITRE5.taille * H.s, kk), X = mix(x, H.x + dx * H.s, kk), Y = mix(cap, H.y + 8.2 * H.s, kk) - 40 * Math.sin(kk * Math.PI), f = q(kk, 0.5, 0.3, E.doux), c: React.CSSProperties = { position: "absolute", left: 0, fontWeight: 600, lineHeight: 1, whiteSpace: "pre" };
-    // la phrase est en Inter, l'écran en Fira Sans : les deux se relaient au plus fort de l'élan
-    return <FlouMouvement vx={dv * 260} vy={dv * 160} style={{ position: "absolute", left: X, top: Y, color: C.encre }}>{f < 1 ? <span style={{ ...c, top: -0.137 * sz, fontSize: sz * mix(1, 0.948, kk), fontFamily: "'Inter', sans-serif", letterSpacing: "-0.045em", opacity: 1 - f }}>{mot}</span> : null}{f > 0 ? <span style={{ ...c, top: -0.146 * sz, fontSize: sz, fontFamily: CARTE, letterSpacing: "-0.028em", opacity: f }}>{mot}</span> : null}</FlouMouvement>; };
+  // une étiquette blanche les porte : elle se soulève, survole la fenêtre et se fond dans le bandeau, blanc lui aussi. Les mots s'y croisent sur deux lignes avant de n'en faire qu'une.
+  const vol = () => {
+    const g = (x: number) => q(x, S0, DV, E.recul), k = g(t), v = (g(t + 1 / 120) - g(t - 1 / 120)) * 60, H = ecran(t, TITRE5.x, TITRE5.y), sz = mix(C1, TITRE5.taille * H.s, k), croise = q(t, S0, 0.26, E.milieu), ligne = q(t, S0 + 0.16, 0.3, E.milieu), f = q(t, S0 + 0.2, 0.16, E.doux), pose = q(t, S0, 0.12, E.doux), leve = Math.sin(Math.min(1, k) * Math.PI);
+    const X = mix(x0, H.x, k), Y = mix(y1, H.y + 8.2 * H.s, k), xv = 2.33 * (1 - croise), xe = 2.5 * croise, ye = 1.102 * (1 - ligne), px = 0.42, py = 0.4, c: React.CSSProperties = { position: "absolute", left: 0, fontWeight: 600, lineHeight: 1, whiteSpace: "pre" };
+    const mot = (a: string, b: string, x: number, y: number) => <div style={{ position: "absolute", left: x * sz, top: y * sz, width: 0, height: 0, color: C.encre }}>{f < 1 ? <span style={{ ...c, top: -0.137 * sz, fontSize: sz * mix(1, 0.948, f), fontFamily: "'Inter', sans-serif", letterSpacing: "-0.045em", opacity: 1 - f }}>{a}</span> : null}{f > 0 ? <span style={{ ...c, top: -0.146 * sz, fontSize: sz, fontFamily: CARTE, letterSpacing: "-0.028em", opacity: f }}>{b}</span> : null}</div>;
+    return <FlouMouvement vx={v * 2.2} vy={v * 1.2} style={{ position: "absolute", left: X, top: Y }}>
+      <div style={{ position: "absolute", left: -px * sz, top: -py * sz, width: (Math.max(xv + 2.2, xe + 4.45) + 2 * px) * sz, height: (ye + 0.72 + 2 * py) * sz, borderRadius: 0.36 * sz, background: "#fff", opacity: pose, boxShadow: `0 0 0 1px rgba(24,24,32,${0.05 * leve}), 0 ${10 * leve}px ${24 * leve}px rgba(40,20,26,${0.1 * leve}), 0 ${46 * leve}px ${80 * leve}px -18px rgba(40,20,26,${0.34 * leve})` }} />
+      {mot("votre", "Votre", xv, 0)}{mot("entreprise", "entreprise", xe, ye)}</FlouMouvement>; };
   return (<>
     {t < 8.2 ? <AbsoluteFill style={{ transform: `scale(${s})` }}><Phrase x={960} cap={437} taille={112} couleur="#fff" mots={m(["Et", "si", "c’était", "à", "lui"], 6.42, 7.56, 0.085)} /><Phrase x={960} cap={559} taille={112} couleur="#fff" mots={m(["de", "s’adapter ?"], 6.86, 7.6, 0.12)} /></AbsoluteFill> : null}
     {t > 11.9 && sp < 1 ? <div style={{ position: "absolute", left: 100, top: 478 - 10 * (t - 12), display: "flex", alignItems: "center", height: 124, fontFamily: "'Inter', sans-serif", fontWeight: 600, fontSize: 104, letterSpacing: "-0.045em", lineHeight: 1, whiteSpace: "pre", opacity: 1 - sp, filter: sp > 0 ? `blur(${sp * 14}px)` : undefined, transform: `translateX(${-90 * sp}px)` }}>{[...px].map((c, i) => { const u = np - i; return u < 0 ? null : <span key={i} style={{ display: "inline-block", color: melange(ROUGE, C.encre, Math.min(1, u / 5)), opacity: Math.min(1, 0.3 + u / 2), transform: u < 2 ? `translateY(${(1 - u / 2) * 9}px)` : undefined }}>{c}</span>; })}{np > -2 && (np < px.length + 1 || Math.floor(t * 2.2) % 2) ? <span style={{ width: 6, height: 100, borderRadius: 3, background: ROUGE, marginLeft: 8 }} /> : null}</div> : null}
@@ -75,7 +80,7 @@ const Mots5: React.FC = () => {
     <Phrase x={x0} cap={y1} taille={C1} aligne="left" mots={[{ t: "C’est ", de: 17.62, a: S0 }, ...(saut ? [] : [{ t: "votre", de: 17.75 }])]} />
     <Phrase x={x0} cap={y2} taille={C1} aligne="left" mots={saut ? [] : [{ t: "entreprise.", de: 17.88 }]} />
     <Phrase x={x0} cap={y3} taille={C1} aligne="left" mots={[{ t: "Au ", de: 18.5, a: S0 + 0.04, couleur: ROUGE }, { t: "complet.", de: 18.63, a: S0 + 0.08, couleur: ROUGE }]} />
-    {saut && t < T.titre ? <>{vole(k > 0.7 ? "Votre" : "votre", x0 + 220 + 8, y1, 0, 0)}{vole("entreprise", x0, y2, 105, 0.04)}</> : null}
+    {saut && t < T.titre ? vol() : null}
   </>);
 };
 
