@@ -21,6 +21,6 @@ Tout est calculé ou dessiné pour le film ; aucune photo, aucune personne, aucu
 | Film 3, la butte (`decor/accueil.py`) : table `small_wooden_table_01`, chaise `painted_wooden_chair_01`, lumière `kloofendal_48d_partly_cloudy_puresky` | Poly Haven | CC0 |
 | Film 3 : téléphone rouge, butte, herbe | modelés pour le film (`decor/accueil.py`, `decor/decor.py`) | à nous |
 | Film 3, les nuages (`decor/cumulus.py`) : ciel `kloofendal_48d_partly_cloudy_puresky` recadré, étalonné, tramé | Poly Haven | CC0 |
-| Film 3 : fenêtres, cartes, page de contact, courbes | dessinés pour le film (`kit/src/videos/Demandes.tsx`) ; textes et chiffres de la démonstration publiée | à nous |
+| Film 3 : cartes, réécrites pour le film (`kit/src/videos/Demandes.tsx`, `kit/src/kit/Sobre.tsx`) ; textes et chiffres de la démonstration publiée | dessin d'après 21st.dev 20077, 28423, 29327, 31788, 49026, 51755, 52857, 53474 et la roue envoyée par Teo | à nous ; aucun fichier ni code d'origine dans le dépôt |
 | Film 3 : titres, cartes et légendes | Geist, Geist Mono | SIL OFL |
 | Musique et bruits | synthétisés (`outils/son.py`, `son/3.py`), aucun échantillon | à nous |
