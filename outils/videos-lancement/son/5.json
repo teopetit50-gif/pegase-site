@@ -183,14 +183,14 @@
 },
 {
 "de": 21.4,
-"a": 23.25,
+"a": 23.55,
 "nappe": 0.6,
 "arpege": 0.3,
 "basse": 0.2,
 "batterie": 0
 },
 {
-"de": 23.25,
+"de": 23.55,
 "a": 30.55,
 "nappe": 0.8,
 "arpege": 0.8,
@@ -472,227 +472,309 @@
 "vol": 0.4
 },
 {
-"img": 645.0,
+"img": 645.9,
 "type": "frappe",
-"n": 14,
-"pas": 1.1,
-"vol": 0.7
+"n": 12,
+"pas": 0.55,
+"vol": 0.65
 },
 {
-"img": 653.4,
-"type": "souffle",
-"d": 0.5,
-"vol": 0.5
-},
-{
-"img": 661.5,
+"img": 655.8,
 "type": "souffle",
 "d": 0.5,
 "vol": 0.6
 },
 {
-"img": 665.1,
+"img": 659.4,
+"type": "frappe",
+"n": 6,
+"pas": 0.5,
+"vol": 0.55
+},
+{
+"img": 663.6,
+"type": "frappe",
+"n": 10,
+"pas": 0.6,
+"vol": 0.65
+},
+{
+"img": 669.0,
+"type": "pop",
+"vol": 0.25
+},
+{
+"img": 670.8,
+"type": "souffle",
+"d": 0.55,
+"vol": 0.75
+},
+{
+"img": 672.6,
+"type": "pop",
+"vol": 0.22
+},
+{
+"img": 675.0,
 "type": "frappe",
 "n": 25,
 "pas": 1.29,
 "vol": 0.95
 },
 {
-"img": 698.4,
+"img": 708.0,
 "type": "montee",
 "d": 1.0,
 "vol": 0.8
 },
 {
-"img": 698.4,
+"img": 708.0,
 "type": "impact",
-"vol": 0.95
+"vol": 1.0
 },
 {
-"img": 698.4,
+"img": 708.0,
 "type": "pop",
 "vol": 1.0
 },
 {
-"img": 700.2,
+"img": 709.8,
 "type": "cloche",
 "vol": 0.55
 },
 {
-"img": 703.5,
+"img": 709.8,
+"type": "pop",
+"vol": 0.4
+},
+{
+"img": 714.0,
+"type": "pop",
+"vol": 0.4
+},
+{
+"img": 717.6,
+"type": "pop",
+"vol": 0.35
+},
+{
+"img": 718.5,
 "type": "rouleau",
 "n": 24,
-"d": 1.1,
+"d": 1.0,
 "vol": 0.7
 },
 {
-"img": 708.0,
+"img": 720.0,
+"type": "pop",
+"vol": 0.25
+},
+{
+"img": 720.0,
 "type": "souffle",
 "d": 0.9,
 "vol": 1.0
 },
 {
-"img": 720.0,
+"img": 727.5,
 "type": "frappe",
 "n": 1,
-"vol": 0.3
+"vol": 0.28
 },
 {
-"img": 723.9,
+"img": 731.4,
 "type": "frappe",
 "n": 1,
-"vol": 0.3
+"vol": 0.28
 },
 {
-"img": 727.8,
+"img": 735.3,
 "type": "frappe",
 "n": 1,
-"vol": 0.3
+"vol": 0.28
 },
 {
-"img": 731.7,
-"type": "frappe",
-"n": 1,
-"vol": 0.3
-},
-{
-"img": 732.6,
+"img": 736.5,
 "type": "souffle",
 "d": 0.5,
 "vol": 0.6
 },
 {
-"img": 735.6,
+"img": 739.2,
 "type": "frappe",
 "n": 1,
-"vol": 0.3
+"vol": 0.28
 },
 {
-"img": 737.4,
+"img": 743.1,
+"type": "frappe",
+"n": 1,
+"vol": 0.28
+},
+{
+"img": 747.0,
+"type": "frappe",
+"n": 1,
+"vol": 0.28
+},
+{
+"img": 748.5,
 "type": "pop",
 "vol": 0.7
 },
 {
-"img": 739.5,
+"img": 750.9,
 "type": "frappe",
 "n": 1,
-"vol": 0.3
+"vol": 0.28
 },
 {
-"img": 743.4,
+"img": 754.8,
 "type": "frappe",
 "n": 1,
-"vol": 0.3
+"vol": 0.28
 },
 {
-"img": 747.3,
+"img": 758.7,
 "type": "frappe",
 "n": 1,
-"vol": 0.3
+"vol": 0.28
 },
 {
-"img": 751.2,
+"img": 762.6,
 "type": "frappe",
 "n": 1,
-"vol": 0.3
+"vol": 0.28
 },
 {
-"img": 755.1,
+"img": 766.5,
 "type": "frappe",
 "n": 1,
-"vol": 0.3
+"vol": 0.28
 },
 {
-"img": 757.5,
+"img": 766.5,
+"type": "souffle",
+"d": 0.85,
+"vol": 0.8
+},
+{
+"img": 770.4,
+"type": "frappe",
+"n": 1,
+"vol": 0.28
+},
+{
+"img": 774.3,
+"type": "frappe",
+"n": 1,
+"vol": 0.28
+},
+{
+"img": 778.2,
+"type": "frappe",
+"n": 1,
+"vol": 0.28
+},
+{
+"img": 782.1,
+"type": "frappe",
+"n": 1,
+"vol": 0.28
+},
+{
+"img": 786.0,
+"type": "frappe",
+"n": 1,
+"vol": 0.28
+},
+{
+"img": 789.9,
+"type": "frappe",
+"n": 1,
+"vol": 0.28
+},
+{
+"img": 793.8,
+"type": "frappe",
+"n": 1,
+"vol": 0.28
+},
+{
+"img": 797.7,
+"type": "frappe",
+"n": 1,
+"vol": 0.28
+},
+{
+"img": 801.6,
+"type": "frappe",
+"n": 1,
+"vol": 0.28
+},
+{
+"img": 805.5,
+"type": "frappe",
+"n": 1,
+"vol": 0.28
+},
+{
+"img": 820.5,
 "type": "souffle",
 "d": 0.8,
-"vol": 0.7
+"vol": 0.95
 },
 {
-"img": 759.0,
-"type": "frappe",
-"n": 1,
-"vol": 0.3
-},
-{
-"img": 762.9,
-"type": "frappe",
-"n": 1,
-"vol": 0.3
-},
-{
-"img": 766.8,
-"type": "frappe",
-"n": 1,
-"vol": 0.3
-},
-{
-"img": 770.7,
-"type": "frappe",
-"n": 1,
-"vol": 0.3
-},
-{
-"img": 823.5,
-"type": "souffle",
-"d": 0.9,
-"vol": 0.9
-},
-{
-"img": 841.5,
+"img": 840.6,
 "type": "clic",
-"vol": 0.7
+"vol": 1.1
 },
 {
-"img": 846.0,
+"img": 843.9,
+"type": "pop",
+"vol": 0.32
+},
+{
+"img": 846.45,
+"type": "pop",
+"vol": 0.32
+},
+{
+"img": 849.0,
+"type": "pop",
+"vol": 0.32
+},
+{
+"img": 851.55,
+"type": "pop",
+"vol": 0.32
+},
+{
+"img": 854.1,
+"type": "pop",
+"vol": 0.32
+},
+{
+"img": 855.9,
 "type": "coche",
 "vol": 0.9
 },
 {
-"img": 885.0,
+"img": 872.4,
 "type": "souffle",
-"d": 0.7,
-"vol": 0.8
+"d": 0.75,
+"vol": 0.85
 },
 {
-"img": 891.0,
+"img": 879.9,
 "type": "pop",
-"vol": 0.35
+"vol": 0.7
 },
 {
-"img": 892.5,
-"type": "pop",
-"vol": 0.35
-},
-{
-"img": 894.0,
-"type": "pop",
-"vol": 0.35
-},
-{
-"img": 895.5,
-"type": "pop",
-"vol": 0.35
-},
-{
-"img": 897.0,
-"type": "pop",
-"vol": 0.35
-},
-{
-"img": 898.5,
-"type": "pop",
-"vol": 0.35
-},
-{
-"img": 900.0,
-"type": "pop",
-"vol": 0.35
-},
-{
-"img": 901.5,
-"type": "pop",
-"vol": 0.35
+"img": 910.5,
+"type": "souffle",
+"d": 0.6,
+"vol": 0.7
 },
 {
 "img": 924.0,

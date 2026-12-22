@@ -1,89 +1,83 @@
 import React from "react";
-import { BookOpen, Boxes, DraftingCompass, FileText, FolderKanban, Home, Landmark, Receipt, Search, ShoppingCart, Stamp, Store, UsersRound, Wallet, Warehouse } from "lucide-react";
+import { BookOpen, Boxes, ChevronsUpDown, DraftingCompass, FileText, FolderKanban, Home, Landmark, ReceiptEuro, Search, ShoppingCart, Stamp, Store, UsersRound, Wallet, Warehouse } from "lucide-react";
+import { base, Initiales, OMBRE, TITRE } from "../../kit/Cartes";
 import { Tuile } from "../../kit/Objets";
 import { alpha, C, E, melange, mix, q, ROUGE, useT } from "./base5";
-import { am, AValider, Banque, Comptes, Documents, Dossiers, Honoraires, Pieces, Planches, Stock, Ventes } from "./Cartes";
+import { am, AValider, Banque, Comptes, Dossiers, Honoraires, Planches, Stock, Ventes } from "./Cartes";
 
 /** La fenêtre d'Omega, dans son propre repère : 1640 × 980. Elle naît autour de deux cartes, puis se recompose quand la phrase change. */
-export const LF = 1640, HF = 980;
+export const LF = 1640, HF = 980, BANDE = 132, MARGE = 268;
 type R = [number, number, number, number];
 /** Les instants qui commandent la fenêtre. */
-export const T = { titre: 20.36, comptes: 12.42, stock: 14.98, cadre: 17.12, sansDepots: 21.76, sansNegoce: 22.02, archi: 23.28 };
+export const T = { titre: 20.36, comptes: 12.42, stock: 14.98, cadre: 17.12, sansDepots: 21.74, sansNegoce: 22.24, archi: 23.6, plan: 23.6, clic: 28.02, avance: 29.3 };
 const Z = T.archi;
 /** Une carte : où elle vit (a : négoce, b : cabinet), quand elle arrive, quand elle part. */
-const CARTES: { id: string; a?: R; b?: R; de: number; part?: number; el: (t: number) => React.ReactNode }[] = [
-  { id: "ventes", a: [274, 144, 440, 240], de: T.cadre + 0.08, part: T.sansNegoce, el: () => <Ventes d={T.cadre + 0.36} /> },
-  { id: "banque", a: [734, 144, 440, 240], b: [1074, 494, 542, 216], de: T.cadre + 0.14, el: (t) => <Banque d={T.cadre + 0.44} large={am(t, Z + 0.1)} /> },
-  { id: "valider", a: [1194, 144, 422, 240], de: T.cadre + 0.2, part: T.sansNegoce + 0.08, el: () => <AValider d={T.cadre + 0.52} /> },
-  { id: "comptes", a: [274, 404, 662, 330], de: 0, part: T.sansNegoce + 0.03, el: () => <Comptes d={T.comptes} /> },
-  { id: "stock", a: [956, 404, 660, 330], de: 0, part: T.sansDepots, el: () => <Stock d={T.stock} /> },
-  { id: "pieces", a: [274, 754, 900, 202], de: T.cadre + 0.12, part: T.sansNegoce + 0.1, el: () => <Pieces d={T.cadre + 0.4} /> },
-  { id: "documents", a: [1194, 754, 422, 202], b: [1074, 730, 542, 226], de: T.cadre + 0.24, el: (t) => { const k = am(t, Z + 0.14); return <Documents d={T.cadre + 0.44} bascule={Z + 0.2} w={mix(422, 542, k)} h={mix(202, 226, k)} />; } },
-  { id: "planches", b: [274, 144, 780, 470], de: Z, el: () => <Planches d={Z} /> },
-  { id: "honoraires", b: [1074, 144, 542, 330], de: Z + 0.14, el: () => <Honoraires d={Z + 0.2} /> },
-  { id: "dossiers", b: [274, 634, 780, 322], de: Z + 0.24, el: () => <Dossiers d={Z + 0.3} /> },
+const CARTES: { id: string; a?: R; b?: R; de: number; part?: number; el: (t: number, w: number) => React.ReactNode }[] = [
+  { id: "ventes", a: [292, 156, 428, 304], de: T.cadre + 0.08, part: T.sansNegoce + 0.06, el: () => <Ventes d={T.cadre + 0.36} /> },
+  { id: "valider", a: [1188, 156, 428, 304], de: T.cadre + 0.2, part: T.sansNegoce + 0.12, el: () => <AValider d={T.cadre + 0.5} /> },
+  { id: "comptes", a: [292, 480, 652, 476], de: 0, part: T.sansNegoce, el: () => <Comptes d={T.comptes} /> },
+  { id: "stock", a: [964, 480, 652, 476], de: 0, part: T.sansDepots, el: (t) => <Stock d={T.stock} appui={q(t, T.stock - 0.12, 0.12, E.doux)} /> },
+  { id: "planches", b: [292, 156, 790, 476], de: Z + 0.02, el: () => <Planches d={T.plan} /> },
+  { id: "honoraires", b: [1102, 156, 514, 476], de: Z + 0.16, el: () => <Honoraires d={Z + 0.34} clic={T.clic} /> },
+  { id: "dossiers", b: [292, 652, 790, 304], de: Z + 0.26, el: (t) => <Dossiers d={Z + 0.4} avance={q(t, T.avance, 0.4)} /> },
+  { id: "banque", a: [740, 156, 428, 304], b: [1102, 652, 514, 304], de: T.cadre + 0.14, el: (_, w) => <Banque d={T.cadre + 0.44} w={w} /> },
 ];
 /** Le menu : une entrée qui part se referme, une entrée qui arrive ouvre sa place. */
 const MENU: { nom: string; I: typeof Home; part?: number; de?: number; n?: number }[] = [
-  { nom: "Tableau de bord", I: Home }, { nom: "Dossiers", I: FolderKanban, de: Z + 0.12 }, { nom: "Planches", I: DraftingCompass, de: Z + 0.17, n: 42 }, { nom: "Honoraires", I: Wallet, de: Z + 0.22 }, { nom: "Permis", I: Stamp, de: Z + 0.27 },
-  { nom: "Ventes", I: Receipt, part: T.sansNegoce + 0.05 }, { nom: "Achats", I: ShoppingCart, part: T.sansNegoce + 0.1 }, { nom: "Stock", I: Boxes, part: T.sansDepots + 0.03 }, { nom: "Dépôts", I: Warehouse, part: T.sansDepots, n: 2 },
+  { nom: "Tableau de bord", I: Home }, { nom: "Dossiers", I: FolderKanban, de: Z + 0.14 }, { nom: "Planches", I: DraftingCompass, de: Z + 0.2, n: 42 }, { nom: "Honoraires", I: Wallet, de: Z + 0.26 }, { nom: "Permis", I: Stamp, de: Z + 0.32 },
+  { nom: "Ventes", I: ReceiptEuro, part: T.sansNegoce + 0.05 }, { nom: "Achats", I: ShoppingCart, part: T.sansNegoce + 0.1 }, { nom: "Stock", I: Boxes, part: T.sansDepots + 0.03 }, { nom: "Dépôts", I: Warehouse, part: T.sansDepots, n: 2 },
   { nom: "Banque", I: Landmark }, { nom: "Comptabilité", I: BookOpen }, { nom: "Documents", I: FileText }, { nom: "Équipe", I: UsersRound },
 ];
-const Menu: React.FC = () => { const t = useT(); let y = 0; return <div style={{ position: "absolute", left: 14, width: 222, top: 146 }}>{MENU.map((m, i) => { const w = m.de !== undefined ? am(t, m.de, 0.09) : m.part !== undefined ? 1 - am(t, m.part, 0.075) : 1, h = 46 * w, y0 = y, e = q(t, T.cadre + 0.2 + i * 0.03, 0.4), neuf = m.de !== undefined ? q(t, m.de, 0.2, E.doux) * (1 - q(t, m.de + 0.5, 0.7, E.doux)) : 0; y += h; if (w < 0.02) return null; return (
-  <div key={m.nom} style={{ position: "absolute", left: (1 - e) * -30, right: 0, top: y0, height: 43, display: "flex", alignItems: "center", gap: 12, padding: "0 12px", borderRadius: 11, fontSize: 16.5, fontWeight: i ? 500 : 600, letterSpacing: "-0.025em", color: melange(i ? G2 : C.encre, ROUGE, neuf), background: i ? alpha(ROUGE, 0.09 * neuf) : "#fff", boxShadow: i ? undefined : "0 2px 7px rgba(60,30,30,.09), 0 0 0 1px rgba(60,30,30,.035)", opacity: e * (m.part !== undefined ? w : Math.min(1, w * 1.2)), filter: w < 0.95 ? `blur(${(1 - w) * 5}px)` : undefined }}><m.I size={19} strokeWidth={2.1} color={melange(i ? "#7d7b7e" : ROUGE, ROUGE, neuf)} /><span style={{ flex: 1 }}>{m.nom}</span>{m.n ? <span style={{ fontSize: 14, fontWeight: 600, color: "#a19e9d" }}>{m.n}</span> : null}</div>); })}</div>; };
-const G2 = "#5d5c60";
+const Menu: React.FC = () => { const t = useT(); let y = 0; return <div style={{ position: "absolute", left: 16, width: MARGE - 32, top: BANDE + 22 }}>{MENU.map((m, i) => { const w = m.de !== undefined ? am(t, m.de, 0.09) : m.part !== undefined ? 1 - am(t, m.part, 0.075) : 1, h = 55 * w, y0 = y, e = q(t, T.cadre + 0.2 + i * 0.03, 0.4), neuf = m.de !== undefined ? q(t, m.de, 0.2, E.doux) * (1 - q(t, m.de + 0.6, 0.8, E.doux)) : 0; y += h; if (w < 0.02) return null; return (
+  <div key={m.nom} style={{ position: "absolute", left: (1 - e) * -30, right: 0, top: y0, height: 51, display: "flex", alignItems: "center", gap: 14, padding: "0 15px", borderRadius: 15, fontSize: 22, fontWeight: i ? 500 : 600, letterSpacing: "-0.022em", color: melange(i ? C.gris2 : C.encre, ROUGE, neuf), background: i ? alpha(ROUGE, 0.09 * neuf) : "#fff", boxShadow: i ? undefined : OMBRE.pouce, opacity: e * (m.part !== undefined ? w : Math.min(1, w * 1.2)), filter: w < 0.95 ? `blur(${(1 - w) * 5}px)` : undefined }}><m.I size={23} strokeWidth={2.1} color={melange(i ? "#7c7b83" : ROUGE, ROUGE, neuf)} /><span style={{ flex: 1, whiteSpace: "nowrap" }}>{m.nom}</span>{m.n ? <span style={{ fontSize: 17, fontWeight: 600, lineHeight: 1, padding: "6px 10px", borderRadius: 20, color: melange(C.gris2, "#ffffff", neuf), background: melange("#e6e6ea", ROUGE, neuf) }}>{m.n}</span> : null}</div>); })}</div>; };
 
+/** Le titre du bandeau : le vol de « votre entreprise » s'y termine. Fira Sans 42 : « entreprise » commence à 105. */
+export const TITRE5 = { x: 292, y: 27, taille: 42 };
 /** Le bandeau : noir, lueur rouge à droite, comme le tableau de la référence. Le métier de l'entreprise s'y lit, et il change avec la phrase. */
 const Bandeau: React.FC = () => {
-  const t = useT(), depots = 1 - q(t, T.sansDepots, 0.16, E.doux), neg = 1 - q(t, T.sansNegoce, 0.16, E.doux), arc = q(t, Z + 0.06, 0.35), eclat = q(t, Z, 0.15, E.doux) * (1 - q(t, Z + 0.3, 1.1, E.doux));
+  const t = useT(), depots = 1 - q(t, T.sansDepots, 0.16, E.doux), neg = 1 - q(t, T.sansNegoce, 0.16, E.doux), arc = q(t, Z + 0.06, 0.35), eclat = q(t, Z, 0.15, E.doux) * (1 - q(t, Z + 0.3, 1.1, E.doux)), m = q(t, T.titre - 0.02, 0.3, E.doux);
   return (
-    <div style={{ position: "absolute", left: 0, top: 0, width: LF, height: 124, background: `radial-gradient(${38 + 26 * eclat}% ${190 + 60 * eclat}% at 90% 46%, ${melange("#a00a22", "#e2122f", eclat)} 0%, #4a0410 44%, rgba(8,7,9,0) 100%), ${C.noir}`, color: "#fff" }}>
-      <div style={{ position: "absolute", left: 24, top: 40, display: "flex", alignItems: "center", gap: 12, fontSize: 25, fontWeight: 600, letterSpacing: "-0.045em" }}><Tuile taille={42} eclat={0} />Omega</div>
-      <div style={{ position: "absolute", left: 274, top: 25, fontSize: 33, fontWeight: 600, letterSpacing: "-0.045em", lineHeight: "40px", opacity: t < T.titre ? 0 : 1 }}>Votre entreprise</div>
-      {t < T.titre ? <div style={{ position: "absolute", left: 274, top: 33, width: 214, height: 25, borderRadius: 8, background: "rgba(255,255,255,.13)", opacity: 1 - q(t, T.titre - 0.32, 0.2, E.doux) }} /> : null}
-      <div style={{ position: "absolute", left: 275, top: 70, height: 26, fontSize: 18, fontWeight: 500, letterSpacing: "-0.02em", color: "rgba(255,255,255,.72)", whiteSpace: "nowrap", opacity: q(t, T.titre - 0.02, 0.3, E.doux), transform: `translateY(${10 * (1 - q(t, T.titre - 0.02, 0.4))}px)` }}>
+    <div style={{ position: "absolute", left: 0, top: 0, width: LF, height: BANDE, background: `radial-gradient(${40 + 26 * eclat}% ${190 + 60 * eclat}% at 92% 46%, ${melange("#a00a22", "#e2122f", eclat)} 0%, #4a0410 44%, rgba(8,7,9,0) 100%), ${C.noir}`, color: "#fff", boxShadow: "inset 0 1.5px 0 rgba(255,255,255,.14)" }}>
+      <div style={{ position: "absolute", left: 28, top: 42, display: "flex", alignItems: "center", gap: 14, fontSize: 31, ...TITRE }}><Tuile taille={48} eclat={0.3} />Omega</div>
+      <div style={{ position: "absolute", left: TITRE5.x, top: TITRE5.y, fontSize: TITRE5.taille, ...TITRE, whiteSpace: "pre", opacity: t < T.titre ? 0 : 1 }}>Votre entreprise</div>
+      {t < T.titre ? <div style={{ position: "absolute", left: TITRE5.x, top: 36, width: 290, height: 28, borderRadius: 10, background: "rgba(255,255,255,.12)", opacity: 1 - q(t, T.titre - 0.32, 0.2, E.doux) }} /> : null}
+      <div style={{ position: "absolute", left: TITRE5.x + 1, top: 78, height: 30, fontSize: 24, color: "rgba(255,255,255,.66)", whiteSpace: "nowrap", opacity: m, transform: `translateY(${10 * (1 - m)}px)` }}>
         <span style={{ opacity: neg, filter: neg < 1 ? `blur(${(1 - neg) * 6}px)` : undefined }}>Grossiste</span><span style={{ opacity: depots, filter: depots < 1 ? `blur(${(1 - depots) * 6}px)` : undefined }}> · deux dépôts</span>
         <span style={{ position: "absolute", left: 0, top: 0, opacity: arc, transform: `translateY(${(1 - arc) * 14}px)`, filter: arc < 1 ? `blur(${(1 - arc) * 6}px)` : undefined }}>Cabinet d’architectes</span>
       </div>
-      <div style={{ position: "absolute", right: 128, top: 41, width: 270, height: 42, borderRadius: 13, background: "rgba(255,255,255,.1)", display: "flex", alignItems: "center", gap: 10, paddingLeft: 14, boxSizing: "border-box", fontSize: 16, fontWeight: 500, color: "rgba(255,255,255,.62)", letterSpacing: "-0.02em" }}><Search size={17} strokeWidth={2.2} />Rechercher</div>
-      <div style={{ position: "absolute", right: 26, top: 24, width: 76, height: 76, borderRadius: 19, background: "rgba(12,9,11,.86)", boxShadow: "0 0 0 1px rgba(255,255,255,.1), 0 12px 30px rgba(0,0,0,.35)", display: "grid", placeItems: "center" }}>
-        <span style={{ gridArea: "1/1", opacity: neg, transform: `scale(${0.6 + 0.4 * neg})` }}><Store size={38} color="#fff" strokeWidth={1.9} /></span><span style={{ gridArea: "1/1", opacity: arc, transform: `scale(${0.6 + 0.4 * arc}) rotate(${(1 - arc) * -50}deg)` }}><DraftingCompass size={38} color="#fff" strokeWidth={1.9} /></span>
+      <div style={{ position: "absolute", right: 148, top: 39, width: 300, height: 54, borderRadius: 17, background: "rgba(255,255,255,.1)", boxShadow: "inset 0 0 0 1px rgba(255,255,255,.08), inset 0 1.5px 0 rgba(255,255,255,.07)", display: "flex", alignItems: "center", gap: 13, paddingLeft: 18, boxSizing: "border-box", fontSize: 21, fontWeight: 500, color: "rgba(255,255,255,.6)" }}><Search size={22} strokeWidth={2.2} />Rechercher</div>
+      <div style={{ position: "absolute", right: 30, top: 22, width: 88, height: 88, borderRadius: 23, background: "linear-gradient(160deg,#232326,#0c0c0e)", transform: `rotate(${5 + 10 * eclat}deg)`, boxShadow: `0 0 0 2.5px ${melange(ROUGE, "#ffffff", 0.14)}, 0 0 ${28 + 26 * eclat}px ${alpha("#ff1f3d", 0.6 + 0.3 * eclat)}, inset 0 2px 0 rgba(255,255,255,.18)`, display: "grid", placeItems: "center" }}>
+        <span style={{ gridArea: "1/1", opacity: neg, transform: `scale(${0.6 + 0.4 * neg})` }}><Store size={44} color="#fff" strokeWidth={1.9} /></span><span style={{ gridArea: "1/1", opacity: arc, transform: `scale(${0.6 + 0.4 * arc}) rotate(${(1 - arc) * -50}deg)` }}><DraftingCompass size={44} color="#fff" strokeWidth={1.9} /></span>
       </div>
     </div>);
 };
 
-/** Pendant qu'on retape la phrase, la place des prochaines cartes se dessine au trait. */
-/** Les cartes à venir, au trait, dès que les anciennes partent ; chaque tracé reste jusqu’à ce que sa carte se pose dessus. */
-const Esquisse: React.FC = () => { const t = useT(); if (t < T.sansDepots || t > Z + 0.7) return null; const D = [T.sansNegoce + 0.06, T.sansNegoce + 0.12, T.sansNegoce + 0.24, T.sansDepots + 0.08], F = [Z + 0.02, Z + 0.1, Z + 0.24, Z + 0.1]; return <svg width={LF} height={HF} style={{ position: "absolute", left: 0, top: 0 }}>{([[274, 144, 780, 470], [1074, 144, 542, 330], [274, 634, 780, 322], [1074, 494, 542, 216]] as R[]).map(([x, y, w, h], i) => { const k = q(t, D[i], 0.62, E.milieu); return <g key={i} opacity={1 - q(t, F[i], 0.18, E.doux)}><path d={`M${x + 20} ${y + h}H${x + w - 20}a20 20 0 0 0 20 -20V${y + 20}a20 20 0 0 0 -20 -20H${x + 20}a20 20 0 0 0 -20 20V${y + h - 20}a20 20 0 0 0 20 20Z`} fill={alpha("#ffffff", 0.5 * k)} stroke={ROUGE} strokeOpacity={0.55} strokeWidth={2.4} pathLength={1} strokeDasharray={`${k} 1`} />{[0, 1, 2].map((j) => <rect key={j} x={x + 26} y={y + h - 60 - j * 38} width={[0.62, 0.8, 0.46][j] * (w - 52) * q(t, D[i] + 0.2 + j * 0.07, 0.4)} height={12} rx={6} fill={ROUGE} opacity={0.09} />)}</g>; })}</svg>; };
+/** Les cartes à venir, au trait comme sur un plan, dès que les anciennes partent ; chaque tracé reste jusqu'à ce que sa carte se pose dessus. */
+const Esquisse: React.FC = () => {
+  const t = useT(); if (t < T.sansDepots || t > Z + 0.8) return null;
+  const P: { r: R; d: number; f: number }[] = [{ r: [292, 156, 790, 476], d: T.sansNegoce + 0.14, f: Z + 0.06 }, { r: [1102, 156, 514, 476], d: T.sansNegoce + 0.24, f: Z + 0.2 }, { r: [292, 652, 790, 304], d: T.sansNegoce + 0.08, f: Z + 0.3 }, { r: [1102, 652, 514, 304], d: T.sansDepots + 0.1, f: Z + 0.1 }];
+  return <svg width={LF} height={HF} style={{ position: "absolute", left: 0, top: 0 }}>{P.map(({ r: [x, y, w, h], d, f }, i) => { const k = q(t, d, 0.7, E.milieu), o = 1 - q(t, f, 0.18, E.doux), l = (de: number) => q(t, d + de, 0.5); return <g key={i} opacity={o}>
+    <path d={`M${x + 24} ${y + h}H${x + w - 24}a24 24 0 0 0 24 -24V${y + 24}a24 24 0 0 0 -24 -24H${x + 24}a24 24 0 0 0 -24 24V${y + h - 24}a24 24 0 0 0 24 24Z`} fill={alpha("#ffffff", 0.62 * k)} stroke={ROUGE} strokeOpacity={0.5} strokeWidth={2.500} pathLength={1} strokeDasharray={`${k} 1`} />
+    <path d={`M${x - 16} ${y}H${x + 40}M${x} ${y - 16}V${y + 40}M${x + w - 40} ${y + h}H${x + w + 16}M${x + w} ${y + h - 40}V${y + h + 16}`} stroke={ROUGE} strokeOpacity={0.75 * l(0.1)} strokeWidth={2} />
+    <rect x={x + 28} y={y + 28} width={54} height={54} rx={15} fill={ROUGE} opacity={0.1 * l(0.15)} /><rect x={x + 100} y={y + 44} width={0.34 * w * l(0.2)} height={22} rx={11} fill={ROUGE} opacity={0.1} />
+    {Array.from({ length: Math.floor((h - 140) / 52) }, (_, j) => <rect key={j} x={x + 28} y={y + 116 + j * 52} width={[0.86, 0.68, 0.8, 0.52, 0.74, 0.6][j % 6] * (w - 56) * l(0.24 + j * 0.05)} height={18} rx={9} fill={ROUGE} opacity={0.065} />)}</g>; })}</svg>;
+};
 
-export const Fenetre5: React.FC<{ /** le cadre n'est pas encore là : seules les deux cartes de réglage existent */ comptes?: number; stock?: number }> = ({ comptes = 1, stock = 1 }) => {
-  const t = useT(), k = am(t, T.cadre, 0.13), x = mix(250, 0, k), y = mix(380, 0, k), w = mix(1390, LF, k), h = mix(378, HF, k), oc = q(t, T.cadre, 0.16, E.doux), vide = q(t, T.sansDepots + 0.12, 0.3, E.doux) * (1 - q(t, Z - 0.02, 0.24, E.doux));
+export const Fenetre5: React.FC = () => {
+  const t = useT(), k = am(t, T.cadre, 0.13), x = mix(268, 0, k), y = mix(456, 0, k), w = mix(1372, LF, k), h = mix(524, HF, k), oc = q(t, T.cadre, 0.16, E.doux);
   return (
-    <div style={{ position: "absolute", left: 0, top: 0, width: LF, height: HF, fontFamily: "'Inter', sans-serif", color: C.encre }}>
-      {oc > 0 ? <div style={{ position: "absolute", left: x, top: y, width: w, height: h, borderRadius: 28, overflow: "hidden", background: "#f3f2f1", opacity: oc, boxShadow: "0 60px 130px rgba(60,22,24,.2), 0 10px 30px rgba(60,22,24,.09), 0 0 0 1px rgba(60,30,30,.05)" }}>
-        <div style={{ position: "absolute", left: -x, top: -y, width: LF, height: HF }}><div style={{ position: "absolute", left: 0, top: 124, width: 250, height: HF - 124, background: "#faf9f8", borderRight: "1px solid #ebe8e6", boxSizing: "border-box" }} /><Menu /><Bandeau />
-          {vide > 0 ? <div style={{ position: "absolute", left: 274, top: 144, right: 24, bottom: 24, borderRadius: 20, opacity: vide, border: "2px dashed #dcd7d4", boxSizing: "border-box" }} /> : null}</div>
+    <div style={{ ...base, position: "absolute", left: 0, top: 0, width: LF, height: HF }}>
+      {oc > 0 ? <div style={{ position: "absolute", left: x, top: y, width: w, height: h, borderRadius: 34, overflow: "hidden", background: "#f1f1f4", opacity: oc, boxShadow: "0 0 0 1px rgba(24,24,32,.05), 0 10px 26px rgba(40,20,26,.08), 0 70px 130px -30px rgba(40,20,26,.34)" }}>
+        <div style={{ position: "absolute", left: -x, top: -y, width: LF, height: HF }}><div style={{ position: "absolute", left: 0, top: BANDE, width: MARGE, height: HF - BANDE, background: "linear-gradient(180deg,#fafafb,#f5f5f7)", boxShadow: "inset -1px 0 0 #e6e6ea" }} /><Menu />
+          <div style={{ position: "absolute", left: 16, width: MARGE - 32, bottom: 18, display: "flex", alignItems: "center", gap: 13, padding: "16px 10px 0", boxSizing: "border-box", boxShadow: "inset 0 1.5px 0 #e6e6ea" }}><Initiales nom="Vous" taille={46} k={4} rond /><span style={{ flex: 1 }}><span style={{ display: "block", fontSize: 21, fontWeight: 600, letterSpacing: "-0.02em", lineHeight: 1.15 }}>Vous</span><span style={{ fontSize: 18, color: C.gris }}>Vous décidez</span></span><ChevronsUpDown size={20} color={C.gris} /></div>
+          <Bandeau /></div>
         <Esquisse />
       </div> : null}
       {CARTES.map((c) => {
-        if (t < c.de) return null; const s = c.part === undefined ? 0 : q(t, c.part, 0.2, E.chute); if (s >= 1) return null;
-        const seule = c.id === "comptes" ? comptes : c.id === "stock" ? stock : 1; if (seule <= 0) return null;
+        if (t < c.de) return null; const s = c.part === undefined ? 0 : q(t, c.part, 0.24, E.chute); if (s >= 1) return null;
         const g = c.a && c.b ? am(t, Z + 0.1, 0.13) : 0, A = c.a ?? c.b!, B = c.b ?? c.a!, r = A.map((v, i) => mix(v, B[i], g)), n = c.de ? am(t, c.de, 0.1) : 1, o = c.de ? q(t, c.de, 0.12, E.doux) : 1, neuve = !c.a && c.b;
-        const teinte = neuve ? 1 - q(t, c.de + 0.1, 0.5, E.doux) : 0;
-        return <div key={c.id} style={{ position: "absolute", left: r[0], top: r[1], width: r[2], height: r[3], borderRadius: 20, background: melange("#ffffff", "#fbe3e8", teinte), overflow: "hidden", padding: "18px 22px", boxSizing: "border-box", boxShadow: "0 1px 0 rgba(255,255,255,.9), 0 6px 18px rgba(60,26,28,.055), 0 0 0 1px rgba(60,30,30,.035)", opacity: o * (1 - s) * seule, transform: `translateY(${(1 - n) * 54 + s * 46}px) scale(${(neuve ? mix(0.86, 1, n) : mix(0.95, 1, n)) * (1 - 0.1 * s) * mix(0.94, 1, seule)})`, filter: s > 0.02 || n < 0.93 ? `blur(${s * 14 + (1 - n) * 9}px)` : undefined, ...(c.de ? {} : { boxShadow: `0 ${mix(30, 6, oc)}px ${mix(76, 18, oc)}px rgba(60,26,28,${mix(0.16, 0.055, oc)}), 0 0 0 1px rgba(60,30,30,.04)` }) }}>{c.el(t)}</div>;
+        const teinte = neuve ? 1 - q(t, c.de + 0.08, 0.45, E.doux) : 0, H = c.de ? 0 : 1 - oc, leve = c.a && c.b ? Math.sin(Math.min(1, Math.max(0, (t - Z - 0.1) / 0.5)) * Math.PI) : 0, sens = c.id === "stock" ? 1 : -1;
+        return <div key={c.id} style={{ position: "absolute", left: r[0], top: r[1], width: r[2], height: r[3], borderRadius: 26, background: melange("#ffffff", "#fde9ed", teinte), overflow: "hidden", zIndex: leve > 0.02 ? 3 : undefined, boxShadow: `0 0 0 1px rgba(24,24,32,.05), 0 ${1 + 2 * H + 6 * leve}px ${3 + 4 * H + 12 * leve}px rgba(24,24,32,.05), 0 ${mix(12, 50, Math.max(H, 0.6 * leve))}px ${mix(24, 90, Math.max(H, 0.6 * leve))}px -${mix(14, 30, H)}px rgba(40,20,26,${mix(0.17, 0.36, H)}), inset 0 1.5px 0 #fff`, opacity: o * (1 - s * s), transform: `translateY(${(1 - n) * 64 + s * 120}px) rotate(${s * 5 * sens}deg) scale(${(neuve ? mix(0.88, 1, n) : mix(0.95, 1, n)) * (1 - 0.1 * s)})`, filter: s > 0.02 || n < 0.93 ? `blur(${s * 12 + (1 - n) * 9}px)` : undefined }}>{c.el(t, r[2])}</div>;
       })}
     </div>);
-};
-
-/** Le logiciel d'avant : la même fenêtre que celles du mur, à plat. Grise, en relief, sans rien à vous. `vide` : ses lignes sont parties. */
-export const FenetreGrise: React.FC<{ vide?: number }> = ({ vide = 0 }) => {
-  const relief = (h = 1): React.CSSProperties => ({ background: "linear-gradient(180deg,#cfd1d3,#c0c3c5)", boxShadow: `0 ${3 * h}px ${7 * h}px rgba(50,54,58,.28), inset 0 2px 0 rgba(255,255,255,.62), inset 0 -2px 0 rgba(80,84,88,.16)` });
-  const B: React.FC<{ x: number; y: number; w: number; h: number; r?: number; n?: number; o?: number }> = ({ x, y, w, h, r = 16, n = 1, o = 1 }) => <div style={{ position: "absolute", left: x, top: y, width: w, height: h, borderRadius: r, opacity: o, ...relief(n) }} />;
-  const f = (i: number) => 1 - Math.min(1, Math.max(0, vide * 1.6 - i * 0.15));
-  return (<div style={{ position: "relative", width: LF, height: HF, borderRadius: 54, background: "linear-gradient(172deg,#d3d5d7 0%,#bfc2c4 60%,#b4b7ba 100%)", boxShadow: "0 60px 120px rgba(50,40,40,.24), 0 12px 30px rgba(50,40,40,.12), inset 0 4px 0 rgba(255,255,255,.7), inset 0 -5px 0 rgba(80,84,88,.2)" }}>
-    <B x={62} y={56} w={1516} h={128} r={46} />{[0, 1, 2].map((i) => <B key={i} x={110 + i * 64} y={101} w={38} h={38} r={20} n={1.4} />)}<div style={{ position: "absolute", left: 0, right: 0, top: 88, textAlign: "center", fontFamily: "'Inter', sans-serif", fontSize: 46, fontWeight: 600, letterSpacing: "-0.04em", color: "#6d7175", textShadow: "0 2px 0 rgba(255,255,255,.5)" }}>Votre logiciel</div>
-    <B x={62} y={214} w={322} h={706} r={36} n={0.8} />{Array.from({ length: 6 }, (_, i) => <B key={i} x={98} y={262 + i * 104} w={[190, 236, 150, 222, 176, 206][i]} h={44} r={22} n={1.2} o={f(i * 0.5)} />)}
-    {[0, 1, 2].map((i) => <React.Fragment key={i}><B x={414 + i * 394} y={214} w={376} h={232} r={36} /><B x={450 + i * 394} y={254} w={160} h={32} r={16} n={1.2} o={f(i)} /><B x={450 + i * 394} y={322} w={220} h={68} r={24} n={1.4} o={f(i + 0.5)} /></React.Fragment>)}
-    <B x={414} y={476} w={1164} h={444} r={36} n={0.8} />{[0, 1, 2, 3].map((i) => <React.Fragment key={i}>{([[462, 48], [560, 300], [920, 210], [1392, 130]] as const).map(([x, w]) => <B key={x} x={x} y={526 + i * 96} w={w} h={x === 1392 ? 52 : 38} r={24} n={1.2} o={f(i + 1)} />)}</React.Fragment>)}
-  </div>);
 };

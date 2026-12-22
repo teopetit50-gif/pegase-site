@@ -1,126 +1,161 @@
 import React from "react";
-import { BookOpen, Building2, DraftingCompass, FileText, FolderKanban, Landmark, ListChecks, Receipt, ShoppingCart, Wallet, Warehouse } from "lucide-react";
+import { ArrowDownLeft, Banknote, BookOpen, Boxes, DraftingCompass, FolderKanban, Landmark, ListChecks, Percent, ShoppingCart, TrendingUp, ReceiptEuro } from "lucide-react";
+import { Bande, Bouton, Courbe, Etat, Fantome, Initiales, Montant, OMBRE, Puce, TITRE, Ton, TONS } from "../../kit/Cartes";
+import { FlouMouvement } from "../../kit/Transitions";
 import { amorti } from "../../kit/theme";
-import { alpha, C, Compte, E, melange, mix, q, ROUGE, useT } from "./base5";
+import { alpha, C, E, melange, mix, q, ROUGE, useIm, useT } from "./base5";
 import { Coupe, Facade, PlanMaison } from "./Plans";
 
-/** Toutes les cartes du logiciel, dessinées à la taille de la fenêtre (1640 × 980). Les données sont celles publiées sur omegaai.fr. */
-export const MONO5 = "'Fira Mono', monospace";
-const G1 = "#8b898a", G2 = "#5d5c60", FILET = "#f0eeed", CHAMP = "#f4f3f2";
+/**
+ * Toutes les cartes du logiciel, à la taille de la fenêtre (1640 × 980), au niveau de FINITIONS.md : titre 32, contenu 20 à 24, mentions 18.
+ * La fenêtre est filmée entre 1 et 1,9 : rien ne descend sous 18 px à l'écran. Données publiées sur omegaai.fr.
+ */
 export const am = (t: number, de: number, tau = 0.12) => amorti(t * 30, de * 30, tau * 30);
-/** Ce qui se pose dans une carte : flou puis net, 12 px plus bas. */
-const Pose: React.FC<{ d: number; dy?: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ d, dy = 12, children, style }) => { const t = useT(), k = q(t, d, 0.42); return <div style={{ ...style, opacity: Math.min(1, k * 1.6), transform: k < 1 ? `translateY(${(1 - k) * dy}px)` : undefined, filter: k < 0.97 ? `blur(${(1 - k) * 6}px)` : undefined }}>{children}</div>; };
-const Tete: React.FC<{ I: typeof BookOpen; titre: string; sous: React.ReactNode; droite?: React.ReactNode }> = ({ I, titre, sous, droite }) => (
-  <div style={{ display: "flex", alignItems: "center", gap: 13, height: 46 }}>
-    <span style={{ width: 42, height: 42, borderRadius: 12, background: alpha(ROUGE, 0.085), display: "grid", placeItems: "center", flexShrink: 0 }}><I size={22} color={ROUGE} strokeWidth={2.2} /></span>
-    <span style={{ flex: 1, minWidth: 0 }}><span style={{ display: "block", fontSize: 21, fontWeight: 600, letterSpacing: "-0.035em", lineHeight: "25px" }}>{titre}</span><span style={{ display: "block", fontSize: 14.5, fontWeight: 450, letterSpacing: "-0.01em", color: G1, lineHeight: "18px", whiteSpace: "nowrap" }}>{sous}</span></span>{droite}
-  </div>
-);
-const Tag: React.FC<{ children: React.ReactNode; fort?: boolean; rouge?: boolean }> = ({ children, fort, rouge }) => <span style={{ fontSize: 13.5, fontWeight: 600, letterSpacing: "-0.01em", borderRadius: 20, padding: "4px 10px 4.500px", lineHeight: "16px", whiteSpace: "nowrap", color: fort ? "#fff" : rouge ? ROUGE : G2, background: fort ? C.encre : rouge ? alpha(ROUGE, 0.09) : CHAMP }}>{children}</span>;
-const Capitales: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => <span style={{ fontSize: 11.5, fontWeight: 600, letterSpacing: "0.07em", color: G1, lineHeight: "14px", ...style }}>{children}</span>;
-const Euro: React.FC<{ v: number; de: number; taille?: number; n?: number }> = ({ v, de, taille = 42, n = 6 }) => { const t = useT(), g = (x: number) => v * q(x, de, 1.05, E.arrivee); return <span style={{ display: "inline-flex", alignItems: "baseline" }}><Compte v={g(t)} v0={g(t - 1 / 60)} n={n} taille={taille} police={MONO5} graisse={700} largeur={0.575} /><span style={{ fontFamily: MONO5, fontWeight: 700, fontSize: taille, marginLeft: taille * 0.2, lineHeight: `${taille * 1.12}px` }}>€</span></span>; };
-const courbe = (p: readonly (readonly [number, number])[]) => p.map(([x, y], i) => { if (!i) return `M${x} ${y}`; const [a, b] = p[i - 1], m = (a + x) / 2; return `C${m} ${b} ${m} ${y} ${x} ${y}`; }).join("");
+const FILET = "inset 0 1.5px 0 #eeeef1", BLEU = "#2b62c9";
+/** Vitesse d'une progression, en part de course par image à 60 i/s : elle étire ce qui glisse. */
+const elan = (g: (t: number) => number, t: number) => g(t + 1 / 120) - g(t - 1 / 120);
+/** Ce qui se pose dans une carte : flou puis net, un peu plus bas. */
+export const Pose: React.FC<{ d: number; dy?: number; dx?: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ d, dy = 16, dx = 0, children, style }) => { const t = useT(), k = q(t, d, 0.42); return <div style={{ ...style, opacity: Math.min(1, k * 1.6), transform: k < 1 ? `translate(${(1 - k) * dx}px,${(1 - k) * dy}px)` : undefined, filter: k < 0.97 ? `blur(${(1 - k) * 8}px)` : undefined }}>{children}</div>; };
+const Tete: React.FC<{ I: typeof BookOpen; ton: Ton; titre: string; sous?: React.ReactNode; droite?: React.ReactNode; petit?: boolean }> = ({ I, ton, titre, sous, droite, petit }) => (
+  <div style={{ display: "flex", alignItems: "center", gap: petit ? 14 : 17, height: petit ? 48 : 58 }}>
+    <Puce taille={petit ? 46 : 56} ton={ton}><I size={petit ? 25 : 30} strokeWidth={2.1} /></Puce>
+    <span style={{ flex: 1, minWidth: 0 }}><span style={{ display: "block", fontSize: petit ? 28 : 33, ...TITRE }}>{titre}</span>{sous ? <span style={{ display: "block", fontSize: 20, color: C.gris, marginTop: 3, whiteSpace: "nowrap" }}>{sous}</span> : null}</span>{droite}
+  </div>);
+/** Petite étiquette grise à droite d'un titre. */
+const Compte: React.FC<{ children: React.ReactNode }> = ({ children }) => <span style={{ fontSize: 19, fontWeight: 600, lineHeight: 1, letterSpacing: "-0.015em", color: C.gris2, background: "#f0f0f3", borderRadius: 99, padding: "9px 14px", whiteSpace: "nowrap" }}>{children}</span>;
+
+/** Un grand chiffre et son mot, sur la même ligne de base (0,905 em dans `Montant`). */
+const Mot: React.FC<{ grand: number; taille?: number; children: React.ReactNode }> = ({ grand, taille = 22, children }) => <span style={{ fontSize: taille, lineHeight: 1.14, fontWeight: 500, color: C.gris, alignSelf: "flex-start", position: "relative", top: 0.905 * (grand - taille), whiteSpace: "nowrap" }}>{children}</span>;
+/** Filet au-dessus d'une ligne : droit, même si la ligne a un fond arrondi. */
+const Filet: React.FC<{ x?: number }> = ({ x = 0 }) => <span style={{ position: "absolute", left: x, right: x, top: 0, height: 1.5, background: "#eeeef1" }} />;
+
+/* ───────── les commandes : elles ont un poids ───────── */
+/** Interrupteur : le pouce s'écrase quand il part, s'étire en route, dépasse d'un rien et se cale. */
+export const Interrupteur: React.FC<{ d: number; appui?: number }> = ({ d, appui = 0 }) => {
+  const t = useT(), g = (x: number) => { const u = Math.max(0, x - d) / 0.42; return u >= 1 ? 1 : 1 - Math.exp(-6.2 * u) * Math.cos(5.6 * u); }, k = t < d ? 0 : g(t), v = t < d ? 0 : Math.min(1, Math.abs(elan(g, t)) * 7), c = Math.min(1, Math.max(0, k)), e = q(t, d, 0.1, E.doux) * (1 - q(t, d + 0.26, 0.5, E.doux)), L = 36 + 12 * v + 5 * appui;
+  return <span style={{ width: 82, height: 46, borderRadius: 30, background: `linear-gradient(180deg,${melange("#dcdce1", "#b80027", c)},${melange("#e6e6ea", "#dc0a35", c)})`, position: "relative", flexShrink: 0, boxShadow: `inset 0 2px 4px rgba(24,24,32,${mix(0.13, 0.2, c)}), inset 0 0 0 1px ${alpha("#181820", 0.05)}, 0 0 0 ${11 * e}px ${alpha(ROUGE, 0.16 * e)}, 0 8px 18px -5px ${alpha(ROUGE, 0.5 * c)}` }}>
+    <span style={{ position: "absolute", top: 5 + v, bottom: 5 + v, left: Math.max(4, mix(5, 41, k) - (L - 36) * mix(0.2, 0.8, c)), width: L, borderRadius: 30, background: "linear-gradient(180deg,#ffffff,#f4f4f6)", boxShadow: "0 1px 1px rgba(24,24,32,.14), 0 4px 9px -1px rgba(24,24,32,.3), inset 0 -1px 0 rgba(24,24,32,.06)" }} /></span>;
+};
+/** Sélecteur : le pouce traverse, s'étire dans son élan, et prend la couleur du choix. */
+const Choix: React.FC<{ noms: string[]; de: number; a: number; d: number; w: number }> = ({ noms, de, a, d, w }) => {
+  const t = useT(), L = (w - 12) / noms.length, g = (x: number) => am(x, d, 0.1), k = g(t), v = Math.min(1, Math.abs(elan(g, t)) * 9), pos = mix(de, a, k), e = q(t, d, 0.1, E.doux) * (1 - q(t, d + 0.35, 0.5, E.doux)), x = 6 + pos * L, dl = 46 * v;
+  return <div style={{ position: "relative", display: "flex", width: w, height: 58, padding: 6, boxSizing: "border-box", borderRadius: 18, background: "#ededf0", boxShadow: "inset 0 1.5px 3px rgba(24,24,32,.07)" }}>
+    <span style={{ position: "absolute", top: 6 + 2 * v, bottom: 6 + 2 * v, left: x - dl * 0.7, width: L + dl, borderRadius: 13, background: `linear-gradient(180deg,${melange("#ffffff", "#e1123c", k)},${melange("#ffffff", "#c40029", k)})`, boxShadow: `inset 0 1.5px 0 rgba(255,255,255,${mix(0.9, 0.26, k)}), 0 0 0 ${10 * e}px ${alpha(ROUGE, 0.13 * e)}, 0 2px 4px rgba(24,24,32,.13), 0 9px 18px -7px ${alpha(melange("#181820", ROUGE, k), 0.24 + 0.36 * k)}` }} />
+    {noms.map((n, i) => { const on = Math.max(0, 1 - Math.abs(pos - i)); return <span key={n} style={{ position: "relative", width: L, display: "grid", placeItems: "center", fontSize: 23, fontWeight: 600, letterSpacing: "-0.022em", color: i === a && k > 0.5 ? melange(C.encre, "#ffffff", Math.min(1, (k - 0.5) * 3)) : melange("#75747b", C.encre, on) }}>{n}</span>; })}
+  </div>;
+};
+/** Réglette : la valeur voyage avec le pouce dans une bulle, puis la bulle se retire. */
+const Reglette: React.FC<{ w: number; v: number; max: number; prise: number; niveau?: number }> = ({ w, v, max, prise, niveau }) => { const x = (v / max) * w; return (
+  <div style={{ position: "relative", width: w, height: 34, flexShrink: 0 }}>
+    <span style={{ position: "absolute", left: 0, right: 0, top: 13, height: 8, borderRadius: 8, background: "#e9e9ed", boxShadow: "inset 0 1px 2px rgba(24,24,32,.1)" }} />
+    {Array.from({ length: 11 }, (_, i) => <span key={i} style={{ position: "absolute", left: (i / 10) * (w - 4) + 1, top: 27, width: 2, height: i % 5 ? 5 : 8, borderRadius: 2, background: "#d3d3d9" }} />)}
+    <span style={{ position: "absolute", left: 0, top: 13, height: 8, width: Math.max(8, x), borderRadius: 8, background: `linear-gradient(90deg,#e8375a,${ROUGE})`, boxShadow: "inset 0 1px 0 rgba(255,255,255,.3)" }} />
+    {niveau !== undefined ? <span style={{ position: "absolute", left: (niveau / max) * w - 2, top: 7, width: 4, height: 20, borderRadius: 3, background: C.encre, boxShadow: "0 0 0 2.5px #fff" }} /> : null}
+    <span style={{ position: "absolute", left: x - 15, top: 2, width: 30, height: 30, borderRadius: 30, background: "linear-gradient(180deg,#fff,#f5f5f7)", boxShadow: `0 1px 1px rgba(24,24,32,.16), 0 5px 11px -1px rgba(24,24,32,.3), 0 0 0 1px rgba(24,24,32,.05), 0 0 0 ${10 * prise}px ${alpha(ROUGE, 0.13 * prise)}`, transform: `scale(${1 + 0.14 * prise})` }}><span style={{ position: "absolute", inset: 10, borderRadius: 9, background: ROUGE }} /></span>
+    {prise > 0.02 ? <span style={{ position: "absolute", left: x - 33, top: -50, width: 66, height: 42, borderRadius: 13, background: C.encre, color: "#fff", display: "grid", placeItems: "center", fontSize: 23, fontWeight: 600, letterSpacing: "-0.02em", opacity: prise, transform: `translateY(${(1 - prise) * 12}px) scale(${0.8 + 0.2 * prise})`, transformOrigin: "50% 120%", boxShadow: "0 10px 20px -8px rgba(0,0,0,.5)" }}>{Math.round(v)}<span style={{ position: "absolute", left: 27, bottom: -4, width: 12, height: 12, borderRadius: 3, background: C.encre, transform: "rotate(45deg)" }} /></span> : null}
+  </div>); };
 
 /* ───────── le négoce ───────── */
-const SECTEURS = ["Services", "Artisanat", "Négoce", "Industrie"];
-const AVANT = [["706000", "Prestations de services", "Ventes"], ["604000", "Achats d’études", "Achats"], ["411000", "Clients", "Ventes"], ["445710", "TVA collectée", "TVA"]];
-const APRES = [["607000", "Achats de marchandises", "Achats"], ["707000", "Ventes de marchandises", "Ventes"], ["445660", "TVA déductible", "TVA"], ["445710", "TVA collectée", "TVA"]];
-/** Plan comptable : `d` est l'instant où l'impulsion arrive. Le sélecteur passe à « Négoce », les lignes basculent, le compte monte à 42. */
+const GENRE = { Achats: { ton: "ambre", I: ShoppingCart }, Ventes: { ton: "rouge", I: ReceiptEuro }, TVA: { ton: "bleu", I: Percent } } as const;
+type Compte5 = [string, string, keyof typeof GENRE];
+const AVANT: Compte5[] = [["706000", "Prestations de services", "Ventes"], ["604000", "Achats d’études", "Achats"], ["411000", "Clients", "Ventes"], ["445710", "TVA collectée", "TVA"]];
+const APRES: Compte5[] = [["607000", "Achats de marchandises", "Achats"], ["707000", "Ventes de marchandises", "Ventes"], ["445660", "TVA déductible", "TVA"], ["445710", "TVA collectée", "TVA"]];
+/** Plan comptable (652 × 476). `d` : l'impulsion arrive, le sélecteur passe à « Négoce », les lignes basculent l'une après l'autre, le compte roule jusqu'à 42. */
 export const Comptes: React.FC<{ d: number }> = ({ d }) => {
-  const t = useT(), k = am(t, d + 0.05, 0.1), L = 618 / 4, eclat = q(t, d, 0.12, E.doux) * (1 - q(t, d + 0.35, 0.5, E.doux)), n = (x: number) => 42 * q(x, d + 0.12, 1.15, E.arrivee);
-  return (<>
-    <Tete I={BookOpen} titre="Plan comptable" sous={<span style={{ position: "relative" }}>Comptabilité · <span style={{ color: k > 0.5 ? G2 : G1 }}>{k > 0.5 ? "réglée pour un négoce" : "à régler"}</span></span>} droite={<span style={{ display: "flex", alignItems: "baseline", gap: 9 }}><Compte v={n(t)} v0={n(t - 1 / 60)} n={2} taille={50} graisse={650} largeur={0.6} couleur={melange("#b9b6b5", C.encre, k)} /><span style={{ fontSize: 17, fontWeight: 500, color: G1, letterSpacing: "-0.02em", position: "relative", top: -8 }}>comptes</span></span>} />
-    <div style={{ position: "relative", height: 44, borderRadius: 13, background: CHAMP, marginTop: 14, display: "flex" }}>
-      <div style={{ position: "absolute", top: 4, bottom: 4, left: 4 + mix(0, 2, k) * L, width: L - 8, borderRadius: 10, background: melange("#ffffff", ROUGE, k), boxShadow: `0 2px 7px rgba(40,20,20,.13), 0 0 0 ${7 * eclat}px ${alpha(ROUGE, 0.16 * eclat)}` }} />
-      {SECTEURS.map((s, i) => <span key={s} style={{ position: "relative", width: L, textAlign: "center", fontSize: 16.5, fontWeight: 600, letterSpacing: "-0.02em", lineHeight: "44px", color: i === 2 ? melange(G1, "#ffffff", k) : i === 0 ? melange(C.encre, G1, k) : G1 }}>{s}</span>)}
-    </div>
-    <div style={{ marginTop: 9 }}>{APRES.map((l, i) => { const u = i === 3 ? 1 : q(t, d + 0.16 + i * 0.075, 0.4, E.recul), v = Math.sin(u * Math.PI), face = u < 0.5 ? AVANT[i] : l; return (
-      <div key={i} style={{ height: 44, borderTop: i ? `1px solid ${FILET}` : undefined, overflow: "hidden", position: "relative" }}><div style={{ height: 44, display: "flex", alignItems: "center", gap: 16, fontSize: 16.5, letterSpacing: "-0.02em", transform: `translateY(${(u < 0.5 ? -u : 1 - u) * 52}px)`, filter: v > 0.05 && u < 1 ? `blur(${v * 3.5}px)` : undefined, opacity: 1 - 0.65 * (u < 1 ? v : 0) }}>
-        <span style={{ fontFamily: MONO5, fontWeight: 500, fontSize: 15.5, color: G1, width: 66, letterSpacing: "-0.03em" }}>{face[0]}</span><span style={{ flex: 1, fontWeight: 500 }}>{face[1]}</span><Tag rouge={u > 0.5 && i < 2}>{face[2]}</Tag></div></div>); })}</div>
-  </>);
+  const t = useT(), im = useIm(), k = am(t, d + 0.05, 0.1);
+  return (<div style={{ padding: "26px 30px 0" }}>
+    <Tete I={BookOpen} ton="noir" titre="Plan comptable" sous={<span style={{ position: "relative", display: "block", height: 24 }}><span style={{ opacity: 1 - q(t, d + 0.1, 0.14, E.doux) }}>À régler</span><span style={{ position: "absolute", left: 0, top: 0, opacity: q(t, d + 0.16, 0.25, E.doux), transform: `translateY(${10 * (1 - q(t, d + 0.16, 0.35))}px)` }}>Réglé pour un négoce</span></span>}
+      droite={<span style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>{t < d + 0.12 ? <span style={{ width: 62, height: 13, borderRadius: 7, background: "#e6e6ea", alignSelf: "center" }} /> : <Montant valeur="42" taille={64} de={im(d + 0.14)} />}<Mot grand={64}>comptes</Mot></span>} />
+    <div style={{ marginTop: 20 }}><Choix noms={["Services", "Artisanat", "Négoce", "Industrie"]} de={0} a={2} d={d} w={592} /></div>
+    <div style={{ marginTop: 14 }}>{APRES.map((l, i) => { const u = i === 3 ? 1 : q(t, d + 0.14 + i * 0.085, 0.44, E.recul), v = u < 1 ? Math.sin(u * Math.PI) : 0, [num, nom, g] = u < 0.5 ? AVANT[i] : l, G = GENRE[g], lum = i === 3 ? 0 : q(t, d + 0.34 + i * 0.085, 0.1, E.doux) * (1 - q(t, d + 0.5 + i * 0.085, 0.8, E.doux)); return (
+      <div key={i} style={{ height: 71, margin: "0 -14px", padding: "0 14px", borderRadius: 16, position: "relative", overflow: "hidden", background: alpha(ROUGE, 0.055 * lum), perspective: 700 }}>{i ? <Filet x={14} /> : null}<div style={{ height: 71, display: "flex", alignItems: "center", gap: 16, transformOrigin: `50% 50% -30px`, transform: u < 1 ? `rotateX(${(u < 0.5 ? -u : 1 - u) * 170}deg)` : undefined, filter: v > 0.05 ? `blur(${v * 3}px)` : undefined }}>
+        <Puce taille={42} ton={G.ton}><G.I size={22} strokeWidth={2.3} /></Puce>
+        <span style={{ flex: 1, fontSize: 24, fontWeight: 600, letterSpacing: "-0.024em" }}>{nom}</span><span style={{ fontSize: 20, color: C.gris }}>{g}</span>
+        <span style={{ fontSize: 22, fontWeight: 600, color: C.gris2, background: "#f3f3f6", borderRadius: 11, padding: "7px 12px", lineHeight: 1.1, boxShadow: "inset 0 0 0 1px #e9e9ed" }}>{num}</span></div></div>); })}</div>
+  </div>);
 };
 
-const Carton: React.FC<{ x: number; y: number; o?: number }> = ({ x, y, o = 1 }) => (<g transform={`translate(${x},${y})`} opacity={o}><rect width={58} height={39} rx={4} fill="#f0dcd4" /><rect width={58} height={39} rx={4} fill="url(#carton)" /><rect x={24} width={10} height={39} fill="#dfbfb4" /><rect x={7} y={26} width={12} height={7} rx={1.5} fill="#fff" opacity={0.9} /><rect x={0.5} y={0.5} width={57} height={38} rx={3.5} fill="none" stroke="#c9a295" strokeOpacity={0.55} /></g>);
-export const Interrupteur: React.FC<{ k: number; e?: number }> = ({ k, e = 0 }) => <span style={{ width: 62, height: 36, borderRadius: 20, background: melange("#dcd9d7", ROUGE, k), position: "relative", flexShrink: 0, boxShadow: `inset 0 1.5px 3px rgba(60,20,20,${0.16 * (1 - k)}), 0 0 0 ${9 * e}px ${alpha(ROUGE, 0.15 * e)}, 0 5px 16px ${alpha(ROUGE, 0.3 * k)}` }}><span style={{ position: "absolute", top: 3.500, left: mix(3.5, 29.5, k) - 3 * Math.sin(k * Math.PI), width: 29 + 6 * Math.sin(k * Math.PI), height: 29, borderRadius: 20, background: "#fff", boxShadow: "0 2px 5px rgba(50,20,20,.24), 0 0 1px rgba(50,20,20,.2)" }} /></span>;
-/** Stock : `d` est l'instant où l'interrupteur bascule. Un rayonnage de douze cartons se coupe en deux : huit au nord, quatre au sud. */
-export const Stock: React.FC<{ d: number }> = ({ d }) => {
-  const t = useT(), k = am(t, d, 0.055), e = q(t, d, 0.1, E.doux) * (1 - q(t, d + 0.28, 0.4, E.doux)), g = q(t, d + 0.55, 0.62, E.recul), s = q(t, d + 1.15, 0.7, E.recul), s0 = q(t - 1 / 60, d + 1.15, 0.7, E.recul), P = 80, ec = 72 * g, X = mix(68, 32, g), nom = q(t, d + 0.95, 0.35);
-  const montant = (x: number) => <rect x={x} y={0} width={5} height={124} rx={1.5} fill="#5f6266" />;
-  const rayon = (x: number, n: number, i0: number) => <g transform={`translate(${x},0)`}>{[52, 110].map((y) => <rect key={y} x={0} y={y} width={n * P + 5} height={6} rx={1.5} fill="#7b7e82" />)}{Array.from({ length: n * 2 }, (_, i) => { const c = i % n, r = Math.floor(i / n); return <Carton key={i} x={11 + c * P + (i0 ? 0 : 0)} y={13 + r * 58} />; })}</g>;
-  return (<>
-    <Tete I={Warehouse} titre="Stock" sous="Cartouche d’encre noire · CE-N01" droite={<span style={{ display: "flex", alignItems: "center", gap: 14 }}><span style={{ fontSize: 17, fontWeight: 550, letterSpacing: "-0.025em", color: melange(G2, C.encre, k) }}>Un stock par dépôt</span><Interrupteur k={k} e={e} /></span>} />
-    <svg width={616} height={128} viewBox="0 0 616 128" style={{ display: "block", marginTop: 18, overflow: "visible" }}>
-      <defs><linearGradient id="carton" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".5" /><stop offset="1" stopColor="#b98877" stopOpacity=".22" /></linearGradient></defs>
-      {rayon(X, 4, 0)}{montant(X)}{montant(X + 2 * P)}{montant(X + 4 * P)}{rayon(X + 4 * P + ec, 2, 1)}{ec > 1 ? montant(X + 4 * P + ec) : null}{montant(X + 6 * P + ec)}
-    </svg>
-    <div style={{ position: "relative", height: 38, marginTop: 8, fontSize: 17, fontWeight: 600, letterSpacing: "-0.025em" }}>
-      <span style={{ position: "absolute", left: X, width: 6 * P, textAlign: "center", color: G1, opacity: 1 - q(t, d + 0.5, 0.18, E.doux), fontWeight: 500 }}>Un seul stock, 12 cartouches</span>
-      {([["Dépôt nord", 8, X, 4 * P], ["Dépôt sud", 4, X + 4 * P + ec, 2 * P]] as const).map(([n, v, x, w]) => <span key={n} style={{ position: "absolute", left: x + 1, width: w + 4, display: "flex", justifyContent: "space-between", alignItems: "baseline", opacity: nom, transform: `translateY(${(1 - nom) * 10}px)`, whiteSpace: "nowrap" }}><span>{n}</span><span style={{ fontFamily: MONO5, fontWeight: 700, fontSize: 21, color: ROUGE }}>{v}</span></span>)}
+/** Un carton : dessus, face, ruban, étiquette. 64 × 50. */
+const Carton: React.FC<{ x: number; y: number }> = ({ x, y }) => (<g transform={`translate(${x},${y})`}><rect x={3} y={46} width={58} height={7} rx={3} fill="#181820" opacity={0.16} /><rect width={64} height={50} rx={5} fill="url(#kraft)" /><path d="M0 9.500a5 5 0 0 1 5-9.500h54a5 5 0 0 1 5 9.500z" fill="#f6dfc0" opacity={0.85} /><rect x={26} width={12} height={50} fill="#c18f5b" opacity={0.42} /><rect x={8} y={29} width={15} height={12} rx={2} fill="#fff" opacity={0.95} /><path d="M10.500 33h10M10.500 36.500h6" stroke="#9b9aa2" strokeWidth={1.500} /><rect x={0.6} y={0.6} width={62.8} height={48.8} rx={4.500} fill="none" stroke="#a87541" strokeOpacity={0.4} strokeWidth={1.200} /></g>);
+/** Stock (652 × 476). `d` : l'interrupteur bascule. Le rayonnage se partage en deux dépôts, puis le seuil monte à 40 : la commande est à faire. */
+export const Stock: React.FC<{ d: number; appui?: number }> = ({ d, appui = 0 }) => {
+  const t = useT(), im = useIm(), F = d + 0.5, g = am(t, F, 0.13), s = q(t, d + 1.05, 0.78, E.recul), nom = q(t, F + 0.32, 0.35), prise = q(t, d + 0.98, 0.14, E.doux) * (1 - q(t, d + 1.95, 0.3, E.doux)), bas = q(t, d + 1.37, 0.16, E.doux);
+  const W = 592, wN = mix(394, 380, g), G = 18 * g, xS = wN + G, wS = W - xS, H = 246, rayon = (x: number, w: number) => <g>{[72, 144].map((y) => <g key={y}><rect x={x} y={y} width={w} height={9} rx={2.500} fill="url(#acier)" /><rect x={x} y={y} width={w} height={2} rx={1} fill="#fff" opacity={0.25} /></g>)}</g>, montant = (x: number) => <rect x={x} y={8} width={7} height={156} rx={2} fill="url(#acier2)" />;
+  const cartons = Array.from({ length: 12 }, (_, i) => { const c = i % 6, r = Math.floor(i / 6), sud = c > 3, k = am(t, F + (sud ? 0.02 * (c - 4) : 0.02 * (3 - c)), 0.12), av = 30 + 90 * c, ap = sud ? 380 + 18 + 24 + 82 * (c - 4) : 28 + 86 * c, saut = Math.sin(Math.min(1, Math.max(0, (t - F - 0.02 * c - 0.03 * r) / 0.34)) * Math.PI) * (sud ? 15 : 6); return <Carton key={i} x={mix(av, ap, k)} y={22 + r * 72 - saut} />; });
+  return (<div style={{ padding: "26px 30px 0" }}>
+    <Tete I={Boxes} ton="ambre" titre="Stock" sous="Cartouche d’encre noire" droite={<span style={{ display: "flex", alignItems: "center", gap: 16 }}><span style={{ fontSize: 22, fontWeight: 600, letterSpacing: "-0.02em", color: melange("#75747b", C.encre, q(t, d, 0.25, E.doux)) }}>Un stock par dépôt</span><Interrupteur d={d} appui={appui} /></span>} />
+    <div style={{ position: "relative", height: H, marginTop: 20 }}>
+      {[[0, wN, `20px ${20 * g}px ${20 * g}px 20px`], [xS, wS, `${20 * g}px 20px 20px ${20 * g}px`]].map(([x, w, r], i) => <span key={i} style={{ position: "absolute", left: x as number, top: 0, width: w as number, height: H, borderRadius: r as string, background: "linear-gradient(180deg,#f6f6f8,#fbfbfc)", boxShadow: `inset 0 0 0 1.5px ${alpha("#282a42", 0.075)}, 0 ${10 * g}px ${20 * g}px -12px rgba(40,42,66,.22)` }} />)}
+      {g < 0.02 ? <span style={{ position: "absolute", left: 390, top: 2, width: 8, height: H - 4, background: "#f8f8fa" }} /> : null}
+      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+        <defs><linearGradient id="kraft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ecd0a8" /><stop offset="1" stopColor="#d6ad7c" /></linearGradient><linearGradient id="acier" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#5a5b63" /><stop offset="1" stopColor="#303138" /></linearGradient><linearGradient id="acier2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#6b6c75" /><stop offset="1" stopColor="#3a3b43" /></linearGradient></defs>
+        {cartons}{rayon(16, wN - 16 + (1 - g) * 10 - 14 * g)}{rayon(xS + 12 * g - (1 - g) * 10, wS - 16 + (1 - g) * 10 - 10 * g)}{montant(14)}{montant(mix(wN - 4, wN - 19, g))}{g > 0.03 ? montant(xS + mix(-4, 12, g)) : null}{montant(W - 21)}
+      </svg>
+      <span style={{ position: "absolute", left: 24, right: 24, bottom: 17, display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 23, fontWeight: 600, letterSpacing: "-0.022em", opacity: 1 - q(t, F, 0.14, E.doux) }}><span style={{ color: C.gris2 }}>Un seul stock</span><Montant valeur="12" taille={36} /></span>
+      {([["Dépôt nord", "8", 0, wN], ["Dépôt sud", "4", xS, wS]] as const).map(([n, v, x, w], i) => <span key={n} style={{ position: "absolute", left: x + 22, width: w - 44, bottom: 15, height: 42, display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 23, fontWeight: 600, letterSpacing: "-0.022em", opacity: nom, transform: `translateY(${(1 - nom) * 14}px)`, whiteSpace: "nowrap" }}><span>{n}</span>{t > F + 0.3 ? <Montant valeur={v} taille={38} couleur={ROUGE} de={im(F + 0.32 + i * 0.07)} /> : null}</span>)}
     </div>
-    <div style={{ display: "flex", alignItems: "center", gap: 18, height: 44, marginTop: 9, borderTop: `1px solid ${FILET}`, paddingTop: 8 }}>
-      <span style={{ fontSize: 16.5, fontWeight: 500, color: G2, letterSpacing: "-0.02em", whiteSpace: "nowrap" }}>Prévenir en dessous de</span>
-      <span style={{ flex: 1, height: 6, borderRadius: 6, background: "#eceae8", position: "relative" }}><span style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${s * 62}%`, background: ROUGE, borderRadius: 6 }} /><span style={{ position: "absolute", left: `calc(${s * 62}% - 11px)`, top: -8, width: 22, height: 22, borderRadius: 20, background: "#fff", boxShadow: "0 2px 7px rgba(50,20,20,.26), 0 0 0 1px rgba(50,20,20,.05)" }} /></span>
-      <Compte v={40 * s} v0={40 * s0} n={2} taille={24} police={MONO5} graisse={700} largeur={0.6} />
+    <div style={{ display: "flex", alignItems: "center", gap: 20, height: 82, marginTop: 20, padding: "0 20px", borderRadius: 20, boxShadow: `inset 0 0 0 1.5px #ececef`, whiteSpace: "nowrap" }}>
+      <span style={{ fontSize: 21, fontWeight: 500, letterSpacing: "-0.02em", color: C.gris2 }}>Seuil d’alerte</span><Reglette w={218} v={40 * s} max={60} prise={prise} niveau={12} />
+      <span style={{ position: "relative", flex: 1, height: 42 }}><span style={{ position: "absolute", right: 0, top: 2, opacity: 1 - q(t, d + 1.27, 0.1, E.doux) }}><Etat ton="gris" taille={21}>En stock</Etat></span>{bas > 0 ? <span style={{ position: "absolute", right: 0, top: 2, opacity: bas, transform: `scale(${mix(0.7, 1, am(t, d + 1.37, 0.07))})`, transformOrigin: "100% 50%" }}><Etat ton="ambre" taille={21}>À commander</Etat></span> : null}</span>
     </div>
-  </>);
+  </div>);
 };
 
-const MOIS: [string, number][] = [["Juin", 64], ["Juil.", 69], ["Août", 47], ["Sept.", 75], ["Oct.", 81], ["Nov.", 86]];
-export const Ventes: React.FC<{ d: number }> = ({ d }) => {
-  const t = useT(), u = q(t, d + 0.2, 0.9, E.recul), pt = MOIS.map(([, v], i) => [i * 78 + 3, 66 - ((v - 40) / 48) * 58] as const), l = courbe(pt), der = pt[5];
-  return (<><Tete I={Receipt} titre="Ventes" sous="Novembre 2026 · 42 factures" />
-    <div style={{ marginTop: 11 }}><Euro v={128400} de={d} /></div>
-    <svg width={396} height={98} style={{ position: "absolute", left: 22, bottom: 13, overflow: "visible" }}><defs><linearGradient id="v5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={ROUGE} stopOpacity=".2" /><stop offset="1" stopColor={ROUGE} stopOpacity="0" /></linearGradient></defs>
-      <g style={{ clipPath: `inset(-20px ${(1 - u) * 100}% -10px -10px)` }}><path d={`${l}L${der[0]} 78L3 78Z`} fill="url(#v5)" /><path d={l} fill="none" stroke={ROUGE} strokeWidth={3} strokeLinecap="round" /></g>
-      {u > 0.97 ? <><circle cx={der[0]} cy={der[1]} r={10 + 2 * Math.sin(t * 5)} fill={alpha(ROUGE, 0.16)} /><circle cx={der[0]} cy={der[1]} r={5} fill={ROUGE} /></> : null}
-      {MOIS.map(([m], i) => <text key={m} x={i * 78 + 3} y={95} textAnchor={i ? (i === 5 ? "end" : "middle") : "start"} fontSize={12.5} fontWeight={500} fill={G1}>{m}</text>)}</svg></>);
-};
-const RELEVE = [["VIR BERTIN ET CIE", "+ 1 240,00", "F-2048"], ["VIR ROUX CONSEIL", "+ 3 860,40", "F-2049"]];
-export const Banque: React.FC<{ d: number; large?: number }> = ({ d, large = 0 }) => { const t = useT(); return (<>
-  <Tete I={Landmark} titre="Banque" sous="Compte courant · aujourd’hui" droite={large > 0.5 ? <span style={{ opacity: large }}><Euro v={54210} de={d - 9} n={5} taille={34} /></span> : undefined} />
-  {large > 0.5 ? null : <div style={{ marginTop: 11, opacity: 1 - 2 * large }}><Euro v={54210} de={d} n={5} /></div>}
-  <div style={{ position: "absolute", left: 22, right: 22, bottom: 19 }}>
-    <div style={{ display: "flex", gap: 4 }}>{Array.from({ length: 12 }, (_, i) => <span key={i} style={{ flex: 1, height: 7, borderRadius: 4, background: i < 9 ? melange("#e6e3e1", C.encre, q(t, d + 0.3 + i * 0.05, 0.12, E.doux)) : "#e6e3e1" }} />)}</div>
-    <div style={{ fontSize: 14, color: G2, fontWeight: 500, margin: "7px 0 4px", letterSpacing: "-0.01em" }}>9 lignes sur 12 rapprochées</div>
-    {RELEVE.slice(0, large > 0.5 ? 2 : 1).map(([a, b, c]) => <div key={a} style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 13.5, fontWeight: 500, borderTop: `1px solid ${FILET}`, paddingTop: 6, marginTop: 5 }}><span style={{ flex: 1, letterSpacing: "0", whiteSpace: "nowrap" }}>{a}</span><span style={{ fontFamily: MONO5, letterSpacing: "-0.04em" }}>{b} €</span><Tag>{c}</Tag></div>)}
-  </div></>); };
-const AFAIRE: [string, number][] = [["Factures fournisseurs", 12], ["Clients inactifs", 8], ["Relances", 6], ["Demandes clients", 3]];
-export const AValider: React.FC<{ d: number }> = ({ d }) => { const t = useT(), g = (x: number) => 29 * q(x, d, 0.9); return (<>
-  <Tete I={ListChecks} titre="À valider" sous="Préparé par vos agents" droite={<Compte v={g(t)} v0={g(t - 1 / 60)} n={2} taille={46} graisse={650} largeur={0.6} />} />
-  <div style={{ marginTop: 12 }}>{AFAIRE.map(([n, v], i) => { const k = q(t, d + 0.15 + i * 0.07, 0.4); return <div key={n} style={{ display: "flex", alignItems: "center", height: 34, gap: 12, fontSize: 15.5, fontWeight: 500, letterSpacing: "-0.02em", borderTop: i ? `1px solid ${FILET}` : undefined, opacity: k }}><span style={{ width: 178 }}>{n}</span><span style={{ flex: 1, height: 7, borderRadius: 5, background: "#efedeb" }}><span style={{ display: "block", height: 7, borderRadius: 5, width: `${(v / 12) * 100 * k}%`, background: i ? C.encre : ROUGE }} /></span><span style={{ fontFamily: MONO5, fontWeight: 700, width: 22, textAlign: "right" }}>{v}</span></div>; })}</div></>); };
-const PIECES = [["D-0314", "Devis", "Bertin & Cie", "Ventes", "1 384,32 €", "Brouillon"], ["F-2053", "Facture", "Roux Conseil", "Ventes", "1 920,00 €", "Envoyée"], ["BC-0119", "Commande", "Papeteries Dumas", "Achats", "2 496,00 €", "Envoyée"]];
-export const Pieces: React.FC<{ d: number }> = ({ d }) => (<>
-  <Tete I={ShoppingCart} titre="Dernières pièces" sous="Ventes, achats et stock" />
-  <div style={{ marginTop: 8 }}>{PIECES.map((l, i) => <Pose key={l[0]} d={d + 0.1 + i * 0.07} style={{ display: "flex", alignItems: "center", height: 36, fontSize: 15.5, fontWeight: 500, letterSpacing: "-0.02em", borderTop: `1px solid ${FILET}` }}><span style={{ width: 92, fontFamily: MONO5, fontSize: 14.5, color: G2, letterSpacing: "-0.03em" }}>{l[0]}</span><span style={{ width: 120 }}>{l[1]}</span><span style={{ flex: 1, color: G2 }}>{l[2]}</span><span style={{ width: 96 }}><Tag>{l[3]}</Tag></span><span style={{ width: 130, textAlign: "right", fontFamily: MONO5, letterSpacing: "-0.04em", paddingRight: 20 }}>{l[4]}</span><span style={{ width: 88, textAlign: "right" }}><Tag fort={i === 0}>{l[5]}</Tag></span></Pose>)}</div></>);
-
-/* ───────── les documents : même carte, deux métiers ───────── */
-const DOCS: [string[], string[]] = [["Devis", "Facture", "Bon de livraison"], ["CCTP lot 05", "DPGF lot 03", "Plan de masse"]];
-export const Documents: React.FC<{ d: number; bascule: number; w: number; h: number }> = ({ d, bascule, w, h }) => { const t = useT(), L = (w - 44 - 28) / 3, H = h - 46 - 22 - 14 - 46; return (<>
-  <Tete I={FileText} titre="Documents" sous="À votre en-tête" />
-  <div style={{ display: "flex", gap: 14, marginTop: 14 }}>{[0, 1, 2].map((i) => { const k = q(t, d + 0.1 + i * 0.08, 0.45), u = q(t, bascule + i * 0.07, 0.4, E.recul), v = u < 1 ? Math.sin(u * Math.PI) : 0, b = u > 0.5; return <div key={i} style={{ width: L, opacity: k, transform: `translateY(${(1 - k) * 16}px)` }}><div style={{ height: H, borderRadius: 9, background: "#fbfaf9", border: "1px solid #ebe8e6", boxSizing: "border-box", padding: "10px 11px", overflow: "hidden", transform: `perspective(600px) rotateY(${(u < 0.5 ? u : u - 1) * 180}deg)`, opacity: 1 - 0.3 * v }}>
-    <div style={{ display: "flex", justifyContent: "space-between" }}><span style={{ width: 14, height: 14, borderRadius: 4, background: ROUGE }} /><span style={{ width: 26, height: 5, borderRadius: 3, background: "#d9d6d4" }} /></div>
-    {b && i === 2 ? <svg viewBox="0 0 100 60" style={{ width: "100%", marginTop: 6 }}><path d="M8 50L22 10L92 16L84 54Z" fill="none" stroke="#8f8f96" strokeWidth={1.4} strokeDasharray="4 2" /><path d="M36 24H64V38H52V46H36Z" fill={alpha(ROUGE, 0.14)} stroke={ROUGE} strokeWidth={1.6} /></svg>
-      : [0.62, 0.9, 0.74, 0.86, 0.5].map((x, j) => <span key={j} style={{ display: "flex", justifyContent: "space-between", marginTop: j ? 6 : 12 }}><span style={{ width: `${x * (b ? 88 : 62)}%`, height: 4, borderRadius: 3, background: j ? "#e2dfdd" : "#bdb9b7" }} />{b ? null : <span style={{ width: "17%", height: 4, borderRadius: 3, background: "#d3d0ce" }} />}</span>)}</div>
-    <div style={{ fontSize: 14, fontWeight: 500, letterSpacing: "-0.02em", marginTop: 7, color: G2, whiteSpace: "nowrap", opacity: 1 - v }}>{DOCS[b ? 1 : 0][i]}</div></div>; })}</div></>); };
+const MOIS = ["juin", "juil.", "août", "sept.", "oct.", "nov."], VENTES = [64, 69, 47, 75, 81, 86];
+/** Ventes (428 × 304) : la courbe prend la hauteur qui reste. */
+export const Ventes: React.FC<{ d: number }> = ({ d }) => { const im = useIm(), t = useT(); return (<div style={{ padding: "24px 26px 0" }}>
+  <Tete petit I={TrendingUp} ton="rouge" titre="Ventes" droite={<Compte>42 factures</Compte>} />
+  <div style={{ marginTop: 12, height: 68 }}><Montant valeur="128 400" unite="€" taille={60} de={im(d)} /></div>
+  <Fantome t={q(t, d + 0.25, 0.3)} formes={[[26, 176, 376, 14], [26, 262, 376, 18]]} />
+  <div style={{ marginTop: 6 }}><Courbe w={376} h={128} points={VENTES} min={34} max={88} de={im(d + 0.12)} duree={26} epais={5} xs={MOIS} taille={18} couleur={ROUGE} /></div>
+</div>); };
+/** Banque : elle reste d'un métier à l'autre, et s'élargit. `w` : sa largeur du moment. */
+export const Banque: React.FC<{ d: number; w: number }> = ({ d, w }) => { const im = useIm(), t = useT(), L = w - 52; return (<div style={{ padding: "24px 26px 0" }}>
+  <Tete petit I={Landmark} ton="vert" titre="Banque" droite={<Etat ton="vert" taille={20}>À jour</Etat>} />
+  <div style={{ marginTop: 12, height: 68 }}><Montant valeur="54 210" unite="€" taille={60} de={im(d)} /></div>
+  <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 12 }}><span style={{ display: "flex", gap: 4, width: L - 148 }}>{Array.from({ length: 12 }, (_, i) => <span key={i} style={{ flex: 1, height: 12, borderRadius: 4, background: i < 9 ? melange("#e9e9ed", i < 3 ? "#58b98d" : i < 6 ? "#35a877" : "#1c8558", q(t, d + 0.25 + i * 0.05, 0.12, E.doux)) : "#e9e9ed" }} />)}</span><span style={{ fontSize: 20, fontWeight: 500, color: C.gris2, whiteSpace: "nowrap" }}><b style={{ color: C.encre, fontWeight: 600 }}>9</b> lignes sur 12</span></div>
+  <Fantome t={q(t, d + 0.4, 0.3)} formes={[[26, 224, 44, 44], [86, 228, 150, 16], [86, 254, 80, 12], [-26, 236, 120, 20]]} />
+  <Pose d={d + 0.36} style={{ display: "flex", alignItems: "center", gap: 14, height: 82, marginTop: 12, boxShadow: FILET }}><Puce taille={44} ton="vert"><ArrowDownLeft size={24} strokeWidth={2.4} /></Puce><span style={{ flex: 1 }}><span style={{ display: "block", fontSize: 21, fontWeight: 600, letterSpacing: "-0.022em", lineHeight: 1.15, whiteSpace: "nowrap" }}>Bertin & Cie</span><span style={{ fontSize: 18, color: C.gris }}>Facture F-2048</span></span><Montant valeur="+1 240,00" unite="€" taille={24} couleur="#157a49" doux="#7bb597" /></Pose>
+</div>); };
+const AFAIRE = [["Factures", 12, "#3f82f0"], ["Clients", 8, "#22a06b"], ["Relances", 6, ROUGE], ["Demandes", 3, "#f0a63c"]] as const;
+/** À valider (428 × 304) : la bande se remplit, chaque part a sa case. */
+export const AValider: React.FC<{ d: number }> = ({ d }) => { const im = useIm(), t = useT(); return (<div style={{ padding: "24px 26px 0" }}>
+  <Tete petit I={ListChecks} ton="noir" titre="À valider" droite={<Compte>cette nuit</Compte>} />
+  <div style={{ marginTop: 12, height: 68, display: "flex", alignItems: "flex-start", gap: 12 }}><Montant valeur="29" taille={60} de={im(d)} /><Mot grand={60}>éléments préparés</Mot></div>
+  <div style={{ marginTop: 10 }}><Bande w={376} h={12} de={im(d + 0.15)} parts={AFAIRE.map(([, v, c]) => ({ v, c }))} /></div>
+  <Fantome t={q(t, d + 0.4, 0.3)} formes={[[26, 202, 180, 34], [222, 202, 180, 34], [26, 248, 180, 34], [222, 248, 180, 34]]} />
+  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", columnGap: 26, marginTop: 14 }}>{AFAIRE.map(([n, v, c], i) => <Pose key={n} d={d + 0.28 + i * 0.05} style={{ display: "flex", alignItems: "center", gap: 11, height: 47, boxShadow: i > 1 ? FILET : undefined }}><span style={{ width: 13, height: 13, borderRadius: 9, background: c }} /><span style={{ flex: 1, fontSize: 21, fontWeight: 500, color: C.gris2, letterSpacing: "-0.018em" }}>{n}</span><span style={{ fontSize: 23, fontWeight: 600 }}>{v}</span></Pose>)}</div>
+</div>); };
 
 /* ───────── le cabinet d'architectes ───────── */
+const feuille: React.CSSProperties = { borderRadius: 14, background: "linear-gradient(180deg,#ffffff,#fcfcfd)", boxShadow: OMBRE.case, boxSizing: "border-box" };
+/** Planches (790 × 476) : le plan se trace, puis la coupe et la façade. */
 export const Planches: React.FC<{ d: number }> = ({ d }) => {
-  const t = useT(), k = q(t, d + 0.12, 2.3, (x) => x), n = (x: number) => 42 * q(x, d + 0.1, 1.1);
-  const Vig: React.FC<{ nom: string; k: number; children: React.ReactNode }> = ({ nom, k: o, children }) => <div style={{ opacity: Math.min(1, o * 3) }}><div style={{ height: 112, borderRadius: 11, background: "#fbfaf9", border: "1px solid #ebe8e6", padding: "8px 10px", boxSizing: "border-box" }}>{children}</div><div style={{ display: "flex", justifyContent: "space-between", fontSize: 14, fontWeight: 500, color: G2, margin: "6px 2px 0", letterSpacing: "-0.02em" }}><span>{nom}</span><span style={{ color: G1 }}>ind. C</span></div></div>;
-  return (<><Tete I={DraftingCompass} titre="Planches" sous="Maison Lemoine · indice C" droite={<span style={{ display: "flex", alignItems: "baseline", gap: 8 }}><Compte v={n(t)} v0={n(t - 1 / 60)} n={2} taille={46} graisse={650} largeur={0.6} /><span style={{ fontSize: 16.5, fontWeight: 500, color: G1, letterSpacing: "-0.02em", position: "relative", top: -7 }}>planches</span></span>} />
-    <div style={{ display: "flex", gap: 16, marginTop: 14 }}>
-      <div style={{ width: 530, height: 364, borderRadius: 13, background: "#fdfcfb", border: "1px solid #ebe8e6", boxSizing: "border-box", padding: 12, position: "relative", backgroundImage: "linear-gradient(#f5f2f0 1px,transparent 1px),linear-gradient(90deg,#f5f2f0 1px,transparent 1px)", backgroundSize: "26px 26px", backgroundPosition: "-1px -1px" }}><PlanMaison k={k} coupe={q(t, d + 1.2, 1.1, (x) => x)} /></div>
-      <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 13 }}><Vig nom="Coupe AA" k={q(t, d + 0.5, 0.4)}><Coupe k={q(t, d + 0.55, 1.5, (x) => x)} /></Vig><Vig nom="Façade sud" k={q(t, d + 0.7, 0.4)}><Facade k={q(t, d + 0.75, 1.5, (x) => x)} /></Vig><Pose d={d + 1.2} style={{ height: 64, borderRadius: 11, background: CHAMP, padding: "11px 14px", boxSizing: "border-box" }}><Capitales>PIÈCE DU PERMIS</Capitales><div style={{ fontSize: 15.5, fontWeight: 600, letterSpacing: "-0.025em", marginTop: 5, whiteSpace: "nowrap" }}>PC2, plan de masse</div></Pose></div>
-    </div></>);
+  const t = useT(), im = useIm(), l = (x: number) => x, k = q(t, d + 0.3, 3.1, l);
+  const Vig: React.FC<{ nom: string; de: number; children: React.ReactNode }> = ({ nom, de, children }) => <Pose d={de} dy={22}><div style={{ ...feuille, height: 128, padding: "10px 12px" }}>{children}</div><div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", height: 42, fontSize: 20, fontWeight: 600, letterSpacing: "-0.02em", padding: "0 4px" }}><span>{nom}</span><span style={{ color: C.gris, fontWeight: 500, fontSize: 18 }}>ind. C</span></div></Pose>;
+  return (<div style={{ padding: "26px 28px 0" }}>
+    <Tete I={DraftingCompass} ton="noir" titre="Planches" sous="Maison Lemoine · permis déposé" droite={<span style={{ display: "flex", alignItems: "flex-start", gap: 10 }}><Montant valeur="42" taille={64} de={im(d + 0.2)} /><Mot grand={64}>planches</Mot></span>} />
+    <div style={{ display: "flex", gap: 22, marginTop: 18 }}>
+      <div style={{ ...feuille, width: 504, height: 348, padding: 12, position: "relative", overflow: "hidden" }}><span style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(#f1f1f5 1px,transparent 1px),linear-gradient(90deg,#f1f1f5 1px,transparent 1px)", backgroundSize: "24px 24px", backgroundPosition: "-1px -1px", maskImage: "radial-gradient(75% 80% at 50% 50%,#000 40%,transparent 100%)" }} /><div style={{ position: "relative", height: "100%" }}><PlanMaison k={k} coupe={q(t, d + 1.7, 1.3, l)} /></div></div>
+      <div style={{ flex: 1 }}><Vig nom="Coupe AA" de={d + 0.34}><Coupe k={q(t, d + 0.5, 2.1, l)} /></Vig><div style={{ height: 8 }} /><Vig nom="Façade sud" de={d + 0.46}><Facade k={q(t, d + 0.75, 2.3, l)} /></Vig></div>
+    </div></div>);
 };
-const HONO = [["PE", "Pôle enfance", "APD validée", "12 400 €"], ["ML", "Maison Lemoine", "Permis déposé", "6 800 €"], ["VB", "Villa Bellevue", "APS validée", "4 200 €"], ["LA", "Les Alizés", "Esquisse validée", "3 900 €"], ["ER", "Extension Rolland", "APS validée", "2 700 €"]];
-const TEINTES = ["#d0002c", "#17171a", "#8f5a4a", "#6f7276", "#b4475c"];
-export const Honoraires: React.FC<{ d: number }> = ({ d }) => (<>
-  <Tete I={Wallet} titre="Honoraires" sous="Factures prêtes · décembre 2026" />
-  <div style={{ marginTop: 9 }}>{HONO.map((l, i) => <Pose key={l[0]} d={d + 0.12 + i * 0.07} style={{ display: "flex", alignItems: "center", height: 43, gap: 12, fontSize: 15.5, fontWeight: 500, letterSpacing: "-0.02em", borderTop: `1px solid ${FILET}` }}><span style={{ width: 29, height: 29, borderRadius: 9, background: TEINTES[i], color: "#fff", fontSize: 11.5, fontWeight: 700, letterSpacing: 0, display: "grid", placeItems: "center" }}>{l[0]}</span><span style={{ flex: 1, fontWeight: 600 }}>{l[1]}</span><Tag>{l[2]}</Tag><span style={{ width: 98, textAlign: "right", fontFamily: MONO5, fontWeight: 700, letterSpacing: "-0.05em" }}>{l[3]}</span></Pose>)}</div></>);
+const HONO: [string, string, string, number][] = [["Pôle enfance", "APD validée", "12 400", 0], ["Maison Lemoine", "Permis déposé", "6 800", 1], ["Villa Bellevue", "APS validée", "4 200", 2], ["Les Alizés", "Esquisse validée", "3 900", 3], ["Extension Rolland", "APS validée", "2 700", 5]];
+/** Honoraires (514 × 476). `clic` : on valide, les cinq factures se cochent en cascade. */
+export const Honoraires: React.FC<{ d: number; clic: number }> = ({ d, clic }) => { const t = useT(), im = useIm(), app = q(t, clic - 0.08, 0.08, E.doux) * (1 - q(t, clic, 0.2)), parti = q(t, clic + 0.5, 0.2, E.doux); return (<div style={{ padding: "26px 28px 0" }}>
+  <Tete I={Banknote} ton="vert" titre="Honoraires" sous="Décembre 2026" />
+  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: 64, marginTop: 14 }}><Montant valeur="30 000" unite="€" taille={56} de={im(d)} /><span style={{ position: "relative", width: 230, height: 56 }}><span style={{ position: "absolute", right: 0, top: 0, opacity: 1 - parti }}><Bouton h={56} principal appui={app}>Valider les cinq</Bouton></span>{parti > 0 ? <span style={{ position: "absolute", right: 0, top: 7, opacity: parti, transform: `scale(${mix(0.8, 1, am(t, clic + 0.5, 0.07))})`, transformOrigin: "100% 50%" }}><Etat ton="vert" taille={22}>Factures envoyées</Etat></span> : null}</span></div>
+  <Fantome t={q(t, d + 0.3, 0.3)} formes={HONO.flatMap((_, i) => [[28, 180 + i * 57, 42, 42], [86, 184 + i * 57, 170 - i * 9, 16], [-28, 192 + i * 57, 110, 20]] as [number, number, number, number][])} />
+  <div style={{ marginTop: 10 }}>{HONO.map(([n, p, v, c], i) => { const k = q(t, clic + 0.08 + i * 0.085, 0.34, (x) => x), lu = q(k, 0, 0.3, E.doux) * (1 - q(t, clic + 0.4 + i * 0.085, 0.7, E.doux)); return <Pose key={n} d={d + 0.12 + i * 0.07} style={{ display: "flex", alignItems: "center", height: 57, gap: 15, margin: "0 -12px", padding: "0 12px", borderRadius: 15, position: "relative", background: `rgba(21,122,73,${0.075 * lu})` }}>{i ? <Filet x={12} /> : null}<Initiales nom={n} k={c} taille={42} /><span style={{ flex: 1 }}><span style={{ display: "block", fontSize: 22, fontWeight: 600, letterSpacing: "-0.022em", lineHeight: 1.1, whiteSpace: "nowrap" }}>{n}</span><span style={{ fontSize: 18, color: C.gris }}>{p}</span></span><Montant valeur={v} unite="€" taille={25} />
+    <span style={{ width: 30, height: 30, borderRadius: 30, boxShadow: "inset 0 0 0 2px #dddde2", position: "relative", marginLeft: 2 }}>{k > 0 ? <span style={{ position: "absolute", inset: 0, borderRadius: 30, background: "linear-gradient(180deg,#2f9e6d,#157a49)", display: "grid", placeItems: "center", transform: `scale(${mix(0.4, 1, am(t, clic + 0.08 + i * 0.085, 0.06))})`, boxShadow: "inset 0 1px 0 rgba(255,255,255,.3), 0 4px 9px -3px rgba(21,122,73,.6)" }}><svg width={18} height={18} viewBox="0 0 24 24"><path d="M4.500 12.800l5 5L19.500 7" pathLength={1} fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" strokeDasharray={`${Math.max(0, (k - 0.3) / 0.7)} 2`} /></svg></span> : null}</span></Pose>; })}</div></div>); };
 const PHASES = ["ESQ", "APS", "APD", "PC", "PRO", "DCE"];
-const DOSSIERS: [string, string, number][] = [["Pôle enfance", "Équipement", 3], ["Maison Lemoine", "Maison", 4], ["Groupe scolaire", "Équipement", 5.5], ["Villa Bellevue", "Maison", 2], ["Immeuble Les Alizés", "Logements", 1]];
-export const Dossiers: React.FC<{ d: number }> = ({ d }) => { const t = useT(); return (<>
-  <Tete I={FolderKanban} titre="Dossiers" sous="Chaque projet, de l’esquisse au chantier" droite={<span style={{ display: "flex", width: 372 }}>{PHASES.map((p) => <Capitales key={p} style={{ width: 62, textAlign: "center" }}>{p}</Capitales>)}</span>} />
-  <div style={{ marginTop: 8 }}>{DOSSIERS.map(([n, g, v], i) => { const k = q(t, d + 0.25 + i * 0.08, 0.75, E.recul) * v; return <Pose key={n} d={d + 0.1 + i * 0.07} style={{ display: "flex", alignItems: "center", height: 46, fontSize: 16, fontWeight: 500, letterSpacing: "-0.02em", borderTop: `1px solid ${FILET}` }}><Building2 size={18} color={G1} strokeWidth={2} /><span style={{ marginLeft: 11, fontWeight: 600, width: 190 }}>{n}</span><span style={{ flex: 1, color: G1 }}>{g}</span><span style={{ display: "flex", width: 372 }}>{PHASES.map((p, j) => <span key={p} style={{ width: 62, padding: "0 3px", boxSizing: "border-box" }}><span style={{ display: "block", height: 9, borderRadius: 5, background: "#ebe8e6", overflow: "hidden" }}><span style={{ display: "block", height: 9, borderRadius: 5, width: `${Math.min(1, Math.max(0, k - j)) * 100}%`, background: j === Math.ceil(v) - 1 ? ROUGE : C.encre }} /></span></span>)}</span></Pose>; })}</div></>); };
-export { alpha, Pose, Tag };
+const DOSSIERS: [string, number, Ton][] = [["Pôle enfance", 3, "bleu"], ["Maison Lemoine", 4, "rouge"], ["Groupe scolaire", 5.5, "violet"], ["Villa Bellevue", 2, "ambre"]];
+/** Dossiers (790 × 304) : chaque projet avance dans ses phases. `avance` : une ligne s'allume et dit où en est le projet. */
+export const Dossiers: React.FC<{ d: number; avance?: number }> = ({ d, avance = 0 }) => { const t = useT(), X = 226, L = 508 / 6; return (<div style={{ padding: "22px 28px 0", position: "relative" }}>
+  <Tete I={FolderKanban} ton="violet" titre="Dossiers" droite={<Compte>Cabinet d’architectes</Compte>} />
+  <div style={{ position: "relative", height: 30, marginTop: 8 }}>{PHASES.map((p, j) => <span key={p} style={{ position: "absolute", left: X + j * L, width: L, textAlign: "center", fontSize: 18, fontWeight: 500, letterSpacing: "0.05em", color: C.gris }}>{p}</span>)}</div>
+  <Fantome t={q(t, d + 0.25, 0.3)} formes={[0, 1, 2, 3].flatMap((i) => [[28, 134 + i * 43, 150 - i * 8, 18], [X + 28, 130 + i * 43, 508, 26]] as [number, number, number, number][])} />
+  <svg width={734} height={176} style={{ position: "absolute", left: 28, top: 118 }}>{Array.from({ length: 7 }, (_, j) => <line key={j} x1={X + j * L} x2={X + j * L} y1={0} y2={172} stroke="#ececf0" strokeWidth={1.500} strokeDasharray={j % 6 ? "2 6" : undefined} />)}</svg>
+  <div>{DOSSIERS.map(([n, v, ton], i) => { const [a, b] = TONS[ton], u = q(t, d + 0.3 + i * 0.08, 0.7, E.recul), on = i === 1 ? avance : 0, w = u * v * L; return <Pose key={n} d={d + 0.1 + i * 0.07} dx={-20} dy={0} style={{ position: "relative", height: 43, display: "flex", alignItems: "center", zIndex: on > 0 ? 2 : undefined }}><span style={{ position: "absolute", left: -14, right: -14, top: 1, bottom: 1, borderRadius: 14, background: "#fff", opacity: on, boxShadow: `0 0 0 1.5px ${alpha(ROUGE, 0.22)}, 0 14px 24px -10px rgba(40,20,26,.3)` }} /><span style={{ position: "relative", width: 12, height: 12, borderRadius: 4, background: b, marginRight: 12 }} /><span style={{ position: "relative", fontSize: 22, fontWeight: 600, letterSpacing: "-0.022em", whiteSpace: "nowrap" }}>{n}</span>
+    <span style={{ position: "absolute", left: X + 4, top: 9, width: 500, height: 25, borderRadius: 9, background: alpha(a, 0.12), boxShadow: `inset 0 0 0 1px ${alpha(b, 0.1)}` }} /><span style={{ position: "absolute", left: X + 4, top: 9, width: Math.max(12, w - 8), height: 25, borderRadius: 9, background: `linear-gradient(180deg,${a},${b})`, boxShadow: `inset 0 1.5px 0 rgba(255,255,255,.32), 0 6px 12px -6px ${alpha(b, 0.7)}`, opacity: Math.min(1, u * 4) }}><span style={{ position: "absolute", right: 8, top: 7, width: 3, height: 11, borderRadius: 3, background: "rgba(255,255,255,.75)" }} /></span>{on > 0 ? <span style={{ position: "absolute", left: X + w + 10, top: 3, opacity: on, transform: `translateX(${(1 - on) * -26}px) scale(${mix(0.8, 1, on)})`, transformOrigin: "0 50%" }}><Etat ton="vert" taille={19}>Permis déposé</Etat></span> : null}</Pose>; })}</div></div>); };
+export { BLEU, FlouMouvement };

@@ -5,6 +5,8 @@ import { alpha, C, E, melange, mix, p, Plan, useCharte, useF } from "../../kit/t
 /** Toute la vidéo se règle en SECONDES ABSOLUES, celles du découpage : `useT()` rend l'instant courant, même à l'intérieur d'un acte. */
 const Debut = createContext(0);
 export const useT = () => useContext(Debut) + useF() / 30;
+/** Instant absolu → image du kit (base 30, comptée depuis le début de l'acte) : ce que `Montant`, `Courbe` ou `Niveau` attendent dans `de`. */
+export const useIm = () => { const d = useContext(Debut); return (t: number) => (t - d) * 30; };
 export const Acte: React.FC<{ de: number; a: number; nom?: string; children: React.ReactNode }> = ({ de, a, nom, children }) => (<Plan de={de * 30} duree={(a - de) * 30} nom={nom}><Debut.Provider value={de}>{children}</Debut.Provider></Plan>);
 /** Progression 0→1 entre deux instants, en secondes. */
 export const q = (t: number, de: number, duree: number, ease: (x: number) => number = E.arrivee) => p(t * 30, de * 30, duree * 30, ease);
