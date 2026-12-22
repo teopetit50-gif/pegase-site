@@ -32,7 +32,7 @@ export const Matin: React.FC = () => {
         <Calque nom="matin-e0" cadre={cadre} />
         <div style={{ position: "absolute", left: 0, top: 0, transformOrigin: "0 0", transform: `translate(${960 - cadre.x * s}px,${540 - cadre.y * s}px) scale(${s})` }}><div style={{ position: "absolute", left: 0, top: 0, width: 1920, height: H, transformOrigin: "0 0", transform: quad(1920, H, coins) }}><div style={{ position: "absolute", left: 0, top: (H - 1080) / 2 }}><Interface haut={H} /></div><div style={{ position: "absolute", inset: 0, background: "linear-gradient(115deg,rgba(255,255,255,.2),rgba(255,255,255,0) 42%)", opacity: t }} /></div></div>
       </AbsoluteFill>
-      <div style={{ position: "absolute", left: 1040, top: 118, transform: `translateY(${-10 * q(f, 28, 31.4, lin)}px)` }}><Mots morceaux={["Il leur reste\nl’essentiel :\nleur métier."]} de={im(T.matin)} a={im(T.flou - 0.04)} taille={106} interligne={1.06} aligne="left" couleur="#17191d" /></div>
+      <div style={{ position: "absolute", left: 1040, top: 118, transform: `translateY(${-10 * q(f, 28, 31.4, lin)}px)` }}><Mots morceaux={["Il leur reste\nl’essentiel :\nleur métier."]} de={im(T.matin)} a={im(T.flou - 0.04)} taille={106} interligne={1.1} aligne="left" couleur="#17191d" /></div>
       <AbsoluteFill style={{ background: "radial-gradient(70% 70% at 50% 50%,rgba(255,255,255,.62),rgba(255,255,255,.26))", opacity: n }} />
       {f > sig ? <Signature de={sig} /> : null}
     </AbsoluteFill>

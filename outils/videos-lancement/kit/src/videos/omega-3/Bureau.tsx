@@ -40,7 +40,7 @@ export const Soir: React.FC = () => {
         {T.rames.map((choc, i) => (f < im(choc) ? <Tombe key={i} nom={`soir-r${i + 1}`} choc={choc} cadre={cadre} h={1150} sy={sy} /> : null))}
       </AbsoluteFill>
       <div style={{ position: "absolute", left: 1040, top: 196, transform: `translate(${(1612 - c.x) * -0.05}px,${-14 * q(f, 0, 2.6, lin)}px)` }}>
-        <Mots morceaux={["Vos équipes\nont un métier."]} de={im(T.titre)} a={im(2.22)} taille={122} interligne={1.06} aligne="left" couleur="#25130b" />
+        <Mots morceaux={["Vos équipes\nont un métier."]} de={im(T.titre)} a={im(2.22)} taille={122} interligne={1.1} aligne="left" couleur="#25130b" />
       </div>
     </AbsoluteFill>
   );

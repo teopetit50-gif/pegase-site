@@ -32,9 +32,9 @@ export const Damier: React.FC<{ v: Vue; haut?: number }> = ({ v, haut = 1080 }) 
   const act = ONDES.filter(([t]) => f > im(t) && f < im(t) + 40);
   for (let i = x0; i <= x1; i++) for (let j = y0; j <= y1; j++) {
     const x = i * PAS + 40, y = j * PAS - 30; let o = 0;
-    for (const [t, ox, oy] of act) { const R = p(f, im(t), 38, E.doux) * 2500 / Math.min(1, v.s * 1.6), d = Math.hypot(x + COTE / 2 - ox, y + COTE / 2 - oy); o = Math.max(o, Math.exp(-(((d - R) / 190) ** 2)) * (1 - R / 5000)); }
+    for (const [t, ox, oy] of act) { const R = p(f, im(t), 38, E.doux) * 2500 / Math.min(1, v.s * 1.6), d = Math.hypot(x + COTE / 2 - ox, y + COTE / 2 - oy); o = Math.max(o, Math.exp(-(((d - R) / 190) ** 2)) * (1 - R / 5000) * 0.62); }
     const b = 0.5 + 0.5 * Math.sin(f / 22 + random(`d${i}-${j}`) * 6.28);
-    out.push(<div key={`${i}/${j}`} style={{ position: "absolute", left: x, top: y, width: COTE, height: COTE, borderRadius: 48, background: `linear-gradient(180deg,${melange("#fdfdfb", "#f9e3e3", o * 0.9)},${melange(b > 0.5 ? "#f7f6f3" : "#f6f5f1", "#f4d3d5", o * 0.9)})`, boxShadow: petit ? "0 0 0 1px rgba(90,80,66,.05), 0 10px 14px -4px rgba(80,72,60,.12), inset 0 3px 0 #fff" : `0 0 0 1px rgba(90,80,66,.035), 0 ${6 - 4 * o}px 13px rgba(80,72,60,${0.1 - 0.04 * o}), inset 0 2px 0 #fff`, transform: `translateY(${o * 10}px) scale(${1 - o * 0.03})` }} />);
+    out.push(<div key={`${i}/${j}`} style={{ position: "absolute", left: x, top: y, width: COTE, height: COTE, borderRadius: 48, background: `linear-gradient(180deg,${melange("#fbfbf9", "#f9e3e3", o * 0.9)},${melange(b > 0.5 ? "#f8f8f5" : "#f7f7f4", "#f4d3d5", o * 0.9)})`, boxShadow: petit ? "0 0 0 1px rgba(90,80,66,.028), 0 8px 14px -4px rgba(80,72,60,.06), inset 0 3px 0 rgba(255,255,255,.8)" : `0 0 0 1px rgba(90,80,66,.02), 0 ${5 - 3 * o}px 14px rgba(80,72,60,${0.05 - 0.01 * o}), inset 0 2px 0 rgba(255,255,255,.8)`, transform: `translateY(${o * 10}px) scale(${1 - o * 0.03})` }} />);
   }
   return <>{out}</>;
 };
@@ -52,7 +52,7 @@ const Deplie: React.FC<{ de: number; w: number; h: number; miroir?: boolean; chi
 };
 const Verbe: React.FC<{ de: number; x: number; y: number; taille: number; tuile?: "gauche" | "dessus"; children: string }> = ({ de, x, y, taille, tuile = "dessus", children }) => {
   const f = useF(), t = amorti(f, de - 5, ms(110));
-  return <div style={{ position: "absolute", left: x, top: y }}><div style={{ position: "absolute", left: 6, top: tuile === "dessus" ? -taille * 1.0 : 0, opacity: Math.min(1, t * 2.2), transform: `translateY(${(1 - t) * -70}px) scale(${mix(0.7, 1, t)})` }}><Tuile taille={taille * 0.74} eclat={0.6} /></div><Mots morceaux={[children]} de={de} taille={taille} aligne="left" chasse={-0.052} interligne={1.02} /></div>;
+  return <div style={{ position: "absolute", left: x, top: y }}><div style={{ position: "absolute", left: 6, top: tuile === "dessus" ? -taille * 1.0 : 0, opacity: Math.min(1, t * 2.2), transform: `translateY(${(1 - t) * -70}px) scale(${mix(0.7, 1, t)})` }}><Tuile taille={taille * 0.74} eclat={0.6} /></div><div style={{ marginTop: -0.12 * taille }}><Mots morceaux={[children]} de={de} taille={taille} aligne="left" chasse={-0.052} interligne={1.26} /></div></div>;
 };
 
 /** Verbes, fiche, compteur : ils s'effacent quand les cartes partent vers le tableau. */
@@ -138,7 +138,7 @@ export const Interface: React.FC<{ haut?: number; nu?: boolean }> = ({ haut = 10
         </Feuille></FlouMouvement> : null}
         {!ouvert && f > clic - 4 ? <div style={{ position: "absolute", left: X, top: Y, width: CASE.w, height: CASE.h, borderRadius: 32, background: alpha(charte.accent, 0.08 * appui), boxShadow: `inset 0 0 0 4px ${alpha(charte.accent, 0.8 * appui)}` }} /> : null}
         {an > 0 && an < 1 ? <div style={{ position: "absolute", left: TX + CASES[2][0] - 26 * an, top: TY + CASES[2][1] - 26 * an, width: CASE.w + 52 * an, height: CASE.h + 52 * an, borderRadius: 32 + 26 * an, border: `3px solid ${alpha(charte.accent, 0.7 * (1 - an))}` }} /> : null}
-        {f > clic ? <div style={{ position: "absolute", left: 1186, top: 322 }}><Mots morceaux={["Rien ne part\nsans votre\naccord."]} de={im(T.clic + 0.3)} a={im(T.sortie - 0.06)} taille={114} interligne={1.06} aligne="left" chasse={-0.05} /></div> : null}
+        {f > clic ? <div style={{ position: "absolute", left: 1186, top: 322 }}><Mots morceaux={["Rien ne part\nsans votre\naccord."]} de={im(T.clic + 0.3)} a={im(T.sortie - 0.06)} taille={114} interligne={1.1} aligne="left" chasse={-0.05} /></div> : null}
         <Curseur de={im(22.95)} a={im(T.sortie - 0.1)} taille={54} clics={[clic, im(T.accord + 0.98), im(T.valide)]} cles={[{ f: im(22.95), x: 1240, y: 1120 }, { f: im(23.55), x: 1130, y: 742 }, { f: clic + 6, x: 1130, y: 742 }, { f: im(T.accord + 0.74), x: MARDI.x, y: MARDI.y }, { f: im(T.accord + 1.3), x: MARDI.x, y: MARDI.y }, { f: im(T.accord + 1.6), x: MARDI.x + 150, y: MARDI.y + 96 }, { f: im(T.accord + 2.0), x: MARDI.x + 156, y: MARDI.y + 100 }, { f: im(T.valide - 0.14), x: OUV.x + 880, y: OUV.y + 846 }]} />
       </div>
     </div>

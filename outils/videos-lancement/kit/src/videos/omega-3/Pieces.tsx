@@ -1,4 +1,4 @@
-import { Check, CreditCard, FileText, House, Landmark, Paperclip, ReceiptEuro, Users, Zap } from "lucide-react";
+import { Check, CreditCard, FileText, Landmark, Paperclip, ReceiptEuro, Users, Zap } from "lucide-react";
 import React from "react";
 import { Avancee, base, Coche, Etat, Fantome, Feuille, Initiales, Montant, Niveau, OMBRE, Puce, TITRE, Ton } from "../../kit/Cartes";
 import { FlouMouvement, vitesse } from "../../kit/Transitions";
@@ -53,8 +53,8 @@ export const FicheLue: React.FC<{ de: number; lu: readonly number[]; fini: numbe
 };
 
 /** ─────────── LE RELEVÉ : la banque à gauche, les pièces à droite, en désordre. Chaque pièce rejoint son mouvement et s'y accroche. ─────────── */
-const BANQUE: [string, string, React.ReactNode, Ton][] = [["VIR ATELIER BERTIN", "+1 240,00", <Landmark key="a" size={25} />, "vert"], ["VIR MENUISERIE ROUX", "+3 860,40", <Landmark key="b" size={25} />, "vert"], ["PRLV STÉ ÉLECTRA", "−1 032,48", <Zap key="c" size={24} fill="#fff" strokeWidth={0} />, "ambre"], ["PRLV LOYER DÉPÔT", "−2 300,00", <House key="d" size={24} />, "violet"], ["CB CARBURANT", "−86,40", <CreditCard key="e" size={24} />, "gris"]];
-const PIECES: [string, string, number, string][] = [["F-2048", "Atelier Bertin", 2, "1 240,00"], ["F-2049", "Menuiserie Roux", 0, "3 860,40"], ["8841", "Sté Électra", 3, "1 032,48"], ["Bail", "Loyer du dépôt", 1, "2 300,00"], ["Note de frais", "Carburant", 4, "86,40"]];
+const BANQUE: [string, string, React.ReactNode, Ton][] = [["VIR ATELIER BERTIN", "+1 240,00", <Landmark key="a" size={25} />, "vert"], ["VIR MENUISERIE ROUX", "+3 860,40", <Landmark key="b" size={25} />, "vert"], ["PRLV STÉ ÉLECTRA", "−1 032,48", <Zap key="c" size={24} fill="#fff" strokeWidth={0} />, "ambre"], ["VIR LEMAIRE SAS", "+684,00", <Landmark key="d" size={25} />, "vert"], ["CB CARBURANT", "−86,40", <CreditCard key="e" size={24} />, "gris"]];
+const PIECES: [string, string, number, string][] = [["F-2048", "Atelier Bertin", 2, "1 240,00"], ["F-2049", "Menuiserie Roux", 0, "3 860,40"], ["8841", "Sté Électra", 3, "1 032,48"], ["F-2044", "Lemaire SAS", 1, "684,00"], ["Note de frais", "Carburant", 4, "86,40"]];
 export const RELEVE = { w: 1180, h: 806, y0: 196, pas: 118 };
 export const Releve: React.FC<{ de: number; liens: readonly number[]; accueil?: number; fini: number }> = ({ de, liens, accueil = de, fini }) => {
   const f = useF(), n = liens.filter((l) => f >= l + 6).length, k = p(f, fini, 9);

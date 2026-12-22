@@ -123,7 +123,7 @@ def portable(s):
 
 def soir(s):
     piece(s); plateau(s); portable(s); carnet(0, -.075, TOP, -3, page_carnet("carnet-soir", [])); stylo(.085, -.10, TOP + .0145, 62); tasse(.285, .03, TOP, rot=-35); z = TOP
-    for k, (m, h, dx, dy, r) in enumerate([("Ressaisir.", .074, .004, -.075, -1.6), ("Relancer.", .076, -.007, -.079, 2.1), ("Classer.", .072, .008, -.073, -2.6), ("Vérifier.", .075, -.003, -.078, 1.3)]):
+    for k, (m, h, dx, dy, r) in enumerate([("Ressaisir.", .074, .004, -.075, -1.6), ("Vérifier.", .076, -.007, -.079, 2.1), ("Répondre.", .072, .008, -.073, -2.6), ("Classer.", .075, -.003, -.078, 1.3)]):
         B.COURANT[0] = f"r{k + 1}"; o, zz = rame(dx, dy, z, h, .297, .21, r, 40 + k, encre(m, .297, .076, k)); z += zz
 
 def matin(s):
