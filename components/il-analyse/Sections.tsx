@@ -231,7 +231,7 @@ function Marge() {
         </linearGradient>
       </defs>
       <path className="ia-trace-grille" d="M0 40H520M0 90H520M0 140H520M0 190H520" />
-      <path d="M0 48H520V80C450 84 420 104 340 110S220 146 150 150 40 158 0 158Z" fill={`url(#${id})`} style={{ stroke: "none" }} />
+      <path d="M0 48H520V80C450 84 420 104 340 110S220 146 150 150 40 158 0 158Z" style={{ fill: `url(#${id})`, stroke: "none" }} />
       <path className="ia-trace-base" d="M0 48H520" />
       <path className="ia-trace-vif" d="M0 158C40 158 80 154 150 150S260 116 340 110 450 84 520 80" />
     </svg>
@@ -398,6 +398,8 @@ export function NuitMatin() {
 
 /* ─── contrôle · préparé, validé, tracé : un grand dessin par carte ─── */
 
+/* le bord gauche de chaque dessin, pour l'aligner sur le texte */
+const BORDS = [23, 11, 13];
 const DESSINS = [
   /* la feuille préparée */
   "M34 14H74L98 38V104A8 8 0 0 1 90 112H34A8 8 0 0 1 26 104V22A8 8 0 0 1 34 14ZM74 14V38H98M42 58H82M42 74H82M42 90H64",
@@ -415,7 +417,7 @@ export function Chaine() {
         <li key={e.titre}>
           <strong>{e.titre}</strong>
           <span>{e.texte}</span>
-          <svg viewBox="0 0 124 124" aria-hidden="true" focusable="false">
+          <svg viewBox={`${BORDS[i]} 0 124 124`} aria-hidden="true" focusable="false">
             <defs>
               <linearGradient id={`${id}-${i}`} gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="116">
                 <stop offset="0" stopColor="#ffb566" />

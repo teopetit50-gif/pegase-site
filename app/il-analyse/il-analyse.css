@@ -47,10 +47,11 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(34% 62% at 30% 42%, rgba(110, 164, 232, 0.62) 0%, rgba(110, 164, 232, 0) 78%),
-    radial-gradient(36% 58% at 52% 86%, rgba(255, 196, 150, 0.72) 0%, rgba(255, 196, 150, 0) 78%),
-    radial-gradient(32% 62% at 72% 44%, rgba(244, 128, 40, 0.5) 0%, rgba(244, 128, 40, 0) 78%),
-    radial-gradient(40% 40% at 50% 4%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 80%);
+    radial-gradient(46% 78% at 22% 58%, rgba(110, 164, 232, 0.52) 0%, rgba(110, 164, 232, 0.24) 46%, rgba(110, 164, 232, 0) 100%),
+    radial-gradient(60% 62% at 50% 104%, rgba(255, 196, 150, 0.8) 0%, rgba(255, 196, 150, 0.34) 50%, rgba(255, 196, 150, 0) 100%),
+    radial-gradient(46% 78% at 80% 52%, rgba(244, 134, 52, 0.42) 0%, rgba(244, 134, 52, 0.18) 46%, rgba(244, 134, 52, 0) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 34%);
+  mask-image: linear-gradient(to bottom, transparent, #000 34%);
 }
 .charte .ia-cadre {
   position: relative;
@@ -334,8 +335,16 @@
 /* l'état est du texte, sans fond ni pastille (Teo, 22/12) */
 .charte .ia-tache em { display: inline-flex; flex: none; align-items: center; gap: 5px; color: #121212; font-size: 14px; font-style: normal; font-weight: 500; white-space: nowrap; }
 .charte .ia-tache em.is-fait { color: #6d7068; font-weight: 400; }
+@media (min-width: 901px) {
+  /* deux tâches côte à côte : leurs écrans partent de la même hauteur */
+  .charte .ia-tache > p { min-height: 2.9em; }
+}
 @media (max-width: 900px) {
   .charte .ia-fenetre-page { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  /* une colonne : la fenêtre prend la hauteur de l'onglet ouvert, et les
+     onglets ne tournent plus seuls (la page bougerait sous les yeux) */
+  .charte .ia-fenetre-page[data-on="false"] { display: none; }
+  .charte .ia-onglets[data-tourne] .ia-onglets-barre button i { animation: none; }
   .charte .ia-tache + .ia-tache { border-top: 1px solid #ecece8; border-left: 0; }
 }
 @media (max-width: 760px) {
@@ -418,8 +427,8 @@
   inset: -70px;
   z-index: -1;
   background:
-    radial-gradient(50% 50% at 32% 50%, rgba(110, 164, 232, 0.5), rgba(110, 164, 232, 0) 78%),
-    radial-gradient(50% 50% at 68% 50%, rgba(244, 134, 52, 0.42), rgba(244, 134, 52, 0) 78%);
+    radial-gradient(40% 48% at 40% 50%, rgba(110, 164, 232, 0.5), rgba(110, 164, 232, 0) 100%),
+    radial-gradient(40% 48% at 60% 50%, rgba(244, 134, 52, 0.44), rgba(244, 134, 52, 0) 100%);
 }
 .charte .ia-liens { isolation: isolate; }
 .charte .ia-liens-savoirs li { display: grid; padding: 5px 0; }

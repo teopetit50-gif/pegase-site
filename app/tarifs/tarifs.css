@@ -14,7 +14,9 @@
   .charte .tf-heros .ch-chapo { margin-top: 0; }
 }
 .charte .tf-prix { position: relative; display: grid; gap: 20px; margin-top: 52px; }
-.charte .tf-prix-lueur { inset: -90px -8% -80px; }
+/* la lueur s'arrête au cadre de la page, jamais sur la trame des marges */
+.charte .tf-v5 .tf-haut { overflow: hidden; }
+.charte .tf-prix-lueur { inset: -120px -12% -80px; }
 .charte .tf-prix-carte {
   position: relative;
   z-index: 1;
@@ -67,8 +69,8 @@
   background:
     repeating-linear-gradient(to bottom, #dcdcda 0 4px, transparent 4px 9px) 24px 0 / 1px 100% no-repeat,
     repeating-linear-gradient(to bottom, #dcdcda 0 4px, transparent 4px 9px) calc(100% - 24px) 0 / 1px 100% no-repeat,
-    radial-gradient(70% 50% at 30% 42%, rgba(110, 164, 232, 0.2), rgba(110, 164, 232, 0) 76%),
-    radial-gradient(70% 50% at 74% 60%, rgba(246, 150, 76, 0.18), rgba(246, 150, 76, 0) 76%);
+    radial-gradient(38% 44% at 38% 42%, rgba(110, 164, 232, 0.3), rgba(110, 164, 232, 0) 100%),
+    radial-gradient(38% 44% at 62% 60%, rgba(246, 150, 76, 0.26), rgba(246, 150, 76, 0) 100%);
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent);
   mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent);
 }
@@ -100,7 +102,9 @@
   .charte .tf-roues-col + .tf-roues-col { border-top: 0; border-left: 1px solid #e6e6e0; }
 }
 @media (max-width: 859.98px) {
+  .charte .tf-roues-col { padding: 16px 12px 28px; }
   .charte .tf-roue { height: 236px; }
+  .charte .tf-roue-place { width: min(calc(100% - 8px), 268px); }
 }
 
 /* ─── le parcours : la règle et le panneau ─────────────────────────── */
