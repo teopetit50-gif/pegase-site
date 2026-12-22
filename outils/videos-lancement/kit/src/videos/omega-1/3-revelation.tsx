@@ -21,7 +21,7 @@ export const fenetre = (t: number) => {
 };
 
 export const Revelation: React.FC = () => {
-  const t = useT(), f = fenetre(t), sort2 = pr(t, 23.78, 24.5, lin), plein = t > 14.47 && t < 15.36;
+  const t = useT(), f = fenetre(t), sort2 = suit(t, [[23.85, 0], [24.0, 0.1], [24.1, 0.2], [24.2, 0.4], [24.3, 0.65], [24.4, 0.85], [24.5, 0.95], [24.6, 1]])[0], plein = t > 14.47 && t < 15.36;
   const ouv = pr(t, 11.31, 11.66, (x) => x ** 0.62), nette = 1 - pr(t, 12.7, 12.96, lin), zoom = 1 + 0.012 * Math.max(0, t - 12) * (t < 24 ? 1 : 1);
   /* tache douce, un peu irrégulière : le noir cède la place au papier en plusieurs paliers pour ne jamais montrer de bord */
   const tache = (x: number, y: number, rx: number, ry: number) => `radial-gradient(ellipse ${rx * mix(0.3, 1.5, ouv)}% ${ry * mix(0.3, 1.5, ouv)}% at ${x}% ${y}%,#000 ${mix(18, 58, ouv)}%,rgba(0,0,0,.72) ${mix(42, 74, ouv)}%,rgba(0,0,0,.3) ${mix(68, 87, ouv)}%,transparent 100%)`;
