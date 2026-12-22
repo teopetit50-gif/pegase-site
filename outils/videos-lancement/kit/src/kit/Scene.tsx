@@ -54,11 +54,14 @@ export const Touches: React.FC<{ onde?: number; ox?: number; oy?: number; cote?:
   return <AbsoluteFill style={{ overflow: "hidden", maskImage: "radial-gradient(75% 75% at 50% 50%, #000 40%, rgba(0,0,0,.35) 100%)" }}>{out}</AbsoluteFill>;
 };
 
-/** Révèle ses enfants par une tache aux bords flous qui grandit depuis (x,y). C'est l'entrée dans le paysage. */
-export const Tache: React.FC<{ de: number; duree?: number; x?: number; y?: number; ferme?: boolean; children: React.ReactNode }> = ({ de, duree = 15, x = 960, y = 540, ferme, children }) => {
-  const f = useF(); let t = p(f, de, duree, E.recul); if (ferme) t = 1 - t;
+/**
+ * Révèle ses enfants par une tache aux bords flous qui s'ouvre depuis (x,y). C'est l'entrée dans le paysage.
+ * Mesuré : 10 % de l'écran après 33 ms, la moitié après 80 ms, tout après 230 ms. Départ immédiat, jamais lent.
+ */
+export const Tache: React.FC<{ de: number; duree?: number; x?: number; y?: number; ferme?: boolean; children: React.ReactNode }> = ({ de, duree = 9, x = 960, y = 540, ferme, children }) => {
+  const f = useF(); let t = p(f, de, duree, E.jet); if (ferme) t = 1 - t;
   if (t <= 0) return null;
-  const r = mix(4, 190, t), g = `radial-gradient(ellipse ${r}% ${r * 1.1}% at ${x}px ${y}px, #000 ${mix(30, 72, t)}%, transparent 100%)`;
+  const rx = mix(3, 118, t), g = `radial-gradient(ellipse ${rx}% ${rx * 1.05}% at ${x}px ${y}px, #000 ${mix(20, 64, t)}%, rgba(0,0,0,.82) ${mix(40, 73, t)}%, rgba(0,0,0,.45) ${mix(60, 83, t)}%, rgba(0,0,0,.14) ${mix(80, 92, t)}%, transparent 100%)`;
   return <AbsoluteFill style={t < 1 ? { maskImage: g, WebkitMaskImage: g } : undefined}>{children}</AbsoluteFill>;
 };
 

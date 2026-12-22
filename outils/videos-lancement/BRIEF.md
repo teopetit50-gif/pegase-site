@@ -60,6 +60,18 @@ Leurs gestes, à maîtriser :
 
 **Une image qui ne fait pas professionnelle se jette.** Un décor 3D qui a l'air d'un jouet, un objet naïf, une métaphore au premier degré (deux panneaux routiers « garder » ou « remplacer », par exemple) : on trouve autre chose. Pour les décors, au choix : une photo libre de droits (Poly Haven CC0, licences Unsplash ou Pexels ; ni personne ni marque ; source notée dans `sources.md`), souvent plus crédible, ou une 3D Blender si elle tient vraiment le plein écran.
 
+## Règle n° 2 bis : les transitions, à la milliseconde
+
+> « Les transitions, la manière de faire n'était pas bonne du tout. Il faut découper milliseconde par milliseconde. En général tu te trompes, ou alors les trucs n'apparaissent pas de la même manière que dans les vidéos qu'eux font. »
+
+**Lire `TRANSITIONS.md` en entier avant d'en coder une.** Les gestes y sont mesurés image par image sur les références ; `kit/src/kit/Transitions.tsx` les fournit, `kit/src/videos/DemoTransitions.tsx` les montre. Trois lois :
+
+1. **Ce qui entre commence avant que ce qui sort ait fini** (100 à 200 ms de recouvrement). Jamais d'écran vide entre deux idées.
+2. **Un objet fait le pont** : le nombre devient pilule, l'icône devient panneau, le mot s'ouvre en carte.
+3. **Une coupe tombe au pic de vitesse**, et le plan suivant arrive avec le même élan.
+
+Aucun fondu enchaîné simple, aucune apparition « opacité + 20 px vers le haut » identique partout, aucun arrêt complet de la caméra. Chaque transition se vérifie avec `outils/cote-a-cote.py` contre une transition de même nature de la référence, une image toutes les 17 ou 33 ms : au même instant, même part du chemin faite, même flou.
+
 ## Règle n° 3 : le texte
 
 - Vouvoiement, français, phrases complètes avec leur point. Court : un titre se lit en une seconde et demie.
@@ -75,9 +87,9 @@ Aucun fichier de la référence dans la vidéo ni dans le dépôt : ni image, ni
 
 ## Le dossier
 
-- `kit/` : projet Remotion. `src/kit/` : `theme` (chartes, `useF`, `Plan`), `Mots`, `Objets` (Tuile, Ecrin, Badge, Pilule, Morph, Bulle, Curseur, Rouleau), `Scene` (Camera, Poussee, Paysage, Papier, Touches, Tache, Grain), `Logiciel` (Fenetre, ListeAgents, Reseau, TableauDeBord). `src/videos/Demo.tsx` montre chaque pièce en situation. Le kit est une base : le corriger et l'étendre dès que la référence montre mieux.
-- `kit/public/decor/` : paysages vides, prêts à recevoir nos scènes : `calme` (une butte, grand ciel), `nuages` (deux versants, gros nuages), `collines` (net et tramé), `mer` (couchant). Ciel et sol séparés. Recettes dans `decor/decor.py`, à recadrer, à éclairer autrement, à meubler. S'il en manque un : `git fetch origin claude/elegant-goodall-b8go28 && git checkout FETCH_HEAD -- outils/videos-lancement/kit/public/decor`.
-- `outils/` : `references.sh` (télécharge et découpe les références), `images.sh` (images isolées), `comparer.py` (planches référence/rendu), `rendre.sh` (rendu complet + son), `son.py` et `son-exemple.json`.
+- `kit/` : projet Remotion. `src/kit/` : `theme` (chartes, `useF`, `Plan`), `Mots`, `Objets` (Tuile, Ecrin, Badge, Pilule, Morph, Bulle, Curseur, Rouleau), `Scene` (Camera, Poussee, Paysage, Papier, Touches, Tache, Grain), `Logiciel` (Fenetre, ListeAgents, Reseau, TableauDeBord), `Transitions` (CoupeEnVitesse, MotQuiSOuvre, Naissance, Iris, Chute, RelaisFlou, MiseAuPoint, AutourDe, ClicQuiOuvre, FlouMouvement, Derive). `src/videos/Demo.tsx` et `DemoTransitions.tsx` montrent chaque pièce en situation. Le kit est une base : le corriger et l'étendre dès que la référence montre mieux.
+- `kit/public/decor/` : paysages vides, prêts à recevoir nos scènes : `calme` (une butte, grand ciel), `nuages` (deux versants, gros nuages), `collines` (à employer tramé ou flou : en net, les fleurs font image de synthèse), `mer` (couchant). Ciel et sol séparés. Recettes dans `decor/decor.py`, à recadrer, à éclairer autrement, à meubler. S'il en manque un : `git fetch origin claude/elegant-goodall-b8go28 && git checkout FETCH_HEAD -- outils/videos-lancement/kit/public/decor`.
+- `outils/` : `references.sh` (télécharge et découpe les références), `images.sh` (images isolées), `comparer.py` (planches référence/rendu), `transition.sh` (déplie une transition image par image), `cote-a-cote.py` (leur transition au-dessus de la nôtre, même horloge), `rendre.sh` (rendu complet + son), `son.py` et `son-exemple.json`.
 
 **60 images par seconde**, comme les références. Dans le code tout se règle en base 30 : `useF()` à la place de `useCurrentFrame()`, `<Plan de duree>` à la place de `<Sequence>`. La composition se déclare avec `fps={60}` et le double d'images.
 
@@ -86,7 +98,7 @@ Aucun fichier de la référence dans la vidéo ni dans le dépôt : ni image, ni
 1. `cd kit && npm ci` (1 min). En parallèle : `bash outils/references.sh ~/ref N` (30 s). Pour modeler un décor : `cd decor && bash installer.sh`, puis `python3 polyhaven.py ciel kloofendal_48d_partly_cloudy_puresky objets 4k`, puis `venv/bin/python decor.py <scene> rendus --essai` (10 s) avant le plein format (2 à 5 min, en arrière-plan).
 2. **Étudier** : toute la vidéo en planches, puis les meilleurs moments à 10 images par seconde. Écrire dans `etudes/N.md` ce qu'on en retient : gestes, composants (contenu, tailles, rayons, ombres), rythme, transitions, et les idées qu'on reprend.
 3. **Écrire notre découpage** dans `decoupages/N.md` : l'histoire du script, plan par plan, avec pour chaque plan le cadrage, ce qui bouge, l'objet qui passe au plan suivant. Le relire contre le tableau « Claude Code » : tout plan « titre en haut, bloc au milieu » se réinvente.
-4. **Construire** un fichier par plan dans `kit/src/videos/omega-N/`, la vidéo dans `kit/src/videos/OmegaN.tsx`, sa composition dans `Root.tsx`. Poser `<AvecCharte charte="refN">` une fois autour de tout. Puis **confronter le niveau** : `images.sh` sur chaque plan et le milieu de chaque transition, planche à côté d'images de la référence du même genre (une carte contre une carte, une phrase contre une phrase), **en grand**. Question : si les deux images étaient dans la même vidéo, laquelle semblerait moins finie ? Corriger, recommencer, trois tours au moins. Vérifier aussi : aucun texte coupé, aucun chevauchement, accents et apostrophes corrects.
+4. **Construire** un fichier par plan dans `kit/src/videos/omega-N/`, la vidéo dans `kit/src/videos/OmegaN.tsx`, sa composition dans `Root.tsx`. Poser `<AvecCharte charte="refN">` une fois autour de tout. Puis **confronter le niveau** : `images.sh` sur chaque plan et le milieu de chaque transition, planche à côté d'images de la référence du même genre (une carte contre une carte, une phrase contre une phrase), **en grand**. Question : si les deux images étaient dans la même vidéo, laquelle semblerait moins finie ? Corriger, recommencer, trois tours au moins. **Chaque transition** passe en plus au `cote-a-cote.py`. Vérifier aussi : aucun texte coupé, aucun chevauchement, accents et apostrophes corrects.
 5. **Son** : relever le tempo de la référence, composer le nôtre, écrire `son/N.json`, produire le `.wav`. −14 LUFS, crête sous −1 dB. Pas de voix.
 6. **Rendre** avec `rendre.sh` en arrière-plan. Extraire ensuite des images du fichier final, une par demi-seconde, et les regarder toutes. Corriger, ne refaire que les tronçons touchés.
 7. **Livrer** dans `livraisons/` : `omega-N-<sujet>-v1.mp4` (1920×1080, 60 i/s, 25 Mo au plus), `omega-N-<sujet>-comparaison-v1.jpg` (une dizaine de nos plans, à côté d'un plan de même nature de la référence), `omega-N-<sujet>-affiche.webp`. Les envoyer aussi avec `SendUserFile`.
