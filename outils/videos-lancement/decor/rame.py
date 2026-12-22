@@ -16,7 +16,7 @@ import bureau as B
 from bureau import lin, uni, boite, texture, tasse, ASSETS, ICI
 TOP = B.TOP
 
-def encre(mot, w, h, k, corps=.056):
+def encre(mot, w, h, k, corps=.056, teinte="#0b0908"):
     """matière de la tranche : couleur de chaque feuille, multipliée par le mot imprimé face caméra"""
     from PIL import Image, ImageDraw, ImageFont
     L = 2400; H = int(L * h / w); im = Image.new("L", (L, H), 255); g = ImageDraw.Draw(im); F = ImageFont.truetype(str(ASSETS / "titre.ttf"), int(corps / w * L))
@@ -32,15 +32,15 @@ def encre(mot, w, h, k, corps=.056):
     ge = n.new("ShaderNodeNewGeometry"); sn = n.new("ShaderNodeSeparateXYZ"); l.new(ge.outputs["Normal"], sn.inputs[0]); lt = n.new("ShaderNodeMath"); lt.operation = "LESS_THAN"; lt.inputs[1].default_value = -.6; l.new(sn.outputs["Y"], lt.inputs[0])
     inv = n.new("ShaderNodeMath"); inv.operation = "SUBTRACT"; inv.inputs[0].default_value = 1; l.new(i.outputs[0], inv.inputs[1]); no = n.new("ShaderNodeTexNoise"); no.inputs["Scale"].default_value = 900; mr = n.new("ShaderNodeMapRange"); mr.inputs[1].default_value = .3; mr.inputs[2].default_value = .55; mr.inputs[3].default_value = .93; mr.inputs[4].default_value = 1; l.new(tc.outputs["Object"], no.inputs["Vector"]); l.new(no.outputs[0], mr.inputs[0])
     a1 = n.new("ShaderNodeMath"); a1.operation = "MULTIPLY"; l.new(inv.outputs[0], a1.inputs[0]); l.new(lt.outputs[0], a1.inputs[1]); a2 = n.new("ShaderNodeMath"); a2.operation = "MULTIPLY"; l.new(a1.outputs[0], a2.inputs[0]); l.new(mr.outputs[0], a2.inputs[1])
-    mx = n.new("ShaderNodeMix"); mx.data_type = "RGBA"; l.new(a2.outputs[0], mx.inputs[0]); l.new(src, mx.inputs[6]); mx.inputs[7].default_value = (*lin("#0b0908"), 1); l.new(mx.outputs[2], b.inputs["Base Color"]); return m
+    mx = n.new("ShaderNodeMix"); mx.data_type = "RGBA"; l.new(a2.outputs[0], mx.inputs[0]); l.new(src, mx.inputs[6]); mx.inputs[7].default_value = (*lin(teinte), 1); l.new(mx.outputs[2], b.inputs["Base Color"]); return m
 
-def rame(x, y, z, haut, w, h, rot, graine, mat, desordre=.7, chemises=.0, onglets=False, fin=1.0):
+def rame(x, y, z, haut, w, h, rot, graine, mat, desordre=.7, chemises=.0, onglets=False, fin=1.0, clair=.84):
     """une rame : des feuilles par petites liasses, tranches un peu décalées. Rend (objet, hauteur)"""
     r = np.random.default_rng(graine); co = []; fa = []; cl = []; zz = 0; b = 0; dx = dy = 0; an = 0
     chem = [lin(c) for c in ("#c9a15a", "#b4452f", "#5d6b78", "#d8c08a")]
     while zz < haut:
         dx += r.normal(0, .00035) * desordre; dy += r.normal(0, .00035) * desordre; an += r.normal(0, .0012) * desordre; dx *= .96; dy *= .96; an *= .97
-        e = r.uniform(.0004, .0017) * fin; t = r.uniform(.84, .99) if fin > .5 else r.uniform(.80, 1.0) * (.93 + .07 * math.sin(zz * 900)); c = np.array([1, .985, .955]) * lin("#f7f4ec") * t; W, H_ = w, h; u, v, q = r.normal(0, .0011) * desordre, r.normal(0, .0011) * desordre, r.normal(0, .004) * desordre
+        e = r.uniform(.0004, .0017) * fin; t = r.uniform(clair, .99) if fin > .5 else r.uniform(.80, 1.0) * (.93 + .07 * math.sin(zz * 900)); c = np.array([1, .985, .955]) * lin("#f7f4ec") * t; W, H_ = w, h; u, v, q = r.normal(0, .0011) * desordre, r.normal(0, .0011) * desordre, r.normal(0, .004) * desordre
         if r.random() < chemises: c = chem[r.integers(4)]; W, H_ = w * 1.03, h * 1.03; e = .0011
         elif r.random() < .05: q *= 4; u *= 5; v *= 3.5
         elif r.random() < .05: c = lin("#ecdfbd") * t
@@ -62,24 +62,24 @@ def page_carnet(nom, lignes):
         for (x, y, t) in lignes: q = Image.new("L", (1000, 420), 0); ImageDraw.Draw(q).text((20, 270), t, fill=255, font=F, anchor="ls", stroke_width=4); q = q.resize((1000, int(420 * ET)), Image.LANCZOS); im.paste((9, 11, 30), (x - 20, y - int(270 * ET)), q)
     p = ASSETS / "pages" / f"{nom}.png"; p.parent.mkdir(exist_ok=True); im.save(p); m = bpy.data.materials.new(nom); m.use_nodes = True; n = m.node_tree.nodes; i = n.new("ShaderNodeTexImage"); i.image = bpy.data.images.load(str(p)); m.node_tree.links.new(i.outputs[0], n["Principled BSDF"].inputs["Base Color"]); n["Principled BSDF"].inputs["Roughness"].default_value = .75; return m
 
-def carnet(x, y, z, rot, mat, w=.30, h=.21):
+def carnet(x, y, z, rot, mat, w=.30, h=.21, couv="#7a1c1c", bord=.008, tranche="#ece6d6"):
     """carnet ouvert : couverture rouge sombre, deux blocs de pages bombés, signet"""
-    g = bpy.data.objects.new("carnet", None); bpy.context.collection.objects.link(g); boite(0, 0, 0, w + .008, h + .008, .0035, uni("#7a1c1c", .5), parent=g, arr=.0015)
+    g = bpy.data.objects.new("carnet", None); bpy.context.collection.objects.link(g); boite(0, 0, 0, w + bord, h + bord, .0035, uni(couv, .5), parent=g, arr=.0015)
     nx, ny = 81, 6; X = np.linspace(-1, 1, nx); b = np.abs(X); Z = .004 + .0125 * (np.clip(b / .16, 0, 1) ** .55) * (1 - .32 * b ** 1.6); Y = np.linspace(-.5, .5, ny); co = [(X[i] * w / 2, v * h, Z[i]) for v in Y for i in range(nx)]
     f = [(j * nx + i, j * nx + i + 1, (j + 1) * nx + i + 1, (j + 1) * nx + i) for j in range(ny - 1) for i in range(nx - 1)]; me = bpy.data.meshes.new("pages"); me.from_pydata(co, [], f); uv = me.uv_layers.new()
     for lo in me.loops: a = co[lo.vertex_index]; uv.data[lo.index].uv = (a[0] / w + .5, a[1] / h + .5)
     for p in me.polygons: p.use_smooth = True
     me.materials.append(mat); o = bpy.data.objects.new("pages", me); bpy.context.collection.objects.link(o); o.parent = g; B.range_(o)
     # tranches : une vingtaine de feuilles par côté
-    tr = uni("#ece6d6", .85)
+    tr = uni(tranche, .85)
     for s in (-1, 1):
         n2 = 11
         for k in range(n2):
             t = (k + .5) / n2; me2 = bpy.data.meshes.new("t"); q = [(X[i] * w / 2 * (1 - .0012 * k / n2 * 4), v * (h - .0008 * (k % 3)), .0035 + (Z[i] - .0036) * t) for v in (-.5, .5) for i in range(nx) if X[i] * s >= 0]; m_ = len(q) // 2; me2.from_pydata(q, [], [(i, i + 1, m_ + i + 1, m_ + i) for i in range(m_ - 1)]); me2.materials.append(tr); o2 = bpy.data.objects.new("t", me2); bpy.context.collection.objects.link(o2); o2.parent = g; B.range_(o2)
     boite(.004, -h * .5 - .012, .001, .006, .05, .0006, uni("#c22a22", .5), rot=(0, 0, 7), parent=g, arr=0); g.location = (x, y, z); g.rotation_euler = (0, 0, math.radians(rot)); return g
 
-def stylo(x, y, z, rot, lg=.142):
-    g = bpy.data.objects.new("stylo", None); bpy.context.collection.objects.link(g); prof = [(0, 0), (.0008, .001), (.0032, .014), (.0042, .022), (.0046, .05), (.0046, .092), (.0049, .0925), (.0049, .137), (.0040, .142), (0, .1425)]; n = 32; co = [(p[1] - lg / 2, p[0] * math.cos(a), p[0] * math.sin(a)) for p in prof for a in np.linspace(0, 2 * math.pi, n, endpoint=False)]; mats = [uni("#c9a86a", .22, metal=1)] * 3 + [uni("#141417", .18)] * 3 + [uni("#c9a86a", .22, metal=1)] + [uni("#141417", .18)] * 2
+def stylo(x, y, z, rot, lg=.142, fut="#141417"):
+    g = bpy.data.objects.new("stylo", None); bpy.context.collection.objects.link(g); prof = [(0, 0), (.0008, .001), (.0032, .014), (.0042, .022), (.0046, .05), (.0046, .092), (.0049, .0925), (.0049, .137), (.0040, .142), (0, .1425)]; n = 32; co = [(p[1] - lg / 2, p[0] * math.cos(a), p[0] * math.sin(a)) for p in prof for a in np.linspace(0, 2 * math.pi, n, endpoint=False)]; mats = [uni("#c9a86a", .22, metal=1)] * 3 + [uni(fut, .18)] * 3 + [uni("#c9a86a", .22, metal=1)] + [uni(fut, .18)] * 2
     for i in range(len(prof) - 1):
         me = bpy.data.meshes.new("s"); me.from_pydata(co[i * n:(i + 2) * n], [], [(j, (j + 1) % n, n + (j + 1) % n, n + j) for j in range(n)]); me.materials.append(mats[i])
         for p in me.polygons: p.use_smooth = True

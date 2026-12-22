@@ -1,0 +1,53 @@
+<!doctype html><meta charset="utf-8">
+<!-- Ce qui est imprimé sur les feuilles de la vidéo 3 : quelques mots, la vraie matière, rien d'autre. A4 couché : 3400 × 2100, étroit exprès, la caméra plongeante tasse la hauteur de 15 %. Rendu par decor/cadres/pages.mjs. -->
+<style>
+@font-face{font-family:Titre;src:url(../../kit/public/polices/Inter.woff2);font-weight:100 900}
+@font-face{font-family:Main;src:url(../objets/main.ttf)}
+*{margin:0;box-sizing:border-box}
+body{background:#888;font-family:Titre;color:#17171a;font-feature-settings:"tnum","ss01","cv11"}
+section{position:relative;width:3400px;height:2100px;background:#fdfcfa;overflow:hidden;margin-bottom:40px;letter-spacing:-.03em}
+section>*{position:absolute;white-space:nowrap;line-height:1}
+.nom{font-size:206px;font-weight:600}.gris{color:#77716c;font-weight:450}.nb{font-size:244px;font-weight:600;letter-spacing:-.038em}
+.ct{font-size:.62em;color:#5f5a56;font-weight:500}
+/* le trait de surligneur : une matière, pas un rectangle */
+.trait{background:linear-gradient(90deg,#ffc49ecc,#ffcbabb8 18%,#ffc7a4bd 70%,#ffbd95d0);mix-blend-mode:multiply;filter:url(#feutre)}
+</style>
+<svg width="0" height="0" style="position:absolute"><filter id="feutre" x="-3%" y="-8%" width="106%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".0014 .011" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="40" xChannelSelector="R" yChannelSelector="A"/></filter></svg>
+<section id="facture">
+  <div class="nom" style="left:190px;top:210px">Sté Électra</div>
+  <div class="gris" style="right:190px;top:240px;font-size:150px">Facture 8841</div>
+  <div style="left:190px;right:190px;top:1390px;height:6px;background:#d6cfc7"></div>
+  <div class="trait" style="right:120px;top:1552px;width:1500px;height:372px;border-radius:64px 40px 56px 70px"></div>
+  <div class="gris" style="left:190px;top:1650px;font-size:190px">Total</div>
+  <div class="nb" style="right:190px;top:1618px">1 032<span class="ct">,48 €</span></div>
+</section>
+<!-- la facture rapprochée : le trait descend jusqu'au bord, il continue sur le relevé -->
+<section id="facture2">
+  <div style="left:190px;right:190px;top:1390px;height:6px;background:#d6cfc7"></div>
+  <div class="trait" style="right:120px;top:1552px;width:1690px;height:700px;border-radius:64px 40px 0 0"></div>
+  <div class="gris" style="left:190px;top:1690px;font-size:190px">Total</div>
+  <div class="nb" style="right:190px;top:1660px">1 032<span class="ct">,48 €</span></div>
+</section>
+<section id="releve">
+  <div class="trait" style="right:120px;top:-80px;width:1690px;height:664px;border-radius:0 0 56px 70px"></div>
+  <div class="nom" style="font-size:180px;left:190px;top:298px">Sté Électra</div><div class="nb" style="font-size:212px;right:190px;top:284px">− 1 032<span class="ct">,48 €</span></div>
+  <div style="left:190px;right:190px;top:724px;height:6px;background:#ddd6ce"></div>
+  <div class="nom" style="font-size:180px;left:190px;top:948px">Atelier Bertin</div><div class="nb" style="font-size:212px;right:190px;top:932px">+ 1 240<span class="ct">,00 €</span></div>
+  <div style="left:190px;right:190px;top:1344px;height:6px;background:#ddd6ce"></div>
+  <div class="nom" style="font-size:180px;left:190px;top:1568px">Lemaire SAS</div><div class="nb" style="font-size:212px;right:190px;top:1552px">+ 684<span class="ct">,00 €</span></div>
+</section>
+<section id="lettre">
+  <div class="nom" style="left:190px;top:200px">Atelier Bertin</div>
+  <div style="left:190px;top:640px;font-size:190px;font-weight:450;line-height:1.36;color:#33302f;white-space:normal;width:2500px;letter-spacing:-.036em">Voici notre<br>proposition pour<br>vos 40 prises.</div>
+  <svg style="right:130px;bottom:110px" width="1130" height="474" viewBox="0 0 1240 520" fill="none" stroke="#1d2c6b" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="21" d="M36 392C120 250 214 66 262 78c44 12-52 214-70 318-8 46 14 48 40 14 48-62 84-176 126-190 34-10 2 92 18 112 18 22 60-66 92-70 30-2 12 62 34 70 30 12 62-74 98-76 32 0 4 74 34 80 38 8 74-150 112-222 20-38 46-34 32 10-24 78-74 162-62 208 10 34 62-10 104-44 24-18 44-22 40 4-4 24 6 34 32 26 72-22 150-60 252-66"/>
+    <path stroke-width="16" d="M150 470C420 430 760 412 1130 420"/></svg>
+</section>
+<section id="onglet" style="width:900px;height:330px;background:#f6ad45"><div style="left:0;width:900px;text-align:center;top:84px;font-size:166px;font-weight:600;color:#4a2a05">Proposée</div></section>
+<section id="chemise" style="background:#f3b998"><div class="nom" style="left:230px;top:230px;color:#3a1f12;font-size:236px">Atelier Bertin</div></section>
+<section id="carnet" style="width:3400px;height:2100px;background:#fdfbf6;font-family:Main;letter-spacing:0;color:#20264a">
+  <div style="inset:0;background:repeating-linear-gradient(180deg,transparent 0 139px,#e6e1d6 139px 142px);top:210px"></div>
+  <div style="left:230px;top:350px;font-size:334px;-webkit-text-stroke:1px #14182f">Conseiller.</div>
+  <div style="left:230px;top:850px;font-size:334px;-webkit-text-stroke:1px #14182f">Vendre.</div>
+  <div style="left:230px;top:1350px;font-size:334px;-webkit-text-stroke:1px #14182f">Décider.</div>
+</section>
