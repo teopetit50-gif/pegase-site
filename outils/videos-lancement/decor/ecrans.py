@@ -48,7 +48,7 @@ if QUOI == "portable":
     for z in (.10, .40): b(-.62, 1.50, z, .92, .26, .022, etag)
     rng = np.random.default_rng(4); x = -1.04
     while x < -.34: e_, h_ = rng.uniform(.018, .042), rng.uniform(.13, .22); [b(x, 1.50, .111 + h_ / 2, e_, .16, h_, D.uni(["#7a4a30", "#a86a42", "#3f3a36", "#8c5a3a", "#5a3324"][rng.integers(5)], .8))]; x += e_ + (.12 if rng.random() < .10 else .002)
-    objet("potted_plant_04", -.86, 1.48, .411, 0, 1.0); objet("potted_plant_02", .52, .72, 0, 30, .95); portable(0, 0, 0, -7, "ecran-banque", 1.15, -15)
+    objet("potted_plant_04", -.86, 1.48, .411, 0, 1.0); objet("potted_plant_02", .52, .72, 0, 30, .95); portable(0, 0, 0, -7, "ecran-article", 1.15, -15)
     for p, r, f in (((-.42, 1.40, .475), .055, 26), ((.30, 1.45, .40), .070, 24)):
         bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=p); o = bpy.context.object; o.data.materials.append(D.uni("#ffdcae", .5, f * .22)); bpy.ops.object.shade_smooth(); s = bpy.data.lights.new("l", "POINT"); s.energy = f * .55; s.shadow_soft_size = r * 1.1; s.color = lin("#ffb06a"); q = bpy.data.objects.new("l", s); OBJ.link(q); q.location = p; o.visible_shadow = False
     aire((-.9, .5, .75), (0, 0, .1), .5, .4, 13, "#ffb07a"); aire((.9, .3, .6), (0, 0, .1), .3, .5, 8, "#ff9a60"); aire((0, -.8, .9), (0, 0, .1), .8, .4, 2.0, "#ffd2ac"); camera((.10, -.66, .235), (.0, .06, .122), 50, (0, .10, .12), 4.2); L, H = 1836, 1032
