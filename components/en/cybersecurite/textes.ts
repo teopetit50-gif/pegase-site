@@ -126,8 +126,8 @@ export const INCIDENT = {
   pastille: "04 — If there is an attack",
   titre: "No system is impossible to hack.",
   suite: "You will be told within 24 hours.",
-  chiffre: "24 h",
-  legende: "at most to tell you, once we discover a breach of your data",
+  delai: "Within 24 h",
+  legende: "The clock starts when we discover a breach of your data.",
   etapes: [
     { titre: "You are told.", texte: "By email, at your company's contact address." },
     { titre: "You know what is affected.", texte: "The data and people involved, the likely consequences, the steps taken." },

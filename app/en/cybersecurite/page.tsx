@@ -10,8 +10,8 @@ import Appel from "@/components/charte/Appel";
 import Bouton from "@/components/charte/Bouton";
 import Faq from "@/components/charte/Faq";
 import { Scene } from "@/components/charte/Cartes";
-import { Acces, Couches } from "@/components/en/cybersecurite/Interactifs";
-import { Connexion, Ecrit, FauxRib, Incident } from "@/components/en/cybersecurite/Sections";
+import { Acces, Couches, Incident } from "@/components/en/cybersecurite/Interactifs";
+import { Connexion, Ecrit, FauxRib } from "@/components/en/cybersecurite/Sections";
 import {
   APPEL,
   CHEMIN,

@@ -8,8 +8,8 @@ import Appel from "@/components/charte/Appel";
 import Bouton from "@/components/charte/Bouton";
 import Faq from "@/components/charte/Faq";
 import { Scene } from "@/components/charte/Cartes";
-import { Acces, Couches } from "@/components/cybersecurite/Interactifs";
-import { Connexion, Ecrit, FauxRib, Incident } from "@/components/cybersecurite/Sections";
+import { Acces, Couches, Incident } from "@/components/cybersecurite/Interactifs";
+import { Connexion, Ecrit, FauxRib } from "@/components/cybersecurite/Sections";
 import {
   APPEL,
   CHEMIN,

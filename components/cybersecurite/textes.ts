@@ -124,8 +124,8 @@ export const INCIDENT = {
   pastille: "04 — En cas d'attaque",
   titre: "Aucun système n'est impossible à pirater.",
   suite: "Vous serez prévenu sous 24 heures.",
-  chiffre: "24 h",
-  legende: "au plus pour vous prévenir, dès que nous découvrons une violation de vos données",
+  delai: "24 h au plus",
+  legende: "Le délai part du moment où nous découvrons une violation de vos données.",
   etapes: [
     { titre: "Vous êtes prévenu.", texte: "Par e-mail, à l'adresse de contact de votre entreprise." },
     { titre: "Vous savez ce qui est touché.", texte: "Les données et les personnes concernées, les conséquences probables, les mesures prises." },

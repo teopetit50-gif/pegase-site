@@ -3,12 +3,11 @@
 /* /cybersecurite — une forme par section (22/12/2026), sans état :
      Connexion  les quatre temps d'une connexion, reliés par un fil
      FauxRib    la fiche et la facture côte à côte, le paiement arrêté
-     Incident   la section sombre, le cadran de 24 heures
      Ecrit      les engagements en lignes, chacun relié à sa clause
    Styles : app/cybersecurite/cybersecurite.css (préfixe `cy-`). */
 
 import Link from "next/link";
-import { CONNEXION, CONTRAT, ECRIT, FRAUDE, INCIDENT } from "@/components/en/cybersecurite/textes";
+import { CONNEXION, CONTRAT, ECRIT, FRAUDE } from "@/components/en/cybersecurite/textes";
 
 function Coche() {
   return (
@@ -139,48 +138,6 @@ export function FauxRib() {
           <span>{FRAUDE.consigne}</span>
         </p>
       </div>
-    </div>
-  );
-}
-
-/* ─── 04 · les vingt-quatre heures ──────────────────────────────────── */
-
-/* le cadran passe du bleu clair au bleu franc, comme le ruban de l'accueil */
-const DEBUT = [154, 220, 247];
-const FIN = [47, 123, 255];
-const teinteHeure = (i: number) =>
-  "#" + DEBUT.map((d, c) => Math.round(d + ((FIN[c] - d) * i) / 23).toString(16).padStart(2, "0")).join("");
-
-export function Incident() {
-  return (
-    <div className="cy-incident">
-      <div className="cy-cadran">
-        <svg viewBox="0 0 320 320" aria-hidden="true" focusable="false">
-          {Array.from({ length: 24 }, (_, i) => (
-            <line
-              key={i}
-              x1="160"
-              y1="8"
-              x2="160"
-              y2={i % 6 === 0 ? 34 : 24}
-              transform={`rotate(${i * 15} 160 160)`}
-              style={{ stroke: teinteHeure(i) }}
-            />
-          ))}
-        </svg>
-        <p>
-          <strong>{INCIDENT.chiffre}</strong>
-          <span>{INCIDENT.legende}</span>
-        </p>
-      </div>
-      <ol>
-        {INCIDENT.etapes.map((e) => (
-          <li key={e.titre}>
-            <h3>{e.titre}</h3>
-            <p>{e.texte}</p>
-          </li>
-        ))}
-      </ol>
     </div>
   );
 }
