@@ -198,32 +198,56 @@ def bati_mer(s):
     for i in range(4): boite(0, .12 + i * .12, .42, 2.45, .1, .035, r, parent=g)
     for x in (-1.24, 1.24): boite(x, .3, .64, .07, .55, .045, r, parent=g)
 
+def confetti(nom, P, taille, mat, rng, aplati=1.0):
+    """Un nuage de petits triangles orientés au hasard : feuillage, gravier, herbe qui accroche la lumière."""
+    n = len(P); A = rng.normal(size=(n, 3)); A /= np.linalg.norm(A, axis=1)[:, None]; B = np.cross(A, rng.normal(size=(n, 3))); B /= np.linalg.norm(B, axis=1)[:, None]
+    A[:, 2] *= aplati; B[:, 2] *= aplati; t = np.asarray(taille).reshape(-1, 1)
+    V = np.stack([P + A * t, P - A * t * .5 + B * t * .8, P - A * t * .5 - B * t * .8], 1).reshape(-1, 3)
+    me = bpy.data.meshes.new(nom); me.from_pydata(V.tolist(), [], np.arange(3 * n).reshape(-1, 3).tolist()); me.materials.append(mat)
+    o = bpy.data.objects.new(nom, me); bpy.context.collection.objects.link(o); return o
+
+def plaque(cote, rayon, ep, y, mat):
+    """Carré posé sur la pointe, coins arrondis, face vers la caméra (−y)."""
+    q = cote / 2 - rayon; pts = [(cx * q + rayon * math.cos(a), cz * q + rayon * math.sin(a)) for k, (cx, cz) in enumerate(((1, 1), (-1, 1), (-1, -1), (1, -1))) for a in np.linspace(k * math.pi / 2, (k + 1) * math.pi / 2, 12)]
+    c = math.sqrt(.5); pts = [((x - z) * c, (x + z) * c) for x, z in pts]; n = len(pts)
+    me = bpy.data.meshes.new("plaque"); me.from_pydata([(x, y - ep / 2, z) for x, z in pts] + [(x, y + ep / 2, z) for x, z in pts], [], [list(range(n)), list(range(2 * n - 1, n - 1, -1))] + [[i, i + n, (i + 1) % n + n, (i + 1) % n] for i in range(n)]); me.materials.append(mat)
+    o = bpy.data.objects.new("plaque", me); bpy.context.collection.objects.link(o); return o
+
 def bati_panneaux(s):
     from mathutils import Matrix
-    noir = uni("#0b0b0c", .5); jaune = uni("#f0b400", .8); poteau = uni("#b9bcc0", .5, metal=.6)
-    fonte = bpy.data.fonts.load(s["fonte"]) if s.get("fonte") else None
-    for x, sens, lignes in s["panneaux"]:
-        g = groupe(x, 0, 0, 0, 1); boite(0, .05, .6, .1, .05, 2.6, poteau, parent=g)
-        boite(0, 0, 1.95, 1.3, .03, 1.3, jaune, ry=45, parent=g, arr=.09); 
-        for a in (0, 90, 180, 270):
-            o = boite(0, 0, 0, 1.12, .012, .03, noir, arr=.004); o.matrix_world = Matrix.Translation((x, -.02, 1.95)) @ Matrix.Rotation(math.radians(45 + a), 4, "Y") @ Matrix.Translation((0, 0, .58))
-        boite(x + sens * .03, -.03, 2.3, .52, .012, .075, noir, arr=0)
-        me = bpy.data.meshes.new("fl"); k = sens; me.from_pydata([(k * .5, 0, 0), (k * .24, 0, .15), (k * .24, 0, -.15)], [], [(0, 1, 2)]); fo = bpy.data.objects.new("fl", me); fo.data.materials.append(noir); fo.location = (x, -.04, 2.3); bpy.context.collection.objects.link(fo)
-        for i, (t, taille) in enumerate(lignes):
-            cu = bpy.data.curves.new("txt", "FONT"); cu.body = t; cu.size = taille; cu.align_x = "CENTER"; cu.align_y = "CENTER"; cu.extrude = .004
+    rng = np.random.default_rng(4); noir = uni("#0b0b0c", .5); jaune = uni("#f2bc1c", .75); poteau = uni("#c9ccd0", .5, metal=.3)
+    fonte = bpy.data.fonts.load(s["fonte"]) if s.get("fonte") else None; SOL = -1.6
+    for x, z, sens, penche, lignes in s["panneaux"]:
+        M = Matrix.Translation((x, 0, z)) @ Matrix.Rotation(math.radians(penche), 4, "Y"); g = []
+        g.append(boite(0, .05, -1.4, .15, .04, 2.4, poteau)); g.append(plaque(1.0, .13, .03, .012, noir)); g.append(plaque(.945, .105, .03, 0, jaune))
+        g.append(boite(-sens * .06, -.02, .24, .44, .008, .085, noir, arr=0)); me = bpy.data.meshes.new("fl"); k = sens
+        me.from_pydata([(k * .33, -.022, .24), (k * .13, -.022, .335), (k * .13, -.022, .145)], [], [(0, 1, 2)]); me.materials.append(noir); fo = bpy.data.objects.new("fl", me); bpy.context.collection.objects.link(fo); g.append(fo)
+        for zl, t, taille in lignes:
+            cu = bpy.data.curves.new("txt", "FONT"); cu.body = t; cu.size = taille; cu.align_x = "CENTER"; cu.align_y = "CENTER"; cu.extrude = .002; cu.offset = .004
             if fonte: cu.font = fonte
-            o = bpy.data.objects.new("txt", cu); o.data.materials.append(noir); o.location = (x, -.035, 1.98 - i * .25); o.rotation_euler = (math.pi / 2, 0, 0); bpy.context.collection.objects.link(o)
-    # sol mouillé, façade éteinte, guirlandes et halo rouge au loin
-    boite(0, 20, -.72, 80, 60, .02, uni("#0a0a0c", .28), arr=0)
-    boite(5.4, 13, 2.1, 9, .1, 3.4, uni("#ffd9e2", 1, lum=.42), arr=0); boite(-7, 13, 1.1, 8, .1, 2.6, uni("#c4002a", 1, lum=.5), arr=0); boite(0, 14, 7.6, 60, .1, 7, uni("#050506", 1), arr=0)
-    rng = np.random.default_rng(4)
-    for k in range(9):  # troncs et haies en contre-jour
-        x = [-9, -4.6, -2.9, -.4, .7, 2.6, 6.1, 8.4, 10.5][k]; boite(x, 11.5 + rng.random(), 2.4, .16 + .2 * rng.random(), .2, 7, uni("#060407", 1), rz=0, ry=rng.normal(0, 3), arr=0)
-    for k in range(60): boite(rng.uniform(-13, 13), 11 + rng.random(), rng.uniform(-.6, .5), rng.uniform(.4, 1.3), .5, rng.uniform(.4, 1.2), uni("#070508", 1), ry=rng.uniform(0, 90), arr=0)
-    for k in range(70): 
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=.045, segments=8, ring_count=6, location=(-6.4 + rng.normal(0, .5) + (k % 3) * 1.1, 11, .6 + rng.random() * 3)); bpy.context.object.data.materials.append(uni("#fff4d8", 1, lum=9))
-    def lampe(x, y, z, e, c, t): L = bpy.data.lights.new("l", "AREA"); L.energy = e; L.color = lin(c); L.size = t; o = bpy.data.objects.new("l", L); o.location = (x, y, z); o.rotation_euler = (Vector((0, 0, 1.7)) - o.location).to_track_quat("-Z", "Y").to_euler(); bpy.context.collection.objects.link(o)
-    lampe(-1.5, -6, 4.6, 260, "#fff2dc", 1.2); lampe(-6, 3, 3, 420, "#ff0038", 3); lampe(7, 5, 3, 260, "#ff5a78", 3)
+            o = bpy.data.objects.new("txt", cu); o.data.materials.append(noir); o.location = (0, -.022, zl); o.rotation_euler = (math.pi / 2, 0, 0); o.scale = (.8, 1, 1); bpy.context.collection.objects.link(o); g.append(o)
+        bpy.context.view_layer.update()
+        for o in g: o.matrix_world = M @ o.matrix_world
+    # au loin : un mur clair baigné de rose, un muret, des arbustes à guirlandes, un massif, un tronc
+    mur = uni("#cdb4b6", .9); feuille = uni("#1a0c10", .7); D = 44
+    boite(13.5, D, SOL + 4.3, 27, .5, 8.6, mur, arr=0); boite(-12, D - 1, SOL + 1.8, 24, 1.2, 3.6, mur, arr=0); boite(-9.5, D - 3, SOL + .5, 13, 3, 1, mur, arr=0); boite(-7.2, D - 2, SOL + 1.5, 9, 1.4, 3, mur, arr=0)
+    for x in (4.2, 9.5, 17): boite(x, D - .4, SOL + 4.3, .35, .5, 8.6, mur, arr=0)
+    for x, h in ((-10.2, 5.6), (-7.4, 4.6), (-4.6, 4.2)):  # arbustes en pot, sur le muret
+        bz = SOL + 3; boite(x, D - 2, bz + .55, 1.1, 1.1, 1.1, uni("#b9a49c", .9), arr=.15); boite(x, D - 2, bz + h * .5, .1, .1, h, feuille, arr=0)
+        th = rng.uniform(0, 6.28, 1500); u = rng.random(1500) ** .5; C = np.array([x, D - 2, bz + 1.4 + h * .45]); P = np.stack([np.cos(th) * u * 1.15, np.sin(th) * u, rng.uniform(-1, 1, 1500) * h * .42], 1); P[:, :2] *= np.sqrt(np.clip(1 - (P[:, 2:3] / (h * .47)) ** 2, .05, 1)); confetti("ar", P + C, rng.uniform(.06, .16, 1500), feuille, rng)
+        for k in range(34):
+            q = P[rng.integers(1500)] * 1.06 + C; bpy.ops.mesh.primitive_uv_sphere_add(radius=.04, segments=8, ring_count=6, location=(q[0], D - 3.3, q[2])); bpy.context.object.data.materials.append(uni("#e9ffe6", 1, lum=5))
+    for x, l, h in ((13.5, 5.5, 4.2), (18.5, 4, 5), (8.6, 2.4, 2.2), (-19, 4, 3)):  # massifs
+        n = 9000; th = rng.uniform(0, 6.28, n); u = rng.random(n) ** .4; P = np.stack([x + np.cos(th) * u * l, D - 4 + np.sin(th) * u * 1.6, SOL + np.abs(rng.normal(0, .5, n)) * h * np.sqrt(np.clip(1 - u ** 2 * np.cos(th) ** 2, .02, 1))], 1); confetti("ma", P, rng.uniform(.08, .22, n), feuille, rng)
+    boite(-15.6, D - 9, 5, 1.5, 1.2, 18, uni("#0d0507", 1), ry=2, arr=0); boite(-14.2, D - 9, 10, .5, .5, 9, uni("#0d0507", 1), ry=24, arr=0)
+    # sol : terre sombre et herbe rase mouchetée
+    boite(0, 40, SOL - .02, 160, 110, .02, uni("#120a0d", .85), arr=0)
+    n = 150000; d = 5 + 42 * rng.random(n) ** 1.5; P = np.stack([rng.uniform(-.55, .55, n) * d * 1.1, d - 6.6, SOL + rng.random(n) * .05 + .01], 1); confetti("sol", P, d * rng.uniform(.0006, .0026, n), uni("#c4bcc4", .4), rng, .7)
+    def lampe(x, y, z, vise, e, c, t): L = bpy.data.lights.new("l", "AREA"); L.energy = e; L.color = lin(c); L.size = t; o = bpy.data.objects.new("l", L); o.location = (x, y, z); o.rotation_euler = (Vector(vise) - o.location).to_track_quat("-Z", "Y").to_euler(); bpy.context.collection.objects.link(o)
+    lampe(-.6, -6, 2.6, (0, 0, .3), 300, "#fff0d6", .8)                                 # face des panneaux
+    lampe(6.5, D - 7, SOL + .8, (5.4, D, SOL + 4.6), 1500, "#ffd9e4", 1.5)             # le point blanc
+    lampe(14, D - 14, SOL + 2, (15, D, SOL + 4), 3400, "#f0104a", 5); lampe(-9, D - 13, SOL + 2, (-9, D, SOL + 2), 2000, "#f00c40", 5)
+    lampe(-22, 14, 5, (2, 16, SOL), 1500, "#c9d6ff", 3); lampe(20, 24, 4, (0, 20, SOL), 1100, "#ff6d8c", 3)
 
 def rendre(nom, sortie, essai=False):
     s = SCENES[nom]; t0 = time.time(); bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
@@ -283,9 +307,9 @@ SCENES = {
         nuages_peints=[("#b98a72", .5, 1.3, 9, .55, 3, .06, .5), ("#6a675e", .3, .9, 7, .56, 8, .0, .4)]),
     # Réf. 5 : la route de nuit, deux panneaux jaunes. Une seule image (pas de calques).
     "panneaux": dict(
-        camera=(0, -6.6, 1.35), vise=(0, 0, 1.6), focale=44, bati=bati_panneaux, plein=True, monde=[(0, "#000000"), (1, "#0a0508")], force_ciel=.3, diaph=(6.6, .5), look="AgX - High Contrast", expo=.2,
+        camera=(0, -6.6, .7), vise=(0, 0, .7), focale=44, bati=bati_panneaux, plein=True, monde=[(0, "#000000"), (1, "#0a0508")], force_ciel=.3, diaph=(6.6, 1.6), look="AgX - High Contrast", expo=.2,
         fonte="/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
-        panneaux=[(-1.15, -1, [("GARDER", .25), ("MON LOGICIEL", .165)]), (1.15, 1, [("REMPLACER", .23), ("MON LOGICIEL", .165)])]),
+        panneaux=[(-.86, .33, -1, 1.5, [(.02, "GARDER", .27), (-.2, "MON LOGICIEL", .135)]), (.86, .36, 1, -2.5, [(.02, "REMPLACER", .235), (-.2, "MON LOGICIEL", .135)])]),
     # Collines en fleurs à perte de vue.
     "collines": dict(
         relief=lambda x, y: 5.2 * fbm(x * .05 + 3, y * .045, 2, 21) * np.clip((y + 14) / 26, .25, 1) + np.clip(y, 0, 90) * .05 + 1.9 * np.sin(x * .08 + y * .1) * np.clip((y + 6) / 30, 0, 1), camera=(0, -14, 6.2), vise=(0, 22, 5.6), focale=30, profondeur=120, ouverture=.95,
