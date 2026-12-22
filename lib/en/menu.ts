@@ -221,6 +221,8 @@ export const MENU: Rubrique[] = [
       },
     ],
   },
+  /* 22/12/2026 — au premier niveau, comme dans la barre (Teo ne la trouvait pas) */
+  { label: "Cybersecurity", href: "/en/cybersecurite" },
   { label: "Industries", href: "/metiers" },
   { label: "Pricing", href: "/en/tarifs" },
   {
@@ -230,11 +232,6 @@ export const MENU: Rubrique[] = [
         href: "/en/vos-donnees",
         label: "Where your data goes",
         texte: "Hosting, isolation and reversibility, in detail.",
-      },
-      {
-        href: "/en/cybersecurite",
-        label: "Cybersecurity",
-        texte: "Access, controls, and what we do if there is an attack.",
       },
       {
         href: "/en/reserver-un-audit",

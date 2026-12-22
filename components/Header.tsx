@@ -50,12 +50,14 @@ import HeaderEn from "@/components/en/Header";
    « ERX » ajouté le 12/12 pour que la page /erx se trouve depuis partout ;
    le 20/12, « Agents » (qui menait à /offres#catalogue) devient
    « Il analyse », sa propre page (Teo : « on ne vend pas des agents ») ;
-   le 21/12, « Formation » (/formation) entre « Il analyse » et « Métiers » */
+   le 21/12, « Formation » (/formation) entre « Il analyse » et « Métiers » ;
+   le 22/12, « Cybersécurité » (/cybersecurite) après « Formation » (Teo) */
 const LIENS_BARRE: [string, string][] = [
   ["ERX", "/erx"],
   ["Logiciel", "/offres"],
   ["Il analyse", "/il-analyse"],
   ["Formation", "/formation"],
+  ["Cybersécurité", "/cybersecurite"],
   ["Métiers", "/metiers"],
   ["Tarifs", "/tarifs"],
 ];
