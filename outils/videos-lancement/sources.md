@@ -22,5 +22,5 @@ Tout est calculé ou dessiné pour le film ; aucune photo, aucune personne, aucu
 | Film 3 : téléphone rouge, butte, herbe | modelés pour le film (`decor/accueil.py`, `decor/decor.py`) | à nous |
 | Film 3, les nuages (`decor/cumulus.py`) : ciel `kloofendal_48d_partly_cloudy_puresky` recadré, étalonné, tramé | Poly Haven | CC0 |
 | Film 3 : fenêtres, cartes, page de contact, courbes | dessinés pour le film (`kit/src/videos/Demandes.tsx`) ; textes et chiffres de la démonstration publiée | à nous |
-| Film 3 : titres et cartes | Geist, Geist Mono, Fira Sans, Fira Mono | SIL OFL |
+| Film 3 : titres, cartes et légendes | Geist, Geist Mono | SIL OFL |
 | Musique et bruits | synthétisés (`outils/son.py`, `son/3.py`), aucun échantillon | à nous |
