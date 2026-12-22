@@ -38,7 +38,7 @@ def monter(src):
     film(A + soixante(o, "ouverture", 81, 236), ICI / "mur-ouverture.mp4"); film(soixante(f, "fin", 0, 160), ICI / "mur-fin.mp4")
 def poser():
     for n in ("ouverture", "fin"):
-        d = KIT / n; d.mkdir(parents=True, exist_ok=True); r = subprocess.Popen(["ffmpeg", "-v", "error", "-i", str(ICI / f"mur-{n}.mp4"), "-vf", "scale=in_color_matrix=bt709", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE); k = 0
+        d = KIT / n; d.mkdir(parents=True, exist_ok=True); [q.unlink() for q in d.glob("*.webp")]; r = subprocess.Popen(["ffmpeg", "-v", "error", "-i", str(ICI / f"mur-{n}.mp4"), "-vf", "scale=in_color_matrix=bt709", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE); k = 0
         while len(b := r.stdout.read(L * H * 3)) == L * H * 3: Image.frombytes("RGB", (L, H), b).save(d / f"{k:04d}.webp", quality=93, method=2); k += 1
         print(n, k, "images")
 if __name__ == "__main__": monter(pathlib.Path(sys.argv[2])) if sys.argv[1] == "monter" else poser()
