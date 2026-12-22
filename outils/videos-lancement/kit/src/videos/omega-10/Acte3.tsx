@@ -47,8 +47,8 @@ export const Banque: React.FC = () => {
         </svg>
       ) : null}
       {EV.slice(1, 4).map((e, i) => {
-        const q = [598.5, 612.5, 628][i], x = e.x - cx, y = yv(e.v), bas = i === 1;
-        return f > q - 4 ? <div key={i} style={{ position: "absolute", left: x + (bas ? 30 : -14), top: bas ? y + 40 : y - 152, ...UI, opacity: p(x, 20, 190, lin) * (1 - p(f, PAPIER + 1, 4, lin)) }}><div style={{ fontSize: 34, fontWeight: 430, color: "#93a0a1" }}><Balaye de={q - 3} duree={9} couleur="#93a0a1" flou={3}>{e.n}</Balaye></div><div style={{ fontSize: 50, fontWeight: 500, letterSpacing: "-0.03em", fontFeatureSettings: CHIF, color: "#fff" }}><Balaye de={q - 1} duree={10} flou={4}>{e.m}</Balaye></div></div> : null;
+        const q = [598.5, 612.5, 628][i], x = e.x - cx, y = yv(e.v), bas = i < 2;
+        return f > q - 4 ? <div key={i} style={{ position: "absolute", left: x + (bas ? 30 : -14), top: bas ? y + (i ? 40 : 108) : y - 190, ...UI, opacity: p(x, 10, 130, lin) * (1 - p(f, PAPIER + 1, 4, lin)) }}><div style={{ fontSize: 34, fontWeight: 430, color: "#93a0a1" }}><Balaye de={q - 3} duree={9} couleur="#93a0a1" flou={3}>{e.n}</Balaye></div><div style={{ fontSize: 50, fontWeight: 500, letterSpacing: "-0.03em", fontFeatureSettings: CHIF, color: "#fff" }}><Balaye de={q - 1} duree={10} flou={4}>{e.m}</Balaye></div></div> : null;
       })}
       <div style={{ ...UI, position: "absolute", left: 176, top: 128, color: "#fff", opacity: 1 - p(f, PAPIER + 1, 4, lin) }}>
         <div style={{ fontSize: 44, fontWeight: 460 }}><Balaye de={567} duree={10}>Compte courant</Balaye></div>

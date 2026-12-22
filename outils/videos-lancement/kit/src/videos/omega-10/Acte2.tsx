@@ -126,7 +126,7 @@ const Banque: React.FC<{ d: number }> = ({ d }) => {
       <Tete I={Landmark} titre="Compte courant" sous="Virements reçus" fait={p(f, d + 15, 7, lin)} etat="Rapproché" />
       {P.map(([nom, a, ref, m], i) => {
         const q = d + 2 + i * 5, g = p(f, q, 10, E.milieu), ok = p(f, q + 8, 6, lin), ec = (1 - g) * 30;
-        const bloc = (x: number, h: React.ReactNode, b: React.ReactNode, dr?: boolean) => <span style={{ flex: 1, height: 128, borderRadius: 26, padding: "0 28px", boxSizing: "border-box", background: `rgba(${Math.round(mix(255, 63, ok))},${Math.round(mix(255, 227, ok))},${Math.round(mix(255, 221, ok))},${0.07 + 0.07 * ok})`, boxShadow: `inset 0 0 0 1.6px rgba(${Math.round(mix(255, 63, ok))},227,221,${0.12 + 0.34 * ok})`, transform: `translateX(${x}px)`, display: "flex", flexDirection: "column", justifyContent: "center", gap: 5, textAlign: dr ? "right" : "left" }}>{h}{b}</span>;
+        const bloc = (x: number, h: React.ReactNode, b: React.ReactNode, dr?: boolean) => <span style={{ flex: 1, height: 144, borderRadius: 28, padding: "0 28px", boxSizing: "border-box", background: `rgba(${Math.round(mix(255, 63, ok))},${Math.round(mix(255, 227, ok))},${Math.round(mix(255, 221, ok))},${0.07 + 0.07 * ok})`, boxShadow: `inset 0 0 0 1.6px rgba(${Math.round(mix(255, 63, ok))},227,221,${0.12 + 0.34 * ok})`, transform: `translateX(${x}px)`, display: "flex", flexDirection: "column", justifyContent: "center", gap: 5, textAlign: dr ? "right" : "left" }}>{h}{b}</span>;
         return (
           <div key={nom} style={{ position: "relative", margin: `${i ? 18 : 4}px 34px 0`, display: "flex", gap: 14 }}>
             {bloc(-ec, <span style={{ ...etiq, fontSize: 28 }}>{nom}</span>, <span style={{ ...val, fontSize: 40 }}>+{m}</span>)}
