@@ -3,7 +3,7 @@ import { AbsoluteFill, random } from "remotion";
 import { E, mix, ms, p, useF } from "../../kit/theme";
 import { BLANC, Feu, Mer, ORANGE, projette } from "./Mer";
 import { Etiquette } from "./cartes4";
-import { BRUIT, camLarge, LUMIERES, MOTS4, SIGNAUX } from "./monde";
+import { BRUIT, camLarge, COURBE, LUMIERES, MOTS4, PHARE_LARGE, SIGNAUX } from "./monde";
 import { ENCRE, Titre } from "./pieces";
 import { Tour } from "./Phare";
 import { pointCourbe } from "./Client";
@@ -15,7 +15,7 @@ export const Large: React.FC = () => {
   const nuit = 0.3 * p(f, 120, 190, E.doux);
   const eteint = p(f, 298, 9, E.doux), passage = 342;
   // le faisceau : il vient de la droite, nous éblouit sur le temps, repart
-  const ph = { x: 54, y: 15, z: cam.z + 165, a: 3.4580 + (passage - f) * 0.05, i: p(f, 312, 8, E.doux) * (1 - p(f, 366, 10, E.doux)) * 1.0, ouvre: 0.034 };
+  const ph = { x: PHARE_LARGE.x, y: PHARE_LARGE.y, z: cam.z + PHARE_LARGE.dz, a: 3.4580 + (passage - f) * 0.05, i: p(f, 312, 8, E.doux) * (1 - p(f, 366, 10, E.doux)) * 1.0, ouvre: 0.034 };
   const lums = LUMIERES.map((l, k) => {
     const all = p(f, l.n, 7, E.arrivee), bob = 0.05 * Math.sin(T * 1.7 + k * 1.9), scint = 1 + 0.07 * Math.sin(T * 5.1 + k * 2.7) + 0.05 * Math.sin(T * 8.7 + k);
     let i = all * l.i * scint * (1 + 1.6 * Math.exp(-Math.pow((f - l.n - 3) / 4, 2))); i *= 1 - 0.72 * eteint;
@@ -40,7 +40,7 @@ export const Large: React.FC = () => {
   return <AbsoluteFill style={{ background: "#f0c9b2", overflow: "hidden" }}>
     <Mer t={T + 4} cam={cam} feux={feux} phare={ph.i > 0.002 ? ph : undefined} nuit={nuit} ronds={ronds} />
     {/* la tour du phare, silhouette au loin */}
-    {f > 299 ? <Tour cam={cam} x={ph.x} z={ph.z} H={ph.y} o={p(f, 299, 12, E.doux)} eclat={Math.exp(-Math.pow((f - 342) / 6, 2))} lampe={p(f, 308, 6, E.doux)} /> : null}
+    {f > 299 && f < COURBE ? <Tour cam={cam} x={ph.x} z={ph.z} H={ph.y} o={p(f, 299, 12, E.doux)} eclat={Math.exp(-Math.pow((f - 342) / 6, 2))} lampe={p(f, 308, 6, E.doux)} /> : null}
     {f < 160 ? <Titre lignes={[["Une entreprise parle"], ["toute la journée."]]} de={[32, 44]} a={132} taille={112} couleur={ENCRE} style={{ left: 116, top: 132 }} /> : null}
 
     {/* les quatre mots posés sur l'eau, et leur reflet */}

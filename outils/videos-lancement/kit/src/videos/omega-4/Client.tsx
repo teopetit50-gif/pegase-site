@@ -4,12 +4,17 @@ import { ArrowRight, LucideIcon, Mail, MessageSquareOff, Package, PhoneOff } fro
 import { Etat, Puce, TITRE } from "../../kit/Cartes";
 import { CARTE, CHIFFRE, E, GEIST, mix, p, useF } from "../../kit/theme";
 import { Bulle, Euros, Lecture, Matiere, MATIERE, Pastille } from "./cartes4";
-import { fil } from "./monde";
+import { camLarge, COURBE, fil, PHARE_LARGE } from "./monde";
+import { projette } from "./Mer";
+import { Tour } from "./Phare";
 import { ACCENT, Titre, Soir } from "./pieces";
 
 const MOIS = ["Déc.", "Janv.", "Févr.", "Mars", "Avr.", "Mai", "Juin", "Juil.", "Août", "Sept.", "Oct.", "Nov."];
 const V = [0.44, 0.6, 0.5, 0.7, 0.56, 0.66, 0.6, 0.8, 0.7], BAS = 474;
 const cx = (i: number) => 100 + i * 96, cy = (v: number) => BAS - v * 224;
+/** Contour du phare de decor/phare4.py, en mètres depuis le pied (axe de la tour, hauteur) : flèche, dôme, lanterne, galerie, fût. */
+const DROITE: [number, number][] = [[0.05, 18.4], [0.1, 17.4], [0.8, 16.3], [0.8, 16.15], [0.7, 16.1], [0.7, 15.3], [1.25, 15.3], [1.25, 13.9], [1, 13.7], [1.1, 0]];
+const SILHOUETTE = [...DROITE, ...[...DROITE].reverse().map(([x, y]) => [-x, y] as [number, number])], ECH = PHARE_LARGE.y / 15.5;
 /** Place de la fiche à l'écran : macro qui longe la courbe, puis recul. */
 const vue = (f: number) => {
   const a = fil(f, [{ f: 396, x: -128, y: -232, s: 2.3 }, { f: 414, x: -140, y: -232, s: 2.3 }, { f: 446, x: -640, y: -226, s: 2.3 }, { f: 480, x: -1190, y: -220, s: 2.3 }, { f: 520, x: -1300, y: -216, s: 2.3 }]);
@@ -28,8 +33,11 @@ export const Client: React.FC = () => {
   const f = useF(), v = vue(f), pts = V.map((_, i) => pointCourbe(i, f)), trace = p(f, 368, 30, E.doux), ouvre = p(f, 397, 17, E.recul), carte = p(f, 520, 18, E.doux);
   const vers = (x: number, y: number) => ({ left: v.x + v.s * x, top: v.y + v.s * y });
   const vide = (i: number) => p(f, 474 + (i - 9) * 7, 12), pouls = 0.5 + 0.5 * Math.sin((f - 480) / 5.2);
-  const larg = 2.6 * v.s * mix(1, 1.18, 1 - ouvre), dern = pts[8], choc = p(f, 470, 26, E.arrivee);
+  const larg = 2.6 * v.s * mix(1, 1.18, 1 - ouvre), cam = camLarge(f), tour = projette(cam, PHARE_LARGE.x, 0, cam.z + PHARE_LARGE.dz), couvert = p(f, 399, 4, E.doux), dern = pts[8], choc = p(f, 470, 26, E.arrivee);
   return <AbsoluteFill style={{ overflow: "hidden" }}>
+    {/* la courbe passe derrière le phare ; le papier, lui, passe devant */}
+    {f >= COURBE && f < 416 ? <><svg width="1920" height="1080" style={{ position: "absolute", inset: 0, overflow: "visible" }}><path d={chemin(pts)} pathLength={1} fill="none" stroke={ACCENT} strokeWidth={larg} strokeLinecap="round" strokeDasharray={`${trace} 2`} opacity={trace > 0 ? 1 : 0} /></svg>
+      <Tour cam={cam} x={PHARE_LARGE.x} z={cam.z + PHARE_LARGE.dz} H={PHARE_LARGE.y} /></> : null}
     {/* la lueur de la courbe grandit jusqu'à devenir le papier de la fiche */}
     {ouvre > 0 && f < 416 ? <svg width="1920" height="1080" style={{ position: "absolute", inset: 0, overflow: "visible", filter: `blur(${mix(14, 46, ouvre)}px)` }}><path d={chemin([{ x: pts[0].x - 500, y: pts[0].y }, ...pts, { x: pts[8].x + 500, y: pts[8].y }])} fill="none" stroke={ouvre < 0.25 ? "#ffd9b8" : "#fff"} strokeWidth={6 + 2500 * ouvre * ouvre} strokeLinecap="round" strokeLinejoin="round" /></svg> : null}
     {ouvre > 0 ? <div style={{ position: "absolute", inset: 0, opacity: p(f, 405, 8, E.doux) }}>
@@ -63,10 +71,10 @@ export const Client: React.FC = () => {
     </div> : null}
     {/* la courbe : la même, de la mer à la fiche */}
     <div style={{ position: "absolute", inset: 0 }}>
-      <svg width="1920" height="1080" style={{ position: "absolute", inset: 0, overflow: "visible" }}><defs><linearGradient id="sous" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={ACCENT} stopOpacity={0.2 + 0.12 * v.t} /><stop offset="1" stopColor={ACCENT} stopOpacity="0" /></linearGradient></defs>
+      <svg width="1920" height="1080" style={{ position: "absolute", inset: 0, overflow: "visible" }}><defs><linearGradient id="sous" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={ACCENT} stopOpacity={0.2 + 0.12 * v.t} /><stop offset="1" stopColor={ACCENT} stopOpacity="0" /></linearGradient>{couvert < 1 ? <mask id="phare" maskUnits="userSpaceOnUse" x="-600" y="0" width="3200" height="1080"><rect x="-600" y="0" width="3200" height="1080" fill="#fff" /><polygon points={SILHOUETTE.map(([x, y]) => `${tour.x + x * tour.e * ECH},${tour.y - y * tour.e * ECH}`).join(" ")} fill="#000" opacity={1 - couvert} /></mask> : null}</defs>
         {ouvre > 0 ? <path d={`${chemin(pts)} L${pts[8].x} ${v.y + v.s * BAS} L${pts[0].x} ${v.y + v.s * BAS} Z`} fill="url(#sous)" opacity={ouvre} /> : null}
         {v.t > 0 ? <path d={chemin(pts)} fill="none" stroke={ACCENT} strokeWidth={9} strokeLinecap="round" opacity={0.42 * v.t} transform="translate(0 6)" style={{ filter: "blur(8px)" }} /> : null}
-        <path d={chemin(pts)} pathLength={1} fill="none" stroke={ACCENT} strokeWidth={larg + 1.7 * v.t} strokeLinecap="round" strokeDasharray={`${trace} 2`} opacity={trace > 0 ? 1 : 0} />
+        <path d={chemin(pts)} pathLength={1} fill="none" stroke={ACCENT} strokeWidth={larg + 1.7 * v.t} strokeLinecap="round" strokeDasharray={`${trace} 2`} opacity={trace > 0 ? 1 : 0} mask={couvert < 1 ? "url(#phare)" : undefined} />
         {pts.map((q, i) => { const s = p(f, 398 + i * 0.8, 12), d = i === 8, r = (d ? 7.4 + 2 * v.t : 5.4 + 0.7 * v.t) * v.s * s; return <circle key={i} cx={q.x} cy={q.y} r={r} fill="#fff" stroke={ACCENT} strokeWidth={(2.5 + 0.7 * v.t) * v.s * s} />; })}
         {choc > 0 && choc < 1 ? <circle cx={dern.x} cy={dern.y} r={mix(8, 74, choc) * (v.s / 2.3) + 6} fill="none" stroke={ACCENT} strokeWidth={5 * (1 - choc)} opacity={1 - choc} /> : null}
       </svg>

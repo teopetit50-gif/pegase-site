@@ -21,6 +21,10 @@ export const camLarge = (f: number): Cam => fil(f, [
   { f: 342, x: 0, y: 5.4, z: 60, h: 634, F: 2300 }, { f: 380, x: 0, y: 4.6, z: 62, h: 622, F: 2300 }, { f: 420, x: 0, y: 4.2, z: 66, h: 615, F: 2300 },
 ]);
 
+/** Le phare au large : place, hauteur de la lanterne, distance à la caméra. */
+export const PHARE_LARGE = { x: 54, y: 15, dz: 165 };
+/** À partir d’ici, c’est Client qui dessine le phare, entre la courbe et le papier : la courbe passe derrière lui. */
+export const COURBE = 366;
 export type Signal = { m: Matiere; I: LucideIcon; t: string; s: string };
 export const SIGNAUX: Signal[] = [
   { m: "eau", I: ShoppingCart, t: "Commande reçue", s: "Bertin & Cie" }, { m: "nuit", I: FileText, t: "Devis D-0314", s: "1 384,32 €" }, { m: "sable", I: Landmark, t: "Relevé bancaire", s: "Novembre" }, { m: "brume", I: Truck, t: "Livraison", s: "Jeudi 26 novembre" },
