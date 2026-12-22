@@ -44,7 +44,7 @@ const Signature: React.FC<{ de: number }> = ({ de }) => {
     <AbsoluteFill style={{ alignItems: "center", fontFamily: INTER, color: "#111214" }}>
       <div style={{ position: "absolute", top: 286, display: "flex", alignItems: "center", gap: 36 }}>
         <div style={{ position: "relative", zIndex: 2, opacity: Math.min(1, t * 2.4), transform: `scale(${mix(0.62, 1, t)})` }}><Tuile taille={148} eclat={0.7} /></div>
-        <div style={{ clipPath: "inset(-20% -20% -20% 0)" }}><FlouMouvement vx={vitesse(nom, f)} style={{ fontSize: 158, fontWeight: 600, letterSpacing: "-0.055em", lineHeight: 1.1, opacity: p(f, de + 4, 6), transform: `translateX(${nom(f)}px)` }}>Omega</FlouMouvement></div>
+        <div style={{ clipPath: "inset(-20% -20% -20% -39px)" }}><FlouMouvement vx={vitesse(nom, f)} style={{ fontSize: 158, fontWeight: 600, letterSpacing: "-0.055em", lineHeight: 1.1, opacity: p(f, de + 4, 6), transform: `translateX(${nom(f)}px)` }}>Omega</FlouMouvement></div>
       </div>
       <div style={{ position: "absolute", top: 506 }}><Mots morceaux={["Les agents font le travail. Vous gardez la main."]} de={de + 13} taille={62} chasse={-0.042} couleur="#111214" /></div>
       <div style={{ position: "absolute", top: 660, display: "flex", alignItems: "center", gap: 40 }}>

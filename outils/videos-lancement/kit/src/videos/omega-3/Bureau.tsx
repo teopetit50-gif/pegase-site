@@ -83,5 +83,5 @@ const Phrase: React.FC<{ cadre: Cadre; sy: number }> = ({ cadre, sy }) => {
 };
 const Bord: React.FC<{ de: number; cote: 1 | -1; x: number; children: React.ReactNode }> = ({ de, cote, x, children }) => {
   const f = useF(), t = amorti(f, de, ms(110)), o = p(f, de, ms(140), lin), v = vitesse((z) => 240 * amorti(z, de, ms(110)), f);
-  return <div style={{ position: "absolute", top: -76, [cote > 0 ? "left" : "right"]: x, whiteSpace: "nowrap", padding: "10px 0 26px", clipPath: cote > 0 ? "inset(-20% -30% -20% -2%)" : "inset(-20% -2% -20% -30%)" }}><FlouMouvement vx={v} style={{ opacity: o, transform: `translateX(${-cote * (1 - t) * 240}px)` }}>{children}</FlouMouvement></div>;
+  return <div style={{ position: "absolute", top: -76, [cote > 0 ? "left" : "right"]: x, whiteSpace: "nowrap", padding: "10px 0 26px", /* la découpe suit le bord de la tuile : les lettres sortent de derrière elle */ clipPath: cote > 0 ? "inset(-20% -30% -20% -43px)" : "inset(-20% -45px -20% -30%)" }}><FlouMouvement vx={v} style={{ opacity: o, transform: `translateX(${-cote * (1 - t) * 240}px)` }}>{children}</FlouMouvement></div>;
 };

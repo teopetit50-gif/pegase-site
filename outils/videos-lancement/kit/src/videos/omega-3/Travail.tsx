@@ -39,16 +39,16 @@ export const Damier: React.FC<{ v: Vue; haut?: number }> = ({ v, haut = 1080 }) 
   return <>{out}</>;
 };
 
-/** Une suite d'images 3D (60 par seconde), posée dans un cadre. `tenue` : la dernière image reste. */
-export const Suite: React.FC<{ nom: string; de: number; n: number; tenue?: boolean; style?: React.CSSProperties }> = ({ nom, de, n, tenue, style }) => {
+/** Une suite d'images 3D (60 par seconde), posée dans un cadre. `attend` : la première image est là d'avance ; `tenue` : la dernière reste. */
+export const Suite: React.FC<{ nom: string; de: number; n: number; attend?: boolean; tenue?: boolean; style?: React.CSSProperties }> = ({ nom, de, n, attend, tenue, style }) => {
   const f = useF(), { fps } = useVideoConfig(), k = Math.round(((f - de) * fps) / 30);
-  return k < 0 || (k >= n && !tenue) ? null : <Img src={staticFile(`decor/${nom}/${String(Math.min(k, n - 1)).padStart(3, "0")}.webp`)} style={{ position: "absolute", ...style }} />;
+  return (k < 0 && !attend) || (k >= n && !tenue) ? null : <Img src={staticFile(`decor/${nom}/${String(Math.max(0, Math.min(k, n - 1))).padStart(3, "0")}.webp`)} style={{ position: "absolute", ...style }} />;
 };
 /** La feuille se déroule (3D, 42 images), puis la carte prend sa place exacte. Le cadre de la suite fait 1,7 fois la carte. */
 export const DEPLI = 42;
 const Deplie: React.FC<{ de: number; w: number; h: number; miroir?: boolean; children: React.ReactNode }> = ({ de, w, h, miroir, children }) => {
-  const f = useF(), t = p(f, de + DEPLI / 2 - 3, 3, lin);
-  return <div style={{ position: "absolute", left: 0, top: 0, width: w, height: h }}>{t < 1 ? <Suite nom="depli" de={de} n={DEPLI} style={{ left: -0.35 * w, top: -0.35 * h, width: 1.7 * w, height: 1.7 * h, filter: "drop-shadow(0 46px 46px rgba(24,24,32,.22))", transform: miroir ? "scaleX(-1)" : undefined }} /> : null}<div style={{ opacity: t }}>{children}</div></div>;
+  const f = useF(), t = p(f, de + DEPLI / 2 - 2.5, 2.5, lin);
+  return <div style={{ position: "absolute", left: 0, top: 0, width: w, height: h }}>{t < 1 ? <Suite nom="depli" de={de} n={DEPLI} attend style={{ left: -0.35 * w, top: -0.35 * h, width: 1.7 * w, height: 1.7 * h, filter: "drop-shadow(0 46px 46px rgba(24,24,32,.22))", transform: miroir ? "scaleX(-1)" : undefined }} /> : null}<div style={{ opacity: t }}>{children}</div></div>;
 };
 const Verbe: React.FC<{ de: number; x: number; y: number; taille: number; tuile?: "gauche" | "dessus"; children: string }> = ({ de, x, y, taille, tuile = "dessus", children }) => {
   const f = useF(), t = amorti(f, de - 5, ms(110));
@@ -60,7 +60,7 @@ const Annexe: React.FC<{ children: React.ReactNode }> = ({ children }) => { cons
 
 /** Poste 1 : la facture. Elle couvre l'écran (elle sort de la 3D), puis on recule en la lisant. */
 const Poste1: React.FC<{ carte: boolean }> = ({ carte }) => {
-  const f = useF(), r = q(f, T.couvre + 0.3, T.couvre + 1.02, E.recul), a = q(f, T.couvre, T.couvre + 0.5, E.doux), s = mix(mix((0.7235 / 0.255) * cadreMur(im(T.couvre)).s, 2.66, a), 1.25, r), sx = mix(960 - 455 * s, 836, r), sy = mix(540 - mix(330, 262, a) * s, -150, r) - 120 * q(f, T.couvre + 0.9, T.couvre + 2.3, E.doux);
+  const f = useF(), r = q(f, T.couvre + 0.3, T.couvre + 1.02, E.recul), a = q(f, T.couvre, T.couvre + 0.5, E.doux), s = mix(mix((0.7235 / 0.255) * cadreMur(im(T.couvre)).s, 2.66, a), 1.25, r), sx = mix(960 - 455 * s, 836, r), sy = mix(540 - mix(330, 262, a) * s, -150, r) - 120 * q(f, T.couvre + 0.9, T.couvre + 2.3, E.doux) - (f > im(T.bilan) ? 150 : 0); /* vue de loin, elle laisse de l'air à la lettre du dessous */
   return (<>
     {carte ? <div style={{ position: "absolute", left: 0, top: 0, transformOrigin: "0 0", transform: `translate(${sx}px,${sy}px) scale(${s})` }}><Facture lu={lu} /></div> : null}
     <Annexe><Verbe de={im(T.couvre + 0.62)} x={104} y={208} taille={158}>Il lit.</Verbe>
@@ -79,7 +79,7 @@ const Lettre: React.FC = () => {
   const t = q(f, a, b, E.milieu), k = q(f, a, a + 0.5, E.recul), x = (z: number) => mix(POSTE[2][0] + 838 + (COURRIER.w * K3) / 2, POSTE[3][0] + 740 + DOSSIER.w / 2, q(z, a, b, E.milieu)), y = (z: number) => mix(POSTE[2][1] + 66 + (COURRIER.h * K3) / 2, POSTE[3][1] + 560 + 150, q(z, a, b, E.milieu)) - 170 * Math.sin(q(z, a, b, E.milieu) * Math.PI), s = mix(K3, 0.21, k), v = p(k, 0.72, 0.2, lin);
   return <div style={{ position: "absolute", left: x(f), top: y(f), transform: `rotate(${-9 * Math.sin(t * Math.PI)}deg)`, zIndex: 9, clipPath: t > 0.93 ? "inset(-400px -400px 60px -400px)" : undefined }}>{v < 1 ? <div style={{ position: "absolute", transformOrigin: "50% 50%", left: -COURRIER.w / 2, top: -COURRIER.h / 2, transform: `scale(${s})`, opacity: 1 - v }}><Courrier de={-99} ecrit={999} joint={-99} fini={-99} /></div> : null}{v > 0 ? <div style={{ position: "absolute", left: -75, top: -98, opacity: v }}><Vignette genre={1} /></div> : null}</div>;
 };
-const ecrit = (f: number) => Math.min(LONG, Math.max(0, (f - im(T.redige + 0.34)) * (LONG / im(1.32))));
+const ecrit = (f: number) => Math.min(LONG, Math.max(0, (f - im(T.redige + 0.7)) * (LONG / im(1.04))));
 const ARR = [[0.2, 0.62], [0.36, 0.86], [T.versRange + 0.84 - T.range], [0.48, 1.02]].map((l) => l.map((x) => im(T.range + x)));
 
 const SOIR = "#e9dad2";
@@ -98,7 +98,7 @@ export const Travail: React.FC = () => {
           <div style={{ position: "absolute", left: 1296, top: 574 }}><Compte de={im(T.rapproche + 0.1)} v={4 + liens.reduce((n, x) => n + p(f, x + 5, 12), 0)} sur={12} texte="lignes rapprochées sur 12" /></div></Annexe>
         </div> : null}
         {voit(2, T.versRedige, T.versRange + 0.7) ? <div style={{ position: "absolute", left: POSTE[2][0], top: POSTE[2][1] }}>
-          {part(2) ? <div style={{ position: "absolute", left: 838, top: 66, transformOrigin: "0 0", transform: `scale(${K3})`, opacity: g ? 1 : 1 - q(f, T.versRange, T.versRange + 0.14, lin) }}><Deplie de={im(T.versRedige + 0.02)} w={COURRIER.w} h={COURRIER.h}><Courrier de={-99} ecrit={ecrit(f)} joint={im(T.redige + 1.5)} fini={im(T.redige + 1.8)} /></Deplie></div> : null}
+          {part(2) ? <div style={{ position: "absolute", left: 838, top: 66, transformOrigin: "0 0", transform: `scale(${K3})`, opacity: g || f < im(T.versRange - 0.1) ? 1 : 0 }}><Deplie de={im(T.versRedige + 0.33)} w={COURRIER.w} h={COURRIER.h}><Courrier de={-99} ecrit={ecrit(f)} joint={im(T.redige + 1.5)} fini={im(T.redige + 1.8)} /></Deplie></div> : null}
           <Annexe><div style={{ position: "absolute", left: 104, top: 128 }}><Demandes de={im(T.redige - 0.08)} faites={[T.redige + 1.8, T.redige + 0.7].map(im)} /></div>
           <Verbe de={im(T.redige + 0.02)} x={106} y={770} taille={160}>Il rédige.</Verbe></Annexe>
         </div> : null}
@@ -117,7 +117,7 @@ export const Travail: React.FC = () => {
 /** 19,9 → 28,5 s : le tableau du matin, puis l'accord. Repère : l'écran. `haut` : hauteur visible (1080, ou davantage dans l'ordinateur du bureau). */
 const TX = 796, TY = 106, OUV = { x: 96, y: 90 };
 /** Rectangles des quatre cartes vues de loin, dans l'écran : c'est de là que partent les cases. */
-const LOIN = [[836, -270, 1125, 1591], [2060 + 46, 150, RELEVE.w, RELEVE.h], [838, 1240 + 66, COURRIER.w * K3, COURRIER.h * K3], [2060 + 740, 1240 + 104, 1122, 864]].map(([x, y, w, h]) => [960 + (x - LARGE.x) * LARGE.s, 540 + (y - LARGE.y) * LARGE.s, w * LARGE.s, h * LARGE.s]);
+const LOIN = [[836, -420, 1125, 1591], [2060 + 46, 150, RELEVE.w, RELEVE.h], [838, 1240 + 66, COURRIER.w * K3, COURRIER.h * K3], [2060 + 740, 1240 + 104, 1122, 864]].map(([x, y, w, h]) => [960 + (x - LARGE.x) * LARGE.s, 540 + (y - LARGE.y) * LARGE.s, w * LARGE.s, h * LARGE.s]);
 /** Ce que montrait chaque carte juste avant de devenir une case. */
 const AVANT = [[900, 1273], [RELEVE.w, RELEVE.h], [COURRIER.w, COURRIER.h], [1122, 864]];
 const Ancienne: React.FC<{ i: number }> = ({ i }) => i === 0 ? <Facture lu={lu} ombre={false} /> : i === 1 ? <Releve de={-99} liens={[-99, -99, -99, -99, -99]} fini={-99} /> : i === 2 ? <Courrier de={-99} ecrit={999} joint={-99} fini={-99} /> : <div style={{ position: "relative", width: 1122, height: 864, background: "#f7f6f3" }}>{[0, 1, 2, 3].map((k) => <div key={k} style={{ position: "absolute", left: (k % 2) * 582, top: Math.floor(k / 2) * 456 }}><Dossier i={k} de={-99} arrivees={[]} /></div>)}</div>;
@@ -126,7 +126,6 @@ export const Interface: React.FC<{ haut?: number; nu?: boolean }> = ({ haut = 10
   const enter = p(f, im(T.board + 0.1), 12), v = vueA(f), appui = Math.max(0, p(f, clic - 3, 3) - p(f, clic + 2, 6));
   /** Quand on sort de l'écran, la réponse validée redevient sa case, et le tableau du matin se centre. */
   const centre = (960 - 540 - TX) * ret, cx = 60 * o + centre, ouvert = f > clic + 1.5 && ret < 1, w = mix(CASE.w, ACCORD.w, o), h = mix(CASE.h, ACCORD.h, o), X = mix(TX + CASES[2][0] + centre, OUV.x, o), Y = mix(TY + CASES[2][1], OUV.y, o), vw = vitesse((x) => mix(TX + CASES[2][0], OUV.x, ouvre(x)), f);
-  const an = p(f, clic, 12, E.jet);
   return (
     <div style={{ position: "absolute", left: 0, top: -d, width: 1920, height: haut, overflow: "hidden", background: nu ? undefined : `linear-gradient(180deg,${charte.haut},${charte.bord})` }}>
       {nu ? null : <div style={{ position: "absolute", left: 0, top: d, transformOrigin: "0 0", transform: `translate(${960 - v.x * v.s}px,${540 - v.y * v.s}px) scale(${v.s})` }}><Damier v={v} haut={haut} /></div>}
@@ -140,7 +139,6 @@ export const Interface: React.FC<{ haut?: number; nu?: boolean }> = ({ haut = 10
           <div style={{ position: "absolute", left: 0, top: 0, transformOrigin: "0 0", transform: `scale(${Math.max(0.62, w / ACCORD.w)})`, opacity: 1 - p(ret, 0.3, 0.4, lin) }}><Accord de={clic + 5} choisi={im(T.accord + 0.92)} tape={im(T.accord + 1.36)} clic={im(T.valide)} /></div>
         </Feuille></FlouMouvement> : null}
         {!ouvert && f > clic - 4 ? <div style={{ position: "absolute", left: X, top: Y, width: CASE.w, height: CASE.h, borderRadius: 32, background: alpha(charte.accent, 0.08 * appui), boxShadow: `inset 0 0 0 4px ${alpha(charte.accent, 0.8 * appui)}` }} /> : null}
-        {an > 0 && an < 1 ? <div style={{ position: "absolute", left: TX + CASES[2][0] - 26 * an, top: TY + CASES[2][1] - 26 * an, width: CASE.w + 52 * an, height: CASE.h + 52 * an, borderRadius: 32 + 26 * an, border: `3px solid ${alpha(charte.accent, 0.7 * (1 - an))}` }} /> : null}
         {f > clic ? <div style={{ position: "absolute", left: 1186, top: 322 }}><Mots morceaux={["Rien ne part\nsans votre\naccord."]} de={im(T.clic + 0.3)} a={im(T.sortie - 0.06)} taille={114} interligne={1.1} aligne="left" chasse={-0.05} /></div> : null}
         <Curseur de={im(22.95)} a={im(T.sortie - 0.1)} taille={54} clics={[clic, im(T.accord + 0.98), im(T.valide)]} cles={[{ f: im(22.95), x: 1240, y: 1120 }, { f: im(23.55), x: 1130, y: 742 }, { f: clic + 6, x: 1130, y: 742 }, { f: im(T.accord + 0.74), x: MARDI.x, y: MARDI.y }, { f: im(T.accord + 1.3), x: MARDI.x, y: MARDI.y }, { f: im(T.accord + 1.6), x: MARDI.x + 150, y: MARDI.y + 96 }, { f: im(T.accord + 2.0), x: MARDI.x + 156, y: MARDI.y + 100 }, { f: im(T.valide - 0.14), x: OUV.x + 880, y: OUV.y + 846 }]} />
       </div>
