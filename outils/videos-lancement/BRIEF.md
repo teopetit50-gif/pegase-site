@@ -45,6 +45,10 @@ Dans les cartes : Fira Sans, chiffres en Fira Mono. Ces relevés sont un point d
 
 ### Deuxième équipe : vidéos 6 à 10
 
+> **Le 22/12, Teo a tranché : seule la référence de la vidéo 6, Dayflow, lui plaît.** Les autres sont, dans ses mots, « trop IA », « mal faites ». Les vidéos 7 à 10 sont arrêtées ; leurs scripts attendent de nouvelles références, montrées à Teo avant tout lancement.
+>
+> Ce qui sépare Dayflow des autres, à l'image : une vraie scène éclairée, pas un fond noir avec une lueur ; une matière lumineuse, pas des formes plates ; de la profondeur ; très peu de texte.
+
 Teo : « lance une autre panel de sous-sessions qui vont s'inspirer de ça. » Ces cinq vidéos prennent leur direction artistique à **leur propre référence**, décrite dans `recherche/selection.md` et choisie parmi 181 vidéos ; pas à playbook-gtm, pas à Omega. Tout le reste de ce brief s'applique : niveau, transitions, finitions, texte, données publiées, méthode, dépôt.
 
 - **Lire son script d'abord** (`scripts/6` à `10`) : là où il diffère de `selection.md`, c'est lui qui compte. La 9 change de référence, la 10 change d'histoire.
@@ -68,6 +72,19 @@ Leurs gestes, à maîtriser :
 - compteurs à rouleaux avec flou vertical ; curseur qui agit vraiment, avec ondes de clic ; un paysage révélé par une tache aux bords flous.
 
 **Une image qui ne fait pas professionnelle se jette.** Un décor 3D qui a l'air d'un jouet, un objet naïf, une métaphore au premier degré (deux panneaux routiers « garder » ou « remplacer », par exemple) : on trouve autre chose. Pour les décors, au choix : une photo libre de droits (Poly Haven CC0, licences Unsplash ou Pexels ; ni personne ni marque ; source notée dans `sources.md`), souvent plus crédible, ou une 3D Blender si elle tient vraiment le plein écran.
+
+## Ce que Teo aime : clair, fini, posé
+
+> « C'est pas que la couleur, c'est aussi le niveau de finition. Mais oui, le clair est mieux, ça c'est sûr et certain. Les autres sont trop un petit peu jeux vidéo. Elle fait plus pro, posé. » (22/12, à propos de Dayflow)
+
+Le détail, chiffré, et le tri en huit questions sont dans `recherche/gout-de-teo.md`. Pour **toutes** les vidéos :
+
+- **Clair.** Fond clair, ou scène dans une belle lumière. Pas de noir avec une lueur, pas de néon. Une scène de soir ou de nuit reste lumineuse, courte, et mène vers le jour.
+- **Fini.** Des objets qui ont une épaisseur et une ombre douce ; de vraies lignes de travail, lisibles en entier. Pas de contours, de pointillés, de grilles, de globes, d'icônes en orbite.
+- **Posé.** Un seul geste à la fois, long, qui ralentit avant de se poser. Du vide autour de l'objet. Une seule teinte franche, pour le bouton ou le chiffre.
+- **La question qui tranche** : une banque ou un cabinet sérieux signerait-il cette image arrêtée ?
+
+Vidéos 1 à 5 : la direction artistique de playbook-gtm.com ne change pas, Teo l'adore. Mais on n'en garde que le côté clair et soigné : les mots en pixels et la trame restent un détail, jamais la matière d'un plan ; pas de tableau de bord noir.
 
 ## Règle n° 2 bis : les transitions, à la milliseconde
 
