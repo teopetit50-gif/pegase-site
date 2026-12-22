@@ -35,7 +35,9 @@ qui explique, dans un carré posé **sur** l'écran, puis « plusieurs visages, 
 par photo ». Chaque cours a donc sa personne, la même dans le catalogue, sur la
 page du cours et dans la leçon : `visages/<cours>.jpg`, placée par
 `{{facecam <cours>}}`. Les photos sont libres de droits (Pexels, voir
-`visages/CREDITS.txt`) ; Teo a écarté les visages fabriqués par une IA. Une
+`visages/CREDITS.txt`) ; Teo a écarté les visages fabriqués par une IA.
+Il a ensuite demandé des gens « plus pro, genre dans un bureau » : veste ou
+chemise, bureau derrière, regard vers la caméra. Une
 personne d'une banque d'images ne se présente jamais comme quelqu'un de
 l'équipe : ni nom, ni poste, ni « nos formateurs ».
 

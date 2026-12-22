@@ -3,9 +3,13 @@ Source : Pexels, https://www.pexels.com/license/ : usage commercial gratuit,
 crédit facultatif. Interdit : laisser croire que la personne recommande Omega
 ou travaille pour nous. Ne jamais lui donner un nom ni un poste de l'équipe.
 
-demarrer.jpg    https://www.pexels.com/photo/photo-of-man-recording-himself-6325968/
-relances.jpg    https://www.pexels.com/photo/6937843/
-facture.jpg     https://www.pexels.com/photo/6937846/
-banque.jpg      https://www.pexels.com/photo/smiling-bald-man-with-beard-presenting-at-office-7877027/
-tresorerie.jpg  https://www.pexels.com/photo/woman-waving-during-business-video-call-12911766/
-client.jpg      https://www.pexels.com/video/woman-talking-in-front-of-the-camera-8048443/ (image de la vidéo)
+Deuxième série, « plus pro, dans un bureau » (Teo, 22/12/2026) :
+
+demarrer.jpg    https://www.pexels.com/photo/man-in-white-long-sleeve-shirt-smiling-7793741/
+relances.jpg    https://www.pexels.com/photo/man-in-black-suit-jacket-wearing-headset-while-smiling-at-the-camera-5467560/
+facture.jpg     https://www.pexels.com/photo/woman-in-orange-blazer-sitting-behind-her-desk-8190818/
+banque.jpg      https://www.pexels.com/photo/a-businessman-with-his-hands-together-on-a-desk-7643737/
+tresorerie.jpg  https://www.pexels.com/video/8135873/ (image de la vidéo)
+client.jpg      https://www.pexels.com/photo/7794008/
+
+La première série, plus décontractée (à la maison), est dans le commit 75e2083.
