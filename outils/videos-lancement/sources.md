@@ -9,15 +9,14 @@ Fichiers de Poly Haven, licence **CC0** (domaine public, sans mention obligatoir
 
 | Usage | Fichier | Adresse |
 |---|---|---|
-| ciel et lumière du soir | `belfast_sunset_puresky` | https://polyhaven.com/a/belfast_sunset_puresky |
+| ciel et lumière du soir | `qwantani_dusk_2_puresky` | https://polyhaven.com/a/qwantani_dusk_2_puresky |
 | ciel et lumière de la nuit | `qwantani_moonrise_puresky` | https://polyhaven.com/a/qwantani_moonrise_puresky |
 | ciel et lumière de l'aube | `kloppenheim_06_puresky` | https://polyhaven.com/a/kloppenheim_06_puresky |
 | ciel et lumière du jour | `kloofendal_48d_partly_cloudy_puresky` | https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky |
 | lampe à bras | `desk_lamp_arm_01` | https://polyhaven.com/a/desk_lamp_arm_01 |
-| chaise | `dining_chair_02` | https://polyhaven.com/a/dining_chair_02 |
 | bois du plateau | `oak_veneer_01` | https://polyhaven.com/a/oak_veneer_01 |
 
-Modelés ici, sans fichier extérieur : le bureau et son caisson, l'ordinateur, la pile de papier et ses chemises, la tasse, le carnet, le stylo, la butte et son herbe.
+Modelés ici, sans fichier extérieur : le bureau et son caisson, la chaise de bureau, l'ordinateur, la pile de papier et ses chemises, la tasse, le carnet, le stylo, la butte et son herbe.
 
 Polices, licence SIL Open Font License : Geist (titres), Fira Sans (cartes). Icônes : `lucide-react`, licence ISC.
 

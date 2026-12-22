@@ -17,8 +17,8 @@ def grade(a, sat=1., teinte=None, k=0., noir=0., gamma=1.):
     return np.clip(noir + a * (1 - noir), 0, 1)
 # ciel : fichier, cap, site, champ, exposition (médiane visée), étalonnage · sol : exposition, gain rouge/vert/bleu, étalonnage · lampe : gain
 H = {
-    "soir": dict(ciel=("belfast_sunset_puresky", 5, 15.5, 74, .185, dict(sat=1.2, teinte="#d9a3a8", k=.14)), sol=(.78, (1.04, .96, 1.02), dict(sat=.95, teinte="#a48a98", k=.10)), lampe=.95),
-    "nuit": dict(ciel=("qwantani_moonrise_puresky", 185, 16, 74, .17, dict(sat=1.05, teinte="#3f7fae", k=.22)), sol=(.27, (.60, .84, 1.26), dict(sat=.70, teinte="#3a6b94", k=.30)), lampe=.8),
+    "soir": dict(ciel=("qwantani_dusk_2_puresky", 26, 15.5, 74, .31, dict(sat=1.36)), sol=(1.42, (1.12, .97, .88), dict(sat=1.06, teinte="#e0a58c", k=.10)), lampe=.62),
+    "nuit": dict(ciel=("qwantani_moonrise_puresky", 185, 16, 74, .17, dict(sat=1.05, teinte="#3f7fae", k=.22)), sol=(.52, (.66, .90, 1.16), dict(sat=.80, teinte="#3f7a9c", k=.24)), lampe=.8),
     "aube": dict(ciel=("kloppenheim_06_puresky", 48, 15.5, 74, .50, dict(sat=1.05, teinte="#f0dcbc", k=.12)), sol=(1.75, (1.10, 1, .88), dict(sat=.84, teinte="#b7ad84", k=.08)), lampe=0),
     "jour": dict(ciel=("kloofendal_48d_partly_cloudy_puresky", 215, 20, 74, .43, dict(sat=1.08, teinte="#5aa3d6", k=.22)), sol=(1.02, (1.05, 1, .97), dict(sat=.86)), lampe=0),
 }

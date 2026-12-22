@@ -39,7 +39,7 @@ export const Soir: React.FC = () => {
 };
 
 /* ═══ 2 · LE POIDS ═══ */
-const TACHES: [string, React.ReactNode, Ton, number, number, number][] = [["Les factures à saisir.", <FileText size={64} strokeWidth={2} />, "bleu", T.p1, 150, -0.5], ["Les relances.", <Send size={58} strokeWidth={2} />, "ambre", T.p2, 214, 0.7], ["La banque à rapprocher.", <Banknote size={64} strokeWidth={2} />, "vert", T.p3, 128, -0.35]];
+const TACHES: [string, React.ReactNode, Ton, number, number, number][] = [["Les factures à saisir.", <FileText size={64} strokeWidth={2} />, "bleu", T.p1, 150, -0.5], ["La banque à rapprocher.", <Banknote size={64} strokeWidth={2} />, "vert", T.p2, 196, 0.6], ["Les devis à envoyer.", <Send size={58} strokeWidth={2} />, "ambre", T.p3, 134, -0.4]];
 const H = 186, PAS = 198, SEUIL = 300, TOMBE = 0.24, TD = 134, XD = 150, YD = 330;
 const pointFinal = () => { const w = mesure("Tout ça vous attend demain.", TITRE).w * TD, d = mesure(".", TITRE).w * TD; return [XD + w - d * 0.48, YD + TD * 0.305] as const; };
 /** Une pilule tombe, touche la pile, et l'entraîne : tout s'arrête ensemble. Position du haut de la pilule qui tombe. */
@@ -56,7 +56,7 @@ export const Poids: React.FC = () => {
         if (t < de) return null; const vit = haut(t + 0.008, i) - haut(t - 0.008, i), pose = pr(t, de + TOMBE - 0.04, de + TOMBE + 0.16, lin);
         // à chaque choc on s'écrase un peu, puis on se redresse, sans rebond
         const e = [de, ...TACHES.slice(i + 1).map((q) => q[3])].reduce((m, q, j) => { const z = t - q - TOMBE - j * 0.016; return m + (z > 0 ? Math.exp(-z / 0.085) * (1 - Math.exp(-z / 0.014)) * (j ? 0.12 : 0.15) : 0); }, 0);
-        return (<div key={txt} style={{ position: "absolute", left: x, top: haut(t, i) + poids, height: H, display: "flex", alignItems: "center", gap: 34, padding: "0 70px 0 33px", borderRadius: H / 2, background: "linear-gradient(180deg,#ffffff,#fbfaf8)", fontFamily: "'Geist', sans-serif", fontWeight: 600, fontSize: 103, letterSpacing: "-0.05em", color: ENCRE, whiteSpace: "nowrap", transformOrigin: "50% 100%", transform: `rotate(${rot * pose}deg) scale(${1 + e * 0.35},${1 - e})`, filter: flouV(vit * 0.36),
+        return (<div key={txt} style={{ position: "absolute", left: x, top: haut(t, i) + poids, height: H, display: "flex", alignItems: "center", gap: 34, padding: "0 70px 0 33px", borderRadius: H / 2, background: "linear-gradient(180deg,#ffffff,#fbfaf8)", fontFamily: "'Geist', sans-serif", fontWeight: 600, fontSize: 103, letterSpacing: "-0.05em", color: ENCRE, whiteSpace: "nowrap", transformOrigin: "50% 100%", transform: `rotate(${rot * pose}deg) scale(${1 + e * 0.35},${1 - e})`, filter: flouV(Math.min(11, vit * 0.15)),
           boxShadow: `0 0 0 1px rgba(50,42,34,.05), inset 0 -6px 0 rgba(70,58,44,.055), inset 0 2px 0 #fff, 0 3px 5px rgba(60,50,40,.10), 0 ${mix(70, 26, pose)}px ${mix(90, 44, pose)}px -${mix(10, 14, pose)}px rgba(60,48,36,${mix(0.14, 0.32, pose)})` }}><Puce taille={120} ton={ton} rond>{ic}</Puce>{txt}</div>);
       })}</div>
       <Phrase txt="Tout ça vous attend demain." x={XD} y={YD} taille={TD} {...TITRE} couleur={ENCRE} anim={entre(t, T.demain + 0.06, { cad: 0.013, d: 0.46, dy: 0.5, fl: 0.12 })} />
@@ -73,12 +73,14 @@ const L1 = "Et si, cette nuit,", L2 = "quelqu’un s’en chargeait\u00a0?";
 export const Basculement: React.FC = () => {
   const t = useT(), [ix, iy] = pointFinal(), k = pr(t, T.iris, T.iris + 0.5, (x) => x * x * (3 - 2 * x) * 0.55 + x ** 3 * 0.45), r = mix(8, 2150, k ** 1.7), allume = borne((t - T.allume) / 0.1) - (t > T.allume + 0.1 && t < T.allume + 0.16 ? 0.4 : 0), s = pr(t, T.elan, T.proche - 0.05, E.sortie), zoomIris = 1 + (t - T.papier) * 0.007, ox = 576 + (ix - 576) * zoomIris, oy = 562 + (iy - 562) * zoomIris;
   const an = (de: number) => puis(entre(t, de, { cad: 0.017, d: 0.46, dy: 0.6 }), () => ({ o: 1 - s }));
-  return (<AbsoluteFill style={{ clipPath: k < 1 ? `circle(${r}px at ${mix(ox, 960, k * k)}px ${mix(oy, 540, k * k)}px)` : undefined }}>
+  // le trou s'ouvre comme une fenêtre de verre : bord clair, ombre portée sur le papier
+  const cx = mix(ox, 960, k * k), cy = mix(oy, 540, k * k), bd = Math.min(20, r * 0.16), rond = (q: number, st: React.CSSProperties) => <div style={{ position: "absolute", left: cx - q, top: cy - q, width: 2 * q, height: 2 * q, borderRadius: "50%", ...st }} />;
+  return (<>{k > 0 && r < 1300 ? rond(r + bd, { background: "linear-gradient(180deg,rgba(255,255,255,.92),rgba(226,234,244,.78))", boxShadow: `0 0 0 1px rgba(40,60,90,.07), 0 ${Math.min(46, r * 0.22)}px ${Math.min(90, r * 0.5)}px -${Math.min(18, r * 0.08)}px rgba(24,44,78,.42), 0 3px 10px rgba(24,44,78,.14)` }) : null}<AbsoluteFill style={{ clipPath: k < 1 ? `circle(${r}px at ${cx}px ${cy}px)` : undefined }}>
     {t < T.proche ? <Bureau t={t} vue={vueLarge} heures={[["nuit", 1]]} ecran={t < T.allume ? 0 : Math.max(0.001, allume)} derive={12 - (t - T.iris) * 7} surEcran={t >= T.allume ? <div style={{ opacity: allume, position: "absolute", inset: 0 }}><Veille de={T.allume - 0.1} /></div> : null} />
       : <Bureau t={t} cam="B" vue={vueProche} heures={[["nuit", 1]]} ecran={1} derive={-8 - (t - T.iris) * 7} surEcran={<Veille de={T.allume - 0.4} />} />}
     {s < 1 ? <AbsoluteFill style={{ transform: s > 0 ? `scale(${1 + s * 0.5})` : `scale(${1 + (t - T.question) * 0.006})`, transformOrigin: "60% 60%", filter: flou(s * 10) }}>
       <Phrase txt={L1} x={640} y={190} taille={108} {...TITRE} couleur="#fff" ombre={ombreCiel} anim={an(T.question)} />
       <Phrase txt={L2} x={640} y={314} taille={108} {...TITRE} couleur="#fff" ombre={ombreCiel} anim={an(T.question + 0.42)} /></AbsoluteFill> : null}
-  </AbsoluteFill>);
+  </AbsoluteFill>{k > 0 && r < 1300 ? rond(r, { boxShadow: `inset 0 0 0 1.5px rgba(255,255,255,.55), inset 0 ${Math.min(20, r * 0.1)}px ${Math.min(50, r * 0.3)}px rgba(12,30,60,.22)` }) : null}</>);
 };
 export { versEcran };
