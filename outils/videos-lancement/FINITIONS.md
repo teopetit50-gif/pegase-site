@@ -1,15 +1,54 @@
-# D'abord, sa vidéo (22/12, soir). Ceci passe avant tout le reste du fichier
+# Une seule chose à lire (22/12, 21 h 32). Ceci passe avant tout le reste
 
-Teo, devant le store du film 10 et les panneaux du film 3 : « j'ai l'impression que les vidéos que je t'ai envoyées, tu ne les utilises pas, ça ressemble en rien à toutes les vidéos d'inspiration ». Le dessin sobre décrit plus bas était propre mais **vide** : ni lumière, ni paysage dans les plans d'interface, ni logiciel plein.
+Teo, devant un plan du film 3 (menu, sept demandes, initiales et pastilles de couleur, second panneau) : « pourquoi tu crées encore avec tous ces détails-là, c'est moche, il y a trop d'infos dessus, c'est compliqué et la finition est nulle. Regarde des exemples sur 21st.dev. » L'erreur venait de ce fichier, qui demandait « un logiciel plein : menu, filtres, quatre chiffres, huit lignes ». **Cette consigne est annulée.**
+
+Le même soir, il a trouvé « magnifiques » les tableaux du film de présentation. Ce qui les sépare :
+
+| Refusé | Aimé |
+|---|---|
+| le menu, la liste et un panneau ensemble | pas de menu ; un seul bloc |
+| initiales de sept couleurs, icônes blanches sur carré de couleur, cinq couleurs d'état | blanc et gris, **une seule ligne en couleur pleine**, qui dépasse du tableau |
+| deux phrases par ligne, coupées par « … » | des mots courts, un par colonne |
+| tout net, tout de la même force | la ligne choisie d'abord ; le reste pâle, flou, coupé par le bord ou noyé dans la brume |
+| un bouton rouge, un en-tête noir, une étiquette | un seul bouton |
+
+La règle, pour chaque plan avec une interface :
+
+1. **Une carte, une chose à lire.** On doit pouvoir la dire en cinq mots. Sinon, on fait deux plans.
+2. **Trois lignes au plus** dans une carte ; une en noir, les autres en gris. Texte de 32 px au moins.
+3. **Une seule couleur, sur une seule chose.** Pas d'initiales colorées, pas de pastille d'état par ligne, pas d'icône sur carré de couleur.
+4. **Jamais de menu à gauche ni de barre du haut**, même pour « montrer un vrai produit ».
+5. **Un tableau n'est permis que s'il sert de fond** : gris, coupé ou flou, avec une seule ligne en couleur qui en sort.
+6. **La carte vient d'un composant 21st.dev lu avant**, avec ses tailles et ses marges ; son numéro est écrit dans le code. `Sobre.tsx` en contient déjà six.
+
+Contrôle : regarder l'image une seconde, fermer les yeux. Si on ne sait pas dire ce qu'elle montrait, on enlève.
+
+---
+
+# Sa vidéo (22/12, soir)
+
+Teo, devant le store du film 10 et les panneaux du film 3 : « j'ai l'impression que les vidéos que je t'ai envoyées, tu ne les utilises pas, ça ressemble en rien à toutes les vidéos d'inspiration ». Le dessin sobre décrit plus bas était propre mais **vide** : ni lumière ni paysage dans les plans d'interface.
 
 **Le modèle est maintenant `livraisons/presentation.jpg`** (code `kit/src/videos/Presentation.tsx`, pièces `kit/src/kit/Lumiere.tsx`), construit plan par plan sur Commas. Ce qu'on y a relevé et qui manquait :
 
-1. **Un logiciel plein.** Menu, filtres, quatre chiffres, une courbe, un tableau de huit lignes et six colonnes. Texte d'écran de 18 à 28 px : on voit un vrai produit, la grande phrase dit quoi regarder.
+1. **Une seule chose à lire par écran** (section ci-dessus, elle remplace « un logiciel plein »).
 2. **Une lumière d'une seule teinte** sur presque blanc (#fafcfc) : voiles bleus très flous (`Lumiere`), marée qui monte du bas (`Maree`), brume qui porte la phrase blanche (`Brume`). Jamais un fond blanc nu derrière une interface, sauf pour un tableau ou une notification seuls.
 3. **Une chose sort du plan** : la ligne bleue dépasse du tableau de 80 px de chaque côté (`Tableau sortie`), le gros bouton et ses ondes (`GrosBouton`), le lien en verre.
 4. **Le paysage est net et clair**, ciel cyan, collines à perte de vue (`decor/vallee.py`) ; l'interface s'y pose dans une fenêtre à bord de verre (`FenetreOmega`, `Depoli`).
-5. **Un mot en bleu par phrase**, Geist 600, 92 à 112 px, interlettrage -0,045.
+5. **Un mot en bleu par phrase**, Geist 600, 76 à 90 px (Teo a trouvé 92 à 112 « un tout petit peu trop gros »), interlettrage -0,045.
 6. **Des ombres froides et larges**, presque invisibles au bord (`RELIEF`).
+
+**Le mouvement (`kit/src/kit/Mouvement.tsx`, film complet dans `Presentation.tsx`, son dans `outils/son-presentation.json`).** Relevé image par image sur Commas, à 30 i/s, sur ses vingt-huit changements de plan :
+
+- **Avant la coupe, tout le plan accélère pendant 8 à 11 images** (`part`, ou `fin` et `vers` de `Entree`), dans une seule direction. **Le plan suivant repart dans le même sens** et freine (`freine` : 63 % du chemin en 4 images), puis dérive à peine. On ne coupe jamais sur un plan arrêté, et on ne fond jamais au blanc entre deux plans.
+- **Le meilleur passage : un élément du plan devient le plan suivant.** La caméra plonge dessus et on coupe dedans (`Plongee`) : la ligne F-2048 du tableau devient la carte du paiement, le bouton « Payer » du tableau devient le gros bouton. Une main va d'abord se poser dessus.
+- **Entre deux écrans du même genre, un coup de caméra** : l'un file à gauche, l'autre arrive de droite, flou dans le sens du mouvement seulement (`File`).
+- **Flou** : Commas reste net à ses coupes ; les vidéos déjà faites pour Omega (`public/formation/bienvenue.mp4`, celles que Teo donne en exemple pour les passages) floutent au pic de vitesse. On floute les trois dernières images des plongées et des coups de caméra, rien d'autre.
+- **Quand le décor est le même des deux côtés, il ne saute pas** : le paysage finit le plan 9 au cadrage exact où le plan 10 commence, seule la carte s'envole. La marée du plan 4 monte déjà sous le panneau du plan 3.
+- Les mots montent un par un, pâles puis pleins (`Dit`). Un panneau se remplit de lumière avant d'être plein de chiffres (`Remplit`). Les montants finissent de monter (`monte`).
+- Contrôle : douze images autour de chaque coupe, la référence et nous, avant tout rendu complet.
+
+**Des exemples pour chaque film, à la seconde près : `EXEMPLES.md`.** Chaque plan part d'un plan précis d'une vidéo qui existe ; un plan inventé de tête se refait.
 
 Méthode : choisir une de ses vidéos, extraire une image par plan, écrire l'instant dans le code, monter nos images à droite des siennes, corriger, puis seulement montrer. Tout ce qu'on affiche est à nous : aucun texte, image, logo ou son repris.
 
@@ -45,7 +84,6 @@ Ce qu'elles ajoutent à l'étalon :
 
 - **chaque plan naît d'un élément du plan d'avant** (une ligne grandit et devient la carte suivante, une pastille devient la scène) ; les passages sont construits par la session de recherche, dans `kit/src/kit/Passages.tsx` ;
 - **une lumière vit derrière l'écran** : un dégradé très flou, d'une seule teinte, sur blanc. Pour la seconde équipe, facultatif, derrière la carte blanche ;
-- **on voit parfois le logiciel entier**, avec son menu, puis on s'approche d'une ligne ;
 - pour la seconde équipe seulement, la phrase peut se poser à gauche d'une grande fenêtre, et un passage sombre est permis si la lumière y vit. Teo préfère le clair.
 
 Pas pour nous : la personne filmée (Spark), la mascotte et les photos de produits (Holo).
