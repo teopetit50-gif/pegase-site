@@ -2,7 +2,7 @@
   envol : des feuilles se soulèvent de la pile autour de la tuile ; l'une d'elles, la facture, vient couvrir l'objectif. Même caméra que la vue « mur » de rame.py, haut de l'image seulement.
   depli : une feuille au format d'une carte se déroule et se pose, face à la caméra. Son cadre fait 1,7 fois la carte.
 usage : venv/bin/python feuilles.py <envol|depli> <dossier> [--images 0-53] [--pas 1] [--div n] [--rayons n]
-La facture vient de kit : npx remotion still Facture objets/pages/facture.png
+La facture vient de kit : npx remotion still Facture objets/pages/facture.png et still Demande objets/pages/demande.png --frame=24
 Une feuille est une surface développable : on intègre sa courbure le long d'une direction, elle plie sans jamais s'étirer."""
 import sys, math, pathlib, time
 import numpy as np, bpy
@@ -96,9 +96,13 @@ def depli(sortie, a, b, pas, div, rayons, w=940, h=880):
     N = 42 / 60
     def g(P, t):
         u = e_(t / (N - .04)); q = arr(u); Q = plie(P, mix(5.2, 0, q ** .85), mix(-5, 0, q), 68); Q = Q @ rot(mix(58, 0, q), mix(-34, 0, q), mix(26, 0, q)).T; return Q + np.array([mix(-.02, 0, q), mix(.30, 0, q), mix(.55, 0, dx(u)) + .08 * math.sin(math.pi * u)])
-    F = Feuille(1, k, papier(None, "#ffffff"), r=38 / w, n=60)
+    # imprimée de la demande du client ; en fin de course la lumière s'efface et il ne reste que la page, identique à la carte du film
+    m = papier(ASSETS / "pages" / "demande.png", "#ffffff"); nd, lk = m.node_tree.nodes, m.node_tree.links; em = nd.new("ShaderNodeEmission"); mx = nd.new("ShaderNodeMixShader"); sortie_ = nd["Material Output"]; src = sortie_.inputs[0].links[0].from_socket
+    lk.new([x for x in nd if x.type == "TEX_IMAGE"][0].outputs[0], em.inputs[0]); lk.new(src, mx.inputs[1]); lk.new(em.outputs[0], mx.inputs[2]); lk.new(mx.outputs[0], sortie_.inputs[0])
+    def regle(t): mx.inputs[0].default_value = dx((t - .30) / .32)
+    F = Feuille(1, k, m, r=38 / w, n=60)
     sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples = rayons or 40; sc.cycles.use_denoising = True; sc.cycles.max_bounces = 4; sc.render.film_transparent = True; sc.view_settings.view_transform = "Standard"; sc.render.image_settings.file_format = "PNG"; sc.render.image_settings.color_mode = "RGBA"
-    sc.render.resolution_x = int(1.7 * w / div * .8); sc.render.resolution_y = int(1.7 * h / div * .8); boucle([(F, g)], sc, sortie, a, b, pas)
+    sc.render.resolution_x = int(1.7 * w / div * .8); sc.render.resolution_y = int(1.7 * h / div * .8); boucle([(F, g)], sc, sortie, a, b, pas, regle)
 
 if __name__ == "__main__":
     a = sys.argv; opt = lambda n, d=None: a[a.index(n) + 1] if n in a else d; i0, i1 = map(int, opt("--images", "0-53" if a[1] == "envol" else "0-41").split("-"))

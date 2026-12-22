@@ -3,11 +3,12 @@ import { Composition } from "remotion";
 import { Demo } from "./videos/Demo";
 import { DemoCartes, DUREE_CARTES } from "./videos/DemoCartes";
 import { DemoTransitions, DUREE_TRANSITIONS } from "./videos/DemoTransitions";
-import { DUREE_3, Omega3, PageFacture } from "./videos/Omega3";
+import { DUREE_3, Omega3, PageDemande, PageFacture } from "./videos/Omega3";
 /** 60 i/s, comme les références. Dans le code, tout se règle en base 30 (useF, Plan). */
 export const FPS = 60;
 export const Root: React.FC = () => (<><Composition id="Demo" component={Demo} width={1920} height={1080} fps={FPS} durationInFrames={480 * (FPS / 30)} />
   <Composition id="Transitions" component={DemoTransitions} width={1920} height={1080} fps={FPS} durationInFrames={DUREE_TRANSITIONS * (FPS / 30)} />
   <Composition id="Cartes" component={DemoCartes} width={1920} height={1080} fps={FPS} durationInFrames={DUREE_CARTES * (FPS / 30)} />
   <Composition id="Omega3" component={Omega3} width={1920} height={1080} fps={FPS} durationInFrames={DUREE_3 * (FPS / 30)} />
-  <Composition id="Facture" component={PageFacture} width={900} height={1273} fps={FPS} durationInFrames={1} /></>);
+  <Composition id="Facture" component={PageFacture} width={900} height={1273} fps={FPS} durationInFrames={1} />
+  <Composition id="Demande" component={PageDemande} width={940} height={880} fps={FPS} durationInFrames={60} /></>);

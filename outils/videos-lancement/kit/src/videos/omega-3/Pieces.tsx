@@ -79,7 +79,7 @@ export const Releve: React.FC<{ de: number; liens: readonly number[]; accueil?: 
   );
 };
 /** Le compteur sous le verbe. */
-export const Compte: React.FC<{ de: number; v: number; sur: number; texte: string }> = ({ de, v, sur, texte }) => { const f = useF(), t = p(f, de, 12); return <div style={{ ...base, opacity: t, transform: `translateY(${(1 - t) * 24}px)` }}><Niveau w={430} h={14} v={v / sur} de={de + 4} couleurs={["#3a9e6e", "#157a49"]} /><div style={{ marginTop: 18, fontSize: 29, fontWeight: 500, color: C.gris2 }}><b style={{ color: C.encre, fontWeight: 600 }}>{v}</b> {texte}</div></div>; };
+export const Compte: React.FC<{ de: number; v: number; sur: number; texte: string }> = ({ de, v, sur, texte }) => { const f = useF(), t = p(f, de, 12); return <div style={{ ...base, opacity: t, transform: `translateY(${(1 - t) * 24}px)` }}><Niveau w={430} h={14} v={v / sur} de={de + 4} couleurs={["#3a9e6e", "#157a49"]} /><div style={{ marginTop: 18, fontSize: 29, fontWeight: 500, color: C.gris2 }}><b style={{ color: C.encre, fontWeight: 600 }}>{Math.round(v)}</b> {texte}</div></div>; };
 
 /** ─────────── LA LETTRE : la demande reçue, puis la réponse qui s'écrit. `ecrit` : nombre de signes déjà posés. `jour` : le mot que l'on corrige. ─────────── */
 export const LETTRE = ["Bonjour,", "Voici notre proposition pour vos 40 prises. Nous pouvons passer ", " à 9 h pour la pose.", "Bien à vous,"];
