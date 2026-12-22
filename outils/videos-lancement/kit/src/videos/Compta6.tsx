@@ -1,7 +1,7 @@
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronsUpDown, Eye, FileText, Landmark, LayoutDashboard, BookOpen, LucideIcon, Package, PanelLeft, Plus, Minus, Maximize, ReceiptText, Search, ShoppingCart, Warehouse } from "lucide-react";
 import React from "react";
 import { AbsoluteFill, getInputProps, Img, staticFile } from "remotion";
-import { Craie, CREME, Feuille, Mot, NUIT, Prise, Repere, ROSE, VERT } from "../kit/Craie";
+import { CREME, Feuille, Mot, NUIT, Prise, Repere, ROSE, VERT } from "../kit/Craie";
 import { Curseur } from "../kit/Objets";
 import { INTER, MONO, Plan } from "../kit/theme";
 
@@ -13,6 +13,8 @@ import { INTER, MONO, Plan } from "../kit/theme";
 const T = 60, K = Number(getInputProps().k ?? 0.92);
 const Fond: React.FC<{ c: string }> = ({ c }) => <AbsoluteFill style={{ background: c }} />;
 const ENCRE = "#04130c";
+/** Les poignées d'un cadre qu'on redimensionne. */
+const Poignees: React.FC<{ pts: [number, number][] }> = ({ pts }) => <>{pts.map(([x, y]) => <rect key={`${x}/${y}`} x={x - 13} y={y - 13} width={26} height={26} fill={VERT} />)}</>;
 const petit: React.CSSProperties = { fontFamily: INTER, fontWeight: 450, letterSpacing: "-0.01em" };
 const Note: React.FC<{ x: number; y: number; ancre?: "start" | "middle" | "end"; c?: string; g?: number; children: string }> = ({ x, y, ancre = "middle", c = CREME, g = 450, children }) => <text x={x} y={y} textAnchor={ancre} fill={c} style={{ ...petit, fontSize: 36, fontWeight: g }}>{children}</text>;
 
@@ -26,7 +28,7 @@ const Deux = () => <><Fond c={NUIT} /><Feuille>
   <Repere force={0.3} d="M0 206Q960 128 1920 206M0 878Q960 956 1920 878M150 0Q84 540 150 1080M1770 0Q1836 540 1770 1080" />
   <Repere force={0.18} d="M0 108Q960 52 1920 108M0 976Q960 1032 1920 976M64 0Q18 540 64 1080M1856 0Q1902 540 1856 1080" />
   <Mot x={960} y={706} taille={466 * K} ancre="middle">Grandir</Mot>
-  {[[253.5, 340.4], [1666.5, 340.4], [253.7, 743.6], [1666.3, 743.6]].map(([x, y]) => <rect key={`${x}${y}`} x={x - 13} y={y - 13} width={26} height={26} fill={VERT} />)}
+  <Poignees pts={[[253.5, 340.4], [1666.5, 340.4], [253.7, 743.6], [1666.3, 743.6]]} />
 </Feuille></>;
 
 /* 2,75 s */ const Trois = () => {
@@ -74,20 +76,18 @@ const TEINTES = ["#f9c3d6", "#f7a4c1", "#f36b9b", "#f36b9b", "#f36b9b", "#f7a4c1
 /* 12,4 s */ const Dix = () => <><Fond c={NUIT} /><Feuille><Repere d="M524 0V1080M1378 0V1080M0 420H1920" />
   <Filets d="M532 422H1370V1080M532 422V1080M812 422V1080M1090 422V1080M532 520H1370" />{["X", "Y", "Z"].map((l, i) => <Note key={l} x={672 + i * 280} y={484}>{l}</Note>)}
   {TEINTES.map((c, r) => [0, 1, 2].map((k) => { const ici = r === 3 && k === 1; return <Case key={`${r}${k}`} x={534 + k * 279} y={522 + r * 100} w={276} h={97} c={ici ? ROSE : c} t="###" f={MONO} encre={ici ? "#3d0019" : `rgba(90,0,36,${[0.3, 0.45, 1, 1, 1, 0.45][r] * (k === 1 || r === 3 ? 1 : 0.36)})`} />; }))}
-  <Craie graine="cri" couleur="#fff" w={26} bouts={[0.75, 0.25]} ventre={0.25} sec={0.9} pts={[[918, 176], [932, 236], [944, 304]]} /><Craie graine="cri-b" couleur="#fff" w={24} bouts={[0.8, 0.25]} ventre={0.25} sec={0.9} pts={[[968, 170], [982, 228], [994, 292]]} />
-  <Craie graine="pt" couleur="#fff" w={20} sec={0.7} pts={[[944, 342], [952, 350]]} /><Craie graine="pt-b" couleur="#fff" w={20} sec={0.7} pts={[[996, 336], [1006, 348]]} /></Feuille>
+  <Mot x={951} y={346} taille={232 * K} couleur="#fff" graisse={620} ancre="middle" chasse={0.02}>!!</Mot></Feuille>
   <Prise x={1026} y={1006} /></>;
 /* 13,6 s */ const Onze = () => <><Fond c={NUIT} /><Feuille><Repere d="M820 0V1080M1100 0V1080M0 852H1920M0 956H1920" /><rect x={820} y={852} width={280} height={104} fill={VERT} /></Feuille></>;
 
 const Logo: React.FC<{ h: number; y: number }> = ({ h, y }) => <div style={{ position: "absolute", left: 0, right: 0, top: y, height: h, display: "flex", justifyContent: "center", alignItems: "center", gap: h * 0.12, fontFamily: INTER, fontWeight: 640, fontSize: h * 0.98, letterSpacing: "-0.055em", lineHeight: 1, color: "#050505" }}><Img src={staticFile("logo/omega-noir.png")} style={{ width: h * 1.06, height: h * 1.06 }} />Omega</div>;
 /* 14,4 s */ const Douze = () => <><Fond c={VERT} /><Logo h={300} y={390} /><div style={{ ...petit, position: "absolute", left: 292, top: 678, fontSize: 40, color: "#04130c" }}>Voici</div></>;
-/* 15,2 s */ const Treize = () => <><Fond c="#fff" /><Logo h={132} y={474} /><Feuille>
-  <Craie graine="s1" w={9} sec={0.4} bouts={[0.4, 0.3]} pts={[[960, 640], [1080, 622], [1206, 598]]} /><Craie graine="s2" w={9} sec={0.4} bouts={[0.4, 0.3]} pts={[[990, 660], [1100, 646], [1216, 622]]} /><Craie graine="s3" w={9} sec={0.4} bouts={[0.4, 0.3]} pts={[[1030, 678], [1120, 668], [1212, 650]]} />
-  <Craie graine="m" w={12} sec={0.45} bouts={[0.5, 0.5]} pts={[[1080, 470], [1092, 412], [1130, 368], [1174, 350]]} /><Craie graine="m2" w={11} sec={0.45} bouts={[0.5, 0.6]} pts={[[1130, 344], [1156, 346], [1176, 348], [1166, 384]]} />
-  <Craie graine="o" w={9} sec={0.35} bouts={[0.4, 0.3]} pts={[[1262, 300], [1218, 292], [1194, 322], [1214, 350], [1252, 344], [1264, 316], [1240, 296], [1204, 302]]} />
-  <Craie graine="e" w={11} sec={0.35} bouts={[0.4, 0.3]} pts={[[836, 648], [760, 676], [700, 722], [704, 758], [764, 756], [846, 718], [890, 672], [872, 646], [800, 656]]} />
-  <Craie graine="d1" w={12} sec={0.5} pts={[[788, 700], [762, 684]]} /><Craie graine="d2" w={12} sec={0.5} pts={[[738, 664], [716, 646]]} /><Craie graine="d3" w={12} sec={0.5} pts={[[700, 632], [684, 618]]} /><Craie graine="d4" w={12} sec={0.5} pts={[[668, 640], [664, 598], [706, 606]]} /><Craie graine="b" w={15} sec={0.5} bouts={[0.7, 0.4]} pts={[[606, 592], [594, 632], [578, 668]]} />
-</Feuille></>;
+/** Un cadre en tirets qui traverse l'image ; `avant` : ses places précédentes ou suivantes, de plus en plus pâles. */
+type Boite = [number, number, number, number];
+const trait = ([a, b, c, d]: Boite) => `M${a} 0V1080M${c} 0V1080M0 ${b}H1920M0 ${d}H1920`;
+const Cadre: React.FC<{ b: Boite; avant?: Boite[] }> = ({ b, avant = [] }) => <>{avant.map((v, i) => <Repere key={i} jour force={0.3 - i * 0.12} d={trait(v)} />)}<Repere jour force={0.8} d={trait(b)} /><Poignees pts={[[b[0], b[1]], [b[2], b[1]], [b[0], b[3]], [b[2], b[3]]]} /></>;
+/* 15,2 s ; granola 1,15 à 1,9 s : le cadre arrive du bord et se referme sur le logo */
+const Treize = () => <><Fond c="#fff" /><Feuille><Cadre b={[624, 424, 1310, 656]} avant={[[500, 346, 1434, 734], [330, 238, 1604, 842]]} /></Feuille><Logo h={132} y={474} /></>;
 
 /**
  * LE PLAN AJOUTÉ, entre 15,6 et 15,7 s : une pièce est lue, puis rangée. T0 n'en a pas. Le tableur de 9,4 s revient, au jour, sans main.
@@ -151,14 +151,17 @@ const Fenetre: React.FC<{ x: number; y: number; k: number; doigt: [number, numbe
     <div style={{ position: "absolute", left: 316, bottom: 34, display: "grid", gap: 11 }}><Plus size={14} /><Minus size={14} /><Maximize size={13} /></div>
     <div style={{ position: "absolute", right: 32, bottom: 34, border: `1px solid ${LI}`, borderRadius: 9, background: "#fff", padding: "9px 13px", fontSize: 12, display: "grid", gap: 6 }}><span style={{ color: G }}>Repères</span>{[[VE, "Pièce"], [BL, "Compte"], [RO, "À justifier"]].map(([c, t]) => <span key={t} style={{ display: "flex", alignItems: "center", gap: 7 }}><i style={{ width: 8, height: 8, borderRadius: 8, background: c }} />{t}</span>)}</div>
   </div><Curseur type="main" taille={62} cles={[{ f: 0, x: doigt[0], y: doigt[1] }]} /></>;
-/* 15,95 s */ const Quatorze = () => <><Fond c="#fff" /><Fenetre x={106} y={84} k={1.06} doigt={[628, 772]} /></>;
+/* 15,95 s ; T0 montre le logiciel entier. Ici la caméra est déjà dedans, sur la facture 8841 qu'on vient de ranger : les textes se lisent. */
+const Quatorze = () => <><Fond c="#fff" /><Fenetre x={-1080} y={-787} k={2.05} doigt={[452, 938]} /></>;
 /* 17,4 s */ const Quinze = () => <><Fond c="#fff" /><Fenetre x={180} y={96} k={1.89} doigt={[548, 378]} /></>;
 
 /* 17,95 s */ const Tenez = () => <><Fond c="#fff" /><Feuille><Mot x={960} y={600} taille={222 * K} couleur="#141414" ancre="middle">Tenez</Mot></Feuille></>;
-/* 18,3 s */ const Seize = () => <><Fond c="#fff" /><Feuille><Mot x={960} y={606} taille={216 * K} couleur="#050505" ancre="middle">votre entreprise,</Mot>
-  <Craie graine="sous" w={32} sec={0.28} bouts={[0.55, 0.95]} pts={[[176, 778], [300, 720], [452, 676], [620, 652], [720, 648]]} /><Craie graine="sous-b" w={30} sec={0.4} bouts={[0.9, 0.7]} pts={[[708, 656], [560, 696], [420, 744], [322, 778]]} /><Craie graine="sous-c" w={26} sec={0.4} bouts={[0.7, 0.6]} pts={[[324, 780], [400, 772], [450, 764]]} /></Feuille></>;
+/* 18,3 s ; le geste du premier plan revient, sur « entreprise » */
+const Seize = () => <><Fond c="#fff" /><Feuille><Repere jour force={0.8} d="M0 412H1920M0 712H1920M702 0V1080M1690 0V1080" />
+  <Mot x={658} y={618} taille={216 * K} couleur="#050505" ancre="end">votre</Mot><rect x={702} y={412} width={988} height={300} fill={VERT} /><Mot x={1196} y={618} taille={216 * K} couleur={ENCRE} ancre="middle">entreprise,</Mot></Feuille></>;
 /* 19,6 s */ const DixSept = () => <><Fond c="#fff" /><Feuille><Mot x={960} y={600} taille={232 * K} couleur="#050505" ancre="middle">pas vos comptes</Mot></Feuille></>;
-/* 21,0 s */ const Retour = () => <><Fond c="#fff" /><Feuille><Craie graine="boucle" w={19} sec={0.42} bouts={[0.35, 0.55]} pts={[[767, 486], [892, 445], [1026, 416], [1153, 403], [1256, 407], [1323, 429], [1344, 465], [1318, 510], [1247, 560], [1140, 608], [1011, 647], [876, 673], [753, 683], [656, 674], [598, 649], [587, 610], [624, 563], [699, 512], [815, 465], [950, 427]]} /></Feuille><Logo h={138} y={466} /></>;
+/* 21,0 s ; le cadre tient le logo, et s'ouvre déjà à la largeur de l'adresse qui suit */
+const Retour = () => <><Fond c="#fff" /><Feuille><Repere jour force={0.24} d="M520 0V1080M1414 0V1080" /><Repere jour force={0.14} d="M424 0V1080M1510 0V1080" /><Cadre b={[612, 416, 1322, 664]} /></Feuille><Logo h={138} y={466} /></>;
 /* 22,0 s */ const DixHuit = () => <><Fond c="#fff" /><Feuille><Mot x={972} y={582} taille={168 * K} couleur="#050505" ancre="middle" graisse={540}>omegaai.fr</Mot><text x={560} y={446} textAnchor="start" fill="#050505" style={{ ...petit, fontSize: 40 }}>rendez-vous sur</text></Feuille></>;
 
 const P = [Un, Deux, Trois, Quatre, Cinq, Six, Tenus, Sept, Huit, Neuf, Dix, Onze, Douze, Treize, Lit, Lue, Passe, Rangee, Quatorze, Quinze, Tenez, Seize, DixSept, Retour, DixHuit];
