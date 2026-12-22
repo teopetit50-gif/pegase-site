@@ -331,6 +331,8 @@ export function SixEtapes() {
 }
 
 /* ─── 04 · les raisons, un écran pour chacune ───────────────────────── */
+/* data-apparitions="bloc" : l'écran et la vidéo posée dessus arrivent ensemble
+   (components/Apparitions.tsx laisse de côté ce qui est en position absolue). */
 export function Raisons() {
   const { travail, geste: parGeste, arrivant, expert, vous } = POURQUOI;
 
@@ -338,7 +340,7 @@ export function Raisons() {
     <ul className="fo-raisons">
       <li>
         <h3>{travail.titre}</h3>
-        <div className="fo-raison-ecran fo-raison-ecran--travail" aria-hidden="true">
+        <div className="fo-raison-ecran fo-raison-ecran--travail" data-apparitions="bloc" aria-hidden="true">
           <Fenetre icone={<FileText {...T} />} titre={travail.fenetre} sous={travail.client} outils={<Avatar qui="rl" />}>
             <table className="fo-table fo-table--situation">
               <thead>
@@ -385,7 +387,7 @@ export function Raisons() {
 
       <li data-fonce="oui">
         <h3>{parGeste.titre}</h3>
-        <div className="fo-raison-ecran" aria-hidden="true">
+        <div className="fo-raison-ecran" data-apparitions="bloc" aria-hidden="true">
           <Fenetre icone={<Clapperboard {...T} />} titre={parGeste.fenetre} outils={<Identite qui="pg" />}>
             <ul className="fo-mur">
               {parGeste.videos.map((id) => (
@@ -401,7 +403,7 @@ export function Raisons() {
 
       <li data-fonce="oui">
         <h3>{arrivant.titre}</h3>
-        <div className="fo-raison-ecran" aria-hidden="true">
+        <div className="fo-raison-ecran" data-apparitions="bloc" aria-hidden="true">
           <div className="fo-fen">
             <p className="fo-fen-tete">
               <Identite qui="rl" />
@@ -429,7 +431,7 @@ export function Raisons() {
 
       <li>
         <h3>{expert.titre}</h3>
-        <div className="fo-raison-ecran" aria-hidden="true">
+        <div className="fo-raison-ecran" data-apparitions="bloc" aria-hidden="true">
           <Fenetre icone={<BookOpen {...T} />} titre={expert.fenetre} sous={expert.piece} outils={<Identite qui="gm" />}>
             <table className="fo-table fo-table--ecriture">
               <thead>
