@@ -17,7 +17,7 @@
 
 **Ce qui domine, planches côte à côte :** un fond noir ou blanc, presque jamais gris, jamais de touches de clavier ; une teinte vive qui éclaire ; une grande linéale serrée, une phrase courte ; un vrai écran de logiciel à filets fins ; un objet qui passe d'un plan au suivant. Seul Commas s'appuie sur un paysage, et il le transforme aussitôt.
 
-**L'étalon du mouvement** applique tout cela à Omega : `kit/src/videos/EtalonPassages.tsx`, avec ses composants dans `kit/src/kit/Passages.tsx`. Voir la fin de ce fichier.
+**L'étalon du mouvement** applique tout cela à Omega : `kit/src/videos/EtalonPassages.tsx`, avec ses composants dans `kit/src/kit/Elan.tsx` et `Passages.tsx`. Voir la fin de ce fichier. Les transitions elles-mêmes, mesurées : `transitions.md`.
 
 ## Les deux exemples parfaits
 
@@ -173,21 +173,21 @@ Regardées en planches le 22/12/2026, au moment où Teo les a refusées. « Chan
 
 ## L'étalon du mouvement
 
-« Le travail de la nuit », 22 secondes. L'écran, les plages horaires et les 29 éléments sont ceux de la page Gestion du site. La vidéo : `livraisons/etalon-mouvement.mp4`. **Pas encore validée par Teo.**
+« Le travail de la nuit », 18 secondes. L'écran, les plages horaires et les 29 éléments sont ceux de la page Gestion du site. La vidéo : `livraisons/etalon-mouvement.mp4`.
 
-Rythme mesuré : 6 grands changements en 22 s, un toutes les 2,2 s. C'est proche d'acme (7 en 18 s) et plus calme que les cinq autres (un toutes les 1 à 1,5 s). Si Teo la trouve lente, raccourcir la nuit et la liste du matin.
+**Première version, 22 s, refusée par Teo** le 22/12/2026 : « toujours un gros problème dans les transitions, c'est mal fait, regarde comment ils font leurs transitions, c'est pas animé ». Il renvoie aux vidéos déjà faites pour Omega : la plus aboutie est `public/formation/bienvenue.mp4`. L'erreur : appliquer l'idée des références (un objet qui traverse le film) sans reprendre leur geste. La caméra bougeait à peine, sans flou de mouvement ni volume, et le même rectangle orange servait à tout.
 
-**Un seul objet orange, du début à la fin :** le point de la phrase « Vous dormez. » → l'heure qui avance sur la frise → le « 29 » → tout l'écran → la pastille de la liste → le bouton Valider → tout l'écran → le zéro, qui devient le logo.
+**Seconde version : chaque coupe reprend un passage précis. Pas encore validée par Teo.**
 
-| Images (30 i/s) | Passage | Composant |
+| Coupe (30 i/s) | Passage repris | Chez nous |
 |---|---|---|
-| 46 à 68 | le point quitte la phrase et devient l'heure ; la caméra plonge avec lui | `forme()` |
-| 66 à 168 | la nuit passe, la lueur monte du bas : c'est le jour qui arrive, pas un décor | `Lumiere` |
-| 180 à 199 | l'heure devient le « 29 » et remplit l'écran | `forme()` |
-| 231 à 251 | l'écran orange se retire dans la pastille : dessous, il fait jour | `forme()` |
-| 322 à 354 | la ligne cliquée se soulève et se déplie en facture ; l'icône, le nom et le montant ne quittent jamais l'écran | `Flou` sur ce qui sort |
-| 372 à 401 | un fil part du total et trouve la ligne de banque | tracé |
-| 434 à 506 | le bouton remplit l'écran, 29 tombe à 0 | `Rouleaux` |
-| 516 à 541 | le zéro devient un anneau, puis deux, puis le symbole ; l'écran se referme sur lui | `forme()` |
+| 47 | Evey 1,40 à 1,70 s | la phrase et les cartes foncent vers la caméra, puis « Omega le fait cette nuit. » |
+| 93 | Evey 6,90 à 7,50 s | la phrase file à gauche, l'écran de la nuit arrive incliné de la droite |
+| 176 | Bienvenue 2,73 à 3,90 s | la caméra plonge dans la barre orange, qui devient le plein écran |
+| 212 | Bienvenue 5,07 à 5,90 s | la phrase est aspirée vers le haut, la liste du matin monte du bas en perspective |
+| 272 | Evey 8,75 à 9,60 s | la liste bascule vers le haut, la facture se redresse |
+| 338 | Commas 38,70 à 39,50 s | tout recule, coupe sur le bouton très grossi |
+| 372 | Bienvenue 11,40 à 12,40 s | un disque s'ouvre derrière le bouton, qui devient une case du mur des 29 |
+| 440 | Spark 46,20 à 46,90 s | léger recul, coupe sur le logo très grossi |
 
-**Pour l'employer dans une autre vidéo :** écrire d'abord la vie de l'objet, en une seule liste (`VIE`), avant de dessiner le moindre écran. Si deux plans n'ont pas d'objet commun, il manque une idée, pas une transition.
+**Pour l'employer dans une autre vidéo :** pour chaque coupe, choisir d'abord le passage dans `transitions.md` et le reprendre à l'identique, contenu mis à part. Ne jamais en inventer un.

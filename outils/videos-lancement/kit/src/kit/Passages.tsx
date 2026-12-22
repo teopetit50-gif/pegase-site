@@ -42,27 +42,36 @@ const RAMPES: Record<string, [number, Rvb][]> = {
   /** l'intérieur de l'objet quand il remplit l'écran */
   braise: [[0, [236, 40, 6]], [0.4, [255, 58, 16]], [0.65, [255, 92, 38]], [0.85, [255, 140, 82]], [1, [255, 186, 136]]],
 };
+/** Une nappe calculée une fois par image, déjà floutée : les seize instants d'un flou de caméra se la partagent. */
+const NAPPES = new Map<string, HTMLCanvasElement>();
+const nappe = (rampe: string, niveau: number, graine: number, t: number): HTMLCanvasElement => {
+  const cle = [rampe, niveau.toFixed(4), graine, t.toFixed(5)].join("|"), deja = NAPPES.get(cle), L = 192, H = 108;
+  if (deja) return deja;
+  const petit = document.createElement("canvas"), grand = document.createElement("canvas"), c = petit.getContext("2d")!, g = grand.getContext("2d")!;
+  petit.width = L; petit.height = H; grand.width = 1018; grand.height = 572;
+  const im = c.createImageData(L, H), R = RAMPES[rampe];
+  for (let y = 0; y < H; y++) for (let x = 0; x < L; x++) {
+    const u = x / L, v = y / H;
+    const n = noise3D(`a${graine}`, u * 1.5 + t * 0.35, v * 0.9, t) * 0.62 + noise3D(`b${graine}`, u * 3.1 - t * 0.5, v * 1.7, t * 1.3) * 0.26;
+    let k = rampe === "braise" ? 0.36 + n * 0.62 + (v - 0.5) * 0.34 : (v - (1 - niveau * 1.25)) / 0.62 + n * 0.42 * Math.min(1, niveau * 2.2);
+    k = Math.max(0, Math.min(1, k));
+    let i = 1;
+    while (i < R.length - 1 && k > R[i][0]) i++;
+    const [a, A] = R[i - 1], [b, B] = R[i], q = (k - a) / (b - a), s = q * q * (3 - 2 * q) * 0.5 + q * 0.5, o = (y * L + x) * 4;
+    for (let j = 0; j < 3; j++) im.data[o + j] = A[j] + (B[j] - A[j]) * s;
+    im.data[o + 3] = 255;
+  }
+  c.putImageData(im, 0, 0);
+  g.imageSmoothingQuality = "high"; g.filter = "blur(7px)"; g.drawImage(petit, -14, -8, 1046, 588);
+  if (NAPPES.size > 5) NAPPES.delete(NAPPES.keys().next().value as string);
+  NAPPES.set(cle, grand);
+  return grand;
+};
 /** Lumière vivante : un dégradé qui respire, calculé point par point, jamais une image fixe. `niveau` = hauteur de la lueur, de 0 à 1. */
 export const Lumiere: React.FC<{ rampe: keyof typeof RAMPES; niveau?: number; graine?: number; vitesse?: number; opacite?: number }> = ({ rampe, niveau = 0.4, graine = 0, vitesse = 1, opacite = 1 }) => {
-  const f = useT(), ref = useRef<HTMLCanvasElement>(null), L = 192, H = 108;
-  useLayoutEffect(() => {
-    const c = ref.current?.getContext("2d");
-    if (!c) return;
-    const im = c.createImageData(L, H), R = RAMPES[rampe], t = (f * vitesse) / 190;
-    for (let y = 0; y < H; y++) for (let x = 0; x < L; x++) {
-      const u = x / L, v = y / H;
-      const n = noise3D(`a${graine}`, u * 1.5 + t * 0.35, v * 0.9, t) * 0.62 + noise3D(`b${graine}`, u * 3.1 - t * 0.5, v * 1.7, t * 1.3) * 0.26;
-      let k = rampe === "braise" ? 0.36 + n * 0.62 + (v - 0.5) * 0.34 : (v - (1 - niveau * 1.25)) / 0.62 + n * 0.42 * Math.min(1, niveau * 2.2);
-      k = Math.max(0, Math.min(1, k));
-      let i = 1;
-      while (i < R.length - 1 && k > R[i][0]) i++;
-      const [a, A] = R[i - 1], [b, B] = R[i], q = (k - a) / (b - a), s = q * q * (3 - 2 * q) * 0.5 + q * 0.5, o = (y * L + x) * 4;
-      for (let j = 0; j < 3; j++) im.data[o + j] = A[j] + (B[j] - A[j]) * s;
-      im.data[o + 3] = 255;
-    }
-    c.putImageData(im, 0, 0);
-  });
-  return <canvas ref={ref} width={L} height={H} style={{ position: "absolute", left: "-3%", top: "-3%", width: "106%", height: "106%", filter: "blur(14px)", opacity: opacite }} />;
+  const f = useT(), ref = useRef<HTMLCanvasElement>(null);
+  useLayoutEffect(() => { ref.current?.getContext("2d")?.drawImage(nappe(rampe, niveau, graine, (f * vitesse) / 190), 0, 0); });
+  return <canvas ref={ref} width={1018} height={572} style={{ position: "absolute", left: "-3%", top: "-3%", width: "106%", height: "106%", opacity: opacite }} />;
 };
 /** Grain très fin, qui change à chaque image : il évite les bandes dans les dégradés. */
 export const Grain: React.FC<{ force?: number }> = ({ force = 0.07 }) => {
