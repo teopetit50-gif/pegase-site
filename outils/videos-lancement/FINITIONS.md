@@ -1,3 +1,25 @@
+# Avant tout : l'étalon (22/12, 20 h 30)
+
+Teo, devant nos planches : « c'est pas le même design et la même DA que les vidéos d'exemple », puis « ça n'a rien à voir ». Il avait raison. La consigne « un objet réel, une matière » écrite plus bas était une erreur : elle a produit des natures mortes en papier. **Elle est annulée**, ici et partout où elle apparaît dans ce fichier, dans `BRIEF.md` et dans les scripts.
+
+**L'étalon : `livraisons/etalon.jpg`, code dans `kit/src/videos/Etalon.tsx`.** Huit images dans la DA de ses exemples, avec l'histoire du film 3. On part de ce fichier, on ne recommence pas de zéro.
+
+| | Oui | Non |
+|---|---|---|
+| **Ce qu'on voit** | une interface de logiciel, nette : formulaire, liste, recherche, appel, fiche | papier, colis, tiroir, céramique, perle, bureau, calendrier en carton |
+| **La phrase** | centrée, au-dessus de la carte, 96 px, graisse 600, serrée ; un mot dans une pastille blanche | à gauche, petite, ou posée dans l'image |
+| **Le fond** | touches claires (creux #efeeea) ou paysage flou ; paysage net pour la première et la dernière phrase | dégradé vide, table, mur, scène d'objets |
+| **La carte** | une seule, 1 000 à 1 160 px de large, blanche, ombre longue ; cadre de verre sur paysage | plusieurs cartes, ou une carte qui remplit l'écran |
+| **Dans la carte** | des lignes entières ; chaque ligne porte une icône pleine en couleur, un petit dessin, une valeur, un état | des lignes vides, des pictogrammes gris |
+| **L'accent** | rouge : le champ actif, le bouton, la tuile Omega | une seconde couleur vive |
+| **La police** | Inter pour le titre et les cartes sur touches ; Fira Sans dans les cartes de verre | un mélange dans une même image |
+
+Une seule idée de la suite reste entière : peu de choses à l'écran, un seul geste à la fois, du calme.
+
+**Contrôle avant de montrer quoi que ce soit :** coller l'image à droite d'une image d'exemple, à la même taille. Si quelqu'un qui ne sait rien devine laquelle vient d'un autre film, on recommence. Les planches passent d'abord par la session qui coordonne ; aucune session n'en envoie à Teo.
+
+---
+
 # À lire d'abord : le retour du 22/12 au soir
 
 Teo a vu les films 2 et 4 finis : « j'aime pas les finitions, c'est mal fini ».
