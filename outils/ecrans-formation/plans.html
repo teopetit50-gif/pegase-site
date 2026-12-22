@@ -9,89 +9,97 @@
 <!--ICONES-->
 </defs></svg>
 
-<!-- ═══ 1 · LE PROCHAIN GESTE ═══ -->
-<ecran data-ecran="parcours" data-actif="Formation" data-qui="Alice Morel|Administration|am" data-fil="Formation|Prochain geste">
-  <div class="sb-record-bar"><div class="sb-record-identity"><span class="sb-icon-tile">{{square-academic-cap-outline 18}}</span><div><div class="sb-record-name"><strong>Formation</strong></div><p>Les sept gestes de votre poste</p></div></div>
-    <nav class="sb-record-tabs"><span class="is-active">Prochain geste</span><span>Tous les gestes</span><span>Nouveautés</span></nav></div>
-  <div class="corps milieu">
-    <div class="ruban grand"><div class="platform-agent-label">{{etoile}}Votre prochain geste</div><p class="titre">Rapprocher la banque</p>
-      <span class="bouton">Commencer {{arrow-right-outline 14}}</span></div>
-    <div class="sb-card chiffres"><div><small>Gestes faits</small><b>3 sur 7</b></div><div><small>Envois aux clients</small><b>Fermés</b></div>
-      <div class="crans"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i></i><i></i><i></i><i></i></div></div>
-  </div>
-</ecran>
-
-<!-- ═══ 2 · TOUS LES GESTES ═══ -->
-<ecran data-ecran="gestes" data-actif="Formation" data-qui="Alice Morel|Administration|am" data-fil="Formation|Tous les gestes">
-  <div class="sb-record-bar"><div class="sb-record-identity"><span class="sb-icon-tile">{{square-academic-cap-outline 18}}</span><div><div class="sb-record-name"><strong>Formation</strong></div><p>Les sept gestes de votre poste</p></div></div>
-    <nav class="sb-record-tabs"><span>Prochain geste</span><span class="is-active">Tous les gestes</span><span>Nouveautés</span></nav></div>
-  <div class="corps milieu">
-    <p class="regle">Un geste compte quand il est fait. <span>Pas quand la vidéo est vue.</span></p>
-    <ul class="liste">
-      <li class="fait"><i>{{coche}}</i><b>Première connexion</b><span>{{play-bold 11}}Vidéo</span></li>
-      <li class="fait"><i>{{coche}}</i><b>Importer un fichier</b><span>{{play-bold 11}}Vidéo</span></li>
-      <li class="fait"><i>{{coche}}</i><b>Inviter un collègue</b><span>{{play-bold 11}}Vidéo</span></li>
-      <li class="ici"><i></i><b>Rapprocher la banque</b><span class="bouton noir">Commencer</span></li>
-      <li><i></i><b>Valider une facture fournisseur</b><span>{{play-bold 11}}Vidéo</span></li>
-      <li><i></i><b>Faire partir les relances</b><span>{{play-bold 11}}Vidéo</span></li>
-      <li><i></i><b>Préparer la TVA</b><span>{{play-bold 11}}Vidéo</span></li>
-    </ul>
-  </div>
-</ecran>
-
-<!-- ═══ 3 · LA VIDÉO À CÔTÉ DE L'ÉCRAN ═══ -->
-<ecran data-ecran="video-et-ecran" data-actif="Banque" data-qui="Alice Morel|Administration|am" data-fil="Banque|Relevé de ce matin">
-  <div class="sb-record-bar"><div class="sb-record-identity"><span class="sb-icon-tile">{{transfer-horizontal-outline 18}}</span><div><div class="sb-record-name"><strong>Relevé de ce matin</strong><span class="platform-status is-muted"><i></i>2 lignes faites sur 4</span></div><p>Maison Laurent SAS</p></div></div></div>
-  <div class="corps deux">
-    <table class="table"><thead><tr><th>Opération</th><th class="n">Montant</th><th>Statut</th></tr></thead><tbody>
-      <tr><td>Serres du Vallon</td><td class="n">+ 1 260,00 €</td><td><span class="platform-status"><i></i>Rapprochée</span></td></tr>
-      <tr><td>Fournitures du Canal</td><td class="n">− 248,40 €</td><td><span class="platform-status"><i></i>Rapprochée</span></td></tr>
-      <tr class="ici"><td><b>Garage du Lac</b></td><td class="n"><b>+ 640,00 €</b></td><td><span class="platform-status is-warning"><i></i>À décider</span></td></tr>
-      <tr><td>Paiement par carte</td><td class="n">− 86,20 €</td><td><span class="platform-status is-muted"><i></i>Sans pièce</span></td></tr>
-    </tbody></table>
-    <div class="video"><div class="ruban vignette"><span class="jouer">{{play-bold 16}}</span></div>
-      <strong>Comparez avant de valider</strong><p>Le nom, le montant, la référence. Un autre client doit aussi 640,00 €.</p>
-      <div class="pied"><small>Étape 2 sur 3</small><span class="bouton noir">Suivant</span></div></div>
-  </div>
-</ecran>
-
-<!-- ═══ 4 · LE PERMIS DE VALIDER ═══ -->
-<ecran data-ecran="permis" data-actif="Formation" data-qui="Alice Morel|Administration|am" data-fil="Formation|Permis de valider">
-  <div class="sb-record-bar"><div class="sb-record-identity"><span class="sb-icon-tile">{{file-check-outline 18}}</span><div><div class="sb-record-name"><strong>Permis de valider</strong><span class="platform-status is-muted"><i></i>Factures inventées</span></div><p>Facture 9 sur 12</p></div></div>
-    <div class="score"><span>Erreurs trouvées</span><span class="sb-kpi-bar"><i style="width:83%"></i></span><b>5 sur 6</b></div></div>
-  <div class="corps milieu large">
-    <div class="sb-cards">
-      <section class="sb-card"><h3>{{document-text-outline 14}}Facture reçue</h3><dl class="sb-terms"><div><dt>Fournisseur</dt><dd>Aciers du Plateau</dd></div><div><dt>Date</dt><dd>03/12/2026</dd></div><div><dt>Hors taxes</dt><dd>620,00 €</dd></div><div><dt>TVA</dt><dd>124,00 €</dd></div><div><dt>Total</dt><dd>744,00 €</dd></div></dl></section>
-      <section class="sb-card"><h3>{{clipboard-check-outline 14}}Saisie proposée</h3><dl class="sb-terms"><div><dt>Fournisseur</dt><dd>Aciers du Plateau</dd></div><div><dt>Date</dt><dd>12/03/2026</dd></div><div><dt>Hors taxes</dt><dd>620,00 €</dd></div><div><dt>TVA</dt><dd>124,00 €</dd></div><div><dt>Total</dt><dd>744,00 €</dd></div></dl></section>
+<!-- ═══ 1 · LE CATALOGUE ═══ -->
+<ecran data-ecran="catalogue" data-actif="Formation" data-qui="Alice Morel|Administration|am" data-fil="Formation|Cours">
+  <div class="sb-record-bar"><div class="sb-record-identity"><span class="sb-icon-tile">{{square-academic-cap-outline 18}}</span><div><div class="sb-record-name"><strong>Formation</strong></div><p>Apprendre Omega, à votre rythme</p></div></div>
+    <nav class="sb-record-tabs"><span class=is-active>Cours</span><span>Attestations</span></nav></div>
+  <div class="corps">
+    <div class="puces"><span class="on">Pour votre poste</span><span>Tous les cours</span><span>Banque</span><span>Achats</span><span>Ventes</span><span>Comptabilité</span></div>
+    <div class="grille">
+      <div class="cours"><div class="scene"><div class="code"><i>4</i><i>8</i><i>2</i><i>1</i><i>5</i><i>9</i></div></div><b>Bien démarrer</b><small>3 leçons<em class="ok">{{check-circle-bold 13}}Terminé</em></small></div>
+      <div class="cours"><div class="scene"><div class="fiche"><span>Garage du Lac</span><b>+ 640,00 €</b>{{curseur}}</div></div><b>Rapprocher la banque</b><small>4 leçons</small></div>
+      <div class="cours"><div class="scene"><div class="feuille"><b>Facture</b><i></i><i></i><i></i><i></i></div></div><b>Valider une facture</b><small>5 leçons<em><u><i style="width:40%"></i></u>2 sur 5</em></small></div>
+      <div class="cours"><div class="scene"><div class="bulle">Bonjour, trois factures restent à régler.</div></div><b>Relancer un client</b><small>4 leçons</small></div>
+      <div class="cours"><div class="scene"><div class="fiche"><span>TVA à payer</span><b>1 540,00 €</b></div></div><b>Préparer la TVA</b><small>4 leçons</small></div>
+      <div class="cours"><div class="scene"><div class="barres"><i style="height:26px"></i><i style="height:40px"></i><i style="height:32px"></i><i style="height:54px" class="on"></i></div></div><b>Lire ses chiffres</b><small>3 leçons</small></div>
     </div>
-    <div class="indice">{{etoile}}<b>Un indice</b><span>Tous les montants sont justes. Regardez le reste.</span></div>
-    <div class="choix"><span class="bouton">Il y a une erreur</span><span class="bouton noir">Tout est juste</span></div>
   </div>
 </ecran>
 
-<!-- ═══ 5 · L'ÉQUIPE ═══ -->
+<!-- ═══ 2 · LA PAGE D'UN COURS ═══ -->
+<ecran data-ecran="cours" data-actif="Formation" data-qui="Alice Morel|Administration|am" data-fil="Formation|Cours|Rapprocher la banque">
+  <div class="corps presente">
+    <div><div class="scene grande"><div class="fiche pale"><span>Serres du Vallon</span><b>+ 1 260,00 €</b></div><div class="fiche"><span>Garage du Lac</span><b>+ 640,00 €</b>{{curseur}}</div><div class="fiche pale"><span>Paiement par carte</span><b>− 86,20 €</b></div></div>
+      <h2>Rapprocher la banque</h2>
+      <p>Donnez à chaque ligne du relevé la pièce qui lui correspond.</p>
+      <span class="bouton noir">Commencer le cours</span></div>
+    <div><h3>Dans ce cours</h3>
+      <ol class="lecons">
+        <li>{{play-bold 11}}À quoi correspond cet argent ?</li>
+        <li>{{play-bold 11}}Comparer avant de valider</li>
+        <li>{{play-bold 11}}Deux clients, le même montant</li>
+        <li>{{play-bold 11}}Quand il manque une pièce</li>
+        <li class="exo">{{clipboard-check-outline 15}}Exercice</li>
+      </ol></div>
+  </div>
+</ecran>
+
+<!-- ═══ 3 · UNE LEÇON ═══ -->
+<ecran data-ecran="lecon" data-actif="Formation" data-qui="Alice Morel|Administration|am" data-fil="Formation|Rapprocher la banque|Leçon 3">
+  <div class="corps presente regarde">
+    <div><div class="lecteur">
+        <div class="ecran-filme"><h4>Banque</h4>
+          <div class="op"><span>Serres du Vallon</span><b>+ 1 260,00 €</b><span class="platform-status"><i></i>Rapprochée</span></div>
+          <div class="op ici"><span>VIR GARAGE DU LAC FAC 0428</span><b>+ 640,00 €</b><span class="platform-status is-warning"><i></i>À décider</span>{{curseur-seul}}</div>
+          <div class="op"><span>Paiement par carte</span><b>− 86,20 €</b><span class="platform-status is-muted"><i></i>Sans pièce</span></div></div>
+        <p class="sous-titre">Lisez le libellé de la banque avant de choisir.</p>
+        <div class="commandes"><span class="pause"></span><u><i></i></u>{{cc}}</div>
+      </div>
+      <div class="sous-lecteur"><h2>Deux clients, le même montant</h2><span class="bouton noir">Leçon suivante</span></div></div>
+    <div><h3>Rapprocher la banque</h3>
+      <ol class="lecons">
+        <li class="vu"><s>{{coche}}</s>À quoi correspond cet argent ?</li>
+        <li class="vu"><s>{{coche}}</s>Comparer avant de valider</li>
+        <li class="ici">{{play-bold 11}}Deux clients, le même montant</li>
+        <li>{{play-bold 11}}Quand il manque une pièce</li>
+        <li class="exo">{{clipboard-check-outline 15}}Exercice</li>
+      </ol></div>
+  </div>
+</ecran>
+
+<!-- ═══ 4 · L'EXERCICE ═══ -->
+<ecran data-ecran="exercice" data-actif="Formation" data-qui="Alice Morel|Administration|am" data-fil="Formation|Rapprocher la banque|Exercice">
+  <div class="corps milieu question">
+    <div class="avance"><small>Question 2 sur 4</small><div class="crans quatre"><i class="ok"></i><i class="ok"></i><i></i><i></i></div></div>
+    <h2>Deux clients doivent 640,00 €.<br>Quelle facture choisissez-vous ?</h2>
+    <div class="libelle"><span>VIR GARAGE DU LAC FAC 0428</span><b>+ 640,00 €</b></div>
+    <div class="reponses"><div><b>FAC-0431</b><span>Atelier Morin</span><em>640,00 €</em></div><div class="juste"><b>FAC-0428</b><span>Garage du Lac</span><em>640,00 €</em><s>{{coche}}</s></div></div>
+    <div class="retour"><p><b>C'est juste.</b> Le libellé donne le nom et le numéro.</p><span class="bouton noir">Continuer</span></div>
+  </div>
+</ecran>
+
+<!-- ═══ 5 · L'ATTESTATION ═══ -->
+<ecran data-ecran="attestation" data-actif="Formation" data-qui="Alice Morel|Administration|am" data-fil="Formation|Attestations|Rapprocher la banque">
+  <div class="sb-record-bar"><div class="sb-record-identity"><span class="sb-icon-tile">{{square-academic-cap-outline 18}}</span><div><div class="sb-record-name"><strong>Formation</strong></div><p>Apprendre Omega, à votre rythme</p></div></div>
+    <nav class="sb-record-tabs"><span>Cours</span><span class=is-active>Attestations</span></nav></div>
+  <div class="corps milieu">
+    <div class="diplome"><div class="ruban"></div><div class="dedans"><small>Attestation de suivi</small><h2>Alice Morel</h2><p>a terminé le cours</p><b>Rapprocher la banque</b><div class="pied"><span>4 leçons suivies, exercice réussi</span><span>22 décembre 2026</span></div></div></div>
+    <div class="choix centre"><span class="bouton">Télécharger</span><span class="bouton noir">Cours suivant</span></div>
+  </div>
+</ecran>
+
+<!-- ═══ 6 · L'ÉQUIPE ═══ -->
 <ecran data-ecran="equipe" data-actif="Formation" data-qui="Paul Girard|Direction|pg" data-fil="Formation|Équipe">
   <div class="sb-record-bar"><div class="sb-record-identity"><span class="sb-icon-tile">{{square-academic-cap-outline 18}}</span><div><div class="sb-record-name"><strong>Formation</strong></div><p>Les quatre personnes de votre équipe</p></div></div>
-    <nav class="sb-record-tabs"><span class="is-active">Équipe</span><span>Mes gestes</span><span>Nouveautés</span></nav></div>
+    <nav class="sb-record-tabs"><span class="is-active">Équipe</span><span>Cours</span><span>Attestations</span></nav></div>
   <div class="corps">
-    <div class="ruban ligne"><div><div class="platform-agent-label">{{etoile}}Alice a fait ses sept gestes</div><p>Il ne manque que votre accord.</p></div><span class="bouton">Ouvrir ses envois</span></div>
-    <table class="table"><thead><tr><th>Personne</th><th>Gestes faits</th><th>Envois aux clients</th></tr></thead><tbody>
-      <tr><td><span class="pers"><img src="../../public/accueil-sx/avatar-am.svg" alt="">Alice Morel<small>Administration</small></span></td><td><span class="jauge"><span class="sb-kpi-bar"><i style="width:100%"></i></span>7 sur 7</span></td><td><span class="platform-status is-warning"><i></i>À ouvrir</span></td></tr>
-      <tr><td><span class="pers"><img src="../../public/accueil-sx/avatar-ab.svg" alt="">Adam Benali<small>Ventes</small></span></td><td><span class="jauge"><span class="sb-kpi-bar"><i style="width:100%"></i></span>6 sur 6</span></td><td><span class="platform-status"><i></i>Ouverts</span></td></tr>
-      <tr><td><span class="pers"><img src="../../public/accueil-sx/avatar-rl.svg" alt="">Rémi Lambert<small>Ventes</small></span></td><td><span class="jauge"><span class="sb-kpi-bar"><i style="width:66%"></i></span>4 sur 6</span></td><td><span class="platform-status is-muted"><i></i>Fermés</span></td></tr>
-      <tr><td><span class="pers"><img src="../../public/accueil-sx/avatar-mm.svg" alt="">Maya Martin<small>Ventes</small></span></td><td><span class="jauge"><span class="sb-kpi-bar"><i style="width:17%"></i></span>1 sur 6</span></td><td><span class="platform-status is-muted"><i></i>Fermés</span></td></tr>
+    <table class="table haute"><thead><tr><th>Personne</th><th>Cours terminés</th><th>En ce moment</th></tr></thead><tbody>
+      <tr><td><span class="pers"><img src="../../public/accueil-sx/avatar-am.svg" alt="">Alice Morel<small>Administration</small></span></td><td><span class="jauge"><span class="sb-kpi-bar"><i style="width:33%"></i></span>2 sur 6</span></td><td>Valider une facture</td></tr>
+      <tr><td><span class="pers"><img src="../../public/accueil-sx/avatar-ab.svg" alt="">Adam Benali<small>Ventes</small></span></td><td><span class="jauge"><span class="sb-kpi-bar"><i style="width:100%"></i></span>3 sur 3</span></td><td><span class="platform-status"><i></i>Tout est terminé</span></td></tr>
+      <tr><td><span class="pers"><img src="../../public/accueil-sx/avatar-rl.svg" alt="">Rémi Lambert<small>Ventes</small></span></td><td><span class="jauge"><span class="sb-kpi-bar"><i style="width:66%"></i></span>2 sur 3</span></td><td>Relancer un client</td></tr>
+      <tr><td><span class="pers"><img src="../../public/accueil-sx/avatar-mm.svg" alt="">Maya Martin<small>Ventes</small></span></td><td><span class="jauge"><span class="sb-kpi-bar"><i style="width:0"></i></span>0 sur 3</span></td><td>Bien démarrer</td></tr>
     </tbody></table>
-  </div>
-</ecran>
-
-<!-- ═══ 6 · NOUVEAUTÉS ═══ -->
-<ecran data-ecran="nouveautes" data-actif="Formation" data-qui="Alice Morel|Administration|am" data-fil="Formation|Nouveautés">
-  <div class="sb-record-bar"><div class="sb-record-identity"><span class="sb-icon-tile">{{square-academic-cap-outline 18}}</span><div><div class="sb-record-name"><strong>Formation</strong></div><p>Les sept gestes de votre poste</p></div></div>
-    <nav class="sb-record-tabs"><span>Prochain geste</span><span>Tous les gestes</span><span class="is-active">Nouveautés</span></nav></div>
-  <div class="corps milieu">
-    <div class="ruban grand"><div class="platform-agent-label">{{etoile}}Nouveau</div><p class="titre">Une seule relance par client</p>
-      <span class="bouton">{{play-bold 11}}Voir la vidéo</span></div>
-    <section class="sb-card"><h3>{{card-2-outline 14}}Comptoir du Midi</h3><dl class="sb-terms"><div><dt>FAC-0412</dt><dd>1 840,00 €</dd></div><div><dt>FAC-0420</dt><dd>310,00 €</dd></div><div><dt>FAC-0426</dt><dd>95,00 €</dd></div><div class="total"><dt>Un seul message</dt><dd>2 245,00 €</dd></div></dl></section>
+    <span class="bouton noir">Proposer un cours</span>
   </div>
 </ecran>
 

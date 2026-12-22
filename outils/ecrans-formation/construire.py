@@ -19,12 +19,17 @@ symboles = "\n".join(icones.values()) + (ICI / "icones-en-plus.html").read_text(
 
 ETOILE = '<svg viewBox="0 0 20 20" fill="none"><path d="M10 2c0 5-3 8-8 8 5 0 8 3 8 8 0-5 3-8 8-8-5 0-8-3-8-8Z" fill="currentColor"/></svg>'
 COCHE = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>'
-BULLE = re.sub(r'(\w+)=\{"([^"]*)"\}', lambda a: re.sub("[A-Z]", lambda x: "-" + x[0].lower() if a[1] != "viewBox" else x[0], a[1]) + f'="{a[2]}"',
-               re.search(r"platform-ask-ai.*?(<svg.*?</svg>)", (GEN / "SxFiche.tsx").read_text(encoding="utf8"), re.S)[1])
+def en_html(jsx):
+    return re.sub(r'(\w+)=\{"([^"]*)"\}', lambda a: (a[1] if a[1] == "viewBox" else re.sub("[A-Z]", lambda x: "-" + x[0].lower(), a[1])) + f'="{a[2]}"', jsx)
+BULLE = en_html(re.search(r"platform-ask-ai.*?(<svg.*?</svg>)", (GEN / "SxFiche.tsx").read_text(encoding="utf8"), re.S)[1])
+CURSEUR = en_html(re.search(r'"ft-cursor.*?(<svg.*?</svg>)', (GEN / "SxAgents.tsx").read_text(encoding="utf8"), re.S)[1])
 
 def icone(m):
+    if m[1] == "curseur": return f'<span class="ft-cursor">{CURSEUR}<b>Vous</b></span>'
+    if m[1] == "curseur-seul": return f'<span class="ft-cursor">{CURSEUR}</span>'
     if m[1] == "etoile": return ETOILE
     if m[1] == "coche": return COCHE
+    if m[1] == "cc": return '<span class="st">ST</span>'
     if f'id="i-{m[1]}"' not in symboles: raise SystemExit(f"icône inconnue : {m[1]}")
     t = m[2] or 16
     return f'<svg class="solar" style="width:{t}px;height:{t}px"><use href="#i-{m[1]}"/></svg>'
