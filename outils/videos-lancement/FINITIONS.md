@@ -27,11 +27,11 @@ Contrôle : regarder l'image une seconde, fermer les yeux. Si on ne sait pas dir
 
 # Sa vidéo (22/12, soir)
 
-Teo, devant le store du film 10 et les panneaux du film 3 : « j'ai l'impression que les vidéos que je t'ai envoyées, tu ne les utilises pas, ça ressemble en rien à toutes les vidéos d'inspiration ». Le dessin sobre décrit plus bas était propre mais **vide** : ni lumière, ni paysage dans les plans d'interface, ni logiciel plein.
+Teo, devant le store du film 10 et les panneaux du film 3 : « j'ai l'impression que les vidéos que je t'ai envoyées, tu ne les utilises pas, ça ressemble en rien à toutes les vidéos d'inspiration ». Le dessin sobre décrit plus bas était propre mais **vide** : ni lumière ni paysage dans les plans d'interface.
 
 **Le modèle est maintenant `livraisons/presentation.jpg`** (code `kit/src/videos/Presentation.tsx`, pièces `kit/src/kit/Lumiere.tsx`), construit plan par plan sur Commas. Ce qu'on y a relevé et qui manquait :
 
-1. **Une seule chose à lire par écran** (règle ci-dessous, elle remplace « un logiciel plein »).
+1. **Une seule chose à lire par écran** (section ci-dessus, elle remplace « un logiciel plein »).
 2. **Une lumière d'une seule teinte** sur presque blanc (#fafcfc) : voiles bleus très flous (`Lumiere`), marée qui monte du bas (`Maree`), brume qui porte la phrase blanche (`Brume`). Jamais un fond blanc nu derrière une interface, sauf pour un tableau ou une notification seuls.
 3. **Une chose sort du plan** : la ligne bleue dépasse du tableau de 80 px de chaque côté (`Tableau sortie`), le gros bouton et ses ondes (`GrosBouton`), le lien en verre.
 4. **Le paysage est net et clair**, ciel cyan, collines à perte de vue (`decor/vallee.py`) ; l'interface s'y pose dans une fenêtre à bord de verre (`FenetreOmega`, `Depoli`).
