@@ -1,7 +1,7 @@
 """Les feuilles qui s'envolent, en suites d'images à fond transparent (60 par seconde, flou de mouvement calculé).
   envol : des feuilles se soulèvent de la pile autour de la tuile ; l'une d'elles, la facture, vient couvrir l'objectif. Même caméra que la vue « mur » de rame.py, haut de l'image seulement.
   depli : une feuille au format d'une carte se déroule et se pose, face à la caméra. Son cadre fait 1,7 fois la carte.
-usage : venv/bin/python feuilles.py <envol|depli> <dossier> [--images 0-53] [--pas 1] [--div n] [--rayons n]
+usage : venv/bin/python feuilles.py <envol|depli> <dossier> [--images 0-47] [--pas 1] [--div n] [--rayons n]
 La facture vient de kit : npx remotion still Facture objets/pages/facture.png et still Demande objets/pages/demande.png --frame=24
 Une feuille est une surface développable : on intègre sa courbure le long d'une direction, elle plie sans jamais s'étirer."""
 import sys, math, pathlib, time
@@ -105,5 +105,5 @@ def depli(sortie, a, b, pas, div, rayons, w=940, h=880):
     sc.render.resolution_x = int(1.7 * w / div * .8); sc.render.resolution_y = int(1.7 * h / div * .8); boucle([(F, g)], sc, sortie, a, b, pas, regle)
 
 if __name__ == "__main__":
-    a = sys.argv; opt = lambda n, d=None: a[a.index(n) + 1] if n in a else d; i0, i1 = map(int, opt("--images", "0-53" if a[1] == "envol" else "0-41").split("-"))
+    a = sys.argv; opt = lambda n, d=None: a[a.index(n) + 1] if n in a else d; i0, i1 = map(int, opt("--images", "0-47" if a[1] == "envol" else "0-41").split("-"))
     (envol if a[1] == "envol" else depli)(pathlib.Path(a[2]), i0, i1, int(opt("--pas", 1)), float(opt("--div", 1)), int(opt("--rayons", 0)) or (28 if a[1] == "envol" else 40))

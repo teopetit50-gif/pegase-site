@@ -39,10 +39,10 @@ export const Damier: React.FC<{ v: Vue; haut?: number }> = ({ v, haut = 1080 }) 
   return <>{out}</>;
 };
 
-/** Une suite d'images 3D (60 par seconde), posée dans un cadre. */
-export const Suite: React.FC<{ nom: string; de: number; n: number; style?: React.CSSProperties }> = ({ nom, de, n, style }) => {
+/** Une suite d'images 3D (60 par seconde), posée dans un cadre. `tenue` : la dernière image reste. */
+export const Suite: React.FC<{ nom: string; de: number; n: number; tenue?: boolean; style?: React.CSSProperties }> = ({ nom, de, n, tenue, style }) => {
   const f = useF(), { fps } = useVideoConfig(), k = Math.round(((f - de) * fps) / 30);
-  return k < 0 || k >= n ? null : <Img src={staticFile(`decor/${nom}/${String(k).padStart(3, "0")}.webp`)} style={{ position: "absolute", ...style }} />;
+  return k < 0 || (k >= n && !tenue) ? null : <Img src={staticFile(`decor/${nom}/${String(Math.min(k, n - 1)).padStart(3, "0")}.webp`)} style={{ position: "absolute", ...style }} />;
 };
 /** La feuille se déroule (3D, 42 images), puis la carte prend sa place exacte. Le cadre de la suite fait 1,7 fois la carte. */
 export const DEPLI = 42;
@@ -82,11 +82,12 @@ const Lettre: React.FC = () => {
 const ecrit = (f: number) => Math.min(LONG, Math.max(0, (f - im(T.redige + 0.34)) * (LONG / im(1.32))));
 const ARR = [[0.2, 0.62], [0.36, 0.86], [T.versRange + 0.84 - T.range], [0.48, 1.02]].map((l) => l.map((x) => im(T.range + x)));
 
+const SOIR = "#e9dad2";
 /** 10,4 → 20,3 s : les quatre postes. */
 export const Travail: React.FC = () => {
   const f = useF(), v = vueA(f), g = f > im(T.bilan), vx = vitesse((x) => vueA(x).x, f) * v.s, vy = vitesse((x) => vueA(x).y, f) * v.s, voit = (i: number, a: number, b: number) => (f >= im(a) && f < im(b)) || g;
   const part = (i: number) => f < im(T.board + i * 0.05);
-  return (
+  return (<>
     <FlouMouvement vx={g ? 0 : vx * 0.85} vy={g ? 0 : vy * 0.85} style={{ position: "absolute", inset: 0 }}>
       <AbsoluteFill style={{ overflow: "hidden" }}><div style={{ position: "absolute", left: 0, top: 0, transformOrigin: "0 0", transform: `translate(${960 - v.x * v.s}px,${540 - v.y * v.s}px) scale(${v.s})` }}>
         <Damier v={v} />
@@ -108,7 +109,9 @@ export const Travail: React.FC = () => {
         <Piece8841 /><Lettre />
       </div></AbsoluteFill>
     </FlouMouvement>
-  );
+    {/* la page sort de la lumière du soir : la teinte de la dernière image 3D s'efface en une demi-seconde */}
+    {f < im(T.couvre + 0.6) ? <AbsoluteFill style={{ background: SOIR, mixBlendMode: "multiply", opacity: 1 - q(f, T.couvre + 0.04, T.couvre + 0.58, E.doux) }} /> : null}
+  </>);
 };
 
 /** 19,9 → 28,5 s : le tableau du matin, puis l'accord. Repère : l'écran. `haut` : hauteur visible (1080, ou davantage dans l'ordinateur du bureau). */
