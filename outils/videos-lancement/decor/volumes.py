@@ -9,7 +9,7 @@ from decor import lin
 src, sortie = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]); essai = "--essai" in sys.argv; sortie.mkdir(parents=True, exist_ok=True)
 
 def vide():
-    bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True; w.node_tree.nodes["Background"].inputs[0].default_value = (*lin("#f3f0ff"), 1); w.node_tree.nodes["Background"].inputs[1].default_value = .3; return sc
+    bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True; w.node_tree.nodes["Background"].inputs[0].default_value = (*lin("#f6f7f9"), 1); w.node_tree.nodes["Background"].inputs[1].default_value = .3; return sc
 def matiere(nom, c, rough=.42, sss=0., vernis=0.):
     m = bpy.data.materials.new(nom); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (*lin(c), 1); b.inputs["Roughness"].default_value = rough
     b.inputs["Subsurface Weight"].default_value = sss; b.inputs["Subsurface Radius"].default_value = (.12, .08, .08); b.inputs["Coat Weight"].default_value = vernis; b.inputs["Coat Roughness"].default_value = .12; return m
@@ -24,19 +24,19 @@ def rendu(sc, chemin, taille, champ, objets, pose):
     sc.view_settings.view_transform = "Standard"; sc.render.image_settings.file_format = "PNG"; sc.render.image_settings.color_mode = "RGBA"; sc.render.filepath = str(chemin); bpy.ops.render.render(write_still=True)
 
 def symbole(pose, k):
-    sc = vide(); d = np.load(src / "symbole.npz"); me = bpy.data.meshes.new("s"); me.from_pydata(d["co"].tolist(), [], d["f"].tolist()); me.update(); me.polygons.foreach_set("use_smooth", np.ones(len(d["f"]), bool)); me.materials.append(matiere("vinyle", "#fbfafd", .38, .12, .25)); o = bpy.data.objects.new("s", me); bpy.context.collection.objects.link(o)
-    lumiere(-2.2, 3.4, 4.2, 2.2, 1.6, 120, "#ffffff"); lumiere(3.6, .4, 1.6, 1, 3.4, 44, "#ffb9a6"); lumiere(-3.8, -1.2, .8, 1, 3.4, 40, "#a9c0ff"); lumiere(0, -4, 1.4, 4, 1, 26, "#ffc2e4"); lumiere(.6, 1.2, -4, 4, 4, 90, "#ff9a7a")
+    sc = vide(); d = np.load(src / "symbole.npz"); me = bpy.data.meshes.new("s"); me.from_pydata(d["co"].tolist(), [], d["f"].tolist()); me.update(); me.polygons.foreach_set("use_smooth", np.ones(len(d["f"]), bool)); me.materials.append(matiere("vinyle", "#fbfbfc", .38, .12, .25)); o = bpy.data.objects.new("s", me); bpy.context.collection.objects.link(o)
+    lumiere(-2.2, 3.4, 4.2, 2.2, 1.6, 120, "#ffffff"); lumiere(3.6, .4, 1.6, 1, 3.4, 44, "#cbd1da"); lumiere(-3.8, -1.2, .8, 1, 3.4, 40, "#ccd3dc"); lumiere(0, -4, 1.4, 4, 1, 26, "#dbe0e6"); lumiere(.6, 1.2, -4, 4, 4, 90, "#b1bbc8")
     rendu(sc, sortie / f"symbole-{k}.png", 1500, 2.5, [o], pose)
 
 def tuile(icone, couleur, pose, k):
     sc = vide(); cu = bpy.data.curves.new("t", "CURVE"); cu.dimensions = "2D"; cu.fill_mode = "BOTH"; r, s = .5, .86; pts = [(sx * (s - r) + r * math.cos(a), sy * (s - r) + r * math.sin(a)) for sx, sy, a0 in ((1, 1, 0), (-1, 1, 90), (-1, -1, 180), (1, -1, 270)) for a in np.radians(np.linspace(a0, a0 + 90, 20))]
-    sp = cu.splines.new("POLY"); sp.points.add(len(pts) - 1); sp.points.foreach_set("co", np.array([(x, y, 0, 1) for x, y in pts], "f4").ravel()); sp.use_cyclic_u = True; cu.extrude = .1; cu.bevel_depth = .14; cu.bevel_resolution = 10; cu.materials.append(matiere("blanc", "#fcfbfe", .3, .1, .5)); t = bpy.data.objects.new("t", cu); bpy.context.collection.objects.link(t)
+    sp = cu.splines.new("POLY"); sp.points.add(len(pts) - 1); sp.points.foreach_set("co", np.array([(x, y, 0, 1) for x, y in pts], "f4").ravel()); sp.use_cyclic_u = True; cu.extrude = .1; cu.bevel_depth = .14; cu.bevel_resolution = 10; cu.materials.append(matiere("blanc", "#fcfcfd", .3, .1, .5)); t = bpy.data.objects.new("t", cu); bpy.context.collection.objects.link(t)
     ic = bpy.data.curves.new("i", "CURVE"); ic.dimensions = "2D"; ic.fill_mode = "BOTH"; e = 1.12 / 24
     for p in json.load(open(src / "icones.json"))[icone]:
         for bord in [p["ext"], *p["int"]]:
             sp = ic.splines.new("POLY"); sp.points.add(len(bord) - 1); sp.points.foreach_set("co", np.array([((x - 12) * e, (12 - y) * e, 0, 1) for x, y in bord], "f4").ravel()); sp.use_cyclic_u = True
     ic.extrude = .035; ic.bevel_depth = .012; ic.bevel_resolution = 4; ic.materials.append(matiere("icone", couleur, .3, 0, .4)); i = bpy.data.objects.new("i", ic); i.location.z = .255; bpy.context.collection.objects.link(i)
-    lumiere(-2, 3.2, 4, 2.4, 1.6, 104, "#ffffff"); lumiere(3.4, 0, 2, 1, 3, 30, "#ffc9b8"); lumiere(-3.4, -1.4, 1.4, 1, 3, 34, "#b9ccff"); lumiere(0, -3.6, 1.6, 3, 1, 20, "#ffd0ec")
+    lumiere(-2, 3.2, 4, 2.4, 1.6, 104, "#ffffff"); lumiere(3.4, 0, 2, 1, 3, 30, "#d5dae2"); lumiere(-3.4, -1.4, 1.4, 1, 3, 34, "#d6dbe2"); lumiere(0, -3.6, 1.6, 3, 1, 20, "#e3e7ec")
     rendu(sc, sortie / f"tuile-{k}.png", 560, 2.5, [t, i], pose)
 
 for n, a in enumerate(x for x in sys.argv[3:] if not x.startswith("--")):
