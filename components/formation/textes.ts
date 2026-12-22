@@ -54,6 +54,16 @@ export const EXTRAITS = {
   // en:ajouter dossier: "/formation/gestes/en",
 };
 
+/* L'équipe de l'entreprise d'exemple (Maison Laurent SAS), avec les avatars
+   de l'accueil. Une personne garde le même rôle dans toute la page. */
+export type Personne = "pg" | "am" | "rl" | "gm";
+export const PERSONNES: Record<Personne, { nom: string; role: string }> = {
+  pg: { nom: "Paul Girard", role: "dirigeant" },
+  am: { nom: "Alice Morel", role: "comptable" },
+  rl: { nom: "Rémi Lambert", role: "commercial" },
+  gm: { nom: "Gabriel Meyer", role: "expert-comptable" },
+};
+
 export type Geste = { id: string; titre: string };
 export type Role = { id: string; nom: string; texte: string; gestes: Geste[] };
 
@@ -219,24 +229,28 @@ export const ETAPES = {
   ecrans: {
     dossier: {
       titre: "Votre dossier",
-      lignes: ["Données reprises", "Banque connectée", "Réglages faits"],
+      sous: "Maison Laurent SAS",
+      lignes: [
+        { nom: "Données reprises", detail: "214 clients, 86 fournisseurs" },
+        { nom: "Banque connectée", detail: "Compte courant" },
+        { nom: "Réglages faits", detail: "TVA, numérotation, seuils" },
+      ],
       etat: "Fait",
     },
     regles: {
       titre: "Qui valide quoi",
       lignes: [
-        { nom: "Un paiement", qui: "Dirigeant" },
-        // en:retirer-debut
-        { nom: "Une facture fournisseur", qui: "Comptable" },
-        // en:retirer-fin
-        // en:ajouter { nom: "A supplier invoice", qui: "Bookkeeper" },
-        { nom: "Un devis", qui: "Commercial" },
+        { nom: "Un paiement", qui: "pg" as Personne },
+        { nom: "Une facture fournisseur", qui: "am" as Personne },
+        { nom: "Un devis", qui: "rl" as Personne },
       ],
     },
-    videos: { titre: "Les vidéos du comptable" },
+    videos: { titre: "Vos vidéos" },
     essai: {
       titre: "Relance",
       client: "Comptoir du Midi",
+      piece: "FAC-0412",
+      montant: "1 840,00 €",
       message: "Bonjour, votre facture FAC-0412 reste ouverte. Pouvez-vous nous donner une date de règlement ?",
       bouton: "Valider",
       note: "Envois fermés : rien ne part.",
@@ -248,8 +262,8 @@ export const ETAPES = {
       // en:ajouter titre: "Sending",
       etat: "Ouverts",
       lignes: [
-        { nom: "Visio avec le comptable", etat: "Faite" },
-        { nom: "Visio avec le commercial", etat: "Faite" },
+        { nom: "Visio avec le comptable", qui: "am" as Personne, etat: "Faite" },
+        { nom: "Visio avec le commercial", qui: "rl" as Personne, etat: "Faite" },
       ],
     },
     nouveaute: { titre: "Nouveau dans votre ERX", bouton: "Voir la vidéo" },
@@ -257,15 +271,57 @@ export const ETAPES = {
   but: "Notre but : en quatrième semaine, chacun fait son travail seul dans Omega.",
 };
 
+/* Quatre arguments, un écran du logiciel pour chacun. Données d'exemple.
+   Situation : cumul 22 120, déjà facturé 13 680, ce mois-ci 8 440.
+   Écriture : la facture FAC-0421 de la section 01, 680 + 390 + 214 = 1 284. */
 export const POURQUOI = {
   pastille: "04 — Pourquoi nous",
   titre: "Formés par ceux qui l'ont installé.",
-  cartes: [
-    { titre: "Des vidéos sur votre travail, pas sur nos boutons." },
-    { titre: "Une vidéo par geste, pas un long tutoriel." },
-    { titre: "Un nouvel arrivant se forme seul, avec les vidéos de son rôle." },
-    { titre: "Votre expert-comptable a son accès, et ses vidéos." },
-  ],
+  vous: "Vous",
+  travail: {
+    titre: "Des vidéos sur votre travail, pas sur nos boutons.",
+    fenetre: "Situation n° 3",
+    client: "Garage du Lac",
+    colonnes: ["Lot", "Avancement", "Cumul", "Déjà facturé", "Ce mois-ci"],
+    lots: [
+      { nom: "Dépose", part: 100, cumul: "4 200,00 €", facture: "4 200,00 €", mois: "0,00 €" },
+      { nom: "Réseaux", part: 85, cumul: "8 160,00 €", facture: "5 760,00 €", mois: "2 400,00 €" },
+      { nom: "Pose", part: 60, cumul: "7 440,00 €", facture: "3 720,00 €", mois: "3 720,00 €" },
+      { nom: "Finitions", part: 40, cumul: "2 320,00 €", facture: "0,00 €", mois: "2 320,00 €" },
+    ],
+    total: { nom: "Total HT", cumul: "22 120,00 €", facture: "13 680,00 €", mois: "8 440,00 €" },
+    video: "situation",
+  },
+  geste: {
+    titre: "Une vidéo par geste, pas un long tutoriel.",
+    fenetre: "Vos vidéos",
+    videos: ["paiement", "decider", "acces", "coordonnees"],
+  },
+  arrivant: {
+    titre: "Un nouvel arrivant se forme seul, avec les vidéos de son rôle.",
+    arrive: "Arrivé lundi",
+    prenom: "Rémi",
+    videos: [
+      { id: "connexion", etat: "Vue" },
+      { id: "devis", etat: "Vue" },
+      { id: "situation", etat: "En cours" },
+      { id: "mail", etat: "À voir" },
+    ],
+  },
+  expert: {
+    titre: "Votre expert-comptable a son accès, et ses vidéos.",
+    fenetre: "Écritures de décembre",
+    piece: "FAC-0421",
+    colonnes: ["Compte", "Libellé", "Débit", "Crédit"],
+    lignes: [
+      { compte: "411000", nom: "Atelier des Tilleuls", debit: "1 284,00 €", credit: "" },
+      { compte: "706000", nom: "Pose et raccordement", debit: "", credit: "680,00 €" },
+      { compte: "707000", nom: "Fournitures", debit: "", credit: "390,00 €" },
+      { compte: "445710", nom: "TVA collectée", debit: "", credit: "214,00 €" },
+    ],
+    total: { nom: "Équilibrée", debit: "1 284,00 €", credit: "1 284,00 €" },
+    videos: ["comptes", "exporter"],
+  },
 };
 
 export const APPEL = {

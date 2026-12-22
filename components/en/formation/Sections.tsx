@@ -11,17 +11,39 @@
                         qui avance seule, d'une étape à l'autre)
      02 Programme       21st/mg-edu-curriculum (Videos.tsx)
      03 SixEtapes       shadcnspace/timeline-02 (la frise à grand numéro)
-     04 Raisons         mohammadshehadeh/feature-08 (Hirael, MIT : la grille
-                        à croix de repérage, éclairée sous le pointeur)
+     04 Raisons         meschacirung/features-9 (Tailark : la grille à filets,
+                        un morceau d'écran par case)
+   Fond clair partout, et dans chaque section un écran du logiciel, jamais un
+   dessin abstrait (Teo, 22/12 au soir). Morceaux communs : Ecrans.tsx.
    Aucune apparition au défilement (charte, décision 5) : ce qui bouge est
    dans l'écran montré, s'arrête hors de vue, au premier clic, et ne
    démarre pas avec « réduire les animations ».
+   Une seule couleur, le bleu d'Omega (components/charte/couleur.css), à
+   quatre endroits : le halo de la section 01, l'étape montrée, les barres
+   d'avancement et les vidéos vues.
    Styles : app/formation/formation.css (préfixe `fo-`).
    ══════════════════════════════════════════════════════════════════════ */
 
-import { useEffect, useRef, useState, type PointerEvent, type RefObject } from "react";
-import { Briefcase, Calculator, Check, Clapperboard, FileText, MousePointer2, Play, UserPlus } from "lucide-react";
-import { ETAPES, EXTRAITS, POURQUOI, REFLEXE, VIDEOS } from "@/components/en/formation/textes";
+import { useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
+import {
+  BookOpen,
+  Check,
+  Clapperboard,
+  Database,
+  FileText,
+  Landmark,
+  Mail,
+  MousePointer2,
+  Play,
+  Send,
+  SlidersHorizontal,
+  Sparkles,
+  UserCheck,
+} from "lucide-react";
+import { Avatar, Curseur, Fenetre, geste, Identite, Vignette } from "@/components/en/formation/Ecrans";
+import { ETAPES, POURQUOI, REFLEXE } from "@/components/en/formation/textes";
+
+const T = { size: 16, strokeWidth: 1.6, "aria-hidden": true } as const;
 
 /* Fait avancer un compteur tant que le bloc est à l'écran. `durees` : le
    temps passé sur chaque état, en millisecondes. Un choix du visiteur
@@ -159,19 +181,7 @@ export function PremierReflexe() {
 /* ─── 03 · les six étapes ───────────────────────────────────────────── */
 const TEMPS_ETAPES = [5200, 5200, 5200, 5200, 5200, 5200] as const;
 
-function geste(id: string) {
-  return VIDEOS.roles.flatMap((r) => r.gestes).find((g) => g.id === id);
-}
-
-function Vignette({ id }: { id: string }) {
-  return (
-    <span className="fo-vignette">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`${EXTRAITS.dossier}/${id}.jpg`} alt="" loading="lazy" width={1200} height={676} />
-      <Play size={13} fill="currentColor" strokeWidth={0} />
-    </span>
-  );
-}
+const SIGNES_DOSSIER = [Database, Landmark, SlidersHorizontal];
 
 /* Ce que l'étape laisse à l'écran. */
 function EcranEtape({ rang }: { rang: number }) {
@@ -179,91 +189,107 @@ function EcranEtape({ rang }: { rang: number }) {
   switch (rang) {
     case 0:
       return (
-        <div className="fo-fiche">
-          <p className="fo-fiche-tete">{dossier.titre}</p>
-          <ul>
-            {dossier.lignes.map((l) => (
-              <li key={l}>
-                <i className="fo-coche">
-                  <Check size={13} strokeWidth={3} />
-                </i>
-                <b>{l}</b>
-                <em className="fo-etat" data-ton="vert">{dossier.etat}</em>
-              </li>
-            ))}
+        <Fenetre icone={<FileText {...T} />} titre={dossier.titre} sous={dossier.sous}>
+          <ul className="fo-lignes">
+            {dossier.lignes.map((l, i) => {
+              const Signe = SIGNES_DOSSIER[i];
+              return (
+                <li key={l.nom}>
+                  <span className="fo-fen-icone">
+                    <Signe {...T} />
+                  </span>
+                  <span className="fo-ligne-texte">
+                    <b>{l.nom}</b>
+                    {l.detail}
+                  </span>
+                  <em className="fo-etat" data-ton="vert">{dossier.etat}</em>
+                </li>
+              );
+            })}
           </ul>
-        </div>
+        </Fenetre>
       );
     case 1:
       return (
-        <div className="fo-fiche">
-          <p className="fo-fiche-tete">{regles.titre}</p>
-          <ul>
+        <Fenetre icone={<UserCheck {...T} />} titre={regles.titre} outils={<Avatar qui="pg" />}>
+          <ul className="fo-lignes fo-lignes--regles">
             {regles.lignes.map((l) => (
               <li key={l.nom}>
-                <b>{l.nom}</b>
-                <em className="fo-qui">{l.qui}</em>
+                <span className="fo-ligne-texte">
+                  <b>{l.nom}</b>
+                </span>
+                <Identite qui={l.qui} />
               </li>
             ))}
           </ul>
-        </div>
+        </Fenetre>
       );
     case 2:
       return (
-        <div className="fo-fiche">
-          <p className="fo-fiche-tete">{videos.titre}</p>
-          <ul>
+        <Fenetre icone={<Clapperboard {...T} />} titre={videos.titre} outils={<Identite qui="am" />}>
+          <ul className="fo-lignes">
             {["banque", "fournisseur", "relances"].map((id) => (
               <li key={id}>
                 <Vignette id={id} />
-                <b>{geste(id)?.titre}</b>
+                <span className="fo-ligne-texte">
+                  <b>{geste(id)}</b>
+                </span>
               </li>
             ))}
           </ul>
-        </div>
+        </Fenetre>
       );
     case 3:
       return (
-        <div className="fo-fiche">
-          <p className="fo-fiche-tete">
-            {essai.titre}
-            <span>{essai.client}</span>
-          </p>
-          <p className="fo-fiche-message">{essai.message}</p>
-          <p className="fo-fiche-pied">
-            <em className="fo-etat" data-ton="ambre">{essai.note}</em>
+        <Fenetre icone={<Mail {...T} />} titre={essai.titre} sous={essai.client} outils={<Avatar qui="am" />}>
+          <div className="fo-lettre">
+            <p>{essai.message}</p>
+            <p className="fo-piece">
+              <FileText {...T} />
+              {essai.piece}
+              <b>{essai.montant}</b>
+            </p>
+          </div>
+          <p className="fo-fen-pied">
+            <em className="fo-etat">{essai.note}</em>
             <span className="fo-fiche-bouton">{essai.bouton}</span>
           </p>
-        </div>
+        </Fenetre>
       );
     case 4:
       return (
-        <div className="fo-fiche">
-          <ul>
-            <li className="fo-fiche-grand">
-              <b>{envois.titre}</b>
+        <Fenetre
+          icone={<Send {...T} />}
+          titre={envois.titre}
+          outils={
+            <>
               <em className="fo-etat" data-ton="vert">{envois.etat}</em>
               <span className="fo-bascule" />
-            </li>
+            </>
+          }
+        >
+          <ul className="fo-lignes">
             {envois.lignes.map((l) => (
               <li key={l.nom}>
-                <b>{l.nom}</b>
-                <em className="fo-etat" data-ton="gris">{l.etat}</em>
+                <Avatar qui={l.qui} taille={32} />
+                <span className="fo-ligne-texte">
+                  <b>{l.nom}</b>
+                </span>
+                <em className="fo-etat">{l.etat}</em>
               </li>
             ))}
           </ul>
-        </div>
+        </Fenetre>
       );
     default:
       return (
-        <div className="fo-fiche">
-          <p className="fo-fiche-tete">{nouveaute.titre}</p>
-          <div className="fo-fiche-nouveau">
+        <Fenetre icone={<Sparkles {...T} />} titre={nouveaute.titre}>
+          <div className="fo-nouveau">
             <Vignette id="situation" />
-            <b>{geste("situation")?.titre}</b>
+            <b>{geste("situation")}</b>
             <span className="fo-fiche-bouton">{nouveaute.bouton}</span>
           </div>
-        </div>
+        </Fenetre>
       );
   }
 }
@@ -289,7 +315,6 @@ export function SixEtapes() {
           {ETAPES.etapes.map((e, i) => (
             <div key={e.titre} className="fo-etape" data-actif={i === etat || undefined} inert={i !== etat}>
               <div className="fo-etape-texte">
-                <span className="fo-etape-numero" aria-hidden="true">{i + 1}</span>
                 <h3>{e.titre}</h3>
                 <p>{e.texte}</p>
               </div>
@@ -305,39 +330,145 @@ export function SixEtapes() {
   );
 }
 
-/* ─── 04 · les raisons ──────────────────────────────────────────────── */
-const SIGNES = [Briefcase, Clapperboard, UserPlus, Calculator];
-
-function Croix({ coin }: { coin: "haut" | "bas" }) {
-  return (
-    <svg className={`fo-croix fo-croix--${coin}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" aria-hidden="true">
-      <path d="M5 12h14M12 5v14" />
-    </svg>
-  );
-}
-
+/* ─── 04 · les raisons, un écran pour chacune ───────────────────────── */
 export function Raisons() {
-  function suivre(e: PointerEvent<HTMLLIElement>) {
-    const r = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
-    e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
-  }
+  const { travail, geste: parGeste, arrivant, expert, vous } = POURQUOI;
 
   return (
     <ul className="fo-raisons">
-      {POURQUOI.cartes.map((c, i) => {
-        const Signe = SIGNES[i];
-        return (
-          <li key={c.titre} onPointerMove={suivre}>
-            <Croix coin="haut" />
-            <Croix coin="bas" />
-            <span className="fo-raison-signe" aria-hidden="true">
-              <Signe size={24} strokeWidth={1.4} />
-            </span>
-            <h3>{c.titre}</h3>
-          </li>
-        );
-      })}
+      <li>
+        <h3>{travail.titre}</h3>
+        <div className="fo-raison-ecran fo-raison-ecran--travail" aria-hidden="true">
+          <Fenetre icone={<FileText {...T} />} titre={travail.fenetre} sous={travail.client} outils={<Avatar qui="rl" />}>
+            <table className="fo-table fo-table--situation">
+              <thead>
+                <tr>
+                  {travail.colonnes.map((c) => (
+                    <th key={c} scope="col">{c}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {travail.lots.map((l) => (
+                  <tr key={l.nom}>
+                    <td>{l.nom}</td>
+                    <td>
+                      <span className="fo-part">
+                        <i style={{ "--part": `${l.part}%` } as CSSProperties} />
+                        {`${l.part} %`}
+                      </span>
+                    </td>
+                    <td>{l.cumul}</td>
+                    <td>{l.facture}</td>
+                    <td>{l.mois}</td>
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td>{travail.total.nom}</td>
+                  <td />
+                  <td>{travail.total.cumul}</td>
+                  <td>{travail.total.facture}</td>
+                  <td>{travail.total.mois}</td>
+                </tr>
+              </tfoot>
+            </table>
+          </Fenetre>
+          <p className="fo-appoint">
+            <Vignette id={travail.video} />
+            <b>{geste(travail.video)}</b>
+            <Curseur nom={vous} />
+          </p>
+        </div>
+      </li>
+
+      <li data-fonce="oui">
+        <h3>{parGeste.titre}</h3>
+        <div className="fo-raison-ecran" aria-hidden="true">
+          <Fenetre icone={<Clapperboard {...T} />} titre={parGeste.fenetre} outils={<Identite qui="pg" />}>
+            <ul className="fo-mur">
+              {parGeste.videos.map((id) => (
+                <li key={id}>
+                  <Vignette id={id} />
+                  {geste(id)}
+                </li>
+              ))}
+            </ul>
+          </Fenetre>
+        </div>
+      </li>
+
+      <li data-fonce="oui">
+        <h3>{arrivant.titre}</h3>
+        <div className="fo-raison-ecran" aria-hidden="true">
+          <div className="fo-fen">
+            <p className="fo-fen-tete">
+              <Identite qui="rl" />
+              <span className="fo-fen-outils">
+                <em className="fo-etat">{arrivant.arrive}</em>
+              </span>
+            </p>
+            <ul className="fo-lignes fo-lignes--suivi">
+              {arrivant.videos.map((v, i) => (
+                <li key={v.id} data-cours={i === 2 || undefined}>
+                  <span className="fo-suivi-signe" data-vue={i < 2 || undefined}>
+                    {i < 2 ? <Check size={13} strokeWidth={2.6} /> : <Play size={11} fill="currentColor" strokeWidth={0} />}
+                  </span>
+                  <span className="fo-ligne-texte">
+                    <b>{geste(v.id)}</b>
+                  </span>
+                  <em className="fo-etat" data-ton={i === 2 ? "vert" : undefined}>{v.etat}</em>
+                  {i === 2 && <Curseur nom={arrivant.prenom} />}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </li>
+
+      <li>
+        <h3>{expert.titre}</h3>
+        <div className="fo-raison-ecran" aria-hidden="true">
+          <Fenetre icone={<BookOpen {...T} />} titre={expert.fenetre} sous={expert.piece} outils={<Identite qui="gm" />}>
+            <table className="fo-table fo-table--ecriture">
+              <thead>
+                <tr>
+                  {expert.colonnes.map((c) => (
+                    <th key={c} scope="col">{c}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {expert.lignes.map((l) => (
+                  <tr key={l.compte}>
+                    <td>{l.compte}</td>
+                    <td>{l.nom}</td>
+                    <td>{l.debit}</td>
+                    <td>{l.credit}</td>
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td />
+                  <td>{expert.total.nom}</td>
+                  <td>{expert.total.debit}</td>
+                  <td>{expert.total.credit}</td>
+                </tr>
+              </tfoot>
+            </table>
+            <ul className="fo-ses-videos">
+              {expert.videos.map((id) => (
+                <li key={id}>
+                  <Vignette id={id} />
+                  {geste(id)}
+                </li>
+              ))}
+            </ul>
+          </Fenetre>
+        </div>
+      </li>
     </ul>
   );
 }

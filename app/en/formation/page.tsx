@@ -85,7 +85,7 @@ export default function PageFormation() {
             <SixEtapes />
           </Section>
 
-          <Section blocClassName="ch-bloc--nuit">
+          <Section>
             <EnTeteSection pastille={POURQUOI.pastille} titre={POURQUOI.titre} />
             <Raisons />
           </Section>

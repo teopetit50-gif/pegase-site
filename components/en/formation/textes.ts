@@ -53,6 +53,16 @@ export const EXTRAITS = {
   dossier: "/formation/gestes/en",
 };
 
+/* L'équipe de l'entreprise d'exemple (Maison Laurent SAS), avec les avatars
+   de l'accueil. Une personne garde le même rôle dans toute la page. */
+export type Personne = "pg" | "am" | "rl" | "gm";
+export const PERSONNES: Record<Personne, { nom: string; role: string }> = {
+  pg: { nom: "Paul Girard", role: "dirigeant" },
+  am: { nom: "Alice Morel", role: "comptable" },
+  rl: { nom: "Rémi Lambert", role: "commercial" },
+  gm: { nom: "Gabriel Meyer", role: "expert-comptable" },
+};
+
 export type Geste = { id: string; titre: string };
 export type Role = { id: string; nom: string; texte: string; gestes: Geste[] };
 
@@ -210,21 +220,28 @@ export const ETAPES = {
   ecrans: {
     dossier: {
       titre: "Your account",
-      lignes: ["Data brought over", "Bank connected", "Settings done"],
+      sous: "Maison Laurent SAS",
+      lignes: [
+        { nom: "Data brought over", detail: "214 customers, 86 suppliers" },
+        { nom: "Bank connected", detail: "Current account" },
+        { nom: "Settings done", detail: "VAT, numbering, limits" },
+      ],
       etat: "Done",
     },
     regles: {
       titre: "Who approves what",
       lignes: [
-        { nom: "A payment", qui: "Business owner" },
-        { nom: "A supplier invoice", qui: "Bookkeeper" },
-        { nom: "A quote", qui: "Sales" },
+        { nom: "A payment", qui: "pg" as Personne },
+        { nom: "A supplier invoice", qui: "am" as Personne },
+        { nom: "A quote", qui: "rl" as Personne },
       ],
     },
-    videos: { titre: "The bookkeeper's videos" },
+    videos: { titre: "Your videos" },
     essai: {
       titre: "Reminder",
       client: "Comptoir du Midi",
+      piece: "FAC-0412",
+      montant: "€1,840.00",
       message: "Hello, your invoice FAC-0412 is still open. Could you give us a payment date?",
       bouton: "Approve",
       note: "Sending off: nothing goes out.",
@@ -233,8 +250,8 @@ export const ETAPES = {
       titre: "Sending",
       etat: "On",
       lignes: [
-        { nom: "Video call with the bookkeeper", etat: "Done" },
-        { nom: "Video call with the sales rep", etat: "Done" },
+        { nom: "Video call with the bookkeeper", qui: "am" as Personne, etat: "Done" },
+        { nom: "Video call with the sales rep", qui: "rl" as Personne, etat: "Done" },
       ],
     },
     nouveaute: { titre: "New in your ERX", bouton: "Watch the video" },
@@ -242,15 +259,57 @@ export const ETAPES = {
   but: "Our aim: by week four, everyone does their work in Omega on their own.",
 };
 
+/* Quatre arguments, un écran du logiciel pour chacun. Données d'exemple.
+   Situation : cumul 22 120, déjà facturé 13 680, ce mois-ci 8 440.
+   Écriture : la facture FAC-0421 de la section 01, 680 + 390 + 214 = 1 284. */
 export const POURQUOI = {
   pastille: "04 — Why us",
   titre: "Trained by the people who installed it.",
-  cartes: [
-    { titre: "Videos about your work, not our buttons." },
-    { titre: "One video per task, not a long tutorial." },
-    { titre: "A newcomer trains on their own, with the videos for their role." },
-    { titre: "Your accountant has their own access, and their own videos." },
-  ],
+  vous: "You",
+  travail: {
+    titre: "Videos about your work, not our buttons.",
+    fenetre: "Progress bill no. 3",
+    client: "Garage du Lac",
+    colonnes: ["Work package", "Progress", "To date", "Already billed", "This month"],
+    lots: [
+      { nom: "Strip-out", part: 100, cumul: "€4,200.00", facture: "€4,200.00", mois: "€0.00" },
+      { nom: "Pipework", part: 85, cumul: "€8,160.00", facture: "€5,760.00", mois: "€2,400.00" },
+      { nom: "Fitting", part: 60, cumul: "€7,440.00", facture: "€3,720.00", mois: "€3,720.00" },
+      { nom: "Finishing", part: 40, cumul: "€2,320.00", facture: "€0.00", mois: "€2,320.00" },
+    ],
+    total: { nom: "Total excl. VAT", cumul: "€22,120.00", facture: "€13,680.00", mois: "€8,440.00" },
+    video: "situation",
+  },
+  geste: {
+    titre: "One video per task, not a long tutorial.",
+    fenetre: "Your videos",
+    videos: ["paiement", "decider", "acces", "coordonnees"],
+  },
+  arrivant: {
+    titre: "A newcomer trains on their own, with the videos for their role.",
+    arrive: "Started Monday",
+    prenom: "Rémi",
+    videos: [
+      { id: "connexion", etat: "Watched" },
+      { id: "devis", etat: "Watched" },
+      { id: "situation", etat: "Watching" },
+      { id: "mail", etat: "To watch" },
+    ],
+  },
+  expert: {
+    titre: "Your accountant has their own access, and their own videos.",
+    fenetre: "December entries",
+    piece: "FAC-0421",
+    colonnes: ["Account", "Description", "Debit", "Credit"],
+    lignes: [
+      { compte: "411000", nom: "Atelier des Tilleuls", debit: "€1,284.00", credit: "" },
+      { compte: "706000", nom: "Fitting and connection", debit: "", credit: "€680.00" },
+      { compte: "707000", nom: "Supplies", debit: "", credit: "€390.00" },
+      { compte: "445710", nom: "Output VAT", debit: "", credit: "€214.00" },
+    ],
+    total: { nom: "Balanced", debit: "€1,284.00", credit: "€1,284.00" },
+    videos: ["comptes", "exporter"],
+  },
 };
 
 export const APPEL = {
