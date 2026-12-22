@@ -35,7 +35,7 @@ export type Feuille = {
   /** lait : voile blanc */ voile?: number;
   /** adoucit le contenu en mouvement (calculé par `flou.ts`) */ doux?: number;
   /** image posée dessus (omega6/tex/<nom>.webp), son opacité, son flou (niveaux) */ contenu?: string; contenuA?: number; contenuFlou?: number; /** portion de l'image montrée [x0,y0,x1,y1] */ contenuCadre?: [number, number, number, number];
-  contenu2?: string; mix2?: number;
+  /** second état du même contenu : mix2 (0..1) le découvre de gauche à droite, sans fondu */ contenu2?: string; mix2?: number;
   /** flou de l'arrière-plan vu à travers, en px ; 0 = simple transparence */ givre?: number;
   /** densité du verre : ce qui reste visible derrière = 1 − corps */ corps?: number; opac?: number; /** bords flous, en px */ flou?: number; lisere?: number; ombre?: { a: number; d: [number, number, number]; flou: number; c?: RVB; k?: number };
   /** part de soleil projeté */ lum?: number; /** assombrit ou éclaircit la face */ jour?: number; /** reflet qui balaie la feuille : position 0..1, force */ reflet?: [number, number]; /** filet coloré à gauche : largeur, couleur */ filet?: [number, RVB, number?];
@@ -72,7 +72,7 @@ void main(){
   else { c = mix(mat, teinte, teinteA); if(artA<=0.) c=teinte; c = mix(c, vec3(1.), voile); a=corps; }
   c = eclaire(c, vW, lum); c *= jour;
   if(filetA>0.){ float fx = 1.-smoothstep(-w,w, (p.x+T.x*.5)-filet.x); c=mix(c, filet.yzw, fx*filetA); a=max(a,fx*filetA); }
-  if(aCont==1){ vec2 q=mix(cCad.xy,cCad.zw,uv); vec4 k = cFlou>0. ? textureLod(contenu,q,cFlou) : texture(contenu,q,doux); if(aCont2==1){ vec4 k2=cFlou>0.?textureLod(contenu2,q,cFlou):texture(contenu2,q,doux); k=mix(k,k2,mix2);} k*=cA; k.rgb = mix(k.rgb, eclaire(k.rgb/max(k.a,.001), vW, lum*.7)*k.a, step(.001,k.a)); float a0=a; a = k.a + a0*(1.-k.a); c = (k.rgb*jour + c*a0*(1.-k.a))/max(a,.001); }
+  if(aCont==1){ vec2 q=mix(cCad.xy,cCad.zw,uv); vec4 k = cFlou>0. ? textureLod(contenu,q,cFlou) : texture(contenu,q,doux); if(aCont2==1){ vec4 k2=cFlou>0.?textureLod(contenu2,q,cFlou):texture(contenu2,q,doux); float e=mix2*1.15-.075; k=mix(k,k2,1.-smoothstep(e-.03,e+.03,uv.x));} k*=cA; k.rgb = mix(k.rgb, eclaire(k.rgb/max(k.a,.001), vW, lum*.7)*k.a, step(.001,k.a)); float a0=a; a = k.a + a0*(1.-k.a); c = (k.rgb*jour + c*a0*(1.-k.a))/max(a,.001); }
   /* reflet doux en travers, puis filet de lumière sur l'arête */
   float rf = exp(-pow((uv.x*.8+uv.y*.35-refl.x)*4.2,2.))*refl.y; c += (1.-c)*rf; 
   float li = exp(-pow((d+1.1*max(1.,w))/max(.9,w*1.1),2.))*lisere*(.65+.35*smoothstep(-.5,.5,p.y/T.y)); c = mix(c, vec3(1.), li); a=max(a, li);
