@@ -1,3 +1,38 @@
+# Avant tout : l'étalon (22/12, 20 h 30)
+
+Teo, devant nos planches : « c'est pas le même design et la même DA que les vidéos d'exemple », puis « ça n'a rien à voir ». Il avait raison. La consigne « un objet réel, une matière » écrite plus bas était une erreur : elle a produit des natures mortes en papier. **Elle est annulée**, ici et partout où elle apparaît dans ce fichier, dans `BRIEF.md` et dans les scripts.
+
+**L'étalon : `livraisons/etalon.jpg`, code dans `kit/src/videos/Etalon.tsx`.** Huit images dans la DA de ses exemples, avec l'histoire du film 3. On part de ce fichier, on ne recommence pas de zéro.
+
+| | Oui | Non |
+|---|---|---|
+| **Ce qu'on voit** | une interface de logiciel, nette : formulaire, liste, recherche, appel, fiche | papier, colis, tiroir, céramique, perle, bureau, calendrier en carton |
+| **La phrase** | centrée, au-dessus de la carte, 96 px, graisse 600, serrée ; un mot dans une pastille blanche | à gauche, petite, ou posée dans l'image |
+| **Le fond** | touches claires (creux #efeeea) ou paysage flou ; paysage net pour la première et la dernière phrase | dégradé vide, table, mur, scène d'objets |
+| **La carte** | une seule, 1 000 à 1 160 px de large, blanche, ombre longue ; cadre de verre sur paysage | plusieurs cartes, ou une carte qui remplit l'écran |
+| **Dans la carte** | des lignes entières ; chaque ligne porte une icône pleine en couleur, un petit dessin, une valeur, un état | des lignes vides, des pictogrammes gris |
+| **L'accent** | rouge : le champ actif, le bouton, la tuile Omega | une seconde couleur vive |
+| **La police** | Inter pour le titre et les cartes sur touches ; Fira Sans dans les cartes de verre | un mélange dans une même image |
+
+Une seule idée de la suite reste entière : peu de choses à l'écran, un seul geste à la fois, du calme.
+
+**Six références validées par Teo le 22/12 à 20 h 19 et 20 h 20** (ses mots : « oui top », puis « holo aussi, mon exemple 1, mon exemple 2 aussi, note tout ça, commas aussi ») : [Evey](https://www.instagram.com/reels/DfZiBU0o2Cp/), [acme](https://www.instagram.com/reels/Ded5mkEMC_V/), [Spark](https://www.motionstash.io/home/spark.mp4), [T0](https://x.com/MarkKnd/status/2095477905845547492), [Commas](https://www.motionstash.io/v2/films/commas.mp4), [Holo](https://www.motionstash.io/v2/films/holo.mp4). Elles valent pour la seconde équipe (films 7 à 10) et, pour l'enchaînement des plans, pour tous les films. Lecture image par image : `recherche/gout-de-teo.md`, branche `claude/omega-recherche-reels`.
+
+Ce qu'elles ajoutent à l'étalon :
+
+- **chaque plan naît d'un élément du plan d'avant** (une ligne grandit et devient la carte suivante, une pastille devient la scène) ; les passages sont construits par la session de recherche, dans `kit/src/kit/Passages.tsx` ;
+- **une lumière vit derrière l'écran** : un dégradé très flou, d'une seule teinte, sur blanc. Pour la seconde équipe, il remplace les touches ;
+- **on voit parfois le logiciel entier**, avec son menu, puis on s'approche d'une ligne ;
+- pour la seconde équipe seulement, la phrase peut se poser à gauche d'une grande fenêtre, et un passage sombre est permis si la lumière y vit. Teo préfère le clair.
+
+Pas pour nous : la personne filmée (Spark), la mascotte et les photos de produits (Holo).
+
+**Densité : ne plus s'en servir pour juger une image, sauf pour le film 6.** Mesuré à taille égale, l'indice de `outils/densite.py` va de 1,0 à 14,8 sur dix-huit images des cinq exemples de Teo, et un logo seul sur blanc fait 4,3 : il réagit aux grandes lettres noires, pas au désordre. Le plafond de 3,0 venait de Dayflow seul. À l'œil : une carte, une phrase. L'outil reste utile sur un film entier, pour l'agitation (la référence 5 : 21 % de calme et 3,8 grands gestes par 10 s ; Dayflow : 40 % et 3,1).
+
+**Contrôle avant de montrer quoi que ce soit :** coller l'image à droite d'une image d'exemple, à la même taille. Si quelqu'un qui ne sait rien devine laquelle vient d'un autre film, on recommence. Les planches passent d'abord par la session qui coordonne ; aucune session n'en envoie à Teo.
+
+---
+
 # À lire d'abord : le retour du 22/12 au soir
 
 Teo a vu les films 2 et 4 finis : « j'aime pas les finitions, c'est mal fini ».
