@@ -11,9 +11,10 @@
      orange  celui des alertes : le RIB différent, le paiement arrêté
    Trois dégradés, pas un de plus, dans l'esprit de la galerie de 21st.dev
    (« Workflow », « Atelier », « Prism Wake ») et aux couleurs de la maison :
-   le halo bleu du héros, le halo orange du faux RIB, l'horizon bleu de la
-   section sombre. Aucun texte n'est posé sur les deux premiers. Ni titre ni bouton
-   ne se colorent.
+   le halo bleu du héros, le halo orange du faux RIB, et les trois coins
+   teintés de la section 04. Aucun texte n'est posé dessus. Ni titre ni
+   bouton ne se colorent. Pas de section sombre : Teo l'a refusée le 22/12
+   (« prend trop de place et démarque trop »).
    ══════════════════════════════════════════════════════════════════════ */
 
 .charte .cy {
@@ -225,8 +226,7 @@
   box-shadow: 0 0 0 5px var(--ch-fond);
 }
 .charte .cy-connexion li:last-child .cy-connexion-point { margin-right: 0; background: linear-gradient(90deg, #bfc1b9, #bfc1b900); }
-.charte .cy-connexion h3,
-.charte .cy-incident h3 {
+.charte .cy-connexion h3 {
   color: var(--ch-encre-section);
   font-size: 20px;
   font-weight: 450;
@@ -391,67 +391,30 @@
 .charte .cy-rib-verdict p > span { display: block; margin-top: 2px; color: #c3c5be; font-size: 15px; line-height: 1.4; }
 .charte .cy-conseil { max-width: 680px; margin-top: 24px; color: #6f726b; font-size: 16px; line-height: 1.5; }
 
-/* ─── 04 : les trois avis, au-dessus de l'horizon (section sombre) ──── */
-/* l'horizon : le bord éclairé d'un très grand cercle, en un seul dégradé.
-   --r son rayon, --h la hauteur visible au-dessus du bas de la section.
-   (Une ombre portée de cette taille se dessine par morceaux au téléphone.) */
-.charte .ch-bloc--nuit.cy-nuit {
-  --r: 1100px;
-  --h: 190px;
-  background-image: radial-gradient(
-    circle at 50% calc(100% - var(--h) + var(--r)),
-    #0d0f14 calc(var(--r) - 160px),
-    #0c1530 calc(var(--r) - 104px),
-    #0b2a7c calc(var(--r) - 52px),
-    #114fc0 calc(var(--r) - 19px),
-    #3a93e2 calc(var(--r) - 4px),
-    #c4e7ff calc(var(--r) - 1px),
-    #c4e7ff var(--r),
-    #1c63e8b3 calc(var(--r) + 2px),
-    #0a55ff66 calc(var(--r) + 26px),
-    #0a55ff2e calc(var(--r) + 70px),
-    #0a55ff0f calc(var(--r) + 125px),
-    #0a55ff00 calc(var(--r) + 190px)
-  );
+/* ─── 04 : prévenu, informé, aidé (trois cartes basses) ─────────────── */
+.charte .cy .cy-scene-suite { height: 212px; padding: 20px; }
+.charte .cy .cy-scene-suite--1 {
+  border-color: #d3e2f6;
+  background: radial-gradient(95% 150% at 96% -4%, #0a55ff8a 0%, #4a9dff59 32%, #a9d3ff2b 64%, #d6eaff00 100%), #e6f0fa;
 }
-.charte .cy-incident { padding: 56px clamp(24px, 4vw, 64px) 64px; }
-.charte .cy-incident ol { display: grid; gap: 12px; width: min(100%, 720px); margin-inline: auto; }
-.charte .cy-incident li {
-  display: grid;
-  grid-template-columns: 46px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 4px 18px;
-  padding: 20px 24px 20px 20px;
-  border: 1px solid #ffffff21;
-  border-radius: 20px;
-  background: linear-gradient(180deg, #2a2f38d9, #1a1e26d9);
-  box-shadow: 0 24px 50px -24px #000000cc;
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
+.charte .cy .cy-scene-suite--2 {
+  border-color: #f2e2d3;
+  background: radial-gradient(95% 150% at 96% -4%, #f06a0073 0%, #f58f424a 32%, #fbcfa826 64%, #fdeedd00 100%), #faf0e6;
 }
-.charte .cy-avis-icone {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 13px;
-  background: linear-gradient(135deg, #0b3df5, #229ffa);
-  color: #fff;
+.charte .cy .cy-scene-suite--3 {
+  border-color: #d5e8da;
+  background: radial-gradient(95% 150% at 96% -4%, #16a34a66 0%, #55bd7a45 32%, #b3dfc126 64%, #dff2e500 100%), #ebf5ed;
 }
-.charte .cy-incident li:nth-child(2) .cy-avis-icone { background: linear-gradient(135deg, #d95300, #f28900); }
-.charte .cy-incident li:nth-child(3) .cy-avis-icone { background: linear-gradient(135deg, #0f7a38, #22b45a); }
-.charte .cy-incident h3 { letter-spacing: -0.02em; }
-.charte .cy-incident li:not(:first-child) > div { grid-column: 2 / -1; }
-.charte .cy-incident li p { margin-top: 3px; text-wrap: pretty; color: #c3c7cf; font-size: 15px; line-height: 1.45; }
-.charte .cy-incident small { color: #a9d3ff; font-size: 14px; white-space: nowrap; }
-.charte .cy-avis-legende { max-width: 340px; margin: 84px auto 0; color: #c3c9d3; font-size: 15px; line-height: 1.5; text-align: center; text-wrap: balance; }
-.charte .cy-incident ol[data-avis="attente"] li { opacity: 0; }
-.charte .cy-incident ol[data-avis="arrivee"] li { animation: cy-avis 0.6s var(--ch-ease) backwards; }
-.charte .cy-incident ol[data-avis="arrivee"] li:nth-child(2) { animation-delay: 0.45s; }
-.charte .cy-incident ol[data-avis="arrivee"] li:nth-child(3) { animation-delay: 0.9s; }
-@keyframes cy-avis {
-  from { opacity: 0; transform: translateY(-18px) scale(0.94); }
-}
+.charte .cy-scene-suite .cy-mini { width: min(100%, 290px); box-shadow: 0 14px 30px -18px rgba(20, 30, 50, 0.35); }
+.charte .cy-mini--message { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; padding: 16px; }
+.charte .cy-mini--message .cy-avatar { width: 36px; height: 36px; }
+.charte .cy-mini--message p { color: #6f726b; font-size: 14px; line-height: 1.4; }
+.charte .cy-mini--message p > span { display: flex; justify-content: space-between; gap: 8px; }
+.charte .cy-mini--message p small { display: inline; margin: 0; color: var(--cy-bleu-texte); }
+.charte .cy-mini--message strong { display: block; margin: 2px 0; color: #202322; font-size: 15px; font-weight: 500; }
+.charte .cy-mini > .cy-mini--liste { margin: -2px 0 -6px; padding: 0; }
+.charte .cy-mini--liste li > span { color: #6f726b; }
+.charte .cy-mini--liste li.is-touche > span { color: var(--cy-orange-texte); }
 
 /* ─── 05 : les engagements et leur clause ───────────────────────────── */
 .charte .cy-ecrit li {
@@ -480,6 +443,21 @@
   .charte .cy-couches-texte ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .charte .cy-couches-texte li:nth-child(odd) { border-right: 1px solid var(--ch-filet); }
   .charte .cy-ecrit li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) auto; column-gap: 24px; }
+}
+
+/* tablette : la carte se couche, l'écran à gauche et le texte à droite */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .charte .cy-incident .ch-grille { --ch-colonnes: 1 !important; }
+  .charte .cy-incident .ch-carte {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 20px;
+    padding: 12px;
+    border-left: 0 !important;
+  }
+  .charte .cy-incident .ch-carte-texte { padding: 0 20px; }
+  .charte .cy .cy-scene-suite { height: 180px; }
 }
 
 /* ─── téléphone ─────────────────────────────────────────────────────── */
@@ -514,12 +492,7 @@
   .charte .cy-rib-signe { margin: -8px 0; z-index: 1; box-shadow: 0 0 0 5px #fbeee2; }
   .charte .cy-rib-verdict { align-items: flex-start; padding: 18px; }
 
-  .charte .ch-bloc--nuit.cy-nuit { --r: 520px; --h: 168px; }
-  .charte .cy-incident { padding: 28px 16px 44px; }
-  .charte .cy-incident li { grid-template-columns: 42px minmax(0, 1fr); align-items: start; gap: 8px 14px; padding: 18px; }
-  .charte .cy-avis-icone { width: 42px; height: 42px; }
-  .charte .cy-incident small { grid-column: 2; }
-  .charte .cy-avis-legende { margin-top: 76px; }
+  .charte .cy .cy-scene-suite { height: 184px; min-height: 0; padding: 16px; }
 
   .charte .cy-ecrit li { grid-template-columns: minmax(0, 1fr); padding: 24px 20px; }
 }

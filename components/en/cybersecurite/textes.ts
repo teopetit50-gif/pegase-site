@@ -126,13 +126,20 @@ export const INCIDENT = {
   pastille: "04 — If there is an attack",
   titre: "No system is impossible to hack.",
   suite: "You will be told within 24 hours.",
-  delai: "Within 24 h",
-  legende: "The clock starts when we discover a breach of your data.",
+  chapo: "The clock starts when we discover a breach of your data.",
   etapes: [
     { titre: "You are told.", texte: "By email, at your company's contact address." },
     { titre: "You know what is affected.", texte: "The data and people involved, the likely consequences, the steps taken." },
     { titre: "We help you respond.", texte: "With the report to the data protection authority and, if needed, informing the people affected." },
   ],
+  /* les trois petits écrans ; les données touchées sont un exemple */
+  message: { de: "Omega", delai: "Within 24 h", objet: "Alert about your data", extrait: "What we know, and what we have done." },
+  touche: [
+    { nom: "Customer list", etat: "Affected", alerte: true },
+    { nom: "Invoices", etat: "Not affected" },
+    { nom: "Banking", etat: "Not affected" },
+  ],
+  declaration: { titre: "Report to the authority", lignes: ["The facts", "The data affected", "The steps taken"] },
 };
 
 export const ECRIT = {

@@ -10,8 +10,8 @@ import Appel from "@/components/charte/Appel";
 import Bouton from "@/components/charte/Bouton";
 import Faq from "@/components/charte/Faq";
 import { Scene } from "@/components/charte/Cartes";
-import { Acces, Couches, Incident } from "@/components/en/cybersecurite/Interactifs";
-import { Connexion, Ecrit, FauxRib } from "@/components/en/cybersecurite/Sections";
+import { Acces, Couches } from "@/components/en/cybersecurite/Interactifs";
+import { Connexion, Ecrit, FauxRib, Incident } from "@/components/en/cybersecurite/Sections";
 import {
   APPEL,
   CHEMIN,
@@ -102,8 +102,8 @@ export default function PageCybersecurite() {
             </div>
           </Section>
 
-          <Section blocClassName="ch-bloc--nuit cy-nuit">
-            <EnTeteSection pastille={INCIDENT.pastille} titre={INCIDENT.titre} suite={INCIDENT.suite} />
+          <Section>
+            <EnTeteSection pastille={INCIDENT.pastille} titre={INCIDENT.titre} suite={INCIDENT.suite} chapo={INCIDENT.chapo} />
             <Incident />
           </Section>
 

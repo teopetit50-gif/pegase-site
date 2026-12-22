@@ -124,13 +124,20 @@ export const INCIDENT = {
   pastille: "04 — En cas d'attaque",
   titre: "Aucun système n'est impossible à pirater.",
   suite: "Vous serez prévenu sous 24 heures.",
-  delai: "24 h au plus",
-  legende: "Le délai part du moment où nous découvrons une violation de vos données.",
+  chapo: "Le délai part du moment où nous découvrons une violation de vos données.",
   etapes: [
     { titre: "Vous êtes prévenu.", texte: "Par e-mail, à l'adresse de contact de votre entreprise." },
     { titre: "Vous savez ce qui est touché.", texte: "Les données et les personnes concernées, les conséquences probables, les mesures prises." },
     { titre: "Nous vous aidons à réagir.", texte: "Avec la déclaration à la CNIL et, s'il le faut, l'information des personnes concernées." },
   ],
+  /* les trois petits écrans ; les données touchées sont un exemple */
+  message: { de: "Omega", delai: "24 h au plus", objet: "Alerte sur vos données", extrait: "Ce que nous savons, et ce que nous avons fait." },
+  touche: [
+    { nom: "Fichier clients", etat: "Touché", alerte: true },
+    { nom: "Factures", etat: "Intactes" },
+    { nom: "Banque", etat: "Intacte" },
+  ],
+  declaration: { titre: "Déclaration à la CNIL", lignes: ["Les faits", "Les données concernées", "Les mesures prises"] },
 };
 
 export const ECRIT = {
