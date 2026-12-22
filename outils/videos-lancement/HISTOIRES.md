@@ -86,7 +86,7 @@ Tous finissent par : **Omega. Le logiciel qui travaille pour vous.** Réserver u
 | « Douze », disent les deux. | deux réponses, le même chiffre |
 | Vous en promettez douze. | le devis : 12, disponible |
 
-### 3. Claire · univers `nuages` et touches · **c'est l'étalon, déjà en images**
+### 3. Claire · univers `nuages` et blanc · **c'est l'étalon, déjà en images**
 
 | Phrase | À l'écran |
 |---|---|
@@ -96,6 +96,7 @@ Tous finissent par : **Omega. Le logiciel qui travaille pour vous.** Réserver u
 | Mercredi, un client a appelé. Claire n'a pas décroché. | un appel manqué |
 | // | la liste de Claire apparaît |
 | Omega s'occupe du reste. | la liste se coche ligne après ligne |
+| // | la roue tourne d'une tâche à l'autre et finit sur le client |
 | Jeudi, un client a appelé. Claire a décroché. | le même client, en ligne |
 | Vous l'aviez embauchée pour ça. | paysage net |
 
