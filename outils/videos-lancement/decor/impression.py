@@ -14,8 +14,8 @@ def signature(sortie, l=1500, h=640):
     """Une signature à la plume : courbe lissée, trait plus épais en descente, fin aux deux bouts."""
     from scipy.interpolate import splprep, splev
     from PIL import ImageDraw
-    traits = [[(196, 250), (280, 176), (356, 84), (350, 30), (306, 60), (276, 190), (258, 340), (232, 452), (196, 486), (186, 456), (232, 446), (306, 474), (372, 440), (420, 392), (446, 352), (418, 344), (398, 400), (432, 446), (496, 400), (536, 356), (538, 420), (562, 372), (596, 350), (602, 424), (630, 368), (664, 352), (672, 428), (716, 420), (756, 364), (724, 352), (704, 404), (752, 430), (790, 360), (800, 430), (842, 398), (860, 352), (890, 372), (886, 430), (940, 426), (1010, 380), (1130, 352), (1290, 350), (1420, 322)],
-              [(196, 556), (420, 520), (760, 500), (1060, 506), (1250, 492)]]
+    traits = [[(196, 250), (280, 176), (356, 84), (350, 30), (306, 60), (276, 190), (258, 340), (232, 452), (196, 486), (186, 456), (232, 446), (306, 476), (366, 446), (404, 372), (414, 352), (416, 440), (446, 366), (456, 352), (460, 438), (490, 372), (500, 360), (508, 432), (540, 384), (560, 412), (600, 398), (690, 404), (840, 372), (1060, 316), (1330, 236)],
+              [(128, 566), (300, 530), (560, 496), (800, 486), (940, 490)]]
     k = 2; m = Image.new("L", (l * k, h * k), 0); d = ImageDraw.Draw(m)
     for t in traits:
         p = np.array(t, float).T; tck, _ = splprep(p, s=len(t) * 9, k=3); u = np.linspace(0, 1, 9000); x, y = splev(u, tck); dx, dy = splev(u, tck, der=1); des = np.clip(np.array(dy) / np.hypot(dx, dy), -1, 1)
@@ -33,7 +33,7 @@ MONTANT = '2&#8239;150<sup>,00&nbsp;€</sup>'
 PAGES = {
     # (largeur, hauteur, corps)
     "devis": (2100, 2970, f"""<div class="a t" style="left:160px;top:190px;font-size:250px">Devis</div><div class="a g" style="right:170px;top:318px;font-size:86px">D-0312</div>
-      <div class="f" style="top:560px"></div><div class="l" style="top:640px"><span>Cartouche d’encre noire</span></div><div class="l" style="top:800px"><span>Ramette A4</span></div><div class="l" style="top:960px"><span>Classeur à levier</span></div>
+      <div class="l" style="top:640px"><span>Cartouche d’encre noire</span></div><div class="l" style="top:800px"><span>Ramette A4</span></div><div class="l" style="top:960px"><span>Classeur à levier</span></div>
       <div class="f" style="top:1160px"></div><div class="a t" style="right:160px;top:1290px;font-size:330px">{MONTANT}</div>
       <img src="signature.png" style="position:absolute;right:110px;top:1860px;width:1600px">"""),
     "reserve": (2100, 1485, """<div class="a t" style="left:0;right:0;text-align:center;top:470px;font-size:430px;letter-spacing:-.055em">Réservé</div>
@@ -43,8 +43,8 @@ PAGES = {
       <div class="l" style="top:2380px"><span>Lemaire SAS</span></div>"""),
     "colis": (1750, 920, """<div class="a t" style="left:104px;bottom:112px;font-size:196px;color:#fff">Lemaire SAS</div><div class="a" style="right:104px;bottom:138px;font-size:84px;font-weight:500;letter-spacing:-.02em;color:#ffffffe6">BL-0871</div>"""),
     "repli-dessus": (1900, 1250, """<img src="omega.png" style="position:absolute;left:120px;top:120px;width:270px"><div class="a t" style="left:112px;bottom:118px;font-size:300px">Omega</div>"""),
-    "releve": (6400, 620, f"""<div class="a g" style="left:1500px;top:236px;font-size:150px">Virement reçu</div><div class="a t" style="left:2760px;top:206px;font-size:206px;letter-spacing:-.04em">Lemaire SAS</div>
-      <div class="a t" style="left:4350px;top:182px;font-size:260px">+&#8239;{MONTANT}</div>"""),
+    "releve": (7600, 620, f"""<div class="a g" style="left:2700px;top:236px;font-size:150px">Virement reçu</div><div class="a t" style="left:3960px;top:206px;font-size:206px;letter-spacing:-.04em">Lemaire SAS</div>
+      <div class="a t" style="left:5550px;top:182px;font-size:260px">+&#8239;{MONTANT}</div>"""),
 }
 
 
@@ -65,7 +65,8 @@ FONDS = {"colis": f"url(file://{S}/verso-colis.png) 0 0/100% 100%"}
 ROUGE, ROSE, PALE, CIEL = map(hexa, ("#d61a37", "#ef7480", "#f7c9c9", "#b9d2e6"))
 degrade(1750, 920, [(.12, 1, .3, ROUGE), (.55, .95, .26, hexa("#da2440")), (1, .55, .24, ROSE), (.95, .0, .2, hexa("#f6b9ba")), (.1, .0, .22, hexa("#e4475a")), (.5, .1, .2, hexa("#ea6572"))], hexa("#e2485c"), 5).save(S / "verso-colis.png")
 degrade(1250, 920, [(.05, .7, .3, hexa("#dc2843")), (.6, .4, .3, ROSE), (.98, .1, .3, PALE)], hexa("#ea6572"), 5).save(S / "colis-cote.png")
-degrade(1750, 1550, [(.1, .1, .35, hexa("#e8505f")), (.8, .2, .3, ROSE), (.95, .75, .32, PALE), (.4, .9, .3, CIEL)], hexa("#f3a0a5"), 5).save(S / "colis-dessus.png")
+degrade(1750, 1550, [(.5, 1, .30, hexa("#ff909c")), (.1, .8, .3, hexa("#fb8390")), (.5, .55, .24, hexa("#f25d70")), (.5, .26, .16, hexa("#e8465d")), (.5, .0, .10, hexa("#ee6a79"))], hexa("#f25d70"), 5).save(S / "colis-dessus.png")
+d = Image.open(S / "colis-dessus.png"); t = Image.new("L", d.size, 0); t.paste(150, (0, 268, 1750, 275)); d.paste(Image.new("RGB", d.size, "#ffd9dc"), (0, 0), t.filter(ImageFilter.GaussianBlur(1.6))); d.save(S / "colis-dessus.png")   # l'encre s'use sur l'arête du pli
 degrade(960, 540, [(.0, .08, .36, hexa("#d3e4f0")), (.45, .0, .36, hexa("#e2ecf2")), (1, .0, .3, hexa("#e3ebf1")), (.0, 1, .34, hexa("#efefed")), (.45, 1, .3, hexa("#f6ede8")), (1, .95, .46, hexa("#f9e2dc")), (.66, .5, .2, hexa("#f1f2f2"))], hexa("#eaeff1"), 8, S / "fond.png", 1.0)
 o = Image.open(ICI / "../kit/public/logo/omega-noir.png").convert("RGBA"); z = Image.new("RGBA", o.size, (211, 24, 54, 255)); z.putalpha(o.getchannel("A")); z.save(S / "omega.png"); signature(S / "signature.png")
 args = []

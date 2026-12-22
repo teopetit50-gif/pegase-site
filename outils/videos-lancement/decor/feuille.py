@@ -108,11 +108,11 @@ def facture():
 
 def releve():
     """Réduite à une bande posée sur la tranche, qui ondule et s'enroule au bout."""
-    lon, h = 6.4, .62; n = 900; x = y = 0.0; pts = [(0, 0)]; ds = lon / n
+    lon, h = 7.6, .62; n = 1060; x = y = 0.0; pts = [(0, 0)]; ds = lon / n
     for i in range(n):
-        s = (i + .5) * ds; a = .34 * math.sin(s * 1.25 + .5) * min(1, (lon - s) / 1.2 + .15) + (3.2 * max(0, s - 5.25) ** 1.45); x += math.cos(a) * ds; y += math.sin(a) * ds; pts.append((x, y))
-    def pt(u, v): i = min(n, round(u * n)); return (pts[i][0] - 3.4, pts[i][1], v * h)
-    o = nappe("releve", pt, n, 6, papier("r5", "releve.png", passe=.2), VERSO); p = place([o], (0, 0, .003), (0, 0, 0)); return dict(cible=(-.35, .1, .93), haut=21, tour=0, large=5.9)
+        s = (i + .5) * ds - 1.2; a = -.30 * math.sin(s * 1.15 + .55) * min(1, (lon - 1.2 - s) / 1.2 + .1) + (3.2 * max(0, s - 5.25) ** 1.45); x += math.cos(a) * ds; y += math.sin(a) * ds; pts.append((x, y))
+    def pt(u, v): i = min(n, round(u * n)); return (pts[i][0] - 4.6, pts[i][1], v * h)
+    o = nappe("releve", pt, n, 6, papier("r5", "releve.png", passe=.2), VERSO); p = place([o], (0, 0, .003), (0, 0, 0)); return dict(cible=(-.35, .1, .86), haut=31, tour=0, large=5.9, soleil=(.50, .80, -.62))
 
 
 def repli():
@@ -136,8 +136,9 @@ def scene():
     return s
 
 
-def cadre(s, cible, haut, tour, large, focale=85):
+def cadre(s, cible, haut, tour, large, focale=85, soleil=None):
     """Caméra : hauteur en degrés, largeur vue à la distance de la cible."""
+    if soleil: bpy.data.objects["soleil"].rotation_euler = Vector(soleil).to_track_quat("-Z", "Y").to_euler(); bpy.data.lights["soleil"].energy *= .92; s.world.node_tree.nodes["Background"].inputs[1].default_value *= 1.18   # plus bas : l'ombre dépasse derrière la bande
     c = bpy.data.cameras.new("cam"); c.lens = focale; o = bpy.data.objects.new("cam", c); bpy.context.collection.objects.link(o); dist = large * focale / 36; e, t = math.radians(haut), math.radians(tour); v = Vector(cible)
     o.location = v + Vector((math.sin(t) * math.cos(e), -math.cos(t) * math.cos(e), math.sin(e))) * dist; o.rotation_euler = (v - o.location).to_track_quat("-Z", "Y").to_euler(); c.dof.use_dof = True; c.dof.focus_distance = dist; c.dof.aperture_fstop = 1.1; s.camera = o
 
