@@ -20,7 +20,4 @@ const capture = async (html, ids, dossier, ech) => {
   for (const id of ids) await p.locator('#' + id).screenshot({ path: `${dossier}/${id}.png`, omitBackground: true });
   await b.close(); fs.unlinkSync(tmp);
 };
-/** sélecteur Jour / Mois : le même sur la page et sur le solde, il bascule de l'un à l'autre */
-const seg = (mois) => `<div class="seg">${['Jour', 'Mois'].map((t, i) => `<b class="${i === +mois ? 'on' : ''}">${t}</b>`).join('')}</div>`;
-const segCss = `.seg{margin-left:auto;display:inline-flex;align-items:center;height:66px;padding:6px;border-radius:33px;background:rgb(92 54 44/.12);box-shadow:inset 0 1.5px 3px rgb(90 44 30/.22),inset 0 -1px 0 rgb(255 255 255/.7)}.seg b{height:54px;padding:0 25px;border-radius:27px;display:flex;align-items:center;font-size:32px;font-weight:560;letter-spacing:-.012em;color:#7a675e}.seg b.on{color:#2a2422;background:linear-gradient(180deg,#fff,#fdf7f4);box-shadow:inset 0 1.5px 1px #fff,0 1px 1px rgb(90 40 24/.12),0 8px 16px -8px rgb(110 50 28/.45)}`;
-module.exports = { ico, art, base, capture, seg, segCss };
+module.exports = { ico, art, base, capture };

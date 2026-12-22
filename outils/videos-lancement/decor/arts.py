@@ -6,7 +6,7 @@ from PIL import Image
 from matiere import matiere
 O = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../kit/public/omega6"); G = [6, 16, 1, 22, 14, 11, 8, 21, 15, 10, 23, 2]
 I = [0, 1, 2, 3, 0, 4, 1, 3, 2]; J = [0, 1, 2, 3, 4, 1, 2, 4, 2]
-C = {12: (31, "f25a22 ff8d4d ffb48c ffd9c4 f9c6d2"), 13: (32, "7b3a9a b070d0 d9a6ea f3d3ee ff9c7a"), 14: (33, "4a66ec 86a2ff b4d2ff dfe9ff ffc9ae"), 15: (34, "17a0a2 63cdc8 a6e4dc dff5ee ffcf9e"),
+C = {12: (31, "f25a22 ff8d4d ffb48c ffd9c4 f9c6d2"), 13: (32, "f0708c ff9cab ffc4c6 fbdcea d5dcfb"), 14: (33, "4a66ec 86a2ff b4d2ff dfe9ff ffc9ae"), 15: (34, "5fb0ea 9bd0f6 c9e6fb ecf6ff ffdcc2"),
      # le ciel du matin, derrière l'escalier
      16: (46, "ff8f55 ffc39c ffe2d2 fbd3dc cfe3f8")}
 for n in [int(x) for x in sys.argv[1:]] or range(17):

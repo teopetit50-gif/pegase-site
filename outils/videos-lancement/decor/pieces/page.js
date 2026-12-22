@@ -1,16 +1,13 @@
-// La page du jour : quatre bandes et leur en-tête. node page.js <dossier>
-const { ico, base, capture, seg, segCss } = require('./outils');
-const css = base + segCss + `
-.bande{width:1060px;height:152px;padding:0 40px 0 44px;display:flex;align-items:center;gap:28px}
-.tuile{width:78px;height:78px;border-radius:22px;display:grid;place-items:center;color:#fff;box-shadow:inset 0 1.5px 1px rgb(255 255 255/.65),inset 0 -3px 6px rgb(0 0 0/.12),0 12px 22px -10px var(--c)}
-.n{font-size:42px;font-weight:620;letter-spacing:-.022em;line-height:1.12}.r{font-size:34px;font-weight:520;color:#64544b;margin-top:2px}
-.m{margin-left:auto;font-size:46px;font-weight:620;letter-spacing:-.035em;white-space:nowrap}
-.tete{width:1060px;height:120px;display:flex;align-items:center;font-size:58px;font-weight:640;letter-spacing:-.035em}
+// La page du jour : quatre lignes d'une seule phrase et leur en-tête. Pas de pictogramme : la couleur de la bande suffit. node page.js <dossier>
+const { base, capture } = require('./outils');
+const css = base + `
+.bande{width:1060px;height:152px;padding:0 48px 0 52px;display:flex;align-items:baseline;line-height:152px;white-space:nowrap;letter-spacing:-.028em}
+.n{font-size:46px;font-weight:620}.r{font-size:40px;font-weight:460;color:#6b5b53;margin-left:20px;letter-spacing:-.02em}
+.m{margin-left:auto;font-size:46px;font-weight:520}
+.tete{width:1060px;height:120px;display:flex;align-items:center;font-size:58px;font-weight:620;letter-spacing:-.038em}
 .tete sup{font-size:.56em;letter-spacing:0;vertical-align:.62em;line-height:0;margin-left:2px}
-#p-tete .seg{margin-right:225px}
-.clas{margin-left:auto;display:inline-flex;align-items:center;gap:12px;height:64px;padding:0 28px 0 20px;border-radius:32px;font-size:33px;font-weight:580;letter-spacing:-.01em;color:#23402f;background:linear-gradient(180deg,#e9f8ee,#cdeed8);box-shadow:inset 0 1.5px 1px #fff,inset 0 0 0 1px rgb(40 140 80/.16)}
-.clas i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(180deg,#5fd08a,#27a35a);box-shadow:inset 0 1px 1px rgb(255 255 255/.6)}`;
-const b = (id, i, n, r, m, c, d) => `<div class="bande" id="b-${id}" style="--c:${c}"><div class="tuile" style="background:${d}">${ico(i, 42, 2.1)}</div><div><div class="n">${n}</div><div class="r">${r}</div></div><div class="m">${m}</div></div>`;
-const html = `<meta charset="utf8"><style>${css}</style>` + b('vente', 'receipt-text', 'Vente', 'Lemaire SAS', '421,20 €', '#f0560f', 'linear-gradient(170deg,#ff9a5c,#f4581a)') + b('achat', 'package', 'Achat', 'Papeteries Dumas', '2 496,00 €', '#7c3a9c', 'linear-gradient(170deg,#c58ae0,#7c3a9c)') + b('virement', 'landmark', 'Virement', 'Roux Conseil', '3 860,40 €', '#4560e2', 'linear-gradient(170deg,#8ea4ff,#4560e2)') + b('livraison', 'truck', 'Livraison', 'Lemaire SAS', '38 articles', '#128c90', 'linear-gradient(170deg,#57c5c6,#128c90)')
- + `<div class="tete" id="p-tete"><span>Mardi 1<sup>er</sup> décembre</span>${seg(0)}</div><div style="width:260px"><div class="clas" id="p-classee"><i>${ico('check', 24, 3.4)}</i>Classée</div></div>`;
+.clas{width:230px;height:64px;display:flex;align-items:center;justify-content:flex-end;gap:13px;font-size:40px;font-weight:520;letter-spacing:-.02em;color:#2c7a4c}`;
+const b = (id, n, r, m) => `<div class="bande" id="b-${id}"><span class="n">${n}</span><span class="r">${r}</span><span class="m">${m}</span></div>`;
+const html = `<meta charset="utf8"><style>${css}</style>` + b('vente', 'Vente', 'Lemaire SAS', '421,20 €') + b('achat', 'Achat', 'Papeteries Dumas', '2 496,00 €') + b('virement', 'Virement', 'Roux Conseil', '3 860,40 €') + b('livraison', 'Livraison', 'Lemaire SAS', '38 articles')
+ + `<div class="tete" id="p-tete"><span>Mardi 1<sup>er</sup> décembre</span></div><div class="clas" id="p-classee"><svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#2fa362" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21.5L16 30.5L34 10"/></svg>Classée</div>`;
 capture(html, ['b-vente', 'b-achat', 'b-virement', 'b-livraison', 'p-tete', 'p-classee'], process.argv[2], 1.8);

@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image
 R = sys.argv[1]; O = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../kit/public/omega6"); lis = lambda n: Image.open(f"{R}/{n}").convert("RGB")
 for i in range(3):
-    if os.path.exists(f"{R}/p{i}.png"): lis(f"p{i}.png").save(f"{O}/bureau{i}.webp", quality=93, method=5)
+    if os.path.exists(f"{R}/p{i}.png"): lis(f"p{i}.png").save(f"{O}/bureau{i}.webp", quality=97, method=6)
 ks = sys.argv[2:] or [f"k{i}.png" for i in range(13)]
 # le bord des objets suit celui de la photo : filtre guidé (He, Sun et Tang), la photo réduite sert de guide
 from scipy.ndimage import uniform_filter as U, median_filter, gaussian_filter

@@ -4,7 +4,7 @@ import { AvecCharte, Plan, useF } from "../kit/theme";
 import { Toile } from "../kit/Toile";
 import { Scene } from "../kit/Verre";
 import { bureau, FIN_B, PAPIER_A, PLONGE } from "./omega-6/bureau";
-import { FIN, journee, OUVRE, PAS, PLI } from "./omega-6/journee";
+import { AVANT, FIN, journee, OUVRE, PAS, PLI } from "./omega-6/journee";
 import { mois, T } from "./omega-6/mois";
 import { Phrase } from "./omega-6/Phrase";
 import { Attente } from "./omega-6/Attente";
@@ -13,7 +13,7 @@ import { Attente } from "./omega-6/Attente";
  * J et M : instants où commencent la journée et le mois (base 30).
  */
 export const J = FIN_B - 8, MO = J + FIN, DUREE_6 = MO + T.fin;
-export const film = (f: number): Scene => { if (f < J) return bureau(f); if (f >= MO) return mois(f - MO); const s = journee(f - J); return f < FIN_B ? { ...s, fond: bureau(f).fond } : s; };
+export const film = (f: number): Scene => { if (f < J - AVANT) return bureau(f); if (f >= MO) return mois(f - MO); const s = journee(f - J); return f < FIN_B ? { ...s, fond: bureau(f).fond } : s; };
 const RAPIDE: [number, number, number][] = [[PLONGE + 4, PLONGE + 7, 12], [PLONGE + 7, PAPIER_A - 1, 40]];
 const G = 128; // marge gauche du texte
 const arr = Easing.bezier(0.16, 1, 0.3, 1), k01 = (f: number, a: number, d: number) => arr(Math.min(1, Math.max(0, (f - a) / d)));
@@ -33,16 +33,16 @@ const Signature: React.FC<{ de: number }> = ({ de }) => {
 };
 const Textes: React.FC = () => (
   <>
-    <Phrase x={G} y={318} a={PLONGE - 1} taille={88} inter={1.12} lignes={[{ t: "La fin du mois", de: 16 }, { t: "commence le premier.", de: 34 }]} />
+    <Phrase x={G} y={318} a={PLONGE - 1} taille={76} inter={1.14} lignes={[{ t: "La fin du mois", de: 8 }, { t: "commence le premier.", de: 24 }]} />
     <Plan de={J} duree={FIN} nom="mots de la journée">
-      <Phrase x={G} y={540} a={PLI + 2} lignes={["Une vente.", "Un achat.", "Un virement.", "Une livraison."].map((t, i) => ({ t, de: i * PAS + 5, palit: i < 3 ? (i + 1) * PAS + 4 : undefined }))} />
+      <Phrase x={G} y={540} taille={58} a={PLI + 2} lignes={["Une vente.", "Un achat.", "Un virement.", "Une livraison."].map((t, i) => ({ t, de: i * PAS + 5, palit: i < 3 ? (i + 1) * PAS + 4 : undefined }))} />
       <Phrase x={G} y={540} taille={58} attente={OUVRE + 2} a={FIN - 5} lignes={[{ t: "Votre journée", de: OUVRE }, { t: "devient une page.", de: OUVRE + 29 }]} />
     </Plan>
     <Plan de={MO} duree={T.fin} nom="mots du mois">
       <Phrase x={G} y={540} taille={58} attente={18} a={T.tranche - 6} lignes={[{ t: "Votre mois", de: 16 }, { t: "devient un solde.", de: T.solde + 8 }]} />
-      <Phrase x={G} y={540} taille={58} a={T.macro - 3} lignes={[{ t: "Neuf lignes sur", de: T.range + 6 }, { t: "douze sont déjà", de: T.range + 14 }, { t: "rapprochées.", de: T.range + 22 }]} />
-      <Phrase x={212} y={150} a={T.deux - 14} lignes={[{ t: "Les trois autres vous attendent.", de: T.macro + 14 }]} />
-      <Phrase x={G} y={400} taille={112} inter={1.08} a={T.ouvre + 118} lignes={[{ t: "Le mois est prêt.", de: T.ouvre + 32 }, { t: "Vous aussi.", de: T.ouvre + 61 }]} />
+      <Phrase x={G} y={540} taille={58} a={T.macro - 3} lignes={[{ t: "Neuf lignes sur", de: T.range }, { t: "douze sont déjà", de: T.range + 8 }, { t: "rapprochées.", de: T.range + 16 }]} />
+      <Phrase x={G} y={540} taille={58} a={T.deux - 14} lignes={[{ t: "Les trois autres", de: T.macro + 10 }, { t: "vous attendent.", de: T.macro + 18 }]} />
+      <Phrase x={G} y={400} taille={104} inter={1.08} a={T.ouvre + 118} lignes={[{ t: "Le mois est prêt.", de: T.ouvre + 32 }, { t: "Vous aussi.", de: T.ouvre + 61 }]} />
       <Signature de={T.ouvre + 126} />
     </Plan>
   </>

@@ -1,14 +1,14 @@
 import { Easing } from "remotion";
 import { Cam, Feuille, M, M4, RVB, rvb, Scene } from "../../kit/Verre";
 import { ESC, marche, N, ton } from "./final";
-import { av, doux, dur, flotte, mel, ombre, PAPIER, part, pose, soleil } from "./outils";
+import { av, doux, dur, flotte, LOIN, mel, ombre, PAPIER, part, pose, soleil } from "./outils";
 import { FIN, pageDuJour, X } from "./journee";
 /**
  * Plans 4 à 7, sans coupe : la page se couche, les trente autres jours glissent dessous, la pile se resserre, se relève et devient un solde ;
  * on la tranche en douze lignes, neuf se rangent en bas, trois restent ; on valide ; tout ce qui est rangé s'ouvre en escalier.
  */
 /** calé sur la musique : 124 à la minute, soit un temps toutes les 14,5 images */
-export const T = { couche: 0, arrive: 9, serre: 81, leve: 93, solde: 102, crans: 118, tranche: 182, range: 196, macro: 266, prop: 276, clic: 320, deux: 363, trois: 378, ouvre: 402, monte: 412, fin: 711 };
+export const T = { couche: 0, arrive: 9, serre: 81, leve: 93, solde: 102, crans: 118, tranche: 182, range: 196, macro: 295, prop: 305, clic: 349, deux: 392, trois: 407, ouvre: 431, monte: 441, fin: 711 };
 /** un éclat de soleil monte les marches, une à une */
 const vague = (x: number) => Math.exp(-((x / 5.5) ** 2));
 /** on s'approche d'une ligne : départ souple, longue arrivée */
@@ -36,7 +36,7 @@ export const mois = (f: number): Scene => {
     const teint = av(f, T.leve + 2, T.leve + 22, doux); if (teint > 0) feuilles.push({ m: M.x(B, M.t(0, 0, -25.5)), l: 1190, h: 960, r: 34, e: 0, art: 16, artA: 1, artCadre: aube(0), voile: 0.14, corps: 1, lisere: 1, opac: teint });
     if (s > 0) feuilles.push({ m: M.x(B, M.t(0, 0, -20)), l: 1190, h: 960, r: 34, e: 0, corps: 0, lisere: 0, contenu: "solde", contenuA: s, contenuFlou: (1 - s) * 5 });
     // les neuf crans se posent un à un dans la jauge
-    if (s > 0) for (let i = 0; i < 9; i++) { const k = av(f, T.crans + i * 3.625, T.crans + i * 3.625 + 9, pose); if (k > 0) feuilles.push({ m: M.x(B, M.t(-527 + 38.4 + i * 88.83, -320, -18 + (1 - k) * 120), M.s(mel(1.25, 1, k))), l: 76.8, h: 58, r: 15, e: 6, art: 12, artA: 0.5, artCadre: [i * 0.03, 0, 1, 0], teinte: or, teinteA: 0.72, corps: 1, lisere: 0.9, opac: Math.min(1, k * 1.6), ombre: { a: 0.42 * k, d: [3, -9 - (1 - k) * 40, -6], flou: 16 + (1 - k) * 30, c: rvb("#e2531a") } }); }
+    if (s > 0) for (let i = 0; i < 9; i++) { const k = av(f, T.crans + i * 3.625, T.crans + i * 3.625 + 9, pose); if (k > 0) feuilles.push({ m: M.x(B, M.t(-486.75 + i * 88.5, -311, -18 + (1 - k) * 120), M.s(mel(1.25, 1, k))), l: 76.8, h: 58, r: 15, e: 6, art: 12, artA: 0.5, artCadre: [i * 0.03, 0, 1, 0], teinte: or, teinteA: 0.72, corps: 1, lisere: 0.9, opac: Math.min(1, k * 1.6), ombre: { a: 0.42 * k, d: [3, -9 - (1 - k) * 40, -6], flou: 16 + (1 - k) * 30, c: rvb("#e2531a") } }); }
   }
   // ——— les douze tranches
   const ouvre = av(f, T.tranche, T.tranche + 13, dur), zoom = av(f, T.macro, T.macro + 30, approche) * (1 - av(f, T.deux - 12, T.deux + 6, dur));
@@ -48,11 +48,11 @@ export const mois = (f: number): Scene => {
       const zz = -26 * (1 - ouvre), base: Partial<Feuille> = { r: mel(4, 18, ouvre), e: 12, voile: mel(0.14, 0, ouvre), givre: 10, lisere: 1, contenu: "solde-plein", contenuCadre: cadre };
       if (r < 0) {
         const k = n++, t = T.range + k * 1.7, a = av(f, t, t + 17, dur), tb = av(f, t, t + 9, part);
-        ranges.push({ ...base, m: M.x(M.t(0, mel(y0, couche(k), a), zz + Math.sin(a * Math.PI) * 220), M.rx(-90 * a)), l: mel(1190, 1060, a), h: mel(80, 300, a), art: 16, artA: 1, artCadre: aube(440 - i * 80), teinte: ton(k * 2.6), teinteA: Math.min(0.92, ouvre * 0.4 + a * 0.6), corps: mel(1, 0.86, ouvre), contenuA: 1 - tb, contenuFlou: tb * 4, ombre: ombre(0.14, 0.3) } as Feuille);
+        ranges.push({ ...base, m: M.x(M.t(0, mel(y0, couche(k) - 320 * zoom, a), zz + Math.sin(a * Math.PI) * 220), M.rx(-90 * a)), l: mel(1190, 1060, a), h: mel(80, 300, a), art: 16, artA: 1, artCadre: aube(440 - i * 80), teinte: ton(k * 2.6), teinteA: Math.min(0.92, ouvre * 0.4 + a * 0.6), corps: mel(1, 0.86, ouvre), contenuA: 1 - tb, contenuFlou: tb * 4, ombre: ombre(0.14, 0.3) } as Feuille);
       } else {
         const v = av(f, T.range + 6 + r * 3, T.range + 28 + r * 3, dur), txt = av(f, T.range + 20 + r * 3, T.range + 36 + r * 3, doux), ok = av(f, [T.clic + 3, T.deux, T.trois][r], [T.clic + 9, T.deux + 5, T.trois + 5][r], doux), g = av(f, ferme, ferme + 17, dur), loin = r > 0 ? zoom : 0;
-        const y = mel(mel(y0, RANGS[r], v) - loin * 250, couche(9 + r), g), m = M.x(M.t(0, y, zz + Math.sin(g * Math.PI) * 160), M.rx(-90 * g)), l = mel(1190, 1060, v), h = mel(mel(80, 152, v), 300, g), op = 1 - loin * 0.55;
-        const q: Feuille = { ...base, m, l, h, r: 24, art: v < 0.5 ? 16 : [14, 12, 13][r], artA: 1, artCadre: v < 0.5 ? aube(440 - i * 80) : undefined, artT: f / 60, teinte: r === 0 ? rvb("#eef1ff") : r === 1 ? rvb("#ffeade") : rvb("#f3e6fa"), teinteA: v < 0.5 ? v * 2 : mel(1, 0.66, v * 2 - 1), corps: mel(1, 0.9, ouvre), contenuA: 1 - av(f, T.range + 4, T.range + 14, doux), contenuFlou: v * 4, filet: [9, or, v * (1 - g)], opac: op, ombre: ombre(0.24 * (1 - g * 0.6), 0.5), reflet: [ok * 1.5 - 0.2, ok > 0 && ok < 1 ? 0.5 : 0] };
+        const y = mel(mel(y0, RANGS[r], v) - loin * (r === 1 ? 236 : 218), couche(9 + r) - 320 * zoom, g), m = M.x(M.t(0, y, zz + Math.sin(g * Math.PI) * 160), M.rx(-90 * g)), l = mel(1190, 1060, v), h = mel(mel(80, 152, v), 300, g), op = 1 - loin * (r === 1 ? 0.5 : 0.72);
+        const q: Feuille = { ...base, m, l, h, r: 24, art: v < 0.5 ? 16 : [14, 12, 13][r], artA: 1, artCadre: v < 0.5 ? aube(440 - i * 80) : undefined, artT: f / 60, teinte: r === 0 ? rvb("#eef1ff") : r === 1 ? rvb("#ffeade") : rvb("#f3e6fa"), teinteA: v < 0.5 ? v * 2 : mel(1, 0.66, v * 2 - 1), corps: mel(1, 0.9, ouvre), contenuA: 1 - av(f, T.range + 4, T.range + 14, doux), contenuFlou: v * 4, filet: [7, or, v * (1 - g)], opac: op, ombre: ombre(0.24 * (1 - g * 0.6), 0.5), reflet: [ok * 1.5 - 0.2, ok > 0 && ok < 1 ? 0.5 : 0] };
         if (g > 0) { q.teinte = [0, 1, 2].map((c) => mel(q.teinte![c], ton(24 + r * 3)[c], g)) as RVB; q.teinteA = mel(0.66, 0.95, g); }
         const decal: Feuille = { m: M.x(m, M.t(0, 0, 1)), l: 1060, h: 152, r: 0, e: 0, corps: 0, lisere: 0, contenu: `l-${NOMS[r]}`, contenu2: `l-${NOMS[r]}-ok`, mix2: ok, contenuA: txt * op * (1 - av(f, ferme, ferme + 10, part)), contenuFlou: (1 - txt) * 5 + loin * 1.6 };
         restent.push(q, decal);
@@ -69,9 +69,9 @@ export const mois = (f: number): Scene => {
     if (c > 0 && s < 1) feuilles.push({ m: M.x(M.t(mel(800, 442, c) + s * 60, mel(-420, RANGS[0] - 206 - 62, c) + Math.sin(c * Math.PI) * 60 - s * 320, 30), M.rz((1 - c) * 14), M.s(1 - cl * 0.14)), l: 84, h: 96, r: 0, e: 0, corps: 0, lisere: 0, contenu: "curseur", opac: Math.min(1, c * 6) });
   }
   // ——— l'escalier : la pile rangée en contient le mois entier
-  const cam: Cam = { x: 0, y: 0, dist: 2150, focale: 2150, dx: 300, lacet: 0, site: 0 };
-  cam.lacet = 30 * couchee; cam.site = 24 * couchee; cam.dist = mel(2150, 3050, couchee); cam.y = -20 * couchee;
-  cam.x = zoom * 40; cam.y! += zoom * (RANGS[0] - 60); cam.dist -= zoom * 690; cam.dx = mel(300, 60, zoom);
+  const cam: Cam = { x: 0, y: 0, dist: LOIN, focale: 2150, dx: 300, lacet: 0, site: 0 };
+  cam.lacet = 30 * couchee; cam.site = 24 * couchee; cam.dist = mel(LOIN, 3500, couchee); cam.y = -20 * couchee;
+  cam.y! += zoom * (RANGS[0] - 96); cam.dist -= zoom * 560;
   const o = flotte(f + FIN, (1 - 0.7 * couchee) * (1 - av(f, T.ouvre - 20, T.ouvre + 20, doux))); cam.dist += o.dist; cam.lacet += o.lacet; cam.site += o.site;
   // la feuille du solde finit de se tourner vers nous, sans jamais s'arrêter : on voit l'épaisseur du mois sur sa tranche
   cam.lacet += 11 * leve * (1 - av(f, T.leve + 14, T.tranche + 4, (x) => 1 - (1 - x) ** 1.6)); cam.site += 5 * leve * (1 - av(f, T.leve + 14, T.tranche + 4, doux));
