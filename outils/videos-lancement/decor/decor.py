@@ -106,7 +106,7 @@ def construire_sol(s, essai):
         co = []; fa = []; cl = []; base = 0
         for j, hexa in enumerate(s["fleurs"]):
             champ = fbm(fx * s["ech_fleurs"] + j * 17.3, fy * s["ech_fleurs"] * .6 - j * 9.1, 3, 40 + j)
-            k = (champ > s.get("seuil_fleurs", .18)) & (rng.integers(0, len(s["fleurs"]), NF) == j)
+            k = (champ > s.get("seuil_fleurs", .18) + s.get("fondu_fleurs", 0) * rng.random(NF)) & (rng.integers(0, len(s["fleurs"]), NF) == j)
             x, y, dd = fx[k], fy[k], d[k]; n = len(x)
             if not n: continue
             g = np.clip(dd / s.get("ref_dist", 9), .8, s.get("gros_max", 14)) ** .9
