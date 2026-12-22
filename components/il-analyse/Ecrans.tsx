@@ -2,15 +2,15 @@
    /il-analyse — les petits écrans dessinés en HTML (21/12/2026)
 
    Ce sont les écrans de la démonstration de Yacer (R1 Sodimat du 3/12),
-   redessinés aux couleurs de la charte : la carte d'analyse, la liste
-   des solutions acceptées (« exécuter seul » / « préparer à valider »),
-   le tableau « cabinet de conseil / Omega » et le point du jour. Aucune
-   donnée de client : des exemples.
+   redessinés aux couleurs de la charte : la carte d'analyse, la bulle de
+   proposition et la liste des règles (« exécuter seul » / « préparer à
+   valider »). Les autres sections : Sections.tsx. Aucune donnée de
+   client : des exemples.
    Styles : app/il-analyse/il-analyse.css (préfixe `ia-`).
    ══════════════════════════════════════════════════════════════════════ */
 
 import { BoutonPasMaintenant, BoutonPreparer, SelecteurMode } from "./Interactifs";
-import { CONSEIL, DECIDE, MATIN, PROPOSITION } from "./textes";
+import { DECIDE, PROPOSITION } from "./textes";
 
 function Signe() {
   return (
@@ -73,64 +73,6 @@ export function Automatisations() {
           </li>
         ))}
       </ul>
-    </div>
-  );
-}
-
-/* Le tableau « un cabinet de conseil / Omega ». */
-export function Comparaison() {
-  return (
-    <div className="ia-compare">
-      <div className="ia-compare-ligne ia-compare-tete" aria-hidden="true">
-        <span />
-        <span>{CONSEIL.colonnes.cabinet}</span>
-        <span className="ia-compare-omega">{CONSEIL.colonnes.omega}</span>
-      </div>
-      <dl>
-        {CONSEIL.lignes.map((l) => (
-          <div key={l.critere} className="ia-compare-ligne">
-            <dt>{l.critere}</dt>
-            <dd>
-              <span className="ia-compare-qui">{CONSEIL.colonnes.cabinet}</span>
-              {l.cabinet}
-            </dd>
-            <dd className="ia-compare-omega">
-              <span className="ia-compare-qui">{CONSEIL.colonnes.omega}</span>
-              {l.omega}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  );
-}
-
-/* Le point du jour. */
-export function PointDuJour() {
-  return (
-    <div className="ia-point">
-      <div>
-        <p className="ia-liste-titre">{MATIN.fait}</p>
-        <ul>
-          {MATIN.faits.map((f) => (
-            <li key={f}>
-              <span className="ia-coche" aria-hidden="true">✓</span>
-              {f}
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div>
-        <p className="ia-liste-titre">{MATIN.propose}</p>
-        <ul>
-          {MATIN.propositions.map((p) => (
-            <li key={p}>
-              <span className="ia-signe"><Signe /></span>
-              {p}
-            </li>
-          ))}
-        </ul>
-      </div>
     </div>
   );
 }

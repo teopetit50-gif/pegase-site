@@ -62,10 +62,12 @@ export const REFLEXE = {
   titre: "Omega prépare.",
   suite: "Vous décidez.",
   chapo: "C'est la première chose que nos vidéos apprennent, quel que soit le poste.",
+  jauge: { omega: "Omega", vous: "Vous" },
+  /* `omega` : la part de la barre tenue par Omega, un dessin et non une mesure */
   cartes: [
-    { titre: "Il fait seul ce qui se calcule.", texte: "La TVA, l'équilibre des écritures, le tri des mails." },
-    { titre: "Il propose ce qui demande un jugement.", texte: "Un rapprochement, une écriture d'achat, une réponse." },
-    { titre: "Vous décidez de ce qui engage l'entreprise.", texte: "Une facture, un paiement, un envoi." },
+    { titre: "Il fait seul ce qui se calcule.", texte: "La TVA, l'équilibre des écritures, le tri des mails.", omega: 100 },
+    { titre: "Il propose ce qui demande un jugement.", texte: "Un rapprochement, une écriture d'achat, une réponse.", omega: 62 },
+    { titre: "Vous décidez de ce qui engage l'entreprise.", texte: "Une facture, un paiement, un envoi.", omega: 22 },
   ],
 };
 

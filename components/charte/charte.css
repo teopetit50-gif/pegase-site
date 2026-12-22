@@ -94,6 +94,22 @@
   border-bottom: 1px solid var(--ch-filet);
 }
 .charte .ch-bloc--sans-filet { border-bottom: 0; }
+/* une section sombre, une au plus par page (22/12/2026) : les mêmes
+   composants, les couleurs de la charte retournées */
+.charte .ch-bloc--nuit {
+  --ch-encre-section: #f5f5f2;
+  --ch-encre: #f5f5f2;
+  --ch-gris: #a3a69e;
+  --ch-filet: #2e302c;
+  --ch-pastille: #232522;
+  --ch-pastille-bord: #3a3d39;
+  background: #161715;
+  color: #f5f5f2;
+}
+@media (min-width: 1280px) {
+  /* le fond a un bord visible : le texte s'en écarte */
+  .charte .ch-bloc--nuit { --ch-retrait: clamp(40px, 4vw, 64px); }
+}
 /* un contenu libre posé dans un bloc reçoit les mêmes retraits que l'en-tête */
 .charte .ch-contenu {
   padding: 40px clamp(24px, 4vw, 64px) 56px;

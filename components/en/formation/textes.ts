@@ -64,10 +64,12 @@ export const REFLEXE = {
   titre: "Omega prepares.",
   suite: "You decide.",
   chapo: "It is the first thing our videos teach, whatever the job.",
+  jauge: { omega: "Omega", vous: "You" },
+  /* `omega` : la part de la barre tenue par Omega, un dessin et non une mesure */
   cartes: [
-    { titre: "It handles on its own what can be calculated.", texte: "VAT, balanced entries, sorting emails." },
-    { titre: "It proposes what calls for judgement.", texte: "A bank match, a purchase entry, a reply." },
-    { titre: "You decide what commits the company.", texte: "An invoice, a payment, an email sent." },
+    { titre: "It handles on its own what can be calculated.", texte: "VAT, balanced entries, sorting emails.", omega: 100 },
+    { titre: "It proposes what calls for judgement.", texte: "A bank match, a purchase entry, a reply.", omega: 62 },
+    { titre: "You decide what commits the company.", texte: "An invoice, a payment, an email sent.", omega: 22 },
   ],
 };
 

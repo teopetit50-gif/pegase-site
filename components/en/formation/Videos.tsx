@@ -3,9 +3,9 @@
 /* GÉNÉRÉ par outils/en/traduire.mjs depuis components/formation/Videos.tsx — ne pas éditer :
    changer la page française ou outils/en/fr-en.json, puis relancer. */
 /* ══════════════════════════════════════════════════════════════════════
-   /formation — le lecteur du héros et les cases vidéo par rôle (21/12/2026)
+   /formation — le lecteur du héros et la liste de lecture par rôle (21/12/2026)
 
-   Chaque case joue en boucle, sans le son, l'extrait provisoire de
+   Le lecteur joue en boucle, sans le son, l'extrait provisoire de
    3 secondes (VIDEO_PROVISOIRE, textes.ts) : il montre l'endroit où la
    vraie vidéo viendra. Avec « réduire les animations », seule l'affiche
    s'affiche. Styles : app/formation/formation.css (préfixe `fo-`).
@@ -13,7 +13,7 @@
 
 import { useEffect, useId, useState } from "react";
 import { Play, User } from "lucide-react";
-import { VIDEO_PROVISOIRE, VIDEOS, type Geste } from "@/components/en/formation/textes";
+import { VIDEO_PROVISOIRE, VIDEOS, type Geste, type Role } from "@/components/en/formation/textes";
 
 function useAnimationsPermises() {
   const [permises, setPermises] = useState(false);
@@ -68,11 +68,14 @@ export function Lecteur({ titre }: { titre: string }) {
   );
 }
 
-/* Les onglets par rôle, et les cases vidéo du rôle choisi. */
+/* Les onglets par rôle, puis le lecteur et la liste de lecture du rôle
+   choisi (22/12/2026 : à la place d'une grille de cases). */
 export function VideosParRole() {
   const [actif, setActif] = useState(VIDEOS.roles[0].id);
+  const [rang, setRang] = useState(0);
   const base = useId();
-  const role = VIDEOS.roles.find((r) => r.id === actif) ?? VIDEOS.roles[0];
+  const role: Role = VIDEOS.roles.find((r) => r.id === actif) ?? VIDEOS.roles[0];
+  const geste = role.gestes[rang] ?? role.gestes[0];
 
   return (
     <div className="fo-videos">
@@ -86,33 +89,39 @@ export function VideosParRole() {
             aria-selected={r.id === actif}
             aria-controls={`${base}-panneau`}
             className="fo-onglet"
-            onClick={() => setActif(r.id)}
+            onClick={() => {
+              setActif(r.id);
+              setRang(0);
+            }}
           >
             {r.nom}
           </button>
         ))}
       </div>
 
-      <div
-        className="fo-panneau"
-        role="tabpanel"
-        id={`${base}-panneau`}
-        aria-labelledby={`${base}-onglet-${role.id}`}
-      >
-        <p className="fo-role-texte">{role.texte}</p>
-        <ul className="fo-cases">
-          {role.gestes.map((g) => (
-            <li key={g.titre} className="fo-case">
-              <div className="fo-case-ecran">
-                <Extrait geste={g} />
-                <span className="fo-jouer fo-jouer--petit" aria-hidden="true">
-                  <Play size={14} fill="currentColor" strokeWidth={0} />
-                </span>
-              </div>
-              <p className="fo-case-titre">{g.titre}</p>
-            </li>
-          ))}
-        </ul>
+      <div className="fo-panneau" role="tabpanel" id={`${base}-panneau`} aria-labelledby={`${base}-onglet-${role.id}`}>
+        <div className="fo-ecran fo-ecran--liste">
+          <Extrait key={`${role.id}-${rang}`} geste={geste} />
+          <span className="fo-jouer" aria-hidden="true">
+            <Play size={22} fill="currentColor" strokeWidth={0} />
+          </span>
+          <p className="fo-ecran-titre">{geste.titre}</p>
+        </div>
+        <div className="fo-lecture">
+          <p className="fo-role-texte">{role.texte}</p>
+          <ol>
+            {role.gestes.map((g, i) => (
+              <li key={g.titre}>
+                <button type="button" aria-current={i === rang ? "true" : undefined} onClick={() => setRang(i)}>
+                  <span className="fo-lecture-rang" aria-hidden="true">
+                    {i === rang ? <Play size={12} fill="currentColor" strokeWidth={0} /> : i + 1}
+                  </span>
+                  {g.titre}
+                </button>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </div>
   );

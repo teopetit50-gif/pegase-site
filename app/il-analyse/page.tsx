@@ -7,8 +7,9 @@ import Section from "@/components/charte/Section";
 import EnTeteSection from "@/components/charte/EnTeteSection";
 import Appel from "@/components/charte/Appel";
 import Bouton from "@/components/charte/Bouton";
-import { Carte, GrilleCartes, Scene } from "@/components/charte/Cartes";
-import { Automatisations, Bulle, CarteProposition, Comparaison, PointDuJour } from "@/components/il-analyse/Ecrans";
+import { Scene } from "@/components/charte/Cartes";
+import { Automatisations, CarteProposition } from "@/components/il-analyse/Ecrans";
+import { AvantApres, Chaine, Liens, NuitMatin, Pile, Poste, Signaux } from "@/components/il-analyse/Sections";
 import {
   ANALYSE,
   APPEL,
@@ -39,8 +40,9 @@ import "./il-analyse.css";
 
    Le dessin est celui de la charte (components/charte) : cadre hachuré,
    sections à filet, en-têtes à pastille, cartes jointives, bandeau
-   d'appel, comme /erx. Les écrans sont dessinés en HTML
-   (components/il-analyse/Ecrans.tsx).
+   d'appel, comme /erx. Depuis le 22/12, chaque section a son propre
+   composant (components/il-analyse/Sections.tsx) ; la carte du héros et
+   la liste des règles restent dans Ecrans.tsx.
    ══════════════════════════════════════════════════════════════════════ */
 
 export const metadata: Metadata = {
@@ -87,16 +89,7 @@ export default function PageIlAnalyse() {
 
           <Section>
             <EnTeteSection pastille={TRAVAIL.pastille} titre={TRAVAIL.titre} chapo={TRAVAIL.chapo} />
-            <GrilleCartes colonnes={4}>
-              {TRAVAIL.cartes.map((c) => (
-                <Carte
-                  key={c.titre}
-                  titre={c.titre}
-                  texte={c.texte}
-                  lien={c.href ? { href: c.href, label: TRAVAIL.lien } : undefined}
-                />
-              ))}
-            </GrilleCartes>
+            <Poste />
             <div className="ch-contenu ia-autre">
               <p>
                 {TRAVAIL.autre}{" "}
@@ -109,38 +102,21 @@ export default function PageIlAnalyse() {
 
           <Section>
             <EnTeteSection pastille={CONNAIT.pastille} titre={CONNAIT.titre} chapo={CONNAIT.chapo} />
-            <GrilleCartes colonnes={3}>
-              {CONNAIT.cartes.map((c) => (
-                <Carte key={c.titre} titre={c.titre} texte={c.texte} />
-              ))}
-            </GrilleCartes>
+            <div className="ch-contenu">
+              <Liens />
+            </div>
           </Section>
 
-          <Section>
+          <Section blocClassName="ch-bloc--nuit">
             <EnTeteSection pastille={ANALYSE.pastille} titre={ANALYSE.titre} chapo={ANALYSE.chapo} />
-            <GrilleCartes colonnes={4}>
-              {ANALYSE.cartes.map((c) => (
-                <Carte key={c.titre} titre={c.titre} texte={c.texte} />
-              ))}
-            </GrilleCartes>
+            <Signaux />
           </Section>
 
           <Section>
             <EnTeteSection pastille={PROPOSE.pastille} titre={PROPOSE.titre} chapo={PROPOSE.chapo} />
-            <GrilleCartes colonnes={3}>
-              {PROPOSE.cartes.map((c) => (
-                <Carte
-                  key={c.titre}
-                  titre={c.titre}
-                  texte={c.texte}
-                  scene={
-                    <Scene trame className="ia-scene-bulle">
-                      <Bulle texte={c.question} />
-                    </Scene>
-                  }
-                />
-              ))}
-            </GrilleCartes>
+            <div className="ch-contenu">
+              <Pile />
+            </div>
           </Section>
 
           <Section>
@@ -154,24 +130,19 @@ export default function PageIlAnalyse() {
 
           <Section>
             <EnTeteSection pastille={CONSEIL.pastille} titre={CONSEIL.titre} suite={CONSEIL.suite} chapo={CONSEIL.chapo} />
-            <div className="ch-contenu">
-              <Scene trame className="ia-scene-large">
-                <Comparaison />
-              </Scene>
-            </div>
+            <AvantApres />
           </Section>
 
           <Section>
             <EnTeteSection pastille={MATIN.pastille} titre={MATIN.titre} chapo={MATIN.chapo} />
-            <div className="ch-contenu">
-              <Scene trame className="ia-scene-large">
-                <PointDuJour />
-              </Scene>
-            </div>
+            <NuitMatin />
           </Section>
 
           <Section>
             <EnTeteSection pastille={MAIN.pastille} titre={MAIN.titre} chapo={MAIN.chapo} />
+            <div className="ch-contenu">
+              <Chaine />
+            </div>
           </Section>
 
           <Appel

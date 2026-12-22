@@ -69,14 +69,110 @@ export const TRAVAIL = {
   titre: "Il prend le travail qui revient.",
   chapo: "Dès le démarrage, ce que votre équipe refait chaque semaine passe par lui. C'est ainsi qu'il voit comment vous travaillez.",
   cartes: [
-    { titre: "Relances d'impayés", texte: "La liste du jour est prête, une relance par client avec toutes ses factures.", href: "/offres/relances-impayes" },
-    { titre: "Clients à faire revenir", texte: "Ceux qui n'achètent plus sont repérés, le message est préparé.", href: "/offres/nouvelles-affaires" },
-    { titre: "Mails et demandes", texte: "Chaque mail arrive trié, avec une réponse prête.", href: "/offres/demandes-clients" },
-    { titre: "Factures fournisseurs", texte: "Chaque facture est lue, ses doublons repérés, son écriture proposée.", href: "/offres/factures-fournisseurs" },
-    { titre: "Banque", texte: "Les relevés arrivent seuls chaque jour, le rapprochement est proposé." },
-    { titre: "Paiements reçus", texte: "Chaque règlement est affecté à sa facture." },
-    { titre: "Prix de vente", texte: "Calculés à partir du prix de revient, la marge visible en interne." },
-    { titre: "Contrats d'entretien", texte: "La relance est prête dès qu'un contrat arrive à échéance." },
+    {
+      titre: "Relances d'impayés",
+      texte: "La liste du jour est prête, une relance par client avec toutes ses factures.",
+      href: "/offres/relances-impayes",
+      ecran: {
+        titre: "Relances du jour",
+        lignes: [
+          { quoi: "Un restaurant", detail: "Trois factures en retard", etat: "Relance prête", fait: false },
+          { quoi: "Un garage", detail: "Une facture en retard", etat: "Relance prête", fait: false },
+          { quoi: "Un hôtel", detail: "Deux factures en retard", etat: "Relance prête", fait: false },
+        ],
+      },
+    },
+    {
+      titre: "Clients à faire revenir",
+      texte: "Ceux qui n'achètent plus sont repérés, le message est préparé.",
+      href: "/offres/nouvelles-affaires",
+      ecran: {
+        titre: "Clients à faire revenir",
+        lignes: [
+          { quoi: "Une boulangerie", detail: "N'achète plus", etat: "Message préparé", fait: false },
+          { quoi: "Un promoteur", detail: "N'achète plus", etat: "Message préparé", fait: false },
+          { quoi: "Une école", detail: "N'achète plus", etat: "Message préparé", fait: false },
+        ],
+      },
+    },
+    {
+      titre: "Mails et demandes",
+      texte: "Chaque mail arrive trié, avec une réponse prête.",
+      href: "/offres/demandes-clients",
+      ecran: {
+        titre: "Mails du matin",
+        lignes: [
+          { quoi: "Une demande de devis", detail: "Arrivée cette nuit", etat: "Réponse prête", fait: false },
+          { quoi: "Une question sur une facture", detail: "Arrivée cette nuit", etat: "Réponse prête", fait: false },
+          { quoi: "Une publicité", detail: "Arrivée cette nuit", etat: "Triée", fait: true },
+        ],
+      },
+    },
+    {
+      titre: "Factures fournisseurs",
+      texte: "Chaque facture est lue, ses doublons repérés, son écriture proposée.",
+      href: "/offres/factures-fournisseurs",
+      ecran: {
+        titre: "Facture reçue",
+        lignes: [
+          { quoi: "Lecture", detail: "Fournisseur, montants, TVA", etat: "Lue", fait: true },
+          { quoi: "Doublons", detail: "Comparée aux factures déjà reçues", etat: "Vérifiée", fait: true },
+          { quoi: "Écriture", detail: "Préparée pour la comptabilité", etat: "À valider", fait: false },
+        ],
+      },
+    },
+    {
+      titre: "Banque",
+      texte: "Les relevés arrivent seuls chaque jour, le rapprochement est proposé.",
+      href: null,
+      ecran: {
+        titre: "Relevé du jour",
+        lignes: [
+          { quoi: "Un virement reçu", detail: "Une facture correspond", etat: "Rapprochement proposé", fait: false },
+          { quoi: "Un prélèvement", detail: "Une facture fournisseur correspond", etat: "Rapprochement proposé", fait: false },
+          { quoi: "Le relevé", detail: "Arrivé seul", etat: "Reçu", fait: true },
+        ],
+      },
+    },
+    {
+      titre: "Paiements reçus",
+      texte: "Chaque règlement est affecté à sa facture.",
+      href: null,
+      ecran: {
+        titre: "Paiements reçus",
+        lignes: [
+          { quoi: "Un virement", detail: "Une facture réglée", etat: "Affecté", fait: true },
+          { quoi: "Un chèque", detail: "Deux factures réglées", etat: "Affecté", fait: true },
+          { quoi: "Un acompte", detail: "Une facture réglée en partie", etat: "Affecté", fait: true },
+        ],
+      },
+    },
+    {
+      titre: "Prix de vente",
+      texte: "Calculés à partir du prix de revient, la marge visible en interne.",
+      href: null,
+      ecran: {
+        titre: "Prix d'un article",
+        lignes: [
+          { quoi: "Prix de revient", detail: "Achat et frais", etat: "Calculé", fait: true },
+          { quoi: "Marge", detail: "Visible en interne seulement", etat: "Appliquée", fait: true },
+          { quoi: "Prix de vente", detail: "Celui que voit le client", etat: "À valider", fait: false },
+        ],
+      },
+    },
+    {
+      titre: "Contrats d'entretien",
+      texte: "La relance est prête dès qu'un contrat arrive à échéance.",
+      href: null,
+      ecran: {
+        titre: "Contrats à renouveler",
+        lignes: [
+          { quoi: "Une climatisation", detail: "Arrive à échéance", etat: "Relance prête", fait: false },
+          { quoi: "Un ascenseur", detail: "Arrive à échéance", etat: "Relance prête", fait: false },
+          { quoi: "Un portail", detail: "Arrive à échéance", etat: "Relance prête", fait: false },
+        ],
+      },
+    },
   ],
   lien: "En savoir plus",
   autre: "Votre tâche n'est pas dans la liste ?",
@@ -87,13 +183,16 @@ export const CONNAIT = {
   pastille: "02 — Il comprend",
   titre: "Il comprend comment tourne votre entreprise.",
   chapo: "Ventes, achats, banque, comptabilité, mails : tout passe par le même ERX. Il relie ce que des logiciels séparés ne relient jamais.",
+  /* les sources, puis pour chaque savoir celles qui le nourrissent (rangs) */
+  sourcesNom: "Ce qui passe par l'ERX",
+  sources: ["Ventes", "Achats", "Banque", "Comptabilité", "Mails"],
   cartes: [
-    { titre: "Qui achète quoi", texte: "Chaque client, ce qu'il achète, à quel rythme et à quel prix." },
-    { titre: "Ce que rapporte chaque vente", texte: "Le prix de revient, la marge, et ce qui la fait bouger." },
-    { titre: "Où va l'argent", texte: "Ce qui rentre, ce qui sort, et quand, relevé chaque jour." },
-    { titre: "Qui paie, et quand", texte: "Le délai réel de chaque client, pas celui de vos conditions." },
-    { titre: "Ce que disent vos mails", texte: "Les demandes, les relances et les litiges, triés à l'arrivée." },
-    { titre: "Qui fait quoi", texte: "Chaque rôle, chaque validation, chaque action tracée." },
+    { titre: "Qui achète quoi", texte: "Chaque client, ce qu'il achète, à quel rythme et à quel prix.", sources: [0] },
+    { titre: "Ce que rapporte chaque vente", texte: "Le prix de revient, la marge, et ce qui la fait bouger.", sources: [0, 1] },
+    { titre: "Où va l'argent", texte: "Ce qui rentre, ce qui sort, et quand, relevé chaque jour.", sources: [2, 3] },
+    { titre: "Qui paie, et quand", texte: "Le délai réel de chaque client, pas celui de vos conditions.", sources: [0, 2] },
+    { titre: "Ce que disent vos mails", texte: "Les demandes, les relances et les litiges, triés à l'arrivée.", sources: [4] },
+    { titre: "Qui fait quoi", texte: "Chaque rôle, chaque validation, chaque action tracée.", sources: [0, 1, 3] },
   ],
 };
 
@@ -102,10 +201,10 @@ export const ANALYSE = {
   titre: "Il repère ce qui vous coûte.",
   chapo: "Chaque jour, il compare vos chiffres entre eux et dans le temps. Ce qui dérive ressort aussitôt.",
   cartes: [
-    { titre: "Une marge qui fond", texte: "Le fournisseur a augmenté, votre prix de vente n'a pas bougé." },
-    { titre: "Un client qui s'éloigne", texte: "Il commande moins souvent qu'avant." },
-    { titre: "Un retard qui s'installe", texte: "Un client paie un peu plus tard chaque mois." },
-    { titre: "Une facture en double", texte: "La même facture fournisseur, reçue deux fois." },
+    { titre: "Une marge qui fond", texte: "Le fournisseur a augmenté, votre prix de vente n'a pas bougé.", legende: ["Prix de vente", "Prix d'achat"] },
+    { titre: "Un client qui s'éloigne", texte: "Il commande moins souvent qu'avant.", legende: ["Commandes", "Attendue"] },
+    { titre: "Un retard qui s'installe", texte: "Un client paie un peu plus tard chaque mois.", legende: ["Échéance", "Retard"] },
+    { titre: "Une facture en double", texte: "La même facture fournisseur, reçue deux fois.", legende: ["Reçue", "Reçue encore"] },
   ],
 };
 
@@ -147,8 +246,8 @@ export const DECIDE = {
   ],
 };
 
-/* Le tableau « Avant / Avec Omega » (la clé CONSEIL est celle que lit
-   Ecrans.tsx : colonnes.cabinet = « Avant », colonnes.omega = « Avec Omega »). */
+/* Les lignes « Avant / Avec Omega » (la clé CONSEIL est celle que lit
+   Sections.tsx : colonnes.cabinet = « Avant », colonnes.omega = « Avec Omega »). */
 export const CONSEIL = {
   pastille: "06 — Il se fond dans l'entreprise",
   titre: "Il devient votre façon de travailler.",
@@ -182,6 +281,11 @@ export const MAIN = {
   pastille: "Contrôle",
   titre: "Vous gardez la main.",
   chapo: "Omega prépare, une personne valide. Chaque écriture, chaque envoi et chaque paiement attend un clic, et chaque action est tracée avec son auteur.",
+  etapes: [
+    { titre: "Omega prépare", texte: "L'écriture, l'envoi ou le paiement." },
+    { titre: "Une personne valide", texte: "D'un clic, ou corrige avant." },
+    { titre: "L'action est tracée", texte: "Avec son auteur." },
+  ],
 };
 
 export const APPEL = {

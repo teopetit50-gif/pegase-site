@@ -6,7 +6,8 @@ import Section from "@/components/charte/Section";
 import EnTeteSection from "@/components/charte/EnTeteSection";
 import Appel from "@/components/charte/Appel";
 import Bouton from "@/components/charte/Bouton";
-import { Carte, GrilleCartes, Scene } from "@/components/charte/Cartes";
+import { Scene } from "@/components/charte/Cartes";
+import { Frise, Partage, Raisons } from "@/components/formation/Sections";
 import { Lecteur, VideosParRole } from "@/components/formation/Videos";
 import { APPEL, CHEMIN, ETAPES, HEROS, META, NOM, POURQUOI, REFLEXE, RESERVER, VIDEOS } from "@/components/formation/textes";
 import "./formation.css";
@@ -69,11 +70,7 @@ export default function PageFormation() {
 
           <Section>
             <EnTeteSection pastille={REFLEXE.pastille} titre={REFLEXE.titre} suite={REFLEXE.suite} chapo={REFLEXE.chapo} />
-            <GrilleCartes colonnes={3}>
-              {REFLEXE.cartes.map((c) => (
-                <Carte key={c.titre} titre={c.titre} texte={c.texte} />
-              ))}
-            </GrilleCartes>
+            <Partage />
           </Section>
 
           <Section>
@@ -85,32 +82,12 @@ export default function PageFormation() {
 
           <Section>
             <EnTeteSection pastille={ETAPES.pastille} titre={ETAPES.titre} chapo={ETAPES.chapo} />
-            <GrilleCartes colonnes={3}>
-              {ETAPES.etapes.map((e, i) => (
-                <Carte
-                  key={e.titre}
-                  titre={
-                    <>
-                      <span className="fo-numero">{i + 1}</span>
-                      {e.titre}
-                    </>
-                  }
-                  texte={e.texte}
-                />
-              ))}
-            </GrilleCartes>
-            <div className="ch-contenu fo-but">
-              <p>{ETAPES.but}</p>
-            </div>
+            <Frise />
           </Section>
 
-          <Section>
+          <Section blocClassName="ch-bloc--nuit">
             <EnTeteSection pastille={POURQUOI.pastille} titre={POURQUOI.titre} />
-            <GrilleCartes colonnes={4}>
-              {POURQUOI.cartes.map((c) => (
-                <Carte key={c.titre} titre={c.titre} />
-              ))}
-            </GrilleCartes>
+            <Raisons />
           </Section>
 
           <Appel
