@@ -1,5 +1,5 @@
 import React from "react";
-import { GEIST, C, E, p, mix, useF, alpha } from "../../kit/theme";
+import { GEIST, C, E, p, mix, useF, alpha, ms } from "../../kit/theme";
 import type { LucideIcon } from "lucide-react";
 
 export const ACCENT = "#f0702c";
@@ -9,21 +9,21 @@ export const TEMPS = 18;
 export type Bout = string | { t: string; couleur?: string; graisse?: number } | { el: React.ReactNode; l?: number };
 /**
  * Titre à la manière de la référence : chaque lettre monte de sous la ligne de base, masquée, floue puis nette.
- * Sortie mot à mot, vers le haut, masquée elle aussi. Une ligne = un tableau de bouts.
+ * Sortie (référence 4, 10,80 à 10,93 s) : lettre à lettre de gauche à droite, vers le haut, masquée ; 115 ms par lettre, 300 ms en tout. Une ligne = un tableau de bouts.
  */
 export const Titre: React.FC<{ lignes: Bout[][]; de: number | number[]; a?: number; taille: number; couleur?: string; graisse?: number; aligne?: "left" | "center" | "right"; interligne?: number; cadence?: number; course?: number; ombre?: string; style?: React.CSSProperties }> =
-  ({ lignes, de, a, taille, couleur = "#fff", graisse = 600, aligne = "left", interligne = 1.12, cadence = 0.62, course = 14, ombre, style }) => {
-    const f = useF(); let mots = 0;
+  ({ lignes, de, a, taille, couleur = "#fff", graisse = 600, aligne = "left", interligne = 1.12, cadence = 0.36, course = 10, ombre, style }) => {
+    const f = useF(); let g = 0; const N = Math.max(1, lignes.flat().reduce((s, b) => s + (typeof b === "string" ? b.length : "el" in b ? b.l ?? 6 : b.t.length), 0)), sort = (i: number) => (a === undefined ? 0 : p(f, a + (i / N) * ms(185), ms(115), E.doux));
     const masque: React.CSSProperties = { display: "inline-block", whiteSpace: "pre", clipPath: "inset(-14% -14% -4% -14%)", paddingBottom: "0.16em", marginBottom: "-0.16em", verticalAlign: "top" };
     return <div style={{ position: "absolute", fontFamily: GEIST, fontSize: taille, fontWeight: graisse, letterSpacing: "-0.043em", lineHeight: interligne, color: couleur, textAlign: aligne, whiteSpace: "nowrap", filter: ombre ? `drop-shadow(${ombre})` : undefined, ...style }}>
       {lignes.map((bouts, il) => { let n = 0; const d0 = Array.isArray(de) ? de[il] ?? de[de.length - 1] : de + il * 7;
         return <div key={il} style={{ height: `${interligne}em` }}>{bouts.map((b, ib) => {
-          if (typeof b !== "string" && "el" in b) { const d = d0 + n * cadence; n += b.l ?? 6; const im = mots++, t = p(f, d, course + 4), s = a === undefined ? 0 : p(f, a + im * 1.1, 8, E.sortie);
+          if (typeof b !== "string" && "el" in b) { const d = d0 + n * cadence; n += b.l ?? 6; const t = p(f, d, course + 4), s = sort(g); g += b.l ?? 6;
             return <span key={ib} style={{ display: "inline-flex", verticalAlign: "top", height: `${interligne}em`, alignItems: "center", margin: "0 0.1em", opacity: Math.min(1, t * 2) * (1 - s), transform: `translateY(${(1 - t) * 0.6 - s * 0.6}em) scale(${mix(0.8, 1, t)})`, filter: 1 - t + s > 0.03 ? `blur(${(1 - t + s) * 9}px)` : undefined }}>{b.el}</span>; }
           const txt = typeof b === "string" ? b : b.t, coul = typeof b === "string" ? undefined : b.couleur, gr = typeof b === "string" ? undefined : b.graisse;
-          return txt.split(/(?<= )/).map((mot, j) => { const im = mots++, s = a === undefined ? 0 : p(f, a + im * 1.1, 9, E.sortie);
-            return <span key={`${ib}-${j}`} style={masque}><span style={{ display: "inline-block", transform: s ? `translateY(${-1.12 * s}em)` : undefined, filter: s > 0.02 && s < 1 ? `blur(${s * taille * 0.06}px)` : undefined, opacity: s >= 1 ? 0 : 1 }}>
-              {[...mot].map((ch, k) => { const d = d0 + n++ * cadence, t = p(f, d, course); return <span key={k} style={{ display: "inline-block", whiteSpace: "pre", color: coul, fontWeight: gr, transform: t < 1 ? `translateY(${(1 - t) * 1.08}em)` : undefined, filter: t < 0.97 ? `blur(${(1 - t) * taille * 0.075}px)` : undefined, opacity: f < d ? 0 : Math.min(1, t * 3) }}>{ch}</span>; })}
+          return txt.split(/(?<= )/).map((mot, j) => {
+            return <span key={`${ib}-${j}`} style={masque}><span style={{ display: "inline-block" }}>
+              {[...mot].map((ch, k) => { const d = d0 + n++ * cadence, t = p(f, d, course), s = sort(g++); return <span key={k} style={{ display: "inline-block", whiteSpace: "pre", color: coul, fontWeight: gr, transform: t < 1 || s > 0 ? `translateY(${(1 - t) * 1.08 - s * 1.16}em)` : undefined, filter: t < 0.97 || s > 0.04 ? `blur(${((1 - t) * 0.075 + s * 0.03) * taille}px)` : undefined, opacity: f < d || s >= 1 ? 0 : Math.min(1, t * 3) }}>{ch}</span>; })}
             </span></span>; }); })}</div>; })}
     </div>;
   };

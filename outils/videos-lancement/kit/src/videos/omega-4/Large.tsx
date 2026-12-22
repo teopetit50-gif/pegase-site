@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, random } from "remotion";
-import { E, mix, p, useF } from "../../kit/theme";
+import { E, mix, ms, p, useF } from "../../kit/theme";
 import { BLANC, Feu, Mer, ORANGE, projette } from "./Mer";
 import { camLarge, LUMIERES, MOTS4, SIGNAUX } from "./monde";
 import { Etiquette, Titre } from "./pieces";
@@ -34,6 +34,8 @@ export const Large: React.FC = () => {
 
   const etiquettes = lums.filter(({ l, e }) => l.sig !== undefined && f > l.o! - 1 && e.z > 3.5 && e.x > -300 && e.x < 2220).sort((a, b) => b.e.z - a.e.z);
   const recouvre = p(f, 258, 38, E.doux);
+  // la nuit : chaque étiquette se replie dans sa lumière, de gauche à droite, vers le phare
+  const repli = (x: number) => p(f, 297 + 7 * Math.min(1, Math.max(0, x / 1920)), ms(190), E.doux);
   return <AbsoluteFill style={{ background: "#241f1c", overflow: "hidden" }}>
     <Mer t={T + 4} cam={cam} feux={feux} phare={ph.i > 0.002 ? ph : undefined} nuit={nuit} ronds={ronds} />
     {/* la tour du phare, silhouette au loin */}
@@ -49,17 +51,17 @@ export const Large: React.FC = () => {
         <div style={{ position: "absolute", left: bas.x, top: bas.y + (bas.y - q.y) * 0.9, transform: `scale(${taille / 100}, ${(-taille / 100) * 1.05})`, transformOrigin: "0 0", opacity: op * 0.3, filter: `blur(${3 + fl}px)`, maskImage: "linear-gradient(0deg,#000 0%, transparent 95%)" }}>{mot}</div>
       </React.Fragment>; })}
 
-    {f > 218 && f < 312 ? <Titre lignes={[["Personne ne peut"], ["tout entendre."]]} de={[221, 229]} taille={150} aligne="center" style={{ left: 0, width: 1920, top: 300, opacity: (1 - 0.62 * recouvre) * (1 - eteint), filter: recouvre > 0.03 ? `blur(${recouvre * 7 + eteint * 8}px)` : undefined }} ombre="0 2px 40px rgba(20,14,10,.35)" /> : null}
+    {f > 218 && f < 312 ? <Titre lignes={[["Personne ne peut"], ["tout entendre."]]} de={[221, 229]} a={299} taille={150} aligne="center" style={{ left: 0, width: 1920, top: 300, opacity: 1 - 0.62 * recouvre, filter: recouvre > 0.03 ? `blur(${recouvre * 7}px)` : undefined }} ombre="0 2px 40px rgba(20,14,10,.35)" /> : null}
 
-    {etiquettes.map(({ l, k, e }) => { const o = p(f, l.o!, 15, (x) => x), foule = l.o! > 200, s = foule ? 0.34 + 0.0052 * e.e : 0.32 + 0.0033 * e.e, proche = Math.min(1, Math.max(0, (e.z - 3.5) / 5));
-      return <Etiquette key={k} x={e.x} y={e.y} s={Math.min(1.35, s)} o={o} I={SIGNAUX[l.sig!].I} titre={SIGNAUX[l.sig!].t} sous={SIGNAUX[l.sig!].s} tige={l.tige} cote={l.cote} verre={!foule} op={(1 - eteint) * proche * (foule ? 1 : 1 - p(f, 136, 14, E.doux)) * (foule ? Math.min(1, 0.55 + e.e / 120) : 1)} />; })}
+    {etiquettes.map(({ l, k, e }) => { const o = p(f, l.o!, 15, (x) => x) * (1 - repli(e.x)), foule = l.o! > 200, s = foule ? 0.34 + 0.0052 * e.e : 0.32 + 0.0033 * e.e, proche = Math.min(1, Math.max(0, (e.z - 3.5) / 5));
+      return <Etiquette key={k} x={e.x} y={e.y} s={Math.min(1.35, s)} o={o} I={SIGNAUX[l.sig!].I} titre={SIGNAUX[l.sig!].t} sous={SIGNAUX[l.sig!].s} tige={l.tige} cote={l.cote} verre={!foule} op={proche * (foule ? 1 : 1 - p(f, 136, 14, E.doux)) * (foule ? Math.min(1, 0.55 + e.e / 120) : 1)} />; })}
     {/* celles qui passent devant la phrase */}
     {f > 246 && f < 312 ? Array.from({ length: 40 }, (_, k) => { const o0 = 250 + 44 * Math.pow((k + 0.5) / 40, 0.7), t = p(f, o0, 14); if (t <= 0) return null; const s = 0.62 + 0.62 * random(`s${k}`), x = 120 + 1680 * ((k * 0.618) % 1), y = 250 + 560 * random(`y${k}`), g = SIGNAUX[(k * 5 + 1) % 16];
-      return <Etiquette key={`d${k}`} x={x + (f - o0) * (random(`v${k}`) - 0.5) * 1.2} y={y + 120 - (f - o0) * 0.55} s={s * mix(0.9, 1, t)} o={p(f, o0, 13, (z) => z)} I={g.I} titre={g.t} sous={g.s} tige={0} verre={s > 0.8} op={1 - eteint} />; }) : null}
+      return <Etiquette key={`d${k}`} x={x + (f - o0) * (random(`v${k}`) - 0.5) * 1.2} y={y + 120 - (f - o0) * 0.55} s={s * mix(0.9, 1, t)} o={p(f, o0, 13, (z) => z) * (1 - repli(x))} I={g.I} titre={g.t} sous={g.s} tige={0} verre={s > 0.8} />; }) : null}
 
     {/* l'arrivée */}
-    {f > 330 && f < 412 ? (() => { const t = p(f, 336, 11, E.doux), s = p(f, 385, 12, E.sortie), z = 1 + (f - 336) * 0.0009, chaud = 1 - p(f, 346, 22, E.doux);
-      return <div style={{ position: "absolute", left: 0, width: 1920, top: 208, textAlign: "center", transform: `translateY(${-s * 150}px) scale(${z})`, opacity: 1 - s, filter: s > 0.02 ? `blur(${s * 12}px)` : t < 1 ? `blur(${(1 - t) * 14}px)` : undefined, maskImage: t < 1 ? `linear-gradient(270deg,#000 ${t * 120 - 20}%, transparent ${t * 120}%)` : undefined }}>
-        <span style={{ fontFamily: "'Geist'", fontWeight: 600, fontSize: 218, letterSpacing: "-0.05em", lineHeight: 1.05, color: `rgb(255,${Math.round(mix(255, 226, chaud))},${Math.round(mix(255, 188, chaud))})`, textShadow: `0 0 ${mix(18, 70, chaud)}px rgba(255,150,70,${0.14 + 0.6 * chaud})` }}>Omega, si.</span></div>; })() : null}
+    {f > 330 && f < 412 ? (() => { const t = p(f, 336, 11, E.doux), z = 1 + (f - 336) * 0.0009, chaud = 1 - p(f, 346, 22, E.doux);
+      return <div style={{ position: "absolute", left: 0, width: 1920, top: 208, textAlign: "center", transform: `scale(${z})`, filter: t < 1 ? `blur(${(1 - t) * 14}px)` : undefined, maskImage: t < 1 ? `linear-gradient(270deg,#000 ${t * 120 - 20}%, transparent ${t * 120}%)` : undefined }}>
+        <span style={{ fontFamily: "'Geist'", fontWeight: 600, fontSize: 218, letterSpacing: "-0.05em", lineHeight: 1.05, color: `rgb(255,${Math.round(mix(255, 226, chaud))},${Math.round(mix(255, 188, chaud))})`, textShadow: `0 0 ${mix(18, 70, chaud)}px rgba(255,150,70,${0.14 + 0.6 * chaud})` }}>{[..."Omega, si."].map((c, i) => { const s = p(f, 393 + i * 0.62, ms(115), E.doux); return <span key={i} style={{ display: "inline-block", whiteSpace: "pre", opacity: s >= 1 ? 0 : 1, clipPath: f > 392 ? "inset(-4% -8% 0 -8%)" : undefined }}><span style={{ display: "inline-block", transform: s > 0 ? `translateY(${-s * 1.1}em)` : undefined, filter: s > 0.04 ? `blur(${s * 6}px)` : undefined }}>{c}</span></span>; })}</span></div>; })() : null}
   </AbsoluteFill>;
 };
