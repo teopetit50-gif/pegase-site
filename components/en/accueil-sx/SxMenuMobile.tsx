@@ -26,6 +26,7 @@ const ENTREES: [string, string][] = [
   ["It analyzes", "/il-analyse"],
   ["Training", "/en/formation"],
   ["Cybersecurity", "/en/cybersecurite"],
+  ["Your data", "/en/vos-donnees"],
   ["Industries", "/metiers"],
   ["Pricing", "/en/tarifs"],
 ];

@@ -5,7 +5,8 @@
    Retouches à la main : le lien « ERX » vers /erx (12/12/2026), absent de
    la référence, le lien de langue English / Français (14/12/2026) et le
    lien « Formation » vers /formation (21/12/2026), puis « Cybersécurité »
-   vers /cybersecurite (22/12/2026). À reposer après toute régénération (LISEZ-MOI, écart 20). */
+   vers /cybersecurite (22/12/2026) et « Vos données » vers /vos-donnees
+   (23/12/2026). À reposer après toute régénération (LISEZ-MOI, écart 20). */
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
@@ -47,6 +48,11 @@ export default function SxNav() {
             <li>
               <Link href={"/cybersecurite"} className={"inline-flex min-h-11 cursor-pointer items-center font-tight text-[17px] leading-[25.5px] tracking-[-0.34px] whitespace-nowrap text-black transition-[opacity,transform] duration-200 ease-out [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#121212] [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-60"}>
                 {"Cybersécurité"}
+              </Link>
+            </li>
+            <li>
+              <Link href={"/vos-donnees"} className={"inline-flex min-h-11 cursor-pointer items-center font-tight text-[17px] leading-[25.5px] tracking-[-0.34px] whitespace-nowrap text-black transition-[opacity,transform] duration-200 ease-out [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#121212] [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-60"}>
+                {"Vos données"}
               </Link>
             </li>
             <li>

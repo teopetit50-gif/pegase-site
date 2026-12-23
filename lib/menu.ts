@@ -121,6 +121,10 @@
      agents » : la page qui explique ce qu'est un agent avant les quatre
      qui en vendent un.
 
+   · 23/12 — /vos-donnees revient au premier plan, sous « Vos données »,
+     après « Cybersécurité » (Teo : « ajoute la page dans la barre du haut,
+     parce qu'elle n'y est pas »). Elle quitte « Ressources ».
+
    ─ Les textes ─
 
    Ils ne sont pas écrits ici : ce sont ceux des cartes de /offres
@@ -231,16 +235,13 @@ export const MENU: Rubrique[] = [
   },
   /* 22/12/2026 — au premier niveau, comme dans la barre (Teo ne la trouvait pas) */
   { label: "Cybersécurité", href: "/cybersecurite" },
+  /* 23/12/2026 — idem (Teo : « elle n'y est pas ») : sortie de « Ressources » */
+  { label: "Vos données", href: "/vos-donnees" },
   { label: "Métiers", href: "/metiers" },
   { label: "Tarifs", href: "/tarifs" },
   {
     label: "Ressources",
     entrees: [
-      {
-        href: "/vos-donnees",
-        label: "Où vont vos données",
-        texte: "Hébergement, cloisonnement et réversibilité, en détail.",
-      },
       {
         href: "/reserver-un-audit",
         label: "Réserver un appel",
