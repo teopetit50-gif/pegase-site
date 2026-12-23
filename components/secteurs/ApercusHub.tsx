@@ -85,6 +85,12 @@ const DOCUMENTS: Record<string, Doc> = {
   },
 };
 
+/* le pictogramme du métier, pour les cartes de /secteurs */
+export function IconeMetier({ slug, className }: { slug: string; className?: string }) {
+  const I = ICONE[slug] ?? Building2;
+  return <I aria-hidden className={className} strokeWidth={1.7} />;
+}
+
 export function DocumentMetier({ slug }: { slug: string }) {
   const d = DOCUMENTS[slug];
   const I = ICONE[slug] ?? Building2;

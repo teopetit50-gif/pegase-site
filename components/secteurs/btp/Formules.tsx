@@ -27,7 +27,7 @@ type Carte = { id: string; pour: string; lignes: string[] };
 const CARTES: Carte[] = [
   {
     id: "demarrage",
-    pour: "Pour l'entreprise qui veut juger Daliro sur ses premiers chantiers.",
+    pour: "Pour l'entreprise qui veut juger Omega sur ses premiers chantiers.",
     lignes: [
       "5 chantiers ouverts, 2 comptes bureau",
       "Lecture des photos et des vocaux des équipes",

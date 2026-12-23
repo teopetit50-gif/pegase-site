@@ -27,7 +27,7 @@ import {
 import { cn } from "@/lib/cn";
 import Lien from "@/components/Lien";
 import { Button } from "./bouton";
-import { PoweredByOmega, SigneDaliro } from "./marque";
+import { SigneOmega } from "./marque";
 import { insecable } from "./insecable";
 import { CHANTIERS, CONTACT, HERO, MARQUE, LIBELLES_FICHE as L, ONGLETS, type Chantier, type Activite } from "./textes";
 
@@ -119,12 +119,6 @@ function Entete() {
         <Button size="lg" asChild><Lien href={CONTACT.audit}>{HERO.audit}</Lien></Button>
         <Button size="lg" variant="outline" asChild><Lien href={CONTACT.demo}>{HERO.demo}</Lien></Button>
       </div>
-      <p className="mt-4 inline-flex items-center gap-1 text-[#737373] text-xs">
-        {HERO.signature}{" "}
-        <Lien href="/" className="underline underline-offset-4 transition-colors hover:text-[#171717]">
-          <PoweredByOmega />
-        </Lien>
-      </p>
     </div>
   );
 }
@@ -350,10 +344,10 @@ function Activites({ liste }: { liste: Activite[] }) {
                     )}
                   </div>
                   <div className="ml-3 flex min-w-0 items-center">
-                    <div className="relative inline-flex size-4 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#171717]/10 bg-[#f0f0f0]">
+                    <div className={cn("relative inline-flex size-4 shrink-0 items-center justify-center", a.actor !== MARQUE && "overflow-hidden rounded-full border border-[#171717]/10 bg-[#f0f0f0]")}>
                       {a.actor === MARQUE ? (
-                        /* Daliro parle : son signe officiel, pas le glyphe de robot de la source. */
-                        <SigneDaliro className="size-2.5 text-[#171717]" />
+                        /* Omega parle : son signe, en noir et sans pastille. */
+                        <SigneOmega className="size-3.5 text-[#171717]" />
                       ) : (
                         /* eslint-disable-next-line @next/next/no-img-element */
                         <img src={a.glyphe} alt="" className="size-full object-cover" />
