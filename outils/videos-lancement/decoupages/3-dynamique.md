@@ -13,7 +13,7 @@ La page « Formation » et les vidéos ne se montrent pas : aucune vidéo n'est 
 | 3 | 6,1 | 7,9 | (aucune) la question est dans le champ : « Et si ça part chez le client ? » | Le champ, avec les initiales de Rémi | la question se tape | le champ se referme en rond, le rond prend le signe d'Omega |
 | 4 | 7,9 | 10,5 | Chez Omega, on commence par Rémi. | Le rond s'ouvre et devient la fenêtre « Demande client » | la fenêtre s'ouvre, l'étiquette « Rémi Lambert, commercial » sort à droite | la fenêtre reste |
 | 5 | 10,5 | 13,1 | Il s'entraîne sur vos vrais dossiers. | La même fenêtre, entière | le créneau se pose dans l'agenda, la réponse s'écrit ligne à ligne | on plonge sur le bouton |
-| 6 | 13,1 | 15,1 | Il clique. | Très gros plan : « Valider la réponse » | la flèche arrive, clic, « Réponse validée » | on ressort : la fenêtre se range à gauche |
+| 6 | 13,1 | 15,1 | Il clique. | La carte se réduit au bas de la fenêtre : « Valider la réponse », à 42 % de la largeur | la flèche arrive, clic, « Réponse validée » | on ressort : la fenêtre se range à gauche |
 | 7 | 15,1 | 18,1 | Rien ne part. (le silence du film, de 16,2 à 18,1) | À droite de la fenêtre, l'étiquette « Envois fermés » | une petite carte sort de derrière la fenêtre et s'arrête sous l'étiquette ; son rond d'attente tourne | la fenêtre reste |
 | 8 | 18,1 | 22,3 | Il se trompe ? / Il recommence. | La même fenêtre, puis la réponse de près | clic sur « Proposer d'autres dates », le créneau s'éteint lundi et s'allume jeudi, la date s'efface et se réécrit, deuxième clic | la carte garde sa place et change de contenu |
 | 9 | 22,3 | 25,5 | Alice s'entraîne aussi. | La facture Papeteries Dumas, entière, puis les étapes de près, coupées juste avant l'extrait | clic, trois étapes se cochent l'une après l'autre ; une deuxième petite carte s'empile | même passage |
@@ -39,6 +39,12 @@ Photographiées dans la page d'accueil, chaque état à part : la demande de Ré
 
 La réponse « Parfait, à jeudi. Merci, Rémi. » est celle d'un personnage de démonstration, pas un avis de client.
 
+## Les tailles (« Pas trop près », 23/12 au soir)
+
+Teo a demandé de dézoomer les dix films. Toute la scène est posée à 0,745 au milieu du blanc (`TAILLE`, dans `base.tsx`), la fin commune à 0,78 (`TAILLE_FIN`, par le réglage `k` de `Promesse` et `Appel`). Fenêtre seule : 54 % de la largeur. Fenêtre et colonne de droite : 70 %. Carte seule : 48 %. « Valider la réponse » : 42 %. « Envois fermés » en grand : 43 %. Plus aucune caméra ne plonge : c'est le contenu de la carte qui grossit, une fois et demie pour la réponse de Rémi et les étapes d'Alice. La phrase descend avec l'objet quand il est petit, pour que les deux restent un seul bloc au milieu de l'image.
+
+Un fond blanc fixe, plus grand que l'image, tient toute la scène. Sans lui, le navigateur redessinait les textes un quart de pixel plus loin à 12,6 s, quand la flèche entrait.
+
 ## Les mesures du brouillon
 
-`rythme.py`, silence déclaré de 16,2 à 18,1 s : bouge 85 %, arrêt le plus long 0,5 s, 3,6 grands mouvements toutes les 10 s, cadre occupé 65 %, page vide 0,1 s, durée 41,8 s. `repos.py outils/repos-prete.json` : tout est immobile. `sauts.py` : aucune image isolée ; un seul saut, voulu, quand « Valider » devient « Validée » au clic. Les défauts de la fin du § 0 des règles ont été cherchés sur des images en grand, au milieu de chaque passage. Aucun gros plan ne coupe un texte.
+`rythme.py`, silence déclaré de 16,2 à 18,1 s : bouge 83 %, arrêt le plus long 0,8 s, 3,3 grands mouvements toutes les 10 s, cadre occupé 34 %, trop près 5 %, page vide 0,2 s, durée 41,8 s. `sauts.py` : aucun saut. Les défauts de la fin du § 0 des règles ont été cherchés sur des images en grand, au milieu de chaque passage. Aucun gros plan ne coupe un texte.
