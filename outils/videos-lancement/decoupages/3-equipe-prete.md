@@ -1,5 +1,7 @@
 # Film 3 · « Votre équipe est prête. » · le texte et le découpage du film
 
+**Remplacé le 23/12 au soir par la version dynamique : `3-dynamique.md`.** Gardé pour mémoire.
+
 23/12/2026. Texte relu et retouché par la session qui coordonne, puis monté : 51,7 s. Code : `kit/src/videos/prete/`, composition `Prete`. Son : `outils/son-prete.json`. Arrêts contrôlés : `outils/repos-prete.json`. Remplace l'histoire de `3.md` (version 2, finie, gardée pour mémoire).
 
 ## La phrase que le spectateur répétera

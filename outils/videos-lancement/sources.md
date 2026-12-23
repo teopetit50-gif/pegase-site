@@ -26,12 +26,12 @@ Tout est calculé ou dessiné pour le film ; aucune photo, aucune personne, aucu
 | Film 3 : titres, cartes et légendes | Geist, Geist Mono | SIL OFL |
 | Musique et bruits | synthétisés (`outils/son.py`, `son/3.py`), aucun échantillon | à nous |
 
-## Vidéo 3 · Votre équipe est prête. (version diffusable, 23/12)
+## Vidéo 3 · Votre équipe est prête. (version dynamique, 23/12 au soir)
 
 | Élément | Origine | Licence |
 |---|---|---|
-| Fenêtre « Demande client », son bouton et sa mention (`kit/public/ecrans/essai*.webp`) | page d'accueil d'omegaai.fr, photographiée par `outils/ecrans.cjs` | à nous |
-| Bouton gris, étiquettes de métier, carte vidéo, réglage « Envois », flèche | dessinés pour le film (`kit/src/videos/prete/`), d'après `/formation` | à nous |
-| Avion en papier du réglage « Envois » | Lucide, `send` | ISC |
+| Fenêtres « Demande client », « Facture Papeteries Dumas » et « Paiements à venir » (`kit/public/ecrans/eq-*.webp`, `essai-*.webp`, `facture-*.webp`) | page d'accueil d'omegaai.fr, photographiée par `outils/ecrans.cjs` | à nous |
+| Vieux logiciel gris, bulles, étiquette « Envois », cartes de l'équipe, lignes qui partent, flèche | dessinés pour le film (`kit/src/videos/prete/`), d'après `/formation` | à nous |
+| Personnes et sociétés | inventées, celles de la démonstration publiée | à nous |
 | Phrases | Geist | SIL OFL |
 | Musique et bruits | synthétisés (`outils/son.py`, `outils/son-prete.json`), aucun échantillon | à nous |
