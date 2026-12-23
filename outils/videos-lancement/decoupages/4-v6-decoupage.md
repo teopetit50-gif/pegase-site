@@ -1,4 +1,4 @@
-# Film 4 · Découpage v6 et v7 · « Il en manque un. » · 38,5 s
+# Film 4 · Découpage v6 à v8 · « Il en manque un. » · 38,5 s
 
 Même idée, mêmes fenêtres que la v5. Le rythme suit `REGLES.md`, § 0. Un seul objet traverse le film : **la carte de Lemaire**. Elle ne quitte jamais l'écran, elle change de forme.
 
@@ -37,23 +37,25 @@ Même idée, mêmes fenêtres que la v5. Le rythme suit `REGLES.md`, § 0. Un se
 - Fond blanc, aucun flou, la phrase et la fenêtre ne bougent plus une fois posées.
 - Les plans alternent : page entière, mot, tableau, trois ronds, fenêtre entière, résumé, message, page entière, nom.
 
-## Version 7 : tout est dézoomé
+## Version 8 : tout est dézoomé
 
-Retour de Teo sur la version 6 : le film lui plaît, mais tout est trop zoomé, les tableaux de bord et les composants. Les phrases, le rythme et la durée ne changent pas ; seule la taille change.
+Retour de Teo sur la version 6 : le film lui plaît, mais tout est trop zoomé, les tableaux de bord et les composants. Les phrases, le rythme et la durée ne changent pas ; seule la taille change. La version 7 était à 80 % ; la version 8 prend la taille commune aux dix films, 78 % (`REGLES.md`, « Pas trop près »).
 
-| | Version 6 | Version 7 |
+| | Version 6 | Version 8 |
 |---|---|---|
-| Toute la scène, phrases comprises | 100 % | 80 % |
-| Largeur des cartes et du tableau | 91 % de l'image | 73 % |
-| La fiche entière | 69 % de l'image | 59 % |
-| Les trois ronds | 19 % de l'image chacun | 12 % |
-| Le résumé | grossi 1,78 fois | 1,12 fois, entier |
-| Le bouton « Oui, préparer » | grossi 6,2 fois, il remplit l'écran | 1,36 fois, le résumé reste entier autour |
-| Le message | grossi 1,4 fois | 1,12 fois |
+| Toute la scène, phrases comprises | 100 % | 78 % |
+| Largeur des cartes et du tableau | 91 % de l'image | 71 % |
+| La fiche entière | 69 % de la largeur, 81 % de la hauteur | 55 % et 64 % |
+| Les trois ronds | 19 % de l'image chacun | 11 % |
+| Le résumé | grossi 1,78 fois | 1,09 fois, entier, 56 % de la largeur |
+| Le bouton « Oui, préparer » | grossi 6,2 fois, il remplit l'écran | 1,39 fois : la carte garde sa largeur, son contenu grossit |
+| Le message | grossi 1,4 fois | 1,09 fois |
 
 À chaque cadrage, le bord de la fenêtre passe entre deux blocs, jamais dans un texte (`feuille`, dans `fiche.tsx`). Le recul se règle en un seul endroit : `RECUL`, dans `temps.ts`.
 
 Repris au passage : de 20 à 20,3 s, les ronds en tirets et le symbole traversaient les textes de la fiche. Ils se posent maintenant avant qu'elle apparaisse.
+
+Piège : avec `scale()`, dès qu'un curseur entre, les phrases passent dans une autre couche d'image et deviennent plus floues. Avec `zoom`, posé sur un coin en pixels entiers, elles ne bougent plus et restent nettes.
 
 ## Film final mesuré (version 7)
 

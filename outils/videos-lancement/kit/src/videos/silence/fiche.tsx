@@ -15,13 +15,13 @@ const Piece: React.FC<{ nom: string; o: number; dy?: number; rond?: number; fond
 const Ecrit: React.FC<{ nom: string; cle: string; n: number; de: number; pas: number }> = ({ nom, cle, n, de, pas }) => { const t = useI(), q = b(nom); return <>{Array.from({ length: n }, (_, k) => { const m = B[`${cle}-m${k + 1}`], d = de + k * pas; return !m || t <= d ? null : <span key={k} style={{ position: "absolute", left: m.x - 1.3, top: m.y - 3, width: m.l + 2.6, height: m.h + 6, overflow: "hidden", opacity: borne((t - d) / 3) }}><Img src={src(nom)} style={{ position: "absolute", left: q.x - m.x + 1.3, top: q.y - m.y + 3, width: q.l, height: q.h, maxWidth: "none" }} /></span>; })}</>; };
 const Lueur: React.FC<{ q: Boite; o: number; j: number; r: number; f: number; filet?: boolean; e?: number }> = ({ q, o, j, r, f, filet, e = 1 }) => o <= 0 ? null : <i style={{ position: "absolute", left: q.x - j, top: q.y - j, width: q.l + 2 * j, height: q.h + 2 * j, borderRadius: r, opacity: o, background: `rgba(247,115,50,${f})`, boxShadow: filet ? "inset 0 0 0 1.4px #f58a50" : undefined, clipPath: e < 1 ? `inset(0 ${(1 - e) * 100}% 0 0 round ${r}px)` : undefined }} />;
 
-/** Les quatre cadrages : la fenêtre entière, le résumé et ses deux cartes, le résumé seul, le message. On recule : rien n'est jamais grossi au-delà de 1,7. */
-export const LOIN = { s: 0.77, x: 168, y: 122 };
-const GROS = { s: 1.4, x: -133.8, y: 41.5 }, BOUTON = { s: 1.7, x: -299.3, y: 59.7 }, SUITE = { s: 1.4, x: -255.8, y: -35.5 };
+/** Les quatre cadrages : la fenêtre entière, le résumé et ses deux cartes, le résumé seul, le message. Le gros plan se fait dans la carte : elle garde sa largeur, son contenu grossit de 1,4 à 1,785. */
+export const LOIN = { s: 0.73, x: 192.5, y: 122 };
+const GROS = { s: 1.4, x: -133.8, y: 41.5 }, BOUTON = { s: 1.785, x: -246.3, y: 39 }, SUITE = { s: 1.4, x: -255.8, y: -35.5 };
 const vue = (t: number) => { const a = va(t, F.dit, 14), elan = va(t, F.oui - 2, 4) * (1 - va(t, F.oui + 2, 5)), p = va(t, F.oui + 2, 11), z = va(t, SORT, 14); const v = z > 0 ? voyage(z, BOUTON, SUITE) : p > 0 ? voyage(p, GROS, BOUTON) : voyage(a, LOIN, GROS), k = 1 - 0.045 * elan; return { s: v.s * k, x: 640 + (v.x - 640) * k, y: 330 + (v.y - 330) * k }; };
 /** Ce qu'on voit de la fenêtre à chaque cadrage, dans ses propres unités : les bords passent toujours entre deux blocs, jamais dans un texte. */
 const morceau = (x: number, y: number, x1: number, y1: number, r: number): Rect => ({ x, y, l: x1 - x, h: y1 - y, r });
-const ENTIERE = morceau(0, 0, 1226, 811.5, 9), VU: [number, number, Rect][] = [[F.dit, 14, morceau(222.7, 116.8, 882.7, 383, 22)], [F.oui + 2, 11, morceau(224, 119, 881, 283, 22)], [SORT, 14, morceau(222.7, 116.8, 882.7, 496.8, 26)]];
+const ENTIERE = morceau(0, 0, 1226, 811.5, 9), VU: [number, number, Rect][] = [[F.dit, 14, morceau(222.7, 116.8, 882.7, 383, 22)], [F.oui + 2, 11, morceau(238, 133, 755, 273, 24)], [SORT, 14, morceau(222.7, 116.8, 882.7, 496.8, 26)]];
 /** La feuille autour de ce morceau, à l'écran. */
 export const feuille = (t: number): Rect => { const v = vue(t), m = suite(t, ENTIERE, VU); return { x: v.x + m.x * v.s, y: v.y + m.y * v.s, l: m.l * v.s, h: m.h * v.s, r: m.r }; };
 export const Fiche: React.FC = () => {

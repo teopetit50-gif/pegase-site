@@ -30,8 +30,8 @@ export const mele4 = (a: Rect, b: Rect, p: number): Rect => ({ x: lie(a.x, b.x, 
 export const suite = (t: number, de: Rect, L: [number, number, Rect][]): Rect => L.reduce((q, [d, n, r]) => { const p = va(t, d, n); return p > 0 ? mele4(q, r, p) : q; }, de);
 export type { Cles };
 
-/** Le recul de toute la scène, phrases comprises : de vraies marges autour de chaque fenêtre. Posé avec `zoom`, pas avec `scale` : sous `scale`, les phrases deviennent floues dès qu'un curseur passe. */
-export const RECUL = 0.8;
+/** Le recul de toute la scène, phrases comprises : la taille commune des dix films (REGLES.md, « Pas trop près »). Posé avec `zoom`, pas avec `scale` : sous `scale`, les phrases deviennent floues dès qu'un curseur passe. Le coin tombe sur des pixels entiers, pour la même raison. */
+export const RECUL = 0.78, COIN = { x: 140, y: 80 };
 /** La scène ainsi réduite descend plus bas que 720 : la feuille de la fenêtre a cette hauteur. */
 export const BAS = 800;
 /** Les places de la page : le cadre où tout se passe, sous la phrase. */

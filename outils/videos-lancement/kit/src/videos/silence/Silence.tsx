@@ -8,9 +8,9 @@ import { Cartes, Descend, Lemaire, Panneau, Verifie } from "./cartes";
 import { Dessus } from "./fiche";
 import { Fin, Rentre } from "./fin";
 import { LARGE, Mots, Roule, Titre } from "./pieces";
-import { ECRIT, F, lie, MOIS, RECUL, SAUTE, va } from "./temps";
+import { COIN, ECRIT, F, lie, MOIS, RECUL, SAUTE, va } from "./temps";
 
-/** LE FILM 4, « Il en manque un », version 7 : un seul objet, qui change de forme du début à la fin. Texte et plans : decoupages/4-v6-decoupage.md. */
+/** LE FILM 4, « Il en manque un », version 8 : un seul objet, qui change de forme du début à la fin. Texte et plans : decoupages/4-v6-decoupage.md. */
 export const IMAGES = F.fin;
 const C = 42, L1 = "Vos clients commandent chaque mois.", L2 = "Il en manque un.", L3 = "Vous l’avez vu ?";
 /** La phrase et son mois : l'étiquette suit la longueur de la phrase. */
@@ -28,5 +28,5 @@ const Phrases: React.FC = () => {
     {t > F.oui && t < F.plie + 4 && <div style={{ position: "absolute", left: 0, top: 68 - C * 0.55, height: C * 1.1, display: "flex", gap: C * 0.188, opacity: 1 - sortie, transform: `translate(${x0}px,${-15 * sortie * sortie}px)` }}><Mots de={F.oui + 5} t={C} mots="Vous dites oui." /><Mots de={ECRIT - 6} t={C} mots="Il écrit." /><Mots de={F.valide} t={C} mots="Vous validez." /></div>}
     <Titre de={F.plie + 2} a={F.logo - 22} mots="Cette fois, vous le savez." /></>; };
 export const Silence: React.FC = () => <Clair.Provider value={true}><Depart.Provider value={-RETARD}><AbsoluteFill style={{ background: "#fff" }}><PlanI de={0} a={F.fin} fond="#fff">
-  <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, zoom: RECUL, transform: `translate(${(640 * (1 - RECUL)) / RECUL}px,${(360 * (1 - RECUL)) / RECUL}px)` }}><Panneau /><Descend /><Cartes /><Lemaire /><Verifie /><Cadre /><Rentre /><Dessus /><Guide /><Fin /><Phrases /></div>
+  <div style={{ position: "absolute", left: COIN.x, top: COIN.y }}><div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, zoom: RECUL }}><Panneau /><Descend /><Cartes /><Lemaire /><Verifie /><Cadre /><Rentre /><Dessus /><Guide /><Fin /><Phrases /></div></div>
 </PlanI></AbsoluteFill></Depart.Provider></Clair.Provider>;
