@@ -11,20 +11,27 @@ import { glisse } from "../travail/base";
  * La phrase est en haut, toujours à la même place ; l'objet est dessous, et il travaille. Un objet devient le suivant : la page ne se vide pas.
  * Un guide relie les plans, l'onglet d'Omega. Posé, le logiciel et la phrase ne bougent plus : c'est leur contenu qui change.
  */
-export const F = { ans: 0, coeur: 66, remplace: 132, gardez: 186, cote: 250, arrive: 298, recopie: 364, lit: 448, compare: 529, attend: 607, confirme: 667, dedans: 739, personne: 841, demain: 901, quatorze: 979, quinze: 1033, logo: 1087, appel: 1177, fin: 1255 };
+export const F = { ans: 0, coeur: 66, remplace: 132, gardez: 186, cote: 250, arrive: 298, recopie: 364, lit: 448, compare: 529, attend: 607, confirme: 667, dedans: 739, personne: 841, demain: 901, quatorze: 979, quinze: 1033, logo: 1082, appel: 1172, fin: 1250 };
 
 /** Le logiciel d'Alice, en points. */
 export const L0 = 700, H0 = 440;
 export type V = { x: number; y: number; s: number };
-/** Les places du logiciel : seul et entier, gros plan du menu, miniature, à côté d'Omega, gros plan de la ligne. */
-export const PLEIN: V = { x: 171, y: 112, s: 1.34 }, MENU: V = { x: 34, y: 112, s: 2.55 }, MINI: V = { x: 320, y: 212, s: 640 / 700 }, COTE: V = { x: 20, y: 118, s: 1.06 }, LIGNE: V = { x: 27, y: 112, s: 1.75 };
+/** Une place dans un cadre : `l` et `h`, ce qu'on voit du logiciel, en points. Un gros plan garde le cadre et grossit ce qu'il y a dedans. */
+export type VC = V & { l: number; h: number };
+/** Tout le film est vu d'un peu plus loin (Teo, le 23/12 : « un peu trop zoomé ») : la scène entière, réduite autour du centre. */
+export const LOIN = 0.76;
+/** Les places du logiciel : seul et entier, gros plan du menu (une fois et demie plus près, coupé entre deux colonnes et entre deux lignes), miniature, à côté d'Omega, gros plan de la ligne (jusqu'au bas du tableau). */
+export const PLEIN: VC = { x: 171, y: 112, s: 1.34, l: L0, h: H0 }, MENU: VC = { x: 640 - (433 * 1.985) / 2, y: 112, s: 1.985, l: 433, h: 297 }, MINI: VC = { x: 290, y: 187, s: 1, l: L0, h: H0 }, COTE: VC = { x: 52, y: 146, s: 1, l: L0, h: H0 }, LIGNE: VC = { x: 94, y: 112, s: 1.56, l: L0, h: 352 };
 /** Les places de la fenêtre d'Omega (840 × 510,5) : resserrée à côté du logiciel (la même hauteur : on lui retire son milieu blanc), puis entière sous la facture, entière et seule, et de tout près sur l'accord. */
-export const OA: V = { x: 790, y: 118, s: 1.11 }, COLONNE = { l: 425, h: 420 }, PRES: V = { x: 40 - 33 * 3.125, y: 112 - 158 * 3.125, s: 3.125 }, OB: V = { x: 265, y: 112, s: 1.18 }, OC: V = { x: 144.5, y: 112, s: 1.18 };
+export const OA: V = { x: 780, y: 146, s: 1.05 }, COLONNE = { l: 425, h: 420 }, OB: V = { x: 272, y: 112, s: 1.14 }, OC: V = { x: 144.5, y: 112, s: 1.18 };
+/** Un regard dans la fenêtre d'Omega : le cadre (x, y), ce qu'on y voit (l × h points, à partir de la hauteur `c`). */
+export type Regard = VC & { c: number };
+export const ENTIERE: Regard = { ...OC, l: 840, h: 510.5, c: 0 }, PRES: Regard = { x: 640 - (519 * 1.77) / 2, y: 112, s: 1.77, l: 519, h: 340.3, c: 100 };
 export const B = (n: string) => BOITES["saisie-" + n];
 
 /** Un trajet : la première place, puis [départ, place, vitesse]. Le cœur du mouvement tombe 10 images après le départ, divisées par la vitesse. */
 export const suit = <T extends Record<string, number>>(t: number, v0: T, K: [number, T, number?][]): T => {
-  let v = v0; for (const [d, w, k = 1.5] of K) { if (t < d) break; const p = Math.min(1, glisse((t - d) * k, 0)); v = p >= 1 ? w : (Object.fromEntries(Object.keys(w).map((c) => [c, c === "s" ? v[c] * Math.pow(w[c] / v[c], p) : v[c] + (w[c] - v[c]) * p])) as T); } return v;
+  let v = v0; for (const [d, w, k = 1.5] of K) { if (t < d) break; const p = Math.min(1, glisse((t - d) * k, 0)); v = p >= 1 ? w : (Object.fromEntries(Object.keys(w).map((c) => [c, "slh".includes(c) ? v[c] * Math.pow(w[c] / v[c], p) : v[c] + (w[c] - v[c]) * p])) as T); } return v;
 };
 /** De 0 à 1, sans dépasser, vite puis doucement. */
 export const va = (t: number, de: number, d: number) => arrive(t, de, d);

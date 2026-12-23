@@ -62,10 +62,11 @@ const XL: Cles = [[1413.6, -80], [1414.4, 60], [1415.2, 250], [1416, 433], [1417
 /** La promesse : ses mots et leurs instants, ligne par ligne. */
 const PROMESSE: [string, number][][] = [[["Toute", 1416.6], ["votre", 1423.4], ["gestion,", 1430]], [["au", 1437], ["même", 1441], ["endroit.", 1445.4]]];
 const RECUL_LOGO = tient([[1449, 1], ...D.LOGO_S.filter(([t]) => t > 1450), [1490, 0.77]], 1449, 1474), RECUL_APPEL = tient([[1490, 1.15], ...D.START_S.map(([t, v]) => [t, v > 1 ? 1 + (v - 1) * 0.4 : v] as [number, number]), [1558, 0.984]], 1516, 1560);
-export const Promesse: React.FC<{ lignes?: [string, number][][] }> = ({ lignes = PROMESSE }) => {
+/** `loin` : toute la scène vue de plus loin, les ondes comprises, sans rien couper. */
+export const Promesse: React.FC<{ lignes?: [string, number][][]; loin?: number }> = ({ lignes = PROMESSE, loin = 1 }) => {
   const i = useI(), clair = useClair(); if (i < 1396 || i >= 1490) return null; const n = i - 1384;
   const g = piste(i, RECUL_LOGO), an = 1 - piste(i, [[1408, 0], [1411, 0.18], [1414, 0.42], [1416, 0.62], [1418, 0.84], [1421, 1]]), eclat = 1 - borne((n - 12) / 6), r = piste(i, RS), xs = piste(i, XS), xl = piste(i, XL), hl = piste(i, [[1414, 250], [1416, 225], [1418, 198], [1421, 180], [1426, 168], [1434, 162], [1450, 161]]), queue = piste(i, [[1414, 900], [1416, 760], [1418, 600], [1419.4, 380], [1421, 150], [1422.4, 24], [1423, 0]]), faisceau = piste(i, [[1421.6, 0], [1423, 30], [1424, 72], [1426, 150], [1430, 262], [1436, 330], [1444, 368], [1452, 380]]), dt = piste(i, [[1416, 230], [1417, 194], [1418, 162], [1420, 104], [1421, 80], [1424, 41], [1428, 16], [1433, 5], [1440, 0]]);
-  return <PlanI de={1396} a={1490} fond="#000"><Recul s={g}>
+  return <PlanI de={1396} a={1490} fond="#000"><Recul s={g * loin}>
     <div style={{ position: "absolute", inset: 0, transform: `translateX(${xs - 640}px)`, opacity: an }}>
       {n > 12.5 && <Croissant r={piste(n, [[12, 215], [13, 304], [14, 379], [15, 432], [17, 502], [19, 550], [22, 611], [26, 690], [30, 780], [36, 920]])} c="#2c1603" o={borne((n - 12.4) / 0.6)} dx={0} dy={0} trou={0.92} flou={26} />}
       <Croissant r={piste(n, [[12, 205], [13, 236], [14, 276], [15, 309], [17, 346], [19, 375], [22, 404], [26, 456], [30, 530], [36, 660]])} c="#7c3c12" o={1} dx={piste(n, [[14, 0.27], [22, 0.25], [30, 0.12]])} dy={piste(n, [[14, 0.2], [22, 0.17], [30, 0.07]])} trou={piste(n, [[14, 0.86], [22, 0.86], [30, 0.93]])} flou={piste(n, [[12, 46], [15, 30], [30, 40]])} />
@@ -81,6 +82,6 @@ export const Promesse: React.FC<{ lignes?: [string, number][][] }> = ({ lignes =
   </Recul></PlanI>;
 };
 
-export const Appel: React.FC = () => { const i = useI(), clair = useClair(); return <PlanI de={1490} a={1560} fond="#000"><div style={{ position: "absolute", inset: 0, opacity: piste(i, [[1534, 1], [1537, 0.93], [1540, 0.8], [1544, 0.56], [1548, 0.33], [1552, 0.15], [1556, 0.03], [1558, 0]]) }}><Recul s={piste(i, RECUL_APPEL)}>
+export const Appel: React.FC<{ loin?: number }> = ({ loin = 1 }) => { const i = useI(), clair = useClair(); return <PlanI de={1490} a={1560} fond="#000"><div style={{ position: "absolute", inset: 0, opacity: piste(i, [[1534, 1], [1537, 0.93], [1540, 0.8], [1544, 0.56], [1548, 0.33], [1552, 0.15], [1556, 0.03], [1558, 0]]) }}><Recul s={piste(i, RECUL_APPEL) * loin}>
   <div style={{ position: "absolute", left: 0, width: 1280, top: 300, height: 120, display: "flex", alignItems: "center", justifyContent: "center", gap: 16, fontSize: 62.5, ...TITRE, fontWeight: clair ? 500 : 600, color: clair ? "#111214" : "#f1f1f0" }}><span style={{ display: "flex", gap: 11 }}><M de={1490.4} dy={22}>Réservez</M><M de={1495} dy={22}>votre</M></span><Cle de={1498} t={62.5}>appel offert</Cle><span style={{ display: "flex", gap: 11 }}><M de={1507} dy={22}>sur</M><M de={1511.4} dy={22}>omegaai.fr.</M></span></div>
 </Recul></div></PlanI>; };
