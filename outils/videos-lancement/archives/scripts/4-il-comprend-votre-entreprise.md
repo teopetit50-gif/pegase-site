@@ -11,7 +11,7 @@
 | L'écoute | Une entreprise parle toute la journée. | les lumières s'allument, chacune avec sa minuscule étiquette de verre (commande, prix, relevé, message) |
 | Trop | Une commande. Un prix. Un retard. Un silence. / Personne ne peut tout entendre. | elles deviennent trop nombreuses, le texte se perd dedans |
 | L'arrivée | Omega, si. | le faisceau orange passe ; tout ce qui est relié s'aligne en une courbe |
-| Première prise | Ce client commandait chaque mois. Plus rien depuis trois mois. | la lumière devient une fiche client dense : historique, rythme, dernier échange ; la courbe des commandes s'arrête net |
+| Première prise | Ce client commandait chaque mois. Plus rien depuis trois mois. | la lumière devient une suite de points, un par mois ; la courbe des commandes s'arrête net |
 | Deuxième | Cette facture est arrivée deux fois. | deux pièces se superposent ; macro sur le même montant, le même fournisseur |
 | Troisième | Ce fournisseur a augmenté ses prix. Vos prix de vente n'ont pas bougé. | deux courbes, l'écart qui se referme ; l'écart est la seule chose en couleur |
 | **Le plan clé** | Il ne vous montre pas un tableau.⏎Il vous dit [quoi faire]. | papier blanc, phrase seule |
