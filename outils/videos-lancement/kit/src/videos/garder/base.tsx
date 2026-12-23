@@ -11,7 +11,7 @@ import { glisse } from "../travail/base";
  * La phrase est en haut, toujours à la même place ; l'objet est dessous, et il travaille. Un objet devient le suivant : la page ne se vide pas.
  * Un guide relie les plans, l'onglet d'Omega. Posé, le logiciel et la phrase ne bougent plus : c'est leur contenu qui change.
  */
-export const F = { ans: 0, coeur: 66, gardez: 132, cote: 183, arrive: 231, recopie: 297, lit: 381, compare: 462, attend: 540, confirme: 600, dedans: 672, personne: 774, demain: 834, quatorze: 912, quinze: 966, logo: 1020, appel: 1110, fin: 1188 };
+export const F = { ans: 0, coeur: 66, remplace: 132, gardez: 186, cote: 250, arrive: 298, recopie: 364, lit: 448, compare: 529, attend: 607, confirme: 667, dedans: 739, personne: 841, demain: 901, quatorze: 979, quinze: 1033, logo: 1087, appel: 1177, fin: 1255 };
 
 /** Le logiciel d'Alice, en points. */
 export const L0 = 700, H0 = 440;

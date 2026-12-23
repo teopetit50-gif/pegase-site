@@ -41,7 +41,7 @@ const LeLogiciel: React.FC<{ t: number }> = ({ t }) => {
   if (t >= CLIC1 + 1 && t < CLIC2 + 2) e.menu = t < CLIC1 + 5 ? 0.5 : t < CLIC1 + 8 ? 1 : 2;
   if (t >= CLIC2 + 2 && t < FIN_LIGNE + 7) {
     let val = ["", "", "", "", "", "", ""], act: number | undefined = 0, trait = false;
-    if (t < F.gardez) act = Math.min(6, Math.max(0, Math.floor((t - COURT) / 3.4)));
+    if (t < F.gardez - 6) act = Math.min(6, Math.max(0, Math.floor((t - COURT) / 3.4)));
     else if (t >= F.recopie && t < F.lit) {
       val = FACTURE.map((s, k) => (k === 0 ? (t >= F.recopie + 11 ? s : "") : s.slice(0, Math.max(0, Math.round((s.length * (t - (RECOPIE[k - 1]?.[1] ?? 1e9))) / (RECOPIE[k - 1]?.[2] ?? 1)))))); act = RECOPIE.reduce((a, [k, d]) => (t >= d - 3 ? k : a), 0); trait = true;
       if (t >= EFFACE) { const q = 1 - borne((t - EFFACE) / 5), n = Math.round(6 * q); val = val.map((s, k) => (k < n ? s : "")); act = undefined; trait = false; }
@@ -71,7 +71,17 @@ const LaBarre: React.FC<{ t: number }> = ({ t }) => {
 };
 
 /* ── « Gardez-le. » : un trait orange fait le tour de la miniature ── */
-const Garde: React.FC<{ t: number }> = ({ t }) => { const p = doux(t, F.gardez + 11, F.gardez + 28), o = 1 - borne((t - F.cote + 8) / 4), l = L0 * MINI.s + 20, h = H0 * MINI.s + 20; return p <= 0 || o <= 0 ? null : <svg width={l} height={h} style={{ position: "absolute", left: MINI.x - 10, top: MINI.y - 10, overflow: "visible", opacity: o }}><rect width={l} height={h} rx={12} fill="none" stroke="#f37433" strokeWidth={4} strokeLinecap="round" pathLength={1} strokeDasharray={`${p} 1`} /></svg>; };
+const Garde: React.FC<{ t: number }> = ({ t }) => { const p = doux(t, F.gardez + 28, F.gardez + 44), o = 1 - borne((t - F.cote + 14) / 4), l = L0 * MINI.s + 20, h = H0 * MINI.s + 20; return p <= 0 || o <= 0 ? null : <svg width={l} height={h} style={{ position: "absolute", left: MINI.x - 10, top: MINI.y - 10, overflow: "visible", opacity: o }}><rect width={l} height={h} rx={12} fill="none" stroke="#f37433" strokeWidth={4} strokeLinecap="round" pathLength={1} strokeDasharray={`${p} 1`} /></svg>; };
+
+/* ── Omega peut le remplacer : à la même place, le logiciel devient Omega. Et si Alice préfère garder le sien, il revient. ── */
+const RAIL = [284.7, 316.7, 348.5, 380.5, 412.5, 444.5], VISITE = F.remplace + 16, PAS = 4.6;
+const Remplace: React.FC<{ t: number; dessous: React.ReactNode }> = ({ t, dessous }) => {
+  const p = doux(t, F.remplace - 5, F.remplace + 12) - doux(t, F.gardez - 6, F.gardez + 8); if (t < F.remplace - 5 || t > F.gardez + 8 || p <= 0) return <>{dessous}</>;
+  const v = placeL(t), h = H0 * v.s, w: V = { s: h / 706, y: v.y, x: v.x + (L0 * v.s - (1080 * h) / 706) / 2 }, X = v.x - 60 + (L0 * v.s + 120) * p, k = Math.max(0, Math.min(5, (t - VISITE) / PAS)), n = Math.floor(k), y = RAIL[n] + (RAIL[Math.min(5, n + 1)] - RAIL[n]) * doux(k - n, 0.25, 1), g = va(t, VISITE - 7, 7) * (1 - doux(t, F.gardez - 13, F.gardez - 8)), trait = borne(p * 12) * borne((1 - p) * 12), feu = borne((t - VISITE + 2) / 3) * (1 - borne((t - F.gardez + 14) / 4));
+  return <><div style={{ position: "absolute", inset: 0, clipPath: `inset(0 0 0 ${X}px)` }}>{p < 1 && dessous}</div><div style={{ position: "absolute", inset: 0, clipPath: `inset(0 ${1280 - X}px 0 0)` }}><Fenetre nom="groupe-tous" {...w}>{feu > 0 && <i style={{ position: "absolute", left: 9.5, top: y - 16, width: 174, height: 32, borderRadius: 6, background: "#fde0d0", mixBlendMode: "multiply", opacity: feu }} />}</Fenetre></div>
+    {trait > 0 && <i style={{ position: "absolute", left: X - 2, top: v.y - 9, width: 4, height: h + 18, borderRadius: 2, background: "#f37433", opacity: trait }} />}
+    <Guide x={w.x - 3} y={w.y + y * w.s} k={0.72 * g} /></>;
+};
 
 /* ── Omega à côté du logiciel : l'onglet s'ouvre en fenêtre, puis le courriel ── */
 const OUVRE = F.cote + 15, TOMBE = F.arrive - 5, CHARGE = F.arrive + 8, COUR: V = { x: 802.5, y: 184, s: 1.47 };
@@ -171,12 +181,14 @@ const Curseurs: React.FC<{ t: number }> = ({ t }) => {
 
 export const Scene: React.FC = () => {
   const t = useI(); if (t < 0) return null;
-  return <><Bureau t={t} /><LeLogiciel t={t} />{t < F.lit && <LeGuide t={t} />}<Garde t={t} /><LaBarre t={t} />
+  return <><Bureau t={t} /><Remplace t={t} dessous={<LeLogiciel t={t} />} />{t < F.lit && <LeGuide t={t} />}<Garde t={t} /><LaBarre t={t} />
     <ACote t={t} /><Lecture t={t} /><Accord t={t} /><Comparaison t={t} />{t < PASSE + 12 && <LePapier t={t} />}{t >= PASSE - 1 && t < PASSE + 12 && <Comparaison t={t} />}<Courrier t={t} /><Fils t={t} />
     <LeGuideSous t={t} /><Repli t={t} /><LeGuideSur t={t} />
     <Dit de={2} a={F.coeur} mots={[["Ce", 0], ["logiciel", 2], ["a", 6, 1], ["quatorze", 8, 1], ["ans.", 11, 1]]} />
-    <Dit de={F.coeur + 1} a={F.gardez} mots={[["Alice", 0], ["le", 2], ["connaît", 4], ["par", 8, 1], ["cœur.", 10, 1]]} />
-    <Dit de={F.gardez + 1} a={F.cote - 4} mots={[["Gardez-le.", 0, 1]]} t={72} y={118} />
+    <Dit de={F.coeur + 1} a={F.remplace} mots={[["Alice", 0], ["le", 2], ["connaît", 4], ["par", 8, 1], ["cœur.", 10, 1]]} />
+    <Dit de={F.remplace + 1} a={F.gardez - 2} mots={[["Omega", 0], ["peut", 2.4], ["le", 4.4, 1], ["remplacer.", 6, 1]]} />
+    <Dit de={F.gardez + 1} a={F.gardez + 30} mots={[["Elle", 0], ["préfère", 1.6], ["le", 3.4], ["garder\u00a0?", 5]]} t={56} y={118} />
+    <Dit de={F.gardez + 30} a={F.cote - 4} mots={[["C’est", 0, 1], ["possible.", 2.4, 1]]} t={72} y={118} />
     <Dit de={F.cote + 1} a={F.arrive} mots={[["Omega", 0], ["s’installe", 2.4], ["à", 7, 1], ["côté.", 9, 1]]} />
     <Dit de={F.arrive + 1} a={F.recopie} mots={[["Une", 0], ["facture", 2], ["arrive.", 5, 1]]} />
     <Dit de={F.recopie + 1} a={F.lit} mots={[["D’habitude,", 0], ["Alice", 5], ["la", 8, 1], ["recopie.", 10, 1]]} />
@@ -198,6 +210,6 @@ const Dessus: React.FC = () => <Curseurs t={useI()} />;
 
 export const Garder: React.FC = () => <Clair.Provider value={true}><Depart.Provider value={-RETARD}><AbsoluteFill style={{ background: "#fff" }}>
   <PlanI de={0} a={F.logo}><Scene /></PlanI>
-  <Horloge i={(t) => (t < F.appel ? t - F.logo + 1396 : 1490 + Math.min(44, t - F.appel))}><Promesse lignes={[[["Gardez", 1416.6], ["votre", 1423.4]], [["logiciel.", 1432]]]} /><Appel /></Horloge>
+  <Horloge i={(t) => (t < F.appel ? t - F.logo + 1396 : 1490 + Math.min(44, t - F.appel))}><Promesse lignes={[[["Remplacez", 1416.6], ["votre", 1421.4], ["logiciel,", 1425]], [["ou", 1432], ["gardez-le.", 1435]]]} /><Appel /></Horloge>
   <PlanI de={0} a={F.fin + 1} fond="transparent"><Dessus /></PlanI>
 </AbsoluteFill></Depart.Provider></Clair.Provider>;
