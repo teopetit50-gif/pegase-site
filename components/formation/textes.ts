@@ -39,8 +39,8 @@
    LES VIDÉOS PAR RÔLE. Chaque geste a son extrait muet, en boucle
    (public/formation/gestes/<id>.mp4 et .jpg, en anglais dans gestes/en),
    fabriqué par le même atelier que le film avec des données d'exemple :
-   un écran par geste, la caméra s'approche, la main agit, le résultat
-   se lit. Le jour où une vidéo est tournée, remplacer le fichier du
+   un écran par geste, dans le vrai tableau de bord d'Omega (celui de la
+   page d'accueil), la main agit, le résultat se lit. Le jour où une vidéo est tournée, remplacer le fichier du
    geste : rien d'autre ne change.
    ══════════════════════════════════════════════════════════════════════ */
 

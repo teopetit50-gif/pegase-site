@@ -13,11 +13,12 @@ Refait le 23/12/2026. Teo : « les vidéos de présentation ne sont pas assez bi
   puis elle s'arrête pour laisser lire.
 - Un objet devient le suivant : le paysage est la première vidéo, la vidéo des relances devient le logiciel,
   les relances partent du logiciel vers la porte des envois.
-- Dessin fin : du texte, des filets, le symbole. Pas d'icône, pas de tuile de couleur, pas d'étiquette, pas de texte en dégradé.
+- **Les écrans sont ceux du vrai tableau de bord d'Omega**, celui de la page d'accueil, jamais une fenêtre inventée (voir plus bas).
+- En dehors des écrans, le dessin reste fin : du texte, des filets, le symbole.
 - Une lumière (le soir violet et orange), un accent orange `#ee5a1c`, le bleu du site sur ce qui est choisi.
 - Une phrase à la fois, toujours au même endroit, quatre mots par seconde au plus. Moins d'une minute.
 - Chaque geste a son écran à lui : pas dix-huit fois la même liste.
-- Aucune durée de vidéo, aucun prix, aucun vrai nom de client, « Données d'exemple » dans le menu.
+- Aucune durée de vidéo, aucun prix, aucun vrai nom de client, « Données d'exemple » sous chaque titre.
 
 ## Le film (38,4 s)
 
@@ -71,16 +72,25 @@ en 5 sous-images (16 pendant les grands trajets de caméra), puis moyennées. De
 - Google Sans : la police du site (OFL). Symbole : le nôtre. Son : entièrement synthétisé, aucun échantillon.
 - Rien n'est copié d'un film ou d'un site tiers.
 
+## Le tableau de bord (Teo, 23/12/2026 : « pourquoi le dashboard n'est pas celui d'Omega ? »)
+
+Les premières versions montraient une fenêtre simplifiée. Les dix-sept écrans d'ordinateur reprennent maintenant pièce par pièce
+`components/accueil-sx/gen/SxPlateforme.tsx` et `SxFiche.tsx` : menu Holding Laurent, recherche ⌘K, pastille bleue, fil d'Ariane,
+équipe en ligne, Partager, « Demander à l'IA » au bord de feu, onglets, en-têtes à icône, filets de colonnes, bandeau
+« Résumé de l'IA », tuiles noires. Le téléphone reprend celui de l'accueil. **Si le tableau de bord du site change, changer
+`src/gestes/cadre.tsx` et refaire les vidéos.**
+
+- `cadre.tsx` : `Fenetre` (menu, barre, titre, onglets), `Tableau` et `Rang`, `Bande` (le résumé), `CadreIA`, `Tuile`, `Pastille`, `Pilier`.
+- `icones.ts` : les icônes Solar, relevées telles quelles sur la page d'accueil.
+- Un écran, un geste : autour du geste, seulement ce qu'il faut pour le comprendre.
+
 ## Proportions (Teo, 23/12/2026 : « c'est trop zoomé par rapport à la vidéo », puis « encore trop grossier et zoomé »)
 
-Reculer la caméra ne suffisait pas : c'est le dessin qui était trop gros. Les dix-huit écrans sont donc dessinés **aux vraies
-dimensions d'une application**, celles du tableau de bord de la page d'accueil, puis agrandis d'un seul coup de `Z` (1,36).
-
-- Une fenêtre de 930 × 530 : menu de 164, bandeau de 62, texte de 13,5 px, étiquettes de 11,5 à 12, lignes de 42, filets de 1 px,
-  boutons de 36 (`src/gestes/cadre.tsx`). À l'écran : 79 % de la largeur, texte à 1,1 % de la largeur du cadre.
+- La fenêtre fait 982 × 578 aux vraies dimensions de l'application (texte de 12 à 14 px, filets de 1 px), puis tout est
+  agrandi d'un seul coup de `Z` (1,3). À l'écran : 80 % de la largeur.
 - La fenêtre et le téléphone tiennent **toujours en entier** dans le cadre, avec du ciel tout autour.
 - La caméra ne s'approche jamais dans un extrait : seul le geste bouge. Dans le film, elle va d'une vidéo à l'autre.
-- De vraies tables : `Tete` pour les colonnes, `Rang` pour les lignes. Cinq à sept lignes, pas plus de cinq colonnes.
 - Dans le film, les phrases font 60 à 80 px sur 1080 de haut, pas davantage.
 - La souris contourne les gros montants : passée dessus, son flou les rend illisibles sur une image arrêtée.
+- Un objet qui se transforme cache ce qu'il recouvre : jamais deux textes l'un sur l'autre, même au retour de la boucle.
 - `outils/rendu-total.sh` refait tout (36 extraits puis les deux films) à partir du paquet figé `build-rendu/`.

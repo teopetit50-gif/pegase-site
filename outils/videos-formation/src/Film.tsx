@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { A, Bascule, Boite, borne, C, camera, Coche, E, Filet, melange, mesure, mix, Monde, OMBRE_FEUILLE, Paysage, Phrase, Polices, POLICE, pr, Souris, SYMBOLE, Trajet, Tx, useT, Vue } from "./base";
-import { FH, Reel, useEuro, useL, Z } from "./gestes/cadre";
+import { CY, Reel, useEuro, useL, Z } from "./gestes/cadre";
 import { GESTES, RELANCES, RELANCES_Y } from "./gestes/tous";
 
 /* Un seul long plan. Toutes les vidéos sont posées dans un même monde ; la caméra y voyage.
@@ -79,7 +79,7 @@ const Porte: React.FC<{ t: number; ouv: number; o: number; d: (a: string, b: str
   return <><div style={{ opacity: o }}><Tx x={GX} y={RY - 204} t={19} g={500} a="c" ch={-0.02}>{d("Envois aux clients", "Sending to customers")}</Tx><Bascule x={GX} y={RY - 158} k={0.62} u={ouv} c={C.accent} />
     <Boite x={GX - 1.25} y={RY - 120} w={2.5} h={mix(340, 0, pr(t, T.ouvre + 0.05, T.ouvre + 0.55, E.milieu))} r={2} fond={C.encre} />
     {RELANCES.map(([n], i) => <React.Fragment key={n}><Tx x={GX + 424} y={y0 + i * pas} t={19} g={500} ch={-0.02} c={melange("#a3a69f", C.encre, pr(t, T.ouvre + 0.95 + i * 0.13, T.ouvre + 1.3 + i * 0.13))}>{n}</Tx></React.Fragment>)}</div>
-    {RELANCES.map(([, , m], i) => { const a = T.part + i * 0.07, p = pr(t, a, a + 0.95, E.voyage), b = T.ouvre + 0.32 + i * 0.13, q = pr(t, b, b + 0.8, E.voyage), y = y0 + i * pas, yd = RY + (RELANCES_Y(i) - FH / 2) * Z, x = mix(mix(RX + 260, GX - 40 - w, p), GX + 84, q);
+    {RELANCES.map(([, , m], i) => { const a = T.part + i * 0.07, p = pr(t, a, a + 0.95, E.voyage), b = T.ouvre + 0.32 + i * 0.13, q = pr(t, b, b + 0.8, E.voyage), y = y0 + i * pas, yd = RY + (RELANCES_Y(i) - CY) * Z, x = mix(mix(RX + 260, GX - 40 - w, p), GX + 84, q);
       return <Boite key={i} x={x} y={mix(yd, y, p) - h / 2} w={w} h={h} r={12} ombre={OMBRE_FEUILLE} o={o}><Tx x={20} y={h / 2} t={18} c={C.gris} ch={-0.015}>{d("Relance", "Reminder")}</Tx><Tx x={mix(w - 20, w - 50, q)} y={h / 2} t={18} g={500} a="d" ch={-0.02}>{eu(m)}</Tx><Coche x={w - 29} y={h / 2} t={19} u={pr(t, b + 0.65, b + 1.0, E.lin)} /></Boite>; })}</>;
 };
 
