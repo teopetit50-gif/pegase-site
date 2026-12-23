@@ -159,6 +159,9 @@ const nextConfig: NextConfig = {
       { source: "/:espace(espace|espace2)/lorani/:page*", destination: "/metiers/architectes", permanent: false },
       { source: "/:espace(espace|espace2)/:logiciel(tamila|tavaro|tiroma|varelo)/:page*", destination: "/metiers", permanent: false },
       { source: "/espace2/formation/:logiciel(daliro|tamila|lorani|tavaro|tiroma|varelo)", destination: "/espace2/formation", permanent: false },
+      /* même jour, « Oui, ferme-les » : la démo de tableau de bord d'un groupe
+         (octobre, écran Varelo), que plus aucune page ne propose. */
+      { source: "/espace3/:page*", destination: "/metiers", permanent: false },
       /* 30/07 : /articles devient /blog (reproduction de la référence
          blog.ocoya.com, liste + articles). Slugs inchangés. */
       /* 01/08 : /offres/moteurs n'a jamais existé mais circulait — 404 sèche. */

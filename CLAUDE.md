@@ -45,8 +45,8 @@ Pro, et Teo ne veut aucun geste à la main. Le 12/12/2026, Teo a fait
 retirer les six sites dédiés (daliro, lorani, tamila, tiroma, tavaro,
 varelo) : « On a un seul et même site. » Il ne reste qu'un projet Vercel,
 `pegase-site2`, qui sert omegaai.fr. Le 23/12/2026, Teo a aussi fait fermer
-les six logiciels (`/espace2/<logiciel>`) et les pages `/secteurs` : « Oui,
-ferme tout. » Ils redirigent vers `/metiers` (`next.config.ts`) ; le code
+les six logiciels (`/espace2/<logiciel>`), les pages `/secteurs` et la démo
+de groupe `/espace3` : « Oui, ferme tout. » Ils redirigent vers `/metiers` (`next.config.ts`) ; le code
 reste dans le dépôt. Ne pas les rouvrir sans sa demande.
 
 - **Vercel n'écoute plus les pushs** : `vercel.json` porte
