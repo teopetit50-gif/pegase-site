@@ -1,0 +1,323 @@
+/* ══════════════════════════════════════════════════════════════════════
+   LA VERSION TÉLÉPHONE, UNE SEULE RÈGLE POUR TOUT LE SITE — 23/12/2026
+
+   Teo, le 23/12 : « regarde comment scale.com fait pour avoir une version
+   mobile propre, et dis-moi pourquoi nous c'est pas encore ça », puis
+   « corrige tout ». Relevé à 390 px, chez eux puis chez nous :
+
+                              scale.com        omegaai.fr avant
+     bandes sur les côtés     aucune           rayées, 26 px de chaque côté
+     marge du texte           24 px partout    de 12 à 53 px selon la page
+     grand titre              36 px            40 px, jusqu'à 7 lignes
+     titre de section         28 px            32 px
+     bouton principal         un dessin        neuf dessins
+     accueil                  12 écrans        23 écrans
+
+   La cause était la même partout : chaque page vient d'un modèle dessiné
+   pour l'ordinateur, puis serrée. Ici, une feuille chargée en dernier
+   décide pour toutes les pages, sous 768 px seulement. L'ordinateur n'est
+   pas touché. Pour revenir en arrière : retirer son import de
+   app/layout.tsx.
+
+   Les `!important` sont voulus : la feuille de chaque page se charge après
+   celle-ci, et beaucoup de tailles viennent de classes utilitaires.
+
+   Sommaire : 1 la barre · 2 le cadre · 3 les titres · 4 les boutons ·
+   5 les rangées qui glissent · 6 l'accueil · 7 le pied · 8 page par page.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. La barre du haut : le bouton y reste (Header.tsx, SxNav.tsx) ───── */
+.barre-appel { display: none; }
+@media (max-width: 1279.98px) {
+  .barre-appel {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    margin-left: auto;
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid rgb(0 0 0 / 0.1);
+    border-radius: 10px;
+    background: #fff;
+    color: #121212;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1;
+    white-space: nowrap;
+    pointer-events: auto;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .barre-appel:active { transform: scale(0.97); }
+  .barre-appel:focus-visible { outline: 2px solid #121212; outline-offset: 2px; }
+  .sx-navbar > .barre-appel + button { margin-left: 8px; }
+}
+
+@media (max-width: 767px) {
+  .ch-barre-rangee, .sx-navbar { padding-inline: 24px !important; }
+
+  /* ── 2. Le cadre : plus de bandes rayées, 24 px de marge ──────────────
+     Les blocs vont d'un bord à l'autre (leurs filets aussi) ; c'est le
+     texte, à l'intérieur, qui prend la marge. */
+  [aria-hidden="true"][class*="inset-y-0"][class*="max-w-[1920px]"] { display: none !important; }
+  .charte .ch-section { padding-inline: 0 !important; }
+  .sx [class*="px-[32px]"][class*="ipad:px-[52px]"] { padding-inline: 0 !important; }
+  .charte :is(.ch-intro, .ch-contenu, .ch-appel, .ch-faq-item,
+    .ia-onglets, .ia-savoirs > li:nth-child(n), .ia-signaux, .ia-ligne, .ia-jour > div,
+    .fo-reflexe-pas li, .fo-programme, .fo-etapes-corps, .fo-etapes-but, .fo-lecons-tete,
+    .cy-connexion, .cy-couches-texte button, .cy-ecrit li,
+    .ct-ecrire, .ct-directement-tete, .ct-voie, .vc-temps, .vc-rangee,
+    .it-cellule, .it-fiche, .of-cellule, .of-duo__texte, .of-scinde__texte, .of-rangee__tete, .of-citation__texte,
+    .rdv-corps-form, .sm-cellule, .sm-outils, .sm-citation__texte, .sm-regle__texte,
+    .tf-prix-col, .tf-tier > *, .tf-cote) { padding-inline: 24px !important; }
+
+  /* ── 3. Les titres : 36 px en haut de page, 28 px ensuite ───────────── */
+  h1:not(.v2 *, .sr-only) { font-size: 36px !important; line-height: 1.08 !important; }
+  h2:not(.v2 *, .sr-only, .section-label, .text-small, .text-stone-500, .bc-titre, .r-h4, .leg-titre, .tf-prix-panneau *) {
+    font-size: 28px !important;
+    line-height: 1.12 !important;
+  }
+  .ch-appel h2.ch-titre, .cta-band h2 { font-size: 32px !important; line-height: 1.1 !important; }
+  h2[class*="whitespace-nowrap"]:not(.v2 *) { white-space: normal !important; }
+
+  /* ── 4. Les boutons ───────────────────────────────────────────────────
+     « Réserver un appel » a le dessin du bouton blanc de la charte (Teo,
+     25/11 : « le bouton gris, mets-le comme le blanc, partout »), et il
+     vient après le texte qui le présente, jamais avant. */
+  a[href*="/reserver-un-audit"]:is(.ch-btn, .vd-cta, .o-btn, .scb-tout, .grp-mini,
+    .inline-flex.justify-center, .inline-flex.uppercase, .inline-block.text-center):not(.v2 *, header *, footer *, nav *) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    padding: 0 20px !important;
+    border: 1px solid rgb(0 0 0 / 0.1) !important;
+    border-radius: 10px !important;
+    background: #fff !important;
+    color: #121212 !important;
+    font-family: inherit !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+    text-decoration: none !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+  }
+  .charte .ch-intro--cote:has(.ch-actions) { display: flex !important; flex-direction: column; align-items: flex-start; gap: 0 !important; }
+  .charte .ch-intro--cote:has(.ch-actions) > div { display: contents; }
+  .charte .ch-intro--cote:has(.ch-actions) .ch-chapo { order: 1; margin-top: 16px !important; }
+  .charte .ch-intro--cote:has(.ch-actions) .ch-actions { order: 2; margin-top: 24px !important; }
+
+  /* ── 5. Les rangées qui glissent ──────────────────────────────────────
+     Des cartes de même rang ne s'empilent plus : elles se suivent de côté,
+     calées une par une, et le bord de la suivante dépasse. Rien n'est
+     retiré de la page. */
+  :is(
+    .sx .ft-grid, .sx .sec-grid, .sx .ib-bento,
+    .p-gestion #offre > .grid,
+    .p-garder #point-de-depart .grid.gap-10, .p-garder #situations .grid.gap-6, .p-garder #outils .grid.gap-10,
+    .p-mesure .grid.max-w-5xl.gap-4,
+    .m-page .grid:has(> .m21-carte),
+    .ia-signaux > ul, .ia-pile,
+    .fo .ch-grille, .it-page .ch-grille,
+    .p-offres .grid.xl\:grid-cols-4
+  ) {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: stretch;
+    gap: 12px !important;
+    margin-inline: 0 !important;
+    padding: 24px 24px 0 !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 24px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  :is(
+    .sx .ft-grid, .sx .sec-grid, .sx .ib-bento,
+    .p-gestion #offre > .grid,
+    .p-garder #point-de-depart .grid.gap-10, .p-garder #situations .grid.gap-6, .p-garder #outils .grid.gap-10,
+    .p-mesure .grid.max-w-5xl.gap-4,
+    .m-page .grid:has(> .m21-carte),
+    .ia-signaux > ul, .ia-pile,
+    .fo .ch-grille, .it-page .ch-grille,
+    .p-offres .grid.xl\:grid-cols-4
+  )::-webkit-scrollbar { display: none; }
+  :is(
+    .sx .ft-grid, .sx .sec-grid, .sx .ib-bento,
+    .p-gestion #offre > .grid,
+    .p-garder #point-de-depart .grid.gap-10, .p-garder #situations .grid.gap-6, .p-garder #outils .grid.gap-10,
+    .p-mesure .grid.max-w-5xl.gap-4,
+    .m-page .grid:has(> .m21-carte),
+    .ia-signaux > ul, .ia-pile,
+    .fo .ch-grille, .it-page .ch-grille,
+    .p-offres .grid.xl\:grid-cols-4
+  ) > * {
+    flex: 0 0 calc(100% - 20px) !important;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  /* ── 6. L'accueil ─────────────────────────────────────────────────────
+     De 23 écrans de téléphone à une douzaine. */
+  /* le premier écran finit au bas de la fenêtre, barre comprise */
+  .sx main.min-h-dvh { min-height: calc(100dvh - 64px) !important; }
+  .sx main [class*="min-h-[583px]"] { min-height: 460px !important; }
+  .sx main [class*="mx-[32px]"] { margin-inline: 0 !important; }
+  .sx main [class*="left-[32px]"] { left: 0 !important; right: 0 !important; }
+  .sx main .px-\[30px\] { padding-inline: 24px !important; }
+  .sx main p.px-\[14px\] { padding-inline: 0 !important; }
+  .sx main .ft-eyebrow:has(> b:only-child) { padding-inline: 4px !important; }
+  .sx section > .rounded-\[20px\] { width: calc(100% - 48px) !important; }
+
+  .sx .platform-intro { padding-inline: 24px !important; }
+  .sx .platform-intro a.inline-flex { margin-left: -16px; }
+
+  /* cinq maquettes : une à la fois, sous leurs onglets */
+  .sx .platform-nav { position: static !important; padding: 10px 24px !important; scrollbar-width: none; scroll-padding-inline: 24px; }
+  .sx .platform-nav::-webkit-scrollbar { display: none; }
+  .sx .platform-stack {
+    display: flex !important;
+    align-items: stretch;
+    padding-bottom: 0 !important;
+    border-left: 0 !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .sx .platform-stack::-webkit-scrollbar { display: none; }
+  .sx .platform-scroll-anchor { position: absolute !important; }
+  .sx .platform-panel {
+    position: relative !important;
+    top: auto !important;
+    display: flex !important;
+    flex: 0 0 calc(100% - 28px);
+    flex-direction: column;
+    min-width: 0;
+    scroll-snap-align: start;
+    border-right: 1px solid var(--platform-line);
+  }
+  .sx .platform-panel:last-child { border-right: 0; }
+  .sx .platform-panel-copy { min-height: 132px !important; padding: 24px 24px 22px !important; border-top: 0 !important; }
+  .sx .platform-panel > .platform-illustration { flex: 1; align-items: flex-start !important; padding: 24px 12px 28px !important; }
+
+  /* la fiche client : le haut suffit, le bas s'efface */
+  .sx .sb-stage { padding: 24px 24px 0 !important; }
+  .sx .sb-stage::before, .sx .sb-stage::after, .sx .sb-stage-guide { display: none !important; }
+  .sx .sb-visual {
+    max-height: 560px;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(#000 80%, transparent);
+    mask-image: linear-gradient(#000 80%, transparent);
+  }
+  .sx .sb-benefits li { padding: 20px 24px !important; gap: 10px !important; }
+  .sx .sb-benefits p { max-width: none !important; }
+
+  /* les agents : une carte, un lien */
+  .sx :is(.ft-card, .sec-card) { padding: 0 !important; border: 0 !important; }
+  .sx :is(.ft-copy, .ft-actions) { padding-inline: 0 !important; }
+  .sx .ft-card .ft-actions > :is(.ft-link, .ft-tools) { display: none !important; }
+  .sx .ft-card .ft-actions { margin-top: auto !important; padding-top: 18px; }
+  .sx .ft-chip { display: inline-flex !important; align-items: center; justify-content: center; height: 40px !important; }
+  .sx .ft-section, .sx .sec-section { padding-bottom: 40px; }
+
+  /* la marque : les sociétés en ligne, l'écran du téléphone juste dessous */
+  .sx .wl-card.is-kit { padding: 24px 24px 32px !important; }
+  .sx .wl-card.is-kit .ft-copy { padding-inline: 0 !important; }
+  .sx .wl-kit-brands { flex-direction: row !important; overflow-x: auto; scrollbar-width: none; gap: 6px !important; }
+  .sx .wl-kit-brands::-webkit-scrollbar { display: none; }
+  .sx .wl-kit-brand { flex: 0 0 auto !important; width: auto !important; }
+  .sx .wl-kit { width: 100%; min-width: 0; }
+  .sx .wl-card.is-kit .ft-stage { padding: 20px 16px 0 !important; overflow: hidden; }
+  .sx .wl-card.is-kit .wl-preview { height: 330px; align-items: flex-start !important; overflow: hidden; }
+  .sx .wl-card:not(.is-kit) { padding: 8px 0 40px !important; border-top: 1px solid var(--platform-line); }
+
+  .sx .ts-quote { gap: 24px !important; padding: 28px 24px !important; }
+  .sx .faq-item { padding-inline: 24px !important; }
+  .sx .faq-intro { padding-bottom: 28px !important; }
+  .sx .cta-band { padding-inline: 24px !important; }
+
+  /* ── 7. Le pied : deux colonnes au lieu d'une ─────────────────────────
+     Mêmes liens ; ils passent de 12 à 14 px et s'espacent pour le doigt. */
+  :is(.ch-pied, .sgf) [class*="px-[32px]"] { padding-inline: 0 !important; }
+  :is(.ch-pied, .sgf) .grid.grid-cols-1 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
+  :is(.ch-pied, .sgf) .grid.grid-cols-1 > div { border: 0 !important; padding-inline: 12px 0; }
+  :is(.ch-pied, .sgf) .grid.grid-cols-1 > div:nth-child(even) { border-left: 1px solid rgb(255 255 255 / 0.1) !important; padding-inline: 0; }
+  :is(.ch-pied, .sgf) .grid.grid-cols-1 > div:nth-child(n + 3) { border-top: 1px solid rgb(255 255 255 / 0.1) !important; }
+  :is(.ch-pied, .sgf) .grid.grid-cols-1 > div > span[data-gutter-guide] { display: none !important; }
+  :is(.ch-pied, .sgf) .grid.grid-cols-1 ul { gap: 0 !important; }
+  :is(.ch-pied, .sgf) .grid.grid-cols-1 li a { display: block; padding-block: 6px; font-size: 14px; line-height: 1.3; opacity: 0.65; }
+  :is(.ch-pied, .sgf) .grid.grid-cols-1 .pb-8 { padding-bottom: 20px !important; }
+
+  /* ── 8. Page par page ─────────────────────────────────────────────────
+     Les rangées posées dans un bloc qui a déjà sa marge de 24 px en
+     ressortent, pour courir d'un bord à l'autre de l'écran. */
+  :is(
+    .p-garder #point-de-depart .grid.gap-10, .p-garder #situations .grid.gap-6, .p-garder #outils .grid.gap-10,
+    .p-mesure .grid.max-w-5xl.gap-4, .ia-signaux > ul, .ia-pile, .p-offres .grid.xl\:grid-cols-4
+  ) { margin-inline: -24px !important; padding-top: 0 !important; }
+
+  /* /gestion : la trame du bureau (filets de côté, bandes hachurées, losanges)
+     mangeait 41 px de chaque bord. Il en reste un filet entre deux sections. */
+  .p-gestion section.border-x { grid-column: full !important; border-inline: 0 !important; }
+  .p-gestion .ge-repere { display: none !important; }
+  .p-gestion .ge-hachure { height: 1px !important; border: 0 !important; background: #e7e5e4 !important; }
+  .p-gestion .relative[aria-hidden="true"]:has(> .h-px):has(+ [aria-hidden="true"] > .ge-hachure),
+  .p-gestion .relative[aria-hidden="true"]:has(> .ge-hachure) + .relative[aria-hidden="true"]:has(> .h-px) { display: none !important; }
+  .p-gestion section :is(.px-4.py-8, .px-4.pt-8, .px-4.py-6, .px-8.py-8, .px-6.py-8, .px-6.py-10, .p-8, .px-4.pt-6) { padding-inline: 24px !important; }
+  .p-gestion #modules .p-2 { padding: 40px 24px 32px !important; }
+  .p-gestion #modules :is(.px-2.pt-4, .px-6.py-6, .px-4.pb-6) { padding-inline: 0 !important; }
+  .p-gestion #demarrage ul > li > .p-6 { padding: 20px 24px !important; }
+  .p-gestion #questions :is(button, .px-4.pb-6) { padding-inline: 24px !important; border-radius: 0 !important; }
+  .p-gestion #offre > .grid { gap: 0 !important; padding: 0 !important; background: #fff !important; scroll-padding-inline: 0; }
+  .p-gestion #offre > .grid > * { flex-basis: calc(100% - 28px) !important; border-right: 1px solid #e7e5e4; }
+  .p-gestion #offre > .grid > .hidden { display: none !important; }
+
+  /* /garder-ou-remplacer : 16 px partout, neuf cartes empilées */
+  .p-garder :is(.max-w-7xl, .max-w-\[1500px\]) { padding-inline: 24px !important; }
+  .p-garder #situations .grid.gap-6 > * > .aspect-\[3\/4\] { aspect-ratio: 4 / 5 !important; }
+  .p-garder #engagements article { flex-direction: row !important; gap: 16px !important; padding: 18px 0 !important; border-right: 0 !important; }
+  .p-garder #engagements .grid.rounded-md { border: 0 !important; border-radius: 0 !important; }
+  .p-garder #engagements article:last-child { border-bottom: 0 !important; }
+
+  /* /sur-mesure : les bandes hachurées se réduisent à un filet, la courbe
+     passe sous les chiffres au lieu de les traverser, les trois offres se
+     suivent de côté. La fiche du haut montre moins de lignes, mais on les lit :
+     à 0,72 elles tombaient à 8 px. */
+  .p-mesure [aria-hidden="true"].h-10.border-y { height: 1px !important; border-bottom: 0 !important; background: none !important; }
+  .p-mesure section > .mt-12.px-4 { zoom: 0.86 !important; padding-inline: 28px !important; }
+  .p-mesure .relative.overflow-hidden:has(> svg > path) > svg { top: auto !important; height: 150px !important; }
+  .p-mesure .relative.overflow-hidden:has(> svg > path) .pb-72 { padding-bottom: 170px !important; }
+
+  /* /vos-donnees */
+  .vd .vd-wrap { padding-inline: 24px !important; }
+  .vd main > .px-4.pb-12 { padding-inline: 24px !important; }
+  .vd h1 br.br-titre:first-of-type { display: none; }
+  .vd .vd-tbl { min-width: 0 !important; display: block; }
+  .vd .vd-tbl thead { display: none; }
+  .vd .vd-tbl :is(tbody, tr, td) { display: block; width: 100% !important; }
+  .vd .vd-tbl tr { padding: 18px 0; }
+  .vd .vd-tbl td { padding: 0 !important; border: 0 !important; background: none !important; }
+  .vd .vd-tbl td + td { padding: 12px 0 0 20px !important; }
+  .vd .vd-tbl tbody tr { border-top: 1px solid rgb(0 0 0 / 0.08); background: none !important; }
+  .vd .vd-tbl tbody tr:first-child { border-top: 0; }
+  .vd .vd-stats .vd-chiffre { font-size: 24px !important; }
+  .vd .vd-stats > * { padding-inline: 12px !important; min-width: 0; }
+
+  /* /metiers : les dix-neuf modules se lisent en liste, l'icône à gauche */
+  .m-page .ch-bloc > :is(.m-selecteur, .grid, .mx-auto.max-w-\[720px\], .relative) { padding-inline: 24px !important; }
+  .m-page .m-scene-ecran { padding-inline: 24px !important; }
+  .m-page .grid:has(> .rounded-2xl) { gap: 0 !important; padding-block: 8px !important; }
+  .m-page .grid > .rounded-2xl { flex-direction: row !important; align-items: flex-start; gap: 14px !important; padding: 16px 0 !important; border-width: 0 0 1px !important; border-radius: 0 !important; }
+  .m-page .grid > .rounded-2xl:last-child { border-bottom: 0 !important; }
+  .m-page .grid > .rounded-2xl > .size-10 { flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px; }
+  .m-page .grid > .rounded-2xl p { margin-top: 3px !important; }
+}

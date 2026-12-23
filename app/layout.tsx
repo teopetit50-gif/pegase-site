@@ -9,6 +9,7 @@ import "./globals.css";
 import "./polices.css";
 import "./echelle-mobile.css";
 import "./finition-texte.css";
+import "./telephone.css";
 import { languePage } from "@/lib/langue-page";
 import { SITE_NOM, SITE_URL } from "@/lib/site";
 

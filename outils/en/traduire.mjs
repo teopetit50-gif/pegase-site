@@ -261,7 +261,10 @@ function analyser(f) {
       /* un lien bâti en gabarit : `/blog/${slug}`, `/contact?sujet=${s}#ecrire`.
          Si la route est traduite, on glisse « /en » devant, sans toucher au reste. */
       const tete = n.head.text;
-      if (tete.startsWith("/") && !tete.startsWith("/en/") && !tete.startsWith("/_next") && !dansAppelExclu(n)) {
+      /* 23/12/2026 — l'adresse d'un fichier (`/modeles/${slug}.jpg`) n'est pas
+         une page : le « /en » devant cassait les 233 images de /en/modeles. */
+      const fichier = /\.(jpe?g|png|webp|avif|svg|gif|mp4|webm|vtt|pdf|json)$/i.test(n.templateSpans.at(-1)?.literal.text ?? "");
+      if (tete.startsWith("/") && !fichier && !tete.startsWith("/en/") && !tete.startsWith("/_next") && !dansAppelExclu(n)) {
         const l = lienEn(tete, false) || lienEn(tete + "x", false);
         if (l && l.startsWith("/en")) {
           const debut = n.head.getStart(sf) + 1;
