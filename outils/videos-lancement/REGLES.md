@@ -82,7 +82,7 @@ Musique originale (`outils/son.py`, modèle `outils/son-travail.json`), jamais c
 4. Recommencer jusqu'à ne plus rien trouver.
 5. **Rendu final à `--scale=2`, réduit ensuite en 1920 × 1080**, 60 images par seconde : c'est ce qui rend les textes et les mouvements lisses. Le découper en trois morceaux lancés ensemble.
 6. **Avant le montage, `outils/trous.py`** : rendu final contre brouillon. Le rendu en grand perd parfois des morceaux d'image sans prévenir (vu : deux images blanches au milieu d'un plan). Refaire seulement les images signalées.
-7. **Ombre d'une grande fenêtre** : en grand, le navigateur coupe net une ombre CSS très floue. La calculer en image avec `outils/ombres.py` (composants `Ombre` et `Posee` du film 3, `kit/src/videos/equipes/base.tsx`).
+7. **Ombre d'une grande fenêtre** : en grand, le navigateur coupe net une ombre CSS très floue. `Fenetre` est corrigée (23/12). Pour toute autre grande carte, poser `Ombre` (`kit/src/kit/ombre.tsx`) à la place du `boxShadow` flou ; `outils/ombres.py` fait la même chose en image.
 8. Envoi à Teo depuis la session du film, avec ce qui n'a pas été vérifié (son non écouté, lecture continue non regardée).
 
 ## 8. Ce qui a déjà été refusé, pour ne pas le refaire

@@ -17,7 +17,7 @@ Donc : **on repart du texte.** Aucune image avant un texte qui tient debout. Les
 | Il répond | « Peut-on payer les charges de novembre sans toucher à la réserve ? » La réponse montre les chiffres et le calcul. | accueil |
 | Il grandit avec vous | Utilisateurs illimités, un compte le jour même. Chaque société garde son nom, sa numérotation, son en-tête, et tout se lit sur un écran. | `/tarifs`, accueil |
 | Vous gardez la main | Sous le seuil que vous fixez, il agit. Au-dessus, une personne valide. La comptabilité est toujours validée. Le journal dit qui a validé quoi, et quand. | accueil, `/erx` |
-| Personne n'entre | Double authentification pour tous, un compte par personne, un accès qui se coupe seul, un espace à vous seul, chiffré, à Paris. | `/cybersecurite`, `/vos-donnees` |
+| Personne n'entre | Double authentification pour tous, un compte par personne, un accès qu'on ferme sans toucher aux autres, un espace à vous seul, chiffré, à Paris. | `/cybersecurite`, `/vos-donnees` |
 
 ## Écrire le texte
 
@@ -72,7 +72,7 @@ Une IA travaille dans votre entreprise. / Qui décide ? / Vous. / Il prépare. I
 Écrans : `demande`, `facture-*`, `groupe-tous`.
 
 **10 · « Il a votre mot de passe. »** — *le piratage*
-Quelqu'un a votre mot de passe. / Il le tape. / On lui demande un code. / Il ne l'a pas. / Il s'arrête là. / Un téléphone volé ? L'accès se coupe, les autres restent ouverts. / Vos données sont chiffrées, à Paris, dans un espace à vous seul. / Chaque accès est vérifié. Chaque action est tracée.
+Quelqu'un a votre mot de passe. / Il le tape. / On lui demande un code. / Il ne l'a pas. / Il s'arrête là. / Un téléphone volé ? Vous nous prévenez, nous fermons l'accès. Les autres restent ouverts. / Vos données sont chiffrées, à Paris, dans un espace à vous seul. / Chaque accès est vérifié. Chaque action est tracée.
 Écrans : `fiche` à la fin. La connexion et la liste des accès se dessinent comme sur `/cybersecurite`.
 
 ## Ce qu'on dessine, ce qu'on ne dessine pas
