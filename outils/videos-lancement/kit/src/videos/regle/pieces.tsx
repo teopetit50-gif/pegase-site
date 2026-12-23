@@ -39,10 +39,10 @@ export const Roule: React.FC<{ a: React.ReactNode; b: React.ReactNode; t: number
 
 /* ———————————— Le trop-plein ———————————— */
 export const TEINTES = { vif: "linear-gradient(96deg,#fd6a12,#fb4a10)", clair: "linear-gradient(96deg,#fe9a4e,#fc6a2a)", rouge: "linear-gradient(96deg,#e5330a,#fb5a1c)", pale: "linear-gradient(96deg,#fbb48e,#fd8c58)" };
-export type Onglet = { x: number; y: number; w: number; t?: string; i?: LucideIcon; r?: number; flou?: number; ton?: keyof typeof TEINTES; o?: number; h?: number };
+export type Onglet = { x: number; y: number; w: number; t?: string; i?: LucideIcon; r?: number; flou?: number; ton?: keyof typeof TEINTES; o?: number; h?: number; corps?: number };
 /** Un onglet de zapier 2,9 s : 73 de haut, une pastille blanche, un titre, une croix. */
-export const Onglet: React.FC<Onglet> = ({ x, y, w, t, i: I, r = 0, flou = 0, ton = "vif", o = 1, h = 73 }) => (
-  <div style={{ position: "absolute", left: x, top: y, width: w, height: h, boxSizing: "border-box", borderRadius: h * 0.17, background: TEINTES[ton], transform: `rotate(${r}deg)`, filter: flou ? `blur(${flou}px)` : undefined, opacity: o, display: "flex", alignItems: "center", gap: 16, padding: `0 ${h * 0.3}px`, ...txt, letterSpacing: "-0.02em", fontSize: h * 0.33, fontWeight: 560, color: "#fff", boxShadow: "0 18px 34px rgba(253,93,0,.24)" }}>
+export const Onglet: React.FC<Onglet> = ({ x, y, w, t, i: I, r = 0, flou = 0, ton = "vif", o = 1, h = 73, corps }) => (
+  <div style={{ position: "absolute", left: x, top: y, width: w, height: h, boxSizing: "border-box", borderRadius: h * 0.17, background: TEINTES[ton], transform: `rotate(${r}deg)`, filter: flou ? `blur(${flou}px)` : undefined, opacity: o, display: "flex", alignItems: "center", gap: 16, padding: `0 ${h * 0.3}px`, ...txt, letterSpacing: "-0.02em", fontSize: corps ?? h * 0.33, fontWeight: 560, color: "#fff", boxShadow: "0 18px 34px rgba(253,93,0,.24)" }}>
     {t ? <><span style={{ width: h * 0.46, height: h * 0.46, borderRadius: h, background: "#fff", display: "grid", placeItems: "center", flex: "none" }}>{I ? <I size={h * 0.27} strokeWidth={2.2} color={C.orange} /> : null}</span><span style={{ flex: 1 }}>{t}</span><X size={h * 0.24} strokeWidth={2.2} style={{ opacity: 0.8 }} /></> : null}
   </div>
 );
@@ -57,17 +57,17 @@ export const ToucheNoire: React.FC<{ x: number; y: number; taille: number; r?: n
 /* ———————————— Le champ ———————————— */
 export const CHOIX = ["Commerce de gros et quincaillerie", "BTP", "Architectes"];
 /** Le champ de zapier (5,8 s puis 7,9 s, la caméra dessus). Repère : la phrase et le champ commencent à x = 342, le champ à y = 421. */
-export const Champ: React.FC<{ s: number; x: number; y: number; saisie: string; bouton?: number; curseur?: boolean; flou?: number }> = ({ s, x, y, saisie, bouton = 0, curseur, flou = 0 }) => (
+export const Champ: React.FC<{ s: number; x: number; y: number; saisie: string; bouton?: number; curseur?: boolean; flou?: number; titre?: React.ReactNode; choix?: number[] }> = ({ s, x, y, saisie, bouton = 0, curseur, flou = 0, titre = "Choisissez votre métier.", choix = [1, 1, 1] }) => (
   <div style={{ position: "absolute", left: 0, top: 0, width: 1500, height: 1080, transformOrigin: "0 0", transform: `translate(${x}px,${y}px) scale(${s})`, ...txt, color: "#fff" }}>
     <div style={{ position: "absolute", left: 344, top: 272, display: "flex", alignItems: "center", gap: 8, fontSize: 19, fontWeight: 520 }}><Symbole taille={20} couleur="#fff" />Omega</div>
-    <div style={{ position: "absolute", left: 340, top: 326, fontSize: 62, fontWeight: 520, letterSpacing: "-0.04em" }}>Choisissez votre métier.</div>
+    <div style={{ position: "absolute", left: 340, top: 326, fontSize: 62, fontWeight: 520, letterSpacing: "-0.04em" }}>{titre}</div>
     <div style={{ position: "absolute", left: 1040, top: 342, width: 100, height: 40, boxSizing: "border-box", borderRadius: 8, border: "1.5px solid rgba(255,255,255,.62)", display: "grid", placeItems: "center", fontSize: 19, letterSpacing: "-0.02em" }}>Métiers</div>
     <div style={{ position: "absolute", left: 342, top: 421, width: 800, height: 122, borderRadius: 24, background: "linear-gradient(96deg,#fff8f1,#ffe9dc 55%,#fff1ea)", boxShadow: "0 0 0 2px #fd6a1c, 0 20px 44px rgba(150,30,0,.30)", display: "flex", alignItems: "center", padding: "0 32px 0 30px", boxSizing: "border-box", color: C.encre, fontSize: 34, letterSpacing: "-0.03em" }}>
       <Symbole taille={42} couleur={C.orange} style={{ marginRight: 22 }} />
       <span style={{ flex: 1, display: "flex", alignItems: "flex-end", gap: 7 }}>{saisie}{curseur ? <span style={{ width: 20, height: 4.5, background: C.orange, marginBottom: 5 }} /> : null}</span>
       <span style={{ position: "relative", width: 48, height: 48, display: "grid", placeItems: "center" }}><span style={{ position: "absolute", inset: -8, borderRadius: 40, background: "#fff", boxShadow: "0 6px 14px rgba(150,40,0,.18)", transform: `scale(${bouton})` }} /><ArrowRight size={30} strokeWidth={2} style={{ position: "relative" }} /></span>
     </div>
-    {CHOIX.map((t, i) => <div key={t} style={{ position: "absolute", left: 416, top: 592 + i * 52, fontSize: 28, fontWeight: 520, letterSpacing: "-0.025em", opacity: [1, 0.66, 0.36][i], filter: `blur(${[0, 1.4, 3][i] + flou}px)` }}>{t}</div>)}
+    {CHOIX.map((t, i) => <div key={t} style={{ position: "absolute", left: 416, top: 592 + i * 52, fontSize: 28, fontWeight: 520, letterSpacing: "-0.025em", opacity: [1, 0.66, 0.36][i] * choix[i], transform: `translateY(${(1 - choix[i]) * 22}px)`, filter: `blur(${[0, 1.4, 3][i] + flou + (1 - choix[i]) * 6}px)` }}>{t}</div>)}
   </div>
 );
 /** La flèche de zapier : noire, bord blanc. */
@@ -91,13 +91,15 @@ export const Inter: React.FC<{ t: number; pale?: boolean }> = ({ t, pale }) => <
 export const LigneCarte: React.FC<{ filet?: boolean; ton?: keyof typeof G; children: React.ReactNode }> = ({ filet, ton = "gris", children }) => <div style={{ height: HL, margin: `0 ${16 * K}px`, boxSizing: "border-box", borderTop: filet ? `2px solid ${C.cellule}` : undefined, display: "flex", alignItems: "center", gap: 12 * K, color: G[ton], fontWeight: ton === "noir" ? 500 : 420 }}>{children}</div>;
 /** Une ligne pointée, un point : 26 sur 12 font 312. D'après la grille de points de 21st.dev 44867 (relevé sur l'aperçu), points agrandis et découpés dans la matière. */
 export const Points: React.FC<{ cols: number; rangs: number; pas: number; r: number }> = ({ cols, rangs, pas, r }) => { const m = `radial-gradient(circle at 50% 50%, #000 ${r}px, transparent ${r + 1}px)`; return <div style={{ position: "relative", width: cols * pas, height: rangs * pas, WebkitMaskImage: m, maskImage: m, WebkitMaskSize: `${pas}px ${pas}px`, maskSize: `${pas}px ${pas}px` }}><Matiere zoom={1.25} dx={-60} grain={0.2} /></div>; };
-/** L'onde d'une dictée, d'après 21st.dev 45626 (relevé sur l'aperçu : barres rondes, jouées puis grises). Hauteurs calculées, sans hasard. */
-export const Onde: React.FC<{ w: number; h: number; n: number; joue: number }> = ({ w, h, n, joue }) => {
-  const id = `o${useId().replace(/[^a-z0-9]/gi, "")}`, pas = w / n, e = pas * 0.52, B = Array.from({ length: n }, (_, i) => { const v = Math.abs(Math.sin(i * 0.31 + 0.6)) * 0.62 + Math.abs(Math.sin(i * 1.93)) * 0.38, c = 0.22 + 0.78 * Math.abs(Math.sin(i * 0.112 + 0.55)); return Math.max(e, h * v * c); });
+/** Les hauteurs des barres de l'onde : calculées, sans hasard. */
+export const barres = (h: number, n: number, e: number) => Array.from({ length: n }, (_, i) => { const v = Math.abs(Math.sin(i * 0.31 + 0.6)) * 0.62 + Math.abs(Math.sin(i * 1.93)) * 0.38, c = 0.22 + 0.78 * Math.abs(Math.sin(i * 0.112 + 0.55)); return Math.max(e, h * v * c); });
+/** L'onde d'une dictée, d'après 21st.dev 45626 (relevé sur l'aperçu : barres rondes, jouées puis grises). `pousse` : la hauteur de chaque barre pendant qu'elle naît. */
+export const Onde: React.FC<{ w: number; h: number; n: number; joue: number; pousse?: (i: number) => number }> = ({ w, h, n, joue, pousse = () => 1 }) => {
+  const id = `o${useId().replace(/[^a-z0-9]/gi, "")}`, pas = w / n, e = pas * 0.52, B = barres(h, n, e).map((b, i) => Math.max(e, b * pousse(i)));
   const barre = (i: number, c?: string) => <rect key={i} x={i * pas + (pas - e) / 2} y={(h - B[i]) / 2} width={e} height={B[i]} rx={e / 2} fill={c} />, k = Math.round(n * joue);
   return <div style={{ position: "relative", width: w, height: h }}><svg width={w} height={h} style={plein}><clipPath id={id} clipPathUnits="userSpaceOnUse">{B.slice(0, k).map((_, i) => barre(i))}</clipPath>{B.map((_, i) => i >= k ? barre(i, "#dfdbe2") : null)}</svg><div style={{ ...plein, clipPath: `url(#${id})` }}><Matiere zoom={1.25} dx={-60} grain={0.2} /></div></div>;
 };
 /** Le jour : presque blanc, la grille d'acme, et la même lumière orange, très loin, qui entre par deux coins. */
-export const Jour: React.FC<{ dx?: number; dy?: number; pas?: number }> = ({ dx = 0, dy = 0, pas = 160 }) => (<><AbsoluteFill style={{ background: "#fdfafb" }} /><Grille pas={pas} x={dx} y={dy - 19} couleur="#f3edef" />
+export const Jour: React.FC<{ dx?: number; dy?: number; gx?: number; gy?: number; pas?: number }> = ({ dx = 0, dy = 0, gx = 0, gy = 0, pas = 160 }) => (<><AbsoluteFill style={{ background: "#fdfafb" }} /><Grille pas={pas} x={dx + gx} y={dy + gy - 19} couleur="#f3edef" />
   <div style={{ position: "absolute", left: 980 + dx, top: 330 + dy, width: 1700, height: 1300, background: "radial-gradient(closest-side,rgba(253,110,30,.50),rgba(253,140,80,.30) 38%,rgba(253,180,140,.12) 68%,transparent)" }} /><div style={{ position: "absolute", left: -800 + dx, top: -760 + dy, width: 1600, height: 1200, background: "radial-gradient(closest-side,rgba(253,130,60,.40),rgba(253,170,120,.20) 45%,transparent)" }} /><Grain force={0.07} /></>);
 export const Vue: React.FC<{ s: number; x: number; y: number; children: React.ReactNode }> = ({ s, x, y, children }) => <div style={{ position: "absolute", left: 0, top: 0, transformOrigin: "0 0", transform: `translate(${x}px,${y}px) scale(${s})` }}>{children}</div>;
