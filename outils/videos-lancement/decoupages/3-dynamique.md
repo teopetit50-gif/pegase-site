@@ -23,7 +23,7 @@ La page « Formation » et les vidéos ne se montrent pas : aucune vidéo n'est 
 | 13 | 32,3 | 33,9 | Cette fois, ça part. | Les trois lignes, l'étiquette au-dessus | une flèche s'allume sur chaque ligne, elles sortent à droite l'une après l'autre | l'étiquette devient la réponse de la cliente |
 | 14 | 33,9 | 36,1 | (aucune) la réponse est dans le champ : « Parfait, à jeudi. Merci, Rémi. » | Le même champ qu'au début, avec les initiales d'Anne-Marie Roux | la réponse se tape | le champ se referme en rond, le rond prend le signe d'Omega |
 | 15 | 36,1 | 38,9 | On ouvre quand votre équipe est prête. | Le logo Omega | le nom s'écrit, la phrase arrive | la phrase devient l'appel |
-| 16 | 38,9 | 41,8 | Réservez votre appel offert sur omegaai.fr. | La fin commune | la flèche vient cliquer sur « appel offert » |  |
+| 16 | 38,9 | 41,8 | Réservez votre appel offert sur omegaai.fr. | La fin commune | la flèche vient cliquer sur « appel offert », puis s'en va | la phrase reste posée jusqu'à la dernière image |
 
 L'ouverture et la chute : « Rémi n'ose pas cliquer. Et si ça part chez le client ? » / « Nous ouvrons les envois. Cette fois, ça part. »
 
@@ -47,4 +47,4 @@ Un fond blanc fixe, plus grand que l'image, tient toute la scène. Sans lui, le 
 
 ## Les mesures du brouillon
 
-`rythme.py`, silence déclaré de 16,2 à 18,1 s : bouge 83 %, arrêt le plus long 0,8 s, 3,3 grands mouvements toutes les 10 s, cadre occupé 34 %, trop près 5 %, page vide 0,2 s, durée 41,8 s. `sauts.py` : aucun saut. Les défauts de la fin du § 0 des règles ont été cherchés sur des images en grand, au milieu de chaque passage. Aucun gros plan ne coupe un texte.
+`rythme.py`, silence déclaré de 16,2 à 18,1 s : bouge 80 %, arrêt le plus long 0,8 s, 3,1 grands mouvements toutes les 10 s, cadre occupé 33 %, trop près 3 %, page vide 0,2 s, durée 41,8 s. Les grands mouvements sont sous le repère de 3,3 : le passage de 34,0 s change 5,9 % de l'image pour un seuil à 6 %, parce que tout est plus petit ; le mouvement est le même. `sauts.py` : aucun saut, aucune image isolée. Les défauts de la fin du § 0 des règles ont été cherchés sur des images en grand, au milieu de chaque passage. Aucun gros plan ne coupe un texte.

@@ -86,7 +86,7 @@ export const Scene: React.FC = () => {
       <Guide t={t} de={T.confirme + 10} a={T.paul} c={26} K={[[0, 0, 22, 421], [T.confirme + 20, T.confirme + 26, 22, 491], [T.confirme + 29, T.confirme + 35, 22, 563]]} />
       <Guide t={t} de={T.paul + 20} a={T.paie + 26} c={26} K={[[0, 0, 22, 305], [T.paie + 2, T.paie + 8, 22, 344], [T.paie + 10, T.paie + 16, 22, 422]]} />
       {/* qui travaille */}
-      <Nom t={t} de={T.ouvre + 24} a={T.plonge + 2} x={962} y={232} noms={[[0, "Rémi Lambert, commercial"]]} />
+      <Nom t={t} de={T.ouvre + 24} a={T.plonge - 10} x={962} y={232} noms={[[0, "Rémi Lambert, commercial"]]} />
       <Nom t={t} de={T.sort + 16} a={T.prets + 6} x={f.x + f.l / 2 - 136} y={f.y + f.h + 41} noms={[[0, "Rémi Lambert, commercial"], [T.alice, "Alice Morel, comptable"], [T.paul, "Paul Girard, dirigeant"]]} />
       <Curseur x={cur[0]} y={cur[1]} k={(1 - 0.14 * cl) * 0.78 * taille} />
       {t >= T.replie + 13 && <div style={{ position: "absolute", left: 640 - 196, top: 360 - 196, transform: `scale(${(54 + ((196 * TAILLE_FIN) / TAILLE - 54) * arrive(t, T.replie + 12.4, 8)) / 196})` }}><Rond r={196} signe="#fff" /></div>}
@@ -97,9 +97,9 @@ export const Scene: React.FC = () => {
 };
 const melange = (c: string, p: number) => { const k = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); return `rgb(${k.map((v) => Math.round(v + (255 - v) * borne(p * 1.3))).join(",")})`; };
 
-/** Sur la fin commune, la flèche clique : c'est au spectateur. L'adresse tient 16 images de plus, le temps de la lire. */
+/** Sur la fin commune, la flèche clique, puis s'en va : c'est au spectateur. L'adresse reste posée jusqu'à la dernière image, celle qu'on voit quand la vidéo s'arrête. */
 const TIENT = 1533;
-const Clique: React.FC<{ t: number }> = ({ t }) => { const A = T.appel, [x, y] = chemin(t, [[0, 0, 1330, 800], [A + 20, A + 38, 640 + 110 * TAILLE_FIN, 360 + 17 * TAILLE_FIN]]), o = 1 - borne((t - A - 62) / 14); return t < A || o <= 0 ? null : <Plan de={-N} a={N} fond="transparent"><div style={{ opacity: o }}><Curseur x={x} y={y} k={0.62 * (1 - 0.14 * appui(t, A + 41))} /></div></Plan>; };
+const Clique: React.FC<{ t: number }> = ({ t }) => { const A = T.appel, [x, y] = chemin(t, [[0, 0, 1330, 800], [A + 20, A + 38, 640 + 110 * TAILLE_FIN, 360 + 17 * TAILLE_FIN], [A + 58, A + 76, 1330, 800]]); return t < A ? null : <Plan de={-N} a={N} fond="transparent"><Curseur x={x} y={y} k={0.62 * (1 - 0.14 * appui(t, A + 41))} /></Plan>; };
 export const Prete: React.FC = () => { const t = useT(); return <Clair.Provider value={true}><Depart.Provider value={-RETARD}><AbsoluteFill style={{ background: "#fff" }}>
-  {t < T.logo ? <Scene /> : <><Horloge i={(x) => { const i = x - T.logo + 1396; const j = i < 1456 ? i : i + 8; return j < TIENT ? j : j < TIENT + 16 ? TIENT : j - 16; }}><Promesse lignes={[[["On", 1416.6], ["ouvre", 1420], ["quand", 1424]], [["votre", 1429], ["équipe", 1433], ["est", 1437], ["prête.", 1441]]]} loin={TAILLE_FIN} /><Appel loin={TAILLE_FIN} /></Horloge><Clique t={t} /></>}
+  {t < T.logo ? <Scene /> : <><Horloge i={(x) => { const i = x - T.logo + 1396; const j = i < 1456 ? i : i + 8; return Math.min(j, TIENT); }}><Promesse lignes={[[["On", 1416.6], ["ouvre", 1420], ["quand", 1424]], [["votre", 1429], ["équipe", 1433], ["est", 1437], ["prête.", 1441]]]} loin={TAILLE_FIN} /><Appel loin={TAILLE_FIN} /></Horloge><Clique t={t} /></>}
 </AbsoluteFill></Depart.Provider></Clair.Provider>; };
