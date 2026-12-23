@@ -2,13 +2,14 @@ import { Search } from "lucide-react";
 import React from "react";
 import { TITRE } from "../extrait/Extrait";
 import { arrive, borne, Cles, ENCRE, GRIS, T } from "../extrait/base";
+import { Ombre } from "../../kit/omega";
 import { Aube, Etiquette, Quel } from "../film/debut";
 import { Forme, M, mele, PlanI, Recul, useI } from "../film/pieces";
 import { piste } from "../film/suit";
 import { clic, Deux, entre, fuit, glisse, Horloge, monte, vient } from "../travail/base";
 import { F, Saisie } from "./base";
 
-const E = "\u00a0", OMBRE = "0 0 0 1px rgba(60,40,25,.09), 0 2px 6px rgba(70,45,25,.05), 0 36px 70px -36px rgba(70,45,25,.34)";
+const E = "\u00a0", OMBRE = "0 0 0 1px rgba(60,40,25,.09), 0 2px 6px rgba(70,45,25,.05)", LARGE = "rgba(70,45,25,.34)";
 
 /* ── « Vous dirigez trois sociétés. » : l'étiquette se dresse et devient la barre qui tape la question ── */
 const L0 = 309, MOTS = 335.5, JEU = 17, X0 = 640 - (MOTS + JEU + L0) / 2, XB = X0 + MOTS + JEU + L0 / 2;
@@ -40,7 +41,8 @@ export const Demandez: React.FC = () => {
   const t = useI(), A = F.demandez, Z = F.outils; if (t < A || t >= Z) return null;
   return <PlanI de={A} a={Z}><Recul s={fuit(t, Z)}>
     {GENS.map((g, k) => { const q = A + 20 + k * 5, r = A + g.d, ecrit = t > q + 9 && t < r; return (
-      <div key={g.i} style={{ position: "absolute", left: 640, top: 65 + k * 200, width: 572, height: 182, borderRadius: 20, background: "#fff", boxShadow: OMBRE, opacity: borne((t - A - k * 2 + 1.4) / 2.2), transform: `translateY(${vient(t, A + k * 2) * 0.8}px)` }}>
+      <div key={g.i} style={{ position: "absolute", left: 640, top: 65 + k * 200, width: 572, height: 182, opacity: borne((t - A - k * 2 + 1.4) / 2.2), transform: `translateY(${vient(t, A + k * 2) * 0.8}px)` }}>
+        <Ombre l={572} h={182} r={20} c={LARGE} /><i style={{ position: "absolute", inset: 0, borderRadius: 20, background: "#fff", boxShadow: OMBRE }} />
         <span style={{ position: "absolute", left: 24, top: 19, width: 44, height: 44, borderRadius: 22, background: "#f4ece5", color: "#8a5a3b", fontSize: 15, fontWeight: 600, display: "grid", placeItems: "center" }}>{g.i}</span>
         <T x={84} y={32} t={17.4} g={600} e={-0.02}>{g.n}</T><T x={84} y={53} t={14} c="#8b8783">{g.s}</T>
         <Bulle y={72} d o={borne((t - q + 0.4) / 2)} k={arrive(t, q, 10)} h="9 h 10">Combien doit-on payer ce mois-ci ?</Bulle>
@@ -82,7 +84,8 @@ const Somme: React.FC<{ de: number; x: number; y: number }> = ({ de, x, y }) => 
 /** Un cercle au stylo, tracé à la main. */
 const Cercle: React.FC<{ x: number; y: number; l: number; h: number; p: number }> = ({ x, y, l, h, p }) => <svg width={l} height={h} viewBox="0 0 200 80" preserveAspectRatio="none" style={{ position: "absolute", left: x, top: y, overflow: "visible" }}><path d="M150,8C96,-4 22,4 8,34C-4,62 58,78 112,75C164,72 200,56 194,34C188,12 134,2 78,9" fill="none" stroke="#1c2a5e" strokeWidth={2.6} strokeLinecap="round" pathLength={1} strokeDasharray={`${p} 2`} opacity={p > 0 ? 1 : 0} vectorEffect="non-scaling-stroke" /></svg>;
 const Papier: React.FC<{ x: number; y: number; a: number; tete: string; sous: string; titre: string; ref: string; texte: string[]; L: [string, string][]; total: string; p: number }> = ({ x, y, a, tete, sous, titre, ref: r, texte, L, total, p }) => (
-  <div style={{ position: "absolute", left: x, top: y, width: 436, height: 556, background: "#fffefc", borderRadius: 4, boxShadow: OMBRE, transform: `rotate(${a}deg)`, color: ENCRE }}>
+  <div style={{ position: "absolute", left: x, top: y, width: 436, height: 556, transform: `rotate(${a}deg)`, color: ENCRE }}>
+    <Ombre l={436} h={556} r={4} c={LARGE} /><i style={{ position: "absolute", inset: 0, borderRadius: 4, background: "#fffefc", boxShadow: OMBRE }} />
     <T x={34} y={47} t={19} g={650} e={-0.03}>{tete}</T><T x={34} y={70} t={13} c={GRIS}>{sous}</T><T x={402} y={47} t={13.6} g={500} a="d">{r}</T><T x={402} y={70} t={13} c={GRIS} a="d">SCI des Quais</T>
     <i style={{ position: "absolute", left: 34, top: 96, width: 368, height: 1, background: "#e8e2db" }} /><T x={34} y={132} t={23} g={600} e={-0.035}>{titre}</T>{texte.map((c, k) => <T key={c} x={34} y={166 + k * 23} t={14.6} c="#5b5854">{c}</T>)}
     <i style={{ position: "absolute", left: 34, top: 226, width: 368, height: 32, borderRadius: 5, background: "#f7f3ee" }} /><T x={48} y={242} t={12.6} g={500} c="#7d7a76">Désignation</T><T x={388} y={242} t={12.6} g={500} c="#7d7a76" a="d">Montant</T>
@@ -97,7 +100,7 @@ export const Outils: React.FC = () => {
   const t = useI(), T0 = F.outils, fin = F.somme; if (t < T0 || t >= fin) return null;
   const B = T0 + 36, C = T0 + 80, s = (1 + 0.24 * entre(t, T0)) * fuit(t, fin), monde = -ECART * (glisse(t, B) + glisse(t, C));
   const mot = (d: number) => ({ k: piste(t, [[d, 0.2], [d + 2, 0.34], [d + 3.5, 0.6], [d + 5, 0.85], [d + 7, 0.97], [d + 10, 1], [d + 14, 1]]), o: borne((t - d - 0.5) / 2) });
-  const Ecran = ({ n, d, ici, aube, mot: m, children }: { n: number; d: number; ici: [number, number]; aube: [number, number, number]; mot: string; children: React.ReactNode }) => <div style={{ position: "absolute", left: 138.5 + n * ECART, top: 74.5, width: 1003, height: 571 }}><i style={{ position: "absolute", inset: 0, borderRadius: 22, boxShadow: OMBRE }} /><div style={{ position: "absolute", inset: 0, clipPath: "inset(0 round 22px)" }}>{children}<Aube de={aube[0]} cx={aube[1]} cy={aube[2]} duree={10} /></div><Etiquette x={ici[0]} y={ici[1]} t={36} {...mot(d)}>{m}</Etiquette></div>;
+  const Ecran = ({ n, d, ici, aube, mot: m, children }: { n: number; d: number; ici: [number, number]; aube: [number, number, number]; mot: string; children: React.ReactNode }) => <div style={{ position: "absolute", left: 138.5 + n * ECART, top: 74.5, width: 1003, height: 571 }}><Ombre l={1003} h={571} r={22} c={LARGE} /><i style={{ position: "absolute", inset: 0, borderRadius: 22, boxShadow: OMBRE }} /><div style={{ position: "absolute", inset: 0, clipPath: "inset(0 round 22px)" }}>{children}<Aube de={aube[0]} cx={aube[1]} cy={aube[2]} duree={10} /></div><Etiquette x={ici[0]} y={ici[1]} t={36} {...mot(d)}>{m}</Etiquette></div>;
   return <PlanI de={T0} a={fin}><Recul s={s}><div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, transform: `translateX(${monde}px)` }}>
     {t < B + 24 && Ecran({ n: 0, d: T0, ici: [330, 510], mot: "Un logiciel.", aube: [T0, 8, 4], children: <Logiciel de={T0 + 6} /> })}
     {t > B + 3 && t < C + 24 && Ecran({ n: 1, d: B + 8, ici: [330, 487], mot: "Un tableur.", aube: [B + 5, 26, 66], children: <Tableur de={B + 13} /> })}
@@ -118,7 +121,8 @@ export const Additionnez: React.FC = () => {
   const t = useI(), A = F.somme, Z = F.mois; if (t < A || t >= Z) return null;
   const n = QUAND.reduce((r, q, k) => (t >= q ? k : r), -1), [, ligne, gros] = n < 0 ? ["", "", "0"] : TAPE[n];
   return <PlanI de={A} a={Z}><Recul s={1 + 0.24 * entre(t, A)} dy={monte(t, Z)}>
-    <div style={{ position: "absolute", left: 738, top: 66, width: 412, height: 588, borderRadius: 30, background: "linear-gradient(180deg,#fbf7f3,#f3eee8)", boxShadow: `${OMBRE}, inset 0 1px 0 #fff`, opacity: borne((t - A + 1.4) / 2.2) }}>
+    <div style={{ position: "absolute", left: 738, top: 66, width: 412, height: 588, opacity: borne((t - A + 1.4) / 2.2) }}>
+      <Ombre l={412} h={588} r={30} c={LARGE} /><i style={{ position: "absolute", inset: 0, borderRadius: 30, background: "linear-gradient(180deg,#fbf7f3,#f3eee8)", boxShadow: `${OMBRE}, inset 0 1px 0 #fff` }} />
       <div style={{ position: "absolute", left: 24, top: 24, width: 364, height: 128, borderRadius: 16, background: "#fff", boxShadow: "inset 0 0 0 1px #ece5dd" }}><T x={344} y={36} t={17} c="#96908a" a="d">{ligne}</T><T x={344} y={84} t={54} g={550} e={-0.045} a="d">{gros}</T></div>
       {TOUCHES.map((c, k) => { const appui = TAPE.reduce((r, [q], j) => (q === c ? r + clic(t, QUAND[j]) : r), 0), signe = k % 4 === 3, egal = c === "="; return <span key={c} style={{ position: "absolute", left: 24 + (k % 4) * 93, top: 172 + Math.floor(k / 4) * 79, width: 85, height: 71, borderRadius: 16, background: egal ? "#f77332" : signe ? "#fdeadd" : "#fff", color: egal ? "#fffaf0" : signe ? "#c65f25" : "#1d1b19", boxShadow: "0 1px 2px rgba(70,45,25,.1), inset 0 0 0 1px rgba(90,60,35,.07)", fontSize: 25, fontWeight: 500, display: "grid", placeItems: "center", transform: `scale(${1 - 0.07 * appui})` }}><i style={{ position: "absolute", inset: 0, borderRadius: 16, background: "#7a4a2a", opacity: 0.16 * appui }} />{c}</span>; })}
     </div>
