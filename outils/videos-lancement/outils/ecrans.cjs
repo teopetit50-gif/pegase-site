@@ -2,7 +2,7 @@
    Ce script ouvre la page d'accueil servie en local, ne garde que ses fenêtres, y pose les textes de l'histoire,
    et en fait des images très nettes, fond transparent, avec la place de chaque morceau.
 
-   node ecrans.cjs http://localhost:3977 ../kit/public/ecrans [fiche facture groupe demande paiements tresorerie]
+   node ecrans.cjs http://localhost:3977 ../kit/public/ecrans [fiche facture groupe demande paiements tresorerie mois]
 
    Le site : un second dossier de travail, où rien n'est modifié.
      git worktree add --detach <dossier> origin/main ; cd <dossier> ; npm ci      (attendre la fin avant la suite)
@@ -78,6 +78,18 @@ const FAIT = {
   /** Les autres fenêtres de l'accueil, telles quelles, pour les autres films. */
   async demande(nav) { const p = await ouvre(nav, 3); await p.evaluate(() => { [...document.querySelectorAll(".platform-app")].find((e) => e.textContent.includes("Demande client")).id = "ec"; }); await isole(p, "#ec"); await prend(p, "demande", "#ec"); },
   async paiements(nav) { const p = await ouvre(nav, 3); await p.evaluate(() => { [...document.querySelectorAll(".platform-app")].find((e) => e.textContent.includes("Paiements à venir")).id = "ec"; }); await isole(p, "#ec"); await prend(p, "paiements", "#ec"); },
+  /** La même trésorerie, pour le film « Tout au même endroit » : ce que les trois sociétés paient en décembre. L'info-bulle de survol est retirée, les tracés restent ceux de la page (32 000, 8 400, 16 000, 7 800 et 4 200 € : 68 400 €). */
+  async mois(nav) {
+    const p = await ouvre(nav, 3), s = '[data-slot="chart-card"]:has([data-slot="budget-flow-chart-plot"])', D = (n) => `${s} [data-slot="budget-flow-chart-${n}"]`, E = "\u00a0";
+    await p.evaluate(([c, t, m]) => { document.querySelector(t).remove(); document.querySelectorAll(m).forEach((e) => e.remove()); }, [s, D("tooltip"), D("plot") + ">span.invisible"]);
+    await pose(p, [[D("heading") + " p", 0, "Trésorerie de décembre"], [D("heading") + " p span", 0, ""], [D("heading") + " p", 1, "Ce que vos trois sociétés paient ce mois-ci"],
+      [D("stat") + " p", 0, "À payer ce mois-ci"], [D("stat") + " span", 0, `68${E}400${E}€`], [D("stat") + " p", 1, "Réserve conservée"], [D("stat") + " span", 1, `532${E}400${E}€`],
+      ...["Maison Laurent SAS", "Alpes Distribution", "SCI des Quais", "Emprunts", "Énergie et travaux", "Salaires et achats"].map((t, k) => [D("legend-item") + ">span:last-child", k, t]),
+      ...["32", "24,4", "12", "7,8", "12,6", "48"].map((v, k) => [D("badge") + " span", k, `${Math.round(parseFloat(v.replace(",", ".")) * 1000).toString().replace(/(\d)(\d{3})$/, `$1${E}$2`)}${E}€`]),
+      ...[`7${E}800`, `8${E}400`, `4${E}200`, `32${E}000`, `16${E}000`].map((v, k) => [D("from-label") + " span", k, `${v}${E}€`])]);
+    await p.evaluate((b) => document.querySelectorAll(b).forEach((e) => { Object.assign(e.style, { left: "4px", width: "52px", padding: "2px 0", display: "flex", justifyContent: "center" }); }), D("badge"));
+    await isole(p, s); await prend(p, "mois", s);
+  },
   async tresorerie(nav) { const p = await ouvre(nav, 3), s = '[data-slot="chart-card"]:has([data-slot="budget-flow-chart-plot"])'; await isole(p, s); await prend(p, "tresorerie", s); },
 };
 (async () => {
