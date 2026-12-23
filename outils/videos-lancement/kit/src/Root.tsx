@@ -7,6 +7,7 @@ import { DEBUT, FIN } from "./videos/extrait/base";
 import { Extrait } from "./videos/extrait/Extrait";
 import { Demandez, IMAGES as IMAGES_DEMANDEZ } from "./videos/demandez/Demandez";
 import { Demandez2, IMAGES as IMAGES_DEMANDEZ_2 } from "./videos/demandez-2/Demandez2";
+import { Demandez3, IMAGES as IMAGES_DEMANDEZ_3 } from "./videos/demandez-3/Demandez3";
 import { Film, IMAGES } from "./videos/film/Film";
 import { IMAGES as IMAGES_TRAVAIL, Travail } from "./videos/travail/Travail";
 import { DemoCartes, DUREE_CARTES } from "./videos/DemoCartes";
@@ -17,7 +18,7 @@ export const FPS = 60;
 export const Root: React.FC = () => (<><Composition id="Demo" component={Demo} width={1920} height={1080} fps={FPS} durationInFrames={480 * (FPS / 30)} />
   <Composition id="Extrait" component={Extrait} width={1920} height={1080} fps={FPS} durationInFrames={(FIN - DEBUT) * 2} />
   <Composition id="Demandez" component={Demandez} width={1920} height={1080} fps={FPS} durationInFrames={IMAGES_DEMANDEZ * (FPS / 30)} />
-  <Composition id="Demandez2" component={Demandez2} width={1920} height={1080} fps={FPS} durationInFrames={IMAGES_DEMANDEZ_2 * (FPS / 30)} />
+  <Composition id="Demandez2" component={Demandez2} width={1920} height={1080} fps={FPS} durationInFrames={IMAGES_DEMANDEZ_2 * (FPS / 30)} /><Composition id="Demandez3" component={Demandez3} width={1920} height={1080} fps={FPS} durationInFrames={IMAGES_DEMANDEZ_3 * (FPS / 30)} />
   <Composition id="Film" component={Film} width={1920} height={1080} fps={FPS} durationInFrames={IMAGES * (FPS / 30)} />
   <Composition id="Travail" component={Travail} width={1920} height={1080} fps={FPS} durationInFrames={IMAGES_TRAVAIL * (FPS / 30)} />
   <Composition id="Etalon" component={Etalon} width={1920} height={1080} fps={FPS} durationInFrames={DUREE_ETALON * (FPS / 30)} />
