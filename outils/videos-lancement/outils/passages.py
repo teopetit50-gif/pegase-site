@@ -1,5 +1,5 @@
 # usage : python3 -I passages.py <images du film> <images de la référence> <sortie> <coupe,réf en s ou -,avant,après> ...
-# images du film : npx remotion render src/index.ts <Composition> <dossier> --sequence --image-format=jpeg --scale=0.5 --every-nth-frame=2 ; images de la référence : ffmpeg -vf fps=30:round=up
+# images des deux films, chacun dans son dossier : ffmpeg -i <film.mp4> -vf fps=30:round=up,scale=960:-1 -q:v 3 <dossier>/%04d.jpg (la référence : hors du dépôt)
 # une bande par passage : ligne du haut référence, ligne du bas film, douze images
 import sys,glob,os
 from PIL import Image, ImageDraw
