@@ -31,10 +31,14 @@ const cote = (t: number) => -1280 * (glisse(t, Q.elle) - glisse(t, Q.non));
 
 /* ── Les six cases : elles sortent d'un bouton, et deviennent autre chose ── */
 type Coins = [number, number, number, number];
-const part = (p: R, k: number): [R, Coins] => [{ x: p.x + (k * p.l) / 6, y: p.y, l: p.l / 6 + (k < 5 ? 2 : 0), h: p.h, r: 0 }, [k ? 0 : p.r, k < 5 ? 0 : p.r, k < 5 ? 0 : p.r, k ? 0 : p.r]];
+const part = (p: R, k: number): [R, Coins] => [{ x: p.x + (k * p.l) / 6, y: p.y, l: p.l / 6 + (k < 5 ? 2 : 0), h: p.h, r: 0 }, [0, 0, 0, 0]];
+/** Le contour du bouton pendant qu'il se coupe ou se referme : un morceau est plus étroit que l'arrondi, c'est donc l'ensemble qu'on arrondit. */
+const Bouts: React.FC<{ b: R; vif: boolean; children: React.ReactNode }> = ({ b, vif, children }) => <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, clipPath: vif ? `inset(${b.y}px ${1280 - b.x - b.l}px ${720 - b.y - b.h}px ${b.x}px round ${b.r}px)` : undefined }}>{children}</div>;
 const Case: React.FC<{ b: R; c: Coins; fond: string; bord?: number; vif?: boolean; dx?: number; children?: React.ReactNode }> = ({ b, c, fond, bord = 0, vif, dx = 0, children }) => <div style={{ position: "absolute", left: 0, top: 0, width: b.l, height: b.h, borderRadius: c.map((x) => `${Math.max(0, x)}px`).join(" "), background: fond, transform: `translate(${b.x + dx}px,${b.y}px)`, boxShadow: bord > 0 ? `inset 0 0 0 ${vif ? 3.4 : 2}px ${vif ? ENCRE : FILET}` : undefined, overflow: "hidden" }}>{children}</div>;
-const melange = (p: number, a: [R, Coins], b: [R, Coins], c = p): [R, Coins] => [va(p, a[0], b[0]), a[1].map((x, i) => nb(c, x, b[1][i])) as Coins];
+const melange = (p: number, a: [R, Coins], b: [R, Coins]): [R, Coins] => [va(p, a[0], b[0]), a[1].map((x, i) => nb(p, x, b[1][i])) as Coins];
 const rond = (b: R): [R, Coins] => [b, [b.r, b.r, b.r, b.r]];
+const ECART = caseR(1).x - caseR(0).x - caseR(0).l;
+const RANG: R = { ...dans(caseR(0)), l: caseR(5).x + caseR(5).l - caseR(0).x };
 
 /** Les essais du voleur : l'instant du premier chiffre, le temps entre deux chiffres, le code tenté. */
 const ESSAIS = [{ d: 236, p: 3, n: "410729" }, { d: 274, p: 2.4, n: "835516" }, { d: 391, p: 2.1, n: "206843" }].map((e) => ({ ...e, non: e.d + 5 * e.p + 4 }));
@@ -43,7 +47,7 @@ const GX = 86, GR = 26;
 
 const Voleur: React.FC = () => {
   const t = useI(); if (t >= Q.liste + 24) return null;
-  const v = cam(t), g = glisse(t, Q.recul), corps = t < Q.recul ? 0 : borne((g - 0.02) / 0.22), code = t >= Q.six, dx = cote(t), sort = borne((t - Q.liste) / 4), pied = 1 - borne((t - ESSAIS[0].non) / 5);
+  const v = cam(t), g = glisse(t, Q.recul), corps = t < Q.recul ? 0 : borne((g - 0.02) / 0.22), code = t >= Q.six, dx = cote(t), sort = borne((t - Q.liste) / 4), pied = 1 - borne((t - ESSAIS[0].non + 7) / 6);
   const minutes = nb(1 - Math.pow(1 - borne((t - Q.recul - 9) / 52), 2.2), 19 * 60 + 2, 27 * 60 + 12), vif = t >= Q.touches[2] + 5 && !code;
   const essai = ESSAIS.filter((e) => t >= e.d - 3).pop(), n = essai && t < essai.non ? Math.floor((t - essai.d) / essai.p) + 1 : 0, u = essai ? t - essai.non : -1, secoue = u >= 0 && u < 10 ? 13 * Math.sin(u * 1.9) * Math.exp(-u / 3.2) : 0;
   const P: R = { x: 640 - 584, y: 405 - 224, l: 1168, h: 448, r: 224 };
@@ -56,7 +60,7 @@ const Voleur: React.FC = () => {
       {!code && <Champ frappe={1} pas={1} points={Q.points} pasPoint={1.15} suite={Q.touches} vague={134} />}
     </div>
     {code && ESSAIS.map((e, k) => { const f = e.non + 3; if (t < f || sort >= 1) return null; const p = arrive(t, f, 9), S = dans({ x: 48 + k * 309, y: 394, l: 286, h: 106, r: 30 }), b = va(p, { ...S, y: S.y + 44 }, S); return <div key={k} style={{ position: "absolute", left: 0, top: 0, width: b.l, height: b.h, borderRadius: b.r, background: DOUX, boxShadow: `inset 0 0 0 1.6px ${FILET}`, opacity: borne((t - f + 0.5) / 2) * (1 - sort), transform: `translate(${b.x}px,${b.y}px)` }}><Mo x={b.l / 2} y={36} t={32} g={500} a={0.5} c={GRIS} e={0} style={{ fontVariantNumeric: "tabular-nums" }}>{`${e.n.slice(0, 3)} ${e.n.slice(3)}`}</Mo><Mo x={b.l / 2} y={74} t={25} g={600} a={0.5}>Refusé</Mo></div>; })}
-    {code && Array.from({ length: 6 }, (_, k) => {
+    {code && <Bouts b={va(glisse(t, Q.six), P, RANG)} vif={glisse(t, Q.six) < 1}>{Array.from({ length: 6 }, (_, k) => {
       const p = glisse(t, Q.six), q = glisse(t, Q.liste + (k < 5 ? 1.5 + k * 0.7 : 0)), C = rond(dans(caseR(k))), but: [R, Coins] = k < 5 ? rond({ x: CA.x + 92 - 32, y: CA.y + LIGNE(k) - 32, l: 64, h: 64, r: 32 }) : rond({ x: GX - GR, y: CA.y + LIGNE(0) - GR, l: 2 * GR, h: 2 * GR, r: GR });
       const [b, c] = q > 0 ? melange(q, C, but) : melange(p, part(P, k), C), fond = q > 0 ? mele(DOUX, k < 5 ? "#e9e4dd" : O, k < 5 ? (q - 0.3) / 0.5 : (t - Q.liste) / 4) : mele(O, DOUX, (p - 0.45) / 0.4);
       return <Case key={k} b={b} c={c} fond={fond} bord={q > (k < 5 ? 0.1 : 0) ? 0 : borne((p - 0.8) / 0.1)} vif={p >= 1 && k === Math.min(5, n)} dx={secoue}>
@@ -64,7 +68,7 @@ const Voleur: React.FC = () => {
         {q <= 0.1 && u >= 0 && u < 8 && essai && <Mo x={66} y={85 + 9 * Math.pow(u, 1.45)} t={86} a={0.5} e={0} c={GRIS} o={1 - borne((u - 1) / 6)}>{essai.n[k]}</Mo>}
         {q > 0.5 && k === 5 && <Omega x={b.l / 2} y={b.h / 2} r={b.l / 2} o={borne((q - 0.5) / 0.2)} />}
         {q > 0.6 && k < 5 && <Mo x={b.l / 2} y={b.h / 2 - 0.6} t={28.2} g={600} a={0.5} c="#5d5852" e={-0.02} o={borne((q - 0.7) / 0.25)}>{NOMS[k][1]}</Mo>}
-      </Case>; })}
+      </Case>; })}</Bouts>}
     {code && t < Q.six + 3 && <Mo x={640} y={397.6} t={152} g={600} a={0.5} c={CREME} o={1 - (t - Q.six) / 3}>Continuer</Mo>}
     {t > 131 && my < 860 && t < Q.liste && <Curseur x={mx} y={my} k={0.74 * (1 + (v.s - 1) * 0.52) * (1 - 0.1 * clic(t, Q.clic))} />}
   </div>;
@@ -87,10 +91,10 @@ const Liste: React.FC = () => {
   const t = useI(); if (t < Q.liste + 4 || t >= Q.matin + 14) return null;
   const g = glisse(t, Q.message), L = va(g, CA, LG), ch = chute(t, Q.matin), coupe = t >= Q.ferme + 10, choisi = borne((t - REVIENT - 7) / 3), ax = nb(g, 92, 74);
   const p = glisse(t, Q.hugo) - glisse(t, Q.retour), H = va(p, { ...rangee(1) }, GRAND), f = glisse(t, Q.ferme), droite = L.l - nb(g, 60, 48);
-  /* le bouton de l'interrupteur, dans la grande carte */
-  const TR: R = { x: 770, y: 204, l: 324, h: 172, r: 86 }, tx = TR.x + H.l - GRAND.l, ty = H.h / 2 - TR.h / 2, bx = nb(f, TR.x + TR.l - 86, TR.x + 86), to = borne((p - 0.84) / 0.13);
+  /* le statut de Hugo, en grand : le rond d'Omega passe dessus et le mot a changé */
+  const cx = nb(f, 607, 1090);
   /* le rond d'Omega */
-  const suit = VISITE.slice(1).reduce((y, d, k) => y + 92 * pas(t, d - 6, 6), LIGNE(0)) - 276 * pas(t, REVIENT, 9), va1 = glisse(t, Q.hugo + 5), va2 = glisse(t, Q.retour), gx = nb(va2, nb(va1, nb(g, GX, 52), GRAND.x + bx), MO.x + 66), gy = nb(va2, nb(va1, CA.y + suit, GRAND.y + 290) - 190 * Math.sin(Math.PI * va1), MO.y + 68), gr = nb(va2, nb(va1, GR, 66), 32);
+  const suit = VISITE.slice(1).reduce((y, d, k) => y + 92 * pas(t, d - 6, 6), LIGNE(0)) - 276 * pas(t, REVIENT, 9), va1 = glisse(t, Q.hugo + 5), va2 = glisse(t, Q.retour), gx = nb(va2, nb(va1, nb(g, GX, 52), GRAND.x + cx), MO.x + 66), gy = nb(va2, nb(va1, CA.y + suit, GRAND.y + 290) - 190 * Math.sin(Math.PI * va1), MO.y + 68), gr = nb(va2, nb(va1, GR, 62), 32);
   const mv = glisse(t, Q.message + 4), env = glisse(t, ENVOI), M = va(env, va(mv, { x: L.x + L.l - 96, y: rangee(1).y + 12, l: 60, h: 60, r: 30 }, MV), { ...MV, h: 244 }), lettres = Math.floor((t - Q.message - 19) / 0.95), mo = glisse(t, Q.retour + 9), MR = va(mo, { x: gx - 32, y: gy - 32, l: 64, h: 64, r: 32 }, MO);
   return <><div style={{ position: "absolute", inset: 0, transform: `translateY(${ch}px)` }}>
     <Plaque b={L} o={1}>
@@ -114,41 +118,40 @@ const Liste: React.FC = () => {
       {["Accès de Hugo coupé", "Les autres comptes", "restent ouverts."].map((l, k) => { const d = Q.retour + 24 + k * 4; return <Mo key={k} x={36} y={[146, 202, 242][k] + (1 - arrive(t, d, 8)) * 18} t={k ? 32 : 43} g={k ? 400 : 600} c={k ? GRIS : ENCRE} o={borne((t - d) / 2.5)}>{l}</Mo>; })}
     </Plaque>}
     {p > 0 && <Plaque b={H} marge={12 * p + 0.01} ombre={0.3 * borne(p * 2)} dedans={mele(COQUE, "#ffffff", p * 2.5)}>
-      <Avatar x={nb(p, 50, 186)} y={nb(p, 42, 290)} r={nb(p, 32, 104)} i="H" c={coupe ? PALE : undefined} />
-      <Mo x={nb(p, 104, 334)} y={nb(p, 42, 254)} t={nb(p, 37, 124)} g={600} c={coupe ? PALE : ENCRE}>Hugo</Mo>
-      <Mo x={nb(p, H.l - 24, 340)} y={nb(p, 42, 352)} t={nb(p, 31, 50)} a={1 - p} g={coupe ? 600 : 500} c={coupe ? ENCRE : GRIS}>{coupe ? "Coupé" : "Ouvert"}</Mo>
-      {to > 0 && <div style={{ position: "absolute", left: 0, top: 0, transform: `translate(${tx}px,${ty}px)`, width: TR.l, height: TR.h, borderRadius: TR.r, background: mele("#fbcdb2", "#e3ded7", (f - 0.4) / 0.4), opacity: to }} />}
-      {to > 0 && <i style={{ position: "absolute", left: 0, top: 0, width: 148, height: 148, borderRadius: 74, background: "#fff", boxShadow: "0 4px 14px rgba(70,45,25,.2)", opacity: to, transform: `translate(${bx + tx - TR.x - 74}px,${ty + 12}px)` }} />}
+      <Avatar x={nb(p, 50, 146)} y={nb(p, 42, 290)} r={nb(p, 32, 90)} i="H" c={mele("#5d5852", PALE, f)} />
+      <Mo x={nb(p, 104, 268)} y={nb(p, 42, 290)} t={nb(p, 37, 110)} g={600} c={mele(ENCRE, PALE, f)}>Hugo</Mo>
+      {[0, 1].map((k) => (k ? f > 0 : f < 1) && <div key={k} style={{ position: "absolute", left: 0, top: 0, width: H.l, height: H.h, clipPath: f > 0 && f < 1 ? (k ? `inset(0 ${H.l - cx}px 0 0)` : `inset(0 0 0 ${cx}px)`) : undefined }}><Mo x={H.l - nb(p, 24, 156)} y={nb(p, 42, 290)} t={nb(p, 31, 110)} a={1} g={k ? 600 : 500} c={k ? ENCRE : GRIS}>{k ? "Coupé" : "Ouvert"}</Mo></div>)}
     </Plaque>}
     {t >= Q.liste + 24 && <Omega x={gx} y={gy} r={gr} />}
   </div></>;
 };
 
 /* ── Le matin : la ligne de Maya s'ouvre en carte, puis le bouton en fenêtre ── */
-const PILULE: R = { x: 640 - 190, y: 406 - 70, l: 380, h: 140, r: 70 }, PRES: R = { x: 60, y: 116, l: 1160, h: 584, r: 34 }, ENTIERE: R = { x: 640 - 1226 * 0.372, y: 112, l: 1226 * 0.744, h: 794.36 * 0.744, r: 9 }, CHAMP_FIN: R = { x: 640 - 430, y: 298, l: 860, h: 130, r: 44 };
-const VP: V = { s: 2.2, x: PRES.x, y: PRES.y + PRES.h - 794.36 * 2.2 }, VE: V = { s: 0.744, x: ENTIERE.x, y: ENTIERE.y };
+const PILULE: R = { x: 640 - 190, y: 406 - 70, l: 380, h: 140, r: 70 }, PRES: R = { x: 60, y: 116, l: 1160, h: 584, r: 34 }, ENTIERE: R = { x: 640 - 1226 * 0.372, y: 112, l: 1226 * 0.744, h: 792.92 * 0.744, r: 9 }, CHAMP_FIN: R = { x: 640 - 430, y: 298, l: 860, h: 130, r: 44 };
+const VP: V = { s: 2.2, x: PRES.x, y: PRES.y + PRES.h - 792.92 * 2.2 }, VE: V = { s: 0.744, x: ENTIERE.x, y: ENTIERE.y };
 const Matin: React.FC = () => {
   const t = useI(); if (t < Q.matin || t >= Q.fenetre + 3) return null;
   const p = glisse(t, Q.matin), rf = glisse(t, Q.bouton2), b = rf > 0 ? va(rf, CA, { ...PILULE, x: PILULE.x + 8, y: PILULE.y + 8, l: PILULE.l - 16, h: PILULE.h - 16, r: 62 }) : va(p, rangee(0), CA), code = t >= Q.cases2, s = 1 - borne((t - Q.bouton2) / 3), c = borne((p - 0.7) / 0.25) * s;
   const m = nb(1 - Math.pow(1 - borne((t - Q.matin - 10) / 38), 2.2), 3 * 60 + 12, 8 * 60 + 30), n = Math.floor((t - Q.chiffres2) / 3), vif = t >= Q.suite2[2] + 2, monteC = (1 - arrive(t, Q.matin + 12, 10)) * 70, oc = borne((t - Q.matin - 12) / 3);
+  const U = va(rf, RANG, PILULE), ej = ECART * (1 - borne(rf * 1.6)), lj = (U.l - 5 * ej) / 6, rj = RANG.r * (1 - borne(rf * 1.9)), ferme = (k: number): [R, Coins] => [{ x: U.x + k * (lj + ej), y: U.y, l: lj + (ej < 1 && k < 5 ? 2 : 0), h: U.h, r: 0 }, [rj, rj, rj, rj]];
   return <><Plaque b={b} marge={12 * p + 0.01} o={1 - borne((rf - 0.75) / 0.2)}>
     <Avatar x={nb(p, 50, 84)} y={nb(p, 42, 84)} r={nb(p, 32, 34)} i="M" o={s} /><Mo x={nb(p, 104, 134)} y={nb(p, 42, 69)} t={nb(p, 37, 33)} g={600} o={s}>Maya</Mo><Mo x={134} y={103} t={22} g={400} c={GRIS} e={-0.012} o={c}>Comptable</Mo>
     <Mo x={b.l - 24} y={42} t={31} a={1} c={O} o={1 - borne((p - 0.05) / 0.2)}>Ouvert</Mo><Mo x={b.l - 52} y={85} t={56} g={500} a={1} e={-0.045} o={c} style={{ fontVariantNumeric: "tabular-nums" }}>{heure(m)}</Mo>
     <div style={{ position: "absolute", inset: 0, borderRadius: b.r, clipPath: `inset(0 round ${b.r}px)` }}><div style={{ position: "absolute", inset: 0, transform: `translateY(${monteC}px)`, opacity: oc }}>{t < Q.cases2 + 3 && <Champ o={1 - borne((t - Q.cases2 + 1) / 3)} frappe={Q.frappe2} pas={0.86} points={Q.points2} pasPoint={0.6} suite={Q.suite2} />}<Pied vif={vif} appui={clic(t, Q.appui2)} o={s} ob={code ? 0 : 1} /></div></div>
   </Plaque>
-    {code && [...CODE].map((ch, k) => { const q = glisse(t, Q.cases2 - 2), C = rond(dans(caseR(k))), [bb, cc] = rf > 0 ? melange(rf, C, part(PILULE, k), borne(rf * 1.9)) : melange(q, part(dans(BOUTON), k), C), bon = n >= k; return <Case key={k} b={bb} c={cc} fond={bon ? O : mele(O, DOUX, (q - 0.45) / 0.4)} bord={bon ? 0 : borne((q - 0.8) / 0.1)} vif={q >= 1 && k === n + 1}>{bon && rf < 0.15 && <Mo x={66} y={85} t={86 * (0.7 + 0.3 * arrive(t, Q.chiffres2 + k * 3, 4))} a={0.5} e={0} c={CREME}>{ch}</Mo>}</Case>; })}
+    {code && t < Q.fenetre && <Bouts b={rf > 0 ? U : va(glisse(t, Q.cases2 - 2), dans(BOUTON), RANG)} vif={rf > 0 || glisse(t, Q.cases2 - 2) < 1}>{[...CODE].map((ch, k) => { const q = glisse(t, Q.cases2 - 2), C = rond(dans(caseR(k))), [bb, cc] = rf > 0 ? ferme(k) : melange(q, part(dans(BOUTON), k), C), bon = n >= k; return <Case key={k} b={bb} c={cc} fond={bon ? O : mele(O, DOUX, (q - 0.45) / 0.4)} bord={bon ? 0 : borne((q - 0.8) / 0.1)} vif={q >= 1 && k === n + 1}>{bon && rf < 0.15 && <Mo x={66} y={85} t={86 * (0.7 + 0.3 * arrive(t, Q.chiffres2 + k * 3, 4))} a={0.5} e={0} c={CREME}>{ch}</Mo>}</Case>; })}</Bouts>}
   </>;
 };
 const Ouverte: React.FC = () => {
   const t = useI(); if (t < Q.fenetre || t >= Q.appel) return null;
-  const o = glisse(t, Q.fenetre), e = glisse(t, Q.entiere), r = glisse(t, Q.replie), H = r > 0 ? va(r, ENTIERE, CHAMP_FIN) : e > 0 ? va(e, PRES, ENTIERE) : va(o, PILULE, PRES), w = voyage(e, VP, VE), champ = borne((r - 0.45) / 0.35), sortie = borne((t - Q.lettres - 3) / 5);
+  const o = glisse(t, Q.fenetre), e = glisse(t, Q.entiere), r = glisse(t, Q.replie), H = r > 0 ? va(r, ENTIERE, CHAMP_FIN) : e > 0 ? va(e, PRES, ENTIERE) : va(o, va(glisse(t, Q.bouton2), RANG, PILULE), PRES), w = voyage(e, VP, VE), champ = borne((r - 0.45) / 0.35), sortie = borne((t - Q.lettres - 3) / 5);
   const LIG = [1, 2, 3, 4, 5, 6].map((k) => Q.entiere + 13 + k * 5.4), anneau = arrive(t, Q.fenetre + 21, 8), an = borne((t - Q.fenetre - 21) / 2) * (1 - borne((t - Q.entiere) / 4));
   return <><div style={{ position: "absolute", left: 0, top: 0, width: H.l, height: H.h, transform: `translate(${H.x}px,${H.y}px)`, opacity: 1 - sortie }}>
-    <Ombre l={H.l} h={H.h} dy={34} flou={80} retrait={36} c="60,42,26" o={0.3} />
+    <Ombre l={H.l} h={H.h} dy={34} flou={80} retrait={36} c="60,42,26" o={0.3 * borne((t - Q.fenetre) / 5)} />
     <div style={{ position: "absolute", inset: 0, borderRadius: H.r, overflow: "hidden", background: "#fff" }}>
-      {champ < 1 && <div style={{ position: "absolute", left: 0, top: 0, width: 1226, height: 794.36, transformOrigin: "0 0", transform: `translate(${w.x - H.x}px,${w.y - H.y}px) scale(${w.s})` }}><Vue nom="fiche" /><Vue nom="fiche-maya" style={{ clipPath: "inset(738px 1012px 0.7px 0.7px round 0 0 0 11px)" }} />
+      {champ < 1 && <div style={{ position: "absolute", left: 0, top: 0, width: 1226, height: 792.92, transformOrigin: "0 0", transform: `translate(${w.x - H.x}px,${w.y - H.y}px) scale(${w.s})` }}><Vue nom="fiche" /><Vue nom="fiche-maya" style={{ clipPath: "inset(736.6px 1012px 0.7px 0.7px round 0 0 0 11px)" }} />
         <Morceau nom="fiche-devis" o={borne((t - Q.entiere - 11) / 3)} dy={(1 - arrive(t, Q.entiere + 11, 9)) * 22} />{LIG.map((d, k) => <Morceau key={k} nom={`fiche-a${k + 1}`} o={borne((t - d) / 3)} dy={(1 - arrive(t, d, 9)) * 26} />)}
-        {an > 0 && <i style={{ position: "absolute", left: 7, top: 742, width: 201, height: 46, borderRadius: 12, boxShadow: `0 0 0 2.4px ${O}`, opacity: an, transformOrigin: "20% 50%", transform: `scale(${1.5 - 0.5 * anneau})` }} />}</div>}
+        {an > 0 && <i style={{ position: "absolute", left: 7, top: 740.6, width: 201, height: 46, borderRadius: 12, boxShadow: `0 0 0 2.4px ${O}`, opacity: an, transformOrigin: "20% 50%", transform: `scale(${1.5 - 0.5 * anneau})` }} />}</div>}
       {o < 1 && <i style={{ position: "absolute", inset: 0, background: O, opacity: 1 - borne((o - 0.35) / 0.35) }} />}
       {champ > 0 && <i style={{ position: "absolute", inset: 0, background: DOUX, opacity: champ }} />}
     </div><i style={{ position: "absolute", inset: 0, borderRadius: H.r, boxShadow: champ > 0.5 ? `inset 0 0 0 3.2px ${ENCRE}` : "0 0 0 1px rgba(20,18,16,.1)", opacity: champ > 0.5 ? (champ - 0.5) * 2 : 1 - champ }} /></div>
