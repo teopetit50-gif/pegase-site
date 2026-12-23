@@ -1,5 +1,6 @@
 import React from "react";
 import { T } from "../extrait/base";
+import { Ombre } from "../../kit/ombre";
 
 /* LES FACTURES REÇUES : des papiers de fournisseurs, sans couleur. Douze, les mêmes et à la même place les deux nuits. */
 type Piece = { nom: string; metier: string; no: string; pour: string; date: string; ech: string; cde: string; L: [string, string, string][]; ht: string; tva: string; ttc: string; signe: React.ReactNode };
@@ -23,8 +24,9 @@ export const PIECES = {
 } satisfies Record<string, Piece>;
 export const LP = 400, HP = 540;
 const G = "#7f8184", E = "#17181a", trait = (y: number, c = "#ecebe9") => <i style={{ position: "absolute", left: 30, top: y, width: LP - 60, height: 1, background: c }} />;
-export const Papier: React.FC<{ p: keyof typeof PIECES }> = ({ p }) => { const f = PIECES[p]; return (
-  <div style={{ position: "absolute", left: 0, top: 0, width: LP, height: HP, borderRadius: 8, background: "#fff", color: E, boxShadow: "0 0 0 1px rgba(30,26,22,.1), 0 2px 5px rgba(40,34,28,.05), 0 36px 70px -34px rgba(48,38,28,.36)" }}>
+export const Papier: React.FC<{ p: keyof typeof PIECES }> = ({ p }) => { const f = PIECES[p]; return (<>
+  <Ombre l={LP} h={HP} dy={36} flou={70} retrait={34} c="48,38,28" o={0.36} />
+  <div style={{ position: "absolute", left: 0, top: 0, width: LP, height: HP, borderRadius: 8, background: "#fff", color: E, boxShadow: "0 0 0 1px rgba(30,26,22,.1), 0 2px 5px rgba(40,34,28,.05)" }}>
     <span style={{ position: "absolute", left: 30, top: 32, width: 36, height: 36, borderRadius: 8, background: "#2a2c2f", display: "grid", placeItems: "center", color: "#fff" }}><svg width={20} height={20} viewBox="0 0 24 24" fill="currentColor" style={{ display: "block" }}>{f.signe}</svg></span>
     <T x={78} y={41} t={17} g={600} e={-0.02}>{f.nom}</T><T x={78} y={60} t={12} c={G}>{f.metier}</T>
     <T x={LP - 30} y={41} t={17} g={600} a="d" e={-0.02}>Facture</T><T x={LP - 30} y={60} t={12} c={G} a="d">{`n° ${f.no}`}</T>
@@ -36,6 +38,6 @@ export const Papier: React.FC<{ p: keyof typeof PIECES }> = ({ p }) => { const f
     <T x={172} y={362} t={12.6} c={G}>Total hors taxes</T><T x={LP - 42} y={362} t={12.6} a="d">{f.ht}</T><T x={172} y={384} t={12.6} c={G}>TVA</T><T x={LP - 42} y={384} t={12.6} a="d">{f.tva}</T>
     <i style={{ position: "absolute", left: 156, top: 402, width: LP - 186, height: 48, borderRadius: 7, background: "#f5f4f2" }} /><T x={172} y={426} t={14} g={500}>À payer</T><T x={LP - 42} y={426} t={19} g={600} e={-0.03} a="d">{f.ttc}</T>
     {trait(484)}<T x={30} y={505} t={11} c="#a0a2a5">{`${f.nom}, règlement par virement à 30 jours.`}</T>
-  </div>); };
+  </div></>); };
 /** Un papier posé : (x, y) = son centre, s = son échelle, a = son angle. */
 export const Pose: React.FC<{ p: keyof typeof PIECES; x: number; y: number; s?: number; a?: number; o?: number }> = ({ p, x, y, s = 1, a = 0, o = 1 }) => o <= 0 ? null : <div style={{ position: "absolute", left: 0, top: 0, width: LP, height: HP, transformOrigin: "50% 50%", transform: `translate(${x - LP / 2}px,${y - HP / 2}px) rotate(${a}deg) scale(${s})`, opacity: o }}><Papier p={p} /></div>;

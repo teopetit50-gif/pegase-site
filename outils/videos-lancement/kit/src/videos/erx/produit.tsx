@@ -7,11 +7,12 @@ import { clic, entre, glisse, main, monte, vient, voyage, Vue } from "../travail
 import { borne, Cadre, Coche, entreZones, Zone } from "./base";
 import { Gauche, H, Heure, Ligne, ligne, trajet } from "./heure";
 import { Pose } from "./papier";
+import { case_, EP } from "./pile";
 import { F } from "./temps";
 
 /* ── LE TRAVAIL D'UNE FACTURE. La fenêtre est celle de la page d'accueil. Elle se referme sur ce qui compte. ── */
 const b = BOITES["facture-0"], x = BOITES["dumas-extrait"], l4 = BOITES["dumas-l4"], l6 = BOITES["dumas-l6"];
-const ENTIERE: Zone = [0, 0, b.l, b.h], EXTRAIT: Zone = [x.x, x.y, x.x + x.l, x.y + x.h], LIGNES: Zone = [l4.x, l4.y, l4.x + 300, l6.y + l6.h];
+const ENTIERE: Zone = [0, 0, b.l, b.h], EXTRAIT: Zone = [x.x + 1.7, x.y + 2.3, x.x + x.l - 1.7, x.y + x.h - 1.7], LIGNES: Zone = [l4.x, l4.y, l4.x + 300, l6.y + l6.h];
 /** Les champs lus sur la facture : numéro, place et largeur, à la taille exacte des photos. */
 const VALEURS = [[1, 695, 212, 98], [2, 727, 238, 66], [4, 725, 290, 68]] as const;
 /** La vue qui pose le centre d'une zone en (X, Y). */
@@ -22,8 +23,8 @@ const LARGE: Vue = { s: 1.09, x: 182, y: 130 }, PRES = vue(EXTRAIT, 1.74, ...PRE
 export const A = F.lit, ENTRE = A + 26, LU = [A + 53, A + 59, A + 65], UNE = A + 73, DEUX = F.trouve + 30;
 export const Lecture: React.FC = () => {
   const t = useI(), VERS = F.compare, S = F.suivante; if (t < A || t > S + 10) return null;
-  const p = glisse(t, ENTRE), zoom = 1 + 0.3 * entre(t, ENTRE + 8), but0 = surScene(LARGE, x.x + x.l / 2, x.y + x.h / 2), but = [but0[0], LARGE.y + (but0[1] - LARGE.y) * zoom], dans = t >= ENTRE + 15.5, vu = borne((t - ENTRE - 8) / 3.4), g = glisse(t, VERS), r = glisse(t, S), s = 1.74 * Math.pow((0.35 * 540) / (x.h * 1.74), r);
-  const v = r > 0 ? vue(EXTRAIT, s, PRES_C[0] + (220 - PRES_C[0]) * r, PRES_C[1] + (278 - PRES_C[1]) * r) : voyage(g, LARGE, PRES), z = entreZones(borne(g * 1.04), ENTIERE, EXTRAIT);
+  const p = glisse(t, ENTRE), zoom = 1 + 0.3 * entre(t, ENTRE + 8), but0 = surScene(LARGE, x.x + x.l / 2, x.y + x.h / 2), but = [but0[0], LARGE.y + (but0[1] - LARGE.y) * zoom], dans = t >= ENTRE + 15.5, vu = borne((t - ENTRE - 8) / 3.4), g = glisse(t, VERS), r = glisse(t, S), s = 1.74 * Math.pow((EP * 540) / (x.h * 1.74), r);
+  const v = r > 0 ? vue(EXTRAIT, s, PRES_C[0] + (case_(0)[0] - PRES_C[0]) * r, PRES_C[1] + (case_(0)[1] - PRES_C[1]) * r) : voyage(g, LARGE, PRES), z = entreZones(borne(g * 1.04), ENTIERE, EXTRAIT);
   return <>
     {vu > 0 && <div style={{ position: "absolute", inset: 0, opacity: vu, transformOrigin: `${but0[0]}px ${LARGE.y}px`, transform: `scale(${zoom})` }}>
       <Cadre nom="dumas-0" v={v} z={z} etats={[["dumas-lit", dans], ["dumas-1", t > UNE], ["facture-0", t > DEUX]]}>
