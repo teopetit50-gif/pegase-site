@@ -12,26 +12,38 @@ Teo, le 23/12, après avoir regardé les films des sessions : « ça manque crue
 |---|---|---|---|
 | temps où quelque chose bouge | 100 % | 47 à 66 % | 75 % au moins |
 | arrêt complet le plus long | 0 s | 1,4 à 2,7 s | **0,8 s au plus** |
-| grands mouvements toutes les 10 s | 3,6 à 4,8 | 1,1 à 3,3 | 3,5 au moins |
-| part du cadre occupée | 74 à 93 % (leurs fonds sont des images) | 14 à 67 % | 55 % au moins |
+| grands mouvements toutes les 10 s | 3,6 à 4,8 | 1,1 à 3,3 | 3,3 au moins |
+| part du cadre occupée | leurs fenêtres : 60 à 65 % de la largeur | 14 à 67 % | **28 à 48 %** (voir « Pas trop près ») |
 | page vide, en tout | 0 à 0,2 s | 0,3 à 6,6 s | 0,6 s au plus |
 | durée | 34 à 42 s | 45 à 52 s | 32 à 45 s |
 
+### Pas trop près
+
+Teo, le 23/12 au soir, après avoir vu les films dynamiques : « top j'aime bien sauf que tout est un peu trop "zoomé", genre les dashboards, les composants, etc. Dézoome tout ça. » Puis, sur le film 9 : « même la 9, tout ça c'est top mais trop zoomé. » **Seule la taille change : l'histoire, les textes, le rythme, les transitions et le son restent.** Mesuré : nos écrans faisaient 75 à 89 % de la largeur et touchaient un bord une image sur deux ; sur playbook-gtm.com, une fenêtre fait 60 à 65 %, une carte 40 à 50 %.
+
+- **Une fenêtre entière : 65 % de la largeur au plus, 65 % de la hauteur au plus.** Deux objets côte à côte : 70 % à eux deux, étiquettes comprises.
+- **Une carte seule : 40 à 50 %.** Un bouton, un mot, un chiffre en gros plan : 45 % au plus.
+- **Rien ne touche ni ne dépasse le bord de l'image**, à part la flèche et un objet qui entre ou qui sort. 10 % de blanc au moins à gauche et à droite, 7 % en haut et en bas.
+- **Un gros plan se fait dans la carte** : elle garde ses bords ronds et sa taille, son contenu grossit d'une fois et demie au plus.
+- **La phrase et l'objet forment un seul bloc centré** : 28 à 32 px pour la phrase (en 1280), le même écart avec l'objet dans tout le film.
+
+Le plus simple : la scène entière dans un groupe à `scale(0.78)`, centré, sur fond blanc, puis reprendre un par un les objets qui étaient coupés par le bord, sinon la coupure se voit au milieu du blanc. Le réglage exact dépend du film ; `rythme.py` dit où c'est encore trop près.
+
 **Notre défaut : une phrase seule sur du blanc, un arrêt, une page vide, un objet seul, un arrêt.** Chez eux, la phrase et l'objet sont là ensemble, et l'objet travaille pendant qu'on lit. Sept règles :
 
-1. **La phrase en haut, l'objet dessous, en même temps.** Phrase à 34–42 px (en 1280), à 8–12 % du haut ; l'objet occupe le reste, jusqu'au bord du bas. Une phrase seule au centre : deux ou trois par film, jamais deux de suite, une seconde et demie chacune.
+1. **La phrase en haut, l'objet dessous, en même temps.** Phrase à 28–32 px (en 1280), à 15–20 % du haut ; l'objet dessous, entier, avec du blanc tout autour (voir « Pas trop près »). Une phrase seule au centre : deux ou trois par film, jamais deux de suite, une seconde et demie chacune.
 2. **L'objet travaille tant qu'il est à l'écran.** Toutes les demi-secondes, une chose utile : un chiffre défile jusqu'à sa valeur, une ligne se coche, une courbe se trace, un texte se tape, le curseur va cliquer, une étiquette sort à droite et dit ce qu'il faut voir. Une seule zone à la fois.
 3. **Un objet devient le suivant.** La page ne se vide jamais entre deux plans : ce qui est à l'écran se transforme. Les sept passages relevés sur le site :
    - la carte se vide, rétrécit et devient **le mot** de la phrase suivante ;
    - la carte **garde sa place et change de contenu** : ses lignes glissent, sa hauteur s'ajuste ;
    - le rond, l'étiquette ou le bouton **s'ouvre en fenêtre** ;
-   - on **plonge** sur l'endroit cliqué (deux images d'élan, le bouton remplit l'écran), puis on **ressort** sur le résultat ;
+   - on **plonge** sur l'endroit cliqué (deux images d'élan ; la carte garde sa taille et ses bords ronds, c'est son contenu qui grossit, d'une fois et demie au plus), puis on **ressort** sur le résultat ;
    - des morceaux **sortent de la fenêtre** et s'alignent à côté d'elle ;
    - deux petites étiquettes **grandissent** et deviennent les cartes du plan suivant ;
    - la fenêtre **se replie dans le nom**, et des fils partent du nom vers tout ce qu'elle contenait.
 4. **La phrase change pendant que l'objet reste**, ou l'objet change pendant que la phrase reste. Les deux ensemble : seulement aux deux ou trois grands passages.
 5. **Un guide relie les plans** : le curseur, ou le petit carré orange qui passe de ligne en ligne. Il arrive dans le plan suivant avant tout le reste.
-6. **Les échelles alternent** : fenêtre entière, très gros plan (un bouton remplit l'écran), petite étiquette. Jamais trois plans de suite à la même taille.
+6. **Les échelles alternent** : fenêtre entière, gros plan dans la carte, petite étiquette. Jamais trois plans de suite à la même taille.
 7. **Pas de dérive.** Les films du site bougent à 100 % parce que toute leur image glisse doucement ; Teo n'en veut pas chez nous (§ 2). La fenêtre et la phrase se posent et tiennent ; c'est **ce qu'il y a dedans** qui ne s'arrête pas.
 
 Un silence voulu (« il attend ») reste possible : un par film, deux secondes au plus, avec une seule petite chose qui bouge.
@@ -44,9 +56,9 @@ Un silence voulu (« il attend ») reste possible : un par film, deux secondes a
 - **Omega est au moins aussi grand que ce qu'il y a à côté**, ses bords sont fermés, son contenu est là tout de suite.
 - **Les étiquettes s'alignent** : même hauteur, même largeur, même écart. Le mouvement ne vient pas du désordre.
 - **L'orange montre une seule chose.** Pas quatre « Ouvert » orange autour du seul mot qui compte, pas quarante coches orange : des petits points suffisent.
-- **Un très gros plan s'arrête à 70 % de la largeur** quand il n'est qu'une couleur unie.
+- **Un bouton, un mot ou un chiffre en gros plan s'arrête à 45 % de la largeur.**
 
-**L'exemple à ouvrir** : `kit/src/videos/suite/Suite.tsx`, composition `Suite`, 16 secondes, les sept passages à la suite avec les vraies fenêtres : bouge 88 % du temps, arrêt le plus long 0,3 s, 5 grands mouvements toutes les 10 s, aucune page vide, et rien qui flotte. Ses pièces sont dans `kit/src/kit/Suite.tsx` : `Carte` et `trajet` (l'objet qui change de forme), `Etat` (ce qu'il contient, de tel à tel instant), `Ecran` et `Rangs` (une fenêtre, d'un coup ou rang par rang), `Titres` (la phrase qui roule mot par mot), `plonge`, `Etiquette`, `Guide`, `Defile`, `Fil`. Gros plan net du bouton : `facture-pres-0` et `-1`, fonction `pres` de `outils/ecrans.cjs`.
+**L'exemple à ouvrir**, pour ses passages, pas pour ses tailles (il date d'avant « Pas trop près ») : `kit/src/videos/suite/Suite.tsx`, composition `Suite`, 16 secondes, les sept passages à la suite avec les vraies fenêtres : bouge 88 % du temps, arrêt le plus long 0,3 s, 5 grands mouvements toutes les 10 s, aucune page vide, et rien qui flotte. Ses pièces sont dans `kit/src/kit/Suite.tsx` : `Carte` et `trajet` (l'objet qui change de forme), `Etat` (ce qu'il contient, de tel à tel instant), `Ecran` et `Rangs` (une fenêtre, d'un coup ou rang par rang), `Titres` (la phrase qui roule mot par mot), `plonge`, `Etiquette`, `Guide`, `Defile`, `Fil`. Gros plan net du bouton : `facture-pres-0` et `-1`, fonction `pres` de `outils/ecrans.cjs`.
 
 **Contrôle** : `python3 -I outils/rythme.py <brouillon>`, qui donne aussi l'instant de chaque arrêt à remplir. À passer avant toute relecture. Un film avec une ligne « FAUX » ne s'envoie pas, sauf raison écrite dans le message.
 
@@ -131,7 +143,7 @@ Musique originale (`outils/son.py`, modèle `outils/son-travail.json`), jamais c
 6. **Avant le montage, `outils/trous.py`** : rendu final contre brouillon. Le rendu en grand perd parfois des morceaux d'image sans prévenir (vu : deux images blanches au milieu d'un plan). Refaire seulement les images signalées.
 7. **Ombre d'une grande fenêtre** : en grand, le navigateur coupe net une ombre CSS très floue. `Fenetre` est corrigée (23/12). Pour toute autre grande carte, poser `Ombre` (`kit/src/kit/ombre.tsx`) à la place du `boxShadow` flou ; `outils/ombres.py` fait la même chose en image.
 8. **Un `Morceau` posé sur une fenêtre à une échelle non entière tremble d'un demi-pixel à l'arrêt** (vu dans les films 7 et 10, `repos.py` le signale). Photographier plutôt la fenêtre entière dans chaque état.
-9. **Compression** : partir des images du rendu et ne comprimer qu'une fois ; deux passages font battre les textes immobiles. Réglage le plus calme mesuré : `-crf 13 -x264-params keyint=900:scenecut=0:bframes=0:ipratio=1.0:deblock=-1,-1` (`bframes=0`, trouvé par le film 8 : sur l'exemple, 12 points sautaient dans un plan posé, plus aucun sans images B, pour le même poids), avec `-force_key_frames` au **début de chaque mouvement** (film 2 : écart médian 4 au lieu de 10) ; sinon une image clé tombe au milieu d'une phrase posée et ses lettres battent. `outils/monter.py` (film 3) fige en plus chaque arrêt sur une seule image. Contrôle : `outils/battement.py`. **Le blanc doit rester blanc** : réduire avec `scale=1920:1080:flags=area+accurate_rnd+full_chroma_int:in_color_matrix=bt601:in_range=full:out_color_matrix=bt709:out_range=tv`. Sans ces options, le fond sort à 251 au lieu de 255, un gris qui se voit sur une page blanche.
+9. **Compression** : partir des images du rendu et ne comprimer qu'une fois ; deux passages font battre les textes immobiles. Réglage le plus calme mesuré, déjà dans `outils/monter.py` : `-qp 12 -x264-params keyint=9999:scenecut=0:bframes=0:ipratio=1.0:deblock=-1,-1:no-fast-pskip=1:no-dct-decimate=1` (`-qp` à la place de `-crf`, trouvé par le film 10 : 8 points clignotaient encore sur « appel offert », plus aucun ; fichier presque deux fois plus lourd ; `bframes=0`, trouvé par le film 8 : sur l'exemple, 12 points sautaient dans un plan posé, plus aucun sans images B, pour le même poids), avec `-force_key_frames` au **départ de chaque phrase**, jamais au milieu d'une phrase posée, même si un objet bouge dessous à ce moment-là (film 2 : placée là, une image clé la fait battre, écart 61) ; sinon une image clé tombe au milieu d'une phrase posée et ses lettres battent. `outils/monter.py` (film 3) fige en plus chaque arrêt sur une seule image. Contrôle : `outils/battement.py`. **Le blanc doit rester blanc** : réduire avec `scale=1920:1080:flags=area+accurate_rnd+full_chroma_int:in_color_matrix=bt601:in_range=full:out_color_matrix=bt709:out_range=tv`. Sans ces options, le fond sort à 251 au lieu de 255, un gris qui se voit sur une page blanche.
 10. Envoi à Teo depuis la session du film, avec ce qui n'a pas été vérifié (son non écouté, lecture continue non regardée).
 
 ## 8. Ce qui a déjà été refusé, pour ne pas le refaire
