@@ -75,6 +75,21 @@ const FAIT = {
       boites["groupe-n-holding"] = await p.evaluate(() => { const a = document.querySelector(".sb-workspace").getBoundingClientRect(), b = document.querySelector(".sb-app").getBoundingClientRect(); return { x: a.x - b.x, y: a.y - b.y, l: a.width, h: a.height }; });
     }
   },
+  /** Le rendez-vous d'une cliente (film 10) : la fenêtre « Demande client », avant puis après la validation. */
+  async rdv(nav) {
+    const p = await ouvre(nav, 3); await p.evaluate(() => { [...document.querySelectorAll(".platform-app")].find((e) => e.textContent.includes("Demande client")).id = "ec"; });
+    await p.evaluate(() => {
+      const E = document.querySelector("#ec"), Q = (s, r = E) => [...r.querySelectorAll(s)], img = (r, n) => { const i = r.querySelector("img"); i.removeAttribute("srcset"); i.src = `/accueil-sx/avatar-${n}.svg`; };
+      const R = E.querySelector(".platform-requester"); img(R, "ar"); R.lastElementChild.textContent = "Anne-Marie Roux";
+      const L = Q(".platform-calendar-row"), nom = (r, n, t) => { const g = r.querySelector("strong"); img(g, n); g.lastChild.textContent = t; }; nom(L[1], "mm", "Maya"); nom(L[2], "am", "Alice");
+      const libre = L[0].children[1]; L[2].querySelector(".platform-leave-span").remove(); while (L[2].children.length < 6) L[2].append(libre.cloneNode(true));
+      E.querySelector(".platform-leave-note p").textContent = "Anne-Marie Roux souhaite vous voir lundi. L'agenda d'Alice est libre, et la réponse est rédigée.";
+      const n = E.querySelector(".platform-leave-note"), b = E.querySelector(".platform-approve"); n.style.width = n.getBoundingClientRect().width + "px"; b.style.width = b.getBoundingClientRect().width + "px"; b.style.justifyContent = "center";
+    });
+    await isole(p, "#ec"); await prend(p, "rdv-0", "#ec"); await prend(p, "rdv-bouton", "#ec .platform-approve", "#ec");
+    await p.evaluate(() => { const E = document.querySelector("#ec"), c = E.querySelectorAll(".platform-calendar-row")[2].children[1]; c.className = "platform-leave-span"; c.innerHTML = '<span class="platform-leave-bar">Rendez-vous</span>'; E.querySelector(".platform-leave-note p").textContent = "Rendez-vous confirmé lundi avec Anne-Marie Roux. L'agenda d'Alice est à jour."; E.querySelector(".platform-tags .platform-status").lastChild.textContent = "Réponse envoyée"; E.querySelector(".platform-approve").lastChild.textContent = "Réponse validée"; });
+    await prend(p, "rdv-1", "#ec");
+  },
   /** Les autres fenêtres de l'accueil, telles quelles, pour les autres films. */
   async demande(nav) { const p = await ouvre(nav, 3); await p.evaluate(() => { [...document.querySelectorAll(".platform-app")].find((e) => e.textContent.includes("Demande client")).id = "ec"; }); await isole(p, "#ec"); await prend(p, "demande", "#ec"); },
   async paiements(nav) { const p = await ouvre(nav, 3); await p.evaluate(() => { [...document.querySelectorAll(".platform-app")].find((e) => e.textContent.includes("Paiements à venir")).id = "ec"; }); await isole(p, "#ec"); await prend(p, "paiements", "#ec"); },
@@ -84,5 +99,5 @@ const FAIT = {
   fs.mkdirSync(SORTIE, { recursive: true }); const nav = await chromium.launch(), L = VEUT.length ? VEUT : Object.keys(FAIT), t0 = Date.now(); let rate = 0;
   await Promise.all([0, 1, 2].map(async (k) => { for (let i = k; i < L.length; i += 3) { try { await FAIT[L[i]](nav); console.log(L[i], "fait", Date.now() - t0); } catch (e) { rate++; console.log(L[i], "RATÉ", String(e).slice(0, 400)); } } }));
   // La facture change d'état sur place : sans perte, pour que rien d'autre ne bouge d'un niveau.
-  await nav.close(); if (!process.env.PNG) execFileSync("python3", ["-c", "import sys,glob,os\nfrom PIL import Image\nfor f in glob.glob(sys.argv[1]+'/*.png'):\n  Image.open(f).save(f[:-4]+'.webp',method=4,**(dict(lossless=True,quality=60) if 'facture' in f else dict(quality=93))); os.remove(f)", SORTIE]); const f = path.join(SORTIE, "boites.json"), avant = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {}; fs.writeFileSync(f, JSON.stringify({ ...avant, ...boites }, null, 1)); process.exit(rate ? 1 : 0);
+  await nav.close(); if (!process.env.PNG) execFileSync("python3", ["-c", "import sys,glob,os\nfrom PIL import Image\nfor f in glob.glob(sys.argv[1]+'/*.png'):\n  Image.open(f).save(f[:-4]+'.webp',method=4,**(dict(lossless=True,quality=60) if 'facture' in f or 'rdv' in f else dict(quality=93))); os.remove(f)", SORTIE]); const f = path.join(SORTIE, "boites.json"), avant = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {}; fs.writeFileSync(f, JSON.stringify({ ...avant, ...boites }, null, 1)); process.exit(rate ? 1 : 0);
 })();
