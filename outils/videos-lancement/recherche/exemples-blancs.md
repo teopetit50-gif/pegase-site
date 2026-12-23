@@ -6,33 +6,53 @@ passe avant cette page. Pour chaque idée, une vidéo publique et claire qui rac
 dont le texte est écrit. Dix vidéos différentes, pour que les dix films ne se
 ressemblent pas.
 
+**Teo, le 23/12 au soir, devant les dix vidéos** : « garde les idées, mais sinon, à part,
+la 7, la 8, la 3 et la 2, les autres, j'aime pas. » Donc :
+
+- films **2, 3, 7 et 8** : vidéo aimée, on la suit ;
+- films **1, 4, 5, 6, 9 et 10** : vidéo refusée, remplacée ici par une autre. **Teo n'a pas
+  encore vu les six nouvelles.** Les parties « L'écriture » restent : elles ne parlent que
+  du texte, et les idées sont gardées.
+
 La page d'avant, faite pour les anciens sujets, est gardée dans
 `exemples-blancs-anciens-sujets.md` : ses mesures restent bonnes.
 
 ## Comment lire
 
 - **Instants** : en secondes dans la vidéo d'origine, relevés au pas de 0,2 à 0,5 s.
-  Compter ± 0,2 s, et ± 0,5 s pour `appel` et `cuisine`.
+  Compter ± 0,2 s, et ± 0,5 s pour `cuisine`.
 - **Places** : en % de la largeur (x) et de la hauteur (y).
 - **Textes en px** : pour une image de 1280 × 720, à 10 % près.
 - **Textes d'origine** : cités en anglais, tels qu'à l'écran, pour voir comment ils
   sont bâtis. On copie la construction, jamais les mots.
 - **On ne copie pas** le logo, les mascottes, les couleurs ni les photos.
 
+## Ce que les quatre aimées ont en commun
+
+Lecture de la recherche, pas de Teo :
+
+1. **Une vraie fenêtre de logiciel**, sobre, au centre d'une page blanche ou crème. Les six
+   refusées montraient un téléphone, un personnage, ou un dessin sans logiciel.
+2. **Une phrase seule** entre deux fenêtres, jamais posée sur un décor.
+3. **Un seul endroit à regarder** : ce qui ne sert plus pâlit ou devient flou, sur place.
+4. **Longtemps immobile**, une à deux secondes, après chaque geste.
+
+Les six nouvelles ont été choisies sur ces quatre points.
+
 ## Les dix, en un coup d'œil
 
-| Film | Vidéo | Sa mise en scène, que les neuf autres n'ont pas | L'écriture à prendre |
-|---|---|---|---|
-| 1. La nuit | `pilotes` 0,3 à 6 et 46,8 à 55 | Une heure géante qui saute, le travail se pose dessous | « Work doesn't sleep. » puis « You should. » |
-| 2. Garder son logiciel | `acote` 4,8 à 18 | La même fenêtre revient trois fois, un panneau s'ouvre à côté | `deuxcotes` : quatre phrases plates, une par étape |
-| 3. La formation | `explique` 5 à 20 et 48 à 65 | Une demande devient une vidéo, revue à trois endroits | « 94-page spec » contre « something people actually watch » |
-| 4. Il voit ce que personne ne voit | `points` 0 à 12 | Des points en désordre se rangent, aucune fenêtre | `cuisine` : « …prices haven't gone up. » « Your portions have. » |
-| 5. Raconter sa journée | `appel` 8 à 31 | Une phrase s'écrit pendant qu'elle est dite, mot surligné | On laisse la personne parler mal |
-| 6. Le faux RIB | `deuxvoix` 3,3 à 24 et 41 à 43 | Deux choses pareilles côte à côte, puis l'une sous l'autre | « Two voice agents. One call. » puis « That never ends. » |
-| 7. Une question, sa réponse | `depenses` 21 à 30 | Une question seule sur le blanc, la preuve avant la conclusion | La réponse commence par le fait |
-| 8. Grandir | `projet` 1 à 17 | Une ligne de plus dans une liste, à deux tailles | `famille` : on présente quelqu'un, puis un autre |
-| 9. Il attend | `brouillon` 8 à 30 | Un bouton que personne ne clique, quatre secondes | « It finds the post. It brings it to you. » |
-| 10. Le mot de passe volé | `passeport` 1,2 à 12,6 | Une seule carte au centre, qui change de contenu | La première phrase tapée est déjà l'objet du film |
+| Film | Vidéo | Avis de Teo | Sa mise en scène, que les neuf autres n'ont pas | L'écriture à prendre |
+|---|---|---|---|---|
+| 1. La nuit | `boite` 10,9 à 16,8 | à voir | Une ligne arrive dans une liste ; la vue la suit jusqu'à son heure ; l'heure reste seule | « Work doesn't sleep. » puis « You should. » |
+| 2. Garder son logiciel | `acote` 4,8 à 18 | **aimée** | La même fenêtre revient trois fois, un panneau s'ouvre à côté | `deuxcotes` : quatre phrases plates, une par étape |
+| 3. La formation | `explique` 5 à 20 et 48 à 65 | **aimée** | Une demande devient une vidéo, revue à trois endroits | « 94-page spec » contre « something people actually watch » |
+| 4. Il voit ce que personne ne voit | `pourquoi` 5,9 à 8,6 et 27,5 à 33,5 | à voir | Tout l'écran pâlit sauf une barre, puis sauf la ligne qui explique | `cuisine` : « …prices haven't gone up. » « Your portions have. » |
+| 5. Raconter sa journée | `progres` 34,7 à 45 | à voir | Trois phrases en vrac s'empilent, puis reviennent en liste numérotée | On laisse la personne parler mal |
+| 6. Le faux RIB | `alerte` 13,2 à 24,9 | à voir | Une ligne reste, les autres s'effacent, la question s'ouvre dessous | « Two voice agents. One call. » puis « That never ends. » |
+| 7. Une question, sa réponse | `depenses` 21 à 30 | **aimée** | Une question seule sur le blanc, la preuve avant la conclusion | La réponse commence par le fait |
+| 8. Grandir | `projet` 1 à 17 | **aimée** | Une ligne de plus dans une liste, à deux tailles | `famille` : on présente quelqu'un, puis un autre |
+| 9. Il attend | `relais` 35,4 à 44,5 | à voir | Un interrupteur sous la fenêtre dit qui a la main | « It finds the post. It brings it to you. » |
+| 10. Le mot de passe volé | `jeton` 2,6 à 17,3 | à voir | Une seule petite fenêtre au centre, qui change de contenu | La première phrase tapée est déjà l'objet du film |
 
 ## Ce que ces textes ont en commun
 
@@ -51,31 +71,28 @@ La page d'avant, faite pour les anciens sujets, est gardée dans
 
 ## Film 1. La nuit
 
-**`pilotes`** (73,6 s). Fond blanc cassé, sauf quatre secondes de nuit.
+**`boite`** (25,5 s). Fond blanc et vert très pâle. Remplace `pilotes`, refusée par Teo.
 
 ### La mise en scène
 
 | Instant | À l'image |
 |---|---|
-| 0,3 | Un téléphone à gauche, très grand, qui recule ensuite jusqu'à x 14 à 44 %. L'heure, 2:14, est ce qu'il y a de plus gros. Dessous, un compteur : « needs you 1 ». |
-| 0,3 à 2,1 | Les messages s'empilent, de plus en plus vite. Le compteur monte jusqu'à 8. |
-| 2,7 à 4,2 | Les lignes passent au vert une par une. Le compteur redescend à 0. Il ne reste qu'une ligne : « All 8 handled. » |
-| 4,5 | L'heure passe à 2:15. Tout a tenu en une minute. |
-| 5,7 | L'écran du téléphone s'éteint. Rien d'autre ne bouge. |
-| 46,8 à 49,3 | Plus tard dans le film : 02:00 en très grand, x 6 à 48 %, chiffres de 21 % de la hauteur. Seuls les deux points clignotent. |
-| 49,3 | Une ligne s'allume sous l'heure : quelque chose est arrivé. |
-| 49,9 à 51,4 | L'heure saute : 02:15, 03:30, 04:45, 05:45, 07:00. Un saut tous les 0,35 s. La deuxième ligne, le travail fait, apparaît à 04:45. |
-| 51,4 à 52,2 | 07:00, immobile. Puis la page se vide. |
+| 10,9 à 11,7 | Une boîte de réception, x 2 à 98 %. Trois colonnes : qui, quoi, **à quelle heure**. Une ligne tous les 13,6 % de hauteur. Immobile 0,4 s. |
+| 11,7 | Coupe nette : la même liste, 1,8 fois plus grande. |
+| 12,1 à 12,6 | Une ligne neuve sort de sous l'en-tête, en gras, sur une bande de couleur pâle. Les autres descendent d'un cran, ensemble. |
+| 13,2 à 14,0 | La vue glisse vers la droite en suivant cette ligne, jusqu'à son heure. |
+| 14,5 à 15,5 | Presque immobile : on lit l'heure, au bout de la ligne. |
+| 15,6 | Coupe nette. **La même heure, seule au centre**, page blanche, texte de 95 px. Un mot arrive à sa gauche. |
+| 16,2 à 16,8 | L'heure passe du noir au gris, puis s'en va. |
 
-**Ce que ça apprend** : le temps qui passe se montre avec cinq sauts, pas avec une
-horloge qui défile. Les lignes de travail se posent **sous** l'heure pendant qu'elle
-saute, donc on comprend sans explication que c'est fait dans la nuit.
+**Ce que ça apprend** : l'heure n'est pas une horloge posée là. C'est celle d'une vraie
+ligne, qu'on a vue arriver. Quand elle reste seule, on sait déjà ce qui s'est passé à
+cette heure-là.
 
-**En renfort, `minuteur` 0 à 2,8** : la même idée sur fond blanc, sans nuit. Une heure
-noire dont les chiffres font 42 à 51 % de la hauteur. À chaque changement, seul le chiffre qui change glisse
-vers le haut, en 0,2 s ; les autres ne bougent pas. À 2,2 la vue recule et on découvre
-que cette heure géante était celle d'une petite fenêtre. C'est le meilleur passage de
-l'heure à une fenêtre que j'aie vu.
+**Chez nous, plan par plan** : « Il est 22 h. » ; la liste des factures reçues, une ligne
+arrive, la vue la suit jusqu'à 22 h 40 ; l'heure seule. `facture-0` à `facture-4`, coupe à
+chaque état. Puis deux heures seules à l'écran, 0,6 s chacune : 01 h 15, 03 h 50. La liste
+revient, chaque ligne est « Prête à valider ». « 6 h. Rien n'est parti. »
 
 ### L'écriture
 
@@ -90,9 +107,10 @@ logiciel aussi. » Le compteur d'ouverture peut être le nombre de factures à l
 chute le ramène à « Tout attend votre accord. » Ouverture et chute comptent la même
 chose.
 
-**Ne pas prendre** : le passage au bleu nuit (46,1 à 50,3), Teo veut du blanc ; les
-mascottes ; les petites étiquettes de sous-titre en bas ; les panneaux gris foncé.
-Remplacer la nuit par l'heure seule.
+Ces phrases viennent de `pilotes` (73,6 s) : n'en prendre que le texte. Teo a refusé
+l'image : téléphone géant, mascottes, passage au bleu nuit.
+
+**Ne pas prendre, dans `boite`** : le téléphone, qui arrive à 17,0. S'arrêter à 16,8.
 
 ---
 
@@ -192,30 +210,35 @@ la vidéo « Faire partir les relances du jour » : rien sur les relances.
 
 ## Film 4. Il voit ce que personne ne voit
 
-**`points`** (32,9 s). Fond blanc cassé en entier. Une phrase, un dessin, rien d'autre.
-La plus différente des dix : aucune fenêtre, aucun écran.
+**`pourquoi`** (37,7 s). Page blanche en entier. Remplace `points`, refusée par Teo.
 
 ### La mise en scène
 
 | Instant | À l'image |
 |---|---|
-| 0 à 1,5 | Une phrase tapée à gauche, x 10 à 67 %, texte de 42 px. |
-| 1,8 | La phrase est surlignée d'un coup, puis remplacée. |
-| 3,9 à 4,7 | Des points noirs forment un tas. Une légende courte en bas à gauche, x 10 %, y 86 %. |
-| 4,9 à 5,4 | Une courbe de couleur se trace par-dessus, en 0,5 s : on voit la forme. |
-| 6,1 à 6,8 | Les mêmes points s'envolent et deviennent un nuage relié par des fils gris. |
-| 7,5 à 8,3 | Le nuage se range en trois groupes, chacun sa couleur. Les points qui font le lien sont cerclés. |
-| 9,4 à 10,1 | Chaque groupe se referme en un seul point. Il en reste trois. |
-| 10,4 à 11,9 | Un cercle grandit autour de chacun. Là où les trois se croisent, un point s'allume. Légende : « Find cause and effect ». |
+| 5,9 à 6,8 | Trois chiffres et leurs courbes en haut (x 5 à 95 %, y 9 à 41 %). Dessous, un graphique se remplit de gauche à droite, une barre après l'autre. |
+| 6,8 à 7,5 | Le curseur monte et s'arrête sur **une** barre, la plus haute. |
+| 7,5 à 8,4 | Toutes les autres barres pâlissent, sur place. Une petite étiquette dit l'heure, le total, et trois lignes de détail. Immobile 0,9 s. |
+| 25,1 à 25,5 | Plus tard. À gauche une liste, à droite le détail. La liste devient floue, sur place. |
+| 27,8 à 28,5 | Le curseur s'arrête sur la ligne en rouge. |
+| 28,8 à 29,5 | Elle s'ouvre : les lignes du dessous descendent, le détail se déplie. |
+| 29,5 à 30,3 | **Tout pâlit sauf cette ligne**, sur un fond rose très pâle. À gauche, sur la liste floue, une phrase de 64 px en deux temps : « Know why », puis « it failed ». |
+| 30,3 à 31,1 | Immobile. |
+| 32,3 à 33,3 | La ligne d'après prend un fond vert très pâle : « and if it recovered ». |
 
-**Ce que ça apprend** : ce sont **les mêmes points** du début à la fin. Rien n'est
-ajouté, tout est rangé autrement, et la cause apparaît. C'est exactement « Il relie ce
-que vos logiciels ne relient pas ».
+**Ce que ça apprend** : on ne zoome pas et on n'ajoute pas de flèche. On **éteint le
+reste**. Le spectateur a eu l'écran entier sous les yeux, il n'avait rien remarqué, et
+d'un coup il ne voit plus que ça. C'est « Personne ne l'a vu. Omega, si. », sans le dire.
 
-**Chez nous** : les deux courbes de `/il-analyse`. D'abord des points, un par commande
-ou par facture, dans le désordre. Ils se rangent : une ligne monte, l'autre reste
-plate. L'écart entre les deux est la seule chose en couleur. Puis `fiche-site` ou
-`tresorerie` pour la phrase d'Omega.
+**Chez nous, plan par plan** : les deux courbes de `/il-analyse` se tracent, tranquilles.
+« Personne ne l'a vu. » Le curseur s'arrête sur le mois où l'une décroche ; le reste pâlit.
+« Omega, si. » Coupe : `fiche-site` ou `tresorerie`, floue à gauche, et la phrase d'Omega
+nette, sur fond pêche très pâle.
+
+**En renfort, `courbes` 33,2 à 35,6** : comment tracer deux courbes. La phrase d'abord, au
+centre ; elle glisse à gauche ; les chiffres roulent et se posent ; cette année et l'an
+dernier se tracent ensemble, en 0,6 s ; leurs noms s'écrivent au bout des lignes. Ne prendre
+que ce passage : avant et après, la vidéo est pleine de dessins et d'un personnage.
 
 ### L'écriture
 
@@ -235,37 +258,46 @@ C'est le meilleur texte de toute la recherche. **Chez nous** : « Ce fournisseur
 ses prix. Pas vous. » est déjà bâti comme « Your portions have. » Il manque le détail
 minuscule avant le total. Ne pas inventer de montant : prendre ceux de `/il-analyse`.
 
-**Ne pas prendre** : les visages, le bandeau noir des sous-titres.
+**Ne pas prendre** : dans `cuisine`, les visages et le bandeau noir des sous-titres ; dans
+`pourquoi`, les petits carrés et ronds de décor autour des phrases (0 à 5,4, 11,8 à 13,5,
+18,8) et les trois couleurs du graphique. Chez nous, une seule.
 
 ---
 
 ## Film 5. Raconter sa journée
 
-**`appel`** (42,5 s). Blanche en entier. On y voit une conversation s'écrire
-**pendant qu'elle est dite**.
+**`progres`** (68,6 s). Page crème, quadrillage à peine visible. Remplace `appel`, refusée
+par Teo.
 
 ### La mise en scène
 
 | Instant | À l'image |
 |---|---|
-| 8,3 à 9,9 | À droite, x 54 à 90 %, une phrase. Elle est déjà là en entier, en gris très pâle. Le mot qui se dit est surligné en vert ; les mots déjà dits passent au noir. |
-| 10,7 | La phrase finie monte et redevient grise. La suivante prend sa place. Jamais plus de deux à l'écran. |
-| 10,7 à 31 | Vingt secondes sur ce seul principe. Une petite onde bouge en haut ; un rond cerclé dit qui parle. |
-| 36,3 à 38,5 | Tout disparaît. Une phrase de deux lignes, 48 px, seule. |
+| 34,7 | Coupe nette. Une bulle seule au centre, texte de 63 px. Un mot : « actually ». |
+| 35,2 à 35,9 | **Plus rien pendant 0,7 s.** La personne cherche ses mots. |
+| 36,0 à 36,7 | La suite vient d'un coup : « one more thing ». La bulle s'élargit avec le texte. |
+| 37,5 à 38,2 | La bulle rapetisse et se range à droite, x 64 à 91 %. |
+| 38,6 à 39,1 | Une deuxième demande se pose dessous. La première monte d'un cran. |
+| 39,8 à 40,3 | Une troisième. Les trois bulles n'ont pas la même largeur : c'est du vrac. |
+| 40,4 à 41,6 | Immobile 1,2 s. Puis la réponse s'écrit dessous, à gauche, deux lignes. |
+| 43,5 | Coupe nette. Une petite fenêtre au centre : quatre lignes **numérotées**. |
+| 43,9 | Deux lignes de plus s'y glissent : ce sont les demandes en vrac, réécrites proprement. |
+| 44,1 à 45,2 | Très gros plan sur les numéros, 3, 4, 5, texte de 70 px. |
 
-**Ce que ça apprend** : la voix se montre sans micro géant ni grande onde. Un mot
-surligné qui avance suffit, et le spectateur lit au rythme de quelqu'un qui parle.
+**Ce que ça apprend** : le désordre et l'ordre ont **deux formes** qu'on reconnaît sans
+lire. Des bulles inégales, collées à droite ; puis des lignes égales, numérotées, au
+centre. La coupe entre les deux suffit : aucune animation ne « transforme » l'une en
+l'autre.
 
-**En renfort, `dictee` 66,2 à 74,5** (claire) : la suite de l'histoire. Une question,
-« What's your take? » (66,5) ; un bouton « Record a voice note » (66,9) ; l'onde (67,7
-à 69) ; elle se referme en un rond (69,2) ; il en sort **deux phrases entre
-guillemets**, telles que dites (70) ; puis le texte rédigé, où l'on retrouve ces deux
-phrases mot pour mot (72,2 à 74,5).
+**Chez nous, plan par plan** : « Racontez-nous votre journée. » ; une phrase en vrac, une
+hésitation, la suite ; deux autres sujets se posent dessous. Coupe. Le récapitulatif de
+`/sur-mesure`, numéroté. Très gros plan sur le 11. « Le 11 est faux. » La ligne se réécrit
+sur place. « Corrigé. »
 
-**Chez nous** : on parle, le mot surligné avance, trois sujets se mélangent. Puis les
-phrases se rangent en lignes numérotées, comme sur `/sur-mesure`. Une ligne est
-surlignée de la **même couleur** que le mot dit au début : « Le 11 est faux. » Elle se
-réécrit sur place. Pour cette réécriture, voir `boite` 7,2 à 9,5 dans l'ancienne page.
+**En renfort, `onde` 13,9 à 22,7** : pour montrer que c'est **dit**, et pas tapé. Gros plan
+sur un bouton de micro ; il devient un carré « arrêter » avec le temps à côté, 0:01 ; la vue
+recule, une onde noire remplit le champ, de droite à gauche ; elle s'arrête et le texte
+prend sa place, dans le même champ. Page blanche, aucun personnage.
 
 ### L'écriture
 
@@ -281,37 +313,45 @@ montre avec une vraie phrase en vrac, reprise, hésitante, et non avec un exempl
 écrit. La réponse d'Omega, elle, est propre et numérotée : c'est le contraste qui fait
 le film.
 
-**Ne pas prendre** : le visage rond aux grands yeux, le violet de `dictee`.
+Ces phrases viennent de `appel` (42,5 s) : n'en prendre que le texte. Teo a refusé l'image.
+
+**Ne pas prendre, dans `progres`** : le petit soleil orange, les gros curseurs à main.
 
 ---
 
 ## Film 6. Le faux RIB
 
-**`deuxvoix`** (61,4 s). Fond blanc cassé en entier. Le sujet d'origine : une voix au
-téléphone est-elle une vraie personne ? C'est la même histoire que la nôtre : **deux
-choses qui se ressemblent, une seule est vraie.**
+**`alerte`** (29,5 s). Fond gris très pâle, lignes blanches, une seule couleur vive.
+Remplace `deuxvoix`, refusée par Teo.
 
 ### La mise en scène
 
 | Instant | À l'image |
 |---|---|
-| 3,3 à 5,6 | Le premier arrive à gauche. Une ligne part de lui vers la droite. Le second arrive au bout de la ligne. Même taille, même hauteur, x 26 à 74 % à eux deux. |
-| 7,1 | La même étiquette au-dessus de chacun : « Person? Or AI? ». Rien ne les distingue. |
-| 17,6 à 18,3 | Ils s'écartent vers les coins du bas, plus petits et pâles. La place se libère. |
-| 18,3 | Une carte blanche au centre, x 24 à 76 %, y 23 à 71 %. Vide. |
-| 20,3 à 21,5 | Deux lignes s'y dessinent, l'une sous l'autre, à 6 % de hauteur d'écart : la vraie, puis la fausse. Elles commencent au même x (34,6 %) et finissent au même x (55 %). |
-| 22 à 23 | Le verdict à droite des deux lignes, en chiffres de 65 px : 80, 97, 99 %. |
-| 41,2 à 43 | Deux lignes sous la phrase : sans, avec. La mauvaise est barrée en rouge, la bonne arrive dessous. |
+| 13,2 à 14,0 | Quatre lignes blanches, x 17 à 83 %, une tous les 15 % de hauteur. Au-dessus, à gauche, une étiquette rouge pâle et un nombre : 14. |
+| 14,2 à 14,8 | **Trois lignes s'effacent, la première reste**, à sa place. Un panneau blanc s'ouvre dessous, x 20 à 80 %, y 40 à 80 %. |
+| 15,2 à 15,5 | Dans le panneau, un message adressé à quelqu'un par son prénom. Deux lignes. Il dit ce qu'il a trouvé et finit par une question : « Can you review it? » |
+| 15,5 à 17,4 | **Plus rien pendant deux secondes.** On attend la réponse. |
+| 17,4 à 17,6 | La personne répond, trois mots : « Reviewed and approved. » |
+| 17,7 à 19,3 | Immobile 1,6 s. |
+| 19,4 à 20,3 | Le panneau se referme, les autres lignes reviennent, chacune à sa place. |
+| 21,2 à 24,8 | Les lignes partent une par une. Le nombre descend : 14, 11, 9, 4, 0. |
 
-**Ce que ça apprend** : on ne crie pas « fraude ». On montre deux choses pareilles,
-assez longtemps pour que le spectateur cherche la différence, puis on les met **l'une
-sous l'autre, alignées au même x**. Alignés comme ça, deux RIB qui diffèrent de quatre
-chiffres se voient seuls.
+**Ce que ça apprend** : une alerte n'a pas besoin de crier. Une ligne reste seule, une
+question s'ouvre dessous, et le film s'arrête jusqu'à ce que **la personne** réponde. Le
+silence de deux secondes porte toute la tension.
 
-**En renfort, `ruban` 11,8 à 14,6** : une file de pastilles grises défile sous une
-phrase qui ne bouge pas ; à 13,2 une seule vire au rouge. Pour « et personne ne
-regarde » : les paiements passent, un seul change. S'arrêter là : dès 13,9 les autres
-rougissent aussi, et un bouclier arrive.
+**Chez nous, plan par plan** : la liste de `paiements`. « Votre fournisseur vous envoie sa
+facture. » Trois lignes s'effacent, Loca Pro reste. Dessous, deux RIB l'un sous l'autre,
+alignés au même x : celui de la fiche, celui de la facture ; seuls les chiffres qui
+diffèrent sont en couleur. « RIB modifié détecté ». **Deux secondes sans rien.** « Paiement
+suspendu. » Puis la ligne revient dans la liste, marquée. Le nombre ne descend pas à zéro :
+ici, rien n'est réglé tant que vous n'avez pas appelé.
+
+**En renfort, `compta` 28,8 à 30,2** : une vraie page de factures, nette, avec en dessous
+deux débuts de ligne en gras, « Needs attention: » et « Duplicate avoided: ». Le gras fait
+tout le travail, sans rouge ni panneau. Ne prendre que ces deux secondes : avant et après,
+le fond est orange et rose.
 
 ### L'écriture
 
@@ -326,8 +366,11 @@ construction : deux constats secs, puis la phrase qui retourne. Il faut **laisse
 secondes** entre les deux, factures immobiles, pour que chacun ait le temps de se dire
 « et alors ? ». La chute a la forme de « Vous l'appelez. Vous décidez. »
 
-**Ne pas prendre** : les têtes à casque, le pourcentage de certitude (nous n'en
-affichons pas), le rouge partout. Chez nous, une seule couleur, sur les chiffres qui
+Ces phrases viennent de `deuxvoix` (61,4 s) : n'en prendre que le texte. Teo a refusé
+l'image.
+
+**Ne pas prendre, dans `alerte`** : la pastille violette en bas à droite, la photo de la
+personne, les mots techniques. Chez nous, une seule couleur, sur les chiffres qui
 diffèrent. Le verdict, c'est la fenêtre `paiements` : « RIB modifié détecté ».
 
 ---
@@ -433,29 +476,34 @@ société : ne pas laisser croire qu'une société de plus est gratuite.
 
 ## Film 9. Il attend
 
-**`brouillon`** (36,6 s). Fond clair, sauf l'écran d'un téléphone (4,5 à 7,8). Le sujet
-exact : le travail est prêt, et rien ne part tant que personne n'a dit oui.
+**`relais`** (54,1 s). Page blanche pure en entier. Le sujet exact : le dossier est prêt,
+rien n'est parti, et c'est une personne qui l'envoie. Remplace `brouillon`, refusée par Teo.
 
 ### La mise en scène
 
 | Instant | À l'image |
 |---|---|
-| 8,3 à 9,9 | Trois lignes cochées, une toutes les 0,6 s : lu, trouvé, rédigé. La troisième finit par « held for your read ». |
-| 10,2 à 12,1 | Ce qu'il a lu arrive dessous. Puis le passage utile est surligné. |
-| 16,5 à 17,2 | La carte du texte prêt arrive, x 24 à 97 %. En bas à droite, un bouton plein « Approve » et un bouton vide « Edit ». À gauche des boutons : « Wed 08:30 if you approve ». |
-| 17,2 à 21 | **Plus rien pendant quatre secondes.** Personne ne clique. |
-| 22,8 à 24,7 | Plan suivant : un message et deux réponses possibles. |
-| 24,9 | On choisit : le bouton se remplit de noir, l'autre reste blanc. |
-| 27,5 à 29,6 | Nouveau message, trois réponses : « Read it first », « Yes, 8:30 », « Not today ». |
-| 29,8 | On choisit **« Read it first »**. Pas « oui ». |
+| 19 à 35 | La même fenêtre, x 5 à 95 %, pendant que le système la remplit. **Sous la fenêtre, un petit interrupteur à deux noms**, x 43 à 57 %, y 91 à 98 % : la personne, le système. Le côté allumé est noir. |
+| 35,9 à 36,8 | La vue entre dans la fenêtre. Tout pâlit sauf deux lignes, texte de 28 px : « …is prepared and saved for review. It remains a draft and has not been submitted. » |
+| 36,9 à 39,3 | **Immobile 2,4 s**, le temps de lire. |
+| 39,3 à 40,3 | La vue recule. Pendant ce temps, l'interrupteur passe **du système à la personne**. Rien d'autre ne le signale. |
+| 40,4 à 41,2 | Immobile. |
+| 41,3 à 42,5 | La personne descend la page et arrive sur deux boutons, « vérifier » et « envoyer ». |
+| 42,5 à 43,1 | Elle clique sur « envoyer ». |
+| 43,2 à 44,5 | Un cadre s'écrit à la place des boutons : reçu, numéro, **« Submitted by »** et le nom de la personne. Immobile 1,3 s. |
 
-**Ce que ça apprend** : attendre se montre en n'ajoutant rien. Quatre secondes
-immobiles sur un bouton non cliqué, et c'est lui le personnage. Et la personne choisit
-de lire d'abord : le film montre quelqu'un qui garde la main.
+**Ce que ça apprend** : qui décide se montre avec un objet, toujours au même endroit, qui
+ne bouge qu'une fois. Le spectateur l'a vu quinze secondes sur « système » sans y penser.
+Quand il bascule, tout est dit.
 
-**Chez nous** : une facture ou une réponse préparée, `facture-*` ou `demande`, bouton
-« Valider » en couleur, et le curseur qui reste à côté. Tenir trois secondes. C'est le
-plan le plus important du film ; ne pas le raccourcir.
+**Chez nous, plan par plan** : `demande` ou `facture-*`, et sous la fenêtre un interrupteur
+« Omega | Vous », dessiné. Omega prépare. « Il prépare. Il s'arrête. » Les deux lignes
+« C'est prêt. Rien n'est parti. » restent nettes, deux secondes. « Il attend. » Rien. Puis
+l'interrupteur passe à « Vous » ; clic sur « Valider » ; le journal écrit qui, et quand.
+
+**En renfort, `equipe` 24,7 à 27,3** : le même moment en plus court. « Nothing is saved
+until you approve. », les deux changements proposés avec l'ancien montant dessous, une coupe
+en gros plan sur le bouton, un clic.
 
 ### L'écriture
 
@@ -477,44 +525,45 @@ plan le plus important du film ; ne pas le raccourcir.
 Le grand zéro est une idée à prendre : « Rien n'est parti. » avec, dessous, « 0 envoi ».
 À n'utiliser que dans ce film.
 
-**Ne pas prendre** : le personnage noir et jaune, les mots écrits à la main (15 à 21),
-la page violette de `calcul`.
+Les deux premières lignes du tableau viennent de `brouillon` (36,6 s) : n'en prendre que le
+texte. Teo a refusé l'image.
+
+**Ne pas prendre** : dans `relais`, le petit texte de la fenêtre (8 px : illisible, chez nous
+la fenêtre se montre de plus près) ; la page violette de `calcul`.
 
 ---
 
 ## Film 10. Le mot de passe volé
 
-**`passeport`** (32,4 s). Page blanche pure, sauf la prise de photo, vers 15 à 18 s. La plus posée des
-dix, et la plus facile à tenir au niveau de finition demandé.
+**`jeton`** (37,2 s). Page blanche pure jusqu'à 17,3. Remplace `passeport`, refusée par Teo.
+C'est la vraie page d'accès d'un logiciel, et presque rien d'autre.
 
 ### La mise en scène
 
 | Instant | À l'image |
 |---|---|
-| 0 à 1,2 | Page blanche. Un curseur de texte clignote au centre. Rien d'autre. |
-| 1,2 à 4,3 | Une phrase se tape, une lettre toutes les 0,11 s environ. Lettres de 47 px, seules à l'écran. |
-| 4,3 à 5,0 | Un champ se forme **autour** de la phrase, et l'ensemble rapetisse jusqu'à x 24 à 76 %. La phrase est devenue le contenu du champ. |
-| 5,4 à 5,8 | Le curseur arrive sur le bouton et clique. |
-| 6,2 à 8,3 | Le champ se vide et grandit : c'est la même carte, au même endroit. Une question, deux réponses, un clic. |
-| 8,6 | La même carte encore, plus haute, x 24 à 76 %, avec un en-tête de couleur. |
-| 9,2 à 11,2 | Deux champs se remplissent, une seconde chacun. Le champ actif a un bord noir, les autres un bord gris. |
-| 11,3 à 12,1 | Le champ secret se remplit de **points**. Le bouton est gris. |
-| 12,2 | Au dernier point, le bouton prend sa couleur. |
-| 12,6 | Clic. |
+| 0 à 2,5 | Une phrase seule, en gras, deux lignes. |
+| 2,6 à 3,4 | Coupe nette. Une fenêtre presque vide, x 12 à 88 % : un titre, un champ, un bouton noir. Immobile 0,8 s. |
+| 3,4 à 4,1 | Le curseur arrive sur le bouton et clique. |
+| 4,6 | La grande fenêtre laisse la place à une petite, **au centre**, x 20 à 80 %, y 17 à 83 %. Elle n'en bougera plus. |
+| 5,2 à 6,9 | Une liste s'ouvre : pour combien de temps, 7, 30, 60 ou 90 jours. Immobile. |
+| 7,2 à 10,3 | Un nom se tape dans le champ, s'efface, un autre se tape. Seul le texte change. |
+| 11,6 à 12,5 | Le curseur revient sur le bouton. Clic. |
+| 13,0 à 13,9 | **Le bouton passe du noir au gris**, avec un petit rond qui tourne. Rien d'autre ne bouge pendant 0,9 s. |
+| 14,1 | La même petite fenêtre, au même endroit, avec un autre contenu : le secret, dans un cadre gris, dont **la fin est floutée**. |
 
-**Ce que ça apprend** : un seul objet du début à la fin, toujours au centre, et c'est
-lui qui change. Le spectateur ne cherche jamais où regarder. Et surtout : **le bouton
-gris qui s'allume quand tout est rempli**. Pour nous, tout le film est là. Au mot de
-passe, le bouton s'allume. Au code, il reste gris.
+**Ce que ça apprend** : une seule petite fenêtre, au même endroit, et c'est son contenu
+qui raconte. Et l'attente se joue sur **un bouton** : noir, on peut ; gris, on ne peut plus.
 
-**Chez nous, plan par plan** : la phrase « Quelqu'un a votre mot de passe. » ; le champ
-se forme ; les points se posent ; le bouton s'allume ; clic ; la carte grandit et
-demande un code ; les cases restent vides ; le bouton reste gris ; **une seconde et
-demie sans rien**. Ce silence dit « il ne l'a pas » mieux que la phrase.
+**Chez nous, plan par plan** : « Quelqu'un a votre mot de passe. » ; la connexion de
+`/cybersecurite`, au centre ; les points se posent dans le champ ; clic ; la même fenêtre
+demande un code ; les cases restent vides, le bouton reste gris, **une seconde et demie sans
+rien** ; « Il ne l'a pas. » Puis la liste des accès, à la même place : une ligne, un bouton,
+« Couper l'accès ».
 
-**En renfort, `coffre` 3,0 à 3,8** : une capsule blanche avec neuf points noirs, sans
-aucun texte autour. Chaque point fait 5 % de la largeur, un tous les 6,7 %. Pour un
-gros plan sur le champ, c'est le bon dessin.
+**En renfort, `perplexity` 69,5 à 71,5** (dans `exemples-2.md`, une des quinze que Teo
+aime) : une phrase grise, une seule carte dessous, un bouton. Clic : le bouton change de
+couleur et de mot, rien d'autre ne bouge. C'est le plan « l'accès se coupe ».
 
 ### L'écriture
 
@@ -532,7 +581,10 @@ gros plan sur le champ, c'est le bon dessin.
 La première moitié donne, la seconde retire, en quatre mots au plus et dans une autre
 couleur. C'est la construction de « Il a le mot de passe. Pas le code. »
 
-**Ne pas prendre** : le drapeau, l'en-tête bleu plein, la photo.
+Les phrases du tableau viennent de `passeport` (32,4 s) : n'en prendre que le texte. Teo a
+refusé l'image.
+
+**Ne pas prendre, dans `jeton`** : tout ce qui suit 17,3, c'est une fenêtre noire de code.
 
 ---
 
@@ -540,44 +592,50 @@ couleur. C'est la construction de « Il a le mot de passe. Pas le code. »
 
 Pages publiques, sans compte.
 
-| Surnom | Adresse | Durée |
-|---|---|---|
-| `pilotes` | https://x.com/i/status/2131026165918015844 | 73,6 s |
-| `minuteur` | https://x.com/i/status/2124525188335227214 | 30,1 s |
-| `deuxvoix` | https://x.com/i/status/2104614208541487325 | 61,4 s |
-| `ruban` | https://x.com/i/status/2047411360993034262 | 42,5 s |
-| `passeport` | https://x.com/i/status/2131387187325178051 | 32,4 s |
-| `coffre` | https://x.com/i/status/2113276767582498943 | 39,1 s |
-| `accord` | https://x.com/i/status/2104589146153181192 | 75,2 s |
-| `explique` | https://x.com/i/status/2081441823206350959 | 66,1 s |
-| `classe` | https://x.com/i/status/1991218197530378431 | 19,7 s |
-| `acote` | https://x.com/i/status/2107522596845822135 | 60,1 s |
-| `deuxcotes` | https://x.com/i/status/2125995459722301860 | 41,7 s |
-| `points` | https://x.com/i/status/2105012114200887434 | 32,9 s |
-| `cuisine` | https://x.com/i/status/2131429142889373721 | 135,1 s |
-| `appel` | https://x.com/i/status/2125288348747002302 | 42,5 s |
-| `dictee` | https://x.com/i/status/2130301447753421044 | 101,5 s |
-| `depenses` | https://x.com/i/status/2055317612687675545 | 53,1 s |
-| `calcul` | https://x.com/i/status/2110804399866184033 | 30,1 s |
-| `projet` | https://x.com/i/status/2123123931284439399 | 20,6 s |
-| `famille` | https://x.com/i/status/2107231455177036167 | 34 s |
-| `brouillon` | https://x.com/i/status/2122765944313323578 | 36,6 s |
+| Surnom | Film | Adresse | Durée |
+|---|---|---|---|
+| `boite` | 1 | https://x.com/i/status/2127825509849743636 | 25,5 s |
+| `pourquoi` | 4 | https://x.com/i/status/2123104652837441587 | 37,7 s |
+| `courbes` | 4, renfort | https://x.com/i/status/2120206365759094857 | 57,8 s |
+| `progres` | 5 | https://x.com/i/status/2010805682434666759 | 68,6 s |
+| `onde` | 5, renfort | https://x.com/i/status/2075274271845404744 | 100,1 s |
+| `alerte` | 6 | https://x.com/i/status/2128964649962156146 | 29,5 s |
+| `compta` | 6, renfort | https://x.com/i/status/2123159134963196357 | 46,1 s |
+| `relais` | 9 | https://x.com/i/status/2122465625109090646 | 54,1 s |
+| `equipe` | 9, renfort | https://x.com/i/status/2112578524192416169 | 37,1 s |
+| `jeton` | 10 | https://x.com/i/status/2055032115964870838 | 37,2 s |
+| `pilotes` | 1, texte seulement | https://x.com/i/status/2131026165918015844 | 73,6 s |
+| `deuxvoix` | 6, texte seulement | https://x.com/i/status/2104614208541487325 | 61,4 s |
+| `passeport` | 10, texte seulement | https://x.com/i/status/2131387187325178051 | 32,4 s |
+| `accord` | 10, texte seulement | https://x.com/i/status/2104589146153181192 | 75,2 s |
+| `explique` | 3 | https://x.com/i/status/2081441823206350959 | 66,1 s |
+| `classe` | 3, renfort | https://x.com/i/status/1991218197530378431 | 19,7 s |
+| `acote` | 2 | https://x.com/i/status/2107522596845822135 | 60,1 s |
+| `deuxcotes` | 2, texte | https://x.com/i/status/2125995459722301860 | 41,7 s |
+| `cuisine` | 4, texte seulement | https://x.com/i/status/2131429142889373721 | 135,1 s |
+| `appel` | 5, texte seulement | https://x.com/i/status/2125288348747002302 | 42,5 s |
+| `depenses` | 7 | https://x.com/i/status/2055317612687675545 | 53,1 s |
+| `calcul` | 9, texte | https://x.com/i/status/2110804399866184033 | 30,1 s |
+| `projet` | 8 | https://x.com/i/status/2123123931284439399 | 20,6 s |
+| `famille` | 8, texte | https://x.com/i/status/2107231455177036167 | 34 s |
+| `brouillon` | 9, texte seulement | https://x.com/i/status/2122765944313323578 | 36,6 s |
 
 Pour travailler dessus, hors du dépôt (il est public) :
 
 ```bash
-yt-dlp -f "b[height<=1080]" -o /tmp/ref/passeport.mp4 https://x.com/i/status/2131387187325178051
-ffmpeg -ss 9 -to 13 -i /tmp/ref/passeport.mp4 -vf "fps=10,scale=480:-2,tile=5x8" /tmp/ref/planche.jpg
+yt-dlp -f "b[height<=1080]" -o /tmp/ref/relais.mp4 https://x.com/i/status/2122465625109090646
+ffmpeg -ss 39 -to 43 -i /tmp/ref/relais.mp4 -vf "fps=10,scale=480:-2,tile=5x8" /tmp/ref/planche.jpg
 ```
 
 ## Ce qui n'est pas vérifié
 
 - Tout a été relevé sur des images arrêtées. Le son n'a pas été écouté : une voix peut
   dire plus que ce qui est écrit à l'écran.
-- Teo n'a pas encore vu ces dix choix.
+- Teo a vu les dix premiers choix et n'en a gardé que quatre (2, 3, 7, 8). Il n'a pas encore
+  vu les six remplaçantes.
 - Aucune vidéo claire et publique trouvée qui raconte mot pour mot un faux fournisseur
   ou un mot de passe volé. Celles qui en parlent sont sombres, filmées avec des gens,
-  ou de simples tutoriels. `deuxvoix` et `passeport` racontent la même **forme**
+  ou de simples tutoriels. `alerte` et `jeton` montrent la même **forme**
   d'histoire, sur un autre sujet.
 - `cuisine` est tournée avec des gens, sur des images sombres : elle ne sert que pour son
   texte. Son montant et ses pourcentages ne sont pas à reprendre.
