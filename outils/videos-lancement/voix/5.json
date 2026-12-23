@@ -1,0 +1,25 @@
+{
+ "film": 5,
+ "duree": 34.13,
+ "lire": "`limite` : jusqu'où une phrase `serre` peut déborder sans mordre sur la suivante. Instants pris dans kit/src/videos/journee (30 par seconde), vérifiés sur le film fini, version 10.",
+ "phrases": [
+  {"de": 0.0, "a": 3.15, "ecran": "« Chaque matin, avant la réunion, je recopie les ventes. »", "dit": "Chaque matin, avant la réunion, je recopie les ventes.", "qui": "la cliente, dans son message vocal", "mots": [["Chaque", 0.0], ["matin,", 0.23], ["avant", 0.57], ["la", 0.8], ["réunion,", 0.93], ["je", 1.3], ["recopie", 1.47], ["les", 1.87], ["ventes.", 2.03]], "mots_fin": 2.6, "note": "Les mots s'allument un à un à l'écran : caler la voix sur `mots` (mot, instant où il s'allume). Le dernier s'éteint à `mots_fin`."},
+  {"de": 3.3, "a": 4.25, "ecran": "Vous croyez vous plaindre.", "dit": "Vous croyez vous plaindre.", "serre": true, "limite": 4.53, "note": "Trop court même en débordant (18 lettres par seconde). Avec la phrase suivante, qui a de la place jusqu'à 6,65 s, les deux tiennent : 46 lettres en 3,35 s."},
+  {"de": 4.63, "a": 5.88, "ecran": "Vous écrivez votre logiciel.", "dit": "Vous écrivez votre logiciel.", "serre": true, "limite": 6.65, "note": "Peut partir vers 5,0 s pour laisser finir la précédente."},
+  {"de": 6.75, "a": 7.95, "ecran": "Omega vous écoute une heure.", "dit": "Omega vous écoute une heure.", "serre": true, "limite": 8.67},
+  {"de": 8.77, "a": 10.15, "ecran": "Tout vous revient par écrit.", "dit": "Tout vous revient par écrit.", "serre": true, "limite": 10.63},
+  {"de": 10.73, "a": 11.62, "ecran": "« Le 9 est faux. »", "dit": "Le neuf est faux.", "qui": "la cliente, qui relit la liste"},
+  {"de": 11.97, "a": 13.35, "ecran": "« La réunion est à 8 h. »", "dit": "La réunion est à huit heures.", "qui": "la cliente, qui relit la liste", "serre": true, "limite": 13.93},
+  {"de": 14.03, "a": 15.08, "ecran": "Ce qui existe, on le règle.", "dit": "Ce qui existe, on le règle.", "serre": true, "limite": 15.37},
+  {"de": 15.47, "a": 16.65, "ecran": "Ce qui n’existe pas, on le construit.", "dit": "Ce qui n'existe pas, on le construit.", "serre": true, "limite": 18.83},
+  {"de": 20.73, "a": 22.15, "ecran": "7 h 30. Vos ventes sont là.", "dit": "Sept heures trente. Vos ventes sont là.", "serre": true, "limite": 22.43, "note": "Trop court même en débordant (18 lettres par seconde). Tient de justesse si la voix part au clic, à 20,4 s : rien d'autre n'est à lire à ce moment."},
+  {"de": 22.53, "a": 24.47, "ecran": "Vous n’avez rien recopié.", "dit": "Vous n'avez rien recopié."},
+  {"de": 25.07, "a": 25.98, "ecran": "Vous avez raconté votre journée.", "dit": "Vous avez raconté votre journée.", "serre": true, "limite": 26.83, "note": "Tient de justesse en débordant sur le recul de la caméra."},
+  {"de": 26.93, "a": 28.88, "ecran": "C’est devenu votre logiciel.", "dit": "C'est devenu votre logiciel."},
+  {"de": 29.53, "a": 30.68, "ecran": "Omega. Racontez-nous votre journée.", "dit": "Omega. Racontez-nous votre journée.", "serre": true, "limite": 31.4, "note": "Tient de justesse en débordant ; le nom commence à se lire vers 29,3 s, au milieu des carrés."}
+ ],
+ "silences": [
+  {"de": 18.0, "a": 20.4, "pourquoi": "la fenêtre du logiciel travaille, puis le curseur clique : aucune phrase à l'écran"},
+  {"de": 31.4, "a": 34.13, "pourquoi": "« Réservez votre appel offert sur omegaai.fr. » n'a que 2,6 s, moins que les 3,5 s demandées : elle se lit, elle ne se dit pas"}
+ ]
+}
