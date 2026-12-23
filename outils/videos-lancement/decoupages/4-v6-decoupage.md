@@ -37,18 +37,23 @@ Même idée, mêmes fenêtres que la v5. Le rythme suit `REGLES.md`, § 0. Un se
 - Fond blanc, aucun flou, la phrase et la fenêtre ne bougent plus une fois posées.
 - Les échelles alternent : page entière, mot, tableau, très gros plan, fenêtre, bouton plein écran, fenêtre, page entière, nom.
 
-## Brouillon mesuré
+## Film final mesuré
 
 Images : `4-v6-planche.jpg` (tout le film) et `4-v6-passages.jpg` (un passage par ligne). `4-v6-corrections.jpg` : les cinq passages repris après relecture.
 
-| Contrôle | Mesure |
+| Contrôle | Mesure sur le fichier final |
 |---|---|
-| Bouge | 89 % |
-| Arrêt le plus long | 0,5 s |
-| Grands mouvements | 3,9 toutes les 10 s |
+| Format | 1920 × 1080, 60 images par seconde, 2310 images, 12,6 Mo |
+| Bouge | 87 % |
+| Arrêt le plus long | 0,6 s |
+| Grands mouvements | 3,6 toutes les 10 s |
 | Cadre occupé | 70 % |
 | Page vide | 0,1 s |
 | Durée | 38,5 s |
-| Ce qui est posé (`repos.py`, 28 plans) | immobile |
+| Ce qui est posé (`repos.py`, 28 plans, sur le brouillon) | immobile |
+| Rendu contre brouillon (`trous.py`) | aucune image abîmée |
+| Son | −14,1 LUFS, crête −1,7 dB |
+
+`controle.py` signale une « carte vide » à 15,2 s : c'est le tableau qui s'ouvre, noms et mois déjà là. Fausse alerte.
 
 Les photos de la fiche viennent de l'accueil du 23/12, sans tuile à icône.
