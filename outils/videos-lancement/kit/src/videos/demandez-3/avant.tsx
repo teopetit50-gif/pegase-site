@@ -61,6 +61,6 @@ export const Tableur: React.FC<{ t: number }> = ({ t }) => {
 };
 
 /** 5 · Jeudi : la feuille est devenue une bulle. */
-export const Crois: React.FC<{ t: number }> = ({ t }) => { const A = J.crois, D = A + 21; return t < A + 7 || t > J.retour + 12 ? null : <>{t < D && <Points t={t} x={390} y={382} k={3.6} />}<div style={{ position: "absolute", left: 380, top: 380, fontSize: 128, ...TITRE, color: NOIR, transform: "translateY(-50%)" }}><Mots texte="Oui, je crois." de={D} a={J.retour} /></div></>; };
+export const Crois: React.FC<{ t: number }> = ({ t }) => { const A = J.crois, D = A + 21; return t < A + 7 || t > J.retour + 12 ? null : <>{t < D && <Points t={t} x={470} y={366} k={2.6} />}<div style={{ position: "absolute", left: 462, top: 364, fontSize: 90, ...TITRE, color: NOIR, transform: "translateY(-50%)" }}><Mots texte="Oui, je crois." de={D} a={J.retour} /></div></>; };
 /** Celui qui répond : à gauche de la bulle, hors de la carte. */
-export const Repondeur: React.FC<{ t: number }> = ({ t }) => <Pastille x={242} y={452} r={46} s="PG" k={arrive(t, J.crois + 8, 11) * (1 - arrive(t, J.retour, 7))} />;
+export const Repondeur: React.FC<{ t: number }> = ({ t }) => <Pastille x={350} y={413} r={40} s="PG" k={arrive(t, J.crois + 8, 11) * (1 - arrive(t, J.retour, 7))} />;

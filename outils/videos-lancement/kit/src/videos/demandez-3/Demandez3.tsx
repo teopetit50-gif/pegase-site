@@ -12,7 +12,7 @@ import type { Geo } from "./base";
 export const IMAGES = J.fin;
 
 /* ── La forme de la carte, du début à la fin ── */
-const GRANDE = geo(90, 150, 1100, 398, 38), DISCUTE = geo(170, 146, 940, 530, 26), FEUILLE = geo(170, 146, 940, 526, 26), CALC = geo(170, 146, 940, 538, 26), BULLE = geo(308, 262, 780, 240, 84), MOT = geo(190, 156, 900, 430, 64), DEHORS = geo(-70, -70, 1420, 860, 20), LOGO = geo(640 - P.RM, P.YM - P.RM, 2 * P.RM, 2 * P.RM, P.RM), DEDANS = geo(220, 330, 840, 110, 32);
+const GRANDE = geo(90, 150, 1100, 398, 38), DISCUTE = geo(170, 146, 940, 530, 26), FEUILLE = geo(170, 146, 940, 526, 26), CALC = geo(170, 146, 940, 538, 26), BULLE = geo(408, 277, 562, 176, 68), MOT = geo(478, 274, 324, 170, 85), DEHORS = geo(-70, -70, 1420, 860, 20), LOGO = geo(640 - P.RM, P.YM - P.RM, 2 * P.RM, 2 * P.RM, P.RM), DEDANS = geo(220, 330, 840, 110, 32);
 const GEOS: [number, Geo, number?][] = [[J.message - 3, DISCUTE, 0.9], [J.releve - 3, FEUILLE, 0.9], [J.tableur - 3, CALC, 0.9], [J.crois - 2, BULLE, 0.9], [J.retour - 2, GRANDE, 0.95], [J.oui - 3, MOT, 0.9], [J.calcul - 3, P.GT, 0.95], [J.loyers - 3, P.GT2, 0.85], [J.reserve - 3, DEHORS, 0.95], [J.barre2 - 3, P.GB, 0.9]];
 const GEOS2: [number, Geo, number?][] = [[P.ZOOM_A - 3, P.GZ, 0.95], [J.barre3 - 3, P.GB, 0.9], [J.fiche - 3, P.GF, 0.95], [P.ZOOM_F - 3, P.GV, 0.95], [J.trois - 3, P.GL(2), 0.9], [J.logo - 2, LOGO, 0.8]];
 /** Le plongeon : on s'approche du bouton, on clique, et c'est lui qui s'ouvre en fenêtre. */
@@ -23,7 +23,7 @@ const CURSEURS: [number, number, [number, number, number, number][], number[]][]
   [J.retour + 44, J.oui + 12, [[0, 0, 1240, 760], [J.retour + 46, J.retour + 68, 1122, 504], [J.oui + 1, J.oui + 18, 1250, 780]], [J.oui - 5]],
   [J.calcul + 42, J.reserve + 6, [[0, 0, 760, 780], [J.calcul + 44, J.calcul + 66, 484, 604], [J.loyers + 6, J.loyers + 28, 752, 238], [J.salaires - 12, J.salaires + 3, 500, 250], [J.salaires + 6, J.salaires + 20, 744, 452], [J.salaires + 22, J.salaires + 32, 500, 500], [J.salaires + 34, J.salaires + 48, 744, 620], [J.salaires + 56, J.salaires + 78, 900, 800]], []],
   [J.barre3 + 20, J.fiche + 12, [[0, 0, 1240, 760], [J.barre3 + 20, J.clic3 - 2, 1122, 380], [J.clic3 + 3, J.clic3 + 18, 1240, 780]], [J.clic3]],
-  [J.logo + 50, J.logo + 104, [[0, 0, 1100, 780], [J.logo + 52, P.CLIC_M - 2, 960, 464], [P.CLIC_M + 6, P.CLIC_M + 28, 1120, 800]], [P.CLIC_M]],
+  [J.logo + 50, J.logo + 104, [[0, 0, 1100, 780], [J.logo + 52, P.CLIC_M - 2, 930, 450], [P.CLIC_M + 6, P.CLIC_M + 28, 1120, 800]], [P.CLIC_M]],
 ];
 
 const Film: React.FC = () => {
@@ -43,14 +43,14 @@ const Film: React.FC = () => {
       <Ligne de={J.barre2 + 6} a={1e4} cases={[[["Demandez encore.", J.barre2 + 6]]]} /><Repondeur t={t} />{t > J.barre2 && (() => { const s = forme(t, DEDANS, [[J.barre2 + 2, P.GR(0), 0.8]]); return <Carte g={s}><P.Demande t={t} k={0} g={s} de={J.barre2 + 9} /></Carte>; })()}<Carte g={g} arc={arc} teinte={[PERLE, gris]} ombre={1 - gris} coin={gris > 0 ? lie(g.r, 16, gris) : undefined}><Envoi t={t} /><Releve t={t} /><Tableur t={t} /><Crois t={t} /><P.Question t={t} /><P.Tresorerie t={t} /><P.Barre t={t} de={J.barre2} a={OUVRE} texte={P.QUESTION2} tape={J.barre2 + 17} duree={25} /></Carte>
       <P.Bouton x={1112} y={494} r={36 * rq} t={t} k={O - 5} />{avant && <P.Bouton x={P.XR} y={P.YR} r={P.RB * rond2} t={t} k={J.clic2} />}</div>}
     <P.Oui t={t} />
-    <P.Etiquette t={t} de={J.loyers + 24} a={J.reserve - 3} x={972} y={252} texte="Loyers couverts" /><P.Etiquette t={t} de={J.salaires + 46} a={J.reserve - 2} x={972} y={500} texte="Salaires couverts" /><P.Etiquette t={t} de={J.salaires + 60} a={J.reserve - 4} x={972} y={312} texte="Fournisseurs couverts" />
-    <P.Etiquette t={t} de={J.reserve + 22} a={J.barre2 - 1} x={545} y={572} c={38} texte="Intacte" />
+    <P.Etiquette t={t} de={J.loyers + 24} a={J.reserve - 3} x={972} y={252} texte="Loyers couverts" /><P.Etiquette t={t} de={J.salaires + 41} a={J.reserve - 2} x={972} y={500} texte="Salaires couverts" /><P.Etiquette t={t} de={J.salaires + 51} a={J.reserve - 4} x={972} y={312} texte="Fournisseurs couverts" />
+    <P.Etiquette t={t} de={J.reserve + 22} a={J.barre2 - 1} x={556} y={512} c={32} texte="Intacte" />
     {!avant && t < J.logo + 13 && <>
       {t > J.barre3 && [0, 1].map((k) => { const s = forme(t, DEDANS, [[J.barre3 + 1 + k * 2, P.GR(k), 0.8], [J.fiche - 2, DEDANS, 0.6], [J.trois + 2 + (1 - k) * 2, P.GL(k), 0.85], [J.logo - 2, LOGO, 0.8]]); return t > J.fiche + 12 && t < J.trois ? null : <Carte key={k} g={s} ombre={om}><P.Demande t={t} k={k} g={s} de={k ? J.barre3 + 9 : 0} />{ol > 0 && <i style={{ position: "absolute", inset: 0, background: ORANGE, opacity: ol }} />}</Carte>; })}
       <Carte g={g2} arc={arc2} ombre={om} teinte={[ORANGE, Math.max(1 - borne((t - OUVRE - 2) / 5), ol)]}><P.Accord t={t} /><P.Barre t={t} de={J.barre3} a={J.clic3 + 3} texte={P.QUESTION3} tape={J.barre3 + 16} duree={18} /><P.Fiche t={t} />{t > J.trois && !logo && <P.Demande t={t} k={2} g={g2} de={J.trois + 7} />}</Carte></>}
     {!avant && t < OUVRE + 6 && <P.Bouton x={XZ} y={YZ} r={P.RB * ZR} t={-9} k={0} o={1 - borne((t - OUVRE) / 5)} />}
     {G && G[2] > 0.5 && <P.Bouton x={G[0]} y={G[1]} r={G[2]} t={t} k={J.clic3} />}
-    {t > J.logo + 19 && <Carte g={forme(t, geo(560, 440, 160, 30, 15), [[J.logo + 18, P.GM, 0.85]])} arc={1 - borne((t - P.CLIC_M) / 5)}><P.Final t={t} /></Carte>}
+    {t > J.logo + 19 && <Carte g={forme(t, geo(560, 440, 160, 30, 15), [[J.logo + 18, P.GM, 0.85]])} arc={1 - borne((t - P.CLIC_M) / 5)} bord={t > P.CLIC_M + 8 ? "transparent" : undefined}><P.Final t={t} /></Carte>}
     {t > J.logo + 10 && <P.Bouton x={xl} y={P.YM} r={P.RM} t={-9} k={0} />}<P.Marque t={t} /><P.Adresse t={t} />
     {t < J.oui + 14 && <Ligne de={1} a={O - 2} cases={[[["Lundi,", 1], ["Mardi,", J.releve], ["Mercredi,", J.tableur], ["Jeudi,", J.crois], ["Mercredi,", R], ["Mardi,", R + 6], ["Lundi,", R + 12]], [["8 h 42.", 5], ["quelqu’un", J.message + 2], ["il répond.", J.crois + 3], ["", R], ["la même question", R + 13]], [["", 0], ["s’arrête.", J.message + 6], ["cherche.", J.releve + 5], ["additionne.", J.tableur + 5], ["", J.crois + 1], ["à Omega.", R + 17]]]} />}
     {t > J.calcul && <Ligne de={J.calcul + 8} a={J.barre2 - 4} cases={P.REPONSE} />}
