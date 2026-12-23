@@ -31,9 +31,9 @@ export const ESPACE = 0.2;
 /** Une ligne de mots centrée : le bord gauche et la largeur de chacun. `encadre` = du premier au dernier mot pris dans le cadre, à qui on laisse de l'air. */
 export const ligne = (mots: string[], c: number, encadre: [number, number] = [-9, -9], cx = 640) => { const l = mots.map((m) => L[m] * c), n = mots.length, jeu = mots.map((_, k) => (k === n - 1 ? 0 : ESPACE * c + (k === encadre[0] - 1 || k === encadre[1] ? 15 : 0))), tout = [...l, ...jeu].reduce((a, b) => a + b, 0); let x = cx - tout / 2; return mots.map((m, k) => { const r = { m, x, l: l[k] }; x += l[k] + jeu[k]; return r; }); };
 /** Un mot en grand, posé à son bord gauche et à son milieu. */
-export const Grand: React.FC<{ x: number; y: number; c: number; de: number; a?: number; o?: number; couleur?: string; children: string }> = ({ x, y, c, de, a = 1e6, o = 1, couleur = NOIR, children }) => {
+export const Grand: React.FC<{ x: number; y: number; c: number; de: number; a?: number; o?: number; couleur?: string; dy?: number; children: string }> = ({ x, y, c, de, a = 1e6, o = 1, couleur = NOIR, dy = 0.42, children }) => {
   const t = useI(), e = arrive(t, de, 9), s = borne((t - a) / 5), v = borne((t - de + 0.6) / 4.5) * (1 - s) * o;
-  return v <= 0 ? null : <div style={{ position: "absolute", left: x, top: y, fontSize: c, ...TITRE, color: couleur, opacity: v, transform: `translateY(calc(-50% + ${(1 - e) * c * 0.42 - c * 0.42 * s * s}px))` }}>{children}</div>;
+  return v <= 0 ? null : <div style={{ position: "absolute", left: x, top: y, fontSize: c, ...TITRE, color: couleur, opacity: v, transform: `translateY(calc(-50% + ${(1 - e) * c * dy - c * 0.42 * s * s}px))` }}>{children}</div>;
 };
 
 /* ── Le cadre ── */

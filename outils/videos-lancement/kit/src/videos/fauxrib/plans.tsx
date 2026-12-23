@@ -57,7 +57,7 @@ const Qui: React.FC = () => {
   return <PlanI de={A} a={Z + 6}>
     {QUI.map((m, k) => k === 2 && t >= B ? null : <Grand key={k} x={m.x} y={360} c={C} de={A + [2, 4.5, 8, 11, 15, 17][k]} a={B}>{m.m}</Grand>)}
     {t >= B && t < Z && <Roule b={cadre(t)} p={saute(t, B + 1, 15)} un={<span style={{ fontSize: C, ...TITRE, color: NOIR }}>qui</span>} deux={<Signature c={C} r={25} v="," />} />}
-    {SUITE.map((m, k) => { const X = x; x += LS[k] + ESPACE * C; return <Grand key={m} x={X} y={360} c={C} de={B + 14 + [0, 5, 7.5, 12][k]} a={Z}>{m}</Grand>; })}
+    {SUITE.map((m, k) => { const X = x; x += LS[k] + ESPACE * C; return <Grand key={m} x={X} y={360} c={C} dy={0.14} de={B + 14 + [0, 5, 7.5, 12][k]} a={Z}>{m}</Grand>; })}
     {t >= Z && <div style={{ position: "absolute", left: X0, top: 316, height: 88, display: "flex", alignItems: "center", opacity: 1 - borne((t - Z) / 4) }}><Signature c={C} r={25} v="," /></div>}
   </PlanI>;
 };
@@ -132,12 +132,12 @@ const LC = 88, LR = 40, LL = 2 * LR + LR * 0.48 + L["Omega"] * LC, LOGO_B: Bande
 const SUR = ligne(["sur", "omegaai.fr."], C, [1, 1]), SITE: Bande = { y: 362, h: 86, xs: [[SUR[1].x - 13, SUR[1].x + SUR[1].l + 11]] };
 const Fin: React.FC = () => {
   const t = useI(), A = F.quand, B = F.logo, Z = F.appel;
-  const haut = (mots: string[], de: number, a: number, pas: number) => <div style={{ position: "absolute", left: 0, width: 1280, top: 275, height: 80, display: "flex", alignItems: "center", justifyContent: "center", gap: ESPACE * C, fontSize: C, ...TITRE, color: NOIR, opacity: 1 - borne((t - a) / 5), transform: `translateY(${-28 * borne((t - a) / 5) ** 2}px)` }}>{mots.map((m, k) => <M key={m} de={de + k * pas} dy={27}>{m}</M>)}</div>;
+  const haut = (mots: string[], de: number, a: number, pas: number) => <div style={{ position: "absolute", left: 0, width: 1280, top: 275, height: 80, display: "flex", alignItems: "center", justifyContent: "center", gap: ESPACE * C, fontSize: C, ...TITRE, color: NOIR, opacity: 1 - borne((t - a) / 5), transform: `translateY(${-28 * borne((t - a) / 5) ** 2}px)` }}>{mots.map((m, k) => <M key={m} de={de + k * pas} dy={9}>{m}</M>)}</div>;
   return <PlanI de={A} a={F.fin}>
-    {t < B + 6 && <>{haut(Q1, A + 7, B, 3)}{Q2.map((m, k) => k > 2 && t >= B ? null : <Grand key={k} x={m.x} y={405} c={C} de={A + 20 + k * 3} a={B}>{m.m}</Grand>)}</>}
+    {t < B + 6 && <>{haut(Q1, A + 7, B, 3)}{Q2.map((m, k) => k > 2 && t >= B ? null : <Grand key={k} x={m.x} y={405} c={C} dy={0.14} de={A + 20 + k * 3} a={B}>{m.m}</Grand>)}</>}
     {t >= B && t < Z && <><Roule b={cadre(t)} p={saute(t, B + 1, 15)} un={<span style={{ fontSize: C, ...TITRE, color: NOIR, display: "flex", gap: ESPACE * C }}><span>sans</span><span>vous.</span></span>} deux={<Signature c={LC} r={LR} />} /></>}
     {t >= B && t < Z + 6 && <div style={{ position: "absolute", left: 0, width: 1280, top: 412, height: 56, display: "flex", alignItems: "center", justifyContent: "center", gap: 9, fontSize: 40, ...TITRE, letterSpacing: "-.045em", color: "#4b4a48", opacity: 1 - borne((t - Z) / 5) }}>{["Le", "logiciel", "qui", "fait", "le", "travail."].map((m, k) => <M key={k} de={B + 14 + k * 2.6} dy={17}>{m}</M>)}</div>}
-    {t >= Z && <><Roule b={cadre(t)} p={saute(t, Z, 14)} un={<Signature c={LC} r={LR} />} deux={<span style={{ fontSize: C, ...TITRE, color: NOIR }}>omegaai.fr.</span>} />{haut(["Réservez", "votre", "appel", "offert"], Z + 12, 1e6, 2.6)}<Grand x={SUR[0].x} y={405} c={C} de={Z + 22}>sur</Grand></>}
+    {t >= Z && <><Roule b={cadre(t)} p={saute(t, Z, 14)} un={<Signature c={LC} r={LR} />} deux={<span style={{ fontSize: C, ...TITRE, color: NOIR }}>omegaai.fr.</span>} />{haut(["Réservez", "votre", "appel", "offert"], Z + 12, 1e6, 2.6)}<Grand x={SUR[0].x} y={405} c={C} dy={0.14} de={Z + 22}>sur</Grand></>}
   </PlanI>;
 };
 
@@ -147,14 +147,14 @@ const chiffres = finDe(HAUT), M0 = 13;
 const FINS: Bande = { y: HAUT.y - 16, h: BAS.y + BAS.h - HAUT.y + 32, xs: [[chiffres[0] - 9, chiffres[1] + 13]] }, LIGNE: Bande = { y: BAS.y - 13, h: BAS.h + 26, xs: [[BAS.x - 13, BAS.x + BAS.l + 13]] };
 const FEUILLES = deux([-M0, -M0, PAPIER.l + M0, PAPIER.h + M0]), FEUILLE: Bande = { y: R.y - M0, h: R.h + 2 * M0, xs: [[R.x - M0, R.x + R.l + M0]] };
 const LOCA: Bande = { y: W.y + 242.3 * W.s, h: 44 * W.s, xs: [[W.x + 7 * W.s, W.x + 833 * W.s]] };
-/** Chaque trajet naît autour d'un objet entier et s'éteint sur place : le cadre ne traverse jamais l'image pour rien. `sort` = l'image où il commence à s'effacer. */
+/** Chaque trajet naît autour d'un objet entier et s'éteint sur place : LE CADRE NE PASSE JAMAIS SUR UNE PHRASE. `sort` = l'image où il commence à s'effacer. */
 const TRAJETS: { de: number; sort: number; E: Etape[] }[] = [
   { de: F.meme - 2, sort: RIB_VA + 2, E: [{ t: 0, b: FEUILLES }, { t: F.meme + 3, d: 12, b: deux(LOGO) }, { t: F.meme + 24, d: 10, b: deux(DATE) }, { t: F.meme + 45, d: 11, b: deux(MONTANT) }, { t: F.rib + 1, d: 11, b: deux(RIB) }] },
-  { de: F.rib + 50, sort: F.pile, E: [{ t: 0, b: PARTOUT }, { t: F.rib + 50, d: 13, b: FINS }, { t: F.pas - 11, d: 10, b: LIGNE }, { t: F.pas, d: 21, b: une(SEUL, RIB) }] },
-  { de: F.qui + 24, sort: F.releve, E: [{ t: 0, b: PARTOUT }, { t: F.qui + 24, d: 14, b: ENQ }, { t: F.omega, d: 21, b: OM }, { t: F.fiche, d: 22, b: une(G, RIB) }, { t: F.fiche + 34, d: 13, b: deux(RIB) }] },
+  { de: F.rib + 50, sort: F.pile, E: [{ t: 0, b: { ...FINS, xs: LIGNE.xs } }, { t: F.rib + 50, d: 13, b: FINS }, { t: F.pas - 11, d: 10, b: LIGNE }, { t: F.pas, d: 21, b: une(SEUL, RIB) }] },
+  { de: F.qui + 24, sort: F.releve, E: [{ t: 0, b: { y: 200, h: 320, xs: ENQ.xs } }, { t: F.qui + 24, d: 14, b: ENQ }, { t: F.omega, d: 21, b: OM }, { t: F.fiche, d: 22, b: une(G, RIB) }, { t: F.fiche + 34, d: 13, b: deux(RIB) }] },
   { de: F.releve + 13, sort: F.appelez - 10, E: [{ t: 0, b: FEUILLE }, { t: F.releve + 14, d: 12, b: rang(0) }, ...MOIS.slice(1).map((_, k) => ({ t: PASSE(k + 1), d: 4.2, b: rang(k + 1) })), { t: TREIZE, d: 9, b: rang(12) }, { t: F.suspend - 4, d: 21, b: LOCA }, { t: ALERTE - 1, d: 12, b: autour(0) }, { t: GROS, d: 21, b: autour(1) }] },
   { de: F.appelez + 20, sort: F.reponse - 17, E: [{ t: 0, b: une(FT, [-M0, -M0, PAPIER.l + M0, PAPIER.h + M0]) }, { t: F.appelez + 21, d: 13, b: une(FT, TEL) }] },
-  { de: F.fausse + 24, sort: F.fin + 9, E: [{ t: 0, b: PARTOUT }, { t: F.fausse + 24, d: 14, b: TOUR }, { t: F.quand - 5, d: 18, b: VOUS }, { t: F.logo, d: 21, b: LOGO_B }, { t: F.appel, d: 17, b: SITE }] },
+  { de: F.fausse + 24, sort: F.fin + 9, E: [{ t: 0, b: { ...TOUR, xs: [[G.x - 13, TOUR.xs[0][1]]] } }, { t: F.fausse + 24, d: 14, b: TOUR }, { t: F.quand - 7, d: 17, b: VOUS }, { t: F.logo, d: 21, b: LOGO_B }, { t: F.appel, d: 17, b: SITE }] },
 ];
 const trajet = (t: number) => TRAJETS.find((x) => t >= x.de && t < x.sort + 4);
 export function cadre(t: number): Bande { const s = trajet(t); return s ? suis(t, s.E) : PARTOUT; }
