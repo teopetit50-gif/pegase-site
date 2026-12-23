@@ -110,7 +110,7 @@
 .charte .erx-charte .erx-schema-cadre {
   width: auto;
   max-width: 960px;
-  margin: 0;
+  margin: 0 auto;
 }
 
 /* ── survol, carrousel, accordéon : sans leurs marges propres ── */
