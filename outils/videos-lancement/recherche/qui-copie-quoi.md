@@ -52,7 +52,7 @@ Un logiciel de gestion présenté par lui-même : le plus proche de nous. À pre
 | 5,0 · 8,7 | phrase à gauche ; à droite une file de cartes se tasse en une ; des lames s'allument depuis son centre (6,5 à 7,2) ; la main arrive et clique à 8,4 | « Un seul logiciel. / Il grandit avec vous. » ; cinq écrans d'Omega qui n'en font plus qu'un |
 | 8,7 · 10,0 | deux mots, le second est un bouton, la main est dessus | « Voici » [Omega] |
 | 10,0 · 12,0 | le premier mot s'efface, **le bouton devient l'onglet du logiciel** ; la caméra recule, l'écran se construit autour ; les nombres roulent | **scène à redessiner : le vrai tableau de bord d'Omega**, construit dans le même ordre |
-| 12,0 · 14,5 | l'écran entier, posé ; la main descend la liste de gauche et choisit | la main choisit « Stock » |
+| 12,0 · 14,5 | l'écran entier, posé ; la main descend la liste de gauche et choisit | la main descend notre liste et choisit « Stock » |
 | 14,6 · 17,5 | **une seule ligne au milieu du vide** ; son libellé change trois fois (16,1, 16,7, 17,3) | « Omega range », puis Ventes, Achats, Stock |
 | 17,6 · 19,0 | la caméra recule : c'était une case d'un tableau, elle reste blanche, le reste est gris | la même ligne, dans notre tableau |
 | 19,1 · 20,7 | les cases du haut se cochent une à une, de gauche à droite | Ventes, Achats, Stock, Banque, Comptabilité se cochent |
@@ -62,7 +62,7 @@ Un logiciel de gestion présenté par lui-même : le plus proche de nous. À pre
 | 28,2 · 31,6 | la même phrase, six derniers mots se succèdent, un toutes les 0,5 s | « Un seul système pour vos ventes », achats, stocks, comptes… |
 | 31,7 · 36,9 | le nom et le bouton, puis le symbole et le nom | « Omega », omegaai.fr. Deux temps, comme elle |
 
-**À trancher par la session qui coordonne** : l'écran de 10,0 à 14,5 a une liste à gauche, que `REGLES.md` (2.7) interdit. En attendant : la même composition, la liste remplacée par nos deux dépôts. L'écart qui roule (20,9) est aussi le geste donné au film 6 ; il est ici sur un stock, pas sur un compte.
+**Le tableau de bord de 10,0 à 14,5 garde sa liste à gauche**, comme l'exemple : ici, l'exemple passe avant `REGLES.md` (2.7), décision de la session qui coordonne. C'est la fenêtre décrite dans « Le vrai écran d'Omega », plus bas. L'écart qui roule (20,9) est aussi le geste donné au film 6 ; il est ici sur un stock, pas sur un compte.
 
 ## Film 9 · Il attend → `stripe` (28,0 s, **carré**, vert très sombre)
 
@@ -102,6 +102,10 @@ Les plans 8 à 15 de la planche laissent la place. Lettres et couleurs : celles 
 ## Film 10 · Du travail en moins → playbook, exemple 3, et rien d'autre (36,6 s)
 
 La vidéo ne change pas, elle est bonne et la planche la suit bien. Mais neuf plans pris à `tables`, `ramp` et `northline` y sont insérés (3, 4, 5, 7, 8, 9, 10, 23 et 24). **Les retirer et reprendre ses durées exactes.** Un seul se garde, déplacé : la facture au total surligné (plan 8) va à la place de sa carte du monde, 22,0 à 24,0 s, où une ligne se surligne aussi et où une étiquette se pose à droite. Elle remplit le trou laissé par le plan 19.
+
+## Le vrai écran d'Omega
+
+Partout où un tableau dit « scène à redessiner » : partir de la fenêtre de l'extrait, `kit/src/videos/extrait/logiciel.tsx`, branche de la session qui coordonne, commit `61d487af`. Teo l'a vue le 23/12 : « Ok, c'est bien, mais les transitions sont pas encore aussi smooth. Et ce design-là, j'aime pas du tout. […] juste ça, pas le dashboard, hein, mais ce gros truc-là, ça fait un pavé, c'est moche. » Le tableau de bord reste ; le gros bandeau noir des chiffres est devenu cinq cases claires. Donc, dans tous les films : **pas de pavé sombre posé dans un écran clair**, et des passages aussi fluides que l'exemple.
 
 ## Ce qui ne change pas
 
