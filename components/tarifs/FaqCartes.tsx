@@ -9,8 +9,9 @@
    ouverte devient blanche, son rond devient noir et une lueur passe sous
    elle ; à droite, un encart noir éclairé dans un coin, avec un bouton
    blanc. Une seule question ouverte à la fois, la première au départ.
-   Écarts voulus : la lueur violette devient bleue, l'encart prend
-   l'arc de lumière et garde le bouton de la charte, il suit la lecture sur un grand écran.
+   Écarts voulus : la lueur violette devient bleue, l'encart noir devient
+   blanc à panneau bleu clair (Teo, 23/12) et garde le bouton de la charte,
+   il suit la lecture sur un grand écran.
    La version sur deux colonnes (21/12) est dans l'historique git.
    ══════════════════════════════════════════════════════════════════════ */
 import { useId, useState } from "react";
@@ -52,7 +53,7 @@ export default function FaqCartes() {
         </ul>
 
         <aside>
-          <div className="ch-arc">
+          <div className="ch-teinte">
             <p className="tf-q-titre">{FAQ.chapo}</p>
             <p>{FAQ.aide}</p>
             <Bouton href={FAQ.lien.href} icone="chevron" plein>

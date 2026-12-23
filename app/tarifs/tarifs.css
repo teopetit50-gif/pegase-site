@@ -33,17 +33,17 @@
 .charte .tf-prix-panneau h2 + p { margin-top: 6px; color: #5f625b; font-size: 16px; line-height: 1.45; text-wrap: pretty; }
 .charte .tf-prix-mot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 30px 0 24px; color: #5f625b; font-size: 16px; }
 .charte .tf-prix-mot strong { color: #121212; font-size: clamp(36px, 3.6vw, 48px); font-weight: 500; line-height: 1; letter-spacing: -0.045em; }
-/* le forfait sur la nuit, l'installation sur le clair */
-/* l'arc reste dans le coin : aucun texte ne passe dessus */
-.charte .tf-prix-panneau.ch-arc { --arc: 62% 104% at 108% 112%; border-color: #0a0e2b; }
-@media (max-width: 760px) {
-  .charte .tf-prix-panneau.ch-arc { --arc: 56% 62% at 112% 112%; }
-  .charte .tf-prix-panneau.ch-arc .tf-prix-mot > :not(strong) { flex-basis: 100%; }
+/* les deux panneaux dans les mêmes bleus clairs (Teo, 23/12 : la nuit et son
+   arc « ça fait trop magique ») ; celui du forfait un ton plus soutenu */
+.charte .tf-prix-panneau.tf-prix-panneau--forfait {
+  background:
+    radial-gradient(110% 130% at 4% 0%, #fff 0%, rgba(255, 255, 255, 0) 60%),
+    radial-gradient(78% 104% at 100% 6%, #7db9ff 0%, rgba(125, 185, 255, 0.6) 30%, rgba(125, 185, 255, 0.2) 60%, rgba(125, 185, 255, 0) 100%),
+    radial-gradient(84% 100% at 70% 108%, #9adcff 0%, rgba(154, 220, 255, 0.58) 30%, rgba(154, 220, 255, 0.2) 60%, rgba(154, 220, 255, 0) 100%),
+    #eaf3ff;
 }
-.charte .tf-prix-panneau.ch-arc h2,
-.charte .tf-prix-panneau.ch-arc .tf-prix-mot strong { color: #fff; }
-.charte .tf-prix-panneau.ch-arc h2 + p,
-.charte .tf-prix-panneau.ch-arc .tf-prix-mot { color: rgba(255, 255, 255, 0.86); }
+.charte .tf-prix-panneau.tf-prix-panneau--forfait h2 + p,
+.charte .tf-prix-panneau.tf-prix-panneau--forfait .tf-prix-mot { color: #4a4e48; }
 .charte .tf-prix-carte ul { display: grid; gap: 14px 20px; margin: 0; padding: 26px 24px 24px; list-style: none; }
 .charte .tf-prix-carte li { display: flex; align-items: center; gap: 12px; color: #202322; font-size: 16px; line-height: 1.3; }
 @media (min-width: 860px) {
@@ -418,17 +418,23 @@
 .charte .tf-q li[data-ouverte="true"] .tf-q-reponse { grid-template-rows: 1fr; }
 .charte .tf-q-reponse > div { min-height: 0; overflow: hidden; }
 .charte .tf-q-reponse p { max-width: 60ch; padding: 2px 24px 22px; color: #5f625b; font-size: 16px; line-height: 1.55; text-wrap: pretty; }
-.charte .tf-q aside { align-self: start; padding: 8px; border-radius: 22px; background: #0a0e2b; }
+.charte .tf-q aside {
+  align-self: start;
+  padding: 8px;
+  border: 1px solid #e6e6e0;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 24px 48px -30px rgba(8, 30, 110, 0.28);
+}
 .charte .tf-q aside > div {
   padding: 26px 22px 22px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 15px;
-  color: rgba(255, 255, 255, 0.86);
+  border: 1px solid #e9e9e4;
+  border-radius: 14px;
+  color: #4a4e48;
   font-size: 16px;
   line-height: 1.45;
 }
-.charte .tf-q-titre { margin-bottom: 8px; color: #fff; font-size: 22px; font-weight: 500; line-height: 1.2; letter-spacing: -0.03em; }
-.charte .tf-q aside > div { --arc: 120% 96% at 112% 128%; }
+.charte .tf-q-titre { margin-bottom: 8px; color: #121212; font-size: 22px; font-weight: 500; line-height: 1.2; letter-spacing: -0.03em; }
 .charte .tf-q aside .ch-btn { margin-top: 56px; }
 @media (min-width: 1000px) {
   .charte .tf-q-corps { grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; }
