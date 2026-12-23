@@ -1,7 +1,7 @@
 import { Calculator, Landmark, ReceiptText, ShoppingCart } from "lucide-react";
 import React from "react";
 import { AbsoluteFill } from "remotion";
-import { arrive, borne, Cles, Frappe, Instants, Mot, piste, Plan, Rond, useN } from "./base";
+import { arrive, borne, Cles, Frappe, Mot, piste, Plan, Rond, useN } from "./base";
 import { Bord, HF, LF, Liens, Module } from "./logiciel";
 import { Nom, Voici } from "./ouverture";
 
@@ -13,14 +13,14 @@ const Y1: Cles = [[61, -40], [62, 11], [63, 42], [64, 67], [65, 84], [66, 97], [
 const Camera: React.FC<{ s: number; x: number; y: number; children: React.ReactNode }> = ({ s, x, y, children }) => <div style={{ position: "absolute", left: 0, top: 0, width: LF, height: HF, transformOrigin: "0 0", transform: `translate(${x}px,${y}px) scale(${s})` }}>{children}</div>;
 
 const Reunit: React.FC = () => {
-  const n = useN(), pil = arrive(n, 73.6, 9), monte = piste(n, [[95, 0], [98, -5], [99, -14], [100, -30], [101, -40], [102, -52], [103, -70]]);
+  const n = useN(), pil = arrive(n, 72.6, 10), monte = piste(n, [[95, 0], [98, -5], [99, -14], [100, -30], [101, -40], [102, -52], [103, -70]]);
   return <Plan de={62} a={150}><Camera s={piste(n, S1)} x={piste(n, X1)} y={piste(n, Y1)}>
-    {n < 104 && <div style={{ position: "absolute", left: 0, width: LF, top: -89 + monte, height: 56, display: "flex", alignItems: "center", justifyContent: "center", gap: 13, fontSize: 45, ...TITRE }}>
+    {n < 104 && <div style={{ position: "absolute", left: 0, width: LF, top: -89, transform: `translateY(${monte}px)`, height: 56, display: "flex", alignItems: "center", justifyContent: "center", gap: 13, fontSize: 45, ...TITRE }}>
       <span style={{ display: "flex", gap: 11 }}><Mot de={63}>Il</Mot><Mot de={67}>réunit</Mot></span>
-      <span style={{ display: "inline-flex", alignItems: "center", height: 55, padding: "0 21px", borderRadius: 9, background: "#f77332", color: "#fff", fontSize: 33, fontWeight: 600, letterSpacing: "-.03em", opacity: borne((n - 73.4) / 2), transform: `translateX(${(1 - pil) * 46}px) scale(${1 + (1 - pil) * 0.1})` }}>toute la gestion</span></div>}
+      <span style={{ display: "inline-flex", alignItems: "center", height: 55, padding: "0 21px", borderRadius: 9, background: "#f77332", color: "#fff", fontSize: 33, fontWeight: 600, letterSpacing: "-.03em", opacity: borne((n - 72.4) / 1.8), transform: `translateX(${(1 - pil) * 46}px) scale(${1 + (1 - pil) * 0.1})` }}>toute la gestion</span></div>}
     <Bord m={n} defile trait={piste(n, [[68.5, 0], [72, 0.12], [78, 0.27], [84, 0.41], [90, 0.52], [96, 0.64], [101, 0.78], [106, 1]])} />
     <div style={{ position: "absolute", left: 1088, top: 246, ...TITRE, fontSize: 62 }}>
-      <div><Mot de={103.2} dy={20} style={{ marginRight: 15 }}>de</Mot><Mot de={108.4} dy={16}>votre</Mot></div>
+      <div><Mot de={102.4} dy={20} style={{ marginRight: 15 }}>de</Mot><Mot de={108.4} dy={16}>votre</Mot></div>
       <div style={{ fontSize: 44, fontWeight: 600, color: "#f1793c", marginTop: -3, letterSpacing: "-.045em" }}><Mot de={113.4} dy={14}>entreprise.</Mot></div></div>
   </Camera></Plan>;
 };
@@ -36,12 +36,12 @@ const MODULES = [
   { I: Calculator, nom: "Comptabilité", montant: "Novembre 2026", note: "à jour", v: [40, 44, 52, 50, 58, 63, 60, 68, 66, 72, 78, 74, 82, 80, 86, 88, 91, 95], chaine: ["Écriture", "Contrôle", "Clôture"] },
 ];
 const Chaine: React.FC = () => {
-  const n = useN(), s = piste(n, EC), y = piste(n, PLAT) - 211 * s, g = piste(n, GLOBAL), t: React.CSSProperties = { position: "absolute", fontSize: 34, fontWeight: 450, letterSpacing: "-.04em", color: "#2a2c30", whiteSpace: "nowrap", top: 360 + g, lineHeight: 1.2 };
+  const n = useN(), s = piste(n, EC), y = piste(n, PLAT) - 211 * s, g = piste(n, GLOBAL), t: React.CSSProperties = { position: "absolute", fontSize: 34, fontWeight: 450, letterSpacing: "-.04em", color: "#2a2c30", whiteSpace: "nowrap", top: 360, lineHeight: 1.2 };
   return <Plan de={150} a={206}>
-    <div style={{ position: "absolute", left: 0, top: g < -20 ? g + 20 : 0, width: 1280, height: 720, WebkitMaskImage: "linear-gradient(180deg,transparent 7%,#000 24%,#000 77%,transparent 96%)" }}>
-      <div style={{ position: "absolute", left: 640 - 290 * s, top: y + (g < -20 ? -20 : g), width: 580, transformOrigin: "0 0", transform: `scale(${s})` }}>{MODULES.map((m, i) => <div key={m.nom} style={{ position: "absolute", left: 0, top: (i - 1) * 308 }}><Module {...m} id={`a${i}`} /></div>)}</div></div>
-    <div style={{ ...t, right: 1280 - 293, transform: `translate(${piste(n, [[151, -190], [152, -139], [153, -120], [154, -101], [155, -87], [156, -75], [157, -64], [158, -56], [160, -43], [162, -34], [165, -24], [168, -17], [171, -11], [174, -6], [178, -2], [182, 0]])}px,-50%)`, display: "flex", gap: 8 }}><Mot de={151}>Du</Mot><Mot de={157.6}>devis</Mot><Mot de={164}>signé</Mot></div>
-    <div style={{ ...t, left: 982, transform: `translate(${piste(n, [[170, 14], [173, 6], [176, 2.5], [180, 0]])}px,-50%)`, display: "flex", gap: 8 }}><Mot de={170.5}>à la</Mot><Mot de={177.4}>comptabilité.</Mot></div>
+    <div style={{ position: "absolute", left: 0, top: 0, transform: `translateY(${g < -20 ? g + 20 : 0}px)`, width: 1280, height: 720, WebkitMaskImage: "linear-gradient(180deg,transparent 7%,#000 24%,#000 77%,transparent 96%)" }}>
+      <div style={{ position: "absolute", left: 0, top: 0, width: 580, transformOrigin: "0 0", transform: `translate(${640 - 290 * s}px,${y + (g < -20 ? -20 : g)}px) scale(${s})` }}>{MODULES.map((m, i) => <div key={m.nom} style={{ position: "absolute", left: 0, top: (i - 1) * 308 }}><Module {...m} id={`a${i}`} /></div>)}</div></div>
+    <div style={{ ...t, right: 1280 - 293, transform: `translate(${piste(n, [[151, -190], [152, -139], [153, -120], [154, -101], [155, -87], [156, -75], [157, -64], [158, -56], [160, -43], [162, -34], [165, -24], [168, -17], [171, -11], [174, -6], [178, -2], [182, 0]])}px,calc(-50% + ${g}px))`, display: "flex", gap: 8 }}><Mot de={151}>Du</Mot><Mot de={157.6}>devis</Mot><Mot de={164}>signé</Mot></div>
+    <div style={{ ...t, left: 982, transform: `translate(${piste(n, [[170, 14], [173, 6], [176, 2.5], [180, 0]])}px,calc(-50% + ${g}px))`, display: "flex", gap: 8 }}><Mot de={170.5}>à la</Mot><Mot de={177.4}>comptabilité.</Mot></div>
   </Plan>;
 };
 
@@ -67,27 +67,27 @@ const projette = ([rx, ry, rz, s, tx, ty]: number[], x: number, y: number) => {
 const Relie: React.FC = () => {
   const n = useN(), q = cam(n), [rx, ry, rz, s, tx, ty] = q;
   const lx = piste(n, [[258, 418], [262, 402], [266, 380], [270, 367], [273, 364], [278, 364], [280, 374], [282, 397], [284, 425], [286, 449], [288, 462], [290, 466], [303, 466], [307, 474], [312, 486]]), ly = piste(n, [[258, 214], [262, 202], [266, 188], [270, 178], [273, 176], [278, 176], [280, 186], [282, 212], [284, 246], [286, 278], [288, 297], [290, 303], [303, 303], [307, 316], [312, 332]]);
-  const [cx, cy] = projette(q, lx, ly), pris = n >= 278, a = piste(n, [[277, 0], [280, 22], [284, 46], [288, 68], [292, 76], [302, 76], [307, 58], [312, 30]]), k = piste(n, [[258, 1.75], [262, 1.32], [267, 1.12], [276, 1]]) * (1 - 0.12 * arrive(n, 276, 3) + 0.12 * arrive(n, 290, 4));
+  const [cx, cy] = projette(q, lx, ly), pris = n >= 278, a = piste(n, [[276, 0], [278, 6], [280, 20], [284, 46], [288, 68], [292, 76], [302, 76], [307, 58], [312, 30]]), k = piste(n, [[258, 1.75], [262, 1.32], [267, 1.12], [276, 1]]) * (1 - 0.12 * arrive(n, 276, 3) + 0.12 * arrive(n, 290, 4));
   return <Plan de={259} a={315}><div style={{ position: "absolute", inset: 0, opacity: piste(n, [[309.5, 1], [312, 0.8], [313, 0.62], [314, 0.36], [315, 0]]) }}>
     <div style={{ position: "absolute", inset: 0, perspective: D, perspectiveOrigin: "640px 360px" }}><div style={{ position: "absolute", left: 640 - (LF * Z) / 2, top: 360 - (HF * Z) / 2, width: LF * Z, height: HF * Z, transform: `translate(${tx}px,${ty}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${s / Z})` }}><div style={{ position: "absolute", left: 0, top: 0, width: LF, height: HF, zoom: Z }}><Liens tire={pris ? (n >= 290 ? [466, 303] : [lx, ly]) : null} relie={arrive(n, 290, 5)} /></div></div></div>
-    <svg viewBox="0 0 60 60" width={80} height={80} style={{ position: "absolute", left: cx, top: cy, overflow: "visible", transformOrigin: "0 0", transform: `rotate(${a}deg) scale(${k})`, filter: "drop-shadow(0 5px 7px rgba(10,20,25,.22))" }}><path d="M1.5,1.5 L48,31.5 Q49.5,33.5 46.5,34.2 L27,38.5 L14.5,54 Q12.4,56 11.4,53 Z" fill="#1d2023" stroke="#fff" strokeWidth={1.6} strokeLinejoin="round" /></svg>
+    <svg viewBox="0 0 60 60" width={80} height={80} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", transformOrigin: "0 0", transform: `translate(${cx}px,${cy}px) rotate(${a}deg) scale(${k})`, filter: "drop-shadow(0 5px 7px rgba(10,20,25,.22))" }}><path d="M1.5,1.5 L48,31.5 Q49.5,33.5 46.5,34.2 L27,38.5 L14.5,54 Q12.4,56 11.4,53 Z" fill="#1d2023" stroke="#fff" strokeWidth={1.6} strokeLinejoin="round" /></svg>
   </div></Plan>;
 };
 
 const CestTout: React.FC<{ y: number }> = ({ y }) => {
   const n = useN();
-  return <div style={{ position: "absolute", left: 0, width: 1280, top: y, display: "flex", justifyContent: "center", gap: 21, fontSize: 92, ...TITRE, color: "#26282b", transform: `translateY(-50%) scale(${piste(n, [[315, 1.72], [316, 1.51], [317, 1.34], [318, 1.22], [319, 1.165], [320, 1.13], [322, 1.085], [325, 1.045], [329, 1.015], [334, 1]])})` }}>
+  return <div style={{ position: "absolute", left: 0, width: 1280, top: 0, display: "flex", justifyContent: "center", gap: 21, fontSize: 92, ...TITRE, color: "#26282b", transform: `translateY(calc(${y}px - 50%)) scale(${piste(n, [[315, 1.72], [316, 1.51], [317, 1.34], [318, 1.22], [319, 1.165], [320, 1.13], [322, 1.085], [325, 1.045], [329, 1.015], [334, 1]])})` }}>
     <Mot de={315} dy={0}>Et</Mot><Mot de={318.8} dy={0}>c’est</Mot><Mot de={323.4} dy={0}>tout</Mot><Mot de={327.4} dy={0}>!</Mot></div>;
 };
 /** Les deux derniers plans n'en font qu'un : la fenêtre monte et prend la place de la phrase. */
 const Fin: React.FC = () => {
-  const n = useN(), y = piste(n, [[338.6, 730], [339, 520], [340, 271], [341, 238], [342, 214], [343, 198], [344, 187], [345, 180], [346, 173.5], [347, 169], [348, 165], [350, 160], [352, 156], [355, 153], [359, 150.5], [364, 150]]);
+  const n = useN(), y = piste(n, [[333.5, 742], [335, 732], [337, 690], [339, 590], [340.5, 455], [342, 325], [343.5, 246], [345, 205], [347, 178], [350, 161], [354, 153], [359, 150.6], [364, 150]]);
   return <Plan de={315} a={FINI}>
-    {n < 341.7 && <div style={{ position: "absolute", inset: 0, opacity: 1 - borne((n - 340.3) / 1.3) }}><CestTout y={piste(n, [[332, 344], [335, 341], [337, 331], [338, 322], [339, 309], [340, 276], [341, 214], [342, 130]])} /></div>}
-    {n >= 338.6 && <Camera s={0.99} x={132} y={y}>
-      {n >= 341.6 && <div style={{ position: "absolute", left: 0, width: LF, top: -98, height: 60, display: "flex", alignItems: "center", justifyContent: "center", gap: 13, fontSize: 54, ...TITRE, color: "#26282b" }}><Mot de={342}>À</Mot><Mot de={344}>vous</Mot><Mot de={349.6}>de</Mot><Mot de={355}>jouer.</Mot></div>}
-      <Bord m={n - 278} trait={piste(n, [[345.5, 0.26], [348, 0.36], [351, 0.45], [357, 0.62], [363, 0.85], [370, 1]])} /></Camera>}
+    {n < 342 && <div style={{ position: "absolute", inset: 0, opacity: 1 - borne((n - 338.6) / 3) }}><CestTout y={piste(n, [[334, 344], [336, 342], [338, 333], [339.5, 316], [341, 286], [342, 258]])} /></div>}
+    {n >= 333.5 && <Camera s={0.99} x={132} y={y}>
+      {n >= 342 && <div style={{ position: "absolute", left: 0, width: LF, top: -98, height: 60, display: "flex", alignItems: "center", justifyContent: "center", gap: 13, fontSize: 54, ...TITRE, color: "#26282b" }}><Mot de={342.6}>À</Mot><Mot de={345}>vous</Mot><Mot de={349.6}>de</Mot><Mot de={355}>jouer.</Mot></div>}
+      <Bord m={n - 279} trait={piste(n, [[345.5, 0.26], [348, 0.36], [351, 0.45], [357, 0.62], [363, 0.85], [370, 1]])} /></Camera>}
   </Plan>;
 };
 const FINI = 400;
-export const Extrait: React.FC<{ instants?: number[] }> = ({ instants }) => <Instants.Provider value={instants ?? null}><AbsoluteFill style={{ background: "#fff" }}><Voici /><Nom /><Reunit /><Chaine /><Tout /><Relie /><Fin /></AbsoluteFill></Instants.Provider>;
+export const Extrait: React.FC = () => <AbsoluteFill style={{ background: "#fff" }}><Voici /><Nom /><Reunit /><Chaine /><Tout /><Relie /><Fin /></AbsoluteFill>;

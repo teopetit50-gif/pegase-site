@@ -34,14 +34,17 @@ export const trace = (v: number[], l: number, h: number, m = 110) => { const P =
 const TRACE = trace(COURBE, 740, 162);
 const nb = (v: number) => Math.round(v).toLocaleString("fr-FR").replace(/\s/g, "\u00a0");
 
-const Bandeau: React.FC<{ m: number }> = ({ m }) => {
-  /* une seule valeur par image : le flou ne superpose jamais deux chiffres */
-  const k = piste(Math.floor(m * 2 + 0.001) / 2, [[62, 0], [63, 0.36], [64, 0.52], [65, 0.63], [66, 0.71], [67, 0.775], [68, 0.83], [69, 0.87], [70, 0.905], [72, 0.956], [75, 0.988], [79, 1]]);
-  const C: [number, string, string][] = [[354, `${nb(118600 + 9800 * k)} €`, "Ventes du mois"], [522, nb(28 + 14 * k), "Factures"], [636, nb(4 + 5 * k), "Factures reçues"], [752, nb(38 * k), "Articles livrés"], [896, `${nb(51300 + 2910 * k)} €`, "En banque"]];
-  return <B x={218} y={171} l={777} h={111} r={10} f="linear-gradient(97deg,#3a2410 0%,#1c1003 17%,#000 34%,#000 68%,#0f0d22 84%,#1a1739 100%)">{C.map(([x, v, nom]) => <React.Fragment key={nom}><T x={x - 218} y={46} t={36} g={300} c="#fff" a="c" e={-0.045}>{v}</T><T x={x - 218} y={78} t={11.6} g={450} c="#f3f3f3" a="c">{nom}</T></React.Fragment>)}</B>;
+/** Les chiffres du mois : cinq cases claires, celle que montre la courbe est entourée. Chacune se pose à son tour. */
+const CASES: [number, number, string][] = [[218, 186, "Ventes du mois"], [413, 128, "Factures"], [550, 140, "Factures reçues"], [699, 130, "Articles livrés"], [838, 157, "En banque"]];
+const Chiffres: React.FC<{ m: number }> = ({ m }) => {
+  const k = piste(m, [[62, 0], [63, 0.36], [64, 0.52], [65, 0.63], [66, 0.71], [67, 0.775], [68, 0.83], [69, 0.87], [70, 0.905], [72, 0.956], [75, 0.988], [79, 1]]);
+  const V = [`${nb(118600 + 9800 * k)} €`, nb(28 + 14 * k), nb(4 + 5 * k), nb(38 * k), `${nb(51300 + 2910 * k)} €`];
+  return <>{CASES.map(([x, l, nom], i) => { const p = piste(m - i * 0.7, [[62, 1], [63, 0.72], [64, 0.53], [66, 0.31], [68, 0.18], [71, 0.08], [75, 0.02], [79, 0]]); return (
+    <B key={nom} x={x} y={173} l={l} h={102} r={12} f={i ? "#fff" : "#fff8f3"} b={i ? "#e6e9e8" : undefined} style={{ transform: `translateY(${p * 20}px) scale(${1 + p * 0.03})`, boxShadow: `${i ? "" : `inset 0 0 0 1.6px ${O}, `}0 1px 2px rgba(20,30,30,.04), 0 ${4 + p * 14}px ${10 + p * 22}px -8px rgba(20,30,30,${(0.07 + p * 0.05).toFixed(3)})` }}>
+      <T x={i ? 17 : 18} y={i ? 31 : 32} t={12.6} g={450} c="#5d6064">{nom}</T><T x={i ? 16 : 17} y={i ? 67 : 68} t={29} g={500} e={-0.042}>{V[i]}</T></B>); })}</>;
 };
 const Ventes: React.FC<{ p: number }> = ({ p }) => (
-  <B x={215} y={296} l={780} h={272} r={12} b="#e5e9e8">
+  <B x={218} y={296} l={777} h={272} r={12} b="#e5e9e8">
     <T x={20} y={26} t={12.6} g={600}>Ventes par jour</T><T x={20} y={44} t={11.2} c={GRIS}>Novembre 2026, hors taxes</T>
     <T x={680} y={32} t={11.6} g={500} a="c">Ventes</T><T x={741} y={32} t={11.6} c={GRIS} a="c" g={450}>Achats</T><B x={653} y={49} l={107} h={1} r={0} f="#e9ebea" /><B x={653} y={48.5} l={53} h={2} r={0} f="#ef7434" />
     <svg width={740} height={170} style={{ position: "absolute", left: 20, top: 68, overflow: "visible" }}><path d={TRACE} fill="none" stroke="#f39457" strokeWidth={1.9} strokeLinejoin="round" strokeLinecap="round" pathLength={1} strokeDasharray={`${p} 2`} opacity={p > 0 ? 1 : 0} /></svg>
@@ -71,7 +74,7 @@ const Pieces: React.FC<{ p: number }> = ({ p }) => (
 const Petite: React.FC<{ x: number; l: number; f: string; b: string; c: string; s: string; t: string; d: string }> = ({ x, l, f, b, c, s, t, d }) => <B x={x} y={964} l={l} h={118} r={12} f={f} b={b}><T x={19} y={27} t={11.4} c={c} g={450}>{s}</T><T x={19} y={50} t={14.6} g={600} e={-0.02}>{t}</T><T x={19} y={74} t={11.4} c="#77797c">{d}</T></B>;
 
 /** Élément qui arrive plus grand que sa place et s'y range. */
-const Range: React.FC<{ cx: number; cy: number; s: number; dy?: number; vu: boolean; children: React.ReactNode }> = ({ cx, cy, s, dy = 0, vu, children }) => vu ? <div style={{ position: "absolute", left: 0, top: 0, width: LF, height: HF, transformOrigin: `${cx}px ${cy}px`, transform: s === 1 && !dy ? undefined : `translateY(${dy}px) scale(${s})` }}>{children}</div> : null;
+const Range: React.FC<{ cx: number; cy: number; s: number; dy?: number; vu: number; children: React.ReactNode }> = ({ cx, cy, s, dy = 0, vu, children }) => vu > 0 ? <div style={{ position: "absolute", left: 0, top: 0, width: LF, height: HF, transformOrigin: `${cx}px ${cy}px`, opacity: vu, transform: `translateY(${dy}px) scale(${s})` }}>{children}</div> : null;
 
 const Cadre: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <div style={{ position: "absolute", left: 0, top: 0, width: LF, height: HF, borderRadius: 20, background: "#fff", boxShadow: `0 0 0 1px ${TRAIT}, 0 24px 60px -30px rgba(30,40,45,.10)` }}>
@@ -88,12 +91,12 @@ export const Bord: React.FC<{ m: number; trait: number; defile?: boolean }> = ({
       <div style={{ position: "absolute", left: 0, top: 0, width: LF, height: HF, clipPath: m > 80 ? "inset(84px -400px 1px -400px)" : undefined }}>
         <div style={{ position: "absolute", left: 0, top: 0, width: LF, height: HF, transform: y ? `translateY(${-y}px)` : undefined }}>
           <T x={218} y={118} t={28.5} g={700} e={-0.028}>Tableau de bord</T><T x={218} y={145} t={11.6} c={GRIS}>L&apos;activité de vos 2 dépôts, à jour maintenant</T>
-          <Range vu cx={606} cy={228} s={piste(m, [[62, 1.196], [63, 1.145], [64, 1.11], [65, 1.085], [66, 1.067], [67, 1.053], [68, 1.043], [70, 1.028], [73, 1.014], [77, 1.004], [81, 1]])}><Bandeau m={m} /></Range>
-          <Range vu={m >= 67.5} cx={606} cy={432} s={piste(m, [[67.5, 1.23], [68, 1.2], [69, 1.15], [70, 1.11], [71, 1.083], [73, 1.047], [76, 1.018], [79, 1.005], [83, 1]])} dy={piste(m, [[67.5, -30], [68, -26], [70, -14], [73, -6], [77, -1.5], [82, 0]])}><Ventes p={p} /></Range>
+          <Chiffres m={m} />
+          <Range vu={borne((m - 67) / 2)} cx={606} cy={432} s={piste(m, [[67, 1.05], [69, 1.036], [71, 1.022], [74, 1.009], [78, 1.002], [83, 1]])} dy={piste(m, [[67, 62], [68, 45], [69, 33], [70, 24], [72, 13], [75, 5], [79, 1], [83, 0]])}><Ventes p={p} /></Range>
           {defile && <>
-            <Range vu={m >= 102.5} cx={606} cy={766} s={piste(m, [[102.5, 1.24], [103, 1.2], [104, 1.16], [105, 1.122], [106, 1.09], [107, 1.07], [108, 1.055], [110, 1.036], [113, 1.018], [117, 1.005], [122, 1]])}><Pieces p={arrive(m, 103, 16)} /></Range>
-            <Range vu={m >= 108.5} cx={407} cy={1023} s={piste(m, [[108.5, 1.3], [110, 1.2], [111, 1.15], [113, 1.09], [116, 1.045], [119, 1.012], [123, 1]])} dy={piste(m, [[108.5, 60], [110, 44], [112, 26], [115, 13], [119, 3], [122, 0]])}><Petite x={218} l={380} f="#fff9f1" b="#f3dfc5" c="#c2793a" s="Stock à surveiller" t="Cartouche d’encre noire" d="12 en stock, 24 demandés." /></Range>
-            <Range vu={m >= 114} cx={807} cy={1023} s={piste(m, [[114, 1.3], [115.5, 1.2], [117, 1.13], [119, 1.07], [121, 1.03], [123, 1.008], [125.5, 1]])} dy={piste(m, [[114, 60], [115.5, 42], [118, 20], [120, 9], [123, 2], [125.5, 0]])}><Petite x={614} l={381} f="#fef7f2" b="#f6dfd1" c="#d0683a" s="Arrivée prévue" t="Commande BC-0119" d="Elle arrive au dépôt le jeudi 26 novembre." /></Range></>}
+            <Range vu={borne((m - 102) / 2)} cx={606} cy={766} s={piste(m, [[102, 1.12], [103, 1.1], [105, 1.066], [107, 1.042], [110, 1.02], [114, 1.006], [120, 1]])}><Pieces p={arrive(m, 103, 16)} /></Range>
+            <Range vu={borne((m - 108) / 2)} cx={407} cy={1023} s={piste(m, [[108, 1.07], [110, 1.05], [113, 1.025], [117, 1.008], [123, 1]])} dy={piste(m, [[108.5, 60], [110, 44], [112, 26], [115, 13], [119, 3], [122, 0]])}><Petite x={218} l={380} f="#fff9f1" b="#f3dfc5" c="#c2793a" s="Stock à surveiller" t="Cartouche d’encre noire" d="12 en stock, 24 demandés." /></Range>
+            <Range vu={borne((m - 113.5) / 2)} cx={807} cy={1023} s={piste(m, [[113.5, 1.07], [115, 1.053], [118, 1.026], [121, 1.009], [125.5, 1]])} dy={piste(m, [[114, 60], [115.5, 42], [118, 20], [120, 9], [123, 2], [125.5, 0]])}><Petite x={614} l={381} f="#fef7f2" b="#f6dfd1" c="#d0683a" s="Arrivée prévue" t="Commande BC-0119" d="Elle arrive au dépôt le jeudi 26 novembre." /></Range></>}
         </div>
       </div>
       <Barre titre="Votre entreprise" filtres />

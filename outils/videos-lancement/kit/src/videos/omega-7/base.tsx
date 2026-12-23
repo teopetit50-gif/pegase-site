@@ -2,7 +2,8 @@ import { loadFont } from "@remotion/fonts";
 import React, { createContext, useContext } from "react";
 import { AbsoluteFill, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { SYMBOLE } from "../../kit/symbole";
-import { borne, piste } from "../extrait/base";
+import { borne } from "../extrait/base";
+import { piste } from "./trajet";
 
 /**
  * FILM 7, « Demandez. », calqué plan par plan sur la vidéo `perplexity` (0 à 32,3 s, puis 76,5 à 93,0 s).
@@ -17,8 +18,8 @@ export const UI = "'Tiret', 'Host Grotesk', sans-serif", TEXTE = "'Newsreader', 
 
 /** Un noir, deux gris, une teinte (bleu canard) et ses clairs. */
 export const FOND = "#f9f7f3", ENCRE = "#26251e", NOIR = "#0b0b09", GRIS = "#7d7975", PALE = "#c9c6c1", FILET = "#dedbd6", SARCELLE = "#13343b", VIF = "#2fb0a8", CLAIR = "#dcefec";
-/** Écrans sombres du produit (relevés sur omegaai.fr/espace2). */
-export const NUIT = "#131313", NUIT2 = "#1f1f1f", BLANC = "#f2f2f1", GRISNUIT = "#9b9b99";
+/** La fenêtre d'Omega (extrait/logiciel.tsx), en clair : son filet, son gris de fond, son crème un peu moins jaune (il est posé sur un fond crème). Ses touches orange passent en bleu canard, la teinte du film. */
+export const TRAIT = "#e9ebea", BORD = "#e5e9e8", CREME = "#fcfbf8", GRISE = "#f2f1ee", CANARD = "#17837d", CANARD2 = "#0f5f5a";
 
 /** Morceaux du film : [seconde de l'exemple au début, à la fin, durée chez nous]. La frappe (7,4 à 11,0) est resserrée : notre question est plus courte. */
 export const MORCEAUX: [number, number, number][] = [[0, 7.4, 7.4], [7.4, 11, 2], [11, 32.4, 21.4], [76.2, 93, 16.8], [93, 95.4, 2.4]];
@@ -40,9 +41,10 @@ export const Scene: React.FC<{ de: number; a: number; children: React.ReactNode 
   return <AbsoluteFill style={{ overflow: "hidden" }}><div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, transform: "scale(1.5)", transformOrigin: "0 0", fontFamily: UI, color: ENCRE, textRendering: "geometricPrecision", fontKerning: "normal" }}>{children}</div></AbsoluteFill>;
 };
 
+/* rotation invisible : elle évite que les lettres se calent sur le pixel et avancent par sauts. Sur le texte seul : sur un filet, elle fait une marche. */
 /** Texte posé sur sa ligne de base : `y` est la ligne de base relevée, `x` le bord gauche, le centre ou le bord droit. */
 export const T: React.FC<{ x: number; y: number; t: number; g?: number; c?: string; a?: "g" | "c" | "d"; e?: number; serif?: boolean; children: React.ReactNode; style?: React.CSSProperties }> = ({ x, y, t, g = 400, c = ENCRE, a = "g", e = 0, serif, children, style }) => (
-  <div style={{ position: "absolute", left: x, top: y, transform: `translate(${a === "g" ? "0" : a === "c" ? "-50%" : "-100%"},calc(-50% - ${(t * (serif ? 0.235 : 0.348)).toFixed(2)}px))`, fontFamily: serif ? TEXTE : UI, fontSize: t, fontWeight: g, color: c, letterSpacing: `${e}em`, whiteSpace: "nowrap", lineHeight: 1.3, fontVariantNumeric: "lining-nums", ...style }}>{children}</div>
+  <div style={{ position: "absolute", left: x, top: y, transform: `translate(${a === "g" ? "0" : a === "c" ? "-50%" : "-100%"},calc(-50% - ${(t * (serif ? 0.235 : 0.348)).toFixed(2)}px)) rotate(0.02deg)`, fontFamily: serif ? TEXTE : UI, fontSize: t, fontWeight: g, color: c, letterSpacing: `${e}em`, whiteSpace: "nowrap", lineHeight: 1.3, fontVariantNumeric: "lining-nums", ...style }}>{children}</div>
 );
 export const Boite: React.FC<{ x: number; y: number; l: number; h: number; r?: number; f?: string; style?: React.CSSProperties; children?: React.ReactNode }> = ({ x, y, l, h, r = 0, f, style, children }) => <div style={{ position: "absolute", left: x, top: y, width: l, height: h, borderRadius: r, background: f, ...style }}>{children}</div>;
 /** Encre qui passe d'une couleur à l'autre à travers les lettres : `p` de 0 à 1. */
@@ -63,3 +65,5 @@ export const Bulle: React.FC<{ l: number; c?: string; trait?: number; style?: Re
 );
 export const Loupe: React.FC<{ l: number; c?: string; trait?: number }> = ({ l, c = ENCRE, trait = 8 }) => <svg viewBox="0 0 84 84" width={l} height={l} style={{ display: "block", overflow: "visible" }}><g fill="none" stroke={c} strokeWidth={trait} strokeLinecap="round"><circle cx={35} cy={35} r={29} /><path d="M56.5 56.5 L78 78" /></g></svg>;
 export const Symbole: React.FC<{ l: number; c?: string; style?: React.CSSProperties }> = ({ l, c = ENCRE, style }) => <svg viewBox="40 40 432 432" width={l} height={l} style={{ display: "block", ...style }}><path d={SYMBOLE} fill={c} fillRule="evenodd" /></svg>;
+/** Le haut de la fenêtre : trois points et un filet. `h` : hauteur de la bande, `k` : grosseur des points. */
+export const Bande: React.FC<{ l: number; h: number; k?: number }> = ({ l, h, k = 1 }) => <><Boite x={0} y={0} l={l} h={h} f="#fff" style={{ boxShadow: `inset 0 -1px 0 ${TRAIT}` }} />{[20, 37, 54].map((x) => <Boite key={x} x={(x - 5.3) * k} y={h / 2 - 5.3 * k} l={10.6 * k} h={10.6 * k} r={9} f="#e4e5e4" />)}</>;

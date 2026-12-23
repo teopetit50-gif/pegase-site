@@ -1,57 +1,57 @@
-import { Bell, Check, FileText, Folder } from "lucide-react";
+import { Bell, Check, FileText } from "lucide-react";
 import React from "react";
-import { BLANC, Boite, CLAIR, ENCRE, GRIS, GRISNUIT, NOIR, NUIT, NUIT2, Scene, Symbole, T, arrive, borne, fondu, piste, useS } from "./base";
+import { BORD, Bande, Boite, CANARD, CANARD2, CLAIR, CREME, ENCRE, GRIS, GRISE, NOIR, Scene, Symbole, T, TRAIT, arrive, borne, fondu, piste, useS } from "./base";
 import { Fiche } from "./Dossier";
 
 /**
  * 76,5 à 88,0 s · deux mots à droite, la colonne d'écrans à gauche qui avance d'un cran (images 77,6, 79,25, 81,0, 82,6 et 84,3),
- * puis « Omega travaille. » (85,6 et 86,5). Les cinq écrans sont ceux d'Omega : facture lue, assistant, devis, pièces classées, stock.
- * Contenus publiés sur omegaai.fr/gestion ; les fonds sombres sont ceux du produit. Départs, 21st.dev :
- * facture lue 15585 (zone encadrée sur la pièce, champs à côté), assistant 45495, devis 48046 (en-tête et état), pièces classées 29394, stock 23620.
+ * puis « Omega travaille. » (85,6 et 86,5). Les cinq écrans sont pris de près dans la fenêtre d'Omega (extrait/logiciel.tsx) : bande aux trois
+ * points, filets, cases blanches au coin de 12, « Dernières pièces », « Stock à surveiller ». Tout est clair : aucun pavé sombre.
+ * Contenus publiés sur omegaai.fr/gestion. Départs, 21st.dev : facture lue 15585 (zone encadrée sur la pièce, champs à côté), assistant 45495,
+ * devis 48046 (en-tête et état), pièces classées 29394, stock 23620.
  */
-const G = 66, LARG = 636;
-const Paire: React.FC<{ y: number; a: string; b: string; g?: number; x?: number; l?: number }> = ({ y, a, b, g = 400, x = 318, l = 278 }) => <><T x={x} y={y} t={21.4} c={GRISNUIT}>{a}</T><T x={x + l} y={y} t={22} a="d" c={BLANC} g={g}>{b}</T></>;
+const G = 66, LARG = 636, HB = 33;
+/** Un écran : la fenêtre, son fond, et ce qu'on y lit. */
+const Ecran: React.FC<{ h: number; f?: string; children: React.ReactNode }> = ({ h, f = "#fff", children }) => <><Boite x={0} y={0} l={LARG} h={h} f={f} /><Bande l={LARG} h={HB} k={0.94} />{children}</>;
+const Filet: React.FC<{ x: number; y: number; l: number }> = (p) => <Boite {...p} h={1} f={TRAIT} />;
+/** Une petite page de texte, comme les vignettes de la fenêtre. */
+const Traits: React.FC<{ x: number; y: number; k: number; n: number; prix?: boolean }> = ({ x, y, k, n, prix }) => <><Boite x={x} y={y} l={34 * k} h={5 * k} r={3} f={CANARD} />{Array.from({ length: n }, (_, i) => <React.Fragment key={i}><Boite x={x} y={y + (13 + i * 9) * k} l={[40, 31, 44, 27][i % 4] * k} h={2.6 * k} r={2} f="#dcdedd" />{prix && <Boite x={x + 62 * k} y={y + (13 + i * 9) * k} l={12 * k} h={2.6 * k} r={2} f="#dcdedd" />}</React.Fragment>)}</>;
 
-const Lit: React.FC = () => <>
-  <Boite x={0} y={0} l={LARG} h={385} f={NUIT} />
-  <Boite x={44} y={42} l={228} h={400} r={6} f="#f4f2ee" />
-  {[[72, 92, 9, "#26251e"], [72, 54, 6, "#c4c0ba"], [72, 70, 6, "#c4c0ba"]].map(([x, l, h, f], i) => <Boite key={i} x={Number(x)} y={[72, 92, 105][i]} l={Number(l)} h={Number(h)} r={3} f={String(f)} />)}
-  {[0, 1, 2, 3].map((i) => <React.Fragment key={i}><Boite x={72} y={150 + i * 27} l={[96, 78, 104, 66][i]} h={6} r={3} f="#d3cfc9" /><Boite x={214} y={150 + i * 27} l={30} h={6} r={3} f="#d3cfc9" /></React.Fragment>)}
-  <Boite x={62} y={268} l={192} h={44} r={7} f={CLAIR} style={{ boxShadow: "inset 0 0 0 1.5px #2fb0a8" }} /><T x={244} y={297} t={21.4} a="d" g={560} c="#0f5f5a">1 032,48 €</T>
-  <T x={318} y={84} t={28} g={540} c={BLANC} e={-0.01}>Facture 8841</T><T x={318} y={117} t={21.4} c={GRISNUIT}>Papeteries Dumas</T>
-  <Boite x={318} y={150} l={278} h={1} f="#2c2c2b" /><Paire y={192} a="Montant" b="1 032,48 €" g={540} /><Boite x={318} y={214} l={278} h={1} f="#2c2c2b" /><Paire y={256} a="Classée dans" b="Achats" /><Boite x={318} y={278} l={278} h={1} f="#2c2c2b" />
-  <div style={{ position: "absolute", left: 318, top: 306, display: "flex", alignItems: "center", gap: 10, fontSize: 21.5, color: "#7fd3cd" }}><Check size={22} strokeWidth={2.4} />Lue</div>
-</>;
-const Repond: React.FC = () => <>
-  <Boite x={0} y={0} l={LARG} h={378} f="#fdfdfc" />
-  <Boite x={172} y={42} l={424} h={60} r={22} f="#efedea" /><T x={384} y={79} t={21.5} a="c">Où en est la commande de Lemaire ?</T>
-  <Symbole l={28} style={{ position: "absolute", left: 40, top: 142 }} />
-  <T x={84} y={164} t={26} serif c={ENCRE}>Elle est livrée. La facture est prête.</T>
-  <Boite x={84} y={192} l={340} h={66} r={13} f="#fff" style={{ boxShadow: "0 0 0 1.2px #e4e1dc, 0 5px 14px rgba(80,70,60,.05)" }} /><FileText size={25} strokeWidth={2} color="#1c1c1a" style={{ position: "absolute", left: 103, top: 212 }} /><T x={142} y={232.5} t={21.5} c={GRIS}>Dossier Lemaire SAS</T>
-  <Boite x={40} y={300} l={556} h={52} r={26} f="#f7f6f3" style={{ boxShadow: "0 0 0 1.2px #e4e1dc" }} /><T x={66} y={333} t={21.4} c="#a5a19b">Demandez à Omega</T>
-</>;
-const Prepare: React.FC = () => <>
-  <Boite x={0} y={0} l={LARG} h={334} f={NUIT} />
-  <T x={44} y={68} t={28} g={540} c={BLANC} e={-0.01}>Devis D-0314</T><T x={44} y={100} t={21.4} c={GRISNUIT}>Bertin &amp; Cie</T>
-  <Boite x={470} y={40} l={122} h={38} r={19} f={NUIT2} /><T x={531} y={66.5} t={21.4} a="c" c={GRISNUIT}>Brouillon</T>
-  {[["Total HT", "1 153,60 €"], ["TVA 20 %", "230,72 €"]].map(([a, b], i) => <React.Fragment key={a}><Boite x={44} y={128 + i * 52} l={548} h={1} f="#2c2c2b" /><T x={44} y={161 + i * 52} t={21.5} c={GRISNUIT}>{a}</T><T x={592} y={161 + i * 52} t={21.5} a="d" c={GRISNUIT}>{b}</T></React.Fragment>)}
-  <Boite x={44} y={232} l={548} h={1} f="#3a3a39" /><T x={44} y={281} t={23} c={BLANC}>Total TTC</T><T x={592} y={281} t={29} g={560} a="d" c={BLANC}>1 384,32 €</T>
-</>;
-const Range: React.FC = () => <>
-  <Boite x={0} y={0} l={LARG} h={379} f="#e6e5df" />
-  {([["Lemaire SAS", "BL-0871", 1], ["Roux Conseil", "F-2053", 0], ["Papeteries Dumas", "BC-0119", 0]] as [string, string, number][]).map(([a, b, v], i) => <React.Fragment key={a}>
-    <Boite x={44} y={35 + i * 104} l={548} h={90} r={14} f={v ? "#fff" : "#f1f0eb"} style={{ boxShadow: v ? "0 8px 22px rgba(70,60,50,.09)" : undefined }} />
-    <Folder size={29} strokeWidth={1.9} color={v ? "#17837d" : "#8b8782"} fill={v ? CLAIR : "none"} style={{ position: "absolute", left: 70, top: 65 + i * 104 }} />
-    <T x={116} y={88 + i * 104} t={23.5} g={v ? 540 : 400} c={v ? ENCRE : "#6b6762"}>{a}</T>
-    <Boite x={446} y={61 + i * 104} l={120} h={38} r={9} f={v ? CLAIR : "#e6e4de"} /><T x={506} y={87.5 + i * 104} t={21.4} a="c" c={v ? "#0f5f5a" : "#6b6762"}>{b}</T></React.Fragment>)}
-</>;
-const Previent: React.FC = () => <>
-  <Boite x={0} y={0} l={LARG} h={372} f="linear-gradient(150deg,#2a9690,#1c7a77)" />
-  <Boite x={78} y={92} l={480} h={188} r={22} f="#fff" style={{ boxShadow: "0 26px 60px rgba(5,50,50,.28)" }} />
-  <Boite x={106} y={122} l={50} h={50} r={14} f={CLAIR} style={{ display: "grid", placeItems: "center" }}><Bell size={26} strokeWidth={2} color="#17837d" /></Boite>
-  <T x={176} y={142} t={24} g={550}>Cartouche d&apos;encre noire</T><T x={176} y={171} t={21.4} c={GRIS}>12 en stock, seuil à 40</T>
-  <Boite x={106} y={202} l={424} h={52} r={13} f={ENCRE} /><T x={318} y={235} t={21.5} a="c" c="#fff" g={500}>Commander</T>
-</>;
+const Lit: React.FC = () => <Ecran h={385} f={CREME}>
+  <Boite x={44} y={64} l={228} h={400} r={9} f="#fff" style={{ boxShadow: `0 0 0 1px ${BORD}, 0 14px 30px -10px rgba(20,30,30,.13)` }} />
+  <Traits x={70} y={92} k={2.2} n={5} prix />
+  <Boite x={62} y={278} l={192} h={44} r={7} f={CLAIR} style={{ boxShadow: "inset 0 0 0 1.5px #2fb0a8" }} /><T x={244} y={307.5} t={21.4} a="d" g={560} c={CANARD2}>1 032,48 €</T>
+  <T x={318} y={97} t={28} g={600} e={-0.02}>Facture 8841</T><T x={318} y={129} t={21.4} c={GRIS}>Papeteries Dumas</T>
+  {[["Montant", "1 032,48 €"], ["Classée dans", "Achats"]].map(([a, b], i) => <React.Fragment key={a}><Filet x={318} y={157 + i * 60} l={278} /><T x={318} y={195 + i * 60} t={21.4} c={GRIS}>{a}</T><T x={596} y={195 + i * 60} t={22} a="d" g={i ? 450 : 560}>{b}</T></React.Fragment>)}
+  <Filet x={318} y={277} l={278} />
+  <div style={{ position: "absolute", left: 318, top: 299, display: "flex", alignItems: "center", gap: 10, fontSize: 21.5, fontWeight: 500, color: CANARD }}><Check size={22} strokeWidth={2.5} />Lue</div>
+</Ecran>;
+const Repond: React.FC = () => <Ecran h={378}>
+  <Boite x={172} y={57} l={424} h={56} r={21} f={GRISE} /><T x={384} y={92.5} t={21.5} a="c">Où en est la commande de Lemaire ?</T>
+  <Symbole l={28} style={{ position: "absolute", left: 40, top: 145 }} />
+  <T x={84} y={167} t={26} serif c={ENCRE}>Elle est livrée. La facture est prête.</T>
+  <Boite x={84} y={193} l={340} h={64} r={12} f="#fff" style={{ boxShadow: `0 0 0 1.2px ${BORD}, 0 8px 16px -8px rgba(20,30,30,.10)` }} /><FileText size={25} strokeWidth={2} color={CANARD} style={{ position: "absolute", left: 103, top: 212.5 }} /><T x={142} y={232.5} t={21.5} c="#55575b">Dossier Lemaire SAS</T>
+  <Boite x={40} y={297} l={556} h={52} r={26} f={CREME} style={{ boxShadow: `0 0 0 1.2px ${BORD}` }} /><T x={66} y={330} t={21.4} c="#a3a5a6">Demandez à Omega</T>
+</Ecran>;
+const Prepare: React.FC = () => <Ecran h={334}>
+  <T x={44} y={87} t={28} g={600} e={-0.02}>Devis D-0314</T><T x={44} y={118} t={21.4} c={GRIS}>Bertin &amp; Cie</T>
+  <Boite x={470} y={62} l={122} h={38} r={19} f={GRISE} /><T x={531} y={88.5} t={21.4} a="c" c="#6b6e71">Brouillon</T>
+  {[["Total HT", "1 153,60 €"], ["TVA 20 %", "230,72 €"]].map(([a, b], i) => <React.Fragment key={a}><Filet x={44} y={138 + i * 46} l={548} /><T x={44} y={169 + i * 46} t={21.5} c={GRIS}>{a}</T><T x={592} y={169 + i * 46} t={21.5} a="d" c={GRIS}>{b}</T></React.Fragment>)}
+  <Boite x={24} y={240} l={588} h={68} r={12} f={CLAIR} /><T x={44} y={282} t={23} g={500} c={CANARD2}>Total TTC</T><T x={592} y={284} t={29} g={600} a="d" c={CANARD2} e={-0.02}>1 384,32 €</T>
+</Ecran>;
+const Range: React.FC = () => <Ecran h={379} f={GRISE}>
+  {([["Lemaire SAS", "BL-0871", "Stock"], ["Papeteries Dumas", "BC-0119", "Achats"], ["Roux Conseil", "F-2053", "Ventes"]]).map(([nom, num, ou], i) => { const y = 55 + i * 102; return <React.Fragment key={num}>
+    <Boite x={30} y={y} l={576} h={90} r={12} f="#fff" style={{ boxShadow: `0 0 0 1px ${BORD}${i ? "" : ", 0 12px 22px -12px rgba(20,30,30,.16)"}` }} />
+    <Boite x={48} y={y + 17} l={84} h={56} r={9} f={["linear-gradient(140deg,#bfe3de,#7cc6bf)", "linear-gradient(140deg,#e4e9e8,#cbd3d2)", "linear-gradient(140deg,#d8eeea,#a9d9d3)"][i]} style={{ overflow: "hidden" }}><div style={{ position: "absolute", left: 21, top: 10, width: 42, height: 60, borderRadius: 4, background: "#fff", boxShadow: "0 3px 9px rgba(10,40,40,.18)", transform: `rotate(${[-6, 5, -4][i]}deg)` }}><Traits x={6} y={7} k={0.62} n={4} /></div></Boite>
+    <T x={154} y={y + 42} t={22.5} g={560}>{nom}</T><T x={154} y={y + 70} t={21.4} c={GRIS}>{num}</T>
+    <Boite x={478} y={y + 26} l={106} h={38} r={19} f={i ? GRISE : CLAIR} /><T x={531} y={y + 52.5} t={21.4} a="c" g={i ? 400 : 500} c={i ? "#6b6e71" : CANARD2}>{ou}</T></React.Fragment>; })}
+</Ecran>;
+const Previent: React.FC = () => <Ecran h={372} f="linear-gradient(150deg,#d9eeeb,#a8d9d3)">
+  <Boite x={70} y={92} l={496} h={220} r={16} f="#fff" style={{ boxShadow: "0 24px 48px -18px rgba(10,70,66,.30)" }} />
+  <Boite x={98} y={120} l={52} h={52} r={14} f={CLAIR} style={{ display: "grid", placeItems: "center" }}><Bell size={26} strokeWidth={2} color={CANARD} /></Boite>
+  <T x={170} y={139} t={21.4} c={CANARD}>Stock à surveiller</T><T x={170} y={171} t={25} g={600} e={-0.015}>Cartouche d&apos;encre noire</T><T x={170} y={202} t={21.4} c={GRIS}>12 en stock, 24 demandés</T>
+  <Boite x={170} y={230} l={150} h={52} r={12} f={CANARD} /><T x={245} y={263.5} t={21.5} a="c" c="#fff" g={500}>Commander</T>
+</Ecran>;
 const Avant: React.FC = () => <div style={{ position: "absolute", left: 0, top: 0, transform: "scale(.7055)", transformOrigin: "0 0" }}><Fiche /></div>;
 
 /** Haut de chaque écran dans la colonne (repère immobile) et sa hauteur : relevés sur les intervalles de fond de l'exemple. */

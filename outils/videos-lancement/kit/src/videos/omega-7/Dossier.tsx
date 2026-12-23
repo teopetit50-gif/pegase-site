@@ -1,10 +1,11 @@
 import { ArrowLeft, Banknote, Building2, Calculator, FileCheck2, Package, ReceiptText, Truck, type LucideIcon } from "lucide-react";
 import React from "react";
-import { Boite, CLAIR, ENCRE, FILET, GRIS, Scene, T, arrive, borne, fondu, piste, useS } from "./base";
+import { Bande, Boite, CANARD, CANARD2, CLAIR, CREME, ENCRE, GRIS, GRISE, Scene, T, TRAIT, arrive, borne, fondu, piste, useS } from "./base";
 
 /**
  * 27,0 à 32,3 s · le document qui s'ouvre (images 27,75, 28,9, 30,5 et 31,75). Scène redessinée : c'est la fiche client d'Omega
- * (components/espace2/lin/FicheClient.tsx, vue sur omegaai.fr/espace2 : retour, tuile, nom, onglets, lignes, volet « Détails »), en clair.
+ * (components/espace2/lin/FicheClient.tsx : retour, tuile, nom, onglets, lignes, volet « Détails »), dans la fenêtre claire de l'extrait
+ * (extrait/logiciel.tsx) : bande aux trois points, filets, fond crème. Ni liste à gauche, ni pavé sombre.
  * La caméra est celle de l'exemple : elle entre ×1,51, glisse à droite, descend jusqu'à la ligne surlignée. Lignes : 21st.dev 29394 (icône, titre, valeur à droite, filet) et le produit.
  * Données : « Une saisie, à jour partout », publiées sur omegaai.fr/gestion.
  */
@@ -17,26 +18,25 @@ export const LIGNES_DOSSIER: [LucideIcon, string, string, string][] = [
   [Banknote, "Règlement attendu le 22 décembre", "F-2054", "Banque"],
 ];
 const DETAILS: [string, string][] = [["Client", "Lemaire SAS"], ["Devis", "Accepté"], ["Livraison", "Livrée"], ["Articles", "38"], ["Dépôts", "2"], ["Facture", "Prête"], ["Règlement", "Attendu"]];
-export const L = 903, H = 519, VOLET = 622, L0 = 143, HL = 61;
+export const L = 903, H = 519, VOLET = 622, L0 = 143, HL = 61, BANDE = 32;
 /** La fiche, dans son repère à l'échelle 1 (903 × 519). */
 export const Fiche: React.FC<{ surligne?: number }> = ({ surligne = 1 }) => <>
-  <Boite x={0} y={0} l={L} h={H} f="#fdfdfc" />
-  <Boite x={0} y={0} l={VOLET} h={L0} f="#fdfdfc" />
-  <ArrowLeft size={14} strokeWidth={2} color={GRIS} style={{ position: "absolute", left: 27, top: 18 }} /><T x={47} y={29.5} t={14} c={GRIS} g={450}>Clients</T>
-  <Boite x={26} y={44} l={36} h={36} r={9} f="#efedea" style={{ display: "grid", placeItems: "center" }}><Building2 size={19} strokeWidth={1.9} color="#55524d" /></Boite>
-  <T x={74} y={71.5} t={26} g={560} e={-0.012}>Lemaire SAS</T>
-  <div style={{ position: "absolute", left: 18, top: 95, display: "flex", gap: 2 }}>{[["Commande", ""], ["Factures", ""], ["Règlements", ""], ["Pièces", ""]].map(([t], i) => <span key={t} style={{ height: 32, padding: "0 11px", borderRadius: 8, display: "flex", alignItems: "center", fontSize: 15.2, fontWeight: i ? 400 : 520, background: i ? "transparent" : "#efedea", color: i ? GRIS : ENCRE }}>{t}</span>)}</div>
-  <Boite x={0} y={L0 - 6} l={VOLET} h={1} f={FILET} />
+  <Boite x={0} y={0} l={L} h={H} f="#fff" /><Bande l={L} h={BANDE} k={0.88} />
+  <ArrowLeft size={14} strokeWidth={2} color={GRIS} style={{ position: "absolute", left: 70, top: BANDE / 2 - 7 }} /><T x={90} y={BANDE / 2 + 5} t={14} c={GRIS} g={450}>Clients</T>
+  <Boite x={26} y={47} l={36} h={36} r={9} f={GRISE} style={{ display: "grid", placeItems: "center" }}><Building2 size={19} strokeWidth={1.9} color="#55575b" /></Boite>
+  <T x={74} y={74.5} t={26} g={600} e={-0.02}>Lemaire SAS</T>
+  <div style={{ position: "absolute", left: 18, top: 97, display: "flex", gap: 2 }}>{["Commande", "Factures", "Règlements", "Pièces"].map((t, i) => <span key={t} style={{ height: 31, padding: "0 11px", borderRadius: 8, display: "flex", alignItems: "center", fontSize: 15.2, fontWeight: i ? 400 : 520, background: i ? "transparent" : GRISE, color: i ? GRIS : ENCRE }}>{t}</span>)}</div>
+  <Boite x={0} y={L0 - 6} l={VOLET} h={1} f={TRAIT} />
   {LIGNES_DOSSIER.map(([I, t, num, ou], i) => { const y = L0 + i * HL, der = i === 5; return <React.Fragment key={t}>
-    {der ? <Boite x={12} y={y + 1} l={VOLET - 24} h={HL - 5} r={10} f={CLAIR} style={{ opacity: surligne }} /> : i ? <Boite x={27} y={y - 1.5} l={VOLET - 54} h={1} f="#eceae6" /> : null}
-    <I size={19} strokeWidth={1.9} color={der ? "#17837d" : "#8b8782"} style={{ position: "absolute", left: 28, top: y + 19.5 }} />
-    <T x={62} y={y + 34.5} t={15.6} c={der ? "#0f5f5a" : GRIS}>{num}</T>
-    <T x={190} y={y + 34.5} t={16.5} g={der ? 540 : 400} c={der ? "#0f5f5a" : "#3b3934"}>{t}</T>
-    <T x={VOLET - 28} y={y + 34.5} t={15.6} a="d" c={der ? "#0f5f5a" : GRIS}>{ou}</T>
+    {der ? <Boite x={12} y={y + 1} l={VOLET - 24} h={HL - 5} r={10} f={CLAIR} style={{ opacity: surligne }} /> : i ? <Boite x={27} y={y - 1.5} l={VOLET - 54} h={1} f={TRAIT} /> : null}
+    <I size={19} strokeWidth={1.9} color={der ? CANARD : "#8b8d90"} style={{ position: "absolute", left: 28, top: y + 19.5 }} />
+    <T x={62} y={y + 34.5} t={15.6} c={der ? CANARD2 : GRIS}>{num}</T>
+    <T x={190} y={y + 34.5} t={16.5} g={der ? 540 : 400} c={der ? CANARD2 : "#3b3934"}>{t}</T>
+    <T x={VOLET - 28} y={y + 34.5} t={15.6} a="d" c={der ? CANARD2 : GRIS}>{ou}</T>
   </React.Fragment>; })}
-  <Boite x={VOLET} y={0} l={L - VOLET} h={H} f="#f8f7f4" style={{ boxShadow: `inset 1px 0 0 ${FILET}` }} />
-  <T x={VOLET + 24} y={35} t={17} g={560}>Détails</T>
-  {DETAILS.map(([a, b], i) => <React.Fragment key={a}><T x={VOLET + 24} y={84 + i * 61} t={15.2} c={GRIS}>{a}</T><T x={VOLET + 124} y={84 + i * 61} t={15.2} g={i === 0 ? 540 : 400}>{b}</T></React.Fragment>)}
+  <Boite x={VOLET} y={BANDE} l={L - VOLET} h={H - BANDE} f={CREME} style={{ boxShadow: `inset 1px 0 0 ${TRAIT}` }} />
+  <T x={VOLET + 24} y={71} t={17} g={600}>Détails</T>
+  {DETAILS.map(([a, b], i) => <React.Fragment key={a}><T x={VOLET + 24} y={L0 + 34.5 + (i - 1) * HL} t={15.2} c={GRIS}>{a}</T><T x={VOLET + 124} y={L0 + 34.5 + (i - 1) * HL} t={15.2} g={i === 0 ? 540 : 400}>{b}</T></React.Fragment>)}
 </>;
 
 const Ouvre: React.FC = () => {
