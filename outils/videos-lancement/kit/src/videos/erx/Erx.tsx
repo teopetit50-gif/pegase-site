@@ -1,18 +1,17 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { Clair, Depart } from "../extrait/base";
-import { Appel, Promesse } from "../film/final";
+import { Appel } from "../film/final";
 import { RETARD } from "../film/pieces";
-import { Dit, Horloge } from "../travail/base";
-import { F } from "./base";
-import { Arrive, Pile, Roue, Suite } from "./debut";
-import { Facture, Paiement } from "./produit";
+import { Horloge } from "../travail/base";
+import { Nuits } from "./nuits";
+import { Matin, Soir } from "./produit";
+import { F } from "./temps";
 import { Tournant } from "./tournant";
 
 export const IMAGES = F.fin;
 /** L'adresse reste posée jusqu'à la dernière image : l'horloge du dernier plan s'arrête avant son effacement. */
 export const Erx: React.FC = () => <Clair.Provider value={true}><Depart.Provider value={-RETARD}><AbsoluteFill style={{ background: "#fff" }}>
-  <Arrive /><Suite /><Roue /><Pile /><Tournant /><Facture /><Paiement />
-  <Dit de={F.clic} a={F.logo} mots={[["Une", F.clic + 1], ["facture,", F.clic + 5]]} cle="un clic." q={F.clic + 14} t={70} />
-  <Horloge i={(t) => Math.min(1533, t - F.logo + 1396)}><Promesse lignes={[[["Un", 1416.6], ["ERP", 1420], ["range.", 1424]], [["Un", 1431], ["ERX", 1434.6], ["exécute.", 1439]]]} /><Appel /></Horloge>
+  <Nuits /><Matin /><Soir /><Tournant />
+  <Horloge i={(t) => Math.min(1533, t - F.appel + 1490)}><Appel /></Horloge>
 </AbsoluteFill></Depart.Provider></Clair.Provider>;

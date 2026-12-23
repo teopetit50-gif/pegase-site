@@ -1,26 +1,12 @@
 import React from "react";
 import { Img, staticFile } from "remotion";
 import { arrive, borne, O } from "../extrait/base";
-import { TITRE } from "../extrait/Extrait";
-import { M, useI } from "../film/pieces";
-import { Cle } from "../film/produit";
+import { useI } from "../film/pieces";
 import { BOITES } from "../../kit/omega";
-import { glisse, Vue } from "../travail/base";
+import { Vue } from "../travail/base";
 
-/**
- * FILM 1 : « UN ERP RANGE. UN ERX EXÉCUTE. » La même facture arrive deux fois. Un ERP la range et vous laisse la suite ; Omega fait la suite, et vous cliquez une fois.
- * Une seule horloge, `t`, en images à 30 i/s depuis le début. Tout ce qui est posé est immobile. Trajets : ceux du film modèle (travail/base.tsx).
- */
-export const F = { arrive: 0, range: 60, suite: 146, roue: 202, pile: 348, erp: 430, omega: 536, meme: 620, paie: 1108, clic: 1248, logo: 1308, fin: 1472 };
+export { F } from "./temps";
 
-/** Le titre au-dessus d'un écran, remplacé par le suivant. */
-export const Haut: React.FC<{ de: number; a: number; mots: [string, number][]; cle?: string; q?: number }> = ({ de, a, mots, cle, q = 0 }) => {
-  const t = useI(), s = borne((t - a) / 5); if (t < de - 1 || t > a + 5) return null;
-  return <div style={{ position: "absolute", left: 0, width: 1280, top: 44, height: 64, display: "flex", alignItems: "center", justifyContent: "center", gap: 12, fontSize: 46, ...TITRE, color: "#111214", opacity: 1 - s, transform: `translateY(${-18 * s * s}px)` }}>
-    <span style={{ display: "flex", gap: 9.5 }}>{mots.map(([m, d]) => <M key={m} de={de + d} dy={20}>{m}</M>)}</span>{cle && <Cle de={de + q} t={46}>{cle}</Cle>}</div>;
-};
-/** Un pas court : le même trajet que `glisse`, deux fois plus vite. */
-export const pas = (t: number, de: number) => glisse(de + (t - de) * 2, de);
 
 /* ── La fenêtre d'Omega, entière ou réduite à ce qui compte ── */
 export type Zone = [number, number, number, number];

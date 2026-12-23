@@ -12,8 +12,8 @@ const X1 = 640 - (UN + LETTRE + VIDE + RANGE) / 2, X2 = 640 - (UN + LETTRE + GAP
 const NOM = 3.298 * 86, GL = 640 - (105 + 29 + NOM) / 2, XL = GL + 52.5;
 const ligne: React.CSSProperties = { position: "absolute", left: 0, top: 360, fontSize: C, ...TITRE, lineHeight: 1.2, color: "#111214" };
 export const Tournant: React.FC = () => {
-  const t = useI(), A = F.erp, Z = F.meme; if (t < A || t >= Z) return null;
-  const R = A + 46, g = glisse(t, R), x = X1 + (X2 - X1) * g, e = arrive(t, R + 11, 9), L1 = F.omega, m = glisse(t, L1), n = glisse(t, L1 + 21), part = borne((t - L1) / 6), signe = arrive(t, L1 + 11, 8), xb = XB + (640 - XB) * m + (XL - 640) * n;
+  const t = useI(), A = F.erp, Z = F.appel; if (t < A || t >= Z) return null;
+  const R = F.erx, g = glisse(t, R), x = X1 + (X2 - X1) * g, e = arrive(t, R + 11, 9), L1 = F.logo, m = glisse(t, L1), n = glisse(t, L1 + 21), part = borne((t - L1) / 6), signe = arrive(t, L1 + 11, 8), xb = XB + (640 - XB) * m + (XL - 640) * n;
   const roule = (de: number, h = 1.2) => ({ display: "inline-block", transform: `translateY(${de * h}em)` });
   const masque = t < R ? undefined : "inset(0 -20px 0 -6px)";
   return <PlanI de={A} a={Z}><Recul s={(1 + 0.42 * entre(t, A)) * fuit(t, Z)}>
