@@ -7,9 +7,9 @@ import { borne, C, F, melange, MONO, net, TITRE, useT, va } from "./feuille";
 
 const bruit = (k: number) => { const v = Math.sin(k * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
 /** La hauteur d'une barre : une voix, avec ses respirations. */
-const voix = (k: number) => { const mot = Math.sin(k * 0.61) * 0.5 + Math.sin(k * 0.23 + 1.3) * 0.5, s = borne(0.42 + 0.55 * mot); return 0.1 + 0.9 * s * (0.45 + 0.55 * bruit(k)); };
+export const voix = (k: number) => { const mot = Math.sin(k * 0.61) * 0.5 + Math.sin(k * 0.23 + 1.3) * 0.5, s = borne(0.42 + 0.55 * mot); return 0.1 + 0.9 * s * (0.45 + 0.55 * bruit(k)); };
 /** Une voix : `n` barres, les `q` premières sont dites. Les barres ne bougent pas : elles se remplissent. */
-const Voix: React.FC<{ x: number; y: number; n: number; q: number; h: number; pas: number }> = ({ x, y, n, q, h, pas }) => <>{Array.from({ length: n }, (_, k) => { const l = Math.max(3, voix(k) * h); return <i key={k} style={{ position: "absolute", left: x + k * pas, top: y - l / 2, width: pas * 0.5, height: l, borderRadius: pas, background: melange("#dcd6d1", C.encre, q - k) }} />; })}</>;
+export const Voix: React.FC<{ x: number; y: number; n: number; q: number; h: number; pas: number }> = ({ x, y, n, q, h, pas }) => <>{Array.from({ length: n }, (_, k) => { const l = Math.max(3, voix(k) * h); return <i key={k} style={{ position: "absolute", left: x + k * pas, top: y - l / 2, width: pas * 0.5, height: l, borderRadius: pas, background: melange("#dcd6d1", C.encre, q - k) }} />; })}</>;
 
 /* ── Le message vocal ── */
 export const Vocal: React.FC<{ x: number; y: number }> = ({ x, y }) => {

@@ -24,7 +24,7 @@ export { MONO };
 /* ── La caméra ── */
 /** Un cadrage : le coin en haut à gauche de l'écran, en coordonnées de la feuille, et l'échelle. */
 export type Cadre = { x: number; y: number; s: number };
-const vue = (c: Cadre): Vue => ({ s: c.s, x: -c.x * c.s, y: -c.y * c.s });
+export const vue = (c: Cadre): Vue => ({ s: c.s, x: -c.x * c.s, y: -c.y * c.s });
 /** `K` : départ, durée, cadrage d'arrivée. Durée 0 : une coupe. */
 export const camera = (t: number, debut: Cadre, K: [number, number, Cadre][]): Vue => { let v = vue(debut); for (const [de, duree, c] of K) { if (t < de) break; v = duree ? voyage(va(t, de, duree), v, vue(c)) : vue(c); } return v; };
 
@@ -32,9 +32,9 @@ export const camera = (t: number, debut: Cadre, K: [number, number, Cadre][]): V
 /** Des mots qui s'allument un à un, sur place. `\n` : à la ligne. `pas` : l'image de chaque mot, ou l'écart entre deux. */
 const Mots: React.FC<{ texte: string; de: number; pas: number | number[] }> = ({ texte, de, pas }) => { const t = useT(); let n = -1; return <>{texte.split("\n").map((l, k) => <div key={k}>{l.split(" ").map((m, j) => { n++; const q = borne((t - de - (Array.isArray(pas) ? pas[n] ?? 0 : n * pas)) / 6); return <span key={j} style={{ opacity: borne(q * 2.2), color: melange("#c9c4bf", C.encre, (q - 0.25) / 0.75) }}>{j ? " " : ""}{m}</span>; })}</div>)}</>; };
 /** Une phrase pendant qu'on la dit (l'exemple « appel » de recherche/exemples-blancs.md) : elle est là en pâle, le mot en cours est surligné, les mots dits passent au noir. `fin` : quand la voix s'arrête. */
-const Paroles: React.FC<{ texte: string; de: number; pas: number[]; fin: number }> = ({ texte, de, pas, fin }) => { const t = useT() - de; return <>{texte.split(" ").map((m, j) => { const dit = t >= pas[j], o = dit && t < (pas[j + 1] ?? fin) ? 1 : 0; return <span key={j}>{j ? " " : ""}<span style={{ position: "relative" }}><i style={{ position: "absolute", inset: "-.02em -.11em -.08em", background: C.orange, opacity: o }} /><span style={{ position: "relative", color: o ? "#fff" : dit ? C.encre : "#e3ae93" }}>{m}</span></span></span>; })}</>; };
+export const Paroles: React.FC<{ texte: string; de: number; pas: number[]; fin: number }> = ({ texte, de, pas, fin }) => { const t = useT() - de; return <>{texte.split(" ").map((m, j) => { const dit = t >= pas[j], o = dit && t < (pas[j + 1] ?? fin) ? 1 : 0; return <span key={j}>{j ? " " : ""}<span style={{ position: "relative" }}><i style={{ position: "absolute", inset: "-.02em -.11em -.08em", background: C.orange, opacity: o }} /><span style={{ position: "relative", color: o ? "#fff" : dit ? C.encre : "#e3ae93" }}>{m}</span></span></span>; })}</>; };
 /** Les deux coins d'acme : en haut à droite, en bas à gauche. */
-const Coins: React.FC<{ c?: string; o?: number; m?: number; l?: number }> = ({ c = C.encre, o = 1, m = 8, l = 9 }) => <><i style={{ position: "absolute", right: m, top: m, width: l, height: l, borderTop: `1.6px solid ${c}`, borderRight: `1.6px solid ${c}`, opacity: o }} /><i style={{ position: "absolute", left: m, bottom: m, width: l, height: l, borderBottom: `1.6px solid ${c}`, borderLeft: `1.6px solid ${c}`, opacity: o }} /></>;
+export const Coins: React.FC<{ c?: string; o?: number; m?: number; l?: number }> = ({ c = C.encre, o = 1, m = 8, l = 9 }) => <><i style={{ position: "absolute", right: m, top: m, width: l, height: l, borderTop: `1.6px solid ${c}`, borderRight: `1.6px solid ${c}`, opacity: o }} /><i style={{ position: "absolute", left: m, bottom: m, width: l, height: l, borderBottom: `1.6px solid ${c}`, borderLeft: `1.6px solid ${c}`, opacity: o }} /></>;
 /** Ce que la personne dit : une plaque pêche. Sans `pas`, elle arrive d'un coup, orange puis pêche. */
 export const Dite: React.FC<{ x: number; y: number; t: number; texte: string; de: number; a?: number; pas?: number[]; dure?: number; ox?: string; coins?: number }> = ({ x, y, t: c, texte, de, a = 1e9, pas, dure = 50, ox = "0", coins = 8 }) => {
   const t = useT(); if (t < de || t >= a) return null; const o = pas ? va(t, de - 1, 8) : 1;
