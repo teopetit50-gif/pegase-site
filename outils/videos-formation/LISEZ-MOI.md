@@ -77,10 +77,10 @@ en 5 sous-images (16 pendant les grands trajets de caméra), puis moyennées. De
 Les premières versions montraient une fenêtre simplifiée. Les dix-sept écrans d'ordinateur reprennent maintenant pièce par pièce
 `components/accueil-sx/gen/SxPlateforme.tsx` et `SxFiche.tsx` : menu Holding Laurent, recherche ⌘K, pastille bleue, fil d'Ariane,
 équipe en ligne, Partager, « Demander à l'IA » au bord de feu, onglets, en-têtes à icône, filets de colonnes, bandeau
-« Résumé de l'IA », tuiles noires. Le téléphone reprend celui de l'accueil. **Si le tableau de bord du site change, changer
+« Résumé de l'IA ». **Une seule pièce de l'accueil n'est pas reprise : la tuile noire à icône** (« arrête de mettre ce truc-là, j'aime pas le design », Teo, 23/12/2026) : un titre commence par la pastille de la personne ou de la société, ou par rien. Le téléphone reprend celui de l'accueil. **Si le tableau de bord du site change, changer
 `src/gestes/cadre.tsx` et refaire les vidéos.**
 
-- `cadre.tsx` : `Fenetre` (menu, barre, titre, onglets), `Tableau` et `Rang`, `Bande` (le résumé), `CadreIA`, `Tuile`, `Pastille`, `Pilier`.
+- `cadre.tsx` : `Fenetre` (menu, barre, titre, onglets), `Tableau` et `Rang`, `Bande` (le résumé), `CadreIA`, `Pastille`, `Pilier`.
 - `icones.ts` : les icônes Solar, relevées telles quelles sur la page d'accueil.
 - Un écran, un geste : autour du geste, seulement ce qu'il faut pour le comprendre.
 

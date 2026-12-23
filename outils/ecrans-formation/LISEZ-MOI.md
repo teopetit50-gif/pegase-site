@@ -129,6 +129,10 @@ Trois points à tenir avant de les publier :
 orange du site d'aujourd'hui (`ruban.webp`, `vues/` et les couleurs de
 `formation.css` refaits). Rien d'autre n'a bougé.
 
+**Onzième passage (23/12)** : la tuile vernie à icône (noire dans `visite`,
+bleue dans `lecon-tresorerie`) est retirée. Teo : « arrête de mettre ce
+truc-là, j'aime pas le design ». `vues.mjs` l'enlève avant chaque photo.
+
 Tout est inventé : la société, ses clients, ses fournisseurs. Les personnes
 sont celles du tableau de bord de l'accueil : Alice Morel apprend, Paul Girard
 suit l'équipe. Aucune durée de vidéo n'est affichée, tant qu'aucune n'est

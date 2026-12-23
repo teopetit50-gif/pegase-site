@@ -41,6 +41,8 @@ try {
       const bloc = e.closest(".platform-panel") || e;
       bloc.dataset.bloc = nom;
     }
+    /* les tuiles à icône vernies : Teo n'en veut pas (23/12/2026) */
+    document.querySelectorAll('[data-vue] .sb-icon-tile, [data-vue] [data-slot="chart-icon-tile"]').forEach((e) => e.remove());
     document.querySelectorAll("header, nav").forEach((e) => { if (["fixed", "sticky"].includes(getComputedStyle(e).position)) e.style.visibility = "hidden"; });
   }, TITRES);
   for (const nom of voulues) {

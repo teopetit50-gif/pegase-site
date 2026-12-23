@@ -32,8 +32,6 @@ const TEINTES: Record<string, string> = { "Adam Benali": "#5b6b53", "Alice Morel
 /** Les initiales dans leur rond, comme partout dans Omega. */
 export const Pastille: React.FC<{ nom: string; x: number; y: number; t?: number; o?: number; anneau?: string }> = ({ nom, x, y, t = 22, o = 1, anneau }) => { const m = nom.split(/[ -]/).filter((s) => !/^(du|des|de|la|le)$/i.test(s)), i = (nom.includes("-") ? nom.split(/[- ]/)[0][0] + nom.split(" ").at(-1)![0] : m[0][0] + (m.at(-1) === m[0] ? "" : m.at(-1)![0])).toUpperCase();
   return <div style={{ position: "absolute", left: x - t / 2, top: y - t / 2, width: t, height: t, borderRadius: t, background: TEINTES[nom] ?? "#6b6b6b", color: "#fff", opacity: o, boxShadow: anneau, fontFamily: "'Google Sans', sans-serif", fontSize: t * 0.39, fontWeight: 700, letterSpacing: "-0.01em", lineHeight: `${t}px`, textAlign: "center" }}>{i}</div>; };
-/** La tuile noire vernie des fiches. */
-export const Tuile: React.FC<{ n: string; x: number; y: number; t?: number }> = ({ n, x, y, t = 30 }) => <><div style={{ position: "absolute", left: x - t / 2, top: y - t / 2, width: t, height: t, boxSizing: "border-box", borderRadius: t * 0.24, background: "linear-gradient(rgba(255,255,255,.2) 4%, rgba(255,255,255,0) 44%), #292929", border: "1px solid rgba(255,255,255,.15)", boxShadow: "inset 0 1px 1px rgba(255,255,255,.3), 0 5px 7px rgba(8,8,8,.1), 0 12px 12px rgba(8,8,8,.05)" }} /><Ic n={n} x={x} y={y} t={t * 0.54} c="#fff" /></>;
 /** Une carte blanche à filet gris. */
 export const Carte: React.FC<{ x: number; y: number; w: number; h: number; r?: number; fond?: string; bord?: string; o?: number; style?: React.CSSProperties; children?: React.ReactNode }> = ({ bord = BORD, r = 8, style, ...p }) => <Boite r={r} {...p} style={{ boxShadow: `inset 0 0 0 1px ${bord}`, ...style }} />;
 /** Le cadre au filet de feu : ce que l'IA a préparé. `f` : la force du filet. */
@@ -48,8 +46,8 @@ export const Bande: React.FC<{ y: number; h: number; x?: number; w?: number; tit
 /* ---------- La fenêtre ---------- */
 type Module = "accueil" | "valider" | "ventes" | "achats" | "stock" | "banque" | "compta" | "documents" | "reglages";
 const ROLES: Record<string, [string, string]> = { "Alice Morel": ["Administration", "Administration"], "Paul Girard": ["Direction", "Management"], "Rémi Lambert": ["Ventes", "Sales"] };
-/** La fenêtre d'Omega. `ici` : le module ; `onglets` : ceux du module, `actif` : le numéro de l'onglet ; `icone` ou `nom` : ce qui précède le titre ; `droite` remplace les onglets. */
-export const Fenetre: React.FC<{ ici: Module; titre: string; sous?: string; onglets?: string[]; actif?: number; icone?: string; nom?: string; droite?: React.ReactNode; qui?: string; badge?: number }> = ({ ici, titre, sous, onglets = [], actif = 0, icone, nom, droite, qui = "Alice Morel", badge = 3 }) => {
+/** La fenêtre d'Omega. `ici` : le module ; `onglets` : ceux du module, `actif` : le numéro de l'onglet ; `nom` : la pastille d'une personne ou d'une société devant le titre, sinon rien (pas de tuile noire : Teo n'en veut pas) ; `droite` remplace les onglets. */
+export const Fenetre: React.FC<{ ici: Module; titre: string; sous?: string; onglets?: string[]; actif?: number; nom?: string; droite?: React.ReactNode; qui?: string; badge?: number }> = ({ ici, titre, sous, onglets = [], actif = 0, nom, droite, qui = "Alice Morel", badge = 3 }) => {
   const d = useL(), nav: [Module, string, number][] = [["accueil", d("Accueil", "Home"), 104.4], ["valider", d("À valider", "To approve"), 136.2], ["ventes", d("Ventes", "Sales"), 236.4], ["achats", d("Achats", "Purchases"), 268.1], ["stock", d("Stock", "Stock"), 299.9], ["banque", d("Banque", "Bank"), 331.6], ["compta", d("Comptabilité", "Accounting"), 363.4], ["documents", d("Documents", "Documents"), 395.1], ["reglages", d("Réglages", "Settings"), 450]];
   const gx = GAU, hy = HAU, m = nav.find((n) => n[0] === ici)!, ang = 11, tb = hy + 22, rx = FW - 12, wa = d("Demander à l'IA", "Ask AI"), la = d("Partager", "Share");
   const onX: number[] = []; { let x = X1 + 8; for (let i = onglets.length - 1; i >= 0; i--) { onX[i] = x; x -= larg(onglets[i], 12, i === actif ? 550 : 400) + 18; } }
@@ -75,8 +73,8 @@ export const Fenetre: React.FC<{ ici: Module; titre: string; sous?: string; ongl
       <Tx x={x - 118} y={tb} t={12} ch={0} a="d" c={f}>{la}</Tx><Ic n="partager" x={x - 131 - larg(la, 12)} y={tb} t={17} c={f} />
       {(() => { const p = x - 152 - larg(la, 12); return <><Boite x={p - 24} y={tb - 12} w={24} h={24} r={12} fond="#f1f1f1" style={{ boxShadow: "inset 0 0 0 2px #d4d4d4" }}><Tx x={12} y={12} t={9} a="c" ch={0} c={f}>+1</Tx></Boite>{([["Rémi Lambert", "#ef4444"], ["Maya Martin", "#16a34a"], ["Paul Girard", "#3b82f6"]] as const).map(([n, c], i) => <Pastille key={n} nom={n} x={p - 31 - i * 19} y={tb} t={19} anneau={`0 0 0 .8px #fff, 0 0 0 2.6px ${c}`} />)}</>; })()}</>; })()}
     {/* le bandeau de titre */}
-    {nom ? <Pastille nom={nom} x={MENU + 34} y={29} t={34} anneau={`0 0 0 2px #fff, 0 0 0 3px ${BORD}`} /> : <Tuile n={icone ?? "odoc"} x={MENU + 34} y={29} t={34} />}
-    <Tx x={MENU + 62} y={20.5} t={15} g={600} ch={-0.02} c={TXT}>{titre}</Tx><Tx x={MENU + 62} y={40.5} t={11.5} ch={0} c={C.gris}>{sous ?? d("Maison Laurent SAS · Données d'exemple", "Maison Laurent SAS · Sample data")}</Tx>
+    {nom ? <Pastille nom={nom} x={MENU + 34} y={29} t={34} anneau={`0 0 0 2px #fff, 0 0 0 3px ${BORD}`} /> : null}
+    <Tx x={nom ? MENU + 62 : MENU + 16} y={20.5} t={15} g={600} ch={-0.02} c={TXT}>{titre}</Tx><Tx x={nom ? MENU + 62 : MENU + 16} y={40.5} t={11.5} ch={0} c={C.gris}>{sous ?? d("Maison Laurent SAS · Données d'exemple", "Maison Laurent SAS · Sample data")}</Tx>
     {droite ?? onglets.map((o, i) => <React.Fragment key={o}><Tx x={onX[i]} y={29} t={12} a="d" ch={0} g={i === actif ? 550 : 400} c={i === actif ? "#171717" : "#737373"}>{o}</Tx>{i === actif ? <Boite x={onX[i] - larg(o, 12, 550)} y={60.5} w={larg(o, 12, 550)} h={1.5} r={0} fond="#171717" /> : null}</React.Fragment>)}
     <Filet x={MENU} y={62} w={FW - MENU} c={BORD} /></>;
 };
