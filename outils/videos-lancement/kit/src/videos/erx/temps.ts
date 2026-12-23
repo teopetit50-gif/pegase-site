@@ -6,7 +6,7 @@
 export const F = {
   heure: 0, rentre: 82, logiciel: 140, nuit: 208, rien: 253, reprenons: 306, omega: 348,
   lit: 394, trouve: 480, compare: 530, suivante: 594, douze: 704,
-  parti: 762, oui: 845, suit: 896, soir: 960, erp: 1026, erx: 1081, logo: 1131, appel: 1190, fin: 1264,
+  parti: 762, oui: 845, suit: 896, soir: 960, erp: 1026, erx: 1081, logo: 1131, appel: 1185, fin: 1245,
 };
 /** L'heure change d'un cran, puis se pose. Le même pas pour les deux nuits, et l'heure géante ne reste jamais plus d'une seconde et demie. */
 export const PAS_HEURE = 4.3;
@@ -19,5 +19,7 @@ export const OUVRE = 40, PLONGE = F.logiciel - 6, TOMBE = tombe(F.logiciel + 13,
 export const TROUVE = F.trouve + 31, LIGNES = suite(4, F.compare + 12, 11);
 /** L'image où chaque facture est lue, la seconde nuit : deux pendant la phrase, puis les autres au fil des heures. */
 export const LUES = [F.suivante + 25, F.suivante + 39, F.suivante + 51, ...suite(9, F.suivante + 60, 5.7)];
+/** Le rang de la facture k dans la lecture : la rangée du haut vers la droite, celle du bas en revenant. */
+export const rangee = (k: number) => k < 6 ? k : 17 - k;
 export const PILE = suite(12, F.douze + 15, 1.3), PAS1 = F.parti + 24, PAS2 = F.parti + 37, CLIC = F.oui + 25, FAIT = [F.suit + 23, F.suit + 35, F.suit + 47];
-export const TOMBE2 = tombe(F.erp + 16, 1.6), VAGUE = suite(12, F.erx + 9, 2.4), CLIC2 = F.appel + 38;
+export const TOMBE2 = tombe(F.erp + 16, 1.6), VAGUE = suite(12, F.erx + 9, 2.4), CLIC2 = F.appel + 34;

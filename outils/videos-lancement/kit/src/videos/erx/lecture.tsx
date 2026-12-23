@@ -17,10 +17,12 @@ export const Carte: React.FC<{ nom: string; o?: number; clip?: string }> = ({ no
 const f = PIECES.dumas, LU: [string, number, number, number, readonly [number, number, number, number], number][] = [[f.nom, 148, 41, 17, [72, 29, 152, 24], 1], [f.date, 336, 116, 12, [214, 106, 162, 20], 2], [f.ech, 336, 136, 12, [214, 126, 162, 20], 4], [f.cde, 344, 156, 12, [214, 146, 162, 20], 3]];
 /** L'heure où le guide est sur chaque ligne, et sa hauteur. */
 export const LU_Y = [...LU.map((l) => sur(GRANDE, 0, l[2])[1]), sur(GRANDE, 0, 426)[1]];
+/** Les lignes de la carte : on voit d'abord le cadre seul, elles paraissent une à une quand il est à sa place. */
+const RANGEES = [[27, 23], [58, 20], [78, 20], [105, 9], [122, 18], [148, 18], [174, 18], [198, 20], [226, 18]];
 const VOL = 11, DEFILE = [null, "perrin", "roche", "dumas"] as const, PASF = 551 + 22;
 export const Lecture: React.FC = () => {
   const t = useI(), S = F.suivante; if (t < F.lit + 5 || t > S + 16) return null;
-  const g = glisse(t, F.lit), sort = glisse(t, F.lit + 6), d = borne((t - F.trouve + 4) / 32), roule = 3 * d * d * d * (10 - 15 * d + 6 * d * d), m = glisse(t, F.trouve - 2);
+  const g = glisse(t, F.lit), sort = glisse(t, F.lit + 3), d = borne((t - F.trouve + 4) / 32), roule = 3 * d * d * d * (10 - 15 * d + 6 * d * d), m = glisse(t, F.trouve - 2);
   const [cx, cy] = case_(0), fy = cy + (GRANDE.y - cy) * g, fx = cx + (GRANDE.x - cx) * g, fs = EP * Math.pow(GRANDE.s / EP, g), k = (HP * fs) / 551;
   // La carte sort de derrière la facture, puis garde sa place et change de largeur pour devenir une feuille.
   const L0 = CARTE.l * CARTE_V.s, l = (L0 + (LP * DROITE.s - L0) * m) * k, h = 551 * k, X = fx + (CARTE_V.x + L0 / 2 - fx) * sort + (DROITE.x - CARTE_V.x - L0 / 2) * m, Y = fy - 5.9 * monte(t, S + 9), r = 18 - 10 * m;
@@ -28,7 +30,7 @@ export const Lecture: React.FC = () => {
     <div style={{ position: "absolute", left: 0, top: 0, width: l, height: h, transform: `translate(${X - l / 2}px,${Y - h / 2}px)` }}><Ombre l={l} h={h} dy={36} flou={70} retrait={34} c="48,38,28" o={0.34} />
       <div style={{ position: "absolute", inset: 0, borderRadius: r * k, background: roule > 0 && roule < 3 ? "#e9e8e5" : "#fff", overflow: "hidden", boxShadow: "0 0 0 1px rgba(30,26,22,.1), 0 2px 5px rgba(40,34,28,.05)" }}>
         {DEFILE.map((q, i) => { const y = (i - roule) * PASF * k; return Math.abs(i - roule) >= 1 ? null : <div key={i} style={{ position: "absolute", left: l / 2, top: 0, transformOrigin: "0 0", transform: `translateY(${y}px) scale(${q ? DROITE.s * k : CARTE_V.s * k}) translateX(${-(q ? LP : CARTE.l) / 2}px)`, width: q ? LP : CARTE.l, height: q ? HP : CARTE.h, background: "#fff" }}>
-          {q ? <Bon p={q} /> : <><Carte nom="carte-vide" clip="inset(3px)" />{[...LU.map((v) => v[5]), 5].map((v, j) => { const b = BOITES[`carte-v${v}`]; return <Carte key={v} nom="carte-lue" o={borne((t - CHAMPS[j] - (j < 4 ? VOL - 1 : 4)) / 1.4)} clip={`inset(${b.y - 4}px 20px ${CARTE.h - b.y - b.h - 4}px 120px)`} />; })}</>}</div>; })}
+          {q ? <Bon p={q} /> : <><Carte nom="carte-vide" clip="inset(3px)" />{RANGEES.map(([y, h], j) => { const o = 1 - borne((t - F.lit - 20 - j * 0.7) / 3); return o <= 0 ? null : <i key={-y} style={{ position: "absolute", left: 24, top: y, width: 252, height: h, background: "#fff", opacity: o }} />; })}{[...LU.map((v) => v[5]), 5].map((v, j) => { const b = BOITES[`carte-v${v}`]; return <Carte key={v} nom="carte-lue" o={borne((t - CHAMPS[j] - (j < 4 ? VOL - 1 : 4)) / 1.4)} clip={`inset(${b.y - 4}px 20px ${CARTE.h - b.y - b.h - 4}px 120px)`} />; })}</>}</div>; })}
       </div></div>
   </>;
 };

@@ -18,8 +18,9 @@ export const Douze: React.FC<{ ou: (k: number) => Ou | null; nom?: (k: number) =
     {n > 0 && <div style={{ position: "absolute", left: 0, top: 0, opacity: n, transform: `translate(${P.x}px,${P.y}px)` }}><T x={0} y={101} t={13.4} g={500} a="c" c="#2b2d30" e={-0.01}>{PIECES[q].nom}</T><T x={0} y={118} t={12.4} g={lue ? 600 : 400} a="c" c={lue ? "#2b2d30" : "#8a8d91"}>{lue ? "Lue" : "À traiter"}</T></div>}
     {lue && <Lue x={P.x + 50 * z} y={P.y + 71 * z} de={lues[k]} k={z} o={coche} />}</React.Fragment>; })}</>;
 };
-/** Le logiciel qui range : un tiroir gris, sans marque et sans couleur. Il ne ressemble à aucun vrai logiciel, ni à Omega. */
+/** `titre` : ce qu'on voit encore de sa barre. L'encre pâlit, sans calque : un calque ferait bouger la phrase d'une fraction de pixel.
+    Le logiciel qui range : un tiroir gris, sans marque et sans couleur. Il ne ressemble à aucun vrai logiciel, ni à Omega. */
 export const TIROIR = { x: 104, y: 204, l: 1072, h: 492 };
-export const Tiroir: React.FC<{ n?: number }> = ({ n = 12 }) => <div style={{ position: "absolute", left: TIROIR.x, top: TIROIR.y, width: TIROIR.l, height: TIROIR.h, borderRadius: 14, background: "#eceef0", boxShadow: "inset 0 0 0 1px #dcdfe2" }}>
+export const Tiroir: React.FC<{ n?: number; titre?: number }> = ({ n = 12, titre = 1 }) => <div style={{ position: "absolute", left: TIROIR.x, top: TIROIR.y, width: TIROIR.l, height: TIROIR.h, borderRadius: 14, background: "#eceef0", boxShadow: "inset 0 0 0 1px #dcdfe2" }}>
   <i style={{ position: "absolute", left: 0, top: 0, width: 1072, height: 36, borderRadius: "14px 14px 0 0", background: "#e0e3e6", boxShadow: "inset 0 0 0 1px #d5d8dc" }} />
-  <T x={26} y={18} t={14.4} g={600} c="#54585d">Factures reçues</T><T x={1046} y={18} t={13.4} g={500} c="#7b7f84" a="d">{`${n} à traiter`}</T></div>;
+  {titre > 0 && <><T x={26} y={18} t={14.4} g={600} c={`rgba(84,88,93,${titre})`}>Factures reçues</T><T x={1046} y={18} t={13.4} g={500} c={`rgba(123,127,132,${titre})`} a="d">{`${n} à traiter`}</T></>}</div>;

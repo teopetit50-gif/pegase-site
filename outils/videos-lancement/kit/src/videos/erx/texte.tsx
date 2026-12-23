@@ -13,7 +13,7 @@ const P = {
   suit: [H, "Le", "reste", "suit."], soir: ["Ce", "soir,", "à", H, ",", "il", "recommence."],
 };
 const MARQUE = 78, haut = (m: string[], large?: number): Place => ligne(m, C1, Y1, large).heure;
-const OUV: Place = { x: 640, y: 360, k: 3.6 }, SEULE: Place = { x: 640, y: 105, k: 2.6 };
+const OUV: Place = { x: 640, y: 360, k: 3.6 }, SEULE: Place = { x: 640, y: 102, k: 1.95 };
 /** Où est le signe d'Omega dans « Omega, lui, commence. » : le guide en sort. */
 export const SIGNE = haut(P.omega, MARQUE), SEULE_C = SEULE;
 /** L'heure avance d'un cran, en une dizaine d'images. */

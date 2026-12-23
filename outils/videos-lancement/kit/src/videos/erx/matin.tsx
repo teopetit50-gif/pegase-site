@@ -6,7 +6,7 @@ import { clic, glisse, main, voyage, Vue } from "../travail/base";
 import { arrive, borne, Cadre, Coche, entreZones, Zone } from "./base";
 import { Facade, fenetre, HF, LF, SUIVIE, ETEINT } from "./facade";
 import { Carte } from "./lecture";
-import { store } from "./nuits";
+import { store } from "./ou";
 import { Voile } from "./petits";
 import { BAS, BOUTON, CARTE, FEN, PILE_C, PRES } from "./places";
 import { CLIC, F, FAIT, PAS1, PAS2 } from "./temps";
