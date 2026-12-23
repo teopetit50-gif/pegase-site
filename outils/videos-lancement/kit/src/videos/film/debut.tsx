@@ -1,6 +1,6 @@
 import { Check, ChevronDown, House, Package, Search, User } from "lucide-react";
 import React from "react";
-import { arrive, borne, Cles, ENCRE, GRIS, O, T } from "../extrait/base";
+import { arrive, borne, Cles, ENCRE, GRIS, O, T, useClair } from "../extrait/base";
 import { piste, tient } from "./suit";
 import { MAIS_S, PAYS_S } from "./mesures";
 import { Forme, mele, PlanI, Recul, useI } from "./pieces";
@@ -35,19 +35,19 @@ const Boite: React.FC<{ x: number; y: number; nuit: number }> = ({ x, y, nuit })
 /* ── « Tout reste à faire » : le devis signé, et tout ce qu'il déclenche ── */
 const Barres: React.FC<{ y: number; l: number[]; x?: number }> = ({ y, l, x = 26 }) => <>{l.map((w, k) => <i key={k} style={{ position: "absolute", left: x, top: y + k * 10, width: w, height: 4, borderRadius: 2, background: "#e3dfda" }} />)}</>;
 const LIGNES = [[128, 22, 44], [104, 16, 38], [142, 20, 46]];
-export const Devis: React.FC = () => (
-  <div style={{ position: "absolute", left: 0, top: 0, width: 330, height: 462, borderRadius: 7, background: "linear-gradient(180deg,#fffaf4,#fdf7f0)", boxShadow: "0 50px 90px -20px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.35)", overflow: "hidden", color: ENCRE }}>
+export const Devis: React.FC<{ pour?: string }> = ({ pour = "Lemaire SAS" }) => { const clair = useClair(); return (
+  <div style={{ position: "absolute", left: 0, top: 0, width: 330, height: 462, borderRadius: 7, background: clair ? "#fff" : "linear-gradient(180deg,#fffaf4,#fdf7f0)", boxShadow: clair ? "0 44px 80px -34px rgba(70,45,25,.34), 0 0 0 1px rgba(60,40,25,.09)" : "0 50px 90px -20px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.35)", overflow: "hidden", color: ENCRE }}>
     <i style={{ position: "absolute", left: 26, top: 26, width: 24, height: 24, borderRadius: 6, background: O }} /><Barres y={30} x={60} l={[86, 58]} />
-    <T x={304} y={34} t={17} g={650} a="d" e={-0.03}>Devis D-0312</T><T x={304} y={53} t={10.5} c={GRIS} a="d">Lemaire SAS</T>
+    <T x={304} y={34} t={17} g={650} a="d" e={-0.03}>Devis D-0312</T><T x={304} y={53} t={10.5} c={GRIS} a="d">{pour}</T>
     <Barres y={92} l={[112, 92, 70]} /><Barres y={92} x={208} l={[96, 72, 84]} />
     <i style={{ position: "absolute", left: 26, top: 142, width: 278, height: 22, borderRadius: 4, background: "#f6eee6" }} />{[34, 196, 252].map((x, k) => <i key={x} style={{ position: "absolute", left: x, top: 151, width: [52, 30, 44][k], height: 4, borderRadius: 2, background: "#cfc5ba" }} />)}
     {LIGNES.map((L, k) => <React.Fragment key={k}><i style={{ position: "absolute", left: 34, top: 180 + k * 25, width: L[0], height: 4, borderRadius: 2, background: "#dcd6cf" }} /><i style={{ position: "absolute", left: 200, top: 180 + k * 25, width: L[1], height: 4, borderRadius: 2, background: "#dcd6cf" }} /><i style={{ position: "absolute", left: 296 - L[2], top: 180 + k * 25, width: L[2], height: 4, borderRadius: 2, background: "#c9c0b6" }} /><i style={{ position: "absolute", left: 26, top: 194 + k * 25, width: 278, height: 1, background: "#f0eae3" }} /></React.Fragment>)}
     <i style={{ position: "absolute", left: 26, top: 266, width: 278, height: 1, background: "#e9e2da" }} />
     <T x={26} y={288} t={12.5} g={600}>Bon pour accord</T>
     <svg width={190} height={84} viewBox="0 0 190 84" style={{ position: "absolute", left: 108, top: 280, overflow: "visible" }}><path d="M6,58C20,30 34,8 42,12C52,17 28,56 24,66C22,72 34,54 46,44C54,37 58,42 53,51C49,59 56,60 66,48C74,38 80,38 77,47C74,56 82,57 90,45C97,34 104,20 108,22C113,25 98,54 100,58C103,63 116,40 124,41C130,42 122,56 130,55C142,53 156,40 184,30" fill="none" stroke="#1c2a5e" strokeWidth={2.7} strokeLinecap="round" strokeLinejoin="round" /></svg>
-    <i style={{ position: "absolute", left: 108, top: 362, width: 196, height: 1, background: "#d9d2ca" }} /><T x={108} y={374} t={9.6} c={GRIS}>Lemaire SAS, signé en ligne</T>
+    <i style={{ position: "absolute", left: 108, top: 362, width: 196, height: 1, background: "#d9d2ca" }} /><T x={108} y={374} t={9.6} c={GRIS}>{`${pour}, signé en ligne`}</T>
   </div>
-);
+); };
 /** Pictogrammes pleins, dessinés ici. */
 export const PLEIN: Record<string, React.ReactNode> = {
   panier: <><path d="M1.4 2.6h3.5l.9 3.1H22.4l-2.7 9.2a1.6 1.6 0 0 1-1.5 1.1H8.3a1.6 1.6 0 0 1-1.5-1.2L3.5 4.9H1.4z" /><circle cx="9.2" cy="20" r="2.1" /><circle cx="17.2" cy="20" r="2.1" /></>,
@@ -100,13 +100,13 @@ const SUITE0 = "s’en occupe ?";
 const MAIS: Cles = tient([[111, 3.6], [115, 3.5], [116, 3.4], ...MAIS_S.filter(([t]) => t >= 118)], 147, 169);
 /** Une autre phrase peut prendre la place : ses lettres (largeurs cumulées à 100 px), leurs instants, son étiquette et la largeur de celle-ci. */
 export const Quel: React.FC<{ phrase?: string; larg?: number[]; quand?: number[]; suite?: string; l3?: number }> = ({ phrase: PHRASE = PHRASE0, larg: LARG = LARG0, quand: QUAND = QUAND0, suite: SUITE = SUITE0, l3: L3 = 307 }) => {
-  const i = useI(), s = piste(i, MAIS), x = tete(i, LARG, QUAND);
+  const clr = useClair(), ENC = clr ? "#111214" : "#f3f4f5", MIL = clr ? "#a8502a" : "#fbd3b4", CUR = clr ? "#111214" : "#ffffff", i = useI(), s = piste(i, MAIS), x = tete(i, LARG, QUAND);
   const lc = i < 114 ? piste(i, LB) : (i < 140 ? piste(i, [[113, 171], [114, 124], [115, 95], [116, 78], [117, 66], [118, 55], [119, 43], [120, 30], [121, 18], [122, 10.5], [124, 8.6], [130, 7.6], [138, 7.2], [142, 7.2]]) : i < 152 ? 7.2 : piste(i, [[151, 7.2], [152, 7.2], [152.8, 12], [153.4, 34], [154, 74], [154.7, 116], [155.4, 160], [156, 194], [157, 240], [158, 268], [160, 290], [163, 299], [165, L3 * 1.001]])) * (i > 160 ? s : 1);
   const hc = i < 114 ? piste(i, HB) : i < 115 ? 292 - 26 * (i - 114) : 72.7 * s, ec = piste(i, [[114, 4], [118, 3.4], [122, 6], [152, 4], [154, 9], [158, 16]]), w = i < 114 ? 0 : x + ec + lc / s, x0 = 640 - w / 2, xf = 640 + (x0 + x + ec + lc / s / 2 - 640) * s, pose = borne((i - 113) / 3), xc = piste(i, [[111, 640], [112, 663], [113, 684], [114, 700], [115, 710], [118, 718]]) * (1 - pose) + xf * pose;
   const clair = borne((i - 112) / 9), orange = borne((i - 154.1) / 1.3), rond = piste(i, [[111, 240], [114, 240], [122, 6], [152, 4], [153.4, 20], [154, 38], [155, 30], [157, 12], [160, 9.5]]);
-  return <PlanI de={111} a={183} fond="#000"><Forme x={xc} y={360} l={lc} h={hc} r={rond} fond={i < 123 ? "url(#feu)" : mele("#ffffff", "#f77332", orange)}><defs><linearGradient id="feu" x1="0.1" y1="0" x2="0.75" y2="1"><stop offset="0.35" stopColor={mele("#f17432", "#ffffff", clair)} /><stop offset="1" stopColor={mele("#fac99e", "#ffffff", clair)} /></linearGradient></defs></Forme>
+  return <PlanI de={111} a={183} fond="#000"><Forme x={xc} y={360} l={lc} h={hc} r={rond} fond={i < 123 ? "url(#feu)" : mele(CUR, "#f77332", orange)}><defs><linearGradient id="feu" x1="0.1" y1="0" x2="0.75" y2="1"><stop offset="0.35" stopColor={mele("#f17432", CUR, clair)} /><stop offset="1" stopColor={mele("#fac99e", CUR, clair)} /></linearGradient></defs></Forme>
     <Recul s={s}>
-      <div style={{ position: "absolute", left: 0, top: 360, fontSize: F3, fontWeight: 400, letterSpacing: "-.055em", lineHeight: 1.2, whiteSpace: "pre", transform: `translate(${x0}px,-50%)` }}>{[...PHRASE].map((c, k) => { const q = QUAND[k], v = Math.max(borne((x + 6 - LARG[k] * F3 / 100) / piste(i, [[114, 40], [118, 60], [122, 125], [152, 120]])), borne((i - 155) / 13)); return <span key={k} style={{ opacity: borne((i - q) / 0.6), color: v < 0.5 ? mele("#f77332", "#fbd3b4", v * 2) : mele("#fbd3b4", "#f3f4f5", v * 2 - 1) }}>{c}</span>; })}</div>
+      <div style={{ position: "absolute", left: 0, top: 360, fontSize: F3, fontWeight: 400, letterSpacing: "-.055em", lineHeight: 1.2, whiteSpace: "pre", transform: `translate(${x0}px,-50%)` }}>{[...PHRASE].map((c, k) => { const q = QUAND[k], v = Math.max(borne((x + 6 - LARG[k] * F3 / 100) / piste(i, [[114, 40], [118, 60], [122, 125], [152, 120]])), borne((i - 155) / 13)); return <span key={k} style={{ opacity: borne((i - q) / 0.6), color: v < 0.5 ? mele("#f77332", MIL, v * 2) : mele(MIL, ENC, v * 2 - 1) }}>{c}</span>; })}</div>
       {i > 154.6 && <div style={{ position: "absolute", left: 0, top: 360, fontSize: 44, fontWeight: 600, letterSpacing: "-.055em", lineHeight: 1.2, whiteSpace: "pre", color: "#fffaf0", transform: `translate(${x0 + x + ec + 22}px,calc(-50% + 1px))` }}>{[...SUITE].map((c, k) => { const q = 155 + k * 0.82; return <span key={k} style={{ display: "inline-block", opacity: borne((i - q) / 1.4), transform: `translateX(${(1 - arrive(i, q, 5)) * 9}px)` }}>{c}</span>; })}</div>}
     </Recul></PlanI>;
 };
@@ -142,7 +142,7 @@ const Tableur: React.FC = () => { const X = COLS.reduce<number[]>((a, [, l], k) 
     <span style={{ position: "absolute", left: 0, top: 543, width: 1003, height: 28, background: "#f4f0eb", borderTop: "1px solid #e6e0d9" }}>{["Commandes", "Stock", "Factures"].map((t, k) => <React.Fragment key={t}>{!k && <i style={{ position: "absolute", left: 40, top: 0, width: 104, height: 28, background: "#fff" }} />}<T x={92 + k * 92} y={14} t={12} a="c" g={k ? 450 : 600} c={k ? "#8f8983" : ENCRE}>{t}</T></React.Fragment>)}</span>
   </div>); };
 /** La lumière qui précède chaque écran : un anneau orange qui se retire. */
-export const Aube: React.FC<{ de: number; cx: number; cy: number; duree: number }> = ({ de, cx, cy, duree }) => { const i = useI(), t = borne((i - de) / duree), r = piste(i, [[de, 58], [de + duree * 0.1, 44], [de + duree * 0.25, 24], [de + duree * 0.42, 2], [de + duree, -48]]); return t < 1 ? <i style={{ position: "absolute", inset: 0, opacity: piste(i, [[de, 1], [de + duree * 0.42, 1], [de + duree * 0.56, 0.86], [de + duree * 0.76, 0.32], [de + duree, 0]]), background: `radial-gradient(150% 130% at ${cx}% ${cy}%,#050200 ${r - 26}%,#5a2c08 ${r - 8}%,#c85a28 ${r + 10}%,#f77332 ${r + 24}%,#f58f3e ${r + 38}%,#f4783a ${r + 54}%,#dca37c ${r + 78}%)` }} /> : null; };
+export const Aube: React.FC<{ de: number; cx: number; cy: number; duree: number }> = ({ de, cx, cy, duree }) => { const C = useClair() ? ["#ffffff", "#fdeadf", "#fabf9f", "#f88f5b", "#f79f6d", "#f7a274", "#fbd8c5"] : ["#050200", "#5a2c08", "#c85a28", "#f77332", "#f58f3e", "#f4783a", "#dca37c"], i = useI(), t = borne((i - de) / duree), r = piste(i, [[de, 58], [de + duree * 0.1, 44], [de + duree * 0.25, 24], [de + duree * 0.42, 2], [de + duree, -48]]); return t < 1 ? <i style={{ position: "absolute", inset: 0, opacity: piste(i, [[de, 1], [de + duree * 0.42, 1], [de + duree * 0.56, 0.86], [de + duree * 0.76, 0.32], [de + duree, 0]]), background: `radial-gradient(150% 130% at ${cx}% ${cy}%,${C[0]} ${r - 26}%,${C[1]} ${r - 8}%,${C[2]} ${r + 10}%,${C[3]} ${r + 24}%,${C[4]} ${r + 38}%,${C[5]} ${r + 54}%,${C[6]} ${r + 78}%)` }} /> : null; };
 export const Celui: React.FC = () => {
   const i = useI(), sa = i < 213 ? piste(i, [[183, 1.44], [184, 1.3], [185, 1.215], [186, 1.16], [187, 1.125], [188, 1.1], [190, 1.067], [192, 1.041], [194, 1.026], [197, 1.01], [200, 1], [203, 0.9936], [206, 0.99], [209, 0.987], [213, 0.985]]) : (0.985 * piste(i, PAYS_S)) / 1.0592;
   const xa = piste(i, [[183, 640], [189, 639], [193, 634], [197, 620], [199, 605], [200, 596.5], [201, 580.7], [202, 556.5], [203, 517], [204, 442.5], [205, 284.6], [206, 208], [207, 148], [208, 102], [209, 69], [210, 44], [211, 27], [213, 4.5], [214, -4], [216, -19], [220, -35], [226, -46], [236, -53], [241, -50], [244, -44], [246, -35], [247, -27], [248, -15], [249, 2.6], [250, 30]]);

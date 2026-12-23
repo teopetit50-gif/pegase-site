@@ -11,7 +11,7 @@ import { piste } from "../film/suit";
  * RÈGLE DU REPOS : un écran arrive, se pose, et ne bouge plus d'un pixel jusqu'à son départ. Seul bouge ce que le logiciel fait.
  */
 export const F = {
-  payez: 0, faites: 58, retapez: 121, societes: 205, trois: 291, lui: 409, voici: 468, devis: 549, rien: 785, matin: 841, groupe: 1014, sien: 1163, votre: 1209, logo: 1259, appel: 1353, fin: 1423,
+  payez: 0, faites: 58, retapez: 121, societes: 205, trois: 291, lui: 409, voici: 468, devis: 549, rien: 823, matin: 879, groupe: 1052, sien: 1213, votre: 1259, logo: 1309, appel: 1403, fin: 1473,
 };
 /** L'instant réel, même à l'intérieur d'un plan dont on a étiré l'horloge. */
 export const useT = () => { const f = useCurrentFrame(), { fps } = useVideoConfig(); return (f / fps) * 30; };

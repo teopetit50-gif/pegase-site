@@ -23,8 +23,11 @@ export const borne = (x: number) => Math.min(1, Math.max(0, x));
 /** Arrivée : départ vif, fin longue. */
 export const arrive = (n: number, de: number, duree: number) => 1 - Math.pow(1 - borne((n - de) / duree), 3.2);
 
-export const Plan: React.FC<{ de: number; a: number; fond?: string; children: React.ReactNode }> = ({ de, a, fond = "#fff", children }) => {
-  const n = useN(); if (n < de || n >= a) return null;
+/** Un film tout en clair (Teo, 23/12 : « j'aime pas les fonds noirs, garde blanc ») : les plans noirs de l'exemple passent sur blanc, et leurs lumières brunes deviennent pêche. */
+export const Clair = React.createContext(false);
+export const useClair = () => React.useContext(Clair);
+export const Plan: React.FC<{ de: number; a: number; fond?: string; children: React.ReactNode }> = ({ de, a, fond: f = "#fff", children }) => {
+  const n = useN(), clair = useClair(), fond = clair && f === "#000" ? "#fff" : f; if (n < de || n >= a) return null;
   return <AbsoluteFill style={{ background: fond, overflow: "hidden" }}><div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, transform: `scale(1.5) ${CALE}`, transformOrigin: "0 0", fontFamily: GEIST, color: ENCRE, textRendering: "geometricPrecision" }}>{children}</div></AbsoluteFill>;
 };
 

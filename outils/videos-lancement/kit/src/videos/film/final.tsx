@@ -1,10 +1,10 @@
 import { Building2, Check, X } from "lucide-react";
 import React from "react";
-import { arrive, borne, Cles, Curseur, O, Rond, T } from "../extrait/base";
+import { arrive, borne, Cles, Curseur, O, Rond, T, useClair } from "../extrait/base";
 import { piste, tient } from "./suit";
 import { Camera, TITRE } from "../extrait/Extrait";
 import { B, Bord, BOUTON, CREME2, Societe } from "../extrait/logiciel";
-import { Croissant } from "../extrait/ouverture";
+import { Croissant, ECLAT_CLAIR } from "../extrait/ouverture";
 import * as D from "./mesures";
 import { M, PlanI, Recul, useI } from "./pieces";
 import { Avis, Cle, Phrase } from "./produit";
@@ -46,16 +46,16 @@ export const Equipes: React.FC = () => {
 };
 
 /** La lumière qui sort de la barre : elle part de ses deux coins, s'évase et s'éteint doucement. */
-const Souffle: React.FC<{ x: number; h: number; l: number; sens: 1 | -1; vif: number }> = ({ x, h, l, sens, vif }) => (
+const Souffle: React.FC<{ x: number; h: number; l: number; sens: 1 | -1; vif: number }> = ({ x, h, l, sens, vif }) => { const clair = useClair(), F = clair ? ["#f9a273", "#fab48d", "#fbc5a6", "#fcd6c0", "#fde4d6", "#fef0e8", "#fff8f4"] : ["#f8834a", "#ee7138", "#bd5c27", "#874313", "#5a2b08", "#3a1b03", "#2a1300"]; return (
   <svg width={400} height={400} viewBox="0 -200 400 400" style={{ position: "absolute", left: 0, top: 0, overflow: "visible", transformOrigin: "0 0", transform: `translate(${x}px,360px) scale(${(sens * l) / 380},${h / 161}) translateY(-200px)` }}>
-    <defs><radialGradient id={`f${sens}`} gradientUnits="userSpaceOnUse" cx={0} cy={0} r={380} gradientTransform="scale(1.06,.46)"><stop offset="0" stopColor="#f8834a" /><stop offset=".2" stopColor="#ee7138" /><stop offset=".36" stopColor="#bd5c27" stopOpacity=".9" /><stop offset=".52" stopColor="#874313" stopOpacity=".68" /><stop offset=".7" stopColor="#5a2b08" stopOpacity=".38" /><stop offset=".86" stopColor="#3a1b03" stopOpacity=".13" /><stop offset="1" stopColor="#2a1300" stopOpacity="0" /></radialGradient>
+    <defs><radialGradient id={`f${sens}`} gradientUnits="userSpaceOnUse" cx={0} cy={0} r={380} gradientTransform="scale(1.06,.46)"><stop offset="0" stopColor={F[0]} /><stop offset=".2" stopColor={F[1]} /><stop offset=".36" stopColor={F[2]} stopOpacity=".9" /><stop offset=".52" stopColor={F[3]} stopOpacity=".68" /><stop offset=".7" stopColor={F[4]} stopOpacity=".38" /><stop offset=".86" stopColor={F[5]} stopOpacity=".13" /><stop offset="1" stopColor={F[6]} stopOpacity="0" /></radialGradient>
       <linearGradient id={`g${sens}`} x1="0" x2="1"><stop offset="0" stopColor="#fff6ec" /><stop offset=".1" stopColor="#ffe0c4" stopOpacity=".96" /><stop offset=".3" stopColor="#fbb286" stopOpacity=".72" /><stop offset=".62" stopColor="#f58a50" stopOpacity=".28" /><stop offset="1" stopColor="#f07338" stopOpacity="0" /></linearGradient>
       <linearGradient id={`h${sens}`} x1="0" x2="1"><stop offset="0" stopColor="#f58048" /><stop offset=".5" stopColor="#f0733a" /><stop offset="1" stopColor="#c55a26" stopOpacity="0" /></linearGradient>
       <filter id={`b${sens}`} x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="15" /></filter><filter id={`e${sens}`} x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="0 1.6" /></filter><filter id={`c${sens}`} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="0 5" /></filter><clipPath id={`d${sens}`}><rect x={0} y={-200} width={440} height={400} /></clipPath></defs>
     <g clipPath={`url(#d${sens})`}><path d="M-30,-74L20,-80C80,-112 170,-134 260,-124C340,-112 392,-60 392,0C392,60 340,112 260,124C170,134 80,112 20,80L-30,74Z" fill={`url(#f${sens})`} filter={`url(#b${sens})`} />
-      {vif > 0.01 && <rect x={-20} y={-74} width={420} height={148} fill={`url(#h${sens})`} opacity={vif} filter={`url(#c${sens})`} />}<rect x={-4} y={-80} width={86} height={160} fill={`url(#g${sens})`} filter={`url(#e${sens})`} /></g>
+      {vif > 0.01 && <rect x={-20} y={-74} width={420} height={148} fill={`url(#h${sens})`} opacity={vif} filter={`url(#c${sens})`} />}{!clair && <rect x={-4} y={-80} width={86} height={160} fill={`url(#g${sens})`} filter={`url(#e${sens})`} />}</g>
   </svg>
-);
+); };
 /* ── Le signe, la barre de lumière, la promesse ── */
 const XS: Cles = [[1396, 640], [1400, 638], [1405, 629], [1408, 617], [1410, 604], [1412, 584], [1414, 552], [1415, 522], [1416, 481], [1417, 436], [1418, 404], [1419, 384], [1421, 360], [1424, 343], [1428, 333], [1434, 330], [1442, 331]], RS: Cles = [[1396, 196], [1397, 170], [1398, 151], [1399, 141], [1401, 126], [1403, 116], [1406, 106], [1410, 95], [1414, 85], [1416, 76], [1418, 67], [1421, 60.6], [1424, 57.4], [1430, 55], [1440, 54]];
 const XL: Cles = [[1413.6, -80], [1414.4, 60], [1415.2, 250], [1416, 433], [1417, 512], [1418, 558], [1419.4, 598], [1421, 628], [1424, 655], [1430, 672], [1440, 682], [1450, 685]].map(([t, v]) => [t, v + 31 * borne((t - 1414) / 10)] as [number, number]);
@@ -63,7 +63,7 @@ const XL: Cles = [[1413.6, -80], [1414.4, 60], [1415.2, 250], [1416, 433], [1417
 const PROMESSE: [string, number][][] = [[["Toute", 1416.6], ["votre", 1423.4], ["gestion,", 1430]], [["au", 1437], ["même", 1441], ["endroit.", 1445.4]]];
 const RECUL_LOGO = tient([[1449, 1], ...D.LOGO_S.filter(([t]) => t > 1450), [1490, 0.77]], 1449, 1474), RECUL_APPEL = tient([[1490, 1.15], ...D.START_S.map(([t, v]) => [t, v > 1 ? 1 + (v - 1) * 0.4 : v] as [number, number]), [1558, 0.984]], 1516, 1560);
 export const Promesse: React.FC<{ lignes?: [string, number][][] }> = ({ lignes = PROMESSE }) => {
-  const i = useI(); if (i < 1396 || i >= 1490) return null; const n = i - 1384;
+  const i = useI(), clair = useClair(); if (i < 1396 || i >= 1490) return null; const n = i - 1384;
   const g = piste(i, RECUL_LOGO), an = 1 - piste(i, [[1408, 0], [1411, 0.18], [1414, 0.42], [1416, 0.62], [1418, 0.84], [1421, 1]]), eclat = 1 - borne((n - 12) / 6), r = piste(i, RS), xs = piste(i, XS), xl = piste(i, XL), hl = piste(i, [[1414, 250], [1416, 225], [1418, 198], [1421, 180], [1426, 168], [1434, 162], [1450, 161]]), queue = piste(i, [[1414, 900], [1416, 760], [1418, 600], [1419.4, 380], [1421, 150], [1422.4, 24], [1423, 0]]), faisceau = piste(i, [[1421.6, 0], [1423, 30], [1424, 72], [1426, 150], [1430, 262], [1436, 330], [1444, 368], [1452, 380]]), dt = piste(i, [[1416, 230], [1417, 194], [1418, 162], [1420, 104], [1421, 80], [1424, 41], [1428, 16], [1433, 5], [1440, 0]]);
   return <PlanI de={1396} a={1490} fond="#000"><Recul s={g}>
     <div style={{ position: "absolute", inset: 0, transform: `translateX(${xs - 640}px)`, opacity: an }}>
@@ -71,16 +71,16 @@ export const Promesse: React.FC<{ lignes?: [string, number][][] }> = ({ lignes =
       <Croissant r={piste(n, [[12, 205], [13, 236], [14, 276], [15, 309], [17, 346], [19, 375], [22, 404], [26, 456], [30, 530], [36, 660]])} c="#7c3c12" o={1} dx={piste(n, [[14, 0.27], [22, 0.25], [30, 0.12]])} dy={piste(n, [[14, 0.2], [22, 0.17], [30, 0.07]])} trou={piste(n, [[14, 0.86], [22, 0.86], [30, 0.93]])} flou={piste(n, [[12, 46], [15, 30], [30, 40]])} />
       <Croissant r={piste(n, [[13, 120], [14, 140], [15, 159], [17, 188], [19, 208], [22, 237], [26, 316], [30, 452], [32, 640], [36, 1000]])} c="#76390f" o={borne((n - 13.5) / 3)} dx={piste(n, [[14, -0.24], [22, -0.22], [30, -0.08]])} dy={piste(n, [[14, -0.2], [22, -0.18], [30, -0.05]])} trou={piste(n, [[14, 0.88], [22, 0.88], [30, 0.96]])} flou={piste(n, [[14, 18], [22, 26], [31, 44]])} /></div>
     {/* le nom n'existe qu'à gauche de la barre : c'est elle qui le découvre */}
-    {i > 1414 && <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, clipPath: `inset(0 ${1280 - xl}px 0 0)` }}><div style={{ position: "absolute", left: 414, top: 360, fontSize: 82, fontWeight: 550, letterSpacing: "-.045em", lineHeight: 1, color: "#f1f2f4", whiteSpace: "nowrap", transform: `translate(${piste(i, [[1416, 70], [1418, 40], [1421, 18], [1424, 8], [1430, 1.5], [1436, 0]])}px,calc(-50% + 3px))` }}>Omega</div></div>}
-    {eclat > 0 && <><i style={{ position: "absolute", left: xs - r * 1.75, top: 360 - r * 1.75, width: r * 3.5, height: r * 3.5, borderRadius: "50%", opacity: eclat, background: "radial-gradient(closest-side,rgba(178,82,22,.95) 52%,rgba(150,68,16,.62) 63%,rgba(110,48,10,.28) 76%,rgba(70,30,6,.08) 90%,transparent)" }} /></>}
-    <div style={{ position: "absolute", left: 0, top: 0, transform: `translate(${xs - 54}px,306px) scale(${r / 54})` }}><Rond r={54} signe="#000" /></div>
+    {i > 1414 && <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, clipPath: `inset(0 ${1280 - xl}px 0 0)` }}><div style={{ position: "absolute", left: 414, top: 360, fontSize: 82, fontWeight: 550, letterSpacing: "-.045em", lineHeight: 1, color: clair ? "#111214" : "#f1f2f4", whiteSpace: "nowrap", transform: `translate(${piste(i, [[1416, 70], [1418, 40], [1421, 18], [1424, 8], [1430, 1.5], [1436, 0]])}px,calc(-50% + 3px))` }}>Omega</div></div>}
+    {eclat > 0 && <><i style={{ position: "absolute", left: xs - r * 1.75, top: 360 - r * 1.75, width: r * 3.5, height: r * 3.5, borderRadius: "50%", opacity: eclat, background: clair ? ECLAT_CLAIR : "radial-gradient(closest-side,rgba(178,82,22,.95) 52%,rgba(150,68,16,.62) 63%,rgba(110,48,10,.28) 76%,rgba(70,30,6,.08) 90%,transparent)" }} /></>}
+    <div style={{ position: "absolute", left: 0, top: 0, transform: `translate(${xs - 54}px,306px) scale(${r / 54})` }}><Rond r={54} signe={clair ? "#fff" : "#000"} /></div>
     {i > 1413.6 && queue > 0.5 && <Souffle x={xl} h={hl} l={queue} sens={-1} vif={piste(i, [[1414, 1], [1415.4, 1], [1416, 0.92], [1417, 0.6], [1418, 0.24], [1419, 0.06], [1420, 0]])} />}
     {faisceau > 0.5 && <Souffle x={xl + 5} h={hl} l={faisceau} sens={1} vif={0} />}
     {i > 1413.6 && <i style={{ position: "absolute", left: 0, top: 0, width: 5, height: 200, transformOrigin: "0 0", transform: `translate(${xl}px,${360 - hl / 2}px) scale(${piste(i, [[1414, 2.8], [1416, 2.2], [1418, 1.3], [1421, 1], [1424, 1]])},${hl / 200})`, background: O }} />}
-    {i > 1416 && <div style={{ position: "absolute", left: 761, top: 323.5, fontSize: 33, fontWeight: 400, letterSpacing: "-.04em", lineHeight: 1.1, whiteSpace: "nowrap", color: "#fbefe6", transform: `translateX(${dt}px)` }}>{lignes.map((L, k) => <div key={k} style={{ display: "flex", gap: 8 }}>{L.map(([m, d]) => <M key={m} de={d} dy={14}>{m}</M>)}</div>)}</div>}
+    {i > 1416 && <div style={{ position: "absolute", left: 761, top: 323.5, fontSize: 33, fontWeight: 400, letterSpacing: "-.04em", lineHeight: 1.1, whiteSpace: "nowrap", color: clair ? "#2a1a10" : "#fbefe6", transform: `translateX(${dt}px)` }}>{lignes.map((L, k) => <div key={k} style={{ display: "flex", gap: 8 }}>{L.map(([m, d]) => <M key={m} de={d} dy={14}>{m}</M>)}</div>)}</div>}
   </Recul></PlanI>;
 };
 
-export const Appel: React.FC = () => { const i = useI(); return <PlanI de={1490} a={1560} fond="#000"><div style={{ position: "absolute", inset: 0, opacity: piste(i, [[1534, 1], [1537, 0.93], [1540, 0.8], [1544, 0.56], [1548, 0.33], [1552, 0.15], [1556, 0.03], [1558, 0]]) }}><Recul s={piste(i, RECUL_APPEL)}>
-  <div style={{ position: "absolute", left: 0, width: 1280, top: 300, height: 120, display: "flex", alignItems: "center", justifyContent: "center", gap: 16, fontSize: 62.5, ...TITRE, fontWeight: 600, color: "#f1f1f0" }}><span style={{ display: "flex", gap: 11 }}><M de={1490.4} dy={22}>Réservez</M><M de={1495} dy={22}>votre</M></span><Cle de={1498} t={62.5}>appel offert</Cle><span style={{ display: "flex", gap: 11 }}><M de={1507} dy={22}>sur</M><M de={1511.4} dy={22}>omegaai.fr.</M></span></div>
+export const Appel: React.FC = () => { const i = useI(), clair = useClair(); return <PlanI de={1490} a={1560} fond="#000"><div style={{ position: "absolute", inset: 0, opacity: piste(i, [[1534, 1], [1537, 0.93], [1540, 0.8], [1544, 0.56], [1548, 0.33], [1552, 0.15], [1556, 0.03], [1558, 0]]) }}><Recul s={piste(i, RECUL_APPEL)}>
+  <div style={{ position: "absolute", left: 0, width: 1280, top: 300, height: 120, display: "flex", alignItems: "center", justifyContent: "center", gap: 16, fontSize: 62.5, ...TITRE, fontWeight: clair ? 500 : 600, color: clair ? "#111214" : "#f1f1f0" }}><span style={{ display: "flex", gap: 11 }}><M de={1490.4} dy={22}>Réservez</M><M de={1495} dy={22}>votre</M></span><Cle de={1498} t={62.5}>appel offert</Cle><span style={{ display: "flex", gap: 11 }}><M de={1507} dy={22}>sur</M><M de={1511.4} dy={22}>omegaai.fr.</M></span></div>
 </Recul></div></PlanI>; };
