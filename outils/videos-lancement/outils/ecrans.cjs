@@ -52,7 +52,7 @@ const FAIT = {
     for (let k = 3; k <= 6; k++) boites["facture-c" + k] = await p.evaluate(([s, i, c]) => { const a = document.querySelectorAll(s + " .group")[i].querySelector("span[aria-hidden]").getBoundingClientRect(), b = document.querySelector(c).getBoundingClientRect(); return { x: a.x - b.x, y: a.y - b.y, l: a.width, h: a.height }; }, [N, k - 1, A]);
   },
   /** La fenêtre du groupe : une société, une autre, puis toutes. */
-  async groupe(nav) {
+  async groupe(nav, suite) {
     const p = await ouvre(nav, 3), A = ".sb-app"; await SCI(p); await isole(p, A);
     await p.evaluate(() => { const app = [...document.querySelectorAll(".platform-app")].find((e) => e.textContent.includes("Paiements à venir")), m = document.querySelector(".sb-app-main"); m.innerHTML = ""; [...app.children].forEach((c) => m.appendChild(c)); Object.assign(document.querySelector(".sb-visual").style, { width: "1090px", maxWidth: "none", margin: "0 auto" }); Object.assign(document.querySelector(".sb-app").style, { height: "706px", minHeight: "0", maxWidth: "none", width: "1080px" }); m.dataset.pane = "1"; });
     await p.waitForTimeout(400);
@@ -71,9 +71,28 @@ const FAIT = {
         const bt = [...r.querySelectorAll("button")]; T(bt[bt.length - 1], "Valider les paiements"); const tag = [...r.querySelectorAll(".platform-tags .platform-status")][1]; T(tag, "30 prochains jours");
       }, [...d, Q]);
       await prend(p, "groupe-" + nom, A);
+      if (nom === "tous" && suite) await suite(p, A);
       if (nom === "laurent") for (const [n, k] of [["alpes", 1], ["sci", 2]]) boites["groupe-n-" + n] = await p.evaluate((i) => { const a = document.querySelectorAll(".sb-sidebar .sb-nav")[2].children[i].getBoundingClientRect(), b = document.querySelector(".sb-app").getBoundingClientRect(); return { x: a.x - b.x, y: a.y - b.y, l: a.width, h: a.height }; }, k);
       boites["groupe-n-holding"] = await p.evaluate(() => { const a = document.querySelector(".sb-workspace").getBoundingClientRect(), b = document.querySelector(".sb-app").getBoundingClientRect(); return { x: a.x - b.x, y: a.y - b.y, l: a.width, h: a.height }; });
     }
+  },
+  /** « Réglé sur vous » : la facture dit sa société, son montant et qui la valide ; le nom du valideur est un morceau à part. */
+  async regle(nav) {
+    const p = await ouvre(nav, 3), A = ".platform-onboarding", D = ".platform-passport dl>div"; await isole(p, A);
+    await p.addStyleTag({ content: ".platform-onboarding>.platform-app{-webkit-mask-image:none!important;mask-image:none!important} .sx-onboarding-checklist .group div.shrink-0{height:26px}" });
+    await p.evaluate(([s, L]) => { const d = [...document.querySelectorAll(s)]; if (d.length !== L.length) throw new Error("lignes : " + d.length); L.forEach(([k, v], i) => { d[i].querySelector("dt").textContent = k; const e = d[i].querySelector("dd"), f = e.firstElementChild; (f && f.textContent.trim() === e.textContent.trim() ? f : e).textContent = v; }); d[L.length - 1].querySelector("dd").id = "valideur"; }, [D, [["Fournisseur", "Papeteries Dumas"], ["Société", "Maison Laurent SAS"], ["Montant", "2\u00a0496,00 €"], ["Échéance", "7 déc. 2026"], ["Valideur", "Adam"]]]);
+    await prend(p, "regle-facture-adam", A); await prend(p, "regle-valideur", "#valideur", A); await prend(p, "regle-carte", ".platform-passport", A);
+    await cache(p, "#valideur"); await prend(p, "regle-facture", A);
+  },
+  /** « Réglé sur vous » : la fenêtre du groupe sans ses valideurs ni ses statuts, chacun à part, puis Adam à la place de Paul. */
+  async "regle-groupe"(nav) {
+    await FAIT.groupe(nav, async (p, A) => {
+      const V = (k, c) => `.sb-app-main tbody tr:nth-child(${k}) td:nth-child(${c})>*`, DEUX = ".sb-app-main tbody td:nth-child(3), .sb-app-main tbody td:nth-child(4)";
+      for (let k = 1; k <= 7; k++) { await prend(p, "regle-v" + k, V(k, 3), A); await prend(p, "regle-s" + k, V(k, 4), A); }
+      await cache(p, DEUX); await prend(p, "regle-groupe", A); await cache(p, DEUX, false);
+      await p.evaluate(() => { for (const tr of document.querySelectorAll(".sb-app-main tbody tr")) { const td = tr.children[2], n = td.querySelector("span.truncate"); if (n.textContent === "Paul") { n.textContent = "Adam"; td.querySelector("img").src = "/accueil-sx/avatar-ab.svg"; } } });
+      await prend(p, "regle-groupe-adam", A);
+    });
   },
   /** Les autres fenêtres de l'accueil, telles quelles, pour les autres films. */
   async demande(nav) { const p = await ouvre(nav, 3); await p.evaluate(() => { [...document.querySelectorAll(".platform-app")].find((e) => e.textContent.includes("Demande client")).id = "ec"; }); await isole(p, "#ec"); await prend(p, "demande", "#ec"); },
