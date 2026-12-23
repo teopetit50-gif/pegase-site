@@ -6,7 +6,7 @@
 export const F = {
   heure: 0, rentre: 82, logiciel: 140, nuit: 208, rien: 253, reprenons: 306, omega: 348,
   lit: 394, trouve: 480, compare: 530, suivante: 594, douze: 704,
-  parti: 762, oui: 845, suit: 896, soir: 960, erp: 1026, erx: 1081, logo: 1131, appel: 1179, fin: 1254,
+  parti: 762, oui: 845, suit: 896, soir: 960, erp: 1026, erx: 1081, logo: 1131, appel: 1190, fin: 1264,
 };
 /** L'heure change d'un cran, puis se pose. Le même pas pour les deux nuits, et l'heure géante ne reste jamais plus d'une seconde et demie. */
 export const PAS_HEURE = 4.3;

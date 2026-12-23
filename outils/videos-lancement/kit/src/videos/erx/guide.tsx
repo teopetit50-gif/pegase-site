@@ -25,7 +25,9 @@ export const Suivi: React.FC = () => {
   const t = useI(), D = F.omega + 17; if (t < D || t > FAIT[2] + 8) return null;
   let x = SIGNE.x, y = SIGNE.y; for (const [de, a, X, Y] of TRAJET) { const p = borne((t - de) / (a - de)), q = p * p * p * (10 - 15 * p + 6 * p * p); x += (X - x) * q; y += (Y - y) * q; }
   // Pendant la plongée, il reste sur son étape dans la fenêtre.
-  let r = 15 + 10 * (1 - arrive(t, D + 2, 12)); if (t > F.parti + 20) r = 13; if (t > F.oui - 4) { const v = fenetreA(t); [x, y] = surScene(v, (x - FEN.x) / FEN.s, (y - FEN.y) / FEN.s); r *= v.s / FEN.s; }
+  // Sur la pile, il prend la taille de la coche : c'est elle qu'il emporte vers la fenêtre.
+  const pile = borne((t - LUES[11] - 6) / 14) * (1 - borne((t - F.parti - 3) / 9)), sceau = pile * pile * (3 - 2 * pile);
+  let r = 15 + 10 * (1 - arrive(t, D + 2, 12)) + 23 * sceau; if (t > F.parti + 14) r = 13; if (t > F.oui - 4) { const v = fenetreA(t); [x, y] = surScene(v, (x - FEN.x) / FEN.s, (y - FEN.y) / FEN.s); r *= v.s / FEN.s; }
   // Une étape faite : il laisse la coche et s'efface.
   if (t > CLIC + 2) r *= t < F.suit + 8 ? 1 - borne((t - CLIC - 2) / 4) : arrive(t, F.suit + 8, 7); if (t > FAIT[2]) r *= 1 - borne((t - FAIT[2]) / 5);
   return <Guide x={x} y={y} r={r} />;

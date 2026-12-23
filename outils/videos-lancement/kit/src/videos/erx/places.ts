@@ -15,7 +15,7 @@ const bt = BOITES["facture-bouton"];
 export const BOUTON = { x: bt.x + bt.l / 2, y: bt.y + bt.h / 2, l: bt.l, h: bt.h, gx: bt.x, gy: bt.y };
 export const PRES: Vue = { s: 4.7, x: 640 - BOUTON.x * 4.7, y: 446 - BOUTON.y * 4.7 };
 /** Les trois dernières étapes, de près : le bas de la fenêtre au bord du bas. */
-export const BAS: Vue = { s: 1.9, x: 74, y: 706 - 510.5 * 1.9 };
+export const BAS: Vue = { s: 1.9, x: 74, y: 688 - 510.5 * 1.9 };
 /** Le coin du logiciel gris où il dit combien il en reste. */
 export const COIN: Vue = { s: 2.1, x: 1236 - 1176 * 2.1, y: 150 - 204 * 2.1 };
 /** Les douze en pile, puis à la place de la carte dans la fenêtre. */
