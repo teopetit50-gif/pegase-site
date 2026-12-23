@@ -5,7 +5,7 @@ import { useCharte, useF } from "./theme";
 
 /**
  * LE CALME. Ce fichier répond au refus du 22/12 : un fond, un objet, une phrase, et le temps de lire.
- * Règles complètes : haut de FINITIONS.md.
+ * Règles complètes : REGLES.md.
  */
 
 /** Quatre teintes voisines par ambiance : ciel, clarté, reflet, sol. L'objet se colore avec les mêmes. */
