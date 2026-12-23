@@ -3,6 +3,7 @@
    et en fait des images très nettes, fond transparent, avec la place de chaque morceau.
 
    node ecrans.cjs http://localhost:3977 ../kit/public/ecrans [fiche facture groupe demande paiements tresorerie]
+   Film 4 : node ecrans.cjs http://localhost:3977 ../kit/public/ecrans/comprend resume installation
 
    Le site : un second dossier de travail, où rien n'est modifié.
      git worktree add --detach <dossier> origin/main ; cd <dossier> ; npm ci      (attendre la fin avant la suite)
@@ -29,6 +30,12 @@ const prend = async (p, nom, sel, cadre) => {
 };
 const pose = (p, L) => p.evaluate((liste) => { for (const [s, k, t] of liste) { const e = document.querySelectorAll(s)[k]; if (!e) throw new Error(s + " " + k); const n = [...e.childNodes].filter((x) => x.nodeType === 3 && x.textContent.trim()); if (n.length) { n[0].textContent = t; n.slice(1).forEach((x) => x.remove()); } else e.textContent = t; } }, L);
 const cache = (p, sel, oui = true) => p.evaluate(([s, o]) => document.querySelectorAll(s).forEach((e) => { for (const x of [e, ...e.querySelectorAll("*")]) x.style.visibility = o ? "hidden" : ""; }), [sel, oui]);
+/** Seulement la place d'un élément, sans photo. */
+const boite = async (p, nom, sel, cadre) => { boites[nom] = await p.evaluate(([s, c]) => { const a = document.querySelector(s).getBoundingClientRect(), b = document.querySelector(c).getBoundingClientRect(), n = (v) => Math.round(v * 100) / 100; return { x: n(a.x - b.x), y: n(a.y - b.y), l: n(a.width), h: n(a.height) }; }, [sel, cadre]); };
+/** La place de chaque mot d'un texte, dans l'ordre : nom-m1, nom-m2… */
+const mots = async (p, nom, sel, cadre) => Object.assign(boites, await p.evaluate(([s, c, nm]) => { const e = document.querySelector(s), b = document.querySelector(c).getBoundingClientRect(), R = {}; let i = 0; const w = document.createTreeWalker(e, 4); for (let t; (t = w.nextNode());) for (const m of t.data.matchAll(/\S+(?:\s[:;?!€])?/g)) { const r = document.createRange(); r.setStart(t, m.index); r.setEnd(t, m.index + m[0].length); const q = r.getBoundingClientRect(), n = (v) => Math.round(v * 100) / 100; R[`${nm}-m${++i}`] = { x: n(q.x - b.x), y: n(q.y - b.y), l: n(q.width), h: n(q.height) }; } return R; }, [sel, cadre, nom]));
+/** Ne laisse voir que les lettres d'un élément, sur fond transparent. */
+const texte = (p, sel) => p.evaluate((s) => { const st = document.createElement("style"); st.textContent = `body,body *{visibility:hidden!important} ${s}{visibility:visible!important;background:transparent!important;border-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important;color:#fff!important}`; document.head.append(st); }, sel);
 const SCI = (p) => p.evaluate(() => { [...document.querySelectorAll(".sb-sidebar .sb-nav span")].filter((e) => e.textContent === "Jura Services").forEach((e) => { e.textContent = "SCI des Quais"; }); });
 
 const FAIT = {
@@ -78,6 +85,28 @@ const FAIT = {
   /** Les autres fenêtres de l'accueil, telles quelles, pour les autres films. */
   async demande(nav) { const p = await ouvre(nav, 3); await p.evaluate(() => { [...document.querySelectorAll(".platform-app")].find((e) => e.textContent.includes("Demande client")).id = "ec"; }); await isole(p, "#ec"); await prend(p, "demande", "#ec"); },
   async paiements(nav) { const p = await ouvre(nav, 3); await p.evaluate(() => { [...document.querySelectorAll(".platform-app")].find((e) => e.textContent.includes("Paiements à venir")).id = "ec"; }); await isole(p, "#ec"); await prend(p, "paiements", "#ec"); },
+  /** Film 4. La fiche telle qu'elle est, mais son résumé n'est pas encore écrit ; puis le texte seul, et la place de chaque mot et des deux dates de « À venir ». */
+  async resume(nav) {
+    const p = await ouvre(nav, 3), A = ".sb-app", P = ".sb-record-summary p"; await SCI(p); await isole(p, A);
+    await mots(p, "resume", P, A); await p.evaluate((s) => { document.querySelector(s).style.color = "transparent"; }, P); await prend(p, "resume-cadre", P, A); await cache(p, P); await prend(p, "resume-vide", A); await cache(p, P, false);
+    for (const k of [1, 2]) await boite(p, "resume-date" + k, `.sb-upcoming li:nth-child(${k})`, A);
+    await boite(p, "resume-lu0", ".sb-doc", A); for (let k = 1; k <= 5; k++) await boite(p, "resume-lu" + k, `.sb-timeline li:nth-child(${k}) > div`, A);
+    await texte(p, P); await prend(p, "resume-texte", P, A);
+  },
+  /** Film 4. La demande d'Anne-Marie Roux : l'agenda de Rémi libre, l'installation posée sur trois jours, la réponse rédigée, puis envoyée. */
+  async installation(nav) {
+    const p = await ouvre(nav, 3), A = "#ec", P = "#ec .platform-leave-note p", R = "#ec .platform-calendar-row:nth-of-type(4)";
+    await p.evaluate(() => { const e = [...document.querySelectorAll(".platform-app")].find((x) => x.textContent.includes("Demande client")); e.id = "ec"; const T = (x, t) => { [...x.childNodes].filter((y) => y.nodeType === 3 && y.textContent.trim()).forEach((y, k) => { y.textContent = k ? "" : t; }); };
+      const q = e.querySelector(".platform-requester"); q.querySelector("img").removeAttribute("srcset"); q.querySelector("img").src = "/accueil-sx/avatar-ar.svg"; T(q.lastElementChild, "Anne-Marie Roux");
+      const l = [...e.querySelectorAll(".platform-calendar-row")].find((x) => x.textContent.includes("Maya")); l.id = "rl"; l.querySelector("img").removeAttribute("srcset"); l.querySelector("img").src = "/accueil-sx/avatar-rl.svg"; T(l.querySelector("strong"), "Rémi"); T(l.querySelector(".platform-leave-bar"), "Installation · 3 jours");
+      e.querySelector(".platform-leave-note p").textContent = "Installation du 1er au 3 décembre : l'agenda de Rémi est libre, et 3 personnes sur 4 restent disponibles."; });
+    await p.waitForTimeout(500); await isole(p, A); await prend(p, "installation-bloc", "#rl .platform-leave-span", A); await mots(p, "installation", P, A);
+    for (const k of [1, 2]) await prend(p, "installation-e" + k, `#ec .platform-leave-note .platform-status:nth-child(${k})`, A);
+    await prend(p, "installation-bouton", "#ec .platform-decision > button:last-of-type", A);
+    const B = "#ec .platform-decision > button:last-of-type"; await p.evaluate((s) => { const b = document.querySelector(s); b.style.width = b.getBoundingClientRect().width + "px"; Object.assign(b.style, { whiteSpace: "nowrap", paddingLeft: 0, paddingRight: 0, justifyContent: "center" }); [...b.childNodes].filter((y) => y.nodeType === 3 && y.textContent.trim())[0].textContent = "Réponse envoyée"; }, B); await prend(p, "installation-envoyee", B, A);
+    await p.evaluate((s) => { const b = document.querySelector(s); [...b.childNodes].filter((y) => y.nodeType === 3 && y.textContent.trim())[0].textContent = "Valider la réponse"; b.removeAttribute("style"); const l = document.querySelector("#rl"), x = l.querySelector(".platform-leave-span"), c = l.querySelector(".platform-available").parentElement; for (let k = 0; k < 3; k++) x.before(c.cloneNode(true)); x.remove(); document.querySelector("#ec .platform-leave-note p").style.color = "transparent"; document.querySelectorAll("#ec .platform-leave-note .platform-status").forEach((e) => { e.style.opacity = 0; }); }, B);
+    const N = "#ec .platform-leave-note"; await prend(p, "installation-cadre", N, A); await cache(p, N); await prend(p, "installation-vide", A); await cache(p, N, false); await texte(p, P); await prend(p, "installation-texte", P, A);
+  },
   async tresorerie(nav) { const p = await ouvre(nav, 3), s = '[data-slot="chart-card"]:has([data-slot="budget-flow-chart-plot"])'; await isole(p, s); await prend(p, "tresorerie", s); },
 };
 (async () => {
