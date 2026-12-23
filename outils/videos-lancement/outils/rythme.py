@@ -18,6 +18,8 @@ for i in range(len(b) + 1):
     else:
         if k >= 2: arrets.append(((i - k) / 10, k / 10))
         k = 0
+# le film finit posé : son dernier arrêt a droit à une seconde et demie
+if arrets and arrets[-1][0] + arrets[-1][1] >= len(b) / 10 - 0.05 and arrets[-1][1] <= 1.5: arrets.pop()
 fond = np.array([np.median(np.concatenate([v[:4].reshape(-1, 3), v[-4:].reshape(-1, 3), v[:, :4].reshape(-1, 3), v[:, -4:].reshape(-1, 3)]), 0) for v in V])
 M = np.abs(V - fond[:, None, None, :]).max(3) > 12
 def boite(m):
