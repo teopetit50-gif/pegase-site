@@ -1,6 +1,7 @@
 /* GÉNÉRÉ par outils/en/traduire.mjs depuis app/tarifs/page.tsx — ne pas éditer :
    changer la page française ou outils/en/fr-en.json, puis relancer. */
 import type { Metadata } from "next";
+import { metaPage } from "@/lib/seo";
 import PageShell from "@/components/en/PageShell";
 import Cadre from "@/components/charte/Cadre";
 import Section from "@/components/charte/Section";
@@ -12,7 +13,7 @@ import Parcours from "@/components/en/tarifs/Parcours";
 import FaqCartes from "@/components/en/tarifs/FaqCartes";
 import Bouton from "@/components/charte/Bouton";
 import { AppelPhoto } from "@/components/charte/Photo";
-import { APPEL, BOUTON, COMPRIS, META, RESERVER } from "@/components/en/tarifs/textes";
+import { APPEL, BOUTON, COMPRIS, RESERVER } from "@/components/en/tarifs/textes";
 import "@/app/tarifs/tarifs.css";
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -45,11 +46,13 @@ import "@/app/tarifs/tarifs.css";
    monde) restent pour /tarifs/site et /contact.
    ══════════════════════════════════════════════════════════════════════ */
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/en/tarifs" },
-  title: `${META.titre} | Omega.AI`,
-  description: META.description,
-};
+export const metadata: Metadata = metaPage({
+  chemin: "/en/tarifs",
+  titre: "Pricing: one flat fee per company, fixed-price setup",
+  description:
+    "One flat monthly fee per company, unlimited users, and setup at a fixed price. The amount is written in your proposal, before you sign.",
+  court: true,
+});
 
 export default function TarifsPage() {
   return (

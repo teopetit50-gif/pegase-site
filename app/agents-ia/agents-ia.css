@@ -1,0 +1,79 @@
+/* ══════════════════════════════════════════════════════════════════════
+   /agents-ia (23/12/2026) — ce que la charte n'a pas. Tout le reste vient
+   de components/charte. Le bleu d'Omega à deux endroits : derrière l'écran
+   du héros et sur les chiffres des trois étapes. Préfixe `ag-`.
+   ══════════════════════════════════════════════════════════════════════ */
+.charte .ag-scene {
+  padding: clamp(12px, 3vw, 48px) clamp(8px, 4vw, 64px);
+  border-color: var(--omega-bleu-bord);
+  background: var(--omega-lueur-pale);
+}
+.charte .ag-scene img { display: block; width: 100%; max-width: 860px; height: auto; }
+
+.charte .ag-lien { text-decoration: underline; text-underline-offset: 3px; }
+.charte .ag-note {
+  max-width: 720px;
+  margin-top: 36px;
+  color: #55574f;
+  font-size: 16px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.charte .ag h3 {
+  color: var(--ch-encre-section);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.charte .ag li > p {
+  margin-top: 8px;
+  color: #55574f;
+  font-size: 16px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+/* ── l'exemple : le déroulé à gauche, son écran à droite ── */
+.charte .ag-exemple {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 32px 64px;
+  align-items: center;
+}
+.charte .ag-exemple img { display: block; width: 100%; height: auto; }
+.charte .ag-exemple li { padding: 20px 0; border-top: 1px solid var(--ch-filet); }
+.charte .ag-exemple li:first-child { padding-top: 0; border-top: 0; }
+.charte .ag-exemple li:last-child { padding-bottom: 0; }
+
+/* ── ce qu'il ne fait pas : trois colonnes à filet ── */
+.charte .ag-limites {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.charte .ag-limites li { padding: 0 32px; border-left: 1px solid var(--ch-filet); }
+.charte .ag-limites li:first-child { padding-left: 0; border-left: 0; }
+
+/* ── par quoi commencer : le chiffre en grand ── */
+.charte .ag-etapes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 48px;
+}
+.charte .ag-etapes span {
+  display: block;
+  margin-bottom: 20px;
+  color: var(--omega-bleu-texte);
+  font-size: 44px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+@media (max-width: 1000px) {
+  .charte .ag-exemple { grid-template-columns: minmax(0, 1fr); }
+  .charte .ag-limites,
+  .charte .ag-etapes { grid-template-columns: minmax(0, 1fr); }
+  .charte .ag-limites li { padding: 20px 0; border-top: 1px solid var(--ch-filet); border-left: 0; }
+  .charte .ag-limites li:first-child { padding-top: 0; border-top: 0; }
+  .charte .ag-limites li:last-child { padding-bottom: 0; }
+  .charte .ag-etapes span { margin-bottom: 12px; font-size: 34px; }
+}

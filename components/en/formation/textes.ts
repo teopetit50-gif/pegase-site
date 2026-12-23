@@ -69,7 +69,6 @@ export type Geste = { id: string; titre: string };
 export type Role = { id: string; nom: string; texte: string; gestes: Geste[] };
 
 export const META = {
-  titre: "Your team trained on video, role by role",
   description:
     "We install Omega, then each person gets the videos for their job and practises on your real files. Nothing reaches your customers until your team is ready.",
 };

@@ -1,6 +1,10 @@
 /* GÉNÉRÉ par outils/en/traduire.mjs depuis app/page.tsx — ne pas éditer :
    changer la page française ou outils/en/fr-en.json, puis relancer. */
 import type { Metadata } from "next";
+import { metaPage } from "@/lib/seo";
+import DonneesStructurees from "@/components/seo/DonneesStructurees";
+import { PHRASE } from "@/lib/en/identite";
+import { SITE_URL } from "@/lib/en/site";
 import { googleSansAccueil } from "@/app/_polices/google-sans-accueil";
 import "@/components/accueil-sx/sx.css";
 import SxNav from "@/components/en/accueil-sx/gen/SxNav";
@@ -42,18 +46,12 @@ import SxComportements from "@/components/en/accueil-sx/SxComportements";
    reste dans l'historique git : commit e984ba60, app/page.tsx.
    ══════════════════════════════════════════════════════════════════════ */
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/en" },
-  /* 10/12 (Teo) — Omega est un ERX, partout sur le site : « ERP » ne
-     désigne plus que le logiciel actuel du client, ou sert à expliquer la
-     différence (FAQ). 26/11 (Teo) — on gardait le terme ERP ; textes calqués sur la façon
-     d'écrire des ERP IA américains (Light, Campfire, Rillet) et de Dust :
-     titre = la catégorie et le gain, sous-titre = ce qu'on remplace, qui
-     travaille, qui valide. Correspondances : outils/sx/refonte-erx.json. */
-  title: "Omega.AI | The software that does the work",
+export const metadata: Metadata = metaPage({
+  chemin: "/en",
+  titre: "Business management software with AI agents",
   description:
-    "Omega brings together your sales, purchasing, stock, banking and accounting. Agents do the recurring work in it. We install it at your company. A one-hour call, on us.",
-};
+    "Omega brings sales, purchasing, stock, banking and accounting together. AI agents prepare follow-ups, data entry and replies. You approve.",
+});
 
 export default function Home() {
   return (
@@ -61,6 +59,40 @@ export default function Home() {
        police Google Sans. `flex flex-col min-h-full` reprend le <body> de
        la référence, dont l'enveloppe et le pied sont les deux enfants. */
     <div className={`sx flex min-h-full flex-col ${googleSansAccueil.variable}`}>
+      {/* 23/12/2026 — qui est Omega et ce qu'est le logiciel, pour Google et
+          les IA : rien ici que la page ne dise déjà. */}
+      <DonneesStructurees
+        donnees={{
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": `${SITE_URL}/#organisation`,
+              name: "Omega",
+              alternateName: ["Omega ERX", "Omega.AI"],
+              url: SITE_URL,
+              logo: `${SITE_URL}/icones/omega-apple.png`,
+              description: PHRASE,
+              areaServed: ["Guadeloupe", "Martinique", "France", "Europe"],
+            },
+            {
+              "@type": "WebSite",
+              "@id": `${SITE_URL}/#site`,
+              name: "Omega",
+              alternateName: ["Omega ERX", "Omega.AI"],
+              url: SITE_URL,
+              publisher: { "@id": `${SITE_URL}/#organisation` },
+            },
+            {
+              "@type": "SoftwareApplication",
+              name: "Omega",
+              applicationCategory: "BusinessApplication",
+              operatingSystem: "Web",
+              description: PHRASE,
+              publisher: { "@id": `${SITE_URL}/#organisation` },
+            },
+          ],
+        }}
+      />
       <div className="relative isolate bg-[#ffffff]">
         <SxNav />
         <SxFilets />

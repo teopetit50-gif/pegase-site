@@ -1,6 +1,7 @@
 /* GÉNÉRÉ par outils/en/traduire.mjs depuis app/offres/factures-fournisseurs/page.tsx — ne pas éditer :
    changer la page française ou outils/en/fr-en.json, puis relancer. */
 import type { Metadata } from "next";
+import { metaPage } from "@/lib/seo";
 import PageShell from "@/components/en/PageShell";
 import Fond from "@/components/produits/factures/Fond";
 import Apparition from "@/components/produits/factures/Apparition";
@@ -90,12 +91,12 @@ import "@/app/offres/factures-fournisseurs/factures.css";
    site source, ramenée sous les ~160 caractères que Google affiche (la
    phrase « Un système Omega » finale saute : sur omegaai.fr elle ne dit
    plus rien). */
-export const metadata: Metadata = {
-  alternates: { canonical: "/en/offres/factures-fournisseurs" },
-  title: "Supplier invoices · no more re-keying | Omega.AI",
+export const metadata: Metadata = metaPage({
+  chemin: "/en/offres/factures-fournisseurs",
+  titre: "Automated supplier invoice entry",
   description:
-    "Every supplier invoice is read whatever its format, its amounts cross-checked, the document filed and sent to your accounting. An Omega agent.",
-};
+    "An AI agent reads every supplier invoice, checks its amounts, files it and passes it to accounting. No more re-keying.",
+});
 
 /* Cadre de section relevé sur la référence : max-w-[1400px] mx-auto
    px-[15px] lg:px-14 — puis un décalage de mx-5 sur les contenus à

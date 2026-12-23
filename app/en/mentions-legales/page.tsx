@@ -1,6 +1,7 @@
 /* GÉNÉRÉ par outils/en/traduire.mjs depuis app/mentions-legales/page.tsx — ne pas éditer :
    changer la page française ou outils/en/fr-en.json, puis relancer. */
 import type { Metadata } from "next";
+import { langues } from "@/lib/seo";
 import PageShell from "@/components/en/PageShell";
 import Cadre from "@/components/charte/Cadre";
 import PageLegale, { type SectionLegale } from "@/components/en/legal/PageLegale";
@@ -40,7 +41,7 @@ import { titreSite } from "@/components/en/espace2/portail";
    ══════════════════════════════════════════════════════════════════════ */
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/en/mentions-legales" },
+  alternates: langues("/en/mentions-legales"),
   title: titreSite("Legal notice"),
   description:
     "Legal notice for omegaai.fr: publisher, publication director, hosting, personal data, intellectual property.",

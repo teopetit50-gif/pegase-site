@@ -46,12 +46,6 @@ export const CONTACT = {
   sousTraitance: "/en/sous-traitance-donnees",
 };
 
-export const META = {
-  titre: "Keep your software, or replace it",
-  description:
-    "Omega installs alongside your business software, or replaces it. Either way, the agents handle the follow-ups, the morning spreadsheet and document filing.",
-};
-
 export const HERO = {
   annonce: "One call, both paths on the table",
   titre: "Keep your software, or replace it.",

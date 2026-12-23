@@ -137,6 +137,10 @@ const nextConfig: NextConfig = {
          retirée. Les navigateurs qui ont mémorisé le 308 le gardent un
          temps ; une visite en navigation privée le confirme. */
       { source: "/audit", destination: "/reserver-un-audit", permanent: true },
+      /* 23/12/2026 — deux pages parlaient du sur-mesure et se disputaient la
+         même recherche. /sur-mesure (12/12) reste, l'ancienne y mène. Son
+         code reste dans app/offres/sur-mesure. */
+      { source: "/offres/sur-mesure", destination: "/sur-mesure", permanent: true },
       /* 23/12/2026 — Teo : « ces pages-là, on les propose plus sur le site,
          elles doivent être inaccessibles », puis « Oui, ferme tout ». Les
          logiciels métier (Daliro, Tamila, Lorani, Tavaro, Tiroma, Ostelo,

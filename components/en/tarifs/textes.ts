@@ -34,12 +34,6 @@
 export const RESERVER = "/en/reserver-un-audit";
 export const BOUTON = "Book a call";
 
-export const META = {
-  titre: "Pricing",
-  description:
-    "One flat fee for your whole team and a fixed-price installation. The amount depends on your volumes, and you get it in writing before you sign.",
-};
-
 /* ── 1 · Les deux cartes de prix (AetherFlow · pricing) ── */
 export const HEROS = {
   pastille: "Pricing",

@@ -1,6 +1,7 @@
 /* GÉNÉRÉ par outils/en/traduire.mjs depuis app/blog/page.tsx — ne pas éditer :
    changer la page française ou outils/en/fr-en.json, puis relancer. */
 import type { Metadata } from "next";
+import { metaPage } from "@/lib/seo";
 import PageShell from "@/components/en/PageShell";
 import Cadre from "@/components/charte/Cadre";
 import Section from "@/components/charte/Section";
@@ -10,12 +11,12 @@ import { BlogCta } from "@/components/en/blog/BlogKit";
 import CartesArticles from "@/components/en/blog/CartesArticles";
 import { POSTS } from "@/lib/en/content";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/en/blog" },
-  title: "Blog | Omega.AI",
+export const metadata: Metadata = metaPage({
+  chemin: "/en/blog",
+  titre: "Business management and AI: the blog",
   description:
-    "E-invoicing compliance, funding, GDPR and customer data, unpaid invoices and cash flow: Omega.AI's analysis for business owners.",
-};
+    "Overdue invoices, e-invoicing, AI agents, customer data: short articles for business owners, written by the Omega team.",
+});
 
 /* ══════════════════════════════════════════════════════════════════════
    /blog — liste (30/07/2026)

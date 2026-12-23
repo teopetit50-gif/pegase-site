@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { NOM_SITE, titreSite } from "@/components/espace2/portail";
+import { metaPage } from "@/lib/seo";
 import PageShell from "@/components/PageShell";
 import Voisines from "@/components/idees/Voisines";
 import Image from "next/image";
@@ -8,13 +8,16 @@ import Cadre from "@/components/charte/Cadre";
 import Section from "@/components/charte/Section";
 import EnTeteSection from "@/components/charte/EnTeteSection";
 import Bouton from "@/components/charte/Bouton";
+import Tableau from "@/components/charte/Tableau";
+import Faq from "@/components/charte/Faq";
+import DonneesStructurees from "@/components/seo/DonneesStructurees";
 import { Scene } from "@/components/charte/Cartes";
 import Schema from "@/components/schema/Schema";
 import { Colonnes, SceneHeros } from "@/components/erx/Charte";
 import Survol from "@/components/erx/Survol";
 import Carrousel from "@/components/erx/Carrousel";
 import Accordeon from "@/components/erx/Accordeon";
-import { ACCORDEON, AUDIT, CARROUSEL, ENONCE_0, ENONCE_1, ENONCE_2, HEROS, SCHEMA } from "@/components/erx/textes";
+import { ACCORDEON, AUDIT, CARROUSEL, DEFINITION, ENONCE_0, ENONCE_1, ENONCE_2, HEROS, QUESTIONS_ERX, SCHEMA } from "@/components/erx/textes";
 import "./erx.css";
 import "./mobile.css";
 import "./charte.css";
@@ -35,12 +38,14 @@ import "./charte.css";
 
    Les blocs, dans l'ordre :
     1  le héros          le verre animé, le texte, deux écrans     Heros
+    1a la définition     ce qu'est un ERX, le tableau (23/12)      Tableau
     1b le constat        trois paragraphes                         Enonce
     2  le principe       trois paragraphes, un écran               Enonce
     2b le schéma         avec un ERP / avec un ERX                 Demonstration
     3  le survol         quatre scènes, l'écran de la scène        Survol
     4  le carrousel      huit situations types                     Carrousel
     5  l'accordéon       quatre garanties, l'écran de l'ouverte    Accordeon
+    5b les questions     trois questions repliées (23/12)          Faq
     6  le commencement   l'audit, deux boutons                     Enonce
    puis « Pour aller plus loin » (components/idees/Voisines), hors de la
    portée, à la place du « Se combine avec » des pages métier.
@@ -51,25 +56,12 @@ import "./charte.css";
    omegaai.fr).
    ══════════════════════════════════════════════════════════════════════ */
 
-const TITRE = "Un ERP range. Un ERX exécute.";
-const DESCRIPTION =
-  "Votre logiciel tient vos clients, vos factures et votre stock. Omega fait en plus le travail qui revient : relances, saisies, classement. Nous l'installons chez vous et le suivons chaque mois.";
-
-export const metadata: Metadata = {
-  title: titreSite(TITRE),
-  description: DESCRIPTION,
-  alternates: { canonical: "/erx" },
-  openGraph: {
-    type: "website",
-    locale: "fr_FR",
-    siteName: NOM_SITE,
-    title: TITRE,
-    description: DESCRIPTION,
-    url: "/erx",
-    images: ["/opengraph-image"],
-  },
-  twitter: { card: "summary_large_image", title: TITRE, description: DESCRIPTION },
-};
+export const metadata: Metadata = metaPage({
+  chemin: "/erx",
+  titre: "ERX : définition et différence avec un ERP",
+  description:
+    "Un ERX est un logiciel de gestion qui fait une partie du travail, là où un ERP l'enregistre. Définition, tableau comparatif et exemples.",
+});
 
 /* 19/12/2026 — la présentation d'Omega : cadre hachuré, sections à filet,
    en-têtes de la charte (pastille, titre en deux tons). Les blocs gardent
@@ -87,6 +79,14 @@ export default function PageErx() {
   const [c2, c2b] = SCHEMA.titre.split("\n");
   return (
     <PageShell>
+      <DonneesStructurees
+        donnees={{
+          "@type": "DefinedTerm",
+          name: "ERX",
+          alternateName: "Enterprise Resource Execution",
+          description: `${DEFINITION.texte} ${DEFINITION.origine}`,
+        }}
+      />
       <Cadre>
         <div className="offres p-erx erx-charte">
           <Section>
@@ -104,6 +104,29 @@ export default function PageErx() {
               }
             />
             <SceneHeros />
+          </Section>
+
+          {/* 23/12/2026 — la définition, sous le premier écran */}
+          <Section id="definition">
+            <EnTeteSection
+              pastille={DEFINITION.pastille}
+              titre={DEFINITION.titre}
+              chapo={<time dateTime={DEFINITION.maj.iso}>{DEFINITION.maj.texte}</time>}
+            />
+            <div className="ch-contenu">
+              <div className="erx-definition">
+                <p>
+                  <dfn>{DEFINITION.texte}</dfn>
+                </p>
+                <p>{DEFINITION.origine}</p>
+              </div>
+              <Tableau
+                legende={DEFINITION.tableau.legende}
+                colonnes={DEFINITION.tableau.colonnes}
+                lignes={DEFINITION.tableau.lignes.map((l) => ({ cle: l[0], cases: l }))}
+                accent={2}
+              />
+            </div>
           </Section>
 
           <Section>
@@ -156,6 +179,13 @@ export default function PageErx() {
             <EnTeteSection pastille="Garanties" titre={`${ACCORDEON.titre}.`} />
             <div className="ch-contenu"><Accordeon sansTitre /></div>
           </Section>
+
+          <Faq
+            pastille={QUESTIONS_ERX.pastille}
+            titre={QUESTIONS_ERX.titre}
+            suite={QUESTIONS_ERX.suite}
+            questions={QUESTIONS_ERX.liste}
+          />
 
           <Section>
             <EnTeteSection

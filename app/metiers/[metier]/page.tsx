@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { metaPage } from "@/lib/seo";
 import PageMetiers from "@/components/metiers/PageMetiers";
 import { METIERS, trouverMetier } from "@/components/metiers/textes";
 import "@/components/accueil-sx/sx.css";
@@ -15,11 +16,12 @@ export async function generateMetadata({ params }: { params: Promise<{ metier: s
   const { metier } = await params;
   const m = trouverMetier(metier);
   if (!m) return {};
-  return {
-    title: `${m.titre} | Omega.AI`,
-    description: `${m.texte} ${[m.enPlus.a.titre, m.enPlus.b.titre, m.enPlus.c.titre, m.enPlus.d.titre].join(", ")}.`,
-    alternates: { canonical: `/metiers/${m.slug}` },
-  };
+  return metaPage({
+    chemin: `/metiers/${m.slug}`,
+    titre: m.seo.titre,
+    court: m.seo.court,
+    description: m.seo.resume,
+  });
 }
 
 export default async function MetierPage({ params }: { params: Promise<{ metier: string }> }) {

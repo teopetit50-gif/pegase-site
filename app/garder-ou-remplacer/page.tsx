@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { NOM_SITE } from "@/components/espace2/portail";
+import { metaPage } from "@/lib/seo";
 import PageShell from "@/components/PageShell";
 import Voisines from "@/components/idees/Voisines";
 import Heros from "@/components/garder/Heros";
@@ -14,7 +14,6 @@ import Comparer from "@/components/garder/Comparer";
 import Donnees from "@/components/garder/Donnees";
 import Outils from "@/components/garder/Outils";
 import Questions from "@/components/garder/Questions";
-import { META } from "@/components/garder/textes";
 import "./garder.css";
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -63,21 +62,12 @@ import "./garder.css";
    photo viennent de public/photos.
    ══════════════════════════════════════════════════════════════════════ */
 
-export const metadata: Metadata = {
-  title: `${META.titre} | ${NOM_SITE}`,
-  description: META.description,
-  alternates: { canonical: "/garder-ou-remplacer" },
-  openGraph: {
-    type: "website",
-    locale: "fr_FR",
-    siteName: NOM_SITE,
-    title: META.titre,
-    description: META.description,
-    url: "/garder-ou-remplacer",
-    images: ["/opengraph-image"],
-  },
-  twitter: { card: "summary_large_image", title: META.titre, description: META.description },
-};
+export const metadata: Metadata = metaPage({
+  chemin: "/garder-ou-remplacer",
+  titre: "Changer d'ERP ou le garder : comment choisir",
+  description:
+    "Faut-il changer d'ERP ou garder le vôtre ? Ce qui change dans chaque cas, ce que deviennent vos données et par quoi commencer.",
+});
 
 export default function PageGarderOuRemplacer() {
   return (

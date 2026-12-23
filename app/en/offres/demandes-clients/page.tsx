@@ -1,6 +1,7 @@
 /* GÉNÉRÉ par outils/en/traduire.mjs depuis app/offres/demandes-clients/page.tsx — ne pas éditer :
    changer la page française ou outils/en/fr-en.json, puis relancer. */
 import type { Metadata } from "next";
+import { metaPage } from "@/lib/seo";
 import PageShell from "@/components/en/PageShell";
 import { Apport } from "@/components/en/produits/accueil/Apport";
 import { Bandeau } from "@/components/en/produits/accueil/Bandeau";
@@ -61,18 +62,12 @@ import "@/app/offres/demandes-clients/accueil.css";
       qui est ici.
    ══════════════════════════════════════════════════════════════════════ */
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/en/offres/demandes-clients" },
-  title: "Customer requests and reviews | Omega.AI",
-  /* 11/09 — la description reprenait le titre principal, qui est une
-     accroche : il travaille au-dessus du pli, le contexte déjà posé par
-     la page. Une description de référencement travaille sans contexte,
-     dans une liste de résultats — elle doit donc nommer l'objet. Même
-     règle que `fiche.meta` pour les pages de paquet, et même signature
-     de fin que les trois autres pages produit. */
+export const metadata: Metadata = metaPage({
+  chemin: "/en/offres/demandes-clients",
+  titre: "Answer customer requests with an AI agent",
   description:
-    "Requests received by email and WhatsApp get an answer at any hour, drawn from what your company actually knows. An Omega agent.",
-};
+    "An AI agent reads requests received by email and WhatsApp and prepares the reply, at any hour, with what your company actually knows.",
+});
 
 export default function Page() {
   return (

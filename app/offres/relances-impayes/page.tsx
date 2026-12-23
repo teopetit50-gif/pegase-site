@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metaPage } from "@/lib/seo";
 import PageShell from "@/components/PageShell";
 import { Heros } from "@/components/produits/relances/Heros";
 import { Bandeau } from "@/components/produits/relances/Bandeau";
@@ -62,31 +63,12 @@ import "./relances.css";
    framer-motion). L'inclure aurait chargé GSAP et ScrollTrigger pour rien.
    ══════════════════════════════════════════════════════════════════════ */
 
-const TITRE = "Relances · chaque facture échue a sa relance";
-const DESCRIPTION =
-  "Chaque matin, l'agent relance vos devis et vos factures en votre nom, selon le retard et l'historique de chaque client. Un agent d'Omega.";
-
-export const metadata: Metadata = {
-  title: `${TITRE} | Omega.AI`,
-  description: DESCRIPTION,
-  alternates: { canonical: "/offres/relances-impayes" },
-  openGraph: {
-    type: "website",
-    locale: "fr_FR",
-    siteName: "Omega.AI",
-    title: TITRE,
-    description: DESCRIPTION,
-    url: "/offres/relances-impayes",
-    /* 15/09 — SANS CETTE LIGNE, LA PAGE PART SANS VISUEL. Déclarer un bloc
-       openGraph remplace celui que Next déduit, image comprise : cette page
-       était la seule des quatre à en déclarer un, et donc la seule à perdre
-       l'image de app/opengraph-image.tsx. Partagée sur LinkedIn ou WhatsApp,
-       elle sortait en texte nu quand ses trois sœurs sortaient illustrées.
-       À reproduire sur toute page qui ouvrira un bloc openGraph à elle. */
-    images: ["/opengraph-image"],
-  },
-  twitter: { card: "summary_large_image", title: TITRE, description: DESCRIPTION },
-};
+export const metadata: Metadata = metaPage({
+  chemin: "/offres/relances-impayes",
+  titre: "Relance automatique des factures impayées",
+  description:
+    "Chaque matin, un agent IA prépare la relance de chaque facture échue, selon le retard et l'historique du client. Vous validez, elle part.",
+});
 
 export default function RelancesImpayesPage() {
   return (

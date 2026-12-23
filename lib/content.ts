@@ -240,6 +240,8 @@ export type Post = {
   initials: string;
   author: string;
   date: string;
+  /** la même date pour les machines (balise time, plan du site) */
+  iso: string;
   cat: string;
   title: string;
   excerpt: string;
@@ -262,8 +264,9 @@ export const POSTS: Post[] = [
   {
     slug: "facturation-electronique-2026",
     initials: "PB",
-    author: "Pôle conformité",
+    author: "L'équipe Omega",
     date: "1 sept. 2026",
+    iso: "2026-09-01",
     cat: "Conformité",
     cover: "/photos/billd.jpg",
     title: "Facturation électronique\u00a0: ce qui change au 1ᵉʳ septembre 2026",
@@ -297,8 +300,9 @@ export const POSTS: Post[] = [
   {
     slug: "anciens-clients",
     initials: "PM",
-    author: "Pôle agents",
+    author: "L'équipe Omega",
     date: "3 août 2026",
+    iso: "2026-08-03",
     cat: "Agents",
     cover: "/photos/payd-comptoir.jpg",
     title: "Vos anciens clients sont votre meilleure publicité",
@@ -332,8 +336,9 @@ export const POSTS: Post[] = [
   {
     slug: "devis-sans-relance",
     initials: "PM",
-    author: "Pôle agents",
+    author: "L'équipe Omega",
     date: "3 août 2026",
+    iso: "2026-08-03",
     cat: "Agents",
     cover: "/photos/document-administratif.jpg",
     title: "Les devis qu'on ne relance jamais",
@@ -367,8 +372,9 @@ export const POSTS: Post[] = [
   {
     slug: "repondre-en-premier",
     initials: "PM",
-    author: "Pôle agents",
+    author: "L'équipe Omega",
     date: "2 août 2026",
+    iso: "2026-08-02",
     cat: "Agents",
     cover: "/photos/answr-phone.jpg",
     title: "Le premier qui répond décroche le client",
@@ -406,8 +412,9 @@ export const POSTS: Post[] = [
   {
     slug: "cheque-tic-financement",
     initials: "PF",
-    author: "Pôle financement",
+    author: "L'équipe Omega",
     date: "15 juil. 2026",
+    iso: "2026-07-15",
     cat: "Financement",
     cover: "/photos/paiement-terminal.jpg",
     title: "Chèque TIC\u00a0: ce que la Région peut financer",
@@ -437,8 +444,9 @@ export const POSTS: Post[] = [
   {
     slug: "rgpd-donnees-locales",
     initials: "PD",
-    author: "Pôle données",
+    author: "L'équipe Omega",
     date: "2 juin 2026",
+    iso: "2026-06-02",
     cat: "Données",
     cover: "/photos/processeur.jpg",
     title: "RGPD : où sont hébergées vos données chez Omega.AI",
@@ -469,8 +477,9 @@ export const POSTS: Post[] = [
   {
     slug: "impayes-cout-attendre",
     initials: "PC",
-    author: "Pôle cash",
+    author: "L'équipe Omega",
     date: "12 mai 2026",
+    iso: "2026-05-12",
     cat: "Cash",
     cover: "/photos/payd.jpg",
     title: "Le vrai coût d'attendre un paiement",

@@ -1,7 +1,7 @@
 /* GÉNÉRÉ par outils/en/traduire.mjs depuis app/formation/page.tsx — ne pas éditer :
    changer la page française ou outils/en/fr-en.json, puis relancer. */
 import type { Metadata } from "next";
-import { NOM_SITE, titreSite } from "@/components/en/espace2/portail";
+import { metaPage } from "@/lib/seo";
 import PageShell from "@/components/en/PageShell";
 import Cadre from "@/components/charte/Cadre";
 import Section from "@/components/charte/Section";
@@ -11,7 +11,7 @@ import Bouton from "@/components/charte/Bouton";
 import { Scene } from "@/components/charte/Cartes";
 import { PremierReflexe, Raisons, SixEtapes } from "@/components/en/formation/Sections";
 import { Film, Programme } from "@/components/en/formation/Videos";
-import { APPEL, CHEMIN, ETAPES, HEROS, META, NOM, POURQUOI, REFLEXE, RESERVER, VIDEOS } from "@/components/en/formation/textes";
+import { APPEL, ETAPES, HEROS, META, NOM, POURQUOI, REFLEXE, RESERVER, VIDEOS } from "@/components/en/formation/textes";
 import "@/app/formation/formation.css";
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -29,21 +29,12 @@ import "@/app/formation/formation.css";
    comme /erx et /il-analyse.
    ══════════════════════════════════════════════════════════════════════ */
 
-export const metadata: Metadata = {
-  title: titreSite(META.titre),
+export const metadata: Metadata = metaPage({
+  chemin: "/en/formation",
+  titre: "Training your team on new software, on video",
   description: META.description,
-  alternates: { canonical: CHEMIN },
-  openGraph: {
-    type: "website",
-    locale: "fr_FR",
-    siteName: NOM_SITE,
-    title: META.titre,
-    description: META.description,
-    url: CHEMIN,
-    images: ["/opengraph-image"],
-  },
-  twitter: { card: "summary_large_image", title: META.titre, description: META.description },
-};
+  court: true,
+});
 
 export default function PageFormation() {
   return (

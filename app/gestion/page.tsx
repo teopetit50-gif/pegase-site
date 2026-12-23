@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import { metaPage } from "@/lib/seo";
 import PageShell from "@/components/PageShell";
 import Cadre from "@/components/charte/Cadre";
 import "@/components/charte/pages/gestion.css";
-import { NOM_SITE } from "@/components/espace2/portail";
 import { geistAccueil, geistMonoAccueil } from "../_polices/geist-accueil";
 import { Bloc, Filet, GRILLE, Hachure } from "@/components/gestion/Trame";
 import { Heros } from "@/components/gestion/Heros";
@@ -14,7 +14,7 @@ import { Mesure } from "@/components/gestion/Mesure";
 import { Offre } from "@/components/gestion/Offre";
 import { Questions } from "@/components/gestion/Questions";
 import { Appel } from "@/components/gestion/Appel";
-import { META, QUESTIONS } from "@/components/gestion/textes";
+import { QUESTIONS } from "@/components/gestion/textes";
 import "./gestion.css";
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -48,21 +48,13 @@ import "./gestion.css";
    vit dans app/layout.tsx, le pied dans PageShell).
    ══════════════════════════════════════════════════════════════════════ */
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/gestion" },
-  title: META.titre,
-  description: META.description,
-  openGraph: {
-    type: "website",
-    locale: "fr_FR",
-    siteName: NOM_SITE,
-    title: META.titre,
-    description: META.description,
-    url: "/gestion",
-    images: ["/opengraph-image"],
-  },
-  twitter: { card: "summary_large_image", title: META.titre, description: META.description },
-};
+export const metadata: Metadata = metaPage({
+  chemin: "/gestion",
+  titre: "Logiciel de gestion PME : ventes, stock, comptabilité",
+  description:
+    "Ventes, achats, stock, banque, comptabilité et documents dans un seul logiciel de gestion pour PME. Des agents IA font les relances et la saisie.",
+  court: true,
+});
 
 export default function PageGestion() {
   return (

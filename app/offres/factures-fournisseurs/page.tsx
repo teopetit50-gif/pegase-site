@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metaPage } from "@/lib/seo";
 import PageShell from "@/components/PageShell";
 import Fond from "@/components/produits/factures/Fond";
 import Apparition from "@/components/produits/factures/Apparition";
@@ -88,12 +89,12 @@ import "./factures.css";
    site source, ramenée sous les ~160 caractères que Google affiche (la
    phrase « Un système Omega » finale saute : sur omegaai.fr elle ne dit
    plus rien). */
-export const metadata: Metadata = {
-  alternates: { canonical: "/offres/factures-fournisseurs" },
-  title: "Factures fournisseurs · plus de ressaisie | Omega.AI",
+export const metadata: Metadata = metaPage({
+  chemin: "/offres/factures-fournisseurs",
+  titre: "Saisie automatique des factures fournisseurs",
   description:
-    "Chaque facture fournisseur est lue quel qu'en soit le format, ses montants recoupés, la pièce classée et transmise à votre comptabilité. Un agent d'Omega.",
-};
+    "Un agent IA lit chaque facture fournisseur, contrôle ses montants, la classe et la transmet à la comptabilité. Plus de ressaisie.",
+});
 
 /* Cadre de section relevé sur la référence : max-w-[1400px] mx-auto
    px-[15px] lg:px-14 — puis un décalage de mx-5 sur les contenus à

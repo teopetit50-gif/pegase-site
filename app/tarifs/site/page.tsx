@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { langues } from "@/lib/seo";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import PageMotion from "@/components/PageMotion";
@@ -111,8 +112,8 @@ import ClotureSite from "@/components/tarifs/site/ClotureSite";
    ══════════════════════════════════════════════════════════════════════ */
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/tarifs/site" },
-  title: "Votre site, connecté à vos systèmes | Omega.AI",
+  alternates: langues("/tarifs/site"),
+  title: "Votre site, connecté à vos systèmes | Omega",
   description:
     `Trois formules de site catalogue, chiffrées à l'audit et payées une fois. La maintenance est comprise avec un abonnement Omega.AI actif. ${MODELES.length} modèles en ligne.`,
 };

@@ -69,12 +69,6 @@ export const AGENTS = "/en/offres";
 
 export type Bouton = { libelle: string; href: string; plein?: boolean };
 
-export const META = {
-  titre: "The ERX: every module, the same data | Omega.AI",
-  description:
-    "Sales, purchasing, stock, banking, accounting and documents in a single ERX, set up for your business. Agents handle the follow-ups, customer replies and invoice entry.",
-};
-
 /* ── le héros ── réf. h1 en deux lignes de 23 et 12 signes ; chapô 157
    signes (4 lignes de 430 px à 1440) ; boutons de 19 et 13 signes. */
 export const HERO = {

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import { metaPage } from "@/lib/seo";
 import type React from "react";
-import { NOM_SITE } from "@/components/espace2/portail";
 import PageShell from "@/components/PageShell";
 import Voisines from "@/components/idees/Voisines";
 import { Hero } from "@/components/sur-mesure/Heros";
@@ -50,28 +50,12 @@ import "./mobile.css";
    source, aucun client ni logiciel du marché nommé.
    ══════════════════════════════════════════════════════════════════════ */
 
-const TITRE = "Sur mesure · votre façon de travailler devient votre logiciel";
-const DESCRIPTION =
-  "Vous décrivez une fois ce que vous refaites à la main : le tableau du matin, l'alerte de stock, la relance des devis. Nous le mettons dans votre logiciel, avec vos règles.";
-
-export const metadata: Metadata = {
-  /* l'onglet porte le nom du site, comme les autres pages d'omegaai.fr */
-  title: `${TITRE} | ${NOM_SITE}`,
-  description: DESCRIPTION,
-  alternates: { canonical: "/sur-mesure" },
-  openGraph: {
-    type: "website",
-    locale: "fr_FR",
-    siteName: NOM_SITE,
-    title: TITRE,
-    description: DESCRIPTION,
-    url: "/sur-mesure",
-    /* Déclarer un bloc openGraph remplace celui que Next déduit, image
-       comprise : sans cette ligne la page partirait sans visuel. */
-    images: ["/opengraph-image"],
-  },
-  twitter: { card: "summary_large_image", title: TITRE, description: DESCRIPTION },
-};
+export const metadata: Metadata = metaPage({
+  chemin: "/sur-mesure",
+  titre: "Logiciel sur mesure pour PME, relié à la gestion",
+  description:
+    "Vous décrivez ce que vous refaites à la main : le tableau du matin, l'alerte de stock, la relance des devis. Nous le construisons dans votre logiciel.",
+});
 
 /* Le contenu est centré section par section par `.msr-conteneur` ; les
    bandes hachurées passent hors conteneur et prennent toute la largeur de

@@ -1,7 +1,8 @@
 /* GÉNÉRÉ par outils/sx/convertir.py — bloc « SxHero ».
    Balisage porté depuis le relevé de la référence, contenu posé par
    outils/sx/textes-fr.json. Pour changer un TEXTE : le dictionnaire, puis
-   régénérer. Ne pas retoucher une classe sans repasser outils/sx/compare.mjs. */
+   régénérer. Ne pas retoucher une classe sans repasser outils/sx/compare.mjs.
+   23/12/2026 : la phrase sous le titre est posée à la main. */
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
@@ -51,7 +52,7 @@ export default function SxHero() {
                   </h1>
                 </div>
                 <p className={"max-w-[680px] px-[14px] ipad:px-0 font-tight text-[14px] leading-[25.5px] tracking-[-0.28px] text-[#121212] opacity-80 ipad:text-[17px] ipad:tracking-[-0.34px]"}>
-                  {"Omega réunit vos ventes, vos achats, votre stock, votre banque et votre comptabilité. Des agents y font le travail qui revient. Nous l'installons chez vous."}
+                  {"Omega est un logiciel de gestion d'entreprise où des agents IA font une partie du travail. Il réunit vos ventes, vos achats, votre stock, votre banque et votre comptabilité. Nous l'installons chez vous."}
                 </p>
                 <div className={"flex flex-wrap items-center justify-center gap-[16px]"}>
                   <Button asChild variant={"link"}>

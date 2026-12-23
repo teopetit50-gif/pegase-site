@@ -1,6 +1,7 @@
 /* GÉNÉRÉ par outils/en/traduire.mjs depuis app/cybersecurite/page.tsx — ne pas éditer :
    changer la page française ou outils/en/fr-en.json, puis relancer. */
 import type { Metadata } from "next";
+import { langues } from "@/lib/seo";
 import { NOM_SITE, titreSite } from "@/components/en/espace2/portail";
 import PageShell from "@/components/en/PageShell";
 import Cadre from "@/components/charte/Cadre";
@@ -43,7 +44,7 @@ import "@/app/cybersecurite/cybersecurite.css";
 export const metadata: Metadata = {
   title: titreSite(META.titre),
   description: META.description,
-  alternates: { canonical: CHEMIN },
+  alternates: langues(CHEMIN),
   openGraph: {
     type: "website",
     locale: "fr_FR",

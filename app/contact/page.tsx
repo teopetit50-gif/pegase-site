@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { langues } from "@/lib/seo";
 import PageShell from "@/components/PageShell";
 import Cadre from "@/components/charte/Cadre";
 import Section from "@/components/charte/Section";
@@ -69,7 +70,7 @@ import "@/components/charte/pages/contact.css";
    ══════════════════════════════════════════════════════════════════════ */
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/contact" },
+  alternates: langues("/contact"),
   title: titreSite("Service client"),
   description:
     "Une question sur votre installation, votre abonnement ou un agent en service ? Écrivez-nous ou appelez-nous.",

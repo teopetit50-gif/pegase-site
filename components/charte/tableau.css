@@ -1,0 +1,79 @@
+/* Le tableau de la charte (23/12/2026) : des filets, pas de boîtes. La
+   colonne `data-accent` porte le bleu pâle du site, au plus une par page. */
+.charte .ch-tab {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  color: var(--ch-encre-section);
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: left;
+}
+.charte .ch-tab th,
+.charte .ch-tab td {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--ch-filet);
+  vertical-align: top;
+  text-wrap: pretty;
+}
+.charte .ch-tab tr > :first-child { padding-left: 0; }
+.charte .ch-tab thead th {
+  padding-block: 0 14px;
+  color: var(--ch-gris);
+  font-size: 14px;
+  font-weight: 400;
+}
+.charte .ch-tab thead th[data-accent] {
+  padding-top: 14px;
+  border-radius: 10px 10px 0 0;
+  background: var(--omega-bleu-voile);
+  color: var(--ch-encre-section);
+}
+.charte .ch-tab thead th { vertical-align: bottom; }
+.charte .ch-tab tbody th { font-weight: 500; }
+.charte .ch-tab tbody td { color: #55574f; }
+.charte .ch-tab tbody td[data-accent] {
+  background: var(--omega-bleu-voile);
+  color: var(--ch-encre-section);
+}
+.charte .ch-tab tbody tr:last-child > * { border-bottom: 0; }
+.charte .ch-tab tbody tr:last-child td[data-accent] { border-radius: 0 0 10px 10px; }
+.charte .ch-tab a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .charte .ch-tab,
+  .charte .ch-tab tbody,
+  .charte .ch-tab tr,
+  .charte .ch-tab th,
+  .charte .ch-tab td { display: block; }
+  .charte .ch-tab thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .charte .ch-tab tbody tr {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--ch-filet);
+  }
+  .charte .ch-tab tbody tr:first-child { padding-top: 0; }
+  .charte .ch-tab tbody tr:last-child { padding-bottom: 0; border-bottom: 0; }
+  .charte .ch-tab tbody th,
+  .charte .ch-tab tbody td { padding: 0; border: 0; }
+  .charte .ch-tab tbody td { margin-top: 12px; }
+  .charte .ch-tab tbody td[data-accent],
+  .charte .ch-tab tbody tr:last-child td[data-accent] {
+    padding: 12px 14px;
+    border-radius: 10px;
+  }
+  .charte .ch-tab tbody td[data-colonne]::before {
+    content: attr(data-colonne);
+    display: block;
+    color: var(--ch-gris);
+    font-size: 13px;
+  }
+}

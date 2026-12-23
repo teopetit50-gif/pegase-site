@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { NOM_SITE, titreSite } from "@/components/espace2/portail";
+import { metaPage } from "@/lib/seo";
 import PageShell from "@/components/PageShell";
 import Cadre from "@/components/charte/Cadre";
 import Section from "@/components/charte/Section";
@@ -13,7 +13,7 @@ import { BIENTOT } from "@/components/formation/bientot";
 // en:retirer-fin
 import { PremierReflexe, Raisons, SixEtapes } from "@/components/formation/Sections";
 import { Film, Programme } from "@/components/formation/Videos";
-import { APPEL, CHEMIN, ETAPES, HEROS, META, NOM, POURQUOI, REFLEXE, RESERVER, VIDEOS } from "@/components/formation/textes";
+import { APPEL, ETAPES, HEROS, META, NOM, POURQUOI, REFLEXE, RESERVER, VIDEOS } from "@/components/formation/textes";
 import "./formation.css";
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -31,21 +31,12 @@ import "./formation.css";
    comme /erx et /il-analyse.
    ══════════════════════════════════════════════════════════════════════ */
 
-export const metadata: Metadata = {
-  title: titreSite(META.titre),
+export const metadata: Metadata = metaPage({
+  chemin: "/formation",
+  titre: "Former son équipe à un nouveau logiciel, en vidéo",
   description: META.description,
-  alternates: { canonical: CHEMIN },
-  openGraph: {
-    type: "website",
-    locale: "fr_FR",
-    siteName: NOM_SITE,
-    title: META.titre,
-    description: META.description,
-    url: CHEMIN,
-    images: ["/opengraph-image"],
-  },
-  twitter: { card: "summary_large_image", title: META.titre, description: META.description },
-};
+  court: true,
+});
 
 export default function PageFormation() {
   return (

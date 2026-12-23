@@ -1,4 +1,8 @@
 import type { Metadata } from "next";
+import { metaPage } from "@/lib/seo";
+import DonneesStructurees from "@/components/seo/DonneesStructurees";
+import { PHRASE } from "@/lib/identite";
+import { SITE_URL } from "@/lib/site";
 import { googleSansAccueil } from "./_polices/google-sans-accueil";
 import "@/components/accueil-sx/sx.css";
 import SxNav from "@/components/accueil-sx/gen/SxNav";
@@ -40,18 +44,15 @@ import SxComportements from "@/components/accueil-sx/SxComportements";
    reste dans l'historique git : commit e984ba60, app/page.tsx.
    ══════════════════════════════════════════════════════════════════════ */
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-  /* 10/12 (Teo) — Omega est un ERX, partout sur le site : « ERP » ne
-     désigne plus que le logiciel actuel du client, ou sert à expliquer la
-     différence (FAQ). 26/11 (Teo) — on gardait le terme ERP ; textes calqués sur la façon
-     d'écrire des ERP IA américains (Light, Campfire, Rillet) et de Dust :
-     titre = la catégorie et le gain, sous-titre = ce qu'on remplace, qui
-     travaille, qui valide. Correspondances : outils/sx/refonte-erx.json. */
-  title: "Omega.AI | Le logiciel qui fait le travail",
+export const metadata: Metadata = metaPage({
+  // en:retirer-debut
+  chemin: "/",
+  // en:retirer-fin
+  // en:ajouter chemin: "/en",
+  titre: "Logiciel de gestion d'entreprise avec agents IA",
   description:
-    "Omega réunit vos ventes, vos achats, votre stock, votre banque et votre comptabilité. Des agents y font le travail qui revient. Nous l\'installons chez vous. Un appel d\'une heure, offert.",
-};
+    "Omega réunit ventes, achats, stock, banque et comptabilité. Des agents IA préparent les relances, la saisie et les réponses. Vous validez.",
+});
 
 export default function Home() {
   return (
@@ -59,6 +60,40 @@ export default function Home() {
        police Google Sans. `flex flex-col min-h-full` reprend le <body> de
        la référence, dont l'enveloppe et le pied sont les deux enfants. */
     <div className={`sx flex min-h-full flex-col ${googleSansAccueil.variable}`}>
+      {/* 23/12/2026 — qui est Omega et ce qu'est le logiciel, pour Google et
+          les IA : rien ici que la page ne dise déjà. */}
+      <DonneesStructurees
+        donnees={{
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": `${SITE_URL}/#organisation`,
+              name: "Omega",
+              alternateName: ["Omega ERX", "Omega.AI"],
+              url: SITE_URL,
+              logo: `${SITE_URL}/icones/omega-apple.png`,
+              description: PHRASE,
+              areaServed: ["Guadeloupe", "Martinique", "France", "Europe"],
+            },
+            {
+              "@type": "WebSite",
+              "@id": `${SITE_URL}/#site`,
+              name: "Omega",
+              alternateName: ["Omega ERX", "Omega.AI"],
+              url: SITE_URL,
+              publisher: { "@id": `${SITE_URL}/#organisation` },
+            },
+            {
+              "@type": "SoftwareApplication",
+              name: "Omega",
+              applicationCategory: "BusinessApplication",
+              operatingSystem: "Web",
+              description: PHRASE,
+              publisher: { "@id": `${SITE_URL}/#organisation` },
+            },
+          ],
+        }}
+      />
       <div className="relative isolate bg-[#ffffff]">
         <SxNav />
         <SxFilets />

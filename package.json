@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node outils/en/langue-html.mjs",
     "start": "next start",
     "lint": "eslint"
   },

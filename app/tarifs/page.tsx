@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metaPage } from "@/lib/seo";
 import PageShell from "@/components/PageShell";
 import Cadre from "@/components/charte/Cadre";
 import Section from "@/components/charte/Section";
@@ -10,7 +11,7 @@ import Parcours from "@/components/tarifs/Parcours";
 import FaqCartes from "@/components/tarifs/FaqCartes";
 import Bouton from "@/components/charte/Bouton";
 import { AppelPhoto } from "@/components/charte/Photo";
-import { APPEL, BOUTON, COMPRIS, META, RESERVER } from "@/components/tarifs/textes";
+import { APPEL, BOUTON, COMPRIS, RESERVER } from "@/components/tarifs/textes";
 import "./tarifs.css";
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -43,11 +44,13 @@ import "./tarifs.css";
    monde) restent pour /tarifs/site et /contact.
    ══════════════════════════════════════════════════════════════════════ */
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/tarifs" },
-  title: `${META.titre} | Omega.AI`,
-  description: META.description,
-};
+export const metadata: Metadata = metaPage({
+  chemin: "/tarifs",
+  titre: "Prix : un forfait par société, installation à prix fixe",
+  description:
+    "Un forfait par mois et par société, utilisateurs illimités, et une installation à prix fixe. Le montant est écrit dans votre proposition, avant de signer.",
+  court: true,
+});
 
 export default function TarifsPage() {
   return (

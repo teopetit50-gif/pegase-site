@@ -1,6 +1,7 @@
 /* GÉNÉRÉ par outils/en/traduire.mjs depuis app/contact/page.tsx — ne pas éditer :
    changer la page française ou outils/en/fr-en.json, puis relancer. */
 import type { Metadata } from "next";
+import { langues } from "@/lib/seo";
 import PageShell from "@/components/en/PageShell";
 import Cadre from "@/components/charte/Cadre";
 import Section from "@/components/charte/Section";
@@ -71,7 +72,7 @@ import "@/components/charte/pages/contact.css";
    ══════════════════════════════════════════════════════════════════════ */
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/en/contact" },
+  alternates: langues("/en/contact"),
   title: titreSite("Customer service"),
   description:
     "A question about your installation, your subscription or an agent in service? Write to us or call us.",

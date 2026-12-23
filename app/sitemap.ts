@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { FAMILLES, POSTS } from "@/lib/content";
+import { METIERS } from "@/components/metiers/textes";
 import { SITE_URL } from "@/lib/site";
 import { existeEnAnglais, versAnglais } from "@/lib/langues";
 
@@ -16,9 +17,21 @@ import { existeEnAnglais, versAnglais } from "@/lib/langues";
    n'y figurent PAS : un sitemap ne déclare que des destinations finales.
    ══════════════════════════════════════════════════════════════════════ */
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const maj = new Date();
+/* 23/12/2026 — la date de la dernière VRAIE modification du contenu. Jusqu'ici
+   chaque page se disait modifiée à chaque mise en ligne : Google cesse de
+   lire une date qu'il sait fausse. Quand le texte d'une page change, on met
+   sa date ici ; une page sans date n'en déclare pas. Les articles portent la
+   leur (lib/content.ts, champ `iso`). */
+const MODIFIEES: Record<string, string> = {
+  "/": "2026-12-23",
+  "/erx": "2026-12-23",
+  "/agents-ia": "2026-12-23",
+  "/metiers": "2026-12-23",
+  ...Object.fromEntries(METIERS.map((m) => [`/metiers/${m.slug}`, "2026-12-23"])),
+  "/cybersecurite": "2026-12-22",
+};
 
+export default function sitemap(): MetadataRoute.Sitemap {
   const fixes: { url: string; priorite: number; frequence: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
     { url: "/", priorite: 1, frequence: "weekly" },
     { url: "/offres", priorite: 0.9, frequence: "weekly" },
@@ -33,12 +46,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     /* 20/12 — « Il analyse » : la page qui remplace l'entrée « Agents ». */
     { url: "/il-analyse", priorite: 0.9, frequence: "monthly" },
     { url: "/formation", priorite: 0.8, frequence: "monthly" },
-    /* 10/09 — /offres/sur-mesure manquait depuis toujours (relevé à l'audit
-       du 16/08 et resté tel quel). Ce n'est pas une étape de parcours mais
-       une porte d'entrée : « logiciel métier », « pont entre deux outils »
-       se cherchent, et la page n'était indexable par aucun chemin. Même rang
-       que /offres, dont elle est le complément. */
-    { url: "/offres/sur-mesure", priorite: 0.9, frequence: "monthly" },
+    /* 23/12/2026 — /offres/sur-mesure renvoie vers /sur-mesure
+       (next.config.ts) : elle sort du plan. Entrent la page qui explique les
+       agents, et les pages Métiers, absentes depuis leur ouverture. */
+    { url: "/agents-ia", priorite: 0.9, frequence: "monthly" },
+    { url: "/metiers", priorite: 0.8, frequence: "monthly" },
+    ...METIERS.map((m) => ({
+      url: `/metiers/${m.slug}`,
+      priorite: 0.8,
+      frequence: "monthly" as const,
+    })),
     /* 23/12/2026 — /secteurs et ses pages sont fermées (next.config.ts) :
        elles sortent du plan du site. */
     { url: "/modeles", priorite: 0.9, frequence: "monthly" },
@@ -88,6 +105,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const articles = POSTS.map((p) => ({
     url: `/blog/${p.slug}`,
+    maj: p.iso,
     priorite: 0.6,
     frequence: "monthly" as const,
   }));
@@ -97,8 +115,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
      les adresses des deux versions (hreflang) : Google sert la française
      aux francophones et l'anglaise aux autres. */
   return [...fixes, ...moteurs, ...articles].flatMap((e) => {
+    const maj = "maj" in e ? (e.maj as string) : MODIFIEES[e.url];
     const base = {
-      lastModified: maj,
+      ...(maj ? { lastModified: maj } : {}),
       changeFrequency: e.frequence,
       priority: e.priorite,
     };

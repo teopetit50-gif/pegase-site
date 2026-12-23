@@ -34,12 +34,17 @@ export const runtime = "nodejs";
 const API_ENVOI = "https://api.resend.com/emails";
 const EXPEDITEUR_PAR_DEFAUT = "Omega <bonjour@auth.omegaai.fr>";
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-/* 24/10/2026 — demande de Teo : le Feedback et l'Aide de l'espace client
-   (components/espace2/Retours.tsx) lui arrivent directement. L'adresse est
-   fixée ici : le navigateur ne choisit jamais le destinataire. */
-const COURRIEL_FEEDBACK = "teo.karczewski@omegaai.fr";
+/* 23/12/2026 — demande de Teo : tout ce qui part du site arrive chez lui en
+   passant par contact@omegaai.fr, seule adresse écrite dans le code (elle
+   remplace l'adresse directe du 24/10 pour les retours de l'espace client).
+   Le destinataire est fixé ici : le navigateur ne le choisit jamais. */
 
+/* 23/12/2026 — « avant » manquait depuis que le formulaire le propose : tout
+   futur client qui choisissait « Une question avant de commencer » voyait
+   son message refusé (400). Toute valeur de SUJETS du formulaire
+   (components/contact/FormulaireContact.tsx) doit figurer ici. */
 const SUJETS: Record<string, string> = {
+  avant: "Une question avant de commencer",
   installation: "Mon installation ou ma réunion",
   abonnement: "Mon abonnement ou une facture",
   poste: "Un poste en service",
@@ -183,7 +188,7 @@ export async function POST(req: Request) {
       headers: { Authorization: `Bearer ${cle}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         from: process.env.MAIL_EXPEDITEUR?.trim() || EXPEDITEUR_PAR_DEFAUT,
-        to: [sujetCle === "feedback" ? COURRIEL_FEEDBACK : COURRIEL],
+        to: [COURRIEL],
         reply_to: email,
         subject: `Service client — ${sujet} — ${qui}`,
         text: lignes.join("\n"),

@@ -5,6 +5,7 @@ import { googleSansAccueil } from "@/app/_polices/google-sans-accueil";
 import SxRegles from "@/components/accueil-sx/SxRegles";
 import "@/components/charte/charte.css";
 import LienLangue from "@/components/LienLangue";
+import { PHRASE, ZONES } from "@/lib/en/identite";
 
 /* ══════════════════════════════════════════════════════════════════════
    LE PIED DU SITE — 25/11/2026 (docs/charte-accueil.md, décision 3)
@@ -41,6 +42,11 @@ export default function PiedSite() {
                     {"Repetitive work"}
                   </h3>
                   <ul className={"flex flex-col gap-1.5"}>
+                    <li>
+                      <Link href={"/en/agents-ia"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
+                        {"AI agents for small business"}
+                      </Link>
+                    </li>
                     <li>
                       <Link href={"/en/offres/relances-impayes"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
                         {"Follow-ups"}
@@ -108,6 +114,16 @@ export default function PiedSite() {
                     <li>
                       <Link href={"/en/gestion#modules"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
                         {"Accounting"}
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href={"/en/erx"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
+                        {"What is an ERX?"}
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href={"/en/garder-ou-remplacer"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
+                        {"Keep or replace"}
                       </Link>
                     </li>
                   </ul>
@@ -219,6 +235,10 @@ export default function PiedSite() {
             </div>
           </div>
         </div>
+        {/* 23/12/2026 — ce qu'est Omega, la même phrase au pied de chaque page */}
+        <p className={"mx-auto max-w-[760px] px-[32px] pt-6 text-center text-xs leading-relaxed text-pretty opacity-75"}>
+          {`${PHRASE} ${ZONES}`}
+        </p>
         <div className={"flex items-center justify-center gap-4 p-3"}>
           <p className={"text-xs opacity-55"}>
             {"The software that does the work. © 2026 Omega."}

@@ -1,6 +1,7 @@
 /* GÉNÉRÉ par outils/en/traduire.mjs depuis app/conditions-generales/page.tsx — ne pas éditer :
    changer la page française ou outils/en/fr-en.json, puis relancer. */
 import type { Metadata } from "next";
+import { langues } from "@/lib/seo";
 import PageShell from "@/components/en/PageShell";
 import Cadre from "@/components/charte/Cadre";
 import PageLegale, { type SectionLegale } from "@/components/en/legal/PageLegale";
@@ -72,7 +73,7 @@ import { titreSite } from "@/components/en/espace2/portail";
    ══════════════════════════════════════════════════════════════════════ */
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/en/conditions-generales" },
+  alternates: langues("/en/conditions-generales"),
   title: titreSite("Terms and conditions"),
   description:
     "Omega.AI terms of sale and use: ERX subscription, pack installation, AI per task, payment, termination, reversibility, liability.",

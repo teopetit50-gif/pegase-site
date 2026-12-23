@@ -1,6 +1,7 @@
 /* GÉNÉRÉ par outils/en/traduire.mjs depuis app/vos-donnees/page.tsx — ne pas éditer :
    changer la page française ou outils/en/fr-en.json, puis relancer. */
 import type { Metadata } from "next";
+import { langues } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import Cadre from "@/components/charte/Cadre";
@@ -127,7 +128,7 @@ import {
    ══════════════════════════════════════════════════════════════════════ */
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/en/vos-donnees" },
+  alternates: langues("/en/vos-donnees"),
   title: titreSite("Your data stays in Paris"),
   description:
     "Your data is stored in Paris, France, or on your own servers. Encrypted, never used to train a model, exportable at any time.",
@@ -319,10 +320,10 @@ export default function VosDonnees() {
               <div className="relative z-10 flex w-full max-w-[72rem] flex-col gap-6">
                 {/* trois lignes forcées, comme « Global / Public / Sector » */}
                 <h1 className="vd-h1 vd-titre-degrade">
-                   Where{" "}
- <br className="br-titre" />
-                   your data{" "}
- <br className="br-titre" />
+                   Where {" "}
+                  <br className="br-titre" />
+                   your data {" "}
+                  <br className="br-titre" />
                    goes </h1>
                 <p className="vd-lead max-w-[42rem]">
                    In Paris, France, or on your premises if your policy requires it. What the contract guarantees is on this page. </p>

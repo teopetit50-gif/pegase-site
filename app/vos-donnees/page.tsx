@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { langues } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import Cadre from "@/components/charte/Cadre";
@@ -125,7 +126,7 @@ import {
    ══════════════════════════════════════════════════════════════════════ */
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/vos-donnees" },
+  alternates: langues("/vos-donnees"),
   title: titreSite("Vos données restent à Paris"),
   description:
     "Vos données sont stockées à Paris, en France, ou sur vos propres serveurs. Chiffrées, jamais utilisées pour entraîner un modèle, exportables à tout moment.",

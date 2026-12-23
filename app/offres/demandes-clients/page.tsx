@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metaPage } from "@/lib/seo";
 import PageShell from "@/components/PageShell";
 import { Apport } from "@/components/produits/accueil/Apport";
 import { Bandeau } from "@/components/produits/accueil/Bandeau";
@@ -59,18 +60,12 @@ import "./accueil.css";
       qui est ici.
    ══════════════════════════════════════════════════════════════════════ */
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/offres/demandes-clients" },
-  title: "Demandes clients et avis | Omega.AI",
-  /* 11/09 — la description reprenait le titre principal, qui est une
-     accroche : il travaille au-dessus du pli, le contexte déjà posé par
-     la page. Une description de référencement travaille sans contexte,
-     dans une liste de résultats — elle doit donc nommer l'objet. Même
-     règle que `fiche.meta` pour les pages de paquet, et même signature
-     de fin que les trois autres pages produit. */
+export const metadata: Metadata = metaPage({
+  chemin: "/offres/demandes-clients",
+  titre: "Répondre aux demandes clients avec un agent IA",
   description:
-    "Les demandes reçues par mail et WhatsApp obtiennent une réponse à toute heure, tirée de ce que votre entreprise sait vraiment. Un agent d'Omega.",
-};
+    "Un agent IA lit les demandes reçues par mail et WhatsApp et prépare la réponse, à toute heure, avec ce que votre entreprise sait vraiment.",
+});
 
 export default function Page() {
   return (

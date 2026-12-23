@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metaPage } from "@/lib/seo";
 import PageShell from "@/components/PageShell";
 import Cadre from "@/components/charte/Cadre";
 import Section from "@/components/charte/Section";
@@ -8,12 +9,12 @@ import { BlogCta } from "@/components/blog/BlogKit";
 import CartesArticles from "@/components/blog/CartesArticles";
 import { POSTS } from "@/lib/content";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/blog" },
-  title: "Blog | Omega.AI",
+export const metadata: Metadata = metaPage({
+  chemin: "/blog",
+  titre: "Gestion et IA en entreprise : le blog",
   description:
-    "Conformité facture électronique, financement Chèque TIC, RGPD et données clients, impayés et trésorerie : les analyses d'Omega.AI pour les dirigeants.",
-};
+    "Impayés, facture électronique, agents IA, données clients : des articles courts pour les dirigeants, écrits par l'équipe d'Omega.",
+});
 
 /* ══════════════════════════════════════════════════════════════════════
    /blog — liste (30/07/2026)
