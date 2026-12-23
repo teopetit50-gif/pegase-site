@@ -89,12 +89,15 @@ const FicheOuverte: React.FC = () => { const t = useI(); return t < F.fiche + 12
 const DansFiche: React.FC<{ a: number }> = ({ a }) => <Sort a={a}><Dans b={D}><FicheF de={F.fiche + 23} pas={4.4} /></Dans><Compte b={caseDe(D.x, D.y, 1)} fin={VRAI} fond="#ffffff" de={F.fiche + 47} v={1.5} /></Sort>;
 /** Dans l'alerte, les mots lus : une bande derrière eux, en coordonnées de la fenêtre. Du blanc à 36 % : le fond s'éclaircit, le texte blanc reste blanc. */
 const SURLIGNE: [number, number, number, number][] = [[GROS + 31, GROS + 43, 37.6, 340.4], [GROS + 45, F.appelez - 5, 582.6, 692.5]];
+/** Le relevé défile : ses lignes entrent et sortent en fondu aux deux bords de la carte, jamais coupées net. */
+const Fondus: React.FC<{ y: number }> = ({ y }) => { const t = useI(), o = borne((t - F.aucun) / 3) * (1 - borne((t - F.suspend + 3) / 3)), f = (haut: number, sens: string, v: number) => v <= 0 ? null : <i style={{ position: "absolute", left: R.x + 2, top: haut, width: R.l - 4, height: 28, background: `linear-gradient(${sens}, #fff, rgba(255,255,255,0))`, opacity: v }} />; return <>{f(R.y + 1, "to bottom", o * borne((R.y - y) / 24))}{f(R.y + R.h - 29, "to top", o)}</>; };
 const Une: React.FC = () => { const t = useI(); if (t < F.releve || t >= F.quand + 3) return null;
   const p = saute(t, GROS, 17), rv = vers(vers(vers(LOIN, BASR, saute(t, F.aucun, 15)), HAUTR, doux(t, MONTEE, 16)), BASR, doux(t, DESCEND, 16)), w = { s: entre2(W.s, GS, p), x: entre2(W.x, WG.x, p), y: entre2(W.y, WG.y, p) }, c = entre2(gros(BASR, 12).y, gros(HAUTR, 0).y, doux(t, MONTEE, 16)), vers2 = saute(t, F.appelez, 15), blanche = borne((t - F.fausse) / 4), v = vers(vers(G, CENTRE, saute(t, RECENTRE, 14)), PRES, saute(t, PLONGE, 13));
   const b = taille(t, [{ t: 0, b: FB }, { t: F.releve - 1, d: 11, b: RB }, { t: F.suspend, d: 15, b: WB }, { t: GROS, d: 17, b: AB }, { t: F.appelez, d: 13, b: GB }, { t: F.fausse, d: 8, b: papier(G) }]), fond = t < F.suspend ? mele("#f5f4f2", "#ffffff", (t - F.releve) / 6) : mele("#ffffff", "#f5f4f2", vers2 * (1 - blanche));
   return <Carte o={1 - borne((t - F.quand + 1) / 4)} b={t < RECENTRE ? b : taille(t, [{ t: 0, b: papier(vers(G, CENTRE, saute(t, RECENTRE, 14))) }, { t: PLONGE, d: 13, b: PRESB }])} fond={fond}>
     {t < F.releve + 5 && <DansFiche a={F.releve - 3} />}
     {t < F.suspend + 4 && <Sort a={F.suspend - 3}><Dans b={{ x: rv.x - R.x * rv.k, y: rv.y - R.y * rv.k }} k={rv.k}><Releve pres={borne((t - F.aucun + 4) / 3)} serre={saute(t, F.aucun, 15)} de={F.releve + 7} treize={F.aucun} compte={MOIS12.filter((k) => t >= LUE(k) + 3).length} lu={(k) => (t - LUE(k) - 2.6) / 3} eteint={(k) => (t < MONTEE ? 0 : t >= MONTEE + 16 ? 1 : borne((rv.y + (R.r0 - R.y + (k + 0.5) * R.pas) * rv.k - c) / (R.pas * rv.k)))} /></Dans></Sort>}
+    {t >= F.aucun && t < F.suspend && <Fondus y={rv.y} />}
     {t >= F.suspend && t < F.appelez + 4 && <Sort a={F.appelez - 3}><Dans b={w} k={w.s}><Paiements de={F.suspend + 2} alerte={VOIT} />{SURLIGNE.map(([de, a, x, z]) => t < de || t >= a + 2 ? null : <i key={de} style={{ position: "absolute", left: x, top: 454.6, width: z - x, height: 18, borderRadius: 4, background: "#fff", opacity: 0.36 * borne((t - de + 0.5) / 2) * (1 - borne((t - a) / 2)) }} />)}</Dans></Sort>}
     {t >= F.appelez && t < F.fausse + 4 && <Sort a={F.fausse - 1} dy={0}><Dans b={G}><FicheF de={F.appelez + 4} pas={2.6} lus={[0, 1, 2, 3, 4].filter((k) => t >= PAIRE(k)).length} /></Dans></Sort>}
     {t >= F.fausse && <Dans b={v} k={v.k}><Facture tete={F.fausse + 4} de={t < F.fausse + 25 ? F.fausse + 4 : undefined} v={5} /></Dans>}
@@ -158,7 +161,7 @@ const TRAJETS: Trajet[] = [
   { de: DESCEND + 13, sort: F.suspend - 5, E: [{ t: 0, b: gros(HAUTR, 12) }, { t: DESCEND, d: 16, suit: true, doux: true, b: gros(BASR, 12) }] },
   { de: F.suspend + 17, sort: GROS + 29, E: [{ t: 0, b: dansW(W, 8, RANGS[2] + 1, 832, RANGS[3] - 1) }, { t: VOIT + 2, b: al(W, 6) }, { t: GROS, d: 17, suit: true, b: al(WG, 5) }, { t: GROS + 18, b: dansW(WG, 37, 411.5, 203, 439.5) }] },
   { de: F.appelez + 24, sort: F.fausse - 5, noir: true, E: [{ t: 0, b: une(G, TEL) }, { t: F.reponse + 18, b: une(G, RIB) }] },
-  { de: F.fausse + 23, sort: SORT - 2, E: [{ t: 0, b: autour(papier(D), 12) }] },
+  { de: F.fausse + 23, sort: SORT - 2, E: [{ t: 0, b: autour(papier(D), 0) }] },
   { de: F.quand + 47, sort: F.logo - 1, E: [{ t: 0, b: VOUS }] },
 ];
 const trajet = (t: number) => TRAJETS.find((x) => t >= x.de && t < x.sort + 3);
