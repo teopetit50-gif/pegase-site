@@ -11,15 +11,15 @@ import { glisse } from "../travail/base";
  * La phrase est en haut, toujours à la même place ; l'objet est dessous, et il travaille. Un objet devient le suivant : la page ne se vide pas.
  * Un guide relie les plans, l'onglet d'Omega. Posé, le logiciel et la phrase ne bougent plus : c'est leur contenu qui change.
  */
-export const F = { ans: 0, coeur: 66, gardez: 132, cote: 183, arrive: 249, recopie: 315, lit: 399, compare: 480, attend: 558, confirme: 618, dedans: 690, personne: 792, demain: 852, quatorze: 930, quinze: 984, logo: 1038, appel: 1128, fin: 1206 };
+export const F = { ans: 0, coeur: 66, gardez: 132, cote: 183, arrive: 231, recopie: 297, lit: 381, compare: 462, attend: 540, confirme: 600, dedans: 672, personne: 774, demain: 834, quatorze: 912, quinze: 966, logo: 1020, appel: 1110, fin: 1188 };
 
 /** Le logiciel d'Alice, en points. */
 export const L0 = 700, H0 = 440;
 export type V = { x: number; y: number; s: number };
 /** Les places du logiciel : seul et entier, gros plan du menu, miniature, à côté d'Omega, gros plan de la ligne. */
-export const PLEIN: V = { x: 171, y: 112, s: 1.34 }, MENU: V = { x: 34, y: 112, s: 2.55 }, MINI: V = { x: 500, y: 168, s: 0.4 }, COTE: V = { x: 20, y: 118, s: 1.06 }, LIGNE: V = { x: 27, y: 112, s: 1.75 };
-/** Les places de la fenêtre d'Omega (840 × 510,5) : sa colonne des étapes à côté du logiciel, puis entière sous la facture, entière et seule, et de tout près sur l'accord. */
-export const OA: V = { x: 806, y: 160, s: 0.88 }, COLONNE = { l: 505, h: 424 }, PRES: V = { x: 40 - 33 * 3.125, y: 112 - 158 * 3.125, s: 3.125 }, OB: V = { x: 265, y: 112, s: 1.18 }, OC: V = { x: 144.5, y: 112, s: 1.18 };
+export const PLEIN: V = { x: 171, y: 112, s: 1.34 }, MENU: V = { x: 34, y: 112, s: 2.55 }, MINI: V = { x: 320, y: 212, s: 640 / 700 }, COTE: V = { x: 20, y: 118, s: 1.06 }, LIGNE: V = { x: 27, y: 112, s: 1.75 };
+/** Les places de la fenêtre d'Omega (840 × 510,5) : resserrée à côté du logiciel (la même hauteur : on lui retire son milieu blanc), puis entière sous la facture, entière et seule, et de tout près sur l'accord. */
+export const OA: V = { x: 790, y: 118, s: 1.11 }, COLONNE = { l: 425, h: 420 }, PRES: V = { x: 40 - 33 * 3.125, y: 112 - 158 * 3.125, s: 3.125 }, OB: V = { x: 265, y: 112, s: 1.18 }, OC: V = { x: 144.5, y: 112, s: 1.18 };
 export const B = (n: string) => BOITES["saisie-" + n];
 
 /** Un trajet : la première place, puis [départ, place, vitesse]. Le cœur du mouvement tombe 10 images après le départ, divisées par la vitesse. */
