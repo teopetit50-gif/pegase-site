@@ -124,7 +124,7 @@ export const FRAUDE = {
 
 export const INCIDENT = {
   pastille: "04 — If there is an attack",
-  titre: "No system is impossible to hack.",
+  titre: "We handle it with you.",
   suite: "You will be told within 24 hours.",
   chapo: "The clock starts when we discover a breach of your data.",
   etapes: [

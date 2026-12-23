@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
 import { FAMILLES, POSTS } from "@/lib/content";
-import { SECTEURS } from "@/lib/secteurs";
 import { SITE_URL } from "@/lib/site";
 import { existeEnAnglais, versAnglais } from "@/lib/langues";
 
@@ -40,11 +39,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
        se cherchent, et la page n'était indexable par aucun chemin. Même rang
        que /offres, dont elle est le complément. */
     { url: "/offres/sur-mesure", priorite: 0.9, frequence: "monthly" },
-    /* 24/09 — les SaaS verticaux, un par métier : une porte d'entrée
-       comme /offres. Les pages métier (/secteurs/<slug>) sont déclarées
-       plus bas, tirées de SECTEURS (28/09 : elles ne sont plus un cadre
-       sur le site du SaaS, et chacune a son adresse canonique). */
-    { url: "/secteurs", priorite: 0.9, frequence: "monthly" },
+    /* 23/12/2026 — /secteurs et ses pages sont fermées (next.config.ts) :
+       elles sortent du plan du site. */
     { url: "/modeles", priorite: 0.9, frequence: "monthly" },
     { url: "/tarifs", priorite: 0.9, frequence: "monthly" },
     /* 01/09 — l'offre site à prix public, sœur de /tarifs. */
@@ -90,16 +86,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       frequence: "monthly" as const,
     }));
 
-  /* 28/09 — les six pages métier, rapatriées dans omegaai.fr depuis le
-     24/09 : chacune a son adresse canonique et se cherche par métier
-     (« contrôle des plans architecte », « logiciel loueur »…). Même rang
-     que les pages d'offre. Relevé par l'inventaire Lorani du 28/09. */
-  const secteurs = SECTEURS.map((s) => ({
-    url: `/secteurs/${s.slug}`,
-    priorite: 0.8,
-    frequence: "monthly" as const,
-  }));
-
   const articles = POSTS.map((p) => ({
     url: `/blog/${p.slug}`,
     priorite: 0.6,
@@ -110,7 +96,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
      existe dans les deux langues est déclarée deux fois, et chacune porte
      les adresses des deux versions (hreflang) : Google sert la française
      aux francophones et l'anglaise aux autres. */
-  return [...fixes, ...moteurs, ...secteurs, ...articles].flatMap((e) => {
+  return [...fixes, ...moteurs, ...articles].flatMap((e) => {
     const base = {
       lastModified: maj,
       changeFrequency: e.frequence,

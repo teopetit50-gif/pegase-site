@@ -10,6 +10,7 @@
 
 import type { LucideIcon } from "lucide-react";
 import { Building, CarFront, FileText, FolderLock, HandCoins, HardHat, MessageSquareText, Smile, Stamp, UserMinus, UserRound } from "lucide-react";
+import { estFerme } from "./portail";
 
 export const RACINE = "/espace2";
 
@@ -59,7 +60,7 @@ const m = (cle: string, nom: string, libelle: string, description: string, icone
   onglets: onglets ?? [{ libelle: "Vue d'ensemble", href: `${RACINE}/${cle}`, exact: true }],
 });
 
-export const MODULES: ModuleV2[] = [
+const TOUS_LES_MODULES: ModuleV2[] = [
   m(
     "filed",
     "FILED",
@@ -173,6 +174,10 @@ export const MODULES: ModuleV2[] = [
   ]),
 ];
 
+/* 23/12/2026 — les logiciels métier fermés (portail.ts) ne se proposent plus :
+   ni dans le rail, ni dans « Tous les modules », ni dans la palette. */
+export const MODULES: ModuleV2[] = TOUS_LES_MODULES.filter((x) => !estFerme(x.cle));
+
 /* ══════════════════════════════════════════════════════════════════════
    MON ESPACE — l'espace personnel de Teo dans Espace 2 (11/11/2026)
 
@@ -221,7 +226,7 @@ export function moduleMetier(secteur: string | undefined, connecte: boolean): st
 export const MODULES_A_VENIR: { cle: string; nom: string; libelle: string; icone: LucideIcon }[] = [
 ];
 
-export const moduleDe = (cle: string | undefined) => MODULES.find((x) => x.cle === cle);
+export const moduleDe = (cle: string | undefined) => TOUS_LES_MODULES.find((x) => x.cle === cle);
 
 /* la portée de la route : l'organisation, ou un module */
 export function porteeDe(chemin: string): ModuleV2 | null {
