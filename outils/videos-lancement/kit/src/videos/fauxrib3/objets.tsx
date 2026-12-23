@@ -52,19 +52,19 @@ export const FicheF: React.FC<{ de?: number; pas?: number; lus?: number }> = ({ 
 
 /* ── Le relevé ── */
 export const MOIS = ["décembre 2025", "janvier 2026", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre"];
-export const R = { x: 170, y: 112, l: 940, h: 640, r0: 178, pas: 41 };
-/** `pres` = on s'approche : le compte et les coches, que le bord couperait, s'effacent avant. `lu(k)` = la ligne k est vérifiée ; `eteint(k)` = le cadre l'a relue, elle passe en gris. */
-export const Releve: React.FC<{ de: number; lu: (k: number) => number; eteint: (k: number) => number; compte: number; treize: number; pres: number }> = ({ de, lu, eteint, compte, treize, pres }) => { const t = useI(); return <>
+export const R = { x: 170, y: 112, l: 940, h: 590, r0: 178, pas: 41 };
+/** `pres` = on s'approche : le compte et les coches s'effacent avant. `serre` = les colonnes se rapprochent, pour tenir dans la carte une fois et demie plus gros. `lu(k)` = la ligne k est vérifiée ; `eteint(k)` = le cadre l'a relue, elle passe en gris. */
+export const Releve: React.FC<{ de: number; lu: (k: number) => number; eteint: (k: number) => number; compte: number; treize: number; pres: number; serre: number }> = ({ de, lu, eteint, compte, treize, pres, serre }) => { const t = useI(), XM = R.x + 480 - 100 * serre, XC = R.x + 600 - 130 * serre; return <>
   <Li de={de}><T x={R.x + 40} y={148} t={27} g={650} e={-0.04}>Paiements à Loca Pro</T><T x={R.x + R.l - 40} y={148} t={19} c="#6f6d69" g={500} a="d" style={{ ...CHIFFRES, opacity: 1 - pres }}>{`12 derniers mois · ${compte} sur 12`}</T></Li>
   {[...MOIS, "décembre"].map((m, k) => { const y = R.r0 + (k + 0.5) * R.pas, faux = k === 12, ne = faux ? treize : de + 2 + k * 1.2, g = faux ? 0 : eteint(k), c = mele(NOIR, "#c9c6c1", g); return t < ne - 0.6 ? null : <Li key={m} de={ne} dy={faux ? 24 : 40}>
-    <i style={{ position: "absolute", left: R.x + 40, top: y - R.pas / 2, width: R.l - 80, height: 1, background: "#efedea" }} />
-    <T x={R.x + 40} y={y} t={20.5} c={mele("#4d4b49", "#c9c6c1", g)}>{m}</T><T x={R.x + 480} y={y} t={20.5} g={500} a="d" c={c} style={CHIFFRES}>2 140,00 €</T>
-    {faux && <i style={{ position: "absolute", left: R.x + 588, top: y - 16.5, width: 146, height: 33, borderRadius: 8, background: O }} />}
-    <T x={R.x + 600} y={y} t={20.5} g={faux ? 650 : 500} c={faux ? "#fff" : c} style={CHIFFRES}>•••• {faux ? "9026" : VRAI}</T>
+    <i style={{ position: "absolute", left: R.x + 40, top: y - R.pas / 2, width: R.l - 80 - 296 * serre, height: 1, background: "#efedea" }} />
+    <T x={R.x + 40} y={y} t={20.5} c={mele("#4d4b49", "#c9c6c1", g)}>{m}</T><T x={XM} y={y} t={20.5} g={500} a="d" c={c} style={CHIFFRES}>2 140,00 €</T>
+    {faux && <i style={{ position: "absolute", left: XC - 12, top: y - 16.5, width: 146, height: 33, borderRadius: 8, background: O }} />}
+    <T x={XC} y={y} t={20.5} g={faux ? 650 : 500} c={faux ? "#fff" : c} style={CHIFFRES}>•••• {faux ? "9026" : VRAI}</T>
     {!faux && lu(k) > 0 && <Check size={23} strokeWidth={2.8} color={mele("#77736c", "#dcd9d4", g)} style={{ position: "absolute", left: R.x + R.l - 66, top: y - 11.5, opacity: borne(lu(k) * 2) * (1 - pres), transform: `scale(${1.6 - 0.6 * borne(lu(k))})` }} />}</Li>; })}</>; };
 
 /* ── Le mail : un mail quelconque, sans marque ni adresse ── */
-export const MAIL = { x: 140, y: 112, l: 1000, h: 640, r: 20 };
+export const MAIL = { x: 140, y: 112, l: 1000, h: 590, r: 20 };
 export const DANS_MAIL: Case = { x: 190, y: 432, l: 564, h: 94, c: 60, r: 17, p: 36 };
 export const PIECE = { x: 788, y: 226, k: 0.66 };
 export const Courriel: React.FC<{ de: number }> = ({ de }) => <>
@@ -80,10 +80,12 @@ export const Courriel: React.FC<{ de: number }> = ({ de }) => <>
 </>;
 
 /* ── Le téléphone de la personne : le sien, pas une page du logiciel ── */
-export const TELB = { x: 716, y: 112, l: 356, h: 720, r: 58 };
+/** Dessiné en 356 × 720, posé à `TELK` : le téléphone se voit en entier. */
+const TEL0 = { x: 716, y: 112, l: 356, h: 720, r: 58 };
+export const TELK = 0.82, TELB = { x: 912 - 178 * TELK, y: 112, l: 356 * TELK, h: 720 * TELK, r: 58 * TELK };
 /** `n` = paires composées ; `pris` = l'image où l'on décroche. */
-export const Telephone: React.FC<{ n: number; appel: number; pris: number; o: number }> = ({ n, appel, pris, o }) => { const t = useI(), c = TELB.x + TELB.l / 2, parle = t >= pris, s = 12 + Math.floor((t - pris) / 8); return <div style={{ position: "absolute", left: 0, top: 0, opacity: o }}>
-  <i style={{ position: "absolute", left: TELB.x, top: TELB.y, width: TELB.l, height: TELB.h, borderRadius: TELB.r, boxShadow: `inset 0 0 0 9px ${NOIR}` }} /><i style={{ position: "absolute", left: c - 48, top: 134, width: 96, height: 25, borderRadius: 13, background: NOIR }} />
+export const Telephone: React.FC<{ n: number; appel: number; pris: number; o: number }> = ({ n, appel, pris, o }) => { const t = useI(), c = TEL0.x + TEL0.l / 2, parle = t >= pris, s = 12 + Math.floor((t - pris) / 8); return <div style={{ position: "absolute", left: 0, top: 0, opacity: o, transformOrigin: "0 0", transform: `translate(${TELB.x - TEL0.x * TELK}px,${TELB.y - TEL0.y * TELK}px) scale(${TELK})` }}>
+  <i style={{ position: "absolute", left: TEL0.x, top: TEL0.y, width: TEL0.l, height: TEL0.h, borderRadius: TEL0.r, boxShadow: `inset 0 0 0 9px ${NOIR}` }} /><i style={{ position: "absolute", left: c - 48, top: 134, width: 96, height: 25, borderRadius: 13, background: NOIR }} />
   <T x={c} y={228} t={35} g={650} a="c" e={-0.035}>Loca Pro</T>
   <T x={c} y={268} t={20} a="c" c="#6f6d69" style={CHIFFRES}>{parle ? `0:${String(s).padStart(2, "0")}` : t >= appel ? "Ça sonne…" : "Votre téléphone"}</T>
   <T x={c - 119} y={342} t={34} g={600} e={-0.01} style={CHIFFRES}>{NUMERO.map((x, j) => <span key={j} style={{ opacity: j < n ? 1 : 0 }}>{x}{j < 4 ? " " : ""}</span>)}</T>
