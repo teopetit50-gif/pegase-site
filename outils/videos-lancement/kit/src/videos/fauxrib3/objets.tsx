@@ -23,15 +23,17 @@ const BORD = [0, 0.57, 1.245, 1.853, 2.461, 2.69, 3.017, 3.344, 3.671, 3.998, 4.
 export const entreCar = (b: Case, a: number, z: number): [number, number] => [b.x + b.p + BORD[a] * b.c, b.x + b.p + (BORD[z] - 0.01) * b.c];
 
 /* ── La facture ── */
-/** Rythme : l'en-tête d'abord, puis une ligne toutes les cinq images, le total qui défile, le RIB qui se tape. `v` = plus vite. */
-export const Facture: React.FC<{ qui?: string; de?: number; v?: number }> = ({ qui = "Loca Pro", de = PLEIN, v = 1 }) => { const [I, sous, jour] = FOURNISSEURS[qui], q = (k: number) => de + k / v; return <>
-  <Signe i={I} x={36} y={32} c={52} /><T x={102} y={47} t={26} g={650} e={-0.04}>{qui}</T><T x={102} y={74} t={15.4} c={GRIS}>{sous}</T><Li de={q(3)}><T x={424} y={58} t={23} g={600} a="d" e={-0.035}>Facture</T></Li>
-  <Filet y={112} /><Li de={q(7)}><T x={36} y={138} t={15} c={GRIS}>Pour</T><T x={36} y={163} t={18.4} g={550} e={-0.02}>Maison Laurent SAS</T></Li><Li de={q(12)}><T x={424} y={138} t={15} c={GRIS} a="d">À payer le</T><T x={424} y={163} t={18.4} g={550} e={-0.02} a="d">{jour} décembre 2026</T></Li>
+/** `corps` : l'opacité de tout ce qui est sous l'en-tête. En voyage ou avant d'être recouverte, une facture ne garde que son nom.
+ *  `tete` : l'image où l'en-tête arrive ; sans elle, le nom est déjà là.
+ *  Rythme : l'en-tête d'abord, puis une ligne toutes les cinq images, le total qui défile, le RIB qui se tape. `v` = plus vite. */
+export const Facture: React.FC<{ qui?: string; de?: number; v?: number; corps?: number; tete?: number }> = ({ qui = "Loca Pro", de = PLEIN, v = 1, corps = 1, tete }) => { const [I, sous, jour] = FOURNISSEURS[qui], q = (k: number) => de + k / v; return <>
+  <Li de={tete ?? PLEIN}><Signe i={I} x={36} y={32} c={52} /><T x={102} y={47} t={26} g={650} e={-0.04}>{qui}</T><T x={102} y={74} t={15.4} c={GRIS}>{sous}</T></Li><Li de={tete ?? (de > PLEIN ? q(3) : de)}><T x={424} y={58} t={23} g={600} a="d" e={-0.035}>Facture</T></Li>
+  {corps > 0 && <div style={{ position: "absolute", left: 0, top: 0, opacity: corps }}><Li de={tete ?? PLEIN}><Filet y={112} /></Li><Li de={q(7)}><T x={36} y={138} t={15} c={GRIS}>Pour</T><T x={36} y={163} t={18.4} g={550} e={-0.02}>Maison Laurent SAS</T></Li><Li de={q(12)}><T x={424} y={138} t={15} c={GRIS} a="d">À payer le</T><T x={424} y={163} t={18.4} g={550} e={-0.02} a="d">{jour} décembre 2026</T></Li>
   {qui === "Loca Pro" && <>
     <Li de={q(18)}><i style={{ position: "absolute", left: 36, top: 194, width: 388, height: 38, borderRadius: 9, background: "#f5f4f2" }} /><T x={50} y={213} t={15} c="#77756f" g={500}>Véhicule</T><T x={410} y={213} t={15} c="#77756f" g={500} a="d">Décembre</T></Li>
     {[["Utilitaire", "1 100,00 €"], ["Voiture de service", "683,33 €"], ["TVA 20 %", "356,67 €"]].map(([a, m], k) => <Li key={a} de={q(23 + k * 6)}><T x={50} y={255 + k * 44} t={17.6} e={-0.01} c={k === 2 ? "#6d6a67" : undefined}>{a}</T><T x={410} y={255 + k * 44} t={17.6} g={500} e={-0.01} a="d" c={k === 2 ? "#4d4b49" : undefined}><Defile de={q(23 + k * 6)} d={10 / v}>{m}</Defile></T>{k < 2 && <Filet y={277 + k * 44} c="#efedea" />}</Li>)}
     <Li de={q(40)}><i style={{ position: "absolute", left: 160, top: 376, width: 264, height: 62, borderRadius: 11, background: "#f5f4f2" }} /><T x={178} y={407} t={17} g={550} e={-0.01}>À payer</T><T x={408} y={407} t={28} g={650} e={-0.04} a="d"><Defile de={q(41)} d={14 / v}>2 140,00 €</Defile></T></Li>
-    <Li de={q(55)}><Filet y={462} /><T x={36} y={486} t={15} c={GRIS}>RIB</T><i style={{ position: "absolute", left: 36, top: 505, width: 388, height: 56, borderRadius: 11, background: "#f5f4f2" }} /></Li></>}
+    <Li de={q(55)}><Filet y={462} /><T x={36} y={486} t={15} c={GRIS}>RIB</T><i style={{ position: "absolute", left: 36, top: 505, width: 388, height: 56, borderRadius: 11, background: "#f5f4f2" }} /></Li></>}</div>}
 </>; };
 export const TAPE = 58;
 
@@ -48,14 +50,14 @@ export const FicheF: React.FC<{ de?: number; pas?: number; lus?: number }> = ({ 
 export const MOIS = ["décembre 2025", "janvier 2026", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre"];
 export const R = { x: 170, y: 112, l: 940, h: 640, r0: 178, pas: 41 };
 /** `lu(k)` = la ligne k est vérifiée ; `eteint(k)` = le cadre l'a relue, elle passe en gris. */
-export const Releve: React.FC<{ de: number; lu: (k: number) => number; eteint: (k: number) => number; compte: number; treize: number }> = ({ de, lu, eteint, compte, treize }) => { const t = useI(); return <>
-  <Li de={de}><T x={R.x + 40} y={148} t={27} g={650} e={-0.04}>Paiements à Loca Pro</T><T x={R.x + R.l - 40} y={148} t={19} c="#6f6d69" g={500} a="d" style={CHIFFRES}>{`12 derniers mois · ${compte} sur 12`}</T></Li>
-  {[...MOIS, "décembre"].map((m, k) => { const y = R.r0 + (k + 0.5) * R.pas, faux = k === 12, ne = faux ? treize : de + 3 + k * 1.6, g = faux ? 0 : eteint(k), c = mele(NOIR, "#c9c6c1", g); return t < ne - 0.6 ? null : <Li key={m} de={ne} dy={faux ? 24 : 150}>
+export const Releve: React.FC<{ de: number; lu: (k: number) => number; eteint: (k: number) => number; compte: number; treize: number; pres: number }> = ({ de, lu, eteint, compte, treize, pres }) => { const t = useI(); return <>
+  <Li de={de}><T x={R.x + 40} y={148} t={27} g={650} e={-0.04}>Paiements à Loca Pro</T><T x={R.x + R.l - 40} y={148} t={19} c="#6f6d69" g={500} a="d" style={{ ...CHIFFRES, opacity: 1 - pres }}>{`12 derniers mois · ${compte} sur 12`}</T></Li>
+  {[...MOIS, "décembre"].map((m, k) => { const y = R.r0 + (k + 0.5) * R.pas, faux = k === 12, ne = faux ? treize : de + 2 + k * 1.2, g = faux ? 0 : eteint(k), c = mele(NOIR, "#c9c6c1", g); return t < ne - 0.6 ? null : <Li key={m} de={ne} dy={faux ? 24 : 40}>
     <i style={{ position: "absolute", left: R.x + 40, top: y - R.pas / 2, width: R.l - 80, height: 1, background: "#efedea" }} />
     <T x={R.x + 40} y={y} t={20.5} c={mele("#4d4b49", "#c9c6c1", g)}>{m}</T><T x={R.x + 480} y={y} t={20.5} g={500} a="d" c={c} style={CHIFFRES}>2 140,00 €</T>
     {faux && <i style={{ position: "absolute", left: R.x + 588, top: y - 16.5, width: 146, height: 33, borderRadius: 8, background: O }} />}
     <T x={R.x + 600} y={y} t={20.5} g={faux ? 650 : 500} c={faux ? "#fff" : c} style={CHIFFRES}>•••• {faux ? "9026" : VRAI}</T>
-    {!faux && lu(k) > 0 && <Check size={23} strokeWidth={2.8} color={mele(O, "#c9c6c1", g)} style={{ position: "absolute", left: R.x + R.l - 66, top: y - 11.5, opacity: borne(lu(k) * 2), transform: `scale(${1.6 - 0.6 * borne(lu(k))})` }} />}</Li>; })}</>; };
+    {!faux && lu(k) > 0 && <Check size={23} strokeWidth={2.8} color={mele("#77736c", "#dcd9d4", g)} style={{ position: "absolute", left: R.x + R.l - 66, top: y - 11.5, opacity: borne(lu(k) * 2), transform: `scale(${1.6 - 0.6 * borne(lu(k))})` }} />}</Li>; })}</>; };
 
 /* ── Le mail : un mail quelconque, sans marque ni adresse ── */
 export const MAIL = { x: 140, y: 112, l: 1000, h: 640, r: 20 };
@@ -65,12 +67,12 @@ export const Courriel: React.FC<{ de: number }> = ({ de }) => <>
   <i style={{ position: "absolute", left: MAIL.x, top: MAIL.y, width: MAIL.l, height: 88, background: "#f8f7f5" }} />
   <Li de={de}><Signe i={CarFront} x={190} y={130} c={52} /><T x={256} y={146} t={25} g={650} e={-0.035}>Loca Pro</T><T x={256} y={173} t={16.4} c="#77756f">à Maison Laurent SAS</T></Li><Li de={de + 2}><T x={1090} y={156} t={17} c="#77756f" a="d">8 h 12</T></Li>
   <Li de={de + 3}><T x={190} y={254} t={36} g={650} e={-0.04}>Votre facture de décembre</T></Li>
-  <T x={190} y={316} t={27} c="#3b3a38" e={-0.015}><Frappe de={de + 6} v={2}>Bonjour,</Frappe></T>
-  <T x={190} y={356} t={27} c="#3b3a38" e={-0.015}><Frappe de={de + 11} v={2}>Voici notre facture de décembre.</Frappe></T>
-  <T x={190} y={396} t={27} c="#3b3a38" e={-0.015}><Frappe de={de + 28} v={2}>Merci de la régler sur ce compte :</Frappe></T>
-  <T x={190} y={574} t={27} c="#3b3a38" e={-0.015}><Frappe de={de + 47} v={1.6}>Bien à vous,</Frappe></T>
-  <T x={190} y={614} t={27} c="#3b3a38" g={550} e={-0.015}><Frappe de={de + 55} v={1.4}>Loca Pro</Frappe></T>
-  <Li de={de + 40}><Paperclip size={20} color="#77756f" style={{ position: "absolute", left: 790, top: 632 }} /><T x={820} y={642} t={18} c="#77756f">Facture, décembre 2026</T></Li>
+  <T x={190} y={316} t={27} c="#3b3a38" e={-0.015}><Frappe de={de + 4} v={2}>Bonjour,</Frappe></T>
+  <T x={190} y={356} t={27} c="#3b3a38" e={-0.015}><Frappe de={de + 9} v={2}>Voici notre facture de décembre.</Frappe></T>
+  <T x={190} y={396} t={27} c="#3b3a38" e={-0.015}><Frappe de={de + 25} v={2}>Merci de la régler sur ce compte :</Frappe></T>
+  <T x={190} y={574} t={27} c="#3b3a38" e={-0.015}><Frappe de={de + 44} v={1.6}>Bien à vous,</Frappe></T>
+  <T x={190} y={614} t={27} c="#3b3a38" g={550} e={-0.015}><Frappe de={de + 52} v={1.4}>Loca Pro</Frappe></T>
+  <Li de={de + 36}><Paperclip size={20} color="#77756f" style={{ position: "absolute", left: 790, top: 632 }} /><T x={820} y={642} t={18} c="#77756f">Facture, décembre 2026</T></Li>
 </>;
 
 /* ── Le téléphone de la personne : le sien, pas une page du logiciel ── */
@@ -87,9 +89,9 @@ export const Telephone: React.FC<{ n: number; appel: number; pris: number; o: nu
 
 /* ── La fenêtre de l'accueil, ligne par ligne : chaque tranche est un morceau de la même image, à sa vraie place ── */
 export const FEN = BOITES.paiements, ALERTE = { x: 16.9, y: 392.8, l: 806.4, h: 185.4 }, RANGS = [154.7, 198.7, 242.6, 286.6, 330.5, 374.6];
-const Tranche: React.FC<{ y0: number; y1: number; de: number; dy?: number }> = ({ y0, y1, de, dy = 300 }) => { const t = useI(), e = arrive(t, de, 11); return t < de - 0.5 ? null : <div style={{ position: "absolute", left: 0, top: y0, width: FEN.l, height: y1 - y0, overflow: "hidden", opacity: borne((t - de + 0.5) / 2), transform: `translateY(${(1 - e) * dy}px)` }}><div style={{ position: "absolute", left: 0, top: -y0, width: FEN.l, height: FEN.h }}><Vue nom="paiements" /></div></div>; };
+const Tranche: React.FC<{ y0: number; y1: number; de: number; dy?: number }> = ({ y0, y1, de, dy = 300 }) => { const t = useI(), e = arrive(t, de, 9); return t < de - 0.5 ? null : <div style={{ position: "absolute", left: 0, top: y0, width: FEN.l, height: y1 - y0, overflow: "hidden", opacity: borne((t - de + 0.5) / 2), transform: `translateY(${(1 - e) * dy}px)` }}><div style={{ position: "absolute", left: 0, top: -y0, width: FEN.l, height: FEN.h }}><Vue nom="paiements" /></div></div>; };
 /** `alerte` = l'image où l'alerte se déplie, du haut vers le bas. */
-export const Paiements: React.FC<{ de: number; alerte: number }> = ({ de, alerte }) => { const t = useI(), p = arrive(t, alerte, 9); return <>
+export const Paiements: React.FC<{ de: number; alerte: number }> = ({ de, alerte }) => { const t = useI(), p = arrive(t, alerte, 9), vu = borne((t - alerte) / 2); return <>
   <Tranche y0={0} y1={54.7} de={de} /><Tranche y0={54.7} y1={109.7} de={de + 1} /><Tranche y0={109.7} y1={RANGS[0]} de={de + 2} />
-  {RANGS.slice(1).map((y, k) => <Tranche key={y} y0={RANGS[k]} y1={y} de={de + 3 + k * 1.2} />)}
-  {t > alerte && <div style={{ position: "absolute", left: ALERTE.x, top: ALERTE.y, width: ALERTE.l, height: ALERTE.h * p, overflow: "hidden", borderRadius: 7 }}><div style={{ position: "absolute", left: -ALERTE.x, top: -ALERTE.y, width: FEN.l, height: FEN.h }}><Vue nom="paiements" /></div></div>}</>; };
+  {RANGS.slice(1).map((y, k) => <Tranche key={y} y0={RANGS[k]} y1={y} de={de + 2.5 + k * 0.6} />)}
+  {t > alerte && <div style={{ position: "absolute", left: ALERTE.x, top: ALERTE.y, width: ALERTE.l, height: ALERTE.h, overflow: "hidden", borderRadius: 7, opacity: vu, transform: `translateY(${(1 - p) * 70}px)` }}><div style={{ position: "absolute", left: -ALERTE.x, top: -ALERTE.y, width: FEN.l, height: FEN.h }}><Vue nom="paiements" /></div></div>}</>; };
