@@ -42,8 +42,17 @@ export type Portail = (typeof PORTAILS)[number];
    ══════════════════════════════════════════════════════════════════════ */
 export const MOTEURS = ["filed", "cashd", "reput", "offload"] as const;
 
+/* 23/12/2026 — Teo : « Oui, ferme tout ». Les six logiciels métier ne
+   s'ouvrent plus (next.config.ts) : aucun n'est « ouvert », donc le témoin
+   posé avant cette date dans un navigateur ne réduit plus l'espace et ne
+   renvoie plus vers un écran fermé. Pour en rouvrir un, ajouter sa clé ici. */
+export const LOGICIELS_OUVERTS: readonly Portail[] = [];
+/** le module est-il un logiciel métier fermé ? */
+export const estFerme = (cle: string): boolean =>
+  (PORTAILS as readonly string[]).includes(cle) && !(LOGICIELS_OUVERTS as readonly string[]).includes(cle);
+
 export const lirePortail = (valeur: string | undefined | null): Portail | null =>
-  (PORTAILS as readonly string[]).includes(valeur ?? "") ? (valeur as Portail) : null;
+  (LOGICIELS_OUVERTS as readonly string[]).includes(valeur ?? "") ? (valeur as Portail) : null;
 
 /* les pages de premier niveau sous /espace2 que chaque espace réduit garde,
    en plus de la page du logiciel lui-même */

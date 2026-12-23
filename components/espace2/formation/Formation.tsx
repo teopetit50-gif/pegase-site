@@ -2,6 +2,7 @@ import { BookOpen, GraduationCap, LayoutDashboard, Network, Rocket } from "lucid
 import type { ReactNode } from "react";
 import { blocs, riche } from "./Article";
 import { MODULES, MODULES_PRINCIPAUX } from "../modules";
+import { estFerme } from "../portail";
 import { PAGES, type PageFormation } from "./pages";
 import { Accueil, PageModule, type Carte, type Ligne, type Parcours } from "./vues/Vues";
 
@@ -11,7 +12,8 @@ import { Accueil, PageModule, type Carte, type Ligne, type Parcours } from "./vu
 
 /* en minutes, arrondi, au moins 1 (aussi dans vues/Vues.tsx : une fonction du client ne s'appelle pas d'ici) */
 const minutes = (secondes: number) => Math.max(1, Math.round(secondes / 60));
-const METIERS = ["daliro", "lorani", "tavaro", "tiroma", "tamila", "varelo"];
+/* 23/12/2026 — les logiciels métier fermés (portail.ts) sortent de la formation */
+const METIERS = ["daliro", "lorani", "tavaro", "tiroma", "tamila", "varelo"].filter((k) => !estFerme(k));
 const I = { width: 16, height: 16, "aria-hidden": true } as const;
 
 const videosDe = (p: PageFormation) => [...(p.video ? [p.video] : []), ...p.sections.flatMap((s) => (s.video ? [s.video] : []))];
@@ -36,11 +38,11 @@ export function AccueilFormation() {
       cartes: [carte("guide", <Rocket {...I} />), carte("principes", <BookOpen {...I} />), carte("premiere-semaine", <GraduationCap {...I} />)],
     },
     { titre: "Vos systèmes", sousTitre: "Ceux que votre entreprise utilise", cartes: MODULES_PRINCIPAUX.map((k) => carte(k, iconeModule(k))) },
-    { titre: "Les logiciels métier", sousTitre: "Celui de votre profession", cartes: METIERS.map((k) => carte(k, iconeModule(k))) },
+    ...(METIERS.length ? [{ titre: "Les logiciels métier", sousTitre: "Celui de votre profession", cartes: METIERS.map((k) => carte(k, iconeModule(k))) }] : []),
     { titre: "Aller plus loin", sousTitre: "Le reste de votre espace, et le Réseau", cartes: [carte("espace", <LayoutDashboard {...I} />), carte("reseau", <Network {...I} />)] },
   ];
   const toutes = parcours.flatMap((p) => p.cartes);
-  const duree = Object.values(PAGES).flatMap(videosDe).reduce((t, x) => t + x.duree, 0);
+  const duree = toutes.flatMap((c) => videosDe(PAGES[c.cle])).reduce((t, x) => t + x.duree, 0);
   return <Accueil parcours={parcours} total={{ videos: toutes.reduce((t, c) => t + c.videos, 0), minutes: minutes(duree) }} />;
 }
 

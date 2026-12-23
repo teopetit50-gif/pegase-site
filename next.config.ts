@@ -137,8 +137,28 @@ const nextConfig: NextConfig = {
          retirée. Les navigateurs qui ont mémorisé le 308 le gardent un
          temps ; une visite en navigation privée le confirme. */
       { source: "/audit", destination: "/reserver-un-audit", permanent: true },
-      // 25/09 — Namolu (groupes de distribution) devient Varelo (grands groupes).
-      { source: "/secteurs/distribution", destination: "/secteurs/groupes", permanent: true },
+      /* 23/12/2026 — Teo : « ces pages-là, on les propose plus sur le site,
+         elles doivent être inaccessibles », puis « Oui, ferme tout ». Les
+         logiciels métier (Daliro, Tamila, Lorani, Tavaro, Tiroma, Ostelo,
+         Varelo) n'existent plus : il n'y a qu'Omega, et /metiers a remplacé
+         /secteurs le 19/12. Le code reste dans le dépôt. Pour rouvrir une
+         page, retirer sa ligne ici (et la remettre dans app/sitemap.ts) ;
+         pour un écran, voir aussi LOGICIELS_OUVERTS dans
+         components/espace2/portail.ts. Les écrans sont en 307 : un
+         navigateur garde une 308 en mémoire. */
+      { source: "/secteurs/btp", destination: "/metiers/btp", permanent: true },
+      { source: "/secteurs/architectes", destination: "/metiers/architectes", permanent: true },
+      { source: "/secteurs/architectes-nivara", destination: "/metiers/architectes", permanent: true },
+      { source: "/secteurs", destination: "/metiers", permanent: true },
+      { source: "/secteurs/:page*", destination: "/metiers", permanent: true },
+      { source: "/essai-blocs", destination: "/", permanent: false },
+      { source: "/daliro", destination: "/metiers/btp", permanent: false },
+      { source: "/lorani", destination: "/metiers/architectes", permanent: false },
+      { source: "/:logiciel(tamila|tavaro|tiroma|varelo)", destination: "/metiers", permanent: false },
+      { source: "/:espace(espace|espace2)/daliro/:page*", destination: "/metiers/btp", permanent: false },
+      { source: "/:espace(espace|espace2)/lorani/:page*", destination: "/metiers/architectes", permanent: false },
+      { source: "/:espace(espace|espace2)/:logiciel(tamila|tavaro|tiroma|varelo)/:page*", destination: "/metiers", permanent: false },
+      { source: "/espace2/formation/:logiciel(daliro|tamila|lorani|tavaro|tiroma|varelo)", destination: "/espace2/formation", permanent: false },
       /* 30/07 : /articles devient /blog (reproduction de la référence
          blog.ocoya.com, liste + articles). Slugs inchangés. */
       /* 01/08 : /offres/moteurs n'a jamais existé mais circulait — 404 sèche. */

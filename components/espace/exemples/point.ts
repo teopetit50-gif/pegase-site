@@ -4,6 +4,7 @@
    « rien à signaler ». */
 
 import type { LignePoint, PointDuJour } from "../types";
+import { estFerme } from "@/components/espace2/portail";
 import { EXEMPLE_CLIENT_ID, EXEMPLE_MOI, aujourdHui, jourMois } from "./socle";
 import { DEMANDES_EXEMPLE } from "./validations";
 
@@ -125,5 +126,6 @@ export function pointExemple(decalage = 0): { point: PointDuJour; lignes: LigneP
     l(9, 2, { titre: "Délais et audiences", module: "tamila", texte: "16 avis RPVA reçus par courriel sont à rattacher à leur dossier ; le premier s'efface dans huit jours s'il ne l'est pas.", gravite: "attention", lien: "/espace2/tamila/arrivees" }),
     l(9, 3, { titre: "Délais et audiences", module: "tamila", texte: "2 dossiers vivants n'ont plus aucune diligence depuis plus de trente jours.", gravite: "info", lien: "/espace2/tamila/pilotage" }),
   ];
-  return { point, lignes };
+  /* 23/12/2026 — les logiciels métier fermés ne déposent plus leurs sections */
+  return { point, lignes: lignes.filter((x) => !estFerme(x.module ?? "")) };
 }
