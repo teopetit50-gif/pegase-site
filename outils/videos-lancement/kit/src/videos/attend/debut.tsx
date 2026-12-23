@@ -3,7 +3,7 @@ import { BOITES, Vue } from "../../kit/omega";
 import { arrive, borne } from "../extrait/base";
 import { useI } from "../film/pieces";
 import { main, vient, Vue as Camera } from "../travail/base";
-import { EGAL, F, leve, NOIR, POSE, RANGE, SURE, Valeur } from "./base";
+import { EGAL, F, leve, NOIR, POSE, RANGE, SousPhrase, SURE, Valeur } from "./base";
 import { Bon, BON, CREME, EnTete, FAC, Facture, Feuille, H_CARTE, LUES, RANG } from "./papiers";
 
 /** Où se trouvent, dans la page, les choses qui se transforment : la fenêtre entière, et les cases de ses lignes. */
@@ -16,8 +16,8 @@ export const Pose: React.FC<{ v: Camera; l?: number; h?: number; children: React
 const LU: Camera = { s: 1.6, x: 714 - BOITES["attend-carte"].x * 1.6, y: 176 - BOITES["attend-carte"].y * 1.6 };
 const dd = (k: number) => { const b = BOITES["attend-v" + k]; return { x: LU.x + b.x * LU.s, d: LU.x + (b.x + b.l) * LU.s, y: LU.y + (b.y + 9) * LU.s, b }; };
 const Extrait: React.FC = () => {
-  const t = useI(), quand = [...POSE, SURE];
-  return <Pose v={LU}><Vue nom="attend-lu-0" style={{ clipPath: "none" }} />{quand.map((d, k) => { const { b } = dd(k + 1), p = k < 4 ? 1 : leve(t, SURE + 1); return t < d ? null : <Vue key={k} nom="attend-lu-1" style={{ clipPath: `inset(${b.y - 3}px ${L - b.x - b.l - 5 + (1 - p) * (b.l + 10)}px ${HAUT - b.y - b.h - 3}px ${b.x - 5}px)` }} />; })}</Pose>;
+  const t = useI(), quand = [...POSE, SURE], H = BOITES["attend-lu-1"].h;
+  return <Pose v={LU}><Vue nom="attend-lu-0" style={{ clipPath: "none" }} />{quand.map((d, k) => { const { b } = dd(k + 1), p = k < 4 ? 1 : leve(t, SURE + 1); return t < d ? null : <Vue key={k} nom="attend-lu-1" style={{ clipPath: `inset(${b.y - 3}px ${L - b.x - b.l - 5 + (1 - p) * (b.l + 10)}px ${H - b.y - b.h - 3}px ${b.x - 5}px)` }} />; })}</Pose>;
 };
 /** La valeur s'envole de la facture, se pose sur sa ligne, puis son bloc se replie et laisse voir le vrai texte. */
 const Vole: React.FC<{ k: number }> = ({ k }) => {
@@ -38,8 +38,8 @@ export const Debut: React.FC = () => {
   const range = (de: number, cx: number, cy: number, [x, y]: [number, number]) => { const g = main(t, [[0, 0, 0, 0], [de, de + 15, 1, 1]]).x, s = Math.pow(0.034, g), w = (s - 1) / (0.034 - 1); return { transformOrigin: `${cx}px ${cy}px`, transform: `translate(${(x - cx) * w}px,${(y - cy) * w}px) scale(${s})`, opacity: 1 - borne((g - 0.93) / 0.07) }; };
   const bas = vient(t, -5), bas2 = vient(t, -1);
   return <>
-    {t < A2 && <div style={{ position: "absolute", left: 0, top: 118, width: 1280, height: 602, overflow: "hidden", maskImage: t > D2 ? "linear-gradient(transparent,#000 12px)" : undefined }}><div style={{ position: "absolute", left: 0, top: -118, width: 1280, height: 720, transform: `translateY(${bas2 - defile}px)` }}><Extrait />
-      {t > D2 && BONS.map(([a, b, c], k) => <div key={a} style={{ position: "absolute", left: BON.x, top: BON.y + DEPART + PASN * k, width: BON.l, height: H_CARTE }}><Feuille l={BON.l} h={H_CARTE} fond={CREME} ombre={0.5} /><EnTete n={a} qui={b} quoi={c} /></div>)}</div></div>}
+    {t < A2 && <SousPhrase fond="#fff"><div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, transform: `translateY(${bas2 - defile}px)` }}><Extrait />
+      {t > D2 && BONS.map(([a, b, c], k) => <div key={a} style={{ position: "absolute", left: BON.x, top: BON.y + DEPART + PASN * k, width: BON.l, height: H_CARTE }}><Feuille l={BON.l} h={H_CARTE} fond={CREME} ombre={0.5} /><EnTete n={a} qui={b} quoi={c} /></div>)}</div></SousPhrase>}
     {t > D2 && <div style={{ position: "absolute", inset: 0, ...range(RANGE + 3, BON.x + BON.l / 2, 430, CASE("attend-c2")) }}>
       {t < OUVRE + 12 && <div style={{ position: "absolute", left: BON.x, top: BON.y + COURSE + PASN, width: BON.l, height: H_CARTE, transform: `translateY(${-defile + ouvre * 480}px)` }}><Feuille l={BON.l} h={H_CARTE} fond={CREME} ombre={0.5} /><EnTete n="BC-0419" qui="Net Service" quoi="Entretien" /></div>}
       <div style={{ position: "absolute", left: BON.x, top: BON.y + COURSE, transform: `translateY(${-defile}px)` }}><Bon h={h} p={leve(t, A2 - 1, 6)} m={m} /></div></div>}

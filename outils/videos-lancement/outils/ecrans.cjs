@@ -96,8 +96,8 @@ const FAIT = {
         [J, [[5, "Facture lue", "Omega", "Achats · 9 h 10"], [3, "Commande rapprochée", "Omega", "Achats · 9 h 10"], [0, "Contrôle confirmé", "Adam", "Achats · 14 h 06"], [1, "Écriture préparée", "Omega", "Comptabilité · 14 h 06"], [1, "Écriture validée", "Adam", "Comptabilité · 14 h 09"]]]);
       await isole(p, J); for (let k = 0; k < 5; k++) { await place(p, "attend-j" + (k + 1), J + ">li", k, J); await place(p, "attend-q" + (k + 1), J + " .qui", k, J); } await prend(p, "attend-activite", J);
       await p.evaluate((s) => { document.querySelectorAll(s + " .qui")[2].style.visibility = "hidden"; }, J); await prend(p, "attend-activite-0", J);
-      await p.evaluate((s) => { const q = document.querySelectorAll(s + " .qui"); q[2].style.visibility = ""; q.forEach((e) => { e.style.display = "inline-block"; }); }, J); await p.addStyleTag({ content: ".sb-timeline *{visibility:hidden!important} .sb-timeline .qui{visibility:visible!important} .sb-timeline li:before{display:none!important}" });
-      await prend(p, "attend-qui-0", J + ">li:nth-child(3) .qui", J); await p.evaluate((s) => { document.querySelectorAll(s + " .qui")[2].textContent = "vous"; }, J); await prend(p, "attend-qui-1", J + ">li:nth-child(3) .qui", J);
+      await p.evaluate((s) => { const q = document.querySelectorAll(s + " .qui"); q[2].style.visibility = ""; q[2].dataset.nom = "1"; }, J); await p.addStyleTag({ content: ".sb-timeline *{visibility:hidden!important} .sb-timeline [data-nom]{visibility:visible!important} .sb-timeline li:before{display:none!important}" });
+      await prend(p, "attend-qui-0", J); await p.evaluate((s) => { document.querySelectorAll(s + " .qui")[2].textContent = "vous"; }, J); await prend(p, "attend-qui-1", J);
     };
     await Promise.all([lecture(), ecriture(), activite()]);
   },

@@ -1,7 +1,5 @@
 import React from "react";
 import { arrive, borne, O, Rond } from "../extrait/base";
-import { TITRE } from "../extrait/Extrait";
-import { M, useI } from "../film/pieces";
 
 /**
  * FILM 9, « IL ATTEND. » Une seule horloge, `t`, en images à 30 i/s depuis le début du film, et une seule prise : chaque objet devient le suivant.
@@ -9,27 +7,17 @@ import { M, useI } from "../film/pieces";
  * L'idée : tout s'enchaîne très vite (il lit, il retrouve, il compare), puis il s'arrête net devant un bouton. Deux secondes : seule l'heure change.
  * Le guide est le rond d'Omega : il travaille de ligne en ligne, s'arrête à côté du bouton, repart quand Adam a dit oui, et devient le logo.
  *
- * La musique bat à 120 : un temps = 15 images, une mesure = 60. Elle se coupe à la 4e mesure (240) et revient à la 9e (540), sur la première coche.
+ * La musique bat à 120 : un temps = 15 images, une mesure = 60. Elle se coupe à la 4e mesure (240) et revient à l'image 525, sur la première coche.
  */
 export const F = {
-  lit: 0, retrouve: 66, compare: 120, arrete: 226, coupe: 240, panne: 300, adam: 345, lire: 390, confirme: 462, reprend: 516, compta: 585, seuil: 660, dessous: 735, dessus: 795, journal: 855, vous: 945, logo: 1020, appel: 1112, fin: 1206,
+  lit: 0, retrouve: 66, compare: 120, arrete: 226, coupe: 240, panne: 300, adam: 337, lire: 372, confirme: 447, reprend: 501, compta: 570, seuil: 645, dessous: 720, dessus: 780, journal: 840, vous: 930, logo: 1000, appel: 1091, fin: 1186,
 };
 /** Les valeurs qui se posent dans l'extrait, les lignes comparées, le clic d'Adam, les coches qui suivent. */
-export const POSE = [22.5, 30, 37.5, 45], SURE = 54, EGAL = [135, 142.5, 150, 157.5, 168], RANGE = 176, CLIC = 492, COCHES = [540, 547.5, 555];
+export const POSE = [22.5, 30, 37.5, 45], SURE = 54, EGAL = [135, 142.5, 150, 157.5, 168], RANGE = 176, CLIC = 477, COCHES = [525, 532.5, 540];
 /** Les heures de l'attente : elles changent d'un coup, rien d'autre ne bouge. */
 export const HEURES: [number, string][] = [[250, "9 h 12"], [270, "11 h 40"], [290, "14 h 05"]];
 
 export const NOIR = "#111214", GRISE = "#8b8d91", PECHE = "#ffdcc6", FILET = "rgba(20,18,16,.1)";
-/** Un mot en couleur dans la phrase : dans ce film, seulement une personne. */
-export const Couleur: React.FC<{ children: React.ReactNode }> = ({ children }) => <span style={{ color: O }}>{children}</span>;
-
-export type Mots = [React.ReactNode, number][];
-export const Y_TITRE = 76, C_TITRE = 41;
-/** La phrase, en haut : ses mots et leur image d'arrivée. Elle s'efface en cinq images et finit à `fin`, avant que la suivante arrive. */
-export const Ligne: React.FC<{ mots: Mots; fin: number; y?: number; c?: number }> = ({ mots, fin, y = Y_TITRE, c = C_TITRE }) => {
-  const t = useI(), s = borne((t - fin + 5) / 5); if (t < mots[0][1] - 1 || s >= 1) return null;
-  return <div style={{ position: "absolute", left: 0, width: 1280, top: y - c, height: 2 * c, display: "flex", alignItems: "center", justifyContent: "center", gap: c * 0.2, fontSize: c, ...TITRE, color: NOIR, opacity: 1 - s, transform: `translateY(${-14 * s * s}px)` }}>{mots.map(([m, d], k) => <M key={k} de={d} dy={c * 0.42}>{m}</M>)}</div>;
-};
 /** Le curseur d'Adam : une flèche orange et son prénom. Sa pointe est en (x, y). */
 export const Adam: React.FC<{ x: number; y: number; k?: number }> = ({ x, y, k = 1 }) => (
   <div style={{ position: "absolute", left: 0, top: 0, transformOrigin: "0 0", transform: `translate(${x}px,${y}px) scale(${k})` }}>
@@ -37,12 +25,10 @@ export const Adam: React.FC<{ x: number; y: number; k?: number }> = ({ x, y, k =
     <span style={{ position: "absolute", left: 25, top: 29, height: 25, padding: "0 9px", borderRadius: 7, background: O, color: "#fff", fontSize: 14, fontWeight: 550, letterSpacing: "-.01em", lineHeight: "25px", whiteSpace: "nowrap", boxShadow: "0 3px 8px rgba(60,25,5,.16)" }}>Adam</span>
   </div>
 );
-/** Le guide : le rond d'Omega. `ondes` = les instants où il respire. */
-export const Guide: React.FC<{ x: number; y: number; r: number; ondes?: number[]; signe?: number }> = ({ x, y, r, ondes = [], signe = 1 }) => {
-  const t = useI();
-  return <><svg width={1280} height={720} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>{ondes.map((d) => { const p = (t - d) / 16; return p <= 0 || p >= 1 ? null : <circle key={d} cx={x} cy={y} r={r * (1 + 0.85 * (1 - Math.pow(1 - p, 2.4)))} fill={O} opacity={0.3 * (1 - p)} />; })}</svg>
-    <div style={{ position: "absolute", left: 0, top: 0, width: 108, height: 108, transformOrigin: "0 0", transform: `translate(${x - r}px,${y - r}px) scale(${r / 54})` }}><Rond r={54} signe={`rgba(255,255,255,${signe})`} fond={O} /></div></>;
-};
+/** Le guide : le rond d'Omega. Il se déplace, travaille, s'arrête. À l'arrêt, il ne bouge pas. */
+export const Guide: React.FC<{ x: number; y: number; r: number }> = ({ x, y, r }) => <div style={{ position: "absolute", left: 0, top: 0, width: 108, height: 108, transformOrigin: "0 0", transform: `translate(${x - r}px,${y - r}px) scale(${r / 54})` }}><Rond r={54} signe="#fff" fond={O} /></div>;
+/** Rien de ce qui s'approche ne passe sous la phrase : le haut de la page reste blanc. Le fond plein garde les textes posés au même point de calcul d'une image à l'autre. */
+export const SousPhrase: React.FC<{ fond?: string; o?: number; children: React.ReactNode }> = ({ fond = "rgba(255,255,255,.004)", o = 1, children }) => <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, overflow: "hidden", background: fond, opacity: o, maskImage: "linear-gradient(transparent 108px,#000 122px)" }}>{children}</div>;
 export type Cle5 = [number, number, number, number, number];
 /** Le trajet du guide : départ, arrivée, x, y, rayon. Vitesse nulle aux deux bouts. */
 export const trajet = (t: number, K: Cle5[]) => { let [, , x, y, r] = K[0]; for (const [de, a, X, Y, R] of K.slice(1)) { const p = borne((t - de) / (a - de)), q = p * p * p * (10 - 15 * p + 6 * p * p); x += (X - x) * q; y += (Y - y) * q; r += (R - r) * q; } return { x, y, r }; };
