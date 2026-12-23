@@ -88,3 +88,8 @@
   .charte .ag-limites li:last-child { padding-bottom: 0; }
   .charte .ag-etapes span { margin-bottom: 12px; font-size: 34px; }
 }
+
+/* téléphone : on s'approche du tableau (qui écrit, ce que l'agent a fait) */
+@media (max-width: 760px) {
+  .charte .ag-scene img { aspect-ratio: 1; object-position: 41% top; }
+}
