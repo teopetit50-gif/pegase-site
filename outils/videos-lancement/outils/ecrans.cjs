@@ -2,7 +2,7 @@
    Ce script ouvre la page d'accueil servie en local, ne garde que ses fenêtres, y pose les textes de l'histoire,
    et en fait des images très nettes, fond transparent, avec la place de chaque morceau.
 
-   node ecrans.cjs http://localhost:3977 ../kit/public/ecrans [fiche facture groupe demande rdv essai suivi paiements tresorerie]
+   node ecrans.cjs http://localhost:3977 ../kit/public/ecrans [fiche facture groupe demande rdv essai equipe suivi paiements tresorerie]
 
    Le site : un second dossier de travail, où rien n'est modifié.
      git worktree add --detach <dossier> origin/main ; cd <dossier> ; npm ci      (attendre la fin avant la suite)
@@ -70,7 +70,7 @@ const FAIT = {
     for (let k = 3; k <= 6; k++) boites["facture-c" + k] = await p.evaluate(([s, i, c]) => { const a = document.querySelectorAll(s + " .group")[i].querySelector("span[aria-hidden]").getBoundingClientRect(), b = document.querySelector(c).getBoundingClientRect(); return { x: a.x - b.x, y: a.y - b.y, l: a.width, h: a.height }; }, [N, k - 1, A]);
   },
   /** La fenêtre du groupe : une société, une autre, puis toutes. */
-  async groupe(nav) {
+  async groupe(nav, suite) {
     const p = await ouvre(nav, 3), A = ".sb-app"; await SCI(p); await isole(p, A);
     await p.evaluate(() => { const app = [...document.querySelectorAll(".platform-app")].find((e) => e.textContent.includes("Paiements à venir")), m = document.querySelector(".sb-app-main"); m.innerHTML = ""; [...app.children].forEach((c) => m.appendChild(c)); Object.assign(document.querySelector(".sb-visual").style, { width: "1090px", maxWidth: "none", margin: "0 auto" }); Object.assign(document.querySelector(".sb-app").style, { height: "706px", minHeight: "0", maxWidth: "none", width: "1080px" }); m.dataset.pane = "1"; });
     await p.waitForTimeout(400);
@@ -88,6 +88,7 @@ const FAIT = {
         const r = m.querySelector(".platform-payroll-review"), lab = r.querySelector(".platform-agent-label"); T(lab, "Résumé de l'IA"); const q = r.querySelector("p"); q.textContent = texte;
         const bt = [...r.querySelectorAll("button")]; T(bt[bt.length - 1], "Valider les paiements"); const tag = [...r.querySelectorAll(".platform-tags .platform-status")][1]; T(tag, "30 prochains jours");
       }, [...d, Q]);
+      if (suite) { if (nom === "tous") await suite(p); continue; }
       await prend(p, "groupe-" + nom, A);
       if (nom === "laurent") for (const [n, k] of [["alpes", 1], ["sci", 2]]) boites["groupe-n-" + n] = await p.evaluate((i) => { const a = document.querySelectorAll(".sb-sidebar .sb-nav")[2].children[i].getBoundingClientRect(), b = document.querySelector(".sb-app").getBoundingClientRect(); return { x: a.x - b.x, y: a.y - b.y, l: a.width, h: a.height }; }, k);
       boites["groupe-n-holding"] = await p.evaluate(() => { const a = document.querySelector(".sb-workspace").getBoundingClientRect(), b = document.querySelector(".sb-app").getBoundingClientRect(); return { x: a.x - b.x, y: a.y - b.y, l: a.width, h: a.height }; });
@@ -120,6 +121,30 @@ const FAIT = {
     const dit = (t) => p.evaluate((x) => { document.querySelector("#ec .platform-approve").lastChild.textContent = x; }, t), B = "#ec .platform-approve";
     await loupe(p, "essai-mention", "#ec .essai", A); await loupe(p, "essai-bouton", B, A);
     await dit("Réponse validée"); await loupe(p, "essai-validee", B, A); await dit("Réponse envoyée"); await loupe(p, "essai-envoyee", B, A);
+  },
+  /** Film 3, version 2 : la fenêtre de Rémi dans chacun de ses états, toujours entière (on n'en montre qu'une zone, par clip-path : rien ne tremble).
+      eq-0 rien d'écrit ; eq-a la réponse et le créneau de lundi ; eq-b les mêmes, déplacés à jeudi ; eq-g0 à eq-g3 les paiements du groupe, que Paul valide un à un. */
+  async equipe(nav) {
+    const { p, A, note, ligne } = await rendezVous(nav), T = (a, h) => ["Bonjour Madame Roux,", `Maya Martin peut passer ${a} à ${h}\u00a0h`, "pour prendre les mesures de la salle de réunion.", "Rémi Lambert"], G = ["Agendas vérifiés", "Fiche retrouvée"];
+    for (let k = 0; k < 3; k++) await ligne(k, JOURS[k]); await note("Réponse rédigée", T("lundi 23 novembre", 10), G);
+    await p.addStyleTag({ content: "#ec .platform-leave-summary{height:191px!important} #ec .platform-calendar,#ec .platform-actions{background:#fff} #ec .platform-actions{border-radius:0 0 11px 11px} #ec .platform-leave-note{min-width:287px}" });
+    await isole(p, A); await cale(p, A); await p.waitForTimeout(600);
+    const boite = (nom, sel, k = 0) => p.evaluate(([q, i]) => { const a = document.querySelectorAll("#ec " + q)[i].getBoundingClientRect(), b = document.querySelector("#ec").getBoundingClientRect(); return { x: a.x - b.x, y: a.y - b.y, l: a.width, h: a.height }; }, [sel, k]).then((b) => { boites[nom] = b; });
+    const lignes = (nom) => p.evaluate(() => { const b = document.querySelector("#ec").getBoundingClientRect(); return [...document.querySelector("#ec .platform-leave-note p").childNodes].filter((n) => n.nodeType === 3).map((n) => { const r = document.createRange(); r.selectNodeContents(n); const a = r.getBoundingClientRect(); return { x: a.x - b.x, y: a.y - b.y, l: a.width, h: a.height }; }); }).then((L) => L.forEach((l, k) => { boites[nom + (k + 1)] = l; }));
+    await lignes("eq-la"); await boite("eq-lundi", ".platform-calendar-row:nth-of-type(2) > *", 1).catch(() => {}); await boite("eq-autres", ".platform-actions button"); await boite("eq-note", ".platform-leave-note");
+    const rang = (k) => p.evaluate((i) => { const r = document.querySelectorAll("#ec .platform-calendar-row")[1].children[i].getBoundingClientRect(), b = document.querySelector("#ec").getBoundingClientRect(); return { x: r.x - b.x, y: r.y - b.y, l: r.width, h: r.height }; }, k); boites["eq-lundi"] = await rang(1); boites["eq-jeudi"] = await rang(4);
+    const texte = (v) => p.evaluate((o) => { document.querySelector("#ec .platform-leave-note p").style.color = o ? "" : "transparent"; }, v);
+    await texte(false); await prend(p, "eq-0", A); await texte(true);
+    const creneau = (k, t) => p.evaluate(([i, x]) => { const c = document.querySelectorAll("#ec .platform-calendar-row")[1].children[i], s = document.createElement("span"); s.className = "platform-leave-span"; s.style.gridColumn = "span 1"; s.innerHTML = `<span class="platform-leave-bar">${x}</span>`; s.garde = c; c.replaceWith(s); }, [k, t]), rend = (k) => p.evaluate((i) => { const s = document.querySelectorAll("#ec .platform-calendar-row")[1].children[i]; s.replaceWith(s.garde); }, k);
+    await creneau(1, "Rendez-vous à 10\u00a0h"); await prend(p, "eq-a", A); await rend(1);
+    await note("Réponse rédigée", T("jeudi 26 novembre", 14), G); await lignes("eq-lb"); await creneau(4, "Rendez-vous à 14\u00a0h"); await prend(p, "eq-b", A);
+    await FAIT.groupe(nav, async (q) => { const S = ".sb-app-main tbody tr"; let n = 0;
+      await q.evaluate(([s, R]) => { const D = "/accueil-sx/avatar-pg.svg", I = [...document.querySelectorAll(".sb-sidebar img")].pop(); I.removeAttribute("srcset"); I.src = D; for (const e of document.querySelectorAll(".sb-sidebar *")) if (!e.children.length) { if (e.textContent === "Alice Morel") e.textContent = "Paul Girard"; else if (e.textContent === "Administration") e.textContent = "Dirigeant"; } for (const i of R) { const c = document.querySelectorAll(s)[i].children[2]; c.querySelector("img").src = D; c.querySelector("span.truncate").textContent = "Paul"; } }, [S, [3, 4, 6]]);
+      await q.waitForTimeout(500); await prend(q, "eq-g0", ".sb-app");
+      for (const k of [3, 4, 6]) { boites["eq-s" + (n + 1)] = await q.evaluate(([s, i]) => { const a = document.querySelectorAll(s)[i].getBoundingClientRect(), b = document.querySelector(".sb-app").getBoundingClientRect(); return { x: a.x - b.x, y: a.y - b.y, l: a.width, h: a.height }; }, [S, k]);
+      await q.evaluate(([s, i]) => { const e = document.querySelectorAll(s)[i].children[3].querySelector(".platform-status"); e.className = "platform-status"; e.textContent = "Prête à payer"; for (const x of document.querySelectorAll(".sb-sidebar .sb-nav *")) if (!x.children.length && /^[1-3]$/.test(x.textContent.trim())) { if (x.textContent.trim() === "1") x.style.visibility = "hidden"; else x.textContent = String(+x.textContent - 1); } const B = [...document.querySelectorAll(".platform-payroll-review button")].pop(), w = B.getBoundingClientRect().width; B.style.width = w + "px"; B.style.whiteSpace = "nowrap"; [...B.childNodes].filter((x) => x.nodeType === 3 && x.textContent.trim())[0].textContent = "Paiements validés"; }, [S, k]);
+      n++; await prend(q, "eq-g" + n, ".sb-app"); }
+      boites["eq-payer"] = await q.evaluate(() => { const a = [...document.querySelectorAll(".platform-payroll-review button")].pop().getBoundingClientRect(), b = document.querySelector(".sb-app").getBoundingClientRect(); return { x: a.x - b.x, y: a.y - b.y, l: a.width, h: a.height }; }); });
   },
   /** Film 3 : la fiche du client, avec la suite du rendez-vous dans « Activité ». */
   async suivi(nav) {
