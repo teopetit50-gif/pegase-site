@@ -3,7 +3,7 @@ import React from "react";
 import { arrive, borne, O, Rond, T } from "../extrait/base";
 import { PlanI, Recul, useI } from "../film/pieces";
 import { fuit, glisse, monte, vient, voyage } from "../travail/base";
-import { CLIENTS, Commande, COURT, HC, Initiales, KC, LC, LEMAIRE, Ligne, Mois, OMBRE } from "./pieces";
+import { CLIENTS, Commande, COURT, Feuille, HC, Initiales, KC, LC, LEMAIRE, Ligne, Mois } from "./pieces";
 import { F, MOIS, RECULE, SAIT, TEMPS, TROU } from "./temps";
 
 /* ── Le mur de commandes : la phrase au centre, les commandes autour. Au changement de mois, elles reviennent toutes, sauf une. ── */
@@ -47,8 +47,8 @@ export const Recues: React.FC = () => {
   const L = CLIENTS.filter((_, k) => k !== LEMAIRE).sort((a, b) => a.m[3][0] - b.m[3][0]), H = 54, R = t < B + 4 ? -1 : Math.min(9, Math.floor((t - B - 4) / 3));
   return <PlanI de={A - 4} a={Z} fond="transparent"><Recul s={1} dy={monte(t, Z)}>
     <Ligne de={A + 2} a={B - 3} y={250} x={84} gauche t={54} mots="Votre logiciel montre" /><Ligne de={A + 11} a={B - 3} y={312} x={84} gauche t={54} mots="les commandes reçues." /><Ligne de={B} a={Z + 20} y={312} x={84} gauche t={54} mots="Pas celle qui manque." />
-    <div style={{ position: "absolute", left: 704, top: 62, width: 500, height: 596, borderRadius: 24, background: "#fff", boxShadow: "0 0 0 1px rgba(40,30,20,.08), 0 2px 5px rgba(60,40,25,.04), 0 44px 90px -42px rgba(70,45,25,.34)", transform: `translateY(${vient(t, A + 2) * 3}px)`, opacity: borne((t - A - 2) / 3) }}>
-      <T x={28} y={40} t={21} g={650} e={-0.03}>Commandes reçues</T><T x={472} y={41} t={16} c="#8d867f" a="d">Novembre</T><i style={{ position: "absolute", left: 0, top: 78, width: 500, height: 1, background: "#eee9e4" }} />
+    <div style={{ position: "absolute", left: 704, top: 62, width: 500, height: 596, transform: `translateY(${vient(t, A + 2) * 3}px)`, opacity: borne((t - A - 2) / 3) }}>
+      <Feuille x={0} y={0} l={500} h={596} r={24} dy={44} o={0.34} /><T x={28} y={40} t={21} g={650} e={-0.03}>Commandes reçues</T><T x={472} y={41} t={16} c="#8d867f" a="d">Novembre</T><i style={{ position: "absolute", left: 0, top: 78, width: 500, height: 1, background: "#eee9e4" }} />
       {R >= 0 && R < 9 && <i style={{ position: "absolute", left: 12, top: 89 + R * H, width: 476, height: H - 4, borderRadius: 11, background: "#f3f0ec" }} />}
       {L.map((c, k) => <React.Fragment key={c.n}><Initiales x={26} y={96.5 + k * H} d={35} i={c.i} fond={c.f} /><T x={76} y={114 + k * H} t={16.6} g={550} e={-0.012}>{c.n}</T><T x={330} y={114 + k * H} t={14.6} c="#a39d96" a="d">{`${c.m[3][0]} ${COURT[3]}`}</T><T x={436} y={114 + k * H} t={16} c="#3d3a37" a="d">{c.m[3][1]} €</T><Check size={17} strokeWidth={2.4} color="#8d867f" style={{ position: "absolute", left: 455, top: 105.5 + k * H }} /></React.Fragment>)}
     </div></Recul></PlanI>; };
@@ -60,7 +60,7 @@ const NOMS: [string, string][] = [["mai", "902,00 €"], ["juin", "861,50 €"],
 export const Rythme: React.FC = () => {
   const t = useI(), A = F.rythme, Z = F.fiche; if (t < A || t >= Z + 12) return null; const X = (k: number) => 172 + k * 156, Y = 412, y = -780 * glisse(t, Z - 10), D = 42;
   return <PlanI de={A} a={Z + 12} fond="transparent"><Recul s={1} dy={y}><Ligne de={A + 4} a={Z + 30} y={152} t={58} mots="Il connaît le rythme" cle="de chaque client." />
-    <div style={{ position: "absolute", left: 70, top: 256, width: 1140, height: 326, borderRadius: 28, background: "#fff", boxShadow: OMBRE.replace("22px 44px -26px", "44px 90px -42px"), opacity: borne((t - A - 3) / 4), transform: `translateY(${vient(t, A + 1) * 0.6}px)` }} />
+    <div style={{ opacity: borne((t - A - 3) / 4), transform: `translateY(${vient(t, A + 1) * 0.6}px)` }}><Feuille x={70} y={256} l={1140} h={326} r={28} dy={44} /></div>
     <div style={{ opacity: borne((t - A - 14) / 4) }}><Initiales x={106} y={284} d={42} i="LS" fond="#ece6e8" /><T x={162} y={306} t={20} g={600} e={-0.02}>Lemaire SAS</T><T x={1174} y={306} t={17} c="#8d867f" a="d">Une commande par mois</T></div>
     {NOMS.map(([n, v], k) => { const d = TEMPS[k], recue = k < 4, e = arrive(t, d, 9), o = borne((t - d) / 1.6), fil = arrive(t, d - 8, 8); return <React.Fragment key={n}>
       {k > 0 && fil > 0 && (recue ? <i style={{ position: "absolute", left: X(k - 1) + D + 8, top: Y - 1.5, width: (156 - 2 * D - 16) * fil, height: 3, borderRadius: 2, background: "#f8b894" }} /> : <svg width={1280} height={720} style={{ position: "absolute", left: 0, top: 0 }}><line x1={X(k - 1) + D + 10} x2={X(k - 1) + D + 10 + (156 - 2 * D - 20) * fil} y1={Y} y2={Y} stroke="#c9c2ba" strokeWidth={2.4} strokeDasharray="5 6" strokeLinecap="round" /></svg>)}

@@ -1,4 +1,5 @@
 import React from "react";
+import { Ombre } from "../../kit/ombre";
 import { arrive, borne, ENCRE, T } from "../extrait/base";
 import { TITRE } from "../extrait/Extrait";
 import { M, useI } from "../film/pieces";
@@ -9,7 +10,8 @@ export const Ligne: React.FC<{ de: number; a: number; y: number; t: number; mots
   const t = useI(), s = borne((t - a) / sort), L = mots.split(" "); return t < de - 1 || t > a + sort ? null : <div style={{ position: "absolute", left: x, width: gauche ? undefined : 1280, top: y - c, height: 2 * c, display: "flex", alignItems: "center", justifyContent: gauche ? "flex-start" : "center", gap: c * 0.26, fontSize: c, ...TITRE, color: "#111214", opacity: 1 - s, transform: `translateY(${-c * 0.4 * s * s}px)` }}>
     <span style={{ display: "flex", gap: c * 0.2 }}>{L.map((m, k) => <M key={k} de={de + k * pas} dy={c * 0.42}>{m}</M>)}</span>{cle && <Cle de={de + (q ?? L.length * pas)} t={c}>{cle}</Cle>}</div>; };
 
-export const OMBRE = "0 0 0 1px rgba(40,30,20,.075), 0 1px 2px rgba(50,35,20,.04), 0 22px 44px -26px rgba(70,45,25,.3)";
+/** Une feuille blanche : son ombre est calculée (kit/ombre), sans flou CSS, qui sort en marches au rendu en grand. */
+export const Feuille: React.FC<{ x: number; y: number; l: number; h: number; r: number; dy: number; o?: number }> = ({ x, y, l, h, r, dy, o = 0.3 }) => <div style={{ position: "absolute", left: x, top: y, width: l, height: h }}><Ombre l={l} h={h} dy={dy} flou={2 * dy} retrait={dy - 2} c="70,45,25" o={o} /><i style={{ position: "absolute", left: 0, top: 0, width: l, height: h, borderRadius: r, background: "#fff", boxShadow: "0 0 0 1px rgba(40,30,20,.075), 0 1px 2px rgba(50,35,20,.04)" }} /></div>;
 /** Les initiales d'un client. */
 export const Initiales: React.FC<{ x: number; y: number; d: number; i: string; fond: string; c?: string }> = ({ x, y, d, i, fond, c = "#5f554c" }) => <span style={{ position: "absolute", left: x, top: y, width: d, height: d, borderRadius: d / 2, background: fond, color: c, display: "grid", placeItems: "center", fontSize: d * 0.36, fontWeight: 600, letterSpacing: "-.01em", lineHeight: 1 }}>{i}</span>;
 
@@ -32,6 +34,6 @@ export const CLIENTS: Client[] = [
 /** Taille de dessin d'une commande, et son agrandissement sur le mur. */
 export const LC = 252, HC = 92, KC = 1.1, COURT = ["août", "sept.", "oct.", "nov."];
 /** Une commande reçue. */
-export const Commande: React.FC<{ k: number; m: number }> = ({ k, m }) => { const c = CLIENTS[k], [j, v] = c.m[m]; return <div style={{ position: "absolute", left: 0, top: 0, width: LC, height: HC, borderRadius: 18, background: "#fff", boxShadow: OMBRE, color: ENCRE }}><Initiales x={16} y={24} d={44} i={c.i} fond={c.f} /><T x={74} y={35} t={17} g={600} e={-0.015}>{c.n}</T><T x={74} y={59} t={15.6} c="#5f5b56">{v} €</T><T x={LC - 18} y={59} t={14.4} c="#a39d96" a="d">{`${j} ${COURT[m]}`}</T></div>; };
+export const Commande: React.FC<{ k: number; m: number }> = ({ k, m }) => { const c = CLIENTS[k], [j, v] = c.m[m]; return <div style={{ position: "absolute", left: 0, top: 0, width: LC, height: HC, color: ENCRE }}><Feuille x={0} y={0} l={LC} h={HC} r={18} dy={22} /><Initiales x={16} y={24} d={44} i={c.i} fond={c.f} /><T x={74} y={35} t={17} g={600} e={-0.015}>{c.n}</T><T x={74} y={59} t={15.6} c="#5f5b56">{v} €</T><T x={LC - 18} y={59} t={14.4} c="#a39d96" a="d">{`${j} ${COURT[m]}`}</T></div>; };
 /** Le mois, qui roule dans sa case. */
 export const Mois: React.FC<{ y: number; t: number; L: [string, number][] }> = ({ y, t: c, L }) => { const t = useI(), k = L.reduce((r, [, d], i) => (t >= d ? i : r), 0), e = arrive(t, L[k][1], 8), h = c * 1.3, un = (m: string, dy: number) => <div style={{ position: "absolute", left: 0, width: 420, top: 0, height: h, lineHeight: `${h}px`, textAlign: "center", transform: `translateY(${dy}px)` }}>{m}</div>; return <div style={{ position: "absolute", left: 430, top: y - h / 2, width: 420, height: h, overflow: "hidden", fontSize: c, fontWeight: 500, letterSpacing: "-.035em", color: "#8d867f" }}>{un(L[k][0], (1 - e) * h)}{k > 0 && e < 1 && un(L[k - 1][0], -e * h)}</div>; };
