@@ -20,12 +20,12 @@ function Signe() {
   );
 }
 
-/* La grande carte du héros, dans un cadre translucide (AetherFlow), sur la
-   nuit et l'arc de lumière du fond de conversation de Teo. Un dégradé, jamais
-   une photo. */
+/* La grande carte du héros, dans un cadre translucide (AetherFlow), sur les
+   bleus clairs de la charte (Teo, 23/12 : la nuit et son arc « ça fait trop
+   magique »). Un dégradé, jamais une photo. */
 export function CarteProposition() {
   return (
-    <div className="ia-halo ch-arc">
+    <div className="ia-halo ch-teinte">
       <div className="ia-cadre">
         <div className="ia-carte">
           <div className="ia-carte-tete">

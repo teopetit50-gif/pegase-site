@@ -35,25 +35,31 @@
 }
 .charte .ia-bouton--plein { border-color: #121212; background: #121212; color: #fff; }
 
-/* ─── la carte du héros : la nuit, l'arc, un cadre translucide ──────── */
+/* ─── la carte du héros : bleus clairs, un cadre translucide ──────── */
 .charte .ia-halo {
-  --arc: 52% 122% at 50% 124%;
   display: grid;
   place-items: center;
   padding: 104px 24px 96px;
+}
+.charte .ia-halo.ch-teinte {
+  background:
+    radial-gradient(70% 110% at 0% 0%, #fff 0%, rgba(255, 255, 255, 0) 62%),
+    radial-gradient(64% 112% at 100% 4%, #7db9ff 0%, rgba(125, 185, 255, 0.6) 30%, rgba(125, 185, 255, 0.2) 60%, rgba(125, 185, 255, 0) 100%),
+    radial-gradient(72% 90% at 62% 112%, #9adcff 0%, rgba(154, 220, 255, 0.58) 30%, rgba(154, 220, 255, 0.2) 60%, rgba(154, 220, 255, 0) 100%),
+    #eaf3ff;
 }
 .charte .ia-cadre {
   position: relative;
   width: min(100%, 580px);
   padding: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 26px;
-  background: rgba(255, 255, 255, 0.16);
-  box-shadow: 0 30px 80px -30px rgba(2, 8, 50, 0.7);
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 30px 70px -34px rgba(8, 30, 110, 0.36);
 }
 .charte .ia-cadre .ia-carte { width: 100%; box-shadow: none; }
 @media (max-width: 760px) {
-  .charte .ia-halo { --arc: 98% 104% at 50% 108%; padding: 64px 16px 56px; }
+  .charte .ia-halo { padding: 64px 16px 56px; }
   .charte .ia-cadre { padding: 7px; border-radius: 22px; }
 }
 

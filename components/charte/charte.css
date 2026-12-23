@@ -632,18 +632,17 @@
    Teo, devant deux modèles qu'il a achetés (Folio et AetherFlow) : « regarde
    comment ils mettent des couleurs […] mais les finitions, garde celles
    d'Omega ». Relevé sur les deux : la couleur ne touche ni le texte, ni les
-   boutons, ni les filets. Elle vient de quatre endroits seulement :
+   boutons, ni les filets. Elle vient de trois endroits seulement :
    · une lueur derrière des cartes blanches (.ch-lueur) ;
    · un panneau clair à peine teinté dans une carte (.ch-teinte) ;
-   · un panneau de nuit traversé d'un arc de lumière, un par écran au plus
-     (.ch-arc) ;
    · de petits pictogrammes (.ch-picto).
    Les teintes : « plus des couleurs de startup French Tech, genre le fond
    d'écran de la conversation » (Teo, le même jour ; le premier essai, bleu
    ciel et orange, est écarté). Elles sont relevées sur ce fond : la nuit
    #0a0e2b, le bleu électrique, le cyan #1aa8ff, le bleu pâle #a9d6fb. Le
    bleu électrique est #0a55ff, celui du ruban de l'accueil et de
-   /cybersecurite. Jamais d'étiquette teintée. */
+   /cybersecurite. Jamais d'étiquette teintée. Le panneau de nuit
+   à arc de lumière est retiré le 23/12 : « ça fait trop magique » (Teo). */
 .charte .ch-lueur {
   position: absolute;
   inset: 0;
@@ -660,29 +659,6 @@
     radial-gradient(90% 90% at 96% 12%, #a6d0ff 0%, rgba(166, 208, 255, 0) 66%),
     radial-gradient(90% 100% at 76% 104%, #b6e6ff 0%, rgba(182, 230, 255, 0) 66%),
     #f1f6fc;
-}
-/* l'arc : un anneau dont on règle le centre et les rayons (--arc) */
-.charte .ch-arc {
-  --arc: 92% 128% at 104% 122%;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background:
-    radial-gradient(60% 60% at 0% 112%, rgba(30, 96, 255, 0.5) 0%, rgba(30, 96, 255, 0) 100%),
-    radial-gradient(var(--arc), rgba(10, 14, 43, 0) 44%, rgba(0, 48, 240, 0.5) 58%, #0a5cff 67%, #2f8dff 72%, #7cc8ff 76%, #cdeaff 78.5%, #7cb4ff 81%, #1f6dff 85%, rgba(6, 64, 224, 0.62) 91%, rgba(6, 40, 160, 0) 100%),
-    #0a0e2b;
-  background-origin: border-box;
-  color: #fff;
-}
-/* un grain très fin : sans lui, un grand dégradé fait des bandes */
-.charte .ch-arc::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
-  opacity: 0.22;
-  mix-blend-mode: soft-light;
 }
 .charte .ch-picto {
   display: inline-grid;
