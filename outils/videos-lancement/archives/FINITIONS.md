@@ -27,6 +27,17 @@ Contrôle : regarder l'image une seconde, fermer les yeux. Si on ne sait pas dir
 
 ---
 
+## Une carte ne se vide jamais avant de changer (22/12, 22 h)
+
+Vu sur le film 3 animé : la carte efface tout, bouge vide pendant un tiers de seconde, puis se remplit. Sept fois dans le film. L'œil voit un panneau blanc, et le lien entre les deux plans se perd. Dans les références, l'ancien contenu part pendant que la carte bouge, et le nouveau est déjà là quand elle freine.
+
+- **Deux images vides au plus** (base 30). Le nouveau texte commence avant que l'ancien ait fini de partir.
+- **Un titre se remplace mot sur mot**, au même endroit : le premier mot nouveau arrive pendant que les derniers anciens partent.
+- **Dans une pile, chaque carte garde son texte** : celle du dessus passe derrière avec le sien, la suivante monte avec le sien.
+- **Des éléments qui se déplacent en groupe ne se croisent pas.** Une rangée devient un cercle par ses deux bouts, qui remontent chacun de leur côté.
+
+Contrôle : `python3 -I outils/vide.py <images à 30 i/s>` donne les suites d'images vides ; `outils/passages.py` met douze images de chaque passage sous celles de la référence.
+
 # Sa vidéo (22/12, soir)
 
 Teo, devant le store du film 10 et les panneaux du film 3 : « j'ai l'impression que les vidéos que je t'ai envoyées, tu ne les utilises pas, ça ressemble en rien à toutes les vidéos d'inspiration ». Le dessin sobre décrit plus bas était propre mais **vide** : ni lumière ni paysage dans les plans d'interface.

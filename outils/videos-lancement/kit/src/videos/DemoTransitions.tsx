@@ -11,7 +11,7 @@ import { amorti, AvecCharte, C, CARTE, E, mix, MONO, ms, p, Plan, useCharte, use
 
 /**
  * BANDE D'ESSAI DES TRANSITIONS : dix gestes de 45 images (base 30), chacun calé sur la même horloge que la référence
- * citée dans TRANSITIONS.md. À comparer avec outils/cote-a-cote.py. À ne pas livrer.
+ * citée dans archives/TRANSITIONS.md. À comparer avec outils/cote-a-cote.py. À ne pas livrer.
  */
 const centre: React.CSSProperties = { alignItems: "center", justifyContent: "center" };
 const Plein: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => <AbsoluteFill style={{ ...centre, ...style }}>{children}</AbsoluteFill>;
