@@ -9,7 +9,7 @@ import Bouton from "@/components/charte/Bouton";
 import Faq from "@/components/charte/Faq";
 import { Scene } from "@/components/charte/Cartes";
 import { Acces, Couches } from "@/components/cybersecurite/Interactifs";
-import { Connexion, Ecrit, FauxRib, Incident } from "@/components/cybersecurite/Sections";
+import { Connexion, Ecrit, FauxRib, Protection } from "@/components/cybersecurite/Sections";
 import {
   APPEL,
   CHEMIN,
@@ -19,9 +19,9 @@ import {
   ECRIT,
   FRAUDE,
   HEROS,
-  INCIDENT,
   META,
   NOM,
+  PROTECTION,
   QUESTIONS,
   RESERVER,
 } from "@/components/cybersecurite/textes";
@@ -33,7 +33,7 @@ import "./cybersecurite.css";
 
    La page qui répond à « et si vous vous faites pirater ? », question
    entendue en rendez-vous. Le fil : la connexion (01), les données (02),
-   le faux RIB (03), l'incident (04), le contrat (05), les questions.
+   le faux RIB (03), la protection de tous les jours (04), le contrat (05), les questions.
    Textes, sources et ce qu'on ne dit pas : components/cybersecurite/textes.ts.
    Dessin de la charte (components/charte), comme /formation et /il-analyse.
    ══════════════════════════════════════════════════════════════════════ */
@@ -101,8 +101,8 @@ export default function PageCybersecurite() {
           </Section>
 
           <Section>
-            <EnTeteSection pastille={INCIDENT.pastille} titre={INCIDENT.titre} suite={INCIDENT.suite} chapo={INCIDENT.chapo} />
-            <Incident />
+            <EnTeteSection pastille={PROTECTION.pastille} titre={PROTECTION.titre} suite={PROTECTION.suite} chapo={PROTECTION.chapo} />
+            <Protection />
           </Section>
 
           <Section>

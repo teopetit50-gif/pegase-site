@@ -11,8 +11,8 @@
      orange  celui des alertes : le RIB différent, le paiement arrêté
    Trois dégradés, pas un de plus, dans l'esprit de la galerie de 21st.dev
    (« Workflow », « Atelier », « Prism Wake ») et aux couleurs de la maison :
-   le halo bleu du héros, le halo orange du faux RIB, et les trois coins
-   teintés de la section 04. Aucun texte n'est posé dessus. Ni titre ni
+   le halo bleu du héros, le halo orange du faux RIB, et le bleu pâle de
+   la section 04. Aucun texte n'est posé dessus. Ni titre ni
    bouton ne se colorent. Pas de section sombre : Teo l'a refusée le 22/12
    (« prend trop de place et démarque trop »).
    ══════════════════════════════════════════════════════════════════════ */
@@ -391,19 +391,13 @@
 .charte .cy-rib-verdict p > span { display: block; margin-top: 2px; color: #c3c5be; font-size: 15px; line-height: 1.4; }
 .charte .cy-conseil { max-width: 680px; margin-top: 24px; color: #6f726b; font-size: 16px; line-height: 1.5; }
 
-/* ─── 04 : prévenu, informé, aidé (trois cartes basses) ─────────────── */
-.charte .cy .cy-scene-suite { height: 212px; padding: 20px; }
-.charte .cy .cy-scene-suite--1 {
-  border-color: #d3e2f6;
-  background: radial-gradient(95% 150% at 96% -4%, #0a55ff8a 0%, #4a9dff59 32%, #a9d3ff2b 64%, #d6eaff00 100%), #e6f0fa;
-}
-.charte .cy .cy-scene-suite--2 {
-  border-color: #f2e2d3;
-  background: radial-gradient(95% 150% at 96% -4%, #f06a0073 0%, #f58f424a 32%, #fbcfa826 64%, #fdeedd00 100%), #faf0e6;
-}
-.charte .cy .cy-scene-suite--3 {
-  border-color: #d5e8da;
-  background: radial-gradient(95% 150% at 96% -4%, #16a34a66 0%, #55bd7a45 32%, #b3dfc126 64%, #dff2e500 100%), #ebf5ed;
+/* ─── 04 : la protection de tous les jours (trois cartes basses) ────── */
+/* un seul bleu pâle pour les trois (couleur.css) : l'orange est réservé aux alertes */
+.charte .cy .cy-scene-suite {
+  height: 212px;
+  padding: 20px;
+  border-color: var(--omega-bleu-bord);
+  background: var(--omega-lueur-pale);
 }
 .charte .cy-scene-suite .cy-mini { width: min(100%, 290px); box-shadow: 0 14px 30px -18px rgba(20, 30, 50, 0.35); }
 .charte .cy-mini--message { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; padding: 16px; }
@@ -414,7 +408,6 @@
 .charte .cy-mini--message strong { display: block; margin: 2px 0; color: #202322; font-size: 15px; font-weight: 500; }
 .charte .cy-mini > .cy-mini--liste { margin: -2px 0 -6px; padding: 0; }
 .charte .cy-mini--liste li > span { color: #6f726b; }
-.charte .cy-mini--liste li.is-touche > span { color: var(--cy-orange-texte); }
 
 /* ─── 05 : les engagements et leur clause ───────────────────────────── */
 .charte .cy-ecrit li {
@@ -447,8 +440,8 @@
 
 /* tablette : la carte se couche, l'écran à gauche et le texte à droite */
 @media (min-width: 761px) and (max-width: 1000px) {
-  .charte .cy-incident .ch-grille { --ch-colonnes: 1 !important; }
-  .charte .cy-incident .ch-carte {
+  .charte .cy-protection .ch-grille { --ch-colonnes: 1 !important; }
+  .charte .cy-protection .ch-carte {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
@@ -456,7 +449,7 @@
     padding: 12px;
     border-left: 0 !important;
   }
-  .charte .cy-incident .ch-carte-texte { padding: 0 20px; }
+  .charte .cy-protection .ch-carte-texte { padding: 0 20px; }
   .charte .cy .cy-scene-suite { height: 180px; }
 }
 
