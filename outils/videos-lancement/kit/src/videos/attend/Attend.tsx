@@ -9,7 +9,7 @@ import { Cle5, F, Guide, POSE, SousPhrase, SURE, trajet } from "./base";
 import { Bouton, CurseurAdam, GUIDE_BOUTON, vuParCamera } from "./bouton";
 import { Debut } from "./debut";
 import { FAC, LUES, RANG } from "./papiers";
-import { Carte, Compta, GUIDE_COMPTA, GUIDE_JOURNAL, GUIDE_SEUIL, Journal, Seuil, suitLaLigne } from "./suite";
+import { Carte, Compta, GUIDE_COMPTA, GUIDE_JOURNAL, GUIDE_SEUIL, Journal, Seuil, suitLaLigne, suitLeSeuil } from "./suite";
 
 /** LE FILM 9, « Il attend. » : le film va vite, s'arrête pour de vrai, puis reprend quand Adam a dit oui. Texte : textes/9-il-attend.md. */
 export const IMAGES = F.fin;
@@ -20,7 +20,7 @@ const Phrases: React.FC = () => <Titres t={useI()} liste={PHRASES} pas={2.4} />;
 /* Le guide lit, compare, range, attend, reprend : un seul trajet du début à la fin. */
 const lire = LUES.map((u, k) => [POSE[k] - (k ? 14 : 20), POSE[k] - (k ? 9.5 : 12), FAC.x + u.x - 27, FAC.y + u.y, 14] as Cle5), pas = [116, 136.5, 144, 151.5, 159.5].map((d, k) => [d, [131, 141, 148.5, 156, 166.5][k], 680, FAC.y + RANG(k), 17] as Cle5);
 const TRAJET: Cle5[] = [[0, 0, 30, 60, 14], ...lire, [POSE[3] - 2, SURE - 1, 714, 551, 15], [F.retrouve - 3, F.retrouve + 8, 680, 205, 17], ...pas, ...GUIDE_BOUTON, ...GUIDE_COMPTA, ...GUIDE_SEUIL, ...GUIDE_JOURNAL, [F.logo - 15, F.logo - 1, 640, 360, 196]];
-const LeGuide: React.FC = () => { const t = useI(), g = suitLaLigne(t, vuParCamera(t, trajet(t, TRAJET))); return <Guide {...g} />; };
+const LeGuide: React.FC = () => { const t = useI(), g = suitLaLigne(t, suitLeSeuil(t, vuParCamera(t, trajet(t, TRAJET)))); return <Guide {...g} />; };
 
 const Suite: React.FC = () => (useI() < F.compta - 3 ? null : <SousPhrase><Carte /><Compta /><Seuil /><Journal /></SousPhrase>);
 /* La fin commune. Le curseur entre, clique sur « appel offert », ressort : la phrase tient le temps qu'on la lise. */

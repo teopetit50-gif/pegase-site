@@ -18,13 +18,13 @@ const TRAIT = (y: number) => ({ x: 86, y: y - 1.5, l: 1108, h: 3 });
 export const Carte: React.FC = () => {
   const t = useI(); if (t < OUVRE || t >= F.logo) return null;
   const e = passe(t, F.seuil - 1), r = passe(t, RETIRE), a = passe(t, APPROCHE), v = voyage(a, LISTE, LIGNE), k = v.s / LISTE.s;
-  let f = mele(RG4, CARTE, passe(t, OUVRE)); f = mele(f, TRAIT(niveau(t)), e); f = mele(f, CARTE, r); const noir = borne((26 - f.h) / 14) * (t > F.seuil ? 1 : 0);
-  return <><div style={{ position: "absolute", left: 0, top: 0, transformOrigin: "0 0", transform: `translate(${v.x + (f.x - LISTE.x) * k}px,${v.y + (f.y - LISTE.y) * k}px) scale(${k})`, opacity: borne((t - OUVRE + 1) / 2) * (1 - noir) * (1 - borne((a - 0.05) / 0.5)) }}><Feuille l={f.l} h={f.h} r={Math.min(14, f.h / 2)} /></div>
+  let f = mele(RG4, CARTE, passe(t, OUVRE)); f = mele(f, TRAIT(vuY(t, niveau(t))), e); f = mele(f, CARTE, r); const noir = borne((26 - f.h) / 14) * (t > F.seuil ? 1 : 0);
+  return <><div style={{ position: "absolute", left: 0, top: 0, transformOrigin: "0 0", transform: `translate(${v.x + (f.x - LISTE.x) * k}px,${v.y + (f.y - LISTE.y) * k}px) scale(${k})`, opacity: borne((t - OUVRE + 1) / 2) * (1 - noir) * (1 - borne((a - 0.15) / 0.75)) }}><Feuille l={f.l} h={f.h} r={Math.min(14, f.h / 2)} /></div>
     {noir > 0 && <svg width={1280} height={720} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", opacity: noir }}><rect width={f.l} height={3} rx={1.5} fill={NOIR} transform={`translate(${f.x},${f.y + f.h / 2 - 1.5})`} /></svg>}</>;
 };
 export const Compta: React.FC = () => {
   const t = useI(), Z = F.seuil; if (t < OUVRE || t >= Z + 6) return null;
-  const p = passe(t, OUVRE), m = (a: number, b: number) => a + (b - a) * p, x = m(RG4.x, CARTE.x), y = m(RG4.y, CARTE.y), sort = borne((t - Z + 1) / 3.5);
+  const p = passe(t, OUVRE), m = (a: number, b: number) => a + (b - a) * p, x = m(RG4.x, CARTE.x), y = m(RG4.y, CARTE.y), sort = borne((t - Z + 0.5) / 3);
   return <div style={{ position: "absolute", left: CARTE.x, top: CARTE.y, width: CARTE.l, height: CARTE.h, opacity: borne((p - 0.55) / 0.3) * (1 - sort), clipPath: `inset(${Math.max(0, y - CARTE.y)}px ${Math.max(0, CARTE.x + CARTE.l - x - m(RG4.l, CARTE.l))}px ${Math.max(0, CARTE.y + CARTE.h - y - m(RG4.h, CARTE.h))}px ${Math.max(0, x - CARTE.x)}px)` }}><div style={{ position: "absolute", left: 0, top: 0, width: E.l, height: E.h, transformOrigin: "0 0", transform: `scale(${SE})` }}>
     <Vue nom="attend-ecriture-0" style={{ clipPath: "inset(1px round 11px)" }} />{RANGS.map((d, k) => { const b = eb(k + 1), q = leve(t, d, 9); return q <= 0 ? null : <Vue key={k} nom="attend-ecriture-1" style={{ clipPath: `inset(${b.y - 3}px ${E.l - b.x - b.l - 3 + (1 - q) * (b.l + 6)}px ${E.h - b.y - b.h - 3}px ${b.x - 3}px)` }} />; })}</div></div>;
 };
@@ -35,14 +35,19 @@ export const GUIDE_COMPTA: Cle5[] = [[OUVRE + 2, OUVRE + 15, CARTE.x, yE(1), 17]
 const BAS = 684, YS = 412, PRISE = F.seuil + 24, LACHE = F.seuil + 41, XP = 1122;
 /** La hauteur du trait : tirée par le curseur. */
 const niveau = (t: number) => { const n = borne((t - PRISE - 1) / (LACHE - PRISE - 2)); return BAS + (YS - BAS) * n * n * n * (10 - 15 * n + 6 * n * n); };
+/** Le cadre suit la phrase : il descend sur ce qui part, puis remonte sur ce qui attend. Le trait change de hauteur à l'écran, les étiquettes avec lui, et les rangs s'écartent. */
+const DESCEND = F.dessous - 2, REMONTE = F.dessus - 2;
+const vuY = (t: number, y: number) => { const a = passe(t, DESCEND), b = passe(t, REMONTE), e = y < YS ? 1 + 0.75 * a : 1 + 0.75 * (a - b); return YS + (200 - YS) * a + (560 - 200) * b + (y - YS) * e; };
+/** Le guide travaille sur le même tableau : le cadre l'emporte aussi. */
+export const suitLeSeuil = (t: number, g: { x: number; y: number; r: number }) => (t < DESCEND || t >= F.vous ? g : { ...g, y: g.y + (vuY(t, Math.min(g.y, 690)) - Math.min(g.y, 690)) * (1 - passe(t, RETIRE)) });
 type Envoi = { i: typeof Mail; n: string; x: number; y: number; l: number; h: number };
 const HAUTS: Envoi[] = [{ i: Hammer, n: "Devis de chantier", x: 98, y: 176, l: 312, h: 88 }, { i: Package, n: "Commande de mobilier", x: 446, y: 268, l: 356, h: 88 }, { i: FileSignature, n: "Contrat fournisseur", x: 846, y: 158, l: 336, h: 88 }];
 const PETITS: Envoi[] = [{ i: Mail, n: "Réponse au client", x: 98, y: 452, l: 322, h: 78 }, { i: Truck, n: "Confirmation de livraison", x: 444, y: 484, l: 384, h: 78 }, { i: CalendarCheck, n: "Rendez-vous confirmé", x: 852, y: 448, l: 342, h: 78 }, { i: MailCheck, n: "Accusé de réception", x: 170, y: 592, l: 340, h: 78 }, { i: PackageCheck, n: "Commande de papier", x: 598, y: 598, l: 346, h: 78 }];
 export const PARTS = [728, 735.5, 743, 750.5, 758], ATTENTES = [790, 800, 810];
 /** Une étiquette : grise tant qu'elle attend, pêche une fois sous le trait, orange et cochée quand elle est partie. */
 const Bloc: React.FC<{ e: Envoi; de: number; sous?: number; fait?: number; attend?: number; range?: [number, number]; sort: number }> = ({ e, de, sous = 0, fait = 0, attend = 0, range, sort }) => {
-  const a = leve(useI(), de, 10), I = e.i, haut = e.h > 80, q = range ? sort : 0, k = 1 - 0.55 * q, encre = fait > 0.4 ? "#fff" : NOIR; if (a <= 0) return null;
-  return <div style={{ position: "absolute", left: e.x, top: e.y, width: e.l, height: e.h, transformOrigin: "0 50%", opacity: borne(a * 2) * (range ? 1 - borne((sort - 0.55) / 0.3) : 1 - borne(sort * 3)), transform: `translate(${range ? (range[0] - e.x) * q : 0}px,${range ? (range[1] - e.y - e.h / 2) * q : 0}px) scale(${(0.86 + 0.14 * a) * k})` }}>
+  const t = useI(), a = leve(t, de, 10), I = e.i, m = e.y + e.h / 2, dy = vuY(t, m) - m, haut = e.h > 80, q = range ? sort : 0, k = 1 - 0.55 * q, encre = fait > 0.4 ? "#fff" : NOIR; if (a <= 0) return null;
+  return <div style={{ position: "absolute", left: e.x, top: e.y, width: e.l, height: e.h, transformOrigin: "0 50%", opacity: borne(a * 2) * (range ? 1 - borne((sort - 0.55) / 0.3) : 1 - borne(sort * 3)), transform: `translate(${range ? (range[0] - e.x) * q : 0}px,${range ? (range[1] - m - dy) * q + dy : dy}px) scale(${(0.86 + 0.14 * a) * k})` }}>
     <svg width={e.l} height={e.h} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}><rect width={e.l} height={e.h} rx={16} fill="#f1f1f3" />{sous > 0 && <rect width={e.l} height={e.h} rx={16} fill={PECHE} opacity={sous} />}{fait > 0 && <rect width={e.l} height={e.h} rx={16} fill={O} style={{ clipPath: `inset(0 ${(1 - fait) * 100}% 0 0 round 16px)` }} />}</svg>
     <I size={haut ? 28 : 24} color={encre} strokeWidth={1.7} style={{ position: "absolute", left: 22, top: e.h / 2 - (haut ? 28 : 12) }} />
     <T x={haut ? 64 : 60} y={e.h / 2 - (haut ? 14 : 0)} t={haut ? 22 : 20} g={550} c={encre} e={-0.02}>{e.n}</T>
@@ -59,7 +64,7 @@ export const Seuil: React.FC = () => {
   const sous = (e: Envoi) => borne((e.y + e.h / 2 - y) / 60 + 0.5) * (t > PRISE ? 1 : 0);
   return <>{HAUTS.map((e, k) => <Bloc key={e.n} e={e} de={A + 4 + 1.5 * k} attend={leve(t, ATTENTES[k], 7)} sort={sort} range={[LISTE.x, RANG_J(k)]} />)}
     {PETITS.map((e, k) => <Bloc key={e.n} e={e} de={A + 8 + 1.2 * k} sous={sous(e)} fait={leve(t, PARTS[k], 8)} sort={sort} range={k > 2 ? [LISTE.x, RANG_J(k)] : undefined} />)}
-    {point > 0 && <svg width={1280} height={720} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}><circle r={15} fill={NOIR} stroke="#fff" strokeWidth={5} transform={`translate(${XP},${y}) scale(${point * (1 + 0.16 * tenu)})`} /></svg>}
+    {point > 0 && <svg width={1280} height={720} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}><circle r={15} fill={NOIR} stroke="#fff" strokeWidth={5} transform={`translate(${XP},${vuY(t, y)}) scale(${point * (1 + 0.16 * tenu)})`} /></svg>}
     {t > A + 7 && t < LACHE + 23 && <Curseur x={pris ? XP + 5 : m0.x} y={my} k={0.62 - 0.05 * tenu} />}</>;
 };
 const poste = (e: Envoi): [number, number] => [e.x + e.l - 32, e.y + e.h / 2];
@@ -70,7 +75,7 @@ const J = BOITES["attend-activite"], jb = (k: number) => BOITES["attend-j" + k],
 export const PASSE = [847, 853.5, 860, 866.5, 873];
 export const Journal: React.FC = () => {
   const t = useI(); if (t < RETIRE + 5 || t >= F.logo) return null;
-  const p = passe(t, APPROCHE), v = voyage(p, LISTE, LIGNE), autres = 1 - borne((p - 0.05) / 0.5), sort = borne((t - F.logo + 14) / 7), q = BOITES["attend-q3"], c = arrive(t, CHANGE, 9);
+  const p = passe(t, APPROCHE), v = voyage(p, LISTE, LIGNE), autres = 1 - borne((p - 0.15) / 0.75), sort = borne((t - F.logo + 14) / 7), q = BOITES["attend-q3"], c = arrive(t, CHANGE, 9);
   return <div style={{ position: "absolute", inset: 0, opacity: 1 - sort }}>
     <Pose v={v} l={J.l} h={J.h}>
       {[1, 2, 3, 4, 5].map((n) => { const b = jb(n), a = leve(t, PASSE[n - 1] + 2, 9); return a <= 0 ? null : <Vue key={n} nom={n === 3 ? "attend-activite-0" : "attend-activite"} o={borne(a * 2) * (n === 3 ? 1 : autres)} style={{ clipPath: `inset(${b.y}px 0 ${J.h - b.y - b.h}px 0)`, transform: `translateX(${(1 - a) * 26}px)` }} />; })}

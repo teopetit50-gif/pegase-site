@@ -29,12 +29,12 @@ export const Bouton: React.FC = () => {
   const presque = (p: number) => 1 - borne((p - 0.08) / 0.45), revient = (p: number) => borne((p - 0.12) / 0.3);
   const fenetre = d > 0 ? revient(d) : a >= 1 ? 0 : borne((t - RANGE - 6) / 3) * presque(a), extrait = c > 0 ? presque(c) : b > 0 ? revient(b) : 0;
   const rang = Math.floor((t - LIGNE1) / PAS) + 1, lu = rang >= 1 && rang <= 5 && c <= 0 ? rang : 0;
-  const etat = COCHES.filter((x) => t >= x).length, ext = arrive(t, RANGE + 22, 12), presse = clic(t, CLIC), part = arrive(t, F.compta - 1, 14);
+  const etat = COCHES.filter((x) => t >= x).length, ext = arrive(t, RANGE + 22, 10), presse = clic(t, CLIC), part = arrive(t, F.compta - 1, 14);
   return <><SousPhrase fond="#fff" o={1 - borne((part - 0.35) / 0.4)}><Pose v={v}>
-    {fenetre > 0 && <div style={{ opacity: fenetre }}><Feuille l={L} h={HAUT} />{d > 0 ? <Vue nom={"facture-" + (etat + 1)} style={{ clipPath: "none" }} /> : <><Vue nom="attend-2b" style={{ clipPath: "none" }} />{t > RANGE + 22 && <Vue nom="attend-extrait" o={borne((t - RANGE - 21) / 1.5)} style={{ clipPath: "none", transform: `translateY(${(1 - ext) * 150}px)` }} />}</>}</div>}
+    {fenetre > 0 && <div style={{ opacity: fenetre }}><Feuille l={L} h={HAUT} />{d > 0 ? <Vue nom={"facture-" + (etat + 1)} style={{ clipPath: "none" }} /> : <><Vue nom="attend-2b" style={{ clipPath: "none" }} />{t > RANGE + 22 && <Vue nom="attend-extrait" o={borne((t - RANGE - 21) / 1.5)} style={{ clipPath: "none", transform: `translateY(${(1 - ext) * 260}px)` }} />}</>}</div>}
     {extrait > 0 && <><Vue nom={lu ? "attend-ligne-" + lu : "attend-extrait"} o={extrait} style={{ clipPath: "none" }} />
       <div style={{ position: "absolute", left: 0, top: 0, transformOrigin: "0 0", transform: `translate(${(FAC.x - LIT.x) / LIT.s}px,${(FAC.y - LIT.y) / LIT.s}px) scale(${1 / LIT.s})`, opacity: borne(extrait * 1.6) }}><Facture lu={[0, 1, 2, 3].map((k) => leve(t, LIGNE1 + PAS * k, 5))} /></div></>}
-    {(a > 0.02 && t < RESSORT + 20) && <Morceau nom={fait ? "attend-bouton-1" : "attend-bouton-0"} k={1 - 0.06 * presse} o={d > 0 ? 1 - borne((d - 0.86) / 0.14) : borne(a / 0.03)} />}
+    {(a > 0.02 && t < RESSORT + 20) && <Morceau nom={fait ? "attend-bouton-1" : "attend-bouton-0"} k={1 - 0.075 * presse} o={d > 0 ? 1 - borne((d - 0.86) / 0.14) : borne(a / 0.03)} />}
   </Pose></SousPhrase><Heure /></>;
 };
 /** Adam : il entre quand on l'attend, relit, clique, s'en va. */
