@@ -11,10 +11,14 @@ const CHIFFRES: React.CSSProperties = { fontVariantNumeric: "tabular-nums" };
 
 /* ── Le RIB : il se tape, ses chiffres se comparent, il passe en orange ── */
 export const TEXTE = "FR76 •••• •••• ";
-export const Compte: React.FC<{ b: Case; fin: string; orange?: number; fond?: string; de?: number; v?: number; lus?: number; o?: number }> = ({ b, fin, orange = 0, fond = "#f5f4f2", de = PLEIN, v = 1.1, lus = 0, o = 1 }) => {
+/** Une bande claire DERRIÈRE les lettres : elle montre des chiffres ou des mots collés les uns aux autres, là où le côté d'un cadre couperait un texte. */
+export type Bande1 = { x: number; l: number; o: number };
+export const BANDE = "#e2ddd5";
+export const Compte: React.FC<{ b: Case; fin: string; orange?: number; fond?: string; de?: number; v?: number; lus?: number; o?: number; bande?: Bande1 }> = ({ b, fin, orange = 0, fond = "#f5f4f2", de = PLEIN, v = 1.1, lus = 0, o = 1, bande }) => {
   const t = useI(), n = Math.floor((t - de) * v); if (o <= 0) return null;
   return <div style={{ position: "absolute", left: 0, top: 0, opacity: o }}>
     <i style={{ position: "absolute", left: b.x, top: b.y, width: b.l, height: b.h, borderRadius: b.r, background: mele(fond, O, orange) }} />
+    {bande && <i style={{ position: "absolute", left: bande.x, top: b.y, width: bande.l, height: b.h, background: BANDE, opacity: bande.o }} />}
     <div style={{ position: "absolute", left: 0, top: 0, transformOrigin: "0 0", transform: `translate(${b.x + b.p}px,${b.y + b.h / 2}px) scale(${b.c / 66})`, color: mele(NOIR, "#ffffff", orange) }}><div style={{ position: "absolute", left: 0, top: 0, transform: "translateY(-50%)", fontSize: 66, fontWeight: 550, letterSpacing: "-.01em", lineHeight: 1.2, whiteSpace: "pre", ...CHIFFRES }}>
       {(TEXTE + fin).split("").map((c, k) => <span key={k} style={{ opacity: k < n ? 1 : 0, color: orange < 0.5 && k - TEXTE.length < lus && k >= TEXTE.length ? O : undefined }}>{c}</span>)}</div></div></div>;
 };
@@ -49,7 +53,7 @@ export const FicheF: React.FC<{ de?: number; pas?: number; lus?: number }> = ({ 
 /* ── Le relevé ── */
 export const MOIS = ["décembre 2025", "janvier 2026", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre"];
 export const R = { x: 170, y: 112, l: 940, h: 640, r0: 178, pas: 41 };
-/** `lu(k)` = la ligne k est vérifiée ; `eteint(k)` = le cadre l'a relue, elle passe en gris. */
+/** `pres` = on s'approche : le compte et les coches, que le bord couperait, s'effacent avant. `lu(k)` = la ligne k est vérifiée ; `eteint(k)` = le cadre l'a relue, elle passe en gris. */
 export const Releve: React.FC<{ de: number; lu: (k: number) => number; eteint: (k: number) => number; compte: number; treize: number; pres: number }> = ({ de, lu, eteint, compte, treize, pres }) => { const t = useI(); return <>
   <Li de={de}><T x={R.x + 40} y={148} t={27} g={650} e={-0.04}>Paiements à Loca Pro</T><T x={R.x + R.l - 40} y={148} t={19} c="#6f6d69" g={500} a="d" style={{ ...CHIFFRES, opacity: 1 - pres }}>{`12 derniers mois · ${compte} sur 12`}</T></Li>
   {[...MOIS, "décembre"].map((m, k) => { const y = R.r0 + (k + 0.5) * R.pas, faux = k === 12, ne = faux ? treize : de + 2 + k * 1.2, g = faux ? 0 : eteint(k), c = mele(NOIR, "#c9c6c1", g); return t < ne - 0.6 ? null : <Li key={m} de={ne} dy={faux ? 24 : 40}>
@@ -57,7 +61,7 @@ export const Releve: React.FC<{ de: number; lu: (k: number) => number; eteint: (
     <T x={R.x + 40} y={y} t={20.5} c={mele("#4d4b49", "#c9c6c1", g)}>{m}</T><T x={R.x + 480} y={y} t={20.5} g={500} a="d" c={c} style={CHIFFRES}>2 140,00 €</T>
     {faux && <i style={{ position: "absolute", left: R.x + 588, top: y - 16.5, width: 146, height: 33, borderRadius: 8, background: O }} />}
     <T x={R.x + 600} y={y} t={20.5} g={faux ? 650 : 500} c={faux ? "#fff" : c} style={CHIFFRES}>•••• {faux ? "9026" : VRAI}</T>
-    {!faux && lu(k) > 0 && <Check size={23} strokeWidth={2.8} color={mele("#77736c", "#dcd9d4", g)} style={{ position: "absolute", left: R.x + R.l - 66, top: y - 11.5, opacity: borne(lu(k) * 2), transform: `scale(${1.6 - 0.6 * borne(lu(k))})` }} />}</Li>; })}</>; };
+    {!faux && lu(k) > 0 && <Check size={23} strokeWidth={2.8} color={mele("#77736c", "#dcd9d4", g)} style={{ position: "absolute", left: R.x + R.l - 66, top: y - 11.5, opacity: borne(lu(k) * 2) * (1 - pres), transform: `scale(${1.6 - 0.6 * borne(lu(k))})` }} />}</Li>; })}</>; };
 
 /* ── Le mail : un mail quelconque, sans marque ni adresse ── */
 export const MAIL = { x: 140, y: 112, l: 1000, h: 640, r: 20 };

@@ -4,7 +4,7 @@ import { Clair, Depart, Rond } from "../extrait/base";
 import { Bande, Cadre, Case, caseDe, DATE, doux, Etape, FAUX, Grand, L, lieu, ligne, LOGO, melange, MONTANT, RIB, suis, TEL, VRAI } from "../fauxrib/base";
 import { RETARD } from "../film/pieces";
 import { main, vient } from "../travail/base";
-import { ALERTE, Compte, Courriel, DANS_MAIL, entreCar, Facture, FEN, FicheF, MAIL, Paiements, PIECE, R, RANGS, Releve, TAPE, TELB, Telephone, TEXTE } from "./objets";
+import { ALERTE, BANDE, Bande1, Compte, Courriel, DANS_MAIL, entreCar, Facture, FEN, FicheF, MAIL, Paiements, PIECE, R, RANGS, Releve, TAPE, TELB, Telephone, TEXTE } from "./objets";
 import { arrive, Bascule, Boite, borne, Carte, Dans, entre2, Fleche, mele, NOIR, O, Onde, Pastille, Phrase, saute, Sort, taille, TITRE, useI } from "./outils";
 
 /**
@@ -12,7 +12,7 @@ import { arrive, Bascule, Boite, borne, Carte, Dans, entre2, Fleche, mele, NOIR,
  * LA PAGE NE SE VIDE JAMAIS : une carte change de taille et de contenu, le RIB passe de l'une à l'autre.
  * LE CADRE EN TIRETS EST LE GUIDE : noir quand c'est vous, orange quand c'est Omega. Il ne passe jamais sur une phrase.
  */
-export const F = { une: 0, meme: 84, rib: 162, pas: 252, pile: 330, qui: 384, omega: 450, fiche: 528, releve: 615, aucun: 687, suspend: 741, appelez: 876, reponse: 954, fausse: 1008, quand: 1080, logo: 1154, appel: 1210, fin: 1281 };
+export const F = { une: 0, meme: 84, rib: 162, pas: 252, pile: 330, qui: 384, omega: 450, fiche: 525, releve: 612, aucun: 684, suspend: 738, appelez: 873, reponse: 951, fausse: 1005, quand: 1077, logo: 1148, appel: 1198, fin: 1260 };
 type Vue = { x: number; y: number; k: number };
 const vers = (a: Vue, b: Vue, p: number): Vue => ({ x: entre2(a.x, b.x, p), y: entre2(a.y, b.y, p), k: entre2(a.k, b.k, p) });
 const papier = (v: Vue): Boite => ({ x: v.x, y: v.y, l: 460 * v.k, h: 590 * v.k, r: 13 * v.k });
@@ -23,17 +23,21 @@ const mots = (s: string, D: number[]) => s.split(" ").map((m, k) => [m, D[k]] as
 const G: Vue = { x: 150, y: 112, k: 1 }, D: Vue = { x: 670, y: 112, k: 1 };
 const HAUT: Case = { x: 90, y: 126, l: 1100, h: 236, c: 112, r: 30, p: 91 }, BAS: Case = { ...HAUT, y: 446 };
 const VA = F.rib + 6, CHIFFRE = (k: number) => F.rib + 34 + k * 10, ORANGE = F.rib + 79;
-const colonne = (a: number, z: number): Bande => { const [x, w] = entreCar(HAUT, a, z); return { y: 113, h: 582, xs: [[x - 9, w + 9]] }; };
+/** La bande derrière les chiffres comparés : FR76, puis les quatre derniers, un par un. Elle glisse, puisqu'elle passe sous les lettres. */
+const comparee = (t: number): Bande1 | undefined => { if (t < F.rib + 22 || t >= ORANGE) return undefined; let [x, z] = entreCar(HAUT, 0, 4); x -= 14; z += 14;
+  for (const k of [0, 1, 2, 3]) { const [c, e] = entreCar(HAUT, 15 + k, 16 + k), p = saute(t, k ? CHIFFRE(k) : CHIFFRE(0) - 4, k ? 6 : 10); x = entre2(x, c, p); z = entre2(z, e, p); }
+  return { x, l: z - x, o: borne((t - F.rib - 21.5) / 2) * (1 - borne((t - ORANGE + 2) / 2)) }; };
 /** Tout ce qui n'est pas dans le cadre passe au second plan : une seule zone travaille à la fois. */
 const Voile: React.FC<{ o: number; b: Boite[]; net?: Bande }> = ({ o, b, net }) => { const t = useI(); if (o <= 0) return null;
   const Z = (net ? [{ b: net, w: 1 }] : zones(t)).filter((z) => z.w > 0).sort((p, q) => p.b.y - q.b.y);
   return <>{b.map((f, k) => { const S: [number, number, number][] = []; let y = Math.round(f.y); for (const z of Z) { const h = Math.max(y, Math.round(z.b.y)), c = Math.max(h, Math.round(z.b.y + z.b.h)); S.push([y, h, o], [h, c, o * (1 - z.w)]); y = c; } S.push([y, Math.round(f.y + f.h) - 1, o]);
     return <React.Fragment key={k}>{S.map(([h, c, v], j) => c - h < 1 || v <= 0 ? null : <i key={j} style={{ position: "absolute", left: f.x + 1, top: h, width: f.l - 2, height: c - h, background: "#fff", opacity: v, borderRadius: j === 0 ? `${f.r}px ${f.r}px 0 0` : j === S.length - 1 ? `0 0 ${f.r}px ${f.r}px` : 0 }} />)}</React.Fragment>; })}</>; };
 const Deux: React.FC = () => { const t = useI(); if (t >= F.pas + 14) return null;
-  const bas = 4.4 * vient(t, -4), z = 1.28 - 0.28 * saute(t, 45, 14), p = saute(t, VA, 15), q = saute(t, F.pas, 15), lus = [0, 1, 2, 3].filter((k) => t >= CHIFFRE(k) + 6).length, vu = (v: Vue): Vue => ({ x: 640 + (v.x - 640) * z, y: 112 + bas, k: z }), g = vu(G), d = vu(D), haut = melange(caseDe(g.x, g.y, z), HAUT, p);
+  const bas = 4.4 * vient(t, -4), z = 1.28 - 0.28 * saute(t, 45, 14), p = saute(t, VA, 15), bande = comparee(t), q = saute(t, F.pas, 15), lus = [0, 1, 2, 3].filter((k) => t >= CHIFFRE(k) + 6).length, vu = (v: Vue): Vue => ({ x: 640 + (v.x - 640) * z, y: 112 + bas, k: z }), g = vu(G), d = vu(D), haut = melange(caseDe(g.x, g.y, z), HAUT, p);
   return <>{t < VA + 4 && [G, D].map((v, k) => <Papier key={k} v={{ ...vu(v), y: 112 + bas }} de={k} corps={1 - borne((t - VA + 3) / 3)} o={1 - borne((t - VA) / 4)} />)}
-    <Compte b={haut} fin={VRAI} de={TAPE} o={t < TAPE - 3 ? 0 : 1 - borne((t - F.pas + 3) / 3)} />
-    {t < F.pas && <Compte b={melange(caseDe(d.x, d.y, z), BAS, p)} fin={FAUX} de={TAPE + 1} lus={lus} orange={borne((t - ORANGE) / 1.6)} o={t < TAPE - 3 ? 0 : 1 - q} />}
+    {bande && <i style={{ position: "absolute", left: bande.x, top: HAUT.y + HAUT.h, width: bande.l, height: BAS.y - HAUT.y - HAUT.h, background: BANDE, opacity: bande.o }} />}
+    <Compte b={haut} bande={bande} fin={VRAI} de={TAPE} o={t < TAPE - 3 ? 0 : 1 - borne((t - F.pas + 3) / 3)} />
+    {t < F.pas && <Compte b={melange(caseDe(d.x, d.y, z), BAS, p)} bande={bande} fin={FAUX} de={TAPE + 1} lus={lus} orange={borne((t - ORANGE) / 1.6)} o={t < TAPE - 3 ? 0 : 1 - q} />}
     <Voile o={0.66 * borne((t - F.meme - 1) / 5) * (1 - borne((t - VA + 4) / 3))} b={[papier(G), papier(D)]} />
     {[LOGO, DATE, MONTANT].map((z, k) => <Pastille key={k} x={640} y={112 + (z[1] + z[3]) / 2} de={F.meme + [14, 36, 58][k]} a={VA - 4} signe="egal" />)}
     <Pastille x={(entreCar(HAUT, 0, 4)[0] + entreCar(HAUT, 0, 4)[1]) / 2} y={404} r={27} de={F.rib + 28} a={F.pas - 6} signe="egal" c={NOIR} fond="#e6e2dd" />
@@ -77,13 +81,15 @@ const LOIN: Vue = { x: R.x, y: R.y, k: 1 }, BASR: Vue = { x: 14, y: 112 - 230 * 
 const LUE = (k: number) => F.releve + 17 + k * 3.5, MONTEE = F.aucun + 14, DESCEND = F.aucun + 32, PAIRE = (k: number) => F.appelez + 32 + k * 5, APPEL = F.appelez + 60, PRIS = F.reponse + 3, SORT = F.fausse + 34, RECENTRE = F.fausse + 37, PLONGE = F.quand - 15, PRES: Vue = { k: 2.7, x: 640 - 230 * 2.7, y: 360 - 533 * 2.7 };
 const FicheOuverte: React.FC = () => { const t = useI(); return t < F.fiche + 12 || t >= F.releve ? null : <Carte b={taille(t, [{ t: 0, b: { ...GB, x: G.x + 40 } }, { t: F.fiche + 12, d: 15, b: FB }])} fond="#f5f4f2"><DansFiche a={F.releve - 3} /></Carte>; };
 const DansFiche: React.FC<{ a: number }> = ({ a }) => <Sort a={a}><Dans b={D}><FicheF de={F.fiche + 23} pas={4.4} /></Dans><Compte b={caseDe(D.x, D.y, 1)} fin={VRAI} fond="#ffffff" de={F.fiche + 47} v={1.5} /></Sort>;
+/** Dans l'alerte, les mots lus : une bande derrière eux, en coordonnées de la fenêtre. Du blanc à 36 % : le fond s'éclaircit, le texte blanc reste blanc. */
+const SURLIGNE: [number, number, number, number][] = [[GROS + 31, GROS + 43, 37.6, 340.4], [GROS + 45, F.appelez - 5, 582.6, 692.5]];
 const Une: React.FC = () => { const t = useI(); if (t < F.releve || t >= F.quand + 3) return null;
   const p = saute(t, GROS, 17), rv = vers(vers(vers(LOIN, BASR, saute(t, F.aucun, 15)), HAUTR, doux(t, MONTEE, 16)), BASR, doux(t, DESCEND, 16)), w = { s: entre2(W.s, GS, p), x: entre2(W.x, WG.x, p), y: entre2(W.y, WG.y, p) }, c = entre2(gros(BASR, 12).y, gros(HAUTR, 0).y, doux(t, MONTEE, 16)), vers2 = saute(t, F.appelez, 15), blanche = borne((t - F.fausse) / 4), v = vers(vers(G, CENTRE, saute(t, RECENTRE, 14)), PRES, saute(t, PLONGE, 13));
   const b = taille(t, [{ t: 0, b: FB }, { t: F.releve - 1, d: 11, b: RB }, { t: F.aucun, d: 15, b: RG }, { t: F.suspend, d: 15, b: WB }, { t: GROS, d: 17, b: AB }, { t: F.appelez, d: 13, b: GB }, { t: F.fausse, d: 8, b: papier(G) }]), fond = t < F.suspend ? mele("#f5f4f2", "#ffffff", (t - F.releve) / 6) : mele("#ffffff", "#f5f4f2", vers2 * (1 - blanche));
   return <Carte o={1 - borne((t - F.quand + 1) / 4)} b={t < RECENTRE ? b : papier(v)} fond={fond}>
     {t < F.releve + 5 && <DansFiche a={F.releve - 3} />}
-    {t < F.suspend + 4 && <Sort a={F.suspend - 3}><Dans b={{ x: rv.x - R.x * rv.k, y: rv.y - R.y * rv.k }} k={rv.k}><Releve pres={borne((t - F.aucun + 2) / 3)} de={F.releve + 7} treize={F.aucun} compte={MOIS12.filter((k) => t >= LUE(k) + 3).length} lu={(k) => (t - LUE(k) - 2.6) / 3} eteint={(k) => (t < MONTEE ? 0 : t >= MONTEE + 16 ? 1 : borne((rv.y + (R.r0 - R.y + (k + 0.5) * R.pas) * rv.k - c) / (R.pas * rv.k)))} /></Dans></Sort>}
-    {t >= F.suspend && t < F.appelez + 4 && <Sort a={F.appelez - 3}><Dans b={w} k={w.s}><Paiements de={F.suspend + 2} alerte={VOIT} /></Dans></Sort>}
+    {t < F.suspend + 4 && <Sort a={F.suspend - 3}><Dans b={{ x: rv.x - R.x * rv.k, y: rv.y - R.y * rv.k }} k={rv.k}><Releve pres={borne((t - F.aucun + 4) / 3)} de={F.releve + 7} treize={F.aucun} compte={MOIS12.filter((k) => t >= LUE(k) + 3).length} lu={(k) => (t - LUE(k) - 2.6) / 3} eteint={(k) => (t < MONTEE ? 0 : t >= MONTEE + 16 ? 1 : borne((rv.y + (R.r0 - R.y + (k + 0.5) * R.pas) * rv.k - c) / (R.pas * rv.k)))} /></Dans></Sort>}
+    {t >= F.suspend && t < F.appelez + 4 && <Sort a={F.appelez - 3}><Dans b={w} k={w.s}><Paiements de={F.suspend + 2} alerte={VOIT} />{SURLIGNE.map(([de, a, x, z]) => t < de || t >= a + 2 ? null : <i key={de} style={{ position: "absolute", left: x, top: 454.6, width: z - x, height: 18, borderRadius: 4, background: "#fff", opacity: 0.36 * borne((t - de + 0.5) / 2) * (1 - borne((t - a) / 2)) }} />)}</Dans></Sort>}
     {t >= F.appelez && t < F.fausse + 4 && <Sort a={F.fausse - 1} dy={0}><Dans b={G}><FicheF de={F.appelez + 4} pas={2.6} lus={[0, 1, 2, 3, 4].filter((k) => t >= PAIRE(k)).length} /></Dans></Sort>}
     {t >= F.fausse && <Dans b={v} k={v.k}><Facture tete={F.fausse + 4} de={t < F.fausse + 25 ? F.fausse + 4 : undefined} v={5} /></Dans>}
     {t >= F.appelez && <Compte b={caseDe(v.x, v.y, v.k)} fin={VRAI} fond={mele16("#ffffff", "#f5f4f2", blanche)} de={F.appelez + 23} v={2.4} o={t < F.appelez + 22 ? 0 : 1} />}
@@ -104,8 +110,8 @@ const LC = 112, LR = 50, LL = 2 * LR + 24 + L["Omega"] * LC, LX = 640 - LL / 2, 
 const Fin: React.FC = () => { const t = useI(); if (t < F.quand - 1) return null;
   const A = F.quand, B = F.logo, Z = F.appel, q = saute(t, A - 1, 14), P = caseDe(PRES.x, PRES.y, PRES.k), e: Case = { ...melange(P, { ...ETI, c: CE, p: 24 }, q) }, orange = borne((t - A - 33) / 2), rx = entre2(P.x + P.p, ETI.x + 24 - 4.227 * CE, q);
   const LO: Boite = { x: LX, y: LY - LR, l: 2 * LR, h: 2 * LR, r: LR }, f = taille(t, [{ t: 0, b: { x: VOUS.xs[0][0], y: VOUS.y, l: VOUS.xs[0][1] - VOUS.xs[0][0], h: VOUS.h, r: 4 } }, { t: B, d: 12, b: { x: 192, y: 108, l: 896, h: 504, r: 44 } }, { t: B + 11, d: 14, b: LO }]), rr = Math.min(f.h, f.l) / 2;
-  const CLIC = Z + 42, clic = borne((t - CLIC) / 1.6), ec = 9 * arrive(t, CLIC, 5), esp = 0.2 * CI, ou = INV.map(([, l]) => l * CI); let x = 640 - (ou.reduce((a, c) => a + c, 0) + 5 * esp) / 2; const X = ou.map((l, k) => { const r = x; x += l + (k < 5 ? esp : 0); return r; });
-  const SITE: Boite = { x: X[5] - 10, y: IY - 36, l: ou[5] + 20, h: 74, r: 17 }, K: [number, number, number, number][] = [[0, 0, 1240, 790], [Z + 20, Z + 40, SITE.x + SITE.l * 0.6, IY + 31]], { x: cx, y: cy } = main(t, K);
+  const CLIC = Z + 37, clic = borne((t - CLIC) / 1.6), ec = 9 * arrive(t, CLIC, 5), esp = 0.2 * CI, ou = INV.map(([, l]) => l * CI); let x = 640 - (ou.reduce((a, c) => a + c, 0) + 5 * esp) / 2; const X = ou.map((l, k) => { const r = x; x += l + (k < 5 ? esp : 0); return r; });
+  const SITE: Boite = { x: X[5] - 10, y: IY - 36, l: ou[5] + 20, h: 74, r: 17 }, K: [number, number, number, number][] = [[0, 0, 1240, 790], [Z + 16, Z + 35, SITE.x + SITE.l * 0.6, IY + 31]], { x: cx, y: cy } = main(t, K);
   return <>
     {MOT1.map(([m, , d], k) => <Grand key={m} x={X1[k]} y={321} c={C} dy={0.3} de={A + d} a={B - 3}>{m}</Grand>)}{M2.map((m, k) => <Grand key={k} x={m.x} y={431} c={C} dy={0.3} de={A + 31 + k * 3.2} a={k > 2 ? B + 2 : B - 3}>{m.m}</Grand>)}
     {t < B + 9 && <Carte b={{ x: e.x, y: e.y, l: e.l, h: e.h, r: e.r }} fond={mele("#f5f4f2", O, orange)} ombre={0} filet={0} o={1 - borne((t - B + 3) / 5)}>
@@ -116,8 +122,8 @@ const Fin: React.FC = () => { const t = useI(); if (t < F.quand - 1) return null
     {t >= B + 23 && <Grand x={LX + 2 * LR + 24} y={LY} c={LC} dy={0.3} de={B + 24}>Omega</Grand>}
     {t >= B && <Rang y={LY + 112} c={46} g={10} de={B + 31} pas={2.4} s="Le logiciel qui fait le travail." />}
     {t >= Z && <><i style={{ position: "absolute", left: SITE.x, top: SITE.y, width: SITE.l, height: SITE.h, borderRadius: SITE.r, background: O, opacity: clic, transform: `scale(${1 - 0.05 * (arrive(t, CLIC, 2) - arrive(t, CLIC + 2, 6))})` }} />
-      {INV.map(([m], k) => <Grand key={k} x={X[k] + (k < 5 ? -ec : k > 5 ? ec : 0)} y={IY} c={CI} dy={0.4} de={Z + k * 2.6} couleur={k === 5 ? mele(NOIR, "#ffffff", clic) : NOIR}>{m}</Grand>)}
-      <Fleche x={cx} y={cy} k={1.35 - 0.12 * (arrive(t, CLIC - 1, 2) - arrive(t, CLIC + 2, 5))} o={borne((t - Z - 20) / 2)} /></>}
+      {INV.map(([m], k) => <Grand key={k} x={X[k] + (k < 5 ? -ec : k > 5 ? ec : 0)} y={IY} c={CI} dy={0.4} de={Z + k * 2.3} couleur={k === 5 ? mele(NOIR, "#ffffff", clic) : NOIR}>{m}</Grand>)}
+      <Fleche x={cx} y={cy} k={1.35 - 0.12 * (arrive(t, CLIC - 1, 2) - arrive(t, CLIC + 2, 5))} o={borne((t - Z - 16) / 2)} /></>}
   </>; };
 const mele16 = (a: string, b: string, k: number) => { const p = (c: string, i: number) => parseInt(c.slice(1 + i * 2, 3 + i * 2), 16); return `#${[0, 1, 2].map((i) => Math.round(p(a, i) + (p(b, i) - p(a, i)) * borne(k)).toString(16).padStart(2, "0")).join("")}`; };
 const Rang: React.FC<{ y: number; c: number; g: number; de: number; pas: number; s: string }> = ({ y, c, g, de, pas, s }) => { const t = useI(); return <div style={{ position: "absolute", left: 0, width: 1280, top: y - 40, height: 80, display: "flex", alignItems: "center", justifyContent: "center", gap: g, fontSize: c, ...TITRE, letterSpacing: "-.045em", color: "#4b4a48" }}>{s.split(" ").map((m, k) => <span key={k} style={{ opacity: borne((t - de - k * pas + 0.5) / 3), transform: `translateY(${(1 - arrive(t, de + k * pas, 8)) * c * 0.45}px)` }}>{m}</span>)}</div>; };
@@ -140,11 +146,11 @@ const guide = ({ de, E }: Trajet, t: number): { b: Bande; o: number } => {
   return { b: gonfle(b, m), o }; };
 const TRAJETS: Trajet[] = [
   { de: F.meme + 1, sort: VA - 4, noir: true, fil: 1, E: [{ t: 0, b: deux(LOGO) }, { t: F.meme + 24, b: deux(DATE) }, { t: F.meme + 46, b: deux(MONTANT) }, { t: F.rib - 4, b: deux(RIB) }] },
-  { de: F.rib + 22, sort: F.pas - 3, noir: true, fil: 1, E: [{ t: 0, b: colonne(0, 4) }, { t: CHIFFRE(0), b: colonne(15, 16) }, ...[1, 2, 3].map((k) => ({ t: CHIFFRE(k) + 2, net: true, b: colonne(15 + k, 16 + k) })), { t: ORANGE - 2, b: autour(enBoite(BAS), 12) }] },
+  { de: ORANGE, sort: F.pas - 3, noir: true, fil: 1, E: [{ t: 0, b: autour(enBoite(BAS), 12) }] },
   { de: F.omega + 2, sort: F.releve - 5, E: [{ t: 0, b: etiq(0) }, ...[1, 2, 3, 4].map((k) => ({ t: PASSE(k), net: true, b: etiq(k) })), { t: PASSE(4) + 12, b: etiq(2) }, { t: F.fiche + 3, d: 15, suit: true, b: une(G, RIB) }, { t: F.fiche + 60, b: deux(RIB) }] },
   { de: F.releve + 11, sort: F.aucun - 5, E: [{ t: 0, b: rang(0) }, ...MOIS12.slice(1).map((k) => ({ t: LUE(k), net: true, b: rang(k) }))] },
   { de: DESCEND + 1, sort: F.suspend - 5, E: [{ t: 0, b: gros(HAUTR, 12) }, { t: DESCEND, d: 16, suit: true, doux: true, b: gros(BASR, 12) }] },
-  { de: F.suspend + 17, sort: F.appelez - 7, E: [{ t: 0, b: dansW(W, 8, RANGS[2] + 1, 832, RANGS[3] - 1) }, { t: VOIT + 2, b: al(W, 6) }, { t: GROS, d: 17, suit: true, b: al(WG, 5) }, { t: GROS + 22, b: dansW(WG, 37, 411.5, 203, 439.5) }, { t: GROS + 37, b: dansW(WG, 38, 453, 335, 474) }, { t: GROS + 52, b: dansW(WG, 578, 453, 694, 474) }] },
+  { de: F.suspend + 17, sort: GROS + 29, E: [{ t: 0, b: dansW(W, 8, RANGS[2] + 1, 832, RANGS[3] - 1) }, { t: VOIT + 2, b: al(W, 6) }, { t: GROS, d: 17, suit: true, b: al(WG, 5) }, { t: GROS + 18, b: dansW(WG, 37, 411.5, 203, 439.5) }] },
   { de: F.appelez + 24, sort: F.fausse - 5, noir: true, E: [{ t: 0, b: une(G, TEL) }, { t: F.reponse + 18, b: une(G, RIB) }] },
   { de: F.fausse + 23, sort: SORT - 2, E: [{ t: 0, b: autour(papier(D), 12) }] },
   { de: F.quand + 47, sort: F.logo - 1, fil: 1, E: [{ t: 0, b: VOUS }] },
@@ -152,7 +158,7 @@ const TRAJETS: Trajet[] = [
 const trajet = (t: number) => TRAJETS.find((x) => t >= x.de && t < x.sort + 3);
 /** Les endroits que le guide montre, et combien : d'un arrêt au suivant, le voile change en fondu. */
 const zones = (t: number): { b: Bande; w: number }[] => { const s = trajet(t); if (!s) return []; const p = (k: number) => (k === 0 ? 1 : k >= s.E.length ? 0 : borne((t - s.E[k].t) / 5)); return s.E.map((e, k) => ({ b: e.b, w: p(k) * (1 - p(k + 1)) })); };
-const Guide: React.FC = () => { const t = useI(), s = trajet(t); if (!s) return null; const g = guide(s, t), dedans = t >= GROS + 22 + ETEINT && t < F.appelez ? 1 : 0; return <Cadre b={g.b} vif={s.noir ? 0 : 1} blanc={dedans} file={s.fil ?? 0} o={g.o * borne((t - s.de + 0.5) / 2) * (1 - borne((t - s.sort) / 3))} />; };
+const Guide: React.FC = () => { const t = useI(), s = trajet(t); if (!s) return null; const g = guide(s, t), dedans = t >= GROS + 18 + ETEINT && t < F.appelez ? 1 : 0; return <Cadre b={g.b} vif={s.noir ? 0 : 1} blanc={dedans} file={s.fil ?? 0} o={g.o * borne((t - s.de + 0.5) / 2) * (1 - borne((t - s.sort) / 3))} />; };
 
 /* ── Les phrases ── */
 const Phrases: React.FC = () => <>
