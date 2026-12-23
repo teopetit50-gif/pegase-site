@@ -30,6 +30,10 @@ export const mele4 = (a: Rect, b: Rect, p: number): Rect => ({ x: lie(a.x, b.x, 
 export const suite = (t: number, de: Rect, L: [number, number, Rect][]): Rect => L.reduce((q, [d, n, r]) => { const p = va(t, d, n); return p > 0 ? mele4(q, r, p) : q; }, de);
 export type { Cles };
 
+/** Le recul de toute la scène, phrases comprises : de vraies marges autour de chaque fenêtre. Posé avec `zoom`, pas avec `scale` : sous `scale`, les phrases deviennent floues dès qu'un curseur passe. */
+export const RECUL = 0.8;
+/** La scène ainsi réduite descend plus bas que 720 : la feuille de la fenêtre a cette hauteur. */
+export const BAS = 800;
 /** Les places de la page : le cadre où tout se passe, sous la phrase. */
 export const PAGE: Rect = { x: 56, y: 128, l: 1168, h: 568, r: 26 };
 export const LC = 277, HC = 174, CARTE = (k: number): Rect => ({ x: 56 + (k % 4) * 297, y: 128 + Math.floor(k / 4) * 197, l: LC, h: HC, r: 20 });
