@@ -1,5 +1,20 @@
 @AGENTS.md
 
+# « Le dashboard » : celui d'Omega, montré sur omegaai.fr
+
+Règle posée par Teo le 23/12/2026. Quand Teo dit « dashboard », « tableau de
+bord » ou « nos dashboards », il parle **du logiciel Omega tel que la page
+d'accueil d'omegaai.fr le montre** : `components/accueil-sx/gen/SxFiche.tsx`
+(la fiche client complète) et `gen/SxPlateforme.tsx` (relances, factures,
+demandes, paiements, trésorerie). Ce qui le fait reconnaître : bandeau
+« Résumé de l'IA » en dégradé de fibres (violet, rouge, orange), rayures et
+flux violet, bleu, orange et vert, barres en volume, bouton « Demander à
+l'IA » à bord dégradé, icônes pleines noires, police Google Sans. Même
+famille : les écrans de `/erx` (`public/erx/ecrans/`, `public/produit/`).
+
+**Ce n'est jamais `/espace2`** (ni `/espace3`, ni `/omega`) : ne pas s'en
+servir comme modèle pour une vidéo, une image ou une page.
+
 # Mise en ligne : automatique, jamais sur demande
 
 Règle posée par Teo le 15/09/2026 — « tu dois déployer automatiquement sur
