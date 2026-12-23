@@ -23,6 +23,8 @@ Une scène forte, mais elle se passe hors de l'entreprise, rien à l'écran ne l
 
 ## Le film, phrase par phrase
 
+![Une image par phrase, prise dans le fichier final](4-v5-il-en-manque-un.jpg)
+
 Relu le 23/12 par la session qui coordonne : un seul fil, le client. Le fournisseur est gardé plus bas, il fera peut-être un autre film.
 
 | N° | Départ | La phrase | Ce qu'on voit |
@@ -35,7 +37,7 @@ Relu le 23/12 par la session qui coordonne : un seul fil, le client. Le fourniss
 | 6 | 15 s | **Pas celle qui manque.** | Le regard descend la liste jusqu'en bas. La place vide est dehors. |
 | 7 | 16,5 s | **Personne ne l'a vu.** | La phrase et la place vide. |
 | 8 | 18 s | **Omega, si.** | La place vide devient un rond, le symbole le remplit. Premier orange du film. |
-| 9 | 20,5 s | **Il connaît le rythme de chaque client.** | Le rond devient le premier point du rythme : mai, juin, juillet, août, une commande par temps de la musique. Puis trois temps muets : trois ronds en tirets. |
+| 9 | 20,5 s | **Il connaît le rythme de chaque client.** | Le rond devient le premier point du rythme. Les sept mois sont écrits ; une commande tombe sur mai, juin, juillet, août, une par temps de la musique. Puis trois temps muets : trois ronds en tirets. |
 | 10 | 25,5 s | **Trois mois sans commande.** | La fiche du client, entière. Septembre, octobre, novembre : aucune commande. |
 | 11 | 28,5 s | **Il vous le dit.** | Gros plan sur le « Résumé de l'IA » : « Ce client commandait chaque mois, plus rien depuis trois mois. Je prépare un message ? » |
 | 12 | 33 s | **Vous répondez oui.** | Clic. |
