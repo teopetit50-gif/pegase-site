@@ -14,6 +14,7 @@ import { IMAGES as IMAGES_RECIT, Recit } from "./videos/recit/Recit";
 import { IMAGES as IMAGES_JOURNEE, Journee } from "./videos/journee/Journee";
 import { IMAGES as IMAGES_REGLE, RegleSurVous } from "./videos/reglesurvous/RegleSurVous";
 import { IMAGES as IMAGES_TRAVAIL, Travail } from "./videos/travail/Travail";
+import { IMAGES as IMAGES_SUITE, Suite } from "./videos/suite/Suite";
 import { DemoCartes, DUREE_CARTES } from "./videos/DemoCartes";
 import { DemoPose, DUREE_POSE } from "./videos/DemoPose";
 import { DemoTransitions, DUREE_TRANSITIONS } from "./videos/DemoTransitions";
@@ -30,6 +31,7 @@ export const Root: React.FC = () => (<><Composition id="Demo" component={Demo} w
   <Composition id="Recit" component={Recit} width={1920} height={1080} fps={FPS} durationInFrames={IMAGES_RECIT * (FPS / 30)} />
   <Composition id="Journee" component={Journee} width={1920} height={1080} fps={FPS} durationInFrames={IMAGES_JOURNEE * (FPS / 30)} />
   <Composition id="RegleSurVous" component={RegleSurVous} width={1920} height={1080} fps={FPS} durationInFrames={IMAGES_REGLE * (FPS / 30)} />
+  <Composition id="Suite" component={Suite} width={1920} height={1080} fps={FPS} durationInFrames={IMAGES_SUITE * (FPS / 30)} />
   <Composition id="Etalon" component={Etalon} width={1920} height={1080} fps={FPS} durationInFrames={DUREE_ETALON * (FPS / 30)} />
   <Composition id="Presentation" component={Presentation} width={1920} height={1080} fps={FPS} durationInFrames={DUREE_PRESENTATION * (FPS / 30)} />
   <Composition id="Pose" component={DemoPose} width={1920} height={1080} fps={FPS} durationInFrames={DUREE_POSE * (FPS / 30)} />
