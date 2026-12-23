@@ -5,8 +5,8 @@ import { CHEMIN, CLIENTS, COURT, LEMAIRE, rang, TOTAL } from "./clients";
 import { Coche, FILET, Fond, GRIS, Initiales, large, Nombre, PALE, T, Tirets } from "./pieces";
 import { CARTE, COCHE, F, LC, lie, mele4, MOIS, part, PART, PAS, PASSE, Rect, SAUT, SERRE, suite, TROUVE, va, VERIF } from "./temps";
 
-/** L'instant où la commande du mois `m` arrive chez le client `k`. */
-const RECUE = (k: number, m: number) => (m ? MOIS[m][1] + 2 : 3) + rang(k, m) * (m ? 1.9 : 1.3);
+/** L'instant où la commande du mois `m` arrive. En août, une carte après l'autre ; ensuite tous les montants roulent ensemble, une demi-seconde, puis tout tient. */
+const RECUE = (k: number, m: number) => (m ? MOIS[m][1] + 1 : 3 + rang(k, 0) * 1.3);
 const mois = (k: number, t: number) => { let m = 0; for (let i = 1; i < CLIENTS[k].m.length; i++) if (t >= RECUE(k, i)) m = i; return m; };
 
 /** Ce qu'il y a dans une carte : `q` = 0 en carte, 1 en ligne de la liste ; `d` = ce qui n'existe qu'en carte (barres, coche). */
@@ -28,9 +28,9 @@ export const Cartes: React.FC = () => {
   const t = useI(); if (t > F.personne + 14 && t < F.retour - 8) return null; if (t > F.logo + 6) return null; const LE = CARTE(LEMAIRE);
   return <>{CLIENTS.map((_, k) => { if (k === LEMAIRE) return null; const g0 = CARTE(k);
     if (t < F.retour - 8) {
-      const r = rang(k, 3), p = va(t, PART + r * 3.2, 15), g = mele4(g0, LIGNE(k), p), m = mois(k, t), n = CHEMIN.indexOf(k), e = arrive(t, -7 + rang(k, 0) * 1.1, 13), o = borne((t + 7 - rang(k, 0) * 1.1) / 4), vu = n < 0 ? borne((t - TROUVE) / 5) : borne((t - VERIF - (n + 1) * SAUT) / 5), pale = 0.58 * vu * (1 - borne((t - F.liste) / 6)), neuf = m ? 1 - borne((t - RECUE(k, m)) / 13) : 0, bas = 640 * part(t, F.personne - 2, 11);
-      return <div key={k} style={{ opacity: o, transform: `translateY(${(1 - e) * 70 + bas}px)` }}><Fond q={g} ombre={0.17 * (1 - p)} filet={p > 0.9 ? "transparent" : FILET} fond={neuf > 0 ? `rgb(${255 - 17 * neuf},${255 - 22 * neuf},${255 - 28 * neuf})` : "#fff"} /><Dedans k={k} g={g} q={p} d={1 - borne((t - PART - r * 3.2) / 2.4)} m={m} />
-        {p < 0.02 && <Coche x={g.x + 252} y={g.y + 28} r={10} de={RECUE(k, m)} />}<Coche x={g.x + g.l - 24} y={g.y + g.h / 2} r={9.5} de={COCHE + r * 2.4} fond="#6d675f" c="#fff" />{pale > 0 && <i style={{ position: "absolute", left: g.x + 1, top: g.y + 1, width: g.l - 2, height: g.h - 2, borderRadius: 19, background: "#fff", opacity: pale }} />}</div>; }
+      const r = rang(k, 3), p = va(t, PART + r * 3.2, 15), g = mele4(g0, LIGNE(k), p), m = mois(k, t), n = CHEMIN.indexOf(k), e = arrive(t, -7 + rang(k, 0) * 1.1, 13), o = borne((t + 7 - rang(k, 0) * 1.1) / 4), vu = n < 0 ? borne((t - TROUVE) / 5) : borne((t - VERIF - (n + 1) * SAUT) / 5), pale = 0.58 * vu * (1 - borne((t - F.liste) / 6)), bas = 640 * part(t, F.personne - 2, 11);
+      return <div key={k} style={{ opacity: o, transform: `translateY(${(1 - e) * 70 + bas}px)` }}><Fond q={g} ombre={0.17 * (1 - p)} filet={p > 0.9 ? "transparent" : FILET} /><Dedans k={k} g={g} q={p} d={1 - borne((t - PART - r * 3.2) / 2.4)} m={m} />
+        {p < 0.02 && <Coche x={g.x + 252} y={g.y + 28} r={10} de={RECUE(k, 0)} />}<Coche x={g.x + g.l - 24} y={g.y + g.h / 2} r={9.5} de={COCHE + r * 2.4} fond="#6d675f" c="#fff" />{pale > 0 && <i style={{ position: "absolute", left: g.x + 1, top: g.y + 1, width: g.l - 2, height: g.h - 2, borderRadius: 19, background: "#fff", opacity: pale }} />}</div>; }
     const dx = g0.x - LE.x, dy = g0.y - LE.y, loin = Math.hypot(dx, dy) / 900, de = F.retour - 7 + loin * 12, p = va(t, de, 15), n = CHEMIN.indexOf(k) < 0 ? 10 : CHEMIN.indexOf(k), s = part(t, SERRE + 3 + (1 - loin) * 6, 10), z = lie(lie(0.5, 1, p), 0.06, s), cx = lie(lie(LE.x, g0.x, p) + LC / 2, CENTRE.x, s), cy = lie(lie(LE.y, g0.y, p) + g0.h / 2, CENTRE.y, s), der = PASSE + ORDRE.indexOf(k) * PAS + 3; void n;
     return p <= 0 || s >= 1 ? null : <div key={k} style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, opacity: borne(p * 5) * (1 - borne((s - 0.75) * 4)), transformOrigin: `${g0.x + LC / 2}px ${g0.y + g0.h / 2}px`, transform: `translate(${cx - g0.x - LC / 2}px,${cy - g0.y - g0.h / 2}px) scale(${z})` }}><Fond q={g0} /><Dedans k={k} g={g0} q={0} d={1} m={3} fige note={["à l’heure", der]} /><Coche x={g0.x + 252} y={g0.y + 28} r={10} de={der} fond={O} c="#fff" /></div>; })}</>; };
 /** L'ordre dans lequel le symbole passe sur les cartes, au retour : il part de Lemaire. */

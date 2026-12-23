@@ -1,4 +1,4 @@
-# Film 4 · Découpage v6 · « Il en manque un. » · 40 s
+# Film 4 · Découpage v6 · « Il en manque un. » · 38,5 s
 
 Même idée, mêmes fenêtres que la v5. Le rythme suit `REGLES.md`, § 0. Un seul objet traverse le film : **la carte de Lemaire**. Elle ne quitte jamais l'écran, elle change de forme.
 
@@ -6,7 +6,7 @@ Même idée, mêmes fenêtres que la v5. Le rythme suit `REGLES.md`, § 0. Un se
 
 | N° | Départ | La phrase (en haut) | L'objet (dessous, en même temps) | Ce qui travaille, toutes les demi-secondes | Comment il devient le suivant |
 |---|---|---|---|---|---|
-| 1 | 0 s | **Vos clients commandent chaque mois.** | Douze cartes de clients, sur toute la page : nom, montant, date, une barre par mois. | Le mois tourne : août, septembre, octobre, novembre. À chaque mois, une vague passe : les montants défilent, une barre pousse, la date change. La carte de Lemaire reste au 5 août. Rien ne le signale. | Les cartes restent, la phrase change. |
+| 1 | 0 s | **Vos clients commandent chaque mois.** | Douze cartes de clients, sur toute la page : nom, montant, date, une barre par mois. | Le mois tourne : août, septembre, octobre, novembre. À chaque mois, tous les montants roulent ensemble, une demi-seconde, une barre pousse, la date change ; puis tout tient. La carte de Lemaire reste au 5 août. Rien ne le signale. | Les cartes restent, la phrase change. |
 | 2 | 4,5 s | **Il en manque un.** puis **Vous l'avez vu ?** | Les mêmes cartes. | Un cadre gris passe de carte en carte et les vérifie : novembre, novembre, novembre… Chaque carte vérifiée pâlit. Il s'arrête sur Lemaire : 5 août. Ses barres manquantes et son bord passent en tirets. | Les onze autres cartes s'envolent une à une et **deviennent les lignes** d'une liste. |
 | 3 | 8,5 s | **Votre logiciel montre les commandes reçues.** | La liste « Commandes reçues » à droite, la carte de Lemaire dehors, à gauche. | Chaque carte devient une ligne et se coche ; le nombre et le total montent. | La phrase change, la liste reste. |
 | 4 | 11 s | **Pas celle qui manque.** | La même liste. | Le cadre gris descend ligne à ligne, arrive en bas, ne trouve rien, sort de la liste et se pose sur Lemaire. | La liste part. La carte de Lemaire se vide, rétrécit et **devient le mot** de la phrase suivante. |
@@ -16,10 +16,10 @@ Même idée, mêmes fenêtres que la v5. Le rythme suit `REGLES.md`, § 0. Un se
 | 8 | 18 s | **Rien depuis [un mois / deux mois / trois mois].** | Trois grands ronds vides, très gros plan. | Le symbole saute de l'un à l'autre ; à chaque saut, « attendue le 5 » se pose et le mot de la phrase compte. | Les trois ronds rétrécissent et **deviennent les trois lignes** « aucune commande » de la fiche. |
 | 9 | 20 s | **Il vous le dit.** | La fiche du client, vraie fenêtre de l'accueil, entière pendant plus d'une seconde ; puis gros plan sur le « Résumé de l'IA ». | Les trois lignes s'allument, puis la phrase du résumé s'écrit mot à mot, les boutons arrivent, le curseur entre. | Deux images d'élan, et **on plonge** : le bouton « Oui, préparer » remplit l'écran. |
 | 10 | 24 s | **Vous dites oui.** | Le bouton, très gros plan. | Le curseur appuie, le bouton passe à « Préparé ». | On ressort sur le message. |
-| 11 | 25,5 s | **Vous dites oui. Il écrit.** | Le message, dans la même fenêtre. | Le message s'écrit mot à mot ; trois étiquettes sortent à droite : « Sa commande habituelle », « Depuis votre adresse », « Attend votre validation ». | La phrase continue, la fenêtre reste. |
+| 11 | 25,5 s | **Vous dites oui. Il écrit.** | Le message, dans la même fenêtre. | Le message s'écrit mot à mot ; trois étiquettes sortent à droite : « Depuis votre adresse », « Sa commande habituelle », « Rien ne part sans vous ». | La phrase continue, la fenêtre reste. |
 | 12 | 28,5 s | **Vous dites oui. Il écrit. Vous validez.** | Le même message. | Le curseur clique « Valider et envoyer ». | Le message se replie et **redevient la carte** de Lemaire. |
 | 13 | 30 s | **Cette fois, vous le savez.** | Les douze cartes du début. Celle de Lemaire est orange : « Message envoyé ». | Les onze autres sortent de la sienne et reprennent leur place ; le symbole passe de carte en carte et pose « à l'heure » sur chacune. | Toutes les cartes **se replient dans le symbole**, au centre. |
-| 14 | 34 s | **Omega remarque ce qui n'arrive plus.** | Le nom, puis le bouton « Réserver mon appel offert », puis l'adresse. | Le nom sort du symbole, la phrase s'écrit dessous, le bouton arrive, le curseur clique, `omegaai.fr` se souligne. | Fin à 40 s. |
+| 14 | 34 s | **Omega remarque ce qui n'arrive plus.** | Le nom, puis le bouton « Réserver mon appel offert », puis l'adresse. | Le nom sort du symbole, la phrase s'écrit dessous, le bouton arrive, le curseur clique, `omegaai.fr` se souligne. | Fin à 38,5 s. |
 
 ## Ce qui part, et pourquoi
 
@@ -36,3 +36,19 @@ Même idée, mêmes fenêtres que la v5. Le rythme suit `REGLES.md`, § 0. Un se
 - On ne dit pas que le client est revenu.
 - Fond blanc, aucun flou, la phrase et la fenêtre ne bougent plus une fois posées.
 - Les échelles alternent : page entière, mot, tableau, très gros plan, fenêtre, bouton plein écran, fenêtre, page entière, nom.
+
+## Brouillon mesuré
+
+Images : `4-v6-planche.jpg` (tout le film) et `4-v6-passages.jpg` (un passage par ligne).
+
+| Contrôle | Mesure |
+|---|---|
+| Bouge | 89 % |
+| Arrêt le plus long | 0,5 s |
+| Grands mouvements | 3,6 à 3,9 toutes les 10 s, selon les images prises |
+| Cadre occupé | 68 % |
+| Page vide | 0,2 s |
+| Durée | 38,5 s |
+| Ce qui est posé (`repos.py`, 28 plans) | immobile |
+
+Les photos de la fiche viennent de l'accueil du 23/12, sans tuile à icône.
