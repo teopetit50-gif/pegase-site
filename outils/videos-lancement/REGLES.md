@@ -37,7 +37,8 @@ Teo, le 23/12 : « les trucs bougent, le dashboard flotte et se déplace un peti
 
 ## 3. L'histoire
 
-1. **Le problème d'abord, et il se ressent.** Le spectateur doit se dire « c'est moi » avant six secondes. Ce qu'on règle : **vous payez un logiciel, et c'est vous qui faites son travail**.
+0. **Une idée d'Omega par film.** La liste, les faits exacts et la façon d'écrire sont dans `IDEES.md`. Le texte se fait et se relit avant toute image.
+1. **Une scène d'abord.** Le spectateur doit se dire « c'est moi » avant six secondes. Une peur, une habitude, une question : ce qui sert l'idée du film.
 2. **Un seul fil** : une chose arrive (un devis signé, une facture reçue, une demande), et on la suit jusqu'au bout. Pas de liste de fonctions.
 3. **Des phrases qu'une personne dirait**, avec un sujet et un verbe : « Un client signe son devis. », « Vous n'avez rien tapé. ». Pas de phrase à trous, pas de slogan plat (« Tout votre groupe, réuni »).
 4. **À qui** : dirigeants et groupes de plusieurs sociétés.
@@ -97,6 +98,7 @@ Musique originale (`outils/son.py`, modèle `outils/son-travail.json`), jamais c
 | une flèche au feutre sur la phrase | « ça ne fait pas très pro » | § 4.6 |
 | une vidéo qui ne suit aucun exemple | « ça ne ressemble en rien aux vidéos que je t'ai montrées » | § 4.5 |
 | une histoire de relance de facture | « c'est de la merde » | § 1.4 |
+| des textes plats, la même histoire dans tous les films | « leurs textes sont un peu trop nuls, ça ne montre pas l'idée d'Omega » | `IDEES.md` |
 
 ## 9. Ce qui ne se fait jamais
 
