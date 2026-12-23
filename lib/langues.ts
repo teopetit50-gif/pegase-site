@@ -9,6 +9,7 @@
 
 const ROUTES_EN = [
   "/erx",
+  "/agents-ia",
   "/formation",
   "/cybersecurite",
   "/offres",

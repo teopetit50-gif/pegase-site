@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { langues } from "@/lib/seo";
 import PageShell from "@/components/PageShell";
 import Cadre from "@/components/charte/Cadre";
 import PageLegale, { type SectionLegale } from "@/components/legal/PageLegale";
@@ -70,7 +71,7 @@ import { titreSite } from "@/components/espace2/portail";
    ══════════════════════════════════════════════════════════════════════ */
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/conditions-generales" },
+  alternates: langues("/conditions-generales"),
   title: titreSite("Conditions générales"),
   description:
     "Conditions générales de vente et d'utilisation d'Omega.AI : abonnement à l'ERX, installation des packs, IA à la pièce, paiement, résiliation, réversibilité, responsabilité.",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { langues } from "@/lib/seo";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import PageMotion from "@/components/PageMotion";
@@ -76,8 +77,8 @@ import ClotureAppel from "@/components/modeles/ClotureAppel";
    ══════════════════════════════════════════════════════════════════════ */
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/modeles" },
-  title: "Modèles de sites | Omega.AI",
+  alternates: langues("/modeles"),
+  title: "Modèles de sites | Omega",
   description:
     `${MODELES.length} modèles de sites en ligne, consultables immédiatement, branchés sur vos systèmes : chaque demande entre dans votre espace et s'y relance.`,
 };

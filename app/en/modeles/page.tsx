@@ -1,6 +1,7 @@
 /* GÉNÉRÉ par outils/en/traduire.mjs depuis app/modeles/page.tsx — ne pas éditer :
    changer la page française ou outils/en/fr-en.json, puis relancer. */
 import type { Metadata } from "next";
+import { langues } from "@/lib/seo";
 import Link from "next/link";
 import PageShell from "@/components/en/PageShell";
 import PageMotion from "@/components/PageMotion";
@@ -78,8 +79,8 @@ import ClotureAppel from "@/components/en/modeles/ClotureAppel";
    ══════════════════════════════════════════════════════════════════════ */
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/en/modeles" },
-  title: "Website templates | Omega.AI",
+  alternates: langues("/en/modeles"),
+  title: "Website templates | Omega",
   description:
     `${MODELES.length} website templates online, ready to browse now, connected to your systems: every request goes into your workspace and gets followed up.`,
 };

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { langues } from "@/lib/seo";
 import PageShell from "@/components/PageShell";
 import Cadre from "@/components/charte/Cadre";
 import Section from "@/components/charte/Section";
@@ -73,7 +74,7 @@ import "@/components/charte/pages/reserver-un-audit.css";
    ══════════════════════════════════════════════════════════════════════ */
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/reserver-un-audit" },
+  alternates: langues("/reserver-un-audit"),
   title: titreSite("Réserver un appel"),
   description:
     "Tout commence par un appel d'une heure, offert. Vous nous racontez votre journée, nous repartons avec les premières tâches à confier aux agents.",

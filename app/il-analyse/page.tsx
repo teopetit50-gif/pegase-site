@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import { metaPage } from "@/lib/seo";
 import Link from "next/link";
-import { NOM_SITE, titreSite } from "@/components/espace2/portail";
 import PageShell from "@/components/PageShell";
 import Cadre from "@/components/charte/Cadre";
 import Section from "@/components/charte/Section";
@@ -13,14 +13,12 @@ import { AvantApres, Chaine, NuitMatin, Onglets, Pile, Savoirs, Signaux } from "
 import {
   ANALYSE,
   APPEL,
-  CHEMIN,
   CONNAIT,
   CONSEIL,
   DECIDE,
   HEROS,
   MAIN,
   MATIN,
-  META,
   NOM,
   PROPOSE,
   RESERVER,
@@ -45,21 +43,13 @@ import "./il-analyse.css";
    la liste des règles restent dans Ecrans.tsx.
    ══════════════════════════════════════════════════════════════════════ */
 
-export const metadata: Metadata = {
-  title: titreSite(META.titre),
-  description: META.description,
-  alternates: { canonical: CHEMIN },
-  openGraph: {
-    type: "website",
-    locale: "fr_FR",
-    siteName: NOM_SITE,
-    title: META.titre,
-    description: META.description,
-    url: CHEMIN,
-    images: ["/opengraph-image"],
-  },
-  twitter: { card: "summary_large_image", title: META.titre, description: META.description },
-};
+export const metadata: Metadata = metaPage({
+  chemin: "/il-analyse",
+  titre: "Analyser les chiffres de son entreprise avec l'IA",
+  description:
+    "Omega analyse chaque chiffre de votre entreprise, comprend comment elle tourne et vous dit chaque jour ce qui peut aller mieux.",
+  court: true,
+});
 
 export default function PageIlAnalyse() {
   return (

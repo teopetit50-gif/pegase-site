@@ -1,6 +1,7 @@
 /* GÉNÉRÉ par outils/en/traduire.mjs depuis app/sous-traitance-donnees/page.tsx — ne pas éditer :
    changer la page française ou outils/en/fr-en.json, puis relancer. */
 import type { Metadata } from "next";
+import { langues } from "@/lib/seo";
 import PageShell from "@/components/en/PageShell";
 import Cadre from "@/components/charte/Cadre";
 import PageLegale, { type SectionLegale } from "@/components/en/legal/PageLegale";
@@ -44,7 +45,7 @@ import { titreSite } from "@/components/en/espace2/portail";
    ══════════════════════════════════════════════════════════════════════ */
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/en/sous-traitance-donnees" },
+  alternates: langues("/en/sous-traitance-donnees"),
   title: titreSite("Data processing agreement"),
   description:
     "Omega.AI data processing agreement (article 28 of the GDPR): description of processing, security, sub-processors, data breaches, deletion and audits.",

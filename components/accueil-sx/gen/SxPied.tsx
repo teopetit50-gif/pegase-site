@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import SxMotSymbole from "../SxMotSymbole";
 import SxRegles from "../SxRegles";
 import LienLangue from "@/components/LienLangue";
+import { PHRASE, ZONES } from "@/lib/identite";
 
 export default function SxPied() {
   return (
@@ -35,6 +36,11 @@ export default function SxPied() {
                     {"Le travail répétitif"}
                   </h3>
                   <ul className={"flex flex-col gap-1.5"}>
+                    <li>
+                      <Link href={"/agents-ia"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
+                        {"Agents IA pour PME"}
+                      </Link>
+                    </li>
                     <li>
                       <Link href={"/offres/relances-impayes"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
                         {"Relances"}
@@ -102,6 +108,16 @@ export default function SxPied() {
                     <li>
                       <Link href={"/gestion#modules"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
                         {"Comptabilité"}
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href={"/erx"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
+                        {"Qu'est-ce qu'un ERX ?"}
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href={"/garder-ou-remplacer"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
+                        {"Garder ou remplacer"}
                       </Link>
                     </li>
                   </ul>
@@ -213,6 +229,10 @@ export default function SxPied() {
             </div>
           </div>
         </div>
+        {/* 23/12/2026 — ce qu'est Omega, la même phrase au pied de chaque page */}
+        <p className={"mx-auto max-w-[760px] px-[32px] pt-6 text-center text-xs leading-relaxed text-pretty opacity-75"}>
+          {`${PHRASE} ${ZONES}`}
+        </p>
         <div className={"flex items-center justify-center gap-4 p-3"}>
           <p className={"text-xs opacity-55"}>
             {"Le logiciel qui fait le travail. © 2026 Omega."}

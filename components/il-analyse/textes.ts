@@ -40,12 +40,6 @@ export const NOM = "Il analyse";
 export const CHEMIN = "/il-analyse";
 export const RESERVER = "/reserver-un-audit";
 
-export const META = {
-  titre: "Un ERX qui comprend votre entreprise",
-  description:
-    "Omega analyse chaque chiffre de votre entreprise, comprend comment elle tourne, s'adapte à votre façon de travailler et vous dit chaque jour ce qui peut aller mieux.",
-};
-
 export const HEROS = {
   titre: "Un ERX qui comprend votre entreprise.",
   suite: "Et en tire le meilleur.",

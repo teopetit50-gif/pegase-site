@@ -79,8 +79,9 @@ export function dansLePortail(chemin: string, portail: Portail = "daliro"): bool
 export const NOM_SITE: string = "Omega.AI";
 /** qui parle dans les textes (« connu de … », « service client … ») */
 export const EDITEUR: string = "Omega";
-/** le titre d'onglet d'une page : « Titre | Omega.AI » */
-export const titreSite = (titre: string): string => `${titre} | ${NOM_SITE}`;
+/** le titre d'onglet d'une page de la vitrine : « Titre | Omega » (23/12/2026 :
+    un seul nom partout, celui de lib/seo.ts) */
+export const titreSite = (titre: string): string => `${titre} | Omega`;
 /** où mène « Réserver un audit » */
 export const LIEN_AUDIT: string = "/reserver-un-audit";
 /** l'adresse canonique d'une page secteur */

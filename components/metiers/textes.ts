@@ -14,9 +14,16 @@
    bouton, « Réserver un appel » ; la rassurance (seuil, validation,
    données) dite une seule fois, dans les questions ; le prix ne se dit
    que sur /tarifs.
+
+   23/12/2026 — chaque métier a sa vraie page. Les trois partageaient 55
+   phrases sur 77 et le même grand titre : Google n'en gardait qu'une.
+   Chacune a maintenant son grand titre, son chapô et ses questions ; ce qui
+   est commun (les dix-neuf modules détaillés, le démarrage) ne vit plus que
+   sur /metiers, qui présente les trois métiers côte à côte. Les boutons
+   mènent au formulaire de l'appel d'une heure (/reserver-un-audit).
    ══════════════════════════════════════════════════════════════════════ */
 
-export const RESERVER = "/reserver";
+export const RESERVER = "/reserver-un-audit";
 export const SUR_MESURE = "/sur-mesure";
 
 export const COMMUN = {
@@ -24,9 +31,21 @@ export const COMMUN = {
   titre: "Omega, réglé pour votre métier.",
   suite: "Le même ERX, plus ce que votre métier demande.",
   texte:
-    "Tous les modules de votre gestion sur les mêmes données, et des agents qui font le travail qui revient. Choisissez votre métier : vous voyez ce qu'Omega y ajoute.",
+    "Omega est un logiciel de gestion réglé pour votre métier : ses modules partagent les mêmes données, et des agents IA y font le travail qui revient.",
   bouton: "Réserver un appel",
   choisir: "Votre métier",
+  liste: {
+    sourcil: "Votre métier",
+    titre: "Trois métiers, déjà réglés.",
+    suite: "Chacun avec ses écrans, ses mots et ses règles.",
+    lien: "Voir la page",
+  },
+  court: {
+    sourcil: "Le reste de votre gestion",
+    titre: "Tous les autres modules sont là aussi.",
+    suite: "Sur les mêmes données, pour toute l'entreprise.",
+    lien: "Ce que fait chaque module",
+  },
   absent: "Votre métier n'est pas dans la liste ? Omega se règle pour toute entreprise.",
   socle: {
     sourcil: "Pour toute entreprise",
@@ -142,10 +161,15 @@ export type Metier = {
   choix: string;
   /** « En plus pour … » */
   pour: string;
-  titre: string;
-  /** une phrase sous le titre de l'écran */
-  ecran: string;
-  texte: string;
+  /** 23/12 — le grand titre de la page du métier et son chapô */
+  h1: string;
+  chapo: string;
+  /** le titre et le résumé qu'affiche Google (lib/seo.ts) */
+  seo: { titre: string; court: boolean; resume: string };
+  /** la phrase de sa carte sur /metiers */
+  carte: string;
+  /** le titre de la section de l'écran, et sa suite */
+  ecran: { titre: string; suite: string };
   tableau: Tableau;
   enPlus: {
     a: { titre: string; texte: string } & Colonnes;
@@ -154,6 +178,8 @@ export type Metier = {
     d: { titre: string; texte: string } & Barres;
   };
   journee: { titre: string; texte: string; moments: { heure: string; titre: string; texte: string }[] };
+  /** les questions du métier ; « Qui décide de ce qui part ? » s'y ajoute (COMMUN.faq) */
+  faq: { titre: string; questions: { q: string; r: string }[] };
 };
 
 const VERT = "#5b6b53";
@@ -167,9 +193,20 @@ export const METIERS: Metier[] = [
     slug: "commerce-de-gros",
     choix: "Commerce de gros et quincaillerie",
     pour: "le commerce de gros",
-    titre: "Omega pour le commerce de gros et la quincaillerie",
-    texte: "Le comptoir, les arrivages et des milliers de références, dans le même ERX que votre comptabilité.",
-    ecran: "Un matin au dépôt : les devis du comptoir sont prêts, Omega signale les deux qui demandent un regard.",
+    h1: "Le logiciel de gestion des grossistes et des quincailleries.",
+    chapo:
+      "Omega réunit le comptoir, les achats, le stock et la comptabilité. Chaque client a ses tarifs, chaque arrivage entre en stock, et les clients qui ne commandent plus vous sont signalés.",
+    seo: {
+      titre: "Logiciel de gestion pour grossiste et quincaillerie",
+      court: true,
+      resume:
+        "Tarifs par client, arrivages, stock du comptoir, clients qui ne commandent plus : Omega est réglé pour les grossistes et les quincailleries.",
+    },
+    carte: "Le comptoir, les arrivages, les tarifs par client et des milliers de références en stock.",
+    ecran: {
+      titre: "Un matin au dépôt.",
+      suite: "Les devis du comptoir sont prêts. Omega signale les deux qui demandent un regard.",
+    },
     tableau: {
       titre: "Devis du comptoir",
       filtre: "Tous les artisans",
@@ -227,7 +264,7 @@ export const METIERS: Metier[] = [
     },
     journee: {
       titre: "Une journée au dépôt",
-      texte: "Trois moments, du comptoir aux impayés.",
+      texte: "Quatre moments, du comptoir aux clients qui ne commandent plus.",
       moments: [
         {
           heure: "7 h 30",
@@ -244,6 +281,32 @@ export const METIERS: Metier[] = [
           titre: "Les impayés",
           texte: "Omega relance les clients en retard, chacun avec son relevé, et prévient le dirigeant pour les gros montants.",
         },
+        {
+          heure: "17 h",
+          titre: "Les clients silencieux",
+          texte: "Trois artisans réguliers n'ont rien commandé depuis deux mois. Omega les signale et prépare un message pour chacun.",
+        },
+      ],
+    },
+    faq: {
+      titre: "Les questions d'un grossiste.",
+      questions: [
+        {
+          q: "Que se passe-t-il à l'arrivée d'un conteneur ?",
+          r: "Les quantités reçues entrent en stock et le prix de revient est recalculé. Les écarts avec la commande sont signalés au fournisseur.",
+        },
+        {
+          q: "Peut-on garder un tarif différent pour chaque client ?",
+          r: "Oui. Ses prix et ses remises s'appliquent au comptoir, au téléphone et sur ses devis.",
+        },
+        {
+          q: "Comment repérer un client qui ne commande plus ?",
+          r: "Omega connaît le rythme de commande de chaque client. Quand l'un d'eux s'arrête, vous êtes prévenu et un message est prêt.",
+        },
+        {
+          q: "Peut-on garder notre logiciel actuel ?",
+          r: "Oui. Omega s'installe aussi à côté du logiciel que vous gardez, et nous décidons ensemble de ce qu'il reprend.",
+        },
       ],
     },
   },
@@ -251,9 +314,20 @@ export const METIERS: Metier[] = [
     slug: "btp",
     choix: "BTP",
     pour: "le BTP",
-    titre: "Omega pour le BTP",
-    texte: "Les chantiers, les situations de travaux et les sous-traitants, dans le même ERX que votre comptabilité.",
-    ecran: "Fin novembre : les situations sont calculées, Omega signale les deux qui demandent un regard.",
+    h1: "Le logiciel de gestion des entreprises du BTP.",
+    chapo:
+      "Devis, situations de travaux, retenues de garantie et sous-traitants se suivent chantier par chantier, avec la marge de chacun. La comptabilité se prépare avec les mêmes données.",
+    seo: {
+      titre: "Logiciel de gestion BTP : chantiers, devis, situations",
+      court: true,
+      resume:
+        "Devis, situations de travaux, retenues de garantie, sous-traitants, marge par chantier : Omega est réglé pour les entreprises du BTP.",
+    },
+    carte: "Les chantiers, les situations de travaux, les retenues de garantie et les sous-traitants.",
+    ecran: {
+      titre: "Fin novembre.",
+      suite: "Les situations sont calculées. Omega signale les deux qui demandent un regard.",
+    },
     tableau: {
       titre: "Situations de novembre",
       filtre: "Tous les chantiers",
@@ -311,7 +385,7 @@ export const METIERS: Metier[] = [
     },
     journee: {
       titre: "Une journée dans l'entreprise",
-      texte: "Trois moments, du chantier aux sous-traitants.",
+      texte: "Quatre moments, du chantier à la marge.",
       moments: [
         {
           heure: "7 h",
@@ -328,6 +402,32 @@ export const METIERS: Metier[] = [
           titre: "Les sous-traitants",
           texte: "Les factures des sous-traitants arrivent. Omega les rapproche des travaux faits avant qu'on les paie.",
         },
+        {
+          heure: "18 h",
+          titre: "La marge du chantier",
+          texte: "Achats, heures et sous-traitance sont à jour. Le dirigeant voit la marge de chaque chantier avant de rentrer.",
+        },
+      ],
+    },
+    faq: {
+      titre: "Les questions d'une entreprise du BTP.",
+      questions: [
+        {
+          q: "Comment se calcule une situation de travaux ?",
+          r: "Sur l'avancement noté au chantier, retenue de garantie déduite. Vous la relisez avant qu'elle parte chez le client.",
+        },
+        {
+          q: "Voit-on la marge de chaque chantier ?",
+          r: "Oui. Les achats, les heures et la sous-traitance sont comptés sur le chantier, et la marge se lit pendant les travaux.",
+        },
+        {
+          q: "Qui contrôle les factures des sous-traitants ?",
+          r: "Omega les rapproche des travaux faits, lot par lot. Vous validez avant le paiement.",
+        },
+        {
+          q: "Peut-on garder notre logiciel de devis ?",
+          r: "Oui. Omega s'installe aussi à côté du logiciel que vous gardez, et nous décidons ensemble de ce qu'il reprend.",
+        },
       ],
     },
   },
@@ -335,9 +435,20 @@ export const METIERS: Metier[] = [
     slug: "architectes",
     choix: "Architectes",
     pour: "les architectes",
-    titre: "Omega pour les architectes",
-    texte: "Les phases, les honoraires et les visites de chantier, dans le même ERX que votre comptabilité.",
-    ecran: "Début décembre : les factures d'honoraires sont prêtes, Omega signale les deux qui demandent un regard.",
+    h1: "Le logiciel de gestion des cabinets d'architectes.",
+    chapo:
+      "Honoraires par phase, visites de chantier, réserves et permis au même endroit. La facture suit la phase validée, et le compte rendu est prêt à votre retour au cabinet.",
+    seo: {
+      titre: "Logiciel de gestion pour cabinet d'architectes",
+      court: false,
+      resume:
+        "Honoraires par phase, visites de chantier, réserves et comptes rendus : Omega est réglé pour les cabinets d'architectes.",
+    },
+    carte: "Les phases, les honoraires, les visites de chantier et le calendrier des permis.",
+    ecran: {
+      titre: "Début décembre.",
+      suite: "Les factures d'honoraires sont prêtes. Omega signale les deux qui demandent un regard.",
+    },
     tableau: {
       titre: "Honoraires de décembre",
       filtre: "Tous les projets",
@@ -411,6 +522,27 @@ export const METIERS: Metier[] = [
           heure: "17 h",
           titre: "La banque",
           texte: "Le paiement d'un client arrive. Omega le rapproche de sa facture et relance ceux qui sont en retard.",
+        },
+      ],
+    },
+    faq: {
+      titre: "Les questions d'un cabinet d'architectes.",
+      questions: [
+        {
+          q: "Comment se facturent les honoraires par phase ?",
+          r: "Quand le client valide une phase, la facture est préparée au pourcentage prévu à la mission. Vous la relisez avant l'envoi.",
+        },
+        {
+          q: "Faut-il écrire le compte rendu après la visite ?",
+          r: "Non. Vous dictez vos remarques en marchant, et le compte rendu est prêt avec ses réserves et ses photos.",
+        },
+        {
+          q: "Faut-il changer de logiciel de dessin ?",
+          r: "Non. Omega s'occupe de la gestion du cabinet et laisse vos outils de dessin en place.",
+        },
+        {
+          q: "Que se passe-t-il si une pièce de permis manque ?",
+          r: "Elle est signalée dans le calendrier des permis, avec le délai d'instruction en cours.",
         },
       ],
     },

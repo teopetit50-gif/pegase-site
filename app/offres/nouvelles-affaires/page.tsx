@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metaPage } from "@/lib/seo";
 import PageShell from "@/components/PageShell";
 import { Heros } from "@/components/produits/reprise/Heros";
 import { BandeauOutils } from "@/components/produits/reprise/BandeauOutils";
@@ -51,12 +52,12 @@ import "./reprise.css";
    La description nomme les trois relances dans l'ordre de lib/produits/
    reprise.ts. Le titre garde la forme du site (« … | Omega.AI »), pas celle
    du site source. */
-export const metadata: Metadata = {
-  alternates: { canonical: "/offres/nouvelles-affaires" },
-  title: "Clients inactifs · reprise de contact | Omega.AI",
+export const metadata: Metadata = metaPage({
+  chemin: "/offres/nouvelles-affaires",
+  titre: "Relancer ses clients inactifs avec un agent IA",
   description:
-    "Chaque matin, l'agent relit votre base clients : les comptes qui ne commandent plus, les entretiens redevenus dus, les affaires restées en plan. Chacun reçoit un message fondé sur son dernier achat.",
-};
+    "Chaque matin, un agent IA relit votre base clients, repère ceux qui ne commandent plus et prépare un message fondé sur leur dernier achat.",
+});
 
 export default function NouvellesAffairesPage() {
   return (

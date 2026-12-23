@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metaPage } from "@/lib/seo";
 import PageShell from "@/components/PageShell";
 import { DecorHeros } from "@/components/offres-archi/Heros";
 import Outils from "@/components/offres-archi/Outils";
@@ -77,12 +78,12 @@ import "./charte.css";
    [data-reveal] du modèle) reste.
    ══════════════════════════════════════════════════════════════════════ */
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/offres" },
-  title: "L'ERX et ses modules | Omega.AI",
+export const metadata: Metadata = metaPage({
+  chemin: "/offres",
+  titre: "Les modules : ventes, achats, stock, banque",
   description:
-    "Ventes, achats, stock, banque, comptabilité et documents dans un seul logiciel. Des agents y font les relances, les réponses aux clients, la saisie des factures fournisseurs et le suivi des clients inactifs.",
-};
+    "Ventes, achats, stock, banque, comptabilité et documents partagent les mêmes données. Des agents IA y relancent, saisissent et répondent.",
+});
 
 /* « 01 — En ligne » → « En ligne » : la pastille de la charte ne porte pas de numéro */
 const sansNumero = (t: string) => t.replace(/^\d+\s*—\s*/, "");

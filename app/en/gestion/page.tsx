@@ -1,10 +1,10 @@
 /* GÉNÉRÉ par outils/en/traduire.mjs depuis app/gestion/page.tsx — ne pas éditer :
    changer la page française ou outils/en/fr-en.json, puis relancer. */
 import type { Metadata } from "next";
+import { metaPage } from "@/lib/seo";
 import PageShell from "@/components/en/PageShell";
 import Cadre from "@/components/charte/Cadre";
 import "@/components/charte/pages/gestion.css";
-import { NOM_SITE } from "@/components/en/espace2/portail";
 import { geistAccueil, geistMonoAccueil } from "@/app/_polices/geist-accueil";
 import { Bloc, Filet, GRILLE, Hachure } from "@/components/en/gestion/Trame";
 import { Heros } from "@/components/en/gestion/Heros";
@@ -16,7 +16,7 @@ import { Mesure } from "@/components/en/gestion/Mesure";
 import { Offre } from "@/components/en/gestion/Offre";
 import { Questions } from "@/components/gestion/Questions";
 import { Appel } from "@/components/en/gestion/Appel";
-import { META, QUESTIONS } from "@/components/en/gestion/textes";
+import { QUESTIONS } from "@/components/en/gestion/textes";
 import "@/app/gestion/gestion.css";
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -50,21 +50,13 @@ import "@/app/gestion/gestion.css";
    vit dans app/layout.tsx, le pied dans PageShell).
    ══════════════════════════════════════════════════════════════════════ */
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/en/gestion" },
-  title: META.titre,
-  description: META.description,
-  openGraph: {
-    type: "website",
-    locale: "fr_FR",
-    siteName: NOM_SITE,
-    title: META.titre,
-    description: META.description,
-    url: "/en/gestion",
-    images: ["/opengraph-image"],
-  },
-  twitter: { card: "summary_large_image", title: META.titre, description: META.description },
-};
+export const metadata: Metadata = metaPage({
+  chemin: "/en/gestion",
+  titre: "Business management software: sales, stock, accounts",
+  description:
+    "Sales, purchasing, stock, banking, accounting and documents in one management software for small business. AI agents handle follow-ups and data entry.",
+  court: true,
+});
 
 export default function PageGestion() {
   return (

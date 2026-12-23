@@ -11,6 +11,8 @@
    questions, appel). Le tableau de bord est celui de l'accueil
    (TableauMetier), au contenu du métier. Les blocs des sections 3 à 6
    sont des composants de 21st.dev choisis par Teo (voir Blocs21st.tsx).
+   23/12/2026 : /metiers présente les trois métiers ; chaque métier a sa
+   page, avec son grand titre et ses questions (raison dans textes.ts).
    ══════════════════════════════════════════════════════════════════════ */
 import Link from "next/link";
 import { BellRing, Sparkles, Wrench, Building, Building2, Calculator, CreditCard, DatabaseBackup, FileText, FolderOpen, Factory, HandCoins, HardHat, History, Inbox, Landmark, LineChart, Mic, Package, Store, Truck, Users } from "lucide-react";
@@ -21,46 +23,83 @@ import EnTeteSection from "@/components/charte/EnTeteSection";
 import Bouton from "@/components/charte/Bouton";
 import Appel from "@/components/charte/Appel";
 import Faq from "@/components/charte/Faq";
-import { Scene } from "@/components/charte/Cartes";
+import { Carte, GrilleCartes, Scene } from "@/components/charte/Cartes";
 import CarteFlux, { type CleIcone } from "./CarteFlux";
 import { EtapesLigne, FilJournee, GrilleModules } from "./Blocs21st";
 import TableauMetier from "./TableauMetier";
 import { COMMUN, METIERS, RESERVER, SUR_MESURE, type Metier } from "./textes";
 
-/* ── 1 · Le titre de page et le choix du métier ── */
-function Titre({ metier }: { metier: Metier }) {
+/* ── 1 · Le titre de page ; sur la page d'un métier, le choix des autres ── */
+function Titre({ metier }: { metier?: Metier }) {
   return (
     <Section>
       <EnTeteSection
         niveau={1}
         haut
-        pastille={COMMUN.pastille}
-        titre={COMMUN.titre}
-        suite={COMMUN.suite}
-        chapo={COMMUN.texte}
+        pastille={metier?.choix ?? COMMUN.pastille}
+        titre={metier?.h1 ?? COMMUN.titre}
+        suite={metier ? undefined : COMMUN.suite}
+        chapo={metier?.chapo ?? COMMUN.texte}
         actions={
           <Bouton href={RESERVER} icone="calendrier">
             {COMMUN.bouton}
           </Bouton>
         }
       />
-      <div className="m-selecteur" id="choisir">
-        <p className="m-selecteur-titre">{COMMUN.choisir}</p>
-        <nav aria-label="Métiers" className="m-onglets">
-          {METIERS.map((m) => (
-            <Link
-              key={m.slug}
-              href={`/metiers/${m.slug}`}
-              scroll={false}
-              aria-current={m.slug === metier.slug ? "page" : undefined}
-              className="m-onglet"
-            >
-              {m.choix}
-            </Link>
-          ))}
-        </nav>
-        <p className="m-selecteur-note">{COMMUN.absent}</p>
-      </div>
+      {metier ? (
+        <div className="m-selecteur" id="choisir">
+          <p className="m-selecteur-titre">{COMMUN.choisir}</p>
+          <nav aria-label="Métiers" className="m-onglets">
+            {METIERS.map((m) => (
+              <Link
+                key={m.slug}
+                href={`/metiers/${m.slug}`}
+                scroll={false}
+                aria-current={m.slug === metier.slug ? "page" : undefined}
+                className="m-onglet"
+              >
+                {m.choix}
+              </Link>
+            ))}
+          </nav>
+        </div>
+      ) : null}
+    </Section>
+  );
+}
+
+/* ── 1 bis · /metiers : les trois métiers côte à côte (23/12/2026) ── */
+function Liste() {
+  const l = COMMUN.liste;
+  return (
+    <Section id="choisir">
+      <EnTeteSection pastille={l.sourcil} titre={l.titre} suite={l.suite} />
+      <GrilleCartes colonnes={3}>
+        {METIERS.map((m) => (
+          <Carte
+            key={m.slug}
+            titre={m.choix}
+            texte={m.carte}
+            lien={{ href: `/metiers/${m.slug}`, label: l.lien }}
+            scene={
+              <Scene className="m-apercu">
+                <div className="m-apercu-fiche">
+                  <p>{m.tableau.titre}</p>
+                  <ul>
+                    {m.tableau.lignes.slice(0, 4).map((r) => (
+                      <li key={r.nom}>
+                        <span>{r.nom}</span>
+                        <span>{r.montant}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Scene>
+            }
+          />
+        ))}
+      </GrilleCartes>
+      <p className="m-selecteur-note m-selecteur-note--liste">{COMMUN.absent}</p>
     </Section>
   );
 }
@@ -69,7 +108,7 @@ function Titre({ metier }: { metier: Metier }) {
 function Ecran({ metier }: { metier: Metier }) {
   return (
     <Section id="ecran">
-      <EnTeteSection pastille={metier.choix} titre={`${metier.titre}.`} suite={metier.texte} chapo={metier.ecran} />
+      <EnTeteSection titre={metier.ecran.titre} suite={metier.ecran.suite} />
       <Scene trame className="m-scene-ecran">
         {/* le panneau de l'accueil vit sous .sx .platform-section */}
         <div className="sx" style={{ background: "transparent", width: "100%" }}>
@@ -120,17 +159,37 @@ const ICONES_SOCLE = [Users, FileText, HardHat, Truck, CreditCard, Package, Fact
 function Socle() {
   const s = COMMUN.socle;
   return (
-    <Section>
+    <Section id="modules">
       <EnTeteSection pastille={s.sourcil} titre={s.titre} suite={s.suite} />
       <GrilleModules cases={s.cases.map((k, i) => ({ nom: k.nom, texte: k.texte, icone: ICONES_SOCLE[i] }))} />
     </Section>
   );
 }
 
+/* ── 4 bis · Les mêmes modules, en une liste : ce qu'une page de métier en dit ── */
+function SocleCourt() {
+  const c = COMMUN.court;
+  return (
+    <Section>
+      <EnTeteSection pastille={c.sourcil} titre={c.titre} suite={c.suite} />
+      <div className="ch-contenu">
+        <ul className="m-modules">
+          {COMMUN.socle.cases.map((k) => (
+            <li key={k.nom}>{k.nom}</li>
+          ))}
+        </ul>
+        <Link href="/metiers#modules" className="ch-lien m-modules-lien">
+          {c.lien}
+        </Link>
+      </div>
+    </Section>
+  );
+}
+
 /* ── 5 · Une journée : le fil d'activité (bloc S de 21st) ── */
 const ICONES_JOURNEE = {
-  "commerce-de-gros": [Store, Truck, Landmark],
-  btp: [HardHat, FileText, Users],
+  "commerce-de-gros": [Store, Truck, Landmark, BellRing],
+  btp: [HardHat, FileText, Users, LineChart],
   architectes: [Mic, Building2, Landmark],
 } as const;
 
@@ -171,28 +230,49 @@ function Demarrer() {
   );
 }
 
-export default function PageMetiers({ metier }: { metier: Metier }) {
+function AppelFinal() {
+  return (
+    <Appel
+      pastille={COMMUN.appel.sourcil}
+      titre={COMMUN.appel.titre}
+      chapo={COMMUN.appel.texte}
+      actions={
+        <Bouton href={RESERVER} icone="calendrier">
+          {COMMUN.bouton}
+        </Bouton>
+      }
+    />
+  );
+}
+
+/* La page d'un métier : elle ne parle que de lui. Les questions sont les
+   siennes, plus celle qui rassure tout le monde (« Qui décide de ce qui
+   part ? »). Sans métier, c'est /metiers : les trois métiers, les modules en
+   détail et le démarrage. */
+export default function PageMetiers({ metier }: { metier?: Metier }) {
+  const decide = COMMUN.faq.questions[1];
   return (
     <PageShell>
       <Cadre>
         <div className="offres m-page">
           <Titre metier={metier} />
-          <Ecran metier={metier} />
-          <EnPlus metier={metier} />
-          <Socle />
-          <Journee metier={metier} />
-          <Demarrer />
-          <Faq pastille="Questions fréquentes" titre={COMMUN.faq.titre} questions={COMMUN.faq.questions} />
-          <Appel
-            pastille={COMMUN.appel.sourcil}
-            titre={COMMUN.appel.titre}
-            chapo={COMMUN.appel.texte}
-            actions={
-              <Bouton href={RESERVER} icone="calendrier">
-                {COMMUN.bouton}
-              </Bouton>
-            }
-          />
+          {metier ? (
+            <>
+              <Ecran metier={metier} />
+              <EnPlus metier={metier} />
+              <Journee metier={metier} />
+              <Faq pastille="Questions fréquentes" titre={metier.faq.titre} questions={[...metier.faq.questions, decide]} />
+              <SocleCourt />
+            </>
+          ) : (
+            <>
+              <Liste />
+              <Socle />
+              <Demarrer />
+              <Faq pastille="Questions fréquentes" titre={COMMUN.faq.titre} questions={COMMUN.faq.questions} />
+            </>
+          )}
+          <AppelFinal />
         </div>
       </Cadre>
     </PageShell>

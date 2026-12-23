@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { NOM_SITE, titreSite } from "@/components/espace2/portail";
+import { metaPage } from "@/lib/seo";
 import PageShell from "@/components/PageShell";
 import Cadre from "@/components/charte/Cadre";
 import Section from "@/components/charte/Section";
@@ -38,21 +38,7 @@ import "./vos-donnees.css";
    Textes, sources, et ce que la page ne dit pas : components/donnees/textes.ts.
    ══════════════════════════════════════════════════════════════════════ */
 
-export const metadata: Metadata = {
-  title: titreSite(META.titre),
-  description: META.description,
-  alternates: { canonical: CHEMIN },
-  openGraph: {
-    type: "website",
-    locale: "fr_FR",
-    siteName: NOM_SITE,
-    title: META.titre,
-    description: META.description,
-    url: CHEMIN,
-    images: ["/opengraph-image"],
-  },
-  twitter: { card: "summary_large_image", title: META.titre, description: META.description },
-};
+export const metadata: Metadata = metaPage({ chemin: CHEMIN, titre: META.titre, description: META.description, court: true });
 
 export default function VosDonnees() {
   return (

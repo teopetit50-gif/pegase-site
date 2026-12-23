@@ -1,6 +1,7 @@
 /* GÉNÉRÉ par outils/en/traduire.mjs depuis app/integrations/page.tsx — ne pas éditer :
    changer la page française ou outils/en/fr-en.json, puis relancer. */
 import type { Metadata } from "next";
+import { langues } from "@/lib/seo";
 import {
   Database,
   FileSpreadsheet,
@@ -63,10 +64,10 @@ import {
 const TOTAL = CONNECTEURS.length;
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/en/integrations" },
+  alternates: langues("/en/integrations"),
   /* 19/12 : retirée du site (menu, pied, plan du site) à la demande de Teo, remplacée par /metiers */
   robots: { index: false, follow: false },
-  title: "Integrations | Omega.AI",
+  title: "Integrations | Omega",
   description: `Omega connects to ${TOTAL} tools: email, banking, accounting, CRM, e-commerce. Any that are missing are connected on a custom basis. Data stored in Paris, France.`,
 };
 

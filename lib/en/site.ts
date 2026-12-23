@@ -18,6 +18,6 @@
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://omegaai.fr";
 
-export const SITE_NOM = "Omega.AI";
-export const SITE_BASELINE =
-  "Business systems, automation and integration";
+export const SITE_NOM = "Omega";
+/* 23/12/2026 — la phrase de l'accueil, reprise par l'image de partage */
+export const SITE_BASELINE = "The software that does the work.";

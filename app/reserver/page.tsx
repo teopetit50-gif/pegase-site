@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { langues } from "@/lib/seo";
 import PageShell from "@/components/PageShell";
 import PageMotion from "@/components/PageMotion";
 import PriseDeCreneau from "@/components/reservation/PriseDeCreneau";
@@ -37,8 +38,8 @@ import { formuleSite, phraseFormuleSite } from "@/lib/formules-site";
    ══════════════════════════════════════════════════════════════════════ */
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/reserver" },
-  title: "Réserver un appel | Omega.AI",
+  alternates: langues("/reserver"),
+  title: "Choisissez votre créneau | Omega",
   description:
     "Choisissez votre créneau dans les disponibilités réelles, en visioconférence, en heure de Guadeloupe. Un appel d'une heure, offert.",
 };

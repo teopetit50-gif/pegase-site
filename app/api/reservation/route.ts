@@ -1,4 +1,6 @@
 import { createHash } from "node:crypto";
+import { after } from "next/server";
+import { depuisCorps, prevenirOmega } from "@/lib/mail/interne";
 import { SUPABASE_KEY, SUPABASE_URL } from "@/lib/supabase/config";
 import { adresseIp, appelPorte, limiteDepassee, lireJson, origineRefusee } from "@/lib/securite";
 
@@ -23,6 +25,10 @@ import { adresseIp, appelPorte, limiteDepassee, lireJson, origineRefusee } from 
 
    Porte injoignable ou jeton refusé : l'appel d'avant, qui ne passe plus
    que tant que la base l'accepte.
+
+   23/12/2026 — une demande enregistrée prévient aussi Omega par mail, à
+   contact@omegaai.fr (lib/mail/interne.ts), après la réponse au visiteur :
+   un envoi en panne ne retarde ni ne fait échouer sa réservation.
    ══════════════════════════════════════════════════════════════════════ */
 
 export const runtime = "nodejs";
@@ -64,6 +70,16 @@ function refus(erreur: string, status: number) {
   return Response.json({ ok: false, erreur }, { status });
 }
 
+/** La base a dit oui : on prévient l'équipe, une fois la réponse partie. */
+function repondre(rep: unknown, corps: Record<string, unknown>, voie: string): Response {
+  const r = rep as { ok?: unknown; id?: unknown } | null;
+  if (r?.ok === true) {
+    const id = typeof r.id === "string" ? r.id : undefined;
+    after(() => prevenirOmega(depuisCorps(corps, id)));
+  }
+  return Response.json(rep, { headers: { "x-omega-voie": voie } });
+}
+
 export async function POST(req: Request) {
   if (origineRefusee(req)) return refus("origine", 403);
   /* mémoire de l'instance, en plus de la limite comptée en base */
@@ -77,12 +93,12 @@ export async function POST(req: Request) {
   const empreinte = createHash("sha256").update(adresseIp(req)).digest("hex").slice(0, 32);
   try {
     const porte = await appelPorte(req, "reserver", { ip: empreinte, corps });
-    if (porte?.ok) return Response.json(await porte.json(), { headers: { "x-omega-voie": "porte" } });
+    if (porte?.ok) return repondre(await porte.json(), corps, "porte");
     if (porte?.status === 400) return refus("champs_invalides", 400);
     if (porte) console.error(`[securite] porte routes-site, réservation : HTTP ${porte.status}`);
     const r = await appel("reserver_audit", corps);
     if (!r.ok) return refus(r.status === 400 ? "champs_invalides" : "reseau", 502);
-    return Response.json(await r.json(), { headers: { "x-omega-voie": "direct" } });
+    return repondre(await r.json(), corps, "direct");
   } catch {
     return refus("reseau", 502);
   }

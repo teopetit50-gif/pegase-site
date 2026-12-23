@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { langues } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
@@ -149,8 +150,8 @@ import "@/components/charte/pages/sur-mesure.css";
    ══════════════════════════════════════════════════════════════════════ */
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/offres/sur-mesure" },
-  title: "Sur mesure | Omega.AI",
+  alternates: langues("/offres/sur-mesure"),
+  title: "Sur mesure | Omega",
   description:
     "Il vous manque un module ? Omega.AI le construit, l'ajoute à votre ERX ou le branche sur vos outils. Ce qu'il fait et son prix sont écrits avant de commencer.",
 };

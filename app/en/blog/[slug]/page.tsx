@@ -15,6 +15,8 @@ import CartesArticles from "@/components/en/blog/CartesArticles";
 import { ANCIENNES_ADRESSES, POSTS } from "@/lib/en/content";
 import { fr } from "@/lib/typo";
 import { SITE_URL } from "@/lib/en/site";
+import { metaPage } from "@/lib/seo";
+import DonneesStructurees from "@/components/seo/DonneesStructurees";
 
 /* ══════════════════════════════════════════════════════════════════════
    /blog/[slug] — page article (30/07/2026)
@@ -45,12 +47,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const post = POSTS.find((p) => p.slug === slug);
-  if (!post) return { title: "Article | Omega.AI" };
-  return {
-    title: `${post.title} | Omega.AI`,
+  if (!post) return { title: "Article | Omega" };
+  return metaPage({
+    titre: post.title,
+    court: true,
     description: post.excerpt,
-    alternates: { canonical: `/en/blog/${slug}` },
-  };
+    chemin: `/en/blog/${slug}`,
+  });
 }
 
 /* pictos de partage — traits simples, 16 px dans un cercle 44 */
@@ -87,11 +90,22 @@ export default async function ArticlePage({
   const post = POSTS.find((p) => p.slug === slug);
   if (!post) notFound();
 
-  const url = `${SITE_URL}/blog/${post.slug}`;
+  const url = `${SITE_URL}/en/blog/${post.slug}`;
   const autres = POSTS.filter((p) => p.slug !== post.slug);
 
   return (
     <PageShell>
+      <DonneesStructurees
+        donnees={{
+          "@type": "BlogPosting",
+          headline: post.title,
+          description: post.excerpt,
+          datePublished: post.iso,
+          author: { "@type": "Organization", name: "Omega", url: SITE_URL },
+          publisher: { "@type": "Organization", name: "Omega", url: SITE_URL },
+          mainEntityOfPage: url,
+        }}
+      />
       {/* 25/11/2026 — dans la charte de l'accueil : fond, Google Sans,
           titres et boutons de l'accueil (components/charte/pages/blog.css) */}
       <Cadre>
@@ -108,13 +122,15 @@ export default async function ArticlePage({
               <div data-reveal className="flex items-center justify-between gap-4">
                 <span className="b-date !text-[18px] text-[#3b4555]">
                   <IconeCalendrier className="h-[18px] w-[18px] opacity-60" />
-                  {post.date}
+                  <time dateTime={post.iso}>{post.date}</time>
                 </span>
                 <span className="b-tag-plate">{post.cat.toLowerCase()}</span>
               </div>
               <h1 data-reveal className="b-article-h1 mt-6">
                 {fr(post.title)}
               </h1>
+              {/* 23/12/2026 — qui écrit : Google et les IA le demandent */}
+              <p className="mt-5 text-[16px] text-[#6f726b]">{post.author}</p>
             </div>
           </div>
 

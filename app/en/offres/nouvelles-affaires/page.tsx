@@ -1,6 +1,7 @@
 /* GÉNÉRÉ par outils/en/traduire.mjs depuis app/offres/nouvelles-affaires/page.tsx — ne pas éditer :
    changer la page française ou outils/en/fr-en.json, puis relancer. */
 import type { Metadata } from "next";
+import { metaPage } from "@/lib/seo";
 import PageShell from "@/components/en/PageShell";
 import { Heros } from "@/components/en/produits/reprise/Heros";
 import { BandeauOutils } from "@/components/en/produits/reprise/BandeauOutils";
@@ -53,12 +54,12 @@ import "@/app/offres/nouvelles-affaires/reprise.css";
    La description nomme les trois relances dans l'ordre de lib/produits/
    reprise.ts. Le titre garde la forme du site (« … | Omega.AI »), pas celle
    du site source. */
-export const metadata: Metadata = {
-  alternates: { canonical: "/en/offres/nouvelles-affaires" },
-  title: "Inactive customers · getting back in touch | Omega.AI",
+export const metadata: Metadata = metaPage({
+  chemin: "/en/offres/nouvelles-affaires",
+  titre: "Win back inactive customers with an AI agent",
   description:
-    "Every morning, the agent rereads your customer base: accounts that no longer order, maintenance that's due again, deals left hanging. Each one gets a message based on their last purchase.",
-};
+    "Every morning, an AI agent goes through your customer base, spots those who no longer order and prepares a message based on their last purchase.",
+});
 
 export default function NouvellesAffairesPage() {
   return (

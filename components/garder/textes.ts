@@ -44,12 +44,6 @@ export const CONTACT = {
   sousTraitance: "/sous-traitance-donnees",
 };
 
-export const META = {
-  titre: "Gardez votre logiciel, ou remplacez-le",
-  description:
-    "Omega s'installe à côté de votre logiciel de gestion, ou le remplace. Dans les deux cas, les agents font les relances, le tableau du matin et le classement des documents.",
-};
-
 export const HERO = {
   annonce: "Un appel, les deux chemins sur la table",
   titre: "Gardez votre logiciel, ou remplacez-le.",

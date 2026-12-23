@@ -197,7 +197,7 @@ export default function PriseDeCreneau({
   /* ——— quoi ——— */
   const [formule, setFormule] = useState(() => {
     if (parcours === "installation") return "reglage";
-    return FORMATS.some((f) => f.id === formuleInitiale) ? (formuleInitiale as string) : "process";
+    return FORMATS.some((f) => f.id === formuleInitiale) ? (formuleInitiale as string) : "cadrage";
   });
   const format = FORMATS.find((f) => f.id === formule);
   const surDevis = parcours === "audit" && (format?.surDevis ?? false);

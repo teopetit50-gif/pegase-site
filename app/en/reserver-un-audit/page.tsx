@@ -1,6 +1,7 @@
 /* GÉNÉRÉ par outils/en/traduire.mjs depuis app/reserver-un-audit/page.tsx — ne pas éditer :
    changer la page française ou outils/en/fr-en.json, puis relancer. */
 import type { Metadata } from "next";
+import { langues } from "@/lib/seo";
 import PageShell from "@/components/en/PageShell";
 import Cadre from "@/components/charte/Cadre";
 import Section from "@/components/charte/Section";
@@ -75,7 +76,7 @@ import "@/components/charte/pages/reserver-un-audit.css";
    ══════════════════════════════════════════════════════════════════════ */
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/en/reserver-un-audit" },
+  alternates: langues("/en/reserver-un-audit"),
   title: titreSite("Book a call"),
   description:
     "It all starts with a one-hour call, on us. You walk us through your day, we leave with the first tasks to hand to the agents.",

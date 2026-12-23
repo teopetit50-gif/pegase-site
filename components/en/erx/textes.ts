@@ -91,6 +91,52 @@ export const HEROS = {
   ] as const,
 };
 
+/* ── 1 ter. la définition ──────────────────────────────────────────────
+   23/12/2026 — la réponse à « qu'est-ce qu'un ERX ? », juste sous le
+   premier écran : une définition qu'on peut citer telle quelle, un vrai
+   tableau, puis trois questions repliées en bas de page. Le cabinet
+   Gartner est la seule source nommée ; aucun logiciel du marché ne l'est.
+   MAJ : la date affichée. À changer seulement quand le texte change. */
+export const DEFINITION = {
+  pastille: "Definition",
+  titre: "What is an ERX?",
+  texte:
+    "An ERX is business management software that does part of the work, where an ERP only records it.",
+  origine:
+    "The three letters stand for Enterprise Resource Execution. The research firm Gartner coined the term in May 2026 for the generation that follows ERP.",
+  maj: { iso: "2026-12-23", texte: "Updated December 23, 2026" },
+  tableau: {
+    legende: "The same working day with an ERP, then with an ERX",
+    colonnes: ["What comes in", "With an ERP", "With an ERX"],
+    lignes: [
+      ["An invoice is overdue", "You see it in a list.", "The follow-up is ready, you approve it."],
+      ["A supplier invoice arrives", "Someone keys it in.", "An agent reads it and checks its amounts."],
+      ["A customer writes in the evening", "The message waits until morning.", "A reply is prepared right away."],
+      ["A decision is needed", "You decide.", "You decide."],
+    ],
+  },
+};
+
+export const QUESTIONS_ERX = {
+  pastille: "Questions",
+  titre: "ERP or ERX?",
+  suite: "What we are asked most.",
+  liste: [
+    {
+      q: "Does an ERX replace an ERP?",
+      r: "It can replace it or work alongside it. With Omega, you keep your software and add the agents, or you bring everything together in one place.",
+    },
+    {
+      q: "How is it different from an ERP with AI?",
+      r: "Most of the time, the AI in an ERP answers a question or sums up a figure. In an ERX, it moves the task forward: it prepares the follow-up, checks the invoice, files the document.",
+    },
+    {
+      q: "Is it only for large groups?",
+      r: "No. A small team often gains more, because the same person handles the sale, the invoice and the follow-up.",
+    },
+  ],
+};
+
 /* ── 1 bis. le constat ──────────────────────────────────────────────────
    Les deux problèmes, dans les mots des rendez-vous : tout est dispersé
    (l'ERP le règle), puis il reste à faire le travail (l'ERX le prend).

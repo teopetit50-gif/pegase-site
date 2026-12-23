@@ -192,7 +192,7 @@ export const SUR_MESURE = {
   /* 08/09 — la ligne courte de la tuile (même règle que Poste.court) */
   court: "Une tâche hors liste ? Elle se construit sur les mêmes fondations.",
   cta: "Décrire votre cas",
-  href: "/offres/sur-mesure",
+  href: "/sur-mesure",
 };
 
 /* 15/09/2026 — la table COMPRIS (PULSE / VAULT et leurs slugs) est retirée :

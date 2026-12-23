@@ -140,3 +140,28 @@
 }
 .charte .erx-charte .grp-carte { margin-left: 0; }
 .charte .erx-charte .grp-carrousel-nav { padding-left: 0; padding-right: 0; margin-left: 0; }
+
+/* ── la définition (23/12/2026) : la phrase en grand, l'origine à côté ── */
+.charte .erx-charte .erx-definition {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 24px 64px;
+  align-items: end;
+  margin-bottom: 56px;
+}
+.charte .erx-charte .erx-definition dfn {
+  color: var(--ch-encre-section);
+  font-size: clamp(22px, 2.1vw, 28px);
+  font-style: normal;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+.charte .erx-charte .erx-definition p + p {
+  color: #55574f;
+  font-size: 16px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+@media (max-width: 1000px) {
+  .charte .erx-charte .erx-definition { grid-template-columns: minmax(0, 1fr); margin-bottom: 40px; }
+}

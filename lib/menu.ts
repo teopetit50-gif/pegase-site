@@ -117,6 +117,10 @@
      /sur-mesure ; /offres/sur-mesure reste en ligne, liée depuis /offres,
      l'accueil, le pied et la nouvelle page. Quatre entrées par colonne.
 
+   · 23/12 — « Agents IA pour PME » (/agents-ia) ouvre la colonne « Les
+     agents » : la page qui explique ce qu'est un agent avant les quatre
+     qui en vendent un.
+
    ─ Les textes ─
 
    Ils ne sont pas écrits ici : ce sont ceux des cartes de /offres
@@ -188,6 +192,12 @@ export const MENU: Rubrique[] = [
         label: "Sur mesure",
         texte: "Votre façon de travailler devient votre logiciel",
         colonne: "Le logiciel",
+      },
+      {
+        href: "/agents-ia",
+        label: "Agents IA pour PME",
+        texte: "Ce qu'un agent fait, et ce qui reste à vous",
+        colonne: "Les agents",
       },
       {
         href: "/offres/relances-impayes",

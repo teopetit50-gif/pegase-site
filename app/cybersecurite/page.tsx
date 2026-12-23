@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { langues } from "@/lib/seo";
 import { NOM_SITE, titreSite } from "@/components/espace2/portail";
 import PageShell from "@/components/PageShell";
 import Cadre from "@/components/charte/Cadre";
@@ -41,7 +42,7 @@ import "./cybersecurite.css";
 export const metadata: Metadata = {
   title: titreSite(META.titre),
   description: META.description,
-  alternates: { canonical: CHEMIN },
+  alternates: langues(CHEMIN),
   openGraph: {
     type: "website",
     locale: "fr_FR",

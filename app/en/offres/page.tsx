@@ -1,6 +1,7 @@
 /* GÉNÉRÉ par outils/en/traduire.mjs depuis app/offres/page.tsx — ne pas éditer :
    changer la page française ou outils/en/fr-en.json, puis relancer. */
 import type { Metadata } from "next";
+import { metaPage } from "@/lib/seo";
 import PageShell from "@/components/en/PageShell";
 import { DecorHeros } from "@/components/en/offres-archi/Heros";
 import Outils from "@/components/en/offres-archi/Outils";
@@ -79,12 +80,12 @@ import "@/app/offres/charte.css";
    [data-reveal] du modèle) reste.
    ══════════════════════════════════════════════════════════════════════ */
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/en/offres" },
-  title: "The ERX and its modules | Omega.AI",
+export const metadata: Metadata = metaPage({
+  chemin: "/en/offres",
+  titre: "The modules: sales, purchasing, stock, banking",
   description:
-    "Sales, purchasing, stock, banking, accounting and documents in one piece of software. Agents handle the follow-ups, customer replies, supplier invoice entry and inactive-customer follow-up.",
-};
+    "Sales, purchasing, stock, banking, accounting and documents share the same data. AI agents follow up, enter and reply.",
+});
 
 /* « 01 — En ligne » → « En ligne » : la pastille de la charte ne porte pas de numéro */
 const sansNumero = (t: string) => t.replace(/^\d+\s*—\s*/, "");

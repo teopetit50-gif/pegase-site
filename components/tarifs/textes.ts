@@ -32,12 +32,6 @@
 export const RESERVER = "/reserver-un-audit";
 export const BOUTON = "Réserver un appel";
 
-export const META = {
-  titre: "Tarifs",
-  description:
-    "Un seul forfait pour toute votre équipe et une installation à prix fixe. Le montant dépend de vos volumes, vous le recevez par écrit avant de signer.",
-};
-
 /* ── 1 · Les deux cartes de prix (AetherFlow · pricing) ── */
 export const HEROS = {
   pastille: "Tarifs",

@@ -1,6 +1,7 @@
 /* GÉNÉRÉ par outils/en/traduire.mjs depuis app/offres/relances-impayes/page.tsx — ne pas éditer :
    changer la page française ou outils/en/fr-en.json, puis relancer. */
 import type { Metadata } from "next";
+import { metaPage } from "@/lib/seo";
 import PageShell from "@/components/en/PageShell";
 import { Heros } from "@/components/en/produits/relances/Heros";
 import { Bandeau } from "@/components/en/produits/relances/Bandeau";
@@ -64,31 +65,12 @@ import "@/app/offres/relances-impayes/relances.css";
    framer-motion). L'inclure aurait chargé GSAP et ScrollTrigger pour rien.
    ══════════════════════════════════════════════════════════════════════ */
 
-const TITRE = "Follow-ups · every overdue invoice gets its reminder";
-const DESCRIPTION =
-  "Every morning, the agent follows up on your quotes and invoices in your name, based on each customer's delay and history. An Omega agent.";
-
-export const metadata: Metadata = {
-  title: `${TITRE} | Omega.AI`,
-  description: DESCRIPTION,
-  alternates: { canonical: "/en/offres/relances-impayes" },
-  openGraph: {
-    type: "website",
-    locale: "fr_FR",
-    siteName: "Omega.AI",
-    title: TITRE,
-    description: DESCRIPTION,
-    url: "/en/offres/relances-impayes",
-    /* 15/09 — SANS CETTE LIGNE, LA PAGE PART SANS VISUEL. Déclarer un bloc
-       openGraph remplace celui que Next déduit, image comprise : cette page
-       était la seule des quatre à en déclarer un, et donc la seule à perdre
-       l'image de app/opengraph-image.tsx. Partagée sur LinkedIn ou WhatsApp,
-       elle sortait en texte nu quand ses trois sœurs sortaient illustrées.
-       À reproduire sur toute page qui ouvrira un bloc openGraph à elle. */
-    images: ["/opengraph-image"],
-  },
-  twitter: { card: "summary_large_image", title: TITRE, description: DESCRIPTION },
-};
+export const metadata: Metadata = metaPage({
+  chemin: "/en/offres/relances-impayes",
+  titre: "Automated follow-up on overdue invoices",
+  description:
+    "Every morning, an AI agent prepares the follow-up for each overdue invoice, based on the delay and the customer's history. You approve, it goes out.",
+});
 
 export default function RelancesImpayesPage() {
   return (

@@ -78,15 +78,61 @@ export const HEROS = {
       src: "/erx/ecrans/hero-tableau-de-bord.webp",
       l: 2160,
       h: 1262,
-      alt: "La page « Aujourd'hui » du logiciel : les chiffres du mois, le résumé de ce que les agents ont fait cette nuit, la trésorerie et les trois décisions qui vous attendent.",
+      alt: "La page « Aujourd'hui » du logiciel : les chiffres du mois, le résumé de ce que les agents ont fait cette nuit, la trésorerie et les trois décisions qui vous attendent.",
     },
     {
       src: "/erx/ecrans/hero-boite.webp",
       l: 2160,
       h: 1262,
-      alt: "La boîte mail dans le logiciel : chaque message reçu est lu et rangé par un agent, et ceux qui demandent une réponse attendent votre validation.",
+      alt: "La boîte mail dans le logiciel : chaque message reçu est lu et rangé par un agent, et ceux qui demandent une réponse attendent votre validation.",
     },
   ] as const,
+};
+
+/* ── 1 ter. la définition ──────────────────────────────────────────────
+   23/12/2026 — la réponse à « qu'est-ce qu'un ERX ? », juste sous le
+   premier écran : une définition qu'on peut citer telle quelle, un vrai
+   tableau, puis trois questions repliées en bas de page. Le cabinet
+   Gartner est la seule source nommée ; aucun logiciel du marché ne l'est.
+   MAJ : la date affichée. À changer seulement quand le texte change. */
+export const DEFINITION = {
+  pastille: "Définition",
+  titre: "Qu'est-ce qu'un ERX ?",
+  texte:
+    "Un ERX est un logiciel de gestion qui fait une partie du travail, là où un ERP l'enregistre seulement.",
+  origine:
+    "Les trois lettres viennent d'Enterprise Resource Execution. Le cabinet Gartner a posé ce mot en mai 2026 pour nommer la génération qui suit l'ERP.",
+  maj: { iso: "2026-12-23", texte: "Mis à jour le 23 décembre 2026" },
+  tableau: {
+    legende: "La même journée de travail avec un ERP, puis avec un ERX",
+    colonnes: ["Ce qui arrive", "Avec un ERP", "Avec un ERX"],
+    lignes: [
+      ["Une facture est en retard", "Vous la voyez dans une liste.", "La relance est prête, vous la validez."],
+      ["Une facture fournisseur arrive", "Quelqu'un la saisit.", "Un agent la lit et contrôle ses montants."],
+      ["Un client écrit le soir", "Le message attend le lendemain.", "Une réponse est préparée tout de suite."],
+      ["Il faut décider", "Vous décidez.", "Vous décidez."],
+    ],
+  },
+};
+
+export const QUESTIONS_ERX = {
+  pastille: "Questions",
+  titre: "ERP ou ERX ?",
+  suite: "Ce qu'on nous demande le plus.",
+  liste: [
+    {
+      q: "Un ERX remplace-t-il un ERP ?",
+      r: "Il peut le remplacer ou travailler à côté. Avec Omega, vous gardez votre logiciel et ajoutez les agents, ou vous réunissez tout au même endroit.",
+    },
+    {
+      q: "Quelle différence avec un ERP qui a de l'IA ?",
+      r: "Le plus souvent, l'IA d'un ERP répond à une question ou résume un chiffre. Dans un ERX, elle fait avancer la tâche : elle prépare la relance, contrôle la facture, classe le document.",
+    },
+    {
+      q: "Est-ce réservé aux grands groupes ?",
+      r: "Non. Une petite équipe y gagne souvent plus, parce que la même personne fait la vente, la facture et la relance.",
+    },
+  ],
 };
 
 /* ── 1 bis. le constat ──────────────────────────────────────────────────

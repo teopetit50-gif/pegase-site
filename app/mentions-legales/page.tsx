@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { langues } from "@/lib/seo";
 import PageShell from "@/components/PageShell";
 import Cadre from "@/components/charte/Cadre";
 import PageLegale, { type SectionLegale } from "@/components/legal/PageLegale";
@@ -38,7 +39,7 @@ import { titreSite } from "@/components/espace2/portail";
    ══════════════════════════════════════════════════════════════════════ */
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/mentions-legales" },
+  alternates: langues("/mentions-legales"),
   title: titreSite("Mentions légales"),
   description:
     "Mentions légales du site omegaai.fr : éditeur, directeur de la publication, hébergement, données personnelles, propriété intellectuelle.",

@@ -24,7 +24,8 @@ import { FORMULES_SITE } from "@/lib/en/formules-site";
    ══════════════════════════════════════════════════════════════════════ */
 
 /* 08/09/2026 — le courriel du SERVICE CLIENT : contact@omegaai.fr existe
-   (redirection OVH vers les boîtes des associés) et remplace le vieux
+   (depuis le 25/11/2026 la messagerie est chez Google : c'est là que
+   l'adresse mène à la boîte de Teo, plus par une redirection OVH) et remplace le vieux
    contact@pegase.gp, repli sur un domaine jamais enregistré. Il est
    affiché sur /contact, dans les mentions légales et sous le bandeau de
    /tarifs ; WhatsApp reste la porte des boutons (lienContact) — jusqu'au 14/09,

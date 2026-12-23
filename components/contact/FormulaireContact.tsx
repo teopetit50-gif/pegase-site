@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Loader } from "@/components/ui/loader";
 import { COURRIEL, lienCourriel, type SujetContact } from "@/lib/reservation";
 
@@ -86,6 +86,16 @@ export default function FormulaireContact() {
     }
   }, []);
 
+  /* 23/12/2026 — le formulaire, plus haut que son remplaçant, laissait
+     « Message envoyé » au-dessus de l'écran : on y ramène le visiteur, et le
+     lecteur d'écran l'annonce. */
+  const confirmation = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (etat !== "fait") return;
+    confirmation.current?.scrollIntoView({ block: "center" });
+    confirmation.current?.focus({ preventScroll: true });
+  }, [etat]);
+
   const maj =
     (k: keyof Champs) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
       setC((prev) => ({ ...prev, [k]: e.target.value }));
@@ -119,7 +129,7 @@ export default function FormulaireContact() {
 
   if (etat === "fait") {
     return (
-      <div className="ap-carte">
+      <div ref={confirmation} tabIndex={-1} role="status" className="ap-carte outline-none">
         <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#050505]">
           <svg aria-hidden width="18" height="14" viewBox="0 0 18 14" fill="none">
             <path d="M1.5 7.5 6.5 12.5 16.5 1.5" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />

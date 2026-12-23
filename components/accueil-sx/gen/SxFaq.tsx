@@ -2,10 +2,39 @@
    Balisage porté depuis le relevé de la référence, contenu posé par
    outils/sx/textes-fr.json. Pour changer un TEXTE : le dictionnaire, puis
    régénérer. Ne pas retoucher une classe sans repasser outils/sx/compare.mjs. */
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+
+/* 23/12/2026 — qui est Omega, où, pour qui : trois questions ajoutées à la
+   main, à reposer après toute régénération, comme le lien vers /erx dans la
+   première réponse. */
+const EN_PLUS: { cle: string; q: string; r: ReactNode }[] = [
+  {
+    cle: "qui",
+    q: "Qui est derrière Omega ?",
+    r: (
+      <>
+        {"Omega est une entreprise française née aux Antilles, portée par trois associés : l'un rencontre les clients, l'un organise l'installation, l'un développe le logiciel. La société éditrice et ses contacts sont dans les "}
+        <Link href={"/mentions-legales"} className={"underline underline-offset-[3px]"}>
+          {"mentions légales"}
+        </Link>
+        {". Omega n'a aucun lien avec les autres produits qui portent un nom proche."}
+      </>
+    ),
+  },
+  {
+    cle: "ou",
+    q: "Où travaillez-vous ?",
+    r: "En Guadeloupe et en Martinique, dans toute la France, en Europe et à l'international. Le premier appel se fait en visioconférence.",
+  },
+  {
+    cle: "pour-qui",
+    q: "À qui s'adresse Omega ?",
+    r: "Aux petites entreprises, aux PME et aux groupes de plusieurs sociétés, quel que soit leur métier.",
+  },
+];
 
 export default function SxFaq() {
   return (
@@ -54,6 +83,10 @@ export default function SxFaq() {
               <div>
                 <p>
                   {"Un ERP enregistre vos ventes, vos achats et votre comptabilité. Un ERX fait aussi une partie du travail : relances, saisie des factures, contrôle des paiements, réponses aux clients. C'est le nom que le cabinet Gartner donne depuis 2026 à la génération qui suit l'ERP."}
+                  {" "}
+                  <Link href={"/erx"} className={"underline underline-offset-[3px]"}>
+                    {"Lire la définition de l'ERX"}
+                  </Link>
                 </p>
               </div>
             </div>
@@ -191,6 +224,27 @@ export default function SxFaq() {
               </div>
             </div>
           </li>
+          {EN_PLUS.map((x) => (
+            <li key={x.cle} className={"faq-item"} data-gutter-guide={"bottom"}>
+            <button type={"button"} className={"faq-q"} id={`sx-faq-q-${x.cle}`} aria-expanded={"false"} aria-controls={`sx-faq-r-${x.cle}`}>
+              <span>
+                {x.q}
+              </span>
+              <span className={"faq-icon"} aria-hidden={"true"}>
+                <svg xmlns={"http://www.w3.org/2000/svg"} fill={"none"} viewBox={"0 0 24 24"} className={"solar solar-alt-arrow-down-outline"} style={{ "width": "16px", "height": "16px" } as CSSProperties} color={"var(--solar-color, currentColor)"} strokeWidth={"var(--solar-stroke-width, 1.5)"} aria-hidden={"true"}>
+                  <path d={"M4.43057 8.5119C4.70014 8.19741 5.17361 8.16099 5.48811 8.43056L12 14.0122L18.5119 8.43056C18.8264 8.16099 19.2999 8.19741 19.5695 8.51191C19.839 8.8264 19.8026 9.29987 19.4881 9.56944L12.4881 15.5694C12.2072 15.8102 11.7928 15.8102 11.5119 15.5694L4.51192 9.56944C4.19743 9.29987 4.161 8.8264 4.43057 8.5119Z"} fillRule={"evenodd"} clipRule={"evenodd"} fill={"currentColor"} />
+                </svg>
+              </span>
+            </button>
+            <div className={"faq-panel"} id={`sx-faq-r-${x.cle}`} role={"region"} aria-labelledby={`sx-faq-q-${x.cle}`} inert={true}>
+              <div>
+                <p>
+                  {x.r}
+                </p>
+              </div>
+            </div>
+          </li>
+          ))}
         </ul>
       </div>
     </section>

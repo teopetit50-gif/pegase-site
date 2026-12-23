@@ -9,14 +9,14 @@ import "./globals.css";
 import "./polices.css";
 import "./echelle-mobile.css";
 import "./finition-texte.css";
-import { SITE_URL } from "@/lib/site";
-import { NOM_SITE } from "@/components/espace2/portail";
+import { languePage } from "@/lib/langue-page";
+import { SITE_NOM, SITE_URL } from "@/lib/site";
 
 /* 01/08 — ramenée sous ~160 caractères : Google tronquait l'ancienne (278). */
 const DESCRIPTION =
-  "Omega réunit votre gestion, et des agents y font le travail qui revient : relances, saisies, classement. Un appel d'une heure, offert.";
+  "Omega est un logiciel de gestion d'entreprise où des agents IA font une partie du travail : relances, saisie des factures, réponses aux clients.";
 
-const TITRE = "Omega.AI | Systèmes métiers, automatisation et intégration";
+const TITRE = "Omega ERX : le logiciel qui fait le travail";
 
 export const metadata: Metadata = {
   /* 30/07 — `metadataBase` est ce qui transforme les chemins relatifs des
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "fr_FR",
-    siteName: NOM_SITE,
+    siteName: SITE_NOM,
     title: TITRE,
     description: DESCRIPTION,
     url: SITE_URL,
@@ -50,7 +50,7 @@ export default function RootLayout({
     /* suppressHydrationWarning : le script d'amorce de /espace2 pose
        data-v2-theme="dark" sur <html> avant React (pas d'éclair blanc) */
     <html
-      lang="fr"
+      lang={languePage()}
       className={`${omega.variable} ${omegaTitre.variable} ${omegaMono.variable} antialiased`}
       suppressHydrationWarning
     >

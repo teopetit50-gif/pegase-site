@@ -1,8 +1,8 @@
 /* GÉNÉRÉ par outils/en/traduire.mjs depuis app/sur-mesure/page.tsx — ne pas éditer :
    changer la page française ou outils/en/fr-en.json, puis relancer. */
 import type { Metadata } from "next";
+import { metaPage } from "@/lib/seo";
 import type React from "react";
-import { NOM_SITE } from "@/components/en/espace2/portail";
 import PageShell from "@/components/en/PageShell";
 import Voisines from "@/components/en/idees/Voisines";
 import { Hero } from "@/components/en/sur-mesure/Heros";
@@ -52,28 +52,12 @@ import "@/app/sur-mesure/mobile.css";
    source, aucun client ni logiciel du marché nommé.
    ══════════════════════════════════════════════════════════════════════ */
 
-const TITRE = "Custom · the way you work becomes your software";
-const DESCRIPTION =
-  "You describe once what you keep redoing by hand: the morning spreadsheet, the stock alert, the quote follow-ups. We put it in your software, with your rules.";
-
-export const metadata: Metadata = {
-  /* l'onglet porte le nom du site, comme les autres pages d'omegaai.fr */
-  title: `${TITRE} | ${NOM_SITE}`,
-  description: DESCRIPTION,
-  alternates: { canonical: "/en/sur-mesure" },
-  openGraph: {
-    type: "website",
-    locale: "fr_FR",
-    siteName: NOM_SITE,
-    title: TITRE,
-    description: DESCRIPTION,
-    url: "/en/sur-mesure",
-    /* Déclarer un bloc openGraph remplace celui que Next déduit, image
-       comprise : sans cette ligne la page partirait sans visuel. */
-    images: ["/opengraph-image"],
-  },
-  twitter: { card: "summary_large_image", title: TITRE, description: DESCRIPTION },
-};
+export const metadata: Metadata = metaPage({
+  chemin: "/en/sur-mesure",
+  titre: "Custom software for small business, linked to your books",
+  description:
+    "You describe what you redo by hand: the morning report, the stock alert, the quote follow-up. We build it into your software.",
+});
 
 /* Le contenu est centré section par section par `.msr-conteneur` ; les
    bandes hachurées passent hors conteneur et prennent toute la largeur de

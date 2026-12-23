@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { langues } from "@/lib/seo";
 import {
   Database,
   FileSpreadsheet,
@@ -61,10 +62,10 @@ import {
 const TOTAL = CONNECTEURS.length;
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/integrations" },
+  alternates: langues("/integrations"),
   /* 19/12 : retirée du site (menu, pied, plan du site) à la demande de Teo, remplacée par /metiers */
   robots: { index: false, follow: false },
-  title: "Intégrations | Omega.AI",
+  title: "Intégrations | Omega",
   description: `Omega se branche sur ${TOTAL} outils : messagerie, banque, comptabilité, CRM, e-commerce. Ceux qui manquent se raccordent sur mesure. Données stockées à Paris, en France.`,
 };
 

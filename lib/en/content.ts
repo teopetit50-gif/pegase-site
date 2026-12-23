@@ -242,6 +242,8 @@ export type Post = {
   initials: string;
   author: string;
   date: string;
+  /** la même date pour les machines (balise time, plan du site) */
+  iso: string;
   cat: string;
   title: string;
   excerpt: string;
@@ -264,8 +266,9 @@ export const POSTS: Post[] = [
   {
     slug: "facturation-electronique-2026",
     initials: "PB",
-    author: "Compliance desk",
+    author: "The Omega team",
     date: "Sep 1, 2026",
+    iso: "2026-09-01",
     cat: "Compliance",
     cover: "/photos/billd.jpg",
     title: "E-invoicing: what changes on September 1, 2026",
@@ -299,8 +302,9 @@ export const POSTS: Post[] = [
   {
     slug: "anciens-clients",
     initials: "PM",
-    author: "Agents desk",
+    author: "The Omega team",
     date: "Aug 3, 2026",
+    iso: "2026-08-03",
     cat: "Agents",
     cover: "/photos/payd-comptoir.jpg",
     title: "Your former customers are your best advertising",
@@ -334,8 +338,9 @@ export const POSTS: Post[] = [
   {
     slug: "devis-sans-relance",
     initials: "PM",
-    author: "Agents desk",
+    author: "The Omega team",
     date: "Aug 3, 2026",
+    iso: "2026-08-03",
     cat: "Agents",
     cover: "/photos/document-administratif.jpg",
     title: "The quotes nobody ever follows up",
@@ -369,8 +374,9 @@ export const POSTS: Post[] = [
   {
     slug: "repondre-en-premier",
     initials: "PM",
-    author: "Agents desk",
+    author: "The Omega team",
     date: "Aug 2, 2026",
+    iso: "2026-08-02",
     cat: "Agents",
     cover: "/photos/answr-phone.jpg",
     title: "The first to reply wins the customer",
@@ -408,8 +414,9 @@ export const POSTS: Post[] = [
   {
     slug: "cheque-tic-financement",
     initials: "PF",
-    author: "Funding desk",
+    author: "The Omega team",
     date: "Jul 15, 2026",
+    iso: "2026-07-15",
     cat: "Funding",
     cover: "/photos/paiement-terminal.jpg",
     title: "Chèque TIC: what the Region can fund",
@@ -439,8 +446,9 @@ export const POSTS: Post[] = [
   {
     slug: "rgpd-donnees-locales",
     initials: "PD",
-    author: "Data desk",
+    author: "The Omega team",
     date: "Jun 2, 2026",
+    iso: "2026-06-02",
     cat: "Data",
     cover: "/photos/processeur.jpg",
     title: "GDPR: where your data is hosted at Omega.AI",
@@ -471,8 +479,9 @@ export const POSTS: Post[] = [
   {
     slug: "impayes-cout-attendre",
     initials: "PC",
-    author: "Cash desk",
+    author: "The Omega team",
     date: "May 12, 2026",
+    iso: "2026-05-12",
     cat: "Cash",
     cover: "/photos/payd.jpg",
     title: "The real cost of waiting for a payment",

@@ -1,6 +1,8 @@
+import { after } from "next/server";
 import { composerConfirmation, FORMATS } from "@/lib/mail/confirmation";
 import { COURRIEL } from "@/lib/reservation";
 import { DUREES_RDV } from "@/lib/creneaux";
+import { prevenirOmega } from "@/lib/mail/interne";
 import { lienVisio } from "@/lib/visio";
 import { SUPABASE_KEY, SUPABASE_URL } from "@/lib/supabase/config";
 import { limiteDepassee, lireJson, origineRefusee } from "@/lib/securite";
@@ -153,6 +155,25 @@ export async function POST(req: Request) {
      route est publique, et distinguer « inconnu » de « déjà envoyé »
      apprendrait à un curieux quels identifiants existent. */
   if (!ligne) return Response.json({ ok: true, envoye: false });
+
+  /* 23/12/2026 — Omega est prévenu de toute demande. Celles sans compte le
+     sont par /api/reservation ; l'installation, elle, part du navigateur
+     avec la session du client : c'est ici qu'on l'apprend. */
+  if (ligne.parcours === "reglage") {
+    const recue = ligne;
+    after(() =>
+      prevenirOmega({
+        id,
+        parcours: recue.parcours,
+        formule: recue.formule,
+        prenom: recue.prenom,
+        nom: recue.nom,
+        email: recue.email,
+        entreprise: recue.entreprise ?? undefined,
+        creneauISO: recue.creneau_debut ?? undefined,
+      }),
+    );
+  }
 
   /* ——— 3. ouvrir la salle de visioconférence ———
      Seulement quand il y a un créneau : les formats sur devis n'ont pas

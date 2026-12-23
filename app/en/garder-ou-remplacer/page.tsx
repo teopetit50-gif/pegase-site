@@ -1,7 +1,7 @@
 /* GÉNÉRÉ par outils/en/traduire.mjs depuis app/garder-ou-remplacer/page.tsx — ne pas éditer :
    changer la page française ou outils/en/fr-en.json, puis relancer. */
 import type { Metadata } from "next";
-import { NOM_SITE } from "@/components/en/espace2/portail";
+import { metaPage } from "@/lib/seo";
 import PageShell from "@/components/en/PageShell";
 import Voisines from "@/components/en/idees/Voisines";
 import Heros from "@/components/en/garder/Heros";
@@ -16,7 +16,6 @@ import Comparer from "@/components/en/garder/Comparer";
 import Donnees from "@/components/en/garder/Donnees";
 import Outils from "@/components/en/garder/Outils";
 import Questions from "@/components/en/garder/Questions";
-import { META } from "@/components/en/garder/textes";
 import "@/app/garder-ou-remplacer/garder.css";
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -65,21 +64,12 @@ import "@/app/garder-ou-remplacer/garder.css";
    photo viennent de public/photos.
    ══════════════════════════════════════════════════════════════════════ */
 
-export const metadata: Metadata = {
-  title: `${META.titre} | ${NOM_SITE}`,
-  description: META.description,
-  alternates: { canonical: "/en/garder-ou-remplacer" },
-  openGraph: {
-    type: "website",
-    locale: "fr_FR",
-    siteName: NOM_SITE,
-    title: META.titre,
-    description: META.description,
-    url: "/en/garder-ou-remplacer",
-    images: ["/opengraph-image"],
-  },
-  twitter: { card: "summary_large_image", title: META.titre, description: META.description },
-};
+export const metadata: Metadata = metaPage({
+  chemin: "/en/garder-ou-remplacer",
+  titre: "Replace your ERP or keep it: how to choose",
+  description:
+    "Should you replace your ERP or keep it? What changes in each case, what happens to your data and where to start.",
+});
 
 export default function PageGarderOuRemplacer() {
   return (
