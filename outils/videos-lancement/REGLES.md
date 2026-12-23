@@ -27,6 +27,8 @@ Teo, le 23/12 au soir, après avoir vu les films dynamiques : « top j'aime bien
 - **Un gros plan se fait dans la carte** : elle garde ses bords ronds et sa taille, son contenu grossit d'une fois et demie au plus.
 - **La phrase et l'objet forment un seul bloc centré** : 28 à 32 px pour la phrase (en 1280), le même écart avec l'objet dans tout le film.
 
+**Tailles validées par Teo le 23/12**, sur un avant / après des films 3 et 4 à ×0,78 : « cette taille est bonne ». Ne plus y toucher.
+
 Le plus simple : la scène entière dans un groupe à `scale(0.78)`, centré, sur fond blanc, puis reprendre un par un les objets qui étaient coupés par le bord, sinon la coupure se voit au milieu du blanc. Le réglage exact dépend du film ; `rythme.py` dit où c'est encore trop près.
 
 **Notre défaut : une phrase seule sur du blanc, un arrêt, une page vide, un objet seul, un arrêt.** Chez eux, la phrase et l'objet sont là ensemble, et l'objet travaille pendant qu'on lit. Sept règles :

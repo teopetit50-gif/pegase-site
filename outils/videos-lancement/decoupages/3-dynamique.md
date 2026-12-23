@@ -41,7 +41,7 @@ La réponse « Parfait, à jeudi. Merci, Rémi. » est celle d'un personnage de 
 
 ## Les tailles (« Pas trop près », 23/12 au soir)
 
-Teo a demandé de dézoomer les dix films. Toute la scène est posée à 0,745 au milieu du blanc (`TAILLE`, dans `base.tsx`), la fin commune à 0,78 (`TAILLE_FIN`, par le réglage `k` de `Promesse` et `Appel`). Fenêtre seule : 54 % de la largeur. Fenêtre et colonne de droite : 70 %. Carte seule : 48 %. « Valider la réponse » : 42 %. « Envois fermés » en grand : 43 %. Plus aucune caméra ne plonge : c'est le contenu de la carte qui grossit, une fois et demie pour la réponse de Rémi et les étapes d'Alice. La phrase descend avec l'objet quand il est petit, pour que les deux restent un seul bloc au milieu de l'image.
+Teo a demandé de dézoomer les dix films. Toute la scène est posée à 0,745 au milieu du blanc (`TAILLE`, dans `base.tsx`), la fin commune à 0,78 (`TAILLE_FIN`, par le réglage `loin` de `Promesse` et `Appel`). Fenêtre seule : 54 % de la largeur. Fenêtre et colonne de droite : 70 %. Carte seule : 48 %. « Valider la réponse » : 42 %. « Envois fermés » en grand : 43 %. Plus aucune caméra ne plonge : c'est le contenu de la carte qui grossit, une fois et demie pour la réponse de Rémi et les étapes d'Alice. La phrase descend avec l'objet quand il est petit, pour que les deux restent un seul bloc au milieu de l'image.
 
 Un fond blanc fixe, plus grand que l'image, tient toute la scène. Sans lui, le navigateur redessinait les textes un quart de pixel plus loin à 12,6 s, quand la flèche entrait.
 
