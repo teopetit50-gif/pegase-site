@@ -13,7 +13,7 @@ Teo, le 23/12, après avoir regardé les films des sessions : « ça manque crue
 | temps où quelque chose bouge | 100 % | 47 à 66 % | 75 % au moins |
 | arrêt complet le plus long | 0 s | 1,4 à 2,7 s | **0,8 s au plus** |
 | grands mouvements toutes les 10 s | 3,6 à 4,8 | 1,1 à 3,3 | 3,5 au moins |
-| part du cadre occupée | 68 à 92 % | 12 à 65 % | 60 % au moins |
+| part du cadre occupée | 74 à 93 % (leurs fonds sont des images) | 14 à 67 % | 55 % au moins |
 | page vide, en tout | 0 à 0,2 s | 0,3 à 6,6 s | 0,6 s au plus |
 | durée | 34 à 42 s | 45 à 52 s | 32 à 45 s |
 
@@ -36,7 +36,7 @@ Teo, le 23/12, après avoir regardé les films des sessions : « ça manque crue
 
 Un silence voulu (« il attend ») reste possible : un par film, deux secondes au plus, avec une seule petite chose qui bouge.
 
-**L'exemple à ouvrir** : `kit/src/videos/suite/Suite.tsx`, composition `Suite`, 16 secondes, les sept passages à la suite avec les vraies fenêtres : bouge 86 % du temps, 5 grands mouvements toutes les 10 s, aucune page vide, et rien qui flotte. Ses pièces sont dans `kit/src/kit/Suite.tsx` : `Carte` et `trajet` (l'objet qui change de forme), `Etat` (ce qu'il contient, de tel à tel instant), `Ecran` et `Rangs` (une fenêtre, d'un coup ou rang par rang), `Titres` (la phrase qui roule mot par mot), `plonge`, `Etiquette`, `Guide`, `Defile`, `Fil`. Gros plan net du bouton : `facture-pres-0` et `-1`, fonction `pres` de `outils/ecrans.cjs`.
+**L'exemple à ouvrir** : `kit/src/videos/suite/Suite.tsx`, composition `Suite`, 16 secondes, les sept passages à la suite avec les vraies fenêtres : bouge 88 % du temps, arrêt le plus long 0,3 s, 5 grands mouvements toutes les 10 s, aucune page vide, et rien qui flotte. Ses pièces sont dans `kit/src/kit/Suite.tsx` : `Carte` et `trajet` (l'objet qui change de forme), `Etat` (ce qu'il contient, de tel à tel instant), `Ecran` et `Rangs` (une fenêtre, d'un coup ou rang par rang), `Titres` (la phrase qui roule mot par mot), `plonge`, `Etiquette`, `Guide`, `Defile`, `Fil`. Gros plan net du bouton : `facture-pres-0` et `-1`, fonction `pres` de `outils/ecrans.cjs`.
 
 **Contrôle** : `python3 -I outils/rythme.py <brouillon>`, qui donne aussi l'instant de chaque arrêt à remplir. À passer avant toute relecture. Un film avec une ligne « FAUX » ne s'envoie pas, sauf raison écrite dans le message.
 
@@ -121,7 +121,7 @@ Musique originale (`outils/son.py`, modèle `outils/son-travail.json`), jamais c
 6. **Avant le montage, `outils/trous.py`** : rendu final contre brouillon. Le rendu en grand perd parfois des morceaux d'image sans prévenir (vu : deux images blanches au milieu d'un plan). Refaire seulement les images signalées.
 7. **Ombre d'une grande fenêtre** : en grand, le navigateur coupe net une ombre CSS très floue. `Fenetre` est corrigée (23/12). Pour toute autre grande carte, poser `Ombre` (`kit/src/kit/ombre.tsx`) à la place du `boxShadow` flou ; `outils/ombres.py` fait la même chose en image.
 8. **Un `Morceau` posé sur une fenêtre à une échelle non entière tremble d'un demi-pixel à l'arrêt** (vu dans les films 7 et 10, `repos.py` le signale). Photographier plutôt la fenêtre entière dans chaque état.
-9. **Compression** : partir des images du rendu et ne comprimer qu'une fois ; deux passages font battre les textes immobiles. Réglage le plus calme mesuré : `-crf 13 -x264-params keyint=900:scenecut=0:pbratio=1.0:ipratio=1.0:deblock=-1,-1`, avec `-force_key_frames` au **début de chaque mouvement** (film 2 : écart médian 4 au lieu de 10) ; sinon une image clé tombe au milieu d'une phrase posée et ses lettres battent. `outils/monter.py` (film 3) fige en plus chaque arrêt sur une seule image. Contrôle : `outils/battement.py`.
+9. **Compression** : partir des images du rendu et ne comprimer qu'une fois ; deux passages font battre les textes immobiles. Réglage le plus calme mesuré : `-crf 13 -x264-params keyint=900:scenecut=0:pbratio=1.0:ipratio=1.0:deblock=-1,-1`, avec `-force_key_frames` au **début de chaque mouvement** (film 2 : écart médian 4 au lieu de 10) ; sinon une image clé tombe au milieu d'une phrase posée et ses lettres battent. `outils/monter.py` (film 3) fige en plus chaque arrêt sur une seule image. Contrôle : `outils/battement.py`. **Le blanc doit rester blanc** : réduire avec `scale=1920:1080:flags=area+accurate_rnd+full_chroma_int:in_color_matrix=bt601:in_range=full:out_color_matrix=bt709:out_range=tv`. Sans ces options, le fond sort à 251 au lieu de 255, un gris qui se voit sur une page blanche.
 10. Envoi à Teo depuis la session du film, avec ce qui n'a pas été vérifié (son non écouté, lecture continue non regardée).
 
 ## 8. Ce qui a déjà été refusé, pour ne pas le refaire
