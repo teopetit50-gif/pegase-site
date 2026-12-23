@@ -120,10 +120,10 @@ export function BlogCta() {
   return (
     <Appel
       titre="Et pour votre entreprise&nbsp;?"
-      chapo="Un article parle en général. L'audit parle de vous : en trente minutes, nous chiffrons ce que vous coûte votre processus le plus lourd."
+      chapo="Un article parle en général. L'appel parle de vous : en une heure, nous chiffrons ce que vous coûte votre tâche la plus lourde."
       actions={
-        <Bouton href="/reserver-un-audit" icone="chevron">
-          Commencer
+        <Bouton href="/reserver-un-audit" icone="calendrier">
+          Réserver un appel
         </Bouton>
       }
     />

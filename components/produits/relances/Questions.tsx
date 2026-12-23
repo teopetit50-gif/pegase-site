@@ -179,7 +179,7 @@ export function Questions() {
                 className="md:hidden"
                 ouvert={toutesCategories}
                 onBascule={() => setToutesCategories((v) => !v)}
-                libelle={`Lire la suite (${QUESTIONS.categories.length - 2} autres rubriques)`}
+                libelle="Lire la suite"
               />
             ) : null}
           </div>

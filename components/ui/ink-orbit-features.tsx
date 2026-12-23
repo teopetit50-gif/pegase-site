@@ -96,7 +96,7 @@ const D_FEATURES: InkFeatures = {
   },
   insights: {
     title: "La tendance, semaine après semaine",
-    description: "Ce qui est facturé, et la pente des semaines à venir. Survolez la courbe pour lire chaque semaine.",
+    description: "Ce qui est facturé, et la pente des semaines à venir.",
     values: [22, 26, 24, 31, 29, 36, 34, 41, 39, 47, 52, 58],
     forecastFrom: 8,
   },

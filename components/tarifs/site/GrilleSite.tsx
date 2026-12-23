@@ -65,7 +65,7 @@ export default function GrilleSite({ compris }: { compris: string[] }) {
       <div data-reveal className="gs-aide">
         <p className="gs-aide-note">
           Le Chèque TIC est un dispositif de la Région Guadeloupe, réservé aux entreprises qui y
-          sont immatriculées. L&apos;éligibilité se vérifie à l&apos;audit.
+          sont immatriculées. L&apos;éligibilité se vérifie pendant l&apos;appel.
         </p>
       </div>
 
@@ -96,7 +96,7 @@ export default function GrilleSite({ compris }: { compris: string[] }) {
               <div className="gs-prix">
                 <div className="gs-montant">
                   <span className="gs-chiffre">Une fois</span>
-                  <span className="gs-unite">au prix fixé à l&apos;audit</span>
+                  <span className="gs-unite">au prix fixé pendant l&apos;appel</span>
                 </div>
                 <p className="gs-sous">Sans abonnement.</p>
                 <div className="gs-action">

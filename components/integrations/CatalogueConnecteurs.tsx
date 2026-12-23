@@ -184,10 +184,10 @@ export default function CatalogueConnecteurs({
             </p>
             <p className="it-vide-texte">
               Si votre outil donne accès à ses données, nous le raccordons sur mesure. Nous vous le
-              confirmons pendant l&apos;audit, avant tout engagement.
+              confirmons pendant l&apos;appel, avant tout engagement.
             </p>
             <Link href="/reserver-un-audit" className="ch-lien">
-              En parler pendant l&apos;audit
+              En parler pendant un appel
               <span aria-hidden="true">→</span>
             </Link>
           </div>

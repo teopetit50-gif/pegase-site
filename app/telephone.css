@@ -121,8 +121,8 @@
     .p-garder #point-de-depart .grid.gap-10, .p-garder #situations .grid.gap-6, .p-garder #outils .grid.gap-10,
     .p-mesure .grid.max-w-5xl.gap-4,
     .m-page .grid:has(> .m21-carte),
-    .ia-signaux > ul, .ia-pile,
-    .fo .ch-grille, .it-page .ch-grille,
+    .ia-signaux > ul, .ia-pile, .fo-raisons, .tf-roues, .cap-grille, .ed-liste,
+    .charte .ch-grille:has(> .ch-carte),
     .p-offres .grid.xl\:grid-cols-4
   ) {
     display: flex !important;
@@ -130,7 +130,7 @@
     align-items: stretch;
     gap: 12px !important;
     margin-inline: 0 !important;
-    padding: 24px 24px 0 !important;
+    padding: 24px 24px var(--sous-rangee, 0px) !important;
     overflow-x: auto;
     overflow-y: hidden;
     overscroll-behavior-x: contain;
@@ -138,30 +138,13 @@
     scroll-padding-inline: 24px;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
-  }
-  :is(
-    .sx .ft-grid, .sx .sec-grid, .sx .ib-bento,
-    .p-gestion #offre > .grid,
-    .p-garder #point-de-depart .grid.gap-10, .p-garder #situations .grid.gap-6, .p-garder #outils .grid.gap-10,
-    .p-mesure .grid.max-w-5xl.gap-4,
-    .m-page .grid:has(> .m21-carte),
-    .ia-signaux > ul, .ia-pile,
-    .fo .ch-grille, .it-page .ch-grille,
-    .p-offres .grid.xl\:grid-cols-4
-  )::-webkit-scrollbar { display: none; }
-  :is(
-    .sx .ft-grid, .sx .sec-grid, .sx .ib-bento,
-    .p-gestion #offre > .grid,
-    .p-garder #point-de-depart .grid.gap-10, .p-garder #situations .grid.gap-6, .p-garder #outils .grid.gap-10,
-    .p-mesure .grid.max-w-5xl.gap-4,
-    .m-page .grid:has(> .m21-carte),
-    .ia-signaux > ul, .ia-pile,
-    .fo .ch-grille, .it-page .ch-grille,
-    .p-offres .grid.xl\:grid-cols-4
-  ) > * {
-    flex: 0 0 calc(100% - 20px) !important;
-    min-width: 0;
-    scroll-snap-align: start;
+
+    &::-webkit-scrollbar { display: none; }
+    & > * {
+      flex: 0 0 calc(100% - 20px) !important;
+      min-width: 0;
+      scroll-snap-align: start;
+    }
   }
 
   /* ── 6. L'accueil ─────────────────────────────────────────────────────
@@ -247,7 +230,8 @@
 
   /* ── 7. Le pied : deux colonnes au lieu d'une ─────────────────────────
      Mêmes liens ; ils passent de 12 à 14 px et s'espacent pour le doigt. */
-  :is(.ch-pied, .sgf) [class*="px-[32px]"] { padding-inline: 0 !important; }
+  :is(.ch-pied, .sgf) div[class*="px-[32px]"] { padding-inline: 0 !important; }
+  :is(.ch-pied, .sgf) p[class*="px-[32px]"] { padding-inline: 24px !important; }
   :is(.ch-pied, .sgf) .grid.grid-cols-1 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
   :is(.ch-pied, .sgf) .grid.grid-cols-1 > div { border: 0 !important; padding-inline: 12px 0; }
   :is(.ch-pied, .sgf) .grid.grid-cols-1 > div:nth-child(even) { border-left: 1px solid rgb(255 255 255 / 0.1) !important; padding-inline: 0; }
@@ -262,8 +246,10 @@
      ressortent, pour courir d'un bord à l'autre de l'écran. */
   :is(
     .p-garder #point-de-depart .grid.gap-10, .p-garder #situations .grid.gap-6, .p-garder #outils .grid.gap-10,
-    .p-mesure .grid.max-w-5xl.gap-4, .ia-signaux > ul, .ia-pile, .p-offres .grid.xl\:grid-cols-4
+    .p-mesure .grid.max-w-5xl.gap-4, .ia-signaux > ul, .ia-pile, .p-offres .grid.xl\:grid-cols-4,
+    .tf-roues, .cap-grille, .ed-liste
   ) { margin-inline: -24px !important; padding-top: 0 !important; }
+  .scb-wrap { padding-inline: 24px !important; }
 
   /* /gestion : la trame du bureau (filets de côté, bandes hachurées, losanges)
      mangeait 41 px de chaque bord. Il en reste un filet entre deux sections. */
@@ -320,4 +306,186 @@
   .m-page .grid > .rounded-2xl:last-child { border-bottom: 0 !important; }
   .m-page .grid > .rounded-2xl > .size-10 { flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px; }
   .m-page .grid > .rounded-2xl p { margin-top: 3px !important; }
+  .m-page .ch-titre--page > span { display: block; margin-top: 12px; font-size: 22px; line-height: 1.25; }
+  .m-page .m-selecteur-note { padding-inline: 24px !important; }
+
+  /* /offres : le schéma des agents. Dessiné pour 1 408 px
+     puis réduit au quart, son texte tombait à 3 px. Il se lit maintenant de haut
+     en bas : l'entrée, les quatre étapes dans le cadre de la boucle, la sortie,
+     et le retour en pointillés qui remonte vers la boucle. */
+  .smd-ajuste { height: auto !important; overflow: visible !important; }
+  .smd-ajuste .smd-ajuste__in { width: auto !important; transform: none !important; }
+  .ofd-cy { flex-direction: column !important; align-items: stretch !important; padding: 0 !important; }
+  :is(.ofd-cy-entree, .ofd-cy-sortie-haut) { flex-direction: column !important; align-items: stretch !important; width: auto !important; }
+  .ofd-cy-carte { width: 100% !important; min-height: 0 !important; padding: 13px 16px !important; }
+  .ofd-cy-texte { margin-top: 4px !important; font-size: 13px !important; }
+  .ofd-cy-sous { display: inline !important; }
+  .ofd-cy-fleche { align-self: center; width: 1px !important; height: 22px !important; }
+  .ofd-cy-fleche::after { inset: auto auto 0 50% !important; transform: translateX(-50%) rotate(135deg) !important; }
+  .ofd-cy-boucle { display: flex !important; flex-direction: column; gap: 20px !important; width: auto !important; padding: 12px; }
+  .ofd-cy-anneau { inset: 0 !important; border-radius: 16px !important; }
+  .ofd-cy-axe { display: none !important; }
+  .ofd-cy-case--gauche { order: 1; }
+  .ofd-cy-case--haut { order: 2; }
+  .ofd-cy-case--droite { order: 3; }
+  .ofd-cy-case--bas { order: 4; }
+  .ofd-cy-case::after { content: ""; position: absolute; inset: auto auto -12px 50% !important; width: 6px; height: 6px; border-top: 1px solid rgb(0 0 0 / 0.45); border-right: 1px solid rgb(0 0 0 / 0.45); transform: translateX(-50%) rotate(135deg) !important; }
+  .ofd-cy-case--bas::after { display: none; }
+  .ofd-cy-sortie { width: auto !important; height: auto !important; padding: 0 24px 0 12px; }
+  :is(.ofd-cy-sortie-haut, .ofd-cy-sortie-bas) { position: static !important; height: auto !important; }
+  .ofd-cy-descente { position: relative !important; inset: auto !important; width: 0 !important; height: 22px !important; margin-inline: auto; }
+  .ofd-cy-retour {
+    inset: 0 11px 22px auto !important;
+    width: 13px !important;
+    height: auto !important;
+    border: 1px dashed rgb(0 0 0 / 0.22) !important;
+    border-width: 0 1px 1px 0 !important;
+    border-radius: 0 0 12px 0;
+  }
+  .ofd-cy-retour::after { inset: 0 -4px auto auto !important; transform: rotate(-45deg) !important; }
+
+  /* /offres : la fin de page gardait la hauteur d'un écran d'ordinateur */
+  .p-offres section.min-h-dvh { min-height: 0 !important; }
+  .p-offres section.min-h-dvh .min-h-\[874px\] { min-height: 0 !important; padding: 0 24px 300px !important; }
+  .p-offres section.min-h-dvh .mx-\[16px\] { margin-inline: 0 !important; }
+  .p-offres section.min-h-dvh .h-\[874px\] { height: 640px !important; }
+  .p-offres .of-citation__texte .ch-pastille { margin-top: 20px; }
+
+  /* « Réserver un appel » était noir, avec une lueur, sur trois pages d'agents */
+  .group\/star-button {
+    height: 46px !important;
+    padding: 0 !important;
+    border: 1px solid rgb(0 0 0 / 0.1) !important;
+    border-radius: 10px !important;
+    background: #fff !important;
+    color: #121212 !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+  }
+  .group\/star-button span[aria-hidden] { display: none !important; }
+  .group\/star-button span { color: #121212 !important; background: none !important; -webkit-text-fill-color: #121212; padding-inline: 10px !important; }
+  .group\/star-button > span > span { padding-inline: 0 !important; }
+
+  /* /cybersecurite */
+  .cy-couches-dessin { padding-inline: 24px !important; }
+
+  /* /integrations */
+  .it-page .it-recherche { margin-inline: 4px !important; }
+  .it-page .it-familles { padding-inline: 24px !important; }
+
+  /* /formation : quatre grandes fiches empilées tenaient trois écrans */
+  .fo-raisons { --sous-rangee: 36px; }
+  .fo-raisons > li { padding: 0 !important; border: 0 !important; background: none !important; }
+  .fo-raisons .fo-raison-ecran { margin-top: 0 !important; }
+  .fo-raisons > li > .fo-fen { margin-inline: 0 !important; }
+
+  /* /tarifs */
+  .tf-roues { --sous-rangee: 4px; }
+  .ch-appel-photo { padding: 0 24px 40px !important; }
+
+  /* /reserver-un-audit : onze champs l'un sous l'autre. Les quatre courts vont
+     par deux, le reste garde sa ligne. */
+  .rdv-champs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 12px !important; }
+  .rdv-champs > :nth-child(n + 5) { grid-column: 1 / -1 !important; }
+  .rdv-corps-carte { padding: 24px 24px 40px !important; }
+  .rdv-logos { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 20px 12px !important; }
+
+  /* /reserver : une carte dans la carte, 52 px de marge et sept jours par ligne */
+  .resa .rv-cadre > .r-carte { border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
+  .resa .rv-cadre { gap: 28px !important; }
+  .resa aside > div:has(> #rv-format) { display: none !important; }
+  .resa .rv-etapes { flex-wrap: nowrap; justify-content: space-between; gap: 6px; white-space: nowrap; }
+  .resa .rv-etape { gap: 6px; font-size: 12px; }
+  .resa .rv-etape i { width: 18px; height: 18px; font-size: 11px; }
+  .resa .rv-etape-lien { flex: 1 1 4px; min-width: 4px; }
+
+  /* /blog, et la suite des articles : le premier article en grand, les autres
+     en liste, la photo à gauche et le texte à côté, plus dessus. */
+  .offres .bc-grille { gap: 0 !important; }
+  .offres .bc-carte--une { margin-bottom: 12px; border-radius: 14px; }
+  .offres .bc-carte:not(.bc-carte--une) {
+    display: grid !important;
+    grid-template: auto 1fr / 104px minmax(0, 1fr);
+    column-gap: 16px;
+    aspect-ratio: auto !important;
+    padding: 18px 0;
+    border-top: 1px solid rgb(0 0 0 / 0.08);
+    border-radius: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
+  .offres .bc-carte:not(.bc-carte--une) .bc-photo { position: relative; inset: auto; grid-row: 1 / 3; width: 104px; height: 104px; border-radius: 10px; }
+  .offres .bc-carte:not(.bc-carte--une) :is(.bc-voile, .bc-chapo, .bc-ico) { display: none !important; }
+  .offres .bc-carte:not(.bc-carte--une) .bc-haut { position: static; }
+  .offres .bc-carte:not(.bc-carte--une) .bc-cat { padding: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; color: #737373; font-size: 13px; font-weight: 400; }
+  .offres .bc-carte:not(.bc-carte--une) .bc-bas { position: static; gap: 8px; padding: 6px 0 0; }
+  .offres .bc-carte:not(.bc-carte--une) .bc-titre { color: #121212 !important; font-size: 18px !important; line-height: 1.25 !important; }
+  .offres .bc-carte:not(.bc-carte--une) .bc-meta { color: #737373 !important; font-size: 13px; }
+
+  /* /modeles : dix-sept grandes cartes faisaient douze écrans. Deux colonnes :
+     l'image, le nom, le style et les deux liens ; la fiche complète reste sur
+     ordinateur et derrière la démonstration. */
+  .modeles #catalogue { padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; }
+  .modeles .mg-grille { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 28px 12px !important; }
+  .modeles .mg-carte { padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
+  .modeles .mg-carte :is(.m-pages, .mg-texte > .leading-relaxed) { display: none !important; }
+  .modeles .mg-texte { padding: 10px 0 0 !important; }
+  .modeles .mg-texte .mt-auto { flex-direction: column; align-items: flex-start !important; gap: 6px !important; padding-top: 10px !important; font-size: 13px; }
+  .modeles .hd-btn { height: 46px; padding: 0 20px !important; border: 1px solid rgb(0 0 0 / 0.1); background: #fff !important; color: #121212 !important; font-size: 15px; font-weight: 400; }
+  .modeles .hd-btn .hd-chevron { display: none !important; }
+  .modeles .hd-btn-contour { border-color: transparent !important; padding-inline: 8px !important; }
+  .modeles .hd-scene { padding-block: 72px 56px !important; }
+
+  /* /tarifs/site */
+  .offres section[class*="py-[110px]"], .offres section[class*="py-[120px]"] { padding-block: 64px !important; }
+  .offres section[class*="pb-[110px]"] { padding-bottom: 64px !important; }
+  .offres section[class*="pt-[80px]"] { padding-top: 40px !important; }
+  .offres .mt-24.grid { margin-top: 56px !important; }
+  .gs-repere, .gs-hachures { display: none !important; }
+  .gs-grille { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .gs-grille::-webkit-scrollbar { display: none; }
+  .gs-grille > .gs-carte { flex: 0 0 88%; scroll-snap-align: start; border-right: 1px solid #e5e5e5; }
+  .gs-grille > .gs-carte:last-child { border-right: 0; }
+
+  /* les quatre pages d'agents : six familles de capacités empilées */
+  .cap-grille { align-items: flex-start !important; }
+
+  /* /offres/relances-impayes */
+  .p-relances .rel-conteneur .max-w-7xl { padding-inline: 24px !important; }
+  .p-relances #commencer .pb-20 { padding-bottom: 72px !important; }
+
+  /* /offres/factures-fournisseurs : deux filets à 15 px traversaient le texte */
+  .p-factures > .pointer-events-none.absolute { display: none !important; }
+  .p-factures .px-\[15px\] { padding-inline: 24px !important; }
+  .p-factures > section:first-of-type { min-height: 0 !important; padding: 24px 0 40px !important; }
+  .p-factures > section:first-of-type > .max-w-\[1400px\] { padding-inline: 24px !important; }
+  .p-factures > section:first-of-type > .bottom-12 { position: static !important; margin-top: 12px; }
+  .p-factures #fonctionnement li:has(> .truncate) { flex-wrap: wrap; row-gap: 2px; }
+  .p-factures #fonctionnement li > .truncate { flex: 0 0 100%; padding-left: 32px; white-space: normal; }
+
+  /* /offres/nouvelles-affaires : quatre cartes vides en haut, puis deux écrans
+     de points pour une phrase ; et des bandes hachurées partout */
+  .p-reprise [aria-hidden="true"]:has(> div > div > .rp-carte-carrousel) { display: none !important; }
+  .p-reprise .rp-colonne > .pb-0 { padding: 48px 24px 40px !important; }
+  .p-reprise .rp-colonne > .pb-0 > .rp-fondu { opacity: 0.45; }
+  .p-reprise .border-x:has([class*="h-[200vh]"]) { border: 0 !important; -webkit-mask-image: none !important; mask-image: none !important; }
+  .p-reprise .sticky.top-10 { position: relative !important; top: 0 !important; margin: 0 !important; }
+  .p-reprise .sticky.top-10 > svg { display: none !important; }
+  .p-reprise .sticky.top-10 :is([class*="h-[200vh]"], [class*="h-[100vh]"]) { position: static !important; height: auto !important; }
+  .p-reprise .sticky.top-10 p.flex { padding: 48px 20px 0 !important; font-size: 26px; line-height: 1.25; }
+  .p-reprise .sticky.top-10 .text-black { opacity: 1 !important; }
+  .p-reprise .sticky.top-10 .mt-8 { margin: 20px 0 48px !important; }
+  .p-reprise .h-8.rp-dashed { height: 1px !important; background: #d9d9d9 !important; }
+  .p-reprise [class*="repeating-linear-gradient(315deg"] { background-image: none !important; }
+  .p-reprise h2 > span { display: block !important; margin-top: 10px; font-size: 20px !important; line-height: 1.3 !important; }
+  .p-reprise .mx-6 { margin-inline: 0 !important; border-inline: 0 !important; }
+
+  /* /offres/demandes-clients : trois marges emboîtées, 12 puis 28 puis 36 px */
+  .p-accueil > .p-3 { padding: 0 !important; }
+  .p-accueil > .p-3 section.rounded-xl { padding-inline: 24px !important; border-radius: 0 !important; }
+  .p-accueil > .p-3 section.rounded-xl > .max-w-7xl { padding-inline: 0 !important; }
+  .p-accueil #haut { margin-bottom: 0 !important; }
+  .p-accueil .bg-black.p-3 { margin-top: 0 !important; padding: 0 !important; border-radius: 0 !important; background: none !important; }
+  .p-accueil .bg-black.p-3 > .rounded-xl { border-radius: 0 !important; }
+  .p-accueil a[href="#etapes"].inline-flex { height: 46px; padding: 0 20px !important; border: 1px solid rgb(0 0 0 / 0.1); border-radius: 10px !important; background: #fff !important; color: #121212 !important; font-family: inherit !important; font-size: 15px !important; font-weight: 400 !important; text-transform: none !important; letter-spacing: normal !important; }
 }
