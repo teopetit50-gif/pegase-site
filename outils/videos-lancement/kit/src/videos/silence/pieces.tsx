@@ -1,39 +1,39 @@
+import { Check } from "lucide-react";
 import React from "react";
 import { Ombre } from "../../kit/ombre";
-import { arrive, borne, ENCRE, T } from "../extrait/base";
+import { arrive, borne, ENCRE, O, T } from "../extrait/base";
 import { TITRE } from "../extrait/Extrait";
-import { M, useI } from "../film/pieces";
-import { Cle } from "../film/produit";
+import { useI } from "../film/pieces";
+import { part, Rect, va } from "./temps";
 
-/** Une phrase au centre, à la hauteur `y` : ses mots arrivent, elle ne bouge plus, puis laisse la place. Elle part en 4 images : `a` se pose 5 images avant la phrase suivante, pour qu'on n'en lise jamais deux à la fois. */
-export const Ligne: React.FC<{ de: number; a: number; y: number; t: number; mots: string; cle?: string; pas?: number; q?: number; x?: number; gauche?: boolean; sort?: number }> = ({ de, a, y, t: c, mots, cle, pas = 2.6, q, x = 0, gauche, sort = 4 }) => {
-  const t = useI(), s = borne((t - a) / sort), L = mots.split(" "); return t < de - 1 || t > a + sort ? null : <div style={{ position: "absolute", left: x, width: gauche ? undefined : 1280, top: y - c, height: 2 * c, display: "flex", alignItems: "center", justifyContent: gauche ? "flex-start" : "center", gap: c * 0.26, fontSize: c, ...TITRE, color: "#111214", opacity: 1 - s, transform: `translateY(${-c * 0.4 * s * s}px)` }}>
-    <span style={{ display: "flex", gap: c * 0.2 }}>{L.map((m, k) => <M key={k} de={de + k * pas} dy={c * 0.42}>{m}</M>)}</span>{cle && <Cle de={de + (q ?? L.length * pas)} t={c}>{cle}</Cle>}</div>; };
+export const GRIS = "#8d867f", PALE = "#a39d96", FILET = "rgba(40,30,20,.085)";
+/** La largeur de chaque phrase, pour une taille de 1 px (Geist 500, interlettrage du titre) : elle place ce qui se pose à côté. */
+export const LARGE: Record<string, number> = { "Vos clients commandent chaque mois.": 15.971, "Il en manque un.": 6.725, "Vous l’avez vu ?": 6.555, "Votre logiciel montre les commandes reçues.": 18.548, "Pas celle qui manque.": 8.976, "Personne n’a vu partir": 8.974, "Il connaît le rythme de chaque client.": 15.032, "Rien depuis": 4.839, "Il vous le dit.": 4.992, "Vous dites oui.": 5.924, "Vous dites oui. Il écrit.": 8.768, "Vous dites oui. Il écrit. Vous validez.": 14.345, "Cette fois, vous le savez.": 10.085, "remarque ce qui n’arrive plus.": 12.011, Omega: 3.087, "Août": 1.997, Septembre: 4.684, Octobre: 3.413, Novembre: 4.363 };
 
-/** Une feuille blanche : son ombre est calculée (kit/ombre), sans flou CSS, qui sort en marches au rendu en grand. */
-export const Feuille: React.FC<{ x: number; y: number; l: number; h: number; r: number; dy: number; o?: number }> = ({ x, y, l, h, r, dy, o = 0.3 }) => <div style={{ position: "absolute", left: x, top: y, width: l, height: h }}><Ombre l={l} h={h} dy={dy} flou={2 * dy} retrait={dy - 2} c="70,45,25" o={o} /><i style={{ position: "absolute", left: 0, top: 0, width: l, height: h, borderRadius: r, background: "#fff", boxShadow: "0 0 0 1px rgba(40,30,20,.075), 0 1px 2px rgba(50,35,20,.04)" }} /></div>;
-/** Les initiales d'un client. */
-export const Initiales: React.FC<{ x: number; y: number; d: number; i: string; fond: string; c?: string }> = ({ x, y, d, i, fond, c = "#5f554c" }) => <span style={{ position: "absolute", left: x, top: y, width: d, height: d, borderRadius: d / 2, background: fond, color: c, display: "grid", placeItems: "center", fontSize: d * 0.36, fontWeight: 600, letterSpacing: "-.01em", lineHeight: 1 }}>{i}</span>;
+/** Des mots qui montent un à un derrière un bord invisible. Une fois posés, ils ne bougent plus. */
+export const Mots: React.FC<{ de: number; a?: number; t: number; mots: string; pas?: number; c?: string }> = ({ de, a = 1e9, t: c, mots, pas = 1.7, c: coul }) => { const t = useI(), s = borne((t - a) / 4); return <span style={{ display: "inline-flex", gap: c * 0.188, fontSize: c, ...TITRE, color: coul ?? "#111214", opacity: 1 - s, transform: s ? `translateY(${-c * 0.35 * s * s}px)` : undefined }}>{mots.split(" ").map((m, k) => { const e = arrive(t, de + k * pas, 9); return <span key={k} style={{ display: "inline-block", overflow: "hidden", padding: "0.12em 0.06em 0.2em", margin: "-0.12em -0.06em -0.2em" }}><span style={{ display: "inline-block", transform: e < 1 ? `translateY(${(1 - e) * 1.25}em)` : undefined }}>{m}</span></span>; })}</span>; };
+/** La phrase du haut : son milieu en (x, y). */
+export const Titre: React.FC<{ de: number; a: number; mots: string; x?: number; y?: number; t?: number; pas?: number }> = ({ de, a, mots, x = 640, y = 68, t: c = 42, pas }) => { const t = useI(); return t < de || t > a + 4 ? null : <div style={{ position: "absolute", left: x - (LARGE[mots] ?? 0) * c * 0.5, top: y - c * 0.55, height: c * 1.1, display: "flex" }}><Mots de={de} a={a} t={c} mots={mots} pas={pas} /></div>; };
+/** Une étiquette blanche : son texte roule quand il change. */
+export const Roule: React.FC<{ x: number; y: number; h: number; t: number; L: [string, number][]; l: (m: string) => number; fond?: string; c?: string; o?: number; ancre?: "g" | "c" }> = ({ x, y, h, t: c, L, l, fond = "#fff", c: coul = "#5f5b56", o = 1, ancre = "g" }) => {
+  const t = useI(), k = L.reduce((r, [, d], i) => (t >= d ? i : r), 0), e = k ? arrive(t, L[k][1], 9) : 1, w = k ? l(L[k - 1][0]) + (l(L[k][0]) - l(L[k - 1][0])) * e : l(L[0][0]), W = w + h * 0.76, g = ancre === "c" ? x - W / 2 : x;
+  const un = (m: string, dy: number) => <span style={{ position: "absolute", left: 0, right: 0, top: 0, height: h, lineHeight: `${h}px`, textAlign: "center", transform: dy ? `translateY(${dy}px)` : undefined }}>{m}</span>;
+  return o <= 0 ? null : <div style={{ position: "absolute", left: g, top: y - h / 2, width: W, height: h, borderRadius: h / 2, background: fond, boxShadow: fond === "#fff" ? `0 0 0 1px ${FILET}, 0 3px 8px rgba(60,40,25,.07)` : undefined, overflow: "hidden", fontSize: c, ...TITRE, lineHeight: undefined, letterSpacing: "-.045em", color: coul, opacity: o }}>{un(L[k][0], (1 - e) * h)}{k > 0 && e < 1 && un(L[k - 1][0], -e * h)}</div>; };
 
-/** nom, initiales, place (x, y), teinte, puis août, septembre, octobre, novembre : jour et montant. */
-type Client = { n: string; i: string; x: number; y: number; f: string; m: [number, string][] };
-const f = (...L: [number, string][]) => L;
-export const LEMAIRE = 7;
-export const CLIENTS: Client[] = [
-  { n: "Atelier Bertin", i: "AB", x: 66, y: 34, f: "#efe8e0", m: f([3, "1\u00a0240,00"], [2, "1\u00a0310,00"], [5, "1\u00a0185,00"], [3, "1\u00a0260,00"]) },
-  { n: "Durand SARL", i: "DS", x: 502, y: 24, f: "#e8ebe9", m: f([4, "486,00"], [7, "512,40"], [2, "498,00"], [6, "475,20"]) },
-  { n: "Imprimerie Vidal", i: "IV", x: 944, y: 40, f: "#ece6e8", m: f([6, "2\u00a0150,00"], [3, "1\u00a0980,00"], [6, "2\u00a0240,00"], [2, "2\u00a0095,00"]) },
-  { n: "Peintures Giraud", i: "PG", x: 272, y: 150, f: "#ece9df", m: f([5, "764,00"], [4, "802,50"], [7, "745,00"], [5, "790,00"]) },
-  { n: "Garage Perrin", i: "GP", x: 730, y: 156, f: "#e9e7ee", m: f([7, "325,00"], [8, "341,00"], [5, "318,60"], [9, "352,00"]) },
-  { n: "Métallerie Roux", i: "MR", x: 58, y: 470, f: "#e8ebe9", m: f([6, "1\u00a0620,00"], [2, "1\u00a0575,00"], [8, "1\u00a0690,00"], [4, "1\u00a0640,00"]) },
-  { n: "Transports Vial", i: "TV", x: 500, y: 480, f: "#efe8e0", m: f([10, "930,00"], [9, "905,00"], [6, "948,00"], [10, "912,00"]) },
-  { n: "Lemaire SAS", i: "LS", x: 278, y: 592, f: "#ece6e8", m: f([5, "880,00"]) },
-  { n: "Roux Conseil", i: "RC", x: 948, y: 464, f: "#ece9df", m: f([11, "545,00"], [10, "560,00"], [12, "538,00"], [11, "552,00"]) },
-  { n: "Boulangerie Ma Mie", i: "BM", x: 724, y: 594, f: "#e9e7ee", m: f([12, "214,00"], [11, "228,00"], [9, "219,50"], [12, "231,00"]) },
-];
-/** Taille de dessin d'une commande, et son agrandissement sur le mur. */
-export const LC = 252, HC = 92, KC = 1.1, COURT = ["août", "sept.", "oct.", "nov."];
-/** Une commande reçue. */
-export const Commande: React.FC<{ k: number; m: number }> = ({ k, m }) => { const c = CLIENTS[k], [j, v] = c.m[m]; return <div style={{ position: "absolute", left: 0, top: 0, width: LC, height: HC, color: ENCRE }}><Feuille x={0} y={0} l={LC} h={HC} r={18} dy={22} /><Initiales x={16} y={24} d={44} i={c.i} fond={c.f} /><T x={74} y={35} t={17} g={600} e={-0.015}>{c.n}</T><T x={74} y={59} t={15.6} c="#5f5b56">{v} €</T><T x={LC - 18} y={59} t={14.4} c="#a39d96" a="d">{`${j} ${COURT[m]}`}</T></div>; };
-/** Le mois, qui roule dans sa case. */
-export const Mois: React.FC<{ y: number; t: number; L: [string, number][] }> = ({ y, t: c, L }) => { const t = useI(), k = L.reduce((r, [, d], i) => (t >= d ? i : r), 0), e = arrive(t, L[k][1], 8), h = c * 1.3, un = (m: string, dy: number) => <div style={{ position: "absolute", left: 0, width: 420, top: 0, height: h, lineHeight: `${h}px`, textAlign: "center", transform: `translateY(${dy}px)` }}>{m}</div>; return <div style={{ position: "absolute", left: 430, top: y - h / 2, width: 420, height: h, overflow: "hidden", fontSize: c, fontWeight: 500, letterSpacing: "-.035em", color: "#8d867f" }}>{un(L[k][0], (1 - e) * h)}{k > 0 && e < 1 && un(L[k - 1][0], -e * h)}</div>; };
+/** Un montant dont chaque chiffre défile jusqu'à sa valeur. Même nombre de signes d'une valeur à l'autre. Ancré par la gauche (0) ou la droite (1). */
+const LARG = (c: string) => (/\d/.test(c) ? 0.6 : c === "," ? 0.23 : c === "€" ? 0.7 : 0.22);
+export const large = (v: string, t: number) => [...v].reduce((s, c) => s + LARG(c), 0) * t;
+export const Nombre: React.FC<{ avant: string; v: string; de: number; t: number; g?: number; c?: string; duree?: number }> = ({ avant, v, de, t: c, g = 560, c: coul = ENCRE, duree = 11 }) => { const t = useI(), H = 1.24; let x = 0; return <span style={{ position: "relative", display: "block", width: large(v, c), height: c * H, overflow: "hidden", fontSize: c, fontWeight: g, color: coul, lineHeight: H, fontVariantNumeric: "tabular-nums" }}>{[...v].map((s, k) => {
+  const w = LARG(s), g0 = x, a = avant[k]; x += w; const n = /\d/.test(s) && /\d/.test(a ?? "") ? ((+s - +a + 10) % 10 || (t < de + 40 && avant !== v ? 10 : 0)) : 0, p = n ? arrive(t, de + k * 0.5, duree) : 1;
+  return <span key={k} style={{ position: "absolute", left: g0 * c, top: 0, width: w * c, textAlign: "center" }}>{n && p < 1 ? <span style={{ display: "block", transform: `translateY(${-p * n * H * c}px)` }}>{Array.from({ length: n + 1 }, (_, i) => <span key={i} style={{ display: "block", height: H * c }}>{(+a + i) % 10}</span>)}</span> : s}</span>; })}</span>; };
+
+/** Une feuille blanche posée, avec son ombre calculée. */
+export const Fond: React.FC<{ q: Rect; o?: number; fond?: string; filet?: string; ombre?: number; dy?: number }> = ({ q, o = 1, fond = "#fff", filet = FILET, ombre = 0.17, dy = 12 }) => o <= 0 || q.l <= 1 || q.h <= 1 ? null : <div style={{ position: "absolute", left: 0, top: 0, width: q.l, height: q.h, transform: `translate(${q.x}px,${q.y}px)`, opacity: o }}>{ombre > 0 && <Ombre l={q.l} h={q.h} dy={dy} flou={2 * dy} retrait={dy - 3} c="70,45,25" o={ombre} />}<i style={{ position: "absolute", inset: 0, borderRadius: q.r, background: fond, boxShadow: `inset 0 0 0 1px ${filet}` }} /></div>;
+/** Un bord en tirets, qui tourne doucement tant qu'on attend. */
+export const Tirets: React.FC<{ q: Rect; e: number; o?: number; c?: string; pas?: number; fond?: string }> = ({ q, e, o = 1, c = GRIS, pas = 7, fond = "none" }) => { const t = useI(); return o <= 0 ? null : <svg width={1280} height={720} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", opacity: o }}><rect x={q.x} y={q.y} width={q.l} height={q.h} rx={q.r} fill={fond} stroke={c} strokeWidth={e} strokeDasharray={`${pas} ${pas * 0.9}`} strokeDashoffset={-t * 0.55} strokeLinecap="round" /></svg>; };
+export const Initiales: React.FC<{ d: number; i: string; fond: string; c?: string }> = ({ d, i, fond, c = "#5f554c" }) => <span style={{ position: "absolute", left: 0, top: 0, width: d, height: d, borderRadius: d / 2, background: fond, color: c, display: "grid", placeItems: "center", fontSize: d * 0.36, fontWeight: 600, letterSpacing: "-.01em", lineHeight: 1 }}>{i}</span>;
+/** Une coche dans un rond. */
+export const Coche: React.FC<{ x: number; y: number; r: number; de: number; fond?: string; c?: string; o?: number }> = ({ x, y, r, de, fond = "#ece7e1", c = "#6d675f", o = 1 }) => { const t = useI(), e = arrive(t, de, 8); return t < de || o <= 0 ? null : <span style={{ position: "absolute", left: x - r, top: y - r, width: 2 * r, height: 2 * r, borderRadius: r, background: fond, display: "grid", placeItems: "center", opacity: o * borne((t - de) / 1.6), transform: e < 1 ? `scale(${0.4 + 0.6 * e})` : undefined }}><Check size={r * 1.16} strokeWidth={3} color={c} /></span>; };
+/** Une petite étiquette qui sort de la fenêtre et dit ce qu'il faut voir. */
+export const Etiquette: React.FC<{ x: number; y: number; de: number; a: number; mots: string }> = ({ x, y, de, a, mots }) => { const t = useI(), e = arrive(t, de, 11), s = part(t, a, 6); return t < de || s >= 1 ? null : <div style={{ position: "absolute", left: x, top: y - 21, height: 42, padding: "0 17px 0 14px", borderRadius: 13, background: "#fff", boxShadow: `0 0 0 1px ${FILET}, 0 8px 18px rgba(70,45,25,.10)`, display: "flex", alignItems: "center", gap: 10, fontSize: 16.5, fontWeight: 550, letterSpacing: "-.02em", color: "#2b2825", whiteSpace: "nowrap", opacity: borne((t - de) / 2.5) * (1 - s), transform: `translateX(${-38 * (1 - e) - 60 * s}px)` }}><i style={{ width: 8, height: 8, borderRadius: 4, background: O }} />{mots}</div>; };
+export { T, va };

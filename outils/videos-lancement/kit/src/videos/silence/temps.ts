@@ -1,18 +1,35 @@
-/** « IL EN MANQUE UN ». Le départ de chaque plan, en images à 30 i/s ; 120 à la minute, un temps = 15 images. Un seul fil : la commande qui n'est pas venue. */
-export const F = { mur: 0, manque: 165, vu: 210, previent: 270, recues: 360, pas: 450, personne: 495, omega: 540, rythme: 615, fiche: 765, message: 990, retour: 1155, logo: 1290, appel: 1384, fin: 1480 };
-/** Le mur : l'instant où le mois change. À partir de septembre, une commande ne revient plus. */
-export const MOIS: [string, number][] = [["Août", -40], ["Septembre", 60], ["Octobre", 95], ["Novembre", 130]];
-/** Le cadre en tirets se pose sur la place vide. */
-export const TROU = F.vu + 33;
-/** Le rythme : sept temps, quatre commandes puis trois silences. */
-export const TEMPS = Array.from({ length: 7 }, (_, k) => F.rythme + 30 + k * 15);
-/** La fiche : on lit l'activité, on s'approche, la phrase s'écrit, les boutons arrivent. */
-export const LIT = F.fiche + 32, PRES = F.fiche + 78, DIT = PRES + 26, CHOIX = DIT + 46;
-/** Le message : le clic, le message s'écrit, il attend. */
-export const CLIC = F.message + 44, ECRIT = CLIC + 12, ATTEND = ECRIT + 40;
-/** Le retour : la caméra recule de la place vide jusqu'au mur entier. */
-export const RECULE = F.retour + 15, SAIT = F.retour + 78;
-/** D'un plan au suivant, l'un sous l'autre : la caméra descend. */
-export const PAS = 780, AVANT = 10, APRES = 12;
-/** L'adresse reste à l'écran assez longtemps pour être lue deux fois. */
-export const TENUE = 26;
+import { Easing } from "remotion";
+import { borne, Cles } from "../extrait/base";
+
+/** « IL EN MANQUE UN », version 6. Le départ de chaque plan, en images à 30 i/s ; 120 à la minute, un temps = 15 images. Découpage : decoupages/4-v6-decoupage.md. */
+export const F = { mur: 0, manque: 135, vu: 180, liste: 255, pas: 330, personne: 375, omega: 420, rythme: 450, rien: 540, fiche: 600, dit: 648, oui: 720, ecrit: 758, valide: 850, plie: 878, retour: 893, logo: 1020, fin: 1155 };
+/** Le mur : l'instant où chaque mois commence. */
+export const MOIS: [string, number][] = [["Août", -40], ["Septembre", 40], ["Octobre", 70], ["Novembre", 100]];
+/** Le cadre gris vérifie une carte toutes les six images, et trouve. */
+export const VERIF = 143, SAUT = 6, TROUVE = VERIF + 10 * SAUT + 4;
+/** La liste : une carte part toutes les 3,2 images, puis chaque ligne se coche. */
+export const PART = F.liste + 3, COCHE = F.liste + 47;
+/** Le tableau : le symbole arrive sur un mois, la colonne se coche. */
+export const COL = (k: number) => F.rythme + 17 + k * 10;
+/** Les trois grands ronds : le symbole entre dans chacun. */
+export const SAUTE = [F.rien + 6, F.rien + 21, F.rien + 36];
+/** La fiche. */
+export const ALLUME = F.fiche + 14, PHRASE = F.dit + 10, CHOIX = PHRASE + 38, CLIC = F.oui + 24, SORT = CLIC + 8, ECRIT = SORT + 14, ENVOI = ECRIT + 42, VALIDE = F.valide + 22;
+/** Le retour : le symbole passe de carte en carte. */
+export const PASSE = F.retour + 30, PAS = 6, SERRE = F.logo - 20;
+
+/** Un trajet : part vite, finit doucement, s'arrête net. */
+const B = Easing.bezier(0.3, 0, 0.06, 1), D = Easing.bezier(0.5, 0, 0.9, 0.5);
+export const va = (t: number, de: number, d = 14) => B(borne((t - de) / d));
+/** Un départ : lent puis vite. */
+export const part = (t: number, de: number, d = 8) => D(borne((t - de) / d));
+export const lie = (a: number, b: number, p: number) => a + (b - a) * p;
+export type Rect = { x: number; y: number; l: number; h: number; r: number };
+export const mele4 = (a: Rect, b: Rect, p: number): Rect => ({ x: lie(a.x, b.x, p), y: lie(a.y, b.y, p), l: lie(a.l, b.l, p), h: lie(a.h, b.h, p), r: lie(a.r, b.r, p) });
+/** Une suite de places : [départ, durée, place]. */
+export const suite = (t: number, de: Rect, L: [number, number, Rect][]): Rect => L.reduce((q, [d, n, r]) => { const p = va(t, d, n); return p > 0 ? mele4(q, r, p) : q; }, de);
+export type { Cles };
+
+/** Les places de la page : le cadre où tout se passe, sous la phrase. */
+export const PAGE: Rect = { x: 56, y: 128, l: 1168, h: 568, r: 26 };
+export const LC = 277, HC = 174, CARTE = (k: number): Rect => ({ x: 56 + (k % 4) * 297, y: 128 + Math.floor(k / 4) * 197, l: LC, h: HC, r: 20 });
