@@ -12,7 +12,7 @@ Teo, devant le film de présentation : « magnifique, top ». Devant les autres 
 4. **On adapte ce qui se lit** : les mots, les données (publiées sur le site), le logiciel, le logo. Aucune photo de personne, aucun texte, logo, son ou fichier de l'exemple. Les couleurs sont celles de notre film, pas celles de l'exemple.
 5. **On compare en grand avant de pousser**, exemple à gauche et nous à droite, 900 px par image. Trois questions : notre image montre-t-elle une seule chose, comme l'exemple ? les textes ont-ils la même taille ? le regard va-t-il au même endroit ? Un non se corrige, il ne se signale pas.
 
-**Avant tout : une seule chose à lire par écran** (`FINITIONS.md`, première section). Quand l'exemple montre un logiciel entier, on n'en prend que la lumière et le mouvement.
+**Les règles sont dans `REGLES.md`.** Ce fichier sert à trouver un geste. Une seule chose à lire par écran : Quand l'exemple montre un logiciel entier, on n'en prend que la lumière et le mouvement.
 
 ## Ce qu'il y a à prendre
 
