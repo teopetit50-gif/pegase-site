@@ -13,7 +13,7 @@ export const OUTFIT = "'Outfit', sans-serif";
 export const N = { encre: "#0a0a0a", gris: "#737373", clair: "#a3a3a3", filet: "#e8e9ec", blanc: "#ffffff" };
 
 const ETAPES: [number, number, number, number][] = [[0, 255, 255, 255], [0.1, 245, 249, 254], [0.24, 219, 233, 252], [0.33, 188, 216, 250], [0.41, 156, 198, 247], [0.5, 127, 178, 244], [0.6, 98, 157, 240], [0.7, 74, 134, 234], [0.78, 61, 121, 229], [0.86, 50, 107, 220], [0.93, 41, 95, 208], [1, 34, 84, 192]];
-const RAMPE = (() => { const r = new Uint8Array(1024 * 3); for (let i = 0; i < 1024; i++) { const t = i / 1023; let k = 0; while (k < ETAPES.length - 2 && t > ETAPES[k + 1][0]) k++; const a = ETAPES[k], b = ETAPES[k + 1], u = (t - a[0]) / (b[0] - a[0]); for (let c = 0; c < 3; c++) r[i * 3 + c] = a[c + 1] + (b[c + 1] - a[c + 1]) * u; } return r; })();
+export const RAMPE = (() => { const r = new Uint8Array(1024 * 3); for (let i = 0; i < 1024; i++) { const t = i / 1023; let k = 0; while (k < ETAPES.length - 2 && t > ETAPES[k + 1][0]) k++; const a = ETAPES[k], b = ETAPES[k + 1], u = (t - a[0]) / (b[0] - a[0]); for (let c = 0; c < 3; c++) r[i * 3 + c] = a[c + 1] + (b[c + 1] - a[c + 1]) * u; } return r; })();
 export const borne = (v: number, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
 export const doux = (a: number, b: number, v: number) => { const t = borne((v - a) / (b - a)); return t * t * (3 - 2 * t); };
 export type Champ = (x: number, y: number) => number;
