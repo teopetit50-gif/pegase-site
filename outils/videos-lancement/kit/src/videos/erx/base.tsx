@@ -15,10 +15,10 @@ export const entreZones = (p: number, a: Zone, b: Zone) => a.map((v, k) => v + (
 const Photo: React.FC<{ nom: string }> = ({ nom }) => <Img src={staticFile(`ecrans/${nom}.webp`)} style={{ position: "absolute", left: 0, top: 0, width: 840, height: nom === "echeances" ? 596 : 512 }} />;
 /** `v` : où est la fenêtre. `z` : la partie qu'on en voit, en coordonnées de la fenêtre. Le cadre et l'ombre suivent la partie visible, en vectoriel. */
 export const Cadre: React.FC<{ nom: string; v: Vue; z: Zone; r?: number; etats?: [string, boolean][]; children?: React.ReactNode }> = ({ nom, v, z, r = 12, etats = [], children }) => {
-  const b = BOITES[nom], x = v.x + z[0] * v.s, y = v.y + z[1] * v.s, l = (z[2] - z[0]) * v.s, h = (z[3] - z[1]) * v.s, k = Math.min(36, h * 0.2), plein = etats.reduce((n, [, o], i) => (o ? i : n), -1);
+  const b = BOITES[nom], x = v.x + z[0] * v.s, y = v.y + z[1] * v.s, l = (z[2] - z[0]) * v.s, h = (z[3] - z[1]) * v.s, e = Math.min(1, v.s), k = Math.min(36 * e, h * 0.2), plein = etats.reduce((n, [, o], i) => (o ? i : n), -1);
   return <>
     <svg width={1280} height={720} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}><defs><filter id="ombre" filterUnits="userSpaceOnUse" x={-200} y={-200} width={1680} height={1120}><feGaussianBlur stdDeviation={22} /></filter></defs>
-      <rect x={x + k} y={y + k + 26} width={l - 2 * k} height={h - 2 * k} rx={r} fill="rgba(48,38,28,.26)" filter="url(#ombre)" /><rect x={x - 0.5} y={y - 0.5} width={l + 1} height={h + 1} rx={r + 0.5} fill="#fff" stroke="rgba(20,18,16,.1)" /></svg>
+      <rect x={x + k} y={y + k + 26 * e} width={l - 2 * k} height={h - 2 * k} rx={r} fill="rgba(48,38,28,.26)" filter="url(#ombre)" /><rect x={x - 0.5} y={y - 0.5} width={l + 1} height={h + 1} rx={r + 0.5} fill="#fff" stroke="rgba(20,18,16,.1)" /></svg>
     <div style={{ position: "absolute", left: 0, top: 0, width: b.l, height: b.h, transformOrigin: "0 0", transform: `translate(${v.x}px,${v.y}px) scale(${v.s})`, clipPath: `inset(${z[1]}px ${b.l - z[2]}px ${b.h - z[3]}px ${z[0]}px round ${r / v.s}px)` }}>
       <Photo nom={plein < 0 ? nom : etats[plein][0]} />{children}</div></>;
 };

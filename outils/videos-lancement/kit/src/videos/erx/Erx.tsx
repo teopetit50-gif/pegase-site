@@ -1,17 +1,17 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { Clair, Depart } from "../extrait/base";
-import { Appel } from "../film/final";
-import { RETARD } from "../film/pieces";
-import { Horloge } from "../travail/base";
+import { PlanI, RETARD } from "../film/pieces";
+import { Adresse, Signature } from "./fin";
+import { Suivi } from "./guide";
+import { Main, Matin } from "./matin";
 import { Nuits } from "./nuits";
-import { Matin, Soir } from "./produit";
 import { F } from "./temps";
+import { Texte } from "./texte";
 import { Tournant } from "./tournant";
 
 export const IMAGES = F.fin;
-/** L'adresse reste posée jusqu'à la dernière image : l'horloge du dernier plan s'arrête avant son effacement. */
-export const Erx: React.FC = () => <Clair.Provider value={true}><Depart.Provider value={-RETARD}><AbsoluteFill style={{ background: "#fff" }}>
-  <Nuits /><Matin /><Soir /><Tournant />
-  <Horloge i={(t) => Math.min(1533, t - F.appel + 1490)}><Appel /></Horloge>
-</AbsoluteFill></Depart.Provider></Clair.Provider>;
+/** Un seul plan, du premier au dernier instant : chaque objet devient le suivant, rien n'est coupé. */
+export const Erx: React.FC = () => <Clair.Provider value={true}><Depart.Provider value={-RETARD}><AbsoluteFill style={{ background: "#fff" }}><PlanI de={0} a={F.fin + 1}>
+  <Nuits /><Matin /><Signature /><Tournant /><Adresse /><Texte /><Suivi /><Main />
+</PlanI></AbsoluteFill></Depart.Provider></Clair.Provider>;

@@ -1,12 +1,23 @@
 /**
- * FILM 1 : « UN ERP RANGE. UN ERX EXÉCUTE. » La même nuit, deux fois. La première, l'heure tourne et rien ne bouge. La seconde, le travail se fait.
- * Une seule horloge, `t`, en images à 30 i/s depuis le début. Tout ce qui est posé est immobile. Trajets : ceux du film modèle (travail/base.tsx).
+ * FILM 1, VERSION 2 : « UN ERP RANGE. UN ERX EXÉCUTE. » La même nuit, deux fois. La première, l'heure tourne et rien ne bouge. La seconde, le travail se fait.
+ * Une seule horloge, `t`, en images à 30 i/s depuis le début. La phrase est en haut, l'objet dessous, et chaque objet devient le suivant.
+ * Ce qui est posé est immobile : seul ce qui travaille bouge. Trajets : ceux du film modèle (travail/base.tsx).
  */
 export const F = {
-  heure: 0, rentre: 60, logiciel: 118, nuit: 192, rien: 292, reprenons: 360, omega: 444,
-  lit: 512, trouve: 598, compare: 656, suivante: 730, douze: 886,
-  parti: 956, accord: 1010, oui: 1080, suit: 1148, soir: 1248, erp: 1322, erx: 1368, logo: 1424, appel: 1486, fin: 1554,
+  heure: 0, rentre: 82, logiciel: 140, nuit: 208, rien: 253, reprenons: 306, omega: 348,
+  lit: 394, trouve: 480, compare: 530, suivante: 594, douze: 704,
+  parti: 762, oui: 845, suit: 896, soir: 960, erp: 1026, erx: 1081, logo: 1131, appel: 1179, fin: 1254,
 };
-/** L'heure change d'un cran, puis se pose. Neuf images par heure : le même pas pour les deux nuits. */
-export const PAS_HEURE = 9;
-export const NUIT1 = F.nuit + 15, NUIT2 = F.suivante + 84;
+/** L'heure change d'un cran, puis se pose. Le même pas pour les deux nuits, et l'heure géante ne reste jamais plus d'une seconde et demie. */
+export const PAS_HEURE = 4.3;
+export const NUIT1 = F.nuit + 7, NUIT2 = F.suivante + 65, RETOUR = F.reprenons + 7;
+const suite = (n: number, de: number, pas: number) => Array.from({ length: n }, (_, k) => de + k * pas);
+/** Les douze tombent dans le tiroir : la rangée du bas d'abord. */
+const tombe = (de: number, pas: number) => suite(12, 0, 1).map((k) => de + ((k + 6) % 12) * pas);
+/** Les instants où quelque chose se fait. Le son se règle dessus. */
+export const OUVRE = 40, PLONGE = F.logiciel - 6, TOMBE = tombe(F.logiciel + 13, 3.2), CHAMPS = [F.lit + 25, F.lit + 36, F.lit + 47, F.lit + 58, F.lit + 68];
+export const TROUVE = F.trouve + 31, LIGNES = suite(4, F.compare + 12, 11);
+/** L'image où chaque facture est lue, la seconde nuit : deux pendant la phrase, puis les autres au fil des heures. */
+export const LUES = [F.suivante + 25, F.suivante + 39, F.suivante + 51, ...suite(9, F.suivante + 60, 5.7)];
+export const PILE = suite(12, F.douze + 15, 1.3), PAS1 = F.parti + 24, PAS2 = F.parti + 37, CLIC = F.oui + 25, FAIT = [F.suit + 23, F.suit + 35, F.suit + 47];
+export const TOMBE2 = tombe(F.erp + 16, 1.6), VAGUE = suite(12, F.erx + 9, 2.4), CLIC2 = F.appel + 38;

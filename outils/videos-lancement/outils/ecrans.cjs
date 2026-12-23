@@ -97,6 +97,17 @@ const FAIT = {
     boites["dumas-extrait"] = await p.evaluate(([e, c]) => { const a = document.querySelector(e).getBoundingClientRect(), b = document.querySelector(c).getBoundingClientRect(); return { x: a.x - b.x, y: a.y - b.y, l: a.width, h: a.height }; }, [E, A]);
     for (let k = 1; k <= 6; k++) for (const [n, q] of [["l", ""], ["c", " span[aria-hidden]"]]) boites["dumas-" + n + k] = await p.evaluate(([s, i, c]) => { const a = document.querySelectorAll(s)[i].getBoundingClientRect(), b = document.querySelector(c).getBoundingClientRect(); return { x: a.x - b.x, y: a.y - b.y, l: a.width, h: a.height }; }, [N + " .group" + q, k - 1, A]);
   },
+  /** Film 1, version 2 : la carte « Extrait de la facture » seule, à 6 points par pixel, pour s'en approcher jusqu'au bouton. Vide, lue, contrôlée, confirmée. */
+  async carte(nav) {
+    const p = await ouvre(nav, 6), A = ".platform-onboarding", E = ".platform-passport"; await isole(p, A);
+    await p.evaluate(([a, e]) => { document.querySelector(a).style.visibility = "hidden"; document.querySelector(e).style.visibility = "visible"; }, [A, E]);
+    const ecrit = (t) => p.evaluate(([e, x]) => { const q = document.querySelector(e + " p"); q.style.height = q.style.height || q.getBoundingClientRect().height + "px"; q.dataset.d = q.dataset.d || q.textContent; q.textContent = x || q.dataset.d; }, [E, t]);
+    const lu = "Chaque champ est lu directement sur la facture reçue.", B = E + " button", V = E + " dl > div dd";
+    await ecrit(lu); await cache(p, B); await cache(p, V); await prend(p, "carte-vide", E, A); await cache(p, V, false); await prend(p, "carte-lue", E, A);
+    await ecrit(""); await cache(p, B, false); await prend(p, "carte-0", E, A);
+    await p.evaluate((q) => { const b = document.querySelector(q); b.style.width = b.getBoundingClientRect().width + "px"; b.lastChild.textContent = "Contrôle confirmé"; }, B); await prend(p, "carte-1", E, A);
+    for (let k = 1; k <= 5; k++) boites["carte-v" + k] = await p.evaluate(([e, i]) => { const a = document.querySelectorAll(e + " dl > div dd")[i].getBoundingClientRect(), b = document.querySelector(e).getBoundingClientRect(); return { x: a.x - b.x, y: a.y - b.y, l: a.width, h: a.height }; }, [E, k - 1]);
+  },
   /** Film 1 : les paiements à venir de tout le groupe, avec la facture du 12 décembre parmi les autres. */
   async echeances(nav) {
     const p = await ouvre(nav, 3), A = "#ec"; await p.evaluate(() => { [...document.querySelectorAll(".platform-app")].find((e) => e.textContent.includes("Paiements à venir")).id = "ec"; }); await isole(p, A);
@@ -119,5 +130,5 @@ const FAIT = {
   fs.mkdirSync(SORTIE, { recursive: true }); const nav = await chromium.launch(), L = VEUT.length ? VEUT : Object.keys(FAIT), t0 = Date.now(); let rate = 0;
   await Promise.all([0, 1, 2].map(async (k) => { for (let i = k; i < L.length; i += 3) { try { await FAIT[L[i]](nav); console.log(L[i], "fait", Date.now() - t0); } catch (e) { rate++; console.log(L[i], "RATÉ", String(e).slice(0, 400)); } } }));
   // La facture change d'état sur place : sans perte, pour que rien d'autre ne bouge d'un niveau.
-  await nav.close(); if (!process.env.PNG) execFileSync("python3", ["-c", "import sys,glob,os\nfrom PIL import Image\nfor f in glob.glob(sys.argv[1]+'/*.png'):\n  Image.open(f).save(f[:-4]+'.webp',method=4,**(dict(lossless=True,quality=60) if 'facture' in f or 'dumas' in f else dict(quality=93))); os.remove(f)", SORTIE]); const f = path.join(SORTIE, "boites.json"), avant = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {}; fs.writeFileSync(f, JSON.stringify({ ...avant, ...boites }, null, 1)); process.exit(rate ? 1 : 0);
+  await nav.close(); if (!process.env.PNG) execFileSync("python3", ["-c", "import sys,glob,os\nfrom PIL import Image\nfor f in glob.glob(sys.argv[1]+'/*.png'):\n  Image.open(f).save(f[:-4]+'.webp',method=4,**(dict(lossless=True,quality=60) if 'facture' in f or 'dumas' in f or 'carte-' in f else dict(quality=93))); os.remove(f)", SORTIE]); const f = path.join(SORTIE, "boites.json"), avant = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {}; fs.writeFileSync(f, JSON.stringify({ ...avant, ...boites }, null, 1)); process.exit(rate ? 1 : 0);
 })();
