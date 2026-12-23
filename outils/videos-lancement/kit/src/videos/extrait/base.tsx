@@ -26,9 +26,11 @@ export const arrive = (n: number, de: number, duree: number) => 1 - Math.pow(1 -
 /** Un film tout en clair (Teo, 23/12 : « j'aime pas les fonds noirs, garde blanc ») : les plans noirs de l'exemple passent sur blanc, et leurs lumières brunes deviennent pêche. */
 export const Clair = React.createContext(false);
 export const useClair = () => React.useContext(Clair);
+/** Recul de tout un film (REGLES § 0, « Pas trop près ») : 0.78 = chaque plan rétréci autour du centre de l'image, sans être coupé. 1 : rien ne change. */
+export const Loin = createContext(1);
 export const Plan: React.FC<{ de: number; a: number; fond?: string; children: React.ReactNode }> = ({ de, a, fond: f = "#fff", children }) => {
-  const n = useN(), clair = useClair(), fond = clair && f === "#000" ? "#fff" : f; if (n < de || n >= a) return null;
-  return <AbsoluteFill style={{ background: fond, overflow: "hidden" }}><div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, transform: `scale(1.5) ${CALE}`, transformOrigin: "0 0", fontFamily: GEIST, color: ENCRE, textRendering: "geometricPrecision" }}>{children}</div></AbsoluteFill>;
+  const n = useN(), z = useContext(Loin), clair = useClair(), fond = clair && f === "#000" ? "#fff" : f; if (n < de || n >= a) return null;
+  return <AbsoluteFill style={{ background: fond, overflow: "hidden" }}><div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, transform: `${z === 1 ? "" : `translate(${960 * (1 - z)}px,${540 * (1 - z)}px) `}scale(${1.5 * z}) ${CALE}`, transformOrigin: "0 0", fontFamily: GEIST, color: ENCRE, textRendering: "geometricPrecision" }}>{children}</div></AbsoluteFill>;
 };
 
 /** Texte placé par son bord (ou son centre) et son milieu vertical. `m` : police à chasse fixe (montants des tableaux, numéros de pièce). */

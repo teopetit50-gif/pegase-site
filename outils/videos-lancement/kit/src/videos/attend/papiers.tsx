@@ -4,7 +4,7 @@ import { Ombre } from "../../kit/ombre";
 import { FILET, NOIR, Valeur } from "./base";
 
 /* Les deux papiers d'un tiers : la facture reçue et le bon de commande. Ce ne sont pas des écrans d'Omega. Leurs lignes sont à la même hauteur : on les compare d'un coup d'œil. */
-export const FAC = { x: 86, y: 128, l: 560, h: 640 }, BON = { x: 714, y: 128, l: 480, h: 640 };
+export const FAC = { x: 86, y: 128, l: 560, h: 600 }, BON = { x: 714, y: 128, l: 480, h: 600 };
 const LIGNES = [["Ramettes A4, 80 g", "120", "5,40", "648,00"], ["Classeurs à levier", "160", "3,20", "512,00"], ["Enveloppes C5, la boîte", "40", "11,50", "460,00"], ["Cartouches d’encre", "10", "46,00", "460,00"]];
 export const RANG = (k: number) => (k < 4 ? 284 + 44 * k : 552);
 /** Les quatre valeurs lues : leur place sur la facture, leur taille, leur largeur. */

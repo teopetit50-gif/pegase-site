@@ -28,7 +28,7 @@ const Vole: React.FC<{ k: number }> = ({ k }) => {
 };
 
 /* ── 2 : l'extrait cède sa place aux bons de commande, qui défilent jusqu'au bon ── */
-const BONS = [["BC-0412", "Atelier Bertin", "Mobilier"], ["BC-0413", "Route Express", "Livraison"], ["BC-0414", "Cartons Vidal", "Emballages"], ["BC-0415", "Net Service", "Entretien"], ["BC-0416", "Loca Pro", "Véhicules"], ["BC-0417", "Atelier Bertin", "Mobilier"]], PASN = H_CARTE + 16, DEPART = 720 - BON.y + 10, COURSE = DEPART + PASN * BONS.length;
+const BONS = [["BC-0412", "Atelier Bertin", "Mobilier"], ["BC-0413", "Route Express", "Livraison"], ["BC-0414", "Cartons Vidal", "Emballages"], ["BC-0415", "Net Service", "Entretien"], ["BC-0416", "Loca Pro", "Véhicules"], ["BC-0417", "Atelier Bertin", "Mobilier"]], PASN = H_CARTE + 16, DEPART = 860 - BON.y, COURSE = DEPART + PASN * BONS.length;
 const D2 = F.retrouve - 1, A2 = 97, OUVRE = 101;
 
 export const Debut: React.FC = () => {
@@ -42,7 +42,7 @@ export const Debut: React.FC = () => {
     {t < A2 && <SousPhrase fond="#fff"><div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, transform: `translateY(${bas2 - defile}px)` }}><Extrait />
       {t > D2 && BONS.map(([a, b, c], k) => <div key={a} style={{ position: "absolute", left: BON.x, top: BON.y + DEPART + PASN * k, width: BON.l, height: H_CARTE }}><Feuille l={BON.l} h={H_CARTE} fond={CREME} ombre={0.5} /><EnTete n={a} qui={b} quoi={c} /></div>)}</div></SousPhrase>}
     {t > D2 && <div style={{ position: "absolute", inset: 0, ...range(RANGE + 2, BON.x + BON.l / 2, 430, CASE("attend-c2")) }}>
-      {t < OUVRE + 12 && <div style={{ position: "absolute", left: BON.x, top: BON.y + COURSE + PASN, width: BON.l, height: H_CARTE, transform: `translateY(${-defile + ouvre * 480}px)` }}><Feuille l={BON.l} h={H_CARTE} fond={CREME} ombre={0.5} /><EnTete n="BC-0419" qui="Net Service" quoi="Entretien" /></div>}
+      {t < OUVRE + 12 && <div style={{ position: "absolute", left: BON.x, top: BON.y + COURSE + PASN, width: BON.l, height: H_CARTE, opacity: 1 - borne((ouvre - 0.15) / 0.4), transform: `translateY(${-defile + ouvre * (BON.h - H_CARTE)}px)` }}><Feuille l={BON.l} h={H_CARTE} fond={CREME} ombre={0.5} /><EnTete n="BC-0419" qui="Net Service" quoi="Entretien" /></div>}
       <div style={{ position: "absolute", left: BON.x, top: BON.y + COURSE, transform: `translateY(${-defile}px)` }}><Bon h={h} p={leve(t, A2 - 1, 6)} m={m} /></div></div>}
     <div style={{ position: "absolute", inset: 0, ...range(RANGE, FAC.x + FAC.l / 2, 430, CASE("attend-c1")) }}><div style={{ position: "absolute", left: FAC.x, top: FAC.y, transform: `translateY(${bas}px)` }}><Facture lu={lu} m={m} /></div></div>
     {POSE.map((_, k) => <Vole key={k} k={k} />)}

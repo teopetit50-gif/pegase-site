@@ -28,7 +28,9 @@ export const Adam: React.FC<{ x: number; y: number; k?: number }> = ({ x, y, k =
 /** Le guide : le rond d'Omega. Il se déplace, travaille, s'arrête. À l'arrêt, il ne bouge pas. */
 export const Guide: React.FC<{ x: number; y: number; r: number }> = ({ x, y, r }) => <div style={{ position: "absolute", left: 0, top: 0, width: 108, height: 108, transformOrigin: "0 0", transform: `translate(${x - r}px,${y - r}px) scale(${r / 54})` }}><Rond r={54} signe="#fff" fond={O} /></div>;
 /** Rien de ce qui s'approche ne passe sous la phrase : le haut de la page reste blanc. Le fond plein garde les textes posés au même point de calcul d'une image à l'autre. */
-export const SousPhrase: React.FC<{ fond?: string; o?: number; children: React.ReactNode }> = ({ fond = "rgba(255,255,255,.004)", o = 1, children }) => <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, overflow: "hidden", background: fond, opacity: o, maskImage: "linear-gradient(transparent 108px,#000 122px)" }}>{children}</div>;
+export const SousPhrase: React.FC<{ fond?: string; o?: number; children: React.ReactNode }> = ({ fond = "rgba(255,255,255,.004)", o = 1, children }) => <div style={{ position: "absolute", left: -190, top: -160, width: 1660, height: 1040, overflow: "hidden", background: fond, opacity: o, maskImage: "linear-gradient(transparent 268px,#000 282px)" }}><div style={{ position: "absolute", left: 190, top: 160, width: 1280, height: 720 }}>{children}</div></div>;
+/** Tout le film est reculé : à 0,78, une fenêtre fait 58 % de la largeur, une carte seule 50 %, un bouton 44 %. Le dessin garde son repère de 1280 × 720 ; l'image en montre un peu plus tout autour, de -180 à 1460 et de -75 à 850. */
+export const RECUL = 0.78, HAUTEUR = -26;
 export type Point = [number, number];
 export type Cle5 = [number, number, number, number, number, Point[]?];
 /** Un chemin par des points, coins arrondis. q va de 0 à 1 et compte la distance parcourue. */

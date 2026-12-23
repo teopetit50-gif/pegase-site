@@ -5,20 +5,22 @@ import { arrive, borne, Curseur, O, T } from "../extrait/base";
 import { useI } from "../film/pieces";
 import { main, Vue as Camera, voyage } from "../travail/base";
 import { mele, passe } from "../../kit/Suite";
-import { Cle5, F, leve, NOIR, PECHE } from "./base";
+import { Cle5, F, HAUTEUR, leve, NOIR, PECHE } from "./base";
 import { Pose, VUE } from "./debut";
 import { Feuille } from "./papiers";
 
 /* ── 11 : la ligne « Préparer l'écriture » s'ouvre : le même panneau, avec l'écriture à valider ── */
-const E = BOITES["attend-ecriture-1"], SE = 2.2, CARTE = { x: 123, y: 136, l: E.l * SE, h: E.h * SE }, OUVRE = F.compta - 2;
+const E = BOITES["attend-ecriture-1"], SE = 820 / E.l, CARTE = { x: 230, y: 130, l: 820, h: E.h * SE }, FEUILLE = { x: 230, y: 130, l: 820, h: 555 }, OUVRE = F.compta - 2;
 export const RANGS = [584, 592, 600, 611];
 const eb = (k: number) => BOITES["attend-e" + k], Y4 = VUE.y + 342 * VUE.s, RG4 = { x: VUE.x + 17 * VUE.s, y: Y4, l: 807 * VUE.s, h: 51 * VUE.s };
 const TRAIT = (y: number) => ({ x: 56, y: y - 1.5, l: 1143, h: 3 });
-/** La carte : la ligne de la fenêtre s'agrandit, puis s'aplatit et devient le trait du seuil. Le trait s'efface sur place ; l'étiquette où se tient Omega s'ouvre et devient le journal. */
+/** Le journal et sa feuille s'effacent ensemble, à la fin. */
+const sortie = (t: number) => borne((t - F.logo + 15) / 5);
+/** La feuille : la ligne de la fenêtre s'agrandit, puis s'aplatit et devient le trait du seuil. Le trait s'efface sur place ; l'étiquette où se tient Omega s'ouvre et devient le journal. */
 export const Carte: React.FC = () => {
   const t = useI(); if (t < OUVRE || t >= F.logo) return null;
-  if (t >= RETIRE) { const r = passe(t, RETIRE), a = passe(t, APPROCHE), v = voyage(a, LISTE, LIGNE), k = v.s / LISTE.s, f = mele({ x: COL(0), y: vuY(t, RG[0]) - HB / 2, l: LB, h: HB }, CARTE, r), gris = 1 - borne((r - 0.1) / 0.5);
-    return <><div style={{ position: "absolute", left: 0, top: 0, transformOrigin: "0 0", transform: `translate(${v.x + (f.x - LISTE.x) * k}px,${v.y + (f.y - LISTE.y) * k}px) scale(${k})`, opacity: 1 - borne((a - 0.15) / 0.75) }}><Feuille l={f.l} h={f.h} r={16 - 2 * r} />{gris > 0 && <svg width={f.l} height={f.h} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", opacity: gris }}><rect width={f.l} height={f.h} rx={16} fill="#f1f1f3" /></svg>}</div><Trait y={vuY(t, YS)} o={reste(t)} /></>; }
+  if (t >= RETIRE) { const r = passe(t, RETIRE), f = mele({ x: COL(0), y: vuY(t, RG[0]) - HB / 2, l: LB, h: HB }, FEUILLE, r), gris = 1 - borne((r - 0.1) / 0.5);
+    return <><div style={{ position: "absolute", left: 0, top: 0, transform: `translate(${f.x}px,${f.y}px)`, opacity: 1 - sortie(t) }}><Feuille l={f.l} h={f.h} r={16 - 2 * r} />{gris > 0 && <svg width={f.l} height={f.h} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", opacity: gris }}><rect width={f.l} height={f.h} rx={16} fill="#f1f1f3" /></svg>}</div><Trait y={vuY(t, YS)} o={reste(t)} /></>; }
   const f = mele(mele(RG4, CARTE, passe(t, OUVRE)), TRAIT(vuY(t, niveau(t))), passe(t, F.seuil - 1)), noir = borne((26 - f.h) / 14) * (t > F.seuil ? 1 : 0);
   return <><div style={{ position: "absolute", left: 0, top: 0, transform: `translate(${f.x}px,${f.y}px)`, opacity: borne((t - OUVRE + 1) / 2) * (1 - noir) }}><Feuille l={f.l} h={f.h} r={Math.min(14, f.h / 2)} /></div>{noir > 0 && <Trait y={f.y + f.h / 2} x={f.x} l={f.l} o={noir} />}</>;
 };
@@ -40,7 +42,7 @@ const LB = 326, HB = 80, GAP = 46, RG = [208, 384, 560], COL = (c: number) => 10
 const niveau = (t: number) => { const n = borne((t - PRISE - 1) / (LACHE - PRISE - 2)); return BAS + (YS - BAS) * n * n * n * (10 - 15 * n + 6 * n * n); };
 /** Le cadre suit la phrase : il descend sur ce qui part, puis remonte sur ce qui attend. Le trait change de hauteur à l'écran, les étiquettes avec lui, et les rangs s'écartent. */
 const DESCEND = F.dessous - 2, REMONTE = F.dessus - 2, RETIRE = F.journal - 1;
-const vuY = (t: number, y: number) => { const a = passe(t, DESCEND), b = passe(t, REMONTE), e = y < YS ? 1 + 0.9 * a + 0.1 * b : 1 + 0.65 * a - 0.35 * b; return YS + (168 - YS) * a + (470 - 168) * b + (y - YS) * e; };
+const vuY = (t: number, y: number) => { const a = passe(t, DESCEND), b = passe(t, REMONTE), e = y < YS ? 1 + 0.9 * a + 0.1 * b : 1 + 0.65 * a - 0.7 * b; return YS + (168 - YS) * a + (440 - 168) * b + (y - YS) * e; };
 /** Le guide travaille sur le même tableau : le cadre l'emporte aussi. */
 export const suitLeSeuil = (t: number, g: { x: number; y: number; r: number }) => (t < DESCEND || t >= F.vous ? g : { ...g, y: g.y + (vuY(t, g.y) - g.y) * (1 - passe(t, RETIRE)) });
 /** Tout ce qui ne devient pas le journal s'efface sur place, en cinq images. */
@@ -62,11 +64,11 @@ const Bloc: React.FC<{ e: Envoi; de: number; sous?: number; fait?: number; atten
     {fait > 0 && !haut && <svg width={30} height={30} viewBox="-15 -15 30 30" style={{ position: "absolute", left: LB - 43, top: HB / 2 - 15, overflow: "visible" }}><g transform={`scale(${0.3 + 0.7 * fait})`}><circle r={13.5} fill="#fff" /><path d="M-5.4 .4L-1.7 4.1L5.6-3.9" fill="none" stroke={O} strokeWidth={2.8} strokeLinecap="round" strokeLinejoin="round" /></g></svg>}
   </div>;
 };
-const LISTE: Camera = { s: 2.12, x: 166, y: CARTE.y + 12 };
+const LISTE: Camera = { s: 2.05, x: 271, y: FEUILLE.y + 12 };
 export const Seuil: React.FC = () => {
   const t = useI(), A = F.seuil; if (t < A || t >= RETIRE + 4) return null;
   const tenu = arrive(t, PRISE, 5) - arrive(t, LACHE, 7), y = niveau(t), point = arrive(t, A + 11, 8);
-  const m0 = main(t, [[0, 0, 1220, 800], [A + 8, PRISE - 1, XP + 5, BAS + 5], [LACHE + 4, LACHE + 22, 1236, 800]]), pris = t > PRISE - 1 && t < LACHE + 4, my = pris ? y + 5 : t >= LACHE + 4 ? m0.y + (YS - BAS) * (1 - borne((t - LACHE - 4) / 18)) : m0.y;
+  const m0 = main(t, [[0, 0, 1230, 900], [A + 8, PRISE - 1, XP + 5, BAS + 5], [LACHE + 4, LACHE + 22, 1250, 900]]), pris = t > PRISE - 1 && t < LACHE + 4, my = pris ? y + 5 : t >= LACHE + 4 ? m0.y + (YS - BAS) * (1 - borne((t - LACHE - 4) / 18)) : m0.y;
   const sous = (e: Envoi) => borne((RG[e.r] - y) / 60 + 0.5) * (t > PRISE ? 1 : 0);
   return <>{HAUTS.map((e, k) => <Bloc key={e.n} e={e} de={A + 4 + 1.5 * k} attend={leve(t, ATTENTES[k], 7)} />)}
     {PETITS.map((e, k) => <Bloc key={e.n} e={e} de={A + 7 + 1.5 * e.c + 1.5 * (e.r - 1)} sous={sous(e)} fait={leve(t, PARTS[k], 8)} />)}
@@ -77,22 +79,24 @@ export const Seuil: React.FC = () => {
 export const GUIDE_SEUIL: Cle5[] = [[F.seuil + 1, F.seuil + 15, 56, BAS, 17], [PRISE + 1, LACHE - 1, 56, YS, 17], [PARTS[0] - 9, PARTS[0] - 0.5, GOUT(0), ENTRE, 19], [PARTS[2] - 6.5, PARTS[2] - 0.5, GOUT(1), ENTRE, 19], [PARTS[4] - 6.5, PARTS[4] - 0.5, GOUT(2), ENTRE, 19],
   [ATTENTES[2] - 14, ATTENTES[2] - 0.5, GOUT(2), YS, 19], [ATTENTES[1] - 7, ATTENTES[1] - 0.5, GOUT(1), YS, 19], [ATTENTES[0] - 7.5, ATTENTES[0] - 0.5, GOUT(0), RG[0], 19, [[GOUT(0), YS]]]];
 
-/* ── 15, 16 : l'étiquette s'ouvre en journal, on s'approche de la ligne d'Adam, et son nom devient « vous » ── */
-const J = BOITES["attend-activite"], jb = (k: number) => BOITES["attend-j" + k], SJ = 4.9, LIGNE: Camera = { s: SJ, x: 152, y: 372 - (jb(3).y + 19) * SJ }, APPROCHE = 899, CHANGE = 953;
+/* ── 15, 16 : l'étiquette s'ouvre en journal, la ligne d'Adam grossit dans la feuille, et son nom devient « vous » ── */
+const J = BOITES["attend-activite"], jb = (k: number) => BOITES["attend-j" + k], SJ = LISTE.s * 1.5, MILIEU = FEUILLE.y + FEUILLE.h / 2, LIGNE: Camera = { s: SJ, x: 304, y: MILIEU - (jb(3).y + 19) * SJ }, APPROCHE = 899, CHANGE = 953;
 export const PASSE = [847, 853.5, 860, 866.5, 873];
 export const Journal: React.FC = () => {
   const t = useI(); if (t < RETIRE + 5 || t >= F.logo) return null;
-  const p = passe(t, APPROCHE), v = voyage(p, LISTE, LIGNE), autres = 1 - borne((p - 0.15) / 0.75), sort = borne((t - F.logo + 15) / 5), q = BOITES["attend-q3"], c = arrive(t, CHANGE, 9);
-  return <div style={{ position: "absolute", inset: 0, opacity: 1 - sort }}>
+  const p = passe(t, APPROCHE), v = voyage(p, LISTE, LIGNE), autres = 1 - borne((p - 0.15) / 0.75), q = BOITES["attend-q3"], c = arrive(t, CHANGE, 9);
+  const voile = (n: number) => (n === 3 ? 1 : 1 - (n === 2 || n === 4 ? 0.7 : 1) * (1 - autres));
+  return <div style={{ position: "absolute", inset: 0, opacity: 1 - sortie(t), clipPath: `inset(${FEUILLE.y}px ${1280 - FEUILLE.x - FEUILLE.l}px ${720 - FEUILLE.y - FEUILLE.h}px ${FEUILLE.x}px round 14px)` }}>
     <Pose v={v} l={J.l} h={J.h}>
-      {[1, 2, 3, 4, 5].map((n) => { const b = jb(n), a = leve(t, PASSE[n - 1] + 2, 9); return a <= 0 ? null : <Vue key={n} nom={n === 3 ? "attend-activite-0" : "attend-activite"} o={borne(a * 2) * (n === 3 ? 1 : autres)} style={{ clipPath: `inset(${b.y}px 0 ${J.h - b.y - b.h}px 0)`, transform: `translateX(${(1 - a) * 26}px)` }} />; })}
-      {p > 0 && [[-1, 10.3], [34.4, 18]].map(([y, h]) => <i key={y} style={{ position: "absolute", left: 9, top: jb(3).y + y, width: 7, height: h, background: "#fff", opacity: 1 - autres }} />)}
+      {[1, 2, 3, 4, 5].map((n) => { const b = jb(n), a = leve(t, PASSE[n - 1] + 2, 9); return a <= 0 ? null : <Vue key={n} nom={n === 3 ? "attend-activite-0" : "attend-activite"} o={borne(a * 2) * voile(n)} style={{ clipPath: `inset(${b.y}px 0 ${J.h - b.y - b.h}px 0)`, transform: `translateX(${(1 - a) * 26}px)` }} />; })}
       {t > CHANGE - 9 && <i style={{ position: "absolute", left: q.x - 2, top: q.y - 2.2, width: q.l + 4.4, height: 18.4, borderRadius: 4, background: PECHE, clipPath: `inset(0 calc(${(1 - leve(t, CHANGE - 8, 8)) * 100}% + ${c * 7.2}px) 0 0 round 4px)` }} />}
       <div style={{ position: "absolute", left: 0, top: q.y - 1.6, width: J.l, height: q.h + 3.2, overflow: "hidden", opacity: borne(leve(t, PASSE[2] + 2, 9) * 2) }}><div style={{ position: "absolute", left: (1 - leve(t, PASSE[2] + 2, 9)) * 26, top: 1.6 - q.y }}>{[0, 1].map((n) => (n ? c > 0 : c < 1) && <Vue key={n} nom={"attend-qui-" + n} style={{ clipPath: "none", transform: `translateY(${n ? (1 - c) * 18 : -c * 18}px)` }} />)}</div></div>
     </Pose></div>;
 };
 const xi = LISTE.x + 12 * LISTE.s, yi = (k: number) => LISTE.y + (51.844 * k + 22) * LISTE.s;
-export const GUIDE_JOURNAL: Cle5[] = [[RETIRE + 2, PASSE[0] - 0.5, xi, yi(0), 25], ...[1, 2, 3, 4].map((k) => [PASSE[k] - 5, PASSE[k] - 0.5, xi, yi(k), 25] as Cle5), [PASSE[4] + 1.5, PASSE[4] + 6, xi, yi(4), 15], [PASSE[4] + 1.5, PASSE[4] + 17, LISTE.x + 187 * LISTE.s + 38, LISTE.y + (jb(3).y + 19) * LISTE.s, 19, [[xi, 698], [LISTE.x + 187 * LISTE.s + 38, 698]]], [APPROCHE + 19.9, APPROCHE + 19.95, LIGNE.x + (187 + 38 / LISTE.s) * SJ, 372, (19 / LISTE.s) * SJ]];
-/** Pendant l'approche, la caméra emporte le guide avec la ligne : il reste au bout du nom. */
+export const GUIDE_JOURNAL: Cle5[] = [[RETIRE + 2, PASSE[0] - 0.5, xi, yi(0), 25], ...[1, 2, 3, 4].map((k) => [PASSE[k] - 5, PASSE[k] - 0.5, xi, yi(k), 25] as Cle5), [PASSE[4] + 1.5, PASSE[4] + 6, xi, yi(4), 15], [PASSE[4] + 1.5, PASSE[4] + 17, LISTE.x + 187 * LISTE.s + 38, LISTE.y + (jb(3).y + 19) * LISTE.s, 19, [[xi, FEUILLE.y + FEUILLE.h - 11], [LISTE.x + 187 * LISTE.s + 38, FEUILLE.y + FEUILLE.h - 11]]], [APPROCHE + 19.9, APPROCHE + 19.95, LIGNE.x + (187 + 38 / LISTE.s) * SJ, MILIEU, (19 / LISTE.s) * SJ]];
+/** Pendant que la ligne grossit, elle emporte le guide : il reste au bout du nom. */
 export const suitLaLigne = (t: number, g: { x: number; y: number; r: number }) => { if (t < APPROCHE || t >= APPROCHE + 19.9) return g; const v = voyage(passe(t, APPROCHE), LISTE, LIGNE), k = v.s / LISTE.s; return { x: v.x + (g.x - LISTE.x) * k, y: v.y + (g.y - LISTE.y) * k, r: g.r * k }; };
+/** La phrase et l'objet forment un seul bloc centré. La carte de l'écriture est moins haute que les autres objets : le bloc descend un peu avec elle. */
+export const hauteur = (t: number) => HAUTEUR + 64 * (passe(t, OUVRE) - passe(t, F.seuil - 1));
 export { APPROCHE, CHANGE, LACHE, PRISE };
