@@ -38,7 +38,7 @@ function Titre({ metier }: { metier?: Metier }) {
         haut
         pastille={metier?.choix ?? COMMUN.pastille}
         titre={metier?.h1 ?? COMMUN.titre}
-        suite={metier?.texte ?? COMMUN.suite}
+        suite={metier ? undefined : COMMUN.suite}
         chapo={metier?.chapo ?? COMMUN.texte}
         actions={
           <Bouton href={RESERVER} icone="calendrier">

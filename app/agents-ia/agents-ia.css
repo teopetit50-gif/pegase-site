@@ -8,7 +8,18 @@
   border-color: var(--omega-bleu-bord);
   background: var(--omega-lueur-pale);
 }
-.charte .ag-scene img { display: block; width: 100%; max-width: 860px; height: auto; }
+.charte .ag-scene img {
+  display: block;
+  width: 100%;
+  max-width: 1040px;
+  height: auto;
+  /* le bas de l'écran est vide : on s'arrête après la dernière ligne */
+  aspect-ratio: 2160 / 1000;
+  object-fit: cover;
+  object-position: top left;
+  border: 1px solid var(--omega-bleu-bord);
+  border-radius: 12px;
+}
 
 .charte .ag-lien { text-decoration: underline; text-underline-offset: 3px; }
 .charte .ag-note {

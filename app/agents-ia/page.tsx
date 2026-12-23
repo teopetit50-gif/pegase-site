@@ -70,7 +70,7 @@ export default function PageAgentsIa() {
                   width={HEROS.ecran.l}
                   height={HEROS.ecran.h}
                   alt={HEROS.ecran.alt}
-                  sizes="(max-width: 760px) 92vw, 860px"
+                  sizes="(max-width: 1100px) 92vw, 1040px"
                   priority
                 />
               </Scene>

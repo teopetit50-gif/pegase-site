@@ -19,10 +19,10 @@ export const HEROS = {
     "An AI agent is a program that carries out an office task from start to finish, following your rules, and hands it to you for approval.",
   bouton: "Book a call",
   ecran: {
-    src: "/erx/ecrans/garantie-validation.webp",
-    l: 2292,
-    h: 1442,
-    alt: "The list of messages prepared by the agents: an invoice follow-up, a message to a customer, a quote follow-up and bank fees. Each one stays a draft until it is approved.",
+    src: "/erx/ecrans/hero-boite.webp",
+    l: 2160,
+    h: 1262,
+    alt: "The mailbox inside the software: every incoming message is read and filed by an agent, and those that need a reply wait for your approval.",
   },
 };
 

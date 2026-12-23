@@ -161,9 +161,8 @@ export type Metier = {
   choix: string;
   /** « En plus pour … » */
   pour: string;
-  /** 23/12 — le grand titre de la page du métier, sa suite et son chapô */
+  /** 23/12 — le grand titre de la page du métier et son chapô */
   h1: string;
-  texte: string;
   chapo: string;
   /** le titre et le résumé qu'affiche Google (lib/seo.ts) */
   seo: { titre: string; court: boolean; resume: string };
@@ -204,7 +203,6 @@ export const METIERS: Metier[] = [
         "Tarifs par client, arrivages, stock du comptoir, clients qui ne commandent plus : Omega est réglé pour les grossistes et les quincailleries.",
     },
     carte: "Le comptoir, les arrivages, les tarifs par client et des milliers de références en stock.",
-    texte: "Le comptoir, les arrivages et des milliers de références, dans le même ERX que votre comptabilité.",
     ecran: {
       titre: "Un matin au dépôt.",
       suite: "Les devis du comptoir sont prêts. Omega signale les deux qui demandent un regard.",
@@ -326,7 +324,6 @@ export const METIERS: Metier[] = [
         "Devis, situations de travaux, retenues de garantie, sous-traitants, marge par chantier : Omega est réglé pour les entreprises du BTP.",
     },
     carte: "Les chantiers, les situations de travaux, les retenues de garantie et les sous-traitants.",
-    texte: "Les chantiers, les situations de travaux et les sous-traitants, dans le même ERX que votre comptabilité.",
     ecran: {
       titre: "Fin novembre.",
       suite: "Les situations sont calculées. Omega signale les deux qui demandent un regard.",
@@ -448,7 +445,6 @@ export const METIERS: Metier[] = [
         "Honoraires par phase, visites de chantier, réserves et comptes rendus : Omega est réglé pour les cabinets d'architectes.",
     },
     carte: "Les phases, les honoraires, les visites de chantier et le calendrier des permis.",
-    texte: "Les phases, les honoraires et les visites de chantier, dans le même ERX que votre comptabilité.",
     ecran: {
       titre: "Début décembre.",
       suite: "Les factures d'honoraires sont prêtes. Omega signale les deux qui demandent un regard.",

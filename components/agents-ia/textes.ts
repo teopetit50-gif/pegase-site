@@ -17,10 +17,10 @@ export const HEROS = {
     "Un agent IA est un programme qui fait une tâche de bureau du début à la fin, avec vos règles, et vous la présente à valider.",
   bouton: "Réserver un appel",
   ecran: {
-    src: "/erx/ecrans/garantie-validation.webp",
-    l: 2292,
-    h: 1442,
-    alt: "La liste des envois préparés par les agents : une relance de facture, un message à un client, la relance d'un devis et des frais bancaires. Chacun reste un brouillon tant qu'il n'est pas validé.",
+    src: "/erx/ecrans/hero-boite.webp",
+    l: 2160,
+    h: 1262,
+    alt: "La boîte mail dans le logiciel : chaque message reçu est lu et rangé par un agent, et ceux qui demandent une réponse attendent votre validation.",
   },
 };
 
