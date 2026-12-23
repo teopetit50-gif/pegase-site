@@ -551,3 +551,60 @@
   .charte .fo-ses-videos li { padding: 12px 14px; }
   .charte .fo-ses-videos li + li { border-top: 1px solid #ebebe6; border-left: 0; }
 }
+
+/* ─── 05 · bientôt, la page Formation dans l'ERX ────────────────────────
+   Un seul écran à la fois, à la taille de la page : ses textes se lisent.
+   Au téléphone, le menu d'Omega sort du cadre et l'écran se coupe à droite. */
+.charte .fo-vues-choix { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 20px; }
+.charte .fo-vues-choix button {
+  display: flex;
+  align-items: flex-end;
+  padding: 0 0 16px;
+  border: 0;
+  border-bottom: 1px solid var(--ch-filet);
+  background: none;
+  color: #6d7068;
+  font: inherit;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.charte .fo-vues-choix button:hover { color: var(--ch-encre-section); }
+.charte .fo-vues-choix button[aria-pressed="true"] { border-color: #121212; box-shadow: 0 1px #121212; color: #121212; }
+.charte .fo-vues-cadre {
+  display: grid;
+  overflow: hidden;
+  margin-top: 28px;
+  border: 1px solid #dededa;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 30px 60px -36px rgba(0, 0, 0, 0.28);
+}
+.charte .fo-vues-cadre img { grid-area: 1 / 1; width: 100%; height: auto; opacity: 0; transition: opacity 0.2s ease; }
+.charte .fo-vues-cadre img[data-vue] { opacity: 1; }
+.charte .fo-vues-legende { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin-top: 18px; color: var(--ch-encre-section); font-size: 17px; line-height: 1.4; letter-spacing: -0.02em; }
+.charte .fo-vues-legende small { flex: none; color: #6d7068; font-size: 14px; letter-spacing: -0.01em; }
+
+.charte .fo-lecons-tete { display: flex; align-items: baseline; justify-content: space-between; gap: 12px 32px; padding: 36px clamp(24px, 4vw, 64px) 32px; border-block: 1px solid var(--ch-filet); }
+.charte .fo-lecons-tete h3 { color: var(--ch-encre-section); font-size: clamp(22px, 1.9vw, 27px); font-weight: 450; line-height: 1.18; letter-spacing: -0.03em; }
+.charte .fo-lecons-tete p { color: var(--ch-gris); font-size: 16px; line-height: 1.45; letter-spacing: -0.01em; }
+.charte .fo-lecon { width: 100%; height: auto; aspect-ratio: 1888 / 1042; object-fit: cover; border: 1px solid var(--ch-scene-bord); border-radius: 12px; }
+@media (min-width: 1280px) {
+  .charte .fo-lecons-tete { padding-left: var(--ch-retrait); }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .charte .fo-lecons-tete { flex-direction: column; }
+  /* GrilleCartes fixe ses colonnes dans la balise : la règle de la charte ne passe pas */
+  .charte .fo-lecons-tete + .ch-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .charte .fo-vues-choix { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+  .charte .fo-vues-choix button { min-height: 44px; padding-bottom: 12px; font-size: 16px; line-height: 1.2; }
+  .charte .fo-vues-cadre { aspect-ratio: 1 / 1.04; margin-top: 22px; }
+  .charte .fo-vues-cadre img { width: var(--large); max-width: none; margin-left: var(--gauche); }
+  .charte .fo-vues-legende { flex-direction: column; gap: 6px; font-size: 16px; }
+  .charte .fo-vues-legende span { min-height: 2.8em; } /* deux lignes pour tous : rien ne saute au changement */
+  .charte .fo-lecons-tete { flex-direction: column; padding: 30px 20px 26px; }
+}

@@ -7,6 +7,10 @@ import EnTeteSection from "@/components/charte/EnTeteSection";
 import Appel from "@/components/charte/Appel";
 import Bouton from "@/components/charte/Bouton";
 import { Scene } from "@/components/charte/Cartes";
+// en:retirer-debut
+import Bientot from "@/components/formation/Bientot";
+import { BIENTOT } from "@/components/formation/bientot";
+// en:retirer-fin
 import { PremierReflexe, Raisons, SixEtapes } from "@/components/formation/Sections";
 import { Film, Programme } from "@/components/formation/Videos";
 import { APPEL, CHEMIN, ETAPES, HEROS, META, NOM, POURQUOI, REFLEXE, RESERVER, VIDEOS } from "@/components/formation/textes";
@@ -21,7 +25,8 @@ import "./formation.css";
    leurs vrais dossiers. Le guide de l'espace client ne bouge pas.
 
    Le fil : le premier réflexe (01), les vidéos par rôle (02), les six
-   étapes (03), pourquoi nous (04). Textes et sources :
+   étapes (03), pourquoi nous (04), la page Formation qui arrive dans
+   l'ERX (05, en français seulement). Textes et sources :
    components/formation/textes.ts. Dessin de la charte (components/charte),
    comme /erx et /il-analyse.
    ══════════════════════════════════════════════════════════════════════ */
@@ -87,6 +92,13 @@ export default function PageFormation() {
             <EnTeteSection pastille={POURQUOI.pastille} titre={POURQUOI.titre} />
             <Raisons />
           </Section>
+
+          {/* // en:retirer-debut */}
+          <Section>
+            <EnTeteSection pastille={BIENTOT.pastille} titre={BIENTOT.titre} suite={BIENTOT.suite} chapo={BIENTOT.chapo} />
+            <Bientot />
+          </Section>
+          {/* // en:retirer-fin */}
 
           <Appel
             titre={APPEL.titre}

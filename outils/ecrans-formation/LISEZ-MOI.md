@@ -3,8 +3,9 @@
 Dix maquettes de la page **Formation** de l'app Omega, dessinées le
 22/12/2026 à la demande de Teo, pour illustrer `/formation`. **Cette page
 n'existe pas encore dans l'app** : ces images montrent ce qu'on veut
-construire. Avant d'en mettre une en ligne, vérifier que l'app sait le faire,
-ou que Yacer s'y engage.
+construire. **En ligne depuis le 23/12/2026** (« Mets-les en ligne », Teo), dans
+la section 05 de `/formation`, marquée « Bientôt » : quand la page existera dans
+l'ERX, retirer cette mention (`components/formation/bientot.ts`).
 
 **Troisième dessin.** Teo a refusé les deux premiers (« j'aime pas le design »,
 puis « c'est pas le même design que omega »). Sa demande : « le même design que
@@ -77,6 +78,13 @@ cours terminés = 8 attestations, 14 vidéos = la somme des jours = la somme des
 personnes. Si l'on en change un, changer les autres. La personne à la barbe
 grise est retirée ; son cours montre l'écran seul.
 
+**Neuvième passage : au bleu, et en ligne.** Teo a retiré l'orange du site le
+22/12 au soir, et les étiquettes de couleur pour les états. Le ruban
+(`ruban.webp`) et les panneaux (`vues/`) sont donc repris de l'accueil passé au
+bleu, les barres, le cachet et les légendes suivent la même rampe, et un état
+s'écrit en texte simple. `visite` devient une leçon comme les autres : le
+tableau de bord, et la personne qui le présente.
+
 Une leçon s'écrit avec la balise `<lecon …>` de `plans.html` : le cours, la vue
 filmée, le visage s'il y en a un, le curseur, la liste des vidéos (celle d'après
 s'affiche en « À suivre »), le sous-titre.
@@ -92,17 +100,19 @@ Trois règles à tenir :
 - **Peu de pièces, mais finies.** Une page composée jusqu'en bas vaut mieux
   qu'une grosse carte seule au milieu du vide.
 
-| image (`public/formation/ecrans/`) | ce qu'elle montre | place prévue sur `/formation` |
+| image (`public/formation/ecrans/`) | ce qu'elle montre | où, dans la section 05 de `/formation` |
 |---|---|---|
-| `catalogue.webp` | une vidéo pour commencer, puis trois cours, une personne par cours | sous le film |
-| `cours.webp` | « Envoyer les relances » : la couverture, les cinq vidéos, ce qu'on sait à la fin | 02, « Chaque geste a sa vidéo » |
-| `lecon.webp` | la vidéo en grand, deux lignes dessous, la suivante | 02, à la place de l'extrait provisoire |
-| `lecon-facture.webp`, `lecon-banque.webp`, `lecon-tresorerie.webp`, `lecon-client.webp` | la même page pour quatre autres cours | 02, une par métier |
-| `visite.webp` | le tableau de bord entier, avec la personne qui le présente | en ouverture |
-| `attestation.webp` | le document de fin de cours, dans son lecteur | section nouvelle |
-| `equipe.webp` | où en est chaque personne, et le résumé de l'IA | 03, le suivi |
+| `catalogue.webp` | une vidéo pour commencer, puis trois cours | en grand, « Toutes vos vidéos » |
+| `cours.webp` | « Envoyer les relances » : les cinq vidéos, ce qu'on sait à la fin | en grand, « Un cours par tâche » |
+| `equipe.webp` | où en est chaque personne, et le résumé de l'IA | en grand, « Où en est votre équipe » |
+| `attestation.webp` | le document de fin de cours, dans son lecteur | en grand, « Une attestation de suivi » |
+| `visite.webp`, `lecon-facture.webp`, `lecon-banque.webp` | une vidéo, avec la personne qui explique | trois des six leçons |
+| `lecon.webp`, `lecon-tresorerie.webp`, `lecon-client.webp` | une vidéo, l'écran seul | les trois autres leçons |
 
-Chaque image fait 2560 × 1600. **Aucune n'est encore posée sur la page.**
+La page apporte son fond et arrondit les coins : `rendre.mjs` n'écrit que la
+fenêtre d'Omega (2372 × 1440) ou, pour une leçon, que sa vidéo (1888 × 1042),
+sans les boutons du lecteur, qui ne répondraient pas. `ENTIER=1` écrit le plan
+complet. Les écrans sont en français : la section n'est pas dans `/en/formation`.
 
 Trois points à tenir avant de les publier :
 

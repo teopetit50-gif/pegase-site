@@ -23,7 +23,8 @@ import "@/app/formation/formation.css";
    leurs vrais dossiers. Le guide de l'espace client ne bouge pas.
 
    Le fil : le premier réflexe (01), les vidéos par rôle (02), les six
-   étapes (03), pourquoi nous (04). Textes et sources :
+   étapes (03), pourquoi nous (04), la page Formation qui arrive dans
+   l'ERX (05, en français seulement). Textes et sources :
    components/formation/textes.ts. Dessin de la charte (components/charte),
    comme /erx et /il-analyse.
    ══════════════════════════════════════════════════════════════════════ */
@@ -89,6 +90,7 @@ export default function PageFormation() {
             <EnTeteSection pastille={POURQUOI.pastille} titre={POURQUOI.titre} />
             <Raisons />
           </Section>
+
 
           <Appel
             titre={APPEL.titre}

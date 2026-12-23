@@ -3,9 +3,13 @@
      node outils/ecrans-formation/rendre.mjs [nom…]
 
    Reconstruit d'abord ecrans.html (construire.py), contrôle qu'aucun texte
-   ne déborde ni ne se coupe, puis écrit public/formation/ecrans/<nom>.webp
-   (2560 × 1600). Même principe que ../ecrans-erx/rendre.mjs. Le plan fait
-   1440 × 900 : la fenêtre y garde la taille qu'elle a sur l'accueil. */
+   ne déborde ni ne se coupe, puis écrit public/formation/ecrans/<nom>.webp.
+   La page du site apporte son propre fond : on n'écrit que la fenêtre d'Omega
+   (catalogue, cours, attestation, équipe) ou, pour une leçon, que sa vidéo.
+   ENTIER=1 écrit le plan complet (2560 × 1600), pour regarder un écran seul :
+     ENTIER=1 SORTIE=/tmp/x node outils/ecrans-formation/rendre.mjs
+   Même principe que ../ecrans-erx/rendre.mjs. Le plan fait 1440 × 900 : la
+   fenêtre y garde la taille qu'elle a sur l'accueil. */
 import { mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { execFile, execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
@@ -50,7 +54,15 @@ try {
     });
     if (defauts.length) { console.error("✗", nom, "\n   " + defauts.join("\n   ")); echecs++; }
     const png = join(tmp, `${nom}.png`);
-    await page.screenshot({ path: png, clip: { x: 0, y: 0, width: 1440, height: 900 } });
+    const clip = process.env.ENTIER ? { x: 0, y: 0, width: 1440, height: 900 } : await page.locator(`[data-ecran="${nom}"]`).evaluate((plan) => {
+      /* les coins restent droits : c'est la page qui les arrondit */
+      const video = plan.querySelector(".video"), e = video || plan.querySelector(".sb-app");
+      for (let x = e; x && x !== plan; x = x.parentElement) x.style.borderRadius = "0";
+      video?.querySelector(".commandes")?.style.setProperty("visibility", "hidden");
+      const r = e.getBoundingClientRect();
+      return { x: r.x, y: r.y, width: r.width, height: r.height };
+    });
+    await page.screenshot({ path: png, clip });
     const webp = join(SORTIE, `${nom}.webp`);
     await enWebp("python3", ["-c", "import sys\nfrom PIL import Image\nImage.open(sys.argv[1]).convert('RGB').save(sys.argv[2], 'WEBP', quality=88, method=6)", png, webp]);
     console.log("→", relative(RACINE, webp));

@@ -45,7 +45,7 @@ try {
   }, TITRES);
   for (const nom of voulues) {
     await page.evaluate(([nom, noms]) => {
-      document.querySelectorAll("[data-bloc]").forEach((e) => (e.style.visibility = e.dataset.bloc === nom ? "visible" : "hidden"));
+      document.querySelectorAll("[data-bloc], .platform-panel").forEach((e) => (e.style.visibility = e.dataset.bloc === nom ? "visible" : "hidden"));
       const v = document.querySelector(`[data-vue="${nom}"]`);
       if (nom === "relances") {
         const w = document.createTreeWalker(v, NodeFilter.SHOW_TEXT);
@@ -66,6 +66,12 @@ from PIL import Image
 t, v, banque = sys.argv[1:4]
 for n in sys.argv[4:]:
     Image.open(f"{t}/{n}.png").convert("RGB").save(f"{v}/{n}.webp", "WEBP", quality=86, method=6)
-Image.open(banque).convert("RGB").crop((474, 70, 2880, 1500)).save(f"{v}/banque.webp", "WEBP", quality=86, method=6)
+im = Image.open(banque).convert("RGB").crop((474, 70, 2880, 1500))
+# « semaine creuse » est encore ocre dans la capture du site : au bleu, comme sa barre
+z = (880, 680, 1180, 760)
+m = im.crop(z)
+m.putdata([(36, 72, 160) if r - b > 60 else (r, g, b) if r - b < 12 else (min(255, b), min(255, g), max(r, b)) for r, g, b in m.getdata()])
+im.paste(m, z)
+im.save(f"{v}/banque.webp", "WEBP", quality=86, method=6)
 `, tmp, VUES, join(ICI, "../../public/produit/banque.webp"), ...voulues]);
 rmSync(tmp, { recursive: true, force: true });

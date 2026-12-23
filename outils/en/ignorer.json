@@ -1,4 +1,6 @@
 [
+ "components/formation/Bientot.tsx",
+ "components/formation/bientot.ts",
  "components/accueil-v3/textes.ts",
  "components/LienLangue.tsx",
  "lib/langues.ts"
