@@ -7,8 +7,8 @@ export const F = { mur: 0, manque: 135, vu: 180, liste: 255, pas: 330, personne:
 export const MOIS: [string, number][] = [["Août", -40], ["Septembre", 40], ["Octobre", 70], ["Novembre", 100]];
 /** Le cadre gris vérifie une carte toutes les six images, et trouve. */
 export const VERIF = 143, SAUT = 6, TROUVE = VERIF + 10 * SAUT + 4;
-/** La liste : les cartes se réduisent ensemble, puis une part toutes les deux images, puis chaque ligne se coche. */
-export const PART = F.liste + 3, PARTPAS = 2, COCHE = F.liste + 42;
+/** La liste : les cartes se réduisent ensemble, puis partent une à une (VOL, dans cartes.tsx), puis chaque ligne se coche. */
+export const PART = F.liste + 3, COCHE = F.liste + 42;
 /** Le tableau : le symbole arrive sur un mois, la colonne se coche. */
 export const COL = (k: number) => F.rythme + 17 + k * 10;
 /** Les trois grands ronds : le symbole entre dans chacun. */
