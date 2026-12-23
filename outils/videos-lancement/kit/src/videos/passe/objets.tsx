@@ -29,7 +29,7 @@ export const Omega: React.FC<{ x: number; y: number; r: number; o?: number }> = 
 export const Phrase: React.FC<{ de: number; a: number; y?: number; t?: number; pas?: number; quand?: number[]; children: string }> = ({ de, a, y = 68, t: c = 43, pas = 2.1, quand, children }) => {
   const t = useI(), s = borne((t - a) / 4.5); if (t < de - 1 || s >= 1) return null;
   return <div style={{ position: "absolute", left: 0, width: 1280, top: y - c, height: 2 * c, display: "flex", alignItems: "center", justifyContent: "center", gap: c * 0.2, fontSize: c, fontWeight: 500, letterSpacing: "-.055em", lineHeight: 1.1, whiteSpace: "nowrap", opacity: 1 - s, transform: `translateY(${-c * 0.55 * s * s}px)` }}>
-    {children.split(" ").map((m, k) => { const d = quand ? quand[k] : de + k * pas, e = arrive(t, d, 8); return <span key={k} style={{ display: "inline-flex", alignItems: "center", gap: c * 0.17, opacity: borne((t - d + 0.6) / 2.6), transform: `translateY(${(1 - e) * c * 0.62}px)` }}>{m[0] === "@" && <Rond r={c * 0.4} signe="#fff" />}{m.replace("@", "")}</span>; })}</div>;
+    {children.split(" ").map((m, k) => { const d = quand ? quand[k] : de + k * pas, e = arrive(t, d, 8); return <span key={k} style={{ display: "inline-flex", alignItems: "center", gap: c * 0.17, marginLeft: m[0] === "@" ? c * 0.14 : 0, opacity: borne((t - d + 0.6) / 2.6), transform: `translateY(${(1 - e) * c * 0.62}px)` }}>{m[0] === "@" && <Rond r={c * 0.4} signe="#fff" />}{m.replace("@", "")}</span>; })}</div>;
 };
 
 /* ── La carte de connexion : 1000 × 564, en coordonnées de la carte ── */
