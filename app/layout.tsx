@@ -39,6 +39,9 @@ export const metadata: Metadata = {
     title: TITRE,
     description: DESCRIPTION,
   },
+  /* 23/12/2026 — prouve à Bing Webmaster Tools que le site est à nous.
+     À garder : Bing la relit, et le site n'est plus vérifié sans elle. */
+  verification: { other: { "msvalidate.01": "E6ADD6DC63BC7C0C8665902DF4FAE0BD" } },
 };
 
 export default function RootLayout({
