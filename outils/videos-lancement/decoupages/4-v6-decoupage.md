@@ -57,23 +57,22 @@ Repris au passage : de 20 à 20,3 s, les ronds en tirets et le symbole traversai
 
 Piège : avec `scale()`, dès qu'un curseur entre, les phrases passent dans une autre couche d'image et deviennent plus floues. Avec `zoom`, posé sur un coin en pixels entiers, elles ne bougent plus et restent nettes.
 
-## Film final mesuré (version 7)
+## Film final mesuré (version 8)
 
-Images : `4-v7-planche.jpg` (tout le film) et `4-v7-avant-apres.jpg` (version 6 au-dessus, version 7 dessous). Celles de la version 6 restent : `4-v6-planche.jpg`, `4-v6-passages.jpg`, `4-v6-corrections.jpg`.
+Images : `4-v8-planche.jpg` (tout le film) et `4-v8-avant-apres.jpg` (version 6 au-dessus, version 8 dessous). Celles de la version 6 restent : `4-v6-planche.jpg`, `4-v6-passages.jpg`, `4-v6-corrections.jpg`.
 
-| Contrôle | Version 6 | Version 7 |
-|---|---|---|
-| Format | 1920 × 1080, 60 images par seconde, 2310 images | pareil, 9,6 Mo |
-| Bouge | 87 % | 87 % |
-| Arrêt le plus long | 0,6 s | 0,6 s |
-| Grands mouvements, toutes les 10 s | 3,6 | **2,1** (3,5 demandés) |
-| Cadre occupé | 70 % | **43 %** (55 % demandés) |
-| Page vide | 0,1 s | 0,6 s |
-| Durée | 38,5 s | 38,5 s |
-| Ce qui est posé (`battement.py`, 28 plans) | immobile | immobile |
-| Son | −14,1 LUFS, crête −1,7 dB | −14,1 LUFS, crête −1,6 dB |
-
-Deux seuils de `REGLES.md` ne sont plus tenus, et c'est le dézoom demandé : ils comptent la surface de l'image qui change ou qui est occupée. Recadrées pour retirer la marge ajoutée, les mêmes images donnaient encore 3,6 et 67 % (brouillon, avant la reprise des ronds) : le rythme n'a pas changé, la marge a grandi.
+| Contrôle | Mesure sur le fichier final |
+|---|---|
+| Format | 1920 × 1080, 60 images par seconde, 2310 images, 15,9 Mo |
+| Bouge | 86 % |
+| Arrêt le plus long | 0,5 s |
+| Grands mouvements | 3,9 toutes les 10 s |
+| Cadre occupé | 41 % (28 à 48 % demandés) |
+| Trop près | 2 % des images (8 % au plus) |
+| Page vide | 0,5 s |
+| Durée | 38,5 s |
+| Ce qui est posé (`battement.py`, 28 plans) | immobile, aucun point qui bat |
+| Son | −14,1 LUFS, crête −1,6 dB |
 
 `controle.py` signale une « carte vide » à 15,2 s : c'est le tableau qui s'ouvre, noms et mois déjà là. Fausse alerte.
 
