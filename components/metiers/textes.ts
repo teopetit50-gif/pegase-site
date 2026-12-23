@@ -39,11 +39,12 @@ export const COMMUN = {
        gardés séparés à la demande de Teo. */
     cases: [
       { nom: "Clients", etiquette: "Fiches", texte: "Chaque client a sa fiche : ses devis, ses factures, ses échanges et ce qu'il vous doit." },
-      { nom: "Ventes", etiquette: "Devis · factures", texte: "Vos devis, commandes et factures se suivent au même endroit, du devis à l'encaissement." },
+      { nom: "Ventes", etiquette: "Devis · signature", texte: "Devis, commandes et factures au même endroit. Le devis se signe en ligne, avec un code reçu par SMS." },
       { nom: "Chantiers", etiquette: "Situations", texte: "Marchés, situations de travaux, retenues de garantie et sous-traitance, chantier par chantier." },
       { nom: "Achats", etiquette: "Commandes", texte: "Chaque facture fournisseur reçue est lue, ses doublons repérés et son écriture préparée." },
       { nom: "Paiements", etiquette: "Fournisseurs", texte: "Les factures à payer sont prêtes à leur échéance, avec leur pièce." },
       { nom: "Stock", etiquette: "Quantités", texte: "Les quantités suivent chaque vente et chaque arrivage." },
+      { nom: "Production", etiquette: "Fabrication", texte: "Votre fabrication se suit en lien avec le stock." },
       { nom: "Banque", etiquette: "Rapprochement", texte: "Vos relevés arrivent seuls chaque jour, et chaque paiement est rapproché de sa facture." },
       { nom: "Trésorerie", etiquette: "Prévisions", texte: "Ce qui va entrer et ce qui va sortir, semaine par semaine." },
       { nom: "Encaissements", etiquette: "Règlements", texte: "Chaque règlement reçu est affecté à la bonne facture." },

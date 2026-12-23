@@ -24,7 +24,8 @@ export function GrilleModules({ cases }: { cases: { nom: string; texte: string; 
   return (
     <div className="grid grid-cols-1 gap-4 min-[640px]:grid-cols-2 min-[1024px]:grid-cols-3">
       {cases.map(({ nom, texte, icone: Ic }) => (
-        <div key={nom} className="flex flex-col gap-5 rounded-2xl border border-[#dcdcda] bg-white p-6 min-[640px]:p-8">
+        /* une dernière tuile seule sur sa ligne prend toute la largeur */
+        <div key={nom} className="flex flex-col gap-5 rounded-2xl border border-[#dcdcda] bg-white p-6 min-[640px]:p-8 min-[640px]:max-[1023px]:[&:last-child:nth-child(odd)]:col-span-2 min-[1024px]:[&:last-child:nth-child(3n+1)]:col-span-3">
           <div className="grid size-10 place-items-center rounded-xl border border-[#dcdcda] bg-[#f5f5f2] text-[#121212]">
             <Ic size={18} strokeWidth={1.6} aria-hidden="true" />
           </div>

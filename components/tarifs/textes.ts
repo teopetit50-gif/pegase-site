@@ -25,7 +25,7 @@
    · un seul bouton, « Réserver un appel » ; la rassurance (une heure,
      offert, sans engagement) est dite une fois, à la fin ;
    · le parcours client (09/12).
-   Les quinze modules sont ceux de l'ERX réel (commit 2d5ff398, 20/12) ;
+   Les seize modules sont ceux de l'ERX réel (20/12, plus Production le 23/12) ;
    la rangée « Pour décider » redit la page /il-analyse.
    ══════════════════════════════════════════════════════════════════════ */
 
@@ -67,7 +67,7 @@ export const OFFRES: Offre[] = [
     description: "L'IA prépare le travail, votre équipe décide.",
     points: [
       { texte: "Utilisateurs illimités", icone: "utilisateurs" },
-      { texte: "Les quinze modules ouverts", icone: "modules" },
+      { texte: "Les seize modules ouverts", icone: "modules" },
       { texte: "L'IA de tous les jours", icone: "ia" },
       { texte: "Vos données gardées à Paris", icone: "lieu" },
       { texte: "Les sauvegardes", icone: "bouclier" },
@@ -107,13 +107,14 @@ export const COMPRIS = {
   rangees: [
     {
       nom: "Pour travailler",
-      texte: "Les quinze modules, ouverts à tout le monde.",
+      texte: "Les seize modules, ouverts à tout le monde.",
       elements: [
         "Clients",
         "Ventes",
         "Achats",
         "Paiements",
         "Stock",
+        "Production",
         "Banque",
         "Trésorerie",
         "Encaissements",
