@@ -5,7 +5,8 @@ jeudi. Le devis est la seule pièce nette du plan 1 ; la réponse tient en trois
 
 Le film : composition `Film4` (`kit/src/videos/Film4.tsx`, plans dans `kit/src/videos/film-4/`), 1 440 images en base 30,
 soit 48,0 s. La lumière, le verre, la boule et la main sont dans `kit/src/kit/Nuit.tsx`. Toutes les coupes sont en tête de
-`film-4/monde.tsx` (`D`). Planche, une image par plan tirée du film : `livraisons/cadres-4.jpg`.
+`film-4/monde.tsx` (`D`). Film rendu : `livraisons/omega-4-il-comprend-votre-entreprise-v3.mp4`.
+Planche tirée de ce fichier : `livraisons/cadres-4.jpg`.
 
 La vidéo suivie (Evey) dure 48,3 s et reste hors du dépôt. Elle donne la place, la lumière, l'ordre des plans et les
 gestes. Ce qui se lit dans les cartes suit `REGLES.md`, § 1.
@@ -30,7 +31,7 @@ gestes. Ce qui se lit dans les cartes suit `REGLES.md`, § 1.
 | 12 | 19,0 s | La commande BC-0119 qu'il lit : tout est en barres grises, sauf « 200 cartouches, jeudi » | le surlignage, en clair | 21st.dev 12023 et 27942 |
 | 13 | 22,0 s ; taille du texte et champ de Lovable, 14,0 s et 20,3 s | Une question, une réponse, ce qu'il en fait | la dernière réplique | 21st.dev 43111 |
 | 14 | 24,8 s | « Puis vous voyez tout. » | | |
-| 15 | 26,6 s ; ligne qui sort, comme dans `Presentation` | Le devis D-0314 sort d'un tableau gris et flou | la ligne | 21st.dev 25157 |
+| 15 | 26,6 s ; ligne qui sort, comme dans `Presentation` | Tableau gris, seul le devis D-0314 est en blanc ; il passe au bleu et sort | la ligne | 21st.dev 25157 |
 | 16 | 28,3 s | 1 384,32 €, quatre étapes, une seule nommée : « Stock » | le trait de « Stock » | 21st.dev 7714, étapes de 641 |
 | 17 | 29,8 s ; deux lignes pâles, une nette : Lovable, 38,1 s | « 200 arrivent jeudi. » | « jeudi. », en clair | 21st.dev 19160 |
 | 18 | 31,4 s | La main sur « Relire » | le bouton | la carte du plan 16 |
@@ -41,7 +42,7 @@ gestes. Ce qui se lit dans les cartes suit `REGLES.md`, § 1.
 | 23 | 39,8 s | La pastille se referme en sceau coché | le sceau | |
 | 24 | 41,8 s ; la question seule : Attio, 2,3 s | « Puis-je livrer Bertin & Cie ? » | la boule | |
 | 25 | 43,6 s | « Oui, dès jeudi. », trois pièces allumées avec leur chiffre | la boule | |
-| 26 | 45,6 s | « Il comprend votre entreprise. », une pastille tient la place du « o », à la taille de la lettre | la pastille, en clair | |
+| 26 | 45,6 s | « Il comprend votre entreprise. », la boule d'Omega, lisse, tient la place du « o », à la taille de la lettre | la boule | |
 | 27 | 47,0 s | Signature Omega, « Réserver un appel », omegaai.fr | la boule et le bouton | |
 
 ## Passages dans le film
@@ -64,7 +65,7 @@ hauteur pendant le passage. Elle ne saute qu'à deux coupes, vers le blanc (102)
 | 11 → 12 | 534 | Le planning file à gauche ; la commande entre par la droite | |
 | 12 → 13 | 604, sans coupe | Un seul coup de caméra vers la conversation | |
 | 13 → 14 | 694 | La conversation file à gauche ; l'onde seule, « Puis » est déjà là | |
-| 14 → 15 | 742 | Recul ; le tableau arrive trop grand, trois lignes déjà lisibles | la carte n'arrive pas vide |
+| 14 → 15 | 742 | Recul ; le tableau arrive trop grand, gris, la ligne du devis en blanc | la carte n'arrive pas vide |
 | 15 → 16 | 806 | Recul ; la carte du devis arrive trop grande, le montant finit de monter | la carte n'arrive pas vide |
 | 16 → 17 | 850, sans coupe | La caméra descend à droite | |
 | 17 → 18 | 918, sans coupe | Elle remonte jusqu'à « Relire », la main y arrive en même temps | |
@@ -76,9 +77,15 @@ hauteur pendant le passage. Elle ne saute qu'à deux coupes, vers le blanc (102)
 | 23 → 24 | 1202 | Recul ; la question arrive trop grande | |
 | 24 → 25 | 1258, sans coupe | La réponse remplace la question mot sur mot, les trois pièces s'allument une à une | |
 | 25 → 26 | 1322 | La caméra pousse dans la réponse ; la promesse arrive petite et grandit | la phrase est là dès la coupe |
-| 26 → 27 | 1374, sans coupe | La phrase tombe, la pastille du « o » monte, grandit et devient la boule d'Omega | pas de coupe : la fin naît de la phrase |
+| 26 → 27 | 1374, sans coupe | La boule se détache, le « o » est dessous et la phrase tombe entière ; la boule monte, grandit et reçoit le symbole | pas de coupe : la fin naît de la phrase |
 
 Tout est posé à l'image 1 392 ; logo et adresse restent immobiles jusqu'à 1 439.
+
+## Son
+
+`outils/son-film-4.json` : musique originale, 123,75 temps par minute, pour que les trois impacts tombent sur un temps ou un
+demi-temps : « Voici Omega. » (102), « Oui, dès jeudi. » (1258), la signature (1374). Un clic par clic de la main, un pour
+le bouton d'envoi de la conversation. Ramené à −14 LUFS après `son.py`, par un simple changement de volume.
 
 ## Passages de la vidéo suivie, mesurés
 

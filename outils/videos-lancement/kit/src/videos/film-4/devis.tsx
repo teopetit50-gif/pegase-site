@@ -9,17 +9,18 @@ import { abs, AMBRE, BLEU, CHOISI, D, Doigt, ENCRE, Gros, lin, Phrase, Scene, va
 /* ═══ 14 · Evey 709 à 751 ═══ l'onde seule, puis les mots */
 export const Quatorze: React.FC = () => (<Scene de={D.quatorze} a={D.quinze} v={{ s: 0.74 }}><Phrase de={D.quatorze - 1} cad={4} y={488} m={["Puis", "vous", "voyez", "tout."]} /></Scene>);
 
-/* ═══ 15 · Evey 752 à 828 ═══ le tableau arrive trop grand et recule, ses lignes entrent une par une ; il devient flou, une ligne en sort et la main la prend.
+/* ═══ 15 · Evey 752 à 828 ═══ le tableau arrive trop grand et recule, grises ; une seule ligne est en blanc, celle du devis. Le reste devient flou, elle passe au bleu, sort, et la main la prend.
    Colonnes de 21st.dev 25157 : le nom clair, le détail pâle, le montant à droite en chiffres de même largeur */
 const RANGS = [["Livraison BL-0871", "Lemaire SAS", "38 articles"], ["Facture F-2053", "Roux Conseil", "1 920,00 €"], ["Commande BC-0119", "Papeteries Dumas", "2 496,00 €"], ["Devis D-0314", "Bertin & Cie", "1 384,32 €"], ["Facture F-2048", "Bertin & Cie", "1 240,00 €"], ["Facture F-2049", "Roux Conseil", "3 860,40 €"], ["Facture F-2044", "Lemaire SAS", "684,00 €"]];
 export const Quinze: React.FC = () => {
   const f = useF(), t = f - D.quinze, c = p(t, 21, 10, E.recul), b = 3.5 * p(t, 20, 9, lin);
   return <Scene de={D.quinze} a={D.seize} e={{ s: 1.5 }} v={{ s: 0.74 }}><div style={{ position: "absolute", inset: 0, filter: b > 0.2 ? `blur(${b}px)` : undefined }}><Verre x={210} y={-90} w={1500} h={1260} r={64} cadre={20} style={{ backdropFilter: undefined }}>
-    {RANGS.map((r, i) => { const a = -5 + Math.abs(i - 1) * 1.8; return <div key={i} style={{ opacity: i === 3 && c > 0.05 ? 0 : p(t, a, 5, lin), transform: `translateY(${(1 - vient(t, a, 9)) * 36}px)` }}><div style={abs(0, 60 + i * 164, 1460, 2, { background: teint("rgba(255,255,255,.07)") })} />{r.map((v, j) => <Gros key={j} t={46} c={mixGris(p(t, 20, 9, lin))} style={{ ...abs([70, 640, 1010][j], 112 + i * 164, j === 2 ? 380 : undefined), textAlign: j === 2 ? "right" : "left", fontVariantNumeric: "tabular-nums" }}>{v}</Gros>)}</div>; })}</Verre></div>
+    {RANGS.map((r, i) => { const a = -5 + Math.abs(i - 3) * 1.8, ici = i === 3; return <div key={i} style={{ opacity: ici && c > 0.05 ? 0 : p(t, a, 5, lin), transform: `translateY(${(1 - vient(t, a, 9)) * 36}px)` }}><div style={abs(0, 60 + i * 164, 1460, 2, { background: teint("rgba(255,255,255,.07)") })} />{r.map((v, j) => <Gros key={j} t={46} c={ici ? teint("#fff") : GRIS} style={{ ...abs([70, 640, 1010][j], 112 + i * 164, j === 2 ? 380 : undefined), textAlign: j === 2 ? "right" : "left", fontVariantNumeric: "tabular-nums" }}>{v}</Gros>)}</div>; })}</Verre></div>
     {c > 0.05 ? <div style={abs(mix(230, 110, c), mix(482, 466, c), mix(1460, 1700, c), mix(164, 184, c), { borderRadius: 40, overflow: "hidden", boxShadow: teint(`0 44px 100px rgba(60,46,240,${0.55 * c})`) })}><div style={{ position: "absolute", inset: 0, opacity: p(c, 0.05, 0.4, lin), background: CHOISI, boxShadow: teint("inset 0 2px 0 rgba(255,255,255,.24)"), borderRadius: 40 }} />{RANGS[3].map((v, j) => <Gros key={v} t={mix(46, 66, c)} style={{ ...abs(mix([70, 640, 1010][j], [84, 740, 1200][j], c), 52, j === 2 ? mix(380, 416, c) : undefined), textAlign: j === 2 ? "right" : "left", color: j === 1 ? teint("rgba(255,255,255,.76)") : teint("#fff") }}>{v}</Gros>)}</div> : null}
     <Doigt clics={[D.quinze + 45]} teinte={teint("#f1efff")} cles={[{ f: D.quinze + 27, x: 760, y: 1130, o: 0 }, { f: D.quinze + 29, x: 750, y: 1080, o: 1 }, { f: D.quinze + 42, x: 620, y: 594, o: 1, ease: E.arrivee }]} /></Scene>;
 };
-const mixGris = (q: number) => `rgb(${[mix(176, 96, q), mix(182, 102, q), mix(200, 124, q)].map(Math.round).join(",")})`;
+/** Les lignes qu'on ne lit pas : grises dès leur arrivée. */
+const GRIS = teint("#666c80");
 
 /**
  * 16 À 21 · Evey 829 à 1130. UN SEUL MONDE, SANS COUPE : la carte du devis, ce qu'il a compris en bas à droite, les barres du stock en dessous.
