@@ -30,22 +30,22 @@ const ERP = { x: 150, y: 132 }, BUT: [number, number] = [ERP.x + 214, ERP.y + HA
 /** Une facture arrive : le papier monte du bas, se pose, puis se réduit et entre dans la liste. */
 export const Arrive: React.FC = () => {
   const t = useI(), A = F.arrive, R = F.range, Z = F.suite; if (t >= Z) return null;
-  const p = glisse(t, R), s = Math.pow(0.06, p), vu = borne((t - R - 8) / 3.4), dans = borne((t - R - 16) / 4);
+  const p = glisse(t, R), s = Math.pow(0.06, p), zoom = 1 + 0.3 * entre(t, R + 8), by = ERP.y + (BUT[1] - ERP.y) * zoom, vu = borne((t - R - 8) / 3.4), dans = borne((t - R - 16) / 4);
   return <PlanI de={A} a={Z}><Recul s={1} dy={monte(t, Z)}>
-    {vu > 0 && <div style={{ position: "absolute", left: 0, top: 0, width: LE, height: HE, opacity: vu, transformOrigin: `${BUT[0] - ERP.x}px ${BUT[1] - ERP.y}px`, transform: `translate(${ERP.x}px,${ERP.y}px) scale(${1 + 0.34 * entre(t, R + 8)})` }}><Erp ligne={dans} suite={borne((t - R - 40) / 1.6)} /></div>}
-    <Pose p="dumas" x={640 + (BUT[0] - 640) * p} y={398 + (BUT[1] - 398) * p + 3 * vient(t, A + 1)} s={s} o={1 - dans} />
+    {vu > 0 && <div style={{ position: "absolute", left: 0, top: 0, width: LE, height: HE, opacity: vu, transformOrigin: `${BUT[0] - ERP.x}px 0`, transform: `translate(${ERP.x}px,${ERP.y}px) scale(${zoom})` }}><Erp ligne={dans} suite={borne((t - R - 40) / 1.6)} /></div>}
+    <Pose p="dumas" x={640 + (BUT[0] - 640) * p} y={398 + (by - 398) * p + 3 * vient(t, A + 1)} s={s} o={1 - borne((t - R - 14.5) / 1.5)} />
     <Haut de={A + 4} a={R - 1} mots={[["Une", 0], ["facture", 3.4], ["arrive.", 8]]} /><Haut de={R + 9} a={Z + 20} mots={[["Votre", 0], ["ERP", 3.6], ["la", 7], ["range.", 9.6]]} />
   </Recul></PlanI>;
 };
 export const Suite: React.FC = () => <Dit de={F.suite} a={F.roue} mots={[["Et", F.suite + 1], ["la", F.suite + 3.6], ["suite,", F.suite + 6.4]]} cle="c’est vous." q={F.suite + 14} t={66} vientBas />;
 
 /* ── « Vous cherchez la commande. Vous comparez les montants… » : la liste roule, un geste après l'autre ── */
-const GESTES: [string, number][] = [["ouvrez la facture.", 0.709], ["cherchez la commande.", 0.9865], ["comparez les montants.", 0.9945], ["tapez l’écriture.", 0.6313], ["classez la pièce.", 0.6705], ["notez l’échéance.", 0.7203], ["ouvrez la suivante.", 0.7607]];
+const GESTES: [string, number][] = [["ouvrez la facture.", 0.709], ["cherchez la commande.", 0.9865], ["comparez les montants.", 0.9945], ["tapez l’écriture.", 0.6313], ["classez la pièce.", 0.6705], ["notez l’échéance.", 0.7203], ["ouvrez la suivante.", 0.7607], ["cherchez la commande.", 0.9865], ["comparez les montants.", 0.9945]];
 const TV = 60, TG = 53, X0 = 282, XG = X0 + 2.115 * TV + 17, MARGE = 21, PAS = 92, TOURS = [40, 58, 75, 91, 106, 120];
 export const Roue: React.FC = () => {
   const t = useI(), A = F.roue, Z = F.pile; if (t < A || t >= Z) return null;
-  const q = TOURS.reduce((v, d) => v + pas(t, A + d), 0), k = Math.min(GESTES.length - 2, Math.floor(q)), l = 10 * TG * (GESTES[k][1] + (GESTES[k + 1][1] - GESTES[k][1]) * (q - k)) + 2 * MARGE, h = 78, e = arrive(t, A + 5, 9);
-  const liste = (c: string, blanc: boolean) => GESTES.map(([g], i) => { const d = Math.abs(i - q), o = blanc ? 1 : d < 1 ? 0.2 : Math.max(0, 0.2 - 0.09 * (d - 1)); return o <= 0 || (blanc && d > 1.2) ? null : <div key={g} style={{ position: "absolute", left: 0, top: 360, fontSize: TG, fontWeight: 500, letterSpacing: "-.055em", lineHeight: 1.2, whiteSpace: "nowrap", color: c, opacity: o, transform: `translate(${XG + MARGE}px,calc(-50% + ${(i - q) * PAS}px))` }}>{g}</div>; });
+  const q = TOURS.reduce((v, d) => v + pas(t, A + d), 0), k = Math.min(GESTES.length - 2, Math.floor(q)), f = q - k, d = GESTES[k + 1][1] - GESTES[k][1], l = 10 * TG * (GESTES[k][1] + d * (d > 0 ? borne(f * 1.7) : borne(f * 1.7 - 0.7))) + 2 * MARGE, h = 78, e = arrive(t, A + 5, 9);
+  const liste = (c: string, blanc: boolean) => GESTES.map(([g], i) => { const d = Math.abs(i - q), o = blanc ? 1 : d < 1 ? 0.2 : Math.max(0, 0.2 - 0.09 * (d - 1)); return o <= 0 || (blanc && d > 1.2) ? null : <div key={i} style={{ position: "absolute", left: 0, top: 360, fontSize: TG, fontWeight: 500, letterSpacing: "-.055em", lineHeight: 1.2, whiteSpace: "nowrap", color: c, opacity: o, transform: `translate(${XG + MARGE}px,calc(-50% + ${(i - q) * PAS}px))` }}>{g}</div>; });
   return <PlanI de={A} a={Z}><Recul s={1} dy={0.6 * vient(t, A) + monte(t, Z)}>
     <div style={{ position: "absolute", left: 0, top: 360, fontSize: TV, ...TITRE, lineHeight: 1.2, color: "#111214", transform: `translate(${X0}px,-50%)` }}><M de={A + 1} dy={24}>Vous</M></div>
     <div style={{ position: "absolute", inset: 0, opacity: borne((t - A - 4.6) / 3), transform: `translateX(${(1 - e) * 26}px)` }}>{liste("#111214", false)}

@@ -15,15 +15,16 @@ export const Tournant: React.FC = () => {
   const t = useI(), A = F.erp, Z = F.meme; if (t < A || t >= Z) return null;
   const R = A + 46, g = glisse(t, R), x = X1 + (X2 - X1) * g, e = arrive(t, R + 11, 9), L1 = F.omega, m = glisse(t, L1), n = glisse(t, L1 + 21), part = borne((t - L1) / 6), signe = arrive(t, L1 + 11, 8), xb = XB + (640 - XB) * m + (XL - 640) * n;
   const roule = (de: number, h = 1.2) => ({ display: "inline-block", transform: `translateY(${de * h}em)` });
+  const masque = t < R ? undefined : "inset(0 -20px 0 -6px)";
   return <PlanI de={A} a={Z}><Recul s={(1 + 0.42 * entre(t, A)) * fuit(t, Z)}>
     {part < 1 && <div style={{ position: "absolute", inset: 0, opacity: 1 - part, transform: `translateX(${-34 * part * part}px)` }}>
       <div style={{ ...ligne, transform: `translate(${x}px,-50%)` }}><M de={A + 1} dy={32}>Un</M>{" "}<M de={A + 4.6} dy={32}>ER</M></div>
-      <div style={{ ...ligne, height: 1.2 * C, clipPath: "inset(0 -20px 0 -6px)", transform: `translate(${x + UN}px,-50%)` }}><M de={A + 4.6} dy={32}><span style={roule(-g)}>P</span></M><span style={{ position: "absolute", left: 0, top: 0, color: "#ef6a28", ...roule(1 - g) }}>X</span></div>
-      <div style={{ ...ligne, height: 1.2 * C, clipPath: "inset(0 -20px 0 -6px)", transform: `translate(${x + UN + LETTRE + VIDE}px,-50%)` }}><M de={A + 11} dy={32}><span style={roule(-g)}>range.</span></M></div></div>}
+      <div style={{ ...ligne, height: 1.2 * C, clipPath: masque, transform: `translate(${x + UN}px,-50%)` }}><M de={A + 4.6} dy={32}><span style={roule(-g)}>P</span></M>{t >= R && <span style={{ position: "absolute", left: 0, top: 0, color: "#ef6a28", ...roule(1 - g) }}>X</span>}</div>
+      <div style={{ ...ligne, height: 1.2 * C, clipPath: masque, transform: `translate(${x + UN + LETTRE + VIDE}px,-50%)` }}><M de={A + 11} dy={32}><span style={roule(-g)}>range.</span></M></div></div>}
     {t > R + 10 && <div style={{ position: "absolute", inset: 0, opacity: borne((t - R - 10.6) / 1.8), transformOrigin: `${XB - LB / 2}px 360px`, transform: `translateX(${(1 - e) * 30}px) scale(${0.84 + 0.16 * e})` }}>
       <Forme x={xb} y={360} l={LB + (105 - LB) * m} h={HB + (105 - HB) * m} r={10 + 42.5 * m} fond={BLOC} />
       {part < 1 && <div style={{ position: "absolute", left: 0, top: 360, fontSize: TB, fontWeight: 600, letterSpacing: "-.045em", lineHeight: 1.2, whiteSpace: "nowrap", color: "#fffaf0", opacity: 1 - borne((t - L1) / 4), transform: `translate(${xb}px,0) translate(-50%,-51%)` }}>exécute.</div>}
       {t > L1 + 10 && <div style={{ position: "absolute", left: 0, top: 0, opacity: borne((t - L1 - 10.6) / 3), transform: `translate(${xb - 52.5}px,307.5px) scale(${0.7 + 0.3 * signe})`, transformOrigin: "52.5px 52.5px" }}><Rond r={52.5} signe="#fff" fond="transparent" /></div>}</div>}
-    {t > L1 + 26 && <div style={{ position: "absolute", left: 0, top: 360, transform: `translate(${GL + 134}px,calc(-50% + 3px))` }}><Frappe texte="Omega" de={L1 + 28 - 258} pas={2.1} style={{ fontSize: 86, fontWeight: 600, letterSpacing: "-.025em", lineHeight: 1, color: "#111214" }} /></div>}
+    {t > L1 + 26 && <div style={{ position: "absolute", inset: 0, clipPath: `inset(0 0 0 ${xb + 58}px)` }}><div style={{ position: "absolute", left: 0, top: 360, transform: `translate(${GL + 134}px,calc(-50% + 3px))` }}><Frappe texte="Omega" de={L1 + 30 - 258} pas={2.1} style={{ fontSize: 86, fontWeight: 600, letterSpacing: "-.025em", lineHeight: 1, color: "#111214" }} /></div></div>}
   </Recul></PlanI>;
 };
