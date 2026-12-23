@@ -64,9 +64,9 @@ import "./dentaire.css";
    ══════════════════════════════════════════════════════════════════════ */
 
 /* 11/11/2026 — brief tiroma-v2 : le patient suivi de la demande au dernier soin */
-const TITRE = "Tiroma · le patient suivi de la demande de rendez-vous au dernier soin";
+const TITRE = "Cabinets dentaires\u00a0: le patient suivi de la demande de rendez-vous au dernier soin";
 const DESCRIPTION =
-  "Tiroma suit chaque patient de sa demande de rendez-vous à la dernière séance de son plan\u00a0: le rappel, le créneau et son remplaçant, la veille du rendez-vous, le plan signé jusqu'au dernier règlement. Il lit l'agenda, les plans et les devis du cabinet sans y écrire. Conçu par Omega pour les cabinets dentaires.";
+  "Pour les cabinets dentaires, Omega suit chaque patient de sa demande de rendez-vous à la dernière séance de son plan\u00a0: le rappel, le créneau et son remplaçant, la veille du rendez-vous, le plan signé jusqu'au dernier règlement. Il lit l'agenda, les plans et les devis du cabinet sans y écrire.";
 
 export const metadata: Metadata = {
   title: titreSite(TITRE),

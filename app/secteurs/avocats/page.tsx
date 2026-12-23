@@ -81,9 +81,9 @@ import "./avocats.css";
    de lecteur.
    ══════════════════════════════════════════════════════════════════════ */
 
-const TITRE = "Tamila · le dossier contentieux vérifié, de la première pièce à l'archivage";
+const TITRE = "Cabinets d'avocats\u00a0: le dossier contentieux vérifié, de la première pièce à l'archivage";
 const DESCRIPTION =
-  "Tamila lit l'intégralité d'un dossier contentieux, rattache chaque fait et chaque référence à sa pièce et à sa page, signale les incohérences prouvées et tient une piste d'audit exportable. Conçu par Omega pour les cabinets d'avocats.";
+  "Pour les cabinets d'avocats, Omega lit l'intégralité d'un dossier contentieux, rattache chaque fait et chaque référence à sa pièce et à sa page, signale les incohérences prouvées et tient une piste d'audit exportable.";
 
 export const metadata: Metadata = {
   title: titreSite(TITRE),

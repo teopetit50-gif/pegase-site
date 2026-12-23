@@ -38,8 +38,8 @@ export default function Rapport() {
                 <div className="relative">
                   <div className="relative isolate overflow-visible rounded-lg bg-[#fafaf9] shadow-sm ring-1 ring-black/[0.06]">
                     <div className="absolute left-1/2 top-0 z-[100] grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[#fafaf9] p-[3px] md:h-20 md:w-20">
-                      <span className="grid h-full w-full place-items-center rounded-full bg-[#0f0e0d] text-[#fafaf9]">
-                        <Glyphe className="size-5 md:size-9" />
+                      <span className="grid h-full w-full place-items-center rounded-full text-[#0f0e0d]">
+                        <Glyphe className="size-7 md:size-12" />
                       </span>
                     </div>
                     <div className="flex items-center justify-between gap-4 px-6 py-4 pt-8 md:pt-12">

@@ -60,7 +60,7 @@ export const TABLEAU_PATIENTS: Tableau = {
   boutons: ["Lecture seule", "Exemple"],
   filtres: ["Relevé de 6 h 45 · exemple", "Rendez-vous du jour, 3 fauteuils"],
   colonnes: ["Patients", "Acte", "Plans de traitement", "Mutuelle", "Devis", "Agenda"],
-  badge: "Tiroma",
+  badge: "Omega",
   lignes: [
     ligne(0, "Mme R.", "Couronne 26", ["Plan accepté", "Préfère le matin"], "non requise", "540 €", "Proposée pour le créneau libéré"),
     ligne(1, "M. L.", "Implant 24 et couronne", ["Relancer la mutuelle", "en attente, 12 jours"], "Présences", "1 850 €", "3 séances"),
@@ -82,10 +82,10 @@ export const TABLEAU_PATIENTS: Tableau = {
 const cas = (v: Case) => (v === true ? "oui" : v === false ? "–" : v);
 export const TABLEAU_COMPARATIF: Tableau = {
   titre: "Un logiciel de cabinet garde l'agenda sans dire qui appeler",
-  boutons: ["Pourquoi Tiroma", "Avant / après"],
-  filtres: ["Comparaison par catégories d'outils, sans viser un éditeur en particulier.", "Tiroma ne remplace pas votre logiciel de cabinet\u00a0: il le lit."],
-  colonnes: ["Critère", COMPARATIF_COLONNES[0], COMPARATIF_COLONNES[1], COMPARATIF_COLONNES[2], COMPARATIF_COLONNES[3], "Pourquoi Tiroma"],
-  badge: "Tiroma",
+  boutons: ["Pourquoi Omega", "Avant / après"],
+  filtres: ["Comparaison par catégories d'outils, sans viser un éditeur en particulier.", "Omega ne remplace pas votre logiciel de cabinet\u00a0: il le lit."],
+  colonnes: ["Critère", COMPARATIF_COLONNES[0], COMPARATIF_COLONNES[1], COMPARATIF_COLONNES[2], COMPARATIF_COLONNES[3], "Pourquoi Omega"],
+  badge: "Omega",
   lignes: [
     ...COMPARATIF.map((c, i) => ligne(i, c.critere, cas(c.cases[0]), [cas(c.cases[1])], cas(c.cases[2]), cas(c.cases[3]), cas(c.cases[0]))),
     ...CHIFFRES_SOURCES.map((c, k) => ligne(11 + k, c.chiffre, c.texte, [c.source], "oui", c.chiffre, c.source)),

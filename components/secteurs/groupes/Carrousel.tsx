@@ -27,7 +27,7 @@ export default function Carrousel() {
         <h2>{CARROUSEL.titre}</h2>
       </div>
       <article className="grp-carte" aria-live="polite">
-        <Image src="/logos/varelo-mark.png" width={120} height={45} alt="Varelo" />
+        <Image src="/logo-pegase.png" width={120} height={45} alt="Omega" />
         <p className="grp-etiquette">{CARROUSEL.etiquette}</p>
         <blockquote>«&#8239;{c.citation}&#8239;»</blockquote>
         <p>

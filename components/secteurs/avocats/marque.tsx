@@ -36,9 +36,10 @@
 import { useId, type CSSProperties } from "react";
 import { cn } from "@/lib/cn";
 
+/* 23/12/2026, Teo : la page parle d'Omega, elle porte donc son signe. */
 const SIGNE: CSSProperties = {
-  WebkitMaskImage: "url(/logos/tamila-mark.png)",
-  maskImage: "url(/logos/tamila-mark.png)",
+  WebkitMaskImage: "url(/logo-pegase.png)",
+  maskImage: "url(/logo-pegase.png)",
   WebkitMaskSize: "contain",
   maskSize: "contain",
   WebkitMaskRepeat: "no-repeat",
@@ -73,7 +74,7 @@ export function IconeApp({ className }: { className?: string }) {
       <rect x="4" y="4" width="88" height="88" rx="20" fill={`url(#${fond})`} />
       <rect x="4.5" y="4.5" width="87" height="87" rx="19.5" fill="none" stroke="#8fb09d" strokeOpacity=".5" />
       <rect x="18" y="18" width="60" height="60" rx="14" fill={`url(#${dalle})`} />
-      <image href="/logos/tamila-mark.png" x="24" y="24" width="48" height="48" style={{ filter: "invert(1)" }} />
+      <image href="/logo-pegase.png" x="24" y="24" width="48" height="48" style={{ filter: "invert(1)" }} />
     </svg>
   );
 }

@@ -58,7 +58,7 @@ export const HERO = {
   titreAvant: "Le dossier entier,",
   titreMot: "vérifié",
   titreApres: "de la première pièce à l'audience",
-  texte: "Tamila lit tout ce que contient le dossier\u00a0: vos conclusions et celles du confrère, les pièces des deux parties, les textes et les arrêts cités, le contrat, le rapport d'expertise. Elle rattache chaque fait à sa pièce et à sa page, vérifie que chaque référence existe, est en vigueur et dit ce qu'on lui fait dire, puis consigne ce qu'elle a relevé et ce que vous en avez décidé dans un journal daté.",
+  texte: "Omega lit tout ce que contient le dossier\u00a0: vos conclusions et celles du confrère, les pièces des deux parties, les textes et les arrêts cités, le contrat, le rapport d'expertise. Il rattache chaque fait à sa pièce et à sa page, vérifie que chaque référence existe, est en vigueur et dit ce qu'on lui fait dire, puis consigne ce qu'il a relevé et ce que vous en avez décidé dans un journal daté.",
   bouton: "Réserver un audit",
   legende: "Palais de justice de Paris, boulevard du Palais. À l'écran, des conclusions et leur dossier de faits (exemple).",
 };
@@ -74,13 +74,13 @@ export const FONCTIONNALITES = {
   titreL1: "À l'audience, un fait vaut",
   titreL2: "ce que vaut",
   titreMot: "sa pièce",
-  texte: "Tamila reconstitue les faits à partir de chaque pièce, vérifie chaque référence citée et renvoie chaque point à la page qui le fonde. Un point sans preuve n'est pas affiché\u00a0; vous tranchez sur ce qui reste.",
+  texte: "Omega reconstitue les faits à partir de chaque pièce, vérifie chaque référence citée et renvoie chaque point à la page qui le fonde. Un point sans preuve n'est pas affiché\u00a0; vous tranchez sur ce qui reste.",
   cartes: [
     { titre: "Pièces adverses à l'arrivée", texte: "Chaque pièce reçue est rapprochée de votre dossier de faits le jour même\u00a0: ce qu'elle confirme, ce qu'elle contredit, et ce qu'elle appelle comme réponse." },
     { titre: "Chronologie sourcée", texte: "Chaque fait est daté, résumé et rattaché à la page de sa pièce. Les trous de la chronologie et les faits contredits sont signalés." },
     { titre: "Bordereau et références contrôlés", texte: "Chaque prétention est rapprochée des pièces invoquées (art. 768). Chaque texte et chaque arrêt cités sont vérifiés\u00a0: ils existent, ils sont en vigueur, ils disent ce qu'on leur fait dire." },
-    { titre: "Contradictions relevées, preuve à l'appui", texte: "Quand deux pièces divergent, ou quand les conclusions adverses contredisent une pièce du dossier, Tamila les présente côte à côte, avec la page, et vous laisse trancher." },
-    { titre: "Journal d'audit et secret professionnel", texte: "Tout ce que Tamila relève et tout ce que vous en décidez est daté, rattaché à sa pièce et exportable en un dossier scellé. Vos pièces sont chiffrées sur votre poste et conservées en France." },
+    { titre: "Contradictions relevées, preuve à l'appui", texte: "Quand deux pièces divergent, ou quand les conclusions adverses contredisent une pièce du dossier, Omega les présente côte à côte, avec la page, et vous laisse trancher." },
+    { titre: "Journal d'audit et secret professionnel", texte: "Tout ce qu'Omega relève et tout ce que vous en décidez est daté, rattaché à sa pièce et exportable en un dossier scellé. Vos pièces sont chiffrées sur votre poste et conservées en France." },
   ],
 };
 
@@ -153,9 +153,9 @@ export const CONNEXIONS = {
 export const SECRET = {
   titreAvant: "Confier vos pièces à un logiciel engage",
   titreMot: "votre secret professionnel",
-  texte: "Vos pièces relèvent de l'article 66-5 de la loi du 31 décembre 1971. Tamila les chiffre sur votre poste, les conserve dans l'Union européenne, et les lit en Europe, sans rien en conserver. Chacun de nos engagements figure dans le contrat que vous signez.",
+  texte: "Vos pièces relèvent de l'article 66-5 de la loi du 31 décembre 1971. Omega les chiffre sur votre poste, les conserve dans l'Union européenne, et les lit en Europe, sans rien en conserver. Chacun de nos engagements figure dans le contrat que vous signez.",
   badge: "Français, hébergé dans l'UE",
-  accroche: "Le contrat précise les dossiers que Tamila lit, le lieu où les pièces sont conservées et la date de leur effacement.",
+  accroche: "Le contrat précise les dossiers qu'Omega lit, le lieu où les pièces sont conservées et la date de leur effacement.",
   faits: [
     ["Éditeur", "France"],
     ["Droit applicable", "Français"],
@@ -164,12 +164,12 @@ export const SECRET = {
     ["Statut", "Sous-traitant, art. 28 RGPD"],
   ],
   engagements: [
-    { titre: "Vous choisissez les dossiers lus", texte: "Tamila ne lit que les dossiers que vous lui ouvrez, un par un, et ne parcourt jamais votre messagerie ni votre base de clients de lui-même." },
+    { titre: "Vous choisissez les dossiers lus", texte: "Omega ne lit que les dossiers que vous lui ouvrez, un par un, et ne parcourt jamais votre messagerie ni votre base de clients de lui-même." },
     { titre: "Aucun entraînement sur vos pièces", texte: "Vos pièces ne servent à entraîner aucun modèle, ni le nôtre ni celui d'un fournisseur. Cette exclusion est une clause du contrat." },
     { titre: "Effacement à la clôture", texte: "Lorsque vous clôturez un dossier, ses pièces et son dossier de faits sont effacés. Vous conservez le dossier de clôture et le journal que vous avez exportés." },
     { titre: "Stockées en France, lues en Europe", texte: "Les pièces sont chiffrées pendant leur transfert et pendant leur conservation. Elles sont conservées en France. Leur lecture se fait dans l'Union européenne, et aucune copie n'y est gardée." },
     { titre: "Chaque accès est journalisé", texte: "Le journal indique qui a consulté quel dossier, ce qui a été relevé et ce que vous en avez décidé, à quelle date. Vous pouvez l'exporter à tout moment." },
-    { titre: "Aucune écriture dans vos outils", texte: "Tamila dispose d'un accès en lecture seule\u00a0: il n'envoie aucun message, ne communique aucune pièce, ne rédige aucun acte et ne modifie rien dans votre logiciel." },
+    { titre: "Aucune écriture dans vos outils", texte: "Omega dispose d'un accès en lecture seule\u00a0: il n'envoie aucun message, ne communique aucune pièce, ne rédige aucun acte et ne modifie rien dans votre logiciel." },
   ],
   mention: "Loi n° 71-1130 du 31 décembre 1971, art. 66-5 · RIN, art. 2 · RGPD, art. 28",
 };
@@ -183,7 +183,7 @@ export const FORMULES = {
     {
       id: "decouverte",
       titre: "Découverte",
-      desc: "Pour le cabinet qui veut juger Tamila sur un dossier déjà plaidé, vérifié de bout en bout\u00a0: faits, pièces, références, conformité.",
+      desc: "Pour le cabinet qui veut juger Omega sur un dossier déjà plaidé, vérifié de bout en bout\u00a0: faits, pièces, références, conformité.",
       prix: "Prix fixe",
       bouton: "Réserver un audit",
       note: { Contentieux: "Un dossier, sans abonnement, réalisé pendant l'audit", "Dommage corporel": "Un dossier, sans abonnement, réalisé pendant l'audit" },

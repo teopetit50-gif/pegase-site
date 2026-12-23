@@ -56,9 +56,9 @@ import "./mobile.css";
    ══════════════════════════════════════════════════════════════════════ */
 
 /* 11/11/2026 — brief varelo-v3 : le plan du groupe et ses agents (le modèle Foundry à l'échelle d'une ETI) */
-const TITRE = "Varelo · le plan de tout le groupe, des agents qui proposent";
+const TITRE = "Grands groupes\u00a0: le plan de tout le groupe, des agents qui proposent";
 const DESCRIPTION =
-  "Varelo dessine le plan de votre groupe, une fiche par société, client, fournisseur, contrat et site, le remplit en lecture seule depuis les logiciels de chaque société, et met des agents dessus qui proposent une action que la personne responsable valide. En trois jours sur vos vraies données, un premier cas d'usage tourne.";
+  "Omega dessine le plan de votre groupe, une fiche par société, client, fournisseur, contrat et site, le remplit en lecture seule depuis les logiciels de chaque société, et met des agents dessus qui proposent une action que la personne responsable valide. En trois jours sur vos vraies données, un premier cas d'usage tourne.";
 
 export const metadata: Metadata = {
   title: titreSite(TITRE),

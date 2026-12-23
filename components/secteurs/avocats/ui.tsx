@@ -96,12 +96,12 @@ export function Trait({ icone, titre, texte, premier = false }: { icone: ReactNo
   );
 }
 
-/* l'avatar d'un fil : le signe pour Tamila, deux lettres pour un rôle */
+/* l'avatar d'un fil : le signe pour Omega, deux lettres pour un rôle */
 export function Avatar({ de, className = "h-7 w-7 rounded-md" }: { de: string; className?: string }) {
-  const tamila = de === "Tamila";
+  const omega = de === "Omega";
   return (
-    <div className={`inline-flex shrink-0 items-center justify-center overflow-hidden bg-[#f2f1f0] ${className}`}>
-      {tamila ? <Glyphe className="size-4 text-[#0f0e0d]" /> : <span className="text-[10px] font-medium text-[#524f49]">{de.slice(0, 2).toUpperCase()}</span>}
+    <div className={`inline-flex shrink-0 items-center justify-center overflow-hidden ${omega ? "" : "bg-[#f2f1f0]"} ${className}`}>
+      {omega ? <Glyphe className="size-5 text-[#0f0e0d]" /> : <span className="text-[10px] font-medium text-[#524f49]">{de.slice(0, 2).toUpperCase()}</span>}
     </div>
   );
 }

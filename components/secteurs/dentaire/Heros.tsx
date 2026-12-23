@@ -51,7 +51,7 @@ export default function Heros() {
               </h1>
               <div className="mx-auto max-w-2xl">
                 <p className="mb-6 text-balance text-lg text-tir-muted-foreground lg:text-xl">
-                  {"Tiroma suit chaque patient de sa demande de rendez-vous au dernier soin de son plan. Il lit votre agenda, vos plans et vos devis sans y écrire, et avant le premier patient votre secrétariat sait quel créneau proposer et à qui, quel plan planifier et quel fauteuil tourne à vide."}
+                  {"Omega suit chaque patient de sa demande de rendez-vous au dernier soin de son plan. Il lit votre agenda, vos plans et vos devis sans y écrire, et avant le premier patient votre secrétariat sait quel créneau proposer et à qui, quel plan planifier et quel fauteuil tourne à vide."}
                 </p>
                 <div className="flex items-center justify-center gap-3">
                   <Link href={RESERVER} className="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-all focus-visible:border-tir-ring focus-visible:ring-[3px] focus-visible:ring-tir-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-tir-destructive aria-invalid:ring-tir-destructive/20 dark:aria-invalid:ring-tir-destructive/40 [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0 bg-tir-primary text-tir-primary-foreground hover:bg-tir-primary/90 h-9 px-4 py-2 has-[>svg]:px-3 shadow-md">
@@ -82,7 +82,7 @@ export default function Heros() {
                         <MarqueTiroma className="size-6 shrink-0 text-tir-foreground" />
                         <div className="flex h-full flex-1 items-center gap-1">
                           <span className="font-semibold text-tir-foreground text-sm leading-5 tracking-[-0.16px]">
-                            {"Tiroma"}
+                            {"Omega"}
                           </span>
                           <svg aria-hidden="true" role="presentation" className="size-3.5 shrink-0 text-tir-muted-foreground" viewBox="0 0 14 14" fill="none">
                             <path d="M3 5.25L7 9.25L11 5.25" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -96,7 +96,7 @@ export default function Heros() {
                         <div className="flex h-full w-full items-center justify-between gap-2 px-3 py-1.5 sm:gap-4 sm:px-4 sm:py-2 lg:gap-8 lg:px-4 lg:py-2.5">
                           <div className="flex min-w-0 flex-1 items-center gap-1 sm:gap-1.5">
                             <span className="truncate font-medium text-[11px] text-tir-foreground leading-4 tracking-[-0.1px] sm:text-sm sm:leading-5 sm:tracking-[-0.14px]">
-                              {"Tiroma · point du matin"}
+                              {"Omega · point du matin"}
                             </span>
                             <svg aria-hidden="true" role="presentation" width={14} height={14} viewBox="0 0 14 14" fill="none" className="size-3 shrink-0 text-tir-muted-foreground sm:size-3.5">
                               <path fillRule="evenodd" clipRule="evenodd" d="M7.00002 1.16675C7.18517 1.16675 7.35407 1.27555 7.43078 1.44519L8.88191 4.65489L12.3898 5.09671C12.5733 5.11983 12.7273 5.24732 12.7851 5.42331C12.8428 5.5993 12.7942 5.79287 12.6597 5.92019L10.0542 8.38523L10.7097 11.8616C10.7439 12.0432 10.6706 12.2281 10.5216 12.3369C10.3727 12.4457 10.1739 12.4598 10.0109 12.3734L7.00002 10.7763L3.98916 12.3734C3.82615 12.4598 3.62739 12.4457 3.47841 12.3369C3.32944 12.2281 3.25618 12.0432 3.29035 11.8616L3.94583 8.38523L1.34034 5.92019C1.20584 5.79287 1.15725 5.5993 1.21499 5.42331C1.27274 5.24732 1.42674 5.11983 1.61022 5.09671L5.11813 4.65489L6.56926 1.44519C6.64597 1.27555 6.81487 1.16675 7.00002 1.16675Z" fill="currentColor" />

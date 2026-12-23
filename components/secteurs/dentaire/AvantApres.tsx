@@ -54,15 +54,15 @@ export default function AvantApres() {
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <GroupeApparition retard={700} className="grid items-end gap-8 md:grid-cols-2 md:gap-12">
           <h2 className="text-balance font-bold text-4xl text-tir-foreground tracking-tight md:text-5xl">
-            <MotsApparition texte="Le matin, avec et sans Tiroma" depart={80} />
+            <MotsApparition texte="Le matin, avec et sans Omega" depart={80} />
           </h2>
           <Apparition as="p" delai={450} className="max-w-md text-base text-tir-muted-foreground leading-relaxed">
             Lecture seule de l&apos;agenda, des plans et des devis. Aucun message ne part sans votre accord.
           </Apparition>
         </GroupeApparition>
         <Apparition delai={150} className="mt-14 grid grid-cols-1 gap-5 lg:grid-cols-2">
-          <Carte titre="Sans Tiroma" texte={SANS_TIROMA[0]} chip="8 h 10, avant le premier patient" items={SANS_TIROMA.slice(1)} teinte="rose" />
-          <Carte titre="Avec Tiroma" texte={AVEC_TIROMA[0]} chip="Avant / après" items={AVEC_TIROMA.slice(1)} teinte="vert" />
+          <Carte titre="Sans Omega" texte={SANS_TIROMA[0]} chip="8 h 10, avant le premier patient" items={SANS_TIROMA.slice(1)} teinte="rose" />
+          <Carte titre="Avec Omega" texte={AVEC_TIROMA[0]} chip="Avant / après" items={AVEC_TIROMA.slice(1)} teinte="vert" />
         </Apparition>
       </div>
     </section>

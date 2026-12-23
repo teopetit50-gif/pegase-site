@@ -22,7 +22,7 @@ export function PanneauPointDuMatin() {
           <MarqueTiroma className="size-6 shrink-0 text-tir-foreground" />
           <div className="flex h-full flex-1 items-center gap-1">
             <span className="font-semibold text-tir-foreground text-sm leading-5 tracking-[-0.16px]">
-              {"Tiroma"}
+              {"Omega"}
             </span>
             <svg aria-hidden="true" role="presentation" className="size-3.5 shrink-0 text-tir-muted-foreground" viewBox="0 0 14 14" fill="none">
               <path d="M3 5.25L7 9.25L11 5.25" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -36,7 +36,7 @@ export function PanneauPointDuMatin() {
           <div className="flex h-full w-full items-center justify-between gap-2 px-3 py-1.5 sm:gap-4 sm:px-4 sm:py-2 lg:gap-8 lg:px-4 lg:py-2.5">
             <div className="flex min-w-0 flex-1 items-center gap-1 sm:gap-1.5">
               <span className="truncate font-medium text-[11px] text-tir-foreground leading-4 tracking-[-0.1px] sm:text-sm sm:leading-5 sm:tracking-[-0.14px]">
-                {"Tiroma · créneaux à sauver"}
+                {"Omega · créneaux à sauver"}
               </span>
               <svg aria-hidden="true" role="presentation" width={14} height={14} viewBox="0 0 14 14" fill="none" className="size-3 shrink-0 text-tir-muted-foreground sm:size-3.5">
                 <path fillRule="evenodd" clipRule="evenodd" d="M7.00002 1.16675C7.18517 1.16675 7.35407 1.27555 7.43078 1.44519L8.88191 4.65489L12.3898 5.09671C12.5733 5.11983 12.7273 5.24732 12.7851 5.42331C12.8428 5.5993 12.7942 5.79287 12.6597 5.92019L10.0542 8.38523L10.7097 11.8616C10.7439 12.0432 10.6706 12.2281 10.5216 12.3369C10.3727 12.4457 10.1739 12.4598 10.0109 12.3734L7.00002 10.7763L3.98916 12.3734C3.82615 12.4598 3.62739 12.4457 3.47841 12.3369C3.32944 12.2281 3.25618 12.0432 3.29035 11.8616L3.94583 8.38523L1.34034 5.92019C1.20584 5.79287 1.15725 5.5993 1.21499 5.42331C1.27274 5.24732 1.42674 5.11983 1.61022 5.09671L5.11813 4.65489L6.56926 1.44519C6.64597 1.27555 6.81487 1.16675 7.00002 1.16675Z" fill="currentColor" />
@@ -76,7 +76,7 @@ export function PanneauPointDuMatin() {
                 <div className="flex max-w-[85%] flex-col gap-1.5 lg:gap-3">
                   <div className="flex flex-col gap-1.5 lg:gap-3">
                     <span className="font-medium text-[#232529] text-[7px] leading-[10px] lg:text-[14px] lg:leading-5 dark:text-tir-foreground">
-                      {"Point du matin préparé par Tiroma, jeudi 25 septembre, 7 h 00"}
+                      {"Point du matin préparé par Omega, jeudi 25 septembre, 7 h 00"}
                     </span>
                     <div className="flex flex-col">
                       <span className="font-semibold text-[#232529] text-[7px] leading-[10px] lg:text-[14px] lg:leading-5 dark:text-tir-foreground">
@@ -180,7 +180,7 @@ export function PanneauPointDuMatin() {
                   </div>
                   <div className="flex flex-col gap-0.5 lg:gap-1">
                     <span className="font-semibold text-[#232529] text-[7px] leading-[10px] lg:text-[14px] lg:leading-5 dark:text-tir-foreground">
-                      {"Tiroma classe d'abord les plans acceptés, puis la liste d'attente, puis les contrôles dus, et ne retient que les soins qui tiennent dans le créneau."}
+                      {"Omega classe d'abord les plans acceptés, puis la liste d'attente, puis les contrôles dus, et ne retient que les soins qui tiennent dans le créneau."}
                     </span>
                     <ol className="flex flex-col">
                       <li className="flex flex-col">
@@ -338,7 +338,7 @@ export function PanneauPointDuMatin() {
                               </ol>
                             </div>
                             <div className="flex flex-col gap-0.5 lg:gap-1">
-                              <span className="font-semibold text-[#232529] text-[7px] leading-[10px] lg:text-[14px] lg:leading-5 dark:text-tir-foreground">{"Tiroma prépare votre point du matin…"}</span>
+                              <span className="font-semibold text-[#232529] text-[7px] leading-[10px] lg:text-[14px] lg:leading-5 dark:text-tir-foreground">{"Omega prépare votre point du matin…"}</span>
                               <ol className="flex flex-col">
                                 <li className="flex flex-col">
                                   <span className="font-medium text-[#232529] text-[7px] leading-[10px] lg:text-[14px] lg:leading-5 dark:text-tir-foreground">{"1"}{"."}<span className="font-semibold">{"Lecture de l'agenda des trois fauteuils…"}</span>{" · Rendez-vous du jour, 3 fauteuils"}</span>
@@ -383,7 +383,7 @@ export function PanneauPointDuMatin() {
             </div>
             <div aria-hidden="true" className="mt-6 mb-3 flex items-center px-1 opacity-0 lg:mt-12 lg:mb-6 lg:px-2">
               <span className="font-semibold text-[#242629] text-[10px] leading-[12px] tracking-[-0.1px] lg:text-[20px] lg:leading-6 lg:tracking-[-0.2px] dark:text-tir-foreground">
-                {"Tiroma prépare votre point du matin…"}
+                {"Omega prépare votre point du matin…"}
               </span>
             </div>
             <div className="flex w-full -translate-y-7 flex-col items-center gap-[5px] lg:-translate-y-14 lg:gap-2.5">
@@ -583,7 +583,7 @@ export function PanneauCalculateur() {
           <MarqueTiroma className="size-6 shrink-0 text-tir-foreground" />
           <div className="flex h-full flex-1 items-center gap-1">
             <span className="font-semibold text-tir-foreground text-sm leading-5 tracking-[-0.16px]">
-              {"Tiroma"}
+              {"Omega"}
             </span>
             <svg aria-hidden="true" role="presentation" className="size-3.5 shrink-0 text-tir-muted-foreground" viewBox="0 0 14 14" fill="none">
               <path d="M3 5.25L7 9.25L11 5.25" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -597,7 +597,7 @@ export function PanneauCalculateur() {
           <div className="flex h-full w-full items-center justify-between gap-2 px-3 py-1.5 sm:gap-4 sm:px-4 sm:py-2 lg:gap-8 lg:px-4 lg:py-2.5">
             <div className="flex min-w-0 flex-1 items-center gap-1 sm:gap-1.5">
               <span className="truncate font-medium text-[11px] text-tir-foreground leading-4 tracking-[-0.1px] sm:text-sm sm:leading-5 sm:tracking-[-0.14px]">
-                {"Tiroma · charge des fauteuils"}
+                {"Omega · charge des fauteuils"}
               </span>
               <svg aria-hidden="true" role="presentation" width={14} height={14} viewBox="0 0 14 14" fill="none" className="size-3 shrink-0 text-tir-muted-foreground sm:size-3.5">
                 <path fillRule="evenodd" clipRule="evenodd" d="M7.00002 1.16675C7.18517 1.16675 7.35407 1.27555 7.43078 1.44519L8.88191 4.65489L12.3898 5.09671C12.5733 5.11983 12.7273 5.24732 12.7851 5.42331C12.8428 5.5993 12.7942 5.79287 12.6597 5.92019L10.0542 8.38523L10.7097 11.8616C10.7439 12.0432 10.6706 12.2281 10.5216 12.3369C10.3727 12.4457 10.1739 12.4598 10.0109 12.3734L7.00002 10.7763L3.98916 12.3734C3.82615 12.4598 3.62739 12.4457 3.47841 12.3369C3.32944 12.2281 3.25618 12.0432 3.29035 11.8616L3.94583 8.38523L1.34034 5.92019C1.20584 5.79287 1.15725 5.5993 1.21499 5.42331C1.27274 5.24732 1.42674 5.11983 1.61022 5.09671L5.11813 4.65489L6.56926 1.44519C6.64597 1.27555 6.81487 1.16675 7.00002 1.16675Z" fill="currentColor" />
@@ -641,7 +641,7 @@ export function PanneauCalculateur() {
                     <path d="M7 12.5H5.5c-1.4 0-2.1 0-2.635-.273a2.5 2.5 0 0 1-1.093-1.092C1.5 10.6 1.5 9.9 1.5 8.5v-3c0-1.4 0-2.1.272-2.635a2.5 2.5 0 0 1 1.093-1.093C3.4 1.5 4.1 1.5 5.5 1.5h3c1.4 0 2.1 0 2.635.272a2.5 2.5 0 0 1 1.092 1.093C12.5 3.4 12.5 4.1 12.5 5.5V7M4.46 5.309v4.23M7 4.46v5.078M9.54 7v1M12.5 10.75H9M10.75 9v3.5" stroke="#fff" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                   <span className="ml-1.5 font-medium text-[7px] text-white leading-[10px] tracking-[-0.14px] lg:text-[14px] lg:leading-5 lg:tracking-[-0.28px]">
-                    {"Voir ce que Tiroma reprendrait"}
+                    {"Voir ce qu'Omega reprendrait"}
                   </span>
                 </button>
               </div>
@@ -1156,7 +1156,7 @@ export function PanneauParcours() {
           <MarqueTiroma className="size-6 shrink-0 text-tir-foreground" />
           <div className="flex h-full flex-1 items-center gap-1">
             <span className="font-semibold text-tir-foreground text-sm leading-5 tracking-[-0.16px]">
-              {"Tiroma"}
+              {"Omega"}
             </span>
             <svg aria-hidden="true" role="presentation" className="size-3.5 shrink-0 text-tir-muted-foreground" viewBox="0 0 14 14" fill="none">
               <path d="M3 5.25L7 9.25L11 5.25" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -1170,7 +1170,7 @@ export function PanneauParcours() {
           <div className="flex h-full w-full items-center justify-between gap-2 px-3 py-1.5 sm:gap-4 sm:px-4 sm:py-2 lg:gap-8 lg:px-4 lg:py-2.5">
             <div className="flex min-w-0 flex-1 items-center gap-1 sm:gap-1.5">
               <span className="truncate font-medium text-[11px] text-tir-foreground leading-4 tracking-[-0.1px] sm:text-sm sm:leading-5 sm:tracking-[-0.14px]">
-                {"Tiroma · plans sans rendez-vous"}
+                {"Omega · plans sans rendez-vous"}
               </span>
               <svg aria-hidden="true" role="presentation" width={14} height={14} viewBox="0 0 14 14" fill="none" className="size-3 shrink-0 text-tir-muted-foreground sm:size-3.5">
                 <path fillRule="evenodd" clipRule="evenodd" d="M7.00002 1.16675C7.18517 1.16675 7.35407 1.27555 7.43078 1.44519L8.88191 4.65489L12.3898 5.09671C12.5733 5.11983 12.7273 5.24732 12.7851 5.42331C12.8428 5.5993 12.7942 5.79287 12.6597 5.92019L10.0542 8.38523L10.7097 11.8616C10.7439 12.0432 10.6706 12.2281 10.5216 12.3369C10.3727 12.4457 10.1739 12.4598 10.0109 12.3734L7.00002 10.7763L3.98916 12.3734C3.82615 12.4598 3.62739 12.4457 3.47841 12.3369C3.32944 12.2281 3.25618 12.0432 3.29035 11.8616L3.94583 8.38523L1.34034 5.92019C1.20584 5.79287 1.15725 5.5993 1.21499 5.42331C1.27274 5.24732 1.42674 5.11983 1.61022 5.09671L5.11813 4.65489L6.56926 1.44519C6.64597 1.27555 6.81487 1.16675 7.00002 1.16675Z" fill="currentColor" />
@@ -1285,7 +1285,7 @@ export function PanneauParcours() {
                     </div>
                     <hr className="mt-[5.5px] mb-[4px] border-tir-border lg:mt-[11px] lg:mb-[8px]" />
                     <span className="font-medium text-[#75777C] text-[6px] leading-[8px] tracking-normal lg:text-[12px] lg:leading-4 dark:text-tir-muted-foreground">
-                      {"Tiroma lit l'agenda et les plans"}
+                      {"Omega lit l'agenda et les plans"}
                     </span>
                   </div>
                 </div>
@@ -1330,7 +1330,7 @@ export function PanneauParcours() {
                           <path d="M10.235 10.456a1.766 1.766 0 1 0-.002-3.53 1.766 1.766 0 0 0 .002 3.53ZM1.765 5.497a1.766 1.766 0 1 0-.001-3.531 1.766 1.766 0 0 0 .001 3.531ZM5.911 2.613a1.306 1.306 0 1 0 0-2.612 1.306 1.306 0 0 0 0 2.612ZM1.765 10.003a1.306 1.306 0 1 0-.001-2.612 1.306 1.306 0 0 0 0 2.612ZM5.948 7.39a1.175 1.175 0 1 0-.001-2.35 1.175 1.175 0 0 0 0 2.35ZM5.912 12a.925.925 0 1 0-.001-1.85.925.925 0 0 0 0 1.85ZM10.077 4.677a.925.925 0 1 0-.001-1.85.925.925 0 0 0 0 1.85Z" fill="currentColor" />
                         </svg>
                         <span>
-                          {"Tiroma"}
+                          {"Omega"}
                         </span>
                       </span>
                     </div>
@@ -1812,7 +1812,7 @@ export function PanneauComparatif() {
           <MarqueTiroma className="size-6 shrink-0 text-tir-foreground" />
           <div className="flex h-full flex-1 items-center gap-1">
             <span className="font-semibold text-tir-foreground text-sm leading-5 tracking-[-0.16px]">
-              {"Tiroma"}
+              {"Omega"}
             </span>
             <svg aria-hidden="true" role="presentation" className="size-3.5 shrink-0 text-tir-muted-foreground" viewBox="0 0 14 14" fill="none">
               <path d="M3 5.25L7 9.25L11 5.25" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />

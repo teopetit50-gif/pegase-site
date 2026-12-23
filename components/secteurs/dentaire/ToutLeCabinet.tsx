@@ -366,7 +366,7 @@ export default function ToutLeCabinet() {
                 {"Charge des fauteuils"}
               </h3>
               <p className="mt-2 text-base text-tir-foreground/75 leading-relaxed">
-                {"Tiroma montre quel fauteuil tourne à vide aujourd'hui et quels soins déplacer."}
+                {"Omega montre quel fauteuil tourne à vide aujourd'hui et quels soins déplacer."}
               </p>
             </div>
             <div className="relative flex-1">
@@ -477,7 +477,7 @@ export default function ToutLeCabinet() {
                 {"Avant les rendez-vous"}
               </h3>
               <p className="mt-2 text-base text-tir-foreground/75 leading-relaxed">
-                {"Deux jours avant, Tiroma vérifie le retour du laboratoire, l'implant en stock et l'accord de la mutuelle."}
+                {"Deux jours avant, Omega vérifie le retour du laboratoire, l'implant en stock et l'accord de la mutuelle."}
               </p>
             </div>
             <div className="relative flex-1">

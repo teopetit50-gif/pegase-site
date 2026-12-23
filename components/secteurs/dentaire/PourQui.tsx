@@ -20,7 +20,7 @@ export default function PourQui() {
               <MotsApparition texte="Pour quels cabinets&nbsp;?" depart={80} />
             </h2>
             <Apparition as="p" delai={450} className="max-w-md text-base text-tir-muted-foreground leading-relaxed">
-              {"Tiroma lit ce que votre logiciel de cabinet sait déjà, et suit chaque patient de sa demande au dernier soin\u00a0: trois décisions par matin, et rien qui s'arrête en route."}
+              {"Omega lit ce que votre logiciel de cabinet sait déjà, et suit chaque patient de sa demande au dernier soin\u00a0: trois décisions par matin, et rien qui s'arrête en route."}
             </Apparition>
           </div>
         </GroupeApparition>
@@ -117,7 +117,7 @@ export default function PourQui() {
                   {"Cabinet de 2 à 3 fauteuils"}
                 </h3>
                 <p className="mt-3 text-balance text-tir-muted-foreground">
-                  {"Le titulaire soigne toute la journée. Chaque matin, Tiroma prépare ce qu'il n'a pas le temps de regarder\u00a0: les créneaux vides, les plans signés sans rendez-vous et les contrôles dus."}
+                  {"Le titulaire soigne toute la journée. Chaque matin, Omega prépare ce qu'il n'a pas le temps de regarder\u00a0: les créneaux vides, les plans signés sans rendez-vous et les contrôles dus."}
                 </p>
               </div>
             </div>
@@ -215,7 +215,7 @@ export default function PourQui() {
                   {"Cabinet de groupe"}
                 </h3>
                 <p className="mt-3 text-balance text-tir-muted-foreground">
-                  {"Avec plusieurs praticiens et plusieurs assistantes, l'agenda change toute la journée. Tiroma indique quel fauteuil tourne à vide et quels soins déplacer."}
+                  {"Avec plusieurs praticiens et plusieurs assistantes, l'agenda change toute la journée. Omega indique quel fauteuil tourne à vide et quels soins déplacer."}
                 </p>
               </div>
             </div>

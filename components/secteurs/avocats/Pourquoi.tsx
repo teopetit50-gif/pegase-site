@@ -42,11 +42,11 @@ function Fenetre({ children }: { children: React.ReactNode }) {
 export default function Pourquoi() {
   const [c1, c2] = FONCTIONNALITES.cartes;
   return (
-    <section id="fonctionnalites" data-monde="clair" className={SECTION} aria-labelledby="pourquoi-tamila">
+    <section id="fonctionnalites" data-monde="clair" className={SECTION} aria-labelledby="pourquoi-omega">
       <Conteneur>
         <header className="mb-12 grid grid-cols-12 gap-x-4 gap-y-4 sm:mb-16 sm:gap-x-6 md:mb-20 md:gap-x-8">
           <Amorce className="col-span-12">{AMORCES.pourquoi}</Amorce>
-          <Titre id="pourquoi-tamila" className="col-span-12 md:col-span-5">
+          <Titre id="pourquoi-omega" className="col-span-12 md:col-span-5">
             {POURQUOI.titre}
           </Titre>
           <Chapo className="col-span-12 md:col-span-6 md:col-start-7">{POURQUOI.texte}</Chapo>

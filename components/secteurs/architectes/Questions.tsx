@@ -29,13 +29,13 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./
 const QUESTIONS = [
   {
     id: "pieces",
-    q: "Quelles pièces Lorani lit-il\u00a0?",
+    q: "Quelles pièces Omega lit-il\u00a0?",
     a: "Tout le dossier, du permis à la réception\u00a0: plans, coupes, façades et nomenclatures en PDF, même scannés, ou en DWG\u00a0; CCTP, DPGF et offres des entreprises en Excel ou en PDF\u00a0; pièces du permis, fiches techniques, plans d'exécution, PV d'essais, situations de travaux, comptes rendus et PV de réception. Il les rapproche ensuite entre elles.",
   },
   {
     id: "bim",
     q: "Faut-il une maquette BIM\u00a0?",
-    a: "Non. Un jeu de plans en PDF suffit. Lorani ne vous demande ni de changer de logiciel ni de reprendre vos gabarits.",
+    a: "Non. Un jeu de plans en PDF suffit. Omega ne vous demande ni de changer de logiciel ni de reprendre vos gabarits.",
   },
   {
     id: "faux",
@@ -50,12 +50,12 @@ const QUESTIONS = [
   {
     id: "ensemble",
     q: "Pourquoi un seul outil du permis à la réception\u00a0?",
-    a: "Parce qu'une incohérence passe d'une phase à l'autre\u00a0: une cote fausse au permis devient un poste faux à la DPGF, puis une réserve à la réception. Les outils qui traitent chacun une phase ne la voient pas passer. Lorani garde le même dossier d'un bout à l'autre, avec le référentiel français, et chaque décision y reste datée.",
+    a: "Parce qu'une incohérence passe d'une phase à l'autre\u00a0: une cote fausse au permis devient un poste faux à la DPGF, puis une réserve à la réception. Les outils qui traitent chacun une phase ne la voient pas passer. Omega garde le même dossier d'un bout à l'autre, avec le référentiel français, et chaque décision y reste datée.",
   },
   {
     id: "decide",
     q: "Qui porte la responsabilité\u00a0?",
-    a: "L'architecte, comme aujourd'hui\u00a0: Lorani assiste la relecture et ne certifie aucune conformité, si bien qu'un rapport sans point ne vaut pas avis favorable. Chaque contrôle est daté et conservé, ce qui documente le soin apporté au dossier.",
+    a: "L'architecte, comme aujourd'hui\u00a0: Omega assiste la relecture et ne certifie aucune conformité, si bien qu'un rapport sans point ne vaut pas avis favorable. Chaque contrôle est daté et conservé, ce qui documente le soin apporté au dossier.",
   },
   {
     id: "regles",
@@ -65,36 +65,36 @@ const QUESTIONS = [
   {
     id: "adresse",
     q: "Faut-il téléverser le règlement du PLU\u00a0?",
-    a: "Non. À partir de l'adresse du terrain, Lorani lit la zone du PLU et son règlement, les servitudes, les risques connus (inondation, argile, sismicité) et le périmètre des Monuments historiques, puis en déduit les pièces que le permis exigera.",
+    a: "Non. À partir de l'adresse du terrain, Omega lit la zone du PLU et son règlement, les servitudes, les risques connus (inondation, argile, sismicité) et le périmètre des Monuments historiques, puis en déduit les pièces que le permis exigera.",
   },
   {
     id: "permis",
-    q: "Lorani suit-il le permis après le dépôt\u00a0?",
+    q: "Omega suit-il le permis après le dépôt\u00a0?",
     a: "Oui. Il suit le délai d'instruction, la demande de pièces complémentaires et la réponse à préparer, puis la date du permis tacite et la fin du délai de recours des tiers à partir de l'affichage. Vous savez quand le chantier peut démarrer.",
   },
   {
     id: "reponses",
-    q: "Lorani suit-il les réponses des entreprises et du BET\u00a0?",
+    q: "Omega suit-il les réponses des entreprises et du BET\u00a0?",
     a: "Oui. Chaque question posée garde sa date, et celle qui attend une réponse depuis plus de huit jours remonte le matin. La date butoir de chaque visa est calée sur le délai de commande de l'ouvrage\u00a0: la fiche des menuiseries à dix semaines est signalée à J-\u206010.",
   },
   {
     id: "metre",
-    q: "Lorani contrôle-t-il les quantités de la DPGF\u00a0?",
+    q: "Omega contrôle-t-il les quantités de la DPGF\u00a0?",
     a: "Oui. Il mesure les surfaces et les longueurs sur les plans, puis les compare aux quantités de la DPGF, lot par lot. Un poste sous-estimé ressort avant la consultation, là où il deviendrait sinon une plus-value de chantier.",
   },
   {
     id: "assurances",
     q: "Et les assurances des entreprises retenues\u00a0?",
-    a: "Lorani lit chaque attestation décennale et vérifie que les activités couvertes correspondent au lot attribué, ainsi que les dates et le plafond. C'est un contrôle que l'architecte doit au maître d'ouvrage, et le registre en garde la date.",
+    a: "Omega lit chaque attestation décennale et vérifie que les activités couvertes correspondent au lot attribué, ainsi que les dates et le plafond. C'est un contrôle que l'architecte doit au maître d'ouvrage, et le registre en garde la date.",
   },
   {
     id: "chantier",
-    q: "Lorani aide-t-il pendant le chantier et à la réception\u00a0?",
+    q: "Omega aide-t-il pendant le chantier et à la réception\u00a0?",
     a: "Il rédige le compte rendu de chantier à partir de vos notes et photos de visite, calcule l'incidence de chaque ordre de service sur le montant et le délai, puis suit chaque réserve jusqu'à sa levée et la fin de la garantie de parfait achèvement.",
   },
   {
     id: "honoraires",
-    q: "Lorani suit-il les honoraires de l'agence\u00a0?",
+    q: "Omega suit-il les honoraires de l'agence\u00a0?",
     a: "Oui, phase par phase\u00a0: le temps passé est rapporté aux honoraires de chaque élément de mission, de l'esquisse à la réception. Une phase qui consomme plus que prévu remonte avant la fin de la mission.",
   },
   {
@@ -105,11 +105,11 @@ const QUESTIONS = [
   {
     id: "indice",
     q: "Que se passe-t-il quand un indice change\u00a0?",
-    a: "Lorani compare le nouvel indice au précédent, y compris les changements non signalés, puis ne remonte que les écarts nouveaux. Vous ne relisez pas ce qui a déjà été vu.",
+    a: "Omega compare le nouvel indice au précédent, y compris les changements non signalés, puis ne remonte que les écarts nouveaux. Vous ne relisez pas ce qui a déjà été vu.",
   },
   {
     id: "fichiers",
-    q: "Lorani modifie-t-il les fichiers de l'agence\u00a0?",
+    q: "Omega modifie-t-il les fichiers de l'agence\u00a0?",
     a: "Non. Il lit vos fichiers et n'en écrit aucun. Le rapport, en PDF annoté et en Excel, est un document à part que vous gardez ou joignez au dossier.",
   },
   {
@@ -120,7 +120,7 @@ const QUESTIONS = [
   {
     id: "essai",
     q: "Comment l'essayer\u00a0?",
-    a: "L'audit se fait sur un dossier déjà clos que vous connaissez\u00a0: un permis instruit ou un DCE attribué. Vous comparez ce que Lorani relève à ce que l'instruction ou le chantier avait révélé, puis l'audit fixe la formule. Le premier dossier est à prix fixe, sans abonnement.",
+    a: "L'audit se fait sur un dossier déjà clos que vous connaissez\u00a0: un permis instruit ou un DCE attribué. Vous comparez ce qu'Omega relève à ce que l'instruction ou le chantier avait révélé, puis l'audit fixe la formule. Le premier dossier est à prix fixe, sans abonnement.",
   },
 ];
 

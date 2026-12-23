@@ -59,7 +59,7 @@ const E = (nom: string, l: number, h: number, alt: string): Ecran => ({
 export const HEROS = {
   titre: "Le plan du groupe, et ses agents.",
   chapo:
-    "Varelo dessine le plan de votre groupe\u00a0: une fiche par société, par client, par fournisseur, par contrat, par site, et les liens entre elles. Le plan se remplit tout seul, en lecture seule, depuis les logiciels, les tableurs et les dossiers de chaque société. Des agents le lisent en continu et proposent une action\u00a0; la personne responsable décide. En trois jours sur vos vraies données, un premier cas d'usage tourne.",
+    "Omega dessine le plan de votre groupe\u00a0: une fiche par société, par client, par fournisseur, par contrat, par site, et les liens entre elles. Le plan se remplit tout seul, en lecture seule, depuis les logiciels, les tableurs et les dossiers de chaque société. Des agents le lisent en continu et proposent une action\u00a0; la personne responsable décide. En trois jours sur vos vraies données, un premier cas d'usage tourne.",
   bouton: "Réserver un audit",
   legende:
     "Le plan d'un groupe et ses sociétés, sur des données d'exemple.",
@@ -71,13 +71,13 @@ export const HEROS = {
       src: "/secteurs-groupes/ecrans/omega-matin.webp",
       l: 2880,
       h: 1800,
-      alt: "La vue d'ensemble de Varelo\u00a0: le groupe sur une page, société par société, avec les propositions des agents pour chaque direction.",
+      alt: "La vue d'ensemble d'Omega\u00a0: le groupe sur une page, société par société, avec les propositions des agents pour chaque direction.",
     },
     {
       src: "/secteurs-groupes/ecrans/omega-plan.webp",
       l: 2880,
       h: 1520,
-      alt: "Le plan du groupe dans Varelo\u00a0: les codes de chaque société rangés sous une seule fiche de client, avec ce qu'il doit au groupe.",
+      alt: "Le plan du groupe dans Omega\u00a0: les codes de chaque société rangés sous une seule fiche de client, avec ce qu'il doit au groupe.",
     },
   ] as const,
 };
@@ -101,7 +101,7 @@ export const ENONCE_1 = {
   titre: "Le plan, les sources,\nles actions, les agents.",
   /* les quatre pièces du produit, dans l'ordre où la DSI les vérifie */
   paragraphes: [
-    "Le plan d'abord. Une fiche par société, par client, par fournisseur, par contrat, par site, par salarié, par article, avec ses faits et ses liens\u00a0: ce client appartient à cette société, ce contrat lie ce fournisseur à ces trois sociétés. Les codes de chaque logiciel sont rattachés à la fiche. Quand deux codes désignent la même chose, Varelo propose de les réunir, et une personne confirme.",
+    "Le plan d'abord. Une fiche par société, par client, par fournisseur, par contrat, par site, par salarié, par article, avec ses faits et ses liens\u00a0: ce client appartient à cette société, ce contrat lie ce fournisseur à ces trois sociétés. Les codes de chaque logiciel sont rattachés à la fiche. Quand deux codes désignent la même chose, Omega propose de les réunir, et une personne confirme.",
     "Les sources ensuite. Chaque logiciel de gestion, chaque caisse, chaque tableur, chaque dossier est branché en lecture seule, avec ce qui est lu, par qui et depuis quand. Personne ne ressaisit rien, et rien n'est jamais écrit dans vos logiciels. Puis les actions\u00a0: sur une fiche de contrat, on peut le dénoncer\u00a0; sur une livraison, émettre une réserve\u00a0; sur un client, relancer. Chaque action dit qui a le droit, ce qu'elle change, et s'inscrit au journal.",
     "Les agents enfin. Ils lisent le plan en continu et proposent une action, avec la fiche, le calcul et la pièce\u00a0: la lettre de dénonciation prête, la réserve rédigée, la relance préparée. La personne responsable accepte, corrige ou refuse. Un agent ne fait jamais rien seul.",
   ],
@@ -250,7 +250,7 @@ export const ACCORDEON = {
     {
       titre: "Lecture seule",
       texte:
-        "Varelo lit vos logiciels de gestion, vos caisses, vos tableurs et vos dossiers sans jamais rien y écrire. Chaque source se branche avec l'accord de la DSI, avec la liste de ce qui est lu, et se débranche de la même façon.",
+        "Omega lit vos logiciels de gestion, vos caisses, vos tableurs et vos dossiers sans jamais rien y écrire. Chaque source se branche avec l'accord de la DSI, avec la liste de ce qui est lu, et se débranche de la même façon.",
       lien: { texte: "Où vivent vos données", href: DONNEES },
       ecran: E(
         "systemes-lecture-seule",

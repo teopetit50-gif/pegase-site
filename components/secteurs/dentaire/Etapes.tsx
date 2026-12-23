@@ -22,7 +22,7 @@ export default function Etapes() {
             <MotsApparition texte="De l'annulation au fauteuil occupé" depart={80} />
           </h2>
           <Apparition as="p" delai={450} className="max-w-md text-base text-tir-muted-foreground leading-relaxed">
-            Tiroma suit ce qui se passe entre deux rendez-vous, sans changer de logiciel et sans double saisie.
+            Omega suit ce qui se passe entre deux rendez-vous, sans changer de logiciel et sans double saisie.
           </Apparition>
         </GroupeApparition>
         <Apparition delai={150} className="mt-14 columns-1 gap-6 md:columns-2 lg:columns-4">

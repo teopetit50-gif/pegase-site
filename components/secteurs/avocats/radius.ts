@@ -21,10 +21,10 @@
 import { secteur } from "@/lib/secteurs";
 import { FORMULES, PIECES, POINT, SECRET } from "./textes";
 
-const TAMILA = secteur("avocats");
+const AVOCATS = secteur("avocats");
 
 export const AMORCES = {
-  pourquoi: "Pourquoi Tamila\u00a0?",
+  pourquoi: "Pourquoi Omega\u00a0?",
   secret: "Secret professionnel",
   fonctionnalites: "Vérification",
   rapport: "Rapport de cohérence",
@@ -35,13 +35,12 @@ export const AMORCES = {
   point: "Point du matin",
 } as const;
 
-/* « Pourquoi Tamila ? » — les deux phrases de lib/secteurs.ts (ligne
-   `avocats`), reprises telles quelles. */
+/* « Pourquoi Omega ? » : le titre vient de lib/secteurs.ts (ligne `avocats`) ;
+   le texte en est repris ici, au nom d'Omega (23/12/2026). */
 export const POURQUOI = {
-  titre: TAMILA?.texte ?? "Chaque fait renvoie à la pièce et à la page qui le fondent.",
+  titre: AVOCATS?.texte ?? "Chaque fait renvoie à la pièce et à la page qui le fondent.",
   texte:
-    TAMILA?.detail ??
-    "Tamila lit chaque pièce du dossier, y compris scannée ou manuscrite, et rattache chaque fait à la page qui le fonde.",
+    "Omega lit chaque pièce du dossier, y compris scannée ou manuscrite, et rattache chaque fait à la page qui le fonde. L'avocat reçoit une chronologie sourcée, les contradictions entre pièces et un bordereau rapproché des conclusions.",
   /* la troisième carte : les familles de pièces (PIECES) en une phrase */
   pieces: {
     titre: `${PIECES.avant} ${PIECES.mot}`,
@@ -55,7 +54,7 @@ export const FIL_ARRIVEES = {
   titre: "arrivées · exemple",
   messages: [
     { de: "Confrère", heure: "9:14", texte: "Conclusions adverses déposées, avec la pièce n° 12 au bordereau." },
-    { de: "Tamila", heure: "9:14", texte: "Rapprochée du dossier de faits\u00a0: la pièce n° 12 est citée, jamais communiquée. Sommation prête, page 7 des conclusions." },
+    { de: "Omega", heure: "9:14", texte: "Rapprochée du dossier de faits\u00a0: la pièce n° 12 est citée, jamais communiquée. Sommation prête, page 7 des conclusions." },
     { de: "Cabinet", heure: "9:20", texte: "Sommation à envoyer avant l'audience du 18." },
   ],
 };
@@ -90,7 +89,7 @@ export const PLAN = {
 /* Le rapport de cohérence (section « performance » du modèle) — un
    extrait d'exemple, puis la ligne du journal. */
 export const RAPPORT = {
-  titre: "Tamila · Rapport de cohérence",
+  titre: "Omega · Rapport de cohérence",
   etiquette: "Relevé",
   extrait:
     "Les conclusions adverses du 12 mars (p. 7) invoquent la pièce n° 12, qui ne figure à aucun bordereau communiqué. Le devis signé (pièce n° 4, p. 3) porte 12 000 €\u00a0; l'assignation (p. 2) retient 15 000 €. L'article L. 145-41 est cité dans sa version antérieure au 1er janvier 2024…",
@@ -140,9 +139,9 @@ export const OUTILS = {
   fil: {
     titre: "point-du-matin · exemple",
     messages: [
-      { de: "Tamila", heure: "7:00", texte: `${POINT.cartes[0].valeur}, ${POINT.cartes[1].valeur}, ${POINT.cartes[2].valeur} à corriger, ${POINT.cartes[3].valeur} de conformité.` },
-      { de: "Cabinet", heure: "7:12", texte: "quel acte pour le dossier Construction\u00a0?", mention: "@Tamila" },
-      { de: "Tamila", heure: "7:12", texte: `${POINT.cartes[0].lignes[0][1]}, échéance le ${POINT.cartes[0].lignes[0][2]} (${POINT.cartes[0].lignes[0][3]}), lue dans l'avis RPVA.` },
+      { de: "Omega", heure: "7:00", texte: `${POINT.cartes[0].valeur}, ${POINT.cartes[1].valeur}, ${POINT.cartes[2].valeur} à corriger, ${POINT.cartes[3].valeur} de conformité.` },
+      { de: "Cabinet", heure: "7:12", texte: "quel acte pour le dossier Construction\u00a0?", mention: "@Omega" },
+      { de: "Omega", heure: "7:12", texte: `${POINT.cartes[0].lignes[0][1]}, échéance le ${POINT.cartes[0].lignes[0][2]} (${POINT.cartes[0].lignes[0][3]}), lue dans l'avis RPVA.` },
     ],
   },
   demande: "Rapprocher la pièce n° 12 citée par le confrère du dossier de faits Copropriété.",

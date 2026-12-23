@@ -99,7 +99,7 @@ export default function Fonctionnement() {
             </h2>
             <div className="mt-16 grid gap-6 md:mt-32 lg:grid-cols-[auto_1fr]">
               <div className="sticky top-[108px] h-fit w-56 max-lg:hidden">
-                <div className="text-[#737373] text-sm">Lorani</div>
+                <div className="text-[#737373] text-sm">Omega</div>
                 <div className="-ml-4 mt-4 flex flex-col *:justify-start">
                   <button
                     type="button"
@@ -145,7 +145,7 @@ export default function Fonctionnement() {
                     <div className="md:pr-6 lg:pr-0">
                       <h3 className="text-[#737373] mb-6 text-sm font-medium">Permis et délais</h3>
                       <p className="text-[#737373] text-balance text-lg font-medium">
-                        <span className="text-[#0a0a0a]">Le permis part complet, et son calendrier est tenu.</span> Lorani vérifie les pièces du Cerfa, la cohérence entre planches et les règles chiffrées du PLU, puis suit la demande de pièces, les délais, l&apos;affichage et la purge des recours, jour après jour.
+                        <span className="text-[#0a0a0a]">Le permis part complet, et son calendrier est tenu.</span> Omega vérifie les pièces du Cerfa, la cohérence entre planches et les règles chiffrées du PLU, puis suit la demande de pièces, les délais, l&apos;affichage et la purge des recours, jour après jour.
                       </p>
                     </div>
                     <ul className="text-[#737373] mt-8 divide-y *:flex *:items-center *:gap-3 *:py-3">
@@ -456,7 +456,7 @@ export default function Fonctionnement() {
                             </div>
                           </div>
                           <div className="mt-4 flex items-center justify-between border-t pt-3">
-                            <span className="text-[#737373] text-xs">Lorani ne modifie rien</span>
+                            <span className="text-[#737373] text-xs">Omega ne modifie rien</span>
                             <span
                               data-slot="badge"
                               data-variant="success"
@@ -475,7 +475,7 @@ export default function Fonctionnement() {
                     <div className="md:pr-6 lg:pr-0">
                       <h3 className="text-[#737373] mb-6 text-sm font-medium">DCE et offres</h3>
                       <p className="text-[#737373] text-balance text-lg font-medium">
-                        <span className="text-[#0a0a0a]">Aucune planche n&apos;est lue seule.</span> Lorani croise les plans avec le CCTP et la DPGF, puis chaque offre reçue avec la DPGF, ligne par ligne&nbsp;: les incohérences et les postes non chiffrés ressortent avant l&apos;attribution.
+                        <span className="text-[#0a0a0a]">Aucune planche n&apos;est lue seule.</span> Omega croise les plans avec le CCTP et la DPGF, puis chaque offre reçue avec la DPGF, ligne par ligne&nbsp;: les incohérences et les postes non chiffrés ressortent avant l&apos;attribution.
                       </p>
                     </div>
                     <ul className="text-[#737373] mt-8 divide-y *:flex *:items-center *:gap-3 *:py-3">
@@ -670,7 +670,7 @@ export default function Fonctionnement() {
                       </div>
                       <div className="absolute inset-x-3 bottom-3 z-20 sm:inset-x-5 sm:bottom-5">
                         <div
-                          aria-label="Lorani lit chaque pièce dès sa réception"
+                          aria-label="Omega lit chaque pièce dès sa réception"
                           className="relative flex h-30 w-full items-center justify-center overflow-hidden px-5 sm:h-34"
                         >
                           <div
@@ -777,7 +777,7 @@ export default function Fonctionnement() {
                     <div className="md:pr-6 lg:pr-0">
                       <h3 className="text-[#737373] mb-6 text-sm font-medium">Situations et décisions</h3>
                       <p className="text-[#737373] text-balance text-lg font-medium">
-                        <span className="text-[#0a0a0a]">Chaque situation est contrôlée, chaque décision est datée.</span> Lorani compare la situation reçue au marché, à la précédente et au compte rendu de chantier, chiffre l&apos;écart, puis inscrit ce que vous décidez au journal de l&apos;opération.
+                        <span className="text-[#0a0a0a]">Chaque situation est contrôlée, chaque décision est datée.</span> Omega compare la situation reçue au marché, à la précédente et au compte rendu de chantier, chiffre l&apos;écart, puis inscrit ce que vous décidez au journal de l&apos;opération.
                       </p>
                     </div>
                     <ul className="text-[#737373] mt-8 divide-y *:flex *:items-center *:gap-3 *:py-3">
@@ -1078,7 +1078,7 @@ export default function Fonctionnement() {
                     <div className="md:pr-6 lg:pr-0">
                       <h3 className="text-[#737373] mb-6 text-sm font-medium">Visa des fiches techniques</h3>
                       <p className="text-[#737373] text-balance text-lg font-medium">
-                        <span className="text-[#0a0a0a]">Chaque fiche technique est confrontée au CCTP.</span> Lorani vérifie le classement au feu, l&apos;Avis Technique et les PV d&apos;essai de chaque document d&apos;exécution, puis prépare le bordereau de visa avec les observations en regard&nbsp;: visa sans observation (VSO), visa avec observations (VAO) ou refus.
+                        <span className="text-[#0a0a0a]">Chaque fiche technique est confrontée au CCTP.</span> Omega vérifie le classement au feu, l&apos;Avis Technique et les PV d&apos;essai de chaque document d&apos;exécution, puis prépare le bordereau de visa avec les observations en regard&nbsp;: visa sans observation (VSO), visa avec observations (VAO) ou refus.
                       </p>
                     </div>
                     <ul className="text-[#737373] mt-8 divide-y *:flex *:items-center *:gap-3 *:py-3">

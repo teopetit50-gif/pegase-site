@@ -154,7 +154,7 @@ export default function Heros() {
     "radial-gradient(ellipse 130% 100% at 50% 0%, #000 0%, #000 42%, rgba(0,0,0,0.55) 62%, transparent 78%)";
   return (
     <section
-      aria-label="Lorani, le contrôleur de dossier"
+      aria-label="Omega, le contrôleur de dossier"
       className="relative isolate min-h-[calc(100svh-64px)] w-full overflow-hidden sm:min-h-[calc(100svh-72px)]"
       style={{ backgroundColor: "var(--hero-10-background)" }}
     >

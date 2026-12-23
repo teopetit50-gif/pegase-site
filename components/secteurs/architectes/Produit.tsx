@@ -64,7 +64,7 @@ export default function Produit() {
                       src="/secteurs-architectes/ecrans/omega-controle.webp"
                       width={2880}
                       height={1400}
-                      alt="Le contrôle des pièces dans Lorani&nbsp;: le CCTP demande 160&nbsp;mm d'isolant, le DPGF en compte 140, et la correction est prête à valider."
+                      alt="Le contrôle des pièces dans Omega&nbsp;: le CCTP demande 160&nbsp;mm d'isolant, le DPGF en compte 140, et la correction est prête à valider."
                       sizes="(max-width: 768px) 100vw, 50vw"
                     />
                   </div>
@@ -79,7 +79,7 @@ export default function Produit() {
                       <span className="block text-[#737373]">ne se voit qu&apos;en les lisant ensemble.</span>
                     </h2>
                     <p className="mt-6 text-balance text-lg text-[#737373]">
-                      Lorani lit toutes les pièces de l&apos;opération, les unes contre les autres&nbsp;: planches, CCTP, DPGF, offres, fiches techniques, situations et PV. Du dépôt du permis à la réception, vous arbitrez sur un dossier vérifié, et chaque décision reste datée.
+                      Omega lit toutes les pièces de l&apos;opération, les unes contre les autres&nbsp;: planches, CCTP, DPGF, offres, fiches techniques, situations et PV. Du dépôt du permis à la réception, vous arbitrez sur un dossier vérifié, et chaque décision reste datée.
                     </p>
                     <div className="mt-8">
                       <StarButton href={CONTACT.audit}>Réserver un audit</StarButton>
@@ -118,7 +118,7 @@ export default function Produit() {
                   <span className="text-[14px] tabular-nums text-[#0a0a0a]/25">01</span>
                   <h3 className="mt-2 text-[18px] font-medium tracking-tight text-[#0a0a0a]">Chaque pièce est croisée avec les autres</h3>
                   <p className="mt-1.5 text-[14px] leading-relaxed text-[#0a0a0a]/45">
-                    Lorani relit ensemble les plans, les coupes, les façades, le CCTP, la DPGF, les offres et les fiches techniques. Une cote modifiée à un endroit est retrouvée partout où elle apparaît.
+                    Omega relit ensemble les plans, les coupes, les façades, le CCTP, la DPGF, les offres et les fiches techniques. Une cote modifiée à un endroit est retrouvée partout où elle apparaît.
                   </p>
                 </div>
               </div>
@@ -211,7 +211,7 @@ export default function Produit() {
                     L&apos;architecte décide, et la décision reste
                   </h3>
                   <p className="mt-1.5 text-[14px] leading-relaxed text-[#0a0a0a]/45">
-                    Lorani ne modifie aucun fichier&nbsp;: il remet une liste de points à arbitrer, chacun avec la pièce et la page. Ce que vous en décidez est daté et versé au journal de l&apos;opération.
+                    Omega ne modifie aucun fichier&nbsp;: il remet une liste de points à arbitrer, chacun avec la pièce et la page. Ce que vous en décidez est daté et versé au journal de l&apos;opération.
                   </p>
                 </div>
               </div>

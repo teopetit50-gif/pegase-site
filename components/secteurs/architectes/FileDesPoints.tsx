@@ -54,13 +54,13 @@ const FONCTIONS = [
     icone: FileSearch,
     titre: "Chaque type de pièce a sa lecture",
     resume:
-      "Un plan, une DPGF et une fiche technique ne se contrôlent pas de la même façon\u00a0: Lorani applique à chacun sa propre lecture.",
+      "Un plan, une DPGF et une fiche technique ne se contrôlent pas de la même façon\u00a0: Omega applique à chacun sa propre lecture.",
   },
   {
     valeur: "situations",
     icone: ReceiptText,
     titre: "Les situations sont suivies",
-    resume: "Lorani compare chaque situation reçue au marché et à la précédente, puis chiffre l'écart.",
+    resume: "Omega compare chaque situation reçue au marché et à la précédente, puis chiffre l'écart.",
   },
   {
     valeur: "alertes",
@@ -74,7 +74,7 @@ const FONCTIONS = [
     icone: MessageSquareText,
     titre: "Une question suivie jusqu'à la réponse",
     resume:
-      "Chaque point part en question à l'entreprise ou au BET, avec l'extrait joint. Lorani suit ensuite la réponse, et la question qui attend depuis huit jours remonte le matin.",
+      "Chaque point part en question à l'entreprise ou au BET, avec l'extrait joint. Omega suit ensuite la réponse, et la question qui attend depuis huit jours remonte le matin.",
   },
 ] as const;
 
@@ -288,7 +288,7 @@ export default function FileDesPoints() {
   const Panneau = PANNEAUX[actif];
   return (
     <div className="relative mt-8 md:mt-16 lg:grid lg:grid-cols-[minmax(0,20rem)_1fr] lg:gap-12">
-      <div role="tablist" aria-orientation="vertical" aria-label="Fonctions de Lorani" className="flex w-full flex-col gap-1">
+      <div role="tablist" aria-orientation="vertical" aria-label="Fonctions d'Omega" className="flex w-full flex-col gap-1">
         {FONCTIONS.map((f, i) => {
           const choisi = f.valeur === actif;
           return (

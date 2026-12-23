@@ -79,9 +79,9 @@ import SeCombine from "@/components/secteurs/SeCombine";
    notre périmètre.
    ══════════════════════════════════════════════════════════════════════ */
 
-const TITRE = "Lorani · le dossier de l'architecte vérifié, du permis à la réception";
+const TITRE = "Agences d'architecture\u00a0: le dossier vérifié, du permis à la réception";
 const DESCRIPTION =
-  "Lorani lit toutes les pièces d'une opération, planches, CCTP, DPGF, offres, fiches techniques et situations, et relève chaque incohérence avec la page, la valeur lue et la correction proposée, du dépôt du permis à la réception. Conçu par Omega pour les agences d'architecture.";
+  "Pour les agences d'architecture, Omega lit toutes les pièces d'une opération, planches, CCTP, DPGF, offres, fiches techniques et situations, et relève chaque incohérence avec la page, la valeur lue et la correction proposée, du dépôt du permis à la réception.";
 
 export const metadata: Metadata = {
   title: titreSite(TITRE),

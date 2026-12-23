@@ -23,7 +23,7 @@ const DUREE = 16000;
 const CAPTURES = [
   { src: "/secteurs-dentaire/ecrans/omega-matin.webp", alt: "Le point du matin\u00a0: trois décisions, les fauteuils du jour et ce qui a été préparé avant l'arrivée de l'équipe." },
   { src: "/secteurs-dentaire/ecrans/omega-creneaux.webp", alt: "Un créneau libéré ce matin, avec les trois patients à appeler, dans l'ordre, et le message prêt à relire." },
-  { src: "/secteurs-dentaire/ecrans/omega-fauteuils.webp", alt: "La journée des trois fauteuils, heure par heure, avec deux soins que Tiroma propose de déplacer." },
+  { src: "/secteurs-dentaire/ecrans/omega-fauteuils.webp", alt: "La journée des trois fauteuils, heure par heure, avec deux soins qu'Omega propose de déplacer." },
   { src: "/secteurs-dentaire/ecrans/omega-plans.webp", alt: "Les plans de traitement signés sans rendez-vous, du plus ancien au plus récent, avec leur montant et le créneau trouvé." },
 ];
 function PanneauCapture({ src, alt }: { src: string; alt: string }) {
@@ -81,7 +81,7 @@ export default function Onglets() {
             <MotsApparition texte="Votre cabinet tient sur une seule page" depart={80} />
           </h2>
           <Apparition as="p" delai={450} className="max-w-md text-base text-tir-muted-foreground leading-relaxed">
-            Décrivez une annulation&nbsp;: voici le point du matin que Tiroma préparerait
+            Décrivez une annulation&nbsp;: voici le point du matin qu&apos;Omega préparerait
           </Apparition>
         </GroupeApparition>
         <Apparition delai={150}>
@@ -110,7 +110,7 @@ export default function Onglets() {
           </div>
         </Apparition>
         <div className="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
-          {["Lecture seule", "Tiroma lit votre logiciel sans jamais y écrire.", "Accès journalisés, droits par rôle, vos données restent les vôtres."].map((t) => (
+          {["Lecture seule", "Omega lit votre logiciel sans jamais y écrire.", "Accès journalisés, droits par rôle, vos données restent les vôtres."].map((t) => (
             <div key={t} className="flex items-center gap-2 text-tir-muted-foreground text-sm">
               <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-tir-foreground">
                 <svg aria-hidden="true" className="size-2.5 text-white" viewBox="0 0 12 12" fill="none">

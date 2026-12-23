@@ -14,9 +14,10 @@
 
 import type { CSSProperties } from "react";
 
+/* 23/12/2026, Teo : la page parle d'Omega, elle porte donc son signe. */
 const SIGNE: CSSProperties = {
-  WebkitMaskImage: "url(/logos/tiroma-mark.png)",
-  maskImage: "url(/logos/tiroma-mark.png)",
+  WebkitMaskImage: "url(/logo-pegase.png)",
+  maskImage: "url(/logo-pegase.png)",
   WebkitMaskSize: "contain",
   maskSize: "contain",
   WebkitMaskRepeat: "no-repeat",

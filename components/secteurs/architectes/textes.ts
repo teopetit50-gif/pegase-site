@@ -35,7 +35,7 @@ export const HERO = {
   cercle: ["Le dossier vérifié", "Agences d'architecture", "Permis · DCE · Chantier · Réception"],
   titre: "Chaque pièce de l'opération, vérifiée du permis à la réception",
   texte:
-    "Lorani lit toutes les pièces de l'opération, planches, CCTP, DPGF, offres, fiches techniques, situations et PV, et les croise entre elles et avec les règles françaises. Vous recevez chaque incohérence avec la page, la valeur lue et la correction proposée, et chaque visa, chaque décision reste datée dans un journal opposable.",
+    "Omega lit toutes les pièces de l'opération, planches, CCTP, DPGF, offres, fiches techniques, situations et PV, et les croise entre elles et avec les règles françaises. Vous recevez chaque incohérence avec la page, la valeur lue et la correction proposée, et chaque visa, chaque décision reste datée dans un journal opposable.",
   garanties: ["Sans BIM", "Vos PDF, même scannés", "Une preuve par point", "Hébergé à Paris"],
   audit: "Réserver un audit",
   demo: "Voir la démo",
@@ -43,7 +43,7 @@ export const HERO = {
 export const COMPTEURS = {
   titre: "Toutes les pièces de l'opération",
   sous: "sont lues et croisées.",
-  bouton: "Voir Lorani en action",
+  bouton: "Voir Omega en action",
   valeurs: [
     { value: "5", label: "Phases, du dépôt du permis à la réception", filled: true, order: "" },
     { value: "1", label: "Preuve pour chaque point relevé", filled: false, order: "" },
@@ -52,7 +52,7 @@ export const COMPTEURS = {
   ],
 };
 export const APPEL = {
-  titre: "Jugez Lorani sur un permis déjà instruit ou un DCE déjà attribué",
+  titre: "Jugez Omega sur un permis déjà instruit ou un DCE déjà attribué",
   audit: "Réserver un audit",
   formules: "Voir les formules",
   glyphes: [

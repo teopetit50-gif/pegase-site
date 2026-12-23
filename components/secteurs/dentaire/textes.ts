@@ -112,7 +112,7 @@ export const ECRANS: Ecran[] = [
     id: "fauteuils",
     badge: "En direct",
     titre: "Charge des fauteuils",
-    texte: "Tiroma montre quel fauteuil tourne à vide aujourd'hui et quels soins déplacer.",
+    texte: "Omega montre quel fauteuil tourne à vide aujourd'hui et quels soins déplacer.",
     src: `${ECRANS_DOSSIER}/fauteuils.png`,
   },
   {
@@ -126,17 +126,17 @@ export const ECRANS: Ecran[] = [
     id: "avant",
     badge: "À J-2",
     titre: "Avant les rendez-vous",
-    texte: "Deux jours avant, Tiroma vérifie le retour du laboratoire, l'implant en stock et l'accord de la mutuelle.",
+    texte: "Deux jours avant, Omega vérifie le retour du laboratoire, l'implant en stock et l'accord de la mutuelle.",
     src: `${ECRANS_DOSSIER}/avant.png`,
   },
 ];
 
 /* Les onglets empilés de « Votre cabinet, lu en une page ». */
 export const ONGLETS_ECRANS: { titre: string; valeur: string; src: string; legende: string }[] = [
-  { titre: "Point du matin", valeur: "point", src: ECRANS[0].src, legende: "Tiroma · point du matin" },
-  { titre: "Créneaux", valeur: "creneaux", src: ECRANS[1].src, legende: "Tiroma · créneaux à sauver" },
-  { titre: "Fauteuils", valeur: "fauteuils", src: ECRANS[2].src, legende: "Tiroma · charge des fauteuils" },
-  { titre: "Plans", valeur: "plans", src: ECRANS[3].src, legende: "Tiroma · plans sans rendez-vous" },
+  { titre: "Point du matin", valeur: "point", src: ECRANS[0].src, legende: "Omega · point du matin" },
+  { titre: "Créneaux", valeur: "creneaux", src: ECRANS[1].src, legende: "Omega · créneaux à sauver" },
+  { titre: "Fauteuils", valeur: "fauteuils", src: ECRANS[2].src, legende: "Omega · charge des fauteuils" },
+  { titre: "Plans", valeur: "plans", src: ECRANS[3].src, legende: "Omega · plans sans rendez-vous" },
 ];
 
 /* ── « De l'annulation au fauteuil occupé » (`mj`) ──────────────────── */
@@ -146,17 +146,17 @@ export const ETAPES = [
   {
     titre: "La demande arrive, le rappel part",
     texte:
-      "Un patient demande un rendez-vous le dimanche soir, un autre n'a pas été revu depuis quatorze mois. Tiroma lit les demandes, l'intervalle de contrôle et la liste d'attente, et chaque patient entre dans l'agenda avec le créneau qui convient à son soin\u00a0: la durée, le fauteuil, le praticien.",
+      "Un patient demande un rendez-vous le dimanche soir, un autre n'a pas été revu depuis quatorze mois. Omega lit les demandes, l'intervalle de contrôle et la liste d'attente, et chaque patient entre dans l'agenda avec le créneau qui convient à son soin\u00a0: la durée, le fauteuil, le praticien.",
   },
   {
-    titre: "Tiroma lit l'agenda et les plans",
+    titre: "Omega lit l'agenda et les plans",
     texte:
-      "Tout au long de la journée, Tiroma lit l'agenda, les plans, les devis, les travaux confiés au laboratoire et les réponses des mutuelles. Une annulation saisie à 8 h remonte dans les minutes qui suivent, en lecture seule.",
+      "Tout au long de la journée, Omega lit l'agenda, les plans, les devis, les travaux confiés au laboratoire et les réponses des mutuelles. Une annulation saisie à 8 h remonte dans les minutes qui suivent, en lecture seule.",
   },
   {
     titre: "Le créneau libéré est repris",
     texte:
-      "Quand un patient annule la veille, Tiroma indique qui peut prendre sa place\u00a0: d'abord un patient dont le plan est accepté, puis la liste d'attente, puis un contrôle dû. L'assistante n'a plus qu'à appeler, et le fauteuil reste occupé.",
+      "Quand un patient annule la veille, Omega indique qui peut prendre sa place\u00a0: d'abord un patient dont le plan est accepté, puis la liste d'attente, puis un contrôle dû. L'assistante n'a plus qu'à appeler, et le fauteuil reste occupé.",
   },
   {
     titre: "Le plan signé va jusqu'à sa dernière séance",
@@ -166,7 +166,7 @@ export const ETAPES = [
   {
     titre: "Chaque fauteuil reste occupé",
     texte:
-      "Tiroma repère le fauteuil sans assistante, la demi-journée vide et la séance longue mal placée. La charge se lit par fauteuil, jamais par personne, et seul le titulaire la voit.",
+      "Omega repère le fauteuil sans assistante, la demi-journée vide et la séance longue mal placée. La charge se lit par fauteuil, jamais par personne, et seul le titulaire la voit.",
   },
 ];
 
@@ -194,7 +194,7 @@ export const AVEC_TIROMA = [
    `false` = tiret, sinon le texte. ───────────────────────────────────── */
 
 export type Case = boolean | string;
-export const COMPARATIF_COLONNES = ["Tiroma", "Logiciel de cabinet", "Agenda en ligne", "Assistante seule"];
+export const COMPARATIF_COLONNES = ["Omega", "Logiciel de cabinet", "Agenda en ligne", "Assistante seule"];
 export const COMPARATIF: { critere: string; cases: [Case, Case, Case, Case] }[] = [
   { critere: "Demande de rendez-vous placée sur un créneau compatible avec le soin", cases: [true, false, "Premier créneau libre", "Au téléphone"] },
   { critere: "Créneau libéré proposé à un patient précis", cases: [true, false, "Premier qui appelle", "De mémoire"] },
@@ -219,7 +219,7 @@ export const CABINETS = [
     Icone: Stethoscope,
     titre: "Cabinet de 2 à 3 fauteuils",
     texte:
-      "Le titulaire soigne toute la journée. Chaque matin, Tiroma prépare ce qu'il n'a pas le temps de regarder\u00a0: les créneaux vides, les plans signés sans rendez-vous et les contrôles dus.",
+      "Le titulaire soigne toute la journée. Chaque matin, Omega prépare ce qu'il n'a pas le temps de regarder\u00a0: les créneaux vides, les plans signés sans rendez-vous et les contrôles dus.",
     points: [
       "Demandes et contrôles dus placés sur le bon créneau",
       "Créneaux libérés avec leurs patients",
@@ -236,7 +236,7 @@ export const CABINETS = [
     Icone: Users,
     titre: "Cabinet de groupe",
     texte:
-      "Avec plusieurs praticiens et plusieurs assistantes, l'agenda change toute la journée. Tiroma indique quel fauteuil tourne à vide et quels soins déplacer.",
+      "Avec plusieurs praticiens et plusieurs assistantes, l'agenda change toute la journée. Omega indique quel fauteuil tourne à vide et quels soins déplacer.",
     points: [
       "Charge par fauteuil et par demi-journée",
       "Assistante absente\u00a0: soins à basculer",
@@ -505,50 +505,50 @@ export const FORMULES: Formule[] = [
 export const QUESTIONS = [
   {
     q: "Faut-il changer de logiciel de cabinet\u00a0?",
-    r: "Non. Tiroma se branche sur le logiciel que vous utilisez déjà et le lit, sans y écrire. Vos assistantes continuent de travailler comme aujourd'hui\u00a0; seul le point du matin s'ajoute.",
+    r: "Non. Omega se branche sur le logiciel que vous utilisez déjà et le lit, sans y écrire. Vos assistantes continuent de travailler comme aujourd'hui\u00a0; seul le point du matin s'ajoute.",
   },
   {
-    q: "Que fait Tiroma des données des patients\u00a0?",
+    q: "Que fait Omega des données des patients\u00a0?",
     r: "Il les lit pour préparer le point du matin, rien de plus. Les accès sont journalisés, les droits se donnent par rôle, et vous pouvez tout exporter ou tout effacer à tout moment. Les conditions d'hébergement sont écrites dans le contrat.",
   },
   {
     q: "Qui appelle les patients\u00a0?",
-    r: "Votre assistante. Tiroma dit qui appeler en premier et pourquoi\u00a0; il ne contacte un patient qu'avec un message que vous avez validé.",
+    r: "Votre assistante. Omega dit qui appeler en premier et pourquoi\u00a0; il ne contacte un patient qu'avec un message que vous avez validé.",
   },
   {
-    q: "Comment Tiroma choisit-il le patient pour un créneau\u00a0?",
+    q: "Comment Omega choisit-il le patient pour un créneau\u00a0?",
     r: "Avec les règles de votre cabinet, fixées ensemble au départ\u00a0: par défaut, un plan de traitement accepté passe avant la liste d'attente, qui passe avant un contrôle dû. La durée du soin et les préférences connues du patient sont prises en compte.",
   },
   {
     q: "Et si la prothèse n'est pas revenue du laboratoire\u00a0?",
-    r: "Tiroma rapproche chaque travail confié au laboratoire de sa date de pose. S'il n'est pas revenu deux jours avant, l'assistante le sait le matin même\u00a0: elle relance le laboratoire ou décale la pose, et le créneau libéré est proposé à un autre patient.",
+    r: "Omega rapproche chaque travail confié au laboratoire de sa date de pose. S'il n'est pas revenu deux jours avant, l'assistante le sait le matin même\u00a0: elle relance le laboratoire ou décale la pose, et le créneau libéré est proposé à un autre patient.",
   },
   {
-    q: "Tiroma suit-il les accords des mutuelles\u00a0?",
-    r: "Oui. Quand la mutuelle a donné son accord, Tiroma vérifie qu'un rendez-vous a suivi. Il signale aussi le devis qui arrive à échéance, avant qu'il faille le refaire et redemander l'accord.",
+    q: "Omega suit-il les accords des mutuelles\u00a0?",
+    r: "Oui. Quand la mutuelle a donné son accord, Omega vérifie qu'un rendez-vous a suivi. Il signale aussi le devis qui arrive à échéance, avant qu'il faille le refaire et redemander l'accord.",
   },
   {
     q: "Une annulation du matin attend-elle le lendemain\u00a0?",
-    r: "Non. Tiroma lit l'agenda tout au long de la journée\u00a0: une annulation saisie à 8 h remonte avec les patients qui peuvent la reprendre dans les minutes qui suivent, sans attendre le point du lendemain.",
+    r: "Non. Omega lit l'agenda tout au long de la journée\u00a0: une annulation saisie à 8 h remonte avec les patients qui peuvent la reprendre dans les minutes qui suivent, sans attendre le point du lendemain.",
   },
   {
-    q: "Tiroma suit-il l'orthodontie et les implants\u00a0?",
-    r: "Tiroma signale l'accord de l'Assurance maladie dont le traitement n'a pas commencé, alors que l'accord ne vaut que six mois, et le semestre suivant qui n'a pas été posé. Pour chaque chirurgie de la semaine, il vérifie que l'implant prévu est en stock, dans la bonne référence.",
+    q: "Omega suit-il l'orthodontie et les implants\u00a0?",
+    r: "Omega signale l'accord de l'Assurance maladie dont le traitement n'a pas commencé, alors que l'accord ne vaut que six mois, et le semestre suivant qui n'a pas été posé. Pour chaque chirurgie de la semaine, il vérifie que l'implant prévu est en stock, dans la bonne référence.",
   },
   {
-    q: "Tiroma remplace-t-il Doctolib ou mon agenda en ligne\u00a0?",
-    r: "Non. Tiroma lit les demandes et les rendez-vous là où ils arrivent, et place chaque demande sur un créneau compatible avec le soin\u00a0: la durée, le fauteuil, le praticien, le matériel. Il ne prend pas le rendez-vous à votre place.",
+    q: "Omega remplace-t-il Doctolib ou mon agenda en ligne\u00a0?",
+    r: "Non. Omega lit les demandes et les rendez-vous là où ils arrivent, et place chaque demande sur un créneau compatible avec le soin\u00a0: la durée, le fauteuil, le praticien, le matériel. Il ne prend pas le rendez-vous à votre place.",
   },
   {
-    q: "Que suit Tiroma après la première séance\u00a0?",
+    q: "Que suit Omega après la première séance\u00a0?",
     r: "Tout le plan, jusqu'au bout\u00a0: les séances restantes, l'accord de la mutuelle, le reste à charge et les règlements reçus et dus. Un plan qui s'interrompt remonte avec sa dernière séance honorée et ce qui manque pour le reprendre.",
   },
   {
-    q: "Combien coûte Tiroma\u00a0?",
+    q: "Combien coûte Omega\u00a0?",
     r: "Le prix dépend du nombre de fauteuils et de sites. Il se fixe à l'audit, en une demi-heure, avant tout engagement.",
   },
   {
-    q: "Tiroma évalue-t-il le travail de l'équipe\u00a0?",
+    q: "Omega évalue-t-il le travail de l'équipe\u00a0?",
     r: "Non. La charge se lit par fauteuil et par demi-journée, jamais par personne, et la vue « charge des fauteuils » est réservée au titulaire.",
   },
 ];
