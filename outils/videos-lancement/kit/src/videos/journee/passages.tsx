@@ -8,6 +8,11 @@ import { borne, C, Cadre, Coins, melange, TITRE, useT, va, vue } from "../recit/
  */
 export const F = { dit: 0, croyez: 90, ecrivez: 135, heure: 190, ecrit: 250, faux: 318, huit: 358, existe: 412, pas: 460, fenetre: 508, menu: 568, sept: 616, rien: 672, raconte: 742, devenu: 790, nom: 870, appel: 932, fin: 1024 };
 
+/** Un cadrage par son centre : le point (cx, cy) de la feuille au milieu de l'écran, à l'échelle `s`. Tailles : REGLES § 0, « Pas trop près ». */
+export const centre = (cx: number, cy: number, s: number): Cadre => ({ x: cx - 640 / s, y: cy - 360 / s, s });
+/** L'échelle d'une vue, l'abscisse de la feuille qui se trouve sous le point `x` de l'écran. */
+export const sous = (c: Cadre, x: number) => c.x + x / c.s;
+
 /** Un trajet vif, de 0 à 1 : `glisse` (REGLES § 5.3), ramené à `duree` images. */
 export const file = (t: number, de: number, duree = 21) => glisse((t - de) * (21 / duree), 0);
 /** Une arrivée : 1 au départ, 0 une fois posé. Le gros du chemin en cinq images. */
@@ -22,10 +27,13 @@ export const camera = (t: number, debut: Cadre, K: [number, number, Cadre][]): V
 /** Des mots qui montent un à un de sous la ligne, orange puis noirs, et repartent par le haut. `garde` : les premiers mots, déjà là, qui restent. */
 export const Phrase: React.FC<{ x: number; y: number; t: number; texte: string; de: number; a?: number; pas?: number; garde?: number; reste?: number; ox?: string }> = ({ x, y, t: c, texte, de, a = 1e9, pas = 2.2, garde = 0, reste = 0, ox = "0" }) => {
   const t = useT(); if (t < de - 0.01 || t > a + 14) return null; let n = -1;
-  return <div style={{ position: "absolute", left: x, top: y, transform: `translateX(${ox})`, fontSize: c, ...TITRE }}>{texte.split("\n").map((l, k) => <div key={k} style={{ clipPath: "inset(-.06em -.2em -.14em)" }}>{l.split(" ").map((m, j) => { n++;
+  return <div style={{ position: "absolute", left: x, top: y, transform: `translateX(${ox})`, fontSize: c, ...TITRE }}>{texte.split("\n").map((l, k) => <div key={k} style={{ clipPath: "inset(.05em -.2em -.1em)" }}>{l.split(" ").map((m, j) => { n++;
     const la = n < garde, d = de + (n - garde) * pas, e = la ? 0 : pose(t, d), s = n < reste ? 0 : part(t, a + (n - reste) * 1.1), vu = la || t >= d;
     return <span key={j}>{j ? " " : ""}<span style={{ display: "inline-block", transform: `translateY(${e * 1.3 - s * 1.3}em)`, opacity: vu && s < 1 ? 1 : 0, color: la ? C.encre : melange(C.orange, C.encre, (t - d - 5) / 7) }}>{m}</span></span>; })}</div>)}</div>;
 };
+
+/** Le trait qui relie : il se trace, puis sa queue rattrape sa tête. Rien ne reste accroché au bord de l'image. */
+export const Fil: React.FC<{ d: string; de: number; duree: number; s: number; fuit?: number; vite?: number }> = ({ d, de, duree, s, fuit = 1e9, vite = 14 }) => { const t = useT(), b = va(t, de, duree), a = va(t, fuit, vite); return b <= 0 || a >= 1 ? null : <svg width={10} height={10} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}><path d={d} fill="none" stroke={C.encre} strokeWidth={1.15 / s} pathLength={1} strokeDasharray={`0 ${a} ${Math.max(0, b - a)} 2`} /></svg>; };
 
 /* ── La plaque pêche qui claque ── */
 export const Claque: React.FC<{ x: number; y: number; t: number; texte: string; de: number; a: number }> = ({ x, y, t: c, texte, de, a }) => {
