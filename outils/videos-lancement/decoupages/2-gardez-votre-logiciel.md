@@ -48,10 +48,11 @@ L'ouverture et la chute, lues l'une après l'autre : « Ce logiciel a quatorze a
 ## La mise en scène
 
 - Un seul décor. Trois vues : large, la ligne du logiciel, la fenêtre d'Omega. Entre deux trajets, la caméra ne bouge pas.
-- La fenêtre du logiciel revient trois fois exactement à la même place : c'est ce que l'exemple `acote` apprend.
+- Dans toutes les vues larges, du début à la fin, le logiciel est exactement à la même place : c'est ce que l'exemple `acote` apprend.
 - La fenêtre d'Omega est celle de la page d'accueil, photographiée dans huit états (`outils/ecrans.cjs`, fonction `saisie`). Trois textes y sont posés pour l'histoire : le titre d'attente « En attente d'une facture », la phrase « Lu dans la pièce jointe du courriel de Papeteries Dumas. », et la ligne « Montant TTC » à la place de « Confiance ».
 - Dessinés : le logiciel d'Alice, la commande, le courriel, l'onglet.
 - « Quatorze ans » se vérifie à l'image : en bas à droite du logiciel, « Version 4.2 - 2012 ».
+- Compression : une seule passe depuis les images, au réglage de `REGLES.md`, plus une image clé forcée au début de chaque mouvement (`-force_key_frames`, `scenecut=0`, `keyint=900`). Sans elles, une image clé tombe au milieu d'un plan posé et l'écran bat : le pire écart de `battement.py` passe de 49 à 19, la médiane de 10 à 4.
 - Le code : `kit/src/videos/garder/`. Les plans posés : `outils/repos-garder.json`. Le son : `outils/son-garder.json`.
 
 ## D'où vient chaque fait
