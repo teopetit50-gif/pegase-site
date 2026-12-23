@@ -2,7 +2,7 @@
    Ce script ouvre la page d'accueil servie en local, ne garde que ses fenêtres, y pose les textes de l'histoire,
    et en fait des images très nettes, fond transparent, avec la place de chaque morceau.
 
-   node ecrans.cjs http://localhost:3977 ../kit/public/ecrans [fiche facture groupe demande paiements tresorerie mois]
+   node ecrans.cjs http://localhost:3977 ../kit/public/ecrans [fiche facture saisie groupe demande paiements tresorerie mois]
 
    Le site : un second dossier de travail, où rien n'est modifié.
      git worktree add --detach <dossier> origin/main ; cd <dossier> ; npm ci      (attendre la fin avant la suite)
@@ -51,6 +51,34 @@ const FAIT = {
     await prend(p, "facture-bouton", ".platform-passport button", A); await prend(p, "facture-case", `${N} .group:nth-child(1) span[aria-hidden]`, A);
     for (let k = 3; k <= 6; k++) boites["facture-c" + k] = await p.evaluate(([s, i, c]) => { const a = document.querySelectorAll(s + " .group")[i].querySelector("span[aria-hidden]").getBoundingClientRect(), b = document.querySelector(c).getBoundingClientRect(); return { x: a.x - b.x, y: a.y - b.y, l: a.width, h: a.height }; }, [N, k - 1, A]);
   },
+  /** La même facture, pour le film « Gardez votre logiciel » : l'attente, la lecture, la comparaison, l'accord demandé, puis les étapes qui se cochent.
+      Tant que l'accord n'est pas demandé, la troisième étape est fermée comme les autres. La ligne « Confiance » porte le montant. */
+  async saisie(nav) {
+    const p = await ouvre(nav, 3), A = ".platform-onboarding", E = "\u00a0"; await isole(p, A);
+    await p.addStyleTag({ content: ".platform-onboarding>.platform-app{-webkit-mask-image:none!important;mask-image:none!important} .sx-onboarding-checklist .group div.shrink-0{height:26px} [data-parti]{display:none!important}" });
+    await p.evaluate((e) => {
+      const N = document.querySelector(".sx-onboarding-checklist"), G = [...N.querySelectorAll(".group")], O = document.querySelector(".platform-passport"), c = (g) => g.querySelector("span[aria-hidden]"), B = (x) => [...document.querySelectorAll(".platform-onboarding button")].filter((b) => b.textContent.trim() === x);
+      const cadre = document.querySelector(".platform-onboarding"), haut = O.getBoundingClientRect().top - cadre.getBoundingClientRect().top; for (const e of [cadre, cadre.querySelector(".platform-app")]) Object.assign(e.style, { height: e.getBoundingClientRect().height + "px" });
+      const fixe = document.createElement("style"); fixe.textContent = `.platform-passport{top:${haut}px!important;bottom:auto!important;transform:none!important}`; document.head.append(fixe); if (Math.abs(O.getBoundingClientRect().top - cadre.getBoundingClientRect().top - haut) > 0.6) O.style.setProperty("top", 2 * haut - (O.getBoundingClientRect().top - cadre.getBoundingClientRect().top) + "px", "important");
+      const fermee = G[4].cloneNode(true); fermee.querySelector("h4").textContent = "Contrôler le fournisseur"; G[2].before(fermee); const vide = [c(G[3]).className, c(G[3]).innerHTML], plein = [c(G[0]).className, c(G[0]).innerHTML];
+      const dl = O.querySelectorAll("dl>div"), der = dl[dl.length - 1]; der.querySelector("dt").textContent = "Montant TTC"; der.querySelector("dd").textContent = `1${e}284,00${e}€`;
+      const titre = [...N.querySelector("h3").childNodes].find((n) => n.nodeType === 3), sous = O.querySelector("p"), dit = sous.textContent, bouton = O.querySelector("button"), larg = bouton.getBoundingClientRect().width;
+      const r = N.querySelectorAll("svg.-rotate-90 circle"), arc = r[r.length - 1], bord = G[3].className;
+      window.__etat = (n, { ouverte, extrait, lu, fini, nom }) => {
+        titre.textContent = nom; [G[0], G[1], G[2], G[3], G[4], G[5]].forEach((g, k) => { const [cl, h] = k < n ? plein : vide; c(g).className = cl; c(g).innerHTML = h; });
+        N.querySelectorAll(".text-muted-foreground span.font-medium")[0].textContent = String(n); arc.style.strokeDashoffset = String(100 * (1 - n / 6)); arc.style.opacity = n ? "" : "0";
+        fermee.toggleAttribute("data-parti", !!ouverte); G[2].toggleAttribute("data-parti", !ouverte); G[3].className = ouverte ? bord : fermee.className; O.toggleAttribute("data-parti", !extrait); bouton.toggleAttribute("data-parti", !ouverte); sous.textContent = lu ? "Lu dans la pièce jointe du courriel de Papeteries Dumas." : dit;
+        if (fini) for (const b of B("Confirmer le contrôle")) { b.style.width = b.getBoundingClientRect().width + "px"; b.lastChild.textContent = "Contrôle confirmé"; }
+      };
+    }, E);
+    const D = "Facture Papeteries Dumas", L = [[0, { nom: "En attente d'une facture" }], [1, { nom: D, extrait: 1, lu: 1 }], [2, { nom: D, extrait: 1 }], [2, { nom: D, extrait: 1, ouverte: 1 }], ...[3, 4, 5, 6].map((n) => [n, { nom: D, extrait: 1, ouverte: 1, fini: 1 }])];
+    for (const [k, [n, o]] of L.entries()) {
+      await p.evaluate(([a, b]) => window.__etat(a, b), [n, o]); await prend(p, "saisie-" + k, A);
+      if (k === 1 || k === 3) Object.assign(boites, await p.evaluate(([c, q]) => { const f = document.querySelector(c).getBoundingClientRect(), R = {}, m = (n, e) => { const a = e.getBoundingClientRect(); R[`saisie-${n}`] = { x: a.x - f.x, y: a.y - f.y, l: a.width, h: a.height }; }, N = document.querySelector(".sx-onboarding-checklist"), G = [...N.querySelectorAll(".group")].filter((g) => !g.hasAttribute("data-parti"));
+        if (q === 1) { document.querySelectorAll(".platform-passport dd").forEach((e, j) => m("v" + (j + 1), e)); m("extrait", document.querySelector(".platform-passport")); m("titre", N.querySelector("h3")); m("compte", N.querySelector(".text-muted-foreground")); m("arc", N.querySelector("svg.-rotate-90")); G.forEach((g, j) => { m("r" + (j + 1), g); m("c" + (j + 1), g.querySelector("span[aria-hidden]")); }); }
+        else { G.forEach((g, j) => m("o" + (j + 1), g)); m("bloc", G[2].querySelector(".onboarding-verification-panel")); m("bouton", G[2].querySelector("button")); m("extrait2", document.querySelector(".platform-passport")); } return R; }, [A, k]));
+    }
+  },
   /** La fenêtre du groupe : une société, une autre, puis toutes. */
   async groupe(nav) {
     const p = await ouvre(nav, 3), A = ".sb-app"; await SCI(p); await isole(p, A);
@@ -96,5 +124,5 @@ const FAIT = {
   fs.mkdirSync(SORTIE, { recursive: true }); const nav = await chromium.launch(), L = VEUT.length ? VEUT : Object.keys(FAIT), t0 = Date.now(); let rate = 0;
   await Promise.all([0, 1, 2].map(async (k) => { for (let i = k; i < L.length; i += 3) { try { await FAIT[L[i]](nav); console.log(L[i], "fait", Date.now() - t0); } catch (e) { rate++; console.log(L[i], "RATÉ", String(e).slice(0, 400)); } } }));
   // La facture change d'état sur place : sans perte, pour que rien d'autre ne bouge d'un niveau.
-  await nav.close(); if (!process.env.PNG) execFileSync("python3", ["-c", "import sys,glob,os\nfrom PIL import Image\nfor f in glob.glob(sys.argv[1]+'/*.png'):\n  Image.open(f).save(f[:-4]+'.webp',method=4,**(dict(lossless=True,quality=60) if 'facture' in f else dict(quality=93))); os.remove(f)", SORTIE]); const f = path.join(SORTIE, "boites.json"), avant = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {}; fs.writeFileSync(f, JSON.stringify({ ...avant, ...boites }, null, 1)); process.exit(rate ? 1 : 0);
+  await nav.close(); if (!process.env.PNG) execFileSync("python3", ["-c", "import sys,glob,os\nfrom PIL import Image\nfor f in glob.glob(sys.argv[1]+'/*.png'):\n  Image.open(f).save(f[:-4]+'.webp',method=4,**(dict(lossless=True,quality=60) if 'facture' in f or 'saisie' in f else dict(quality=93))); os.remove(f)", SORTIE]); const f = path.join(SORTIE, "boites.json"), avant = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {}; fs.writeFileSync(f, JSON.stringify({ ...avant, ...boites }, null, 1)); process.exit(rate ? 1 : 0);
 })();
