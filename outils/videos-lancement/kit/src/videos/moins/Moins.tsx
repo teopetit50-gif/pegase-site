@@ -13,7 +13,7 @@ import { ALPES, haut, Liste, MAISON, QUAIS } from "./liste";
  * FILM 10, « DU TRAVAIL EN MOINS ». Une horloge, `t`, en images à 30 i/s depuis le début.
  * Le fil : une cliente à voir, et cinq lignes de gestion qui la font passer en dernier. Omega fait les cinq lignes ; elle remonte en premier.
  */
-export const M10 = { lundi: 0, liste: 40, abord: 112, partout: 212, attend: 308, omega: 366, fiche: 432, trois: 690, reste: 772, rdv: 862, plus: 1032, logo: 1090, appel: 1184, fin: 1254 };
+export const M10 = { lundi: 0, liste: 40, abord: 112, partout: 212, attend: 308, omega: 366, fiche: 432, trois: 690, reste: 772, rdv: 868, plus: 1038, logo: 1096, appel: 1190, fin: 1260 };
 const F = M10;
 export const IMAGES = F.fin;
 const TROIS = { s: 0.7, dx: 402, cy: 389 };
@@ -29,7 +29,7 @@ const Probleme: React.FC = () => {
   const s0 = k0 * Math.pow(1 / k0, p), h0 = haut(0), r = (s0 - k0) / (1 - k0), mx = 640 + 1.5 * p, my = 360;
   const tx = mx + (690 + 30 + 69 - mx) * r, ty = my + (360 - h0 / 2 + 29 - my) * r, cx1 = tx + (270 - 99) * s0, cy1 = ty + (h0 / 2 - 29) * s0;
   const s = s0 * Math.pow(TROIS.s, q), qr = (s - 1) / (TROIS.s - 1), cx = q > 0 ? 960 - 320 * qr : cx1, cy = q > 0 ? 360 + (TROIS.cy - 360) * qr : cy1;
-  const cote = (sens: number) => cx + sens * (TROIS.dx * (s / TROIS.s) + 620 * (1 - glisse(t, F.partout + 2)));
+  const cote = (sens: number) => cx + sens * (TROIS.dx * (s / TROIS.s) + (sens < 0 ? 800 : 620) * (1 - glisse(t, F.partout + 2)));
   return <PlanI de={0} a={F.attend}><Recul s={fuit(t, F.attend)}>
     <Liste f={MAISON} cx={cx} cy={cy} s={s} titre={borne((t - 14) / 0.5)} corps={borne((p - 0.3) / 0.4)} ouvre={n} vu={(k) => borne((t - AJOUTS[k] - 2.5) / 4)} />
     {q > 0 && <><Liste f={ALPES} cx={cote(-1)} cy={cy} s={s} /><Liste f={QUAIS} cx={cote(1)} cy={cy} s={s} /></>}
@@ -51,18 +51,19 @@ const ZOOM = F.fiche + 54, FAIT = [28, 62, 94, 122, 148].map((d) => ZOOM + d);
 const Fait: React.FC = () => {
   const t = useI(), A = F.fiche, Z = F.rdv; if (t < A || t >= Z) return null;
   const q = glisse(t, ZOOM), v = voyage(q, LOIN, PRES), w = glisse(t, F.trois), s = Math.pow(TROIS.s, w), r = (s - 1) / (TROIS.s - 1);
-  const e = (k: number) => 1 - borne(arrive(t, F.reste + k * 1.6, 14)), monteT = arrive(t, F.reste + 3, 18);
+  /* les lignes barrées s'effacent, puis la place se referme : jamais deux textes l'un sur l'autre */
+  const monteT = arrive(t, F.reste + 5, 17), e = () => 1 - monteT;
   const cx = -300 + 630 * glisse(t, ZOOM + 2), cxm = cx + (640 - cx) * r, cy = 360 + (TROIS.cy - 360) * r + 43 * monteT;
   const cote = (sens: number) => cxm + sens * (TROIS.dx * (s / TROIS.s) + 700 * (1 - glisse(t, F.trois + 2)));
-  const T2 = (c: number, k: number) => F.trois + 26 + c * 3 + k * 4.4, trait = (d: number) => arrive(t, d, 9), coche = (d: number) => arrive(t, d + 3, 8), vu = (k: number) => 1 - borne((t - F.reste - k * 1.2) / 4);
+  const T2 = (c: number, k: number) => F.trois + 26 + c * 3 + k * 4.4, trait = (d: number) => arrive(t, d, 9), coche = (d: number) => arrive(t, d + 3, 8), vu = (k: number) => 1 - borne((t - F.reste - k * 0.7) / 3);
   return <PlanI de={A} a={Z}><Recul s={fuit(t, Z)}>
     {t < F.trois + 9 && <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, opacity: 1 - borne((t - F.trois - 3) / 5), transformOrigin: "640px 360px", transform: `translateX(${520 * w}px) scale(${1 + 0.42 * entre(t, A)})` }}>
-      <Fenetre nom="fiche" {...v} ombre={1 - q}><Morceau nom="fiche-devis" /><Morceau nom="fiche-a1" />{FAIT.map((d, k) => <Morceau key={k} nom={`fiche-a${k + 2}`} o={borne((t - d) / 5)} dy={(1 - arrive(t, d, 10)) * 9} />)}</Fenetre>
+      <Fenetre nom="fiche-rangee" {...v} ombre={1 - q}><Morceau nom="fiche-a1" />{FAIT.map((d, k) => <Morceau key={k} nom={`fiche-a${k + 2}`} o={borne((t - d) / 5)} dy={(1 - arrive(t, d, 10)) * 9} />)}</Fenetre>
       {q > 0 && <i style={{ position: "absolute", left: -600, top: -400, width: 1262, height: 1520, opacity: q, background: `linear-gradient(90deg,#fff ${66 + 33 * q}%,rgba(255,255,255,0))` }} />}</div>}
     {t > ZOOM && <Liste f={MAISON} cx={cxm} cy={cy} s={s} ouvre={e} vu={vu} barre={(k) => trait(FAIT[k] + 9)} coche={(k) => coche(FAIT[k] + 9)} />}
     {w > 0 && <><Liste f={ALPES} cx={cote(-1)} cy={cy} s={s} ouvre={e} vu={vu} barre={(k) => trait(T2(0, k))} coche={(k) => coche(T2(0, k))} /><Liste f={QUAIS} cx={cote(1)} cy={cy} s={s} ouvre={e} vu={vu} barre={(k) => trait(T2(1, k))} coche={(k) => coche(T2(1, k))} /></>}
     <Haut de={F.trois + 12} a={F.reste - 1} mots={[["Dans", 0], ["vos", 2.8], ["autres", 5.4], ["sociétés", 8.6]]} cle="aussi." q={15} />
-    <Haut de={F.reste + 8} a={Z + 20} t={62} y={262} mots={[["Il", 0], ["reste", 2.4], ["ce", 5.4], ["qui", 7.6], ["a", 10]]} cle="besoin de vous." q={14} />
+    <Haut de={F.reste + 12} a={Z + 20} t={62} y={262} mots={[["Il", 0], ["reste", 2.4], ["ce", 5.4], ["qui", 7.6], ["a", 10]]} cle="besoin de vous." q={14} />
   </Recul></PlanI>;
 };
 
@@ -80,9 +81,9 @@ const Rendezvous: React.FC = () => {
 /** Le film, tout sur fond blanc. */
 const Corps: React.FC = () => { useT(); return <>
   <Probleme />
-  <Dit de={F.attend} a={F.omega} mots={[["Votre", F.attend + 1], ["cliente", F.attend + 5]]} cle="attendra." q={F.attend + 14} t={72} />
+  <Dit de={F.attend} a={F.omega} mots={[["Votre", F.attend - 0.8], ["cliente", F.attend + 4]]} cle="attendra." q={F.attend + 14} t={72} />
   <Occupe /><Fait /><Rendezvous />
-  <Dit de={F.plus} a={F.logo} mots={[["Votre", F.plus + 1], ["cliente", F.plus + 4.6]]} cle="n’attend plus." q={F.plus + 12} t={72} vientBas part="recule" />
+  <Dit de={F.plus} a={F.logo} mots={[["Votre", F.plus - 0.8], ["cliente", F.plus + 3.4]]} cle="n’attend plus." q={F.plus + 12} t={72} vientBas part="recule" />
   <Horloge i={(t) => t - F.logo + 1396}><Promesse lignes={[[["Du", 1416.6], ["travail", 1420.6], ["en", 1426], ["moins,", 1429]], [["pour", 1433.4], ["toutes", 1437], ["vos", 1441], ["équipes.", 1444]]]} /><Appel /></Horloge>
 </>; };
 export const Moins: React.FC = () => <Clair.Provider value={true}><Depart.Provider value={-RETARD}><AbsoluteFill style={{ background: "#fff" }}><Corps /></AbsoluteFill></Depart.Provider></Clair.Provider>;
