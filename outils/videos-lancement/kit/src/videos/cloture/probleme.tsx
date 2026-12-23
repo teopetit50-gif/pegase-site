@@ -59,20 +59,20 @@ const Telephone: React.FC<{ de: number }> = ({ de }) => { const t = useI(), Y = 
   <span style={{ position: "absolute", left: 18, top: 524, width: 291, height: 38, borderRadius: 19, background: "#fff", boxShadow: "inset 0 0 0 1px rgba(120,90,70,.12)" }}><T x={16} y={19} t={14} c="#a39e98">Message</T></span></>; };
 
 /** Écarts entre les écrans : à l'arrêt, un seul est visible. */
-const D1 = 1200, D2 = 1200;
+const D1 = 1200, D2 = 1310;
 export const Banque: React.FC = () => {
   const t = useI(), A = F.banque, C = F.cherche, Z = F.recule; if (t < A || t >= Z) return null;
   const V1 = C + 58, V2 = C + 96, y = vient(t, A), p = glisse(t, C - 5), reste = 1 - borne((t - C + 5) / 4), trou = borne((t - PASSE[MANQUE]) / 1.4);
   const monde = -D1 * glisse(t, V1) - D2 * glisse(t, V2), cx = E.x + CHAMP.x + CHAMP.l / 2, cy = E.y + CHAMP.y + CHAMP.h / 2, y0 = R.y + R.tete + R.H * (MANQUE + 0.5);
-  const lerp = (a: number, b: number) => a + (b - a) * p, xt = lerp(R.x + COL.tiers, E.x + CHAMP.x + 46), yt = lerp(y0, cy), fond = mele("#f47a3e", "#ffffff", p * 1.3 - 0.3);
+  const lerp = (a: number, b: number) => a + (b - a) * p, xt = lerp(R.x + COL.tiers, E.x + CHAMP.x + 46), yt = lerp(y0, cy), fond = mele("#f47a3e", "#ffffff", (p - 0.72) / 0.26);
   const mot = (d: number) => ({ k: piste(t, [[d, 0.2], [d + 2, 0.34], [d + 3.5, 0.6], [d + 5, 0.85], [d + 7, 0.97], [d + 10, 1], [d + 14, 1]]), o: borne((t - d - 0.5) / 2) });
   return <PlanI de={A} a={Z}><Recul s={fuit(t, Z)}><div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, transform: `translate(${monde}px,${y}px)` }}>
     {reste > 0 && <div style={{ opacity: reste }}><Releve /></div>}
     {t > C + 3 && <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, opacity: borne((t - C - 3) / 3), transformOrigin: `${cx}px ${cy}px`, transform: `scale(${1 + 0.3 * entre(t, C + 3)})` }}><Ecran {...E} dessus={<Etiquette x={E.l / 2} y={E.h / 2 + 22} t={36} {...mot(C + 28)}>Pas ici.</Etiquette>}><Messagerie de={C + 18} /></Ecran></div>}
     {trou > 0 && <div style={{ opacity: trou }}><Forme x={lerp(640, cx)} y={yt} l={lerp(R.l, CHAMP.l)} h={lerp(R.H, CHAMP.h)} r={lerp(0, 11)} fond={fond} />
-      <svg width={1280} height={720} style={{ position: "absolute", left: 0, top: 0, opacity: borne(p * 2 - 1) }}><rect x={cx - CHAMP.l / 2 + 0.8} y={cy - CHAMP.h / 2 + 0.8} width={CHAMP.l - 1.6} height={CHAMP.h - 1.6} rx={10.4} fill="none" stroke="#f0905a" strokeWidth={1.6} /></svg>
-      <Search size={17} color="#94755f" style={{ position: "absolute", left: cx - CHAMP.l / 2 + 17, top: cy - 8.5, opacity: borne(p * 4 - 3) }} />
-      <T x={xt} y={yt} t={lerp(14.6, 16)} g={550} c={mele("#fffaf0", "#2a1f18", p * 1.4 - 0.4)}>Net Service</T>
+      {p > 0.7 && <svg width={1280} height={720} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}><rect x={lerp(640, cx) - lerp(R.l, CHAMP.l) / 2 + 0.8} y={yt - lerp(R.H, CHAMP.h) / 2 + 0.8} width={lerp(R.l, CHAMP.l) - 1.6} height={lerp(R.H, CHAMP.h) - 1.6} rx={lerp(0, 10.4)} fill="none" stroke="#f0905a" strokeWidth={1.6} /></svg>}
+      <Search size={17} color="#94755f" style={{ position: "absolute", left: cx - CHAMP.l / 2 + 17, top: cy - 8.5, opacity: borne(p * 12 - 11) }} />
+      <T x={xt} y={yt} t={lerp(14.6, 16)} g={550} c={mele("#fffaf0", "#2a1f18", (p - 0.72) / 0.2)}>Net Service</T>
       <div style={{ opacity: reste }}><T x={R.x + COL.date} y={y0} t={14.6} c="#fff1e6">23 nov.</T><T x={R.x + COL.nature} y={y0} t={14.6} c="#fff1e6">Entretien</T><T x={R.x + COL.montant} y={y0} t={14.6} g={550} c="#fffaf0" a="d">318,00</T><Saisie x={R.x + COL.piece} y={y0} t={14.6} c="#fffaf0" g={600} de={PASSE[MANQUE] + 5} v="introuvable" /></div></div>}
     {t > V1 + 2 && <Ecran {...E} x={E.x + D1} dessus={<Etiquette x={E.l / 2} y={E.h / 2 + 22} t={36} {...mot(V1 + 8)}>Ici non plus.</Etiquette>}><Dossier /><Aube de={V1 + 5} cx={26} cy={66} duree={10} /></Ecran>}
     {t > V2 + 2 && <Ecran x={640 - 163.5 + D1 + D2} y={70} l={327} h={580} dessus={<Etiquette x={163.5} y={404} t={32} {...mot(V2 + 26)}>Personne ne l’a.</Etiquette>}><Telephone de={V2 + 9} /><Aube de={V2 + 5} cx={8} cy={4} duree={10} /></Ecran>}
@@ -97,14 +97,14 @@ const GONFLE: Cles = [[-1, 5], [0, 5], [0.8, 12], [1.4, 34], [2, 78], [2.7, 124]
 export const Recule: React.FC = () => {
   const t = useI(), A = F.recule, B = F.attend, Z = F.voici; if (t < A || t >= Z) return null;
   const x0 = K.x + K.L + 6, y0 = K.y + K.tete + 31, l = K.L - 12, h = 74, X = x0 + l * 0.6, Y = y0 + 46, m = main(t, [[0, 0, 1010, 800], [A + 18, A + 40, X, Y], [A + 46, A + 62, X, Y + K.H], [A + 68, A + 90, 1010, 800]]), pris = arrive(t, A + 42, 4) - arrive(t, A + 63, 5), dy = t < A + 46 ? 0 : t < A + 62 ? m.y - Y : K.H;
-  const p = glisse(t, B - 5), reste = 1 - borne((t - B + 5) / 4), DE = B + 13, pas = 1.36, Q = [...PHRASE].map((_, k) => DE + k * pas), tx = Q.reduce((x, q, k) => { const c = borne((t - q + 0.7) / 1.7); return x + (BORD[k] - (BORD[k - 1] ?? 0)) * CORPS * c * c * (3 - 2 * c); }, 0), G = DE + 22 * pas + 3, g = piste(t - G, GONFLE);
+  const p = glisse(t, B - 5), reste = 1 - borne((t - B + 5) / 4), DE = B + 16, pas = 1.24, Q = [...PHRASE].map((_, k) => DE + k * pas), tx = Q.reduce((x, q, k) => { const c = borne((t - q + 0.7) / 1.7); return x + (BORD[k] - (BORD[k - 1] ?? 0)) * CORPS * c * c * (3 - 2 * c); }, 0), G = DE + 22 * pas + 2.6, g = piste(t - G, GONFLE);
   const lg = p < 1 ? l + (5 - l) * p : g, hg = p < 1 ? h + (60 - h) * p : 60 + 2.5 * borne((t - G) / 5), ecrit = 6 * borne((t - DE) / 2) + 12 * borne((t - G) / 5), gx = p < 1 ? x0 + (X0 - x0) * p : X0 + tx + ecrit, gy = y0 + dy + h / 2, s = 1 + 0.035 * pris;
   return <PlanI de={A} a={Z}><Recul s={(1 + 0.4 * entre(t, A)) * fuit(t, Z)}>
     {reste > 0 && <div style={{ opacity: reste }}><Calendrier vide={borne((t - A - 46) / 3)} /></div>}
     <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, transformOrigin: `${X}px ${gy}px`, transform: `scale(${s})` }}>
       <Forme x={gx + lg / 2} y={gy + (360 - gy) * p} l={lg} h={hg} r={9.5 + (2 - 9.5) * p + 7.5 * borne((t - G) / 3)} fond={t < G ? mele("#f77332", "#111214", p * 2 - 1) : mele("#111214", "#f77332", (t - G) / 1.3)} />
       {reste > 0 && <div style={{ opacity: reste, position: "absolute", left: 0, top: 0, transform: `translateY(${dy}px)` }}><T x={x0 + 12} y={y0 + 19} t={15.4} g={600} c="#fffaf0" e={-0.03}>Clôture</T><T x={x0 + 12} y={y0 + 38} t={13.4} g={500} c="#fffaf0" e={-0.02}>de novembre</T><T x={x0 + 12} y={y0 + 57} t={12} c="#ffe6d6">3 sociétés</T></div>}</div>
-    {t > DE - 1 && <div style={{ position: "absolute", left: 0, top: 360, fontSize: CORPS, ...TITRE, lineHeight: 1.2, whiteSpace: "pre", transform: `translate(${X0}px,-50%)` }}>{[...PHRASE].map((c, k) => { const v = Math.max(borne((tx + 6 - BORD[k] * CORPS) / 110), borne((t - G) / 8)); return <span key={k} style={{ opacity: borne((t - Q[k]) / 0.6), color: v < 0.5 ? mele("#f77332", "#a8502a", v * 2) : mele("#a8502a", "#111214", v * 2 - 1) }}>{c}</span>; })}</div>}
+    {t > DE - 1 && <div style={{ position: "absolute", left: 0, top: 360, fontSize: CORPS, ...TITRE, lineHeight: 1.2, whiteSpace: "pre", transform: `translate(${X0}px,-50%)` }}>{[...PHRASE].map((c, k) => { const v = Math.max(borne((tx + 6 - BORD[k] * CORPS) / 110), borne((t - G) / 8)); const w = BORD[k] - (BORD[k - 1] ?? 0), passe = (tx / CORPS - (BORD[k - 1] ?? 0)) / w; return <span key={k} style={{ opacity: borne(passe * 2.5 - 1.5), color: v < 0.5 ? mele("#f77332", "#a8502a", v * 2) : mele("#a8502a", "#111214", v * 2 - 1) }}>{c}</span>; })}</div>}
     {t > G + 2 && <div style={{ position: "absolute", left: 0, top: 360, fontSize: 43, fontWeight: 600, letterSpacing: "-.045em", lineHeight: 1.2, whiteSpace: "pre", color: "#fffaf0", transform: `translate(${X0 + 8.077 * CORPS + 18 + 27}px,-50%)` }}>{[...SUITE].map((c, k) => { const q = G + 3 + k * 0.7; return <span key={k} style={{ display: "inline-block", opacity: borne((t - q) / 1.4), transform: `translateX(${(1 - arrive(t, q, 5)) * 9}px)` }}>{c}</span>; })}</div>}
     <Haut de={A + 4} a={B - 6} mots={[["Et", 0], ["la", 2.5], ["clôture", 5], ["recule", 9]]} cle="d’une semaine." q={15} />
     {m.y < 775 && <Curseur x={m.x} y={m.y} k={0.66 - 0.06 * pris} />}
