@@ -43,7 +43,8 @@ export default function FeatureSection({
           <Reveal delay={90}>
             <h2 className="mt-5 max-w-2xl text-[28px] font-bold leading-[1.08] tracking-[-0.025em] text-[#0f1013] sm:text-[48px]">
               {title1}
-              <br />
+              {" "}
+              <br className="br-titre" />
               {title2}
             </h2>
           </Reveal>

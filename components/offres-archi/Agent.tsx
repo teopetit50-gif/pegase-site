@@ -53,7 +53,8 @@ export default function Agent({ charte = false }: { charte?: boolean }) {
           )}
           {charte ? null : (
           <h2 className="max-w-4xl text-balance text-4xl font-medium tracking-tight text-[#737373]">
-            <span className="text-[#0a0a0a]">{AGENT.titre}</span> <br /> {AGENT.sous}
+            <span className="text-[#0a0a0a]">{AGENT.titre}</span>{" "}
+ <br className="br-titre" /> {AGENT.sous}
           </h2>
           )}
           <div className="mt-12 overflow-hidden rounded-[14px] border border-[#e5e5e5] bg-[#f5f5f5] p-1 md:p-4">

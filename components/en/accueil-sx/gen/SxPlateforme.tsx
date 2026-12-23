@@ -19,7 +19,8 @@ export default function SxPlateforme() {
             </span>
             <h2>
               {"Your back office, taken care of."}
-              <br />
+              {" "}
+              <br className="br-titre" />
               <span>
                 {"The recurring work is ready every morning."}
               </span>
@@ -28,7 +29,6 @@ export default function SxPlateforme() {
           <p className={"platform-lede"}>
             {"Sales, purchasing, stock, banking and accounting in one place. The agents follow up, enter data and flag what needs a decision."}
           </p>
-          <img src={"/logo-pegase.png"} alt={""} aria-hidden={"true"} width={512} height={512} loading={"lazy"} decoding={"async"} className={"platform-intro-logo"} />
         </header>
         <div className={"platform-layout"}>
           <nav className={"platform-nav"} aria-label={"What the ERX does"} data-gutter-guide={"bottom"}>

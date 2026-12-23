@@ -23,7 +23,8 @@ export default function Appel({
           {titre}
           {suite && (
             <>
-              <br />
+              {" "}
+              <br className="br-titre" />
               <span>{suite}</span>
             </>
           )}

@@ -29,7 +29,8 @@ export default function Chemins() {
           <Amorce>{AMORCES.chemins}</Amorce>
           <Titre id="chemins-titre">
             {CHEMINS.titreL1}
-            <br />
+            {" "}
+            <br className="br-titre" />
             {CHEMINS.titreL2}
           </Titre>
           <Chapo className="max-w-xl">{CHEMINS.texte}</Chapo>

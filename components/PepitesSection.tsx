@@ -499,7 +499,8 @@ export default function PepitesSection({
         <Reveal delay={90}>
           <h2 className="mt-5 max-w-2xl text-[27px] font-medium leading-[1.14] tracking-[-0.03em] text-white sm:text-[46px]">
             {famille.title1}
-            <br />
+            {" "}
+            <br className="br-titre" />
             {famille.title2}
           </h2>
         </Reveal>

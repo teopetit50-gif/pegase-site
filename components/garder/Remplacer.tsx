@@ -91,7 +91,8 @@ export default function Remplacer() {
               <Amorce>{AMORCES.remplacer}</Amorce>
               <Titre id="vous-remplacez-titre">
                 {REMPLACER.titreL1}
-                <br />
+                {" "}
+                <br className="br-titre" />
                 {REMPLACER.titreL2}
               </Titre>
               <Chapo>{REMPLACER.texte}</Chapo>

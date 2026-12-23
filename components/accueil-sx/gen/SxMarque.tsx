@@ -22,7 +22,8 @@ export default function SxMarque() {
             </span>
             <h2>
               {"Votre nom sur chaque document."}
-              <br />
+              {" "}
+              <br className="br-titre" />
               <span>
                 {"Votre marque sur chaque devis, facture et relance."}
               </span>

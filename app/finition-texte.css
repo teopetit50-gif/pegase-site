@@ -138,3 +138,37 @@ a:is(.ch-btn, .vd-cta, .o-btn, .scb-tout, .inline-flex.justify-center):not(.v2 *
 .p-reprise, .p-reprise .bg-\[\#f5f5f5\], .p-accueil.bg-neutral-100, div.resa:not(.dlg-panneau) {
   background-color: #fff !important;
 }
+
+/* ── Titres à l'horizontale (Teo, 23/12/2026) ───────────────────────────
+   Comme chez eux : le titre prend la largeur au lieu de s'empiler. La
+   coupure forcée (.br-titre) disparaît sur ordinateur ; la phrase grise
+   reste d'un bloc, donc elle passe entière à la ligne si elle ne tient pas
+   à côté de la noire. L'introduction vient dessous, plus à droite. */
+@media (min-width: 1024px) {
+  .br-titre { display: none; }
+  .br-titre + span { display: inline-block; }
+  :is(h1, h2):has(> .br-titre) { max-width: none !important; }
+  .charte .ch-intro--cote { grid-template-columns: minmax(0, 1fr); }
+  .charte .ch-intro--cote .ch-titre { max-width: none; }
+  .charte .ch-intro--cote .ch-chapo { max-width: 680px; }
+  .sx .platform-intro-split { grid-template-columns: minmax(0, 1fr); }
+  .sx .platform-intro-split .platform-lede { max-width: 680px; }
+  /* titre, phrase, puis bouton */
+  .charte .ch-intro--cote:has(.ch-actions) { gap: 0; }
+  .charte .ch-intro--cote:has(.ch-actions) > div { display: contents; }
+  .charte .ch-intro--cote:has(.ch-actions) .ch-pastille { justify-self: start; }
+  .charte .ch-intro--cote:has(.ch-actions) .ch-chapo { order: 1; margin-top: 20px; }
+  .charte .ch-intro--cote:has(.ch-actions) .ch-actions { order: 2; }
+  .charte .ch-appel .ch-titre, .sx .ft-intro h2 { max-width: none; }
+  .tf-heros-tete { grid-template-columns: minmax(0, 1fr) !important; }
+  .grid:has(> .vd-h2) { grid-template-columns: minmax(0, 1fr); }
+  .max-w-4xl:has(> h2.text-4xl) { max-width: 1236px; }
+  .p-gestion .grid:has(> .ge-entree > .ge-h1) > * { grid-column: 1; }
+  .p-gestion .ge-h1 > span { display: inline-block; }
+  .p-gestion .ge-entree:has(> .ge-h1) { width: auto !important; }
+  .p-gestion .grid:has(> .ge-entree > .ge-h1) { grid-template-columns: minmax(0, 1fr) !important; }
+  .p-gestion .ge-entree:has(> .ge-h1) + p { max-width: 680px; }
+}
+@media (min-width: 1280px) {
+  .sx .ft-intro { grid-template-columns: minmax(0, 1fr) 400px; }
+}

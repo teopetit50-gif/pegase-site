@@ -60,7 +60,8 @@ export default function HerosOffre() {
           <Pastille>{HEROS.pastille}</Pastille>
           <h1 className="ch-titre ch-titre--page">
             {HEROS.titre}
-            <br />
+            {" "}
+            <br className="br-titre" />
             <span>{HEROS.suite}</span>
           </h1>
         </div>

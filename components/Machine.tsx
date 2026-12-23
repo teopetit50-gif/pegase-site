@@ -29,7 +29,8 @@ export default function Machine() {
           <Reveal delay={90}>
             <h2 className="mt-5 max-w-xl text-[28px] font-bold leading-[1.08] tracking-[-0.025em] text-white sm:text-[44px]">
               Vos données restent les vôtres.
-              <br />
+              {" "}
+              <br className="br-titre" />
               Chiffrées, séparées, effaçables.
             </h2>
           </Reveal>

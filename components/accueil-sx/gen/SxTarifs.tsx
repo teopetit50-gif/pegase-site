@@ -18,7 +18,8 @@ export default function SxTarifs() {
             </span>
             <h2>
               {"Un prix calculé sur votre activité."}
-              <br />
+              {" "}
+              <br className="br-titre" />
               <span>
                 {"Fixé à l'audit, écrit avant de signer."}
               </span>

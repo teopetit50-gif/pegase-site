@@ -17,7 +17,8 @@ export default function SxPlateforme() {
             </span>
             <h2>
               {"Votre gestion, prise en charge."}
-              <br />
+              {" "}
+              <br className="br-titre" />
               <span>
                 {"Le travail qui revient est prêt chaque matin."}
               </span>
@@ -26,7 +27,6 @@ export default function SxPlateforme() {
           <p className={"platform-lede"}>
             {"Ventes, achats, stock, banque et comptabilité au même endroit. Les agents relancent, saisissent et vous signalent ce qui demande une décision."}
           </p>
-          <img src={"/logo-pegase.png"} alt={""} aria-hidden={"true"} width={512} height={512} loading={"lazy"} decoding={"async"} className={"platform-intro-logo"} />
         </header>
         <div className={"platform-layout"}>
           <nav className={"platform-nav"} aria-label={"Ce que fait l'ERX"} data-gutter-guide={"bottom"}>

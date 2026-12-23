@@ -23,7 +23,8 @@ export default function SxSecurite() {
             </span>
             <h2>
               {"Vous gardez la main."}
-              <br />
+              {" "}
+              <br className="br-titre" />
               <span>
                 {"Vos données restent à Paris."}
               </span>

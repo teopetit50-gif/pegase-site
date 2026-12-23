@@ -318,9 +318,11 @@ export default function VosDonnees() {
                 {/* trois lignes forcées, comme « Global / Public / Sector » */}
                 <h1 className="vd-h1 vd-titre-degrade">
                   Où
-                  <br />
+                  {" "}
+                  <br className="br-titre" />
                   vont
-                  <br />
+                  {" "}
+                  <br className="br-titre" />
                   vos données
                 </h1>
                 <p className="vd-lead max-w-[42rem]">

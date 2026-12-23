@@ -44,7 +44,8 @@ export default function Outils() {
           <Amorce>{AMORCES.outils}</Amorce>
           <Titre id="outils-titre">
             {mots1}
-            <br />
+            {" "}
+            <br className="br-titre" />
             restent {mots2}
           </Titre>
         </header>

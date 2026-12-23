@@ -38,7 +38,8 @@ export default function Fonctionnalites() {
               04 — Fonctionnalités
             </span>
             <h2 className="text-[#737373] max-w-4xl text-balance text-4xl font-medium tracking-tight">
-              <span className="text-[#0a0a0a]">Chaque point relevé attend</span> <br /> l&apos;arbitrage de
+              <span className="text-[#0a0a0a]">Chaque point relevé attend</span>{" "}
+ <br className="br-titre" /> l&apos;arbitrage de
               l&apos;architecte.
             </h2>
             <FileDesPoints />

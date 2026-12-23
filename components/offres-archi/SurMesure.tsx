@@ -38,7 +38,8 @@ export default function SurMesure() {
           {SUR_MESURE.etiquette}
         </span>
         <h2 className="max-w-4xl text-balance text-4xl font-medium tracking-tight text-[#737373]">
-          <span className="text-[#0a0a0a]">{SUR_MESURE.titre}</span> <br /> {SUR_MESURE.sous}
+          <span className="text-[#0a0a0a]">{SUR_MESURE.titre}</span>{" "}
+ <br className="br-titre" /> {SUR_MESURE.sous}
         </h2>
         <div className="mt-8">
           <StarButton href={LIENS.surMesure}>{SUR_MESURE.bouton}</StarButton>

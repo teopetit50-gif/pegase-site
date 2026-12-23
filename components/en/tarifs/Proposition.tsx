@@ -150,7 +150,8 @@ export default function Proposition() {
           <Pastille>{PROPOSITION.pastille}</Pastille>
           <h2 className="ch-titre">
             {PROPOSITION.titre}
-            <br />
+            {" "}
+            <br className="br-titre" />
             <span>{PROPOSITION.suite}</span>
           </h2>
         </div>

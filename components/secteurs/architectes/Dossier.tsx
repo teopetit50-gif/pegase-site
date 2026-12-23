@@ -46,7 +46,8 @@ export default function Dossier() {
               03 — Le dossier
             </span>
             <h2 className="text-[#737373] relative z-10 max-w-4xl text-balance text-4xl font-medium tracking-tight">
-              <span className="text-[#0a0a0a]">Chaque point arrive avec sa preuve&nbsp;:</span> <br /> la planche,
+              <span className="text-[#0a0a0a]">Chaque point arrive avec sa preuve&nbsp;:</span>{" "}
+ <br className="br-titre" /> la planche,
               l&apos;extrait, l&apos;article et la correction proposée.
             </h2>
             <div inert className="relative -mx-6 overflow-hidden px-3 pt-3 md:-mx-8">

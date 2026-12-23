@@ -29,7 +29,8 @@ export default function SxAppel() {
         </span>
         <h2>
           {"Start with a call."}
-          <br />
+          {" "}
+          <br className="br-titre" />
           <span>
             {"One hour, on us."}
           </span>

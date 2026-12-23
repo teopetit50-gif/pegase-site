@@ -20,7 +20,8 @@ export default function SxFaq() {
             </span>
             <h2>
               {"Your questions, answered."}
-              <br />
+              {" "}
+              <br className="br-titre" />
               <span>
                 {"What people ask us before moving to Omega."}
               </span>

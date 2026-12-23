@@ -94,7 +94,8 @@ export default function Fonctionnement() {
               02 — Fonctionnement
             </span>
             <h2 className="text-[#737373] max-w-4xl text-balance text-4xl font-medium tracking-tight">
-              <span className="text-[#0a0a0a]">Quatre moments où le dossier est vérifié,</span> <br /> du dépôt du permis à la
+              <span className="text-[#0a0a0a]">Quatre moments où le dossier est vérifié,</span>{" "}
+ <br className="br-titre" /> du dépôt du permis à la
               réception.
             </h2>
             <div className="mt-16 grid gap-6 md:mt-32 lg:grid-cols-[auto_1fr]">

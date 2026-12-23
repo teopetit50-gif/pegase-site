@@ -36,7 +36,8 @@ export default function Faq({
               {titre}
               {suite && (
                 <>
-                  <br />
+                  {" "}
+                  <br className="br-titre" />
                   <span>{suite}</span>
                 </>
               )}

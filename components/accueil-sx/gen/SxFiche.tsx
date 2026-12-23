@@ -21,7 +21,8 @@ export default function SxFiche() {
             </span>
             <h2>
               {"Réglé sur votre façon de travailler."}
-              <br />
+              {" "}
+              <br className="br-titre" />
               <span>
                 {"Nous l'installons avec vos fichiers et vos règles."}
               </span>

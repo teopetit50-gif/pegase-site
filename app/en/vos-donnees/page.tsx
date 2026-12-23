@@ -319,8 +319,10 @@ export default function VosDonnees() {
               <div className="relative z-10 flex w-full max-w-[72rem] flex-col gap-6">
                 {/* trois lignes forcées, comme « Global / Public / Sector » */}
                 <h1 className="vd-h1 vd-titre-degrade">
-                   Where <br />
-                   your data <br />
+                   Where{" "}
+ <br className="br-titre" />
+                   your data{" "}
+ <br className="br-titre" />
                    goes </h1>
                 <p className="vd-lead max-w-[42rem]">
                    In Paris, France, or on your premises if your policy requires it. What the contract guarantees is on this page. </p>

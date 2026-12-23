@@ -27,7 +27,8 @@ export default function SxAppel() {
         </span>
         <h2>
           {"Commencez par un appel."}
-          <br />
+          {" "}
+          <br className="br-titre" />
           <span>
             {"Une heure, offerte."}
           </span>

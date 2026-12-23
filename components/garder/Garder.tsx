@@ -91,7 +91,8 @@ export default function Garder() {
               <Amorce>{AMORCES.garder}</Amorce>
               <Titre id="vous-gardez-titre">
                 {GARDER.titreL1}
-                <br />
+                {" "}
+                <br className="br-titre" />
                 {GARDER.titreL2}
               </Titre>
               <Chapo>{GARDER.texte}</Chapo>

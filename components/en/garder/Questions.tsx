@@ -29,7 +29,8 @@ export default function Questions() {
             <Amorce>{AMORCES.questions}</Amorce>
             <Titre id="questions-titre">
               {QUESTIONS.titreL1}
-              <br />
+              {" "}
+              <br className="br-titre" />
               {QUESTIONS.titreL2}
             </Titre>
             <Chapo>{QUESTIONS.texte}</Chapo>

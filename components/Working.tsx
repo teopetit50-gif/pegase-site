@@ -57,7 +57,8 @@ export default function Working() {
             </div>
             <h2 className="mt-5 text-[28px] font-bold leading-[1.08] tracking-[-0.025em] text-[#0f1013] sm:text-[44px]">
               Quatre règles.
-              <br />
+              {" "}
+              <br className="br-titre" />
               Aucune exception.
             </h2>
             <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-[#52555c] sm:text-base">

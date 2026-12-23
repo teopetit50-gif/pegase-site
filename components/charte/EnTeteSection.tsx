@@ -41,7 +41,8 @@ export default function EnTeteSection({
         {titre}
         {suite && (
           <>
-            <br />
+            {" "}
+            <br className="br-titre" />
             <span>{suite}</span>
           </>
         )}

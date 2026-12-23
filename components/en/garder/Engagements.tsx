@@ -28,7 +28,8 @@ export default function Engagements() {
           <Amorce>{AMORCES.engagements}</Amorce>
           <Titre id="engagements-titre">
             {ENGAGEMENTS.titreL1}
-            <br />
+            {" "}
+            <br className="br-titre" />
             {ENGAGEMENTS.titreL2}
           </Titre>
           <Chapo className="max-w-xl">

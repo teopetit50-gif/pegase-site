@@ -14,7 +14,8 @@ export default function SxClients() {
             </span>
             <h2>
               {"Ce qu'Omega fait chaque jour."}
-              <br />
+              {" "}
+              <br className="br-titre" />
               <span>
                 {"De la petite entreprise au groupe multi-sociétés."}
               </span>

@@ -37,7 +37,7 @@ export default function SxHero() {
           <div aria-hidden={"true"} className={"pointer-events-none absolute top-0 bottom-[-92px] [--fibre-extension:92] left-[32px] right-[32px] overflow-hidden ipad:left-[52px] ipad:right-[52px] ipad:bottom-[-112px] ipad:[--fibre-extension:112] desktop-sm:left-[72px] desktop-sm:right-[72px] desktop-sm:bottom-[-113px] desktop-sm:[--fibre-extension:113] min-[880px]:translate-y-[290px] desktop-sm:translate-y-[calc(284px-11%)]"}>
             <RubanFibre variante="arc" centreX={52} encre="#ffffff" lueur={0} />
           </div>
-          <div className={"flex w-full max-w-[402px] ipad:max-w-[744px] desktop-sm:max-w-none"}>
+          <div className={"flex w-full max-w-[402px] ipad:max-w-none"}>
             <div className={"relative flex w-full flex-col items-center justify-between px-[30px] pt-[29px] pb-[36px] ipad:px-[52px] ipad:pt-[38px] ipad:pb-[53px] desktop-sm:justify-start desktop-sm:px-0 desktop-sm:pt-[24px] desktop-sm:pb-0"}>
               <div className={"relative z-20 flex w-full flex-col items-center gap-[16px] text-center"}>
                 <div className={"flex w-full flex-col items-center gap-[12px]"}>
