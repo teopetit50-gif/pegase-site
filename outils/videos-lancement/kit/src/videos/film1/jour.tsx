@@ -175,7 +175,7 @@ export const UneCarte: React.FC = () => {
   </Vue></Blanc>;
 };
 
-/** PLAN 31 (spark 45,30 à 46,5 s) : l'avis arrive très grand, la phrase ensuite. Avis 21st.dev 31788. */
+/** PLAN 31 (spark 45,30 à 46,5 s) : l'avis et la phrase arrivent ensemble, très grands. Avis 21st.dev 31788. */
 export const D_VIREMENT = 54;
-export const Virement: React.FC = () => <Blanc><Vue entre="R" sort="R" z={1.7} y={230} zf={0.84} fin={D_VIREMENT}><Lueur x={72} force={0.7} /><Phr x={120} y={540} taille={80} de={3} dx={-140} l={[["La banque suit aussi."]]} />
+export const Virement: React.FC = () => <Blanc><Vue entre="R" sort="R" z={1.7} y={230} zf={0.84} fin={D_VIREMENT}><Lueur x={72} force={0.7} /><Phr x={120} y={540} taille={80} de={-2} cad={3.4} dx={485} l={[["La banque suit aussi."]]} />
   <Carte g={b(940, 418, 880, 244, 50)}><div style={{ height: 240, display: "flex", alignItems: "center", gap: 40, padding: "0 54px" }}><Tuile i={Landmark} t={124} r={32} k={58} /><div><div style={{ fontSize: 50, fontWeight: 600 }}>Virement reçu</div><div style={{ fontSize: 40, color: GRIS, marginTop: 6 }}>Lemaire SAS a versé 684,00 €.</div></div></div></Carte></Vue></Blanc>;

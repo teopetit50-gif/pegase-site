@@ -1,7 +1,7 @@
-import { Calculator, Landmark, Package, ReceiptText, ShoppingCart, Smartphone } from "lucide-react";
+import { Calculator, Landmark, type LucideIcon, Package, ReceiptText, ShoppingCart, Smartphone } from "lucide-react";
 import React from "react";
 import { AbsoluteFill, Img, staticFile } from "remotion";
-import { Avis, ENCRE, fonte, GRIS, Noir, O, Pastille, Signe } from "../../kit/Braise";
+import { ENCRE, fonte, GRIS, Noir, O, Pastille, Signe } from "../../kit/Braise";
 import { fonce, freine, lance, recule } from "../../kit/Elan";
 import { va } from "../../kit/Passages";
 import { E, GEIST, melange, mix, useF } from "../../kit/theme";
@@ -14,17 +14,19 @@ const releve = (f: number, k: number[], v: number[]) => { if (f <= k[0]) return 
 /** Les lettres tombent en désordre, pas dans l'ordre du mot, puis se rangent toutes presque ensemble (spark 2,07 à 2,70 s). */
 const Tombe: React.FC<{ de: number; children: string }> = ({ de, children }) => { const f = useF(), dy = [70, -150, 96, -96, 150, -60, 40], dx = [0, 26, -14, 40, 10, 54, 30]; return <>{[...children].map((c, i) => { const a = de + ((i * 7) % 11) * 0.7, t = va(f, de + 7 + i * 0.3, de + 17 + i * 0.3, E.recul), n = va(f, a, a + 3, E.jet); return <span key={i} style={{ display: "inline-block", whiteSpace: "pre", opacity: n, transform: `translate(${dx[i % 7] * (1 - t) * 1.5}px,${dy[i % 7] * (1 - t) * 0.9}px) rotate(${(i % 2 ? 9 : -7) * (1 - t)}deg)` }}>{c}</span>; })}</>; };
 /* d’après spark 2,9 s : le titre tombe en désordre et se range, les cinq avis se posent */
+/** Un logiciel ouvert (21st.dev 31788) : son icône et son nom, rien d'autre. */
+const Nom: React.FC<{ x: number; y: number; k?: number; genre: "blanc" | "noir" | "orange"; i: LucideIcon; children: string }> = ({ x, y, k = 1, genre, i: I, children }) => { const s = genre === "noir", or = genre === "orange"; return <div style={{ ...fonte, position: "absolute", left: x, top: y, height: 150 * k, display: "flex", alignItems: "center", gap: 28 * k, padding: `0 ${46 * k}px 0 ${30 * k}px`, borderRadius: 24 * k, boxSizing: "border-box", background: s ? "linear-gradient(100deg,#1d1613,#0b0a09)" : or ? "#f0762f" : "#fff", border: s ? "1.5px solid #38302b" : undefined, boxShadow: "0 24px 50px rgba(0,0,0,.35)", color: s ? "#fff" : ENCRE, fontSize: 50 * k, fontWeight: 600, letterSpacing: "-0.04em", whiteSpace: "nowrap" }}><span style={{ width: 92 * k, height: 92 * k, borderRadius: 16 * k, flex: "none", display: "grid", placeItems: "center", background: s ? "#fff" : or ? "#0c0a09" : O }}><I size={44 * k} color={or ? "#fff" : "#0c0a09"} strokeWidth={2} /></span>{children}</div>; };
 const Epars: React.FC<{ de: number }> = ({ de }) => {
   const f = useF(), pose = (a: number, y: number, x = 0): React.CSSProperties => { const t = va(f, de + a, de + a + 15); return { position: "absolute", inset: 0, transform: `translate(${(1 - t) * x}px,${(1 - t) * y}px)`, opacity: va(f, de + a, de + a + 3, lin) }; };
   return <AbsoluteFill style={{ background: "#000" }}>
     <AbsoluteFill style={{ background: "radial-gradient(75% 62% at 100% -6%,#9a6a42,transparent 75%),radial-gradient(75% 66% at 0% -6%,#8e5c34,transparent 78%),linear-gradient(180deg,#4a2603 0%,#2a1402 26%,#000 62%)" }} />
     <div style={{ position: "absolute", left: 0, right: 0, top: 196, transform: "translateY(-50%)", textAlign: "center", fontFamily: GEIST, fontSize: 156, fontWeight: 400, letterSpacing: "-0.06em", lineHeight: 1.12, color: "#f7f5f3", whiteSpace: "nowrap" }}><Tombe de={de + 4}>Cinq logiciels ouverts.</Tombe></div>
-    <div style={pose(9, 90)}><Avis x={232} y={540} w={620} k={0.86} genre="orange" icone={Package} titre="Stock" quoi="Il reste 12 cartouches." t={0.8} /></div>
+    <div style={pose(9, 90)}><Nom x={184} y={512} k={0.86} genre="orange" i={Package}>Stock</Nom></div>
     <div style={pose(5, 60)}><Img src={img("ecrans-epars")} style={{ position: "absolute", left: 206, top: 168, width: 1500, ...masque("radial-gradient(50% 56% at 50% 50%,#000 62%,transparent 98%)") }} /></div>
-    <div style={pose(12, 60, 90)}><Avis x={1262} y={410} w={640} k={0.9} genre="noir" icone={ShoppingCart} titre="Achats" quoi="La commande est confirmée." point /></div>
-    <div style={pose(15, 120, -140)}><Avis x={-26} y={690} w={640} k={0.94} genre="blanc" icone={ReceiptText} titre="Ventes" quoi={<>Lemaire SAS accepte<br />le devis D-0312.</>} /></div>
-    <div style={pose(18, 120, 140)}><Avis x={1376} y={690} w={600} k={0.82} genre="blanc" icone={Landmark} titre="Banque" quoi={<>Un virement de<br />684,00 € est arrivé.</>} /></div>
-    <div style={pose(21, 180)}><Avis x={410} y={852} w={620} k={0.92} genre="noir" icone={Calculator} titre="Comptabilité" quoi="La TVA de novembre est à préparer." point /></div>
+    <div style={pose(12, 60, 90)}><Nom x={1372} y={418} k={0.94} genre="noir" i={ShoppingCart}>Achats</Nom></div>
+    <div style={pose(15, 120, -140)}><Nom x={84} y={700} k={1.06} genre="blanc" i={ReceiptText}>Ventes</Nom></div>
+    <div style={pose(18, 120, 140)}><Nom x={1420} y={706} k={1} genre="blanc" i={Landmark}>Banque</Nom></div>
+    <div style={pose(21, 180)}><Nom x={616} y={868} k={1} genre="noir" i={Calculator}>Comptabilité</Nom></div>
   </AbsoluteFill>;
 };
 const Etiquette: React.FC<{ mot: string; k?: number }> = ({ mot, k = 1 }) => <span style={{ background: O, color: "#fff", height: 80, borderRadius: 12, padding: "0 26px", display: "flex", alignItems: "center", boxShadow: "0 12px 30px rgba(0,0,0,.25)", fontFamily: GEIST, fontSize: 52, fontWeight: 500, letterSpacing: "-0.045em", transform: `scale(${k})`, whiteSpace: "nowrap" }}>{mot}</span>;
