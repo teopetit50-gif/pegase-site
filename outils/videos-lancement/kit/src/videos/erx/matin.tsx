@@ -22,10 +22,12 @@ const eteint = (t: number, k: number) => k === SUIVIE ? 0 : store(t, F.soir + 18
 export const Matin: React.FC = () => {
   const t = useI(), D = F.parti, Z = F.soir; if (t < D || t > Z + 26) return null;
   const g = glisse(t, D), r = glisse(t, Z), vf = voyage(r, DEPART, IMMEUBLE), c = rectDe(r, CADRE, AUTOUR);
-  const v: Vue = r > 0 ? { s: REPLI * vf.s, x: vf.x + DX * vf.s, y: vf.y + DY * vf.s } : fenetreA(t), fini = t > CLIC + 3, z = t < F.oui - 4 ? entreZones(borne(g * 1.04), SEULE, ENTIERE) : entreZones(plonge(t) - glisse(t, F.suit - 4), ENTIERE, SEULE);
+  const v: Vue = r > 0 ? { s: REPLI * vf.s, x: vf.x + DX * vf.s, y: vf.y + DY * vf.s } : fenetreA(t), fini = t > CLIC + 3, q = t < F.oui - 4 ? 0 : plonge(t) - glisse(t, F.suit - 4), z = t < F.oui - 4 ? entreZones(borne(g * 1.04), SEULE, ENTIERE) : entreZones(q, ENTIERE, SEULE), blanc = borne((q - 0.5) / 0.3);
   const scene = <>
     {r > 0 && <Facade v={vf} store={(k) => eteint(t, k)} blanche={[SUIVIE, 1]} />}
-    {r < 1 && <div style={{ position: "absolute", inset: 0, opacity: borne((t - D - 3) / 3) }}><Cadre nom="dumas-lit" v={v} z={z} r={12 * Math.min(1, v.s / FEN.s)} etats={[["dumas-1", t > PAS1], ["facture-0", t > PAS2], ["facture-1", fini], ["facture-2", t > FAIT[0]], ["facture-3", t > FAIT[1]], ["facture-4", t > FAIT[2]]]}>
+    {r < 1 && <div style={{ position: "absolute", inset: 0, opacity: borne((t - D - 3) / 3) }}><Cadre nom="dumas-lit" nue={blanc >= 1} v={v} z={z} r={12 * Math.min(1, v.s / FEN.s)} etats={[["dumas-1", t > PAS1], ["facture-0", t > PAS2], ["facture-1", fini], ["facture-2", t > FAIT[0]], ["facture-3", t > FAIT[1]], ["facture-4", t > FAIT[2]]]}>
+      {/* Avant qu'il ne reste que la carte, la fenêtre passe au blanc : aucune bande de son bandeau à côté. */}
+      {blanc > 0 && <i style={{ position: "absolute", inset: 0, background: `rgba(255,255,255,${blanc})` }} />}
       <div style={{ position: "absolute", left: CARTE.x, top: CARTE.y, width: CARTE.l, height: CARTE.h }}><Carte nom={t <= PAS2 ? "carte-lue" : fini ? "carte-1" : "carte-0"} /></div>
       <Coche de={PAS1} x={33} y={73} /><Coche de={PAS2} x={33} y={124} /><Coche de={CLIC + 3} x={50} y={175} />{FAIT.map((d, k) => <Coche key={d} de={d} x={33} y={357 + 51 * k} />)}
       <i style={{ position: "absolute", left: BOUTON.gx, top: BOUTON.gy, width: BOUTON.l, height: BOUTON.h, borderRadius: 6, background: "#000", opacity: 0.24 * clic(t, CLIC) }} />
