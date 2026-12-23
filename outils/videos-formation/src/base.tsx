@@ -99,10 +99,10 @@ export const Passe: React.FC<{ u: number; de: React.ReactNode; vers: React.React
 /** Un montant en remplace un autre, chiffre par chiffre, calé à droite ou à gauche. `t0` : instant ; revient à `ret`. */
 export const Roule: React.FC<{ de: string; vers: string; t0: number; cad?: number; d?: number; ret?: number; cb?: string }> = ({ de, vers, t0, cad = 0.028, d = 0.42, ret = RET, cb }) => {
   const t = useT(), n = Math.max(de.length, vers.length), x = [...de.padStart(n, " ")], y = [...vers.padStart(n, " ")];
-  return <span style={{ display: "inline-flex", height: "1.3em", lineHeight: 1.3, fontVariantNumeric: "tabular-nums" }}>{x.map((c, i) => {
+  return <span style={{ display: "inline-flex", height: "1.3em", lineHeight: 1.3 }}>{x.map((c, i) => {
     const u = pr(t, t0 + i * cad, t0 + i * cad + d) * (1 - pr(t, ret, ret + 0.4, E.milieu)); if (c === y[i]) return <span key={i} style={{ whiteSpace: "pre", color: cb ? melange(C.encre, cb, u) : undefined }}>{c}</span>;
-    const ch = /\d/, l = (z: string) => (z === " " ? 0 : ch.test(z) ? mesure("0", 1, 400, -0.055) : mesure(z, 1, 400, -0.055));
-    return <span key={i} style={{ position: "relative", display: "inline-block", overflow: "hidden", height: "1.3em", width: `${mix(l(c), l(y[i]), u)}em` }}>
+    const l = (z: string) => (z === " " ? 0 : mesure(z, 1, 400, -0.055));
+    return <span key={i} style={{ position: "relative", display: "inline-block", clipPath: "inset(0 -0.3em)", height: "1.3em", width: `${mix(l(c), l(y[i]), u)}em` }}>
       <span style={{ position: "absolute", left: 0, right: 0, textAlign: "center", whiteSpace: "pre", top: 0, transform: `translateY(${-u * 105}%)` }}>{c}</span>
       <span style={{ position: "absolute", left: 0, right: 0, textAlign: "center", whiteSpace: "pre", top: 0, transform: `translateY(${(1 - u) * 105}%)`, color: cb ?? undefined }}>{y[i]}</span></span>;
   })}</span>;
@@ -110,13 +110,13 @@ export const Roule: React.FC<{ de: string; vers: string; t0: number; cad?: numbe
 /** Une frappe au clavier, avec son trait. */
 export const Frappe: React.FC<{ txt: string; de: number; vit?: number; trait?: [number, number] }> = ({ txt, de, vit = 0.045, trait }) => {
   const t = useT(), k = t > RET ? Math.ceil(txt.length * (1 - pr(t, RET, RET + 0.35, E.lin))) : Math.floor(borne((t - de) / (vit * txt.length)) * txt.length + 1e-6), on = trait ? t >= trait[0] && t < trait[1] : false;
-  return <span style={{ whiteSpace: "pre" }}>{txt.slice(0, k)}<span style={{ display: "inline-block", width: 3, height: "1.05em", margin: "0 0 0 3px", verticalAlign: "-0.17em", background: C.bleu, opacity: on ? 1 : 0 }} /></span>;
+  return <span style={{ whiteSpace: "pre" }}>{txt.slice(0, k)}<span style={{ display: "inline-block", width: "0.09em", height: "1.1em", margin: "0 0 0 0.09em", verticalAlign: "-0.17em", background: C.bleu, opacity: on ? 1 : 0 }} /></span>;
 };
 
 /* ---------- Les phrases du film ---------- */
 export type Bout = string | { p: string; c?: string };
 /** Une ou plusieurs lignes, mot à mot : chaque mot monte de derrière sa ligne, puis tout repart par le haut. */
-export const Phrase: React.FC<{ l: Bout[][]; y: number; de: number; a: number; taille?: number; couleur?: string; verre?: boolean; cad?: number; gris?: number[] }> = ({ l, y, de, a, taille = 84, couleur = C.encre, verre, cad = 0.055, gris = [] }) => {
+export const Phrase: React.FC<{ l: Bout[][]; y: number; de: number; a: number; taille?: number; couleur?: string; verre?: boolean; cad?: number; gris?: number[] }> = ({ l, y, de, a, taille = 62, couleur = C.encre, verre, cad = 0.055, gris = [] }) => {
   const t = useT(); let n = 0; if (t < de || t > a + 0.7) return null;
   return <>{l.map((ligne, i) => <div key={i} style={{ position: "absolute", left: 0, right: 0, top: y + i * taille * 1.24 - taille * 0.65, display: "flex", justifyContent: "center", gap: `${taille * 0.235}px`, fontFamily: POLICE, fontSize: taille, fontWeight: 500, letterSpacing: "-0.04em", lineHeight: 1.3, whiteSpace: "pre", color: gris.includes(i) ? C.gris : couleur }}>
     {ligne.flatMap((b) => (typeof b === "string" ? b.split(" ").filter(Boolean).map((m) => ({ m, p: undefined as undefined | { c?: string } })) : [{ m: b.p, p: { c: b.c } }])).map(({ m, p }, j) => {
@@ -132,18 +132,18 @@ export const Phrase: React.FC<{ l: Bout[][]; y: number; de: number; a: number; t
 export const Boite: React.FC<{ x: number; y: number; w: number; h: number; r?: number; fond?: string; ombre?: string; o?: number; style?: React.CSSProperties; children?: React.ReactNode }> = ({ x, y, w, h, r = 24, fond = "#fff", ombre, o = 1, style, children }) => (
   <div style={{ position: "absolute", left: x, top: y, width: w, height: h, borderRadius: r, background: fond, boxShadow: ombre, opacity: o, ...style }}>{children}</div>
 );
-export const Filet: React.FC<{ x: number; y: number; w: number; c?: string; e?: number }> = ({ x, y, w, c = C.filet, e = 2 }) => <div style={{ position: "absolute", left: x, top: y - e / 2, width: w, height: e, borderRadius: e, background: c }} />;
+export const Filet: React.FC<{ x: number; y: number; w: number; c?: string; e?: number; o?: number }> = ({ x, y, w, c = C.filet, e = 1, o = 1 }) => <div style={{ position: "absolute", opacity: o, left: x, top: y - e / 2, width: w, height: e, borderRadius: e, background: c }} />;
 export const Symbole: React.FC<{ x: number; y: number; t: number; c?: string; o?: number }> = ({ x, y, t, c = C.encre, o = 1 }) => <svg viewBox="0 0 512 512" style={{ position: "absolute", left: x - t / 2, top: y - t / 2, width: t, height: t, overflow: "visible", opacity: o }}><path d={SYMBOLE} fill={c} fillRule="evenodd" /></svg>;
 /** Une coche fine qui se trace. */
 export const Coche: React.FC<{ x: number; y: number; t?: number; u: number; c?: string; e?: number }> = ({ x, y, t = 30, u, c = C.accent, e = 2.4 }) => u <= 0 ? null : <svg viewBox="0 0 24 24" fill="none" style={{ position: "absolute", left: x - t / 2, top: y - t / 2, width: t, height: t, overflow: "visible" }}><path d="M4.500 12.800 9.600 17.800 19.500 6.800" stroke={c} strokeWidth={e} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={`${u} 2`} /></svg>;
-export const Case: React.FC<{ x: number; y: number; t?: number; u: number }> = ({ x, y, t = 42, u }) => <><Boite x={x - t / 2} y={y - t / 2} w={t} h={t} r={t * 0.28} fond={melange("#ffffff", C.encre, u)} style={{ boxShadow: `inset 0 0 0 2px ${melange("#cfd1cb", C.encre, u)}` }} /><Coche x={x} y={y} t={t * 0.68} u={u} c="#fff" e={3} /></>;
+export const Case: React.FC<{ x: number; y: number; t?: number; u: number }> = ({ x, y, t = 42, u }) => <><Boite x={x - t / 2} y={y - t / 2} w={t} h={t} r={t * 0.28} fond={melange("#ffffff", C.encre, u)} style={{ boxShadow: `inset 0 0 0 ${t * 0.075}px ${melange("#c6c8c2", C.encre, u)}` }} /><Coche x={x} y={y} t={t * 0.68} u={u} c="#fff" e={3} /></>;
 export const Bascule: React.FC<{ x: number; y: number; k?: number; u: number; c?: string }> = ({ x, y, k = 1, u, c = C.encre }) => <div style={{ position: "absolute", left: x, top: y, width: 104, height: 60, borderRadius: 30, background: melange("#d6d8d2", c, u), transform: `translate(-50%,-50%) scale(${k})` }}><div style={{ position: "absolute", left: 6 + 44 * u, top: 6, width: 48, height: 48, borderRadius: 24, background: "#fff", boxShadow: "0 2px 6px rgba(0,0,0,.18)" }} /></div>;
 /** Le bouton noir ; son mot change, sa largeur suit. `appui` : l'instant du clic. */
-export const Bouton: React.FC<{ x: number; y: number; de: string; vers?: string; u?: number; appui?: number; clair?: boolean; h?: number; actif?: number; a?: "g" | "c" | "d"; coche?: boolean }> = ({ x, y, de, vers = de, u = 0, appui = -9, clair, h = 80, actif = 1, a = "g", coche = false }) => {
-  const t = useT(), f = h * 0.4, k = coche ? f * 1.25 * u : 0, w = mix(mesure(de, f), mesure(vers, f), u) + h * 0.86 + k, z = t < appui ? pr(t, appui - 0.09, appui, E.lin) : 1 - pr(t, appui, appui + 0.3), gx = a === "g" ? x : a === "c" ? x - w / 2 : x - w;
-  return <div style={{ position: "absolute", left: gx, top: y - h / 2, width: w, height: h, borderRadius: h * 0.24, background: clair ? "#fff" : melange("#d9dad5", C.encre, actif), boxShadow: clair ? `inset 0 0 0 2px ${C.filet}` : undefined, transform: `scale(${1 - 0.045 * z})` }}>
-    {coche ? <Coche x={h * 0.43 + f * 0.45} y={h / 2} t={f * 0.95} u={pr(u, 0.35, 1, E.lin)} c="#fff" e={3} /> : null}
-    <Tx x={h * 0.43 + k} y={h / 2} t={f} g={500} c={clair ? C.encre : "#fff"}><Passe u={u} de={de} vers={vers} /></Tx></div>;
+export const Bouton: React.FC<{ x: number; y: number; de: string; vers?: string; u?: number; appui?: number; clair?: boolean; h?: number; actif?: number; a?: "g" | "c" | "d"; coche?: boolean; l?: number }> = ({ x, y, de, vers = de, l, u = 0, appui = -9, clair, h = 80, actif = 1, a = "g", coche = false }) => {
+  const t = useT(), f = h * 0.4, k = coche ? f * 1.25 * u : 0, n = mix(mesure(de, f), mesure(vers, f), u) + h * 0.86 + k, w = l ?? n, r = (w - n) / 2, z = t < appui ? pr(t, appui - 0.09, appui, E.lin) : 1 - pr(t, appui, appui + 0.3), gx = a === "g" ? x : a === "c" ? x - w / 2 : x - w;
+  return <div style={{ position: "absolute", left: gx, top: y - h / 2, width: w, height: h, borderRadius: h * 0.24, background: clair ? "#fff" : melange("#d9dad5", C.encre, actif), boxShadow: clair ? `inset 0 0 0 1px #dfe0da` : undefined, transform: `scale(${1 - 0.045 * z})` }}>
+    {coche ? <Coche x={r + h * 0.43 + f * 0.45} y={h / 2} t={f * 0.95} u={pr(u, 0.35, 1, E.lin)} c="#fff" e={3} /> : null}
+    <Tx x={r + h * 0.43 + k} y={h / 2} t={f} g={500} c={clair ? C.encre : "#fff"}><Passe u={u} de={de} vers={vers} /></Tx></div>;
 };
 /** La flèche. `cles` : [instant du départ, instant de l'arrivée, x, y]. */
 export const Souris: React.FC<{ de: [number, number]; cles: [number, number, number, number][]; clics?: number[]; k?: number; o?: number }> = ({ de, cles, clics = [], k = 1, o = 1 }) => {

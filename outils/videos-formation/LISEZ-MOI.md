@@ -37,7 +37,7 @@ Refait le 23/12/2026. Teo : « les vidéos de présentation ne sont pas assez bi
 
 - `src/Film.tsx` : les phrases (`Mots`), les instants (`T`), les vues de la caméra (`TRAJETS`), la place des vidéos (`CARTES`).
 - `src/gestes/tous.tsx` : les dix-huit écrans. `L("français", "English")` à chaque texte.
-- `src/gestes/cadre.tsx` : la fenêtre, le menu, le cadrage de près (`PRES`).
+- `src/gestes/cadre.tsx` : la fenêtre, le menu, les tableaux, l'agrandissement (`Z`).
 - `src/base.tsx` : la caméra, les phrases mot à mot, les boutons, la souris, les chiffres qui roulent.
 - `outils/partition.py` : la musique et les bruits, calés sur les instants de `T` (à reporter à la main si `T` change).
 
@@ -70,3 +70,17 @@ en 5 sous-images (16 pendant les grands trajets de caméra), puis moyennées. De
   de Poly Haven (CC0).
 - Google Sans : la police du site (OFL). Symbole : le nôtre. Son : entièrement synthétisé, aucun échantillon.
 - Rien n'est copié d'un film ou d'un site tiers.
+
+## Proportions (Teo, 23/12/2026 : « c'est trop zoomé par rapport à la vidéo », puis « encore trop grossier et zoomé »)
+
+Reculer la caméra ne suffisait pas : c'est le dessin qui était trop gros. Les dix-huit écrans sont donc dessinés **aux vraies
+dimensions d'une application**, celles du tableau de bord de la page d'accueil, puis agrandis d'un seul coup de `Z` (1,36).
+
+- Une fenêtre de 930 × 530 : menu de 164, bandeau de 62, texte de 13,5 px, étiquettes de 11,5 à 12, lignes de 42, filets de 1 px,
+  boutons de 36 (`src/gestes/cadre.tsx`). À l'écran : 79 % de la largeur, texte à 1,1 % de la largeur du cadre.
+- La fenêtre et le téléphone tiennent **toujours en entier** dans le cadre, avec du ciel tout autour.
+- La caméra ne s'approche jamais dans un extrait : seul le geste bouge. Dans le film, elle va d'une vidéo à l'autre.
+- De vraies tables : `Tete` pour les colonnes, `Rang` pour les lignes. Cinq à sept lignes, pas plus de cinq colonnes.
+- Dans le film, les phrases font 60 à 80 px sur 1080 de haut, pas davantage.
+- La souris contourne les gros montants : passée dessus, son flou les rend illisibles sur une image arrêtée.
+- `outils/rendu-total.sh` refait tout (36 extraits puis les deux films) à partir du paquet figé `build-rendu/`.
