@@ -41,6 +41,12 @@ const FAIT = {
     await cache(p, ".sb-timeline li, .sb-doc"); await prend(p, "fiche", A); await cache(p, ".sb-doc", false); await prend(p, "fiche-rangee", A); /* le devis déjà rangé (film 10) */ await cache(p, ".sb-timeline li, .sb-doc", false);
     await prend(p, "fiche-devis", ".sb-doc", A); for (let k = 1; k <= 6; k++) await prend(p, "fiche-a" + k, `.sb-timeline li:nth-child(${k})`, A);
   },
+  /** La même fiche, ouverte par Maya, comptable (film 10 : c'est bien elle qui se connecte). */
+  async maya(nav) {
+    const p = await ouvre(nav, 3), A = ".sb-app"; await SCI(p); await isole(p, A);
+    const n = await p.evaluate(() => { let n = 0; for (const e of document.querySelectorAll(".sb-app *")) for (const t of e.childNodes) if (t.nodeType === 3) { const v = t.textContent.trim(); if (v === "Alice Morel") { t.textContent = "Maya"; n++; } else if (v === "Administration") { t.textContent = "Comptable"; n++; } } for (const i of document.querySelectorAll('.sb-app .sb-sidebar img[src*="avatar-am"]')) { i.src = "/accueil-sx/avatar-mm.svg"; i.removeAttribute("srcset"); n++; } return n; });
+    if (n < 2) throw new Error("maya : nom introuvable"); await p.waitForTimeout(500); await prend(p, "fiche-maya", A);
+  },
   /** La facture d'un fournisseur : un clic, et les étapes suivantes se cochent. */
   async facture(nav) {
     const p = await ouvre(nav, 3), A = ".platform-onboarding"; await isole(p, A);

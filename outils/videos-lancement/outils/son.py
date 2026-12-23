@@ -6,6 +6,7 @@ config = {
   "duree": 40.0, "ips": 30, "bpm": 100, "graine": 1,
   "accords": [["D2","A2","F#3","C#4","E4"], ...],            une mesure (4 temps) chacun, en boucle
   "sections": [{"de":0,"a":11.2,"nappe":0.6,"arpege":0.3,"basse":0,"batterie":0}, ...],   niveaux 0..1, fondus de 0,25 s
+  "silences": [{"de":14.9,"a":18.5}],                    facultatif : plus rien du tout, ni écho ni traîne
   "evenements": [{"img":336,"type":"impact","vol":1}, {"img":100,"type":"frappe","n":34,"pas":1.05}, ...]
 }
 types : souffle (mouvement de caméra), frappe (saisie, n lettres, pas en images), clic, pop (pilule), rouleau (n crans),
@@ -98,6 +99,8 @@ mus = nappe * niveau("nappe") * pm + arp * niveau("arpege") * (.5 + .5 * pm) + b
 n = int(2.3 * SR); ir = rng.standard_normal((n, 2)) * np.exp(-np.arange(n) / SR / .55)[:, None]; ir = filt(filt(ir, 6500, "low"), 260, "high"); ir /= np.sqrt((ir ** 2).sum(0))
 def rev(x): return np.stack([fftconvolve(x[:, c], ir[:, c])[:N] for c in (0, 1)], 1)
 sec = mus - bat * act; mix = mus + .3 * rev(sec) + fx + .2 * rev(fx); mix = filt(mix, 28, "high")
+for z in cfg.get("silences", []):
+    a, b, k = int(z["de"] * SR), int(z["a"] * SR), int(.05 * SR); g = np.ones(N); g[a:b] = 0; g[a:a + k] = np.linspace(1, 0, k); g[b - k // 4:b] = np.linspace(0, 1, k // 4); mix *= g[:, None]
 fin = int(cfg.get("fondu_fin", 1.2) * SR); mix[-fin:] *= np.linspace(1, 0, fin)[:, None] ** 1.5
 mix = np.tanh(mix / np.percentile(np.abs(mix), 99.7) * .82); mix *= 10 ** (-1.2 / 20) / np.abs(mix).max()
 wavfile.write(sys.argv[2], SR, (mix * 32767).astype(np.int16)); print("écrit", sys.argv[2], round(N / SR, 2), "s")
