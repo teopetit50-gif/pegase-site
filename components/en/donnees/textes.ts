@@ -17,6 +17,9 @@
      de modèles : accord, article Sécurité.
    · Export complet sans frais, effacement de la base trente jours après la
      fin du contrat : accord, article Fin du traitement.
+   · Envoi automatique ou validé, au choix du client et par type d'envoi :
+     Teo, 23/12/2026 ; écrit le même jour dans l'accord et les conditions
+     générales. La comptabilité est toujours validée.
    · Messagerie et WhatsApp ne sont PAS des sous-traitants d'Omega (accord,
      article Sous-traitants ultérieurs) : le tableau les range à part.
 
@@ -62,7 +65,7 @@ export const TRAJET = {
   titre: "It goes through five steps.",
   suite: "And stops in Paris.",
   chapo: "Omega copies neither your email nor your files. It reads what the task needs and leaves the rest where it is.",
-  schema: "Omega reads your tools. It has the AI model draft, asks your team to approve, then writes the result to your database in Paris.",
+  schema: "Omega reads your tools. It has the AI model draft, asks your team for approval when they have chosen to give it, then writes the result to your database in Paris.",
   sources: [
     { cle: "mails", nom: "Messaging", detail: "Emails and attachments" },
     { cle: "messages", nom: "WhatsApp", detail: "The connected number" },
@@ -71,14 +74,14 @@ export const TRAJET = {
   agent: { nom: "Omega", detail: "Reads and prepares" },
   suites: [
     { cle: "modele", nom: "AI model", detail: "Drafts, then deletes" },
-    { cle: "equipe", nom: "Your team", detail: "Gives approval" },
+    { cle: "equipe", nom: "Your team", detail: "Approves or lets it go" },
     { cle: "base", nom: "Your database", detail: "Keeps the result" },
   ],
   etapes: [
     { titre: "Your tool", texte: "The original stays there." },
     { titre: "The agent reads", texte: "It takes what the task needs." },
     { titre: "The model drafts", texte: "The text is deleted within 30 days at most." },
-    { titre: "You approve", texte: "Above the threshold you set." },
+    { titre: "You decide", texte: "It goes out on its own, or waits for your approval." },
     { titre: "Your database keeps", texte: "The result is written in Paris." },
   ],
 };
@@ -166,19 +169,17 @@ export const GARANTIES = {
       { nom: "Due date", clair: "15 January", chiffre: "8hNc 3yQa Uf5j" },
     ],
   },
-  seuil: {
-    titre: "You decide what goes out on its own",
-    texte: "Below your threshold, the agent acts. Above it, a person approves.",
-    legende: "Your threshold",
-    depart: 500,
-    max: 2000,
-    pas: 100,
+  envois: {
+    titre: "You choose what goes out on its own",
+    texte: "Each type of message goes out on its own, or waits for your approval.",
     lignes: [
-      { nom: "Reminder", montant: 240 },
-      { nom: "Reminder", montant: 1150 },
+      { nom: "Follow-ups", seul: true },
+      { nom: "Customer requests", seul: false },
+      { nom: "Inactive customers", seul: false },
     ],
     seul: "Automatic",
     accord: "To approve",
+    reglage: "automatic sending",
     comptabilite: { nom: "Accounting", etat: "Always approved" },
   },
   journal: {

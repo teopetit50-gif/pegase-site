@@ -41,6 +41,10 @@ import { titreSite } from "@/components/en/espace2/portail";
        région de l'instance qui fait tourner les moteurs n'a jamais été
        relevée (note de /vos-donnees).
 
+   23/12/2026 — les deux modes d'envoi, validé ou automatique, au choix du
+   client (Teo) : « description du traitement » et « securite », comme les
+   conditions générales.
+
    ⚠ À FAIRE RELIRE PAR UN AVOCAT.
    ══════════════════════════════════════════════════════════════════════ */
 
@@ -69,7 +73,7 @@ const SECTIONS: SectionLegale[] = [
     id: "description-du-traitement",
     h: "Description of the processing",
     p: [
-      "Nature of operations: hosting and storage of data; reading and analysis of documents and messages by AI; preparation of follow-ups, replies, accounting entries and checks; sending of messages approved by the Customer; logging of actions; backup; export and deletion.",
+      "Nature of operations: hosting and storage of data; reading and analysis of documents and messages by AI; preparation of follow-ups, replies, accounting entries and checks; sending of messages approved by the Customer or that it has chosen to send automatically; logging of actions; backup; export and deletion.",
       "Purpose: to provide the Customer with the subscribed Service, meaning the management of its sales, purchasing, inventory, banking, accounting and exchanges with its customers and suppliers, as well as the preliminary analysis of its files.",
       "Data subjects: the Customer's customers, prospects, suppliers, employees and Users, and their contacts.",
       "Categories of data: identity and contact details (name, job title, email, phone, address); commercial and accounting data (quotes, orders, invoices, amounts, due dates, history of exchanges); third-party bank details, such as a supplier's bank account details; content of emails, WhatsApp messages and attachments received on connected tools; login data and User action logs.",
@@ -95,7 +99,7 @@ const SECTIONS: SectionLegale[] = [
       "Database hosted in Paris, France, with no replication of the database outside the European Union. An isolated space for each Customer: its data is never mixed with another's.",
       "Encryption of data in transit (TLS) and at rest. Access through named tokens, revocable on simple request, and staff access limited to need.",
       "Two-factor authentication required for every account.",
-      "Approval by an authorized User before anything is sent to a third party. A log of every action (date, agent, decision, recipient), which the Customer can view and export.",
+      "Messages to third parties follow the Customer's choice, for each type of message: approval by an authorized User, or automatic sending within the limits the Customer has set. Unless the Customer chooses otherwise, approval applies. A log of every action (date, agent, decision, recipient), which the Customer can view and export.",
       "Regular database backups. AI model providers committed to not training their models on the data and not keeping it for more than thirty days, unless required by law.",
       "Where the Quote provides for installation on the Customer's servers, hosting and backups are the Customer's responsibility.",
       "Omega reviews these measures to keep up with the state of the art. It may change them, provided it never lowers the level of protection.",
@@ -165,7 +169,7 @@ export default function SousTraitanceDonneesPage() {
       <Cadre>
         <PageLegale
           titre="Data processing agreement"
-          maj="Data processing agreement (article 28 of the GDPR), annexed to the terms and conditions. Version of November 27, 2026. This English translation is provided for convenience; the French version prevails."
+          maj="Data processing agreement (article 28 of the GDPR), annexed to the terms and conditions. Version of December 23, 2026. This English translation is provided for convenience; the French version prevails."
           sections={SECTIONS}
         />
       </Cadre>

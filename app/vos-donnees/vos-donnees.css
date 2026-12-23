@@ -306,49 +306,13 @@
 .charte .dn-ecran dd { color: #8b8f88; font-variant-numeric: tabular-nums; }
 .charte .dn-ecran dd[data-clair] { color: #202322; }
 
-.charte .dn-seuil { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 2px 12px; padding: 12px 0 8px; }
-.charte .dn-seuil > span { color: var(--dn-gris); font-size: 14px; }
-.charte .dn-seuil output { font-size: 20px; font-weight: 500; font-variant-numeric: tabular-nums; }
-.charte .dn-seuil input {
-  grid-column: 1 / -1;
-  width: 100%;
-  height: 36px;
-  margin: 0;
-  background: none;
-  cursor: pointer;
-  appearance: none;
-  -webkit-appearance: none;
-}
-.charte .dn-seuil input::-webkit-slider-runnable-track {
-  height: 4px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--dn-bleu) var(--part), #dcdde0 var(--part));
-}
-.charte .dn-seuil input::-moz-range-track { height: 4px; border-radius: 999px; background: #dcdde0; }
-.charte .dn-seuil input::-moz-range-progress { height: 4px; border-radius: 999px; background: var(--dn-bleu); }
-.charte .dn-seuil input::-webkit-slider-thumb {
-  width: 22px;
-  height: 22px;
-  margin-top: -9px;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  border-radius: 999px;
-  background: #fff;
-  box-shadow: 0 2px 6px rgba(6, 32, 92, 0.28);
-  appearance: none;
-  -webkit-appearance: none;
-}
-.charte .dn-seuil input::-moz-range-thumb {
-  width: 22px;
-  height: 22px;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  border-radius: 999px;
-  background: #fff;
-  box-shadow: 0 2px 6px rgba(6, 32, 92, 0.28);
-}
-.charte .dn-seuil input:focus-visible { outline: 2px solid #121212; outline-offset: 2px; border-radius: 6px; }
 .charte .dn-ecran li { font-size: 14px; }
 .charte .dn-ecran em { color: var(--dn-gris); font-style: normal; text-align: right; }
 .charte .dn-ecran em[data-seul] { color: var(--dn-bleu-texte); }
+/* une ligne qui se règle : l'état se lit à côté de l'interrupteur */
+.charte .dn-ecran li.dn-envoi { padding: 0; }
+.charte .dn-ecran li.dn-envoi:first-child { border-top: 0; }
+.charte .dn-envoi em { margin-left: auto; font-size: 14px; white-space: nowrap; }
 
 .charte .dn-journal li { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 12px; padding: 13px 0; }
 .charte .dn-journal li + li { border-top: 1px solid #ececee; }
@@ -517,6 +481,10 @@
   .charte .bf-case--large .bf-demo { padding: 8px 0 0; min-height: 0; }
   .charte .bf-demo { min-height: 0; padding: 14px; }
   .charte .dn-refus { padding: 14px 18px; }
+  /* l'état passe sous le nom : les deux ne tiennent pas sur une ligne */
+  .charte .dn-envoi .dn-cle { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 12px; padding: 9px 0; }
+  .charte .dn-envoi em { grid-area: 2 / 1; margin: 0; text-align: left; }
+  .charte .dn-envoi .dn-cle > span { grid-area: 1 / 2 / span 2; }
 
   .charte .k2-tete { padding: 24px 12px 20px; }
   .charte .k2-carte ul,

@@ -52,9 +52,12 @@ import { titreSite } from "@/components/espace2/portail";
      · Omega peut arrêter l'abonnement ou un module avec trois mois de
        préavis ; une installation abandonnée se paie au prorata.
      · Prélèvement SEPA annoncé au moins deux jours avant l'échéance.
-     · Aucun envoi automatique : rien ne part sans validation (comme
-       /vos-donnees). Si un jour le produit en propose, réécrire « service »
-       et « responsabilite » ici, et « securite » dans l'accord.
+     · 23/12 — LES DEUX MODES D'ENVOI (Teo : « soit il veut que ça s'envoie
+       tout seul, ou alors que ce soit validé, c'est lui qui choisit »). La
+       version du 7/12 disait qu'aucun envoi ne partait sans validation. Par
+       défaut, tout est validé ; la comptabilité l'est toujours. L'exclusion
+       de responsabilité d'Omega n'a PAS été étendue aux envois automatiques :
+       à trancher avec l'avocat.
      Relecture du 27/11 (agent relecteur) appliquée. Restent à trancher par
      un avocat : le plafond de responsabilité (douze mois, peut-être trop bas
      face à une perte de données) et l'intitulé du tribunal.
@@ -128,7 +131,7 @@ const SECTIONS: SectionLegale[] = [
     p: [
       "L'ERX est un logiciel de gestion accessible en ligne. Il comprend les six modules présentés sur le site. Chaque Utilisateur dispose de son propre compte, afin que chaque validation soit attribuée à une personne identifiée. Le Client dispose de 50\u00a0Go de stockage de documents, partagés entre tous ses Utilisateurs.",
       "Les packs d'automatisations sont installés par Omega selon le périmètre du Devis\u00a0: paramétrage des automatisations choisies, règles de validation avant envoi, raccordement des outils du Client et mise en service.",
-      "Les automatisations et l'IA préparent des relances, des réponses, des écritures et des contrôles. Rien n'est envoyé à un tiers sans la validation d'un Utilisateur habilité. Chaque action est inscrite au journal du Service, avec son auteur et sa date.",
+      "Les automatisations et l'IA préparent des relances, des réponses, des écritures et des contrôles. Pour chaque type d'envoi à un tiers, le Client choisit\u00a0: l'envoi attend la validation d'un Utilisateur habilité, ou il part automatiquement dans les limites que le Client a fixées. Sans choix de sa part, chaque envoi attend une validation. Le Client peut modifier ce choix à tout moment. Les écritures comptables sont toujours validées par un Utilisateur. Chaque action est inscrite au journal du Service, avec son auteur et sa date.",
     ],
   },
   {
@@ -187,7 +190,7 @@ const SECTIONS: SectionLegale[] = [
     h: "Obligations du Client",
     p: [
       "Le Client garde ses identifiants confidentiels, désigne les Utilisateurs habilités à valider les envois et retire sans délai l'accès d'un Utilisateur qui quitte l'entreprise. Il répond de l'usage du Service fait avec ses comptes.",
-      "Le Client garantit qu'il a le droit de traiter les données qu'il verse dans le Service, qu'il a informé les personnes concernées et que l'usage qu'il fait du Service, notamment les messages qu'il valide, respecte la loi. Il s'interdit d'y verser des données sensibles au sens de l'article 9 du RGPD, comme des données de santé, sauf accord écrit préalable qui en fixe les garanties.",
+      "Le Client garantit qu'il a le droit de traiter les données qu'il verse dans le Service, qu'il a informé les personnes concernées et que l'usage qu'il fait du Service, notamment les messages qu'il valide ou dont il a choisi l'envoi automatique, respecte la loi. Il s'interdit d'y verser des données sensibles au sens de l'article 9 du RGPD, comme des données de santé, sauf accord écrit préalable qui en fixe les garanties.",
       "Le Client s'interdit d'utiliser le Service pour envoyer des messages non sollicités en violation de la loi, de chercher à en contourner les mesures de sécurité, d'en revendre l'accès ou de le décompiler, sauf dans les cas autorisés par l'article L. 122-6-1 du Code de la propriété intellectuelle.",
     ],
   },
@@ -195,7 +198,7 @@ const SECTIONS: SectionLegale[] = [
     id: "agents-et-ia",
     h: "Agents et intelligence artificielle",
     p: [
-      "Ce que l'IA prépare (relances, réponses, écritures, contrôles, résumés) reste une proposition tant qu'un Utilisateur ne l'a pas validé. Ces propositions peuvent contenir des erreurs ou des omissions, et le Client les relit avant de les valider. Une proposition validée par un Utilisateur engage le Client comme s'il l'avait rédigée lui-même.",
+      "Ce que l'IA prépare (relances, réponses, écritures, contrôles, résumés) reste une proposition tant qu'un Utilisateur ne l'a pas validé, sauf pour les envois que le Client a choisi de laisser partir automatiquement. Ces propositions peuvent contenir des erreurs ou des omissions, et le Client les relit avant de les valider. Une proposition validée par un Utilisateur, ou partie automatiquement dans les limites fixées par le Client, engage le Client comme s'il l'avait rédigée lui-même.",
       "Les contrôles automatiques, par exemple sur un RIB modifié ou une facture en double, réduisent un risque sans le supprimer. Ils ne dispensent pas le Client de ses propres contrôles, ni de l'avis de son expert-comptable sur ses obligations comptables et fiscales.",
       "Les Données du Client ne servent pas à entraîner un modèle d'intelligence artificielle, ni chez Omega ni chez ses fournisseurs.",
     ],
@@ -267,7 +270,7 @@ export default function ConditionsGeneralesPage() {
       <Cadre>
         <PageLegale
           titre="Conditions générales"
-          maj="Version du 7 décembre 2026."
+          maj="Version du 23 décembre 2026."
           sections={SECTIONS}
         />
       </Cadre>

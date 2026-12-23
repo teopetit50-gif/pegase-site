@@ -15,6 +15,9 @@
      de modèles : accord, article Sécurité.
    · Export complet sans frais, effacement de la base trente jours après la
      fin du contrat : accord, article Fin du traitement.
+   · Envoi automatique ou validé, au choix du client et par type d'envoi :
+     Teo, 23/12/2026 ; écrit le même jour dans l'accord et les conditions
+     générales. La comptabilité est toujours validée.
    · Messagerie et WhatsApp ne sont PAS des sous-traitants d'Omega (accord,
      article Sous-traitants ultérieurs) : le tableau les range à part.
 
@@ -60,7 +63,7 @@ export const TRAJET = {
   titre: "Elles passent par cinq étapes.",
   suite: "Et s'arrêtent à Paris.",
   chapo: "Omega ne copie ni votre messagerie ni vos fichiers. Il lit ce qui sert à la tâche et laisse le reste à sa place.",
-  schema: "Vos outils sont lus par Omega. Omega fait rédiger le modèle d'IA, demande l'accord de votre équipe, puis écrit le résultat dans votre base à Paris.",
+  schema: "Vos outils sont lus par Omega. Omega fait rédiger le modèle d'IA, demande l'accord de votre équipe quand elle l'a choisi, puis écrit le résultat dans votre base à Paris.",
   sources: [
     { cle: "mails", nom: "Messagerie", detail: "E-mails et pièces jointes" },
     { cle: "messages", nom: "WhatsApp", detail: "Le numéro branché" },
@@ -69,14 +72,14 @@ export const TRAJET = {
   agent: { nom: "Omega", detail: "Lit et prépare" },
   suites: [
     { cle: "modele", nom: "Modèle d'IA", detail: "Rédige, puis efface" },
-    { cle: "equipe", nom: "Votre équipe", detail: "Donne son accord" },
+    { cle: "equipe", nom: "Votre équipe", detail: "Valide ou laisse partir" },
     { cle: "base", nom: "Votre base", detail: "Garde le résultat" },
   ],
   etapes: [
     { titre: "Votre outil", texte: "L'original y reste." },
     { titre: "L'agent lit", texte: "Il prend ce qui sert à la tâche." },
     { titre: "Le modèle rédige", texte: "Le texte est effacé en 30 jours au plus." },
-    { titre: "Vous validez", texte: "Au-dessus du seuil que vous réglez." },
+    { titre: "Vous décidez", texte: "L'envoi part seul, ou attend votre accord." },
     { titre: "Votre base garde", texte: "Le résultat est écrit à Paris." },
   ],
 };
@@ -164,19 +167,17 @@ export const GARANTIES = {
       { nom: "Échéance", clair: "15 janvier", chiffre: "8hNc 3yQa Uf5j" },
     ],
   },
-  seuil: {
-    titre: "Vous réglez ce qui part seul",
-    texte: "Sous votre seuil, l'agent agit. Au-dessus, une personne valide.",
-    legende: "Votre seuil",
-    depart: 500,
-    max: 2000,
-    pas: 100,
+  envois: {
+    titre: "Vous choisissez ce qui part seul",
+    texte: "Chaque type d'envoi part tout seul, ou attend votre accord.",
     lignes: [
-      { nom: "Relance", montant: 240 },
-      { nom: "Relance", montant: 1150 },
+      { nom: "Relances", seul: true },
+      { nom: "Demandes clients", seul: false },
+      { nom: "Clients inactifs", seul: false },
     ],
-    seul: "Part seule",
+    seul: "Automatique",
     accord: "À valider",
+    reglage: "envoi automatique",
     comptabilite: { nom: "Comptabilité", etat: "Toujours validée" },
   },
   journal: {

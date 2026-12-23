@@ -39,6 +39,10 @@ import { titreSite } from "@/components/espace2/portail";
        région de l'instance qui fait tourner les moteurs n'a jamais été
        relevée (note de /vos-donnees).
 
+   23/12/2026 — les deux modes d'envoi, validé ou automatique, au choix du
+   client (Teo) : « description du traitement » et « securite », comme les
+   conditions générales.
+
    ⚠ À FAIRE RELIRE PAR UN AVOCAT.
    ══════════════════════════════════════════════════════════════════════ */
 
@@ -67,7 +71,7 @@ const SECTIONS: SectionLegale[] = [
     id: "description-du-traitement",
     h: "Description du traitement",
     p: [
-      "Nature des opérations\u00a0: hébergement et stockage des données\u00a0; lecture et analyse de documents et de messages par l'IA\u00a0; préparation de relances, de réponses, d'écritures et de contrôles\u00a0; envoi des messages validés par le Client\u00a0; journalisation des actions\u00a0; sauvegarde\u00a0; export et effacement.",
+      "Nature des opérations\u00a0: hébergement et stockage des données\u00a0; lecture et analyse de documents et de messages par l'IA\u00a0; préparation de relances, de réponses, d'écritures et de contrôles\u00a0; envoi des messages validés par le Client ou dont il a choisi l'envoi automatique\u00a0; journalisation des actions\u00a0; sauvegarde\u00a0; export et effacement.",
       "Finalité\u00a0: fournir au Client le Service souscrit, c'est-à-dire la gestion de ses ventes, de ses achats, de son stock, de sa banque, de sa comptabilité et de ses échanges avec ses clients et ses fournisseurs, ainsi que l'analyse préalable de ses fichiers.",
       "Personnes concernées\u00a0: les clients, prospects, fournisseurs, salariés et Utilisateurs du Client, ainsi que leurs contacts.",
       "Catégories de données\u00a0: identité et coordonnées (nom, fonction, e-mail, téléphone, adresse)\u00a0; données commerciales et comptables (devis, commandes, factures, montants, échéances, historique des échanges)\u00a0; coordonnées bancaires des tiers, comme un RIB de fournisseur\u00a0; contenu des e-mails, des messages WhatsApp et des pièces jointes reçus sur les outils raccordés\u00a0; données de connexion et journal des actions des Utilisateurs.",
@@ -93,7 +97,7 @@ const SECTIONS: SectionLegale[] = [
       "Hébergement de la base de données à Paris, en France, sans réplication de la base hors de l'Union européenne. Espace cloisonné pour chaque Client\u00a0: ses données ne sont jamais mélangées à celles d'un autre.",
       "Chiffrement des échanges en transit (TLS) et des données au repos. Accès par jetons nominatifs, révocables sur simple demande, et accès du personnel limité au besoin.",
       "Double authentification obligatoire pour tous les comptes.",
-      "Validation par un Utilisateur habilité avant tout envoi à un tiers. Journal de chaque action (date, agent, décision, destinataire), consultable et exportable par le Client.",
+      "Envois à un tiers selon le choix du Client, pour chaque type d'envoi\u00a0: validation par un Utilisateur habilité, ou envoi automatique dans les limites que le Client a fixées. Sans choix de sa part, la validation s'applique. Journal de chaque action (date, agent, décision, destinataire), consultable et exportable par le Client.",
       "Sauvegardes régulières de la base. Fournisseurs de modèles d'IA engagés à ne pas entraîner leurs modèles sur les données et à ne pas les conserver plus de trente jours, sauf obligation légale.",
       "Lorsque le Devis prévoit une installation sur les serveurs du Client, l'hébergement et les sauvegardes relèvent du Client.",
       "Omega revoit ces mesures pour suivre l'état de l'art. Elle peut les faire évoluer, à condition de ne jamais abaisser le niveau de protection.",
@@ -163,7 +167,7 @@ export default function SousTraitanceDonneesPage() {
       <Cadre>
         <PageLegale
           titre="Sous-traitance des données"
-          maj="Accord de sous-traitance (article 28 du RGPD), annexé aux conditions générales. Version du 27 novembre 2026."
+          maj="Accord de sous-traitance (article 28 du RGPD), annexé aux conditions générales. Version du 23 décembre 2026."
           sections={SECTIONS}
         />
       </Cadre>

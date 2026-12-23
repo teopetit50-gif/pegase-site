@@ -54,9 +54,12 @@ import { titreSite } from "@/components/en/espace2/portail";
      · Omega peut arrêter l'abonnement ou un module avec trois mois de
        préavis ; une installation abandonnée se paie au prorata.
      · Prélèvement SEPA annoncé au moins deux jours avant l'échéance.
-     · Aucun envoi automatique : rien ne part sans validation (comme
-       /vos-donnees). Si un jour le produit en propose, réécrire « service »
-       et « responsabilite » ici, et « securite » dans l'accord.
+     · 23/12 — LES DEUX MODES D'ENVOI (Teo : « soit il veut que ça s'envoie
+       tout seul, ou alors que ce soit validé, c'est lui qui choisit »). La
+       version du 7/12 disait qu'aucun envoi ne partait sans validation. Par
+       défaut, tout est validé ; la comptabilité l'est toujours. L'exclusion
+       de responsabilité d'Omega n'a PAS été étendue aux envois automatiques :
+       à trancher avec l'avocat.
      Relecture du 27/11 (agent relecteur) appliquée. Restent à trancher par
      un avocat : le plafond de responsabilité (douze mois, peut-être trop bas
      face à une perte de données) et l'intitulé du tribunal.
@@ -130,7 +133,7 @@ const SECTIONS: SectionLegale[] = [
     p: [
       "The ERX is online business software. It includes the six modules presented on the website. Each User has their own account, so that every approval is attributed to an identified person. The Customer has 50 GB of document storage, shared among all its Users.",
       "Automation packs are installed by Omega according to the scope of the Quote: configuration of the chosen automations, approval rules before sending, connection of the Customer's tools and go-live.",
-      "The automations and the AI prepare follow-ups, replies, accounting entries and checks. Nothing is sent to a third party without the approval of an authorized User. Every action is recorded in the Service log, with its author and date.",
+      "The automations and the AI prepare follow-ups, replies, accounting entries and checks. For each type of message sent to a third party, the Customer chooses: it waits for the approval of an authorized User, or it is sent automatically within the limits the Customer has set. Unless the Customer chooses otherwise, every message waits for approval. The Customer can change this choice at any time. Accounting entries are always approved by a User. Every action is recorded in the Service log, with its author and date.",
     ],
   },
   {
@@ -189,7 +192,7 @@ const SECTIONS: SectionLegale[] = [
     h: "Customer obligations",
     p: [
       "The Customer keeps its login details confidential, designates the Users authorized to approve messages and promptly removes access for any User who leaves the company. It is responsible for use of the Service made with its accounts.",
-      "The Customer warrants that it has the right to process the data it puts into the Service, that it has informed the people concerned and that its use of the Service, in particular the messages it approves, complies with the law. It shall not put into the Service sensitive data within the meaning of article 9 of the GDPR, such as health data, without prior written agreement setting out the safeguards.",
+      "The Customer warrants that it has the right to process the data it puts into the Service, that it has informed the people concerned and that its use of the Service, in particular the messages it approves or has chosen to send automatically, complies with the law. It shall not put into the Service sensitive data within the meaning of article 9 of the GDPR, such as health data, without prior written agreement setting out the safeguards.",
       "The Customer shall not use the Service to send unsolicited messages in breach of the law, attempt to bypass its security measures, resell access to it or decompile it, except where permitted by article L. 122-6-1 of the French Intellectual Property Code.",
     ],
   },
@@ -197,7 +200,7 @@ const SECTIONS: SectionLegale[] = [
     id: "agents-et-ia",
     h: "Agents and artificial intelligence",
     p: [
-      "What the AI prepares (follow-ups, replies, entries, checks, summaries) remains a proposal until a User has approved it. These proposals may contain errors or omissions, and the Customer reviews them before approving them. A proposal approved by a User binds the Customer as if it had written it itself.",
+      "What the AI prepares (follow-ups, replies, entries, checks, summaries) remains a proposal until a User has approved it, except for the messages the Customer has chosen to send automatically. These proposals may contain errors or omissions, and the Customer reviews them before approving them. A proposal approved by a User, or sent automatically within the limits set by the Customer, binds the Customer as if it had written it itself.",
       "Automatic checks, for example on changed bank details or a duplicate invoice, reduce a risk without eliminating it. They do not relieve the Customer of its own checks, nor of its accountant's advice on its accounting and tax obligations.",
       "Customer Data is not used to train an artificial intelligence model, neither at Omega nor at its suppliers.",
     ],
@@ -269,7 +272,7 @@ export default function ConditionsGeneralesPage() {
       <Cadre>
         <PageLegale
           titre="Terms and conditions"
-          maj="Version of December 7, 2026. This English translation is provided for convenience; the French version prevails."
+          maj="Version of December 23, 2026. This English translation is provided for convenience; the French version prevails."
           sections={SECTIONS}
         />
       </Cadre>

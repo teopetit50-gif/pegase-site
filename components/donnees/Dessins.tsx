@@ -179,37 +179,29 @@ function Chiffrement() {
   );
 }
 
-// en:retirer-debut
-const euros = (n: number) => `${String(n).replace(/\B(?=(\d{3})+$)/g, "\u202f")}\u00a0€`;
-// en:retirer-fin
-// en:ajouter const euros = (n: number) => `€${n.toLocaleString("en-US")}`;
-
-function Seuil() {
-  const t = GARANTIES.seuil;
-  const [seuil, setSeuil] = useState(t.depart);
+/* envoi par envoi : automatique, ou à valider (Teo, 23/12) */
+function Envois() {
+  const t = GARANTIES.envois;
+  const [seuls, setSeuls] = useState(t.lignes.map((l) => l.seul));
   return (
     <div className="dn-ecran">
-      <label className="dn-seuil">
-        <span>{t.legende}</span>
-        <output>{euros(seuil)}</output>
-        <input
-          type="range"
-          min={0}
-          max={t.max}
-          step={t.pas}
-          value={seuil}
-          aria-valuetext={euros(seuil)}
-          style={{ "--part": `${(seuil / t.max) * 100}%` } as React.CSSProperties}
-          onChange={(e) => setSeuil(Number(e.target.value))}
-        />
-      </label>
       <ul>
-        {t.lignes.map((l) => (
-          <li key={l.montant}>
-            <span>
-              {l.nom}, {euros(l.montant)}
-            </span>
-            <em data-seul={l.montant <= seuil || undefined}>{l.montant <= seuil ? t.seul : t.accord}</em>
+        {t.lignes.map((l, i) => (
+          <li key={l.nom} className="dn-envoi">
+            <button
+              type="button"
+              role="switch"
+              aria-checked={seuls[i]}
+              aria-label={`${l.nom}, ${t.reglage}`}
+              className="dn-cle"
+              onClick={() => setSeuls((s) => s.map((v, k) => (k === i ? !v : v)))}
+            >
+              {l.nom}
+              <em data-seul={seuls[i] || undefined}>{seuls[i] ? t.seul : t.accord}</em>
+              <span aria-hidden="true">
+                <span />
+              </span>
+            </button>
           </li>
         ))}
         <li>
@@ -266,8 +258,8 @@ export function Garanties() {
       <Case titre={g.chiffrement.titre} texte={g.chiffrement.texte}>
         <Chiffrement />
       </Case>
-      <Case titre={g.seuil.titre} texte={g.seuil.texte}>
-        <Seuil />
+      <Case titre={g.envois.titre} texte={g.envois.texte}>
+        <Envois />
       </Case>
       <Case titre={g.journal.titre} texte={g.journal.texte}>
         <Journal />
