@@ -29,7 +29,12 @@ Teo, le 23/12 au soir, après avoir vu les films dynamiques : « top j'aime bien
 
 **Tailles validées par Teo le 23/12**, sur un avant / après des films 3 et 4 à ×0,78 : « cette taille est bonne ». Ne plus y toucher.
 
-Le plus simple : la scène entière dans un groupe à `scale(0.78)`, centré, sur fond blanc, puis reprendre un par un les objets qui étaient coupés par le bord, sinon la coupure se voit au milieu du blanc. Le réglage exact dépend du film ; `rythme.py` dit où c'est encore trop près.
+Le plus simple : la scène entière dans un groupe à `scale(0.78)`, centré, sur fond blanc, puis reprendre un par un les objets qui étaient coupés par le bord, sinon la coupure se voit au milieu du blanc. Le réglage exact dépend du film ; `rythme.py` dit où c'est encore trop près. Piège trouvé par le film 7 : quand la flèche entre depuis l'extérieur, le groupe réduit change de taille et tous les textes tressautent d'une fraction de point (`repos.py` le voit). Remède : un fond blanc de taille fixe, plus grand que tout, en premier dans le groupe.
+
+Autres remèdes trouvés par les films, chacun vérifié sur le sien seulement :
+- **Film 4** : `zoom: 0.78` à la place de `scale(0.78)`, posé sur un coin en pixels entiers (`left: 140, top: 80`). Écart 0, et les phrases ne deviennent plus floues quand la flèche entre.
+- **Films 1 et 2** : une rotation minuscule dans la même transformation que l'échelle (`scale(0.78) rotate(0.02deg)`), jamais dans deux groupes l'un dans l'autre.
+- **Film 8** : `overflow: visible` sur les enfants du groupe, sinon `Plan` tranche les ombres, les ondes et les objets qui entrent au milieu du blanc. Et `--concurrency=1` par morceau, plusieurs morceaux de front, quand une image réduite tremble encore dans le rendu final.
 
 **Notre défaut : une phrase seule sur du blanc, un arrêt, une page vide, un objet seul, un arrêt.** Chez eux, la phrase et l'objet sont là ensemble, et l'objet travaille pendant qu'on lit. Sept règles :
 
