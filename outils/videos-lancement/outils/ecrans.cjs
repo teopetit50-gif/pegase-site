@@ -2,7 +2,7 @@
    Ce script ouvre la page d'accueil servie en local, ne garde que ses fenêtres, y pose les textes de l'histoire,
    et en fait des images très nettes, fond transparent, avec la place de chaque morceau.
 
-   node ecrans.cjs http://localhost:3977 ../kit/public/ecrans [fiche facture groupe demande paiements tresorerie]
+   node ecrans.cjs http://localhost:3977 ../kit/public/ecrans [fiche facture groupe demande paiements tresorerie societes entete]
 
    Le site : un second dossier de travail, où rien n'est modifié.
      git worktree add --detach <dossier> origin/main ; cd <dossier> ; npm ci      (attendre la fin avant la suite)
@@ -31,6 +31,26 @@ const pose = (p, L) => p.evaluate((liste) => { for (const [s, k, t] of liste) { 
 const cache = (p, sel, oui = true) => p.evaluate(([s, o]) => document.querySelectorAll(s).forEach((e) => { for (const x of [e, ...e.querySelectorAll("*")]) x.style.visibility = o ? "hidden" : ""; }), [sel, oui]);
 const SCI = (p) => p.evaluate(() => { [...document.querySelectorAll(".sb-sidebar .sb-nav span")].filter((e) => e.textContent === "Jura Services").forEach((e) => { e.textContent = "SCI des Quais"; }); });
 
+/** La fenêtre du groupe : le tableau des paiements posé dans l'application, avec son menu. */
+const tableau = async (p) => {
+  await p.evaluate(() => { const app = [...document.querySelectorAll(".platform-app")].find((e) => e.textContent.includes("Paiements à venir")), m = document.querySelector(".sb-app-main"); m.innerHTML = ""; [...app.children].forEach((c) => m.appendChild(c)); Object.assign(document.querySelector(".sb-visual").style, { width: "1090px", maxWidth: "none", margin: "0 auto" }); Object.assign(document.querySelector(".sb-app").style, { height: "706px", minHeight: "0", maxWidth: "none", width: "1080px" }); m.dataset.pane = "1"; });
+  await p.waitForTimeout(400);
+  await p.evaluate(() => { const b = document.querySelector(".sb-app-main tbody"), r = b.children[0]; for (let k = 0; k < 2; k++) b.append(r.cloneNode(true)); for (let q = b; !q.classList.contains("sb-app-main"); q = q.parentElement) Object.assign(q.style, { flex: "none", height: "auto", maxHeight: "none" }); });
+};
+const GENS = { A: ["am", "Alice"], B: ["ab", "Adam"], P: ["pg", "Paul"], R: ["rl", "Rémi"], M: ["mm", "Maya"] };
+const GROUPE = { laurent: [1, "Maison Laurent SAS", "Nature", [["07", "Loyer · SCI des Quais", "Charge fixe", 1, "A"], ["07", "Fournitures · Papeteries Dumas", "Achats", 1, "B"], ["10", "Mobilier · Atelier Bertin", "Achats", 0, "B"], ["15", "Téléphonie · Contrat annuel", "Charge fixe", 1, "A"], ["18", "Livraison · Route Express", "Transport", 1, "P"], ["22", "Entretien · Net Service", "Charge fixe", 1, "M"], ["28", "Assurance · Axelia", "Charge fixe", 1, "R"]], "Maison Laurent SAS : 6 factures sont prêtes à payer, 1 attend votre accord."],
+  alpes: [2, "Alpes Distribution", "Nature", [["09", "Emballages · Cartons Vidal", "Achats", 1, "P"], ["11", "Énergie · Contrat annuel", "Charge fixe", 1, "A"], ["15", "Véhicules · Loca Pro", "Location", 0, "P"], ["18", "Livraison · Route Express", "Transport", 1, "P"], ["21", "Fournitures · Papeteries Dumas", "Achats", 1, "B"], ["22", "Entretien · Net Service", "Charge fixe", 1, "M"], ["28", "Assurance · Axelia", "Charge fixe", 1, "R"]], "Alpes Distribution : 6 factures sont prêtes à payer, 1 attend votre accord."],
+  tous: [0, "Toutes les sociétés", "Société", [["07", "Loyer · SCI des Quais", "Maison Laurent SAS", 1, "A"], ["07", "Fournitures · Papeteries Dumas", "Maison Laurent SAS", 1, "B"], ["09", "Emballages · Cartons Vidal", "Alpes Distribution", 1, "P"], ["10", "Mobilier · Atelier Bertin", "Maison Laurent SAS", 0, "B"], ["11", "Travaux · Étanchéité Morel", "SCI des Quais", 0, "R"], ["11", "Énergie · Contrat annuel", "Alpes Distribution", 1, "A"], ["15", "Véhicules · Loca Pro", "Alpes Distribution", 0, "P"]], "Vos 3 sociétés dans un seul écran. Chaque facture garde sa société et son valideur."] };
+/** Une société (ou toutes) dans cette fenêtre : [rang dans le menu, nom, titre de la colonne, lignes, résumé]. */
+const remplit = (p, d) => p.evaluate(([rang, soc, col, lignes, texte, gens]) => {
+  const m = document.querySelector(".sb-app-main"), T = (e, t) => { const n = [...e.childNodes].filter((x) => x.nodeType === 3 && x.textContent.trim()); if (n.length) n[0].textContent = t; else e.append(t); };
+  document.querySelectorAll(".sb-sidebar .sb-nav li").forEach((e) => { e.classList.toggle("is-active", e.textContent.startsWith("Banque") || (rang > 0 && e.textContent === soc)); });
+  T(m.querySelectorAll(".platform-payroll-filter")[0], soc); const th = m.querySelectorAll("th")[1].querySelector("span span"); T(th, col);
+  [...m.querySelectorAll("tbody tr")].forEach((tr, k) => { const [j, f, n, ok, qui] = lignes[k], td = tr.children, dt = td[0].querySelector(".platform-date"); T(dt.querySelector("strong") || dt, j); td[0].querySelector("span.truncate").textContent = f; T(td[1], n); td[2].querySelector("img").removeAttribute("srcset"); td[2].querySelector("img").src = `/accueil-sx/avatar-${gens[qui][0]}.svg`; td[2].querySelector("span.truncate").textContent = gens[qui][1]; const s = td[3].querySelector(".platform-status"); s.className = "platform-status" + (ok ? "" : " is-muted"); s.textContent = ok ? "Prête à payer" : "À valider"; });
+  const r = m.querySelector(".platform-payroll-review"), lab = r.querySelector(".platform-agent-label"); T(lab, "Résumé de l'IA"); const q = r.querySelector("p"); q.textContent = texte;
+  const bt = [...r.querySelectorAll("button")]; T(bt[bt.length - 1], "Valider les paiements"); const tag = [...r.querySelectorAll(".platform-tags .platform-status")][1]; T(tag, "30 prochains jours");
+}, [...d, GENS]);
+
 const FAIT = {
   /** La fiche du client, et sa colonne « Activité » ligne à ligne. */
   async fiche(nav) {
@@ -54,26 +74,46 @@ const FAIT = {
   /** La fenêtre du groupe : une société, une autre, puis toutes. */
   async groupe(nav) {
     const p = await ouvre(nav, 3), A = ".sb-app"; await SCI(p); await isole(p, A);
-    await p.evaluate(() => { const app = [...document.querySelectorAll(".platform-app")].find((e) => e.textContent.includes("Paiements à venir")), m = document.querySelector(".sb-app-main"); m.innerHTML = ""; [...app.children].forEach((c) => m.appendChild(c)); Object.assign(document.querySelector(".sb-visual").style, { width: "1090px", maxWidth: "none", margin: "0 auto" }); Object.assign(document.querySelector(".sb-app").style, { height: "706px", minHeight: "0", maxWidth: "none", width: "1080px" }); m.dataset.pane = "1"; });
-    await p.waitForTimeout(400);
-    const Q = { A: ["am", "Alice"], B: ["ab", "Adam"], P: ["pg", "Paul"], R: ["rl", "Rémi"], M: ["mm", "Maya"] };
-    const L = { laurent: [1, "Maison Laurent SAS", "Nature", [["07", "Loyer · SCI des Quais", "Charge fixe", 1, "A"], ["07", "Fournitures · Papeteries Dumas", "Achats", 1, "B"], ["10", "Mobilier · Atelier Bertin", "Achats", 0, "B"], ["15", "Téléphonie · Contrat annuel", "Charge fixe", 1, "A"], ["18", "Livraison · Route Express", "Transport", 1, "P"], ["22", "Entretien · Net Service", "Charge fixe", 1, "M"], ["28", "Assurance · Axelia", "Charge fixe", 1, "R"]], "Maison Laurent SAS : 6 factures sont prêtes à payer, 1 attend votre accord."],
-      alpes: [2, "Alpes Distribution", "Nature", [["09", "Emballages · Cartons Vidal", "Achats", 1, "P"], ["11", "Énergie · Contrat annuel", "Charge fixe", 1, "A"], ["15", "Véhicules · Loca Pro", "Location", 0, "P"], ["18", "Livraison · Route Express", "Transport", 1, "P"], ["21", "Fournitures · Papeteries Dumas", "Achats", 1, "B"], ["22", "Entretien · Net Service", "Charge fixe", 1, "M"], ["28", "Assurance · Axelia", "Charge fixe", 1, "R"]], "Alpes Distribution : 6 factures sont prêtes à payer, 1 attend votre accord."],
-      tous: [0, "Toutes les sociétés", "Société", [["07", "Loyer · SCI des Quais", "Maison Laurent SAS", 1, "A"], ["07", "Fournitures · Papeteries Dumas", "Maison Laurent SAS", 1, "B"], ["09", "Emballages · Cartons Vidal", "Alpes Distribution", 1, "P"], ["10", "Mobilier · Atelier Bertin", "Maison Laurent SAS", 0, "B"], ["11", "Travaux · Étanchéité Morel", "SCI des Quais", 0, "R"], ["11", "Énergie · Contrat annuel", "Alpes Distribution", 1, "A"], ["15", "Véhicules · Loca Pro", "Alpes Distribution", 0, "P"]], "Vos 3 sociétés dans un seul écran. Chaque facture garde sa société et son valideur."] };
-    await p.evaluate(() => { const b = document.querySelector(".sb-app-main tbody"), r = b.children[0]; for (let k = 0; k < 2; k++) b.append(r.cloneNode(true)); for (let q = b; !q.classList.contains("sb-app-main"); q = q.parentElement) Object.assign(q.style, { flex: "none", height: "auto", maxHeight: "none" }); });
-    for (const [nom, d] of Object.entries(L)) {
-      await p.evaluate(([rang, soc, col, lignes, texte, gens]) => {
-        const m = document.querySelector(".sb-app-main"), T = (e, t) => { const n = [...e.childNodes].filter((x) => x.nodeType === 3 && x.textContent.trim()); if (n.length) n[0].textContent = t; else e.append(t); };
-        document.querySelectorAll(".sb-sidebar .sb-nav li").forEach((e) => { e.classList.toggle("is-active", e.textContent.startsWith("Banque") || (rang > 0 && e.textContent === soc)); });
-        T(m.querySelectorAll(".platform-payroll-filter")[0], soc); const th = m.querySelectorAll("th")[1].querySelector("span span"); T(th, col);
-        [...m.querySelectorAll("tbody tr")].forEach((tr, k) => { const [j, f, n, ok, qui] = lignes[k], td = tr.children, dt = td[0].querySelector(".platform-date"); T(dt.querySelector("strong") || dt, j); td[0].querySelector("span.truncate").textContent = f; T(td[1], n); td[2].querySelector("img").removeAttribute("srcset"); td[2].querySelector("img").src = `/accueil-sx/avatar-${gens[qui][0]}.svg`; td[2].querySelector("span.truncate").textContent = gens[qui][1]; const s = td[3].querySelector(".platform-status"); s.className = "platform-status" + (ok ? "" : " is-muted"); s.textContent = ok ? "Prête à payer" : "À valider"; });
-        const r = m.querySelector(".platform-payroll-review"), lab = r.querySelector(".platform-agent-label"); T(lab, "Résumé de l'IA"); const q = r.querySelector("p"); q.textContent = texte;
-        const bt = [...r.querySelectorAll("button")]; T(bt[bt.length - 1], "Valider les paiements"); const tag = [...r.querySelectorAll(".platform-tags .platform-status")][1]; T(tag, "30 prochains jours");
-      }, [...d, Q]);
+    await tableau(p);
+    for (const [nom, d] of Object.entries(GROUPE)) {
+      await remplit(p, d);
       await prend(p, "groupe-" + nom, A);
       if (nom === "laurent") for (const [n, k] of [["alpes", 1], ["sci", 2]]) boites["groupe-n-" + n] = await p.evaluate((i) => { const a = document.querySelectorAll(".sb-sidebar .sb-nav")[2].children[i].getBoundingClientRect(), b = document.querySelector(".sb-app").getBoundingClientRect(); return { x: a.x - b.x, y: a.y - b.y, l: a.width, h: a.height }; }, k);
       boites["groupe-n-holding"] = await p.evaluate(() => { const a = document.querySelector(".sb-workspace").getBoundingClientRect(), b = document.querySelector(".sb-app").getBoundingClientRect(); return { x: a.x - b.x, y: a.y - b.y, l: a.width, h: a.height }; });
     }
+  },
+  /** Film 8 : le groupe grandit. Une société, deux, trois : la fenêtre entière (3 points par pixel), et sa colonne de gauche (6 points par pixel, pour le gros plan). */
+  async societes(nav) {
+    for (const [ech, col] of [[3, false], [6, true]]) {
+      const p = await ouvre(nav, ech), A = ".sb-app"; await SCI(p); await isole(p, A); await tableau(p);
+      const M = [["07", "Loyer · Contrat annuel", "Charge fixe", 1, "A"], ...GROUPE.laurent[3].slice(1)];
+      for (const [k, d, nom, n] of [[1, [0, GROUPE.laurent[1], "Nature", M, GROUPE.laurent[4]], "Maison Laurent", "1"], [2, [0, GROUPE.laurent[1], "Nature", M, GROUPE.laurent[4]], "Maison Laurent", "1"], [3, GROUPE.tous, "Holding Laurent", "3"]]) {
+        await remplit(p, d);
+        await p.evaluate(([combien, espace, valider]) => {
+          const T = (e, t) => { const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); while (w.nextNode()) if (w.currentNode.textContent.trim().length > 1) { w.currentNode.textContent = t; return; } throw new Error("texte introuvable"); };
+          T(document.querySelector(".sb-workspace"), espace);
+          [...document.querySelectorAll(".sb-sidebar .sb-nav")[2].children].forEach((e, i) => { e.style.visibility = i < combien ? "" : "hidden"; for (const x of e.querySelectorAll("*")) x.style.visibility = i < combien ? "" : "hidden"; });
+          const v = [...document.querySelectorAll(".sb-sidebar .sb-nav li")].find((e) => e.textContent.startsWith("À valider")), b = [...v.querySelectorAll("*")].find((e) => !e.children.length && /^[0-9]+$/.test(e.textContent.trim())); b.textContent = valider;
+        }, [k, nom, n]);
+        if (!col) { if (k !== 2) await prend(p, "societes-" + k, A); continue; }
+        await prend(p, "colonne-" + k, ".sb-sidebar", A);
+        if (k === 3) for (let i = 0; i < 3; i++) boites["colonne-l" + (i + 1)] = await p.evaluate((j) => { const a = document.querySelectorAll(".sb-sidebar .sb-nav")[2].children[j].getBoundingClientRect(), b = document.querySelector(".sb-app").getBoundingClientRect(); return { x: a.x - b.x, y: a.y - b.y, l: a.width, h: a.height }; }, i);
+      }
+    }
+  },
+  /** Film 8 : une facture d'Alpes Distribution, posée dans l'aperçu « Votre nom sur chaque document ». Quatre états : rien, le nom, le numéro, puis l'en-tête en couleur. */
+  async entete(nav) {
+    const p = await ouvre(nav, 6), A = ".wl-payslip"; await isole(p, A);
+    await p.evaluate(() => {
+      const q = (s, e = document) => e.querySelector(s), D = q(".wl-payslip"), H = q(".wl-slip-head", D), C = "#f26b2b"; q(".wl-phone").remove();
+      q(".wl-mark", H).textContent = "A"; q("strong", H).textContent = "Alpes Distribution"; q("p b", H).textContent = "Facture"; q("p span", H).textContent = "N° AD-0961";
+      [["Client", "Lemaire SAS"], ["Date de la facture", "18 nov. 2026"], ["Livraison", "18 nov. 2026"], ["Échéance", "18 déc. 2026"]].forEach(([t, v], k) => { const d = D.querySelectorAll(".wl-slip-meta > div")[k]; q("dt", d).textContent = t; q("dd", d).textContent = v; });
+      const G = [...D.querySelectorAll(".wl-slip-lines > div")], L = [["Articles", [["Cartons, 8 palettes", "1\u202f280,00 €"], ["Film de protection, 4 cartons", "640,00 €"]]], ["Montants", [["Total hors taxes", "1\u202f920,00 €"], ["TVA, 20 %", "384,00 €"]]]];
+      L.forEach(([t, l], k) => { q("h5", G[k]).textContent = t; const P = [...G[k].querySelectorAll("p")]; P.slice(l.length).forEach((e) => e.remove()); l.forEach(([a, b], j) => { q("span", P[j]).textContent = a; q("b", P[j]).textContent = b; }); });
+      q(".wl-slip-net > span", D).textContent = "Total à régler"; q(".wl-slip-net strong", D).textContent = "2\u202f304,00 €"; q(".wl-slip-net strong", D).style.fontVariantNumeric = "tabular-nums"; q(".wl-slip-foot", D).textContent = "Alpes Distribution. Paiement à trente jours.";
+      const st = document.createElement("style"); st.textContent = `.wl-payslip{padding:26px 26px 22px!important;box-shadow:none!important;transform:none!important} .wl-payslip::before{height:6px!important} .wl-slip-head strong{font-size:17px!important} .wl-slip-head p b{font-size:15px!important} .wl-slip-head p span{font-size:14px!important;font-weight:500!important} .wl-payslip[data-vif="3"]::before{background:${C}!important} .wl-payslip[data-vif="1"] .wl-slip-head strong,.wl-payslip[data-vif="2"] .wl-slip-head p span{color:${C}!important} .wl-payslip[data-vif="3"] .wl-slip-head .wl-mark{background:${C}!important;border-color:${C}!important;color:#fff!important;box-shadow:none!important}`; document.head.append(st);
+    });
+    for (let k = 0; k < 4; k++) { await p.evaluate((v) => { document.querySelector(".wl-payslip").dataset.vif = v; }, k); await prend(p, "entete-" + k, A); }
   },
   /** Les autres fenêtres de l'accueil, telles quelles, pour les autres films. */
   async demande(nav) { const p = await ouvre(nav, 3); await p.evaluate(() => { [...document.querySelectorAll(".platform-app")].find((e) => e.textContent.includes("Demande client")).id = "ec"; }); await isole(p, "#ec"); await prend(p, "demande", "#ec"); },
@@ -83,6 +123,6 @@ const FAIT = {
 (async () => {
   fs.mkdirSync(SORTIE, { recursive: true }); const nav = await chromium.launch(), L = VEUT.length ? VEUT : Object.keys(FAIT), t0 = Date.now(); let rate = 0;
   await Promise.all([0, 1, 2].map(async (k) => { for (let i = k; i < L.length; i += 3) { try { await FAIT[L[i]](nav); console.log(L[i], "fait", Date.now() - t0); } catch (e) { rate++; console.log(L[i], "RATÉ", String(e).slice(0, 400)); } } }));
-  // La facture change d'état sur place : sans perte, pour que rien d'autre ne bouge d'un niveau.
-  await nav.close(); if (!process.env.PNG) execFileSync("python3", ["-c", "import sys,glob,os\nfrom PIL import Image\nfor f in glob.glob(sys.argv[1]+'/*.png'):\n  Image.open(f).save(f[:-4]+'.webp',method=4,**(dict(lossless=True,quality=60) if 'facture' in f else dict(quality=93))); os.remove(f)", SORTIE]); const f = path.join(SORTIE, "boites.json"), avant = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {}; fs.writeFileSync(f, JSON.stringify({ ...avant, ...boites }, null, 1)); process.exit(rate ? 1 : 0);
+  // La facture change d'état sur place : sans perte, pour que rien d'autre ne bouge d'un niveau. De même la colonne et le document du film 8.
+  await nav.close(); if (!process.env.PNG) execFileSync("python3", ["-c", "import sys,glob,os\nfrom PIL import Image\nfor f in glob.glob(sys.argv[1]+'/*.png'):\n  Image.open(f).save(f[:-4]+'.webp',method=4,**(dict(lossless=True,quality=60) if any(m in os.path.basename(f) for m in ('facture','colonne','entete')) else dict(quality=93))); os.remove(f)", SORTIE]); const f = path.join(SORTIE, "boites.json"), avant = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {}; fs.writeFileSync(f, JSON.stringify({ ...avant, ...boites }, null, 1)); process.exit(rate ? 1 : 0);
 })();
