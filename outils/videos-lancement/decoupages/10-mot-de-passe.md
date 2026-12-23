@@ -1,86 +1,46 @@
-# Film 10, « Il a votre mot de passe. »
+# Film 10 · « Il a votre mot de passe. » · découpage, version 4
 
-Version 3 : texte validé, film réalisé. Composition `Passe` (`kit/src/videos/passe/`), 45,1 s, 1920 × 1080, 60 images par seconde.
-Son : `outils/son-10-passe.json`. Repos vérifiés : `outils/repos-10-passe.json`. Fenêtre : `fiche-maya`.
+**L'idée d'Omega** : un mot de passe volé ne suffit pas pour entrer, et un accès se ferme sans toucher aux autres.
+**Le fil** : le mot de passe. La phrase « Votre comptable se connecte. » se tape dans le champ, et ses lettres deviennent les points. À la fin, les points redeviennent des lettres.
+**Le guide** : le rond orange d'Omega. Il sort du code, passe sur les noms, devient le bouton qu'on ferme, puis signe le message.
+**Le voleur** n'est qu'un curseur. Aucun autre curseur dans le film.
+**Durée** : 37 s environ. **Un seul silence** : « Il n'entre pas. », une seconde et demie, où seul le curseur bouge.
 
-**La phrase que le spectateur répète à son associé :** « Chez Omega, un mot de passe volé ne suffit pas pour entrer. »
-La phrase est celle du site ; seul « Chez Omega » est ajouté.
+Le rythme vient des quatre films de playbook-gtm.com, regardés à dix images par seconde autour de chaque passage. Rien de leurs images n'est repris.
 
-## Trois ouvertures
+| | Temps | La phrase, en haut | L'objet, dessous | Ce qui travaille | Comment il devient le suivant |
+|---|---|---|---|---|---|
+| 1 | 0 – 1,5 | *(elle se tape dans le champ)* Votre comptable se connecte. | le champ, de tout près, sur toute la largeur | les lettres, une à une ; la barre de saisie | on recule : le champ est dans une carte, et chaque lettre devient un point |
+| 2 | 1,5 – 4,3 | Il est 3 h du matin. Elle dort. | la carte de connexion de Maya | l'heure défile de 19 h à 3 h 12 ; les lettres deviennent des points ; puis trois points se tapent tout seuls | la carte reste, la phrase change |
+| 3 | 4,3 – 6,0 | Quelqu'un a son mot de passe. | la même carte | une vague passe sur les points ; le bouton s'allume ; le curseur arrive dessus | **on plonge sur le bouton** : il remplit l'écran |
+| 4 | 6,0 – 7,2 | C'est le bon. | le bouton « Continuer », énorme | le curseur clique, le bouton s'enfonce | **le bouton se coupe en six** : ce sont les six cases du code |
+| 5 | 7,2 – 10,0 | À chaque connexion, Omega demande un code. | la carte, six grandes cases | le voleur essaie six chiffres : refusé, ils tombent, et l'essai se range en dessous | l'image glisse de côté |
+| 6 | 10,0 – 12,2 | Ce code, c'est elle qui l'a. | les mêmes six cases, chez Maya, pleines | les chiffres tournent et s'arrêtent un à un | l'image revient |
+| 7 | 12,2 – 15,2 | Il n'entre pas. | la carte du voleur | deux autres essais, plus vite, refusés, rangés à côté du premier ; puis le curseur s'en va *(le silence)* | **cinq cases deviennent les cinq ronds des noms**, la sixième devient le rond d'Omega |
+| 8 | 15,2 – 18,0 | Et si on vole le téléphone de Hugo ? | la liste des accès : Maya, Hugo, Adam, Paul, Rémi | « Ouvert » se pose ligne par ligne ; le rond orange descend jusqu'à Hugo | la carte se resserre à gauche, **un message sort à côté d'elle** |
+| 9 | 18,0 – 20,4 | Vous nous prévenez. | la liste, et votre message | le message se tape, puis part | **la ligne de Hugo s'ouvre en grand** |
+| 10 | 20,4 – 22,3 | Nous fermons son accès. | Hugo, énorme, et l'interrupteur de son accès | le rond d'Omega est le bouton de l'interrupteur : il glisse d'Ouvert à Coupé | la ligne reprend sa place, le rond s'envole |
+| 11 | 22,3 – 24,6 | *(la phrase reste)* | la liste, et la réponse d'Omega : « Accès de Hugo coupé. Les autres comptes restent ouverts. » | le rond s'ouvre en message ; les quatre autres noms se cochent un à un | **la ligne de Maya s'ouvre en carte de connexion** |
+| 12 | 24,6 – 27,3 | 8 h 30. | la carte du début | l'heure défile de 3 h à 8 h 30 ; la même phrase se tape, devient des points ; le bouton s'allume | le bouton se coupe en six cases |
+| 13 | 27,3 – 28,9 | C'est bien elle. | les six cases | les six chiffres se posent, chaque case devient orange | **les cases se referment en bouton, le bouton s'ouvre en fenêtre** |
+| 14 | 28,9 – 32,0 | *(la phrase reste)* | la fenêtre de l'accueil, d'abord de près sur « Maya, Comptable », puis entière | le devis se range, les six lignes d'activité arrivent une à une | **la fenêtre se replie en champ de mot de passe** |
+| 15 | 32,0 – 34,8 | Un mot de passe volé ne suffit pas pour entrer. *(au centre)* | les points du champ | chaque point devient une lettre | les mots partent vers le haut |
+| 16 | 34,8 – 37,0 | Réservez votre appel offert sur omegaai.fr. *(au centre)* | | les mots se posent, l'étiquette orange arrive | |
 
-| | Le texte | Verdict |
-|---|---|---|
-| **A** | Votre comptable se connecte. / Il est 3 h du matin. / Elle dort. | **gardée** |
-| B | Quelqu'un tape votre mot de passe. / Ce n'est pas vous. | bonne surprise, mais on ne voit ni qui, ni quand, ni ce qu'on risque |
-| C | Un mot de passe, ça se vole. / Le vôtre aussi. | une généralité, et une menace |
+Échelles : tout près (1), carte (2-3), tout près (4), carte (5-7), liste (8-9), tout près (10), liste (11), carte (12-13), tout près puis fenêtre (14), petit champ et phrase (15).
 
-**Pourquoi A.** Une personne, une heure, un geste. La première phrase est banale, la troisième la retourne, avant six secondes. Le dirigeant pense tout de suite à la banque et aux comptes, sans qu'on le dise. Et la fin peut rejouer la même phrase : c'est elle qui ferme le film.
+## D'où vient chaque phrase
 
-## Le film
+Tout est sur `/cybersecurite` : « Voici ce qui se passe à chaque connexion, pour chaque personne de votre équipe. » ; « La double authentification est obligatoire pour tous. » ; « Un mot de passe volé ne suffit pas pour entrer. » ; « Un téléphone volé, un mot de passe partagé ? Prévenez-nous, nous fermons l'accès. » ; « Accès de Hugo coupé. Les autres comptes restent ouverts. »
 
-Un seul objet, au centre, du début à la fin : la carte de connexion. C'est son contenu qui change.
+## Ce que le film ne dit pas
 
-| # | De | La phrase | Ce qu'on voit |
-|---|---|---|---|
-| 1 | 0,1 s | Votre comptable se connecte. | La phrase se tape en grand, lettre à lettre. Puis chaque lettre devient un point : la phrase était dans le champ « Mot de passe ». La vue recule, la carte se forme autour. |
-| 2 | 3,2 s | Il est 3 h du matin. | La carte entière : « Maya, comptable », 3 h 12, bouton gris. |
-| 3 | 5,1 s | Elle dort. | Plus rien. Puis trois touches se tapent toutes seules, et le bouton s'allume. |
-| 4 | 7,6 s | Quelqu'un a son mot de passe. | Un curseur entre. |
-| 5 | 10,0 s | C'est le bon. | Il clique. La carte se vide : « Votre code », six cases. Le bouton redevient gris. |
-| 6 | 11,7 s | À chaque connexion, Omega demande un code. | Le curseur va sur la première case. |
-| 7 | 15,0 s | Ce code, c'est elle qui l'a. | La carte s'approche. Six cases vides, bouton gris, plus aucun son pendant 3,7 s. |
-| 8 | 18,7 s | Il n'entre pas. | Le son revient d'un coup. Le curseur s'en va. La carte reste seule. |
-| 9 | 21,4 s | Et si on vole le téléphone de Hugo ? | La même carte grandit : cinq noms, tous « Ouvert ». |
-| 10 | 24,5 s | Vous nous prévenez. | Rien ne bouge. |
-| 11 | 26,3 s | Nous fermons son accès. | La ligne de Hugo passe à « Coupé », en une image. |
-| 12 | 28,5 s | Les autres restent ouverts. | Les autres lignes n'ont pas bougé. |
-| 13 | 30,6 s | 8 h 30. Votre comptable se connecte. | Les mêmes gestes qu'au début, puis les six chiffres. Au sixième, le bouton s'allume enfin. Aucun curseur : le curseur, c'était l'autre. |
-| 14 | 36,1 s | C'est bien elle. | La fenêtre de l'accueil, entière, ouverte au nom de Maya, comptable. |
-| 15 | 39,6 s | Un mot de passe volé ne suffit pas pour entrer. | Le logo, la phrase à côté. |
-| 16 | 42,7 s | Réservez votre appel offert sur omegaai.fr. | L'adresse. |
+- Que les essais refusés vont au journal : le site dit que le journal garde les actions et la personne qui a décidé, pas les essais refusés. Dans le film, ils se rangent sous les cases, sans nom.
+- Que le compte se bloque après trois essais, que le code change, ou qu'il arrive sur un téléphone.
+- Que l'accès se coupe tout seul : vous prévenez, nous fermons.
+- Qu'aucune attaque n'est possible.
+- Le faux RIB : c'est le film 6.
 
-## Deux phrases gardées pour un autre film
+## Phrases enlevées depuis la version 3
 
-Elles sont justes et sourcées, mais elles ouvraient un second sujet.
-
-| La phrase | L'image prévue |
-|---|---|
-| Vos données sont chiffrées : illisibles sans la clé. | Trois lignes, Clients, Factures, Banque : leurs lettres deviennent des signes. |
-| Elles sont à Paris, dans un espace à vous seul. | Les trois lignes se rangent dans une seule boîte, « Paris, France ». |
-
-**L'ouverture et la chute, lues à la suite :** « Votre comptable se connecte. Il est 3 h du matin. Elle dort. » puis « 8 h 30. Votre comptable se connecte. C'est bien elle. »
-
-## Chaque fait et sa source
-
-| Ce que dit le film | Ce que le site écrit | Page |
-|---|---|---|
-| À chaque connexion, un code | « Voici ce qui se passe à chaque connexion, pour chaque personne de votre équipe. » « La double authentification est obligatoire pour tous. » | `/cybersecurite` |
-| Un mot de passe volé ne suffit pas | « Un mot de passe volé ne suffit pas pour entrer. » | `/cybersecurite` |
-| Vous nous prévenez, nous fermons son accès | « Un téléphone volé, un mot de passe partagé ? Prévenez-nous, nous fermons l'accès. » | `/cybersecurite` |
-| Les autres restent ouverts | « Accès de Hugo coupé. Les autres comptes restent ouverts. » | `/cybersecurite` |
-| Illisibles sans la clé | « Pendant les échanges comme dans la base. Sans la clé, elles sont illisibles. » | `/cybersecurite` |
-| À Paris, un espace à vous seul | « Vos données sont stockées à Paris, en France. » « Votre espace est à vous seul. » | `/vos-donnees`, `/cybersecurite` |
-
-## Trois choses volontairement absentes
-
-- **« Le code est sur son téléphone. »** Le site n'écrit pas comment le code arrive. Le film dit seulement que l'intrus ne l'a pas.
-- **« L'accès se coupe seul. »** Le site dit l'inverse : on prévient, et l'équipe le ferme.
-- **« La tentative est notée au journal. »** Le site parle des actions et des décisions, pas des connexions refusées.
-
-Rien ne dit qu'une attaque est impossible. Le faux RIB n'est pas cité : il appartient au film 6.
-
-## La mise en scène
-
-**Vidéo suivie : `passeport`, de 1,2 à 12,6 s** (`recherche/exemples-blancs.md`, branche `claude/omega-recherche-reels`). Une seule carte blanche, au centre, du début à la fin : c'est elle qui change de contenu.
-**Le fil, c'est le bouton.** Il s'allume au mot de passe. Il reste gris au code. Il s'allume le matin, quand c'est elle. On comprend le film sans lire.
-Pour les points : `coffre`, 3,0 à 3,8 s (des points noirs, rien d'autre). De l'exemple 3, on garde seulement la phrase qui se tape.
-Fond blanc partout, une seule couleur, l'orange, aucun flou de mouvement. On reprend l'idée, aucun fichier.
-Ce qui le distingue du film modèle : pas de liste de tâches, pas de devis, un seul objet vu deux fois, la nuit puis le matin.
-
-**La fenêtre finale** est la vraie fiche de l'accueil. Le compte affiché en bas à gauche y est « Maya, Comptable » : c'est écrit dans la page avant la photo (`outils/ecrans.cjs`, fonction `maya`).
-
-## Ce qui diffère de l'exemple
-
-- L'exemple tape une question puis l'envoie. Ici la phrase tapée devient elle-même le mot de passe.
-- Dans l'exemple, le curseur est celui de l'utilisateur. Ici, c'est l'intrus, et il repart.
-- La carte est blanche en entier : ni en-tête de couleur, ni photo, ni emblème.
+« Les autres restent ouverts. » (le message d'Omega le dit) ; « Votre comptable se connecte. » en haut le matin (elle se tape dans le champ). Gardées pour un autre film : « Vos données sont chiffrées. » et « À Paris. »
