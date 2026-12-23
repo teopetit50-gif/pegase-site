@@ -45,6 +45,8 @@ Teo a demandé de dézoomer les dix films. Toute la scène est posée à 0,745 a
 
 Un fond blanc fixe, plus grand que l'image, tient toute la scène. Sans lui, le navigateur redessinait les textes un quart de pixel plus loin à 12,6 s, quand la flèche entrait.
 
-## Les mesures du brouillon
+## Les mesures du film fini
 
-`rythme.py`, silence déclaré de 16,2 à 18,1 s : bouge 80 %, arrêt le plus long 0,8 s, 3,1 grands mouvements toutes les 10 s, cadre occupé 33 %, trop près 3 %, page vide 0,2 s, durée 41,8 s. Les grands mouvements sont sous le repère de 3,3 : le passage de 34,0 s change 5,9 % de l'image pour un seuil à 6 %, parce que tout est plus petit ; le mouvement est le même. `sauts.py` : aucun saut, aucune image isolée. Les défauts de la fin du § 0 des règles ont été cherchés sur des images en grand, au milieu de chaque passage. Aucun gros plan ne coupe un texte.
+`rythme.py`, silence déclaré de 16,2 à 18,1 s : bouge 81 %, arrêt le plus long 0,7 s, 3,3 grands mouvements toutes les 10 s, cadre occupé 32 %, trop près 3 %, page vide 0,4 s, durée 41,8 s. `trous.py` : 0 image à revoir sur 2 508. `battement.py` : écart de 6 au plus, médiane 1. `sauts.py` : un seul saut, le changement de plan voulu à 38,9 s. Son : -14,1 LUFS, crête à -2,0 dB. Aucun gros plan ne coupe un texte une fois posé. Le son n'a pas été écouté.
+
+À 15,07 s, le contenu de la fenêtre avançait d'un coup d'une dizaine de points, à la fin du retour en arrière. `sauts.py` ne le voyait pas, parce que l'image bougeait déjà autour. On le trouve en cherchant les images qui changent 1,45 fois plus que leurs deux voisines.
