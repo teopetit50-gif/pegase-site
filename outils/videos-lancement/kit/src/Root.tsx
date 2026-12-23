@@ -7,6 +7,7 @@ import { DEBUT, FIN } from "./videos/extrait/base";
 import { Extrait } from "./videos/extrait/Extrait";
 import { Film, IMAGES } from "./videos/film/Film";
 import { IMAGES as IMAGES_TRAVAIL, Travail } from "./videos/travail/Travail";
+import { IMAGES as IMAGES_SUITE, Suite } from "./videos/suite/Suite";
 import { DemoCartes, DUREE_CARTES } from "./videos/DemoCartes";
 import { DemoPose, DUREE_POSE } from "./videos/DemoPose";
 import { DemoTransitions, DUREE_TRANSITIONS } from "./videos/DemoTransitions";
@@ -17,6 +18,7 @@ export const Root: React.FC = () => (<><Composition id="Demo" component={Demo} w
   <Composition id="Extrait" component={Extrait} width={1920} height={1080} fps={FPS} durationInFrames={(FIN - DEBUT) * 2} />
   <Composition id="Film" component={Film} width={1920} height={1080} fps={FPS} durationInFrames={IMAGES * (FPS / 30)} />
   <Composition id="Travail" component={Travail} width={1920} height={1080} fps={FPS} durationInFrames={IMAGES_TRAVAIL * (FPS / 30)} />
+  <Composition id="Suite" component={Suite} width={1920} height={1080} fps={FPS} durationInFrames={IMAGES_SUITE * (FPS / 30)} />
   <Composition id="Etalon" component={Etalon} width={1920} height={1080} fps={FPS} durationInFrames={DUREE_ETALON * (FPS / 30)} />
   <Composition id="Presentation" component={Presentation} width={1920} height={1080} fps={FPS} durationInFrames={DUREE_PRESENTATION * (FPS / 30)} />
   <Composition id="Film1" component={Erx} width={1920} height={1080} fps={FPS} durationInFrames={IMAGES_ERX * (FPS / 30)} />
