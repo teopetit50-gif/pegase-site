@@ -1,4 +1,4 @@
-import React from "react";
+import React, { createContext, useContext } from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { SYMBOLE } from "../../kit/symbole";
 import { GEIST } from "../../kit/theme";
@@ -13,7 +13,9 @@ export type { Cles } from "./lisse";
 export const DEBUT = -8;
 export const FIN = 396;
 export const O = "#f77332", ENCRE = "#0d0e10", GRIS = "#7f8184", TRAIT = "#e9ebea", CREME = "#fffdf8";
-export const useN = () => { const f = useCurrentFrame(), { fps } = useVideoConfig(); return (f / fps) * 30 + DEBUT; };
+/** Image de départ de l'horloge : l'extrait commence à -8, le film entier à -258. */
+export const Depart = createContext(DEBUT);
+export const useN = () => { const f = useCurrentFrame(), { fps } = useVideoConfig(); return (f / fps) * 30 + useContext(Depart); };
 /** Rotation invisible (0,02°) : sans elle, le navigateur cale chaque ligne de texte sur un pixel entier et les mouvements lents avancent par sauts. À rendre en --scale=2, puis réduire. */
 const CALE = "rotate(0.02deg)";
 
@@ -46,4 +48,8 @@ export const Frappe: React.FC<{ texte: string; de: number; pas: number; style?: 
 export const Rond: React.FC<{ r: number; signe: string; fond?: string; style?: React.CSSProperties }> = ({ r, signe, fond = "#f37433", style }) => (
   <span style={{ width: 2 * r, height: 2 * r, borderRadius: "50%", background: fond, display: "grid", placeItems: "center", flex: "none", ...style }}>
     <svg viewBox="40 40 432 432" width={r * 1.16} height={r * 1.16} style={{ display: "block" }}><path d={SYMBOLE} fill={signe} fillRule="evenodd" /></svg></span>
+);
+/** Le curseur : sa pointe est en (x, y). */
+export const Curseur: React.FC<{ x: number; y: number; a?: number; k?: number }> = ({ x, y, a = 0, k = 1 }) => (
+  <svg viewBox="0 0 60 60" width={80} height={80} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", transformOrigin: "0 0", transform: `translate(${x}px,${y}px) rotate(${a}deg) scale(${k})`, filter: "drop-shadow(0 5px 7px rgba(10,20,25,.22))" }}><path d="M1.5,1.5 L48,31.5 Q49.5,33.5 46.5,34.2 L27,38.5 L14.5,54 Q12.4,56 11.4,53 Z" fill="#1d2023" stroke="#fff" strokeWidth={1.6} strokeLinejoin="round" /></svg>
 );

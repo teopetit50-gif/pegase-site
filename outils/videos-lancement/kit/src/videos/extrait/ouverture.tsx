@@ -27,7 +27,7 @@ export const Voici: React.FC = () => { const n = useN(); return (
   </Plan>); };
 
 /* ── Le signe, ses anneaux, puis le nom ── */
-const Croissant: React.FC<{ r: number; c: string; o: number; dx: number; dy: number; trou: number; flou: number }> = ({ r, c, o, dx, dy, trou, flou }) => {
+export const Croissant: React.FC<{ r: number; c: string; o: number; dx: number; dy: number; trou: number; flou: number }> = ({ r, c, o, dx, dy, trou, flou }) => {
   const m = `radial-gradient(circle at ${50 + 50 * dx}% ${50 + 50 * dy}%, transparent ${r * trou - flou * 1.5}px, rgba(0,0,0,.12) ${r * trou - flou * 0.9}px, rgba(0,0,0,.5) ${r * trou - flou * 0.1}px, rgba(0,0,0,.88) ${r * trou + flou * 0.8}px, #000 ${r * trou + flou * 1.4}px)`;
   return <div style={{ position: "absolute", left: 640 - r, top: 360 - r, width: 2 * r, height: 2 * r, borderRadius: "50%", background: c, opacity: o, WebkitMaskImage: m }} />;
 };
