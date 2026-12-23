@@ -10,6 +10,7 @@ import { DUREE_PLANCHE5, Planche5 } from "./videos/Planche5";
 import { DEBUT, FIN } from "./videos/extrait/base";
 import { Extrait } from "./videos/extrait/Extrait";
 import { Film, IMAGES } from "./videos/film/Film";
+import { IMAGES as IMAGES_RECIT, Recit } from "./videos/recit/Recit";
 import { IMAGES as IMAGES_REGLE, RegleSurVous } from "./videos/reglesurvous/RegleSurVous";
 import { IMAGES as IMAGES_TRAVAIL, Travail } from "./videos/travail/Travail";
 import { DemoCartes, DUREE_CARTES } from "./videos/DemoCartes";
@@ -25,6 +26,7 @@ export const Root: React.FC = () => (<><Composition id="Demo" component={Demo} w
   <Composition id="Extrait" component={Extrait} width={1920} height={1080} fps={FPS} durationInFrames={(FIN - DEBUT) * 2} />
   <Composition id="Film" component={Film} width={1920} height={1080} fps={FPS} durationInFrames={IMAGES * (FPS / 30)} />
   <Composition id="Travail" component={Travail} width={1920} height={1080} fps={FPS} durationInFrames={IMAGES_TRAVAIL * (FPS / 30)} />
+  <Composition id="Recit" component={Recit} width={1920} height={1080} fps={FPS} durationInFrames={IMAGES_RECIT * (FPS / 30)} />
   <Composition id="RegleSurVous" component={RegleSurVous} width={1920} height={1080} fps={FPS} durationInFrames={IMAGES_REGLE * (FPS / 30)} />
   <Composition id="Etalon" component={Etalon} width={1920} height={1080} fps={FPS} durationInFrames={DUREE_ETALON * (FPS / 30)} />
   <Composition id="Presentation" component={Presentation} width={1920} height={1080} fps={FPS} durationInFrames={DUREE_PRESENTATION * (FPS / 30)} />

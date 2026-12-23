@@ -94,6 +94,16 @@ const FAIT = {
       await prend(p, "regle-groupe-adam", A);
     });
   },
+  /** « Racontez-nous votre journée » : la fenêtre du groupe (groupe-tous) avec « Tableau du matin » dans son menu. Rien d'autre ne change. */
+  async recit(nav) {
+    await FAIT.groupe(nav, async (p, A) => {
+      await p.evaluate(() => {
+        const li = [...document.querySelectorAll(".sb-sidebar .sb-nav li")].find((e) => e.textContent.trim() === "Documents"), n = li.cloneNode(true); n.id = "tableau"; n.querySelector("span").textContent = "Tableau du matin";
+        n.querySelector("svg").innerHTML = document.querySelector("svg.solar-widget-2-bold").innerHTML; li.after(n);
+      });
+      await prend(p, "recit-tableau", A); await prend(p, "recit-ligne", "#tableau", A);
+    });
+  },
   /** Les autres fenêtres de l'accueil, telles quelles, pour les autres films. */
   async demande(nav) { const p = await ouvre(nav, 3); await p.evaluate(() => { [...document.querySelectorAll(".platform-app")].find((e) => e.textContent.includes("Demande client")).id = "ec"; }); await isole(p, "#ec"); await prend(p, "demande", "#ec"); },
   async paiements(nav) { const p = await ouvre(nav, 3); await p.evaluate(() => { [...document.querySelectorAll(".platform-app")].find((e) => e.textContent.includes("Paiements à venir")).id = "ec"; }); await isole(p, "#ec"); await prend(p, "paiements", "#ec"); },
