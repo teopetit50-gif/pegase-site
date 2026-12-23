@@ -33,13 +33,13 @@ const Champ: React.FC<{ x: number; y: number; nom: string; l: number; v: string;
 const ICO = ["M3 1.5h5.5L11 4v8.5H3zM8.5 1.5V4H11", "M2 2h8l2 2v8H2zM4.5 2v3.5h5V2M4 12V8h6v4", "M4 5V1.5h6V5M4 10H2V5h10v5h-2M4 8.5h6v4H4z", "M6 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM9 9l3.5 3.5", "M8.5 2.5 4 7l4.5 4.5", "M5.5 2.5 10 7l-4.5 4.5", "M3 4h8M4 4v8.5h6V4M5.5 4V2h3v2", "M3 1.5h8v11H3zM5 3.5h4v2H5zM5 8h.01M7 8h.01M9 8h.01M5 10.5h.01M7 10.5h.01M9 10.5h.01"];
 const MENUS: [string, number][] = [["Fichier", 8], ["Édition", 54], ["Achats", 103], ["Ventes", 151], ["Stock", 198], ["Comptabilité", 239], ["Outils", 314], ["Aide", 359]];
 /** Où cliquer : le menu « Achats », puis « Saisir une facture ». */
-export const MENU_ACHATS = [121, 32] as const, CHOIX = [214, 76] as const;
+export const MENU_ACHATS = [121, 32] as const, CHOIX = [250, 77] as const;
 const Menu: React.FC<{ vise: number }> = ({ vise }) => <div style={{ position: "absolute", left: 98, top: 41, width: 196, padding: "4px 0", background: "#fbfbfc", border: `1px solid ${BORD}`, boxShadow: "2px 4px 9px rgba(30,40,50,.2)", boxSizing: "border-box" }}>
   {[["Journal des achats", "F3"], ["Saisir une facture", "F4"], ["Rechercher une pièce", "F7"], null, ["Commandes", "F8"], ["Fournisseurs", "F9"], null, ["Imprimer le journal", "Ctrl+P"]].map((m, k) => m ? <div key={k} style={{ display: "flex", justifyContent: "space-between", height: 19, lineHeight: "19px", padding: "0 10px 0 16px", background: vise === k + 1 ? CHOISI : undefined }}><span>{m[0]}</span><span style={{ color: DOUX }}>{m[1]}</span></div> : <i key={k} style={{ display: "block", height: 1, margin: "4px 8px", background: FILET }} />)}</div>;
 
 /** La barre du bas. Elle sort du logiciel au début et à la fin du film : c'est elle qui dit l'âge. */
-export const BARRE = { x: 402, y: 421, l: 298, h: 19 };
-export const Barre: React.FC<{ date: string; note?: string }> = ({ date, note }) => <div style={{ position: "absolute", left: 0, top: 0, width: L0, height: BARRE.h, borderTop: `1px solid ${BORD}`, boxSizing: "border-box", background: "#e6e9ec", color: DOUX, lineHeight: "17px" }}><span style={{ position: "absolute", left: 9 }}>Utilisateur : ALICE</span><span style={{ position: "absolute", left: 132 }}>Poste 3</span><span style={{ position: "absolute", left: 192, color: "#3b4147" }}>{note}</span>
+export const BARRE = { x: 416, y: 421, l: 254, h: 19 };
+export const Barre: React.FC<{ date: string; note?: string; /** Le texte seul, sans le fond. */ nu?: boolean }> = ({ date, note, nu }) => <div style={{ position: "absolute", left: 0, top: 0, width: L0, height: BARRE.h, borderTop: `1px solid ${nu ? "transparent" : BORD}`, boxSizing: "border-box", background: nu ? undefined : "#e6e9ec", color: DOUX, lineHeight: "19.4px" }}><span style={{ position: "absolute", left: 9 }}>Utilisateur : ALICE</span><span style={{ position: "absolute", left: 132 }}>Poste 3</span><span style={{ position: "absolute", left: 192, color: "#3b4147" }}>{note}</span>
   {[122, 182, 412, 520].map((g) => <i key={g} style={{ position: "absolute", left: g, top: 3, width: 1, height: 11, background: "#c6cbd0" }} />)}<span style={{ position: "absolute", left: 436, color: "#3b4147", fontVariantNumeric: "tabular-nums" }}>{date}</span><span style={{ position: "absolute", left: 560, color: "#3b4147" }}>Version 4.2 - 2012</span></div>;
 
 export type Etat = {
@@ -63,7 +63,7 @@ export const Logiciel: React.FC<Etat> = ({ menu = 0, haut, choisie, saisie, fich
       {/* le journal */}
       <span style={{ position: "absolute", left: 9, top: 72.5, fontWeight: 700, color: "#3b4147" }}>Journal des achats</span><Champ x={326} y={72} nom="Société" e={44} l={76} v="01" /><Champ x={476} y={72} nom="Exercice" e={62} l={155} v={date.slice(6)} />
       <div style={{ position: "absolute", left: 7, top: 92, width: 686, height: 257, background: "#fff", border: `1px solid ${BORD}`, boxSizing: "border-box", overflow: "hidden" }}>
-        <div style={{ position: "absolute", left: 0, top: 0, width: 686, height: 16, background: "#e4e7ea", borderBottom: `1px solid ${BORD}`, color: "#454c53" }}><Cases v={COL.map((c) => c[0])} style={{ top: -0.5 }} /></div>
+        <div style={{ position: "absolute", left: 0, top: 0, width: 686, height: 16, background: "#e4e7ea", borderBottom: `1px solid ${BORD}`, color: "#454c53" }}><Cases v={COL.map((c) => c[0])} style={{ top: 1 }} /></div>
         {[...Array(13)].map((_, k) => <div key={k} style={{ position: "absolute", left: 0, top: 17 + (k + 1) * HL, width: LARG, height: HL, background: choisie === k + 1 ? CHOISI : (tete - k) % 2 ? "#f5f6f8" : "#fff" }}><Cases v={ligne(tete - k)} /></div>)}
         {/* la première ligne : vide, en saisie, ou écrite */}
         <div style={{ position: "absolute", left: 0, top: 17, width: LARG, height: HL, background: choisie === 0 ? CHOISI : haut === undefined || haut % 2 ? "#f5f6f8" : "#fff" }}>
@@ -73,7 +73,7 @@ export const Logiciel: React.FC<Etat> = ({ menu = 0, haut, choisie, saisie, fich
       </div>
       {/* la fiche de la pièce choisie */}
       <div style={{ position: "absolute", left: 7, top: 354, width: 686, height: 62, border: `1px solid ${BORD}`, boxSizing: "border-box", background: "#f7f8f9" }}><Champ x={9} y={9} nom="Fournisseur" e={66} l={210} v={f[0]} /><Champ x={9} y={33} nom="Règlement" e={66} l={210} v={f[2]} /><Champ x={318} y={9} nom="Compte" e={52} l={94} v={f[1]} /><Champ x={318} y={33} nom="Journal" e={52} l={94} v={f[5]} /><Champ x={500} y={9} nom="HT" e={38} l={136} v={f[3]} /><Champ x={500} y={33} nom="TVA" e={38} l={136} v={f[4]} /></div>
-      {!sansBarre && <div style={{ position: "absolute", left: 0, top: BARRE.y }}><Barre date={date} note={note} /></div>}
+      <div style={{ position: "absolute", left: 0, top: BARRE.y }}><Barre date={date} note={note} />{sansBarre && <i style={{ position: "absolute", left: BARRE.x, top: 1, width: BARRE.l, height: BARRE.h - 1, background: "#e6e9ec" }} />}</div>
       {menu > 0 && <Menu vise={menu} />}
     </div></div>
   </div>;
