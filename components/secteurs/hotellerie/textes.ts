@@ -62,7 +62,7 @@ const G = "/secteurs-hotellerie/glyphes";
 
 export const FICHES: Fiche[] = [
   {
-    id: "demandes", accentClass: "bg-blue-900", name: "Emma Fischer", role: "Arrivée tardive · chambre double",
+    id: "demandes", accentClass: "bg-orange-500", name: "Emma Fischer", role: "Arrivée tardive · chambre double",
     equipe: "Réception", location: "Munich (Allemagne)", company: "Réservation directe", companyLocation: "2 nuits · petit-déjeuner inclus",
     lastInteraction: "il y a 3 h", glyphe: `${G}/valise.svg`, fil: "3 messages · en allemand",
     summary: "Emma a écrit en allemand à 23 h 40 pour une arrivée après minuit. Ostelo lui a répondu en allemand avec la marche à suivre et a prévenu l'équipe de nuit.",
@@ -75,7 +75,7 @@ export const FICHES: Fiche[] = [
     ],
   },
   {
-    id: "liberees", accentClass: "bg-sky-400", name: "Chambre 14", role: "Annulée à 17 h 52 · nuit de samedi",
+    id: "liberees", accentClass: "bg-emerald-500", name: "Chambre 14", role: "Annulée à 17 h 52 · nuit de samedi",
     equipe: "Réception", location: "Vue jardin · 2 personnes", company: "Liste d'attente", companyLocation: "3 demandes pour ces dates",
     lastInteraction: "il y a 40 min", glyphe: `${G}/lit.svg`, fil: "Reprise en 38 min",
     summary: "La chambre 14 a été annulée à 17 h 52. Ostelo l'a proposée aux trois clients qui avaient demandé samedi sans obtenir de place ; la famille Martin l'a prise à 18 h 30.",
@@ -101,7 +101,7 @@ export const FICHES: Fiche[] = [
     ],
   },
   {
-    id: "avis", accentClass: "bg-slate-400", name: "Famille Moreau", role: "Départ ce matin · chambres 21 et 22",
+    id: "avis", accentClass: "bg-rose-500", name: "Famille Moreau", role: "Départ ce matin · chambres 21 et 22",
     equipe: "Réception", location: "Lyon (69)", company: "Séjour loisirs", companyLocation: "3 nuits · 2 chambres",
     lastInteraction: "il y a 2 h", glyphe: `${G}/personnes.svg`, fil: "Note vérifiée",
     summary: "Avant le départ, Ostelo a relevé un parking de trois nuits absent de la note ; la réception l'a ajouté. La demande d'avis partira demain à 10 h.",

@@ -248,7 +248,7 @@ function Essentiel({ c }: { c: Ecran }) {
         {L.essentiel}
       </div>
       <div className="mt-3 grid grid-cols-[176fr_176fr_218fr] grid-rows-[120px_120px] gap-[7px]">
-        <Case label={L.resume} droite={<IconeResume className="text-blue-500" />} className="col-span-2" accent>
+        <Case label={L.resume} droite={<IconeResume className="text-violet-500" />} className="col-span-2" accent>
           <span className="line-clamp-2 font-medium text-[#171717] text-sm tracking-tight">{c.summary}</span>
         </Case>
         <Case

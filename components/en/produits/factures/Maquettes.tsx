@@ -166,13 +166,13 @@ const TONS: Record<Etat, { barre: string; texte: string; piste: string }> = {
     piste: "bg-[#171717]/[0.07]",
   },
   attente: {
-    barre: "linear-gradient(90deg, rgba(18,42,99,0.24), rgba(18,42,99,0.92))",
-    texte: "text-[#122a63]",
-    piste: "bg-[#122a63]/[0.10]",
+    barre: "linear-gradient(90deg, rgba(192,125,29,0.28), rgba(192,125,29,0.95))",
+    texte: "text-[#8f5e12]",
+    piste: "bg-[#c07d1d]/[0.14]",
   },
   ecarte: {
-    barre: "linear-gradient(90deg, rgba(23,23,23,0.14), rgba(23,23,23,0.42))",
-    texte: "text-[#5f5f5f]",
+    barre: "linear-gradient(90deg, rgba(201,0,15,0.25), rgba(201,0,15,0.80))",
+    texte: "text-[#c9000f]",
     piste: "bg-[#171717]/[0.05]",
   },
 };

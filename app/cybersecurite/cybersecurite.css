@@ -4,15 +4,14 @@
    Tout le reste vient de la charte (components/charte/charte.css). Fond de
    carte blanc, encre #202322, gris #84877f, filet #dcdcda. Préfixe `cy-`.
 
-   Une seule teinte, le bleu, à deux profondeurs (Teo, 22/12 : « de la
-   couleur pro et bien placée, pas trop », puis « enlève aussi l'orange, je
-   veux du bleu ») :
-     bleu       celui du ruban de l'accueil : ce qui est actif, à vous
-     bleu nuit  ce qui est arrêté : le RIB différent, le paiement bloqué
-   Le vert des statuts reste pour « vérifié », en petit.
+   Trois couleurs, un sens chacune (Teo, 22/12 : « de la couleur pro et
+   bien placée, pas trop, des petits détails ») :
+     bleu    celui du ruban de l'accueil : ce qui est actif, ce qui est à vous
+     vert    celui des statuts de l'accueil : ouvert, vérifié
+     orange  celui des alertes : le RIB différent, le paiement arrêté
    Trois dégradés, pas un de plus, dans l'esprit de la galerie de 21st.dev
    (« Workflow », « Atelier », « Prism Wake ») et aux couleurs de la maison :
-   le halo bleu du héros, le halo bleu nuit du faux RIB, et les trois coins
+   le halo bleu du héros, le halo orange du faux RIB, et les trois coins
    teintés de la section 04. Aucun texte n'est posé dessus. Ni titre ni
    bouton ne se colorent. Pas de section sombre : Teo l'a refusée le 22/12
    (« prend trop de place et démarque trop »).
@@ -24,9 +23,9 @@
   --cy-bleu-voile: #e8efff;
   --cy-vert: #16a34a;
   --cy-vert-texte: #13783a;
-  --cy-nuit: #1b3a82;
-  --cy-nuit-texte: #1b3a82;
-  --cy-nuit-voile: #e3e9f6;
+  --cy-orange: #f06a00;
+  --cy-orange-texte: #ad4400;
+  --cy-orange-voile: #fff0e3;
 }
 
 /* ─── les trois dégradés ────────────────────────────────────────────── */
@@ -40,11 +39,11 @@
     #e3effa;
 }
 .charte .cy .cy-scene-rib {
-  border-color: #cbd6ec;
+  border-color: #f3dfcd;
   background:
-    radial-gradient(44% 76% at 82% 24%, #1b3a82c7 0%, #3a5fae8c 30%, #86a3d64d 60%, #d3def200 100%),
-    radial-gradient(46% 70% at 14% 92%, #0a55ff80 0%, #4a9dff52 34%, #a9d3ff29 66%, #dcebfb00 100%),
-    #e4ebf7;
+    radial-gradient(44% 76% at 82% 24%, #f06a00b8 0%, #f586307d 30%, #f9b47d47 60%, #fde3cc00 100%),
+    radial-gradient(46% 70% at 14% 92%, #f2890080 0%, #f7ab4d52 34%, #fbd5a529 66%, #fdeedd00 100%),
+    #fbeee2;
 }
 /* un grain très fin : sans lui, un grand dégradé fait des bandes */
 .charte .cy .cy-scene-heros::before,
@@ -95,7 +94,7 @@
   font-weight: 500;
 }
 .charte .cy-acces li:nth-child(1) .cy-avatar { background: var(--cy-bleu-voile); color: var(--cy-bleu-texte); }
-.charte .cy-acces li:nth-child(2) .cy-avatar { background: var(--cy-nuit-voile); color: var(--cy-nuit-texte); }
+.charte .cy-acces li:nth-child(2) .cy-avatar { background: var(--cy-orange-voile); color: var(--cy-orange-texte); }
 .charte .cy-avatar img { transition: opacity 0.25s ease; }
 .charte .cy-acces li.is-coupe .cy-avatar img { opacity: 0.45; }
 .charte .cy-acces-qui strong {
@@ -353,9 +352,9 @@
 .charte .cy-piece b { font-weight: 600; }
 .charte .cy-piece em { display: block; margin-top: 12px; color: #6f726b; font-size: 14px; font-style: normal; }
 .charte .cy-piece em { color: var(--cy-vert-texte); }
-.charte .cy-piece.is-alerte { border-color: var(--cy-nuit); }
+.charte .cy-piece.is-alerte { border-color: var(--cy-orange); }
 .charte .cy-piece.is-alerte b,
-.charte .cy-piece.is-alerte em { color: var(--cy-nuit-texte); }
+.charte .cy-piece.is-alerte em { color: var(--cy-orange-texte); }
 .charte .cy-rib-signe {
   display: grid;
   place-items: center;
@@ -363,7 +362,7 @@
   width: 36px;
   height: 36px;
   border-radius: 999px;
-  background: var(--cy-nuit);
+  background: var(--cy-orange);
   color: #fff;
   font-size: 18px;
   line-height: 1;
@@ -385,7 +384,7 @@
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: var(--cy-nuit);
+  background: var(--cy-orange);
 }
 .charte .cy-rib-verdict strong { display: block; font-size: 17px; font-weight: 500; letter-spacing: -0.01em; }
 .charte .cy-rib-verdict strong > span { white-space: nowrap; }
@@ -399,12 +398,12 @@
   background: radial-gradient(95% 150% at 96% -4%, #0a55ff8a 0%, #4a9dff59 32%, #a9d3ff2b 64%, #d6eaff00 100%), #e6f0fa;
 }
 .charte .cy .cy-scene-suite--2 {
-  border-color: #cfd9ec;
-  background: radial-gradient(95% 150% at 96% -4%, #1b3a8285 0%, #4f74bd52 32%, #a7bce229 64%, #dbe5f500 100%), #e8edf7;
+  border-color: #f2e2d3;
+  background: radial-gradient(95% 150% at 96% -4%, #f06a0073 0%, #f58f424a 32%, #fbcfa826 64%, #fdeedd00 100%), #faf0e6;
 }
 .charte .cy .cy-scene-suite--3 {
-  border-color: #cfe5f3;
-  background: radial-gradient(95% 150% at 96% -4%, #229ffa80 0%, #67caf257 32%, #b5e2f72b 64%, #dcf1fb00 100%), #e7f3fa;
+  border-color: #d5e8da;
+  background: radial-gradient(95% 150% at 96% -4%, #16a34a66 0%, #55bd7a45 32%, #b3dfc126 64%, #dff2e500 100%), #ebf5ed;
 }
 .charte .cy-scene-suite .cy-mini { width: min(100%, 290px); box-shadow: 0 14px 30px -18px rgba(20, 30, 50, 0.35); }
 .charte .cy-mini--message { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; padding: 16px; }
@@ -415,7 +414,7 @@
 .charte .cy-mini--message strong { display: block; margin: 2px 0; color: #202322; font-size: 15px; font-weight: 500; }
 .charte .cy-mini > .cy-mini--liste { margin: -2px 0 -6px; padding: 0; }
 .charte .cy-mini--liste li > span { color: #6f726b; }
-.charte .cy-mini--liste li.is-touche > span { color: var(--cy-nuit-texte); }
+.charte .cy-mini--liste li.is-touche > span { color: var(--cy-orange-texte); }
 
 /* ─── 05 : les engagements et leur clause ───────────────────────────── */
 .charte .cy-ecrit li {

@@ -192,19 +192,19 @@ export default function SxFiche() {
                   </p>
                   <ul className={"sb-nav"}>
                     <li>
-                      <i className={"sb-entity-dot"} style={{ "background": "#67caf2" } as CSSProperties} />
+                      <i className={"sb-entity-dot"} style={{ "background": "#16a34a" } as CSSProperties} />
                       <span>
                         {"Maison Laurent SAS"}
                       </span>
                     </li>
                     <li>
-                      <i className={"sb-entity-dot"} style={{ "background": "#0a55ff" } as CSSProperties} />
+                      <i className={"sb-entity-dot"} style={{ "background": "#2d00f7" } as CSSProperties} />
                       <span>
                         {"Alpes Distribution"}
                       </span>
                     </li>
                     <li>
-                      <i className={"sb-entity-dot"} style={{ "background": "#24489b" } as CSSProperties} />
+                      <i className={"sb-entity-dot"} style={{ "background": "#f06a00" } as CSSProperties} />
                       <span>
                         {"Jura Services"}
                       </span>
@@ -603,7 +603,7 @@ export default function SxFiche() {
                                 { cle: "normal-hours", etiquette: "Prestation", part: "75 %", couleur: "purple", montants: [1006.08, 1257.6] },
                                 { cle: "overtime", etiquette: "Fournitures", part: "10 %", couleur: "blue", montants: [188.64, 125.76] },
                                 { cle: "benefits", etiquette: "Déplacements", part: "9 %", couleur: "orange", montants: [150, 64.29, 51.42] },
-                                { cle: "employer-contributions", etiquette: "Options", part: "6 %", couleur: "yellow", montants: [128.57, 22.64, 24.5] },
+                                { cle: "employer-contributions", etiquette: "Options", part: "6 %", couleur: "green", montants: [128.57, 22.64, 24.5] },
                               ]}
                             />
                           </div>

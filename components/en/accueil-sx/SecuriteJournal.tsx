@@ -33,7 +33,7 @@ const LIGNES: Ligne[] = [
     titre: "Follow-up sent",
     detail: "Approved by Maya, 10:42 am",
     etat: "Approved",
-    teinte: "#24489b",
+    teinte: "#2d00f7",
     mots: ["#relance", "#client"],
   },
   {
@@ -41,7 +41,7 @@ const LIGNES: Ligne[] = [
     titre: "Supplier invoice checked",
     detail: "Amount and VAT verified, 11:05 am",
     etat: "Checked",
-    teinte: "#0a55ff",
+    teinte: "#f06a00",
     mots: ["#achats", "#tva"],
   },
   {
@@ -49,7 +49,7 @@ const LIGNES: Ligne[] = [
     titre: "Customer request handled",
     detail: "Reply reviewed by Hugo, 11:20 am",
     etat: "Approved",
-    teinte: "#1787dd",
+    teinte: "#16a34a",
     mots: ["#demande", "#réponse"],
   },
 ];

@@ -1201,12 +1201,12 @@ export default function SxPlateforme() {
                         <svg viewBox={"0 0 20 20"} fill={"none"} aria-hidden={"true"}>
                           <defs>
                             <linearGradient id={"_R_maehdavb_"} x1={"0"} y1={"0"} x2={"1"} y2={"1"}>
-                              <stop offset={"0"} stopColor={"#1D0FBF"} />
-                              <stop offset={"0.2"} stopColor={"#0B36F0"} />
-                              <stop offset={"0.4"} stopColor={"#0A55FF"} />
-                              <stop offset={"0.6"} stopColor={"#0A78FF"} />
-                              <stop offset={"0.8"} stopColor={"#229FFA"} />
-                              <stop offset={"1"} stopColor={"#67CAF2"} />
+                              <stop offset={"0"} stopColor={"#2D00F7"} />
+                              <stop offset={"0.2"} stopColor={"#F4001D"} />
+                              <stop offset={"0.4"} stopColor={"#F21A00"} />
+                              <stop offset={"0.6"} stopColor={"#DD3700"} />
+                              <stop offset={"0.8"} stopColor={"#F06A00"} />
+                              <stop offset={"1"} stopColor={"#F28900"} />
                             </linearGradient>
                           </defs>
                           <path d={"M10 2c0 5-3 8-8 8 5 0 8 3 8 8 0-5 3-8 8-8-5 0-8-3-8-8Z"} fill={"url(#_R_maehdavb_)"} />
@@ -1681,12 +1681,12 @@ export default function SxPlateforme() {
                         <svg viewBox={"0 0 20 20"} fill={"none"} aria-hidden={"true"}>
                           <defs>
                             <linearGradient id={"_R_3aqmhdavb_"} x1={"0"} y1={"0"} x2={"1"} y2={"1"}>
-                              <stop offset={"0"} stopColor={"#1D0FBF"} />
-                              <stop offset={"0.2"} stopColor={"#0B36F0"} />
-                              <stop offset={"0.4"} stopColor={"#0A55FF"} />
-                              <stop offset={"0.6"} stopColor={"#0A78FF"} />
-                              <stop offset={"0.8"} stopColor={"#229FFA"} />
-                              <stop offset={"1"} stopColor={"#67CAF2"} />
+                              <stop offset={"0"} stopColor={"#2D00F7"} />
+                              <stop offset={"0.2"} stopColor={"#F4001D"} />
+                              <stop offset={"0.4"} stopColor={"#F21A00"} />
+                              <stop offset={"0.6"} stopColor={"#DD3700"} />
+                              <stop offset={"0.8"} stopColor={"#F06A00"} />
+                              <stop offset={"1"} stopColor={"#F28900"} />
                             </linearGradient>
                           </defs>
                           <path d={"M10 2c0 5-3 8-8 8 5 0 8 3 8 8 0-5 3-8 8-8-5 0-8-3-8-8Z"} fill={"url(#_R_3aqmhdavb_)"} />

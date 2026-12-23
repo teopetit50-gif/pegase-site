@@ -212,7 +212,7 @@ const NIVEAUX: { point: string; titre: string; texte: string }[] = [
     texte: "La règle est écrite, le résultat est vérifiable\u00A0: le système la joue sans vous prévenir.",
   },
   {
-    point: "#24489b",
+    point: "#d97706",
     titre: "Attend une validation",
     texte: "Le système prépare, vos équipes approuvent, corrigent ou suspendent avant que ça parte.",
   },

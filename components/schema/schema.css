@@ -270,7 +270,7 @@
   line-height: 1.375;
 }
 
-/* à la main : le bleu nuit, la carte en pointillé des comptes rendus */
+/* à la main : l'ambre de la référence, la carte en pointillé des comptes rendus */
 .sch-ton-main .sch-carte,
 .sch-ton-main .sch-carte:hover {
   box-shadow: none;
@@ -279,9 +279,9 @@
 }
 
 .sch-ton-main .sch-icone {
-  background: rgb(36 72 155 / 0.08);
-  color: #24489b;
-  box-shadow: 0 0 0 1px rgb(36 72 155 / 0.2);
+  background: rgb(245 158 11 / 0.1);
+  color: #b45309;
+  box-shadow: 0 0 0 1px rgb(245 158 11 / 0.22);
 }
 
 /* préparé par Omega : l'émeraude de la référence */

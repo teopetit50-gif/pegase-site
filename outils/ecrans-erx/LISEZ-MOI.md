@@ -13,8 +13,7 @@ personne réelle n'y figure : « Maison Laurent SAS » et ses clients
 pastilles, barre latérale « Omega » et ses rubriques (Pilotage IA,
 Commercial, Achats et stock, Finance, RH, Outils), police Google Sans,
 états en texte simple, logo d'Omega en noir, carte « Résumé de
-l'IA » en dégradé de bleus (elle était violet, rouge et orange jusqu'au
-22/12/2026). Les noms de la vidéo ne sont pas
+l'IA » en dégradé violet, rouge et orange. Les noms de la vidéo ne sont pas
 repris : seules la forme et la charte le sont.
 
 Chaque écran de `/erx` prend la place d'une image de `/secteurs/groupes`, au

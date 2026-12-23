@@ -50,7 +50,7 @@ export const NOMBRES: Record<number, string> = {
    couleur de la marque intégrée (Facebook rgb(45,103,237), LinkedIn
    rgb(35,87,184)). */
 export const ACCENT_FAMILLE: Record<string, string> = {
-  installes: "#1b3a82",
+  installes: "#b45309",
   compris: "#0369a1",
 };
 
@@ -60,6 +60,6 @@ export const ACCENT_FAMILLE: Record<string, string> = {
    exactement ça : son bleu de marque s'éclaircit quand la page passe en
    sombre. */
 export const ACCENT_FAMILLE_SOMBRE: Record<string, string> = {
-  installes: "#7fb0ff",
+  installes: "#f59e0b",
   compris: "#38bdf8",
 };

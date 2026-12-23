@@ -23,7 +23,7 @@ export default function TableauMetier({ t }: { t: Tableau }) {
               fill={"none"}
               viewBox={"0 0 24 24"}
               aria-hidden={"true"}
-              className={"solar solar-calculator-bold shrink-0 text-[#0a55ff]"}
+              className={"solar solar-calculator-bold shrink-0 text-[#f06a00]"}
               style={{ width: "20px", height: "20px" } as CSSProperties}
               color={"var(--solar-color, currentColor)"}
               strokeWidth={"var(--solar-stroke-width, 1.5)"}

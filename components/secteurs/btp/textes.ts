@@ -67,7 +67,7 @@ export const LIBELLES_FICHE = {
 
 export const CHANTIERS: Chantier[] = [
   {
-    id: "travaux", accentClass: "bg-blue-900", name: "Maison Lefèvre", role: "Extension 38 m² · Rennes",
+    id: "travaux", accentClass: "bg-orange-500", name: "Maison Lefèvre", role: "Extension 38 m² · Rennes",
     equipe: "Équipe Karim", location: "Rennes (35)", company: "Particulier", companyLocation: "Devis n° 2025-114 · 18 400 € HT",
     lastInteraction: "il y a 3 h", glyphe: "/secteurs-btp/glyphes/truelle.svg", fil: "4 photos · 2 vocaux",
     summary: "Karim a photographié une reprise de dalle absente du devis. L'avenant, chiffré à 576 € HT, est prêt à signer sur place demain matin.",
@@ -80,7 +80,7 @@ export const CHANTIERS: Chantier[] = [
     ],
   },
   {
-    id: "sous-traitants", accentClass: "bg-sky-400", name: "Groupe scolaire Jules-Ferry", role: "Lot gros œuvre · Angers",
+    id: "sous-traitants", accentClass: "bg-emerald-500", name: "Groupe scolaire Jules-Ferry", role: "Lot gros œuvre · Angers",
     equipe: "Équipe Nicolas", location: "Angers (49)", company: "Commune", companyLocation: "Marché public · lot 02",
     lastInteraction: "il y a 12 h", glyphe: "/secteurs-btp/glyphes/casque.svg", fil: "5 confirmations sur 6",
     summary: "Le plaquiste n'a pas confirmé son passage de lundi. Deux remplaçants sont libres\u00a0; l'ordre des lots est reproposé pour ne pas bloquer l'électricien.",
@@ -106,7 +106,7 @@ export const CHANTIERS: Chantier[] = [
     ],
   },
   {
-    id: "avancement", accentClass: "bg-slate-400", name: "Bureaux Vauban", role: "Réhabilitation · Lille",
+    id: "avancement", accentClass: "bg-rose-500", name: "Bureaux Vauban", role: "Réhabilitation · Lille",
     equipe: "Équipe Hugo", location: "Lille (59)", company: "Foncière", companyLocation: "R+2 · plateau de 640 m²",
     lastInteraction: "il y a 6 h", glyphe: "/secteurs-btp/glyphes/marteau.svg", fil: "22 photos cette semaine",
     summary: "Les photos de la semaine montrent le cloisonnement du R+2 achevé aux trois quarts. La situation de travaux de fin de mois peut être établie sur cette base.",
