@@ -1,40 +1,46 @@
 import React from "react";
+import { SYMBOLE } from "../../kit/symbole";
 import { BOITES } from "../../kit/omega";
 import { TITRE } from "../extrait/Extrait";
-import { borne } from "../extrait/base";
-import { M, useI } from "../film/pieces";
-import { glisse, Vue as Cadre, voyage } from "../travail/base";
+import { arrive, borne } from "../extrait/base";
+import { useI } from "../film/pieces";
+import { glisse } from "../travail/base";
 
 /**
- * FILM 2, « GARDEZ VOTRE LOGICIEL. » Une seule horloge, `t`, en images à 30 i/s depuis le début.
- * Un seul décor : le logiciel d'Alice à gauche, à la même place de la première à la dernière image. À droite, la place libre : la phrase s'y tient,
- * puis Omega sort du bord du logiciel comme un tiroir, travaille, et se range dans un petit onglet. RÈGLE DU REPOS : posé = zéro pixel de mouvement.
+ * FILM 2, « GARDEZ VOTRE LOGICIEL. », version 3. Une seule horloge, `t`, en images à 30 i/s depuis le début.
+ * La phrase est en haut, toujours à la même place ; l'objet est dessous, et il travaille. Un objet devient le suivant : la page ne se vide pas.
+ * Un guide relie les plans, l'onglet d'Omega. Posé, le logiciel et la phrase ne bougent plus : c'est leur contenu qui change.
  */
-export const F = { ans: 0, coeur: 78, gardez: 162, cote: 234, arrive: 330, recopie: 402, lit: 486, compare: 570, attend: 660, confirme: 735, dedans: 810, personne: 906, demain: 987, quatorze: 1083, quinze: 1149, logo: 1233, fin: 1397 };
+export const F = { ans: 0, coeur: 66, gardez: 132, cote: 183, arrive: 249, recopie: 315, lit: 399, compare: 480, attend: 558, confirme: 618, dedans: 690, personne: 792, demain: 852, quatorze: 930, quinze: 984, logo: 1038, appel: 1130, fin: 1212 };
 
-/** Les deux fenêtres, dans la vue large. */
-export const LOG = { x: 34, y: 134, l: 572, h: 440 }, OME = { x: 650, y: 173, s: 596 / BOITES["saisie-0"].l };
-export const ONGLET = { x: LOG.x + LOG.l, y: LOG.y + 91, l: 28, h: 52 };
-/** Les trois vues : large, la ligne du logiciel, la fenêtre d'Omega. */
-const sA = 1.98, kO = 1.09, sO = kO / OME.s;
-export const LARGE: Cadre = { s: 1, x: 0, y: 0 }, LIGNE: Cadre = { s: sA, x: 44 - LOG.x * sA, y: 130 - LOG.y * sA }, OMEGA: Cadre = { s: sO, x: 182 - OME.x * sO, y: 128 - OME.y * sO };
-/** Un point de la fenêtre d'Omega (en pixels de la fenêtre), à l'écran quand la vue est sur elle. */
-export const surO = (x: number, y: number): [number, number] => [182 + x * kO, 128 + y * kO];
-export const KO = kO;
-/** Les trajets de la caméra : [départ, vue]. Entre deux, elle ne bouge pas. */
-const TRAJETS: [number, Cadre][] = [[F.recopie - 5, LIGNE], [F.lit - 5, OMEGA], [F.dedans - 5, LIGNE], [F.personne - 5, LARGE]];
-export const camera = (t: number) => { let v = LARGE, p = 1, de = LARGE, vers = LARGE; for (const [d, c] of TRAJETS) { if (t < d) break; p = glisse(t, d); de = v; vers = c; v = c; } return { v: p >= 1 ? v : voyage(p, de, vers), p, de, vers }; };
+/** Le logiciel d'Alice, en points. */
+export const L0 = 700, H0 = 440;
+export type V = { x: number; y: number; s: number };
+/** Les places du logiciel : seul et entier, gros plan du menu, miniature, à côté d'Omega, gros plan de la ligne. */
+export const PLEIN: V = { x: 171, y: 112, s: 1.34 }, MENU: V = { x: 34, y: 112, s: 2.55 }, MINI: V = { x: 500, y: 168, s: 0.4 }, COTE: V = { x: 20, y: 118, s: 1.06 }, LIGNE: V = { x: 27, y: 112, s: 1.75 };
+/** Les places de la fenêtre d'Omega (840 × 510,5) : à côté du logiciel, sous la facture, seule. */
+export const kA = 456 / 840, OA: V = { x: 804, y: 208, s: kA }, OB: V = { x: 265, y: 112, s: 1.18 }, OC: V = { x: 144.5, y: 112, s: 1.18 };
+export const B = (n: string) => BOITES["saisie-" + n];
 
-/** Une phrase au-dessus des fenêtres ; ses derniers mots en orange. Remplacée par la suivante en cinq images. */
-export const Titre: React.FC<{ de: number; a: number; mots: [string, number][]; cle?: string; q?: number; pas?: number }> = ({ de, a, mots, cle, q = 0, pas = 2.6 }) => {
-  const t = useI(), s = borne((t - a) / 5); if (t < de - 1 || t > a + 5) return null;
-  return <div style={{ position: "absolute", left: 0, width: 1280, top: 42, height: 64, display: "flex", alignItems: "center", justifyContent: "center", gap: 9.5, fontSize: 46, ...TITRE, color: "#111214", opacity: 1 - s, transform: `translateY(${-18 * s * s}px)` }}>
-    {mots.map(([m, d]) => <M key={m} de={de + d} dy={20}>{m}</M>)}{cle && cle.split(" ").map((m, k) => <M key={"c" + k} de={de + q + k * pas} dy={20} style={{ color: "#ef7f42" }}>{m}</M>)}</div>;
+/** Un trajet : la première place, puis [départ, place, vitesse]. Le cœur du mouvement tombe 10 images après le départ, divisées par la vitesse. */
+export const suit = <T extends Record<string, number>>(t: number, v0: T, K: [number, T, number?][]): T => {
+  let v = v0; for (const [d, w, k = 1.5] of K) { if (t < d) break; const p = Math.min(1, glisse((t - d) * k, 0)); v = p >= 1 ? w : (Object.fromEntries(Object.keys(w).map((c) => [c, c === "s" ? v[c] * Math.pow(w[c] / v[c], p) : v[c] + (w[c] - v[c]) * p])) as T); } return v;
 };
-/** Une phrase à côté du logiciel, à la place libre. `lignes` : le texte, son départ, sa couleur. */
-export const Cote: React.FC<{ de: number; a: number; lignes: [string, number, string][]; t?: number; gris?: number }> = ({ de, a, lignes, t: c = 62, gris }) => {
-  const t = useI(), s = borne((t - a) / 5); if (t < de - 1 || t > a + 5) return null; const g = gris === undefined ? 0 : borne((t - gris) / 7), v = (k: number) => Math.round(k + (184 - k) * g), n = lignes.length;
-  return <div style={{ position: "absolute", left: 700, top: LOG.y + LOG.h / 2 - (n * c * 1.14) / 2, fontSize: c, ...TITRE, lineHeight: 1.14, opacity: 1 - s, transform: `translateY(${-c * 0.42 * s * s}px)` }}>
-    {lignes.map(([l, d, coul], k) => <div key={k} style={{ display: "flex", gap: ".2em", color: k === 0 && g > 0 ? `rgb(${v(17)},${v(18)},${v(20)})` : coul }}>{l.split(" ").map((m, j) => <M key={j} de={de + d + j * 2.4} dy={c * 0.4}>{m}</M>)}</div>)}</div>;
-};
+/** De 0 à 1, sans dépasser, vite puis doucement. */
+export const va = (t: number, de: number, d: number) => arrive(t, de, d);
+/** De 0 à 1, doux aux deux bouts. */
+export const doux = (t: number, de: number, a: number) => { const p = borne((t - de) / (a - de)); return p * p * (3 - 2 * p); };
+export const pose = ({ x, y, s }: V): React.CSSProperties => ({ position: "absolute", left: 0, top: 0, transformOrigin: "0 0", transform: `translate(${x}px,${y}px) scale(${s})` });
+
+/** La phrase. Chaque mot monte derrière un bord, d'un trait, sans fondu ; elle repart par le haut, entière, avant que la suivante arrive. */
 export const N = "#111214", OR = "#ef7f42";
+export const Dit: React.FC<{ de: number; a: number; mots: [string, number, 1?][]; t?: number; y?: number }> = ({ de, a, mots, t: c = 40, y = 66 }) => {
+  const t = useI(); if (t < de || t >= a) return null; const s = borne((t - a + 4) / 4);
+  return <div style={{ position: "absolute", left: 0, width: 1280, top: y - c, height: 2 * c, display: "flex", alignItems: "center", justifyContent: "center", fontSize: c, ...TITRE, letterSpacing: "-.045em" }}>
+    {mots.map(([m, d, o], k) => <span key={k} style={{ display: "inline-block", overflow: "hidden", padding: ".14em .06em .2em", margin: "0 .07em" }}><span style={{ display: "inline-block", color: o ? OR : N, transform: `translateY(${((1 - arrive(t, de + d, 8)) * 1.35 - s * s * 1.35) * c}px)` }}>{m}</span></span>)}</div>;
+};
+
+/** Le guide : le petit carré d'Omega. `arc` : l'arc qui tourne pendant l'attente, en tours. */
+export const Guide: React.FC<{ x: number; y: number; k?: number; arc?: number; o?: number }> = ({ x, y, k = 1, arc, o = 1 }) => k <= 0 || o <= 0 ? null : <div style={{ position: "absolute", left: 0, top: 0, width: 44, height: 44, transformOrigin: "50% 50%", transform: `translate(${x - 22}px,${y - 22}px) scale(${k})`, opacity: o, borderRadius: 12, background: "#fff", boxShadow: "0 0 0 1px rgba(40,34,28,.12), 0 5px 14px rgba(48,38,28,.18)", display: "grid", placeItems: "center" }}>
+  <svg viewBox="40 40 432 432" width={26} height={26}><path d={SYMBOLE} fill="#f37433" fillRule="evenodd" /></svg>
+  {arc !== undefined && <svg width={64} height={64} viewBox="-32 -32 64 64" style={{ position: "absolute", left: -10, top: -10, transform: `rotate(${arc * 360}deg)` }}><circle r={29} fill="none" stroke="rgba(243,116,51,.18)" strokeWidth={3} /><path d="M0-29A29 29 0 0 1 29 0" fill="none" stroke="#f37433" strokeWidth={3} strokeLinecap="round" /></svg>}</div>;

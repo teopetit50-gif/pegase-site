@@ -53,8 +53,10 @@ const FAIT = {
   },
   /** La même facture, pour le film « Gardez votre logiciel » : l'attente, la lecture, la comparaison, l'accord demandé, puis les étapes qui se cochent.
       Tant que l'accord n'est pas demandé, la troisième étape est fermée comme les autres. La ligne « Confiance » porte le montant. */
-  async saisie(nav) {
-    const p = await ouvre(nav, 3), A = ".platform-onboarding", E = "\u00a0"; await isole(p, A);
+  /** Le bandeau de l'accord, en très gros plan : 8 points par pixel, avant et après le clic. */
+  async gros(nav) { await this.saisie(nav, true); },
+  async saisie(nav, gros) {
+    const p = await ouvre(nav, gros ? 8 : 3), A = ".platform-onboarding", E = "\u00a0"; await isole(p, A);
     await p.addStyleTag({ content: ".platform-onboarding>.platform-app{-webkit-mask-image:none!important;mask-image:none!important} .sx-onboarding-checklist .group div.shrink-0{height:26px} [data-parti]{display:none!important}" });
     await p.evaluate((e) => {
       const N = document.querySelector(".sx-onboarding-checklist"), G = [...N.querySelectorAll(".group")], O = document.querySelector(".platform-passport"), c = (g) => g.querySelector("span[aria-hidden]"), B = (x) => [...document.querySelectorAll(".platform-onboarding button")].filter((b) => b.textContent.trim() === x);
@@ -73,7 +75,9 @@ const FAIT = {
     }, E);
     const D = "Facture Papeteries Dumas", L = [[0, { nom: "En attente d'une facture" }], [1, { nom: D, extrait: 1, lu: 1 }], [2, { nom: D, extrait: 1 }], [2, { nom: D, extrait: 1, ouverte: 1 }], ...[3, 4, 5, 6].map((n) => [n, { nom: D, extrait: 1, ouverte: 1, fini: 1 }])];
     for (const [k, [n, o]] of L.entries()) {
-      await p.evaluate(([a, b]) => window.__etat(a, b), [n, o]); await prend(p, "saisie-" + k, A);
+      await p.evaluate(([a, b]) => window.__etat(a, b), [n, o]);
+      if (gros) { if (k === 3 || k === 4) await prend(p, "saisie-gros-" + (k - 3), ".onboarding-verification-panel", A); continue; }
+      await prend(p, "saisie-" + k, A);
       if (k === 1 || k === 3) Object.assign(boites, await p.evaluate(([c, q]) => { const f = document.querySelector(c).getBoundingClientRect(), R = {}, m = (n, e) => { const a = e.getBoundingClientRect(); R[`saisie-${n}`] = { x: a.x - f.x, y: a.y - f.y, l: a.width, h: a.height }; }, N = document.querySelector(".sx-onboarding-checklist"), G = [...N.querySelectorAll(".group")].filter((g) => !g.hasAttribute("data-parti"));
         if (q === 1) { document.querySelectorAll(".platform-passport dd").forEach((e, j) => m("v" + (j + 1), e)); m("extrait", document.querySelector(".platform-passport")); m("titre", N.querySelector("h3")); m("compte", N.querySelector(".text-muted-foreground")); m("arc", N.querySelector("svg.-rotate-90")); G.forEach((g, j) => { m("r" + (j + 1), g); m("c" + (j + 1), g.querySelector("span[aria-hidden]")); }); }
         else { G.forEach((g, j) => m("o" + (j + 1), g)); m("bloc", G[2].querySelector(".onboarding-verification-panel")); m("bouton", G[2].querySelector("button")); m("extrait2", document.querySelector(".platform-passport")); } return R; }, [A, k]));
@@ -124,5 +128,5 @@ const FAIT = {
   fs.mkdirSync(SORTIE, { recursive: true }); const nav = await chromium.launch(), L = VEUT.length ? VEUT : Object.keys(FAIT), t0 = Date.now(); let rate = 0;
   await Promise.all([0, 1, 2].map(async (k) => { for (let i = k; i < L.length; i += 3) { try { await FAIT[L[i]](nav); console.log(L[i], "fait", Date.now() - t0); } catch (e) { rate++; console.log(L[i], "RATÉ", String(e).slice(0, 400)); } } }));
   // La facture change d'état sur place : sans perte, pour que rien d'autre ne bouge d'un niveau.
-  await nav.close(); if (!process.env.PNG) execFileSync("python3", ["-c", "import sys,glob,os\nfrom PIL import Image\nfor f in glob.glob(sys.argv[1]+'/*.png'):\n  Image.open(f).save(f[:-4]+'.webp',method=4,**(dict(lossless=True,quality=60) if 'facture' in f or 'saisie' in f else dict(quality=93))); os.remove(f)", SORTIE]); const f = path.join(SORTIE, "boites.json"), avant = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {}; fs.writeFileSync(f, JSON.stringify({ ...avant, ...boites }, null, 1)); process.exit(rate ? 1 : 0);
+  await nav.close(); if (!process.env.PNG) execFileSync("python3", ["-c", "import sys,glob,os\nfrom PIL import Image\nfor f in glob.glob(sys.argv[1]+'/*.png'):\n  Image.open(f).save(f[:-4]+'.webp',method=4,**(dict(lossless=True,quality=60) if 'facture' in f or ('saisie' in f and 'gros' not in f) else dict(quality=94))); os.remove(f)", SORTIE]); const f = path.join(SORTIE, "boites.json"), avant = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {}; fs.writeFileSync(f, JSON.stringify({ ...avant, ...boites }, null, 1)); process.exit(rate ? 1 : 0);
 })();
