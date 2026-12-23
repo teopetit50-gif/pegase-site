@@ -19,7 +19,7 @@ const Lueur: React.FC<{ q: Boite; o: number; j: number; r: number; f: number; fi
 const LOIN = { s: 0.7, x: 211, y: 130 }, GROS = { s: 1.9, x: -410, y: -84 }, SUITE = { s: 1.58, x: -233, y: -76 };
 export const Fiche: React.FC = () => {
   const t = useI(), A = F.fiche, Z = F.retour; if (t < A - AVANT || t >= Z) return null;
-  const q = glisse(t, PRES), z = glisse(t, CLIC + 1), v = z > 0 ? voyage(z, GROS, SUITE) : voyage(q, LOIN, GROS), w = b("vide"), blanc = borne((q - 0.02) / 0.5), oui = b("oui"), val = b("valider"), [bx, by] = surScene(GROS, oui.x + oui.l * 0.62, oui.y + oui.h * 0.62), [vx, vy] = surScene(SUITE, val.x + 112, val.y + val.h * 0.66), m = main(t, [[0, 0, 1180, 810], [CLIC - 34, CLIC - 7, bx, by], [CLIC + 5, CLIC + 25, 716, 606], [ATTEND - 8, ATTEND + 12, vx, vy]]), fait = borne((t - CLIC - 2.4) / 1.2), msg = arrive(t, CLIC + 5, 12);
+  const q = glisse(t, PRES), z = glisse(t, CLIC + 1), v = z > 0 ? voyage(z, GROS, SUITE) : voyage(q, LOIN, GROS), w = b("vide"), blanc = borne((q - 0.02) / 0.5), oui = b("oui"), val = b("valider"), [bx, by] = surScene(GROS, oui.x + oui.l * 0.62, oui.y + oui.h * 0.62), [vx, vy] = surScene(SUITE, val.x + 112, val.y + val.h * 0.66), m = main(t, [[0, 0, 1180, 810], [CLIC - 34, CLIC - 7, bx, by], [CLIC + 5, CLIC + 25, 716, 606], [ATTEND - 8, ATTEND + 12, vx, vy]]), fait = t >= CLIC + 2.5 ? 1 : 0, msg = arrive(t, CLIC + 5, 12);
   return <PlanI de={A - AVANT} a={Z} fond="transparent"><Recul s={1} dy={PAS * (1 - glisse(t, A - AVANT)) + monte(t, Z)}>
     <div style={{ position: "absolute", left: 0, top: 0, width: w.l, height: w.h, borderRadius: 11, background: "#fff", transformOrigin: "0 0", transform: `translate(${v.x}px,${v.y}px) scale(${v.s})`, boxShadow: `0 0 0 1px rgba(20,18,16,${0.09 * (1 - q)}), 0 2px 5px rgba(40,34,28,${0.05 * (1 - q)})` }}>
       <Ombre l={w.l} h={w.h} dy={40} flou={80} retrait={36} c="48,38,28" o={0.3 * (1 - q)} />
@@ -32,6 +32,6 @@ export const Fiche: React.FC = () => {
       <Piece nom="message" o={borne((t - CLIC - 5) / 3)} dy={(1 - msg) * 26} /><Mots nom="corps" cle="silence-msg" n={14} de={ECRIT} pas={2.2} />
       <Piece nom="valider" o={borne((t - ATTEND) / 2.4)} dy={(1 - arrive(t, ATTEND, 9)) * 9} /><Lueur q={b("attend")} j={5} r={6} f={0.13} filet o={borne((t - ATTEND - 8) / 2)} /><Piece nom="attend" o={borne((t - ATTEND - 8) / 2)} />
     </div>
-    <Ligne de={A + 3} a={PRES} y={76} t={46} mots="Trois mois" cle="sans commande." /><Ligne de={PRES + 12} a={F.message - 3} y={76} t={46} mots="Il vous" cle="le dit." />
+    <Ligne de={A + 3} a={PRES} y={76} t={46} mots="Trois mois" cle="sans commande." /><Ligne de={PRES + 12} a={F.message - 5} y={76} t={46} mots="Il vous" cle="le dit." />
     <Ligne de={F.message} a={CLIC + 8} y={76} t={46} mots="Vous répondez" cle="oui." /><Ligne de={CLIC + 13} a={Z + 20} y={76} t={46} mots="Le message" cle="est prêt." />
     {t > F.message - 6 && m.y < 790 && <Curseur x={m.x} y={m.y} k={0.66 - 0.08 * clic(t, CLIC)} />}</Recul></PlanI>; };

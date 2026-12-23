@@ -5,8 +5,8 @@ import { TITRE } from "../extrait/Extrait";
 import { M, useI } from "../film/pieces";
 import { Cle } from "../film/produit";
 
-/** Une phrase au centre, à la hauteur `y` : ses mots arrivent, elle ne bouge plus, puis laisse la place. */
-export const Ligne: React.FC<{ de: number; a: number; y: number; t: number; mots: string; cle?: string; pas?: number; q?: number; x?: number; gauche?: boolean; sort?: number }> = ({ de, a, y, t: c, mots, cle, pas = 2.6, q, x = 0, gauche, sort = 5 }) => {
+/** Une phrase au centre, à la hauteur `y` : ses mots arrivent, elle ne bouge plus, puis laisse la place. Elle part en 4 images : `a` se pose 5 images avant la phrase suivante, pour qu'on n'en lise jamais deux à la fois. */
+export const Ligne: React.FC<{ de: number; a: number; y: number; t: number; mots: string; cle?: string; pas?: number; q?: number; x?: number; gauche?: boolean; sort?: number }> = ({ de, a, y, t: c, mots, cle, pas = 2.6, q, x = 0, gauche, sort = 4 }) => {
   const t = useI(), s = borne((t - a) / sort), L = mots.split(" "); return t < de - 1 || t > a + sort ? null : <div style={{ position: "absolute", left: x, width: gauche ? undefined : 1280, top: y - c, height: 2 * c, display: "flex", alignItems: "center", justifyContent: gauche ? "flex-start" : "center", gap: c * 0.26, fontSize: c, ...TITRE, color: "#111214", opacity: 1 - s, transform: `translateY(${-c * 0.4 * s * s}px)` }}>
     <span style={{ display: "flex", gap: c * 0.2 }}>{L.map((m, k) => <M key={k} de={de + k * pas} dy={c * 0.42}>{m}</M>)}</span>{cle && <Cle de={de + (q ?? L.length * pas)} t={c}>{cle}</Cle>}</div>; };
 
