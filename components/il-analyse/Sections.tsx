@@ -10,7 +10,10 @@
    le dessin sont les nôtres.
      01 Onglets    Folio, « Why teams prefer » : quatre onglets à trait qui
                    avance, la fenêtre posée sur deux autres qui dépassent
-     02 Liens      les sources reliées à ce qu'il comprend
+     02 Savoirs    six cases à filets, trois lignes chacune : deux faits, puis
+                   ce qu'il en déduit (23/12 : Teo a refusé la grande photo
+                   et le schéma en étoile qui étaient là, « plus sobre et
+                   pro, pas de photo »)
      03 Signaux    AetherFlow, « From first idea » : quatre cartes blanches
                    de largeurs croisées sur une lueur
      04 Pile       les propositions qui s'empilent au défilement
@@ -21,10 +24,9 @@
    Styles : app/il-analyse/il-analyse.css (préfixe `ia-`).
    ══════════════════════════════════════════════════════════════════════ */
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type ComponentType } from "react";
-import { BookOpen, Copy, Hourglass, Landmark, Mail, ShoppingCart, TrendingDown, UserMinus, Wallet, type LucideProps } from "lucide-react";
+import { Copy, Hourglass, TrendingDown, UserMinus, type LucideProps } from "lucide-react";
 import { Bulle } from "./Ecrans";
 import { ANALYSE, CONNAIT, CONSEIL, MAIN, MATIN, PROPOSE, TRAVAIL } from "./textes";
 
@@ -150,68 +152,26 @@ function Tache({ index }: { index: number }) {
   );
 }
 
-/* ─── 02 · les sources reliées à ce qu'il comprend ──────────────────── */
+/* ─── 02 · ce qu'il comprend, en six cases à filets ─────────────────── */
 
-const SOURCES: ComponentType<LucideProps>[] = [Wallet, ShoppingCart, Landmark, BookOpen, Mail];
-
-export function Liens() {
-  const [actif, setActif] = useState(1);
-  const sources = CONNAIT.sources;
-  const cartes = CONNAIT.cartes;
-  const relies: readonly number[] = cartes[actif].sources;
-  const y = (i: number, n: number) => ((i + 0.5) / n) * 100;
-
+export function Savoirs() {
   return (
-    <div className="ia-liens">
-      <ul className="ia-liens-sources" aria-label={CONNAIT.sourcesNom}>
-        {sources.map((s, i) => {
-          const Ic = SOURCES[i];
-          return (
-            <li key={s} className={relies.includes(i) ? "is-relie" : undefined}>
-              <span>
-                <b className="ch-picto" aria-hidden="true">
-                  <Ic className="size-4" strokeWidth={1.9} />
-                </b>
-                {s}
-              </span>
-            </li>
-          );
-        })}
-      </ul>
-
-      <svg className="ia-liens-fils" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        {sources.map((s, i) => (
-          <path key={s} className={relies.includes(i) ? "is-relie" : undefined} d={`M0 ${y(i, sources.length)} C 55 ${y(i, sources.length)} 45 50 100 50`} />
-        ))}
-      </svg>
-
-      <div className="ia-liens-coeur" aria-hidden="true">
-        <Image src="/logo-pegase.png" alt="" width={34} height={34} />
-      </div>
-
-      <svg className="ia-liens-fils" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        {cartes.map((c, i) => (
-          <path key={c.titre} className={i === actif ? "is-relie" : undefined} d={`M0 50 C 55 50 45 ${y(i, cartes.length)} 100 ${y(i, cartes.length)}`} />
-        ))}
-      </svg>
-
-      <ul className="ia-liens-savoirs">
-        {cartes.map((c, i) => (
-          <li key={c.titre}>
-            <button
-              type="button"
-              aria-pressed={i === actif}
-              onClick={() => setActif(i)}
-              onPointerEnter={(e) => e.pointerType === "mouse" && setActif(i)}
-              onFocus={() => setActif(i)}
-            >
-              <strong>{c.titre}</strong>
-              <span>{c.texte}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <ul className="ia-savoirs">
+      {CONNAIT.cartes.map((c) => (
+        <li key={c.titre}>
+          <h3>{c.titre}</h3>
+          <p>{c.texte}</p>
+          <dl>
+            {c.faits.map(([quoi, valeur]) => (
+              <div key={quoi}>
+                <dt>{quoi}</dt>
+                <dd>{valeur}</dd>
+              </div>
+            ))}
+          </dl>
+        </li>
+      ))}
+    </ul>
   );
 }
 

@@ -191,16 +191,63 @@ export const CONNAIT = {
   pastille: "02 — Il comprend",
   titre: "Il comprend comment tourne votre entreprise.",
   chapo: "Ventes, achats, banque, comptabilité, mails : tout passe par le même ERX. Il relie ce que des logiciels séparés ne relient jamais.",
-  /* les sources, puis pour chaque savoir celles qui le nourrissent (rangs) */
-  sourcesNom: "Ce qui passe par l'ERX",
-  sources: ["Ventes", "Achats", "Banque", "Comptabilité", "Mails"],
+  /* trois lignes par savoir : deux faits relevés dans l'ERX, puis ce qu'il en
+     déduit. Montants d'exemple, aux totaux justes ; aucun client réel. */
   cartes: [
-    { titre: "Qui achète quoi", texte: "Chaque client, ce qu'il achète, à quel rythme et à quel prix.", sources: [0] },
-    { titre: "Ce que rapporte chaque vente", texte: "Le prix de revient, la marge, et ce qui la fait bouger.", sources: [0, 1] },
-    { titre: "Où va l'argent", texte: "Ce qui rentre, ce qui sort, et quand, relevé chaque jour.", sources: [2, 3] },
-    { titre: "Qui paie, et quand", texte: "Le délai réel de chaque client, pas celui de vos conditions.", sources: [0, 2] },
-    { titre: "Ce que disent vos mails", texte: "Les demandes, les relances et les litiges, triés à l'arrivée.", sources: [4] },
-    { titre: "Qui fait quoi", texte: "Chaque rôle, chaque validation, chaque action tracée.", sources: [0, 1, 3] },
+    {
+      titre: "Qui achète quoi",
+      texte: "Chaque client, ce qu'il achète, à quel rythme et à quel prix.",
+      faits: [
+        ["Un restaurant", "Tous les 15 jours"],
+        ["Panier habituel", "480 €"],
+        ["Prochaine commande", "Lundi"],
+      ],
+    },
+    {
+      titre: "Ce que rapporte chaque vente",
+      texte: "Le prix de revient, la marge, et ce qui la fait bouger.",
+      faits: [
+        ["Prix de vente", "1 200 €"],
+        ["Prix de revient", "840 €"],
+        ["Marge", "360 €, soit 30 %"],
+      ],
+    },
+    {
+      titre: "Où va l'argent",
+      texte: "Ce qui rentre, ce qui sort, et quand, relevé chaque jour.",
+      faits: [
+        ["Rentré cette semaine", "18 400 €"],
+        ["Sorti cette semaine", "12 900 €"],
+        ["Il reste", "5 500 €"],
+      ],
+    },
+    {
+      titre: "Qui paie, et quand",
+      texte: "Le délai réel de chaque client, pas celui de vos conditions.",
+      faits: [
+        ["Vos conditions", "30 jours"],
+        ["Un hôtel paie à", "41 jours"],
+        ["Son retard habituel", "11 jours"],
+      ],
+    },
+    {
+      titre: "Ce que disent vos mails",
+      texte: "Les demandes, les relances et les litiges, triés à l'arrivée.",
+      faits: [
+        ["Demandes de devis", "4"],
+        ["Relances de fournisseurs", "2"],
+        ["Litige", "1, à lire d'abord"],
+      ],
+    },
+    {
+      titre: "Qui fait quoi",
+      texte: "Chaque rôle, chaque validation, chaque action tracée.",
+      faits: [
+        ["Facture préparée par", "Omega"],
+        ["Validée par", "La comptable"],
+        ["Envoyée", "Ce matin, 9 h 14"],
+      ],
+    },
   ],
 };
 
