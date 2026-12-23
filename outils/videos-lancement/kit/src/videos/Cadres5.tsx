@@ -51,7 +51,7 @@ const Quatre = () => (<><Matiere nuit zoom={1.7} dx={-90} dy={-60} /><Mentions a
   <div style={{ position: "absolute", left: 728, top: 541, transform: "translateY(-54%)", ...txt, fontSize: 88, color: C.blanc }}>se règle sur vous.</div></>);
 
 /* 5 · d'après acme 5,4 s : la grille, le symbole au trait au centre ; les cases portent les modules, en gris ; une seule s'ouvre sur la matière, celle du métier : elle devient la pastille « Comptoir » du plan suivant. */
-const HAUT = [["Comptabilité", "Ventes", "Achats", "Stock", "Boîte de réception"], ["Recouvrement", "Clients", "Banque", "Paiements", "Encaissements"]];
+const HAUT = [["Comptabilité", "Ventes", "Achats", "Stock", "Boîte de réception"], ["Tableau de bord", "Clients", "Banque", "Paiements", "Encaissements"]];
 const BAS = [["Interventions", "Chantiers", "Trésorerie", "Documents", "Immobilisations"], ["Reprise des données", "Comptoir", "Assistant", "", "Journal d’activité"]];
 const Cinq = () => {
   const X = [276, 650, 858, 1067, 1276, 1646], h = 398, y0 = 541 - h / 2, y1 = 541 + h / 2, Y = [y0 - 348, y0 - 174, y1, y1 + 180], HT = [174, 174, 180, 180], LIT = [[1, 3]], lit = (i: number, j: number) => LIT.some(([a, b]) => a === i && b === j);

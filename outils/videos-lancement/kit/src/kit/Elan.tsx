@@ -26,7 +26,8 @@ export const FlouCamera: React.FC<{ coupes: number[]; vifs: [number, number, num
   const i = useCurrentFrame(), { fps } = useVideoConfig(), f = (i * 30) / fps, w = vifs.find(([a, b]) => f >= a && f <= b);
   if (!w) return <AbsoluteFill>{children}</AbsoluteFill>;
   const n = w[2], bas = Math.max(0, ...coupes.filter((c) => c <= f).map((c) => Math.ceil((c * fps) / 30))), L = (obturateur / 360) * Math.min(1, Math.max(0.02, (w[1] - f) / 4)); // l'obturateur se referme sur les quatre dernières images : pas de retour brusque au net
-  const debut = i - L < bas ? i : i - L;
+  /* après une coupe, l'obturateur regarde devant lui jusqu'au bout de la fenêtre : sinon la 2e image refait l'instant de la 1re, et ça bloque */
+  const debut = i - L < bas || coupes.some((c) => c >= w[0] && c <= f) ? i : i - L;
   /* en arbre, 4 par 4 : l'arrondi à 8 bits perd un demi-niveau par couche, un empilement droit de 16 couches éteindrait les noirs */
   const g = Math.ceil(n / 4), q = Array.from({ length: g }, (_, k) => k);
   return <AbsoluteFill style={{ isolation: "isolate" }}>{q.map((k) => <AbsoluteFill key={k} style={{ opacity: 1 / (k + 1) }}>{[0, 1, 2, 3].map((j) => (
