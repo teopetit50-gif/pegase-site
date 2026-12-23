@@ -50,8 +50,10 @@ export const Cadre: React.FC<{ b: Bande; o?: number; vif?: number; file?: number
   </svg>;
 };
 /** Le trajet du cadre : une suite de repos, et la durée du passage qui mène à chacun. */
-export type Etape = { t: number; d?: number; b: Bande };
-export const suis = (t: number, E: Etape[]): Bande => { let b = E[0].b; for (const e of E.slice(1)) { if (t <= e.t) break; const p = saute(t, e.t, e.d); b = { y: entre2(b.y, e.b.y, p), h: entre2(b.h, e.b.h, p), xs: e.b.xs.map(([x, w], k) => { const f = b.xs[k] ?? [b.xs[0][1], b.xs[0][1]]; return [entre2(f[0], x, p), entre2(f[1], w, p)] as [number, number]; }) }; } return b; };
+export type Etape = { t: number; d?: number; doux?: boolean; b: Bande };
+/** Le trajet du curseur : vitesse nulle aux deux bouts, sans pointe. Pour ce qui défile : au-delà d'un tiers de ligne par image, des lignes régulières semblent trembler. */
+export const doux = (t: number, de: number, d: number) => { const p = borne((t - de) / d); return p * p * p * (10 - 15 * p + 6 * p * p); };
+export const suis = (t: number, E: Etape[]): Bande => { let b = E[0].b; for (const e of E.slice(1)) { if (t <= e.t) break; const p = e.doux ? doux(t, e.t, e.d ?? 12) : saute(t, e.t, e.d); b = { y: entre2(b.y, e.b.y, p), h: entre2(b.h, e.b.h, p), xs: e.b.xs.map(([x, w], k) => { const f = b.xs[k] ?? [b.xs[0][1], b.xs[0][1]]; return [entre2(f[0], x, p), entre2(f[1], w, p)] as [number, number]; }) }; } return b; };
 export const PARTOUT: Bande = { y: -30, h: 780, xs: [[-30, 1310]] };
 
 /* ── Les ombres, en image : une grande ombre CSS est coupée net au rendu final ── */

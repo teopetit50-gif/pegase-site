@@ -40,7 +40,7 @@ export const NUMERO = ["01", "99", "00", "12", "47"];
 /** `lus` = combien de paires du numéro ont été composées. */
 export const FicheF: React.FC<{ de?: number; pas?: number; lus?: number }> = ({ de = PLEIN, pas = 5, lus = 0 }) => <>
   <Li de={de}><T x={36} y={48} t={18} c="#6f6d69" g={500} e={-0.01}>La fiche du fournisseur</T><Signe i={CarFront} x={36} y={82} c={56} /><T x={108} y={110} t={29} g={650} e={-0.04}>Loca Pro</T></Li>
-  {[["Société", "Maison Laurent SAS"], ["Nature", "Location"], ["Valideur", "Paul"], ["Téléphone", ""]].map(([a, v], k) => <Li key={a} de={de + (k + 1) * pas}><Filet y={170 + k * 72} c="#e2dfda" /><T x={36} y={197 + k * 72} t={17} c="#77756f">{a}</T><T x={424} y={197 + k * 72} t={k === 3 ? 25 : 18.6} g={k === 3 ? 600 : 550} a="d" e={-0.01} style={CHIFFRES}>{k === 3 ? NUMERO.map((n, j) => <span key={j} style={{ color: j < lus ? O : NOIR }}>{n}{j < 4 ? " " : ""}</span>) : v}</T></Li>)}
+  {[["Société", "Maison Laurent SAS"], ["Nature", "Location"], ["Valideur", "Paul"], ["Téléphone", ""]].map(([a, v], k) => <Li key={a} de={de + (k + 1) * pas}><Filet y={170 + k * 72} c="#e2dfda" /><T x={36} y={197 + k * 72} t={17} c="#77756f">{a}</T><T x={424} y={197 + k * 72} t={k === 3 ? 25 : 18.6} g={k === 3 ? 600 : 550} a="d" e={-0.01} style={CHIFFRES}>{k === 3 ? NUMERO.map((n, j) => <span key={j} style={{ color: lus > 0 && j >= lus ? "#b9b5af" : NOIR }}>{n}{j < 4 ? " " : ""}</span>) : v}</T></Li>)}
   <Li de={de + 5 * pas}><Filet y={458} c="#e2dfda" /><T x={36} y={482} t={15} c="#77756f">RIB</T><T x={424} y={482} t={15} c="#77756f" a="d">Compte connu</T><i style={{ position: "absolute", left: 36, top: 505, width: 388, height: 56, borderRadius: 11, background: "#fff" }} /></Li>
 </>;
 
@@ -81,15 +81,15 @@ export const Telephone: React.FC<{ n: number; appel: number; pris: number; o: nu
   <T x={c} y={228} t={35} g={650} a="c" e={-0.035}>Loca Pro</T>
   <T x={c} y={268} t={20} a="c" c="#6f6d69" style={CHIFFRES}>{parle ? `0:${String(s).padStart(2, "0")}` : t >= appel ? "Ça sonne…" : "Votre téléphone"}</T>
   <T x={c - 119} y={342} t={34} g={600} e={-0.01} style={CHIFFRES}>{NUMERO.map((x, j) => <span key={j} style={{ opacity: j < n ? 1 : 0 }}>{x}{j < 4 ? " " : ""}</span>)}</T>
-  {parle && Array.from({ length: 17 }, (_, k) => { const h = 8 + 62 * Math.abs(Math.sin(k * 1.7 + t * 0.31) * Math.sin(k * 0.6 + 0.4 + t * 0.17)) * borne((t - pris) / 5) * (1 - Math.abs(k - 8) / 11); return <i key={k} style={{ position: "absolute", left: c - 101 + k * 12, top: 452, width: 6, height: 80, borderRadius: 3, background: O, transform: `scaleY(${h / 80})` }} />; })}
-  <span style={{ position: "absolute", left: c - 48, top: 580, width: 96, height: 96, borderRadius: 48, background: parle ? O : NOIR, display: "grid", placeItems: "center", transform: `scale(${1 - 0.1 * (arrive(t, appel - 2, 2) - arrive(t, appel + 1, 5))})` }}><Phone size={40} color="#fff" fill="#fff" strokeWidth={1.4} /></span>
+  {parle && Array.from({ length: 17 }, (_, k) => { const h = 8 + 62 * Math.abs(Math.sin(k * 1.7 + t * 0.31) * Math.sin(k * 0.6 + 0.4 + t * 0.17)) * borne((t - pris) / 5) * (1 - Math.abs(k - 8) / 11); return <i key={k} style={{ position: "absolute", left: c - 101 + k * 12, top: 452, width: 6, height: 80, borderRadius: 3, background: NOIR, transform: `scaleY(${h / 80})` }} />; })}
+  <span style={{ position: "absolute", left: c - 48, top: 580, width: 96, height: 96, borderRadius: 48, background: NOIR, display: "grid", placeItems: "center", transform: `scale(${1 - 0.1 * (arrive(t, appel - 2, 2) - arrive(t, appel + 1, 5))})` }}><Phone size={40} color="#fff" fill="#fff" strokeWidth={1.4} /></span>
 </div>; };
 
 /* ── La fenêtre de l'accueil, ligne par ligne : chaque tranche est un morceau de la même image, à sa vraie place ── */
 export const FEN = BOITES.paiements, ALERTE = { x: 16.9, y: 392.8, l: 806.4, h: 185.4 }, RANGS = [154.7, 198.7, 242.6, 286.6, 330.5, 374.6];
-const Tranche: React.FC<{ y0: number; y1: number; de: number; dy?: number }> = ({ y0, y1, de, dy = 300 }) => { const t = useI(), e = arrive(t, de, 11); return t < de - 0.5 ? null : <div style={{ position: "absolute", left: 0, top: y0, width: FEN.l, height: y1 - y0, overflow: "hidden", opacity: borne((t - de + 0.5) / 3), transform: `translateY(${(1 - e) * dy}px)` }}><div style={{ position: "absolute", left: 0, top: -y0, width: FEN.l, height: FEN.h }}><Vue nom="paiements" /></div></div>; };
+const Tranche: React.FC<{ y0: number; y1: number; de: number; dy?: number }> = ({ y0, y1, de, dy = 300 }) => { const t = useI(), e = arrive(t, de, 11); return t < de - 0.5 ? null : <div style={{ position: "absolute", left: 0, top: y0, width: FEN.l, height: y1 - y0, overflow: "hidden", opacity: borne((t - de + 0.5) / 2), transform: `translateY(${(1 - e) * dy}px)` }}><div style={{ position: "absolute", left: 0, top: -y0, width: FEN.l, height: FEN.h }}><Vue nom="paiements" /></div></div>; };
 /** `alerte` = l'image où l'alerte se déplie, du haut vers le bas. */
-export const Paiements: React.FC<{ de: number; alerte: number }> = ({ de, alerte }) => { const t = useI(), p = arrive(t, alerte, 12); return <>
+export const Paiements: React.FC<{ de: number; alerte: number }> = ({ de, alerte }) => { const t = useI(), p = arrive(t, alerte, 9); return <>
   <Tranche y0={0} y1={54.7} de={de} /><Tranche y0={54.7} y1={109.7} de={de + 1} /><Tranche y0={109.7} y1={RANGS[0]} de={de + 2} />
-  {RANGS.slice(1).map((y, k) => <Tranche key={y} y0={RANGS[k]} y1={y} de={de + 4 + k * 2} />)}
+  {RANGS.slice(1).map((y, k) => <Tranche key={y} y0={RANGS[k]} y1={y} de={de + 3 + k * 1.2} />)}
   {t > alerte && <div style={{ position: "absolute", left: ALERTE.x, top: ALERTE.y, width: ALERTE.l, height: ALERTE.h * p, overflow: "hidden", borderRadius: 7 }}><div style={{ position: "absolute", left: -ALERTE.x, top: -ALERTE.y, width: FEN.l, height: FEN.h }}><Vue nom="paiements" /></div></div>}</>; };
