@@ -20,8 +20,8 @@ const LettreVerre: React.FC<{ l: string; i: number; de: number }> = ({ l, i, de 
   const clair = useClair(), n = useN(), chaud = arrive(n, -7 + i * 2.3, 9), sort = (1 - borne((n - 7 - i * 0.7) / 3.6)) * piste(n, [[7, 1], [9, 0.72], [10, 0.45], [11.4, 0]]), vient = borne((n - de) / 2.2);
   const base: React.CSSProperties = { WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", padding: "0 .06em", margin: "0 -.06em" };
   return <span style={{ position: "relative", display: "inline-block", opacity: vient * sort }}>
-    <span style={{ ...base, position: "relative", display: "inline-block", opacity: 1 - chaud, filter: `blur(${1 + 9 * Math.sin(Math.PI * borne((n - de) / 11))}px)`, backgroundImage: clair ? "linear-gradient(178deg,#fbc7a8 22%,#f7a97e 42%,#fbd3bd 62%,#fde8dc 82%)" : "linear-gradient(178deg,#7a3a14 22%,#b05a24 38%,#2a1a10 52%,#a39a94 66%,#d8cdc6 80%)" }}>{l}</span>
-    <span style={{ ...base, position: "absolute", left: 0, top: 0, opacity: chaud, filter: `blur(${(1 - chaud) * 8}px)`, backgroundImage: (clair ? CHAUD_CLAIR : CHAUD)[i] }}>{l}</span></span>;
+    <span style={{ ...base, position: "relative", display: "inline-block", opacity: 1 - chaud, filter: clair ? undefined : `blur(${1 + 9 * Math.sin(Math.PI * borne((n - de) / 11))}px)`, backgroundImage: clair ? "linear-gradient(178deg,#fbc7a8 22%,#f7a97e 42%,#fbd3bd 62%,#fde8dc 82%)" : "linear-gradient(178deg,#7a3a14 22%,#b05a24 38%,#2a1a10 52%,#a39a94 66%,#d8cdc6 80%)" }}>{l}</span>
+    <span style={{ ...base, position: "absolute", left: 0, top: 0, opacity: chaud, filter: clair ? undefined : `blur(${(1 - chaud) * 8}px)`, backgroundImage: (clair ? CHAUD_CLAIR : CHAUD)[i] }}>{l}</span></span>;
 };
 export const Voici: React.FC = () => { const n = useN(); return (
   <Plan de={-9} a={12} fond="#000"><Lueur />
