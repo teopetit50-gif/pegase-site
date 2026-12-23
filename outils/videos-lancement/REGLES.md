@@ -36,6 +36,16 @@ Teo, le 23/12, après avoir regardé les films des sessions : « ça manque crue
 
 Un silence voulu (« il attend ») reste possible : un par film, deux secondes au plus, avec une seule petite chose qui bouge.
 
+**Ce que la relecture de cinq brouillons a trouvé dans chacun** (tout était au vert dans `rythme.py`, qui ne voit pas ces défauts). À vérifier sur des images en grand, au milieu de chaque passage, avant de montrer :
+- **Rien ne passe sur un texte, même en mouvement** : ni le rond d'Omega, ni un cadre qui cherche, ni une carte en vol. Le rond longe le bord gauche ou la marge. Un cadre ou une bande passe derrière les lettres, ou s'éteint ici et s'allume là.
+- **Un panneau s'ouvre vide de texte, 2 ou 3 images**, puis son texte arrive à sa place. Sinon on lit des bouts de phrase coupés. De même, une carte qui voyage ne garde que son nom ; ses chiffres s'affichent à l'arrivée.
+- **Ce qui va être recouvert s'efface avant.** Et si plusieurs cartes rétrécissent ensemble, elles s'effacent sur place, sauf celle qui devient la suite.
+- **La phrase suivante monte dès que l'objet commence à changer**, pas une fois qu'il a fini : jamais d'objet vide sous une page sans phrase.
+- **Omega est au moins aussi grand que ce qu'il y a à côté**, ses bords sont fermés, son contenu est là tout de suite.
+- **Les étiquettes s'alignent** : même hauteur, même largeur, même écart. Le mouvement ne vient pas du désordre.
+- **L'orange montre une seule chose.** Pas quatre « Ouvert » orange autour du seul mot qui compte, pas quarante coches orange : des petits points suffisent.
+- **Un très gros plan s'arrête à 70 % de la largeur** quand il n'est qu'une couleur unie.
+
 **L'exemple à ouvrir** : `kit/src/videos/suite/Suite.tsx`, composition `Suite`, 16 secondes, les sept passages à la suite avec les vraies fenêtres : bouge 88 % du temps, arrêt le plus long 0,3 s, 5 grands mouvements toutes les 10 s, aucune page vide, et rien qui flotte. Ses pièces sont dans `kit/src/kit/Suite.tsx` : `Carte` et `trajet` (l'objet qui change de forme), `Etat` (ce qu'il contient, de tel à tel instant), `Ecran` et `Rangs` (une fenêtre, d'un coup ou rang par rang), `Titres` (la phrase qui roule mot par mot), `plonge`, `Etiquette`, `Guide`, `Defile`, `Fil`. Gros plan net du bouton : `facture-pres-0` et `-1`, fonction `pres` de `outils/ecrans.cjs`.
 
 **Contrôle** : `python3 -I outils/rythme.py <brouillon>`, qui donne aussi l'instant de chaque arrêt à remplir. À passer avant toute relecture. Un film avec une ligne « FAUX » ne s'envoie pas, sauf raison écrite dans le message.
