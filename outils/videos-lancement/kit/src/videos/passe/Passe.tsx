@@ -6,12 +6,13 @@ import { arrive, borne, Clair, Curseur, Depart, ENCRE, O } from "../extrait/base
 import { Appel } from "../film/final";
 import { mele, PlanI, RETARD, useI } from "../film/pieces";
 import { clic, glisse, Horloge, main, monte, useT, voyage, Vue as V } from "../travail/base";
-import { Avatar, BOUTON, caseR, Champ, COQUE, CREME, DOUX, EnTete, FILET, GRIS, heure, Mo, N, nb, Omega, PALE, Phrase, Pied, Plaque, Point, R, va } from "./objets";
+import { Avatar, BOUTON, caseR, CHAMP, Champ, COQUE, CREME, DOUX, EnTete, FILET, GRIS, heure, Mo, N, nb, Omega, PALE, Phrase, Pied, Plaque, Point, R, va } from "./objets";
 
 /**
  * FILM 10, « IL A VOTRE MOT DE PASSE », version 4. Une horloge, `t`, en images à 30 i/s depuis le début.
  * Un seul monde du début à la fin : chaque objet devient le suivant, et travaille tant qu'il est là. Le découpage est dans decoupages/10-mot-de-passe.md.
  * Le curseur est toujours le voleur. Le rond orange est toujours Omega.
+ * « Pas trop près » : tout le film est dessiné en 1280 × 720, puis montré à TAILLE, centré. Une carte fait 58 % de la largeur, un bouton en gros plan 44 %.
  */
 export const Q = {
   recul: 34, points: 42, nuit: 50, dort: 82, touches: [102, 111, 120], quelquun: 129, plonge: 170, bon: 184, clic: 199, six: 205, chaque: 219, elle: 306, non: 368, liste: 452, message: 532, hugo: 602, ferme: 628, retour: 656,
@@ -25,11 +26,15 @@ const chute = (t: number, de: number) => 860 * Math.pow(borne((t - de) / 12), 2.
 
 /* ── La caméra de la nuit : le champ de tout près, la carte, le bouton de tout près, la carte ── */
 const autour = (x: number, y: number, s: number, X: number, Y: number): V => ({ s, x: X - x * s, y: Y - y * s });
-const CHAMP_PRES = autour(500, 235, 1.36, 640, 360), POSEE: V = { s: 1, x: CA.x, y: CA.y }, LOUPE = 896 / BOUTON.l, BOUTON_PRES = autour(806, 444, LOUPE, 640, 405);
-const cam = (t: number): V => t < Q.plonge ? voyage(glisse(t, Q.recul), CHAMP_PRES, POSEE) : voyage(glisse(t, Q.plonge) - glisse(t, Q.six), POSEE, BOUTON_PRES);
-/** Ce qui entoure le bouton s'efface pendant la plongée : il reste seul. */
-const autourDuBouton = (t: number) => 1 - borne((glisse(t, Q.plonge) - glisse(t, Q.six) - 0.3) / 0.3);
-const cote = (t: number) => -1280 * (glisse(t, Q.elle) - glisse(t, Q.non));
+const TAILLE = 0.74, MILIEU = 368;
+/** Toute la scène, à la même taille du début à la fin. MILIEU : le milieu du bloc que font la phrase et la carte. */
+const Cadre: React.FC<{ children: React.ReactNode }> = ({ children }) => <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, transformOrigin: "0 0", transform: `translate(${640 - 640 * TAILLE}px,${360 - MILIEU * TAILLE}px) scale(${TAILLE})` }}>{children}</div>;
+/* Au début, le champ est seul au milieu ; la carte s'ouvre autour. Plus tard la carte ne bouge pas : c'est son bouton qui grandit dedans. */
+const CHAMP_SEUL = autour(500, 235, 0.95, 640, MILIEU), POSEE: V = { s: 1, x: CA.x, y: CA.y }, LOUPE = 760 / BOUTON.l, YB = 461, BOUTON_PRES = autour(806, 444, LOUPE, 640, YB);
+const cam = (t: number): V => t < Q.plonge ? voyage(glisse(t, Q.recul), CHAMP_SEUL, POSEE) : voyage(glisse(t, Q.plonge) - glisse(t, Q.six), POSEE, BOUTON_PRES);
+/** Ce que le bouton va recouvrir s'efface avant qu'il grandisse. */
+const autourDuBouton = (t: number) => t < Q.six ? 1 - borne((t - Q.plonge - 1) / 5) : borne((glisse(t, Q.six) - 0.75) / 0.2);
+const cote = (t: number) => -COTE * (glisse(t, Q.elle) - glisse(t, Q.non)), COTE = 1440;
 
 /* ── Les six cases : elles sortent d'un bouton, et deviennent autre chose ── */
 type Coins = [number, number, number, number];
@@ -49,17 +54,20 @@ const GX = 86, GR = 34;
 
 const Voleur: React.FC = () => {
   const t = useI(); if (t >= Q.liste + 24) return null;
-  const v = cam(t), g = glisse(t, Q.recul), corps = t < Q.recul ? 0 : borne((g - 0.02) / 0.22), code = t >= Q.six, dx = cote(t), sort = borne((t - Q.liste) / 4), pied = 1 - borne((t - ESSAIS[0].non + 7) / 6);
+  const v = cam(t), vc = voyage(glisse(t, Q.recul), CHAMP_SEUL, POSEE), g = glisse(t, Q.recul), corps = borne((g - 0.9) / 0.09), code = t >= Q.six, dx = cote(t), sort = borne((t - Q.liste) / 4), pied = 1 - borne((t - ESSAIS[0].non + 7) / 6);
   const minutes = nb(1 - Math.pow(1 - borne((t - Q.recul - 9) / 52), 2.2), 19 * 60 + 2, 27 * 60 + 12), vif = t >= Q.touches[2] + 5 && !code;
   const essai = ESSAIS.filter((e) => t >= e.d - 3).pop(), n = essai && t < essai.non ? Math.floor((t - essai.d) / essai.p) + 1 : 0, u = essai ? t - essai.non : -1, secoue = u >= 0 && u < 10 ? 13 * Math.sin(u * 1.9) * Math.exp(-u / 3.2) : 0;
-  const P: R = { x: 640 - 448, y: 405 - 56 * LOUPE, l: 896, h: 112 * LOUPE, r: 56 * LOUPE }, seul = autourDuBouton(t);
+  const P: R = { x: 640 - 380, y: YB - 56 * LOUPE, l: 760, h: 112 * LOUPE, r: 56 * LOUPE }, seul = autourDuBouton(t);
+  const S0: R = { x: CHAMP_SEUL.x + (CHAMP.x + 6) * CHAMP_SEUL.s, y: CHAMP_SEUL.y + (CHAMP.y + 6) * CHAMP_SEUL.s, l: (CHAMP.l - 12) * CHAMP_SEUL.s, h: (CHAMP.h - 12) * CHAMP_SEUL.s, r: 32 };
   /* le curseur : il va cliquer, tente ses codes, puis s'en va */
-  const y0 = CA.y + 178 + 142, cx = (k: number) => CA.x + 48 + k * 154.4 + 74, m = main(t, [[0, 0, 1350, 800], [132, 158, CA.x + 846, CA.y + 478], [Q.chaque, 232, cx(0), y0], [236, 254, cx(5), y0], [262, 272, cx(0), y0], [274, 289, cx(5), y0], [296, 306, cx(0), y0], [391, 404, cx(5), y0], [420, 448, 1400, 860]]), [mx, my] = [v.x + (m.x - CA.x) * v.s, v.y + (m.y - CA.y) * v.s];
+  const y0 = CA.y + 178 + 142, cx = (k: number) => CA.x + 48 + k * 154.4 + 74, m = main(t, [[0, 0, 1600, 900], [132, 158, CA.x + 846, CA.y + 478], [Q.chaque, 232, cx(0), y0], [236, 254, cx(5), y0], [262, 272, cx(0), y0], [274, 289, cx(5), y0], [296, 306, cx(0), y0], [391, 404, cx(5), y0], [420, 448, 1620, 900]]), [mx, my] = [v.x + (m.x - CA.x) * v.s, v.y + (m.y - CA.y) * v.s];
   return <div style={{ position: "absolute", inset: 0, transform: `translateX(${dx}px)` }}>
+    {t >= Q.recul && t < Q.liste + 4 && <Plaque b={va(g, S0, CA)} marge={12 * g + 0.01} o={borne(g / 0.04)}><EnTete minutes={minutes} o={corps * (1 - sort)} />
+      <Pied vif={vif} o={corps * seul * (code ? pied : 1)} ob={0} /></Plaque>}
     <div style={{ position: "absolute", left: 0, top: 0, width: 1000, height: 564, transformOrigin: "0 0", transform: `translate(${v.x}px,${v.y}px) scale(${v.s})` }}>
-      {t < Q.liste + 4 && <Plaque b={{ ...CA, x: 0, y: 0 }} o={corps * seul}><EnTete minutes={minutes} o={1 - sort} />
-        <Pied vif={vif} o={code ? pied : 1} ob={0} /></Plaque>}
       {!code && <Pied vif={vif} appui={clic(t, Q.clic)} o={0} ob={corps} />}
+    </div>
+    <div style={{ position: "absolute", left: 0, top: 0, width: 1000, height: 564, transformOrigin: "0 0", transform: `translate(${vc.x}px,${vc.y}px) scale(${vc.s})` }}>
       {!code && <Champ o={seul} frappe={1} pas={1} points={Q.points} pasPoint={1.15} suite={Q.touches} vague={134} />}
     </div>
     {code && ESSAIS.map((e, k) => { const f = e.non + 3; if (t < f || sort >= 1) return null; const p = arrive(t, f, 9), S = dans({ x: 48 + k * 309, y: 394, l: 286, h: 106, r: 30 }), b = va(p, { ...S, y: S.y + 44 }, S); return <div key={k} style={{ position: "absolute", left: 0, top: 0, width: b.l, height: b.h, borderRadius: b.r, background: DOUX, boxShadow: `inset 0 0 0 1.6px ${FILET}`, opacity: borne((t - f + 0.5) / 2) * (1 - sort), transform: `translate(${b.x}px,${b.y}px)` }}><Mo x={b.l / 2} y={36} t={32} g={500} a={0.5} c={GRIS} e={0} style={{ fontVariantNumeric: "tabular-nums" }}>{`${e.n.slice(0, 3)} ${e.n.slice(3)}`}</Mo><Mo x={b.l / 2} y={74} t={25} g={600} a={0.5}>Refusé</Mo></div>; })}
@@ -72,21 +80,21 @@ const Voleur: React.FC = () => {
         {q > 0.5 && k === 5 && <Omega x={b.l / 2} y={b.h / 2} r={b.l / 2} o={borne((q - 0.5) / 0.2)} />}
         {q > 0.6 && k < 5 && <Mo x={b.l / 2} y={b.h / 2 - 0.6} t={28.2} g={600} a={0.5} c="#5d5852" e={-0.02} o={borne((q - 0.7) / 0.25)}>{NOMS[k][1]}</Mo>}
       </Case>; })}</Bouts>}
-    {code && t < Q.six + 3 && <Mo x={640} y={399.3} t={38 * LOUPE} g={600} a={0.5} c={CREME} o={1 - (t - Q.six) / 3}>Continuer</Mo>}
-    {t > 131 && my < 860 && t < Q.liste && <Curseur x={mx} y={my} k={0.74 * (1 + (v.s - 1) * 0.52) * (1 - 0.1 * clic(t, Q.clic))} />}
+    {code && t < Q.six + 3 && <Mo x={640} y={YB - 0.7 - 1.9 * LOUPE} t={38 * LOUPE} g={600} a={0.5} c={CREME} o={1 - (t - Q.six) / 3}>Continuer</Mo>}
+    {t > 131 && mx < 1560 && t < Q.liste && <Curseur x={mx} y={my} k={0.74 * (1 + (v.s - 1) * 0.52) * (1 - 0.1 * clic(t, Q.clic))} />}
   </div>;
 };
 /** Le même code, chez Maya : les chiffres tournent et s'arrêtent un à un. */
 const CODE = "482057";
 const ChezMaya: React.FC = () => {
   const t = useI(); if (t < Q.elle || t >= Q.non + 22) return null;
-  return <div style={{ position: "absolute", inset: 0, transform: `translateX(${1280 + cote(t)}px)` }}><Plaque b={CA}><EnTete minutes={3 * 60 + 12} />
+  return <div style={{ position: "absolute", inset: 0, transform: `translateX(${COTE + cote(t)}px)` }}><Plaque b={CA}><EnTete minutes={3 * 60 + 12} />
     {[...CODE].map((c, k) => { const fin = Q.elle + 22 + k * 6, p = 1 - Math.pow(1 - borne((t - Q.elle) / (fin - Q.elle)), 2), z = +c - (1 - p) * (9 + 3 * k), b = Math.floor(z); return <Case key={k} b={{ ...caseR(k), h: 330 }} c={[34, 34, 34, 34]} fond={O}>{[b, b + 1].map((d) => <Mo key={d} x={66} y={165 + (d - z) * 210} t={118} a={0.5} e={0} c={CREME}>{((d % 10) + 10) % 10}</Mo>)}</Case>; })}
   </Plaque></div>;
 };
 
 /* ── La liste des accès, votre message, la réponse d'Omega ── */
-const LG: R = { x: 104, y: 126, l: 540, h: 564, r: 46 }, MV: R = { x: 668, y: 126, l: 556, h: 270, r: 40 }, MO: R = { x: 668, y: 394, l: 556, h: 296, r: 40 }, GRAND: R = { x: 54, y: 118, l: 1172, h: 580, r: 52 };
+const LG: R = { x: 104, y: 126, l: 540, h: 564, r: 46 }, MV: R = { x: 668, y: 126, l: 556, h: 270, r: 40 }, MO: R = { x: 668, y: 394, l: 556, h: 296, r: 40 }, GRAND = CA;
 const rangee = (k: number): R => ({ x: LG.x + 24, y: LG.y + LIGNE(k) - 42, l: LG.l - 48, h: 84, r: 24 });
 const VISITE = [Q.liste + 24, Q.liste + 32, Q.liste + 39, Q.liste + 46, Q.liste + 53], REVIENT = Q.liste + 62, COCHE = [Q.retour + 34, 0, Q.retour + 41, Q.retour + 48, Q.retour + 55], ENVOI = Q.message + 54;
 const TEXTE = ["On a volé", "le téléphone de Hugo."];
@@ -99,11 +107,11 @@ const Liste: React.FC = () => {
   const t = useI(); if (t < Q.liste + 4 || t >= Q.matin + 14) return null;
   const g = glisse(t, Q.message), L = va(g, CA, LG), ch = chute(t, Q.matin), coupe = t >= Q.ferme + 10, choisi = borne((t - REVIENT - 7) / 3), ax = nb(g, 92, 74);
   const p = glisse(t, Q.hugo) - glisse(t, Q.retour), H = va(p, { ...rangee(1) }, GRAND), f = glisse(t, Q.ferme), droite = L.l - nb(g, 60, 48);
-  const fond = t < Q.ferme ? 1 - borne((t - Q.hugo + 1) / 5) : borne((t - Q.retour - 13) / 5);
+  const fond = t < Q.ferme ? 1 - borne((t - Q.hugo + 1) / 5) : borne((t - Q.retour - 15) / 5);
   /* le statut de Hugo, en grand : le rond d'Omega passe par le haut de la carte, se pose à côté du mot, appuie, et le mot change */
-  const monteR = glisse(t, Q.hugo - 6), poseR = glisse(t, Q.hugo + 12), appuie = clic(t, Q.ferme + 4), HAUT_R = GRAND.y + 104, XR = GRAND.x + 1072, YR = GRAND.y + 290;
+  const monteR = glisse(t, Q.hugo - 6), poseR = glisse(t, Q.hugo + 12), appuie = clic(t, Q.ferme + 4), HAUT_R = GRAND.y + 92, XR = GRAND.x + 909, YR = GRAND.y + 282;
   /* le rond d'Omega */
-  const suit = VISITE.slice(1).reduce((y, d, k) => y + 92 * pas(t, d - 6, 6), LIGNE(0)) - 276 * pas(t, REVIENT, 9), va1 = glisse(t, Q.hugo + 4), va2 = glisse(t, Q.retour), gx = nb(va2, nb(va1, nb(g, GX, 54), XR), MO.x + 66), gy = nb(va2, nb(poseR, nb(monteR, CA.y + suit, HAUT_R), YR), MO.y + 68), gr = nb(va2, nb(va1, GR, 50), 34) * (1 - 0.16 * appuie);
+  const suit = VISITE.slice(1).reduce((y, d, k) => y + 92 * pas(t, d - 6, 6), LIGNE(0)) - 276 * pas(t, REVIENT, 9), va1 = glisse(t, Q.hugo + 4), va2 = glisse(t, Q.retour), gx = nb(va2, nb(va1, nb(g, GX, 54), XR), MO.x + 66), gy = nb(va2, nb(poseR, nb(monteR, CA.y + suit, HAUT_R), YR), MO.y + 68), gr = nb(va2, nb(va1, GR, 43), 34) * (1 - 0.16 * appuie);
   const mv = glisse(t, Q.message + 4), env = glisse(t, ENVOI), M = va(env, va(mv, { x: L.x + L.l - 330, y: L.y + 30, l: 300, h: 180, r: 40 }, MV), { ...MV, h: 244 }), lettres = Math.floor((t - Q.message - 19) / 0.95), mo = glisse(t, Q.retour + 9), MR = va(mo, { x: gx - 32, y: gy - 32, l: 64, h: 64, r: 32 }, MO);
   const mess = t >= Q.message + 4 && <Plaque b={M} marge={10} o={fond}>
       <Avatar x={62} y={66} r={30} i="V" o={borne((mv - 0.75) / 0.2)} fond={ENCRE} c="#fff" /><Mo x={108} y={65} t={27} g={600} o={borne((mv - 0.75) / 0.2)}>Vous</Mo>
@@ -128,17 +136,18 @@ const Liste: React.FC = () => {
       {["Accès de Hugo coupé", "Les autres comptes", "restent ouverts."].map((l, k) => { const d = Q.retour + 24 + k * 4; return <Mo key={k} x={36} y={[146, 202, 242][k] + (1 - arrive(t, d, 8)) * 18} t={k ? 32 : 43} g={k ? 400 : 600} c={k ? GRIS : ENCRE} o={borne((t - d) / 2.5)}>{l}</Mo>; })}
     </Plaque>}
     {(p > 0 || (t >= Q.hugo - 1 && t < Q.ferme)) && <Plaque b={H} marge={12 * p + 0.01} ombre={0.3 * borne(p * 2)} dedans={mele(COQUE, "#ffffff", p * 2.5)}>
-      <Avatar x={nb(p, 50, 146)} y={nb(p, 42, 290)} r={nb(p, 32, 90)} i="H" c={mele("#5d5852", PALE, f)} />
-      <Mo x={nb(p, 104, 268)} y={nb(p, 42, 290)} t={nb(p, 37, 110)} g={600} c={mele(ENCRE, PALE, f)}>Hugo</Mo>
-      <Statut x={H.l - nb(p, 24, 188)} y={nb(p, 42, 290)} t={nb(p, 31, 104)} />
+      <Avatar x={nb(p, 50, 125)} y={nb(p, 42, 282)} r={nb(p, 32, 77)} i="H" c={mele("#5d5852", PALE, f)} />
+      <Mo x={nb(p, 104, 229)} y={nb(p, 42, 282)} t={nb(p, 37, 94)} g={600} c={mele(ENCRE, PALE, f)}>Hugo</Mo>
+      <Statut x={H.l - nb(p, 24, 173)} y={nb(p, 42, 282)} t={nb(p, 31, 89)} />
     </Plaque>}
     {t >= Q.liste + 24 && <Omega x={gx} y={gy} r={gr} />}
   </div></>;
 };
 
 /* ── Le matin : la ligne de Maya s'ouvre en carte, puis le bouton en fenêtre ── */
-const PILULE: R = { x: 640 - 190, y: 406 - 70, l: 380, h: 140, r: 70 }, PRES: R = { x: 60, y: 116, l: 1160, h: 584, r: 34 }, ENTIERE: R = { x: 640 - 1226 * 0.372, y: 112, l: 1226 * 0.744, h: 792.92 * 0.744, r: 9 }, CHAMP_FIN: R = { x: 640 - 430, y: 298, l: 860, h: 130, r: 44 };
-const VP: V = { s: 2.2, x: PRES.x, y: PRES.y + PRES.h - 792.92 * 2.2 }, VE: V = { s: 0.744, x: ENTIERE.x, y: ENTIERE.y };
+const PILULE: R = { x: 640 - 190, y: 406 - 70, l: 380, h: 140, r: 70 }, SE = 0.77, SP = (1226 * SE) / 884, ENTIERE: R = { x: 640 - 613 * SE, y: CA.y, l: 1226 * SE, h: 792.92 * SE, r: 9 }, PRES: R = { ...ENTIERE, h: 554.9 * SP, r: 12 }, CHAMP_FIN: R = { x: 640 - 430, y: 298, l: 860, h: 130, r: 44 };
+/** De près, on voit les 884 premiers points de large et les 554,9 derniers de haut : la coupe tombe entre deux colonnes, sur aucun texte. */
+const VP: V = { s: SP, x: PRES.x, y: PRES.y + PRES.h - 792.92 * SP }, VE: V = { s: SE, x: ENTIERE.x, y: ENTIERE.y };
 const Matin: React.FC = () => {
   const t = useI(); if (t < Q.matin || t >= Q.fenetre + 3) return null;
   const p = glisse(t, Q.matin), rf = glisse(t, Q.bouton2), b = rf > 0 ? va(rf, CA, { ...PILULE, x: PILULE.x + 8, y: PILULE.y + 8, l: PILULE.l - 16, h: PILULE.h - 16, r: 62 }) : va(p, rangee(0), CA), code = t >= Q.cases2, s = 1 - borne((t - Q.bouton2) / 3), c = borne((p - 0.7) / 0.25) * s;
@@ -160,7 +169,7 @@ const Ouverte: React.FC = () => {
     <Ombre l={H.l} h={H.h} dy={34} flou={80} retrait={36} c="60,42,26" o={0.3 * borne((t - Q.fenetre) / 5)} />
     <div style={{ position: "absolute", inset: 0, borderRadius: H.r, overflow: "hidden", background: "#fff" }}>
       {champ < 1 && <div style={{ position: "absolute", left: 0, top: 0, width: 1226, height: 792.92, transformOrigin: "0 0", transform: `translate(${w.x - H.x}px,${w.y - H.y}px) scale(${w.s})` }}><Vue nom="fiche" /><Vue nom="fiche-maya" style={{ clipPath: "inset(736.6px 1012px 0.7px 0.7px round 0 0 0 11px)" }} />
-        <Morceau nom="fiche-devis" o={borne((t - Q.entiere - 11) / 3)} dy={(1 - arrive(t, Q.entiere + 11, 9)) * 22} />{LIG.map((d, k) => <Morceau key={k} nom={`fiche-a${k + 1}`} o={borne((t - d) / 3)} dy={(1 - arrive(t, d, 9)) * 26} />)}
+        <Morceau nom="fiche-devis" o={borne((t - Q.fenetre - 18) / 3)} dy={(1 - arrive(t, Q.fenetre + 18, 9)) * 22} />{LIG.map((d, k) => <Morceau key={k} nom={`fiche-a${k + 1}`} o={borne((t - d) / 3)} dy={(1 - arrive(t, d, 9)) * 26} />)}
         {an > 0 && <i style={{ position: "absolute", left: 7, top: 740.6, width: 201, height: 46, borderRadius: 12, boxShadow: `0 0 0 2.4px ${O}`, opacity: an, transformOrigin: "20% 50%", transform: `scale(${1.5 - 0.5 * anneau})` }} />}</div>}
       {o < 1 && <i style={{ position: "absolute", inset: 0, background: O, opacity: 1 - borne((o - 0.35) / 0.35) }} />}
       {champ > 0 && <i style={{ position: "absolute", inset: 0, background: DOUX, opacity: champ }} />}
@@ -187,7 +196,7 @@ const Phrases: React.FC = () => <>
   <Phrase de={Q.matin + 4} a={Q.cases2 + 1} pas={3}>8 h 30.</Phrase><Phrase de={Q.cases2 + 5} a={Q.fenetre + 3} pas={3}>C’est bien elle.</Phrase><Phrase de={Q.fenetre + 9} a={Q.replie + 3} pas={4}>Elle entre.</Phrase>
 </>;
 const Corps: React.FC = () => { useT(); return <>
-  <PlanI de={0} a={Q.appel}><Liste /><Voleur /><ChezMaya /><Matin /><Ouverte /><Phrases /></PlanI>
-  <Horloge i={(t) => t - Q.appel + 1490}><Appel /></Horloge>
+  <PlanI de={0} a={Q.appel}><Cadre><Liste /><Voleur /><ChezMaya /><Matin /><Ouverte /><Phrases /></Cadre></PlanI>
+  <Horloge i={(t) => t - Q.appel + 1490}><AbsoluteFill style={{ transform: `scale(${TAILLE})` }}><Appel /></AbsoluteFill></Horloge>
 </>; };
 export const Passe: React.FC = () => <Clair.Provider value={true}><Depart.Provider value={-RETARD}><AbsoluteFill style={{ background: "#fff" }}><Corps /></AbsoluteFill></Depart.Provider></Clair.Provider>;
