@@ -41,7 +41,7 @@ export const Zone: React.FC<{ nom: string; x: number; y: number; l: number; h: n
 const Bout: React.FC<{ nom: string }> = ({ nom }) => { const b = BOITES[nom]; return <Img src={staticFile(`ecrans/${nom}.webp`)} style={{ position: "absolute", left: b.x, top: b.y, width: b.l, height: b.h }} />; };
 
 /* ── La fenêtre « Demande client » de Rémi : le créneau se pose, la réponse s'écrit, puis tout se corrige. ── */
-const C1 = BOITES["eq-lundi"], C2 = BOITES["eq-jeudi"], DATE = 180;
+const C1 = BOITES["eq-lundi"], C2 = BOITES["eq-jeudi"], DATE = 178;
 const lettres = (p: number, n: number) => Math.ceil(borne(p) * n) / n;
 export const RYTHME = { creneau: 304, lignes: [[318, 6, 20], [326, 17, 49], [344, 16, 48], [361, 6, 12]] as [number, number, number][] };
 export const Remi: React.FC<{ f: Forme; t: number }> = ({ f, t }) => {
