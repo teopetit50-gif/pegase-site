@@ -13,7 +13,7 @@ const HAUT: Case = { x: 210, y: 274, l: 860, h: 116, c: 68, r: 26, p: 151 }, BAS
 const Facture: React.FC<{ v: typeof G; o?: number; rib?: boolean; fin?: string; orange?: number }> = ({ v, o, ...r }) => <Pose {...v} {...PAPIER} o={o}><Papier {...r} /></Pose>;
 
 /* 1, 2, 3 · deux factures ; on compare ; le RIB */
-const RIB_VA = F.rib + 13, ORANGE = F.rib + 48;
+const RIB_VA = F.rib + 13, ORANGE = F.rib + 66;
 const Devinette: React.FC = () => {
   const t = useI(), A = F.une, Z = F.pas; if (t >= Z + 24) return null;
   const e = entre(t, A - 3), p = saute(t, RIB_VA + 5, 17), pv = saute(t, RIB_VA, 13), range = (a: Case, b: Case): Case => ({ ...melange(a, b, p), y: entre2(a.y, b.y, pv) }), s = 1 - borne((t - RIB_VA - 1) / 4), q = glisse(t, Z), fini = borne((t - Z) / 5), faux = melange(range(caseDe(D.x, D.y, D.k), BAS), caseDe(SEUL.x, SEUL.y, SEUL.k), q);
@@ -150,7 +150,7 @@ const LOCA: Bande = { y: W.y + 242.3 * W.s, h: 44 * W.s, xs: [[W.x + 7 * W.s, W.
 /** Chaque trajet naît autour d'un objet entier et s'éteint sur place : le cadre ne traverse jamais l'image pour rien. `sort` = l'image où il commence à s'effacer. */
 const TRAJETS: { de: number; sort: number; E: Etape[] }[] = [
   { de: F.meme - 2, sort: RIB_VA + 2, E: [{ t: 0, b: FEUILLES }, { t: F.meme + 3, d: 12, b: deux(LOGO) }, { t: F.meme + 24, d: 10, b: deux(DATE) }, { t: F.meme + 45, d: 11, b: deux(MONTANT) }, { t: F.rib + 1, d: 11, b: deux(RIB) }] },
-  { de: F.rib + 32, sort: F.pile, E: [{ t: 0, b: PARTOUT }, { t: F.rib + 32, d: 13, b: FINS }, { t: F.pas - 11, d: 10, b: LIGNE }, { t: F.pas, d: 21, b: une(SEUL, RIB) }] },
+  { de: F.rib + 50, sort: F.pile, E: [{ t: 0, b: PARTOUT }, { t: F.rib + 50, d: 13, b: FINS }, { t: F.pas - 11, d: 10, b: LIGNE }, { t: F.pas, d: 21, b: une(SEUL, RIB) }] },
   { de: F.qui + 24, sort: F.releve, E: [{ t: 0, b: PARTOUT }, { t: F.qui + 24, d: 14, b: ENQ }, { t: F.omega, d: 21, b: OM }, { t: F.fiche, d: 22, b: une(G, RIB) }, { t: F.fiche + 34, d: 13, b: deux(RIB) }] },
   { de: F.releve + 13, sort: F.appelez - 10, E: [{ t: 0, b: FEUILLE }, { t: F.releve + 14, d: 12, b: rang(0) }, ...MOIS.slice(1).map((_, k) => ({ t: PASSE(k + 1), d: 4.2, b: rang(k + 1) })), { t: TREIZE, d: 9, b: rang(12) }, { t: F.suspend - 4, d: 21, b: LOCA }, { t: ALERTE - 1, d: 12, b: autour(0) }, { t: GROS, d: 21, b: autour(1) }] },
   { de: F.appelez + 20, sort: F.reponse - 17, E: [{ t: 0, b: une(FT, [-M0, -M0, PAPIER.l + M0, PAPIER.h + M0]) }, { t: F.appelez + 21, d: 13, b: une(FT, TEL) }] },

@@ -12,7 +12,7 @@ import { glisse } from "../travail/base";
  * (le mauvais RIB), des gestes secs. LE CADRE EN TIRETS EST L'ENQUÊTEUR : il est unique et traverse tout le film.
  * Une seule horloge, `t`, en images à 30 i/s. Ce qui est posé ne bouge plus d'un pixel.
  */
-export const F = { une: 0, meme: 96, rib: 180, pas: 270, pile: 342, qui: 420, omega: 498, fiche: 578, releve: 662, aucun: 746, suspend: 812, appelez: 950, reponse: 1034, fausse: 1106, quand: 1192, logo: 1276, appel: 1352, fin: 1428 };
+export const F = { une: 0, meme: 96, rib: 204, pas: 312, pile: 384, qui: 462, omega: 540, fiche: 620, releve: 704, aucun: 788, suspend: 854, appelez: 992, reponse: 1076, fausse: 1148, quand: 1234, logo: 1318, appel: 1394, fin: 1470 };
 export const NOIR = "#111214";
 /** Un passage de 0 à 1 en `d` images : départ court, cœur vif, arrêt net (le trajet `glisse`, resserré). */
 export const saute = (t: number, de: number, d = 12) => glisse(((t - de) * 21) / d, 0);
