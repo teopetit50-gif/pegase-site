@@ -2,7 +2,7 @@
    Ce script ouvre la page d'accueil servie en local, ne garde que ses fenêtres, y pose les textes de l'histoire,
    et en fait des images très nettes, fond transparent, avec la place de chaque morceau.
 
-   node ecrans.cjs http://localhost:3977 ../kit/public/ecrans [fiche facture groupe demande paiements tresorerie montants livraison question]
+   node ecrans.cjs http://localhost:3977 ../kit/public/ecrans [fiche facture groupe demande paiements tresorerie montants chemins livraison question]
 
    Le site : un second dossier de travail, où rien n'est modifié.
      git worktree add --detach <dossier> origin/main ; cd <dossier> ; npm ci      (attendre la fin avant la suite)
@@ -84,6 +84,17 @@ const FAIT = {
   async tresorerie(nav) { const p = await ouvre(nav, 3), s = '[data-slot="chart-card"]:has([data-slot="budget-flow-chart-plot"])'; await p.evaluate((q) => { for (const e of document.querySelectorAll(q + " *")) { const c = getComputedStyle(e); if (c.visibility === "hidden" || c.opacity === "0") e.dataset.muet = "1"; } document.querySelectorAll(q + ' [data-slot="budget-flow-chart-tooltip"]').forEach((e) => { e.dataset.muet = "1"; }); }, s); await isole(p, s); await p.addStyleTag({ content: "[data-muet],[data-muet] *{display:none!important}" }); await prend(p, "tresorerie", s); },
   /** Les deux montants de la trésorerie, plus nets : on s'en approche de très près. */
   async montants(nav) { const p = await ouvre(nav, 9), s = '[data-slot="chart-card"]:has([data-slot="budget-flow-chart-plot"])', q = s + ' [data-slot="budget-flow-chart-stat"]'; await isole(p, s); for (const k of [1, 2]) await prend(p, "tresorerie-m" + k, `${q}:nth-child(${k})`, s); },
+  /** Le graphique de la trésorerie, un chemin en couleur à la fois, les autres pâles : une photo entière par état.
+      0 abonnements → loyers, 1 factures → fournisseurs, 2 abonnements → fournisseurs, 3 acomptes → salaires, 4 factures → salaires. */
+  async chemins(nav) {
+    const p = await ouvre(nav, 5), s = '[data-slot="chart-card"]:has([data-slot="budget-flow-chart-plot"])', P = s + ' [data-slot="budget-flow-chart-plot"]';
+    /* la bulle du survol, et les textes que la page garde cachés : `isole` rend tout visible, donc on les retire avant */
+    await p.evaluate(([q, g]) => { document.querySelectorAll(g).forEach((e) => e.remove()); for (const e of [...document.querySelectorAll(q + " *")]) { const c = getComputedStyle(e); if (e.isConnected && (c.visibility === "hidden" || c.opacity === "0")) e.remove(); } }, [s, P + ' [data-slot="budget-flow-chart-tooltip"]']); await isole(p, s);
+    const st = await p.addStyleTag({ content: "i{}" }), de = (k) => `${P} [data-flow="${k}"],${P} [data-flow-from="${k}"],${P} [data-flow-to="${k}"]`;
+    for (const [nom, L] of Object.entries({ tous: [0, 1, 2, 3, 4], loyers: [0], acomptes: [3], factures: [4], salaires: [3, 4] })) {
+      await st.evaluate((e, x) => { e.textContent = x; }, `${P} [data-flow],${P} [data-flow-from],${P} [data-flow-to]{opacity:.13!important} ${L.map(de).join(",")}{opacity:1!important}`); await prend(p, "chemin-" + nom, s);
+    }
+  },
   /** Film « Demandez. » : la fiche du client répond à une question, mot à mot ; la livraison est la dernière ligne de son activité. */
   async livraison(nav) {
     const p = await ouvre(nav, 3), A = ".sb-app"; await SCI(p); await isole(p, A);
