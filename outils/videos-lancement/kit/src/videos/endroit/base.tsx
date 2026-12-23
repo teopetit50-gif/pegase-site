@@ -10,7 +10,7 @@ import { useT } from "../travail/base";
  * Une seule horloge, `t`, en images à 30 i/s depuis le début. RÈGLE DU REPOS : posé = zéro pixel de mouvement.
  * Le fil : « Combien doit-on payer ce mois-ci ? ». 32 000 + 24 400 + 12 000 = 68 400 €, cherchés à la main, puis lus dans la fenêtre.
  */
-export const F = { dirigez: 0, question: 56, demandez: 142, outils: 268, somme: 402, mois: 500, meme: 562, voici: 624, groupe: 705, reponse: 889, personne: 1077, logo: 1137, fin: 1301 };
+export const F = { dirigez: 0, question: 56, demandez: 142, outils: 268, somme: 410, mois: 520, meme: 582, voici: 644, groupe: 723, reponse: 907, personne: 1095, logo: 1155, fin: 1319 };
 
 /** Ce qu'on tape : lettre par lettre, avec la barre qui attend. `fin` : l'instant où l'outil remplace la saisie par son résultat. */
 export const Saisie: React.FC<{ x: number; y: number; t: number; c?: string; de: number; v: string; pas?: number; g?: number; a?: "g" | "d"; fin?: number }> = ({ x, y, t: c, c: teinte = "#2a1f18", de, v, pas = 0.8, g = 500, a = "g", fin = 1e9 }) => {
