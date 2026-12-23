@@ -58,9 +58,9 @@ export const Carte: React.FC<Props> = ({ cx, cy, s, heure, quoi, corps = 1, dy =
     {caret && <i style={{ position: "absolute", left: 0, top: 0, width: 2, height: CORPS * 1.06, borderRadius: 1, background: O, transform: `translate(${X0 + XL[Math.min(n, tapees + 1)] * CORPS + 2.5}px,${YP - CORPS * 0.53}px)` }} />}
   </div>;
 };
-/** Une phrase au-dessus de la carte. Chaque mot arrive en orange, puis devient noir ; posée, elle ne bouge plus. */
+/** Une phrase au-dessus de la carte. Chaque mot arrive en noir, par le bas ; posée, elle ne bouge plus. L'orange est gardé pour le bouton. */
 export const Phrase: React.FC<{ de: number; a: number; y?: number; t?: number; pas?: number; gris?: number; children: string }> = ({ de, a, y = 116, t: c = 46, pas = 2.7, gris = 1e4, children }) => {
   const t = useI(), s = borne((t - a) / 5); if (t < de - 1 || s >= 1) return null;
   return <div style={{ position: "absolute", left: 0, width: 1280, top: y - c, height: 2 * c, display: "flex", alignItems: "center", justifyContent: "center", gap: c * 0.2, fontSize: c, fontWeight: 500, letterSpacing: "-.055em", lineHeight: 1.1, whiteSpace: "nowrap", opacity: 1 - s, transform: `translateY(${-c * 0.4 * s * s}px)` }}>
-    {children.split(" ").map((m, k) => { const d = de + k * pas; return <span key={k} style={{ display: "inline-block", color: t < d + 9 ? mele(O, ENCRE, (t - d - 4) / 5) : mele(ENCRE, "#b4aea7", (t - gris) / 4), opacity: borne((t - d + 0.6) / 3.5), transform: `translateY(${(1 - arrive(t, d, 9)) * c * 0.42}px)` }}>{m}</span>; })}</div>;
+    {children.split(" ").map((m, k) => { const d = de + k * pas; return <span key={k} style={{ display: "inline-block", color: mele(ENCRE, "#b4aea7", (t - gris) / 4), opacity: borne((t - d + 0.6) / 3.5), transform: `translateY(${(1 - arrive(t, d, 9)) * c * 0.42}px)` }}>{m}</span>; })}</div>;
 };
