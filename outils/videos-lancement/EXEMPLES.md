@@ -1,5 +1,6 @@
 # Les exemples à copier, plan par plan (22/12, 21 h 25)
 
+> **Version 2 des règles (23/12) :** tout ce qui parle ici de flou, d'écran qui dérive ou de logiciel dessiné ne vaut plus. Un écran d'Omega est une fenêtre de la page d'accueil (`REGLES.md`, § 1), et ce qui est posé ne bouge plus.
 Teo, devant le film de présentation : « magnifique, top ». Devant les autres : « elles ne suivent pas du tout le modèle que j'ai demandé, le niveau de finition est encore complètement pourri. Va prendre plein d'exemples sur Internet, copie-les mot pour mot si tu veux, dans la même DA. Mais il faut qu'elle adapte. »
 
 `bash outils/exemples.sh ~/ex northline ramp` télécharge et découpe ; `northline:3-8.5` montre un passage de près. Rien de ces fichiers n'entre dans le dépôt ni dans nos vidéos.
