@@ -26,7 +26,7 @@ export const Compta: React.FC = () => {
   const t = useI(), Z = F.seuil; if (t < OUVRE || t >= Z + 6) return null;
   const p = passe(t, OUVRE), m = (a: number, b: number) => a + (b - a) * p, x = m(RG4.x, CARTE.x), y = m(RG4.y, CARTE.y), sort = borne((t - Z + 0.5) / 3);
   return <div style={{ position: "absolute", left: CARTE.x, top: CARTE.y, width: CARTE.l, height: CARTE.h, opacity: borne((p - 0.55) / 0.3) * (1 - sort), clipPath: `inset(${Math.max(0, y - CARTE.y)}px ${Math.max(0, CARTE.x + CARTE.l - x - m(RG4.l, CARTE.l))}px ${Math.max(0, CARTE.y + CARTE.h - y - m(RG4.h, CARTE.h))}px ${Math.max(0, x - CARTE.x)}px)` }}><div style={{ position: "absolute", left: 0, top: 0, width: E.l, height: E.h, transformOrigin: "0 0", transform: `scale(${SE})` }}>
-    <Vue nom="attend-ecriture-0" style={{ clipPath: "inset(1px round 11px)" }} />{RANGS.map((d, k) => { const b = eb(k + 1), q = leve(t, d, 9); return q <= 0 ? null : <Vue key={k} nom="attend-ecriture-1" style={{ clipPath: `inset(${b.y - 3}px ${E.l - b.x - b.l - 3 + (1 - q) * (b.l + 6)}px ${E.h - b.y - b.h - 3}px ${b.x - 3}px)` }} />; })}</div></div>;
+    <Vue nom="attend-ecriture-0" style={{ clipPath: "inset(3px round 9px)" }} />{RANGS.map((d, k) => { const b = eb(k + 1), q = leve(t, d, 9); return q <= 0 ? null : <Vue key={k} nom="attend-ecriture-1" style={{ clipPath: `inset(${b.y - 3}px ${E.l - b.x - b.l - 3 + (1 - q) * (b.l + 6)}px ${E.h - b.y - b.h - 3}px ${b.x - 3}px)` }} />; })}</div></div>;
 };
 const yE = (k: number) => CARTE.y + (eb(k).y + 9) * SE;
 export const GUIDE_COMPTA: Cle5[] = [[OUVRE + 2, OUVRE + 15, CARTE.x, yE(1), 17], [588, 592, CARTE.x, yE(2), 17], [596, 600, CARTE.x, yE(3), 17], [604, 614, CARTE.x + (18 + 138 + 17) * SE, CARTE.y + (eb(4).y + 18) * SE, 20]];
@@ -80,7 +80,7 @@ export const Journal: React.FC = () => {
     <Pose v={v} l={J.l} h={J.h}>
       {[1, 2, 3, 4, 5].map((n) => { const b = jb(n), a = leve(t, PASSE[n - 1] + 2, 9); return a <= 0 ? null : <Vue key={n} nom={n === 3 ? "attend-activite-0" : "attend-activite"} o={borne(a * 2) * (n === 3 ? 1 : autres)} style={{ clipPath: `inset(${b.y}px 0 ${J.h - b.y - b.h}px 0)`, transform: `translateX(${(1 - a) * 26}px)` }} />; })}
       {p > 0 && [[-1, 10.3], [34.4, 18]].map(([y, h]) => <i key={y} style={{ position: "absolute", left: 9, top: jb(3).y + y, width: 7, height: h, background: "#fff", opacity: 1 - autres }} />)}
-      {t > CHANGE - 9 && <i style={{ position: "absolute", left: q.x - 2, top: q.y - 2.2, width: q.l + 3.4, height: 18.4, borderRadius: 4, background: PECHE, clipPath: `inset(0 calc(${(1 - leve(t, CHANGE - 8, 8)) * 100}% + ${c * 6.2}px) 0 0 round 4px)` }} />}
+      {t > CHANGE - 9 && <i style={{ position: "absolute", left: q.x - 2, top: q.y - 2.2, width: q.l + 4.4, height: 18.4, borderRadius: 4, background: PECHE, clipPath: `inset(0 calc(${(1 - leve(t, CHANGE - 8, 8)) * 100}% + ${c * 7.2}px) 0 0 round 4px)` }} />}
       <div style={{ position: "absolute", left: 0, top: q.y - 1.6, width: J.l, height: q.h + 3.2, overflow: "hidden", opacity: borne(leve(t, PASSE[2] + 2, 9) * 2) }}><div style={{ position: "absolute", left: (1 - leve(t, PASSE[2] + 2, 9)) * 26, top: 1.6 - q.y }}>{[0, 1].map((n) => (n ? c > 0 : c < 1) && <Vue key={n} nom={"attend-qui-" + n} style={{ clipPath: "none", transform: `translateY(${n ? (1 - c) * 18 : -c * 18}px)` }} />)}</div></div>
     </Pose></div>;
 };
