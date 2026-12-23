@@ -9,7 +9,7 @@ import { clic, entre, main, monte } from "../travail/base";
  * « RÉGLÉ SUR VOUS ». Une seule horloge, en images à 30 i/s depuis le début du film.
  * Le fil : une règle dort dans un tableur, on la dit à Omega, une facture arrive et la règle s’applique ; puis elle change, et l’écran change avec elle.
  */
-export const F = { changez: 0, vous: 50, code: 106, tableur: 276, lui: 404, voici: 464, regle: 545, facture: 663, groupe: 840, sien: 1074, logo: 1134, appel: 1228, fin: 1298 };
+export const F = { changez: 0, vous: 56, code: 116, tableur: 302, lui: 430, voici: 496, regle: 577, facture: 697, groupe: 874, sien: 1122, logo: 1190, appel: 1284, fin: 1380 };
 export const ORANGE = "#ef7f42";
 
 /** Un titre au-dessus d'un écran, remplacé par le suivant. */
@@ -21,14 +21,15 @@ export const Haut: React.FC<{ de: number; a: number; mots: [string, number][]; c
 export const Pointeur: React.FC<{ K: [number, number, number, number][]; clics: number[] }> = ({ K, clics }) => { const t = useI(), m = main(t, K); return t < K[1][0] || m.y > 775 ? null : <Curseur x={m.x} y={m.y} k={0.66 - 0.08 * clics.reduce((r, d) => r + clic(t, d), 0)} />; };
 
 /* ── La règle, écrite comme on la dirait : les lettres arrivent une à une, la barre s'en va avec la dernière ── */
-const Ligne: React.FC<{ texte: string; de: number; pas: number; fin: number }> = ({ texte, de, pas, fin }) => {
-  const t = useI(), n = Math.floor((t - de) / pas) + 1; return <span style={{ whiteSpace: "pre", position: "relative" }}>{[...texte].map((c, k) => { const v = borne((t - de - k * pas) / 9); return <span key={k} style={{ position: "relative", opacity: t >= de + k * pas ? 1 : 0, color: mele("#f77332", "#111214", v) }}>{c}{k === n - 1 && t < fin && <i style={{ position: "absolute", left: "100%", top: "0.14em", width: 4, height: "0.98em", marginLeft: 5, borderRadius: 2, background: O }} />}</span>; })}</span>;
+const Ligne: React.FC<{ texte: string; de: number; pas: number; barre: [number, number] }> = ({ texte, de, pas, barre: [ba, bz] }) => {
+  const t = useI(), n = Math.min(texte.length, Math.max(0, Math.floor((t - de) / pas) + 1)), b = t >= ba && t < bz;
+  return <span style={{ whiteSpace: "pre", position: "relative" }}>{[...texte].map((c, k) => <span key={k} style={{ position: "relative" }}><span style={{ opacity: k < n ? 1 : 0, color: mele("#f77332", "#111214", borne((t - de - k * pas) / 9)) }}>{c}</span>{b && k === Math.max(0, n - 1) && <i style={{ position: "absolute", left: n ? "100%" : 0, top: "0.14em", width: 4, height: "0.98em", marginLeft: n ? 5 : 0, borderRadius: 2, background: O }} />}</span>)}</span>;
 };
 export const Regle: React.FC = () => {
-  const t = useI(), A = F.regle, Z = F.facture, L1 = "Chez Maison Laurent, Adam valide", L2 = "les achats jusqu’à", d1 = A + 12, d2 = d1 + L1.length * 0.95 + 3, d3 = d2 + L2.length * 0.95 + 1;
+  const t = useI(), A = F.regle, Z = F.facture, L1 = "Chez Maison Laurent, Adam valide", L2 = "les achats jusqu’à", d1 = A + 5, d2 = d1 + L1.length * 0.95 + 3, d3 = d2 + L2.length * 0.95 + 1;
   return <PlanI de={A} a={Z}><Recul s={1 + 0.42 * entre(t, A)} dy={monte(t, Z)}><div style={{ position: "absolute", left: 0, width: 1280, top: 272, fontSize: 60, ...TITRE, lineHeight: 1.3, color: "#111214", display: "flex", flexDirection: "column", alignItems: "center" }}>
-    <Ligne texte={L1} de={d1} pas={0.95} fin={d2 - 0.6} />
-    <div style={{ display: "flex", alignItems: "center", gap: 16, height: 80 }}><Ligne texte={L2} de={d2} pas={0.95} fin={d3} /><Cle de={d3} t={60}>{"5\u00a0000 €."}</Cle></div>
+    <Ligne texte={L1} de={d1} pas={0.95} barre={[A, d2]} />
+    <div style={{ display: "flex", alignItems: "center", gap: 16, height: 80 }}><Ligne texte={L2} de={d2} pas={0.95} barre={[d2, d3]} /><Cle de={d3} t={60}>{"5\u00a0000 €."}</Cle></div>
   </div></Recul></PlanI>;
 };
 
