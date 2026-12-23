@@ -121,7 +121,7 @@ function Tache({ index }: { index: number }) {
     <section className="ia-tache">
       <h3>{c.titre}</h3>
       <p>{c.texte}</p>
-      <div className="ia-tache-ecran ch-teinte">
+      <div className="ia-tache-ecran">
         <div>
           <p className="ia-tache-nom">{c.ecran.titre}</p>
           <ul>
@@ -169,7 +169,7 @@ export function Liens() {
           return (
             <li key={s} className={relies.includes(i) ? "is-relie" : undefined}>
               <span>
-                <b className="ch-picto" data-ton={i} aria-hidden="true">
+                <b className="ch-picto" aria-hidden="true">
                   <Ic className="size-4" strokeWidth={1.9} />
                 </b>
                 {s}
@@ -287,7 +287,6 @@ const SIGNES: ComponentType<LucideProps>[] = [TrendingDown, UserMinus, Hourglass
 export function Signaux() {
   return (
     <div className="ia-signaux">
-      <span className="ch-lueur" aria-hidden="true" />
       <ul>
         {ANALYSE.cartes.map((c, i) => {
           const Trace = TRACES[i];
@@ -323,7 +322,7 @@ export function Pile() {
   return (
     <ol className="ia-pile">
       {PROPOSE.cartes.map((c, i) => (
-        <li key={c.titre} style={{ "--ia-rang": i } as React.CSSProperties}>
+        <li key={c.titre} className="ch-teinte" style={{ "--ia-rang": i } as React.CSSProperties}>
           <div className="ia-pile-texte">
             <h3>{c.titre}</h3>
             <p>{c.texte}</p>
@@ -380,7 +379,7 @@ export function NuitMatin() {
           ))}
         </ul>
       </div>
-      <div className="ia-jour-matin">
+      <div className="ia-jour-matin ch-teinte">
         <h3>{MATIN.propose}</h3>
         <ul>
           {MATIN.propositions.map((p, i) => (
@@ -409,7 +408,6 @@ const DESSINS = [
 ];
 
 export function Chaine() {
-  const id = useId();
   return (
     <ol className="ia-chaine">
       {MAIN.etapes.map((e, i) => (
@@ -417,14 +415,7 @@ export function Chaine() {
           <strong>{e.titre}</strong>
           <span>{e.texte}</span>
           <svg viewBox={`${BORDS[i]} 0 124 124`} aria-hidden="true" focusable="false">
-            <defs>
-              <linearGradient id={`${id}-${i}`} gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="116">
-                <stop offset="0" stopColor="#4cc4ff" />
-                <stop offset="0.55" stopColor="#0a55ff" />
-                <stop offset="1" stopColor="#1d1fd0" />
-              </linearGradient>
-            </defs>
-            <path d={DESSINS[i]} stroke={`url(#${id}-${i})`} />
+            <path d={DESSINS[i]} />
           </svg>
         </li>
       ))}

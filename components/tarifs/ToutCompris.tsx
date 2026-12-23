@@ -100,7 +100,7 @@ function Roue({ elements, icones, pas }: { elements: string[]; icones: Icone[]; 
             data-milieu={rang === 0}
             style={{ "--d": rang, "--a": Math.abs(rang) } as CSSProperties}
           >
-            <span className="ch-picto" data-ton={i % 6}>
+            <span className="ch-picto">
               <Ic className="size-4" strokeWidth={1.9} />
             </span>
             {texte}

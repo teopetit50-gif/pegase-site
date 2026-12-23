@@ -4,15 +4,14 @@
    Repris d'AetherFlow (modèle acheté par Teo, 21st.dev), section
    « Simple Pricing That Grows With Your Team ». Même ossature : deux
    grandes cartes blanches côte à côte ; dans chacune, en haut, un panneau
-   teinté (nom, phrase, prix, bouton), et dessous la liste des points ; une
-   lueur derrière les deux. Écarts voulus :
+   teinté (nom, phrase, prix, bouton), et dessous la liste des points. Écarts voulus :
    · le prix devient un MOT (« Un forfait », « Prix fixe ») : aucun montant
      public depuis le 07/12 ;
    · pas de « Most popular » : ce sont les deux choses qu'on paie, pas deux
      formules à choisir ;
    · le violet et le rose deviennent les bleus de la charte (« la couleur »,
-     charte.css), clairs sur les deux cartes, un ton plus soutenus sur le
-     forfait (Teo, 23/12) ; les boutons noirs en pilule deviennent le
+     charte.css), très clairs et les mêmes sur les deux cartes, sans lueur
+     derrière (Teo, 23/12 : « plus sobre ») ; les boutons noirs en pilule deviennent le
      bouton blanc d'Omega, les coches des pictogrammes (Folio) ;
    · le titre reste à gauche, comme sur toutes nos pages.
    La version du 21/12 (bascule entre deux cartes) est dans l'historique git.
@@ -77,10 +76,9 @@ export default function HerosOffre() {
       </header>
 
       <div className="tf-prix">
-        <span className="ch-lueur tf-prix-lueur" aria-hidden="true" />
         {OFFRES.map((o) => (
           <article key={o.cle} className="tf-prix-carte">
-            <div className={`tf-prix-panneau ch-teinte ${o.lien ? "" : "tf-prix-panneau--forfait"}`}>
+            <div className="tf-prix-panneau ch-teinte">
               <h2>{o.nom}</h2>
               <p>{o.description}</p>
               <p className="tf-prix-mot">
@@ -97,11 +95,11 @@ export default function HerosOffre() {
               )}
             </div>
             <ul>
-              {o.points.map((p, i) => {
+              {o.points.map((p) => {
                 const Ic = ICONES[p.icone] ?? SquareCheck;
                 return (
                   <li key={p.texte}>
-                    <span className="ch-picto" data-ton={i % 6} aria-hidden="true">
+                    <span className="ch-picto" aria-hidden="true">
                       <Ic className="size-4" strokeWidth={1.9} />
                     </span>
                     {p.texte}

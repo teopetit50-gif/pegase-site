@@ -122,7 +122,7 @@ export default function PageIlAnalyse() {
           <Section>
             <EnTeteSection pastille={DECIDE.pastille} titre={DECIDE.titre} chapo={DECIDE.chapo} />
             <div className="ch-contenu">
-              <Scene className="ia-scene-large ch-teinte">
+              <Scene className="ia-scene-large">
                 <Automatisations />
               </Scene>
             </div>

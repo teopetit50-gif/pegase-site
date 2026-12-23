@@ -20,9 +20,9 @@ function Signe() {
   );
 }
 
-/* La grande carte du héros, dans un cadre translucide (AetherFlow), sur les
-   bleus clairs de la charte (Teo, 23/12 : la nuit et son arc « ça fait trop
-   magique »). Un dégradé, jamais une photo. */
+/* La grande carte du héros, dans un cadre translucide (AetherFlow), sur le
+   bleu très clair de la charte (Teo, 23/12 : l'arc « fait trop magique »,
+   puis « plus sobre »). Un dégradé, jamais une photo. */
 export function CarteProposition() {
   return (
     <div className="ia-halo ch-teinte">

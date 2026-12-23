@@ -632,33 +632,22 @@
    Teo, devant deux modèles qu'il a achetés (Folio et AetherFlow) : « regarde
    comment ils mettent des couleurs […] mais les finitions, garde celles
    d'Omega ». Relevé sur les deux : la couleur ne touche ni le texte, ni les
-   boutons, ni les filets. Elle vient de trois endroits seulement :
-   · une lueur derrière des cartes blanches (.ch-lueur) ;
-   · un panneau clair à peine teinté dans une carte (.ch-teinte) ;
-   · de petits pictogrammes (.ch-picto).
-   Les teintes : « plus des couleurs de startup French Tech, genre le fond
-   d'écran de la conversation » (Teo, le même jour ; le premier essai, bleu
-   ciel et orange, est écarté). Elles sont relevées sur ce fond : la nuit
-   #0a0e2b, le bleu électrique, le cyan #1aa8ff, le bleu pâle #a9d6fb. Le
-   bleu électrique est #0a55ff, celui du ruban de l'accueil et de
-   /cybersecurite. Jamais d'étiquette teintée. Le panneau de nuit
-   à arc de lumière est retiré le 23/12 : « ça fait trop magique » (Teo). */
-.charte .ch-lueur {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(46% 52% at 12% 48%, rgba(14, 122, 255, 0.36) 0%, rgba(14, 122, 255, 0) 76%),
-    radial-gradient(44% 46% at 52% 62%, rgba(116, 200, 255, 0.5) 0%, rgba(116, 200, 255, 0) 76%),
-    radial-gradient(44% 52% at 90% 42%, rgba(30, 132, 255, 0.36) 0%, rgba(30, 132, 255, 0) 76%);
-}
+   boutons, ni les filets. Elle vient de peu d'endroits :
+   · un panneau clair à peine teinté dans une carte (.ch-teinte), deux à
+     quatre par page, jamais deux teintes de bleu ensemble ;
+   · de petits pictogrammes, gris (.ch-picto).
+   Le 23/12, devant les pages : « il y a peut-être trop de touches de bleu,
+   j'aimerais un truc plus sobre ». La lueur derrière les cartes, le cyan et
+   les pictogrammes bleus sont retirés.
+   La teinte : une seule, un bleu pâle, tiré du bleu d'Omega (#0a55ff, celui
+   de l'accueil et de /cybersecurite), qui ne reste vif que sur un détail
+   actif ou une courbe. Écartés par Teo : bleu ciel et orange (22/12), la nuit
+   à arc de lumière, « ça fait trop magique » (23/12). Jamais d'étiquette
+   teintée. */
 .charte .ch-teinte {
   background:
-    radial-gradient(120% 120% at 6% 2%, #fff 0%, rgba(255, 255, 255, 0) 54%),
-    radial-gradient(90% 90% at 96% 12%, #a6d0ff 0%, rgba(166, 208, 255, 0) 66%),
-    radial-gradient(90% 100% at 76% 104%, #b6e6ff 0%, rgba(182, 230, 255, 0) 66%),
-    #f1f6fc;
+    radial-gradient(84% 112% at 100% 0%, #cbe1fd 0%, rgba(203, 225, 253, 0.56) 34%, rgba(203, 225, 253, 0.17) 66%, rgba(203, 225, 253, 0) 100%),
+    #f7f9fb;
 }
 .charte .ch-picto {
   display: inline-grid;
@@ -667,10 +656,6 @@
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: #e4ecff;
-  color: #0a55ff;
+  background: #f1f1ec;
+  color: #3a3d38;
 }
-.charte .ch-picto[data-ton="1"],
-.charte .ch-picto[data-ton="4"] { background: #dcf1ff; color: #0878c9; }
-.charte .ch-picto[data-ton="2"],
-.charte .ch-picto[data-ton="5"] { background: #e3e5f6; color: #232a78; }
