@@ -1,7 +1,7 @@
 /* recette-3pages.mjs — les effets que les captures ne montrent pas, sur les
    trois pages refaites le 15/09 : la lueur qui suit le pointeur (/commencer),
-   le volet collant qui marque l'étape (/reserver-un-audit), la nappe chiffrée
-   (/vos-donnees).  usage : node outils/recette-3pages.mjs [origine] */
+   le volet collant qui marque l'étape (/reserver-un-audit), les garanties qui
+   s'essaient (/vos-donnees).  usage : node outils/recette-3pages.mjs [origine] */
 import { ouvrirSession } from "./chrome.mjs";
 const base = process.argv[2] ?? "http://localhost:3010";
 let echecs = 0;
@@ -52,24 +52,24 @@ const ok = (c, m) => { console.log(`${c ? "  ✓" : "  ✗"} ${m}`); if (!c) ech
 }
 
 {
+  /* page refaite le 23/12/2026 : les garanties s'essaient, on les essaie */
   const s = await ouvrirSession({ largeur: 1440, hauteur: 900, marque: "vd" });
-  console.log("— /vos-donnees : la nappe chiffrée");
+  console.log("— /vos-donnees : les garanties répondent");
   ok(await s.aller(base + "/vos-donnees"), "page chargée");
-  await s.evaluer(`document.querySelector('#garanties')?.scrollIntoView({block:'center', behavior:'instant'})`);
+  await s.evaluer(`document.querySelector('.dn-refus')?.scrollIntoView({block:'center', behavior:'instant'})`);
   await s.dormir(1400);
-  const carte = await s.evaluer(`(() => { const e = [...document.querySelectorAll('.cg-carte')].find(c => /hiffrement/.test(c.textContent));
-    if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.x + r.width/2, y: r.y + r.height/2 }; })()`);
-  ok(!!carte, "carte « Chiffrement » trouvée");
-  if (carte) {
-    await s.envoyer("Input.dispatchMouseEvent", { type: "mouseMoved", x: carte.x, y: carte.y, buttons: 0 });
+  const lire = () => s.evaluer(`(() => { const r = document.querySelector('.dn-refus'); if (!r) return null;
+    return { mot: r.querySelector('[aria-live]').textContent, ouverts: r.querySelectorAll('[aria-checked="true"]').length,
+             clair: document.querySelector('.dn-cle + dl dd')?.textContent }; })()`);
+  const a1 = await lire();
+  ok(!!a1, "interrupteurs trouvés");
+  if (a1) {
+    await s.evaluer(`document.querySelector('.dn-refus button').click(); document.querySelector('.dn-cle').click()`);
     await s.dormir(600);
-    const nappe = await s.evaluer(`(() => { const e = [...document.querySelectorAll('.cg-carte')].find(c => /hiffrement/.test(c.textContent));
-      const n = e.querySelector('[class*="nappe"], [aria-hidden][class*="cg-"]');
-      return n ? { signes: (n.textContent || '').length, visible: getComputedStyle(n).display !== 'none' } : null; })()`);
-    ok(nappe && nappe.signes > 100, `nappe générée : ${JSON.stringify(nappe)}`);
+    const a2 = await lire();
+    ok(a2.ouverts === 0 && a1.mot !== a2.mot, `l'interrupteur refuse : « ${a2.mot} »`);
+    ok(a1.clair !== a2.clair, `la clé déchiffre : « ${a1.clair} » → « ${a2.clair} »`);
   }
-  const autres = await s.evaluer(`[...document.querySelectorAll('.cg-carte')].length`);
-  ok(autres >= 6, `${autres} cartes de garantie`);
   s.soucis.filter((x) => !/insights|404/.test(x)).forEach((x) => console.log("  !", x));
   s.fermer();
 }
