@@ -1,14 +1,14 @@
 import { Check, ChevronDown, House, Package, Search, User } from "lucide-react";
 import React from "react";
 import { arrive, borne, Cles, ENCRE, GRIS, O, T } from "../extrait/base";
-import { piste } from "./suit";
+import { piste, tient } from "./suit";
 import { MAIS_S, PAYS_S } from "./mesures";
 import { Forme, mele, PlanI, Recul, useI } from "./pieces";
 
 /* ── La boîte orange : compteur, puis scène, puis curseur. Tailles relevées sur la référence, en 1280 × 720. ── */
-const LB: Cles = [[18, 40], [19, 68], [20, 76], [22, 79], [26, 79], [46, 80], [48, 82], [50, 86], [52, 93], [54, 103], [56, 122], [57, 137], [58, 163], [59, 210], [60, 282], [61, 394], [62, 625], [63, 804], [64, 934], [65, 1027], [66, 1094], [68, 1190], [70, 1250], [73, 1300], [78, 1340], [99, 1340], [102, 1290], [104, 1230], [105, 1201], [106, 1165], [107, 1080], [108, 962], [109, 780], [110, 505], [111, 474], [112, 270], [113, 171], [114, 124]];
-const HB: Cles = [[18, 40], [19, 62], [20, 69], [22, 72], [26, 72], [46, 73], [48, 75], [50, 79], [52, 84], [54, 92], [56, 109], [57, 123], [58, 147], [59, 189], [60, 262], [61, 361], [62, 515], [63, 615], [64, 678], [65, 718], [66, 748], [68, 792], [70, 818], [73, 850], [78, 880], [99, 880], [102, 820], [104, 772], [105, 752], [106, 730], [107, 702], [108, 662], [109, 600], [110, 515], [111, 474], [112, 372], [113, 317], [114, 292]];
-const RB: Cles = [[18, 8], [50, 10], [56, 15], [58, 23], [59, 32], [60, 46], [61, 62], [62, 84], [63, 100], [66, 116], [70, 122], [99, 124], [106, 126], [108, 140], [109, 168], [110, 205], [111, 220], [114, 220]];
+export const LB: Cles = [[18, 40], [19, 68], [20, 76], [22, 79], [26, 79], [46, 80], [48, 82], [50, 86], [52, 93], [54, 103], [56, 122], [57, 137], [58, 163], [59, 210], [60, 282], [61, 394], [62, 625], [63, 804], [64, 934], [65, 1027], [66, 1094], [68, 1190], [70, 1250], [73, 1300], [78, 1340], [99, 1340], [102, 1290], [104, 1230], [105, 1201], [106, 1165], [107, 1080], [108, 962], [109, 780], [110, 505], [111, 474], [112, 270], [113, 171], [114, 124]];
+export const HB: Cles = [[18, 40], [19, 62], [20, 69], [22, 72], [26, 72], [46, 73], [48, 75], [50, 79], [52, 84], [54, 92], [56, 109], [57, 123], [58, 147], [59, 189], [60, 262], [61, 361], [62, 515], [63, 615], [64, 678], [65, 718], [66, 748], [68, 792], [70, 818], [73, 850], [78, 880], [99, 880], [102, 820], [104, 772], [105, 752], [106, 730], [107, 702], [108, 662], [109, 600], [110, 515], [111, 474], [112, 372], [113, 317], [114, 292]];
+export const RB: Cles = [[18, 8], [50, 10], [56, 15], [58, 23], [59, 32], [60, 46], [61, 62], [62, 84], [63, 100], [66, 116], [70, 122], [99, 124], [106, 126], [108, 140], [109, 168], [110, 205], [111, 220], [114, 220]];
 
 /* ── « Vous avez signé 22 nouveaux devis. » ── */
 const F1 = 64.5, G1 = [217.4, 202.1, 232.6, 423.9, 245.6].map((x) => x * F1 / 100), E1 = 0.2 * F1;
@@ -35,7 +35,7 @@ const Boite: React.FC<{ x: number; y: number; nuit: number }> = ({ x, y, nuit })
 /* ── « Tout reste à faire » : le devis signé, et tout ce qu'il déclenche ── */
 const Barres: React.FC<{ y: number; l: number[]; x?: number }> = ({ y, l, x = 26 }) => <>{l.map((w, k) => <i key={k} style={{ position: "absolute", left: x, top: y + k * 10, width: w, height: 4, borderRadius: 2, background: "#e3dfda" }} />)}</>;
 const LIGNES = [[128, 22, 44], [104, 16, 38], [142, 20, 46]];
-const Devis: React.FC = () => (
+export const Devis: React.FC = () => (
   <div style={{ position: "absolute", left: 0, top: 0, width: 330, height: 462, borderRadius: 7, background: "linear-gradient(180deg,#fffaf4,#fdf7f0)", boxShadow: "0 50px 90px -20px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.35)", overflow: "hidden", color: ENCRE }}>
     <i style={{ position: "absolute", left: 26, top: 26, width: 24, height: 24, borderRadius: 6, background: O }} /><Barres y={30} x={60} l={[86, 58]} />
     <T x={304} y={34} t={17} g={650} a="d" e={-0.03}>Devis D-0312</T><T x={304} y={53} t={10.5} c={GRIS} a="d">Lemaire SAS</T>
@@ -49,7 +49,7 @@ const Devis: React.FC = () => (
   </div>
 );
 /** Pictogrammes pleins, dessinés ici. */
-const PLEIN: Record<string, React.ReactNode> = {
+export const PLEIN: Record<string, React.ReactNode> = {
   panier: <><path d="M1.4 2.6h3.5l.9 3.1H22.4l-2.7 9.2a1.6 1.6 0 0 1-1.5 1.1H8.3a1.6 1.6 0 0 1-1.5-1.2L3.5 4.9H1.4z" /><circle cx="9.2" cy="20" r="2.1" /><circle cx="17.2" cy="20" r="2.1" /></>,
   boite: <><path d="M12 1.6 21.2 6.4 12 11.2 2.8 6.4z" /><path d="M2 8.3 11.1 13v9.6L2 17.8z" /><path d="M22 8.3 12.9 13v9.6L22 17.8z" /></>,
   camion: <><path d="M1.2 4.8h12.9v11.6h-3.2a3.1 3.1 0 0 0-5.8 0H1.2z" /><path d="M15.6 8.2h3.7l3.5 4.4v3.8h-1.7a3.1 3.1 0 0 0-5.5-1z" /><circle cx="8" cy="17.7" r="2.1" /><circle cx="18.3" cy="17.7" r="2.1" /></>,
@@ -67,7 +67,7 @@ const TACHES: Carte[] = [
   { x: 786, y: 556, l: 332, k: 0.87, de: 83, I: "livre", t: "Écriture à saisir", s: ["Dans la comptabilité"], m: "nuit", q: "9 h 04" },
 ];
 /** fond, titre, mention, heure, tuile, pictogramme, filet */
-const HABIT = { orange: ["#d5622c", "#190a03", "rgba(35,12,2,.62)", "rgba(35,12,2,.5)", "#070605", "#fff", "rgba(255,190,150,.12)"], blanc: ["#fff", "#141312", "#77736f", "#a5a19d", "#f07335", "#0b0908", "rgba(255,255,255,.9)"], verre: ["rgba(37,31,27,.95)", "#fbf8f5", "#aaa39d", "#716a65", "#fff", "#0b0908", "rgba(255,255,255,.055)"], noir: ["#070808", "#fbf8f5", "#a19c97", "#67635f", "#fff", "#0b0908", "rgba(255,255,255,.085)"], nuit: ["rgba(12,9,7,.96)", "#fbf8f5", "#a19c97", "#67635f", "#f07335", "#0b0908", "rgba(255,255,255,.075)"] };
+export const HABIT = { orange: ["#d5622c", "#190a03", "rgba(35,12,2,.62)", "rgba(35,12,2,.5)", "#070605", "#fff", "rgba(255,190,150,.12)"], blanc: ["#fff", "#141312", "#77736f", "#a5a19d", "#f07335", "#0b0908", "rgba(255,255,255,.9)"], verre: ["rgba(37,31,27,.95)", "#fbf8f5", "#aaa39d", "#716a65", "#fff", "#0b0908", "rgba(255,255,255,.055)"], noir: ["#070808", "#fbf8f5", "#a19c97", "#67635f", "#fff", "#0b0908", "rgba(255,255,255,.085)"], nuit: ["rgba(12,9,7,.96)", "#fbf8f5", "#a19c97", "#67635f", "#f07335", "#0b0908", "rgba(255,255,255,.075)"] };
 const Tache: React.FC<Carte> = ({ x, y, l, k, de, I, t, s, m, q }) => { const i = useI(), [f, c, c2, c3, b, p, r] = HABIT[m], h = 138 * k, e = arrive(i, de, 20), seul = s.length < 2; return (
   <div style={{ position: "absolute", left: x, top: y, width: l, height: h, borderRadius: 11 * k, background: f, boxShadow: `0 26px 50px -20px rgba(0,0,0,.55), inset 0 0 0 1px ${r}`, opacity: borne((i - de + 0.4) / 2.2), transform: `translateY(${(1 - e) * 74}px) scale(${0.94 + 0.06 * e})` }}>
     <span style={{ position: "absolute", left: 33 * k, top: h / 2 - 36 * k, width: 72 * k, height: 72 * k, borderRadius: 5 * k, background: b, display: "grid", placeItems: "center" }}><svg width={31 * k} height={31 * k} viewBox="0 0 24 24" fill={p}>{PLEIN[I]}</svg></span>
@@ -93,12 +93,14 @@ export const Reste: React.FC = () => {
 };
 
 /* ── « Mais quel logiciel s'en occupe ? » : la boîte devient curseur, écrit la phrase, puis devient l'étiquette ── */
-const PHRASE = "Mais quel logiciel", LARG = [82.7, 131.8, 150.4, 196.4, 216.4, 270.9, 323.4, 373.5, 394.7, 414.7, 436.4, 488.1, 541.5, 559.4, 608, 626.4, 676.5, 697.7].map((v, k) => v - 0.5 * (k + 1)), F3 = 63.6, QUAND = [114.4, 115.6, 116.4, 117.4, 120.4, 122.6, 124.6, 126.6, 128.6, 130.8, 132.8, 135, 137.4, 139.4, 141.4, 143.6, 145.8, 148.2];
+const PHRASE0 = "Mais quel logiciel", LARG0 = [82.7, 131.8, 150.4, 196.4, 216.4, 270.9, 323.4, 373.5, 394.7, 414.7, 436.4, 488.1, 541.5, 559.4, 608, 626.4, 676.5, 697.7].map((v, k) => v - 0.5 * (k + 1)), F3 = 63.6, QUAND0 = [114.4, 115.6, 116.4, 117.4, 120.4, 122.6, 124.6, 126.6, 128.6, 130.8, 132.8, 135, 137.4, 139.4, 141.4, 143.6, 145.8, 148.2];
 /** Le curseur avance avec chaque lettre, sans la devancer. */
-const tete = (i: number) => QUAND.reduce((x, q, k) => { const t = borne((i - q + 0.7) / 1.7); return x + ((LARG[k] - (LARG[k - 1] ?? 0)) * F3 / 100) * t * t * (3 - 2 * t); }, 0);
-const SUITE = "s’en occupe ?", L3 = 307;
-export const Quel: React.FC = () => {
-  const i = useI(), s = piste(i, [[111, 3.6], [115, 3.5], [116, 3.4], ...MAIS_S.filter(([t]) => t >= 118)]), x = tete(i);
+const tete = (i: number, LARG: number[], QUAND: number[]) => QUAND.reduce((x, q, k) => { const t = borne((i - q + 0.7) / 1.7); return x + ((LARG[k] - (LARG[k - 1] ?? 0)) * F3 / 100) * t * t * (3 - 2 * t); }, 0);
+const SUITE0 = "s’en occupe ?";
+const MAIS: Cles = tient([[111, 3.6], [115, 3.5], [116, 3.4], ...MAIS_S.filter(([t]) => t >= 118)], 147, 169);
+/** Une autre phrase peut prendre la place : ses lettres (largeurs cumulées à 100 px), leurs instants, son étiquette et la largeur de celle-ci. */
+export const Quel: React.FC<{ phrase?: string; larg?: number[]; quand?: number[]; suite?: string; l3?: number }> = ({ phrase: PHRASE = PHRASE0, larg: LARG = LARG0, quand: QUAND = QUAND0, suite: SUITE = SUITE0, l3: L3 = 307 }) => {
+  const i = useI(), s = piste(i, MAIS), x = tete(i, LARG, QUAND);
   const lc = i < 114 ? piste(i, LB) : (i < 140 ? piste(i, [[113, 171], [114, 124], [115, 95], [116, 78], [117, 66], [118, 55], [119, 43], [120, 30], [121, 18], [122, 10.5], [124, 8.6], [130, 7.6], [138, 7.2], [142, 7.2]]) : i < 152 ? 7.2 : piste(i, [[151, 7.2], [152, 7.2], [152.8, 12], [153.4, 34], [154, 74], [154.7, 116], [155.4, 160], [156, 194], [157, 240], [158, 268], [160, 290], [163, 299], [165, L3 * 1.001]])) * (i > 160 ? s : 1);
   const hc = i < 114 ? piste(i, HB) : i < 115 ? 292 - 26 * (i - 114) : 72.7 * s, ec = piste(i, [[114, 4], [118, 3.4], [122, 6], [152, 4], [154, 9], [158, 16]]), w = i < 114 ? 0 : x + ec + lc / s, x0 = 640 - w / 2, xf = 640 + (x0 + x + ec + lc / s / 2 - 640) * s, pose = borne((i - 113) / 3), xc = piste(i, [[111, 640], [112, 663], [113, 684], [114, 700], [115, 710], [118, 718]]) * (1 - pose) + xf * pose;
   const clair = borne((i - 112) / 9), orange = borne((i - 154.1) / 1.3), rond = piste(i, [[111, 240], [114, 240], [122, 6], [152, 4], [153.4, 20], [154, 38], [155, 30], [157, 12], [160, 9.5]]);
@@ -110,7 +112,7 @@ export const Quel: React.FC = () => {
 };
 
 /* ── « Celui-ci ? Ou celui-là ? » : deux outils qui ne font qu'un bout du travail ── */
-const Etiquette: React.FC<{ x: number; y: number; k: number; o: number; t: number; children: string }> = ({ x, y, k, o, t, children }) => <div style={{ position: "absolute", left: x, top: y, height: t * 1.62, padding: `0 ${t * 0.51}px`, borderRadius: 6, background: "#f47435", color: "#fffaf0", fontSize: t, fontWeight: 450, letterSpacing: "-.05em", lineHeight: `${t * 1.59}px`, whiteSpace: "nowrap", opacity: o, transform: `translate(-50%,-50%) scale(${k})` }}>{children}</div>;
+export const Etiquette: React.FC<{ x: number; y: number; k: number; o: number; t: number; children: string }> = ({ x, y, k, o, t, children }) => <div style={{ position: "absolute", left: x, top: y, height: t * 1.62, padding: `0 ${t * 0.51}px`, borderRadius: 6, background: "#f47435", color: "#fffaf0", fontSize: t, fontWeight: 450, letterSpacing: "-.05em", lineHeight: `${t * 1.59}px`, whiteSpace: "nowrap", opacity: o, transform: `translate(-50%,-50%) scale(${k})` }}>{children}</div>;
 const ART: [string, string, number][] = [["Ramette A4", "Carton de 5", 84], ["Classeur à levier", "À l’unité", 46], ["Enveloppes C4", "Boîte de 250", 38]];
 const Appli: React.FC = () => (
   <div style={{ position: "absolute", left: 0, top: 0, width: 327, height: 580, background: "linear-gradient(180deg,#f7e3d5,#f6f1ec 34%,#f3efeb)", color: ENCRE }}>
@@ -140,7 +142,7 @@ const Tableur: React.FC = () => { const X = COLS.reduce<number[]>((a, [, l], k) 
     <span style={{ position: "absolute", left: 0, top: 543, width: 1003, height: 28, background: "#f4f0eb", borderTop: "1px solid #e6e0d9" }}>{["Commandes", "Stock", "Factures"].map((t, k) => <React.Fragment key={t}>{!k && <i style={{ position: "absolute", left: 40, top: 0, width: 104, height: 28, background: "#fff" }} />}<T x={92 + k * 92} y={14} t={12} a="c" g={k ? 450 : 600} c={k ? "#8f8983" : ENCRE}>{t}</T></React.Fragment>)}</span>
   </div>); };
 /** La lumière qui précède chaque écran : un anneau orange qui se retire. */
-const Aube: React.FC<{ de: number; cx: number; cy: number; duree: number }> = ({ de, cx, cy, duree }) => { const i = useI(), t = borne((i - de) / duree), r = piste(i, [[de, 58], [de + duree * 0.1, 44], [de + duree * 0.25, 24], [de + duree * 0.42, 2], [de + duree, -48]]); return t < 1 ? <i style={{ position: "absolute", inset: 0, opacity: piste(i, [[de, 1], [de + duree * 0.42, 1], [de + duree * 0.56, 0.86], [de + duree * 0.76, 0.32], [de + duree, 0]]), background: `radial-gradient(150% 130% at ${cx}% ${cy}%,#050200 ${r - 26}%,#5a2c08 ${r - 8}%,#c85a28 ${r + 10}%,#f77332 ${r + 24}%,#f58f3e ${r + 38}%,#f4783a ${r + 54}%,#dca37c ${r + 78}%)` }} /> : null; };
+export const Aube: React.FC<{ de: number; cx: number; cy: number; duree: number }> = ({ de, cx, cy, duree }) => { const i = useI(), t = borne((i - de) / duree), r = piste(i, [[de, 58], [de + duree * 0.1, 44], [de + duree * 0.25, 24], [de + duree * 0.42, 2], [de + duree, -48]]); return t < 1 ? <i style={{ position: "absolute", inset: 0, opacity: piste(i, [[de, 1], [de + duree * 0.42, 1], [de + duree * 0.56, 0.86], [de + duree * 0.76, 0.32], [de + duree, 0]]), background: `radial-gradient(150% 130% at ${cx}% ${cy}%,#050200 ${r - 26}%,#5a2c08 ${r - 8}%,#c85a28 ${r + 10}%,#f77332 ${r + 24}%,#f58f3e ${r + 38}%,#f4783a ${r + 54}%,#dca37c ${r + 78}%)` }} /> : null; };
 export const Celui: React.FC = () => {
   const i = useI(), sa = i < 213 ? piste(i, [[183, 1.44], [184, 1.3], [185, 1.215], [186, 1.16], [187, 1.125], [188, 1.1], [190, 1.067], [192, 1.041], [194, 1.026], [197, 1.01], [200, 1], [203, 0.9936], [206, 0.99], [209, 0.987], [213, 0.985]]) : (0.985 * piste(i, PAYS_S)) / 1.0592;
   const xa = piste(i, [[183, 640], [189, 639], [193, 634], [197, 620], [199, 605], [200, 596.5], [201, 580.7], [202, 556.5], [203, 517], [204, 442.5], [205, 284.6], [206, 208], [207, 148], [208, 102], [209, 69], [210, 44], [211, 27], [213, 4.5], [214, -4], [216, -19], [220, -35], [226, -46], [236, -53], [241, -50], [244, -44], [246, -35], [247, -27], [248, -15], [249, 2.6], [250, 30]]);

@@ -12,5 +12,13 @@ export const dense = (K: Cles): Cles => {
   for (let i = 0; i < n - 1; i++) { const pas = Math.floor(h[i] / 1.001); if (p[i] !== 0) for (let q = 1; q <= pas; q++) { const s = q / (pas + 1), s2 = s * s, s3 = s2 * s; R.push([K[i][0] + s * h[i], K[i][1] * (2 * s3 - 3 * s2 + 1) + h[i] * d[i] * (s3 - 2 * s2 + s) + K[i + 1][1] * (3 * s2 - 2 * s3) + h[i] * d[i + 1] * (s3 - s2)]); } R.push(K[i + 1]); }
   MEMOIRE.set(c, R); return R;
 };
+/**
+ * LE REPOS. Entre les images `a` et `b`, la valeur ne change plus du tout : l'écran est posé. L'arrivée s'y termine, le départ en repart.
+ * La référence laisse ses plans glisser lentement ; Teo ne veut rien qui flotte.
+ */
+export const tient = (K: Cles, a: number, b: number): Cles => {
+  const va = lisse(a, dense(K)), vb = lisse(b, dense(K)), fin = K[K.length - 1][1], q = Math.abs(fin - vb) < 1e-9 ? 1 : (fin - va) / (fin - vb);
+  return [...K.filter(([t]) => t < a - 0.6), [a, va], [b, va], ...K.filter(([t]) => t > b + 0.6).map(([t, v]) => [t, va + (v - vb) * q] as [number, number])];
+};
 /** La courbe du film : mêmes points, même douceur, aucun dépassement. */
 export const piste = (n: number, K: Cles): number => lisse(n, dense(K));

@@ -1,7 +1,7 @@
 import { Building2, Check, X } from "lucide-react";
 import React from "react";
 import { arrive, borne, Cles, Curseur, O, Rond, T } from "../extrait/base";
-import { piste } from "./suit";
+import { piste, tient } from "./suit";
 import { Camera, TITRE } from "../extrait/Extrait";
 import { B, Bord, BOUTON, CREME2, Societe } from "../extrait/logiciel";
 import { Croissant } from "../extrait/ouverture";
@@ -15,7 +15,7 @@ export const Plusieurs: React.FC = () => { const i = useI(); return <PlanI de={1
 const MOREL: Societe = { nom: "Atelier Morel", valeurs: ["46\u00a0820 €", "17", "6", "21", "18\u00a0940 €"], courbe: [12, 15, 11, 13, 19, 33, 24, 16, 14, 18, 27, 46, 58, 41, 27, 23, 26, 35, 31, 44, 67, 79, 60, 42, 36, 40, 52, 48, 61, 88, 97, 76, 58, 54, 63, 72, 69, 84, 93] };
 const Champ: React.FC<{ y: number; nom: string; v: string; de: number; pas: number }> = ({ y, nom, v, de, pas }) => { const i = useI(), n = Math.max(0, Math.min(v.length, Math.floor((i - de) / pas) + 1)); return <><T x={24} y={y} t={12.35} c="#6f7275">{nom}</T><B x={24} y={y + 16.5} l={464} h={35.5} r={7} f="#fffefa" b="#e7e6e3"><span style={{ position: "absolute", left: 13, top: 7.6, fontSize: 14.4, lineHeight: "19px", whiteSpace: "pre" }}>{v.slice(0, n)}</span></B></>; };
 /** La vague : une bande de lumière orange, claire sur ses deux bords. */
-const onde = (a: number, p: number, f = 1) => `linear-gradient(${a}deg,transparent ${p - 38}%,rgba(253,236,218,${0.5 * f}) ${p - 27}%,rgba(251,206,164,${0.78 * f}) ${p - 14}%,rgba(247,162,106,${0.9 * f}) ${p - 3}%,rgba(246,154,98,${0.9 * f}) ${p + 4}%,rgba(250,198,154,${0.78 * f}) ${p + 15}%,rgba(253,232,214,${0.48 * f}) ${p + 27}%,transparent ${p + 38}%)`;
+export const onde = (a: number, p: number, f = 1) => `linear-gradient(${a}deg,transparent ${p - 38}%,rgba(253,236,218,${0.5 * f}) ${p - 27}%,rgba(251,206,164,${0.78 * f}) ${p - 14}%,rgba(247,162,106,${0.9 * f}) ${p - 3}%,rgba(246,154,98,${0.9 * f}) ${p + 4}%,rgba(250,198,154,${0.78 * f}) ${p + 15}%,rgba(253,232,214,${0.48 * f}) ${p + 27}%,transparent ${p + 38}%)`;
 export const Societes: React.FC = () => {
   const i = useI(); if (i < 1264 || i >= 1359) return null;
   const s = piste(i, D.NS), menu = 1 - borne((i - 1286) / 3), e = arrive(i, 1281.8, 11), part = borne((i - 1325) / 2.8), clic1 = arrive(i, 1275.4, 2) - arrive(i, 1278, 4), clic2 = arrive(i, 1317.6, 2) - arrive(i, 1320.4, 4), p = piste(i, [[1319, -36], [1322, -20], [1325, 0], [1328, 20], [1331, 38], [1334, 55], [1338, 75], [1342, 94], [1346, 112], [1352, 138]]), cache = p > 116 ? undefined : `linear-gradient(226deg,#000 ${p - 9}%,transparent ${p + 11}%) 193px 38px/833px 574px no-repeat,linear-gradient(192deg,#000 ${p - 9}%,transparent ${p + 11}%) 0 0/193px 612px no-repeat`;
@@ -59,9 +59,12 @@ const Souffle: React.FC<{ x: number; h: number; l: number; sens: 1 | -1; vif: nu
 /* ── Le signe, la barre de lumière, la promesse ── */
 const XS: Cles = [[1396, 640], [1400, 638], [1405, 629], [1408, 617], [1410, 604], [1412, 584], [1414, 552], [1415, 522], [1416, 481], [1417, 436], [1418, 404], [1419, 384], [1421, 360], [1424, 343], [1428, 333], [1434, 330], [1442, 331]], RS: Cles = [[1396, 196], [1397, 170], [1398, 151], [1399, 141], [1401, 126], [1403, 116], [1406, 106], [1410, 95], [1414, 85], [1416, 76], [1418, 67], [1421, 60.6], [1424, 57.4], [1430, 55], [1440, 54]];
 const XL: Cles = [[1413.6, -80], [1414.4, 60], [1415.2, 250], [1416, 433], [1417, 512], [1418, 558], [1419.4, 598], [1421, 628], [1424, 655], [1430, 672], [1440, 682], [1450, 685]].map(([t, v]) => [t, v + 31 * borne((t - 1414) / 10)] as [number, number]);
-export const Promesse: React.FC = () => {
+/** La promesse : ses mots et leurs instants, ligne par ligne. */
+const PROMESSE: [string, number][][] = [[["Toute", 1416.6], ["votre", 1423.4], ["gestion,", 1430]], [["au", 1437], ["même", 1441], ["endroit.", 1445.4]]];
+const RECUL_LOGO = tient([[1449, 1], ...D.LOGO_S.filter(([t]) => t > 1450), [1490, 0.77]], 1449, 1474), RECUL_APPEL = tient([[1490, 1.15], ...D.START_S.map(([t, v]) => [t, v > 1 ? 1 + (v - 1) * 0.4 : v] as [number, number]), [1558, 0.984]], 1516, 1560);
+export const Promesse: React.FC<{ lignes?: [string, number][][] }> = ({ lignes = PROMESSE }) => {
   const i = useI(); if (i < 1396 || i >= 1490) return null; const n = i - 1384;
-  const g = piste(i, [[1449, 1], ...D.LOGO_S.filter(([t]) => t > 1450), [1490, 0.77]]), an = 1 - piste(i, [[1408, 0], [1411, 0.18], [1414, 0.42], [1416, 0.62], [1418, 0.84], [1421, 1]]), eclat = 1 - borne((n - 12) / 6), r = piste(i, RS), xs = piste(i, XS), xl = piste(i, XL), hl = piste(i, [[1414, 250], [1416, 225], [1418, 198], [1421, 180], [1426, 168], [1434, 162], [1450, 161]]), queue = piste(i, [[1414, 900], [1416, 760], [1418, 600], [1419.4, 380], [1421, 150], [1422.4, 24], [1423, 0]]), faisceau = piste(i, [[1421.6, 0], [1423, 30], [1424, 72], [1426, 150], [1430, 262], [1436, 330], [1444, 368], [1452, 380]]), dt = piste(i, [[1416, 230], [1417, 194], [1418, 162], [1420, 104], [1421, 80], [1424, 41], [1428, 16], [1433, 5], [1440, 0]]);
+  const g = piste(i, RECUL_LOGO), an = 1 - piste(i, [[1408, 0], [1411, 0.18], [1414, 0.42], [1416, 0.62], [1418, 0.84], [1421, 1]]), eclat = 1 - borne((n - 12) / 6), r = piste(i, RS), xs = piste(i, XS), xl = piste(i, XL), hl = piste(i, [[1414, 250], [1416, 225], [1418, 198], [1421, 180], [1426, 168], [1434, 162], [1450, 161]]), queue = piste(i, [[1414, 900], [1416, 760], [1418, 600], [1419.4, 380], [1421, 150], [1422.4, 24], [1423, 0]]), faisceau = piste(i, [[1421.6, 0], [1423, 30], [1424, 72], [1426, 150], [1430, 262], [1436, 330], [1444, 368], [1452, 380]]), dt = piste(i, [[1416, 230], [1417, 194], [1418, 162], [1420, 104], [1421, 80], [1424, 41], [1428, 16], [1433, 5], [1440, 0]]);
   return <PlanI de={1396} a={1490} fond="#000"><Recul s={g}>
     <div style={{ position: "absolute", inset: 0, transform: `translateX(${xs - 640}px)`, opacity: an }}>
       {n > 12.5 && <Croissant r={piste(n, [[12, 215], [13, 304], [14, 379], [15, 432], [17, 502], [19, 550], [22, 611], [26, 690], [30, 780], [36, 920]])} c="#2c1603" o={borne((n - 12.4) / 0.6)} dx={0} dy={0} trou={0.92} flou={26} />}
@@ -74,10 +77,10 @@ export const Promesse: React.FC = () => {
     {i > 1413.6 && queue > 0.5 && <Souffle x={xl} h={hl} l={queue} sens={-1} vif={piste(i, [[1414, 1], [1415.4, 1], [1416, 0.92], [1417, 0.6], [1418, 0.24], [1419, 0.06], [1420, 0]])} />}
     {faisceau > 0.5 && <Souffle x={xl + 5} h={hl} l={faisceau} sens={1} vif={0} />}
     {i > 1413.6 && <i style={{ position: "absolute", left: 0, top: 0, width: 5, height: 200, transformOrigin: "0 0", transform: `translate(${xl}px,${360 - hl / 2}px) scale(${piste(i, [[1414, 2.8], [1416, 2.2], [1418, 1.3], [1421, 1], [1424, 1]])},${hl / 200})`, background: O }} />}
-    {i > 1416 && <div style={{ position: "absolute", left: 761, top: 323.5, fontSize: 33, fontWeight: 400, letterSpacing: "-.04em", lineHeight: 1.1, whiteSpace: "nowrap", color: "#fbefe6", transform: `translateX(${dt}px)` }}><div style={{ display: "flex", gap: 8 }}><M de={1416.6} dy={14}>Toute</M><M de={1423.4} dy={14}>votre</M><M de={1430} dy={14}>gestion,</M></div><div style={{ display: "flex", gap: 8 }}><M de={1437} dy={14}>au</M><M de={1441} dy={14}>même</M><M de={1445.4} dy={14}>endroit.</M></div></div>}
+    {i > 1416 && <div style={{ position: "absolute", left: 761, top: 323.5, fontSize: 33, fontWeight: 400, letterSpacing: "-.04em", lineHeight: 1.1, whiteSpace: "nowrap", color: "#fbefe6", transform: `translateX(${dt}px)` }}>{lignes.map((L, k) => <div key={k} style={{ display: "flex", gap: 8 }}>{L.map(([m, d]) => <M key={m} de={d} dy={14}>{m}</M>)}</div>)}</div>}
   </Recul></PlanI>;
 };
 
-export const Appel: React.FC = () => { const i = useI(); return <PlanI de={1490} a={1560} fond="#000"><div style={{ position: "absolute", inset: 0, opacity: piste(i, [[1534, 1], [1537, 0.93], [1540, 0.8], [1544, 0.56], [1548, 0.33], [1552, 0.15], [1556, 0.03], [1558, 0]]) }}><Recul s={piste(i, [[1490, 1.15], ...D.START_S.map(([t, v]) => [t, v > 1 ? 1 + (v - 1) * 0.4 : v] as [number, number]), [1558, 0.984]])}>
+export const Appel: React.FC = () => { const i = useI(); return <PlanI de={1490} a={1560} fond="#000"><div style={{ position: "absolute", inset: 0, opacity: piste(i, [[1534, 1], [1537, 0.93], [1540, 0.8], [1544, 0.56], [1548, 0.33], [1552, 0.15], [1556, 0.03], [1558, 0]]) }}><Recul s={piste(i, RECUL_APPEL)}>
   <div style={{ position: "absolute", left: 0, width: 1280, top: 300, height: 120, display: "flex", alignItems: "center", justifyContent: "center", gap: 16, fontSize: 62.5, ...TITRE, fontWeight: 600, color: "#f1f1f0" }}><span style={{ display: "flex", gap: 11 }}><M de={1490.4} dy={22}>Réservez</M><M de={1495} dy={22}>votre</M></span><Cle de={1498} t={62.5}>appel offert</Cle><span style={{ display: "flex", gap: 11 }}><M de={1507} dy={22}>sur</M><M de={1511.4} dy={22}>omegaai.fr.</M></span></div>
 </Recul></div></PlanI>; };
