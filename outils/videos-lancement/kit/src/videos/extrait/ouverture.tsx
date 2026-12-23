@@ -3,15 +3,15 @@ import { arrive, borne, Cles, Frappe, piste, Plan, Rond, useN } from "./base";
 
 /* ── « Voici » : verre chauffé par la lumière qui se referme ── */
 const ECHELLE_MOT: Cles = [[-8, 2.5], [-7, 2.12], [-6, 1.83], [-5, 1.59], [-4, 1.39], [-3, 1.28], [-2, 1.21], [-1, 1.175], [0, 1.147], [2, 1.09], [4, 1.046], [6, 1.02], [8, 1], [11, 0.975]];
-const RAYON: Cles = [[-7, 800], [-4, 720], [0, 665], [2, 620], [4, 572], [6, 530], [8, 490], [9, 442], [10, 370], [11, 230], [12, 130]];
+const RAYON: Cles = [[-7, 720], [-4, 660], [0, 640], [2, 612], [4, 572], [6, 530], [8, 490], [9, 442], [10, 370], [11, 230], [12, 130]];
 const HAUT: Cles = [[-7, 420], [-4, 380], [0, 325], [2, 250], [4, 200], [6, 198], [8, 210], [9, 225], [10, 262], [11, 330], [12, 360]];
 const LETTRES: [string, number][] = [["V", -6.2], ["o", -8], ["i", -7], ["c", -6], ["i", -1.5]];
 
 const Lueur: React.FC = () => {
-  const n = useN(), R = piste(n, RAYON), e = R * 0.62, X = 1.12, o = piste(n, [[-7.5, 0], [-5, 0.35], [-3, 0.8], [-1, 1], [7, 1], [9, 0.8], [10, 0.6], [11, 0.4], [11.7, 0.28], [12, 0.1]]), L = R + e;
-  return <div style={{ position: "absolute", left: 640 - L * X, top: piste(n, HAUT) - L, width: 2 * L * X, height: 2 * L, borderRadius: "50%", opacity: o, filter: `blur(${piste(n, [[-4, 58], [6, 50], [10, 40], [11, 32]])}px)`,
-    background: `conic-gradient(from ${piste(n, [[-7, -8], [4, 0], [12, 10]])}deg, transparent 0 62deg, rgba(122,66,28,.25) 76deg, #8a4d24 96deg, #c98356 118deg, #e8956a 136deg, #ee7746 158deg, #d95f2f 182deg, #e47f50 204deg, #f3b48f 230deg, #efc3a8 250deg, #9c7c69 270deg, rgba(120,92,78,.3) 286deg, transparent 300deg)`,
-    WebkitMaskImage: `radial-gradient(closest-side, transparent ${100 * (R - e * 0.95) / L}%, rgba(0,0,0,.35) ${100 * (R - e * 0.5) / L}%, #000 ${100 * R / L}%, #000 ${100 * (R + e * 0.15) / L}%, rgba(0,0,0,.35) ${100 * (R + e * 0.6) / L}%, transparent 100%)` }} />;
+  const n = useN(), R = piste(n, RAYON), e = R * 0.62, X = 1.12, o = piste(n, [[-7.5, 0], [-6, 0.3], [-4.5, 0.85], [-3, 1], [0, 0.98], [2, 0.84], [4, 0.79], [6, 0.76], [8, 0.72], [9, 0.66], [10, 0.58], [11, 0.4], [11.7, 0.28], [12, 0.1]]), L = R + e;
+  return <div style={{ position: "absolute", inset: 0, WebkitMaskImage: `linear-gradient(180deg,rgba(0,0,0,${piste(n, [[-6, 0], [-3, 0.12], [0, 0.45], [3, 1]])}) 38%,#000 86%)` }}><div style={{ position: "absolute", left: 640 - L * X, top: piste(n, HAUT) - L, width: 2 * L * X, height: 2 * L, borderRadius: "50%", opacity: o, filter: `blur(${piste(n, [[-4, 58], [6, 50], [10, 40], [11, 32]])}px)`,
+    background: `conic-gradient(from ${piste(n, [[-7, -8], [4, 0], [12, 10]])}deg, transparent 0 62deg, rgba(122,66,28,.25) 76deg, #8a4d24 96deg, #c98356 118deg, #e8956a 136deg, #ee7746 158deg, #d95f2f 182deg, #e08350 204deg, #eeb186 230deg, #eabb98 250deg, #9c7c69 270deg, rgba(120,92,78,.3) 286deg, transparent 300deg)`,
+    WebkitMaskImage: `radial-gradient(closest-side, transparent ${100 * (R - e * 0.95) / L}%, rgba(0,0,0,.35) ${100 * (R - e * 0.5) / L}%, #000 ${100 * R / L}%, #000 ${100 * (R + e * 0.15) / L}%, rgba(0,0,0,.35) ${100 * (R + e * 0.6) / L}%, transparent 100%)` }} /></div>;
 };
 const CHAUD = ["linear-gradient(100deg,#e06a3b 4%,#ffb083 30%,#e8683a 52%,#a24719 78%,#5e2a10 100%)", "linear-gradient(150deg,#ea7544 8%,#ffa877 34%,#c8551f 58%,#4a2210 78%,#d9764a 100%)", "linear-gradient(180deg,#f08250 10%,#b84d1f 46%,#ffb48c 88%)", "linear-gradient(120deg,#c9572a 6%,#ffab7e 38%,#7d3514 66%,#ee8656 96%)", "linear-gradient(180deg,#a8461c 10%,#ef7d4a 50%,#ffd0b4 90%)"];
 const LettreVerre: React.FC<{ l: string; i: number; de: number }> = ({ l, i, de }) => {
@@ -23,7 +23,7 @@ const LettreVerre: React.FC<{ l: string; i: number; de: number }> = ({ l, i, de 
 };
 export const Voici: React.FC = () => { const n = useN(); return (
   <Plan de={-9} a={12} fond="#000"><Lueur />
-    <div style={{ position: "absolute", left: 0, width: 1280, top: 350, textAlign: "center", fontSize: 396, fontWeight: 500, letterSpacing: "-.05em", lineHeight: 1, whiteSpace: "nowrap", transform: `translateY(-50%) scale(${piste(n, ECHELLE_MOT)})` }}>{LETTRES.map(([l, de], i) => <LettreVerre key={i} l={l} i={i} de={de} />)}</div>
+    <div style={{ position: "absolute", left: 0, width: 1280, top: 350, textAlign: "center", fontSize: 388, fontWeight: 400, letterSpacing: "-.045em", lineHeight: 1, whiteSpace: "nowrap", transform: `translateY(-50%) scale(${piste(n, ECHELLE_MOT)})` }}>{LETTRES.map(([l, de], i) => <LettreVerre key={i} l={l} i={i} de={de} />)}</div>
   </Plan>); };
 
 /* ── Le signe, ses anneaux, puis le nom ── */
