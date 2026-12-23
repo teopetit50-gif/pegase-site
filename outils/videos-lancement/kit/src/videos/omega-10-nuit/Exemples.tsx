@@ -3,7 +3,7 @@ import React from "react";
 import { AbsoluteFill, random } from "remotion";
 import { alpha, IMPRIME, INTER, melange, mix, MONO } from "../../kit/theme";
 import { Registre } from "./Cartes";
-import { abs, Clairiere, Grain, N, Paysage, titre } from "./Pieces";
+import { abs, Clairiere, Grain, N, Nu, Paysage, titre } from "./Pieces";
 
 /**
  * LES PLANS PRIS AUX EXEMPLES (EXEMPLES.md) : tables, ramp, northline. Places, largeurs, tailles, rayons et filets relevés sur eux,
@@ -75,10 +75,10 @@ export const Relief: React.FC<{ t: number }> = ({ t }) => (<svg width={t} height
   <g fill="none" strokeLinejoin="round"><path d={croissant(74)} transform="translate(0,27)" stroke="#173a80" strokeWidth="33" />{Array.from({ length: 54 }, (_, k) => <path key={k} d={croissant(74)} transform={`translate(0,${(26.5 - k / 2).toFixed(1)})`} stroke="url(#tranche)" strokeWidth="31" />)}<path d={croissant(74)} stroke="#1d468f" strokeWidth="32.500" /><path d={croissant(74)} stroke="url(#dessus)" strokeWidth="30" /></g></svg>);
 /** `plein` : il est 4 h, trois agents sur quatre ont fini (12 factures et 9 messages = 21 sur 29). En mouvement : `e` de 0 (22 h) à 1 (4 h), `s` la taille, `lune` l'arrivée du croissant, `ciel` le fond. */
 export const Ciel: React.FC = () => <AbsoluteFill style={{ background: "linear-gradient(180deg,#8fb9fd 0%,#b7d1fe 46%,#dbe7fe 80%,#eaf1ff 100%)" }}><AbsoluteFill style={{ background: "radial-gradient(circle at 20px 20px, rgba(36,84,190,.24) 0 2px, transparent 2.700px) 0 0/40px 40px" }} /><Grain o={0.03} /></AbsoluteFill>;
-export const Atelier: React.FC<{ plein?: boolean; e?: number; s?: number; lune?: number; nu?: boolean }> = ({ plein, e = plein ? 1 : 0, s = plein ? 1 : 0.8, lune = plein ? 1 : 0, nu }) => { const n = Math.round(21 * e), v = Math.min(1, e * 4); return (<AbsoluteFill>{nu ? null : <Ciel />}
+export const Atelier: React.FC<{ plein?: boolean; e?: number; s?: number; lune?: number; nu?: boolean }> = ({ plein, e = plein ? 1 : 0, s = plein ? 1 : 0.8, lune = plein ? 1 : 0, nu }) => { const sans = React.useContext(Nu), n = Math.round(21 * e), v = Math.min(1, e * 4); return (<AbsoluteFill>{nu ? null : <Ciel />}
   <div style={{ position: "absolute", inset: 0, transform: s === 1 ? undefined : `scale(${s})`, transformOrigin: "50% 50%" }}>
-    <div style={{ ...ui, ...abs(560, 200, 800, 680), borderRadius: 52, background: `rgba(255,255,255,${mix(0.82, 1, v)})`, boxShadow: v === 1 ? `0 0 0 3px #4f86f3, 0 44px 90px rgba(30,64,140,.26)` : `0 0 0 ${2 + v}px ${v ? alpha("#4f86f3", v) : "rgba(255,255,255,.9)"}, 0 ${30 + 14 * v}px ${70 + 20 * v}px rgba(30,64,140,${mix(0.14, 0.26, v)})`, padding: "62px 66px" }}>
-      <div style={{ fontFamily: MONO, fontSize: 34, letterSpacing: "0.04em", color: melange("#9aa6bb", "#5e646d", v) }}>{[22, 23, 0, 1, 2, 3, 4][Math.floor(e * 6 + 0.001)]} h 00</div>
+    <div style={{ ...ui, ...abs(560, 200, 800, 680), borderRadius: 52, background: sans ? undefined : `rgba(255,255,255,${mix(0.82, 1, v)})`, boxShadow: sans ? undefined : v === 1 ? `0 0 0 3px #4f86f3, 0 44px 90px rgba(30,64,140,.26)` : `0 0 0 ${2 + v}px ${v ? alpha("#4f86f3", v) : "rgba(255,255,255,.9)"}, 0 ${30 + 14 * v}px ${70 + 20 * v}px rgba(30,64,140,${mix(0.14, 0.26, v)})`, padding: "62px 66px" }}>
+      <div style={{ fontFamily: MONO, fontSize: 34, letterSpacing: "0.04em", color: melange("#9aa6bb", "#5e646d", v) }}>{[22, 23, 0, 1, 2, 3, 4][Math.floor(e * 6 + 0.3)]} h 00</div>
       <div style={{ fontSize: 236, fontWeight: 650, letterSpacing: "-0.06em", lineHeight: 1, margin: "44px 0 22px -8px", color: melange("#c3cedf", N.encre, v) }}>{n}</div><div style={{ fontSize: 46, color: melange("#a9b5c8", N.gris, v) }}>{n > 1 ? "éléments préparés" : "élément préparé"}</div>
       <div style={{ ...abs(66, 588, 668, 14), borderRadius: 9, background: "#e6ebf3" }}><div style={{ width: `${72.4 * e}%`, height: 14, borderRadius: 9, background: "linear-gradient(90deg,#3f7ff6,#1f58d8)" }} /></div></div>
     {lune > 0 ? <div style={{ position: "absolute", left: 1188, top: 250, opacity: Math.min(1, lune * 2), transform: `translateY(${46 * (1 - lune)}px) scale(${0.62 + 0.38 * lune}) rotate(${-24 * (1 - lune)}deg)` }}><Relief t={350} /></div> : null}</div></AbsoluteFill>); };

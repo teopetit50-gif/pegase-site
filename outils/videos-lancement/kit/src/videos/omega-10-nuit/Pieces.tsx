@@ -5,6 +5,8 @@ import { INTER } from "../../kit/theme";
 /** LES PIÈCES DU FILM 10, relevées au pixel sur la référence 3 (1920 × 1080). Son rouge devient notre bleu ; ses données, celles du site. */
 export const N = { encre: "#111316", gris: "#6d7178", clair: "#a3a7ae", filet: "#e4e6ea", vif: "#2f74f5", accent: "#1b55d2", pale: "#dbe7fd", nuit: "#0b1630" };
 export const titre: React.CSSProperties = { fontFamily: INTER, fontWeight: 600, letterSpacing: "-0.045em", color: N.encre, whiteSpace: "nowrap", lineHeight: 1 };
+/** Vrai pendant qu'une carte change de taille : son contenu se dessine sans son propre cadre, sinon on voit deux bords. */
+export const Nu = React.createContext(false);
 const abs = (x: number, y: number, w?: number, h?: number): React.CSSProperties => ({ position: "absolute", left: x, top: y, width: w, height: h, boxSizing: "border-box" });
 export { abs };
 

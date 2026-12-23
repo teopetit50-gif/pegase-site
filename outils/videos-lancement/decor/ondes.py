@@ -14,7 +14,7 @@ X, Y = np.meshgrid(np.arange(W, dtype=np.float32) / W, np.arange(H, dtype=np.flo
 
 class Bruit:
     def __init__(s, g): s.r = np.random.default_rng(g); s.b = [gaussian_filter(s.r.random((256, 256)).astype(np.float32), 1, mode="wrap") for _ in range(8)]; s.b = [(b - b.mean()) / b.std() for b in s.b]
-    def __call__(s, i, x, y, oct=3): return sum(map_coordinates(s.b[(i + k) % 8], [(y * 2 ** k + 17 * k) % 256, (x * 2 ** k + 53 * k) % 256], order=1, mode="wrap") * .55 ** k for k in range(oct)) / 1.35
+    def __call__(s, i, x, y, oct=3): return sum(map_coordinates(s.b[(i + k) % 8], [(y * 2 ** k + 17 * k) % 256, (x * 2 ** k + 53 * k) % 256], order=1, mode="grid-wrap") * .55 ** k for k in range(oct)) / 1.35
     def grain(s): g = s.r.random((int(H / C) + 2, int(W / C) + 2)).astype(np.float32); return g[(Y * H / C).astype(int), (X * W / C).astype(int)] - .5
 
 def paysage(nom, graine, collines, ciel, pal, sens, sortie, grain=1., nuage=None):
@@ -22,7 +22,7 @@ def paysage(nom, graine, collines, ciel, pal, sens, sortie, grain=1., nuage=None
     img = np.zeros((H, W, 3), np.float32); al = np.zeros((H, W), np.float32); L = lambda a, b, t: a + (b - a) * t[..., None]
     for i, (crete, bas, opt) in enumerate(collines):
         c = CubicSpline(*zip(*crete))(X[0]) + .006 * B(1, X[0] * 9 + 31 * i, np.zeros(W) + i * 9.); b = CubicSpline(*zip(*bas))(X[0]); w = (Y - c) / np.maximum(b - c, .05); dans = Y >= c
-        dc, db = np.gradient(c, 1 / W), np.gradient(b, 1 / W); q = np.clip(w, 0, 1.4); pente = (dc * (1 - q) + db * q) * sens
+        dc, db = gaussian_filter(np.gradient(c, 1 / W), 16), np.gradient(b, 1 / W); q = np.clip(w, 0, 1.4); pente = (dc * (1 - q) + db * q) * sens
         n = opt.get("rangs", 9); onde = 1.1 * B(3, X * 7 + 9 * i, w * 3.4); fil = B(2, X * 5.5 + 40 * i, w * n * 1.15 + onde, 3); tache = B(7, X * 11 + 23 * i, w * 6.5 + onde * .5, 3); large = B(4, X * 3 + 71 * i, w * 2.8 + X * 2, 2)
         e = .45 + opt.get("k", 1.5) * pente * .9 + .22 * fil + .20 * tache + .24 * large + opt.get("jour", 0) - .05 + .30 * g1 + .14 * np.exp(-np.clip(w, 0, 9) * 16)
         col = L(P["bleu"][None, None], P["ombre"], pas(-.16, .16, e)); col = L(col, P["moyen"], pas(.28, .54, e)); col = L(col, P["clair"], pas(.52, .82, e)); col = L(col, P["vif"], pas(.86, 1.25, e) * .8)

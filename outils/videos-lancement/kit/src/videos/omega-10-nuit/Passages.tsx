@@ -2,7 +2,7 @@ import React, { useMemo } from "react";
 import { AbsoluteFill } from "remotion";
 import { E, melange, mix, p, useF } from "../../kit/theme";
 import { BLEU, RELIEF } from "./Cartes";
-import { abs, N, titre, Tuile } from "./Pieces";
+import { abs, N, Nu, titre, Tuile } from "./Pieces";
 
 /**
  * LES PASSAGES DU FILM 10, mesurés image par image sur la référence 3 (60 i/s) et sur tables, ramp, northline (30 i/s). Tout est en base 30.
@@ -33,7 +33,7 @@ export const Balaye: React.FC<{ de: number; a?: number; children: React.ReactNod
 export type Morceau = string | { mot: string; c: string } | React.ReactElement;
 const texteDe = (m: Morceau) => (typeof m === "string" ? m : "mot" in m ? m.mot : null);
 export const Dites: React.FC<{ lignes: Morceau[][]; de: number; cad?: number; y: number; t: number; pas?: number; c: string; teinte?: string; bloc?: boolean; blocReste?: boolean; ombre?: string; style?: React.CSSProperties }> = ({ lignes, de, cad = 4.5, y, t, pas = 1.12, c, teinte = N.vif, bloc = true, blocReste, ombre, style }) => {
-  const f = useF(), total = lignes.flat().reduce<number>((n, m) => n + (texteDe(m)?.split(" ").length ?? 1), 0), vu = Math.min(total, Math.floor((f - de) / cad) + 1), fini = f >= de + total * cad;
+  const f = useF(), total = lignes.flat().reduce<number>((n, m) => n + (texteDe(m)?.split(" ").length ?? 1), 0), vu = Math.min(total, Math.floor((f - de - 1.2) / cad) + 1), fini = f >= de + total * cad;
   let n = 0;
   const curseur = <span style={{ position: "absolute", left: "calc(100% + .09em)", top: "0.07em", width: "0.42em", height: "0.94em", background: c }} />;
   const un = (m: React.ReactNode, k: string, fin = c) => { const i = n++, d = de + i * cad, q = p(f, d, 4, lin), v = p(f, d + 3, 6, lin); return <span key={k} style={{ position: "relative", display: "inline-block", opacity: f < d ? 0 : 1 }}><span style={{ display: "inline-block", opacity: q, filter: q < 1 ? `blur(${7 * (1 - q)}px)` : undefined, color: typeof m === "string" ? melange(teinte, fin, v) : undefined }}>{m}</span>{bloc && i === vu - 1 && !(blocReste && fini) && f < de + total * cad + 10 ? curseur : null}</span>; };
@@ -42,13 +42,20 @@ export const Dites: React.FC<{ lignes: Morceau[][]; de: number; cad?: number; y:
     {blocReste && j === lignes.length - 1 ? <span style={{ width: "0.42em", height: "0.94em", marginLeft: "0.09em", background: c, opacity: fini && (f - de - total * cad) % 16 < 10 ? 1 : 0 }} /> : null}</div>)}</div>);
 };
 
-export type Cadre = { x: number; y: number; w: number; h: number; r: number; bleu?: boolean };
-/** LA MÊME CARTE CHANGE DE TAILLE. `t` : avancement déjà courbé. L'ancien contenu part pendant que la carte bouge ; le nouveau commence avant qu'il ait fini, et il est là quand elle freine (référence, 19,43 à 19,73 s ; FINITIONS.md, « Une carte ne se vide jamais avant de changer »). */
-export const Relais: React.FC<{ a: Cadre; b: Cadre; t: number; A?: React.ReactNode; B?: React.ReactNode }> = ({ a, b, t, A, B }) => {
+/** `o` : son ombre au repos. */
+export type Cadre = { x: number; y: number; w: number; h: number; r: number; bleu?: boolean; o?: string };
+/**
+ * LA MÊME CARTE CHANGE DE TAILLE. `t` : avancement déjà courbé. L'ancien contenu part pendant que la carte bouge ; le nouveau commence avant qu'il ait fini, et il est là quand
+ * elle freine (référence, 19,43 à 19,73 s ; REGLES.md, § 4.3). Un seul cadre à l'écran : les contenus se dessinent sans le leur (`Nu`).
+ * `ca`, `cb` : le contenu de A ou de B reste entier, au centre ; sinon il est accroché en haut et la carte se déroule.
+ */
+export const Relais: React.FC<{ a: Cadre; b: Cadre; t: number; A?: React.ReactNode; B?: React.ReactNode; ca?: boolean; cb?: boolean }> = ({ a, b, t, A, B, ca, cb }) => {
   if (t <= 0) return <>{A}</>; if (t >= 1) return <>{B}</>;
-  const m = (k: "x" | "y" | "w" | "h" | "r") => mix(a[k], b[k], t), w = m("w"), bl = mix(a.bleu ? 1 : 0, b.bleu ? 1 : 0, t), oA = Math.max(0, 1 - (t / 0.66) ** 1.7), oB = Math.min(1, Math.max(0, (t - 0.22) / 0.5)) ** 0.8;
-  const dans = (c: Cadre, o: number, X: React.ReactNode) => o > 0 && X ? <div style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 1080, transformOrigin: "0 0", transform: `scale(${w / c.w}) translate(${-c.x}px,${-c.y}px)`, opacity: o, filter: o < 1 ? `blur(${10 * (1 - o)}px)` : undefined }}>{X}</div> : null;
-  return <div style={{ ...abs(m("x"), m("y"), w, m("h")), borderRadius: m("r"), overflow: "hidden", background: "#fff", boxShadow: RELIEF }}>{bl > 0 ? <AbsoluteFill style={{ background: BLEU, opacity: bl }} /> : null}{dans(a, oA, A)}{dans(b, oB, B)}</div>;
+  const m = (k: "x" | "y" | "w" | "h" | "r") => mix(a[k], b[k], t), w = m("w"), h = m("h"), r = m("r"), bl = mix(a.bleu ? 1 : 0, b.bleu ? 1 : 0, t), oA = Math.max(0, 1 - (t / 0.66) ** 1.7), oB = Math.min(1, Math.max(0, (t - 0.22) / 0.5)) ** 0.8;
+  const dans = (c: Cadre, o: number, X: React.ReactNode, milieu?: boolean) => { if (o <= 0 || !X) return null; const s = milieu ? Math.min(w / c.w, h / c.h) : w / c.w;
+    return <div style={{ ...abs((w - c.w * s) / 2, milieu ? (h - c.h * s) / 2 : 0, c.w, c.h), overflow: "hidden", transformOrigin: "0 0", transform: `scale(${s})`, opacity: o, filter: o < 1 ? `blur(${10 * (1 - o)}px)` : undefined }}><div style={{ position: "absolute", left: -c.x, top: -c.y, width: 1920, height: 1080 }}>{X}</div></div>; };
+  return <Nu.Provider value={true}><div style={{ ...abs(m("x"), m("y"), w, h) }}>{[[a, 1 - t], [b, t]].map(([c, o], i) => <AbsoluteFill key={i} style={{ borderRadius: r, boxShadow: (c as Cadre).o ?? RELIEF, opacity: o as number }} />)}
+    <AbsoluteFill style={{ borderRadius: r, overflow: "hidden", background: "#fff" }}>{bl > 0 ? <AbsoluteFill style={{ background: BLEU, opacity: bl }} /> : null}{dans(a, oA, A, ca)}{dans(b, oB, B, cb)}</AbsoluteFill></div></Nu.Provider>;
 };
 
 /** LA MARÉE BLANCHE : elle entre par la droite, large et sans bord, et recouvre tout en 13 images (référence, 9,27 à 9,73 s). */
