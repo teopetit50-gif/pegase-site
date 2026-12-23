@@ -4,7 +4,7 @@ import { Forme } from "./Objets";
 import { amorti, E, melange, mix, ms, p, useCharte, useF } from "./theme";
 
 /**
- * LES TRANSITIONS, mesurées image par image (17 ms) sur les références. Voir TRANSITIONS.md.
+ * LES TRANSITIONS, mesurées image par image (17 ms) sur les références. Voir archives/TRANSITIONS.md.
  * Trois lois : ce qui entre commence avant que ce qui sort ait fini ; un objet fait le pont ; une coupe tombe au pic de vitesse.
  */
 

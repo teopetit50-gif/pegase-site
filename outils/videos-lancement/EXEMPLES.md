@@ -12,9 +12,13 @@ Teo, devant le film de présentation : « magnifique, top ». Devant les autres 
 4. **On adapte ce qui se lit** : les mots, les données (publiées sur le site), le logiciel, le logo. Aucune photo de personne, aucun texte, logo, son ou fichier de l'exemple. Les couleurs sont celles de notre film, pas celles de l'exemple.
 5. **On compare en grand avant de pousser**, exemple à gauche et nous à droite, 900 px par image. Trois questions : notre image montre-t-elle une seule chose, comme l'exemple ? les textes ont-ils la même taille ? le regard va-t-il au même endroit ? Un non se corrige, il ne se signale pas.
 
-**Avant tout : une seule chose à lire par écran** (`FINITIONS.md`, première section). Quand l'exemple montre un logiciel entier, on n'en prend que la lumière et le mouvement.
+**Les règles sont dans `REGLES.md`.** Ce fichier sert à trouver un geste. Une seule chose à lire par écran : Quand l'exemple montre un logiciel entier, on n'en prend que la lumière et le mouvement.
 
 ## Ce qu'il y a à prendre
+
+Quinze films de plus, choisis pour la règle « une seule chose à lire », avec les largeurs, les tailles de texte et les durées mesurées : **`recherche/exemples-2.md`**. À ouvrir en premier.
+
+Les secondes du tableau ci-dessous datent d'avant la correction de l'outil (22/12, 21 h 51) : l'image montrée est un peu plus tard, d'un quarantième de la durée du film. Ajouter 0,3 s à `northline` et `tables`, 0,4 à `hercules`, 0,6 à `granola` et `zapier`, 1 à `ramp`, `attio`, `notion` et `lovable`, 2,4 à `calendly` et `rampcompta`.
 
 | Nom | À quelle seconde | Ce qu'on copie |
 |---|---|---|
@@ -66,6 +70,18 @@ Teo, devant le film de présentation : « magnifique, top ». Devant les autres 
 | 5 | acme | `zapier`, `hercules` |
 | 6 | T0 | `granola`, `rampcompta` |
 | 10 | playbook, exemple 3 | `tables`, `northline`, `ramp` |
+
+Et dans `recherche/exemples-2.md`, un ou deux gestes par film, pas plus :
+
+| Film | Geste | Où |
+|---|---|---|
+| 1 | une ligne seule, puis la caméra recule et elle se range parmi les autres | `mercury` 14,6 à 18,1 ; `resend` 4,0 |
+| 2 | une carte se tasse sur une ligne et en devient trois | `bond` 6,7 à 8,0 |
+| 3 | la carte s'assombrit, le badge se pose, la coche | `stripe` 19,4 à 22,3 |
+| 4 | la question se tape, monte, la réponse tombe dessous | `mercury` 24,1 à 26,9 ; `bond` 4,3 à 6,5 |
+| 5 | la carte garde sa place, on passe d'un métier à l'autre dedans ; les services s'allument | `zerodrift` 80,1 à 82,1 |
+| 6 | l'écart roule jusqu'à 0,00, l'étiquette « rapproché » naît à côté | `mercury` 20,9 à 22,3 |
+| 10 | la carte arrive, la main clique, le bouton change de mot | `perplexity` 69,0 à 70,6 |
 
 ## Les gestes qui font pro, et les autres
 
