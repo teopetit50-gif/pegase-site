@@ -8,7 +8,7 @@ import { Titres } from "../../kit/Suite";
 import { Cle5, F, Guide, POSE, SousPhrase, SURE, trajet } from "./base";
 import { Bouton, CurseurAdam, GUIDE_BOUTON, vuParCamera } from "./bouton";
 import { Debut } from "./debut";
-import { FAC, LUES, RANG } from "./papiers";
+import { FAC, RANG } from "./papiers";
 import { Carte, Compta, GUIDE_COMPTA, GUIDE_JOURNAL, GUIDE_SEUIL, Journal, Seuil, suitLaLigne, suitLeSeuil } from "./suite";
 
 /** LE FILM 9, « Il attend. » : le film va vite, s'arrête pour de vrai, puis reprend quand Adam a dit oui. Texte : textes/9-il-attend.md. */
@@ -17,9 +17,9 @@ export const IMAGES = F.fin;
 const PHRASES: [number, string | null][] = [[1, "Il lit la facture."], [F.retrouve, "Il retrouve la commande."], [F.compare, "Il compare les montants."], [F.arrete, "Et il s’arrête."], [F.panne, "Ce n’est pas une panne."], [F.adam, "Il attend *Adam.*"], [F.lire, "*Adam* lit d’abord."], [F.confirme, "Il confirme."], [F.reprend, "Omega reprend."],
   [F.compta, "La comptabilité attend toujours votre accord."], [F.seuil, "Pour le reste, vous fixez un seuil."], [F.dessous, "En dessous, il agit."], [F.dessus, "Au-dessus, il attend."], [F.journal, "Le journal garde qui a dit oui."], [F.vous, "Quand il s’arrête, c’est à *vous.*"], [F.logo - 9, null]];
 const Phrases: React.FC = () => <Titres t={useI()} liste={PHRASES} pas={2.4} />;
-/* Le guide lit, compare, range, attend, reprend : un seul trajet du début à la fin. */
-const lire = LUES.map((u, k) => [POSE[k] - (k ? 14 : 20), POSE[k] - (k ? 9.5 : 12), FAC.x + u.x - 27, FAC.y + u.y, 14] as Cle5), pas = [116, 136.5, 144, 151.5, 159.5].map((d, k) => [d, [131, 141, 148.5, 156, 166.5][k], 680, FAC.y + RANG(k), 17] as Cle5);
-const TRAJET: Cle5[] = [[0, 0, 30, 60, 14], ...lire, [POSE[3] - 2, SURE - 1, 714, 551, 15], [F.retrouve - 3, F.retrouve + 8, 680, 205, 17], ...pas, ...GUIDE_BOUTON, ...GUIDE_COMPTA, ...GUIDE_SEUIL, ...GUIDE_JOURNAL, [F.logo - 15, F.logo - 1, 640, 360, 196]];
+/* Le guide lit, compare, range, attend, reprend : un seul trajet du début à la fin, dans les marges. */
+const lire: Cle5[] = ([[100, 175], [100, 304], [264, 337], [430, 337]] as const).map(([x, y], k) => [POSE[k] - (k ? 14 : 20), POSE[k] - (k ? 9.5 : 12), x, y, 14, k === 2 ? [[100, 337]] : undefined]), pas = [116, 136.5, 144, 151.5, 159.5].map((d, k) => [d, [131, 141, 148.5, 156, 166.5][k], 680, FAC.y + RANG(k), 17] as Cle5);
+const TRAJET: Cle5[] = [[0, 0, 30, 60, 14], ...lire, [POSE[3] - 3, SURE - 0.5, 714, 551, 15, [[714, 337]]], [F.retrouve - 3, F.retrouve + 8, 680, 205, 17], ...pas, ...GUIDE_BOUTON, ...GUIDE_COMPTA, ...GUIDE_SEUIL, ...GUIDE_JOURNAL, [F.logo - 12, F.logo - 1, 640, 360, 196]];
 const LeGuide: React.FC = () => { const t = useI(), g = suitLaLigne(t, suitLeSeuil(t, vuParCamera(t, trajet(t, TRAJET)))); return <Guide {...g} />; };
 
 const Suite: React.FC = () => (useI() < F.compta - 3 ? null : <SousPhrase><Carte /><Compta /><Seuil /><Journal /></SousPhrase>);

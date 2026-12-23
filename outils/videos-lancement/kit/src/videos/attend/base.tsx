@@ -29,9 +29,18 @@ export const Adam: React.FC<{ x: number; y: number; k?: number }> = ({ x, y, k =
 export const Guide: React.FC<{ x: number; y: number; r: number }> = ({ x, y, r }) => <div style={{ position: "absolute", left: 0, top: 0, width: 108, height: 108, transformOrigin: "0 0", transform: `translate(${x - r}px,${y - r}px) scale(${r / 54})` }}><Rond r={54} signe="#fff" fond={O} /></div>;
 /** Rien de ce qui s'approche ne passe sous la phrase : le haut de la page reste blanc. Le fond plein garde les textes posés au même point de calcul d'une image à l'autre. */
 export const SousPhrase: React.FC<{ fond?: string; o?: number; children: React.ReactNode }> = ({ fond = "rgba(255,255,255,.004)", o = 1, children }) => <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, overflow: "hidden", background: fond, opacity: o, maskImage: "linear-gradient(transparent 108px,#000 122px)" }}>{children}</div>;
-export type Cle5 = [number, number, number, number, number];
-/** Le trajet du guide : départ, arrivée, x, y, rayon. Vitesse nulle aux deux bouts. */
-export const trajet = (t: number, K: Cle5[]) => { let [, , x, y, r] = K[0]; for (const [de, a, X, Y, R] of K.slice(1)) { const p = borne((t - de) / (a - de)), q = p * p * p * (10 - 15 * p + 6 * p * p); x += (X - x) * q; y += (Y - y) * q; r += (R - r) * q; } return { x, y, r }; };
+export type Point = [number, number];
+export type Cle5 = [number, number, number, number, number, Point[]?];
+/** Un chemin par des points, coins arrondis. q va de 0 à 1 et compte la distance parcourue. */
+export const chemin = (P: Point[], q: number): Point => {
+  const L: Point[] = [P[0]], d = (a: Point, b: Point) => Math.hypot(b[0] - a[0], b[1] - a[1]), vers = (a: Point, b: Point, r: number): Point => { const l = d(a, b) || 1; return [a[0] + ((b[0] - a[0]) * r) / l, a[1] + ((b[1] - a[1]) * r) / l]; };
+  for (let k = 1; k < P.length - 1; k++) { const c = P[k], r = Math.min(30, d(P[k - 1], c) / 2, d(c, P[k + 1]) / 2), a = vers(c, P[k - 1], r), b = vers(c, P[k + 1], r); for (let i = 0; i <= 8; i++) { const u = i / 8, v = 1 - u; L.push([v * v * a[0] + 2 * u * v * c[0] + u * u * b[0], v * v * a[1] + 2 * u * v * c[1] + u * u * b[1]]); } }
+  L.push(P[P.length - 1]); let reste = q * L.slice(1).reduce((s, p, i) => s + d(L[i], p), 0);
+  for (let i = 1; i < L.length; i++) { const l = d(L[i - 1], L[i]); if (reste <= l) return vers(L[i - 1], L[i], reste); reste -= l; }
+  return L[L.length - 1];
+};
+/** Le trajet du guide : départ, arrivée, x, y, rayon, et les points par où il passe. Il longe les bords : jamais sur un mot ni sur un montant. Vitesse nulle aux deux bouts. */
+export const trajet = (t: number, K: Cle5[]) => { let [, , x, y, r] = K[0]; for (const [de, a, X, Y, R, par] of K.slice(1)) { const p = borne((t - de) / (a - de)), q = p * p * p * (10 - 15 * p + 6 * p * p); if (q <= 0) break; if (par && q < 1) [x, y] = chemin([[x, y], ...par, [X, Y]], q); else { x += (X - x) * q; y += (Y - y) * q; } r += (R - r) * q; } return { x, y, r }; };
 /** Un bloc de couleur derrière une valeur : il se déplie de gauche à droite. */
 export const Valeur: React.FC<{ x: number; y: number; t: number; g?: number; droite?: boolean; p?: number; fond?: string; c?: string; children: React.ReactNode }> = ({ x, y, t: c, g = 550, droite, p = 0, fond = PECHE, c: encre = NOIR, children }) => (
   <span style={{ position: "absolute", left: x, top: y, transform: `translate(${droite ? "calc(-100% + 7px)" : "-7px"},-50%)`, padding: "0 7px", height: c * 1.62, lineHeight: `${c * 1.62}px`, fontSize: c, fontWeight: g, letterSpacing: "-.015em", whiteSpace: "nowrap", color: encre, fontVariantNumeric: "tabular-nums" }}>{p > 0 && <i style={{ position: "absolute", inset: 0, borderRadius: 6, background: fond, clipPath: `inset(0 ${(1 - p) * 100}% 0 0 round 6px)` }} />}<span style={{ position: "relative" }}>{children}</span></span>
