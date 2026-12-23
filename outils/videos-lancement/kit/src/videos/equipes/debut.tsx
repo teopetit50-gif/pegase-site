@@ -58,13 +58,13 @@ const Semaine: React.FC<{ de: number }> = ({ de }) => { const t = useI(), X = (k
 const D1 = 830, D2 = 1170;
 export const Agendas: React.FC = () => {
   const t = useI(), T0 = F.agendas; if (t < T0 || t >= F.recopie) return null;
-  const A = T0 + 38, C = T0 + 80, fin = F.recopie, s = (1 + 0.44 * entre(t, T0)) * fuit(t, fin), monde = -D1 * glisse(t, A) - D2 * glisse(t, C);
+  const A = T0 + 40, C = T0 + 90, fin = F.recopie, s = (1 + 0.44 * entre(t, T0)) * fuit(t, fin), monde = -D1 * glisse(t, A) - D2 * glisse(t, C);
   const mot = (d: number) => ({ k: piste(t, [[d, 0.2], [d + 2, 0.34], [d + 3.5, 0.6], [d + 5, 0.85], [d + 7, 0.97], [d + 10, 1], [d + 14, 1]]), o: borne((t - d - 0.5) / 2) });
   const Ecran = ({ x, l, h, d, children, mot: m, aube }: { x: number; l: number; h: number; d: number; children: React.ReactNode; mot: string; aube: [number, number, number] }) => <div style={{ position: "absolute", left: x - l / 2, top: 360 - h / 2, width: l, height: h }}><Ombre l={l} h={h} /><i style={{ position: "absolute", inset: 0, borderRadius: 24, boxShadow: "0 0 0 1px rgba(60,40,25,.1), 0 2px 6px rgba(70,45,25,.05)" }} /><div style={{ position: "absolute", inset: 0, clipPath: "inset(0 round 24px)" }}>{children}<Aube de={aube[0]} cx={aube[1]} cy={aube[2]} duree={10} /></div><Etiquette x={l / 2} y={h / 2} t={36} {...mot(d)}>{m}</Etiquette></div>;
   return <PlanI de={T0} a={fin} fond="#fff"><Recul s={s}><div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, transform: `translateX(${monde}px)` }}>
-    {Ecran({ x: 640, l: 327, h: 580, d: T0 + 13, mot: "Adam est pris.", aube: [T0, 8, 4], children: <Telephone de={T0 + 9} /> })}
-    {t > A + 3 && Ecran({ x: 640 + D1, l: 1003, h: 571, d: A + 22, mot: "Paul est en congé.", aube: [A + 5, 26, 66], children: <Feuille de={A + 12} /> })}
-    {t > C + 3 && Ecran({ x: 640 + D1 + D2, l: 1003, h: 571, d: C + 13, mot: "Maya est libre.", aube: [C + 5, 26, 66], children: <Semaine de={C + 21} /> })}
+    {Ecran({ x: 640, l: 327, h: 580, d: T0 + 12, mot: "Adam est pris.", aube: [T0, 8, 4], children: <Telephone de={T0 + 9} /> })}
+    {t > A + 3 && Ecran({ x: 640 + D1, l: 1003, h: 571, d: A + 19, mot: "Paul est en congé.", aube: [A + 5, 26, 66], children: <Feuille de={A + 12} /> })}
+    {t > C + 3 && Ecran({ x: 640 + D1 + D2, l: 1003, h: 571, d: C + 12, mot: "Maya est libre.", aube: [C + 5, 26, 66], children: <Semaine de={C + 17} /> })}
   </div></Recul></PlanI>;
 };
 
@@ -128,4 +128,4 @@ const Scene: React.FC = () => {
 
 /* ── « Tout ça pour un rendez-vous. » : la phrase se tape ── */
 const LETTRES = [49.7, 93.5, 144.5, 175.4, 194.9, 244, 294, 313.5, 367.5, 418.3, 469.3, 501.7], FRAPPE = LETTRES.map((_, k) => 114.4 + k * 2.5 + 0.6 * Math.sin(k * 2.1));
-export const Tout: React.FC = () => <Horloge i={(t) => { const i = t - F.tout + 111; return i < 168 ? i : i < 177 ? 168 : i - 9; }}><Quel phrase="Tout ça pour" larg={LETTRES} quand={FRAPPE} suite="un rendez-vous." l3={344} /></Horloge>;
+export const Tout: React.FC = () => <Horloge i={(t) => { const i = t - F.tout + 111; return i < 168 ? i : i < 189 ? 168 : i - 21; }}><Quel phrase="Tout ça pour" larg={LETTRES} quand={FRAPPE} suite="un rendez-vous." l3={344} /></Horloge>;
