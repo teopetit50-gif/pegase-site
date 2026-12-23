@@ -2,7 +2,7 @@
    Ce script ouvre la page d'accueil servie en local, ne garde que ses fenêtres, y pose les textes de l'histoire,
    et en fait des images très nettes, fond transparent, avec la place de chaque morceau.
 
-   node ecrans.cjs http://localhost:3977 ../kit/public/ecrans [fiche facture attend groupe demande paiements tresorerie]
+   node ecrans.cjs http://localhost:3977 ../kit/public/ecrans [fiche facture attend attend2 groupe demande paiements tresorerie]
 
    Le site : un second dossier de travail, où rien n'est modifié.
      git worktree add --detach <dossier> origin/main ; cd <dossier> ; npm ci      (attendre la fin avant la suite)
@@ -72,6 +72,34 @@ const FAIT = {
     await q.evaluate((s) => { const b = document.querySelector(s); b.style.width = b.getBoundingClientRect().width + "px"; b.lastChild.textContent = "Contrôle confirmé"; }, B); await prend(q, "attend-bouton-1", B, A); for (const k of [0, 1]) boites["attend-bouton-" + k].x = 538; /* le contour retiré autour du bouton le décale d'un point */
     /* la ligne du journal : celle de la colonne « Activité » de l'accueil */
     const j = await ouvre(nav, 8), L = ".sb-timeline li:nth-child(1)"; await j.evaluate((s) => { const e = document.querySelector(s); Object.assign(e.style, { width: "fit-content", paddingRight: "6px" }); e.querySelector("p").innerHTML = "<strong>Contrôle confirmé</strong> par Adam"; e.querySelector("small").textContent = "Achats · 14 h 06"; }, L); await j.addStyleTag({ content: ".sb-timeline li:before{display:none!important}" }); await isole(j, L); await prend(j, "attend-journal", L);
+  },
+  /** Film 9, suite : l'extrait pendant la lecture (sans son bouton), l'écriture à valider posée dans le même panneau, et la colonne « Activité » en grand. */
+  async attend2(nav) {
+    const A = ".platform-onboarding", P = ".platform-passport", J = ".sb-timeline";
+    const place = (p, nom, sel, k, c) => p.evaluate(([s, i, c]) => { const a = document.querySelectorAll(s)[i].getBoundingClientRect(), b = document.querySelector(c).getBoundingClientRect(), n = (v) => Math.round(v * 100) / 100; return { x: n(a.x - b.x), y: n(a.y - b.y), l: n(a.width), h: n(a.height) }; }, [sel, k, c]).then((b) => { boites[nom] = b; });
+    const lecture = async () => {
+      const p = await ouvre(nav, 5); await isole(p, A); await p.evaluate((s) => { document.querySelector(s).dataset.seul = "1"; }, A);
+      await p.addStyleTag({ content: "[data-seul] *{visibility:hidden!important} [data-seul] .platform-passport,[data-seul] .platform-passport *{visibility:visible!important} .platform-passport button{display:none!important} [data-vide] dd{opacity:0!important}" });
+      await pose(p, [[P + " p", 0, "Omega lit la facture reçue et relève ses champs."]]); await prend(p, "attend-lu-1", A); await place(p, "attend-carte", P, 0, A);
+      for (let k = 0; k < 5; k++) await place(p, "attend-v" + (k + 1), P + " dd", k, A);
+      await p.evaluate((s) => { document.querySelector(s).dataset.vide = "1"; }, P); await prend(p, "attend-lu-0", A);
+    };
+    const ecriture = async () => {
+      const p = await ouvre(nav, 6);
+      await p.evaluate((s) => { const e = document.querySelector(s), dl = e.querySelector("dl"), m = dl.children[0]; e.style.width = "470px"; e.querySelector(".platform-agent-label").lastChild.textContent = " Écriture proposée"; e.querySelector("p").textContent = "Facture Papeteries Dumas, 12 nov. 2026."; dl.replaceChildren(...[["6064 · Fournitures", "Débit · 2 080,00 €"], ["44566 · TVA déductible", "Débit · 416,00 €"], ["401 · Papeteries Dumas", "Crédit · 2 496,00 €"]].map(([a, b]) => { const n = m.cloneNode(true); n.querySelector("dt").textContent = a; n.querySelector("dd").textContent = b; return n; })); e.querySelector("button").lastChild.textContent = "Valider l'écriture"; }, P);
+      await isole(p, P); await prend(p, "attend-ecriture-1", P); for (let k = 0; k < 3; k++) await place(p, "attend-e" + (k + 1), P + " dl>div", k, P); await place(p, "attend-e4", P + " button", 0, P);
+      await p.addStyleTag({ content: ".platform-passport dl>div *,.platform-passport button,.platform-passport button *{visibility:hidden!important}" }); await prend(p, "attend-ecriture-0", P);
+    };
+    const activite = async () => {
+      const p = await ouvre(nav, 8);
+      await p.evaluate(([s, L]) => { const o = document.querySelector(s), li = [...o.children], svg = li.map((e) => e.querySelector(".sb-timeline-dot").innerHTML); o.style.width = "360px"; li.slice(L.length).forEach((e) => e.remove()); L.forEach(([ico, fort, qui, sous], k) => { const e = li[k]; e.querySelector(".sb-timeline-dot").innerHTML = svg[ico]; e.querySelector("p").innerHTML = `<strong>${fort}</strong> par <span class="qui">${qui}</span>`; e.querySelector("small").textContent = sous; }); },
+        [J, [[5, "Facture lue", "Omega", "Achats · 9 h 10"], [3, "Commande rapprochée", "Omega", "Achats · 9 h 10"], [0, "Contrôle confirmé", "Adam", "Achats · 14 h 06"], [1, "Écriture préparée", "Omega", "Comptabilité · 14 h 06"], [1, "Écriture validée", "Adam", "Comptabilité · 14 h 09"]]]);
+      await isole(p, J); for (let k = 0; k < 5; k++) { await place(p, "attend-j" + (k + 1), J + ">li", k, J); await place(p, "attend-q" + (k + 1), J + " .qui", k, J); } await prend(p, "attend-activite", J);
+      await p.evaluate((s) => { document.querySelectorAll(s + " .qui")[2].style.visibility = "hidden"; }, J); await prend(p, "attend-activite-0", J);
+      await p.evaluate((s) => { const q = document.querySelectorAll(s + " .qui"); q[2].style.visibility = ""; q.forEach((e) => { e.style.display = "inline-block"; }); }, J); await p.addStyleTag({ content: ".sb-timeline *{visibility:hidden!important} .sb-timeline .qui{visibility:visible!important} .sb-timeline li:before{display:none!important}" });
+      await prend(p, "attend-qui-0", J + ">li:nth-child(3) .qui", J); await p.evaluate((s) => { document.querySelectorAll(s + " .qui")[2].textContent = "vous"; }, J); await prend(p, "attend-qui-1", J + ">li:nth-child(3) .qui", J);
+    };
+    await Promise.all([lecture(), ecriture(), activite()]);
   },
   /** La fenêtre du groupe : une société, une autre, puis toutes. */
   async groupe(nav) {
