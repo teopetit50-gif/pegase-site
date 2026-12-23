@@ -169,7 +169,7 @@
   font-size: 26px;
   line-height: 34px;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: normal;
   color: var(--r-texte);
 }
 @media (min-width: 640px) {

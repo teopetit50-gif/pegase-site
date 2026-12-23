@@ -31,13 +31,13 @@
 .p-location .HeroProductMock_workspace{display:flex;flex-shrink:0;align-items:center;gap:.35rem;padding:.15rem .3rem .35rem}
 .p-location .HeroProductMock_workspaceMark{display:grid;width:1.2rem;height:1.2rem;flex-shrink:0;place-items:center;border-radius:var(--r-xs);overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 0 0 .5px rgba(15,23,42,.04)}
 .p-location .HeroProductMock_workspaceMark img{width:100%;height:100%;-o-object-fit:contain;object-fit:contain;display:block}
-.p-location .HeroProductMock_workspaceName{overflow:hidden;flex:1;font-size:.68rem;font-weight:650;letter-spacing:-.02em;text-overflow:ellipsis;white-space:nowrap}
+.p-location .HeroProductMock_workspaceName{overflow:hidden;flex:1;font-size:.68rem;font-weight:650;letter-spacing:normal;text-overflow:ellipsis;white-space:nowrap}
 .p-location .HeroProductMock_workspaceChevron{color:var(--faint);font-size:.55rem}
 .p-location .HeroProductMock_nav{display:flex;min-height:0;flex:1;flex-direction:column;gap:.05rem;overflow-x:hidden;overflow-y:auto;padding-bottom:.2rem;scrollbar-width:none}
 .p-location .HeroProductMock_nav::-webkit-scrollbar{display:none}
 .p-location .HeroProductMock_quickActions{display:flex;min-height:1.55rem;align-items:center;gap:.32rem;margin-bottom:.15rem;border:1px solid var(--line);border-radius:var(--r-sm);padding:0 .38rem;background:var(--surface);color:var(--muted);font-size:.62rem;font-weight:500}
 .p-location .HeroProductMock_quickActions kbd{margin-left:auto;border:1px solid var(--line);border-radius:3px;padding:.05rem .22rem;color:var(--faint);font-family:var(--font-technical),ui-monospace,monospace;font-size:.5rem;font-weight:500}
-.p-location .HeroProductMock_agentNavItem,.p-location .HeroProductMock_navItem,.p-location .HeroProductMock_navSubItem{display:flex;min-height:1.45rem;align-items:center;gap:.32rem;border-radius:var(--r-sm);padding:0 .35rem;color:var(--muted);font-size:.64rem;font-weight:500;letter-spacing:-.01em;transition:background .22s ease,color .22s ease}
+.p-location .HeroProductMock_agentNavItem,.p-location .HeroProductMock_navItem,.p-location .HeroProductMock_navSubItem{display:flex;min-height:1.45rem;align-items:center;gap:.32rem;border-radius:var(--r-sm);padding:0 .35rem;color:var(--muted);font-size:.64rem;font-weight:500;letter-spacing:normal;transition:background .22s ease,color .22s ease}
 .p-location .HeroProductMock_navSubItem{min-height:1.35rem;padding-left:.55rem;font-size:.6rem;color:color-mix(in srgb,var(--muted) 92%,transparent)}
 .p-location .HeroProductMock_agentNavItem{min-height:1.35rem;padding-left:.45rem;font-size:.6rem}
 .p-location .HeroProductMock_navItemActive{background:var(--accent-soft);color:var(--accent-text);font-weight:600}
@@ -52,7 +52,7 @@
 .p-location .HeroProductMock_main{position:relative;display:flex;min-width:0;min-height:0;flex-direction:column;background:var(--surface);overflow:hidden}
 .p-location .HeroProductMock_toolbar{display:flex;min-height:1.65rem;flex-shrink:0;align-items:center;justify-content:space-between;gap:.4rem;border-bottom:1px solid var(--line);padding:0 .65rem}
 .p-location .HeroProductMock_toolbarLeft{display:flex;min-width:0;align-items:center;gap:.4rem}
-.p-location .HeroProductMock_pageTitle{overflow:hidden;font-size:.68rem;font-weight:600;letter-spacing:-.02em;text-overflow:ellipsis;white-space:nowrap}
+.p-location .HeroProductMock_pageTitle{overflow:hidden;font-size:.68rem;font-weight:600;letter-spacing:normal;text-overflow:ellipsis;white-space:nowrap}
 .p-location .HeroProductMock_star{color:var(--faint);font-size:.58rem}
 .p-location .HeroProductMock_toolbarRight{display:flex;align-items:center;gap:.25rem;color:var(--faint);font-size:.58rem}
 .p-location .HeroProductMock_agentsFlowFallback{width:100%;height:100%;min-height:220px;background:linear-gradient(180deg,var(--soft) 0,var(--surface) 100%)}
@@ -62,10 +62,10 @@
 .p-location .HeroProductMock_orgStats{display:grid;flex-shrink:0;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem;border-bottom:1px solid var(--line);padding:.4rem .55rem .35rem;background:rgba(255,255,255,.72)}
 .p-location .HeroProductMock_orgStat{display:flex;flex-direction:column;gap:.05rem;border:1px solid var(--line);border-radius:var(--r-sm);padding:.28rem .4rem;background:var(--surface);transition:border-color .55s cubic-bezier(.33,.08,.18,1),box-shadow .55s cubic-bezier(.33,.08,.18,1)}
 .p-location .HeroProductMock_orgStatHot{border-color:rgba(30,58,138,.28);box-shadow:0 0 0 2px rgba(233,237,255,.85)}
-.p-location .HeroProductMock_orgStat strong{font-size:.78rem;font-weight:700;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums;transition:color .25s ease}
+.p-location .HeroProductMock_orgStat strong{font-size:.78rem;font-weight:700;letter-spacing:normal;color:var(--ink);font-variant-numeric:tabular-nums;transition:color .25s ease}
 .p-location .HeroProductMock_orgStatHot strong{color:var(--accent-text)}
 .p-location .HeroProductMock_orgStat span{color:var(--faint);font-size:.52rem;font-weight:500;letter-spacing:.02em;text-transform:uppercase}
-.p-location .HeroProductMock_orgBanner{display:flex;flex-shrink:0;align-items:center;gap:.4rem;min-height:1.85rem;border-bottom:1px solid var(--line);padding:.32rem .65rem;background:linear-gradient(90deg,rgba(233,237,255,.95),rgba(255,255,255,.7));color:var(--accent-text);font-size:.62rem;font-weight:600;letter-spacing:-.01em}
+.p-location .HeroProductMock_orgBanner{display:flex;flex-shrink:0;align-items:center;gap:.4rem;min-height:1.85rem;border-bottom:1px solid var(--line);padding:.32rem .65rem;background:linear-gradient(90deg,rgba(233,237,255,.95),rgba(255,255,255,.7));color:var(--accent-text);font-size:.62rem;font-weight:600;letter-spacing:normal}
 .p-location .HeroProductMock_orgBannerText{display:inline-block}
 .p-location .HeroProductMock_orgBannerDot{width:.38rem;height:.38rem;flex-shrink:0;border-radius:999px;background:var(--green-text);box-shadow:0 0 0 3px rgba(11,159,110,.16);transition:background .5s cubic-bezier(.33,.08,.18,1),box-shadow .5s cubic-bezier(.33,.08,.18,1)}
 .p-location .HeroProductMock_orgBody{display:grid;flex:1;min-height:0;grid-template-columns:1fr minmax(12.5rem,13.5rem)}
@@ -87,9 +87,9 @@
 .p-location .HeroProductMock_rfNodeAvatar img{display:block;width:100%;height:100%;-o-object-fit:cover;object-fit:cover}
 .p-location .HeroProductMock_rfNodeAvatarCrown{box-shadow:0 0 0 1.5px var(--accent)}
 .p-location .HeroProductMock_rfNodeAvatarActive{box-shadow:0 0 0 2px rgba(30,58,138,.45)}
-.p-location .HeroProductMock_rfNodeName{font-size:.66rem;font-weight:650;letter-spacing:-.02em;color:var(--ink)}
-.p-location .HeroProductMock_rfNodeRole{color:var(--muted);font-size:.55rem;font-weight:500;letter-spacing:-.01em}
-.p-location .HeroProductMock_rfNodeTask{display:-webkit-box;min-height:1.3rem;margin-top:.1rem;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;color:var(--accent-text);font-size:.52rem;font-weight:600;letter-spacing:-.01em;line-height:1.25;transition:opacity .35s ease}
+.p-location .HeroProductMock_rfNodeName{font-size:.66rem;font-weight:650;letter-spacing:normal;color:var(--ink)}
+.p-location .HeroProductMock_rfNodeRole{color:var(--muted);font-size:.55rem;font-weight:500;letter-spacing:normal}
+.p-location .HeroProductMock_rfNodeTask{display:-webkit-box;min-height:1.3rem;margin-top:.1rem;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;color:var(--accent-text);font-size:.52rem;font-weight:600;letter-spacing:normal;line-height:1.25;transition:opacity .35s ease}
 .p-location .HeroProductMock_rfNodeTask[data-empty=true]{opacity:0}
 .p-location .HeroProductMock_rfNodeStatus{display:inline-flex;align-items:center;gap:.22rem;margin-top:.14rem;color:var(--faint);font-family:var(--font-technical),ui-monospace,monospace;font-size:.5rem;letter-spacing:.04em;text-transform:uppercase}
 .p-location .HeroProductMock_rfNodeStatusLive{color:var(--green-text)}
@@ -132,9 +132,9 @@
 .p-location .HeroProductMock_agentAvatar img{display:block;width:100%;height:100%;-o-object-fit:cover;object-fit:cover}
 .p-location .HeroProductMock_agentAvatarCrown{box-shadow:0 0 0 1.5px var(--accent)}
 .p-location .HeroProductMock_agentAvatarActive{box-shadow:0 0 0 2px rgba(30,58,138,.45)}
-.p-location .HeroProductMock_agentName{font-size:.66rem;font-weight:650;letter-spacing:-.02em}
-.p-location .HeroProductMock_agentRole{color:var(--muted);font-size:.55rem;font-weight:500;letter-spacing:-.01em}
-.p-location .HeroProductMock_agentTask{display:block;min-height:1.3rem;margin-top:.1rem;overflow:hidden;color:var(--accent-text);font-size:.52rem;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.p-location .HeroProductMock_agentName{font-size:.66rem;font-weight:650;letter-spacing:normal}
+.p-location .HeroProductMock_agentRole{color:var(--muted);font-size:.55rem;font-weight:500;letter-spacing:normal}
+.p-location .HeroProductMock_agentTask{display:block;min-height:1.3rem;margin-top:.1rem;overflow:hidden;color:var(--accent-text);font-size:.52rem;font-weight:600;letter-spacing:normal;line-height:1.25}
 .p-location .HeroProductMock_agentTaskInner{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .p-location .HeroProductMock_agentTask[data-empty=true]{opacity:0}
 .p-location .HeroProductMock_agentStatus{display:inline-flex;align-items:center;gap:.22rem;margin-top:.14rem;color:var(--faint);font-family:var(--font-technical),ui-monospace,monospace;font-size:.5rem;letter-spacing:.04em;text-transform:uppercase}
@@ -148,7 +148,7 @@
 .p-location .HeroProductMock_chat{position:relative;display:flex;flex:1;min-height:0;flex-direction:column;justify-content:space-between;padding:.65rem .9rem;background:radial-gradient(circle at 70% 18%,rgba(233,237,255,.45),transparent 42%),var(--surface)}
 .p-location .HeroProductMock_chatThread{display:flex;min-height:0;flex:1;flex-direction:column;justify-content:center;gap:.55rem;overflow:hidden;padding:.2rem .25rem .5rem}
 .p-location .HeroProductMock_chatThreadActive{justify-content:flex-start;padding-top:.35rem}
-.p-location .HeroProductMock_userBubble{align-self:flex-end;max-width:78%;border-radius:999px;padding:.42rem .75rem;background:var(--soft);color:var(--ink);font-size:.72rem;font-weight:500;letter-spacing:-.01em;line-height:1.35}
+.p-location .HeroProductMock_userBubble{align-self:flex-end;max-width:78%;border-radius:999px;padding:.42rem .75rem;background:var(--soft);color:var(--ink);font-size:.72rem;font-weight:500;letter-spacing:normal;line-height:1.35}
 .p-location .HeroProductMock_thinkingRow{display:flex;align-items:center;gap:.4rem;align-self:flex-start}
 .p-location .HeroProductMock_thinkingAvatar{display:grid;width:1.25rem;height:1.25rem;flex-shrink:0;place-items:center;overflow:hidden;border-radius:999px;background:var(--soft)}
 .p-location .HeroProductMock_thinkingAvatar img{display:block;width:100%;height:100%;-o-object-fit:contain;object-fit:contain}
@@ -161,17 +161,17 @@
 @keyframes location-HeroProductMock_thinkPulse{0%,80%,to{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-1px)}}
 .p-location .HeroProductMock_toolStack{display:flex;flex-direction:column;align-self:flex-start;gap:.28rem;max-width:92%}
 .p-location .HeroProductMock_toolStackInline{display:flex;flex-wrap:wrap;gap:.28rem}
-.p-location .HeroProductMock_toolChipSm,.p-location .HeroProductMock_toolChip{display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--line);border-radius:999px;padding:.22rem .48rem;background:var(--soft);color:var(--muted);font-size:.58rem;font-weight:550;letter-spacing:-.01em;white-space:nowrap}
+.p-location .HeroProductMock_toolChipSm,.p-location .HeroProductMock_toolChip{display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--line);border-radius:999px;padding:.22rem .48rem;background:var(--soft);color:var(--muted);font-size:.58rem;font-weight:550;letter-spacing:normal;white-space:nowrap}
 .p-location .HeroProductMock_toolChipSm{padding:.14rem .4rem;font-size:.54rem}
 .p-location .HeroProductMock_toolDotActive,.p-location .HeroProductMock_toolDotDone{width:.32rem;height:.32rem;flex-shrink:0;border-radius:999px;background:var(--green)}
 .p-location .HeroProductMock_toolDotActive{background:var(--accent);box-shadow:0 0 0 0 rgba(30,58,138,.35);animation:location-HeroProductMock_pulseDot 1.4s ease-out infinite}
 .p-location .HeroProductMock_agentReply{align-self:flex-start;max-width:92%;display:flex;flex-direction:column;gap:.42rem;border:1px solid var(--line);border-radius:12px;padding:.6rem .7rem .65rem;background:var(--surface);box-shadow:0 8px 20px rgba(17,24,39,.04)}
 .p-location .HeroProductMock_agentReplyHead{display:flex;align-items:center;gap:.4rem}
-.p-location .HeroProductMock_agentReplyHead strong{display:block;font-size:.68rem;font-weight:650;letter-spacing:-.02em}
+.p-location .HeroProductMock_agentReplyHead strong{display:block;font-size:.68rem;font-weight:650;letter-spacing:normal}
 .p-location .HeroProductMock_agentReplyHead small{display:block;color:var(--faint);font-size:.54rem;font-weight:500}
 .p-location .HeroProductMock_agentReplyAvatar{display:grid;width:1.25rem;height:1.25rem;overflow:hidden;border-radius:999px;background:var(--soft)}
 .p-location .HeroProductMock_agentReplyAvatar img{display:block;width:100%;height:100%;-o-object-fit:contain;object-fit:contain}
-.p-location .HeroProductMock_agentReplyLead{font-size:.7rem;font-weight:500;letter-spacing:-.015em;line-height:1.4;color:var(--ink)}
+.p-location .HeroProductMock_agentReplyLead{font-size:.7rem;font-weight:500;letter-spacing:normal;line-height:1.4;color:var(--ink)}
 .p-location .HeroProductMock_caret{display:inline-block;width:.08rem;height:.85em;margin-left:.08rem;vertical-align:-.08em;background:var(--accent);animation:location-HeroProductMock_caretBlink .9s step-end infinite}
 @keyframes location-HeroProductMock_caretBlink{0%,to{opacity:1}50%{opacity:0}}
 .p-location .HeroProductMock_planList{display:flex;flex-direction:column;gap:.28rem;margin:0;padding:0;list-style:none}
@@ -180,7 +180,7 @@
 .p-location .HeroProductMock_assignRow{display:flex;flex-wrap:wrap;gap:.28rem}
 .p-location .HeroProductMock_chip{display:inline-flex;align-items:center;gap:.25rem;border:1px solid var(--line);border-radius:999px;padding:.18rem .45rem;background:var(--soft);color:var(--ink);font-size:.58rem;font-weight:550}
 .p-location .HeroProductMock_chipLive{border-color:rgba(30,58,138,.22);background:var(--accent-soft);color:var(--accent-text)}
-.p-location .HeroProductMock_runPlan{align-self:flex-start;border:1px solid var(--accent);border-radius:var(--r-xs);padding:.28rem .55rem;background:var(--accent);color:#fff;font-size:.62rem;font-weight:600;letter-spacing:-.01em}
+.p-location .HeroProductMock_runPlan{align-self:flex-start;border:1px solid var(--accent);border-radius:var(--r-xs);padding:.28rem .55rem;background:var(--accent);color:#fff;font-size:.62rem;font-weight:600;letter-spacing:normal}
 .p-location .HeroProductMock_composer{display:flex;align-items:center;gap:.45rem;border:1px solid var(--line-2);border-radius:14px;padding:.55rem .65rem;background:var(--surface);box-shadow:0 4px 16px rgba(17,24,39,.04);transition:border-color .2s ease,box-shadow .2s ease}
 .p-location .HeroProductMock_composerTyping{border-color:rgba(30,58,138,.28);box-shadow:0 0 0 3px rgba(233,237,255,.85),0 4px 16px rgba(17,24,39,.04)}
 .p-location .HeroProductMock_composerText{flex:1;min-width:0;color:var(--faint);font-size:.7rem;font-weight:500;line-height:1.35}
@@ -205,9 +205,9 @@
 .p-location .HeroProductMock_avatar{display:grid;width:1.35rem;height:1.35rem;flex-shrink:0;place-items:center;overflow:hidden;border-radius:999px;background:#f3f4f6;color:#0b6b3a;font-size:.52rem;font-weight:700}
 .p-location .HeroProductMock_avatar img{display:block;width:100%;height:100%;-o-object-fit:cover;object-fit:cover}
 .p-location .HeroProductMock_companyCopy{display:flex;min-width:0;flex-direction:column;gap:.05rem}
-.p-location .HeroProductMock_companyCopy strong{overflow:hidden;font-size:.7rem;font-weight:650;letter-spacing:-.02em;text-overflow:ellipsis;white-space:nowrap}
+.p-location .HeroProductMock_companyCopy strong{overflow:hidden;font-size:.7rem;font-weight:650;letter-spacing:normal;text-overflow:ellipsis;white-space:nowrap}
 .p-location .HeroProductMock_companyCopy small{overflow:hidden;color:var(--muted);font-size:.58rem;text-overflow:ellipsis;white-space:nowrap}
-.p-location .HeroProductMock_stagePill{display:inline-flex;width:-moz-fit-content;width:fit-content;align-items:center;border-radius:999px;padding:.14rem .42rem;background:var(--soft);color:var(--muted);font-size:.58rem;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.p-location .HeroProductMock_stagePill{display:inline-flex;width:-moz-fit-content;width:fit-content;align-items:center;border-radius:999px;padding:.14rem .42rem;background:var(--soft);color:var(--muted);font-size:.58rem;font-weight:600;letter-spacing:normal;white-space:nowrap}
 .p-location .HeroProductMock_stagePillHot{background:var(--accent-soft);color:var(--accent-text)}
 .p-location .HeroProductMock_owner{display:inline-flex;align-items:center;gap:.25rem;color:var(--muted);font-size:.62rem;white-space:nowrap}
 .p-location .HeroProductMock_ownerDot{width:.35rem;height:.35rem;border-radius:999px;background:var(--accent)}
@@ -216,13 +216,13 @@
 .p-location .HeroProductMock_inbox{display:grid;flex:1;min-height:0;grid-template-columns:11.25rem 1fr;background:var(--surface)}
 .p-location .HeroProductMock_threadList{display:flex;min-height:0;flex-direction:column;border-right:1px solid var(--line);background:#fafafb;overflow:hidden}
 .p-location .HeroProductMock_threadListHead{display:flex;flex-shrink:0;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:.4rem .5rem}
-.p-location .HeroProductMock_threadListHead strong{font-size:.64rem;font-weight:650;letter-spacing:-.02em}
+.p-location .HeroProductMock_threadListHead strong{font-size:.64rem;font-weight:650;letter-spacing:normal}
 .p-location .HeroProductMock_threadListHead span{color:var(--faint);font-family:var(--font-technical),ui-monospace,monospace;font-size:.5rem;font-weight:500}
 .p-location .HeroProductMock_threadItem{display:flex;flex-direction:column;gap:.08rem;border-bottom:1px solid var(--line);padding:.38rem .5rem .36rem}
 .p-location .HeroProductMock_threadItemActive{background:var(--surface);box-shadow:inset 2px 0 0 var(--accent)}
 .p-location .HeroProductMock_threadItemUnread strong{font-weight:700}
 .p-location .HeroProductMock_threadItemTop{display:flex;align-items:center;justify-content:space-between;gap:.3rem}
-.p-location .HeroProductMock_threadItemTop strong{font-size:.62rem;font-weight:650;letter-spacing:-.02em}
+.p-location .HeroProductMock_threadItemTop strong{font-size:.62rem;font-weight:650;letter-spacing:normal}
 .p-location .HeroProductMock_threadItemTop span{color:var(--faint);font-size:.5rem}
 .p-location .HeroProductMock_threadPerson{color:var(--ink);font-size:.56rem;font-weight:550}
 .p-location .HeroProductMock_threadPreview{overflow:hidden;color:var(--muted);font-size:.54rem;text-overflow:ellipsis;white-space:nowrap}
@@ -232,7 +232,7 @@
 .p-location .HeroProductMock_sourceRow{display:flex;align-items:center;justify-content:space-between;gap:.4rem;font-size:.58rem;font-weight:550;color:var(--ink)}
 .p-location .HeroProductMock_sourceRow small{color:var(--faint);font-size:.5rem;font-weight:500}
 .p-location .HeroProductMock_personRow{display:flex;align-items:center;gap:.45rem}
-.p-location .HeroProductMock_personRow strong{font-size:.74rem;font-weight:650;letter-spacing:-.02em}
+.p-location .HeroProductMock_personRow strong{font-size:.74rem;font-weight:650;letter-spacing:normal}
 .p-location .HeroProductMock_personRow small{display:block;color:var(--muted);font-size:.58rem}
 .p-location .HeroProductMock_tag{display:inline-flex;margin-left:auto;align-items:center;border-radius:999px;padding:.14rem .42rem;font-size:.55rem;font-weight:650;letter-spacing:.02em;text-transform:uppercase}
 .p-location .HeroProductMock_tagAmber{background:var(--amber-soft);color:var(--amber-text)}

@@ -105,7 +105,7 @@
   font-size: 22px;
   font-weight: 400;
   line-height: 1.36;
-  letter-spacing: -0.03em;
+  letter-spacing: normal;
   text-wrap: pretty;
 }
 @media (min-width: 768px) {
@@ -137,7 +137,7 @@
   font-family: inherit;
   font-size: 12px;
   line-height: 1.2;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   text-transform: none;
   color: #777c76;
 }
@@ -150,7 +150,7 @@
   background: #fff;
   color: var(--ch-encre);
   font: 400 15px/20px var(--font-google-sans), Arial, sans-serif;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
 }
 .charte .rdv .rdv-champ::placeholder,
 .charte .rdv .rdv-menu-vide {
@@ -175,7 +175,7 @@
      activités tient en entier : « Autre », en dernier, n'était visible
      qu'en faisant défiler. Les longues listes (les jours) défilent encore. */
   max-height: min(580px, 70vh);
-  border-color: #e6e6e0;
+  border-color: #e4e4e7;
   border-radius: 10px;
   box-shadow: 0 3px 5px #2c342006, 0 20px 44px -26px #28362040;
 }

@@ -31,7 +31,7 @@ export function Conteneur({ children, large = false, className = "" }: { childre
 }
 
 /* la section standard du modèle : filet haut, fond #fafaf9, respiration 64 → 112 px */
-export const SECTION = "border-t border-[#e5e5e3] bg-[#fafaf9] py-16 sm:py-20 md:py-24 lg:py-28 scroll-mt-16 sm:scroll-mt-[72px]";
+export const SECTION = "border-t border-[#e5e5e3] bg-[#ffffff] py-16 sm:py-20 md:py-24 lg:py-28 scroll-mt-16 sm:scroll-mt-[72px]";
 
 export function Amorce({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <p className={`text-sm font-normal text-[#524f49] sm:text-base ${className}`}>{children}</p>;
@@ -65,7 +65,7 @@ export function Halo({ rayon = "0.5rem", sombre = false }: { rayon?: string; som
 
 export function Visuel({ children, arrondi = true }: { children: ReactNode; arrondi?: boolean }) {
   return (
-    <div className="pointer-events-none relative aspect-[4/3] select-none overflow-hidden rounded-md bg-[#f2f1f0]">
+    <div className="pointer-events-none relative aspect-[4/3] select-none overflow-hidden rounded-md bg-[#f4f4f5]">
       <Image alt="" fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover" src={FOND} />
       <div
         className={`pointer-events-none absolute inset-0 ${arrondi ? "rounded-md" : ""}`}
@@ -77,7 +77,7 @@ export function Visuel({ children, arrondi = true }: { children: ReactNode; arro
 }
 
 export function Pastille({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`grid h-9 w-9 shrink-0 place-items-center rounded-md bg-[#f2f1f0] text-[#0f0e0d] sm:h-10 sm:w-10 ${className}`}>{children}</div>;
+  return <div className={`grid h-9 w-9 shrink-0 place-items-center rounded-md bg-[#f4f4f5] text-[#0f0e0d] sm:h-10 sm:w-10 ${className}`}>{children}</div>;
 }
 
 export function Trait({ icone, titre, texte, premier = false }: { icone: ReactNode; titre: string; texte: string; premier?: boolean }) {
@@ -96,7 +96,7 @@ export function Trait({ icone, titre, texte, premier = false }: { icone: ReactNo
 export function Avatar({ de, className = "h-7 w-7 rounded-md" }: { de: string; className?: string }) {
   const omega = de === "Omega";
   return (
-    <div className={`inline-flex shrink-0 items-center justify-center overflow-hidden bg-[#f2f1f0] ${className}`}>
+    <div className={`inline-flex shrink-0 items-center justify-center overflow-hidden bg-[#f4f4f5] ${className}`}>
       {omega ? <Glyphe className="size-4 text-[#0f0e0d]" /> : <span className="text-[10px] font-medium text-[#524f49]">{de.slice(0, 2).toUpperCase()}</span>}
     </div>
   );
@@ -109,7 +109,7 @@ export type Message = { de: string; heure: string; texte: string; mention?: stri
    lignes ; ici la marge droite des messages (pr-9) les fait revenir avant le bord. */
 export function Fil({ titre, messages, icone }: { titre: string; messages: Message[]; icone: ReactNode }) {
   return (
-    <div className="grid h-full grid-rows-[auto_1fr] overflow-hidden rounded-tl-lg bg-[#fafaf9] shadow-sm ring-1 ring-white/60">
+    <div className="grid h-full grid-rows-[auto_1fr] overflow-hidden rounded-tl-lg bg-[#fafafa] shadow-sm ring-1 ring-white/60">
       <div className="flex items-center gap-1.5 border-b border-[#e5e5e3] px-3 py-2">
         {icone}
         <span className="text-[11px] font-medium text-[#0f0e0d] sm:text-xs md:text-sm">{titre}</span>

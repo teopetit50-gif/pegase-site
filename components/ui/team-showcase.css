@@ -136,7 +136,7 @@
   font-weight: 600;
   font-size: 17px;
   line-height: 1.15;
-  letter-spacing: -0.02em;
+  letter-spacing: normal;
   color: var(--o-muted-strong);
   transition: color 0.3s var(--ease-out-strong);
 }

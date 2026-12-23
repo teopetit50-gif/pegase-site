@@ -36,7 +36,7 @@
   padding: 4px;
   overflow-x: auto;
   border-radius: 12px;
-  background: #eeeee8;
+  background: #f4f4f5;
   scrollbar-width: none;
 }
 .charte .tf-page .pk-piste::-webkit-scrollbar {
@@ -51,7 +51,7 @@
   color: #6b6f69;
   font-size: 14px;
   font-weight: 450;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   white-space: nowrap;
   transition: color 0.2s ease;
 }
@@ -149,7 +149,7 @@
   color: #4c504b;
   font-size: 15px;
   line-height: 1.35;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
 }
 .charte .tf-page .pk-coche {
   display: grid;
@@ -198,7 +198,7 @@
 .charte .tf-page .pk-pack {
   color: var(--ch-gris);
   font-size: 14px;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
 }
 .charte .tf-page .pk-nom {
   margin-top: 4px;
@@ -206,14 +206,14 @@
   font-size: 24px;
   font-weight: 500;
   line-height: 1.2;
-  letter-spacing: -0.03em;
+  letter-spacing: normal;
 }
 .charte .tf-page .pk-texte {
   margin-top: 10px;
   color: #6b6f69;
   font-size: 15px;
   line-height: 1.5;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
 }
 .charte .tf-page .pk-prix {
   display: flex;
@@ -231,7 +231,7 @@
   font-size: 56px;
   font-weight: 500;
   line-height: 1;
-  letter-spacing: -0.05em;
+  letter-spacing: normal;
   white-space: nowrap;
 }
 .charte .tf-page .pk-prix-unite {
@@ -263,7 +263,7 @@
   color: var(--ch-encre-section);
   font-size: 14px;
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
 }
 .charte .tf-page .pk-detail svg,
 .charte .tf-page .pk-aide-lien svg {
@@ -290,5 +290,5 @@
 .charte .tf-page .pk-aide p {
   color: #6b6f69;
   font-size: 15px;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
 }

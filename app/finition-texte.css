@@ -1,0 +1,140 @@
+/* ══ FINITION DU TEXTE, RELEVÉE SUR VESENCE.COM — 23/12/2026 ══════════
+   Teo : « exacte », puis « la même finition sur tout le site, les tailles
+   de police aussi ». Relevé (style calculé, 390 / 768 / 1024 / 1440 / 1700) :
+     h1               Playfair 400   44 → 80 px (6vw)     1,02   −0,06 em
+     h2               Playfair 400   36 → 56 px (4,4vw)   1,06   −0,06 em
+     h2 d'appel       Playfair 400   40 → 76 px (5,6vw)   1,02   −0,06 em
+     h2 et h3 de carte Playfair 400  22 à 36 px           −0,02 / −0,06 em
+     h3               Neue Montreal  20 px                1,375  normal
+     chapô du h1      Neue Montreal  18 → 20 px           1,45   normal
+     texte            Neue Montreal  14 à 16 px           normal
+     menu 14 px, boutons 15 px, graisse 400, normal
+   Les couleurs, marges et maquettes de logiciel ne sont pas touchées.
+   `!important` : ces règles passent devant une quarantaine de feuilles de
+   pages. Les applications (racine `.v2`) ne sont pas concernées.
+   Pour annuler : retirer l'import dans app/layout.tsx.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── Titres : la lettre ─────────────────────────────────────────────── */
+:is(h1, h2, h3.vd-h2, h3.font-headline, h3.o-h4, h3.text-\[21px\], .ia-pile-texte h3, .ia-jour h3, .fo-programme-titre, .fo-etape h3, .fo-raisons h3, .fo-lecons-tete h3):not(.v2 *, .section-label, .text-small, .text-stone-500),
+:is(h1, h2, h3.vd-h2, h3.font-headline, h3.o-h4, h3.text-\[21px\], .ia-pile-texte h3, .ia-jour h3, .fo-programme-titre, .fo-etape h3, .fo-raisons h3, .fo-lecons-tete h3):not(.v2 *, .section-label, .text-small, .text-stone-500) * {
+  font-family: var(--font-omega-titre), "Playfair Display", Georgia, serif !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.06em !important;
+}
+:is(h1, h2):not(.v2 *) {
+  text-wrap: balance;
+}
+
+/* Teo, 23/12 au soir : « réduire un petit peu » : 12 % sous leur relevé
+   (70 / 49 / 66 px au lieu de 80 / 56 / 76). */
+/* ── Titres : la taille ─────────────────────────────────────────────── */
+h1:not(.v2 *, .sr-only) {
+  font-size: clamp(40px, 5.25vw, 70px) !important;
+  line-height: 1.02 !important;
+}
+h2:not(.v2 *, .sr-only, .section-label, .text-small, .text-stone-500, .ge-h2, .bc-titre, .r-h4, .leg-titre, .tf-prix-panneau *) {
+  font-size: clamp(32px, 3.85vw, 49px) !important;
+  line-height: 1.06 !important;
+}
+.ch-appel h2.ch-titre {
+  font-size: clamp(36px, 4.9vw, 66px) !important;
+  line-height: 1.02 !important;
+}
+/* le blog fixe sa graisse avec un sélecteur plus précis */
+.charte .ch-blog h2.bc-titre:not(.ch-titre) {
+  font-weight: 400 !important;
+  letter-spacing: -0.02em !important;
+}
+/* petits titres en serif : leur interlettrage est plus ouvert sous 26 px */
+:is(h2.ge-h2, h2.bc-titre, h2.r-h4, h2.leg-titre, .tf-prix-panneau h2):not(.v2 *),
+:is(h2.ge-h2, h2.bc-titre, h2.r-h4, h2.leg-titre, .tf-prix-panneau h2):not(.v2 *) * {
+  letter-spacing: -0.02em !important;
+}
+
+/* Titres en dégradé et masques : la découpe suit l'interligne, plus court que
+   les jambages de Playfair. On l'agrandit sans déplacer le texte. */
+:is(h1, h2, h3):not(.v2 *):is(.bg-clip-text, .vd-titre-degrade),
+:is(h1, h2, h3):not(.v2 *) .bg-clip-text {
+  padding-block: 0.2em !important;
+  margin-block: -0.2em !important;
+}
+.p-nivara :is(h1, h2) .overflow-hidden {
+  padding-bottom: 0.24em !important;
+  margin-bottom: -0.18em !important;
+}
+
+/* ── Petits titres (h3, h4) ─────────────────────────────────────────── */
+:is(h3, h4):not(.v2 *, .uppercase, .section-label, .vd-h2, .font-headline, .o-h4, .text-\[21px\], .ia-pile-texte *, .ia-jour *, .fo-etape *, .fo-raisons *, .fo-lecons-tete *) {
+  font-weight: 400 !important;
+  letter-spacing: normal !important;
+}
+:is(.ft-copy h3, .grp-accordeon h3, h3.scb-nom, .ia-tache h3, .ia-savoirs h3, .ia-signaux h3, .ch-carte-texte h3, .tf-texte h3, h3.ct-voie-titre, h3.o-h5, h3.vd-h3, .tf-roues-col h3, .fo-reflexe-pas h3, h3.ge-h2, h3.text-lg, h3.text-xl):not(.v2 *) {
+  font-size: 20px !important;
+  line-height: 1.375 !important;
+}
+
+/* ── Phrases ────────────────────────────────────────────────────────── */
+:is(p, li, blockquote):not(.v2 *) {
+  text-wrap: pretty;
+}
+/* on n'enlève que les resserrements : les étiquettes espacées restent */
+:is(.ch-chapo, .platform-lede, .cap-chapo, .vd-lead, .vd-small, .it-nom, .it-role, .frs-texte, .csy-role, .ch-section p:not([class]), .ch-section li:not([class]), .sx p:not([class])):not(.v2 *) {
+  letter-spacing: normal !important;
+}
+/* le chapô qui suit le titre de la page */
+:is(h1 + p, h1 + .ch-chapo, :has(> h1) + .ch-chapo, :has(> h1) + * > .ch-chapo, :has(> h1) + p.font-tight, .vd-lead):not(.v2 *, .uppercase, .inline-flex) {
+  font-size: clamp(18px, 1.2vw + 13px, 20px) !important;
+  line-height: 1.45 !important;
+  letter-spacing: normal !important;
+}
+
+/* ── Menu et boutons ────────────────────────────────────────────────── */
+a.font-tight:not(.v2 *),
+.ch-barre-rangee .omenu a {
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  letter-spacing: normal !important;
+}
+a:is(.ch-btn, .vd-cta, .o-btn, .scb-tout, .inline-flex.justify-center):not(.v2 *) {
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  letter-spacing: normal !important;
+}
+
+/* ── Le reste du texte (demande du 23/12 : « tous les textes ») ─────────
+   Les resserrements écrits en CSS ont été retirés des feuilles des pages ;
+   ceux posés en classes utilitaires le sont ici. Les étiquettes espacées
+   gardent leur espacement. */
+:is(.tracking-tight, .tracking-tighter, [class*="tracking-[-"]):not(h1, h2, h1 *, h2 *, .v2 *, .ch-barre-marque *, .sx-navbar *) {
+  letter-spacing: normal !important;
+}
+.charte [class*="vd-"]:not(h1, h2, h1 *, h2 *, .vd-chiffre, blockquote),
+.charte :is(th, td, button):not(.v2 *),
+:is(.smd, .p-accueil) :is(span, p):not(h1 *, h2 *, .v2 *, .tracking-wide, .tracking-wider, .tracking-widest, .uppercase, .cap-etiquette, .text-\[52px\], .text-\[52px\] *) {
+  letter-spacing: normal !important;
+}
+/* les phrases affichées en grand (30 px et plus) prennent la police des titres,
+   comme leurs phrases de 76 px */
+:is(.grp-survol-entree button, button.grp-survol-entree, .grp-carte, .tf-prix-mot strong, .tf-p-mot, .ia-carte-question, .fo-etapes-but, .gs-chiffre, .fs-valeur, .fs-compteur, .vd-chiffre, .cap-compte b, blockquote.mt-5, p.text-3xl, .text-\[52px\], .p-reprise .text-2xl.leading-relaxed, .p-reprise span.mx-1 > span, p.max-w-4xl.text-2xl, p.text-2xl.leading-relaxed.tracking-tight, .sm-citation__phrase, .cs-mesure__valeur):not(.v2 *),
+:is(.grp-survol-entree button, .grp-carte, .fs-compteur, .text-\[52px\]):not(.v2 *) :is(span, blockquote) {
+  font-family: var(--font-omega-titre), "Playfair Display", Georgia, serif !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.04em !important;
+}
+.cap-compte b { letter-spacing: normal !important; }
+/* boutons de formulaire et mots qui défilent : graisse normale, comme les liens */
+:is(button.ch-btn, .rdv-envoyer, .ct-envoyer):not(.v2 *) {
+  font-size: 15px !important;
+  font-weight: 400 !important;
+}
+:is(.logo-marquee span, .text-lg.font-semibold, .text-xl.font-semibold, li.whitespace-nowrap, .animate-marquee span):not(.v2 *) {
+  font-weight: 400 !important;
+}
+
+/* ── Fond blanc partout (Teo, 23/12/2026) ───────────────────────────────
+   Le crème #f5f5f2 est devenu blanc dans les feuilles ; ici, les trois pages
+   dont le fond gris venait d'une classe ou d'un modèle. */
+.p-reprise, .p-reprise .bg-\[\#f5f5f5\], .p-accueil.bg-neutral-100, div.resa:not(.dlg-panneau) {
+  background-color: #fff !important;
+}

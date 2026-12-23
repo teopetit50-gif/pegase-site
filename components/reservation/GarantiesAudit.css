@@ -126,7 +126,7 @@
   font-size: 17px;
   line-height: 24px;
   font-weight: 500;
-  letter-spacing: -0.005em;
+  letter-spacing: normal;
   color: var(--r-texte);
 }
 .resa .ga-texte {

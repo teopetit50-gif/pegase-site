@@ -20,16 +20,16 @@
   display: flex;
   flex-direction: column;
   padding: 10px;
-  border: 1px solid #e6e6e0;
+  border: 1px solid #e4e4e7;
   border-radius: 24px;
   background: #fff;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 24px 48px -32px rgba(0, 0, 0, 0.2);
 }
-.charte .tf-prix-panneau { padding: 24px; border: 1px solid #e9e9e4; border-radius: 16px; }
-.charte .tf-prix-panneau h2 { color: #121212; font-size: 24px; font-weight: 500; line-height: 1.2; letter-spacing: -0.03em; }
+.charte .tf-prix-panneau { padding: 24px; border: 1px solid #e8e8ea; border-radius: 16px; }
+.charte .tf-prix-panneau h2 { color: #121212; font-size: 24px; font-weight: 500; line-height: 1.2; letter-spacing: normal; }
 .charte .tf-prix-panneau h2 + p { margin-top: 6px; color: #5f625b; font-size: 16px; line-height: 1.45; text-wrap: pretty; }
 .charte .tf-prix-mot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 30px 0 24px; color: #5f625b; font-size: 16px; }
-.charte .tf-prix-mot strong { color: #121212; font-size: clamp(36px, 3.6vw, 48px); font-weight: 500; line-height: 1; letter-spacing: -0.045em; }
+.charte .tf-prix-mot strong { color: #121212; font-size: clamp(36px, 3.6vw, 48px); font-weight: 500; line-height: 1; letter-spacing: normal; }
 .charte .tf-prix-carte ul { display: grid; gap: 14px 20px; margin: 0; padding: 26px 24px 24px; list-style: none; }
 .charte .tf-prix-carte li { display: flex; align-items: center; gap: 12px; color: #202322; font-size: 16px; line-height: 1.3; }
 @media (min-width: 860px) {
@@ -48,14 +48,14 @@
 .charte .tf-roues {
   display: grid;
   overflow: hidden;
-  border: 1px solid #e6e6e0;
+  border: 1px solid #e4e4e7;
   border-radius: 20px;
   background: #fff;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
 }
 .charte .tf-roues-col { min-width: 0; padding: 20px 20px 32px; text-align: center; }
-.charte .tf-roues-col + .tf-roues-col { border-top: 1px solid #e6e6e0; }
-.charte .tf-roues-col h3 { margin-top: 24px; color: #121212; font-size: 19px; font-weight: 500; line-height: 1.3; letter-spacing: -0.02em; }
+.charte .tf-roues-col + .tf-roues-col { border-top: 1px solid #e4e4e7; }
+.charte .tf-roues-col h3 { margin-top: 24px; color: #121212; font-size: 19px; font-weight: 500; line-height: 1.3; letter-spacing: normal; }
 .charte .tf-roues-col p { max-width: 30ch; margin: 6px auto 0; color: #6b6e67; font-size: 16px; line-height: 1.45; text-wrap: pretty; }
 .charte .tf-roue {
   position: relative;
@@ -78,13 +78,13 @@
   width: min(calc(100% - 32px), 268px);
   height: 46px;
   padding: 0 14px 0 9px;
-  border: 1px solid #ecece8;
+  border: 1px solid #ececee;
   border-radius: 12px;
   background: #fff;
   color: #202322;
   font-size: 16px;
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   white-space: nowrap;
   opacity: calc(1 - var(--a) * 0.27);
   transform: translate(-50%, -50%) translateY(calc(var(--d) * 48px)) scale(calc(1 - var(--a) * 0.08));
@@ -93,7 +93,7 @@
 .charte .tf-roue-place[data-milieu="true"] { z-index: 1; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 14px 28px -16px rgba(0, 0, 0, 0.26); }
 @media (min-width: 860px) {
   .charte .tf-roues { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .charte .tf-roues-col + .tf-roues-col { border-top: 0; border-left: 1px solid #e6e6e0; }
+  .charte .tf-roues-col + .tf-roues-col { border-top: 0; border-left: 1px solid #e4e4e7; }
 }
 @media (max-width: 859.98px) {
   .charte .tf-roues-col { padding: 16px 12px 28px; }
@@ -112,7 +112,7 @@
 
 .charte .tf-point {
   border: 1px solid #dcdcda;
-  background: #f5f5f2;
+  background: #ffffff;
   color: #84877f;
   cursor: pointer;
   transition: background-color 0.28s, color 0.28s, border-color 0.28s;
@@ -196,7 +196,7 @@
   flex-direction: column;
   width: 100%;
   padding: 16px 16px 22px;
-  border: 1px solid #e6e6e0;
+  border: 1px solid #e4e4e7;
   border-radius: 18px;
   background: #fff;
   color: #121212;
@@ -215,18 +215,18 @@
 }
 /* du texte, ni fond ni pastille (Teo, 22/12) */
 .charte .tf-p-etiquette { position: absolute; top: 14px; left: 18px; font-size: 13px; line-height: 1.3; color: #6b6e67; }
-.charte .tf-p-nom { margin-top: 18px; font-size: 18px; line-height: 1.3; font-weight: 500; letter-spacing: -0.02em; }
+.charte .tf-p-nom { margin-top: 18px; font-size: 18px; line-height: 1.3; font-weight: 500; letter-spacing: normal; }
 .charte .tf-p-texte { margin-top: 6px; font-size: 14.5px; line-height: 1.5; color: #6b6e67; text-wrap: pretty; }
 
 /* les dessins */
 .charte .tf-d-fiche { align-self: end; margin: 0 14px; padding: 12px 14px 14px; border-radius: 10px 10px 0 0; background: #fff; box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.22); }
 .charte .tf-d-tete { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-bottom: 6px; font-size: 13.5px; font-weight: 500; }
 .charte .tf-d-tete span { font-size: 12px; font-weight: 400; color: #84877f; }
-.charte .tf-d-rang { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-top: 1px solid #ecece8; font-size: 13px; line-height: 1.35; white-space: nowrap; }
+.charte .tf-d-rang { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-top: 1px solid #ececee; font-size: 13px; line-height: 1.35; white-space: nowrap; }
 .charte .tf-d-rang--choix { justify-content: space-between; }
 .charte .tf-d-rang--choix:first-child { border-top: 0; }
 .charte .tf-d-case { display: grid; place-items: center; flex: none; width: 16px; height: 16px; border-radius: 5px; background: #121212; color: #fff; }
-.charte .tf-d-bascule { position: relative; flex: none; width: 26px; height: 16px; border-radius: 999px; background: #d9d9d3; }
+.charte .tf-d-bascule { position: relative; flex: none; width: 26px; height: 16px; border-radius: 999px; background: #d9d9dc; }
 .charte .tf-d-bascule::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; }
 .charte .tf-d-bascule[data-mis="true"] { background: #121212; }
 .charte .tf-d-bascule[data-mis="true"]::after { transform: translateX(10px); }
@@ -244,7 +244,7 @@
   align-content: end;
   gap: 14px;
   padding: 0 18px 22px;
-  background: repeating-linear-gradient(to right, transparent 0 calc(25% - 1px), #e2e2dc calc(25% - 1px) 25%) 18px 0 / calc(100% - 36px) 100% no-repeat;
+  background: repeating-linear-gradient(to right, transparent 0 calc(25% - 1px), #e4e4e7 calc(25% - 1px) 25%) 18px 0 / calc(100% - 36px) 100% no-repeat;
 }
 .charte .tf-d-duree { --part: 38%; display: grid; gap: 5px; margin-left: calc(var(--i) * 31%); width: var(--part); font-size: 12.5px; line-height: 1.2; white-space: nowrap; }
 .charte .tf-d-duree i { position: relative; height: 14px; border-radius: 999px; background: #d3d3cc; transform-origin: left; }
@@ -289,8 +289,8 @@
     cursor: default;
     transition: height 0.5s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.4s ease-out, border-color 0.4s ease-out;
   }
-  .charte .tf-p-place[data-levee="true"] .tf-p-carte { z-index: 2; border-color: #e6e6e0; }
-  .charte .tf-p-place[data-levee="false"] .tf-p-carte { height: 252px; background: #ebebe6; }
+  .charte .tf-p-place[data-levee="true"] .tf-p-carte { z-index: 2; border-color: #e4e4e7; }
+  .charte .tf-p-place[data-levee="false"] .tf-p-carte { height: 252px; background: #f0f0f1; }
 
   .charte .tf-p-mot {
     display: block;
@@ -299,7 +299,7 @@
     left: 20px;
     font-size: clamp(34px, 4.1cqw, 48px);
     line-height: 1;
-    letter-spacing: -0.045em;
+    letter-spacing: normal;
     color: rgba(18, 18, 18, 0.2);
     white-space: nowrap;
     transition: opacity 0.3s ease-out;
@@ -332,7 +332,7 @@
   .charte .tf-d-plat { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) calc(0.25s + var(--i) * 0.12s); }
   .charte .tf-d-duree i { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) calc(0.2s + var(--i) * 0.18s); }
   .charte [data-levee="false"] .tf-d-case, .charte [data-levee="false"] .tf-d-col i { transform: scale(0); transition-delay: 0s; }
-  .charte [data-levee="false"] .tf-d-bascule[data-mis="true"] { background: #d9d9d3; }
+  .charte [data-levee="false"] .tf-d-bascule[data-mis="true"] { background: #d9d9dc; }
   .charte [data-levee="false"] .tf-d-bascule[data-mis="true"]::after { transform: none; }
   .charte [data-levee="false"] .tf-d-plat, .charte [data-levee="false"] .tf-d-duree i { transform: scaleX(0); transition-delay: 0s; }
 }
@@ -350,9 +350,9 @@
 .charte .tf-q ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .charte .tf-q li {
   position: relative;
-  border: 1px solid #e9e9e4;
+  border: 1px solid #e8e8ea;
   border-radius: 16px;
-  background: #fafaf8;
+  background: #fafafa;
   transition: background-color 0.3s, box-shadow 0.4s;
 }
 .charte .tf-q li:hover { background: #fff; }
@@ -375,7 +375,7 @@
   font-size: 17px;
   font-weight: 500;
   line-height: 1.35;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   text-align: left;
   cursor: pointer;
 }
@@ -385,7 +385,7 @@
   flex: none;
   width: 32px;
   height: 32px;
-  border: 1px solid #e6e6e0;
+  border: 1px solid #e4e4e7;
   border-radius: 50%;
   background: #fff;
   color: #121212;
@@ -402,21 +402,21 @@
 .charte .tf-q aside {
   align-self: start;
   padding: 8px;
-  border: 1px solid #e6e6e0;
+  border: 1px solid #e4e4e7;
   border-radius: 22px;
   background: #fff;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 24px 48px -32px rgba(0, 0, 0, 0.2);
 }
 .charte .tf-q aside > div {
   padding: 26px 22px 22px;
-  border: 1px solid #e9e9e4;
+  border: 1px solid #e8e8ea;
   border-radius: 14px;
-  background: #f5f5f2;
+  background: #ffffff;
   color: #5f625b;
   font-size: 16px;
   line-height: 1.45;
 }
-.charte .tf-q-titre { margin-bottom: 8px; color: #121212; font-size: 22px; font-weight: 500; line-height: 1.2; letter-spacing: -0.03em; }
+.charte .tf-q-titre { margin-bottom: 8px; color: #121212; font-size: 22px; font-weight: 500; line-height: 1.2; letter-spacing: normal; }
 .charte .tf-q aside .ch-btn { margin-top: 56px; }
 @media (min-width: 1000px) {
   .charte .tf-q-corps { grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; }

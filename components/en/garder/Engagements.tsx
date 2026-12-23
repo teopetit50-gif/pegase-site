@@ -22,7 +22,7 @@ const ICONES = [BadgeCheck, Download, ArrowLeftRight, DatabaseBackup, Graduation
 
 export default function Engagements() {
   return (
-    <section id="engagements" data-monde="clair" className="scroll-mt-16 bg-[#fafaf9] py-16 sm:scroll-mt-[72px] sm:py-20 md:py-24 lg:py-28" aria-labelledby="engagements-titre">
+    <section id="engagements" data-monde="clair" className="scroll-mt-16 bg-[#ffffff] py-16 sm:scroll-mt-[72px] sm:py-20 md:py-24 lg:py-28" aria-labelledby="engagements-titre">
       <Conteneur>
         <header className="mb-10 flex flex-col gap-4 sm:mb-12 md:mb-16">
           <Amorce>{AMORCES.engagements}</Amorce>

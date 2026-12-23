@@ -4,9 +4,9 @@
 .charte .ch-legale { background: transparent; }
 .charte .ch-legale .leg-grille { max-width: 1120px; }
 .charte .ch-legale .leg-sommaire {
-  border-color: #e6e6e0;
+  border-color: #e4e4e7;
   border-radius: 12px;
-  background: #eeeee8;
+  background: #f4f4f5;
 }
 @media (min-width: 1024px) {
   .charte .ch-legale .leg-sommaire { top: 84px; }
@@ -15,7 +15,7 @@
   color: #202322;
   font-size: 22px;
   font-weight: 450;
-  letter-spacing: -0.03em;
+  letter-spacing: normal;
   scroll-margin-top: 84px;
 }
-.charte .ch-legale .leg-fiche { border-color: #e6e6e0; border-radius: 12px; }
+.charte .ch-legale .leg-fiche { border-color: #e4e4e7; border-radius: 12px; }

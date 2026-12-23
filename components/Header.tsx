@@ -224,7 +224,7 @@ function HeaderDuSite() {
       data-compact={compact}
       className={`ch-barre sticky top-0 z-50 ${googleSansAccueil.variable}`}
       style={{
-        backgroundColor: open ? "#ffffff" : "#f5f5f2",
+        backgroundColor: open ? "#ffffff" : "#ffffff",
         viewTransitionName: "site-header",
       }}
     >

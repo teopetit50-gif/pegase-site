@@ -39,7 +39,7 @@
   position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border: 1px solid #e6e6e0;
+  border: 1px solid #e4e4e7;
   border-radius: 16px;
   background: #fff;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 18px 40px -24px rgba(0, 0, 0, 0.18);
@@ -49,7 +49,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  background: #f6f6f1;
+  background: #fafafa;
   cursor: pointer;
 }
 /* Le grand bouton n'apparaît que si le film ne part pas seul. */
@@ -85,7 +85,7 @@
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
-.charte .fo-commande:hover { border-color: #c6c6c2; background: #fafaf8; }
+.charte .fo-commande:hover { border-color: #c6c6c2; background: #fafafa; }
 
 /* ─── les états, communs aux écrans montrés ────────────────────────────
    Du texte simple : gris tant que c'est à faire, noir quand c'est fait. Ni
@@ -145,7 +145,7 @@
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
-  letter-spacing: -0.04em;
+  letter-spacing: normal;
 }
 .charte .fo-facture-corps ul { margin: 0; padding: 0; list-style: none; }
 .charte .fo-facture-corps li { display: flex; justify-content: space-between; gap: 16px; }
@@ -217,7 +217,7 @@
 .charte .fo-journal ul { display: flex; flex: 1; flex-direction: column; margin: 0; padding: 0; list-style: none; }
 .charte .fo-journal li { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 12px; min-height: 72px; border-top: 1px solid #ebebe8; color: #6d7068; font-size: 14px; line-height: 1.4; }
 .charte .fo-journal li b { display: block; color: #202322; font-size: 15px; font-weight: 500; }
-.charte .fo-journal li[data-vif] { margin: 0 -10px; padding: 0 10px; border-top-color: transparent; border-radius: 12px; background: #f5f5f1; }
+.charte .fo-journal li[data-vif] { margin: 0 -10px; padding: 0 10px; border-top-color: transparent; border-radius: 12px; background: #f7f7f8; }
 .charte .fo-journal li[data-vif] + li { border-top-color: transparent; }
 
 .charte .fo-reflexe-pas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
@@ -228,7 +228,7 @@
 }
 .charte .fo-reflexe-pas li::before { content: ""; position: absolute; top: -1px; left: 0; width: 100%; height: 2px; background: #121212; transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--ch-ease); }
 .charte .fo-reflexe-pas li[data-actif]::before { transform: none; }
-.charte .fo-reflexe-pas h3 { font-size: 22px; font-weight: 450; line-height: 1.2; letter-spacing: -0.03em; }
+.charte .fo-reflexe-pas h3 { font-size: 22px; font-weight: 450; line-height: 1.2; letter-spacing: normal; }
 .charte .fo-reflexe-pas button { padding: 0; border: 0; background: none; color: #202322; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
 .charte .fo-reflexe-pas button::after { content: ""; position: absolute; inset: 0; }
 .charte .fo-reflexe-pas button:focus-visible { outline: 0; }
@@ -273,7 +273,7 @@
   font-size: clamp(26px, 2.8vw, 40px);
   font-weight: 450;
   line-height: 1.12;
-  letter-spacing: -0.04em;
+  letter-spacing: normal;
   text-wrap: balance;
 }
 .charte .fo-commande--coin { position: absolute; right: 12px; bottom: 12px; }
@@ -297,7 +297,7 @@
 }
 .charte .fo-modules > li::before { content: ""; position: absolute; top: 17px; left: 0; width: 3px; height: 30px; border-radius: 0 3px 3px 0; background: #121212; transform: scaleY(0); transition: transform 0.35s var(--ch-ease); }
 .charte .fo-modules > li[data-ouvert]::before { transform: none; }
-.charte .fo-modules h3 { font-size: 18px; font-weight: 500; letter-spacing: -0.02em; }
+.charte .fo-modules h3 { font-size: 18px; font-weight: 500; letter-spacing: normal; }
 .charte .fo-modules button { width: 100%; border: 0; background: none; color: #202322; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
 .charte .fo-modules h3 button { display: flex; align-items: center; gap: 14px; height: 64px; padding: 0 20px; }
 .charte .fo-modules h3 svg { margin-left: auto; color: #84877f; transition: transform 0.35s var(--ch-ease); }
@@ -310,9 +310,9 @@
 .charte .fo-module-pli p { margin: 0 20px; padding-bottom: 14px; border-bottom: 1px solid #ebebe8; color: #6d7068; font-size: 15px; line-height: 1.45; }
 .charte .fo-module-pli ul { display: grid; gap: 2px; margin: 0; padding: 8px 10px 10px; list-style: none; }
 .charte .fo-module-pli li button { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 10px; border-radius: 10px; font-size: 16px; line-height: 1.3; transition: background-color 0.2s ease; }
-.charte .fo-module-pli li button:hover { background: #f5f5f1; }
-.charte .fo-module-pli li button[aria-current] { background: #eeeee7; font-weight: 500; }
-.charte .fo-lecon-signe { display: grid; flex: none; place-items: center; width: 28px; height: 28px; padding-left: 1px; border-radius: 999px; background: #eeeee7; }
+.charte .fo-module-pli li button:hover { background: #f7f7f8; }
+.charte .fo-module-pli li button[aria-current] { background: #f4f4f5; font-weight: 500; }
+.charte .fo-lecon-signe { display: grid; flex: none; place-items: center; width: 28px; height: 28px; padding-left: 1px; border-radius: 999px; background: #f4f4f5; }
 .charte [aria-current] > .fo-lecon-signe { background: #121212; color: #fff; }
 .charte .fo-barres { display: flex; flex: none; align-items: flex-end; gap: 3px; height: 16px; margin-left: auto; }
 .charte .fo-barres i { width: 3px; height: 100%; border-radius: 2px; background: #121212; transform: scaleY(0.45); transform-origin: bottom; }
@@ -345,24 +345,24 @@
   color: #202322;
   font-size: 15px;
   line-height: 1.35;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   text-align: left;
 }
-.charte .fo-fen-tete { display: flex; align-items: center; gap: 11px; min-height: 62px; padding: 10px 18px; border-bottom: 1px solid #ebebe6; }
+.charte .fo-fen-tete { display: flex; align-items: center; gap: 11px; min-height: 62px; padding: 10px 18px; border-bottom: 1px solid #f0f0f1; }
 .charte .fo-fen-icone { display: grid; flex: none; place-items: center; width: 32px; height: 32px; border: 1px solid #e4e4de; border-radius: 9px; color: #4d5049; }
 .charte .fo-fen-titre { display: grid; min-width: 0; color: #6d7068; font-size: 14px; }
-.charte .fo-fen-titre b { color: #202322; font-size: 16px; font-weight: 500; letter-spacing: -0.02em; }
+.charte .fo-fen-titre b { color: #202322; font-size: 16px; font-weight: 500; letter-spacing: normal; }
 .charte .fo-fen-outils { display: inline-flex; flex: none; align-items: center; gap: 12px; margin-left: auto; }
 .charte .fo-avatar { flex: none; border-radius: 999px; }
 .charte .fo-identite { display: inline-flex; flex: none; align-items: center; gap: 9px; color: #6d7068; font-size: 13px; line-height: 1.25; white-space: nowrap; }
 .charte .fo-identite b { display: block; color: #202322; font-size: 14px; font-weight: 500; }
 .charte .fo-lignes { margin: 0; padding: 0 18px; list-style: none; }
 .charte .fo-lignes li { position: relative; display: flex; align-items: center; gap: 13px; min-height: 70px; padding: 9px 0; }
-.charte .fo-lignes li + li { border-top: 1px solid #ebebe6; }
+.charte .fo-lignes li + li { border-top: 1px solid #f0f0f1; }
 .charte .fo-ligne-texte { flex: 1; min-width: 0; color: #6d7068; font-size: 14px; }
-.charte .fo-ligne-texte b { display: block; color: #202322; font-size: 16px; font-weight: 450; letter-spacing: -0.02em; text-wrap: pretty; }
+.charte .fo-ligne-texte b { display: block; color: #202322; font-size: 16px; font-weight: 450; letter-spacing: normal; text-wrap: pretty; }
 .charte .fo-lignes--regles .fo-identite { width: 138px; }
-.charte .fo-fen-pied { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-top: 1px solid #ebebe6; background: #fafaf7; }
+.charte .fo-fen-pied { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-top: 1px solid #f0f0f1; background: #fafafa; }
 .charte .fo-lettre { display: grid; gap: 14px; padding: 18px; }
 .charte .fo-lettre > p:first-child { font-size: 16px; line-height: 1.5; text-wrap: pretty; }
 .charte .fo-piece { display: inline-flex; align-items: center; justify-self: start; gap: 9px; padding: 8px 12px; border: 1px solid #e4e4de; border-radius: 9px; font-size: 14px; }
@@ -375,7 +375,7 @@
 .charte .fo-vignette svg { position: absolute; top: 50%; left: 50%; box-sizing: content-box; padding: 7px 6px 7px 8px; border-radius: 999px; background: rgba(18, 18, 18, 0.84); color: #fff; transform: translate(-50%, -50%); }
 .charte .fo-nouveau { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 18px; }
 .charte .fo-nouveau .fo-vignette { grid-column: 1 / -1; width: 100%; }
-.charte .fo-nouveau b { font-size: 16px; font-weight: 500; line-height: 1.3; letter-spacing: -0.02em; }
+.charte .fo-nouveau b { font-size: 16px; font-weight: 500; line-height: 1.3; letter-spacing: normal; }
 /* Le curseur de l'accueil. */
 .charte .fo-pointeur { position: absolute; z-index: 2; display: flex; align-items: flex-start; }
 .charte .fo-pointeur svg { width: 20px; height: 20px; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2)); }
@@ -397,7 +397,7 @@
 .charte .fo-roue li:last-child { padding-bottom: 0; }
 /* Le trait entre deux numéros se remplit pendant que l'étape est montrée. */
 .charte .fo-roue li:not(:last-child)::before,
-.charte .fo-roue li:not(:last-child)::after { content: ""; position: absolute; top: 44px; bottom: 0; left: 21px; width: 2px; background: #dddcd4; }
+.charte .fo-roue li:not(:last-child)::after { content: ""; position: absolute; top: 44px; bottom: 0; left: 21px; width: 2px; background: #e4e4e7; }
 .charte .fo-roue li:not(:last-child)::after { background: #121212; transform: scaleY(0); transform-origin: top; }
 .charte .fo-roue li[data-passe]:not(:last-child)::after { transform: none; }
 .charte [data-marche] .fo-roue li[data-actif]:not(:last-child)::after { animation: fo-trait 5.2s linear both; }
@@ -425,7 +425,7 @@
   transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s 0.2s;
 }
 .charte .fo-etape[data-actif] { opacity: 1; visibility: visible; transform: none; transition: opacity 0.4s 0.15s ease, transform 0.5s 0.15s var(--ch-ease), visibility 0s 0.15s; }
-.charte .fo-etape h3 { color: var(--ch-encre-section); font-size: clamp(22px, 2vw, 28px); font-weight: 450; line-height: 1.15; letter-spacing: -0.03em; text-wrap: balance; }
+.charte .fo-etape h3 { color: var(--ch-encre-section); font-size: clamp(22px, 2vw, 28px); font-weight: 450; line-height: 1.15; letter-spacing: normal; text-wrap: balance; }
 .charte .fo-etape-texte p { margin-top: 10px; color: #6d7068; font-size: 17px; line-height: 1.45; }
 .charte .fo-etape-ecran {
   display: grid;
@@ -435,7 +435,7 @@
   padding: 32px clamp(16px, 2.6vw, 40px);
   border: 1px solid var(--ch-scene-bord);
   border-radius: 16px;
-  background: #ecebe5;
+  background: #f0f0f1;
 }
 .charte .fo-etape-ecran .fo-fen { max-width: 480px; }
 .charte .fo-etapes-but {
@@ -445,7 +445,7 @@
   font-size: clamp(22px, 2.2vw, 32px);
   font-weight: 450;
   line-height: 1.2;
-  letter-spacing: -0.035em;
+  letter-spacing: normal;
 }
 @media (min-width: 1280px) {
   .charte .fo-etapes-but { padding-left: var(--ch-retrait); }
@@ -471,10 +471,10 @@
 /* ─── 04 · les raisons : une grille à filets, un écran par case ─────── */
 .charte .fo-raisons { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
 .charte .fo-raisons > li { display: flex; flex-direction: column; grid-column: span 7; min-width: 0; padding: 40px clamp(24px, 3vw, 44px) 48px; }
-.charte .fo-raisons > li[data-fonce] { grid-column: span 5; background: #efeee9; }
+.charte .fo-raisons > li[data-fonce] { grid-column: span 5; background: #f4f4f5; }
 .charte .fo-raisons > li:nth-child(even) { border-left: 1px solid var(--ch-filet); }
 .charte .fo-raisons > li:nth-child(n + 3) { border-top: 1px solid var(--ch-filet); }
-.charte .fo-raisons h3 { max-width: 460px; color: var(--ch-encre-section); font-size: clamp(22px, 1.9vw, 27px); font-weight: 450; line-height: 1.18; letter-spacing: -0.03em; text-wrap: balance; }
+.charte .fo-raisons h3 { max-width: 460px; color: var(--ch-encre-section); font-size: clamp(22px, 1.9vw, 27px); font-weight: 450; line-height: 1.18; letter-spacing: normal; text-wrap: balance; }
 .charte .fo-raison-ecran { position: relative; margin-top: auto; padding-top: 36px; }
 @media (min-width: 1280px) {
   .charte .fo-raisons > li:nth-child(odd) { padding-left: var(--ch-retrait); }
@@ -482,10 +482,10 @@
 
 .charte .fo-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .charte .fo-table th { padding: 11px 10px; color: #6d7068; font-size: 13px; font-weight: 400; text-align: right; white-space: nowrap; }
-.charte .fo-table td { height: 46px; padding: 0 10px; border-top: 1px solid #ebebe6; font-size: 15px; text-align: right; white-space: nowrap; }
+.charte .fo-table td { height: 46px; padding: 0 10px; border-top: 1px solid #f0f0f1; font-size: 15px; text-align: right; white-space: nowrap; }
 .charte .fo-table :is(th, td):first-child { padding-left: 18px; text-align: left; }
 .charte .fo-table :is(th, td):last-child { padding-right: 18px; }
-.charte .fo-table tfoot td { background: #fafaf7; font-weight: 500; }
+.charte .fo-table tfoot td { background: #fafafa; font-weight: 500; }
 .charte .fo-table--situation :is(th, td):nth-child(2) { text-align: left; }
 .charte .fo-table--situation tbody td:nth-child(n + 3) { color: #6d7068; }
 .charte .fo-table--situation tbody td:last-child { color: #202322; }
@@ -498,22 +498,22 @@
 .charte .fo-raison-ecran--travail .fo-fen { margin-bottom: 34px; padding-bottom: 72px; }
 .charte .fo-appoint { position: absolute; right: 22px; bottom: 0; display: flex; align-items: center; gap: 14px; width: min(340px, calc(100% - 44px)); padding: 10px 18px 10px 10px; border: 1px solid #dfdfd8; border-radius: 13px; background: #fff; box-shadow: 0 2px 4px rgba(20, 20, 15, 0.05), 0 20px 34px -16px rgba(30, 28, 20, 0.34); color: #202322; }
 .charte .fo-appoint .fo-vignette { width: 128px; }
-.charte .fo-appoint > b { font-size: 16px; font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; }
+.charte .fo-appoint > b { font-size: 16px; font-weight: 500; line-height: 1.25; letter-spacing: normal; text-wrap: balance; }
 .charte .fo-appoint .fo-pointeur { top: 52px; left: 84px; }
 
 .charte .fo-mur { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; margin: 0; padding: 18px; list-style: none; }
-.charte .fo-mur li { display: grid; align-content: start; gap: 9px; font-size: 15px; line-height: 1.28; letter-spacing: -0.02em; text-wrap: pretty; }
+.charte .fo-mur li { display: grid; align-content: start; gap: 9px; font-size: 15px; line-height: 1.28; letter-spacing: normal; text-wrap: pretty; }
 .charte .fo-mur .fo-vignette { width: 100%; }
 
 .charte .fo-suivi-signe { display: grid; flex: none; place-items: center; width: 30px; height: 30px; border: 1px solid #dcdcd5; border-radius: 999px; }
 .charte .fo-suivi-signe[data-vue] { border-color: var(--omega-bleu); background: var(--omega-bleu); color: #fff; }
 .charte .fo-lignes--suivi li { min-height: 80px; }
-.charte .fo-lignes--suivi li[data-cours] { margin-inline: -18px; padding-inline: 18px; background: #f6f6f1; }
+.charte .fo-lignes--suivi li[data-cours] { margin-inline: -18px; padding-inline: 18px; background: #fafafa; }
 .charte .fo-lignes--suivi .fo-pointeur { top: 48px; left: 236px; }
 
-.charte .fo-ses-videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; border-top: 1px solid #ebebe6; list-style: none; }
-.charte .fo-ses-videos li { display: flex; align-items: center; gap: 12px; padding: 14px 18px; font-size: 15px; line-height: 1.28; letter-spacing: -0.02em; text-wrap: balance; }
-.charte .fo-ses-videos li + li { border-left: 1px solid #ebebe6; }
+.charte .fo-ses-videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; border-top: 1px solid #f0f0f1; list-style: none; }
+.charte .fo-ses-videos li { display: flex; align-items: center; gap: 12px; padding: 14px 18px; font-size: 15px; line-height: 1.28; letter-spacing: normal; text-wrap: balance; }
+.charte .fo-ses-videos li + li { border-left: 1px solid #f0f0f1; }
 
 @media (max-width: 1100px) {
   .charte .fo-raisons > li,
@@ -523,7 +523,7 @@
   .charte .fo-raisons h3 { max-width: 560px; }
   .charte .fo-raison-ecran { padding-top: 26px; }
   .charte .fo-raisons > li:nth-child(3) { background: none; }
-  .charte .fo-raisons > li:nth-child(4) { background: #efeee9; }
+  .charte .fo-raisons > li:nth-child(4) { background: #f4f4f5; }
 }
 @media (min-width: 761px) and (max-width: 1100px) {
   .charte .fo-mur { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -557,7 +557,7 @@
   .charte .fo-mur { gap: 16px 12px; padding: 14px; }
   .charte .fo-ses-videos { grid-template-columns: minmax(0, 1fr); }
   .charte .fo-ses-videos li { padding: 12px 14px; }
-  .charte .fo-ses-videos li + li { border-top: 1px solid #ebebe6; border-left: 0; }
+  .charte .fo-ses-videos li + li { border-top: 1px solid #f0f0f1; border-left: 0; }
 }
 
 /* ─── 05 · bientôt, la page Formation dans l'ERX ────────────────────────
@@ -574,7 +574,7 @@
   color: #6d7068;
   font: inherit;
   font-size: 17px;
-  letter-spacing: -0.02em;
+  letter-spacing: normal;
   text-align: left;
   cursor: pointer;
   transition: color 0.15s ease, border-color 0.15s ease;
@@ -592,12 +592,12 @@
 }
 .charte .fo-vues-cadre img { grid-area: 1 / 1; width: 100%; height: auto; opacity: 0; transition: opacity 0.2s ease; }
 .charte .fo-vues-cadre img[data-vue] { opacity: 1; }
-.charte .fo-vues-legende { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin-top: 18px; color: var(--ch-encre-section); font-size: 17px; line-height: 1.4; letter-spacing: -0.02em; }
-.charte .fo-vues-legende small { flex: none; color: #6d7068; font-size: 14px; letter-spacing: -0.01em; }
+.charte .fo-vues-legende { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin-top: 18px; color: var(--ch-encre-section); font-size: 17px; line-height: 1.4; letter-spacing: normal; }
+.charte .fo-vues-legende small { flex: none; color: #6d7068; font-size: 14px; letter-spacing: normal; }
 
 .charte .fo-lecons-tete { display: flex; align-items: baseline; justify-content: space-between; gap: 12px 32px; padding: 36px clamp(24px, 4vw, 64px) 32px; border-block: 1px solid var(--ch-filet); }
-.charte .fo-lecons-tete h3 { color: var(--ch-encre-section); font-size: clamp(22px, 1.9vw, 27px); font-weight: 450; line-height: 1.18; letter-spacing: -0.03em; }
-.charte .fo-lecons-tete p { color: var(--ch-gris); font-size: 16px; line-height: 1.45; letter-spacing: -0.01em; }
+.charte .fo-lecons-tete h3 { color: var(--ch-encre-section); font-size: clamp(22px, 1.9vw, 27px); font-weight: 450; line-height: 1.18; letter-spacing: normal; }
+.charte .fo-lecons-tete p { color: var(--ch-gris); font-size: 16px; line-height: 1.45; letter-spacing: normal; }
 .charte .fo-lecon { width: 100%; height: auto; aspect-ratio: 1888 / 1042; object-fit: cover; border: 1px solid var(--ch-scene-bord); border-radius: 12px; }
 @media (min-width: 1280px) {
   .charte .fo-lecons-tete { padding-left: var(--ch-retrait); }

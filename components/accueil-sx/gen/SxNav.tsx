@@ -15,7 +15,7 @@ import LienLangue from "@/components/LienLangue";
 export default function SxNav() {
   return (
     <div className={"sx-navbar-sticky"} data-compact={"false"}>
-      <nav data-gutter-guide={"bottom"} aria-label={"Navigation principale"} className={"sx-navbar relative z-30 flex h-[64px] w-full shrink-0 items-center justify-between border-b border-solid border-[#dcdcda] bg-[#f5f5f2] px-[32px] ipad:px-[48px] desktop-sm:px-[74.5px]"}>
+      <nav data-gutter-guide={"bottom"} aria-label={"Navigation principale"} className={"sx-navbar relative z-30 flex h-[64px] w-full shrink-0 items-center justify-between border-b border-solid border-[#dcdcda] bg-[#ffffff] px-[32px] ipad:px-[48px] desktop-sm:px-[74.5px]"}>
         <Link href={"/"} aria-label={"Accueil Omega"} className={"flex cursor-pointer items-center gap-[8px] transition-[opacity,transform] duration-200 ease-out [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#121212] [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-70"}>
           <img src={"/logo-pegase.png"} alt={""} aria-hidden={"true"} className={"block size-[17px] max-w-none"} />
           <span className={"font-sans text-[20px] leading-[25.5px] font-semibold tracking-[-0.4px] whitespace-nowrap text-[#121212]"}>

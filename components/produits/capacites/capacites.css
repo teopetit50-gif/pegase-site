@@ -41,7 +41,7 @@
   margin-top: 14px;
   font-size: clamp(26px, 3.4vw, 40px);
   line-height: 1.12;
-  letter-spacing: -0.02em;
+  letter-spacing: normal;
   font-weight: 500;
   max-width: 22ch;
 }
@@ -67,7 +67,7 @@
 .cap-compte b {
   font-size: 30px;
   font-weight: 500;
-  letter-spacing: -0.02em;
+  letter-spacing: normal;
   font-variant-numeric: tabular-nums;
 }
 
@@ -131,7 +131,7 @@
 .cap-famille-nom {
   font-size: 14px;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   flex: 1 1 auto;
 }
 
@@ -343,7 +343,7 @@
   font-size: 16px;
   line-height: 23px;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
 }
 
 .cap-carte p {
@@ -421,7 +421,7 @@
     font-size: 13px;
     line-height: 20px;
     font-weight: 500;
-    letter-spacing: -0.01em;
+    letter-spacing: normal;
     color: #3d3d3d;
     cursor: pointer;
     transition:

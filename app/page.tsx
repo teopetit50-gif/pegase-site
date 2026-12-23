@@ -59,7 +59,7 @@ export default function Home() {
        police Google Sans. `flex flex-col min-h-full` reprend le <body> de
        la référence, dont l'enveloppe et le pied sont les deux enfants. */
     <div className={`sx flex min-h-full flex-col ${googleSansAccueil.variable}`}>
-      <div className="relative isolate bg-[#f5f5f2]">
+      <div className="relative isolate bg-[#ffffff]">
         <SxNav />
         <SxFilets />
         <SxHero />

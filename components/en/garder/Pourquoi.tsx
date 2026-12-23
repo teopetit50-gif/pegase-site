@@ -61,14 +61,14 @@ export default function Pourquoi() {
           </Carte>
           <Carte titre={c2.titre} texte={c2.texte}>
             <Fenetre>
-              <div className="grid h-full grid-rows-[auto_1fr] overflow-hidden rounded-tl-lg bg-[#fafaf9] shadow-sm ring-1 ring-white/60">
+              <div className="grid h-full grid-rows-[auto_1fr] overflow-hidden rounded-tl-lg bg-[#fafafa] shadow-sm ring-1 ring-white/60">
                 <div className="flex items-center justify-between gap-2 border-b border-[#e5e5e3] px-3 py-2">
                   <h4 className="text-[11px] font-medium text-[#0f0e0d] sm:text-xs md:text-sm">{REPRISE.titre}</h4>
                 </div>
                 <div className="flex flex-col">
                   {REPRISE.lignes.map((l, i) => (
                     <div key={l.quoi} className={`mx-3 flex items-center gap-3 p-3 ${i < REPRISE.lignes.length - 1 ? "border-b border-[#e5e5e3]" : ""}`}>
-                      <div className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#f2f1f0] text-[#0f0e0d]">
+                      <div className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#f4f4f5] text-[#0f0e0d]">
                         <DatabaseBackup className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
                       </div>
                       <div className="flex min-w-0 flex-col">

@@ -31,13 +31,13 @@ export default function Rapport() {
     <section id="audit-dossier" data-monde="clair" className={SECTION} aria-labelledby="rapport-de-coherence">
       <Conteneur>
         <div className="grid grid-cols-12 gap-8 lg:gap-12">
-          <div className="@container relative order-last col-span-12 aspect-square min-h-0 select-none overflow-hidden rounded-md bg-[#f2f1f0] md:order-none md:col-span-7 md:aspect-auto md:h-full md:min-h-[520px] lg:min-h-[600px]">
+          <div className="@container relative order-last col-span-12 aspect-square min-h-0 select-none overflow-hidden rounded-md bg-[#f4f4f5] md:order-none md:col-span-7 md:aspect-auto md:h-full md:min-h-[520px] lg:min-h-[600px]">
             <Image alt="" fill sizes="(max-width: 768px) 100vw, 58vw" className="object-cover" src={FOND} />
             <div className="absolute inset-0 flex items-center justify-center p-6 sm:p-8 lg:p-10">
               <div className="flex w-full max-w-[24rem] flex-col gap-4 @[400px]:gap-5 max-md:w-[24rem] max-md:max-w-none max-md:shrink-0 max-md:origin-center max-md:scale-[min(1.2,calc((100cqw-2*2rem)/24rem))]">
                 <div className="relative">
-                  <div className="relative isolate overflow-visible rounded-lg bg-[#fafaf9] shadow-sm ring-1 ring-black/[0.06]">
-                    <div className="absolute left-1/2 top-0 z-[100] grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[#fafaf9] p-[3px] md:h-20 md:w-20">
+                  <div className="relative isolate overflow-visible rounded-lg bg-[#fafafa] shadow-sm ring-1 ring-black/[0.06]">
+                    <div className="absolute left-1/2 top-0 z-[100] grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[#fafafa] p-[3px] md:h-20 md:w-20">
                       <span className="grid h-full w-full place-items-center rounded-full text-[#0f0e0d]">
                         <Glyphe className="size-7 md:size-12" />
                       </span>
@@ -55,7 +55,7 @@ export default function Rapport() {
                       <div className="text-[13px] text-[#0f0e0d]">{RAPPORT.sources}</div>
                       <div className="flex flex-1 items-center gap-1.5">
                         {SOURCES.map((Icone, i) => (
-                          <span key={i} className="inline-grid h-5 w-5 place-items-center rounded-full bg-[#f2f1f0] text-[#0f0e0d]">
+                          <span key={i} className="inline-grid h-5 w-5 place-items-center rounded-full bg-[#f4f4f5] text-[#0f0e0d]">
                             <Icone className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
                           </span>
                         ))}
@@ -69,8 +69,8 @@ export default function Rapport() {
                   <MoveUp className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
                 </div>
                 <div className="relative">
-                  <div className="relative flex items-start gap-3 rounded-lg bg-[#fafaf9] p-4 shadow-sm ring-1 ring-black/[0.06]">
-                    <div className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-[#f2f1f0] text-[#0f0e0d]">
+                  <div className="relative flex items-start gap-3 rounded-lg bg-[#fafafa] p-4 shadow-sm ring-1 ring-black/[0.06]">
+                    <div className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-[#f4f4f5] text-[#0f0e0d]">
                       <ScrollText className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                     </div>
                     <div className="flex min-w-0 flex-col gap-0.5">

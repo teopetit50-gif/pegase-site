@@ -74,7 +74,7 @@ export default function SxClients() {
               <span className={"is-marula"}>
                 <svg viewBox={"0 0 24 24"} aria-hidden={"true"}>
                   <circle cx={"12"} cy={"12"} r={"11"} fill={"currentColor"} />
-                  <path d={"M7.5 16.5c0-5 3.4-8.6 9.5-9 0 6-3.6 9.4-9.5 9Z"} fill={"#f5f5f2"} />
+                  <path d={"M7.5 16.5c0-5 3.4-8.6 9.5-9 0 6-3.6 9.4-9.5 9Z"} fill={"#ffffff"} />
                 </svg>
                 <b>
                   {"BANKING"}

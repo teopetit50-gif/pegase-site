@@ -68,7 +68,7 @@
   width: min(100%, 720px);
   padding: 26px 28px 0;
   overflow: hidden;
-  border: 1px solid #e6e6e0;
+  border: 1px solid #e4e4e7;
   border-radius: 16px;
   background: #fff;
   box-shadow: 0 1px 2px rgba(6, 32, 92, 0.06), 0 24px 56px -24px rgba(6, 40, 130, 0.4);
@@ -80,7 +80,7 @@
   align-items: center;
   gap: 14px;
   padding: 16px 0;
-  border-top: 1px solid #ecece8;
+  border-top: 1px solid #ececee;
 }
 .charte .cy-avatar {
   display: grid;
@@ -88,7 +88,7 @@
   width: 40px;
   height: 40px;
   border-radius: 999px;
-  background: #eeeee8;
+  background: #f4f4f5;
   color: #202322;
   font-size: 15px;
   font-weight: 500;
@@ -103,7 +103,7 @@
   font-size: 16px;
   font-weight: 500;
   line-height: 1.3;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
 }
 .charte .cy-acces-qui small,
 .charte .cy-acces-droits { color: #6f726b; font-size: 14px; line-height: 1.35; }
@@ -149,8 +149,8 @@
   gap: 4px 14px;
   margin: 0 -28px;
   padding: 14px 28px;
-  border-top: 1px solid #ecece8;
-  background: #fafaf8;
+  border-top: 1px solid #ececee;
+  background: #fafafa;
   color: #202322;
   font-size: 14px;
   line-height: 1.4;
@@ -208,7 +208,7 @@
   line-height: 1.3;
   white-space: pre;
 }
-.charte .cy-mini--liste li + li { border-top: 1px solid #ecece8; }
+.charte .cy-mini--liste li + li { border-top: 1px solid #ececee; }
 .charte .cy-mini--liste svg { color: var(--cy-vert); }
 .charte .cy-mini--liste li.is-ferme,
 .charte .cy-mini--liste li.is-ferme svg { color: #6f726b; }
@@ -231,7 +231,7 @@
   font-size: 20px;
   font-weight: 450;
   line-height: 1.25;
-  letter-spacing: -0.03em;
+  letter-spacing: normal;
 }
 .charte .cy-connexion h3 + p {
   max-width: 260px;
@@ -312,7 +312,7 @@
   font-size: 20px;
   font-weight: 450;
   line-height: 1.25;
-  letter-spacing: -0.03em;
+  letter-spacing: normal;
 }
 .charte .cy-couches-texte button span {
   display: block;
@@ -344,9 +344,9 @@
   color: #202322;
   font-size: 22px;
   font-weight: 450;
-  letter-spacing: -0.03em;
+  letter-spacing: normal;
 }
-.charte .cy-piece dl { margin-top: 18px; padding-top: 14px; border-top: 1px solid #ecece8; }
+.charte .cy-piece dl { margin-top: 18px; padding-top: 14px; border-top: 1px solid #ececee; }
 .charte .cy-piece dt { color: #6f726b; font-size: 13px; }
 .charte .cy-piece dd { margin-top: 4px; color: #202322; font-size: 16px; font-variant-numeric: tabular-nums; }
 .charte .cy-piece b { font-weight: 600; }
@@ -375,7 +375,7 @@
   padding: 18px 24px;
   border-radius: 14px;
   background: #202322;
-  color: #f5f5f2;
+  color: #ffffff;
 }
 .charte .cy-rib-cadenas {
   display: grid;
@@ -386,7 +386,7 @@
   border-radius: 10px;
   background: var(--cy-orange);
 }
-.charte .cy-rib-verdict strong { display: block; font-size: 17px; font-weight: 500; letter-spacing: -0.01em; }
+.charte .cy-rib-verdict strong { display: block; font-size: 17px; font-weight: 500; letter-spacing: normal; }
 .charte .cy-rib-verdict strong > span { white-space: nowrap; }
 .charte .cy-rib-verdict p > span { display: block; margin-top: 2px; color: #c3c5be; font-size: 15px; line-height: 1.4; }
 .charte .cy-conseil { max-width: 680px; margin-top: 24px; color: #6f726b; font-size: 16px; line-height: 1.5; }
@@ -421,7 +421,7 @@
   .charte .cy-ecrit li { padding-left: max(clamp(24px, 4vw, 64px), var(--ch-retrait)); }
 }
 .charte .cy-ecrit li + li { border-top: 1px solid var(--ch-filet); }
-.charte .cy-ecrit h3 { color: #202322; font-size: 22px; font-weight: 450; line-height: 1.25; letter-spacing: -0.03em; }
+.charte .cy-ecrit h3 { color: #202322; font-size: 22px; font-weight: 450; line-height: 1.25; letter-spacing: normal; }
 .charte .cy-ecrit p { max-width: 560px; color: #6f726b; font-size: 16px; line-height: 1.5; }
 .charte .cy-ecrit .ch-lien { white-space: nowrap; }
 .charte .cy-ecrit .ch-lien span,

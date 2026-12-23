@@ -28,7 +28,7 @@ export default function Situations() {
         </header>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3 lg:gap-10">
           {SITUATIONS.cartes.map((c) => (
-            <article key={c.titre} className="group relative overflow-hidden rounded-lg bg-[#f2f1f0]">
+            <article key={c.titre} className="group relative overflow-hidden rounded-lg bg-[#f4f4f5]">
               <div className="relative aspect-[3/4] w-full">
                 <Image alt={c.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover" src={c.photo} />
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />

@@ -145,7 +145,7 @@
   font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   font-size: 26px;
   font-weight: 600;
-  letter-spacing: -0.03em;
+  letter-spacing: normal;
   line-height: 1.2;
   color: var(--o-text);
 }

@@ -36,7 +36,7 @@ function Etapes() {
   }, [n]);
   return (
     <div className="relative">
-      <div className="pointer-events-none relative isolate grid grid-rows-[auto_1fr] overflow-visible rounded-lg bg-[#fafaf9] shadow-sm">
+      <div className="pointer-events-none relative isolate grid grid-rows-[auto_1fr] overflow-visible rounded-lg bg-[#fafafa] shadow-sm">
         <div className="flex items-center justify-between gap-3 px-6 py-4">
           <h4 className="text-sm font-medium leading-[1.2] text-[#0f0e0d]">{PLAN.titre}</h4>
         </div>
@@ -51,7 +51,7 @@ function Etapes() {
               return (
                 <div key={e.titre} className="relative flex w-full flex-row items-center gap-3 px-6" style={{ height: "4.5rem", opacity: opacite, transition: "opacity 0.7s cubic-bezier(0.77,0,0.175,1)" }}>
                   <div className="relative">
-                    <div className={`grid h-10 w-10 shrink-0 place-items-center rounded-md transition-colors duration-500 ${i === actif ? "bg-[#0f0e0d] text-[#fafaf9]" : "bg-[#f2f1f0] text-[#0f0e0d]"}`}>
+                    <div className={`grid h-10 w-10 shrink-0 place-items-center rounded-md transition-colors duration-500 ${i === actif ? "bg-[#0f0e0d] text-[#fafafa]" : "bg-[#f4f4f5] text-[#0f0e0d]"}`}>
                       <Icone className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                     </div>
                     {dernier ? null : <span aria-hidden="true" className="absolute left-1/2 top-full h-[calc(4.5rem-2.5rem)] w-px -translate-x-1/2 bg-[#e5e5e3]" />}
@@ -99,14 +99,14 @@ export default function Plan() {
               })}
             </div>
           </div>
-          <div className="order-last aspect-square w-full overflow-hidden rounded-md bg-[#f2f1f0] md:order-none md:col-span-7 md:aspect-auto md:min-h-[600px]">
+          <div className="order-last aspect-square w-full overflow-hidden rounded-md bg-[#f4f4f5] md:order-none md:col-span-7 md:aspect-auto md:min-h-[600px]">
             <div className="relative flex h-full w-full select-none flex-col justify-center gap-6 overflow-hidden px-6 py-12 sm:px-10 sm:py-16 md:gap-8 md:px-16 md:py-24 lg:px-24">
               <Image alt="" fill sizes="(max-width: 768px) 100vw, 58vw" className="object-cover" src={FOND} />
               <div className="relative z-10 mx-auto flex w-full max-w-[28rem] flex-col gap-6">
                 <div className="relative">
-                  <div className="pointer-events-none relative flex items-center gap-3 rounded-full bg-[#fafaf9] py-2 pl-5 pr-2 shadow-sm">
+                  <div className="pointer-events-none relative flex items-center gap-3 rounded-full bg-[#fafafa] py-2 pl-5 pr-2 shadow-sm">
                     <p className="min-w-0 flex-1 truncate text-sm text-[#0f0e0d]">{PLAN.demande}</p>
-                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0f0e0d] text-[#fafaf9]">
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0f0e0d] text-[#fafafa]">
                       <ArrowUp className="h-4 w-4" aria-hidden="true" />
                     </span>
                   </div>

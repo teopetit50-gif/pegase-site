@@ -12,26 +12,26 @@
   font-weight: 450;
   font-size: clamp(30px, 3.6vw, 48px);
   line-height: 1.16;
-  letter-spacing: -0.045em;
+  letter-spacing: normal;
   color: #202322;
 }
 .charte .ch-blog h2:not(.ch-titre),
 .charte .ch-blog h3:not(.ch-titre) {
   font-weight: 450 !important;
-  letter-spacing: -0.03em !important;
+  letter-spacing: normal !important;
 }
 
 /* la grille d'articles : cartes à rayon 12, titres en 450 */
 .charte .ch-blog .bc-carte { border-radius: 12px; }
 .charte .ch-blog .bc-photo { border-radius: 12px; }
-.charte .ch-blog .bc-titre { font-weight: 450; letter-spacing: -0.03em; }
+.charte .ch-blog .bc-titre { font-weight: 450; letter-spacing: normal; }
 
 /* l'article : la pastille de catégorie et la couverture de l'accueil */
 .charte .ch-blog .b-tag-plate {
   padding: 5px 10px;
-  border: 1px solid #dddcd4;
+  border: 1px solid #e4e4e7;
   border-radius: 5px;
-  background: #eeeee7;
+  background: #f4f4f5;
   color: #202322;
   font-size: 12px;
 }

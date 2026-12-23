@@ -189,7 +189,7 @@
   font-size: 22px;
   font-weight: 450;
   line-height: 1.25;
-  letter-spacing: -0.03em;
+  letter-spacing: normal;
 }
 .charte .of-page .of-argument__puce svg {
   display: block;
@@ -201,7 +201,7 @@
   color: var(--ch-gris);
   font-size: 15px;
   line-height: 1.45;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
 }
 
 /* ─── 4 · le sur-mesure : le rouge dans son cadre, l'énoncé à côté ──── */
@@ -337,14 +337,14 @@
   font-size: 22px;
   font-weight: 450;
   line-height: 1.25;
-  letter-spacing: -0.03em;
+  letter-spacing: normal;
 }
 .charte .of-page .of-scinde__sous {
   margin-top: 8px;
   color: var(--ch-encre-section);
   font-size: 16px;
   line-height: 1.5;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
 }
 .charte .of-page .of-scinde__corps {
   max-width: 460px;
@@ -352,7 +352,7 @@
   color: var(--ch-gris);
   font-size: 15px;
   line-height: 1.55;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
 }
 
 /* ─── 5b · le schéma du cycle, puis ses quatre temps ───────────────── */
@@ -442,7 +442,7 @@
   height: 32px;
   place-items: center;
   margin-top: 20px;
-  border: 1px solid #e3e3dd;
+  border: 1px solid #e4e4e7;
   border-radius: 9px;
   background: var(--ch-scene);
   color: var(--ch-encre-section);
@@ -453,7 +453,7 @@
   font-size: 19px;
   font-weight: 450;
   line-height: 1.3;
-  letter-spacing: -0.02em;
+  letter-spacing: normal;
 }
 .charte .of-page .of-entree p {
   max-width: 300px;
@@ -461,7 +461,7 @@
   color: var(--ch-gris);
   font-size: 15px;
   line-height: 1.45;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
 }
 
 /* ─── 5c et 5c bis · les fiches du catalogue ───────────────────────── */
@@ -514,7 +514,7 @@
   color: var(--ch-gris);
   font-size: 15px;
   line-height: 1.45;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
 }
 .charte .of-page .of-fiche li svg {
   flex-shrink: 0;
@@ -627,7 +627,7 @@
   font-size: clamp(26px, 2.6vw, 36px);
   font-weight: 450;
   line-height: 1.2;
-  letter-spacing: -0.04em;
+  letter-spacing: normal;
   text-wrap: pretty;
 }
 .charte .of-page .of-citation__signature {
@@ -642,7 +642,7 @@
   color: var(--ch-gris);
   font-size: 16px;
   line-height: 1.5;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
 }
 .charte .of-page .of-citation__signature .ch-pastille {
   margin-bottom: 0;

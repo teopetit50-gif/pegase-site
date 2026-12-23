@@ -115,7 +115,7 @@
   background: #ffffff;
   color: var(--ofd-texte);
   font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -182,7 +182,7 @@
 .ofd .ofd-h3,
 .ofd .ofd-h4,
 .ofd .ofd-h5 {
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   font-weight: 400;
   text-wrap: balance;
 }
@@ -252,7 +252,7 @@
 
 /* chapô du hero (leur body1) */
 .ofd .ofd-lead {
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   font-size: 1rem;
   line-height: 1.45;
   font-weight: 400;
@@ -266,7 +266,7 @@
 
 /* chapô de section — 16/1.6 puis 20/1.6 à 1024 */
 .ofd .ofd-chapo {
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   font-size: 1rem;
   line-height: 1.6;
   font-weight: 400;
@@ -281,7 +281,7 @@
 
 /* texte courant de carte (leur body2-regular) */
 .ofd .ofd-body {
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   font-size: 0.875rem;
   line-height: 1.35;
   font-weight: 400;
@@ -307,7 +307,7 @@
 
 /* légende monospace (leur detail-mono) — 10 puis 13 */
 .ofd .ofd-mono {
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   font-family: var(--font-dm-mono), ui-monospace, SFMono-Regular, monospace;
   font-size: 0.625rem;
   line-height: 1.2;
@@ -723,7 +723,7 @@
   font-size: 1.25rem;
   line-height: 1;
   font-weight: 600;
-  letter-spacing: -0.03em;
+  letter-spacing: normal;
   color: #000000;
   white-space: nowrap;
 }
@@ -1022,14 +1022,14 @@
   }
 }
 .ofd .ofd-scinde__sous {
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   margin-top: 8px;
   color: #010101;
   font-size: 1rem;
   line-height: 1.5;
 }
 .ofd .ofd-scinde__corps {
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   margin-block: 32px;
   color: #010101;
   font-size: 1rem;
@@ -1196,7 +1196,7 @@
   font-size: 15px;
   line-height: 1.35;
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   color: var(--ofd-encre);
 }
 /* le « (compréhension) » et le « (au cas par cas) » : SUR SA PROPRE
@@ -1213,7 +1213,7 @@
   margin-top: 10px;
   font-size: 12px;
   line-height: 1.45;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   color: var(--ofd-etiquette);
 }
 
@@ -1432,7 +1432,7 @@
   text-align: center;
   font-size: 13px;
   line-height: 1.45;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   color: var(--ofd-etiquette);
 }
 
@@ -1677,14 +1677,14 @@
   padding-top: 24px;
 }
 .ofd .ofd-ressource__cat {
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   font-size: 0.875rem;
   line-height: 1.71;
   font-weight: 500;
   color: var(--ofd-mauve);
 }
 .ofd .ofd-ressource__titre {
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   margin-top: 4px;
   font-size: 1.5rem;
   line-height: 1.33;
@@ -1853,7 +1853,7 @@
 .ofd .ofd-citation {
   font-size: 1.5rem;
   line-height: 28px;
-  letter-spacing: -0.05em;
+  letter-spacing: normal;
   font-weight: 400;
   color: #ffffff;
 }

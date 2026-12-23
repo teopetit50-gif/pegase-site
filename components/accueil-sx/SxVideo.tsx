@@ -21,7 +21,7 @@ export default function SxVideo() {
       aria-label="Démonstration d'Omega"
     >
       <div className="mx-auto w-full max-w-[820px] rounded-[20px] border border-black/[0.06] bg-white p-[8px] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_40px_-12px_rgba(0,0,0,0.10)] ipad:rounded-[24px] ipad:p-[12px]">
-        <div className="relative aspect-video w-full overflow-hidden rounded-[12px] bg-[#f5f5f2]">
+        <div className="relative aspect-video w-full overflow-hidden rounded-[12px] bg-[#f4f4f5]">
           <VideoDemo src="/accueil/omega-video-16x9-son.mp4" affiche="" duree="1:32" />
         </div>
       </div>

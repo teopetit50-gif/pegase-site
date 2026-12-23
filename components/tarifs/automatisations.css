@@ -26,7 +26,7 @@
   color: #121212;
   font-size: 12.5px;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: normal;
 }
 .charte .ch-auto-planchers {
   display: grid;
@@ -62,7 +62,7 @@
   color: #202322;
   font-size: 20px;
   font-weight: 450;
-  letter-spacing: -0.03em;
+  letter-spacing: normal;
   font-variant-numeric: tabular-nums;
 }
 .charte .ch-auto-paiements dd.is-vide { font-size: 15px; color: #84877f; letter-spacing: -0.01em; }
@@ -80,7 +80,7 @@
   font-size: 40px;
   font-weight: 450;
   line-height: 1.1;
-  letter-spacing: -0.045em;
+  letter-spacing: normal;
   font-variant-numeric: tabular-nums;
 }
 .charte .ch-auto-unite { color: #202322; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -95,16 +95,16 @@
 }
 .charte .ch-auto-regles { display: grid; gap: 12px; color: #84877f; font-size: 15px; line-height: 1.5; }
 .charte .ch-auto-regles li { padding-left: 18px; position: relative; }
-.charte .ch-auto-regles li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 2px; background: #c5c9bd; }
+.charte .ch-auto-regles li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 2px; background: #c9c9ce; }
 .charte .ch-auto-regles b { color: #202322; font-weight: 600; }
 .charte .ch-auto-exemple {
   display: grid;
   gap: 10px;
   align-content: start;
   padding: 20px 22px;
-  border: 1px solid #e6e6e0;
+  border: 1px solid #e4e4e7;
   border-radius: 12px;
-  background: #eeeee8;
+  background: #f4f4f5;
   color: #84877f;
   font-size: 15px;
   line-height: 1.5;

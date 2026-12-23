@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 export default function SxIntegrations() {
   return (
     <section className={"relative mx-auto w-full max-w-[1920px] px-[32px] ipad:px-[52px] desktop-sm:px-[72px] py-0"}>
-      <div id={"integrations"} data-gutter-guide={"bottom"} className={"relative isolate flex w-full flex-col overflow-hidden border-b border-[#dcdcda] bg-[#f5f5f2]"}>
+      <div id={"integrations"} data-gutter-guide={"bottom"} className={"relative isolate flex w-full flex-col overflow-hidden border-b border-[#dcdcda] bg-[#ffffff]"}>
         <div aria-hidden={"true"} className={"pointer-events-none absolute inset-0 z-0 hidden overflow-hidden desktop-sm:block"}>
           <div className={"absolute inset-x-0 top-[-10px] h-[260px]"} style={{ "backgroundImage": "repeating-linear-gradient(to right, rgba(0,0,0,0.035) 0px, rgba(0,0,0,0.0175) 21.4px, rgba(0,0,0,0.0044) 30px, rgba(0,0,0,0) 30px, rgba(0,0,0,0) 53.333px)", "maskImage": "linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%)", "WebkitMaskImage": "linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%)" } as CSSProperties} />
           <div className={"absolute inset-y-0 left-1/2 w-[1440px] -translate-x-1/2"}>

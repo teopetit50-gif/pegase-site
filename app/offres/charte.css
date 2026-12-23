@@ -33,7 +33,7 @@
 /* l'appel : titre à la taille des titres de la charte */
 .charte .oa-charte .oa-ch-plein h2 {
   font-weight: 450;
-  letter-spacing: -0.045em;
+  letter-spacing: normal;
 }
 /* le fond de la charte, pas le blanc de la page modèle */
 .charte .p-offres.oa-charte {

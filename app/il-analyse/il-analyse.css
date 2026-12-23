@@ -59,7 +59,7 @@
 .charte .ia-carte {
   width: min(100%, 520px);
   padding: 28px;
-  border: 1px solid #e6e6e0;
+  border: 1px solid #e4e4e7;
   border-radius: 16px;
   background: #fff;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 18px 40px -24px rgba(0, 0, 0, 0.18);
@@ -76,7 +76,7 @@
   color: #84877f;
   font-size: 17px;
   line-height: 1.45;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
 }
 .charte .ia-carte-question {
   margin-top: 8px;
@@ -84,7 +84,7 @@
   font-size: clamp(24px, 2.4vw, 30px);
   font-weight: 450;
   line-height: 1.2;
-  letter-spacing: -0.03em;
+  letter-spacing: normal;
 }
 .charte .ia-carte-note { margin-top: 14px; color: #84877f; font-size: 14px; }
 .charte .ia-carte-boutons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
@@ -95,11 +95,11 @@
   gap: 14px;
   width: min(100%, 360px);
   padding: 20px;
-  border: 1px solid #e6e6e0;
+  border: 1px solid #e4e4e7;
   border-radius: 14px;
   background: #fff;
 }
-.charte .ia-bulle p { color: #202322; font-size: 16px; line-height: 1.4; letter-spacing: -0.01em; }
+.charte .ia-bulle p { color: #202322; font-size: 16px; line-height: 1.4; letter-spacing: normal; }
 .charte .ia-bulle-boutons { display: flex; flex-wrap: wrap; gap: 8px; }
 .charte .ia-bulle .ia-bouton { height: 34px; padding: 0 12px; font-size: 14px; }
 
@@ -107,7 +107,7 @@
 .charte .ia-liste {
   width: min(100%, 860px);
   padding: 24px;
-  border: 1px solid #e6e6e0;
+  border: 1px solid #e4e4e7;
   border-radius: 16px;
   background: #fff;
 }
@@ -126,7 +126,7 @@
   justify-content: space-between;
   gap: 12px 24px;
   padding: 14px 0;
-  border-top: 1px solid #ecece8;
+  border-top: 1px solid #ececee;
 }
 .charte .ia-liste-tache { color: #202322; font-size: 16px; line-height: 1.35; }
 
@@ -142,7 +142,7 @@
 .charte button.ia-bouton { cursor: pointer; font-family: inherit; line-height: 1; }
 .charte .ia-bouton--petit { height: 34px; padding: 0 12px; font-size: 14px; }
 .charte .ia-pas { transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease; }
-.charte .ia-pas:hover { border-color: rgba(0, 0, 0, 0.18); background: #f7f7f4; }
+.charte .ia-pas:hover { border-color: rgba(0, 0, 0, 0.18); background: #f8f8f8; }
 .charte .ia-pas:active { transform: scale(0.98); }
 .charte .ia-preparer {
   position: relative;
@@ -174,7 +174,7 @@
   flex: none;
   padding: 3px;
   border-radius: 10px;
-  background: #f1f1ec;
+  background: #f4f4f5;
   box-shadow: inset 0 1px 2px rgba(28, 25, 23, 0.06);
   user-select: none;
 }
@@ -216,10 +216,10 @@
   /* le bouton à deux positions prend la largeur de la carte, sans la dépasser */
   .charte .ia-scene-large { padding: 14px; }
   .charte .ia-liste .ia-segment { display: block; width: 100%; }
-  .charte .ia-liste .ia-segment-case { padding: 7px 0; font-size: 12.5px; letter-spacing: -0.01em; }
+  .charte .ia-liste .ia-segment-case { padding: 7px 0; font-size: 12.5px; letter-spacing: normal; }
 }
 @media (max-width: 380px) {
-  .charte .ia-liste .ia-segment-case { font-size: 11.5px; letter-spacing: -0.02em; }
+  .charte .ia-liste .ia-segment-case { font-size: 11.5px; letter-spacing: normal; }
 }
 @media (prefers-reduced-motion: reduce) {
   .charte .ia-preparer-texte, .charte .ia-anneau, .charte .ia-coche { animation: none; }
@@ -251,7 +251,7 @@
   cursor: pointer;
   transition: color 0.25s var(--ch-ease);
 }
-.charte .ia-onglets-barre strong { display: block; font-size: 20px; font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; }
+.charte .ia-onglets-barre strong { display: block; font-size: 20px; font-weight: 500; line-height: 1.25; letter-spacing: normal; }
 .charte .ia-onglets-barre span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.35; }
 .charte .ia-onglets-barre button:hover,
 .charte .ia-onglets-barre button[aria-selected="true"] strong { color: var(--ch-encre-section); }
@@ -277,9 +277,9 @@
   height: 60px;
   border: 1px solid #e3e3de;
   border-radius: 18px;
-  background: #fbfbf9;
+  background: #fafafa;
 }
-.charte .ia-fenetre-dos--loin { inset: -20px 38px auto; background: #f8f8f5; }
+.charte .ia-fenetre-dos--loin { inset: -20px 38px auto; background: #fafafa; }
 .charte .ia-fenetre-face {
   position: relative;
   display: grid;
@@ -305,14 +305,14 @@
   transition: opacity 0.4s 0.1s, transform 0.5s var(--ch-ease) 0.1s;
 }
 .charte .ia-tache { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 30px 32px 28px; }
-.charte .ia-tache + .ia-tache { border-left: 1px solid #ecece8; }
-.charte .ia-tache h3 { color: #202322; font-size: 22px; font-weight: 500; line-height: 1.25; letter-spacing: -0.025em; }
+.charte .ia-tache + .ia-tache { border-left: 1px solid #ececee; }
+.charte .ia-tache h3 { color: #202322; font-size: 22px; font-weight: 500; line-height: 1.25; letter-spacing: normal; }
 .charte .ia-tache > p { max-width: 42ch; margin-top: 6px; color: #6d7068; font-size: 16px; line-height: 1.45; text-wrap: pretty; }
 .charte .ia-tache .ch-lien { margin-top: 18px; }
-.charte .ia-tache-ecran { width: 100%; margin-top: 22px; padding: 22px 22px 0; border: 1px solid #ecece8; border-radius: 14px; background: #f3f3ee; }
+.charte .ia-tache-ecran { width: 100%; margin-top: 22px; padding: 22px 22px 0; border: 1px solid #ececee; border-radius: 14px; background: #f7f7f8; }
 .charte .ia-tache-ecran > div {
   padding: 18px 20px 8px;
-  border: 1px solid #e9e9e4;
+  border: 1px solid #e8e8ea;
   border-bottom: 0;
   border-radius: 12px 12px 0 0;
   background: #fff;
@@ -320,7 +320,7 @@
 }
 .charte .ia-tache-nom { margin-bottom: 10px; color: #202322; font-size: 15px; font-weight: 500; }
 .charte .ia-tache ul { margin: 0; padding: 0; list-style: none; }
-.charte .ia-tache li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid #ecece8; }
+.charte .ia-tache li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid #ececee; }
 .charte .ia-tache strong { display: block; color: #202322; font-size: 15px; font-weight: 500; line-height: 1.3; }
 .charte .ia-tache small { display: block; margin-top: 2px; color: #6d7068; font-size: 14px; line-height: 1.35; }
 /* l'état est du texte, sans fond ni pastille (Teo, 22/12) */
@@ -336,7 +336,7 @@
      onglets ne tournent plus seuls (la page bougerait sous les yeux) */
   .charte .ia-fenetre-page[data-on="false"] { display: none; }
   .charte .ia-onglets[data-tourne] .ia-onglets-barre button i { animation: none; }
-  .charte .ia-tache + .ia-tache { border-top: 1px solid #ecece8; border-left: 0; }
+  .charte .ia-tache + .ia-tache { border-top: 1px solid #ececee; border-left: 0; }
 }
 @media (max-width: 760px) {
   .charte .ia-onglets { padding: 8px 20px 44px; }
@@ -382,7 +382,7 @@
 @media (min-width: 1280px) {
   .charte .ia-savoirs > li:nth-child(3n + 1) { padding-left: var(--ch-retrait); }
 }
-.charte .ia-savoirs h3 { color: var(--ch-encre-section); font-size: 22px; font-weight: 450; line-height: 1.2; letter-spacing: -0.03em; text-wrap: balance; }
+.charte .ia-savoirs h3 { color: var(--ch-encre-section); font-size: 22px; font-weight: 450; line-height: 1.2; letter-spacing: normal; text-wrap: balance; }
 .charte .ia-savoirs h3 + p { max-width: 36ch; margin-top: 8px; color: #6d7068; font-size: 16px; line-height: 1.45; text-wrap: pretty; }
 .charte .ia-savoirs dl { margin: auto 0 0; padding-top: 36px; }
 .charte .ia-savoirs dl > div {
@@ -424,17 +424,17 @@
   grid-column: span 7;
   min-width: 0;
   padding: 24px;
-  border: 1px solid #e9e9e4;
+  border: 1px solid #e8e8ea;
   border-radius: 24px;
   background: #fff;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 24px 48px -36px rgba(0, 0, 0, 0.22);
 }
 .charte .ia-signaux li:nth-child(4n + 2),
 .charte .ia-signaux li:nth-child(4n + 3) { grid-column: span 5; }
-.charte .ia-signal-rond { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #f1f1ec; color: #202322; }
-.charte .ia-signaux h3 { margin-top: 18px; color: #202322; font-size: 22px; font-weight: 500; line-height: 1.2; letter-spacing: -0.03em; }
+.charte .ia-signal-rond { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #f4f4f5; color: #202322; }
+.charte .ia-signaux h3 { margin-top: 18px; color: #202322; font-size: 22px; font-weight: 500; line-height: 1.2; letter-spacing: normal; }
 .charte .ia-signaux h3 + p { max-width: 58ch; margin-top: 6px; color: #6d7068; font-size: 16px; line-height: 1.45; text-wrap: pretty; }
-.charte .ia-signal-vue { display: flex; flex: 1; flex-direction: column; justify-content: flex-end; margin-top: 22px; padding: 26px 24px 18px; border: 1px solid #ecece8; border-radius: 16px; background: #fbfbf9; }
+.charte .ia-signal-vue { display: flex; flex: 1; flex-direction: column; justify-content: flex-end; margin-top: 22px; padding: 26px 24px 18px; border: 1px solid #ececee; border-radius: 16px; background: #fafafa; }
 .charte .ia-trace { display: block; width: 100%; height: 190px; overflow: visible; }
 .charte .ia-trace path { fill: none; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .charte .ia-trace .ia-trace-grille { stroke: #e8e8e3; stroke-width: 1; stroke-dasharray: 3 5; }
@@ -473,11 +473,11 @@
   gap: 32px 56px;
   min-height: 340px;
   padding: 40px clamp(24px, 4vw, 64px);
-  border: 1px solid #dddcd4;
+  border: 1px solid #e4e4e7;
   border-radius: 16px;
   box-shadow: 0 -10px 30px -24px rgba(0, 0, 0, 0.3);
 }
-.charte .ia-pile-texte h3 { color: var(--ch-encre-section); font-size: clamp(28px, 3.2vw, 44px); font-weight: 450; line-height: 1.08; letter-spacing: -0.04em; }
+.charte .ia-pile-texte h3 { color: var(--ch-encre-section); font-size: clamp(28px, 3.2vw, 44px); font-weight: 450; line-height: 1.08; letter-spacing: normal; }
 .charte .ia-pile-texte p { margin-top: 14px; color: #5f625b; font-size: 18px; line-height: 1.4; }
 .charte .ia-pile .ia-bulle { width: 100%; max-width: 520px; padding: 26px; justify-self: end; }
 .charte .ia-pile .ia-bulle p { font-size: 19px; }
@@ -502,9 +502,9 @@
 @media (min-width: 1280px) {
   .charte .ia-ligne { padding-left: max(12px, var(--ch-retrait)); }
 }
-.charte dl .ia-ligne:hover { background: #fbfbf9; }
+.charte dl .ia-ligne:hover { background: #fafafa; }
 .charte .ia-ligne--tete { padding-block: 16px; border-top: 0; color: #6d7068; font-size: 14px; }
-.charte .ia-ligne dt { color: var(--ch-encre-section); font-size: 24px; font-weight: 450; letter-spacing: -0.03em; }
+.charte .ia-ligne dt { color: var(--ch-encre-section); font-size: 24px; font-weight: 450; letter-spacing: normal; }
 .charte .ia-ligne dd { margin: 0; color: #6d7068; font-size: 17px; line-height: 1.4; }
 .charte .ia-ligne .ia-ligne-omega { position: relative; padding-left: 28px; color: #121212; font-weight: 500; }
 .charte .ia-ligne-omega::before { content: "→"; position: absolute; left: 0; font-weight: 400; }
@@ -523,15 +523,15 @@
 @media (min-width: 1280px) {
   .charte .ia-jour > .ia-jour-nuit { padding-left: max(40px, var(--ch-retrait)); }
 }
-.charte .ia-jour-nuit { background: #efefea; color: #202322; }
+.charte .ia-jour-nuit { background: #f4f4f5; color: #202322; }
 .charte .ia-jour-matin { color: #202322; }
-.charte .ia-jour h3 { font-size: clamp(26px, 2.6vw, 36px); font-weight: 450; line-height: 1.1; letter-spacing: -0.04em; }
+.charte .ia-jour h3 { font-size: clamp(26px, 2.6vw, 36px); font-weight: 450; line-height: 1.1; letter-spacing: normal; }
 .charte .ia-jour ul { margin: 28px 0 0; padding: 0; list-style: none; }
 .charte .ia-jour li { display: flex; align-items: center; gap: 14px; padding: 16px 0; border-top: 1px solid; font-size: 17px; line-height: 1.35; }
 .charte .ia-jour li { border-color: rgba(18, 18, 18, 0.12); }
 .charte .ia-jour-coche,
 .charte .ia-jour-rang { display: inline-grid; flex: none; place-items: center; width: 28px; height: 28px; border-radius: 8px; font-size: 14px; font-weight: 500; }
-.charte .ia-jour-coche { border: 1px solid #dddcd4; background: #fff; }
+.charte .ia-jour-coche { border: 1px solid #e4e4e7; background: #fff; }
 .charte .ia-jour-rang { background: #121212; color: #fff; }
 @media (max-width: 760px) {
   .charte .ia-jour { grid-template-columns: minmax(0, 1fr); }
@@ -540,8 +540,8 @@
 
 /* ─── contrôle : un grand dessin au trait par carte (AetherFlow) ───── */
 .charte .ia-chaine { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
-.charte .ia-chaine li { display: flex; flex-direction: column; padding: 28px 28px 24px; border: 1px solid #e9e9e4; border-radius: 24px; background: #fbfbf9; }
-.charte .ia-chaine strong { color: var(--ch-encre-section); font-size: 24px; font-weight: 500; line-height: 1.2; letter-spacing: -0.03em; }
+.charte .ia-chaine li { display: flex; flex-direction: column; padding: 28px 28px 24px; border: 1px solid #e8e8ea; border-radius: 24px; background: #fafafa; }
+.charte .ia-chaine strong { color: var(--ch-encre-section); font-size: 24px; font-weight: 500; line-height: 1.2; letter-spacing: normal; }
 .charte .ia-chaine span { margin-top: 8px; color: #6d7068; font-size: 16px; line-height: 1.45; }
 .charte .ia-chaine svg { width: 132px; height: 132px; margin-top: 44px; }
 .charte .ia-chaine path { fill: none; stroke: #202322; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }

@@ -67,7 +67,7 @@
   font-family: var(--font-omega-mono), ui-monospace, SFMono-Regular, monospace;
   font-size: 13px;
   line-height: 1.2;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   text-transform: uppercase;
   color: rgba(0, 0, 0, 0.5);
 }
@@ -78,14 +78,14 @@
   font-weight: 400;
   font-size: 24px;
   line-height: 1.05; /* 25,2 px pour 24 px */
-  letter-spacing: -0.02em;
+  letter-spacing: normal;
 }
 
 .rdv-lead {
   margin: 0;
   font-size: 14px;
   line-height: 1.35; /* 18,9 px pour 14 px */
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   color: var(--rdv-texte);
 }
 
@@ -242,7 +242,7 @@
   margin: 0;
   font-size: 22px;
   line-height: 1.375; /* 30,25 px */
-  letter-spacing: -0.02em;
+  letter-spacing: normal;
 }
 
 .rdv-signature {
@@ -253,7 +253,7 @@
   font-size: 14px;
   line-height: 21px;
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
 }
 
 .rdv-signature span:last-child {
@@ -313,7 +313,7 @@
   font-family: var(--font-omega-mono), ui-monospace, monospace;
   font-size: 11px;
   line-height: 1;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   text-transform: uppercase;
   color: var(--rdv-texte-carte);
 }

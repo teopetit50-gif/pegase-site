@@ -26,7 +26,7 @@ export function GrilleModules({ cases }: { cases: { nom: string; texte: string; 
       {cases.map(({ nom, texte, icone: Ic }) => (
         /* une dernière tuile seule sur sa ligne prend toute la largeur */
         <div key={nom} className="flex flex-col gap-5 rounded-2xl border border-[#dcdcda] bg-white p-6 min-[640px]:p-8 min-[640px]:max-[1023px]:[&:last-child:nth-child(odd)]:col-span-2 min-[1024px]:[&:last-child:nth-child(3n+1)]:col-span-3">
-          <div className="grid size-10 place-items-center rounded-xl border border-[#dcdcda] bg-[#f5f5f2] text-[#121212]">
+          <div className="grid size-10 place-items-center rounded-xl border border-[#dcdcda] bg-[#ffffff] text-[#121212]">
             <Ic size={18} strokeWidth={1.6} aria-hidden="true" />
           </div>
           <div>
@@ -58,7 +58,7 @@ export function FilJournee({
           {moments.map(({ heure, titre, texte, icone: Ic }) => (
             <li key={heure} className="relative flex items-start gap-3">
               <span className="relative shrink-0">
-                <span className="relative flex size-9 items-center justify-center rounded-full border border-[#dcdcda] bg-[#f5f5f2] text-[#121212]">
+                <span className="relative flex size-9 items-center justify-center rounded-full border border-[#dcdcda] bg-[#ffffff] text-[#121212]">
                   <Ic size={16} strokeWidth={1.6} aria-hidden="true" />
                 </span>
               </span>
@@ -88,7 +88,7 @@ export function EtapesLigne({
         <div className="absolute inset-x-0 top-6 hidden h-px bg-[#dcdcda] min-[768px]:block" />
         {etapes.map((e, n) => (
           <div key={e.titre} className="relative flex flex-col items-center gap-4 text-center">
-            <div className="relative z-10 flex size-12 items-center justify-center rounded-full border border-[#dcdcda] bg-[#f5f5f2]">
+            <div className="relative z-10 flex size-12 items-center justify-center rounded-full border border-[#dcdcda] bg-[#ffffff]">
               <span className="text-xs font-semibold text-[#84877f] tabular-nums">{String(n + 1).padStart(2, "0")}</span>
             </div>
             <div className="flex max-w-[300px] flex-col gap-2">

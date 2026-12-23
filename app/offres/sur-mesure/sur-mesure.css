@@ -192,7 +192,7 @@
 }
 
 /* L'interlettre est posée sur CHAQUE classe typographique, jamais sur la
-   racine. Un `letter-spacing: -0.01em` hérité se transmet en PIXELS
+   racine. Un `letter-spacing: normal` hérité se transmet en PIXELS
    calculés sur la racine (16 px → -0,16 px) : le titre du hero à 64 px
    recevait -0,16 au lieu de -0,64, soit quatre fois trop peu. Relevé sur
    la référence : -0,64 à 64 px, -0,48 à 48 px, -0,2 à 20 px — c'est bien
@@ -204,7 +204,7 @@
 .smd .smd-lead,
 .smd .smd-chapo,
 .smd .smd-body {
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
 }
 
 /* ─────────────────────────────────────────────────────────────────────
@@ -518,7 +518,7 @@
   font-size: 1.375rem;
   line-height: 1.2;
   font-weight: 500;
-  letter-spacing: -0.02em;
+  letter-spacing: normal;
   color: #000000;
   white-space: nowrap;
 }
@@ -942,7 +942,7 @@
   font-size: 1.5rem;
   line-height: 28px;
   font-weight: 400;
-  letter-spacing: -0.05em;
+  letter-spacing: normal;
 }
 @media (min-width: 768px) {
   .smd .smd-citation__texte {
@@ -1088,7 +1088,7 @@
   font-size: 2.25rem;
   line-height: 1;
   font-weight: 400;
-  letter-spacing: -0.02em;
+  letter-spacing: normal;
   color: var(--smd-texte);
 }
 @media (min-width: 768px) {
@@ -1585,14 +1585,14 @@
   font-size: 0.9375rem;
   line-height: 1.35;
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   color: var(--smd-texte);
 }
 .smd .smd-cy-texte {
   margin-top: 10px;
   font-size: 0.75rem;
   line-height: 1.45;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   color: var(--smd-etiquette);
 }
 
@@ -1902,7 +1902,7 @@
   font-size: 1.25rem;
   line-height: 1.3;
   font-weight: 400;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   color: var(--smd-texte);
   text-wrap: balance;
 }
@@ -1915,7 +1915,7 @@
   margin-top: 12px;
   font-size: 0.875rem;
   line-height: 1.55;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   color: var(--smd-etiquette);
 }
 .smd .smd-pile__visuel {
@@ -2118,7 +2118,7 @@
   font-size: 1.375rem;
   line-height: 1.33;
   font-weight: 400;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   color: var(--smd-texte);
   text-wrap: balance;
 }
@@ -2131,7 +2131,7 @@
   margin-top: 12px;
   font-size: 1rem;
   line-height: 1.6;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   color: var(--smd-doux);
 }
 
@@ -2147,13 +2147,13 @@
   font-size: 0.9375rem;
   line-height: 1.4;
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   color: var(--smd-texte);
 }
 .smd .cs-legende__role {
   font-size: 0.875rem;
   line-height: 1.4;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   color: var(--smd-etiquette);
 }
 
@@ -2171,7 +2171,7 @@
   font-size: 1.75rem;
   line-height: 1;
   font-weight: 400;
-  letter-spacing: -0.02em;
+  letter-spacing: normal;
   color: var(--smd-texte);
 }
 @media (min-width: 640px) {
@@ -2190,7 +2190,7 @@
 .smd .cs-mesure__sous {
   font-size: 0.9375rem;
   line-height: 1.5;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   color: var(--smd-doux);
 }
 
@@ -2312,7 +2312,7 @@
   font-size: 1.25rem;
   line-height: 1.2;
   font-weight: 400;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   color: var(--smd-texte);
 }
 @media (min-width: 640px) {
@@ -2323,7 +2323,7 @@
 .smd .hp-carte__corps {
   font-size: 0.9375rem;
   line-height: 1.5;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   color: var(--smd-doux);
 }
 /* La vignette prend ce qui reste de la carte au lieu de laisser un vide
@@ -2473,13 +2473,13 @@
   font-size: 0.9375rem;
   line-height: 1.4;
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   color: var(--smd-texte);
 }
 .smd .f11-onglet__resume {
   font-size: 0.8125rem;
   line-height: 1.5;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   color: var(--smd-etiquette);
   white-space: normal;
 }
@@ -2517,7 +2517,7 @@
 .smd .f11-fiche__corps {
   font-size: 1rem;
   line-height: 1.6;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   color: var(--smd-doux);
   text-wrap: pretty;
 }

@@ -178,7 +178,7 @@
 .p-groupes .grp-heros h1,
 .p-groupes .grp-enonce h2,
 .p-groupes .grp-accordeon h2 {
-  letter-spacing: -0.05em;
+  letter-spacing: normal;
   max-width: 800px;
   margin: 0 0 28px;
   font-size: clamp(43px, 5.7vw, 92px);
@@ -186,7 +186,7 @@
   line-height: 0.96;
 }
 .p-groupes .grp-heros h1 {
-  letter-spacing: -0.055em;
+  letter-spacing: normal;
   font-weight: 550;
 }
 .p-groupes .grp-heros-texte > p {
@@ -318,7 +318,7 @@
 .p-groupes .grp-survol-entree button {
   color: #707077;
   cursor: pointer;
-  letter-spacing: -0.06em;
+  letter-spacing: normal;
   text-align: left;
   background: 0 0;
   border: 0;
@@ -382,7 +382,7 @@
   padding: 0 max(20px, 8.3vw) 50px;
 }
 .p-groupes .grp-carrousel-intro h2 {
-  letter-spacing: -0.06em;
+  letter-spacing: normal;
   max-width: 700px;
   margin: 0.83em 0;
   font-size: clamp(32px, 4vw, 58px);
@@ -407,7 +407,7 @@
   max-width: none;
 }
 .p-groupes .grp-carte blockquote {
-  letter-spacing: -0.05em;
+  letter-spacing: normal;
   margin: 60px 0;
   font-size: clamp(24px, 3vw, 43px);
   line-height: 1.13;

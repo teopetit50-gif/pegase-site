@@ -58,7 +58,7 @@
   --radius-xl: 0.75rem;
   --radius-2xl: 1rem;
   /* html / body du modèle */
-  font-family: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  font-family: var(--font-omega), ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
   font-size: 16px;
   line-height: 1.5;
   letter-spacing: normal;

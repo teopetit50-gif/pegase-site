@@ -52,7 +52,7 @@
   font-weight: 600;
   font-size: clamp(28px, 0.99rem + 1.18vw, 36px);
   line-height: 1.15;
-  letter-spacing: -0.03em;
+  letter-spacing: normal;
   color: var(--o-text);
   text-wrap: balance;
 }

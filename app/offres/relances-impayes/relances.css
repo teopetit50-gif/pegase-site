@@ -165,7 +165,7 @@
   font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 .p-relances h1 {
-  letter-spacing: -0.025em;
+  letter-spacing: normal;
 }
 
 /* 16/09/2026 — L'OVERRIDE DE `font-mono` EST RETIRÉ (il portait Geist Mono).

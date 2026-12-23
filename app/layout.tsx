@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { omega, omegaMono } from "./_polices";
+import { omega, omegaMono, omegaTitre } from "./_polices";
 import { Analytics } from "@vercel/analytics/next";
 import Header from "@/components/Header";
 import LenisRoot from "@/components/LenisRoot";
@@ -8,6 +8,7 @@ import Consentement from "@/components/pub/Consentement";
 import "./globals.css";
 import "./polices.css";
 import "./echelle-mobile.css";
+import "./finition-texte.css";
 import { SITE_URL } from "@/lib/site";
 import { NOM_SITE } from "@/components/espace2/portail";
 
@@ -50,7 +51,7 @@ export default function RootLayout({
        data-v2-theme="dark" sur <html> avant React (pas d'éclair blanc) */
     <html
       lang="fr"
-      className={`${omega.variable} ${omegaMono.variable} antialiased`}
+      className={`${omega.variable} ${omegaTitre.variable} ${omegaMono.variable} antialiased`}
       suppressHydrationWarning
     >
       {/* Vercel Web Analytics — sans cookie, donc pas de bandeau consentement.

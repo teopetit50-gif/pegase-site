@@ -30,9 +30,9 @@ type Matiere = keyof (typeof FORMULES.plans)[number]["inclut"];
 const COMPTE = { decouverte: 5, cabinet: 6 } as const;
 
 const BOUTON_FILET =
-  "inline-flex h-10 w-full items-center justify-center rounded-md border border-[#e5e5e3] bg-white px-4 text-sm font-medium text-[#0f0e0d] transition-colors hover:bg-[#f2f1f0] active:scale-[0.98]";
+  "inline-flex h-10 w-full items-center justify-center rounded-md border border-[#e5e5e3] bg-white px-4 text-sm font-medium text-[#0f0e0d] transition-colors hover:bg-[#f4f4f5] active:scale-[0.98]";
 const BOUTON_PLEIN =
-  "inline-flex h-10 w-full items-center justify-center rounded-md bg-[#0f0e0d] px-4 text-sm font-medium text-[#fafaf9] transition-colors hover:bg-[#2a2826] active:scale-[0.98]";
+  "inline-flex h-10 w-full items-center justify-center rounded-md bg-[#0f0e0d] px-4 text-sm font-medium text-[#fafafa] transition-colors hover:bg-[#2a2826] active:scale-[0.98]";
 
 function Coche() {
   return (
@@ -83,7 +83,7 @@ export default function Formules() {
                   role="tab"
                   aria-selected={actif}
                   onClick={() => setMatiere(m)}
-                  className={`rounded-md px-4 py-1.5 text-sm font-medium transition-colors duration-200 ${actif ? "bg-[#0f0e0d] text-[#fafaf9]" : "text-[#524f49] hover:text-[#0f0e0d]"}`}
+                  className={`rounded-md px-4 py-1.5 text-sm font-medium transition-colors duration-200 ${actif ? "bg-[#0f0e0d] text-[#fafafa]" : "text-[#524f49] hover:text-[#0f0e0d]"}`}
                 >
                   {m}
                 </button>

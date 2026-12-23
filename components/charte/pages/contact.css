@@ -70,7 +70,7 @@
   font-size: 22px;
   font-weight: 450;
   line-height: 1.25;
-  letter-spacing: -0.03em;
+  letter-spacing: normal;
 }
 .charte .ct-page .ap-sous {
   color: var(--ch-gris);
@@ -80,7 +80,7 @@
 .charte .ct-page .rv-libelle {
   color: var(--ch-encre-section);
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
 }
 .charte .ct-page .rv-libelle small {
   color: #777c76;
@@ -149,7 +149,7 @@
   font-size: 22px;
   font-weight: 450;
   line-height: 1.25;
-  letter-spacing: -0.03em;
+  letter-spacing: normal;
 }
 .charte .ct-page .ct-voie-sous {
   margin-top: 4px;
@@ -163,7 +163,7 @@
   color: var(--ch-encre-section);
   font-size: 15px;
   line-height: 1.5;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
 }
 /* la scène : l'adresse ou le numéro, puis le bouton */
 .charte .ct-page .ct-voie-scene {
@@ -184,7 +184,7 @@
   font-size: 20px;
   font-weight: 450;
   line-height: 1.3;
-  letter-spacing: -0.02em;
+  letter-spacing: normal;
   overflow-wrap: anywhere;
 }
 
@@ -263,14 +263,14 @@
   font-size: 22px;
   font-weight: 450;
   line-height: 1.25;
-  letter-spacing: -0.03em;
+  letter-spacing: normal;
 }
 .charte .ct-page .vc-texte {
   max-width: 400px;
   color: var(--ch-gris);
   font-size: 15px;
   line-height: 1.45;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
 }
 
 /* ─── 4 — selon votre besoin : la composition de la FAQ de l'accueil ── */
@@ -318,7 +318,7 @@
   font-size: 17px;
   font-weight: 450;
   line-height: 1.35;
-  letter-spacing: -0.02em;
+  letter-spacing: normal;
 }
 .charte .ct-page .vc-dest {
   color: var(--ch-gris);

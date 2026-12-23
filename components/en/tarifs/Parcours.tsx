@@ -53,7 +53,7 @@ function Etats({ lignes }: { lignes: { nom: string; mot: string }[] }) {
     <>
       {lignes.map((l, k) => (
         <Pose key={l.nom} i={k + 1}>
-          <div className="mt-2.5 flex items-center justify-between gap-3 border-t border-[#ecece8] pt-2.5 text-[14px] whitespace-nowrap">
+          <div className="mt-2.5 flex items-center justify-between gap-3 border-t border-[#ececee] pt-2.5 text-[14px] whitespace-nowrap">
             <span className="text-[#202322]">{l.nom}</span>
             <span className="text-[#84877f]">{l.mot}</span>
           </div>
@@ -65,7 +65,7 @@ function Etats({ lignes }: { lignes: { nom: string; mot: string }[] }) {
 
 function SceneEtape({ n }: { n: number }) {
   const s = PARCOURS.scenes;
-  const carte = "w-[min(100%,340px)] rounded-[14px] border border-[#e6e6e0] bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_18px_40px_-24px_rgba(0,0,0,0.18)]";
+  const carte = "w-[min(100%,340px)] rounded-[14px] border border-[#e4e4e7] bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_18px_40px_-24px_rgba(0,0,0,0.18)]";
   if (n === 0)
     return (
       <div className={carte}>
@@ -83,7 +83,7 @@ function SceneEtape({ n }: { n: number }) {
         </Pose>
         {s.appel.problemes.map((l, k) => (
           <Pose key={l} i={k + 3}>
-            <div className="mt-2.5 flex items-center gap-3 border-t border-[#ecece8] pt-2.5 text-[14px] text-[#202322]">
+            <div className="mt-2.5 flex items-center gap-3 border-t border-[#ececee] pt-2.5 text-[14px] text-[#202322]">
               <span className="grid size-5 shrink-0 place-items-center rounded-full border border-[#dcdcda] text-[11px] tabular-nums text-[#121212]">{k + 1}</span>
               {l}
             </div>
@@ -111,7 +111,7 @@ function SceneEtape({ n }: { n: number }) {
         </Pose>
         {s.proposition.lignes.map((l, k) => (
           <Pose key={l} i={k + 1}>
-            <div className="mt-2.5 flex items-center justify-between border-t border-[#ecece8] pt-2.5 text-[14px]">
+            <div className="mt-2.5 flex items-center justify-between border-t border-[#ececee] pt-2.5 text-[14px]">
               <span className="text-[#202322]">{l}</span>
               <Coche />
             </div>
@@ -124,7 +124,7 @@ function SceneEtape({ n }: { n: number }) {
       <div className={carte}>
         {s.signature.map((l, k) => (
           <Pose key={l} i={k}>
-            <div className={`flex items-center gap-3 py-2.5 text-[15px] text-[#202322] ${k ? "border-t border-[#ecece8]" : ""}`}>
+            <div className={`flex items-center gap-3 py-2.5 text-[15px] text-[#202322] ${k ? "border-t border-[#ececee]" : ""}`}>
               <Coche />
               {l}
             </div>
@@ -314,7 +314,7 @@ export default function Parcours() {
             {PARCOURS.titre} <span>{PARCOURS.suite}</span>
           </h2>
 
-          <div ref={regle} className={`relative h-[52px] w-full max-w-[880px] rounded-[28px] bg-[#eeeee7] ${etroit ? "mt-[68px]" : "mt-10"}`}>
+          <div ref={regle} className={`relative h-[52px] w-full max-w-[880px] rounded-[28px] bg-[#f4f4f5] ${etroit ? "mt-[68px]" : "mt-10"}`}>
             <svg ref={grads} className="tf-grads absolute inset-0 h-full w-full overflow-visible" aria-hidden="true" />
             <ol aria-label="Steps" className="absolute inset-0 m-0 list-none p-0">
               {etapes.map((s, i) => (
@@ -350,7 +350,7 @@ export default function Parcours() {
             )}
           </div>
 
-          <div aria-live="polite" className="mt-4 grid w-full rounded-[28px] bg-[#eeeee7] p-3">
+          <div aria-live="polite" className="mt-4 grid w-full rounded-[28px] bg-[#f4f4f5] p-3">
             {etapes.map((s, i) => {
               const on = i === actif;
               return (

@@ -37,25 +37,25 @@ export default function SxHero() {
         </div>
         <div className={"relative z-10 flex min-h-[583px] flex-1 justify-center ipad:min-h-[781px] desktop-sm:max-h-[774px] desktop-sm:min-h-[410px]"}>
           <div aria-hidden={"true"} className={"pointer-events-none absolute top-0 bottom-[-92px] [--fibre-extension:92] left-[32px] right-[32px] overflow-hidden ipad:left-[52px] ipad:right-[52px] ipad:bottom-[-112px] ipad:[--fibre-extension:112] desktop-sm:left-[72px] desktop-sm:right-[72px] desktop-sm:bottom-[-113px] desktop-sm:[--fibre-extension:113]"}>
-            <RubanFibre variante="arc" centreX={52} encre="#F5F5F2" lueur={0} />
+            <RubanFibre variante="arc" centreX={52} encre="#ffffff" lueur={0} />
           </div>
           <div className={"flex w-full max-w-[402px] ipad:max-w-[744px] desktop-sm:max-w-none"}>
-            <div className={"relative flex w-full flex-col items-center justify-between px-[30px] pt-[29px] pb-[36px] ipad:px-[52px] ipad:pt-[38px] ipad:pb-[53px] desktop-sm:flex-row desktop-sm:items-center desktop-sm:px-0 desktop-sm:pt-0 desktop-sm:pb-0 desktop-sm:pl-[6.333%] desktop-sm:pr-[13.792%]"}>
-              <div className={"relative z-20 flex w-full flex-col items-center gap-[16px] text-center desktop-sm:w-[387px] desktop-sm:shrink-0 desktop-sm:items-start desktop-sm:text-left"}>
-                <div className={"flex w-full flex-col items-center gap-[12px] desktop-sm:items-start"}>
+            <div className={"relative flex w-full flex-col items-center justify-between px-[30px] pt-[29px] pb-[36px] ipad:px-[52px] ipad:pt-[38px] ipad:pb-[53px] desktop-sm:justify-center desktop-sm:px-0 desktop-sm:pt-0 desktop-sm:pb-0"}>
+              <div className={"relative z-20 flex w-full flex-col items-center gap-[16px] text-center"}>
+                <div className={"flex w-full flex-col items-center gap-[12px]"}>
                   <span className={"ft-eyebrow mb-0!"}>
                     <b>
                       {"ERX"}
                     </b>
                   </span>
-                  <h1 className={"w-full desktop-sm:w-[550px] font-instrument-serif text-[42px] leading-[1.1] tracking-[-0.42px] text-black ipad:text-[62px] ipad:tracking-[-0.62px]"}>
+                  <h1 className={"w-full font-instrument-serif text-[42px] leading-[1.1] tracking-[-0.42px] text-black ipad:text-[62px] ipad:tracking-[-0.62px]"}>
                     {"The software that does the work."}
                   </h1>
                 </div>
-                <p className={"font-tight text-[14px] leading-[25.5px] tracking-[-0.28px] text-[#121212] opacity-80 ipad:text-[17px] ipad:tracking-[-0.34px]"}>
+                <p className={"max-w-[680px] px-[14px] ipad:px-0 font-tight text-[14px] leading-[25.5px] tracking-[-0.28px] text-[#121212] opacity-80 ipad:text-[17px] ipad:tracking-[-0.34px]"}>
                   {"Omega brings together your sales, purchasing, stock, banking and accounting. Agents do the recurring work in it. We install it at your company."}
                 </p>
-                <div className={"flex flex-wrap items-center justify-center gap-[16px] desktop-sm:flex-nowrap desktop-sm:justify-start"}>
+                <div className={"flex flex-wrap items-center justify-center gap-[16px]"}>
                   <Button asChild variant={"link"}>
                     <Link href={"/en/reserver-un-audit"}>
                       {"Book a call"}
@@ -78,7 +78,7 @@ export default function SxHero() {
           <span data-gutter-guide={"top"} className={"absolute inset-x-0 h-px"} style={{ "top": "calc(var(--row) * 1)" } as CSSProperties} />
           <span className={"absolute inset-x-0 top-0 block [clip-path:inset(0_1px_0_0)]"} style={{ "height": "var(--row)", "backgroundImage": "repeating-linear-gradient(to right, transparent 0, transparent calc(var(--cell) - 1px), #dcdcda calc(var(--cell) - 1px), #dcdcda var(--cell))", "maskImage": "repeating-linear-gradient(to bottom, #000 0, #000 4px, transparent 4px, transparent 7px)", "WebkitMaskImage": "repeating-linear-gradient(to bottom, #000 0, #000 4px, transparent 4px, transparent 7px)" } as CSSProperties} />
           <span className={"absolute inset-x-0 top-0 block"} style={{ "height": "var(--row)", "backgroundImage": "repeating-linear-gradient(to bottom, #dcdcda 0, #dcdcda 1px, transparent 1px, transparent var(--row))", "maskImage": "repeating-linear-gradient(to right, #000 0, #000 4px, transparent 4px, transparent 7px)", "WebkitMaskImage": "repeating-linear-gradient(to right, #000 0, #000 4px, transparent 4px, transparent 7px)" } as CSSProperties} />
-          <div className={"absolute inset-x-0 bottom-0 top-[var(--row)] border-t border-solid border-[#dcdcda] bg-[#f5f5f2] text-[#121212]"}>
+          <div className={"absolute inset-x-0 bottom-0 top-[var(--row)] border-t border-solid border-[#dcdcda] bg-[#ffffff] text-[#121212]"}>
             <div className={"logo-marquee flex h-full w-full items-center overflow-hidden "} data-pause={"true"} style={{ "--duration": "50s" } as CSSProperties} aria-label={"Omega's modules"}>
               <div className={"logo-marquee-track flex w-max min-w-full shrink-0 items-center"} style={{ "animationDirection": "normal" } as CSSProperties}>
                 <div className={"flex min-w-[var(--marquee-width)] shrink-0 items-center justify-around"}>

@@ -62,7 +62,7 @@
 
 .p-nivara {
   /* @layer theme de la référence */
-  --font-sans: "Inter Tight", "Inter Tight Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-omega), ui-sans-serif, system-ui, sans-serif;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --color-paper: #fff;
@@ -190,9 +190,9 @@
 .p-nivara .leading-\[1\.3em\] { line-height: 1.3em; }
 
 /* ——— familles ——— */
-.p-nivara .font-display { font-family: var(--font-sans); letter-spacing: -0.035em; font-weight: 500; }
-.p-nivara .font-headline { font-family: var(--font-sans); letter-spacing: -0.05em; font-weight: 400; }
-.p-nivara .font-statement { font-family: var(--font-sans); letter-spacing: -0.03em; font-weight: 400; }
+.p-nivara .font-display { font-family: var(--font-sans); letter-spacing: normal; font-weight: 500; }
+.p-nivara .font-headline { font-family: var(--font-sans); letter-spacing: normal; font-weight: 400; }
+.p-nivara .font-statement { font-family: var(--font-sans); letter-spacing: normal; font-weight: 400; }
 .p-nivara .prose-long {
   font-family: var(--font-sans);
   font-size: var(--text-body);

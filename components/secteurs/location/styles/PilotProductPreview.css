@@ -20,7 +20,7 @@
 .p-location .PilotProductPreview_dots i:first-child{background:#ff5f57}
 .p-location .PilotProductPreview_dots i:nth-child(2){background:#febc2e}
 .p-location .PilotProductPreview_dots i:nth-child(3){background:#28c840}
-.p-location .PilotProductPreview_url{display:inline-flex;min-width:0;align-items:center;justify-content:center;gap:.35rem;overflow:hidden;border:1px solid #ebebed;border-radius:999px;background:#f7f7f8;padding:.28rem .7rem;color:#6b7280;font-family:var(--font-body);font-size:.68rem;font-weight:500;letter-spacing:-.01em;text-align:center;text-overflow:ellipsis;text-transform:capitalize;white-space:nowrap}
+.p-location .PilotProductPreview_url{display:inline-flex;min-width:0;align-items:center;justify-content:center;gap:.35rem;overflow:hidden;border:1px solid #ebebed;border-radius:999px;background:#f7f7f8;padding:.28rem .7rem;color:#6b7280;font-family:var(--font-body);font-size:.68rem;font-weight:500;letter-spacing:normal;text-align:center;text-overflow:ellipsis;text-transform:capitalize;white-space:nowrap}
 .p-location .PilotProductPreview_urlFavicon{flex-shrink:0;width:.75rem;height:.75rem;border-radius:.12rem;-o-object-fit:contain;object-fit:contain}
 .p-location .PilotProductPreview_live{display:inline-flex;align-items:center;gap:.32rem;color:#6b7280;font-family:var(--font-body);font-size:.62rem;font-weight:500;white-space:nowrap}
 .p-location .PilotProductPreview_live i{width:.35rem;height:.35rem;border-radius:999px;background:#0a9f6e;box-shadow:0 0 0 .14rem #e8faf2}

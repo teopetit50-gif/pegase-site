@@ -14,12 +14,20 @@
    `geistAccueil.variable` sur sa racine. Le nom de variable évite
    `--font-geist`, qu'app/polices.css fait déjà pointer sur General Sans.
    ═══════════════════════════════════════════════════════════════════ */
-import { Geist, Geist_Mono } from "next/font/google";
+/* 23/12/2026 — même police que le reste du site (écriture de vesence.com,
+   voir index.ts) ; le nom de variable est gardé, ses règles aussi. */
+import localFont from "next/font/local";
+import { Geist_Mono } from "next/font/google";
 
-export const geistAccueil = Geist({
-  subsets: ["latin"],
-  variable: "--font-geist-aa",
+export const geistAccueil = localFont({
+  src: [
+    { path: "./OmegaTexte-Variable.woff2", weight: "400" },
+    { path: "./OmegaTexte-Variable.woff2", weight: "600 800" },
+  ],
   display: "swap",
+  declarations: [{ prop: "size-adjust", value: "97%" }],
+  adjustFontFallback: false,
+  variable: "--font-geist-aa",
 });
 
 export const geistMonoAccueil = Geist_Mono({

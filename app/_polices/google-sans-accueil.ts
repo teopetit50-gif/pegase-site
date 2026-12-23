@@ -13,10 +13,17 @@
    Déclarée dans ce fichier pour n'être préchargée que par app/page.tsx,
    qui pose `googleSansAccueil.variable` sur sa racine `.sx`.
    ══════════════════════════════════════════════════════════════════════ */
-import { Google_Sans } from "next/font/google";
+/* 23/12/2026 — même police que le reste du site (écriture de vesence.com,
+   voir index.ts) ; le nom de variable est gardé, ses règles aussi. */
+import localFont from "next/font/local";
 
-export const googleSansAccueil = Google_Sans({
-  subsets: ["latin"],
-  variable: "--font-google-sans",
+export const googleSansAccueil = localFont({
+  src: [
+    { path: "./OmegaTexte-Variable.woff2", weight: "400" },
+    { path: "./OmegaTexte-Variable.woff2", weight: "600 800" },
+  ],
   display: "swap",
+  declarations: [{ prop: "size-adjust", value: "97%" }],
+  adjustFontFallback: false,
+  variable: "--font-google-sans",
 });

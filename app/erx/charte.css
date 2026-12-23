@@ -9,7 +9,7 @@
    ══════════════════════════════════════════════════════════════════════ */
 .charte .p-erx.erx-charte {
   --grp-fond: transparent;
-  --grp-panneau: #fbfbf9;
+  --grp-panneau: #fafafa;
   --grp-filet: var(--ch-filet);
   --grp-texte: var(--ch-encre-section);
   --grp-attenue: var(--ch-gris);
@@ -123,7 +123,7 @@
 .charte .erx-charte .grp-survol-entree button {
   color: var(--ch-gris);
   font-weight: 450;
-  letter-spacing: -0.04em;
+  letter-spacing: normal;
 }
 .charte .erx-charte .grp-survol-entree.grp-actif button {
   color: var(--ch-encre-section);
@@ -136,7 +136,7 @@
 }
 .charte .erx-charte .grp-carte blockquote,
 .charte .erx-charte .grp-accordeon-items button {
-  letter-spacing: -0.02em;
+  letter-spacing: normal;
 }
 .charte .erx-charte .grp-carte { margin-left: 0; }
 .charte .erx-charte .grp-carrousel-nav { padding-left: 0; padding-right: 0; margin-left: 0; }

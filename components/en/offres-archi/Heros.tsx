@@ -179,7 +179,7 @@ export function DecorHeros() {
   return (
     <div
       aria-hidden="true"
-      className="relative isolate flex h-[380px] w-full items-center justify-center overflow-hidden rounded-[12px] border border-[#e6e6e0] md:h-[460px]"
+      className="relative isolate flex h-[380px] w-full items-center justify-center overflow-hidden rounded-[12px] border border-[#e4e4e7] md:h-[460px]"
       style={{ backgroundColor: "var(--hero-10-background)" }}
     >
       <Fonds />

@@ -4,7 +4,7 @@
    `.charte .ch-donnees`, n'en changent que ce qui l'éloignait de l'accueil. */
 
 .charte .ch-donnees {
-  --vd-soft: #eeeee8;
+  --vd-soft: #f4f4f5;
   --vd-line: #dcdcda;
   --vd-r-lg: 12px;
   --vd-r-md: 12px;
@@ -17,10 +17,10 @@
 .charte .ch-donnees .vd-h2,
 .charte .ch-donnees .vd-h3 {
   font-weight: 450;
-  letter-spacing: -0.045em;
+  letter-spacing: normal;
   line-height: 1.16;
 }
-.charte .ch-donnees .vd-h4 { font-weight: 450; letter-spacing: -0.03em; }
+.charte .ch-donnees .vd-h4 { font-weight: 450; letter-spacing: normal; }
 .charte .ch-donnees .vd-lead { color: #84877f; }
 
 /* l'étiquette à chasse fixe devient la pastille de l'accueil */
@@ -28,9 +28,9 @@
   display: inline-flex;
   width: fit-content;
   padding: 5px 10px;
-  border: 1px solid #dddcd4;
+  border: 1px solid #e4e4e7;
   border-radius: 5px;
-  background: #eeeee7;
+  background: #f4f4f5;
   color: #202322;
   font-family: var(--font-google-sans), Arial, sans-serif;
   font-size: 12px;
@@ -47,9 +47,9 @@
   background: #fff;
   color: #121212;
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: normal;
 }
-.charte .ch-donnees .vd-carte { border: 1px solid #e6e6e0; }
+.charte .ch-donnees .vd-carte { border: 1px solid #e4e4e7; }
 
 /* le calme : les colonnes et le schéma sont là d'emblée */
 .charte .ch-donnees [data-anime] .vd-monte,

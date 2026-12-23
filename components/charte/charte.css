@@ -22,15 +22,15 @@
    ══════════════════════════════════════════════════════════════════════ */
 
 .charte {
-  --ch-fond: #f5f5f2;
+  --ch-fond: #ffffff;
   --ch-encre: #121212;
   --ch-encre-section: #202322;
   --ch-filet: #dcdcda;
   --ch-gris: #84877f;
-  --ch-pastille: #eeeee7;
-  --ch-pastille-bord: #dddcd4;
-  --ch-scene: #eeeee8;
-  --ch-scene-bord: #e6e6e0;
+  --ch-pastille: #f4f4f5;
+  --ch-pastille-bord: #e4e4e7;
+  --ch-scene: #f4f4f5;
+  --ch-scene-bord: #e4e4e7;
   --ch-ease: cubic-bezier(0.22, 1, 0.36, 1);
   /* retrait du contenu à partir de 1280 (sx.css, --platform-content-inset) */
   --ch-retrait: 0px;
@@ -97,14 +97,14 @@
 /* une section sombre, une au plus par page (22/12/2026) : les mêmes
    composants, les couleurs de la charte retournées */
 .charte .ch-bloc--nuit {
-  --ch-encre-section: #f5f5f2;
-  --ch-encre: #f5f5f2;
+  --ch-encre-section: #ffffff;
+  --ch-encre: #ffffff;
   --ch-gris: #a3a69e;
   --ch-filet: #2e302c;
   --ch-pastille: #232522;
   --ch-pastille-bord: #3a3d39;
   background: #161715;
-  color: #f5f5f2;
+  color: #ffffff;
 }
 @media (min-width: 1280px) {
   /* le fond a un bord visible : le texte s'en écarte */
@@ -190,7 +190,7 @@
   font-size: clamp(28px, 3.2vw, 40px);
   font-weight: 450;
   line-height: 1.16;
-  letter-spacing: -0.045em;
+  letter-spacing: normal;
   text-wrap: balance;
 }
 .charte .ch-titre > span { color: var(--ch-gris); }
@@ -202,7 +202,7 @@
   font-size: 42px;
   font-weight: 400;
   line-height: 1.1;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   color: #000;
 }
 @media (min-width: 768px) {
@@ -215,7 +215,7 @@
   color: var(--ch-gris);
   font-size: 16px;
   line-height: 1.5;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   text-wrap: pretty;
 }
 .charte .ch-actions {
@@ -242,7 +242,7 @@
   font-size: 16px;
   font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: normal;
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
@@ -325,7 +325,7 @@
   background: var(--ch-scene);
 }
 .charte .ch-scene--trame {
-  background: #edeee8 radial-gradient(#c5c9bd66 0.6px, #0000 0.6px) 0 0 / 12px 12px;
+  background: #f4f4f5 radial-gradient(#c9c9ce66 0.6px, #0000 0.6px) 0 0 / 12px 12px;
 }
 .charte .ch-scene--basse { min-height: 0; }
 @media (max-width: 760px) {
@@ -344,7 +344,7 @@
   font-size: 22px;
   font-weight: 450;
   line-height: 1.25;
-  letter-spacing: -0.03em;
+  letter-spacing: normal;
 }
 .charte .ch-carte-texte p {
   max-width: 460px;
@@ -352,7 +352,7 @@
   color: var(--ch-gris);
   font-size: 15px;
   line-height: 1.45;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
 }
 .charte .ch-carte-texte .ch-lien { margin-top: 16px; }
 
@@ -385,7 +385,7 @@
   color: var(--ch-gris);
   font-size: 16px;
   line-height: 1.5;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
 }
 .charte .ch-faq-item {
   display: grid;
@@ -405,7 +405,7 @@
   font-size: 19px;
   font-weight: 450;
   line-height: 1.3;
-  letter-spacing: -0.02em;
+  letter-spacing: normal;
   text-align: left;
   cursor: pointer;
 }
@@ -416,7 +416,7 @@
   place-items: center;
   width: 32px;
   height: 32px;
-  border: 1px solid #e3e3dd;
+  border: 1px solid #e4e4e7;
   border-radius: 9px;
   background: var(--ch-scene);
   color: var(--ch-encre-section);
@@ -439,7 +439,7 @@
   color: var(--ch-gris);
   font-size: 16px;
   line-height: 1.55;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   opacity: 0;
   transform: translateY(-4px);
   transition: opacity 0.3s, transform 0.45s var(--ch-ease);
@@ -482,7 +482,7 @@
 }
 
 /* ─── les photos (Photo.tsx) : seules dans leur cadre, rien dessus ──── */
-.charte .ch-grande-photo { position: relative; aspect-ratio: 1152 / 540; overflow: hidden; border-radius: 16px; background: #eeeee8; }
+.charte .ch-grande-photo { position: relative; aspect-ratio: 1152 / 540; overflow: hidden; border-radius: 16px; background: #f4f4f5; }
 .charte .ch-appel-photo { padding: 16px; }
 .charte .ch-appel-cadre {
   position: relative;
@@ -546,7 +546,7 @@
   font-size: 20px;
   font-weight: 600;
   line-height: 25.5px;
-  letter-spacing: -0.4px;
+  letter-spacing: normal;
   white-space: nowrap;
   transition: font-size var(--ch-nav-dur) var(--ch-ease);
 }
@@ -560,7 +560,7 @@
   color: #000;
   font-size: 17px;
   font-weight: 400;
-  letter-spacing: -0.34px;
+  letter-spacing: normal;
   transition: font-size var(--ch-nav-dur) var(--ch-ease), background-color 0.2s;
 }
 .ch-barre[data-compact="true"] .omenu [data-slot="navigation-menu-trigger"],
@@ -584,7 +584,7 @@
   font-size: 16px;
   font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: normal;
   white-space: nowrap;
   transition-property: font-size, height, min-height, padding, border-radius, opacity, transform;
   transition-duration: var(--ch-nav-dur), var(--ch-nav-dur), var(--ch-nav-dur), var(--ch-nav-dur), var(--ch-nav-dur), 0.2s, 0.2s;
@@ -656,6 +656,6 @@
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: #f1f1ec;
+  background: #f4f4f5;
   color: #3a3d38;
 }

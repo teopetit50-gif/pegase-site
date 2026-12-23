@@ -617,7 +617,7 @@ function InsightsCard({ copy, uid, reduced }: { copy: InkFeatures["insights"]; u
    26/11 (Teo : « les cartes sont trop grosses ») — le bloc tient dans
    1060 px (880 était trop petit), la grande carte dans 760. */
 const IB_CSS = `
-.ib-root{--ib-paper:#f5f5f2;--ib-card:#f1f1ee;--ib-raise:#ffffff;--ib-ink:#151515;--ib-soft:#3d3d3d;--ib-muted:#84877f;--ib-faint:#a8a8a8;--ib-line:#e2e2df;--ib-line-strong:#cfcfcb;--ib-bracket:#c9c9c5;--ib-inv:#161616;--ib-inv-ink:#f5f5f5;--ib-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px -12px rgba(0,0,0,.12);--ib-sans:inherit;--ib-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;position:relative;width:100%;box-sizing:border-box;color:var(--ib-ink);font-family:var(--ib-sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;container-type:inline-size;max-width:1060px;margin:0 auto}
+.ib-root{--ib-paper:#ffffff;--ib-card:#f4f4f5;--ib-raise:#ffffff;--ib-ink:#151515;--ib-soft:#3d3d3d;--ib-muted:#84877f;--ib-faint:#a8a8a8;--ib-line:#e2e2df;--ib-line-strong:#cfcfcb;--ib-bracket:#c9c9c5;--ib-inv:#161616;--ib-inv-ink:#f5f5f5;--ib-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px -12px rgba(0,0,0,.12);--ib-sans:inherit;--ib-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;position:relative;width:100%;box-sizing:border-box;color:var(--ib-ink);font-family:var(--ib-sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;container-type:inline-size;max-width:1060px;margin:0 auto}
 .ib-root :where(*){box-sizing:border-box}
 .ib-root :focus-visible{outline:2px solid var(--ib-ink);outline-offset:2px}
 .ib-root :where(svg){display:block;max-width:none;flex:none}

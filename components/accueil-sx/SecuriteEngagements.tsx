@@ -25,7 +25,7 @@ export default function SecuriteEngagements() {
   return (
     <div
       className="sx-shine relative w-[min(100%,340px)] overflow-hidden rounded-2xl p-[2px]"
-      style={{ background: "#e6e6e1" }}
+      style={{ background: "#ebebed" }}
     >
       <style>{`
         @keyframes sx-shine-scan {
@@ -50,7 +50,7 @@ export default function SecuriteEngagements() {
       <div className="relative z-10 flex flex-col gap-4 rounded-[14px] bg-white p-5 text-[#171717]">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <span className="flex size-9 items-center justify-center rounded-xl bg-[#f1f1ee]">
+            <span className="flex size-9 items-center justify-center rounded-xl bg-[#f4f4f5]">
               <ShieldCheck className="size-[18px]" strokeWidth={1.8} aria-hidden="true" />
             </span>
             <span>
@@ -63,7 +63,7 @@ export default function SecuriteEngagements() {
 
         <div className="grid grid-cols-2 gap-2.5">
           {LIGNES.map(({ Icone, libelle, valeur }) => (
-            <div key={libelle} className="rounded-lg bg-[#f5f5f2] p-3">
+            <div key={libelle} className="rounded-lg bg-[#f4f4f5] p-3">
               <span className="flex items-center gap-1.5 text-[11px] text-[#84877f]">
                 <Icone className="size-3" strokeWidth={2} aria-hidden="true" />
                 {libelle}
@@ -73,7 +73,7 @@ export default function SecuriteEngagements() {
           ))}
         </div>
 
-        <div className="flex items-center gap-2 rounded-lg border border-[#e6e6e1] px-3.5 py-2.5">
+        <div className="flex items-center gap-2 rounded-lg border border-[#ebebed] px-3.5 py-2.5">
           <ShieldCheck className="size-4 shrink-0 text-[#16a34a]" strokeWidth={2} aria-hidden="true" />
           <span className="text-[12.5px] font-medium">Aucune réplication hors de l&apos;Union européenne</span>
         </div>

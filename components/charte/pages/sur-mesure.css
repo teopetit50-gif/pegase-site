@@ -83,7 +83,7 @@
   color: var(--ch-gris);
   font-size: 16px;
   line-height: 1.5;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
 }
 .charte .sm-page .sm-outils__phrase .ch-lien {
   font-size: 16px;
@@ -175,7 +175,7 @@
   font-size: clamp(24px, 2.4vw, 34px);
   font-weight: 450;
   line-height: 1.22;
-  letter-spacing: -0.04em;
+  letter-spacing: normal;
   text-wrap: pretty;
 }
 .charte .sm-page .sm-citation__signature {
@@ -189,7 +189,7 @@
   color: var(--ch-encre-section);
   font-size: 16px;
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
 }
 .charte .sm-page .sm-citation__signature .ch-pastille {
   margin-bottom: 0;
@@ -272,7 +272,7 @@
 }
 .charte .sm-page .sm-exemples .cs-titre {
   font-weight: 450;
-  letter-spacing: -0.03em;
+  letter-spacing: normal;
 }
 .charte .sm-page .sm-exemples .cs-corps {
   font-size: 15px;
@@ -286,7 +286,7 @@
 }
 .charte .sm-page .sm-exemples .cs-mesure__valeur {
   font-weight: 450;
-  letter-spacing: -0.04em;
+  letter-spacing: normal;
 }
 .charte .sm-page .sm-exemples__pied {
   max-width: 698px;

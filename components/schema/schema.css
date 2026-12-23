@@ -22,7 +22,7 @@
   --sch-gris: #6c7069;
   --sch-filet: #e2e2dd;
   --sch-carte: #ffffff;
-  --sch-toile: #fafaf8;
+  --sch-toile: #fafafa;
   --sch-fil: rgb(18 18 18 / 0.28);
   --sch-point: rgb(18 18 18 / 0.14);
   --sch-rangee: 64px;
@@ -46,7 +46,7 @@
   gap: 2px;
   padding: 3px;
   border-radius: 11px;
-  background: #eeeee9;
+  background: #f0f0f1;
   box-shadow: 0 0 0 1px var(--sch-filet);
 }
 
@@ -246,7 +246,7 @@
   width: 36px;
   height: 36px;
   border-radius: 8px;
-  background: #f1f1ec;
+  background: #f4f4f5;
   color: #55584f;
   box-shadow: 0 0 0 1px rgb(18 18 18 / 0.08);
 }
@@ -333,7 +333,7 @@
 }
 
 .sch-puce-valeur {
-  background: #f1f1ec;
+  background: #f4f4f5;
 }
 
 .sch-puce-valeur i {

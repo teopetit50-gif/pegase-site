@@ -36,15 +36,15 @@ export default function SecuriteAcces() {
       {TUILES.map(({ Icone, titre, texte, haute }) => (
         <div
           key={titre}
-          className={`group/bento flex flex-col justify-end rounded-xl border border-[#e6e6e1] bg-white p-3.5 text-[#171717] shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition duration-200 hover:shadow-[0_12px_24px_-14px_rgba(0,0,0,0.22)] ${
-            haute ? "row-span-2 justify-between bg-[linear-gradient(180deg,#ffffff,#f5f5f2)]" : ""
+          className={`group/bento flex flex-col justify-end rounded-xl border border-[#ebebed] bg-white p-3.5 text-[#171717] shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition duration-200 hover:shadow-[0_12px_24px_-14px_rgba(0,0,0,0.22)] ${
+            haute ? "row-span-2 justify-between bg-[linear-gradient(180deg,#ffffff,#ffffff)]" : ""
           }`}
         >
           {haute && (
             /* l'en-tête de la grande tuile : la marque, comme le « header »
                des cartes d'Aceternity */
             <span className="flex h-full min-h-[72px] items-center justify-center">
-              <span className="flex size-14 items-center justify-center rounded-2xl border border-[#e6e6e1] bg-white shadow-[0_6px_14px_-8px_rgba(0,0,0,0.25)]">
+              <span className="flex size-14 items-center justify-center rounded-2xl border border-[#ebebed] bg-white shadow-[0_6px_14px_-8px_rgba(0,0,0,0.25)]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/logo-pegase.png" alt="" className="size-7" aria-hidden="true" />
               </span>

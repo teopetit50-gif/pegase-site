@@ -58,7 +58,7 @@ export default function SecuriteJournal() {
       {LIGNES.map(({ Icone, titre, detail, etat, teinte, mots }) => (
         <li
           key={titre}
-          className="group relative overflow-hidden rounded-xl border border-[#e6e6e1] bg-white px-4 py-3.5 text-[#171717] transition-all duration-300 will-change-transform hover:-translate-y-0.5 hover:shadow-[0_8px_20px_-12px_rgba(0,0,0,0.18)]"
+          className="group relative overflow-hidden rounded-xl border border-[#ebebed] bg-white px-4 py-3.5 text-[#171717] transition-all duration-300 will-change-transform hover:-translate-y-0.5 hover:shadow-[0_8px_20px_-12px_rgba(0,0,0,0.18)]"
         >
           {/* la trame à points de la carte Kokonut, au survol seulement */}
           <span
