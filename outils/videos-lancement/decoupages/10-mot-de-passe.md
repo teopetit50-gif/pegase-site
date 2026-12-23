@@ -1,6 +1,6 @@
 # Film 10, « Il a votre mot de passe. » · le texte seul
 
-Version 1, à relire. Aucune image n'est faite.
+Version 2, à relire. Aucune image n'est faite. Changé depuis la version 1 : la phrase 7, et la mise en scène.
 
 **La phrase que le spectateur répète à son associé :** « Chez Omega, un mot de passe volé ne suffit pas pour entrer. »
 La phrase est celle du site ; seul « Chez Omega » est ajouté.
@@ -22,22 +22,22 @@ La phrase est celle du site ; seul « Chez Omega » est ajouté.
 | 1 | Votre comptable se connecte. | Le champ « Mot de passe » en très gros plan, il sort du cadre des deux côtés. Les points se tapent un à un. | 3,0 s |
 | 2 | Il est 3 h du matin. | La caméra recule : la carte de connexion entière, « Maya, comptable », et l'heure, 3 h 12. | 2,0 s |
 | 3 | Elle dort. | Plus rien ne se tape. La carte seule, immobile. | 1,6 s |
-| 4 | Quelqu'un a son mot de passe. | Un curseur entre et va jusqu'à « Continuer ». | 2,4 s |
-| 5 | C'est le bon. | Il clique. La coche du mot de passe se pose. | 1,8 s |
-| 6 | À chaque connexion, Omega demande un code. | La carte s'ouvre d'un cran : six cases vides, « Votre code ». | 3,2 s |
-| 7 | Ce code, c'est elle qui l'a. | Gros plan sur les six cases. La première attend. Rien ne vient. | 2,6 s |
-| 8 | Il n'entre pas. | Le curseur s'en va. Les cases restent vides. | 2,0 s |
+| 4 | Quelqu'un a son mot de passe. | Le dernier point s'est posé : le bouton gris « Continuer » s'allume. Un curseur entre. | 2,4 s |
+| 5 | C'est le bon. | Il clique. | 1,8 s |
+| 6 | À chaque connexion, Omega demande un code. | La même carte change de contenu : six cases vides, « Votre code ». Le bouton redevient gris. | 3,2 s |
+| 7 | Il a le mot de passe. Pas le code. | Les cases restent vides, le bouton reste gris. Puis une seconde et demie sans rien. | 4,2 s |
+| 8 | Il n'entre pas. | Le curseur s'en va. | 2,0 s |
 | 9 | Et si on vole le téléphone de Hugo ? | La liste des accès : Maya, Hugo, Adam. Tous « Ouvert ». | 2,8 s |
 | 10 | Vous nous prévenez. Nous fermons son accès. | La ligne de Hugo passe à « Coupé », en une image. | 3,2 s |
 | 11 | Les autres restent ouverts. | Les deux autres lignes n'ont pas bougé. | 2,2 s |
 | 12 | Vos données sont chiffrées : illisibles sans la clé. | Trois lignes, Clients, Factures, Banque : leurs lettres deviennent des signes. | 3,4 s |
 | 13 | Elles sont à Paris, dans un espace à vous seul. | Les trois lignes se rangent dans une seule boîte, « Paris, France ». Autour, du vide. | 3,2 s |
-| 14 | 8 h 30. Votre comptable se connecte. | Le même gros plan qu'au début. Les points, puis les six chiffres. | 3,6 s |
+| 14 | 8 h 30. Votre comptable se connecte. | Le même gros plan qu'au début. Les points, puis les six chiffres. Au sixième, le bouton s'allume enfin. | 3,8 s |
 | 15 | C'est bien elle. | La fenêtre de l'accueil s'ouvre, entière : `fiche`. | 3,4 s |
 | 16 | Un mot de passe volé ne suffit pas pour entrer. | Le logo, la phrase à côté. | 3,4 s |
 | 17 | Réservez votre appel offert sur omegaai.fr. | L'adresse. | 2,8 s |
 
-Total : 46,6 s.
+Total : 48,4 s.
 
 **L'ouverture et la chute, lues à la suite :** « Votre comptable se connecte. Il est 3 h du matin. Elle dort. » puis « 8 h 30. Votre comptable se connecte. C'est bien elle. »
 
@@ -54,16 +54,18 @@ Total : 46,6 s.
 
 ## Trois choses volontairement absentes
 
-- **« Le code est sur son téléphone. »** Le site n'écrit pas comment le code arrive. Le film dit seulement que c'est elle qui l'a.
+- **« Le code est sur son téléphone. »** Le site n'écrit pas comment le code arrive. Le film dit seulement que l'intrus ne l'a pas.
 - **« L'accès se coupe seul. »** Le site dit l'inverse : on prévient, et l'équipe le ferme.
 - **« La tentative est notée au journal. »** Le site parle des actions et des décisions, pas des connexions refusées.
 
 Rien ne dit qu'une attaque est impossible. Le faux RIB n'est pas cité : il appartient au film 6.
 
-## La mise en scène, prise sur la vidéo exemple 3
+## La mise en scène
 
-Ce qu'on en garde : la phrase qui se tape, son dernier mot en couleur puis noir ; le champ géant qui sort du cadre (5 à 6,5 s) ; le recul jusqu'au bouton et le clic (7 à 7,5 s) ; tout qui se range autour d'un seul objet (30 à 31 s).
-Ce qu'on change : fond blanc partout, une seule couleur, l'orange, aucun flou.
-Ce qui le distingue du film modèle : pas de liste de tâches, pas de devis. Un seul objet, une carte de connexion, vu deux fois : la nuit, puis le matin.
+**Vidéo suivie : `passeport`, de 1,2 à 12,6 s** (`recherche/exemples-blancs.md`, branche `claude/omega-recherche-reels`). Une seule carte blanche, au centre, du début à la fin : c'est elle qui change de contenu.
+**Le fil, c'est le bouton.** Il s'allume au mot de passe. Il reste gris au code. Il s'allume le matin, quand c'est elle. On comprend le film sans lire.
+Pour le gros plan du champ : `coffre`, 3,0 à 3,8 s (des points noirs, rien d'autre). De l'exemple 3, on garde seulement la phrase qui se tape.
+Fond blanc partout, une seule couleur, l'orange, aucun flou. On reprend l'idée, aucun fichier.
+Ce qui le distingue du film modèle : pas de liste de tâches, pas de devis, un seul objet vu deux fois, la nuit puis le matin.
 
 **À prévoir :** dans la fenêtre `fiche`, le compte affiché en bas à gauche est « Alice Morel ». Il faut y écrire « Maya, comptable » dans la vraie page avant la photo (`outils/ecrans.cjs`), sinon la chute est fausse.
