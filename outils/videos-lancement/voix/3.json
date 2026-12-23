@@ -1,0 +1,26 @@
+{
+  "film": 3,
+  "duree": 41.8,
+  "phrases": [
+    {"de": 0.0, "a": 2.28, "ecran": "Votre nouveau logiciel est installé.", "dit": "Votre nouveau logiciel est installé."},
+    {"de": 2.68, "a": 5.75, "ecran": "Rémi n'ose pas cliquer.", "dit": "Rémi n'ose pas cliquer."},
+    {"de": 6.33, "a": 7.78, "ecran": "Et si ça part chez le client ?", "dit": "Et si ça part chez le client ?", "qui": "Rémi, il le pense, il ne le dit à personne", "serre": true},
+    {"de": 8.05, "a": 10.22, "ecran": "Chez Omega, on commence par Rémi.", "dit": "Chez Omega, on commence par Rémi."},
+    {"de": 10.62, "a": 12.75, "ecran": "Il s'entraîne sur vos vrais dossiers.", "dit": "Il s'entraîne sur vos vrais dossiers."},
+    {"de": 13.45, "a": 14.32, "ecran": "Il clique.", "dit": "Il clique."},
+    {"de": 15.15, "a": 16.2, "ecran": "Rien ne part.", "dit": "Rien ne part."},
+    {"de": 18.22, "a": 19.15, "ecran": "Il se trompe ?", "dit": "Il se trompe ?"},
+    {"de": 19.55, "a": 21.95, "ecran": "Il recommence.", "dit": "Il recommence."},
+    {"de": 22.35, "a": 25.15, "ecran": "Alice s'entraîne aussi.", "dit": "Alice s'entraîne aussi."},
+    {"de": 25.55, "a": 28.28, "ecran": "Paul aussi.", "dit": "Paul aussi."},
+    {"de": 28.88, "a": 30.35, "ecran": "Ils sont prêts.", "dit": "Ils sont prêts."},
+    {"de": 31.05, "a": 32.05, "ecran": "Nous ouvrons les envois.", "dit": "Nous ouvrons les envois.", "serre": true},
+    {"de": 32.65, "a": 33.95, "ecran": "Cette fois, ça part.", "dit": "Cette fois, ça part."},
+    {"de": 34.07, "a": 35.25, "ecran": "Parfait, à jeudi. Merci, Rémi.", "dit": "Parfait, à jeudi. Merci, Rémi.", "qui": "Anne-Marie Roux, la cliente, elle répond par écrit", "serre": true},
+    {"de": 36.1, "a": 36.8, "ecran": "Omega (le logo)", "dit": "Omega."},
+    {"de": 36.84, "a": 38.78, "ecran": "On ouvre quand votre équipe est prête.", "dit": "On ouvre quand votre équipe est prête.", "serre": true}
+  ],
+  "silences": [
+    {"de": 16.2, "a": 18.1, "pourquoi": "rien ne part : on regarde la réponse retenue, à l'arrêt"}
+  ]
+}
