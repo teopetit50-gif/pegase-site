@@ -9,7 +9,7 @@ import { arrive, BLOC, borne, F } from "./base";
 const C = 78, UN = 2.534 * C, LETTRE = 0.61 * C, VIDE = 0.2 * C, RANGE = 2.553 * C, TB = 48.5, LB = 3.615 * TB + 60, HB = 68, GAP = 19;
 const X1 = 640 - (UN + LETTRE + VIDE + RANGE) / 2, X2 = 640 - (UN + LETTRE + GAP + LB) / 2, XB = X2 + UN + LETTRE + GAP + LB / 2;
 /** La signature, en haut : son milieu et son échelle. */
-export const HAUT_Y = 104, HAUT_S = 0.84;
+export const HAUT_Y = 72, HAUT_S = 0.7, LOGO_S = 1.15;
 /** Le logo posé : le rond, puis le nom. */
 const NOM = 3.298 * 86, GL = 640 - (105 + 29 + NOM) / 2, XL = GL + 52.5;
 const ligne: React.CSSProperties = { position: "absolute", left: 0, top: 360, fontSize: C, ...TITRE, lineHeight: 1.2, color: "#111214" };
@@ -19,7 +19,7 @@ export const Tournant: React.FC = () => {
   const roule = (de: number, h = 1.2) => ({ display: "inline-block", transform: `translateY(${de * h}em)` });
   const masque = t < R ? undefined : "inset(0 -20px 0 -6px)";
   // En haut de la page tant que la liste travaille dessous. Puis le bloc vient au milieu, devient le logo, et le logo laisse la place à l'adresse.
-  const w = glisse(t, F.appel - 3), ech = (HAUT_S + (1 - HAUT_S) * m) * (1 - 0.36 * w), cy = HAUT_Y + (360 - HAUT_Y) * m - 122 * w;
+  const w = glisse(t, F.appel - 3), ech = (HAUT_S + (LOGO_S - HAUT_S) * m) * (1 - 0.4 * w), cy = HAUT_Y + (360 - HAUT_Y) * m - 102 * w;
   return <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, transformOrigin: "640px 360px", transform: `translateY(${cy - 360}px) scale(${ech})` }}>
     {part < 1 && <div style={{ position: "absolute", inset: 0, opacity: 1 - part, transform: `translateX(${-34 * part * part}px)` }}>
       <div style={{ ...ligne, transform: `translate(${x}px,-50%)` }}><M de={A + 1} dy={32}>Un</M>{" "}<M de={A + 4.6} dy={32}>ER</M></div>

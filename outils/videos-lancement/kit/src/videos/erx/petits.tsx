@@ -4,13 +4,15 @@ import { O, Rond } from "../extrait/base";
 import { useI } from "../film/pieces";
 import { arrive, borne } from "./base";
 import { Lue } from "./pile";
-import { DROITE, GRANDE, sur } from "./places";
+import { DROITE, GRANDE, Rect, sur } from "./places";
 import { F, LIGNES, TROUVE } from "./temps";
 
 /** Une petite carte blanche posée au-dessus du reste. */
 export const Plaque: React.FC<{ x: number; y: number; l: number; h: number; r: number; children?: React.ReactNode }> = ({ x, y, l, h, r, children }) => <div style={{ position: "absolute", left: x, top: y, width: l, height: h }}><Ombre l={l} h={h} dy={14} flou={30} retrait={8} c="48,38,28" o={0.3} /><div style={{ position: "absolute", inset: 0, borderRadius: r, background: "#fff", boxShadow: "0 0 0 1px rgba(30,26,22,.1)" }}>{children}</div></div>;
-/** Le haut de la page reste blanc sous la phrase, même quand on passe devant de très près. `h` : jusqu'où. */
-export const Voile: React.FC<{ o: number; h?: number }> = ({ o, h = 104 }) => o <= 0 ? null : <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: h + 36, background: `linear-gradient(180deg,#fff ${h}px,rgba(255,255,255,0) ${h + 36}px)`, opacity: o }} />;
+/** On plonge dans une fenêtre, ou on en ressort, dans un cadre à bords ronds : `r` ce qu'on en voit, `trait` son filet. Le blanc de la page reste autour. */
+export const Loupe: React.FC<{ r: Rect; rond?: number; trait?: number; children: React.ReactNode }> = ({ r, rond = 14, trait = 1, children }) => <>
+  <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, clipPath: `inset(${r.y}px ${1280 - r.x - r.l}px ${720 - r.y - r.h}px ${r.x}px round ${rond}px)` }}>{children}</div>
+  {trait > 0 && <svg width={1280} height={720} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}><rect x={r.x + 0.5} y={r.y + 0.5} width={r.l - 1} height={r.h - 1} rx={rond - 0.5} fill="none" stroke="#dcdfe2" opacity={trait} /></svg>}</>;
 /** Le guide : le signe d'Omega, tout petit. Il montre où le travail se fait. */
 export const Guide: React.FC<{ x: number; y: number; r?: number; o?: number }> = ({ x, y, r = 15, o = 1 }) => r <= 0.2 || o <= 0 ? null : <div style={{ position: "absolute", left: 0, top: 0, width: 60, height: 60, opacity: o, transformOrigin: "0 0", transform: `translate(${x}px,${y}px) scale(${r / 30}) translate(-30px,-30px)` }}><i style={{ position: "absolute", inset: -5, borderRadius: "50%", background: "#fff" }} /><Rond r={30} signe="#fff" fond={O} style={{ position: "absolute", left: 0, top: 0 }} /></div>;
 /** Une ligne surlignée sur un papier : la couleur la traverse, puis s'en va. `z` : x, y, largeur, hauteur sur le papier. */

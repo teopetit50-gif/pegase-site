@@ -7,7 +7,7 @@ import { fenetreA } from "./matin";
 import { coinDe, place } from "./ou";
 import { BC_Y, Guide, rang } from "./petits";
 import { case_, EP } from "./pile";
-import { CASES, FEN, GRANDE, sur } from "./places";
+import { CASES, FEN, GRANDE, PILE_C, sur } from "./places";
 import { CHAMPS, CLIC, F, FAIT, LIGNES, LUES, PAS1, PAS2, rangee } from "./temps";
 import { SIGNE } from "./texte";
 
@@ -36,10 +36,12 @@ export const Suivi: React.FC<{ dessous?: boolean }> = ({ dessous = false }) => {
   else if (t < OUVERTE) {
     // Il tient au coin de la facture qui se range, puis à celui de la pile : là, il prend la taille de la coche, et s'efface avec elle.
     p = t > PILE_A ? coinDe(place(t, 0)!) : va(t, coinDe(place(Math.min(t, S + 21), 0)!), LISTE);
-    const c = borne((t - F.douze - 22) / 14), z = borne((t - F.parti - 1) / 6); r = (15 + 23 * c * c * (3 - 2 * c)) * (1 - z * z);
+    const c = borne((t - F.douze - 22) / 14), z = borne((t - F.parti - 1) / 6); r = (15 + (51.4 * PILE_C.s - 15) * c * c * (3 - 2 * c)) * (1 - z * z);
   } else {
     // Dans la fenêtre : il est attaché à son étape. Une étape faite, il laisse la coche et s'efface.
     const v = fenetreA(t); p = surScene(v, ...va(t, CASES[0], ETAPES)); r = 13 * arrive(t, PAS1 - 8, 7) * (v.s / FEN.s);
+    // On s'approche du bouton : il s'efface avant de passer le bord du cadre.
+    if (t < F.suit) r *= 1 - borne((t - F.oui + 2) / 5);
     if (t > CLIC + 2) r *= t < F.suit + 8 ? 1 - borne((t - CLIC - 2) / 4) : arrive(t, F.suit + 8, 7); if (t > FAIT[2]) r *= 1 - borne((t - FAIT[2]) / 5);
   }
   return <Guide x={p[0]} y={p[1]} r={r} />;

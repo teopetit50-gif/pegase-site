@@ -13,12 +13,14 @@ export type Zone = [number, number, number, number];
 export const entreZones = (p: number, a: Zone, b: Zone) => a.map((v, k) => v + (b[k] - v) * p) as Zone;
 /** Une photo de fenêtre à sa taille exacte : elle dépasse la fenêtre d'un pixel et demi en bas. La tasser à la hauteur de la fenêtre décale ce qu'on pose dessus. */
 const Photo: React.FC<{ nom: string }> = ({ nom }) => <Img src={staticFile(`ecrans/${nom}.webp`)} style={{ position: "absolute", left: 0, top: 0, width: 840, height: nom === "echeances" ? 596 : 512 }} />;
+/** Le dessous d'une fenêtre : son ombre, son fond et son filet. `e` : la force de l'ombre. */
+export const Dessous: React.FC<{ x: number; y: number; l: number; h: number; r?: number; e?: number; o?: number }> = ({ x, y, l, h, r = 12, e = 1, o = 1 }) => { const k = Math.min(36 * e, h * 0.2); return <svg width={1280} height={720} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", opacity: o }}><defs><filter id="ombre" filterUnits="userSpaceOnUse" x={-200} y={-200} width={1680} height={1120}><feGaussianBlur stdDeviation={22} /></filter></defs>
+  <rect x={x + k} y={y + k + 26 * e} width={l - 2 * k} height={h - 2 * k} rx={r} fill="rgba(48,38,28,.26)" filter="url(#ombre)" /><rect x={x - 0.5} y={y - 0.5} width={l + 1} height={h + 1} rx={r + 0.5} fill="#fff" stroke="rgba(20,18,16,.1)" /></svg>; };
 /** `v` : où est la fenêtre. `z` : la partie qu'on en voit, en coordonnées de la fenêtre. Le cadre et l'ombre suivent la partie visible, en vectoriel. */
 export const Cadre: React.FC<{ nom: string; v: Vue; z: Zone; r?: number; etats?: [string, boolean][]; children?: React.ReactNode }> = ({ nom, v, z, r = 12, etats = [], children }) => {
-  const b = BOITES[nom], x = v.x + z[0] * v.s, y = v.y + z[1] * v.s, l = (z[2] - z[0]) * v.s, h = (z[3] - z[1]) * v.s, e = Math.min(1, v.s), k = Math.min(36 * e, h * 0.2), plein = etats.reduce((n, [, o], i) => (o ? i : n), -1);
+  const b = BOITES[nom], x = v.x + z[0] * v.s, y = v.y + z[1] * v.s, l = (z[2] - z[0]) * v.s, h = (z[3] - z[1]) * v.s, plein = etats.reduce((n, [, o], i) => (o ? i : n), -1);
   return <>
-    <svg width={1280} height={720} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}><defs><filter id="ombre" filterUnits="userSpaceOnUse" x={-200} y={-200} width={1680} height={1120}><feGaussianBlur stdDeviation={22} /></filter></defs>
-      <rect x={x + k} y={y + k + 26 * e} width={l - 2 * k} height={h - 2 * k} rx={r} fill="rgba(48,38,28,.26)" filter="url(#ombre)" /><rect x={x - 0.5} y={y - 0.5} width={l + 1} height={h + 1} rx={r + 0.5} fill="#fff" stroke="rgba(20,18,16,.1)" /></svg>
+    <Dessous x={x} y={y} l={l} h={h} r={r} e={Math.min(1, v.s)} />
     <div style={{ position: "absolute", left: 0, top: 0, width: b.l, height: b.h, transformOrigin: "0 0", transform: `translate(${v.x}px,${v.y}px) scale(${v.s})`, clipPath: `inset(${z[1]}px ${b.l - z[2]}px ${b.h - z[3]}px ${z[0]}px round ${r / v.s}px)` }}>
       <Photo nom={plein < 0 ? nom : etats[plein][0]} />{children}</div></>;
 };

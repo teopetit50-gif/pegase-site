@@ -9,8 +9,10 @@ import { glisse } from "../travail/base";
 const EM: Record<string, number> = { "Il": 0.4436, "est": 1.3192, ".": 0.158, ",": 0.158, "Tout": 1.8164, "le": 0.7408, "monde": 2.9282, "rentré.": 2.6456, "Votre": 2.2732, "logiciel": 2.905, "aussi.": 2.3248, "À": 0.634, "rien": 1.549, "n’a": 1.209, "bougé.": 2.808, "Reprenons": 4.5272, "à": 0.51, "Omega,": 3.2646, "lui,": 1.095, "commence.": 4.8622, "lit": 0.7386, "la": 0.7362, "facture.": 3.1686, "retrouve": 3.4834, "commande.": 4.9048, "Puis": 1.7652, "il": 0.4196, "prend": 2.4296, "suivante.": 3.6854, "douze": 2.575, "factures": 3.4826, "sont": 1.8476, "lues.": 1.8898, "Rien": 1.863, "n’est": 2.0182, "parti.": 2.056, "attend": 2.7092, "votre": 2.1624, "accord.": 3.0318, "Vous": 2.115, "dites": 2.0324, "oui.": 1.4002, "Ce": 1.1706, "soir,": 1.641, "recommence.": 5.6722, "Le": 1.0134, "reste": 2.124, "suit.": 1.695, "compare": 3.7144, "les": 1.2128, "montants.": 4.1686, "Réservez": 3.8926, "sur": 1.342, "omegaai.fr.": 4.5078 };
 /** La place de l'heure dans une phrase. */
 export const H = "#";
-/** La phrase est toujours en haut, à la même taille. */
-export const C1 = 42, Y1 = 74;
+/** L'échelle de la scène dans l'image. La phrase est toujours en haut, à la même taille : 30 px à l'écran. */
+export const ECH = 0.775, C1 = 30 / ECH, Y1 = 74;
+/** Les heures voisines s'effacent sur les côtés, au lieu d'être coupées par le bord. */
+const COTES = "linear-gradient(90deg,transparent 100px,#000 390px,#000 890px,transparent 1180px)";
 const LB = 142, HB = 62.5, TB = 43, C0 = 66, PAS = 178;
 export type Place = { x: number; y: number; k: number };
 /** Une ligne centrée : où va chaque mot, et où va l'heure. `large` = largeur prise par l'heure (le signe d'Omega est plus étroit). */
@@ -36,7 +38,7 @@ export const Heure: React.FC<{ v: Place; q: number; ruban?: number; rond?: numbe
   const heures = (blanc: boolean) => [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5].map((j) => { const i = n + j, d = Math.abs(i - q), f = blanc ? 1 : ruban * Math.max(0, 0.3 - 0.07 * d); return f <= 0 || (blanc && d > 0.95) ? null : <React.Fragment key={i}>
     <div style={{ position: "absolute", left: 0, top: 0, fontSize: TB, fontWeight: blanc ? 600 : 500, letterSpacing: "-.045em", lineHeight: 1.2, whiteSpace: "nowrap", color: blanc ? "#fffaf0" : "#111214", opacity: f, transform: `translate(${x + (i - q) * PAS * z}px,${v.y}px) scale(${z * grand}) translate(-50%,-50%)`, transformOrigin: "0 0" }}>{heureDe(i)}</div>
     {!blanc && <i style={{ position: "absolute", left: 0, top: 0, width: 2 * z, height: 13 * z, borderRadius: 1, background: "#111214", opacity: ruban * Math.max(0, 0.34 - 0.07 * Math.abs(i + 0.5 - q)), transform: `translate(${x + (i + 0.5 - q) * PAS * z - z}px,${v.y - 6.5 * z}px)` }} />}</React.Fragment>; });
-  return <div style={{ position: "absolute", inset: 0, opacity: o }}>{ruban > 0 && heures(false)}
+  return <div style={{ position: "absolute", inset: 0, opacity: o }}>{ruban > 0 && <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, maskImage: COTES, WebkitMaskImage: COTES }}>{heures(false)}</div>}
     <Forme x={x} y={v.y} l={l} h={h} r={r} fond={O} />
     {rond < 0.36 && <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, opacity: 1 - borne((rond - 0.06) / 0.3), clipPath: `inset(${v.y - h / 2}px ${1280 - x - l / 2}px ${720 - v.y - h / 2}px ${x - l / 2}px round ${r}px)` }}>{heures(true)}</div>}
     {rond > 0.5 && <div style={{ position: "absolute", left: 0, top: 0, width: 78, height: 78, opacity: borne((rond - 0.5) / 0.3), transformOrigin: "0 0", transform: `translate(${x - D / 2}px,${v.y - D / 2}px) scale(${z})` }}><Rond r={39} signe="#fff" fond="transparent" /></div>}
