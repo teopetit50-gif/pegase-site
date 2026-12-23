@@ -31,7 +31,7 @@ const CHEMIN: [number, Pose][] = [[0, { x: CX, y: CY, l: LC * KC, h: HC * KC }],
 export const Trou: React.FC = () => {
   const t = useI(); if (t < TROU || t >= F.fiche - 11) return null;
   let P = CHEMIN[0][1]; for (const [d, q] of CHEMIN.slice(1)) { const p = glisse(t, d); if (p > 0) P = { x: P.x + (q.x - P.x) * p, y: P.y + (q.y - P.y) * p, l: P.l * Math.pow(q.l / P.l, p), h: P.h * Math.pow(q.h / P.h, p) }; }
-  const e = arrive(t, TROU, 9), vu = borne((t - TROU) / 3), s = P.h / HC, rond = glisse(t, F.omega - 6), r = 18 * s + (P.h / 2 - 18 * s) * rond, nom = 1 - borne((t - F.omega + 2) / 4), plein = arrive(t, F.omega + 7, 12), signe = t < TEMPS[0] ? 1 : 0;
+  const e = arrive(t, TROU, 9), vu = borne((t - TROU) / 3), s = P.h / HC, rond = glisse(t, F.omega - 6), r = 18 * s + (P.h / 2 - 18 * s) * rond, nom = 1 - borne((t - F.omega + 2) / 4), plein = arrive(t, F.omega + 3, 12), signe = t < TEMPS[0] ? 1 : 0;
   return <PlanI de={TROU} a={F.fiche - 11} fond="transparent"><div style={{ position: "absolute", inset: 0, opacity: vu, transformOrigin: `${P.x}px ${P.y}px`, transform: `scale(${1.12 - 0.12 * e})` }}>
     {plein < 1 && <svg width={1280} height={720} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}><rect x={P.x - P.l / 2} y={P.y - P.h / 2} width={P.l} height={P.h} rx={r} fill="#fff" stroke="#8d867f" strokeWidth={1.6 + 0.5 * (s - 1)} strokeDasharray={`${7 * Math.sqrt(s)} ${6 * Math.sqrt(s)}`} strokeLinecap="round" /></svg>}
     {nom > 0 && <div style={{ position: "absolute", left: 0, top: 0, transformOrigin: "0 0", transform: `translate(${P.x - P.l / 2}px,${P.y - P.h / 2}px) scale(${s})`, opacity: nom }}><Initiales x={16} y={24} d={44} i="LS" fond="#f3f0ec" c="#8d867f" /><T x={74} y={35} t={17} g={600} e={-0.015} c="#5f5b56">Lemaire SAS</T><T x={74} y={59} t={15.6} c="#a39d96">Aucune commande</T></div>}
@@ -55,16 +55,16 @@ export const Recues: React.FC = () => {
 export const Personne: React.FC = () => <PlanI de={F.personne - 2} a={F.omega + 6} fond="transparent"><Ligne de={F.personne} a={F.omega - 4} y={300} t={66} mots="Personne ne l’a vu." /></PlanI>;
 export const Omega: React.FC = () => <PlanI de={F.omega} a={F.rythme + 6} fond="transparent"><Ligne de={F.omega + 10} a={F.rythme - 5} y={360} x={534} gauche t={96} mots="Omega, si." pas={6} /></PlanI>;
 
-/* ── Le rythme : une commande par temps, puis trois silences ── */
+/* ── Le rythme : les sept mois sont écrits, une commande tombe sur chacun à chaque temps, puis trois mois où rien ne vient ── */
 const NOMS: [string, string][] = [["mai", "902,00 €"], ["juin", "861,50 €"], ["juillet", "894,00 €"], ["août", "880,00 €"], ["septembre", ""], ["octobre", ""], ["novembre", ""]];
 export const Rythme: React.FC = () => {
   const t = useI(), A = F.rythme, Z = F.fiche; if (t < A || t >= Z + 12) return null; const X = (k: number) => 172 + k * 156, Y = 412, y = -780 * glisse(t, Z - 10), D = 42;
   return <PlanI de={A} a={Z + 12} fond="transparent"><Recul s={1} dy={y}><Ligne de={A + 4} a={Z + 30} y={152} t={58} mots="Il connaît le rythme" cle="de chaque client." />
     <div style={{ opacity: borne((t - A - 3) / 4), transform: `translateY(${vient(t, A + 1) * 0.6}px)` }}><Feuille x={70} y={256} l={1140} h={326} r={28} dy={44} /></div>
-    <div style={{ opacity: borne((t - A - 14) / 4) }}><Initiales x={106} y={284} d={42} i="LS" fond="#ece6e8" /><T x={162} y={306} t={20} g={600} e={-0.02}>Lemaire SAS</T><T x={1174} y={306} t={17} c="#8d867f" a="d">Une commande par mois</T></div>
+    <div style={{ opacity: borne((t - A - 7) / 4) }}>{NOMS.map(([n], k) => <T key={n} x={X(k)} y={488} t={19} g={550} a="c" c={k < 4 && t >= TEMPS[k] ? "#1d1b19" : "#8d867f"}>{n}</T>)}<Initiales x={106} y={284} d={42} i="LS" fond="#ece6e8" /><T x={162} y={306} t={20} g={600} e={-0.02}>Lemaire SAS</T><T x={1174} y={306} t={17} c="#8d867f" a="d">Une commande par mois</T></div>
     {NOMS.map(([n, v], k) => { const d = TEMPS[k], recue = k < 4, e = arrive(t, d, 9), o = borne((t - d) / 1.6), fil = arrive(t, d - 8, 8); return <React.Fragment key={n}>
       {k > 0 && fil > 0 && (recue ? <i style={{ position: "absolute", left: X(k - 1) + D + 8, top: Y - 1.5, width: (156 - 2 * D - 16) * fil, height: 3, borderRadius: 2, background: "#f8b894" }} /> : <svg width={1280} height={720} style={{ position: "absolute", left: 0, top: 0 }}><line x1={X(k - 1) + D + 10} x2={X(k - 1) + D + 10 + (156 - 2 * D - 20) * fil} y1={Y} y2={Y} stroke="#c9c2ba" strokeWidth={2.4} strokeDasharray="5 6" strokeLinecap="round" /></svg>)}
       {(k ? o > 0 : t >= d) && (recue ? <span style={{ position: "absolute", left: X(k) - D, top: Y - D, width: 2 * D, height: 2 * D, borderRadius: D, background: O, display: "grid", placeItems: "center", opacity: k ? o : 1, transform: `scale(${k ? 0.5 + 0.5 * e : 1})` }}><Check size={38} strokeWidth={3} color="#fff" /></span>
         : <svg width={1280} height={720} style={{ position: "absolute", left: 0, top: 0, opacity: o, transformOrigin: `${X(k)}px ${Y}px`, transform: `scale(${1.14 - 0.14 * e})` }}><circle cx={X(k)} cy={Y} r={D - 1.2} fill="#fff" stroke="#8d867f" strokeWidth={2.4} strokeDasharray="8.4 7.6" strokeLinecap="round" /></svg>)}
-      <div style={{ opacity: o }}><T x={X(k)} y={488} t={19} g={550} a="c" c={recue ? "#1d1b19" : "#8d867f"}>{n}</T>{v && <T x={X(k)} y={516} t={16} a="c" c="#8d867f">{v}</T>}{k === 4 && <T x={X(k)} y={517} t={18} g={600} a="c" c="#d9651f">attendue</T>}</div></React.Fragment>; })}
+      <div style={{ opacity: o }}>{v && <T x={X(k)} y={516} t={16} a="c" c="#8d867f">{v}</T>}{k === 4 && <T x={X(k)} y={517} t={18} g={600} a="c" c="#d9651f">attendue</T>}</div></React.Fragment>; })}
   </Recul></PlanI>; };
