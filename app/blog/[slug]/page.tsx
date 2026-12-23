@@ -101,7 +101,7 @@ export default async function ArticlePage({
     <PageShell>
       <DonneesStructurees
         donnees={{
-          "@type": "Article",
+          "@type": "BlogPosting",
           headline: post.title,
           description: post.excerpt,
           datePublished: post.iso,

@@ -9,6 +9,7 @@ import "./globals.css";
 import "./polices.css";
 import "./echelle-mobile.css";
 import "./finition-texte.css";
+import { languePage } from "@/lib/langue-page";
 import { SITE_NOM, SITE_URL } from "@/lib/site";
 
 /* 01/08 — ramenée sous ~160 caractères : Google tronquait l'ancienne (278). */
@@ -49,7 +50,7 @@ export default function RootLayout({
     /* suppressHydrationWarning : le script d'amorce de /espace2 pose
        data-v2-theme="dark" sur <html> avant React (pas d'éclair blanc) */
     <html
-      lang="fr"
+      lang={languePage()}
       className={`${omega.variable} ${omegaTitre.variable} ${omegaMono.variable} antialiased`}
       suppressHydrationWarning
     >

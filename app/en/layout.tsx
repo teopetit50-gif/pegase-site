@@ -10,10 +10,8 @@ import LangueHtml from "@/components/LangueHtml";
    que le contenu est en anglais, et donne les valeurs anglaises par défaut
    des partages.
 
-   23/12/2026 — le gabarit racine écrit <html lang="fr"> pour tout le site.
-   Deux gestes le corrigent ici : outils/en/langue-html.mjs, après la
-   construction, dans les pages déjà fabriquées (ce que lisent les robots),
-   et <LangueHtml /> quand on passe d'une langue à l'autre sans recharger.
+   23/12/2026 — <html lang> vient de lib/langue-page.ts ; <LangueHtml /> le
+   suit quand on change de langue sans recharger.
    ══════════════════════════════════════════════════════════════════════ */
 
 const TITRE = "Omega ERX: the software that does the work";

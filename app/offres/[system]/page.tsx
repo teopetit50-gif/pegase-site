@@ -80,14 +80,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { system } = await params;
   const m = ALL.find((x) => x.slug === system);
-  if (!m) return { title: "Offre | Omega.AI" };
+  if (!m) return { title: "Offre | Omega" };
   const fiche = FICHES[m.system];
   /* 13/08 — la description reprenait le pitch, qui est une accroche : elle
      travaille au-dessus du pli, le contexte déjà posé. Une meta description
      travaille sans contexte, dans une liste de résultats. `fiche.meta` porte
      la version écrite pour cet usage ; sans elle, on retombe sur le pitch. */
   return {
-    title: `${m.title} | Omega.AI`,
+    title: `${m.title} | Omega`,
     description: fiche?.meta ?? fiche?.pitch,
     alternates: { canonical: `/offres/${system}` },
   };

@@ -39,7 +39,7 @@ import { formuleSite, phraseFormuleSite } from "@/lib/formules-site";
 
 export const metadata: Metadata = {
   alternates: langues("/reserver"),
-  title: "Réserver un appel | Omega",
+  title: "Choisissez votre créneau | Omega",
   description:
     "Choisissez votre créneau dans les disponibilités réelles, en visioconférence, en heure de Guadeloupe. Un appel d'une heure, offert.",
 };
