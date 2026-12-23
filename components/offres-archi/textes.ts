@@ -92,7 +92,7 @@ export const CONTROLE = {
     "La comptabilité est toujours validée. Chaque action est inscrite au journal. Vos données sont stockées à Paris, chiffrées, et ne servent jamais à entraîner un modèle.",
   compatibilite: "Vérifier la compatibilité",
   capture: {
-    src: "/produit/aujourdhui.webp",
+    src: "/produit/tableau-de-bord.webp",
     alt: "Exemple de la vue Aujourd'hui d'Omega, sur des données d'exemple : ventes, banque, décisions à valider et actions faites pendant la nuit.",
   },
 };

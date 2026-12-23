@@ -21,7 +21,7 @@ Chaque écran de `/erx` prend la place d'une image de `/secteurs/groupes`, au
 
 | écran (ici)             | bloc de la page                    | taille      |
 |-------------------------|------------------------------------|-------------|
-| hero-aujourdhui         | héros, première vue (« Aujourd'hui ») | 2160 × 1262 |
+| hero-tableau-de-bord    | héros, première vue (« Aujourd'hui ») | 2160 × 1262 |
 | hero-boite              | héros, seconde vue (« Boîte mail »)   | 2160 × 1262 |
 | enonce-logiciel         | énoncé « Le logiciel d'abord… »    | 2880 × 1800 |
 | survol-relance          | survol, « La relance préparée »    | 1800 × 1440 |
@@ -38,7 +38,7 @@ Chaque écran de `/erx` prend la place d'une image de `/secteurs/groupes`, au
 
 | écran (ici)        | image                          | taille      |
 |--------------------|--------------------------------|-------------|
-| produit-aujourdhui | `public/produit/aujourdhui.webp` | 2880 × 1800 |
+| produit-tableau-de-bord | `public/produit/tableau-de-bord.webp` | 2880 × 1800 |
 | produit-ventes     | `public/produit/ventes.webp`     | 2880 × 1800 |
 | produit-banque     | `public/produit/banque.webp`     | 2880 × 1800 |
 
@@ -94,7 +94,15 @@ node outils/ecrans-erx/rendre.mjs survol-relance garantie-donnees
 **Après avoir refait une image**, reporter ses dimensions dans
 `components/erx/textes.ts` si elles changent. En local, `next dev` garde les
 anciennes variantes en cache : `rm -rf .next/dev/cache/images`, puis relancer
-le serveur. En ligne, un nouveau déploiement suffit.
+le serveur. En ligne, un nouveau déploiement suffit
+quand l'image est nouvelle.
+
+**Si on revient à une image déjà servie, changer son nom.** Vercel redonne
+alors son ancienne date à la version redimensionnée et répond « 304, pas
+changé » aux navigateurs passés entre-temps : ils gardent l'image
+intermédiaire. Vu le 23/12/2026 sur `/erx` et `/offres`, restés bleus chez
+ceux qui les avaient ouverts la veille (d'où `hero-tableau-de-bord` et
+`produit-tableau-de-bord`, autrefois `…-aujourdhui`).
 
 ## Règles
 

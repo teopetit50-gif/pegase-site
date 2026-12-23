@@ -94,7 +94,7 @@ export const CONTROLE = {
     "Accounting is always approved. Every action is logged. Your data is stored in Paris, encrypted, and never used to train a model.",
   compatibilite: "Check compatibility",
   capture: {
-    src: "/produit/aujourdhui.webp",
+    src: "/produit/tableau-de-bord.webp",
     alt: "Example of Omega's Today view, with sample data: sales, banking, decisions to approve and actions taken overnight.",
   },
 };

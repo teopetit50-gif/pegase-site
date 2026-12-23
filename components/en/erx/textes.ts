@@ -72,12 +72,12 @@ export const HEROS = {
   bouton: "Book a call",
   legende: "What you find when you open the software in the morning (sample data).",
   /* deux vues du logiciel actuel, peintes dans outils/ecrans-erx (plans
-     `hero-aujourdhui` et `hero-boite`), données d'exemple (2160 × 1262) ;
+     `hero-tableau-de-bord` et `hero-boite`), données d'exemple (2160 × 1262) ;
      le modèle pose deux captures de 2880 × 1800 : la hauteur suit la
      largeur, la mise en page ne bouge pas */
   ecrans: [
     {
-      src: "/erx/ecrans/hero-aujourdhui.webp",
+      src: "/erx/ecrans/hero-tableau-de-bord.webp",
       l: 2160,
       h: 1262,
       alt: "The software's “Today” page: the month's figures, a summary of what the agents did overnight, cash flow and the three decisions waiting for you.",

@@ -9,7 +9,7 @@
    compatibilité »).
 
    La capture : la vue « Aujourd'hui » du tableau de bord actuel
-   (public/produit/aujourdhui.webp, 2880 × 1800, données d'exemple), qui
+   (public/produit/tableau-de-bord.webp, 2880 × 1800, données d'exemple), qui
    montre ce que dit le texte — les décisions qui attendent l'accord et ce
    qui est parti pendant la nuit. Elle remplace la fenêtre animée « À
    valider » de l'ancienne page. Les quatre cellules numérotées de la
