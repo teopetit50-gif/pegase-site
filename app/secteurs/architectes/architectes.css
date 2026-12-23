@@ -341,11 +341,13 @@
    LUEUR blanche (#ffffff1f, tuile grossie) à une OMBRE noire (#00000047,
    tuile au repos). Sur le blanc, une lueur blanche ne se voit pas : fond
    blanc, même anneau, et une ombre d'encre qui s'étoffe quand la tuile
-   grossit — le geste (la tuile se soulève) plutôt que la valeur. */
+   grossit — le geste (la tuile se soulève) plutôt que la valeur.
+
+   23/12/2026 : le signe d'Omega se montre sans carré (Teo, 21/12). L'anneau
+   et l'ombre partent ; le fond blanc reste, il cache les icônes qui passent
+   derrière. */
 .p-architectes .architectes-marque-centre {
-  background:
-    linear-gradient(#ffffff, #ffffff) padding-box,
-    linear-gradient(135deg, #626262 0%, #f0f0f0 28%, #8b8b8b 50%, #f5f5f5 72%, #5e5e5e 100%) border-box;
+  background: #ffffff;
   animation: architectes-respiration 4s ease-in-out infinite;
 }
 @keyframes architectes-respiration {
@@ -353,12 +355,10 @@
   10%,
   to {
     transform: scale(1.035);
-    box-shadow: 0 12px 26px rgba(10, 10, 10, 0.12);
   }
   25%,
   54% {
     transform: scale(1);
-    box-shadow: 0 8px 20px rgba(10, 10, 10, 0.06);
   }
 }
 
