@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import { FolderOpen, ScanSearch, CircleCheck } from "lucide-react";
 import PageShell from "@/components/PageShell";
-import { DocumentMetier, ListeMatin } from "@/components/secteurs/ApercusHub";
+import { DocumentMetier, ListeMatin, IconeMetier } from "@/components/secteurs/ApercusHub";
 import Cadre from "@/components/charte/Cadre";
 import Section from "@/components/charte/Section";
 import EnTeteSection from "@/components/charte/EnTeteSection";
@@ -107,20 +107,10 @@ import "@/components/charte/pages/secteurs.css";
 export const metadata: Metadata = {
   alternates: { canonical: "/secteurs" },
   title: "Secteurs | Omega.AI",
-  description: `Un logiciel par métier\u00a0: ${SECTEURS.map(
-    (s) => `${s.saas} pour ${s.metier === "BTP" ? "le BTP" : `les ${s.metier.toLowerCase()}`}`
+  description: `Un logiciel par métier\u00a0: ${SECTEURS.map((s) =>
+    s.metier === "BTP" ? s.metier : s.metier.toLowerCase()
   ).join(", ")}.`,
 };
-
-/* Le vrai signe de chaque SaaS, lu par son nom : public/logos/<nom>-mark.png,
-   un MASQUE ALPHA (voir components/logos.tsx) — la couleur vient du fond
-   du calque, donc de TEINTES. Un SaaS ajouté doit y déposer son signe
-   (RAPATRIEMENT.md). Couleurs : celles des quatre cartes de la référence,
-   dans leur ordre. */
-const signe = (saas: string) => `url(/logos/${saas.toLowerCase()}-mark.png)`;
-const TEINTES = ["#273252", "#193a29", "#79648c", "#a8927c", "#839cb2", "#0c2542"];
-const signeStyle = (i: number, saas: string) =>
-  ({ backgroundColor: TEINTES[i % TEINTES.length], "--sct-signe": signe(saas) }) as React.CSSProperties;
 
 /* « les cinq logiciels » : le compte suit la table */
 const EN_LETTRES = ["zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit"];
@@ -200,22 +190,13 @@ export default function SecteursPage() {
             <EnTeteSection pastille="Secteurs" titre="Chaque logiciel connaît les règles d'un seul métier" />
             <div className="sc-cartes">
               <GrilleCartes colonnes={3}>
-                {SECTEURS.map((s, i) => (
+                {SECTEURS.map((s) => (
                   <Link key={s.slug} href={`/secteurs/${s.slug}`} className="ch-carte sc-carte">
                     <div className="ch-carte-texte">
                       <span className="sc-carte__tete">
                         <span className="sc-carte__picto">
-                          <span
-                            aria-hidden
-                            className="sc-carte__signe"
-                            style={{
-                              backgroundColor: TEINTES[i % TEINTES.length],
-                              WebkitMaskImage: signe(s.saas),
-                              maskImage: signe(s.saas),
-                            }}
-                          />
+                          <IconeMetier slug={s.slug} className="sc-carte__signe" />
                         </span>
-                        <span className="sc-carte__nom">{s.saas}</span>
                       </span>
                       <h3>{s.metier}</h3>
                       <p>{s.detail}</p>
@@ -234,7 +215,7 @@ export default function SecteursPage() {
             <EnTeteSection pastille="Aperçu" titre="Chaque logiciel rend un document à valider" />
             <div className="sc-apercus">
               <GrilleCartes colonnes={3}>
-                {SECTEURS.map((s, i) => (
+                {SECTEURS.map((s) => (
                   <Link key={s.slug} href={`/secteurs/${s.slug}`} className="ch-carte sc-apercu">
                     <div className="ch-scene ch-scene--trame sc-apercu__scene">
                       <div className="sc-apercu__fenetre">
@@ -242,11 +223,7 @@ export default function SecteursPage() {
                       </div>
                     </div>
                     <div className="ch-carte-texte">
-                      <p className="sc-apercu__metier">{s.metier}</p>
-                      <h3 className="sc-apercu__nom">
-                        <span aria-hidden className="sc-apercu__signe" style={signeStyle(i, s.saas)} />
-                        {s.saas}
-                      </h3>
+                      <h3>{s.metier}</h3>
                       <p>{s.apercu}</p>
                     </div>
                   </Link>
@@ -270,8 +247,8 @@ export default function SecteursPage() {
                 <Scene trame className="sc-methode__scene">
                   <div className="sc-capture">
                     <Image
-                      src="/apercus-secteurs/btp-essentiel.png"
-                      alt="Daliro&nbsp;: l'essentiel d'un chantier — résumé de la semaine, bons de livraison reçus, rendez-vous à venir, planning et activité de l'équipe."
+                      src="/apercus-secteurs/btp-essentiel-omega.png"
+                      alt="Omega&nbsp;: l'essentiel d'un chantier — résumé de la semaine, bons de livraison reçus, rendez-vous à venir, planning et activité de l'équipe."
                       width={1748}
                       height={1068}
                       sizes="(min-width: 1001px) 45vw, 90vw"

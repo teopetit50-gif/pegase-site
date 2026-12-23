@@ -27,7 +27,7 @@ import { LIEN_AUDIT } from "@/components/espace2/portail";
      héros y affiche désormais le signe officiel (Heros.tsx, `SigneDaliro`),
      leur `glyphe` est vide et robot.svg n'est pas copié.
    ══════════════════════════════════════════════════════════════════════ */
-export const MARQUE = "Daliro";
+export const MARQUE = "Omega";
 export const CONTACT = {
   audit: LIEN_AUDIT,
   demo: LIEN_AUDIT,
@@ -40,10 +40,9 @@ export const HERO = {
   pastille: "Entreprises du bâtiment",
   titre: "Chaque chantier suivi du premier appel au décompte final",
   texte:
-    "Daliro prend l'appel et dicte le devis, vérifie le marché ligne à ligne, confirme vos équipes et vos sous-traitants à J-2, lit ce que le terrain envoie déjà (photos, vocaux, mails), chiffre chaque travail hors marché et le fait signer avant l'ouvrage, cale les livraisons sur la pose, prépare la situation de fin de mois et suit la réception. Chaque matin, chaque personne reçoit ce qu'elle a à décider.",
+    "Omega prend l'appel et dicte le devis, vérifie le marché ligne à ligne, confirme vos équipes et vos sous-traitants à J-2, lit ce que le terrain envoie déjà (photos, vocaux, mails), chiffre chaque travail hors marché et le fait signer avant l'ouvrage, cale les livraisons sur la pose, prépare la situation de fin de mois et suit la réception. Chaque matin, chaque personne reçoit ce qu'elle a à décider.",
   audit: "Réserver un audit",
   demo: "Voir la démo",
-  signature: "Conçu par",
 };
 
 /* Les quatre fiches de la pile : même forme que les contacts de Vertex, un chantier par onglet.
@@ -75,7 +74,7 @@ export const CHANTIERS: Chantier[] = [
     outreach: { step: 3, label: "Avenant chiffré", total: 9 },
     activities: [
       { type: "meeting", actor: "Karim B.", action: "a envoyé", target: "4 photos", time: "il y a 3 h", glyphe: "/secteurs-btp/glyphes/casque.svg" },
-      { type: "event", actor: "Daliro", action: "a repéré", target: "un travail non prévu", time: "il y a 3 h", glyphe: "" },
+      { type: "event", actor: "Omega", action: "a repéré", target: "un travail non prévu", time: "il y a 3 h", glyphe: "" },
       { type: "call", actor: "Julie M.", action: "a validé", target: "le prix unitaire", time: "il y a 1 h", glyphe: "/secteurs-btp/glyphes/cle.svg", success: true },
     ],
   },
@@ -87,7 +86,7 @@ export const CHANTIERS: Chantier[] = [
     upcoming: { title: "Passage du plaquiste", dateLine: "Lun. 8 déc., 7 h 30", day: "LUN", date: "08" },
     outreach: { step: 5, label: "Doublages", total: 9 },
     activities: [
-      { type: "event", actor: "Daliro", action: "a demandé", target: "6 confirmations", time: "il y a 12 h", glyphe: "" },
+      { type: "event", actor: "Omega", action: "a demandé", target: "6 confirmations", time: "il y a 12 h", glyphe: "" },
       { type: "event", actor: "Plâtrerie D.", action: "n'a pas", target: "répondu", time: "il y a 2 h", glyphe: "/secteurs-btp/glyphes/rouleau.svg" },
       { type: "call", actor: "Électricité R.", action: "a confirmé", target: "mardi", time: "il y a 1 h", glyphe: "/secteurs-btp/glyphes/eclair.svg", success: true },
     ],
@@ -100,7 +99,7 @@ export const CHANTIERS: Chantier[] = [
     upcoming: { title: "Livraison des menuiseries", dateLine: "Mer. 3 déc., 10 h 00", day: "MER", date: "03" },
     outreach: { step: 1, label: "Menuiseries", total: 9 },
     activities: [
-      { type: "event", actor: "Daliro", action: "a lu", target: "le planning", time: "il y a 1 j", glyphe: "" },
+      { type: "event", actor: "Omega", action: "a lu", target: "le planning", time: "il y a 1 j", glyphe: "" },
       { type: "meeting", actor: "Samir K.", action: "a photographié", target: "la zone de stockage", time: "il y a 1 j", glyphe: "/secteurs-btp/glyphes/casque.svg" },
       { type: "call", actor: "Fournisseur", action: "a accepté", target: "le décalage", time: "il y a 4 h", glyphe: "/secteurs-btp/glyphes/camion.svg", success: true },
     ],
@@ -114,7 +113,7 @@ export const CHANTIERS: Chantier[] = [
     outreach: { step: 2, label: "Cloisonnement", total: 9 },
     activities: [
       { type: "meeting", actor: "Hugo P.", action: "a envoyé", target: "22 photos", time: "il y a 6 h", glyphe: "/secteurs-btp/glyphes/casque.svg" },
-      { type: "event", actor: "Daliro", action: "a estimé", target: "l'avancement", time: "il y a 5 h", glyphe: "" },
+      { type: "event", actor: "Omega", action: "a estimé", target: "l'avancement", time: "il y a 5 h", glyphe: "" },
       { type: "call", actor: "Claire V.", action: "a relu", target: "la situation", time: "il y a 2 h", glyphe: "/secteurs-btp/glyphes/cle.svg", success: true },
     ],
   },
@@ -129,7 +128,7 @@ export const ONGLETS: Record<string, string> = {
 
 /* Bandeau sous le héros : ce que Daliro lit, en mots-marques typographiques (aucun logo de tiers). */
 export const LU = {
-  aria: "Ce que Daliro lit",
+  aria: "Ce qu'Omega lit",
   items: [
     { name: "Photos", fontFamily: "var(--font-jakarta)", fontWeight: 600, fontSize: 20 },
     { name: "Vocaux", fontFamily: "var(--font-geist-mono)", fontWeight: 500, fontSize: 15, uppercase: true, letterSpacing: "0.12em" },
@@ -166,8 +165,8 @@ export const FORMULES = {
       { name: "Marché vérifié ligne à ligne", description: "Le devis signé est importé, chaque ligne rattachée à un lot, chaque écart accepté avec un motif, puis le marché est figé.", values: { demarrage: true, chantiers: true, entreprise: true } },
       { name: "Point du matin par personne", description: "Le conducteur, le chef d'équipe, le bureau et le dirigeant reçoivent chacun leur liste de ce qu'ils ont à décider.", values: { demarrage: true, chantiers: true, entreprise: true } },
     ] },
-    { title: "Travaux supplémentaires", description: "Daliro les repère dans ce que vos équipes envoient.", features: [
-      { name: "Lecture des photos et vocaux", description: "Daliro lit ce que vos équipes envoient déjà par WhatsApp, SMS ou courriel.", values: { demarrage: true, chantiers: true, entreprise: true } },
+    { title: "Travaux supplémentaires", description: "Omega les repère dans ce que vos équipes envoient.", features: [
+      { name: "Lecture des photos et vocaux", description: "Omega lit ce que vos équipes envoient déjà par WhatsApp, SMS ou courriel.", values: { demarrage: true, chantiers: true, entreprise: true } },
       { name: "Avenants chiffrés sur vos prix", description: "Chaque avenant est chiffré avec les prix unitaires de vos devis.", values: { demarrage: true, chantiers: true, entreprise: true } },
       { name: "Signature sur place", description: "Le client signe sur le téléphone du chef d'équipe.", values: { demarrage: true, chantiers: true, entreprise: true } },
       { name: "Chantiers ouverts", description: "Nombre de chantiers suivis en même temps.", values: { demarrage: "5", chantiers: "20", entreprise: "Sur mesure" } },
@@ -175,15 +174,15 @@ export const FORMULES = {
     ] },
     { title: "Sous-traitants", description: "Ils confirment leur passage avant de se déplacer.", features: [
       { name: "Confirmation à J-2", description: "Chaque intervenant confirme son passage deux jours avant.", values: { demarrage: true, chantiers: true, entreprise: true } },
-      { name: "Remplaçants proposés", description: "Quand un intervenant ne répond pas, Daliro propose des remplaçants tirés de votre annuaire.", values: { demarrage: false, chantiers: true, entreprise: true } },
-      { name: "Ordre des lots recalé", description: "Quand un lot prend du retard, Daliro recale les lots suivants.", values: { demarrage: false, chantiers: true, entreprise: true } },
-      { name: "Alerte météo", description: "Quand de la pluie ou du gel est annoncé, Daliro propose un nouvel ordre d'intervention pour la semaine.", values: { demarrage: false, chantiers: true, entreprise: true } },
+      { name: "Remplaçants proposés", description: "Quand un intervenant ne répond pas, Omega propose des remplaçants tirés de votre annuaire.", values: { demarrage: false, chantiers: true, entreprise: true } },
+      { name: "Ordre des lots recalé", description: "Quand un lot prend du retard, Omega recale les lots suivants.", values: { demarrage: false, chantiers: true, entreprise: true } },
+      { name: "Alerte météo", description: "Quand de la pluie ou du gel est annoncé, Omega propose un nouvel ordre d'intervention pour la semaine.", values: { demarrage: false, chantiers: true, entreprise: true } },
       { name: "Annuaire des sous-traitants", description: "L'annuaire réunit vos intervenants, leurs lots et leurs disponibilités.", values: { demarrage: true, chantiers: true, entreprise: true } },
     ] },
     { title: "Approvisionnement", description: "Chaque livraison arrive le jour où elle sert.", features: [
-      { name: "Liste cadencée depuis le devis", description: "Daliro reprend les quantités du devis et les dates du planning.", values: { demarrage: false, chantiers: true, entreprise: true } },
+      { name: "Liste cadencée depuis le devis", description: "Omega reprend les quantités du devis et les dates du planning.", values: { demarrage: false, chantiers: true, entreprise: true } },
       { name: "Livraisons calées sur la pose", description: "Chaque livraison est proposée pour le début de la pose, ce qui limite le stockage sur site.", values: { demarrage: false, chantiers: true, entreprise: true } },
-      { name: "Suivi des retours", description: "Daliro suit le matériel qui reste sur le chantier et doit repartir.", values: { demarrage: false, chantiers: false, entreprise: true } },
+      { name: "Suivi des retours", description: "Omega suit le matériel qui reste sur le chantier et doit repartir.", values: { demarrage: false, chantiers: false, entreprise: true } },
       { name: "Bons de livraison rapprochés", description: "Chaque bon de livraison est comparé à la commande.", values: { demarrage: false, chantiers: false, entreprise: true } },
       { name: "Avancement lu dans les photos", description: "Les photos de la semaine servent de base à la situation de fin de mois.", values: { demarrage: false, chantiers: false, entreprise: true } },
     ] },
@@ -201,7 +200,7 @@ export const FORMULES = {
       { name: "Journal des validations", description: "Le journal garde la trace de chaque validation, avec son auteur et son heure.", values: { demarrage: false, chantiers: true, entreprise: true } },
       { name: "Données à Paris, en France", description: "Vos données sont hébergées à Paris, en France.", values: { demarrage: true, chantiers: true, entreprise: true } },
     ] },
-    { title: "Accompagnement", description: "Omega met Daliro en service et suit votre compte.", features: [
+    { title: "Accompagnement", description: "Nous mettons Omega en service et suivons votre compte.", features: [
       { name: "Installation par Omega", description: "Nous raccordons vos devis, votre planning et les messages de vos équipes.", values: { demarrage: true, chantiers: true, entreprise: true } },
       { name: "Assistance en français", description: "Une équipe qui connaît le fonctionnement d'un chantier répond à vos questions.", values: { demarrage: true, chantiers: true, entreprise: true } },
       { name: "Point mensuel", description: "Chaque mois, nous rapprochons les travaux repérés des travaux facturés.", values: { demarrage: false, chantiers: true, entreprise: true } },
@@ -217,24 +216,24 @@ export const FAQ = {
   aria: "Catégories de questions",
   categories: [
     { id: "general", label: "Général", items: [
-      { question: "Qu'est-ce que Daliro\u00a0?", answer: "Daliro suit chaque chantier du premier appel au décompte final. Il prend l'appel et dicte le devis, vérifie le marché, confirme les passages à J-2, lit ce que vos équipes envoient déjà (photos, vocaux, mails), chiffre les travaux hors marché et les fait signer avant l'ouvrage, cale les livraisons, prépare la situation et suit la réception. Chaque matin, chaque personne reçoit ce qu'elle a à décider, sans avoir changé de logiciel de gestion." },
+      { question: "Qu'est-ce qu'Omega\u00a0?", answer: "Omega suit chaque chantier du premier appel au décompte final. Il prend l'appel et dicte le devis, vérifie le marché, confirme les passages à J-2, lit ce que vos équipes envoient déjà (photos, vocaux, mails), chiffre les travaux hors marché et les fait signer avant l'ouvrage, cale les livraisons, prépare la situation et suit la réception. Chaque matin, chaque personne reçoit ce qu'elle a à décider, sans avoir changé de logiciel de gestion." },
       { question: "Comment un appel devient-il un chantier\u00a0?", answer: "Chaque appel reçu est transcrit en ticket\u00a0: qui a appelé, pour quel chantier, ce qui a été dit, les suites à donner. Sur place, vous dictez le devis\u00a0; il sort chiffré sur votre bibliothèque de prix et vous le relisez avant de l'envoyer. Une fois signé, il devient le marché du chantier, vérifié ligne à ligne." },
-      { question: "Faut-il changer de logiciel de devis\u00a0?", answer: "Non. Daliro lit vos devis là où ils sont, depuis votre logiciel ou un export. Il ne remplace ni votre outil de devis, ni votre planning." },
-      { question: "Les chefs d'équipe doivent-ils installer une application\u00a0?", answer: "Non. Ils continuent d'envoyer leurs photos et leurs vocaux comme aujourd'hui, et Daliro lit ces messages là où ils arrivent\u00a0: WhatsApp, SMS ou courriel." },
-      { question: "Qu'est-ce que Daliro ne fait pas\u00a0?", answer: "Daliro ne signe rien à votre place et n'envoie aucun avenant sans votre accord. La paie, la comptabilité et l'établissement des devis restent dans vos outils actuels." },
+      { question: "Faut-il changer de logiciel de devis\u00a0?", answer: "Non. Omega lit vos devis là où ils sont, depuis votre logiciel ou un export. Il ne remplace ni votre outil de devis, ni votre planning." },
+      { question: "Les chefs d'équipe doivent-ils installer une application\u00a0?", answer: "Non. Ils continuent d'envoyer leurs photos et leurs vocaux comme aujourd'hui, et Omega lit ces messages là où ils arrivent\u00a0: WhatsApp, SMS ou courriel." },
+      { question: "Qu'est-ce qu'Omega ne fait pas\u00a0?", answer: "Omega ne signe rien à votre place et n'envoie aucun avenant sans votre accord. La paie, la comptabilité et l'établissement des devis restent dans vos outils actuels." },
     ] },
     { id: "chantier", label: "Chantier", items: [
-      { question: "Comment un travail supplémentaire est-il repéré\u00a0?", answer: "Daliro compare chaque photo et chaque vocal au marché signé. Un ouvrage qui n'y figure pas remonte avec la photo, le lot concerné et un prix calculé sur vos prix unitaires, puis vous le validez avant tout envoi." },
+      { question: "Comment un travail supplémentaire est-il repéré\u00a0?", answer: "Omega compare chaque photo et chaque vocal au marché signé. Un ouvrage qui n'y figure pas remonte avec la photo, le lot concerné et un prix calculé sur vos prix unitaires, puis vous le validez avant tout envoi." },
       { question: "Pourquoi faire signer l'avenant avant les travaux\u00a0?", answer: "Dans un marché à forfait, l'article 1793 du Code civil exclut toute augmentation de prix si les changements n'ont pas été autorisés par écrit et leur prix convenu avec le maître d'ouvrage. Un travail supplémentaire exécuté sans avenant signé se défend donc mal au moment du décompte." },
       { question: "Comment les sous-traitants sont-ils confirmés\u00a0?", answer: "Deux jours avant son passage, chaque sous-traitant reçoit une demande de confirmation. S'il ne répond pas, vous êtes prévenu le soir même, avec les remplaçants disponibles dans votre annuaire." },
-      { question: "Que se passe-t-il quand la météo change\u00a0?", answer: "Quand de la pluie ou du gel est annoncé sur un chantier, Daliro propose un nouvel ordre d'intervention pour la semaine. Le conducteur de travaux le valide ou le modifie." },
-      { question: "Comment l'approvisionnement est-il cadencé\u00a0?", answer: "Daliro reprend les quantités du devis et les dates du planning. Chaque livraison est proposée pour le début de la pose, ce qui limite le stockage sur site." },
+      { question: "Que se passe-t-il quand la météo change\u00a0?", answer: "Quand de la pluie ou du gel est annoncé sur un chantier, Omega propose un nouvel ordre d'intervention pour la semaine. Le conducteur de travaux le valide ou le modifie." },
+      { question: "Comment l'approvisionnement est-il cadencé\u00a0?", answer: "Omega reprend les quantités du devis et les dates du planning. Chaque livraison est proposée pour le début de la pose, ce qui limite le stockage sur site." },
     ] },
     { id: "formules", label: "Formules", items: [
       { question: "Quel est le prix\u00a0?", answer: "Le prix dépend du nombre de chantiers ouverts et des fonctions retenues. Il est fixé pendant l'audit, sur vos chantiers réels, avant tout engagement." },
       { question: "Comment se passe l'audit\u00a0?", answer: "Nous examinons les devis, le planning et les échanges d'un ou deux chantiers en cours. Vous repartez avec ce que nous y avons relevé, que vous poursuiviez ou non." },
-      { question: "Où sont hébergées les données\u00a0?", answer: "Vos données sont hébergées à Paris, en France. Daliro lit vos fichiers sans jamais les modifier." },
-      { question: "Qui édite Daliro\u00a0?", answer: "Daliro est conçu et développé en France par Omega, qui déploie des systèmes d'automatisation dans les entreprises et les groupes." },
+      { question: "Où sont hébergées les données\u00a0?", answer: "Vos données sont hébergées à Paris, en France. Omega lit vos fichiers sans jamais les modifier." },
+      { question: "Qui développe le logiciel\u00a0?", answer: "Omega le conçoit et le développe en France, et déploie des systèmes d'automatisation dans les entreprises et les groupes." },
     ] },
   ],
 };

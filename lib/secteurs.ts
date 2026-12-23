@@ -23,6 +23,9 @@ export type Secteur = {
   slug: string;
   /* le métier, tel qu'il s'affiche dans le menu et sur la page d'ensemble */
   metier: string;
+  /* 23/12/2026 (Teo : « Oui, partout ») : le nom du logiciel métier ne
+     s'affiche plus sur le site, qui dit « Omega ». Il reste la clé des
+     dossiers et des logos. */
   saas: string;
   /* une ligne, 40 à 60 signes : la décision que le SaaS prend chaque matin
      (cartes de /offres, #metiers) */
@@ -63,7 +66,7 @@ export const SECTEURS: Secteur[] = [
     texte: "Chaque chantier suivi du premier appel au décompte final.",
     ligne: "De l'appel au décompte final",
     detail:
-      "Daliro prend l'appel et dicte le devis, vérifie le marché ligne à ligne, confirme les passages à J-2, lit ce que le terrain envoie déjà (photos, vocaux, mails), chiffre chaque travail hors marché et le fait signer avant l'ouvrage, cale les livraisons sur la pose, prépare la situation de fin de mois et suit la réception.",
+      "Omega prend l'appel et dicte le devis, vérifie le marché ligne à ligne, confirme les passages à J-2, lit ce que le terrain envoie déjà (photos, vocaux, mails), chiffre chaque travail hors marché et le fait signer avant l'ouvrage, cale les livraisons sur la pose, prépare la situation de fin de mois et suit la réception.",
     apercu:
       "Chaque matin, le conducteur de travaux, le chef d'équipe et le bureau reçoivent chacun leur liste\u00a0: l'avenant à faire signer, le sous-traitant à relancer, la livraison à décaler, la situation à relire.",
     combine: [
@@ -78,7 +81,7 @@ export const SECTEURS: Secteur[] = [
     texte: "Chaque fait renvoie à la pièce et à la page qui le fondent.",
     ligne: "Chaque fait relié à sa pièce",
     detail:
-      "Tamila lit chaque pièce du dossier, y compris scannée ou manuscrite, et rattache chaque fait à la page qui le fonde. L'avocat reçoit une chronologie sourcée, les contradictions entre pièces et un bordereau rapproché des conclusions.",
+      "Omega lit chaque pièce du dossier, y compris scannée ou manuscrite, et rattache chaque fait à la page qui le fonde. L'avocat reçoit une chronologie sourcée, les contradictions entre pièces et un bordereau rapproché des conclusions.",
     apercu:
       "Avant la première audience, l'associé sait quelles pièces ont été communiquées la veille, quels honoraires forfaitaires sont dépassés et quels dossiers sont sans diligence depuis trente jours.",
     combine: [
@@ -93,7 +96,7 @@ export const SECTEURS: Secteur[] = [
     texte: "Les plans, le CCTP et la DPGF sont croisés avant le permis.",
     ligne: "Plans, CCTP et DPGF croisés",
     detail:
-      "Lorani croise chaque planche avec les autres planches, le cahier des clauses techniques (CCTP) et la décomposition des prix (DPGF), puis relève chaque incohérence avec la planche et l'article concernés. L'architecte arbitre avant le dépôt du permis ou la consultation des entreprises.",
+      "Omega croise chaque planche avec les autres planches, le cahier des clauses techniques (CCTP) et la décomposition des prix (DPGF), puis relève chaque incohérence avec la planche et l'article concernés. L'architecte arbitre avant le dépôt du permis ou la consultation des entreprises.",
     apercu:
       "Quatre contrôles suivent la mission de maîtrise d'œuvre, du permis à la réception\u00a0: le permis et le DCE, l'analyse des offres, le visa des documents d'exécution et les situations de travaux.",
     combine: [
@@ -109,7 +112,7 @@ export const SECTEURS: Secteur[] = [
     texte: "Chaque véhicule suivi du départ au retour, et jusqu'à la sortie de flotte.",
     ligne: "Du départ au retour, jusqu'à la sortie de flotte",
     detail:
-      "Tavaro suit chaque véhicule du départ au retour et jusqu'à la sortie de flotte\u00a0: l'état des lieux de départ qui fait foi, le retour comparé photo par photo et chiffré sur votre barème, la facture suivie jusqu'au règlement, les amendes désignées dans le délai, l'entretien et la revente décidés sur le dossier du véhicule.",
+      "Omega suit chaque véhicule du départ au retour et jusqu'à la sortie de flotte\u00a0: l'état des lieux de départ qui fait foi, le retour comparé photo par photo et chiffré sur votre barème, la facture suivie jusqu'au règlement, les amendes désignées dans le délai, l'entretien et la revente décidés sur le dossier du véhicule.",
     apercu:
       "Avant l'ouverture du comptoir, chaque agence reçoit sa page\u00a0: les restitutions à facturer, les véhicules à remettre en location avant le prochain départ et l'entretien placé hors des réservations.",
     combine: [
@@ -132,7 +135,7 @@ export const SECTEURS: Secteur[] = [
     texte: "Chaque patient suivi de sa demande de rendez-vous au dernier soin de son plan.",
     ligne: "De la demande de rendez-vous au dernier soin",
     detail:
-      "Tiroma lit l'agenda, les plans de traitement et les devis signés de votre logiciel, en lecture seule, et suit chaque patient de sa demande au dernier soin\u00a0: le rappel, le créneau et son remplaçant, la veille du rendez-vous, le plan signé jusqu'au dernier règlement.",
+      "Omega lit l'agenda, les plans de traitement et les devis signés de votre logiciel, en lecture seule, et suit chaque patient de sa demande au dernier soin\u00a0: le rappel, le créneau et son remplaçant, la veille du rendez-vous, le plan signé jusqu'au dernier règlement.",
     apercu:
       "Avant le premier patient, le titulaire reçoit trois listes\u00a0: les créneaux libérés avec leurs patients, les plans signés sans rendez-vous et les fauteuils qui tournent à vide.",
     combine: [
@@ -153,7 +156,7 @@ export const SECTEURS: Secteur[] = [
     texte: "Chaque séjour suivi de la demande au dernier euro encaissé.",
     ligne: "De la demande au dernier euro encaissé",
     detail:
-      "Ostelo répond à la demande à toute heure dans la langue du client, lit la réservation d'où qu'elle vienne, prépare l'avant-séjour, tient les extras sur la note, vérifie le départ, puis contrôle la commission de la plateforme, la carte virtuelle, l'avis et le retour de l'ancien client.",
+      "Omega répond à la demande à toute heure dans la langue du client, lit la réservation d'où qu'elle vienne, prépare l'avant-séjour, tient les extras sur la note, vérifie le départ, puis contrôle la commission de la plateforme, la carte virtuelle, l'avis et le retour de l'ancien client.",
     apercu:
       "Chaque matin, la réception trouve le travail de la nuit fait\u00a0: les demandes traitées, les chambres annulées reprises, les extras à vérifier avant les départs.",
     combine: [
@@ -178,7 +181,7 @@ export const SECTEURS: Secteur[] = [
     texte: "Le plan de tout le groupe, rempli en lecture seule, et des agents qui proposent une action que vous validez.",
     ligne: "Le plan du groupe et ses agents",
     detail:
-      "Varelo dessine le plan du groupe, une fiche par société, client, fournisseur, contrat et site, avec les liens entre elles et les codes de chaque logiciel rattachés\u00a0; il le remplit en lecture seule depuis les logiciels et les tableurs de chaque société, et des agents le lisent en continu pour proposer une action, avec la fiche, le calcul et la pièce, que la direction concernée accepte, corrige ou refuse. En trois jours sur les vraies données, un premier cas d'usage tourne.",
+      "Omega dessine le plan du groupe, une fiche par société, client, fournisseur, contrat et site, avec les liens entre elles et les codes de chaque logiciel rattachés\u00a0; il le remplit en lecture seule depuis les logiciels et les tableurs de chaque société, et des agents le lisent en continu pour proposer une action, avec la fiche, le calcul et la pièce, que la direction concernée accepte, corrige ou refuse. En trois jours sur les vraies données, un premier cas d'usage tourne.",
     apercu:
       "Un ingénieur vient trois jours sur un pôle de trois ou quatre sociétés\u00a0: le plan se remplit, la direction valide les rapprochements, et le troisième soir un cas d'usage tourne sur les vraies données.",
     combine: [

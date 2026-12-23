@@ -126,19 +126,9 @@
   background: var(--ch-scene);
 }
 .charte .sc-page .sc-carte__signe {
-  width: 22px;
-  height: 22px;
-  -webkit-mask-position: center;
-  mask-position: center;
-  -webkit-mask-size: contain;
-  mask-size: contain;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-}
-.charte .sc-page .sc-carte__nom {
-  color: #777c76;
-  font-size: 14px;
-  line-height: 1.3;
+  width: 20px;
+  height: 20px;
+  color: #17201b;
 }
 .charte .sc-page .sc-carte h3 {
   margin-top: 28px;
@@ -185,24 +175,6 @@
 }
 .charte .sc-page .sc-apercu .ch-carte-texte {
   padding-top: 22px;
-}
-.charte .sc-page .ch-carte-texte .sc-apercu__metier {
-  margin: 0 0 6px;
-  color: #777c76;
-  font-size: 13px;
-  line-height: 1.3;
-}
-.charte .sc-page .sc-apercu__nom {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.charte .sc-page .sc-apercu__signe {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
-  -webkit-mask: var(--sct-signe) center / contain no-repeat;
-  mask: var(--sct-signe) center / contain no-repeat;
 }
 /* la carte seule sur sa rangée : la scène à gauche, le texte à droite */
 @media (min-width: 1001px) {

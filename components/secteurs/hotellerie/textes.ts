@@ -22,7 +22,7 @@
    règles que les autres pages métier : aucun prix, aucun chiffre de
    traction, aucun client réel (les fiches sont des exemples).
    ══════════════════════════════════════════════════════════════════════ */
-export const MARQUE = "Ostelo";
+export const MARQUE = "Omega";
 export const CONTACT = {
   audit: "/reserver-un-audit",
   demo: "/reserver-un-audit",
@@ -33,10 +33,9 @@ export const HERO = {
   pastille: "Pour les hôtels déjà équipés, du boutique-hôtel au groupe",
   titre: "Chaque séjour suivi de la demande au dernier euro encaissé",
   texte:
-    "Ostelo répond à la demande à toute heure dans la langue du client, lit la réservation d'où qu'elle vienne, prépare l'avant-séjour, tient les extras sur la note, vérifie le départ, puis l'après\u00a0: la commission de la plateforme contrôlée, la carte virtuelle débitée, l'avis suivi, l'ancien client revu. Vos outils restent en place, en lecture seule.",
+    "Omega répond à la demande à toute heure dans la langue du client, lit la réservation d'où qu'elle vienne, prépare l'avant-séjour, tient les extras sur la note, vérifie le départ, puis l'après\u00a0: la commission de la plateforme contrôlée, la carte virtuelle débitée, l'avis suivi, l'ancien client revu. Vos outils restent en place, en lecture seule.",
   audit: "Réserver un audit",
   demo: "Voir la démo",
-  signature: "Conçu par",
 };
 
 /* Les quatre fiches de la pile : même forme que les contacts de Vertex, un client par onglet.
@@ -65,12 +64,12 @@ export const FICHES: Fiche[] = [
     id: "demandes", accentClass: "bg-orange-500", name: "Emma Fischer", role: "Arrivée tardive · chambre double",
     equipe: "Réception", location: "Munich (Allemagne)", company: "Réservation directe", companyLocation: "2 nuits · petit-déjeuner inclus",
     lastInteraction: "il y a 3 h", glyphe: `${G}/valise.svg`, fil: "3 messages · en allemand",
-    summary: "Emma a écrit en allemand à 23 h 40 pour une arrivée après minuit. Ostelo lui a répondu en allemand avec la marche à suivre et a prévenu l'équipe de nuit.",
+    summary: "Emma a écrit en allemand à 23 h 40 pour une arrivée après minuit. Omega lui a répondu en allemand avec la marche à suivre et a prévenu l'équipe de nuit.",
     upcoming: { title: "Arrivée", dateLine: "Ven. 4 déc., 0 h 30", day: "VEN", date: "04" },
     outreach: { step: 3, label: "Réponse envoyée", total: 9 },
     activities: [
       { type: "meeting", actor: "Emma F.", action: "a écrit", target: "en allemand", time: "il y a 3 h", glyphe: `${G}/valise.svg` },
-      { type: "event", actor: "Ostelo", action: "a répondu", target: "dans la minute", time: "il y a 3 h", glyphe: "" },
+      { type: "event", actor: "Omega", action: "a répondu", target: "dans la minute", time: "il y a 3 h", glyphe: "" },
       { type: "call", actor: "Équipe de nuit", action: "a pris", target: "l'arrivée tardive", time: "il y a 1 h", glyphe: `${G}/cle.svg`, success: true },
     ],
   },
@@ -78,11 +77,11 @@ export const FICHES: Fiche[] = [
     id: "liberees", accentClass: "bg-emerald-500", name: "Chambre 14", role: "Annulée à 17 h 52 · nuit de samedi",
     equipe: "Réception", location: "Vue jardin · 2 personnes", company: "Liste d'attente", companyLocation: "3 demandes pour ces dates",
     lastInteraction: "il y a 40 min", glyphe: `${G}/lit.svg`, fil: "Reprise en 38 min",
-    summary: "La chambre 14 a été annulée à 17 h 52. Ostelo l'a proposée aux trois clients qui avaient demandé samedi sans obtenir de place ; la famille Martin l'a prise à 18 h 30.",
+    summary: "La chambre 14 a été annulée à 17 h 52. Omega l'a proposée aux trois clients qui avaient demandé samedi sans obtenir de place ; la famille Martin l'a prise à 18 h 30.",
     upcoming: { title: "Arrivée Martin", dateLine: "Sam. 5 déc., 16 h 00", day: "SAM", date: "05" },
     outreach: { step: 6, label: "Chambre reprise", total: 9 },
     activities: [
-      { type: "event", actor: "Ostelo", action: "a reproposé", target: "la chambre 14", time: "il y a 1 h", glyphe: "" },
+      { type: "event", actor: "Omega", action: "a reproposé", target: "la chambre 14", time: "il y a 1 h", glyphe: "" },
       { type: "meeting", actor: "Claire V.", action: "a validé", target: "les propositions", time: "il y a 1 h", glyphe: `${G}/cle.svg` },
       { type: "call", actor: "Famille Martin", action: "a réservé", target: "en direct", time: "il y a 40 min", glyphe: `${G}/lit.svg`, success: true },
     ],
@@ -95,7 +94,7 @@ export const FICHES: Fiche[] = [
     upcoming: { title: "Arrivée", dateLine: "Ven. 4 déc., 19 h 00", day: "VEN", date: "04" },
     outreach: { step: 4, label: "Avant l'arrivée", total: 9 },
     activities: [
-      { type: "event", actor: "Ostelo", action: "a proposé", target: "le surclassement", time: "il y a 1 j", glyphe: "" },
+      { type: "event", actor: "Omega", action: "a proposé", target: "le surclassement", time: "il y a 1 j", glyphe: "" },
       { type: "meeting", actor: "Thomas L.", action: "a accepté", target: "2 propositions", time: "il y a 5 h", glyphe: `${G}/etoile.svg` },
       { type: "call", actor: "Julie M.", action: "a mis à jour", target: "la réservation", time: "il y a 4 h", glyphe: `${G}/cle.svg`, success: true },
     ],
@@ -104,11 +103,11 @@ export const FICHES: Fiche[] = [
     id: "avis", accentClass: "bg-rose-500", name: "Famille Moreau", role: "Départ ce matin · chambres 21 et 22",
     equipe: "Réception", location: "Lyon (69)", company: "Séjour loisirs", companyLocation: "3 nuits · 2 chambres",
     lastInteraction: "il y a 2 h", glyphe: `${G}/personnes.svg`, fil: "Note vérifiée",
-    summary: "Avant le départ, Ostelo a relevé un parking de trois nuits absent de la note ; la réception l'a ajouté. La demande d'avis partira demain à 10 h.",
+    summary: "Avant le départ, Omega a relevé un parking de trois nuits absent de la note ; la réception l'a ajouté. La demande d'avis partira demain à 10 h.",
     upcoming: { title: "Demande d'avis", dateLine: "Jeu. 3 déc., 10 h 00", day: "JEU", date: "03" },
     outreach: { step: 7, label: "Après le départ", total: 9 },
     activities: [
-      { type: "event", actor: "Ostelo", action: "a relevé", target: "un extra oublié", time: "il y a 3 h", glyphe: "" },
+      { type: "event", actor: "Omega", action: "a relevé", target: "un extra oublié", time: "il y a 3 h", glyphe: "" },
       { type: "meeting", actor: "Julie M.", action: "a ajouté", target: "le parking", time: "il y a 2 h", glyphe: `${G}/cle.svg` },
       { type: "call", actor: "M. Moreau", action: "a réglé", target: "sa note", time: "il y a 2 h", glyphe: `${G}/personnes.svg`, success: true },
     ],
@@ -126,7 +125,7 @@ export const ONGLETS: Record<string, string> = {
 
 /* Bandeau sous le héros : ce qu'Ostelo lit, en mots-marques typographiques (aucun logo de tiers). */
 export const LU = {
-  aria: "Ce qu'Ostelo lit",
+  aria: "Ce qu'Omega lit",
   items: [
     { name: "Mails", fontFamily: "var(--font-jakarta)", fontWeight: 600, fontSize: 20 },
     { name: "WhatsApp", fontWeight: 700, fontSize: 18, letterSpacing: "-0.02em" },
@@ -172,7 +171,7 @@ export const FORMULES = {
     { title: "Demandes des clients", description: "Une réponse à toute heure, dans la langue du client.", features: [
       { name: "Réponse à toute heure", description: "Les mails et les WhatsApp reçoivent leur réponse sur leur canal, de jour comme de nuit.", values: { demarrage: true, chantiers: true, entreprise: true } },
       { name: "Dans la langue du client", description: "Le client écrit en allemand, en anglais ou en espagnol : il reçoit sa réponse dans sa langue.", values: { demarrage: true, chantiers: true, entreprise: true } },
-      { name: "Disponibilités lues en direct", description: "Ostelo lit votre planning des chambres en lecture seule et propose les dates libres.", values: { demarrage: false, chantiers: true, entreprise: true } },
+      { name: "Disponibilités lues en direct", description: "Omega lit votre planning des chambres en lecture seule et propose les dates libres.", values: { demarrage: false, chantiers: true, entreprise: true } },
       { name: "Transfert à la réception", description: "Une exception, une réclamation, un cas particulier : tout ce qui sort de vos règles part à un humain.", values: { demarrage: true, chantiers: true, entreprise: true } },
       { name: "Demandes de séminaire qualifiées", description: "Date, participants, salle, budget : la demande arrive complète au commercial.", values: { demarrage: false, chantiers: true, entreprise: true } },
     ] },
@@ -209,7 +208,7 @@ export const FORMULES = {
       { name: "Plusieurs établissements", description: "Un seul tableau pour tous vos hôtels, une page par établissement.", values: { demarrage: false, chantiers: false, entreprise: true } },
       { name: "Données à Paris, en France", description: "Vos données sont hébergées à Paris, en France.", values: { demarrage: true, chantiers: true, entreprise: true } },
     ] },
-    { title: "Accompagnement", description: "Omega met Ostelo en service et suit votre compte.", features: [
+    { title: "Accompagnement", description: "Nous mettons Omega en service et suivons votre compte.", features: [
       { name: "Installation par Omega", description: "Nous raccordons votre logiciel de réservation, vos boîtes mail et votre WhatsApp.", values: { demarrage: true, chantiers: true, entreprise: true } },
       { name: "Assistance en français", description: "Une équipe qui connaît le fonctionnement d'une réception répond à vos questions.", values: { demarrage: true, chantiers: true, entreprise: true } },
       { name: "Point mensuel", description: "Chaque mois, nous chiffrons avec vous les chambres reprises et les extras récupérés.", values: { demarrage: false, chantiers: true, entreprise: true } },
@@ -225,25 +224,25 @@ export const FAQ = {
   aria: "Catégories de questions",
   categories: [
     { id: "general", label: "Général", items: [
-      { question: "Qu'est-ce qu'Ostelo ?", answer: "Ostelo suit chaque séjour de la demande au dernier euro encaissé\u00a0: la demande traitée à toute heure dans la langue du client, la réservation lue d'où qu'elle vienne, l'avant-séjour préparé, les extras tenus sur la note, le départ sans oubli, puis la commission de la plateforme vérifiée, la carte virtuelle débitée, l'avis suivi et l'ancien client revu. Chaque matin, la réception reçoit ce que la nuit a laissé." },
-      { question: "Faut-il changer de logiciel de réservation ?", answer: "Non. Ostelo lit votre logiciel de réservation en lecture seule, ou ses exports, et travaille à côté. Il ne remplace ni votre logiciel, ni votre gestionnaire de canaux, ni votre caisse." },
-      { question: "J'ai déjà des outils d'IA et des automatisations. Est-ce utile ?", answer: "C'est le cas de la plupart des hôtels que nous rencontrons. Votre moteur de réservation, votre logiciel de restaurant et votre appli client font bien leur travail, chacun de son côté. Ostelo travaille entre eux\u00a0: il vérifie ce qu'aucun ne vérifie, comme une commission facturée sur une annulation ou un soin absent de la note. L'audit commence par la liste de ce qui tourne chez vous, et dit aussi ce qu'il ne faut pas toucher." },
-      { question: "Qu'est-ce qu'Ostelo ne fait pas ?", answer: "Ostelo n'invente aucun prix et n'accorde aucune exception : il applique votre grille et vos règles, et passe le reste à la réception. Il ne modifie jamais une réservation sans validation." },
+      { question: "Qu'est-ce qu'Omega ?", answer: "Omega suit chaque séjour de la demande au dernier euro encaissé\u00a0: la demande traitée à toute heure dans la langue du client, la réservation lue d'où qu'elle vienne, l'avant-séjour préparé, les extras tenus sur la note, le départ sans oubli, puis la commission de la plateforme vérifiée, la carte virtuelle débitée, l'avis suivi et l'ancien client revu. Chaque matin, la réception reçoit ce que la nuit a laissé." },
+      { question: "Faut-il changer de logiciel de réservation ?", answer: "Non. Omega lit votre logiciel de réservation en lecture seule, ou ses exports, et travaille à côté. Il ne remplace ni votre logiciel, ni votre gestionnaire de canaux, ni votre caisse." },
+      { question: "J'ai déjà des outils d'IA et des automatisations. Est-ce utile ?", answer: "C'est le cas de la plupart des hôtels que nous rencontrons. Votre moteur de réservation, votre logiciel de restaurant et votre appli client font bien leur travail, chacun de son côté. Omega travaille entre eux\u00a0: il vérifie ce qu'aucun ne vérifie, comme une commission facturée sur une annulation ou un soin absent de la note. L'audit commence par la liste de ce qui tourne chez vous, et dit aussi ce qu'il ne faut pas toucher." },
+      { question: "Qu'est-ce qu'Omega ne fait pas ?", answer: "Omega n'invente aucun prix et n'accorde aucune exception : il applique votre grille et vos règles, et passe le reste à la réception. Il ne modifie jamais une réservation sans validation." },
     ] },
     { id: "hotel", label: "Hôtel", items: [
-      { question: "Comment Ostelo répond-il aux clients ?", answer: "À partir de vos disponibilités, lues en direct, et d'une base d'informations que votre équipe a validée : accès, horaires, parking, petit-déjeuner, services. Il répond dans la langue du client ; ce qui n'y figure pas n'est jamais inventé et part à la réception." },
-      { question: "Comment une chambre annulée est-elle revendue ?", answer: "Chaque demande refusée faute de place entre dans une liste d'attente. Quand une chambre se libère pour ces dates, Ostelo la propose aux clients en attente ; le premier qui confirme la prend, et la réception valide." },
-      { question: "Que propose-t-il avant l'arrivée ?", answer: "Deux jours avant, chaque client donne son heure d'arrivée et ses demandes particulières. Ostelo lui propose ce qui reste à vendre ce jour-là (surclassement, petit-déjeuner, parking, départ tardif), aux prix que vous avez fixés." },
-      { question: "Comment les extras oubliés sont-ils repérés ?", answer: "Avant chaque départ, Ostelo compare ce qui a été demandé et consommé pendant le séjour (parking, petit-déjeuner, minibar, départ tardif) avec la note. Un écart remonte à la réception avant que le client ne règle." },
-      { question: "Comment les commissions des plateformes sont-elles vérifiées\u00a0?", answer: "Chaque mois, Ostelo rapproche les factures de Booking et d'Expedia de vos séjours réels. Une commission facturée sur une annulation, un no-show ou un séjour plus court que prévu remonte avec le motif et la contestation prête. Vous la relisez, puis vous l'envoyez." },
-      { question: "Ostelo travaille-t-il aussi avec mes restaurants et mon spa\u00a0?", answer: "Oui. Il lit vos réservations de tables et de soins, rapproche ce qui est mis sur la chambre de la note, et propose les créneaux libres aux clients présents à l'hôtel. Si vos restaurants ou votre spa sont portés par une autre société, vous les retrouvez quand même sur la même page." },
+      { question: "Comment Omega répond-il aux clients ?", answer: "À partir de vos disponibilités, lues en direct, et d'une base d'informations que votre équipe a validée : accès, horaires, parking, petit-déjeuner, services. Il répond dans la langue du client ; ce qui n'y figure pas n'est jamais inventé et part à la réception." },
+      { question: "Comment une chambre annulée est-elle revendue ?", answer: "Chaque demande refusée faute de place entre dans une liste d'attente. Quand une chambre se libère pour ces dates, Omega la propose aux clients en attente ; le premier qui confirme la prend, et la réception valide." },
+      { question: "Que propose-t-il avant l'arrivée ?", answer: "Deux jours avant, chaque client donne son heure d'arrivée et ses demandes particulières. Omega lui propose ce qui reste à vendre ce jour-là (surclassement, petit-déjeuner, parking, départ tardif), aux prix que vous avez fixés." },
+      { question: "Comment les extras oubliés sont-ils repérés ?", answer: "Avant chaque départ, Omega compare ce qui a été demandé et consommé pendant le séjour (parking, petit-déjeuner, minibar, départ tardif) avec la note. Un écart remonte à la réception avant que le client ne règle." },
+      { question: "Comment les commissions des plateformes sont-elles vérifiées\u00a0?", answer: "Chaque mois, Omega rapproche les factures de Booking et d'Expedia de vos séjours réels. Une commission facturée sur une annulation, un no-show ou un séjour plus court que prévu remonte avec le motif et la contestation prête. Vous la relisez, puis vous l'envoyez." },
+      { question: "Omega travaille-t-il aussi avec mes restaurants et mon spa\u00a0?", answer: "Oui. Il lit vos réservations de tables et de soins, rapproche ce qui est mis sur la chambre de la note, et propose les créneaux libres aux clients présents à l'hôtel. Si vos restaurants ou votre spa sont portés par une autre société, vous les retrouvez quand même sur la même page." },
       { question: "Et si un client ne veut plus recevoir de message\u00a0?", answer: "Chaque message permet de ne plus en recevoir. La demande d'arrêt est définitive et vaut sur tous les canaux." },
     ] },
     { id: "formules", label: "Formules", items: [
       { question: "Quel est le prix ?", answer: "Le prix dépend du nombre de chambres, des canaux suivis et des fonctions retenues. Il est fixé pendant l'audit, sur vos réservations réelles, avant tout engagement." },
       { question: "Comment se passe l'audit ?", answer: "Nous examinons un mois de vos demandes, de vos annulations, de vos notes et de vos factures de plateformes. Vous repartez avec ce que nous y avons relevé\u00a0: commissions facturées à tort, demandes restées sans réponse, chambres non revendues, extras absents des notes, que vous poursuiviez ou non." },
-      { question: "Où sont hébergées les données ?", answer: "Vos données sont hébergées à Paris, en France. Ostelo lit votre logiciel de réservation sans jamais rien y modifier sans validation." },
-      { question: "Qui édite Ostelo ?", answer: "Ostelo est conçu et développé en France par Omega, qui déploie des systèmes d'automatisation dans les entreprises et les groupes." },
+      { question: "Où sont hébergées les données ?", answer: "Vos données sont hébergées à Paris, en France. Omega lit votre logiciel de réservation sans jamais rien y modifier sans validation." },
+      { question: "Qui développe le logiciel ?", answer: "Omega le conçoit et le développe en France, et déploie des systèmes d'automatisation dans les entreprises et les groupes." },
     ] },
   ],
 };

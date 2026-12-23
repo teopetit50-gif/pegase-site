@@ -72,7 +72,7 @@ export function APropos() {
             </div>
           </div>
           <hr className="About_divider" />
-          <div id="ce-que-tavaro-construit" className="About_builds" aria-labelledby="construit-title">
+          <div id="ce-que-omega-construit" className="About_builds" aria-labelledby="construit-title">
             <div className="About_buildsLead">
               <h3 id="construit-title" className="section-label About_buildsLabel">{A_PROPOS.construitTitre}</h3>
               <p className="f-onest About_buildsBody text-[16px]/[1.5] leading-[1.65] md:text-[17px]/[1.5]">{A_PROPOS.construit}</p>

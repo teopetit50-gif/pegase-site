@@ -91,9 +91,9 @@ import SeCombine from "@/components/secteurs/SeCombine";
    ══════════════════════════════════════════════════════════════════════ */
 
 /* 11/11/2026 — brief tavaro-v2 : chaque véhicule suivi du départ au retour, et jusqu'à la sortie de flotte */
-const TITRE = "Tavaro · chaque véhicule suivi du départ au retour, et jusqu'à la sortie de flotte";
+const TITRE = "Loueurs automobiles\u00a0: chaque véhicule suivi du départ au retour, et jusqu'à la sortie de flotte";
 const DESCRIPTION =
-  "Tavaro suit chaque véhicule du départ au retour et jusqu'à la sortie de flotte\u00a0: l'état des lieux de départ qui fait foi, le retour comparé photo par photo et chiffré sur votre barème, la facture suivie jusqu'au règlement, les amendes désignées dans le délai, l'entretien et la revente décidés sur le dossier du véhicule. Conçu par Omega pour les loueurs automobiles.";
+  "Pour les loueurs automobiles, Omega suit chaque véhicule du départ au retour et jusqu'à la sortie de flotte\u00a0: l'état des lieux de départ qui fait foi, le retour comparé photo par photo et chiffré sur votre barème, la facture suivie jusqu'au règlement, les amendes désignées dans le délai, l'entretien et la revente décidés sur le dossier du véhicule.";
 
 export const metadata: Metadata = {
   title: titreSite(TITRE),

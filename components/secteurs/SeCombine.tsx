@@ -24,9 +24,6 @@ import { signePaquet } from "@/components/logos";
    lib/secteurs.ts : c'est là qu'on les change, pas ici.
    ══════════════════════════════════════════════════════════════════════ */
 
-/* 23/12/2026, Teo : ces quatre pages disent « Omega », plus le nom du logiciel métier. */
-const AU_NOM_D_OMEGA = new Set(["avocats", "architectes", "dentaire", "groupes"]);
-
 export default function SeCombine({ slug }: { slug: string }) {
   const s = secteur(slug);
   if (!s) return null;
@@ -37,9 +34,7 @@ export default function SeCombine({ slug }: { slug: string }) {
         <div className="scb-tete">
           <p className="scb-etiquette">Se combine avec</p>
           <h2 id="scb-titre" className="scb-titre">
-            {AU_NOM_D_OMEGA.has(slug)
-              ? "Les offres pour toute entreprise s'y ajoutent."
-              : `${s.saas} s'ajoute aux offres pour toute entreprise.`}
+            Les offres pour toute entreprise s&apos;y ajoutent.
           </h2>
           <p className="scb-chapo">Un seul audit cadre l&apos;ensemble.</p>
         </div>

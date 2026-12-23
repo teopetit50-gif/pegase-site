@@ -54,25 +54,21 @@ export function Marque({ className = "" }: { className?: string }) {
   );
 }
 
-/* L'icône d'application : tuile marine, signe blanc. Sans `className`, elle
-   remplit son parent (les `<img>` qu'elle remplace étaient à 100 % × 100 %
-   de leur pastille par la feuille de la maquette). */
+/* L'emplacement de l'icône d'application : le signe d'Omega seul, en noir,
+   sans tuile (Teo, 21 et 23/12/2026). Sans `className`, il remplit son
+   parent (les `<img>` qu'il remplace étaient à 100 % × 100 %). */
 export function SigneTuile({ className }: { className?: string }) {
   return (
     <span
       aria-hidden="true"
       className={className}
       style={{
-        position: "relative",
         display: "block",
         flexShrink: 0,
-        overflow: "hidden",
-        borderRadius: "25%",
-        backgroundColor: "#1E3A8A",
+        backgroundColor: "#0a0a0a",
+        ...masque("/logo-pegase.png"),
         ...(className ? null : { width: "100%", height: "100%" }),
       }}
-    >
-      <span style={{ position: "absolute", inset: 0, backgroundColor: "#ffffff", ...masque("/logos/tavaro-mark.png", "66%") }} />
-    </span>
+    />
   );
 }
