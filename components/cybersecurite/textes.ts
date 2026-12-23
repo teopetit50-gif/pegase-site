@@ -122,7 +122,7 @@ export const FRAUDE = {
 
 export const INCIDENT = {
   pastille: "04 — En cas d'attaque",
-  titre: "Aucun système n'est impossible à pirater.",
+  titre: "Nous réagissons avec vous.",
   suite: "Vous serez prévenu sous 24 heures.",
   chapo: "Le délai part du moment où nous découvrons une violation de vos données.",
   etapes: [
