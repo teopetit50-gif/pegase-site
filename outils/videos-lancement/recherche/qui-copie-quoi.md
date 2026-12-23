@@ -1,5 +1,7 @@
 # Qui copie quelle vidéo (23/12)
 
+> **Mise à jour du 23/12 au soir.** Teo veut tout sur fond blanc et les écrans d'Omega viennent de `kit/public/ecrans` (`REGLES.md` version 2). Ce qui parle ici de fond noir ou d'anciens écrans ne vaut plus. Pour les gestes sur fond blanc, film par film : `exemples-blancs.md`.
+
 Teo, le 23/12, devant les quinze films de `exemples-2.md` : « ok jaime les 15 si ya des sous session […] ou ils cree encore leurs propre video donne leurs des videros a copier ». Et sa règle, le même jour : la vidéo d'exemple se copie **1:1, plan par plan** ; seule une scène qui ne montre pas ce que nous avons à montrer se redessine, avec un vrai écran d'Omega.
 
 Une vidéo par film, prise **en longs morceaux continus**, pas un geste ici et un geste là.
