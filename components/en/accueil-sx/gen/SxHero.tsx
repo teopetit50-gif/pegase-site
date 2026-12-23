@@ -36,11 +36,11 @@ export default function SxHero() {
           <span className={"absolute -translate-x-1/2 -translate-y-1/2 bg-black h-[24px] w-[64px] ipad:h-[30px] ipad:w-[91px] desktop-sm:h-[39px] desktop-sm:w-[98px] hidden desktop-sm:block"} style={{ "left": "calc(var(--cell) * 11.5)", "top": "calc(var(--row) * 0.5)", "filter": "blur(10px)", "maskImage": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24.8' height='24.8'%3E%3Cpath d='M24.8 0H12.4V12.4H0V24.8' fill='none' stroke='%23000' stroke-opacity='.149'/%3E%3C/svg%3E\")", "WebkitMaskImage": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24.8' height='24.8'%3E%3Cpath d='M24.8 0H12.4V12.4H0V24.8' fill='none' stroke='%23000' stroke-opacity='.149'/%3E%3C/svg%3E\")", "maskSize": "24.8px 24.8px", "WebkitMaskSize": "24.8px 24.8px" } as CSSProperties} />
         </div>
         <div className={"relative z-10 flex min-h-[583px] flex-1 justify-center ipad:min-h-[781px] desktop-sm:max-h-[774px] desktop-sm:min-h-[410px]"}>
-          <div aria-hidden={"true"} className={"pointer-events-none absolute top-0 bottom-[-92px] [--fibre-extension:92] left-[32px] right-[32px] overflow-hidden ipad:left-[52px] ipad:right-[52px] ipad:bottom-[-112px] ipad:[--fibre-extension:112] desktop-sm:left-[72px] desktop-sm:right-[72px] desktop-sm:bottom-[-113px] desktop-sm:[--fibre-extension:113]"}>
+          <div aria-hidden={"true"} className={"pointer-events-none absolute top-0 bottom-[-92px] [--fibre-extension:92] left-[32px] right-[32px] overflow-hidden ipad:left-[52px] ipad:right-[52px] ipad:bottom-[-112px] ipad:[--fibre-extension:112] desktop-sm:left-[72px] desktop-sm:right-[72px] desktop-sm:bottom-[-113px] desktop-sm:[--fibre-extension:113] min-[880px]:translate-y-[290px] desktop-sm:translate-y-[calc(284px-11%)]"}>
             <RubanFibre variante="arc" centreX={52} encre="#ffffff" lueur={0} />
           </div>
           <div className={"flex w-full max-w-[402px] ipad:max-w-[744px] desktop-sm:max-w-none"}>
-            <div className={"relative flex w-full flex-col items-center justify-between px-[30px] pt-[29px] pb-[36px] ipad:px-[52px] ipad:pt-[38px] ipad:pb-[53px] desktop-sm:justify-center desktop-sm:px-0 desktop-sm:pt-0 desktop-sm:pb-0"}>
+            <div className={"relative flex w-full flex-col items-center justify-between px-[30px] pt-[29px] pb-[36px] ipad:px-[52px] ipad:pt-[38px] ipad:pb-[53px] desktop-sm:justify-start desktop-sm:px-0 desktop-sm:pt-[24px] desktop-sm:pb-0"}>
               <div className={"relative z-20 flex w-full flex-col items-center gap-[16px] text-center"}>
                 <div className={"flex w-full flex-col items-center gap-[12px]"}>
                   <span className={"ft-eyebrow mb-0!"}>
