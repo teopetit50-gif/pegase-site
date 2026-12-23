@@ -36,6 +36,8 @@ Teo, le 23/12, après avoir regardé les films des sessions : « ça manque crue
 
 Un silence voulu (« il attend ») reste possible : un par film, deux secondes au plus, avec une seule petite chose qui bouge.
 
+**L'exemple à ouvrir** : `kit/src/videos/suite/Suite.tsx`, composition `Suite`, 16 secondes, les sept passages à la suite avec les vraies fenêtres : bouge 86 % du temps, 5 grands mouvements toutes les 10 s, aucune page vide, et rien qui flotte. Ses pièces sont dans `kit/src/kit/Suite.tsx` : `Carte` et `trajet` (l'objet qui change de forme), `Etat` (ce qu'il contient, de tel à tel instant), `Ecran` et `Rangs` (une fenêtre, d'un coup ou rang par rang), `Titres` (la phrase qui roule mot par mot), `plonge`, `Etiquette`, `Guide`, `Defile`, `Fil`. Gros plan net du bouton : `facture-pres-0` et `-1`, fonction `pres` de `outils/ecrans.cjs`.
+
 **Contrôle** : `python3 -I outils/rythme.py <brouillon>`, qui donne aussi l'instant de chaque arrêt à remplir. À passer avant toute relecture. Un film avec une ligne « FAUX » ne s'envoie pas, sauf raison écrite dans le message.
 
 ## 1. Un seul tableau de bord : celui de la page d'accueil
