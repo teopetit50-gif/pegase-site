@@ -1,37 +1,29 @@
-import React, { createContext, useContext } from "react";
+import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { SYMBOLE } from "../../kit/symbole";
 import { GEIST } from "../../kit/theme";
+export { piste } from "./lisse";
+export type { Cles } from "./lisse";
 
 /**
  * EXTRAIT CALQUÉ SUR SPARK (8,6 s à 21,2 s). Repère de dessin : 1280 × 720, celui de la référence, agrandi 1,5 fois.
- * Une seule horloge : `n`, le numéro d'image de la référence à 30 i/s, continu (le flou de mouvement se fait en sous-images).
+ * Une seule horloge : `n`, le numéro d'image de la référence à 30 i/s, continu. Aucun flou de mouvement :
+ * la référence n'en a pas, chaque image y est nette. La douceur vient des trajectoires (lisse.ts) et du calage des lettres (CALE).
  */
 export const DEBUT = -8;
 export const FIN = 396;
 export const O = "#f77332", ENCRE = "#0d0e10", GRIS = "#7f8184", TRAIT = "#e9ebea", CREME = "#fffdf8";
-/** Flou de mouvement : on rend une liste d'instants (outils/flou.py la calcule), moyennés ensuite image par image. */
-export const Instants = createContext<number[] | null>(null);
-export const useN = () => { const f = useCurrentFrame(), { fps } = useVideoConfig(), l = useContext(Instants); return (l ? l[f] / 2 : (f / fps) * 30) + DEBUT; };
+export const useN = () => { const f = useCurrentFrame(), { fps } = useVideoConfig(); return (f / fps) * 30 + DEBUT; };
+/** Rotation invisible (0,02°) : sans elle, le navigateur cale chaque ligne de texte sur un pixel entier et les mouvements lents avancent par sauts. À rendre en --scale=2, puis réduire. */
+const CALE = "rotate(0.02deg)";
 
-export type Cles = [number, number][];
-/** Courbe lisse et sans dépassement par des positions relevées (Hermite monotone). Constante hors des bornes : une fois posé, plus rien ne bouge. */
-export const piste = (n: number, K: Cles): number => {
-  if (n <= K[0][0]) return K[0][1];
-  const d = K.length - 1; if (n >= K[d][0]) return K[d][1];
-  let i = 0; while (n > K[i + 1][0]) i++;
-  const pente = (k: number) => (K[k + 1][1] - K[k][1]) / (K[k + 1][0] - K[k][0]);
-  const m = (k: number) => { if (k === 0) return pente(0); if (k === d) return 0; const a = pente(k - 1), b = pente(k); if (a * b <= 0) return 0; const h0 = K[k][0] - K[k - 1][0], h1 = K[k + 1][0] - K[k][0], w1 = 2 * h1 + h0, w2 = h1 + 2 * h0; return (w1 + w2) / (w1 / a + w2 / b); };
-  const h = K[i + 1][0] - K[i][0], t = (n - K[i][0]) / h, t2 = t * t, t3 = t2 * t;
-  return (2 * t3 - 3 * t2 + 1) * K[i][1] + (t3 - 2 * t2 + t) * h * m(i) + (-2 * t3 + 3 * t2) * K[i + 1][1] + (t3 - t2) * h * m(i + 1);
-};
 export const borne = (x: number) => Math.min(1, Math.max(0, x));
 /** Arrivée : départ vif, fin longue. */
 export const arrive = (n: number, de: number, duree: number) => 1 - Math.pow(1 - borne((n - de) / duree), 3.2);
 
 export const Plan: React.FC<{ de: number; a: number; fond?: string; children: React.ReactNode }> = ({ de, a, fond = "#fff", children }) => {
   const n = useN(); if (n < de || n >= a) return null;
-  return <AbsoluteFill style={{ background: fond, overflow: "hidden" }}><div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, transform: "scale(1.5)", transformOrigin: "0 0", fontFamily: GEIST, color: ENCRE, textRendering: "geometricPrecision" }}>{children}</div></AbsoluteFill>;
+  return <AbsoluteFill style={{ background: fond, overflow: "hidden" }}><div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, transform: `scale(1.5) ${CALE}`, transformOrigin: "0 0", fontFamily: GEIST, color: ENCRE, textRendering: "geometricPrecision" }}>{children}</div></AbsoluteFill>;
 };
 
 /** Texte placé par son bord (ou son centre) et son milieu vertical. */

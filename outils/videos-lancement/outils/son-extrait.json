@@ -12,10 +12,10 @@
  "evenements": [
   {"img": 50, "type": "montee", "vol": 0.8}, {"img": 50, "type": "impact", "vol": 0.9},
   {"img": 70, "type": "frappe", "n": 5, "pas": 2.1, "vol": 0.6},
-  {"img": 100, "type": "souffle", "d": 0.5, "vol": 0.9}, {"img": 100, "type": "impact", "vol": 0.4}, {"img": 101, "type": "rouleau", "n": 10, "d": 0.5, "vol": 0.35}, {"img": 112, "type": "pop", "vol": 0.4},
+  {"img": 100, "type": "souffle", "d": 0.5, "vol": 0.9}, {"img": 100, "type": "impact", "vol": 0.4}, {"img": 101, "type": "rouleau", "n": 10, "d": 0.5, "vol": 0.35}, {"img": 111, "type": "pop", "vol": 0.4},
   {"img": 141, "type": "souffle", "d": 0.5, "vol": 0.9}, {"img": 151, "type": "pop", "vol": 0.25},
   {"img": 188, "type": "souffle", "d": 0.5, "vol": 0.9}, {"img": 218, "type": "souffle", "d": 0.4, "vol": 0.45},
   {"img": 243, "type": "souffle", "d": 0.45, "vol": 0.8}, {"img": 268, "type": "pop", "vol": 0.4}, {"img": 270, "type": "frappe", "n": 5, "pas": 1.25, "vol": 0.5},
   {"img": 297, "type": "souffle", "d": 0.5, "vol": 0.95}, {"img": 316, "type": "clic", "vol": 0.6}, {"img": 322, "type": "souffle", "d": 0.4, "vol": 0.5}, {"img": 328, "type": "clic", "vol": 0.6}, {"img": 329, "type": "cloche", "vol": 0.4},
   {"img": 352, "type": "souffle", "d": 0.4, "vol": 0.6}, {"img": 357, "type": "pop", "vol": 0.25}, {"img": 362, "type": "pop", "vol": 0.25}, {"img": 366, "type": "pop", "vol": 0.25},
-  {"img": 378, "type": "souffle", "d": 0.45, "vol": 0.8}, {"img": 378, "type": "impact", "vol": 0.7}, {"img": 379, "type": "rouleau", "n": 10, "d": 0.5, "vol": 0.3}, {"img": 394, "type": "cloche", "vol": 0.4}]}
+  {"img": 374, "type": "souffle", "d": 0.6, "vol": 0.8}, {"img": 380, "type": "impact", "vol": 0.6}, {"img": 380, "type": "rouleau", "n": 10, "d": 0.5, "vol": 0.3}, {"img": 394, "type": "cloche", "vol": 0.4}]}
