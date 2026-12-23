@@ -62,6 +62,8 @@ Les secondes du tableau ci-dessous datent d'avant la correction de l'outil (22/1
 
 ## Qui prend quoi
 
+**Depuis le 23/12 au soir, les films ont changé de sujet** (`IDEES.md`). La vidéo claire de chacun des dix est dans `recherche/exemples-blancs.md`, avec les secondes à regarder et la façon dont le texte est écrit. Le tableau ci-dessous reste valable pour les finitions.
+
 | Film | Vidéo suivie | Exemples en plus |
 |---|---|---|
 | 1 | Spark | `hercules`, `attio`, `northline` |
