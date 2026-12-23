@@ -1,8 +1,44 @@
-# Les règles des films Omega · version 2, figée le 23/12/2026
+# Les règles des films Omega · version 3, du 23/12/2026 au soir
 
-**C'est le seul fichier de règles.** Il remplace la version 1 et tout ce qui est dans `archives/`. Il est réglé sur le film que Teo a gardé comme modèle : `kit/src/videos/travail/` (« Le logiciel qui fait le travail »). En cas de doute, ouvrir ce film et faire pareil.
+**C'est le seul fichier de règles.** Il remplace les versions 1 et 2 et tout ce qui est dans `archives/`. Nouveau dans la version 3 : le § 0. Le dessin (police, tailles, fenêtres, blanc) reste celui de `kit/src/videos/travail/` ; **son rythme, non** : il est trop arrêté.
 
-**Il ne bouge plus pendant la fabrication.** Une remarque de Teo se corrige partout dans le film concerné, et part à la session qui coordonne ; elle entrera dans une version 3, pour tous les films en même temps.
+**Il ne bouge plus pendant la fabrication.** Une remarque de Teo se corrige partout dans le film concerné, et part à la session qui coordonne ; elle entrera dans la version suivante, pour tous les films en même temps.
+
+## 0. Le dynamisme : la priorité
+
+Teo, le 23/12, après avoir regardé les films des sessions : « ça manque cruellement de dynamisme. Je t'avais donné un site avec des exemples de vidéos : l'idée du dynamisme, tu dois la reprendre pour toutes les sous-sessions. » Le site est playbook-gtm.com. Ses quatre films et les nôtres, mesurés pareil (`outils/rythme.py`) :
+
+| | Les 4 films du site | Nos films 1, 3, 4, 5, 6, 7, 10 | À tenir |
+|---|---|---|---|
+| temps où quelque chose bouge | 100 % | 47 à 66 % | 75 % au moins |
+| arrêt complet le plus long | 0 s | 1,4 à 2,7 s | **0,8 s au plus** |
+| grands mouvements toutes les 10 s | 3,6 à 4,8 | 1,1 à 3,3 | 3,5 au moins |
+| part du cadre occupée | 74 à 93 % (leurs fonds sont des images) | 14 à 67 % | 55 % au moins |
+| page vide, en tout | 0 à 0,2 s | 0,3 à 6,6 s | 0,6 s au plus |
+| durée | 34 à 42 s | 45 à 52 s | 32 à 45 s |
+
+**Notre défaut : une phrase seule sur du blanc, un arrêt, une page vide, un objet seul, un arrêt.** Chez eux, la phrase et l'objet sont là ensemble, et l'objet travaille pendant qu'on lit. Sept règles :
+
+1. **La phrase en haut, l'objet dessous, en même temps.** Phrase à 34–42 px (en 1280), à 8–12 % du haut ; l'objet occupe le reste, jusqu'au bord du bas. Une phrase seule au centre : deux ou trois par film, jamais deux de suite, une seconde et demie chacune.
+2. **L'objet travaille tant qu'il est à l'écran.** Toutes les demi-secondes, une chose utile : un chiffre défile jusqu'à sa valeur, une ligne se coche, une courbe se trace, un texte se tape, le curseur va cliquer, une étiquette sort à droite et dit ce qu'il faut voir. Une seule zone à la fois.
+3. **Un objet devient le suivant.** La page ne se vide jamais entre deux plans : ce qui est à l'écran se transforme. Les sept passages relevés sur le site :
+   - la carte se vide, rétrécit et devient **le mot** de la phrase suivante ;
+   - la carte **garde sa place et change de contenu** : ses lignes glissent, sa hauteur s'ajuste ;
+   - le rond, l'étiquette ou le bouton **s'ouvre en fenêtre** ;
+   - on **plonge** sur l'endroit cliqué (deux images d'élan, le bouton remplit l'écran), puis on **ressort** sur le résultat ;
+   - des morceaux **sortent de la fenêtre** et s'alignent à côté d'elle ;
+   - deux petites étiquettes **grandissent** et deviennent les cartes du plan suivant ;
+   - la fenêtre **se replie dans le nom**, et des fils partent du nom vers tout ce qu'elle contenait.
+4. **La phrase change pendant que l'objet reste**, ou l'objet change pendant que la phrase reste. Les deux ensemble : seulement aux deux ou trois grands passages.
+5. **Un guide relie les plans** : le curseur, ou le petit carré orange qui passe de ligne en ligne. Il arrive dans le plan suivant avant tout le reste.
+6. **Les échelles alternent** : fenêtre entière, très gros plan (un bouton remplit l'écran), petite étiquette. Jamais trois plans de suite à la même taille.
+7. **Pas de dérive.** Les films du site bougent à 100 % parce que toute leur image glisse doucement ; Teo n'en veut pas chez nous (§ 2). La fenêtre et la phrase se posent et tiennent ; c'est **ce qu'il y a dedans** qui ne s'arrête pas.
+
+Un silence voulu (« il attend ») reste possible : un par film, deux secondes au plus, avec une seule petite chose qui bouge.
+
+**L'exemple à ouvrir** : `kit/src/videos/suite/Suite.tsx`, composition `Suite`, 16 secondes, les sept passages à la suite avec les vraies fenêtres : bouge 88 % du temps, arrêt le plus long 0,3 s, 5 grands mouvements toutes les 10 s, aucune page vide, et rien qui flotte. Ses pièces sont dans `kit/src/kit/Suite.tsx` : `Carte` et `trajet` (l'objet qui change de forme), `Etat` (ce qu'il contient, de tel à tel instant), `Ecran` et `Rangs` (une fenêtre, d'un coup ou rang par rang), `Titres` (la phrase qui roule mot par mot), `plonge`, `Etiquette`, `Guide`, `Defile`, `Fil`. Gros plan net du bouton : `facture-pres-0` et `-1`, fonction `pres` de `outils/ecrans.cjs`.
+
+**Contrôle** : `python3 -I outils/rythme.py <brouillon>`, qui donne aussi l'instant de chaque arrêt à remplir. À passer avant toute relecture. Un film avec une ligne « FAUX » ne s'envoie pas, sauf raison écrite dans le message.
 
 ## 1. Un seul tableau de bord : celui de la page d'accueil
 
@@ -34,6 +70,7 @@ Teo, le 23/12 : « les trucs bougent, le dashboard flotte et se déplace un peti
 1. **Une fois arrivé, un élément ne bouge plus d'un pixel** jusqu'à son départ : ni zoom lent, ni dérive, ni flottement, ni respiration, ni lumière qui tourne derrière. `tient(cles, a, b)` de `kit/src/videos/film/suit.ts` fige un trajet entre deux images.
 2. **Ça se mesure** : `outils/repos.py`. Écart 0 pendant chaque repos, hors de ce qui travaille vraiment (une lettre tapée, une ligne qui s'ajoute, un curseur).
 3. Une barre de saisie ne se voit que pendant la frappe. Un curseur entre, clique, ressort ; il n'attend pas sur l'écran.
+4. **Immobile ne veut pas dire à l'arrêt** : la fenêtre tient, son contenu travaille (§ 0.2).
 
 ## 3. L'histoire
 
@@ -45,21 +82,21 @@ Teo, le 23/12 : « les trucs bougent, le dashboard flotte et se déplace un peti
 5. **Le héros est le produit.** Omega est un ERX : il fait le travail, décharge les équipes, réunit tout.
 6. Les données d'un plan à l'autre se suivent : même client, même montant, même nombre d'articles (Anne-Marie Roux, Roux Conseil, 18 articles, 5 450 € HT ; Papeteries Dumas ; Maison Laurent, Alpes Distribution, SCI des Quais). Rien d'inventé qui ressemble à un résultat ou à un client.
 7. Vouvoiement. « logiciel », « système » ou « ERX », jamais « moteur ». Aucun superlatif, aucune promesse chiffrée, aucune marque tierce, ni FILED, CASHD, REPUT, OFFLOAD.
-8. Une minute au plus.
+8. 32 à 45 secondes. Une phrase qui répète ce que l'image montre s'enlève.
 
 ## 4. L'image
 
-1. **Une seule chose à lire par écran.** Le reste ne se lit pas ou n'est pas là.
+1. **Une seule chose à lire par écran** : la phrase. Le reste se regarde : la fenêtre, où une seule zone travaille à la fois.
 2. **Fond blanc, du premier au dernier plan.** Teo, le 23/12 : « j'aime pas les fonds noirs, garde blanc ». Le problème, le logo et l'adresse aussi. Une lumière pêche très claire est permise derrière un titre. Si la vidéo suivie est sombre, on garde sa mise en page et son rythme, et on la passe en clair : `<Clair.Provider value={true}>` (`extrait/base.tsx`) le fait pour les pièces communes. **Aucun pavé sombre** non plus, ni carte noire.
 3. **Une seule couleur d'habillage par film**, et des gris. Les vraies fenêtres gardent les leurs. Pas de pastilles d'icônes de couleur dessinées en plus.
-4. Phrase posée : 57 à 66 px en 1280 à côté d'un écran, 46 px au-dessus. Un cran plus petit que l'envie : Teo trouve vite un texte « un tout petit peu trop gros ».
+4. Phrase au-dessus d'un écran : 34 à 42 px en 1280 (§ 0.1). Phrase seule au centre : 57 à 66 px. Un cran plus petit que l'envie : Teo trouve vite un texte « un tout petit peu trop gros ».
 5. **Le niveau de détail est celui de la vidéo suivie** : police, graisse, interlettrage, filets, ombres, rayons, icônes. On compare les deux images en grand, côte à côte.
 6. Pas de flèche ni de trait qui traverse une phrase. À la place : un bloc de couleur derrière le mot.
 7. Pas d'objet 3D naïf, pas de personne, pas de visage, pas de néon.
 
 ## 5. Les transitions
 
-Teo : « les transitions, c'est bien » pour le film modèle. Les garder comme elles y sont.
+Teo : « les transitions, c'est bien » pour le film modèle. Garder leur façon de partir et de freiner ; et chercher d'abord un passage du § 0.3, où un objet devient le suivant. Une coupe franche entre deux pages : trois ou quatre par film, pas vingt.
 
 1. **Aucun flou de mouvement**, aucun flou à l'arrivée ou au départ.
 2. On n'anime que `transform`, `opacity` et `clip-path`. Jamais `top`, `left`, `width`, `font-size` : ça saute d'un pixel à l'autre.
@@ -67,7 +104,7 @@ Teo : « les transitions, c'est bien » pour le film modèle. Les garder comme e
 4. **On part vite, on finit doucement, on s'arrête net.** Aucun rebond. L'écran suivant arrive dans le sens où le précédent est parti.
 5. Un écran qui change d'état (un clic, une autre société) change **d'un coup**, en une ou deux images, comme un vrai logiciel : un fondu long montre deux textes l'un sur l'autre.
 6. Rien d'un écran voisin ne dépasse à l'arrêt.
-7. Une phrase reste au moins une seconde et demie. Une fenêtre entière, au moins une seconde avant qu'on s'en approche.
+7. Une phrase reste lisible au moins une seconde et demie, **pendant que le reste travaille**. Une fenêtre entière, au moins une seconde avant qu'on s'en approche.
 
 ## 6. Le son
 
@@ -78,13 +115,13 @@ Musique originale (`outils/son.py`, modèle `outils/son-travail.json`), jamais c
 0. **Le texte seul**, écrit avec `IDEES.md`, relu par la session qui coordonne.
 1. **L'histoire en dix lignes** (une par plan : la phrase, l'écran, ce qui se passe), relue avec le § 3.
 2. **Une image par plan**, regardée en grand, à côté de la vidéo suivie.
-3. **Brouillon en demi-taille**, puis trois contrôles : `outils/repos.py` (immobile), `outils/sauts.py` (image isolée, saut hors d'une coupe voulue), et chaque passage à l'œil, une image sur deux.
+3. **Brouillon en demi-taille**, puis quatre contrôles : `outils/rythme.py` (dynamique), `outils/repos.py` (immobile), `outils/sauts.py` (image isolée, saut hors d'une coupe voulue), et chaque passage à l'œil, une image sur deux.
 4. Recommencer jusqu'à ne plus rien trouver.
 5. **Rendu final à `--scale=2`, réduit ensuite en 1920 × 1080**, 60 images par seconde : c'est ce qui rend les textes et les mouvements lisses. Le découper en trois morceaux lancés ensemble.
 6. **Avant le montage, `outils/trous.py`** : rendu final contre brouillon. Le rendu en grand perd parfois des morceaux d'image sans prévenir (vu : deux images blanches au milieu d'un plan). Refaire seulement les images signalées.
 7. **Ombre d'une grande fenêtre** : en grand, le navigateur coupe net une ombre CSS très floue. `Fenetre` est corrigée (23/12). Pour toute autre grande carte, poser `Ombre` (`kit/src/kit/ombre.tsx`) à la place du `boxShadow` flou ; `outils/ombres.py` fait la même chose en image.
 8. **Un `Morceau` posé sur une fenêtre à une échelle non entière tremble d'un demi-pixel à l'arrêt** (vu dans les films 7 et 10, `repos.py` le signale). Photographier plutôt la fenêtre entière dans chaque état.
-9. **Compression** : partir des images du rendu et ne comprimer qu'une fois ; deux passages font battre les textes immobiles. Réglage le plus calme mesuré : `-crf 13 -x264-params pbratio=1.0:ipratio=1.0:deblock=-1,-1`. Contrôle : `outils/battement.py`.
+9. **Compression** : partir des images du rendu et ne comprimer qu'une fois ; deux passages font battre les textes immobiles. Réglage le plus calme mesuré : `-crf 13 -x264-params keyint=900:scenecut=0:pbratio=1.0:ipratio=1.0:deblock=-1,-1`, avec `-force_key_frames` au **début de chaque mouvement** (film 2 : écart médian 4 au lieu de 10) ; sinon une image clé tombe au milieu d'une phrase posée et ses lettres battent. `outils/monter.py` (film 3) fige en plus chaque arrêt sur une seule image. Contrôle : `outils/battement.py`. **Le blanc doit rester blanc** : réduire avec `scale=1920:1080:flags=area+accurate_rnd+full_chroma_int:in_color_matrix=bt601:in_range=full:out_color_matrix=bt709:out_range=tv`. Sans ces options, le fond sort à 251 au lieu de 255, un gris qui se voit sur une page blanche.
 10. Envoi à Teo depuis la session du film, avec ce qui n'a pas été vérifié (son non écouté, lecture continue non regardée).
 
 ## 8. Ce qui a déjà été refusé, pour ne pas le refaire
@@ -103,6 +140,7 @@ Musique originale (`outils/son.py`, modèle `outils/son-travail.json`), jamais c
 | une flèche au feutre sur la phrase | « ça ne fait pas très pro » | § 4.6 |
 | une vidéo qui ne suit aucun exemple | « ça ne ressemble en rien aux vidéos que je t'ai montrées » | § 4.5 |
 | une histoire de relance de facture | « c'est de la merde » | § 1.4 |
+| des phrases posées une à une sur du blanc, avec un arrêt après chacune | « ça manque cruellement de dynamisme » | § 0 |
 | des textes plats, la même histoire dans tous les films | « leurs textes sont un peu trop nuls, ça ne montre pas l'idée d'Omega » | `IDEES.md` |
 
 ## 9. Ce qui ne se fait jamais
