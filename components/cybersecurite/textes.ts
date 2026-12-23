@@ -12,14 +12,22 @@
      accord écrit avant tout nouveau sous-traitant, audit, effacement ;
    · l'accueil : un compte par personne, des droits par rôle, un RIB
      modifié bloque le paiement jusqu'à l'accord du client ;
-   · les conditions générales : ces contrôles réduisent un risque sans le
-     supprimer (d'où la phrase sous le faux RIB) ;
+   · le même accord, article Sécurité : sauvegardes régulières et
+     chiffrées, accès révocables sur simple demande, mesures revues sans
+     jamais abaisser le niveau de protection (section 04) ;
    · /formation : le dirigeant ouvre ou coupe l'accès d'Omega.
 
    Ce que la page ne dit PAS, exprès : le nom d'un prestataire, la ville
    d'hébergement (elle est sur /vos-donnees), la fréquence des
    sauvegardes, une certification, « impossible à pirater ». À ajouter
    seulement quand Yacer l'a confirmé par écrit.
+
+   La page RASSURE (Teo, 23/12/2026, devant « Aucun système n'est
+   impossible à pirater » et ses cartes « Touché », « Déclaration à la
+   CNIL » : « on ne peut pas dire, vous pouvez vous faire hacker, on vous
+   promet rien ; il faut mettre l'accent sur la cybersécurité »). Elle
+   montre ce qui protège le client, jamais une attaque réussie. L'alerte
+   sous 24 heures reste, en une ligne, parmi les engagements écrits.
    Les prénoms, montants et numéros des écrans dessinés sont fictifs.
    ══════════════════════════════════════════════════════════════════════ */
 
@@ -32,14 +40,14 @@ export const COURRIEL = "contact@omegaai.fr";
 export const META = {
   titre: "Cybersécurité : comment Omega protège votre entreprise",
   description:
-    "Double authentification, droits par poste, données chiffrées, contrôle des RIB modifiés, et une alerte sous 24 heures en cas de violation de données.",
+    "Double authentification, droits par poste, données chiffrées et sauvegardées, contrôle des RIB modifiés : les protections de votre entreprise avec Omega.",
 };
 
 export const HEROS = {
   titre: "Chaque accès est vérifié.",
   suite: "Chaque action est tracée.",
   chapo:
-    "Voici comment nous protégeons votre entreprise au quotidien, et ce que nous faisons en cas d'attaque.",
+    "Nous protégeons vos comptes, vos données et vos paiements, à chaque étape.",
   bouton: "Réserver un appel",
 };
 
@@ -117,27 +125,27 @@ export const FRAUDE = {
   verdict: "Paiement bloqué",
   consigne: "Une personne de votre équipe vérifie, puis décide.",
   conseil:
-    "Ce contrôle réduit le risque, il ne le supprime pas. Avant d'accepter un nouveau RIB, appelez votre fournisseur au numéro que vous avez déjà.",
+    "Notre conseil : avant d'accepter un nouveau RIB, appelez votre fournisseur au numéro que vous avez déjà.",
 };
 
-export const INCIDENT = {
-  pastille: "04 — En cas d'attaque",
-  titre: "Nous réagissons avec vous.",
-  suite: "Vous serez prévenu sous 24 heures.",
-  chapo: "Le délai part du moment où nous découvrons une violation de vos données.",
+export const PROTECTION = {
+  pastille: "04 — Au quotidien",
+  titre: "Votre protection ne baisse jamais.",
+  suite: "Nous la tenons à jour.",
+  chapo: "Vous vous occupez de votre entreprise. Nous nous occupons de sa sécurité.",
   etapes: [
-    { titre: "Vous êtes prévenu.", texte: "Par e-mail, à l'adresse de contact de votre entreprise." },
-    { titre: "Vous savez ce qui est touché.", texte: "Les données et les personnes concernées, les conséquences probables, les mesures prises." },
-    { titre: "Nous vous aidons à réagir.", texte: "Avec la déclaration à la CNIL et, s'il le faut, l'information des personnes concernées." },
+    { titre: "Vos données sont sauvegardées.", texte: "Des copies chiffrées de votre base sont faites régulièrement." },
+    { titre: "Un accès se coupe sur demande.", texte: "Un téléphone volé, un mot de passe partagé ? Prévenez-nous, nous fermons l'accès." },
+    { titre: "Nos protections évoluent.", texte: "Nous les gardons au niveau des meilleures pratiques. Le contrat nous interdit de les affaiblir." },
   ],
-  /* les trois petits écrans ; les données touchées sont un exemple */
-  message: { de: "Omega", delai: "24 h au plus", objet: "Alerte sur vos données", extrait: "Ce que nous savons, et ce que nous avons fait." },
-  touche: [
-    { nom: "Fichier clients", etat: "Touché", alerte: true },
-    { nom: "Factures", etat: "Intactes" },
-    { nom: "Banque", etat: "Intacte" },
+  /* les trois petits écrans */
+  sauvegarde: { titre: "Sauvegarde de votre base", lignes: ["Clients", "Factures", "Banque"] },
+  message: { de: "Omega", instant: "à l'instant", objet: "Accès de Hugo coupé", extrait: "Les autres comptes restent ouverts." },
+  actives: [
+    { nom: "Double authentification", etat: "Active" },
+    { nom: "Chiffrement", etat: "Actif" },
+    { nom: "Contrôle des RIB", etat: "Actif" },
   ],
-  declaration: { titre: "Déclaration à la CNIL", lignes: ["Les faits", "Les données concernées", "Les mesures prises"] },
 };
 
 export const ECRIT = {
@@ -148,6 +156,7 @@ export const ECRIT = {
     { sujet: "Notre équipe", engagement: "Seules les personnes qui installent ou assistent accèdent à vos données. Elles sont tenues à la confidentialité.", ancre: "confidentialite" },
     { sujet: "Nos sous-traitants", engagement: "Aucun n'est ajouté ni remplacé sans votre accord écrit. Leur liste vous est donnée sur demande.", ancre: "sous-traitants-ulterieurs" },
     { sujet: "Votre contrôle", engagement: "Vous pouvez faire réaliser un audit une fois par an, par vous-même ou par un auditeur indépendant.", ancre: "documentation-et-audits" },
+    { sujet: "En cas d'incident", engagement: "Vous êtes prévenu par e-mail dans les 24 heures qui suivent sa découverte, et nous vous aidons dans les démarches.", ancre: "violations-de-donnees" },
     { sujet: "La fin du contrat", engagement: "Vous repartez avec un export complet, sans frais. La base est effacée trente jours après.", ancre: "fin-du-traitement" },
   ],
   lire: "Lire la clause",

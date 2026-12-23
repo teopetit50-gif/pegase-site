@@ -1,14 +1,14 @@
 /* /cybersecurite — une forme par section (22/12/2026), sans état :
      Connexion  les quatre temps d'une connexion, reliés par un fil
      FauxRib    la fiche et la facture côte à côte, le paiement arrêté
-     Incident   trois cartes basses, un petit écran dans chacune
+     Protection trois cartes basses, un petit écran dans chacune
      Ecrit      les engagements en lignes, chacun relié à sa clause
    Styles : app/cybersecurite/cybersecurite.css (préfixe `cy-`). */
 
 import Image from "next/image";
 import Link from "next/link";
 import { Carte, GrilleCartes, Scene } from "@/components/charte/Cartes";
-import { CONNEXION, CONTRAT, ECRIT, FRAUDE, INCIDENT } from "./textes";
+import { CONNEXION, CONTRAT, ECRIT, FRAUDE, PROTECTION } from "./textes";
 
 function Coche() {
   return (
@@ -143,45 +143,14 @@ export function FauxRib() {
   );
 }
 
-/* ─── 04 · prévenu, informé, aidé ───────────────────────────────────── */
+/* ─── 04 · la protection de tous les jours ──────────────────────────── */
 
-function EcranMessage() {
-  const { de, delai, objet, extrait } = INCIDENT.message;
-  return (
-    <div className="cy-mini cy-mini--message">
-      <span className="cy-avatar">
-        <Image src="/logo-pegase.png" alt="" width={18} height={18} />
-      </span>
-      <p>
-        <span>
-          {de} <small>{delai}</small>
-        </span>
-        <strong>{objet}</strong>
-        {extrait}
-      </p>
-    </div>
-  );
-}
-
-function EcranTouche() {
-  return (
-    <ul className="cy-mini cy-mini--liste">
-      {INCIDENT.touche.map((l) => (
-        <li key={l.nom} className={l.alerte ? "is-touche" : undefined}>
-          {l.nom}
-          <span>{l.etat}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function EcranDeclaration() {
+function EcranSauvegarde() {
   return (
     <div className="cy-mini">
-      <small>{INCIDENT.declaration.titre}</small>
+      <small>{PROTECTION.sauvegarde.titre}</small>
       <ul className="cy-mini--liste">
-        {INCIDENT.declaration.lignes.map((l) => (
+        {PROTECTION.sauvegarde.lignes.map((l) => (
           <li key={l}>
             {l}
             <Coche />
@@ -192,13 +161,44 @@ function EcranDeclaration() {
   );
 }
 
-const ECRANS = [EcranMessage, EcranTouche, EcranDeclaration];
-
-export function Incident() {
+function EcranMessage() {
+  const { de, instant, objet, extrait } = PROTECTION.message;
   return (
-    <div className="cy-incident">
+    <div className="cy-mini cy-mini--message">
+      <span className="cy-avatar">
+        <Image src="/logo-pegase.png" alt="" width={18} height={18} />
+      </span>
+      <p>
+        <span>
+          {de} <small>{instant}</small>
+        </span>
+        <strong>{objet}</strong>
+        {extrait}
+      </p>
+    </div>
+  );
+}
+
+function EcranActives() {
+  return (
+    <ul className="cy-mini cy-mini--liste">
+      {PROTECTION.actives.map((l) => (
+        <li key={l.nom}>
+          {l.nom}
+          <span>{l.etat}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+const ECRANS = [EcranSauvegarde, EcranMessage, EcranActives];
+
+export function Protection() {
+  return (
+    <div className="cy-protection">
       <GrilleCartes colonnes={3}>
-        {INCIDENT.etapes.map((e, i) => {
+        {PROTECTION.etapes.map((e, i) => {
           const Ecran = ECRANS[i];
           return (
             <Carte
@@ -207,7 +207,7 @@ export function Incident() {
               texte={e.texte}
               scene={
                 <div aria-hidden="true">
-                  <Scene basse className={`cy-scene-suite cy-scene-suite--${i + 1}`}>
+                  <Scene basse className="cy-scene-suite">
                     <Ecran />
                   </Scene>
                 </div>

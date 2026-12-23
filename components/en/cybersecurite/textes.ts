@@ -14,14 +14,22 @@
      accord écrit avant tout nouveau sous-traitant, audit, effacement ;
    · l'accueil : un compte par personne, des droits par rôle, un RIB
      modifié bloque le paiement jusqu'à l'accord du client ;
-   · les conditions générales : ces contrôles réduisent un risque sans le
-     supprimer (d'où la phrase sous le faux RIB) ;
+   · le même accord, article Sécurité : sauvegardes régulières et
+     chiffrées, accès révocables sur simple demande, mesures revues sans
+     jamais abaisser le niveau de protection (section 04) ;
    · /formation : le dirigeant ouvre ou coupe l'accès d'Omega.
 
    Ce que la page ne dit PAS, exprès : le nom d'un prestataire, la ville
    d'hébergement (elle est sur /vos-donnees), la fréquence des
    sauvegardes, une certification, « impossible à pirater ». À ajouter
    seulement quand Yacer l'a confirmé par écrit.
+
+   La page RASSURE (Teo, 23/12/2026, devant « Aucun système n'est
+   impossible à pirater » et ses cartes « Touché », « Déclaration à la
+   CNIL » : « on ne peut pas dire, vous pouvez vous faire hacker, on vous
+   promet rien ; il faut mettre l'accent sur la cybersécurité »). Elle
+   montre ce qui protège le client, jamais une attaque réussie. L'alerte
+   sous 24 heures reste, en une ligne, parmi les engagements écrits.
    Les prénoms, montants et numéros des écrans dessinés sont fictifs.
    ══════════════════════════════════════════════════════════════════════ */
 
@@ -34,14 +42,14 @@ export const COURRIEL = "contact@omegaai.fr";
 export const META = {
   titre: "Cybersecurity: how Omega protects your business",
   description:
-    "Two-factor authentication, access by role, encrypted data, checks on changed bank details, and notice within 24 hours of a data breach.",
+    "Two-factor authentication, access by role, encrypted and backed-up data, checks on changed bank details: how your business is protected with Omega.",
 };
 
 export const HEROS = {
   titre: "Every login is checked.",
   suite: "Every action is logged.",
   chapo:
-    "Here is how we protect your business every day, and what we do if there is an attack.",
+    "We protect your accounts, your data and your payments, every step of the way.",
   bouton: "Book a call",
 };
 
@@ -119,27 +127,27 @@ export const FRAUDE = {
   verdict: "Payment blocked",
   consigne: "Someone on your team checks, then decides.",
   conseil:
-    "This check reduces the risk; it does not remove it. Before you accept new bank details, call your supplier on the number you already have.",
+    "Our advice: before you accept new bank details, call your supplier on the number you already have.",
 };
 
-export const INCIDENT = {
-  pastille: "04 — If there is an attack",
-  titre: "We handle it with you.",
-  suite: "You will be told within 24 hours.",
-  chapo: "The clock starts when we discover a breach of your data.",
+export const PROTECTION = {
+  pastille: "04 — Day to day",
+  titre: "We never lower your protection.",
+  suite: "We keep it up to date.",
+  chapo: "You run your business. We take care of its security.",
   etapes: [
-    { titre: "You are told.", texte: "By email, at your company's contact address." },
-    { titre: "You know what is affected.", texte: "The data and people involved, the likely consequences, the steps taken." },
-    { titre: "We help you respond.", texte: "With the report to the data protection authority and, if needed, informing the people affected." },
+    { titre: "Your data is backed up.", texte: "Encrypted copies of your database are made regularly." },
+    { titre: "Access is cut off on request.", texte: "A stolen phone, a shared password? Tell us, and we close the access." },
+    { titre: "Our protections keep evolving.", texte: "We keep them in line with best practice. The contract does not allow us to weaken them." },
   ],
-  /* les trois petits écrans ; les données touchées sont un exemple */
-  message: { de: "Omega", delai: "Within 24 h", objet: "Alert about your data", extrait: "What we know, and what we have done." },
-  touche: [
-    { nom: "Customer list", etat: "Affected", alerte: true },
-    { nom: "Invoices", etat: "Not affected" },
-    { nom: "Banking", etat: "Not affected" },
+  /* les trois petits écrans */
+  sauvegarde: { titre: "Backup of your database", lignes: ["Customers", "Invoices", "Banking"] },
+  message: { de: "Omega", instant: "just now", objet: "Hugo's access turned off", extrait: "The other accounts stay open." },
+  actives: [
+    { nom: "Two-factor authentication", etat: "Active" },
+    { nom: "Encryption", etat: "Active" },
+    { nom: "Bank detail checks", etat: "Active" },
   ],
-  declaration: { titre: "Report to the authority", lignes: ["The facts", "The data affected", "The steps taken"] },
 };
 
 export const ECRIT = {
@@ -150,6 +158,7 @@ export const ECRIT = {
     { sujet: "Our team", engagement: "Only the people who set up or support your system access your data. They are bound by confidentiality.", ancre: "confidentialite" },
     { sujet: "Our subprocessors", engagement: "None is added or replaced without your written approval. You get the list on request.", ancre: "sous-traitants-ulterieurs" },
     { sujet: "Your right to audit", engagement: "You can have an audit carried out once a year, by yourself or by an independent auditor.", ancre: "documentation-et-audits" },
+    { sujet: "If there is an incident", engagement: "You are told by email within 24 hours of its discovery, and we help you with the formalities.", ancre: "violations-de-donnees" },
     { sujet: "The end of the contract", engagement: "You leave with a full export, free of charge. The database is erased thirty days later.", ancre: "fin-du-traitement" },
   ],
   lire: "Read the clause",
