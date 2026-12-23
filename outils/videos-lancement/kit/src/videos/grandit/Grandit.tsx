@@ -39,6 +39,8 @@ const Garde: React.FC<{ t: number }> = ({ t }) => { const fin = PLIE - 1; if (t 
 const Omega: React.FC<{ f: Forme; o: number; dy: number }> = ({ f, o, dy }) => o <= 0 ? null : <div style={{ position: "absolute", left: 0, top: 0, transform: `translate(${f.x}px,${f.y + dy}px)`, width: f.l, height: f.h, display: "flex", alignItems: "center", justifyContent: "center", gap: 20, fontSize: 64, fontWeight: 560, letterSpacing: "-.045em", color: "#111214", opacity: o }}><Rond r={38} signe="#fff" />Omega</div>;
 
 export const Grandit: React.FC = () => <Clair.Provider value={true}><Depart.Provider value={-RETARD}><AbsoluteFill style={{ background: "#fff" }}><AbsoluteFill className="scene" style={{ transform: `scale(${TAILLE})` }}>
+  {/* un fond de taille fixe, plus grand que tout : sinon le groupe change de taille quand la flèche entre, et les filets bougent d'une nuance */}
+  <i style={{ position: "absolute", left: -900, top: -700, width: 3720, height: 2480, background: "#fff" }} />
   <style>{".scene > div { overflow: visible !important }" /* sans quoi ce qui entre, les ombres et les ronds du logo seraient coupés au milieu du blanc */}</style>
   <Film />
   <Horloge i={(t) => { const n = t - F.logo + 1396; return n < 1453 ? n : n + 4; }}><Promesse lignes={[[["Changez", 1416.6], ["de", 1420.6], ["taille.", 1424]], [["Pas", 1431], ["de", 1434.4], ["logiciel.", 1437.4]]]} /></Horloge>
