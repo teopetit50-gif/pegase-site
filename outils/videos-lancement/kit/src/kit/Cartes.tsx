@@ -4,7 +4,7 @@ import { FlouMouvement } from "./Transitions";
 import { alpha, amorti, C, CARTE, CHIFFRE, E, melange, mix, ms, p, useCharte, useF } from "./theme";
 
 /**
- * LES CARTES. Relevées en pleine résolution sur les références (voir FINITIONS.md), complétées par des composants
+ * LES CARTES. Relevées en pleine résolution sur les références (ancien dessin, voir REGLES.md, § 7), complétées par des composants
  * étudiés sur 21st.dev : courbe monotone, ombres à étalement négatif, pastilles d'état, anneau à segments détachés.
  * Tout est redessiné ici et animé à l'image : un composant web (motion, recharts, transitions CSS) ne se rend pas dans Remotion.
  */

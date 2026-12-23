@@ -1,5 +1,6 @@
 # Les exemples à copier, plan par plan (22/12, 21 h 25)
 
+> **Version 2 des règles (23/12) :** tout ce qui parle ici de flou, d'écran qui dérive ou de logiciel dessiné ne vaut plus. Un écran d'Omega est une fenêtre de la page d'accueil (`REGLES.md`, § 1), et ce qui est posé ne bouge plus.
 Teo, devant le film de présentation : « magnifique, top ». Devant les autres : « elles ne suivent pas du tout le modèle que j'ai demandé, le niveau de finition est encore complètement pourri. Va prendre plein d'exemples sur Internet, copie-les mot pour mot si tu veux, dans la même DA. Mais il faut qu'elle adapte. »
 
 `bash outils/exemples.sh ~/ex northline ramp` télécharge et découpe ; `northline:3-8.5` montre un passage de près. Rien de ces fichiers n'entre dans le dépôt ni dans nos vidéos.
@@ -12,7 +13,7 @@ Teo, devant le film de présentation : « magnifique, top ». Devant les autres 
 4. **On adapte ce qui se lit** : les mots, les données (publiées sur le site), le logiciel, le logo. Aucune photo de personne, aucun texte, logo, son ou fichier de l'exemple. Les couleurs sont celles de notre film, pas celles de l'exemple.
 5. **On compare en grand avant de pousser**, exemple à gauche et nous à droite, 900 px par image. Trois questions : notre image montre-t-elle une seule chose, comme l'exemple ? les textes ont-ils la même taille ? le regard va-t-il au même endroit ? Un non se corrige, il ne se signale pas.
 
-**Avant tout : une seule chose à lire par écran** (`FINITIONS.md`, première section). Quand l'exemple montre un logiciel entier, on n'en prend que la lumière et le mouvement.
+**Les règles sont dans `REGLES.md`.** Ce fichier sert à trouver un geste. Une seule chose à lire par écran : Quand l'exemple montre un logiciel entier, on n'en prend que la lumière et le mouvement.
 
 ## Ce qu'il y a à prendre
 
