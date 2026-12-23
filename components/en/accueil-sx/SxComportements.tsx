@@ -336,8 +336,7 @@ export default function SxComportements() {
       menage.push(
         aLEntree(carte, (c) => {
           const chiffres = tous(carte, "[data-count]").filter((e) => !e.closest('[data-slot="budget-flow-chart-tooltip"]'));
-          c.ajouter(tous(carte, '[data-slot="chart-icon-tile"]'), { opacity: 0, transform: "scale(.6)" }, { duree: 700, courbe: outBack(1.8), a: 0 })
-            .ajouter(tous(carte, '[data-slot="budget-flow-chart-heading"] > *'), { opacity: 0, transform: "translateY(6px)" }, { duree: 600, courbe: outQuad, a: 100, decale: 80 })
+          c.ajouter(tous(carte, '[data-slot="budget-flow-chart-heading"] > *'), { opacity: 0, transform: "translateY(6px)" }, { duree: 600, courbe: outQuad, a: 100, decale: 80 })
             .ajouter(tous(carte, '[data-slot="budget-flow-chart-stat"]'), { opacity: 0, transform: "translateY(8px)" }, { duree: 700, courbe: outExpo, a: 150, decale: 90 })
             .ajouter(tous(carte, '[data-slot="budget-flow-chart-legend-item"]'), { opacity: 0, transform: "translateX(-6px)" }, { duree: 600, courbe: outQuad, a: 300, decale: 60 })
             .suivre(compteur(chiffres), { duree: 1800, courbe: outExpo, a: 200 })
@@ -497,8 +496,7 @@ export default function SxComportements() {
       menage.push(
         aLEntree(carte, (c) => {
           const ne = carte.querySelector('[data-slot="spend-column-chart-born"]');
-          c.ajouter(tous(carte, '[data-slot="chart-icon-tile"]'), { opacity: 0, transform: "scale(.6)" }, { duree: 700, courbe: outBack(1.8), a: 0 })
-            .ajouter(ne ? [...ne.children] : [], { opacity: 0, transform: "translateY(6px)" }, { duree: 600, courbe: outQuad, a: 100, decale: 80 })
+          c.ajouter(ne ? [...ne.children] : [], { opacity: 0, transform: "translateY(6px)" }, { duree: 600, courbe: outQuad, a: 100, decale: 80 })
             .suivre(compteur(ne?.lastElementChild ? [ne.lastElementChild as HTMLElement] : []), { duree: 1400, courbe: outExpo, a: 150 })
             .ajouter(tous(cadre, '[data-slot="spend-column-chart-value"]'), { opacity: 0 }, { duree: 400, courbe: outQuad, a: 250, decale: 70 })
             .ajouter(tous(carte, '[data-slot="spend-column-chart-axis-label"] > span'), { opacity: 0, transform: "translateY(4px)" }, { duree: 600, courbe: outQuad, a: 350, decale: 50 });

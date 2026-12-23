@@ -772,8 +772,6 @@
 :where(.sx) .platform-allocation-chart>div:nth-child(2){box-shadow:none;background:0 0;border-radius:0;padding:24px 20px 20px}
 :where(.sx) .platform-allocation-chart>div:first-child{padding:12px 20px 12px 14px}
 :where(.sx) .platform-allocation-chart>div:first-child>div:first-child{gap:10px}
-:where(.sx) .platform-allocation-chart [data-slot=chart-icon-tile]{border-radius:8px;width:28px;height:28px;box-shadow:0 2px 4px -1px #00000024}
-:where(.sx) .platform-allocation-chart [data-slot=chart-icon-tile] svg{width:16px;height:16px}
 :where(.sx) .platform-allocation-chart [data-slot=budget-flow-chart-heading]{gap:3px}
 :where(.sx) .platform-allocation-chart [data-slot=budget-flow-chart-heading]>p:first-child{letter-spacing:-.025em;font-size:14px;font-weight:550}
 :where(.sx) .platform-allocation-chart [data-slot=budget-flow-chart-heading]>p:nth-child(2){color:#737373;font-size:11px}
@@ -841,7 +839,6 @@
 :where(.sx) .sb-upcoming li>div{min-width:0}
 :where(.sx) .sb-upcoming strong{font-size:12px;font-weight:550}
 :where(.sx) .sb-upcoming p{color:#737373;white-space:nowrap;text-overflow:ellipsis;margin-top:2px;font-size:11px;overflow:hidden}
-:where(.sx) .sb-icon-tile{color:#0a55ff;background:#e8efff;border-radius:7px;flex:none;place-items:center;width:30px;height:30px;display:grid}
 :where(.sx) .sb-when{color:#737373;white-space:nowrap;flex:none;margin-left:auto;font-size:11px}
 :where(.sx) .sb-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;display:grid}
 :where(.sx) .sb-card{border:1px solid var(--illustration-line);border-radius:8px;min-width:0;padding:12px}
@@ -874,9 +871,8 @@
 :where(.sx) .sb-benefits li+li{border-left:1px solid var(--platform-line)}
 :where(.sx) .sb-benefits p{color:#84877f;letter-spacing:-.01em;max-width:280px;font-size:15px;line-height:1.45}
 :where(.sx) .sb-benefits strong{color:#202322;font-weight:500}
-:where(.sx) .sb-benefit-icon{border-radius:8px;place-items:center;width:36px;height:36px;display:grid}
-:where(.sx) .sb-spend [data-slot=chart-icon-tile]>span[aria-hidden]{display:none}
-:where(.sx) .sb-benefit-icon,:where(.sx) .sb-upcoming .sb-icon-tile,:where(.sx) .sb-spend [data-slot=chart-icon-tile]{color:#fff;background-color:#292929;background-image:linear-gradient(#fff3 4.0988%,#fff0 43.902%),linear-gradient(90deg,#292929 0% 100%);border:1px solid #0000;border-top-color:#ffffff26;box-shadow:inset 0 1px 1px #ffffff4d,0 63px 18px #10101000,0 40px 16px #0b0b0b03,0 23px 14px #0808080d,0 10px 10px #05050517,0 3px 6px #0000001a}
+/* icône seule : Teo ne veut plus de la tuile noire vernie (23/12/2026) */
+:where(.sx) .sb-benefit-icon{color:#202322;place-items:center;width:24px;height:24px;margin-left:-2px;display:grid}
 @media (min-width:1280px){:where(.sx) .sb-benefits li:first-child{padding-left:max(20px, var(--platform-content-inset))}}
 @media (max-width:1000px){:where(.sx) .sb-record-body{grid-template-columns:1fr}:where(.sx) .sb-record-side{padding:0 16px 16px}:where(.sx) .sb-benefits{grid-template-columns:repeat(2,minmax(0,1fr))}:where(.sx) .sb-benefits li:nth-child(3){border-left:0}:where(.sx) .sb-benefits li:nth-child(n+3){border-top:1px solid var(--platform-line)}}
 @media (max-width:600px){:where(.sx) .sb-intro{padding-top:48px}:where(.sx) .sb-upcoming,:where(.sx) .sb-cards{grid-template-columns:1fr}:where(.sx) .sb-record-tabs{gap:14px}:where(.sx) .sb-record-bar{padding:0 14px}:where(.sx) .sb-benefits{grid-template-columns:1fr}:where(.sx) .sb-benefits li+li{border-left:0;border-top:1px solid var(--platform-line)}:where(.sx) .sb-benefits li{padding:24px 20px}}

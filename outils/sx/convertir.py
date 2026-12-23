@@ -220,6 +220,9 @@ def rendre(n, prof, dans_main=False, dans_defile=False, dans_facturation=None):
         return []
     if OMEGA and etat.get("sombre") and tag == "span" and "shadow-[inset_0px_0.954px_0.954px_0px_rgba(255,255,255,0.3)]" in cls:
         return []
+    # la tuile vernie à icône : Teo n'en veut pas (23/12/2026)
+    if OMEGA and (cls == "sb-icon-tile" or attr(n, "data-slot") == "chart-icon-tile"):
+        return []
     if tag == "svg" and cls == "sgf-svg":
         besoins.add("SxMotSymbole")
         mot = DICO.get("__mot_symbole__")
