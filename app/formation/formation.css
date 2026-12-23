@@ -543,7 +543,9 @@
   .charte .fo-lignes--regles .fo-identite { width: 127px; }
   .charte .fo-appoint { right: 12px; gap: 12px; width: calc(100% - 24px); padding-right: 12px; }
   .charte .fo-appoint .fo-vignette { width: 104px; }
-  .charte .fo-appoint .fo-pointeur { top: 40px; left: 54px; }
+  /* juste sous le bouton de lecture, sans le couvrir ni mordre sur le titre */
+  .charte .fo-appoint .fo-pointeur { top: 53px; left: 61px; }
+  .charte .fo-appoint .fo-pointeur b { margin-top: 5px; }
   .charte .fo-mur { gap: 16px 12px; padding: 14px; }
   .charte .fo-ses-videos { grid-template-columns: minmax(0, 1fr); }
   .charte .fo-ses-videos li { padding: 12px 14px; }
