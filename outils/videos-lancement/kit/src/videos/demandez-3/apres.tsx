@@ -5,7 +5,7 @@ import { BOITES, Morceau, Vue } from "../../kit/omega";
 import { arrive, borne, GRIS, Rond, T } from "../extrait/base";
 import { TITRE } from "../extrait/Extrait";
 import { clic, voyage } from "../travail/base";
-import { cadre, CP, frappe, geo, J, L1, L2, lie, mesure, Mots, NOIR, ORANGE, Photo, places, Q2, Q3, Tape, va, YP } from "./base";
+import { cadre, CP, frappe, geo, J, L1, L2, lie, mesure, Mots, NOIR, ORANGE, Photo, places, Q2, Q3, Tape, va, YO, YP } from "./base";
 import type { Case, Geo, Vue3 } from "./base";
 import { CQ, LT, XQ, YP1, YQ, YT as YTRAIT } from "./avant";
 
@@ -27,16 +27,18 @@ export const REPONSE: Case[] = [[["Oui.", J.calcul + 17, undefined, true], ["Les
 export const Oui: React.FC<{ t: number }> = ({ t }) => { const O = J.oui + 9, C = J.calcul; if (t < O - 1 || t >= C + 17) return null; const p = va(t, C - 3, 0.95), c = 90, l = mesure("Oui.", c), k = lie(1, CP / c, p); return <div style={{ position: "absolute", left: 0, top: 0, fontSize: c, ...TITRE, color: NOIR, transformOrigin: "0 0", transform: `translate(${lie(640 - l / 2, places(C, REPONSE, CP)[0], p)}px,${lie(357, YP, p)}px) scale(${k})` }}><div style={{ transform: "translateY(-50%)" }}><Mots texte="Oui." de={O} /></div></div>; };
 
 /* ── 8 à 11 · La trésorerie : le compte, les chemins, puis la réserve de tout près ── */
-export const XT0 = 158.8, XT = 48, GT: Geo = geo(XT0, 138, 962.4, 538.8, 13), GT2: Geo = { ...GT, x: XT };
+export const ST = 1.25, XT0 = 640 - 401 * ST, XT = 10, GT: Geo = geo(XT0, YO, 802 * ST, 449 * ST, 13.5), GT2: Geo = { ...GT, x: XT };
 /** Au centre d'abord ; elle se pousse quand les étiquettes arrivent. */
 export const cote = (t: number) => va(t, J.loyers - 3, 0.85);
 const vers = (s: number, cx: number, cy: number, X: number, Y: number): Vue3 => ({ s, x: X - cx * s, y: Y - cy * s });
+/** La réserve : le chiffre grossit dans la carte, qui garde ses bords. */
+export const GRES: Geo = geo(230, YO, 820, 470, 30);
 const VR = vers(4.4, 95, 201.5, 640, 330), VM = vers(2.3, 95, 201.5, 330, 321);
-const ETATS: [string, number][] = [["tous", 0], ["loyers", J.loyers + 2], ["acomptes", J.salaires + 1], ["factures", J.salaires + 20], ["salaires", J.salaires + 35], ["tous", J.salaires + 49]];
+const ETATS: [string, number][] = [["tous", 0], ["loyers", J.loyers + 2], ["acomptes", J.salaires + 1], ["factures", J.salaires + 20], ["salaires", J.salaires + 35], ["tous", J.salaires + 45]];
 export const Tresorerie: React.FC<{ t: number }> = ({ t }) => {
   const C = J.calcul, r = J.reserve, B = J.barre2; if (t < C || t > B + 16) return null;
-  const z = va(t, r - 3, 0.95), f = va(t, B - 3, 0.9), v = f > 0 ? voyage(f, VR, VM) : voyage(z, { s: 1.2, x: lie(XT0, XT, cote(t)), y: 138 }, VR), n = Math.floor((t - C - 12) / 1.9), trace = va(t, C + 13, 1.5), fini = trace >= 1 && n > 12;
-  const k = ETATS.reduce((q, [, de], i) => (t >= de ? i : q), 0), o = k ? borne((t - ETATS[k][1]) / 3) : 1, seule = borne((t - r - 1) / 6), haut = borne((t - B + 4) / 5);
+  const z = va(t, r - 3, 0.95), f = va(t, B - 3, 0.9), v = f > 0 ? voyage(f, VR, VM) : voyage(z, { s: ST, x: lie(XT0, XT, cote(t)), y: YO }, VR), n = Math.floor((t - C - 12) / 1.9), trace = va(t, C + 13, 1.5), fini = trace >= 1 && n > 12;
+  const k = ETATS.reduce((q, [, de], i) => (t >= de ? i : q), 0), o = k ? borne((t - ETATS[k][1]) / 3) : 1, seule = borne((t - r + 7) / 5), haut = borne((t - B + 4) / 5);
   return <Photo v={{ ...v, y: v.y - 40 * haut * haut }} nom="compte-vide" o={borne((t - C - 11) / 4) * (1 - haut)}>
     {seule < 1 && (!fini ? <><Vue nom="compte-vide" /><Vue nom="chemin-tous" style={cadre("chemin-tous", 262, 62, 450 * trace, 380)} />{n >= 0 && (n > 12 ? <Vue nom="chemin-tous" style={cadre("chemin-tous", 14, 114, 220, 44)} /> : <Morceau nom={`compte-${n}`} />)}</> : <>{o < 1 && <Vue nom={`chemin-${ETATS[k - 1][0]}`} />}<Vue nom={`chemin-${ETATS[k][0]}`} o={o} /></>)}
     {seule > 0 && <>{seule < 1 && <i style={{ position: "absolute", inset: 0, background: "#fff", opacity: seule }} />}<Morceau nom="tresorerie-m2" /></>}
@@ -53,8 +55,9 @@ export const Barre: React.FC<{ t: number; de: number; a: number; texte: string; 
 export const Bouton: React.FC<{ x: number; y: number; r: number; t: number; k: number; o?: number }> = ({ x, y, r, t, k, o = 1 }) => o <= 0 || r <= 0.5 ? null : <><i style={{ position: "absolute", left: x - 60, top: y - 60, width: 120, height: 120, borderRadius: 60, boxShadow: `inset 0 0 0 ${3 / Math.max(0.3, r / 60)}px ${ORANGE}`, opacity: t < k ? 0 : o * 0.75 * (1 - borne((t - k) / 9)), transform: `scale(${(r / 60) * (1 + 1.1 * arrive(t, k, 10))})` }} /><span style={{ position: "absolute", left: x - 60, top: y - 60, opacity: o, transform: `scale(${(r / 60) * (1 - 0.12 * clic(t, k))})` }}><Rond r={60} signe="#fff" /></span></>;
 
 /* ── 13 · Les paiements des trois sociétés : toutes les lignes, puis les trois qui attendent ── */
-const LG = (k: number) => BOITES[`accord-l${k}`], YT = 109.5, SG = 1.33;
-export const GA: Geo = geo(213, 134, 853.2, 557.7, 12), VA: Vue3 = { s: 0.79, x: 213, y: 134 }, GZ: Geo = geo(56, 134, 885.6 * SG, (461.5 - YT) * SG, 16), VZ: Vue3 = { s: SG, x: 56 - 194.4 * SG, y: 134 - YT * SG };
+const LG = (k: number) => BOITES[`accord-l${k}`], YT = 109.5, SW = 0.84;
+export const SG = 1.28;
+export const GA: Geo = geo(640 - 540 * SW, YO, 1080 * SW, 706 * SW, 12.5), VA: Vue3 = { s: SW, x: 640 - 540 * SW, y: YO }, GZ: Geo = geo(640 - 442.8 * SG, YO, 885.6 * SG, (461.5 - YT) * SG, 16), VZ: Vue3 = { s: SG, x: 640 - (442.8 + 194.4) * SG, y: YO - YT * SG };
 export const ZOOM_A = J.accord + 42, ATTEND: [number, number][] = [[4, ZOOM_A + 14], [5, ZOOM_A + 23], [7, ZOOM_A + 33]];
 export const Accord: React.FC<{ t: number }> = ({ t }) => {
   const A = J.accord, f = borne((t - J.barre3 + 5) / 5); if (t < A || f >= 1) return null; const v = voyage(va(t, ZOOM_A - 3, 0.95), VA, VZ), pale = borne((t - ZOOM_A - 9) / 4), P = BOITES["accord-plein"];
@@ -70,8 +73,8 @@ export const Accord: React.FC<{ t: number }> = ({ t }) => {
 const Efface: React.FC<{ o: number; l: number; h: number; x: number; y: number; L: number; H: number }> = ({ o, l, h, x, y, L, H }) => o <= 0 ? null : <>{[[0, 0, x, h], [x + L, 0, l - x - L, h], [x, 0, L, y], [x, y + H, L, h - y - H]].map(([a, b, c, d], k) => c <= 0 || d <= 0 ? null : <i key={k} style={{ position: "absolute", left: a, top: b, width: c, height: d, background: "#fff", opacity: o }} />)}</>;
 
 /* ── 15 · La fiche du client : la réponse s'écrit, l'activité s'ajoute ── */
-const RE = (demandez as unknown as { reponse: { mots: number[][]; lignes: number[][] } }).reponse, SF = 0.7, SA = 2.55, XA = 880, LA = 340, YA = 430, HA = 219, PASL = 51.84;
-export const GF: Geo = geo(211, 134, 1226 * SF, 786.95 * SF, 11), VF: Vue3 = { s: SF, x: 211, y: 134 }, GV: Geo = geo(640 - (LA * SA) / 2, 134, LA * SA, HA * SA, 20), VV: Vue3 = { s: SA, x: 640 - (LA * SA) / 2 - XA * SA, y: 134 - YA * SA };
+const RE = (demandez as unknown as { reponse: { mots: number[][]; lignes: number[][] } }).reponse, SA = 2.3, XA = 880, LA = 340, YA = 430, HA = 219, PASL = 51.84;
+export const SF = 0.76, GF: Geo = geo(640 - 613 * SF, YO, 1226 * SF, 786.95 * SF, 12), VF: Vue3 = { s: SF, x: 640 - 613 * SF, y: YO }, GV: Geo = geo(640 - (LA * SA) / 2, YO, LA * SA, HA * SA, 20), VV: Vue3 = { s: SA, x: 640 - (LA * SA) / 2 - XA * SA, y: YO - YA * SA };
 export const ZOOM_F = J.fiche + 46, LIGNE_F = (k: number) => ZOOM_F + [-11, -5, 13, 19, 25][k];
 /** De tout près il n'y a que trois lignes à la fois : la liste monte d'un cran quand la quatrième arrive, puis la cinquième. */
 export const defile = (t: number) => SA * (40 * va(t, LIGNE_F(3) - 3, 0.5) + 44 * va(t, LIGNE_F(4) - 3, 0.5));
@@ -91,7 +94,7 @@ export const Fiche: React.FC<{ t: number }> = ({ t }) => {
 /* ── 12, 14 et 16 · Chaque réponse se range : d'abord sous la barre suivante, puis les trois ensemble ── */
 const HL = 124;
 /** La place d'une demande rangée sous la barre ; sa place quand les trois sont là. */
-export const GR = (k: number): Geo => geo(90, 440 + k * 142, 1100, HL, 32), GL = (k: number): Geo => geo(90, 156 + k * 160, 1100, HL + 6, 32);
+export const GR = (k: number): Geo => geo(90, 440 + k * 142, 1100, HL, 32), GL = (k: number): Geo => geo(90, YO + k * 160, 1100, HL + 6, 32);
 const TROIS: [string[], string, string][] = [[[L1, L2], "Oui.", "8 h 42"], [[Q2], "Trois.", "8 h 43"], [[Q3], "Le 26.", "8 h 44"]];
 export const HEURES = [0, 1, 2].map((k) => J.trois + 25 + k * 8), COCHES = [0, 1, 2].map((k) => J.arrete + 7 + k * 9);
 /** Le contenu suit sa carte `g`. `de` : la première fois qu'on la voit. */

@@ -27,6 +27,9 @@ export const usePolice = () => { const [pret, met] = useState(false), [h] = useS
 export const va = (t: number, de: number, d = 0.8) => glisse((t - de) / d, 0);
 export const lie = (a: number, b: number, p: number) => a + (b - a) * p;
 
+/** Toute la scène est réduite autour du centre (REGLES.md, « Pas trop près ») : la barre fait 60 % de la largeur. YO : le haut de tous les objets, toujours au même écart de la phrase. */
+export const ECHELLE = 0.7, YO = 150;
+
 /* ── La carte ── */
 export type Geo = { x: number; y: number; l: number; h: number; r: number };
 export const geo = (x: number, y: number, l: number, h: number, r: number): Geo => ({ x, y, l, h, r });
@@ -35,12 +38,12 @@ export const forme = (t: number, a: Geo, K: [number, Geo, number?][]): Geo => K.
 const ARC = "linear-gradient(97deg,#5a12d8 0,#c80f5a 14%,#f21a00 34%,#dd3700 56%,#f06a00 80%,#f28900 100%)";
 /** `arc` : la bordure du bouton « Demander à l'IA » de l'accueil. `teinte` : une couleur par-dessus le blanc, sous le contenu. */
 export const Carte: React.FC<{ g: Geo; arc?: number; teinte?: [string, number]; ombre?: number; coin?: number; bord?: string; children?: React.ReactNode }> = ({ g, arc = 0, teinte, ombre = 1, coin, bord = "rgba(40,30,20,.13)", children }) => {
-  const r = Math.min(g.r, g.l / 2, g.h / 2), c = (m: number) => `inset(${g.y - m}px ${1280 - g.x - g.l - m}px ${720 - g.y - g.h - m}px ${g.x - m}px round ${r + m}px ${r + m}px ${r + m}px ${(coin === undefined ? r : Math.min(r, coin)) + m}px)`, k = Math.min(1, g.h / 480), dehors = g.x < -40 && g.l > 1300, plein: React.CSSProperties = { position: "absolute", left: 0, top: 0, width: 1280, height: 720 };
+  const r = Math.min(g.r, g.l / 2, g.h / 2), c = (m: number) => `inset(${g.y - m}px ${1280 - g.x - g.l - m}px ${720 - g.y - g.h - m}px ${g.x - m}px round ${r + m}px ${r + m}px ${r + m}px ${(coin === undefined ? r : Math.min(r, coin)) + m}px)`, k = Math.min(1, g.h / 480), plein: React.CSSProperties = { position: "absolute", left: 0, top: 0, width: 1280, height: 720 }, fond = (c: string) => <i style={{ position: "absolute", left: -400, top: -300, width: 2080, height: 1320, background: c }} />;
   return <>
-    {!dehors && ombre > 0 && <div style={{ position: "absolute", left: 0, top: 0, transform: `translate(${g.x}px,${g.y}px)` }}><Ombre l={g.l} h={g.h} dy={12 + 26 * k} flou={34 + 44 * k} retrait={12 + 22 * k} c="48,38,28" o={(0.17 + 0.1 * k) * ombre} /></div>}
-    <i style={{ ...plein, background: bord, clipPath: c(1), opacity: ombre }} />
+    {ombre > 0 && <div style={{ position: "absolute", left: 0, top: 0, transform: `translate(${g.x}px,${g.y}px)` }}><Ombre l={g.l} h={g.h} dy={12 + 26 * k} flou={34 + 44 * k} retrait={12 + 22 * k} c="48,38,28" o={(0.17 + 0.1 * k) * ombre} /></div>}
+    <div style={{ ...plein, clipPath: c(1), opacity: ombre }}>{fond(bord)}</div>
     {arc > 0 && <i style={{ ...plein, background: `${ARC} ${g.x - 4}px 0/${g.l + 8}px 100% no-repeat`, clipPath: c(2.6), opacity: arc }} />}
-    <div style={{ ...plein, background: "#fff", clipPath: c(0) }}>{teinte && teinte[1] > 0 && <i style={{ ...plein, background: teinte[0], opacity: teinte[1] }} />}{children}</div></>;
+    <div style={{ ...plein, clipPath: c(0) }}>{fond("#fff")}{teinte && teinte[1] > 0 && <i style={{ ...plein, background: teinte[0], opacity: teinte[1] }} />}{children}</div></>;
 };
 /** Une photo de l'accueil posée dans la carte : x, y = son coin sur la scène, s = son échelle. */
 export type Vue3 = { x: number; y: number; s: number };

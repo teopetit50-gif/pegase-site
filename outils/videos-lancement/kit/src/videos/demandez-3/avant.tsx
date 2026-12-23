@@ -2,16 +2,16 @@ import { Search } from "lucide-react";
 import React from "react";
 import { arrive, borne, GRIS, T } from "../extrait/base";
 import { TITRE } from "../extrait/Extrait";
-import { J, L1, L2, mesure, Mots, NOIR, ORANGE, PECHE, PERLE, frappe, lie, Tape, va } from "./base";
+import { J, L1, L2, mesure, Mots, NOIR, ORANGE, PECHE, PERLE, frappe, lie, Tape, va, YO } from "./base";
 
 /** Les quatre jours où quelqu'un cherche. Tout se dessine dans la carte : ces outils ne sont pas Omega. */
-const CX = 170, CY = 146, CL = 940, ENTRE = 130, SORT = 150;
+const CX = 170, CY = YO, CL = 940, ENTRE = 130, SORT = 150;
 export const Pastille: React.FC<{ x: number; y: number; r: number; s: string; k?: number }> = ({ x, y, r, s, k = 1 }) => k <= 0 ? null : <span style={{ position: "absolute", left: x - r, top: y - r, width: 2 * r, height: 2 * r, borderRadius: r, background: "#eceae7", color: "#66615c", display: "grid", placeItems: "center", fontSize: r * 0.72, fontWeight: 600, letterSpacing: "-.02em", transform: `scale(${k})` }}>{s}</span>;
 const Points: React.FC<{ t: number; x: number; y: number; k: number }> = ({ t, x, y, k }) => <>{[0, 1, 2].map((n) => <i key={n} style={{ position: "absolute", left: x + n * 15 * k, top: y - 4 * k, width: 8 * k, height: 8 * k, borderRadius: 4 * k, background: "#98928c", opacity: 0.3 + 0.7 * Math.max(0, Math.sin(t * 0.5 - n * 0.9)) }} />)}</>;
 
 /** 1 · La question se tape ; à l'envoi, le même texte rétrécit et devient la bulle du message. */
 export const LT = L1.length + L2.length, CQ = 56, XQ = 146, YQ = 246, YT = 440, YP1 = 494;
-const KB = 27 / CQ, LB = () => mesure(L1, CQ, 500, -0.045) * KB, XB = () => CX + CL - 62 - LB(), YB = 290;
+const KB = 27 / CQ, LB = () => mesure(L1, CQ, 500, -0.045) * KB, XB = () => CX + CL - 62 - LB(), YB = YO + 144;
 export const Envoi: React.FC<{ t: number }> = ({ t }) => {
   const M = J.message, p = va(t, M - 3, 0.9), k = lie(1, KB, p), n = frappe(t, 3, 66, LT), y = -SORT * va(t, J.releve - 3, 0.9), part = 1 - borne((t - J.releve + 3) / 5), pied = 1 - borne((t - M) / 4), b = arrive(t, 5, 12), e = Math.sin(Math.PI * borne((t - 81) / 5));
   if (part <= 0) return null;
