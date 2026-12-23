@@ -6,6 +6,7 @@ import { Demo } from "./videos/Demo";
 import { DUREE_5, Omega5 } from "./videos/Omega5";
 import { DUREE_REGLE5, Regle5 } from "./videos/Regle5";
 import { Cadres5, DUREE_CADRES5 } from "./videos/Cadres5";
+import { DUREE_PLANCHE5, Planche5 } from "./videos/Planche5";
 import { DemoCartes, DUREE_CARTES } from "./videos/DemoCartes";
 import { DemoPose, DUREE_POSE } from "./videos/DemoPose";
 import { DemoTransitions, DUREE_TRANSITIONS } from "./videos/DemoTransitions";
@@ -14,6 +15,7 @@ export const FPS = 60;
 export const Root: React.FC = () => (<><Composition id="Demo" component={Demo} width={1920} height={1080} fps={FPS} durationInFrames={480 * (FPS / 30)} />
   <Composition id="Omega5" component={Omega5} width={1920} height={1080} fps={FPS} durationInFrames={DUREE_5 * (FPS / 30)} />
   <Composition id="Cadres5" component={Cadres5} width={1920} height={1080} fps={FPS} durationInFrames={DUREE_CADRES5 * (FPS / 30)} />
+  <Composition id="Planche5" component={Planche5} width={1920} height={1080} fps={FPS} durationInFrames={DUREE_PLANCHE5 * (FPS / 30)} />
   <Composition id="Regle5" component={Regle5} width={1920} height={1080} fps={FPS} durationInFrames={DUREE_REGLE5 * (FPS / 30)} />
   <Composition id="Etalon" component={Etalon} width={1920} height={1080} fps={FPS} durationInFrames={DUREE_ETALON * (FPS / 30)} />
   <Composition id="Presentation" component={Presentation} width={1920} height={1080} fps={FPS} durationInFrames={DUREE_PRESENTATION * (FPS / 30)} />
