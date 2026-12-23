@@ -33,10 +33,12 @@ export const Ecoute: React.FC<{ x: number; y: number }> = ({ x, y }) => {
 
 /* ── Le récapitulatif : quatorze sujets, deux seulement se lisent ── */
 export const SUJETS = ["Modèle de devis", "Validation des achats", "Frais bancaires", "Balance client", "Réception des livraisons", "Commandes en ligne", "Factures entre sociétés", "Numéros de facture", "Tableau du matin", "Droits par service", "Alerte de stock", "Classement des documents", "Inventaire", "Modèles de courrier"];
+/** `x`, `y` : sa place sur la feuille. La dernière vue (plan 15) a la sienne, resserrée : la coupe du plan 14 cache le changement. */
 export const LISTE = { x: 1450, y: 300, l: 600, tete: 66, pas: 40, h: 66 + 14 * 40 + 14 };
 export const ligneY = (n: number) => LISTE.y + LISTE.tete + (n - 1) * LISTE.pas;
-const Etiquette: React.FC<{ creux?: boolean; o: number; children: React.ReactNode }> = ({ creux, o, children }) => <span style={{ position: "absolute", right: 16, top: 7, height: 26, padding: "0 10px", fontSize: 15.5, lineHeight: "25px", fontWeight: 540, letterSpacing: "-.02em", color: creux ? "#d9571a" : C.encre, background: creux ? "#fff" : C.peche, boxShadow: creux ? `inset 0 0 0 1.3px ${C.orange}` : undefined, opacity: o }}>{children}</span>;
-export const VINGT = F.vingt + 24, FAUX = F.onze + 26, BATI = F.construit + 20;
+/** L’opacité ne va jamais jusqu’à 1 : à 1 pile, le navigateur redessine la ligne et ses lettres bougent d’un quart de pixel. */
+const Etiquette: React.FC<{ creux?: boolean; o: number; children: React.ReactNode }> = ({ creux, o, children }) => <span style={{ position: "absolute", right: 16, top: 7, height: 26, padding: "0 10px", fontSize: 15.5, lineHeight: "25px", fontWeight: 540, letterSpacing: "-.02em", color: creux ? "#d9571a" : C.encre, background: creux ? "#fff" : C.peche, boxShadow: creux ? `inset 0 0 0 1.3px ${C.orange}` : undefined, opacity: Math.min(o, 0.999) }}>{children}</span>;
+export const VINGT = F.vingt + 24, FAUX = F.onze + 26, BATI = F.construit + 20, MENU_A = F.construit + 140;
 /** Une ligne, avec tout ce qui lui arrive. */
 const Ligne: React.FC<{ n: number; nue?: boolean }> = ({ n, nue }) => {
   const t = useT(), lu = n === 9 || n === 11, ici = n === 11 ? net(t, F.regle + 2) * (1 - net(t, F.construit + 2)) : n === 9 ? net(t, F.construit + 2) : 0, vingt = net(t, VINGT);
@@ -49,9 +51,9 @@ const Ligne: React.FC<{ n: number; nue?: boolean }> = ({ n, nue }) => {
     {n === 9 && t >= BATI && <Etiquette o={net(t, BATI)}>Se construit</Etiquette>}
   </div>;
 };
-export const Liste: React.FC<{ de: number }> = ({ de }) => {
-  const t = useT(); if (t < de - 24) return null;
-  return <div style={{ position: "absolute", left: LISTE.x, top: LISTE.y, width: LISTE.l, height: LISTE.h, background: "#fff", boxShadow: `inset 0 0 0 1.2px ${C.filet}`, overflow: "hidden" }}>
+export const Liste: React.FC<{ de: number; x: number; y: number }> = ({ de, x, y }) => {
+  const t = useT(); if (t < de - 13) return null;
+  return <div style={{ position: "absolute", left: x, top: y, width: LISTE.l, height: LISTE.h, background: "#fff", boxShadow: `inset 0 0 0 1.2px ${C.filet}`, overflow: "hidden" }}>
     <span style={{ position: "absolute", left: 22, top: 0, fontSize: 23, lineHeight: `${LISTE.tete - 2}px`, fontWeight: 560, letterSpacing: "-.035em", color: C.encre }}>Votre récapitulatif</span><span style={{ position: "absolute", right: 22, top: 1, fontSize: 17.5, lineHeight: `${LISTE.tete - 2}px`, letterSpacing: "-.02em", color: C.gris }}>14 sujets</span>
     <i style={{ position: "absolute", left: 0, top: LISTE.tete - 7, width: LISTE.l, height: 1.2, background: C.filet }} />
     {SUJETS.map((_, k) => { const q = borne((t - de - k * 2.6) / 5); return q > 0 && <div key={k} style={{ position: "absolute", left: 1.2, top: LISTE.tete + k * LISTE.pas, opacity: q }}><div style={{ position: "relative", width: LISTE.l - 2.4, height: LISTE.pas, overflow: "hidden" }}><Ligne n={k + 1} /></div></div>; })}
@@ -61,13 +63,17 @@ export const Liste: React.FC<{ de: number }> = ({ de }) => {
 export const Onze: React.FC<{ o: number }> = ({ o }) => <div style={{ position: "absolute", left: LISTE.x + 1.2, top: ligneY(11), width: LISTE.l - 2.4, height: LISTE.pas }}><Ligne n={11} nue /><i style={{ position: "absolute", left: 0, top: -0.5, width: "100%", height: 1, background: C.filet, opacity: o }} /><i style={{ position: "absolute", left: 0, bottom: 0, width: "100%", height: 1, background: C.filet, opacity: o }} /></div>;
 
 /* ── La vraie fenêtre de l'accueil ── */
-const S = 0.92; export const FENETRE = { x: 2263, y: 295 };
-const LG = BOITES["recit-ligne"]; export const MENU = { x: FENETRE.x + LG.x * S, y: FENETRE.y + (LG.y + LG.h / 2) * S };
-export const Logiciel: React.FC<{ de: number }> = ({ de }) => {
-  const t = useT(), b = BOITES["groupe-tous"], l = 994, h = 650, q = t < de ? 0 : 1;
-  return <><Img src={staticFile("decor/ombre-994x650.png")} style={{ position: "absolute", left: FENETRE.x - 120, top: FENETRE.y - 120, width: l + 240, height: h + 240 }} />
-    <div style={{ position: "absolute", left: FENETRE.x, top: FENETRE.y, width: b.l, height: b.h, borderRadius: 11, background: "#fff", transformOrigin: "0 0", transform: `scale(${S})`, boxShadow: "0 0 0 1.1px rgba(20,18,16,.1)" }}><Photo nom="groupe-tous" /><Photo nom="recit-tableau" o={q} style={{ clipPath: `inset(455px ${b.l - 192}px 2px 1px round 0 0 0 10px)` }} />
-      <i style={{ position: "absolute", left: LG.x - 2, top: LG.y - 1, width: LG.l + 4, height: LG.h + 2, borderRadius: 8, boxShadow: `inset 0 0 0 1.8px ${C.orange}`, opacity: q }} /></div></>;
+export type Place = { x: number; y: number; s: number };
+export const FENETRE: Place = { x: 2263, y: 295, s: 0.92 };
+const LG = BOITES["recit-ligne"];
+/** Le point du menu où arrive le trait. */
+export const menu = (p: Place) => ({ x: p.x + LG.x * p.s, y: p.y + (LG.y + LG.h / 2) * p.s });
+export const Logiciel: React.FC<{ p: Place }> = ({ p }) => {
+  const t = useT(), b = BOITES["groupe-tous"], k = b.l / 994, q = t < MENU_A ? 0 : 1;
+  return <div style={{ position: "absolute", left: p.x, top: p.y, width: b.l, height: b.h, transformOrigin: "0 0", transform: `scale(${p.s})` }}>
+    <Img src={staticFile("decor/ombre-994x650.png")} style={{ position: "absolute", left: -120 * k, top: -120 * k, width: 1234 * k, height: 890 * k }} />
+    <div style={{ position: "absolute", inset: 0, borderRadius: 11, background: "#fff", boxShadow: "0 0 0 1.1px rgba(20,18,16,.1)" }}><Photo nom="groupe-tous" /><Photo nom="recit-tableau" o={q} style={{ clipPath: `inset(455px ${b.l - 192}px 2px 1px round 0 0 0 10px)` }} />
+      <i style={{ position: "absolute", left: LG.x - 2, top: LG.y - 1, width: LG.l + 4, height: LG.h + 2, borderRadius: 8, boxShadow: `inset 0 0 0 1.8px ${C.orange}`, opacity: q }} /></div></div>;
 };
 
 /* ── L'alerte ── */
