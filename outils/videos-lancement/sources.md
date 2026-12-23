@@ -25,3 +25,13 @@ Tout est calculé ou dessiné pour le film ; aucune photo, aucune personne, aucu
 | Film 3 : cartes, réécrites pour le film (`kit/src/videos/Demandes.tsx`, `kit/src/kit/Sobre.tsx`) ; textes et chiffres de la démonstration publiée | dessin d'après 21st.dev 20077, 28423, 29327, 31788, 49026, 51755, 52857, 53474 et la roue envoyée par Teo | à nous ; aucun fichier ni code d'origine dans le dépôt |
 | Film 3 : titres, cartes et légendes | Geist, Geist Mono | SIL OFL |
 | Musique et bruits | synthétisés (`outils/son.py`, `son/3.py`), aucun échantillon | à nous |
+
+## Vidéo 3 · Votre équipe est prête. (version diffusable, 23/12)
+
+| Élément | Origine | Licence |
+|---|---|---|
+| Fenêtre « Demande client », son bouton et sa mention (`kit/public/ecrans/essai*.webp`) | page d'accueil d'omegaai.fr, photographiée par `outils/ecrans.cjs` | à nous |
+| Bouton gris, étiquettes de métier, carte vidéo, réglage « Envois », flèche | dessinés pour le film (`kit/src/videos/prete/`), d'après `/formation` | à nous |
+| Avion en papier du réglage « Envois » | Lucide, `send` | ISC |
+| Phrases | Geist | SIL OFL |
+| Musique et bruits | synthétisés (`outils/son.py`, `outils/son-prete.json`), aucun échantillon | à nous |

@@ -1,6 +1,6 @@
-# Film 3 · « Votre équipe est prête. » · le texte, avant toute image
+# Film 3 · « Votre équipe est prête. » · le texte et le découpage du film
 
-23/12/2026. Remplace l'histoire de `3.md` (version 2, finie, gardée pour mémoire).
+23/12/2026. Texte relu et retouché par la session qui coordonne, puis monté : 51,7 s. Code : `kit/src/videos/prete/`, composition `Prete`. Son : `outils/son-prete.json`. Arrêts contrôlés : `outils/repos-prete.json`. Remplace l'histoire de `3.md` (version 2, finie, gardée pour mémoire).
 
 ## La phrase que le spectateur répétera
 
@@ -17,26 +17,26 @@ La deuxième fait sourire, mais elle accuse l'équipe, et la réponse « des vid
 
 ## Le film
 
-Un seul objet revient trois fois, au même endroit et à la même taille : **le bouton « Valider la réponse »**. Rémi n'ose pas. Rémi clique, rien ne part. Rémi clique, ça part.
+Un seul objet revient trois fois, au même endroit et à la même taille : **un bouton**. Gris la première fois, puis celui d'Omega, « Valider la réponse ». Rémi n'ose pas. Rémi clique, rien ne part. Rémi clique, ça part.
 
 | # | De | À | La phrase | Ce qu'on voit |
 |---|---|---|---|---|
-| 1 | 0,0 | 2,6 | Votre nouveau logiciel est installé. | La phrase seule. |
-| 2 | 2,6 | 6,4 | Rémi n'ose pas cliquer. | La phrase, puis le bouton seul au milieu de la page. La flèche de la souris arrive, s'arrête juste avant, recule. |
-| 3 | 6,4 | 9,0 | « Et si ça part chez le client ? » | La phrase seule, entre guillemets. |
-| 4 | 9,0 | 11,6 | Chez Omega, on commence par Rémi. | La phrase seule. |
-| 5 | 11,6 | 18,6 | Il reçoit les vidéos de son métier. | Cinq étiquettes : Dirigeant, Comptable, Commercial, Expert-comptable, Technicien. Une seule se remplit : Commercial. La carte vidéo sort d'elle : « Préparer un devis », puis « Répondre à un mail préparé ». La seconde se lance. |
-| 6 | 18,6 | 23,8 | Il s'entraîne sur vos vrais dossiers. | L'image de la vidéo grandit et devient la vraie fenêtre « Demande client » de l'accueil : la demande de Roux Conseil, la réponse déjà rédigée. |
-| 7 | 23,8 | 26,6 | Il clique. | Le bouton, cadré comme au plan 2. Cette fois, la flèche va jusqu'au bout. |
-| 8 | 26,6 | 30,4 | Rien ne part. | À côté du bouton, la mention du site : « Envois fermés : rien ne part. » |
-| 9 | 30,4 | 33,2 | Il a le droit de se tromper. | La phrase seule. |
-| 10 | 33,2 | 35,2 | Rémi est prêt. | La phrase seule. |
-| 11 | 35,2 | 38,6 | Nous ouvrons les envois. | Un seul réglage : « Envois », de « Fermés » à « Ouverts ». |
-| 12 | 38,6 | 41,0 | Rémi clique. | Le bouton, troisième fois, même cadrage. Aucune hésitation. |
-| 13 | 41,0 | 44,0 | Cette fois, la réponse part. | Le bouton devient « Réponse envoyée ». |
-| 14 | 44,0 | 48,8 | Un logiciel s'installe. Une équipe se prépare. | Les cinq étiquettes du plan 5 reviennent. Elles se remplissent l'une après l'autre, toutes. |
-| 15 | 48,8 | 52,4 | On ouvre quand votre équipe est prête. | À côté du logo Omega. |
-| 16 | 52,4 | 55,4 | Parlons de votre équipe sur omegaai.fr. | L'adresse, posée une seconde et demie. |
+| 1 | 0,0 | 2,1 | Votre nouveau logiciel est installé. | La phrase seule. |
+| 2 | 2,1 | 6,3 | Rémi n'ose pas cliquer. | La phrase, puis un bouton gris, sans rien autour : ce n'est pas encore le logiciel d'Omega. La flèche arrive, s'arrête juste avant, repart. Une seule hésitation. |
+| 3 | 6,3 | 8,3 | « Et si ça part chez le client ? » | La phrase seule, entre guillemets. |
+| 4 | 8,3 | 10,3 | Chez Omega, on commence par Rémi. | La phrase seule. L'orange apparaît ici pour la première fois, sur « Omega ». |
+| 5 | 10,3 | 15,5 | Il reçoit les vidéos de son métier. | Cinq étiquettes ; une seule se remplit : Commercial. Une seule carte vidéo, « Répondre à un mail préparé », qui se lance. |
+| 6 | 15,5 | 20,3 | Il s'entraîne sur vos vrais dossiers. | La fenêtre « Demande client » de l'accueil, entière, avec la réponse rédigée. Puis son bouton reste seul, au cadrage du plan 2. |
+| 7 | 20,3 | 23,3 | Il clique. | Le vrai bouton, même place, même taille. La flèche va jusqu'au bout : « Réponse validée ». La musique s'arrête sur le clic. |
+| 8 | 23,3 | 27,5 | Rien ne part. | Dans le silence, quatre secondes. La phrase seule, puis la mention du site à côté du bouton : « Envois fermés : rien ne part. » |
+| 9 | 27,5 | 30,2 | Il a le droit de se tromper. | La phrase seule, puis une demi-seconde de page blanche. |
+| 10 | 30,7 | 32,3 | Rémi est prêt. | La phrase seule. |
+| 11 | 32,3 | 36,1 | Nous ouvrons les envois. | Le réglage « Envois », de « Fermés » à « Ouverts ». |
+| 12 | 36,1 | 39,1 | Rémi clique. | Le bouton, troisième fois, même cadrage, sans hésiter : « Réponse envoyée ». |
+| 13 | 39,1 | 41,1 | Cette fois, la réponse part. | La phrase seule. |
+| 14 | 41,1 | 45,5 | Un logiciel s'installe. Une équipe se prépare. | Les deux phrases, puis les cinq étiquettes, remplies d'un même mouvement. |
+| 15 | 45,5 | 48,7 | On ouvre quand votre équipe est prête. | À côté du logo Omega. |
+| 16 | 48,7 | 51,7 | Réservez votre appel offert sur omegaai.fr. | La même fin que les autres films. |
 
 L'ouverture et la chute, lues à la suite : « Votre nouveau logiciel est installé. Rémi n'ose pas cliquer. » / « Rémi clique. Cette fois, la réponse part. Un logiciel s'installe. Une équipe se prépare. »
 
@@ -45,11 +45,15 @@ L'ouverture et la chute, lues à la suite : « Votre nouveau logiciel est instal
 | Ce que dit le film | Où c'est écrit |
 |---|---|
 | Chacun reçoit les vidéos de son métier | `/formation` : « Celles de son rôle, et rien d'autre. » |
-| Rémi, commercial ; les deux titres de vidéos | `/formation` : Rémi Lambert, Commercial ; vidéos du commercial |
+| Rémi, commercial ; le titre de la vidéo | `/formation` : Rémi Lambert, Commercial ; vidéos du commercial |
 | Il s'entraîne sur vos vrais dossiers | `/formation` : « Votre équipe s'entraîne, sans risque. Sur vos vrais dossiers » |
 | Il clique, rien ne part | `/formation` : « Envois fermés : rien ne part. » ; `docs/formation/SCRIPTS.md`, le mode essai |
 | Nous ouvrons les envois | `/formation`, étape 5 : « Quand votre équipe est prête. » |
-| Parlons de votre équipe | `/formation`, dernier bloc |
+| La fenêtre « Demande client » | page d'accueil, photographiée par `outils/ecrans.cjs` (`essai`) ; la signature « Rémi Lambert » et la mention « Envois fermés » y sont posées d'après `/formation` |
+
+## La mise en scène
+
+Étudiée sur `classe` et `explique` (`recherche/exemples-blancs.md`), refaite sans en reprendre un fichier : page blanche ; une phrase tapée au centre, seule ; puis un objet, seul, au même endroit. Jamais les deux ensemble, sauf le titre sous la carte vidéo. Rien ne bouge une fois posé.
 
 ## Laissé de côté
 

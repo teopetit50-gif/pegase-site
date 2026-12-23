@@ -14,7 +14,7 @@ export const Prete: React.FC = () => <Clair.Provider value={true}><Depart.Provid
   <Tape de={F.installe} a={F.ose} lignes={["Votre nouveau logiciel est installé."]} />
   <Tape de={F.ose} a={F.gris} lignes={["Rémi n’ose pas cliquer."]} /><Gris />
   <Tape de={F.part} a={F.chez} lignes={["«\u00a0Et si ça part chez le client\u00a0?\u00a0»"]} />
-  <Tape de={F.chez} a={F.videos} lignes={["Chez [Omega,] on commence par Rémi."]} />
+  <Tape de={F.chez} a={F.videos} lignes={["Chez [Omega], on commence par Rémi."]} />
   <Tape de={F.videos} a={F.metiers} lignes={["Il reçoit les vidéos [de son métier.]"]} /><Videos />
   <Tape de={F.dossiers} a={F.fenetre} lignes={["Il s’entraîne sur [vos vrais dossiers.]"]} /><Fenetre />
   <Tape de={F.clique} a={F.bouton} lignes={["Il clique."]} /><Clique />
