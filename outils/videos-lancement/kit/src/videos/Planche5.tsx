@@ -4,6 +4,7 @@ import { Check, Landmark, LucideIcon, Package, Plus, ReceiptText, ShoppingCart, 
 import { MORCEAUX } from "../kit/morceaux";
 import { AvecCharte, MONO, Plan } from "../kit/theme";
 import { C, Equerres, Fleche, Grille, milieu, plein, Symbole, txt } from "./regle/pieces";
+import { Bord, HB, LB } from "./regle/bord";
 
 /**
  * FILM 5 · « RÉGLÉ SUR VOUS », planche de la version 3. Deux vidéos seulement, copiées plan par plan, en longs morceaux :
@@ -90,13 +91,8 @@ const Reglage: React.FC<{ choisi?: boolean }> = ({ choisi }) => (<><div style={{
   <div style={{ position: "absolute", left: 40, right: 40, top: 356, borderRadius: 14, overflow: "hidden", border: `2px solid ${C.filet}`, fontFamily: MONO, fontSize: 32, letterSpacing: "-0.02em" }}>{[["TOUTE L’ENTREPRISE", "5 services"], ["UN SEUL SERVICE", ""]].map(([t, n], i) => <div key={t} style={{ height: 96, background: i ? undefined : TETE, display: "flex", alignItems: "center", gap: 20, padding: "0 28px" }}><span style={{ flex: 1 }}>{t}</span><span style={{ ...txt, fontSize: 32, color: C.gris }}>{n}</span><span style={{ width: 40, height: 40, boxSizing: "border-box", borderRadius: 40, border: `3px solid ${i ? C.filet : C.encre}`, background: "#fff", display: "grid", placeItems: "center" }}>{choisi && !i ? <span style={{ width: 22, height: 22, borderRadius: 22, background: C.encre }} /> : null}</span></div>)}</div></>);
 const Z7 = () => (<><Carte h={596} fil="Réglages"><Reglage /></Carte><Fleche x={1470} y={440} taille={92} r={-8} /></>);
 const Z8 = () => (<><Carte h={596} fil="Réglages"><Reglage choisi /></Carte><Fleche x={1470} y={648} taille={92} r={-8} /></>);
-/* 82,5 s : la même carte, son contenu a glissé ; cinq services s'allument, un à un. */
-const SERVICES = ["Ventes", "Achats", "Stock", "Banque", "Comptabilité"];
-const Services: React.FC<{ n?: number }> = ({ n = 5 }) => (<><div style={{ position: "absolute", left: 40, top: 124, fontFamily: MONO, fontSize: 24, color: C.gris }}>COMMERCE DE GROS</div><div style={{ position: "absolute", left: 38, top: 156, fontSize: 60, fontWeight: 480, letterSpacing: "-0.035em" }}>Activé dans toute l’entreprise</div>
-  <span style={{ position: "absolute", right: 40, top: 126, padding: 16, borderRadius: 16, background: "#eae7ec", display: "flex", gap: 12 }}>{[<Symbole key="s" taille={42} couleur="#fff" />, <Store key="m" size={36} strokeWidth={2} color="#fff" />].map((e, i) => <span key={i} style={{ width: 66, height: 66, borderRadius: 14, background: i ? O : C.encre, display: "grid", placeItems: "center" }}>{e}</span>)}</span>
-  <div style={{ position: "absolute", left: 40, right: 40, top: 258, borderRadius: 12, background: "#fff" }}>{SERVICES.map((s, i) => <div key={s} style={{ height: 76, boxSizing: "border-box", borderTop: i ? `2px solid ${C.cellule}` : undefined, display: "flex", alignItems: "center", padding: "0 26px", fontSize: 32 }}><span style={{ flex: 1 }}>{s}</span><Etat on="Activé" off={i < n ? undefined : "Éteint"} /></div>)}</div>
-  <div style={{ position: "absolute", left: 40, top: 664, fontSize: 32, color: C.gris, opacity: n < 5 ? 0 : 1 }}>Chaque service travaille avec vos règles.</div></>);
-const Z9 = () => <Carte h={740}><Services /></Carte>;
+/* 82,5 s : au même endroit, à la place de la carte des services : le vrai écran d'Omega, avec les entrées du métier dans son menu. `l` : sa largeur. À 1240 il a la taille exacte de la carte (740 de haut), mais son menu tombe à 14 px ; à 1600, il se lit. */
+const Z9: React.FC<{ l?: number }> = ({ l = 1600 }) => { const k = l / LB; return (<><Noir c={NUIT} /><div style={{ position: "absolute", left: 960 - l / 2, top: 540 - (HB * k) / 2, width: LB, height: HB, transformOrigin: "0 0", transform: `scale(${k})`, borderRadius: 16, boxShadow: "0 30px 70px rgba(0,0,0,.42)" }}><Bord /></div></>); };
 
 /* ———— acme, 14,0 à 18,4 s ———— */
 /* 15,3 s : la case blanche dans la grille, ses deux équerres. */
