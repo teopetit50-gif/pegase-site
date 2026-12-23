@@ -63,7 +63,7 @@ Le film est dans `kit/src/videos/Film2.tsx`, ses gestes dans `kit/src/kit/Gestes
 | 7 → 8 | 312 | holo 10,20 · 10,43 · 10,90 | oui | on plonge dans la boule, le nom arrive dans le même élan |
 | 8 → 9 | 354 | holo 12,23 | oui | on fonce dans le nom ; le champ est là, vide ; « Lemaire » se tape |
 | 9 → 10 | 384 | holo 12,97 · 13,00 · 13,5 | oui | la caméra recule, le même mot est dans le champ, la réponse prend sa place, le symbole monte derrière |
-| 10 → 11 | 452 | holo 15,07 · 15,30 · 15,77 | non | le symbole file en haut à droite avec la lumière ; la liste et la carte montent |
+| 10 → 11 | 452 | holo 15,07 · 15,30 · 15,77 | non | le symbole file en haut à droite avec la lumière, la réponse tombe à gauche ; la carte monte avant qu'ils soient sortis |
 | 11 → 12 | 496 | bond 6,76 · 7,75 | non | la carte se ferme sur son bouton, qui devient celui du menu ; la plaque de lumière devient tout l'écran ; les choix se déroulent dessous |
 | 12 → 13 | 540 | bond 6,76, à l'envers | non | le menu devient la carte « Factures », celle du devis sort de derrière le bouton |
 | 13 → 14 | 572 | notion 12,4 à 14,6 | non | la caméra glisse à droite ; la ligne vide s'écrit, puis passe au bleu |
@@ -80,3 +80,7 @@ Le film est dans `kit/src/videos/Film2.tsx`, ses gestes dans `kit/src/kit/Gestes
 | 24 → 25 | 1131 | holo 37,70 | invisible | on plonge dans le blanc de l'écran, qui devient la page |
 | 25 → 26 | 1201 | holo 39,53 · 39,70 · 40,53 | oui | les mots se serrent, le solde arrive dans le même sens, les colonnes poussent |
 | 26 → 27 | 1252 | holo 40,83 · 41,33 · 41,70 | non | tout tombe, le logo descend, l'adresse s'écrit |
+
+## Le son
+
+Bande originale, réglée dans `outils/son-film-2.json` et fabriquée par `outils/son.py`, puis baissée de 1,9 dB : −14 LUFS, crête −3,1 dB. 115,2 temps par minute, pour que les trois impacts tombent à moins de trois images d'un temps : Omega (312), les affiches (716), le solde (1201). Un clic par clic à l'écran : 534, 700, 949, 1109.
