@@ -1,6 +1,6 @@
 import React from "react";
 import { Img, staticFile } from "remotion";
-import { Carte, Defile, Forme, Pose } from "../../kit/Suite";
+import { Carte, Defile, Forme, passe, Pose } from "../../kit/Suite";
 import { BOITES } from "../../kit/omega";
 import { arrive, borne, O, T } from "../extrait/base";
 
@@ -55,8 +55,9 @@ export const Porte: React.FC<{ f: Forme; t: number; quoi: "l1" | "l2"; qui: stri
 
 /* ── La fenêtre de la page d'accueil. Sa colonne de gauche est photographiée à 6 points par pixel (outils/ecrans.cjs, `societes`) : elle reste nette de très près. ── */
 const RANGS = [0, 109, 154, 198, 242, 286, 330, 374, 418, 470, 706];
-export const Accueil: React.FC<{ f: Forme; t: number; groupe: boolean; colonne: 1 | 2 | 3; de: number; trait: number; children?: React.ReactNode }> = ({ f, t, groupe, colonne, de, trait, children }) => { const nom = groupe ? "societes-3" : "societes-1", image: React.CSSProperties = { position: "absolute", left: 0, top: 0, width: 1080, height: 706 }, plein = t >= de + 10 * 2.6 + 12; return <Pose f={f} l={1080}>
+export const Accueil: React.FC<{ f: Forme; t: number; groupe: boolean; colonne: 1 | 2 | 3; de: number; trait: number; blanc?: number; children?: React.ReactNode }> = ({ f, t, groupe, colonne, de, trait, blanc = 0, children }) => { const nom = groupe ? "societes-3" : "societes-1", image: React.CSSProperties = { position: "absolute", left: 0, top: 0, width: 1080, height: 706 }, plein = t >= de + 10 * 2.6 + 12; return <Pose f={f} l={1080}>
   {plein ? <Img src={src(nom)} style={{ ...image, clipPath: "inset(.7px round 11px)" }} /> : <><Img src={src(nom)} style={{ ...image, clipPath: "inset(.7px 885.6px 660px .7px round 11px 0 0 0)" }} />{RANGS.slice(0, -1).map((y, k) => { const o = borne((t - de - k * 2.6 + 0.6) / 3); return o <= 0 ? null : <Img key={y} src={src(nom)} style={{ ...image, clipPath: `inset(${y || 0.7}px .7px ${Math.max(0.7, 706 - RANGS[k + 1])}px 194px)`, opacity: o, transform: `translateY(${(1 - arrive(t, de + k * 2.6, 9)) * 22}px)` }} />; })}</>}
+  {blanc > 0 && <i style={{ position: "absolute", left: 194.4, top: 0.7, width: 884.9, height: 704.6, borderRadius: "0 11px 11px 0", background: "#fff", opacity: blanc }} />}
   <Img src={src(`colonne-${colonne}`)} style={{ position: "absolute", left: 0, top: 44, width: BOITES["colonne-1"].l, height: 662, clipPath: "inset(0 0 .7px .7px round 0 0 0 11px)" }} />
   {trait > 0 && <i style={{ position: "absolute", left: 0, top: 0, width: 1, height: 706, background: "rgba(20,18,16,.2)", transformOrigin: "0 0", transform: "scaleX(.27)", opacity: trait }} />}{children}</Pose>; };
 /** Une bande orange passe sur ce qu'il faut voir, à l'intérieur de la fenêtre. */
@@ -71,5 +72,6 @@ export const Facture: React.FC<{ f: Forme; t: number; de: number; etats: number[
 /** Le fil qui descend du nom vers une société. `p` : la part tracée ; un point orange descend sans arrêt. */
 export const Descend: React.FC<{ x1: number; y1: number; x2: number; y2: number; p: number; q: number }> = ({ x1, y1, x2, y2, p, q }) => { const m = (y1 + y2) / 2, u = 1 - q, X = u ** 3 * x1 + 3 * u * u * q * x1 + 3 * u * q * q * x2 + q ** 3 * x2, Y = u ** 3 * y1 + 3 * u * u * q * m + 3 * u * q * q * m + q ** 3 * y2; return p <= 0 ? null : <svg width={1280} height={720} style={{ position: "absolute", left: 0, top: 0 }}><path d={`M${x1},${y1} C${x1},${m} ${x2},${m} ${x2},${y2}`} fill="none" stroke="#f3a27a" strokeWidth={2} pathLength={1} strokeDasharray="1 1.2" strokeDashoffset={1 - p} />{q > 0 && q < 1 && p >= 1 && <circle cx={X} cy={Y} r={5.6} fill={O} />}</svg>; };
 export { Carte };
-/** Le texte d'une étiquette n'arrive qu'une fois l'étiquette ouverte, et part avant qu'elle se referme : jamais un bout de mot. */
-export const Mot: React.FC<{ t: number; de: number; a: number; children: React.ReactNode }> = ({ t, de, a, children }) => <span style={{ opacity: Math.min(borne((t - de - 6) / 3), borne((a - 8 - t) / 3)) }}>{children}</span>;
+/** Une étiquette : elle s'ouvre vide, son texte arrive ensuite ; elle s'efface sur place, sans se replier. `f` : sa forme ouverte, qui peut bouger. */
+export const Pastille: React.FC<{ t: number; de: number; a: number; f: Forme; c: number; children: React.ReactNode }> = ({ t, de, a, f, c, children }) => { const e = passe(t, de), o = Math.min(borne(e * 5), 1 - borne((t - a + 5) / 5)); return e <= 0.01 || o <= 0 ? null : <Carte f={{ ...f, x: f.x - (1 - e) * 34, l: f.h + (f.l - f.h) * e }} o={o}>
+  <div style={{ position: "absolute", left: 0, top: 0, transform: `translate(${f.x - (1 - e) * 34 + c * 0.9}px,${f.y}px)`, height: f.h, display: "flex", alignItems: "center", gap: c * 0.48, fontSize: c, fontWeight: 500, letterSpacing: "-.028em", color: TEXTE, whiteSpace: "nowrap", opacity: borne((t - de - 6) / 3) }}><i style={{ width: c * 0.42, height: c * 0.42, borderRadius: c, background: O }} />{children}</div></Carte>; };
