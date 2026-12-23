@@ -40,7 +40,7 @@ fixe = [np.round(s / (b - a + 1)).astype(np.uint8) for s, (a, b, _) in zip(somme
 e = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "yuv444p", "-s", f"{W}x{H}", "-r", "60", "-color_range", "tv", "-colorspace", "bt709", "-i", "-", "-i", son,
     "-map", "0:v", "-map", "1:a", "-vf", "format=yuv420p", "-af", f"volume={gain}dB,alimiter=limit=0.74:level=false:attack=2:release=60", "-ar", "48000", "-c:a", "aac", "-b:a", "320k",
     "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-color_range", "tv", "-c:v", "libx264", "-preset", "slow", "-crf", "13",
-    "-x264-params", "keyint=1200:pbratio=1.0:ipratio=1.0:deblock=-1,-1", "-movflags", "+faststart", sortie], stdin=subprocess.PIPE)
+    "-x264-params", "keyint=1200:bframes=0:ipratio=1.0:deblock=-1,-1", "-movflags", "+faststart", sortie], stdin=subprocess.PIPE)
 prolonge = 0
 for k, im in lire():
     im = im.copy()
