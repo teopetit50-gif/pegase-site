@@ -50,7 +50,7 @@ export const Frappe: React.FC<{ texte: string; de: number; pas: number; style?: 
 /** Le signe d'Omega dans son rond. */
 export const Rond: React.FC<{ r: number; signe: string; fond?: string; style?: React.CSSProperties }> = ({ r, signe, fond = "#f37433", style }) => (
   <span style={{ width: 2 * r, height: 2 * r, borderRadius: "50%", background: fond, display: "grid", placeItems: "center", flex: "none", ...style }}>
-    <svg viewBox="40 40 432 432" width={r * 1.16} height={r * 1.16} style={{ display: "block" }}><path d={SYMBOLE} fill={signe} fillRule="evenodd" /></svg></span>
+    <svg viewBox="40 40 432 432" width={r * 1.16} height={r * 1.16} style={{ display: "block", overflow: "visible" }}><path d={SYMBOLE} fill={signe} fillRule="evenodd" /></svg></span>
 );
 /** Le curseur : sa pointe est en (x, y). */
 export const Curseur: React.FC<{ x: number; y: number; a?: number; k?: number }> = ({ x, y, a = 0, k = 1 }) => (
