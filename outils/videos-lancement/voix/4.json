@@ -1,0 +1,26 @@
+{
+  "film": 4,
+  "duree": 38.5,
+  "phrases": [
+    {"de": 0.0, "a": 4.15, "ecran": "Vos clients commandent chaque mois.", "dit": "Vos clients commandent chaque mois."},
+    {"de": 4.6, "a": 5.65, "ecran": "Il en manque un.", "dit": "Il en manque un."},
+    {"de": 6.1, "a": 8.15, "ecran": "Vous l'avez vu ?", "dit": "Vous l'avez vu ?"},
+    {"de": 8.6, "a": 10.65, "ecran": "Votre logiciel montre les commandes reçues.", "dit": "Votre logiciel montre les commandes reçues.", "serre": true},
+    {"de": 11.1, "a": 12.15, "ecran": "Pas celle qui manque.", "dit": "Pas celle qui manque.", "serre": true},
+    {"de": 12.77, "a": 13.68, "ecran": "Personne n'a vu partir Lemaire SAS.", "dit": "Personne n'a vu partir Lemaire.", "serre": true},
+    {"de": 14.4, "a": 14.72, "ecran": "Omega, si.", "dit": "Omega, si.", "serre": true},
+    {"de": 15.27, "a": 17.65, "ecran": "Il connaît le rythme de chaque client.", "dit": "Il connaît le rythme de chaque client."},
+    {"de": 18.13, "a": 19.65, "ecran": "Rien depuis un mois / deux mois / trois mois.", "dit": "Rien depuis un mois, deux mois, trois mois.", "serre": true, "reperes": {"deux mois": 18.97, "trois mois": 19.47}},
+    {"de": 20.23, "a": 23.65, "ecran": "Il vous le dit.", "dit": "Il vous le dit."},
+    {"de": 24.27, "a": 25.18, "ecran": "Vous dites oui.", "dit": "Vous dites oui."},
+    {"de": 25.43, "a": 28.18, "ecran": "Il écrit.", "dit": "Il écrit."},
+    {"de": 28.43, "a": 29.05, "ecran": "Vous validez.", "dit": "Vous validez.", "serre": true},
+    {"de": 29.43, "a": 33.12, "ecran": "Cette fois, vous le savez.", "dit": "Cette fois, vous le savez."},
+    {"de": 34.4, "a": 38.35, "ecran": "Omega remarque ce qui n'arrive plus.", "dit": "Omega remarque ce qui n'arrive plus."}
+  ],
+  "silences": [
+    {"de": 6.9, "a": 8.5, "pourquoi": "le cadre gris s'arrête sur Lemaire : on laisse le spectateur trouver seul le client qui manque"},
+    {"de": 21.93, "a": 24.17, "pourquoi": "le résumé d'Omega s'écrit à l'écran : on le lit (69 lettres, il ne tiendrait pas dans la voix)"},
+    {"de": 26.0, "a": 28.33, "pourquoi": "le message au client s'écrit à l'écran : on le lit (85 lettres, il ne tiendrait pas dans la voix)"}
+  ]
+}
