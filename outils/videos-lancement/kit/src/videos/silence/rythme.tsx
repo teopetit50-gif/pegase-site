@@ -4,20 +4,22 @@ import { useI } from "../film/pieces";
 import { surScene } from "../../kit/omega";
 import { CLIENTS, LEMAIRE } from "./clients";
 import { LOIN } from "./fiche";
-import { Coche, GRIS, Initiales, PALE, T, Tirets } from "./pieces";
+import { GRIS, Initiales, PALE, T, Tirets } from "./pieces";
 import { COL, F, lie, PAGE, SAUTE, suite, va } from "./temps";
 
 /* ── Le tableau : six clients, sept mois. Le symbole avance sur le bord du haut ; à son passage, toute la colonne se coche. ── */
 export const X = (k: number) => 402 + k * 126, Y = (r: number) => 256 + r * 79;
 const QUI = [0, 2, 5, LEMAIRE, 7, 11], VERS = ["vers le 3", "vers le 3", "vers le 4", "vers le 5", "vers le 10", "vers le 12"], MOISNOM = ["mai", "juin", "juillet", "août", "septembre", "octobre", "novembre"], LL = QUI.indexOf(LEMAIRE), R = 22, S = 2.7;
 export const Y3 = Y(LL);
+/** Une commande reçue : un petit point plein. Les cases vides, plus grandes, ressortent. */
+const Point: React.FC<{ x: number; y: number; de: number }> = ({ x, y, de }) => { const t = useI(), e = arrive(t, de, 8), r = 10.5; return t < de ? null : <i style={{ position: "absolute", left: x - r, top: y - r, width: 2 * r, height: 2 * r, borderRadius: r, background: O, opacity: borne((t - de) / 1.6), transform: e < 1 ? `scale(${0.3 + 0.7 * e})` : undefined }} />; };
 export const Tableau: React.FC = () => {
   const t = useI(); if (t > F.rien + 13) return null; const p = va(t, F.rien, 15), s = Math.pow(S, p), o = 1 - borne((p - 0.3) / 0.45), cx = lie(X(5), 640, p), cy = lie(Y3, 398, p), k = Math.max(0, Math.min(6, Math.floor((t - COL(0)) / 10))), kb = Math.max(0, Math.min(6, Math.floor((t - COL(0) + 3) / 10))), bande = lie(X(Math.max(0, kb - 1)), X(kb), kb ? va(t, COL(kb) - 3, 6) : 1);
   return <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, opacity: o, transformOrigin: "0 0", transform: `translate(${cx - X(5) * s}px,${cy - Y3 * s}px) scale(${s})` }}>
     <i style={{ position: "absolute", left: 0, top: PAGE.y, width: 112 + (k === 6 ? 11 * va(t, COL(6) - 3, 6) : 0), height: PAGE.h, transform: `translateX(${bande - 56}px)`, background: "#fff3ea", opacity: borne((t - COL(0) + 4) / 4) }} />
     {MOISNOM.map((m, i) => <T key={m} x={X(i)} y={181} t={17} g={560} a="c" c={i <= k && t >= COL(0) ? "#2b2825" : PALE}>{m}</T>)}<i style={{ position: "absolute", left: PAGE.x, top: 210, width: PAGE.l, height: 1, background: "#eee9e4" }} />
     {QUI.map((q, r) => { const c = CLIENTS[q], d = F.rythme + 4 + r * 1.2, e = arrive(t, d, 10); return <React.Fragment key={q}>{r > 0 && <i style={{ position: "absolute", left: PAGE.x + 24, top: Y(r) - 39.5, width: PAGE.l - 48, height: 1, background: "#f3efea" }} />}<div style={{ position: "absolute", left: 80, top: Y(r) - 20, opacity: borne((t - d) / 4), transform: `translateX(${-26 * (1 - e)}px)` }}><Initiales d={40} i={c.i} fond={c.f} /><T x={54} y={10.5} t={17.5} g={600} e={-0.02}>{c.n}</T><T x={54} y={31} t={14.2} c={PALE}>{VERS[r]}</T></div>
-      {MOISNOM.map((m, i) => { const vide = r === LL && i > 3, de = COL(i) + r * 1.15; if (vide) return null; return <React.Fragment key={m}>{i > 0 && t >= de && !(r === LL && i > 3) && <i style={{ position: "absolute", left: X(i - 1) + R + 7, top: Y(r) - 1.5, width: 126 - 2 * R - 14, height: 3, borderRadius: 2, background: "#fad0b6", transformOrigin: "0 50%", clipPath: `inset(0 ${(1 - arrive(t, de, 6)) * 100}% 0 0)` }} />}<Coche x={X(i)} y={Y(r)} r={R} de={de} fond={O} c="#fff" /></React.Fragment>; })}</React.Fragment>; })}
+      {MOISNOM.map((m, i) => { const vide = r === LL && i > 3, de = COL(i) + r * 1.15; if (vide) return null; return <React.Fragment key={m}>{i > 0 && t >= de && !(r === LL && i > 3) && <i style={{ position: "absolute", left: X(i - 1) + 20, top: Y(r) - 1, width: 86, height: 2, borderRadius: 2, background: "#fad0b6", transformOrigin: "0 50%", clipPath: `inset(0 ${(1 - arrive(t, de, 6)) * 100}% 0 0)` }} />}<Point x={X(i)} y={Y(r)} de={de} /></React.Fragment>; })}</React.Fragment>; })}
   </div>; };
 
 /* ── Les trois cases vides : dans le tableau, puis en très gros plan, puis à leur place dans la fiche. ── */

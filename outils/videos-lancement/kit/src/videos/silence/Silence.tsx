@@ -20,13 +20,13 @@ const Phrases: React.FC = () => {
   return <><Titre de={-3} a={F.manque - 6} x={milieu(L1)} mots={L1} /><Titre de={F.manque} a={F.vu - 6} x={milieu(L2)} mots={L2} /><Titre de={F.vu} a={F.liste - 6} x={milieu(L3)} mots={L3} />
     {t < F.liste && <Roule x={x} y={68} h={HAUT} t={33} L={MOIS} l={large} o={borne((t - 4) / 4) * (1 - borne((t - F.liste + 6) / 4))} />}
     <Titre de={F.liste} a={F.pas - 6} mots="Votre logiciel montre les commandes reçues." /><Titre de={F.pas} a={F.personne - 6} mots="Pas celle qui manque." />
-    <Titre de={F.personne + 3} a={F.omega - 5} x={455} y={360} t={60} mots="Personne n’a vu partir" />
+    <Titre de={F.personne + 5} a={F.omega - 5} x={455} y={360} t={60} mots="Personne n’a vu partir" />
     {t >= F.omega + 7 && t < F.rythme + 4 && <div style={{ position: "absolute", left: 507, top: 360 - 58, height: 116, display: "flex", alignItems: "center", ...TITRE }}><Mots de={F.omega + 9} a={F.rythme - 4} t={104} mots="Omega, si." pas={5} /></div>}
     <Titre de={F.rythme + 5} a={F.rien - 6} mots="Il connaît le rythme de chaque client." />
     <Titre de={F.rien + 1} a={F.fiche - 6} x={rx + (LARGE[RD] * C) / 2} mots={RD} />{t > F.rien + 3 && t < F.fiche && <Roule x={rx + LARGE[RD] * C + 14} y={68} h={HAUT} t={36} fond={O} c="#fff" L={[["un mois.", 0], ["deux mois.", SAUTE[1] + 6], ["trois mois.", SAUTE[2] + 6]]} l={(m) => ({ "un mois.": 3.427, "deux mois.": 4.479, "trois mois.": 4.215 })[m]! * 36} o={borne((t - F.rien - 5) / 3) * (1 - borne((t - F.fiche + 6) / 4))} />}
     <Titre de={F.fiche + 4} a={F.oui - 6} mots="Il vous le dit." />
     {t > F.oui && t < F.plie + 4 && <div style={{ position: "absolute", left: 0, top: 68 - C * 0.55, height: C * 1.1, display: "flex", gap: C * 0.188, opacity: 1 - sortie, transform: `translate(${x0}px,${-15 * sortie * sortie}px)` }}><Mots de={F.oui + 5} t={C} mots="Vous dites oui." /><Mots de={ECRIT - 6} t={C} mots="Il écrit." /><Mots de={F.valide} t={C} mots="Vous validez." /></div>}
-    <Titre de={F.retour - 3} a={F.logo - 22} mots="Cette fois, vous le savez." /></>; };
+    <Titre de={F.plie + 2} a={F.logo - 22} mots="Cette fois, vous le savez." /></>; };
 export const Silence: React.FC = () => <Clair.Provider value={true}><Depart.Provider value={-RETARD}><AbsoluteFill style={{ background: "#fff" }}><PlanI de={0} a={F.fin} fond="#fff">
-  <Panneau /><Cartes /><Descend /><Lemaire /><Verifie /><Cadre /><Rentre /><Dessus /><Guide /><Fin /><Phrases />
+  <Panneau /><Descend /><Cartes /><Lemaire /><Verifie /><Cadre /><Rentre /><Dessus /><Guide /><Fin /><Phrases />
 </PlanI></AbsoluteFill></Depart.Provider></Clair.Provider>;
