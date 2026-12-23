@@ -8,7 +8,7 @@ import { Cle } from "../film/produit";
  * « DEMANDEZ. » Une seule horloge, `t`, en images à 30 i/s depuis le début du film (useI la donne). Trajets, titres et fin : ceux du film modèle (travail/).
  * RÈGLE DU REPOS : posé veut dire immobile. Seul bouge ce qui travaille : une lettre, un mot de la réponse, un curseur.
  */
-export const G = { pose: 0, collegue: 56, cherche: 172, crois: 304, si: 402, voici: 468, demande: 549, reponse: 709, combien: 968, solde: 1052, arrete: 1194, logo: 1258, appel: 1352, fin: 1422 };
+export const G = { pose: 0, collegue: 56, cherche: 172, crois: 320, si: 418, voici: 484, demande: 565, reponse: 725, combien: 984, solde: 1068, arrete: 1210, logo: 1274, appel: 1368, fin: 1462 };
 
 /** Un titre au centre, au-dessus d'une fenêtre. */
 export const Haut: React.FC<{ de: number; a: number; mots: [string, number][]; cle?: string; q?: number; y?: number }> = ({ de, a, mots, cle, q = 0, y = 44 }) => { const t = useI(), s = borne((t - a) / 5); return t < de - 1 || t > a + 5 ? null : <div style={{ position: "absolute", left: 0, width: 1280, top: y, height: 64, display: "flex", alignItems: "center", justifyContent: "center", gap: 12, fontSize: 46, ...TITRE, color: "#111214", opacity: 1 - s, transform: `translateY(${-18 * s * s}px)` }}><span style={{ display: "flex", gap: 9.5 }}>{mots.map(([m, d]) => <M key={m} de={de + d} dy={20}>{m}</M>)}</span>{cle && <Cle de={de + q} t={46}>{cle}</Cle>}</div>; };

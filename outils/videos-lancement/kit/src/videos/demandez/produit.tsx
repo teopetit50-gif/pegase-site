@@ -18,7 +18,7 @@ const Barre: React.FC<{ x: number; y: number; u: number; l: number; texte: Texte
     <svg width={l} height={h} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", filter: ombre > 0 ? `drop-shadow(0 26px 30px rgba(60,40,25,${0.13 * ombre}))` : undefined }}><defs><linearGradient id="bord7" x1="0" y1="0" x2="1" y2="0">{["#2d00f7", "#f4001d", "#f21a00", "#dd3700", "#f06a00", "#f28900"].map((c, k) => <stop key={c} offset={k / 5} stopColor={c} />)}</linearGradient></defs><rect x={0.5 * u} y={0.5 * u} width={l - u} height={h - u} rx={5.5 * u} fill="#fff" stroke="url(#bord7)" strokeWidth={u} /></svg>
     <Img src={staticFile(`ecrans/${texte}.webp`)} style={{ position: "absolute", left: 0, top: 0, width: b.l, height: b.h, transformOrigin: "0 0", transform: `scale(${u})`, clipPath: `inset(0 ${b.l - bout}px 0 0)` }} />
     {ecrit && <i style={{ position: "absolute", left: 0, top: 0, width: 3, height: 46, borderRadius: 1.5, background: "#f07a42", transform: `translate(${(n <= 0 ? 31.4 : bout + 1) * u}px,${h / 2 - 23}px)` }} />}
-    {l > 500 && <span style={{ position: "absolute", left: 0, top: 0, width: 52, height: 52, borderRadius: 13, display: "grid", placeItems: "center", transform: `translate(${l - 72}px,${h / 2 - 26}px) scale(${1 - 0.1 * touche})`, background: n >= L.length ? "#f77332" : "#f5f1ed" }}><CornerDownLeft size={24} strokeWidth={2.1} color={n >= L.length ? "#fff" : "#b3ada7"} /></span>}
+    {texte !== "question-bouton" && <span style={{ position: "absolute", left: 0, top: 0, width: 52, opacity: borne((u / U - 0.62) / 0.24), height: 52, borderRadius: 13, display: "grid", placeItems: "center", transform: `translate(${l - 46 * (u / U) - 26}px,${h / 2 - 26}px) scale(${(u / U) * (1 - 0.1 * touche)})`, background: n >= L.length ? "#f77332" : "#f5f1ed" }}><CornerDownLeft size={24} strokeWidth={2.1} color={n >= L.length ? "#fff" : "#b3ada7"} /></span>}
   </div>;
 };
 const lettres = (t: number, de: number, pas: number) => Math.max(0, Math.floor((t - de) / pas) + 1);
@@ -56,8 +56,8 @@ export const Reponse: React.FC = () => {
       <Cache o={q} x={-400} y={-300} l={1284} h={1500} /><Cache o={q} x={880} y={-300} l={900} h={742} />
       {[0, 1, 2, 3].map((k) => <Cache key={k} o={voile} x={886} y={BOITES["livraison-a1"].y + k * 51.84} l={330} h={51.9} />)}
     </Fenetre></div>
-    <Haut de={pres + 14} a={preuve} mots={[["Vous", 0], ["avez", 3.4]]} cle="la réponse." q={8} y={172} />
-    <Deux de={preuve + 14} a={Z + 20} x={64} y={296} t={57} un="Et la preuve," deux="juste à côté." retard={7} />
+    <Haut de={pres + 18} a={preuve} mots={[["Vous", 0], ["avez", 3.4]]} cle="la réponse." q={8} y={172} />
+    <Deux de={preuve + 19} a={Z + 20} x={64} y={296} t={57} un="Et la preuve," deux="juste à côté." retard={7} />
   </Recul></PlanI>;
 };
 
@@ -80,6 +80,6 @@ export const Solde: React.FC = () => {
       <Cache o={p} x={-60} y={-60} l={1100} h={m1.y + 50} /><Cache o={p} x={m1.x + 215} y={-60} l={900} h={700} /><Cache o={p} x={-60} y={m2.y + m2.h + 6} l={1100} h={500} />
       {p > 0 && <><Cache o={borne(p * 3)} x={m1.x - 6} y={m1.y - 6} l={220} h={m2.y + m2.h - m1.y + 12} /><Morceau nom="tresorerie-m1" o={1 - borne((p - 0.3) / 0.4)} /><Morceau nom="tresorerie-m2" /></>}
     </Fenetre></div>
-    <Deux de={pres + 14} a={Z + 20} x={690} y={296} t={57} un="Un chiffre." deux="Plus de « je crois »." retard={12} />
+    <Deux de={pres + 19} a={Z + 20} x={690} y={296} t={57} un="Un chiffre." deux="Plus de « je crois »." retard={12} />
   </Recul></PlanI>;
 };

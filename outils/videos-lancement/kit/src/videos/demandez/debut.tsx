@@ -90,7 +90,7 @@ const Ancien: React.FC<{ de: number }> = ({ de }) => { const t = useI(), vu = t 
 const DE = 1180;
 export const Cherche: React.FC = () => {
   const t = useI(), T0 = G.cherche, Z = G.crois; if (t < T0 || t >= Z) return null;
-  const A = T0 + 38, C = T0 + 80, s = (1 + 0.44 * entre(t, T0)) * fuit(t, Z), monde = -DE * (glisse(t, A) + glisse(t, C));
+  const A = T0 + 45, C = T0 + 95, s = (1 + 0.44 * entre(t, T0)) * fuit(t, Z), monde = -DE * (glisse(t, A) + glisse(t, C));
   const mot = (d: number) => ({ k: piste(t, [[d, 0.2], [d + 2, 0.34], [d + 3.5, 0.6], [d + 5, 0.85], [d + 7, 0.97], [d + 10, 1], [d + 14, 1]]), o: borne((t - d - 0.5) / 2) });
   const Ecran = ({ n, d, m, x = LE / 2, children }: { n: number; d: number; m: string; x?: number; children: React.ReactNode }) => <div style={{ position: "absolute", left: 640 + n * DE - LE / 2, top: 360 - HE / 2, width: LE, height: HE }}><i style={{ position: "absolute", inset: 0, borderRadius: 24, boxShadow: "0 0 0 1px rgba(60,40,25,.1), 0 2px 6px rgba(70,45,25,.05), 0 44px 90px -40px rgba(70,45,25,.36)" }} /><div style={{ position: "absolute", inset: 0, clipPath: "inset(0 round 24px)" }}>{children}<Aube de={d - 3} cx={26} cy={66} duree={10} /></div><Etiquette x={x} y={HE / 2 + 92} t={38} {...mot(d)}>{m}</Etiquette></div>;
   return <PlanI de={T0} a={Z}><Recul s={s}><div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, transform: `translateX(${monde}px)` }}>
