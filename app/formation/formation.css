@@ -277,6 +277,14 @@
   text-wrap: balance;
 }
 .charte .fo-commande--coin { position: absolute; right: 12px; bottom: 12px; }
+/* Au téléphone, l'image est trop petite pour porter le bouton : il couvrirait le
+   résultat du geste. Il passe dessous, en face du titre. */
+@media (max-width: 760px) {
+  .charte .fo-programme-lecteur .fo-ecran { overflow: visible; }
+  .charte .fo-programme-lecteur .fo-film { border-radius: 15px; }
+  .charte .fo-programme-lecteur .fo-commande--coin { top: calc(100% + 14px); right: 0; bottom: auto; }
+  .charte .fo-programme-lecteur > p { padding-right: 52px; }
+}
 
 .charte .fo-modules { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .charte .fo-modules > li {

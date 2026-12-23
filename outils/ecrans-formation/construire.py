@@ -29,7 +29,7 @@ def anneau(r, creux, pointes, n, trait):
     pts = " ".join(f"{q * math.cos(t):.1f},{q * math.sin(t):.1f}" for k in range(721)
                    for t in [k * math.pi / 360] for q in [r * (1 - creux + creux * math.cos(pointes * t))])
     return "".join(f'<polyline points="{pts}" transform="rotate({360 / pointes / n * i:.3f})" stroke-width="{trait}"/>' for i in range(n))
-OMEGA = '<stop offset="{}" stop-color="#1d0fbf"/><stop offset="{}" stop-color="#0a55ff"/><stop offset="{}" stop-color="#67caf2"/>'
+OMEGA = '<stop offset="{}" stop-color="#2d00f7"/><stop offset="{}" stop-color="#f4001d"/><stop offset="{}" stop-color="#f28900"/>'
 ROSACE = (f'<svg viewBox="-250 -250 500 500"><defs><radialGradient id="rg" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="246">{OMEGA.format(".22", ".62", "1")}</radialGradient></defs>'
           f'<g fill="none" stroke="url(#rg)">{anneau(246, .13, 18, 12, .5)}{anneau(186, .16, 14, 12, .5)}{anneau(126, .22, 10, 12, .5)}{anneau(70, .34, 8, 10, .5)}</g></svg>')
 def dent(r, creux, n): return " ".join(f"{(r + creux * math.cos(n * t)) * math.cos(t):.2f},{(r + creux * math.cos(n * t)) * math.sin(t):.2f}" for k in range(720) for t in [k * math.pi / 360])

@@ -1,0 +1,13 @@
+// rendre.mjs <composition> '<props>' <dossier> <S> [images de-a] : passe nette, repérage du mouvement, sous-images là où ça bouge, moyenne.
+import { createRequire } from "node:module"; const require = createRequire(import.meta.url);
+const { renderFrames, selectComposition, openBrowser } = require("@remotion/renderer"); import { spawnSync } from "node:child_process"; import fs from "node:fs"; import path from "node:path";
+const [, , id, props, dir, s, plage] = process.argv, inputProps = { ...JSON.parse(props), S: 1 }, build = path.resolve(process.env.BUILD ?? "build"), t0 = Date.now(), conc = +(process.env.CONC ?? 4);
+const browser = await openBrowser("chrome", {}); fs.mkdirSync(`${dir}/net`, { recursive: true });
+const passe = async (p, range, out) => { const composition = await selectComposition({ serveUrl: build, id, inputProps: p, puppeteerInstance: browser }); await renderFrames({ composition, serveUrl: build, inputProps: p, puppeteerInstance: browser, frameRange: range, outputDir: out, imageFormat: "jpeg", jpegQuality: 97, concurrency: conc, onStart: () => {}, onFrameUpdate: () => {}, muted: true, imageSequencePattern: "[frame].jpg" }); return composition; };
+const r = plage ? plage.split("-").map(Number) : null, c = await passe(inputProps, r, `${dir}/net`), N = c.durationInFrames; console.log("net", N, ((Date.now() - t0) / 1000).toFixed(0) + " s");
+const seg = JSON.parse(spawnSync("python3", ["outils/bouge.py", `${dir}/net`], { encoding: "utf8", maxBuffer: 1e8 }).stdout), tot = seg.reduce((n, [a, b]) => n + b - a + 1, 0); console.log("images qui bougent", tot, "segments", seg.length);
+/* VITE="de-a,de-a" (images) : les grands trajets de caméra prennent S2 sous-images, sinon on voit les copies. */
+const vite = (process.env.VITE ?? "").split(",").filter(Boolean).map((x) => x.split("-").map(Number)), S2 = +(process.env.S2 ?? 16), lots = [];
+for (const [a0, b0] of seg) for (let n = a0; n <= b0; n++) { const k = vite.some(([a, b]) => n >= a && n <= b) ? S2 : +s, d = lots.at(-1); if (d && d[2] === k && d[1] === n - 1 && n - d[0] < (k > 8 ? 30 : 60)) d[1] = n; else lots.push([n, n, k]); }
+for (const [a, b, S] of lots) { const d = `${dir}/flou`; fs.rmSync(d, { recursive: true, force: true }); fs.mkdirSync(d, { recursive: true }); await passe({ ...inputProps, S }, [a * S, b * S + S - 1], d); const q = spawnSync("python3", ["outils/moyenne.py", d, `${dir}/net`, a, b, S].map(String), { encoding: "utf8" }); if (q.status) { console.error(q.stderr); process.exit(1); } }
+fs.rmSync(`${dir}/flou`, { recursive: true, force: true }); await browser.close({ silent: true }); console.log("fini", ((Date.now() - t0) / 1000).toFixed(0) + " s"); process.exit(0);

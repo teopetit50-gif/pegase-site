@@ -28,17 +28,19 @@
    juste avec le code d'aujourd'hui (tout est validé) comme avec le seuil
    tranché le 13/12.
 
-   LE FILM DU HÉROS (22/12). 35 secondes de motion design, sans voix,
-   qui présente la formation : toutes ses phrases viennent de cette page.
-   Une version française, une anglaise. Son atelier (Remotion), son
-   prompt et ses masters sont dans « Omega - documents/2026-12-22 film
-   de la page Formation ». Si une phrase de la page change, elle change
+   LE FILM DU HÉROS (22/12, refait le 23/12 : « pas assez bien faites »).
+   Un seul long plan sans voix : toutes les vidéos sont posées dans un même
+   monde, la caméra y voyage, et rentre à la fin dans le paysage du début :
+   le film boucle. Ses phrases viennent de cette page. Une version
+   française, une anglaise. L'atelier (Remotion) est dans
+   outils/videos-formation : si une phrase de la page change, elle change
    aussi dans le film.
 
-   LES VIDÉOS PAR RÔLE. Chaque geste a son extrait muet de 4 secondes
+   LES VIDÉOS PAR RÔLE. Chaque geste a son extrait muet, en boucle
    (public/formation/gestes/<id>.mp4 et .jpg, en anglais dans gestes/en),
-   fabriqué par le même atelier que le film (gestes.mjs) avec des données
-   d'exemple. Le jour où une vidéo est tournée, remplacer le fichier du
+   fabriqué par le même atelier que le film avec des données d'exemple :
+   un écran par geste, la caméra s'approche, la main agit, le résultat
+   se lit. Le jour où une vidéo est tournée, remplacer le fichier du
    geste : rien d'autre ne change.
    ══════════════════════════════════════════════════════════════════════ */
 

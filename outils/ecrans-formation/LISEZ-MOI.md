@@ -125,6 +125,10 @@ Trois points à tenir avant de les publier :
 - **Le suivi par personne et l'attestation** restent à
   construire dans l'app : à voir avec Yacer.
 
+**Dixième passage (23/12)** : les dix images reprennent le ruban violet, rouge et
+orange du site d'aujourd'hui (`ruban.webp`, `vues/` et les couleurs de
+`formation.css` refaits). Rien d'autre n'a bougé.
+
 Tout est inventé : la société, ses clients, ses fournisseurs. Les personnes
 sont celles du tableau de bord de l'accueil : Alice Morel apprend, Paul Girard
 suit l'équipe. Aucune durée de vidéo n'est affichée, tant qu'aucune n'est
