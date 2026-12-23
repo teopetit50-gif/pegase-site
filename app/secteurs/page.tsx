@@ -247,7 +247,7 @@ export default function SecteursPage() {
                 <Scene trame className="sc-methode__scene">
                   <div className="sc-capture">
                     <Image
-                      src="/apercus-secteurs/btp-essentiel.png"
+                      src="/apercus-secteurs/btp-essentiel-omega.png"
                       alt="Omega&nbsp;: l'essentiel d'un chantier — résumé de la semaine, bons de livraison reçus, rendez-vous à venir, planning et activité de l'équipe."
                       width={1748}
                       height={1068}
