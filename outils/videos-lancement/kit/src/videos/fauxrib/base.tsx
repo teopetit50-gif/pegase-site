@@ -39,14 +39,14 @@ export const Grand: React.FC<{ x: number; y: number; c: number; de: number; a?: 
 /* ── Le cadre ── */
 export type Bande = { y: number; h: number; xs: [number, number][] };
 /** Quatre tirets, quatre poignées ; les deux lignes hautes et basses filent, très pâles, jusqu'aux bords de l'image. */
-export const Cadre: React.FC<{ b: Bande; o?: number; vif?: number; file?: number }> = ({ b, o = 1, vif = 0, file = 1 }) => {
+export const Cadre: React.FC<{ b: Bande; o?: number; vif?: number; file?: number; blanc?: number }> = ({ b, o = 1, vif = 0, file = 1, blanc = 0 }) => {
   if (o <= 0) return null;
-  const c = mele(NOIR, O, vif), { y, h } = b, xs = b.xs.filter(([p, q]) => q - p > 5), Y = [y, y + h];
+  const c = blanc > 0 ? mele(O, "#ffffff", blanc) : mele(NOIR, O, vif), { y, h } = b, xs = b.xs.filter(([p, q]) => q - p > 5), Y = [y, y + h];
   const demi = (x1: number, y1: number, x2: number, y2: number, k: string) => { const mx = (x1 + x2) / 2, my = (y1 + y2) / 2; return <path key={k} d={`M${x1} ${y1}L${mx} ${my}M${x2} ${y2}L${mx} ${my}`} fill="none" stroke={c} strokeWidth={1.9} strokeDasharray="7.5 5.5" />; };
   return <svg width={1280} height={720} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", opacity: o }}>
     {file > 0 && Y.map((v, k) => { const bords = [-10, ...xs.flat(), 1290]; return xs.length ? Array.from({ length: xs.length + 1 }, (_, j) => <path key={`${k}${j}`} d={`M${bords[2 * j]} ${v}L${bords[2 * j + 1]} ${v}`} stroke={c} strokeOpacity={0.3 * file} strokeWidth={1.3} strokeDasharray="7.5 5.5" fill="none" />) : null; })}
     {xs.map(([p, q], k) => <g key={k}>{demi(p, Y[0], q, Y[0], "h")}{demi(p, Y[1], q, Y[1], "b")}{demi(p, Y[0], p, Y[1], "g")}{demi(q, Y[0], q, Y[1], "d")}
-      {[[p, Y[0]], [q, Y[0]], [p, Y[1]], [q, Y[1]]].map(([X, W], j) => <rect key={j} x={X - 4.2} y={W - 4.2} width={8.4} height={8.4} rx={1.8} fill="#fff" stroke={c} strokeWidth={1.9} />)}</g>)}
+      {[[p, Y[0]], [q, Y[0]], [p, Y[1]], [q, Y[1]]].map(([X, W], j) => <rect key={j} x={X - 4.2} y={W - 4.2} width={8.4} height={8.4} rx={1.8} fill={blanc > 0.5 ? O : "#fff"} stroke={c} strokeWidth={1.9} />)}</g>)}
   </svg>;
 };
 /** Le trajet du cadre : une suite de repos, et la durée du passage qui mène à chacun. */
@@ -77,9 +77,9 @@ export const caseDe = (x: number, y: number, k: number): Case => ({ x: x + 36 * 
 /** Un endroit du papier, en coordonnées de la scène : [x0, y0, x1, y1] dans le papier. */
 export const lieu = (v: { x: number; y: number; k: number }, [a, b, c, d]: number[]) => ({ x: [v.x + a * v.k, v.x + c * v.k] as [number, number], y: v.y + b * v.k, h: (d - b) * v.k });
 export const LOGO = [27, 23, 262, 93], DATE = [258, 122, 434, 180], MONTANT = [151, 367, 433, 447], RIB = [27, 496, 433, 570];
-const Signe: React.FC<{ i: LucideIcon; x: number; y: number; c: number }> = ({ i: I, x, y, c }) => <span style={{ position: "absolute", left: x, top: y, width: c, height: c, borderRadius: c * 0.27, background: NOIR, display: "grid", placeItems: "center" }}><I size={c * 0.6} strokeWidth={1.9} color="#fff" /></span>;
+export const Signe: React.FC<{ i: LucideIcon; x: number; y: number; c: number }> = ({ i: I, x, y, c }) => <span style={{ position: "absolute", left: x, top: y, width: c, height: c, borderRadius: c * 0.27, background: NOIR, display: "grid", placeItems: "center" }}><I size={c * 0.6} strokeWidth={1.9} color="#fff" /></span>;
 export const FOURNISSEURS: Record<string, [LucideIcon, string, number]> = { "SCI des Quais": [Building2, "Loyer", 7], "Papeteries Dumas": [Paperclip, "Fournitures", 7], "Loca Pro": [CarFront, "Location de véhicules", 15], "Axelia": [ShieldCheck, "Assurance", 20], "Net Service": [Sparkle, "Entretien", 31] };
-const Filet: React.FC<{ y: number; c?: string }> = ({ y, c = "#e9e6e2" }) => <i style={{ position: "absolute", left: 36, top: y, width: 388, height: 1, background: c }} />;
+export const Filet: React.FC<{ y: number; c?: string }> = ({ y, c = "#e9e6e2" }) => <i style={{ position: "absolute", left: 36, top: y, width: 388, height: 1, background: c }} />;
 /** Une facture. Des autres fournisseurs, on ne voit jamais que l'en-tête. Le RIB est dessiné à part (`rib={false}`) quand il doit sortir du papier. */
 export const Papier: React.FC<{ de?: string; fin?: string; orange?: number; rib?: boolean }> = ({ de = "Loca Pro", fin = VRAI, orange = 0, rib = true }) => { const [I, sous, jour] = FOURNISSEURS[de]; return (
   <div style={{ position: "absolute", inset: 0, borderRadius: 13, background: "#fff", boxShadow: "0 0 0 1px rgba(40,30,20,.11)" }}>
