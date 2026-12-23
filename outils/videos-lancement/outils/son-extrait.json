@@ -1,0 +1,21 @@
+{"duree": 14.6, "ips": 30, "bpm": 144, "graine": 7, "fondu_fin": 1.1,
+ "accords": [["B1", "B2", "F#3", "A3", "D4"], ["G1", "B2", "D3", "F#3", "A3"], ["D2", "A2", "F#3", "A3", "E4"], ["A1", "A2", "E3", "B3", "C#4"]],
+ "sections": [
+  {"de": 0, "a": 1.67, "nappe": 0.6, "arpege": 0, "basse": 0, "batterie": 0},
+  {"de": 1.67, "a": 3.33, "nappe": 0.85, "arpege": 0.35, "basse": 0.5, "batterie": 0},
+  {"de": 3.33, "a": 6.27, "nappe": 0.75, "arpege": 0.6, "basse": 0.9, "batterie": 0.6},
+  {"de": 6.27, "a": 8.13, "nappe": 0.75, "arpege": 0.65, "basse": 0.9, "batterie": 0.65},
+  {"de": 8.13, "a": 9.9, "nappe": 0.8, "arpege": 0.35, "basse": 0.35, "batterie": 0},
+  {"de": 9.9, "a": 11.77, "nappe": 0.75, "arpege": 0.65, "basse": 0.9, "batterie": 0.65},
+  {"de": 11.77, "a": 12.6, "nappe": 0.7, "arpege": 0.2, "basse": 0.1, "batterie": 0},
+  {"de": 12.6, "a": 14.6, "nappe": 0.9, "arpege": 0.55, "basse": 0.7, "batterie": 0.35}],
+ "evenements": [
+  {"img": 50, "type": "montee", "vol": 0.8}, {"img": 50, "type": "impact", "vol": 0.9},
+  {"img": 70, "type": "frappe", "n": 5, "pas": 2.1, "vol": 0.6},
+  {"img": 100, "type": "souffle", "d": 0.5, "vol": 0.9}, {"img": 100, "type": "impact", "vol": 0.4}, {"img": 101, "type": "rouleau", "n": 10, "d": 0.5, "vol": 0.35}, {"img": 112, "type": "pop", "vol": 0.4},
+  {"img": 141, "type": "souffle", "d": 0.5, "vol": 0.9}, {"img": 151, "type": "pop", "vol": 0.25},
+  {"img": 188, "type": "souffle", "d": 0.5, "vol": 0.9}, {"img": 218, "type": "souffle", "d": 0.4, "vol": 0.45},
+  {"img": 243, "type": "souffle", "d": 0.45, "vol": 0.8}, {"img": 268, "type": "pop", "vol": 0.4}, {"img": 270, "type": "frappe", "n": 5, "pas": 1.25, "vol": 0.5},
+  {"img": 297, "type": "souffle", "d": 0.5, "vol": 0.95}, {"img": 316, "type": "clic", "vol": 0.6}, {"img": 322, "type": "souffle", "d": 0.4, "vol": 0.5}, {"img": 328, "type": "clic", "vol": 0.6}, {"img": 329, "type": "cloche", "vol": 0.4},
+  {"img": 352, "type": "souffle", "d": 0.4, "vol": 0.6}, {"img": 357, "type": "pop", "vol": 0.25}, {"img": 362, "type": "pop", "vol": 0.25}, {"img": 366, "type": "pop", "vol": 0.25},
+  {"img": 378, "type": "souffle", "d": 0.45, "vol": 0.8}, {"img": 378, "type": "impact", "vol": 0.7}, {"img": 379, "type": "rouleau", "n": 10, "d": 0.5, "vol": 0.3}, {"img": 394, "type": "cloche", "vol": 0.4}]}
