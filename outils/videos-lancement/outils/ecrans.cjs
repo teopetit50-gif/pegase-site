@@ -2,7 +2,7 @@
    Ce script ouvre la page d'accueil servie en local, ne garde que ses fenêtres, y pose les textes de l'histoire,
    et en fait des images très nettes, fond transparent, avec la place de chaque morceau.
 
-   node ecrans.cjs http://localhost:3977 ../kit/public/ecrans [fiche facture groupe demande rdv suivi paiements tresorerie]
+   node ecrans.cjs http://localhost:3977 ../kit/public/ecrans [fiche facture groupe demande rdv essai suivi paiements tresorerie]
 
    Le site : un second dossier de travail, où rien n'est modifié.
      git worktree add --detach <dossier> origin/main ; cd <dossier> ; npm ci      (attendre la fin avant la suite)
@@ -33,6 +33,21 @@ const morceau = async (p, nom, sel, cadre) => { await p.waitForTimeout(250); con
 const pose = (p, L) => p.evaluate((liste) => { for (const [s, k, t] of liste) { const e = document.querySelectorAll(s)[k]; if (!e) throw new Error(s + " " + k); const n = [...e.childNodes].filter((x) => x.nodeType === 3 && x.textContent.trim()); if (n.length) { n[0].textContent = t; n.slice(1).forEach((x) => x.remove()); } else e.textContent = t; } }, L);
 const cache = (p, sel, oui = true) => p.evaluate(([s, o]) => document.querySelectorAll(s).forEach((e) => { for (const x of [e, ...e.querySelectorAll("*")]) x.style.visibility = o ? "hidden" : ""; }), [sel, oui]);
 const SCI = (p) => p.evaluate(() => { [...document.querySelectorAll(".sb-sidebar .sb-nav span")].filter((e) => e.textContent === "Jura Services").forEach((e) => { e.textContent = "SCI des Quais"; }); });
+
+/** La fenêtre « Demande client » de l'accueil, avec Anne-Marie Roux et trois agendas ; `note` écrit la demande ou la réponse, `ligne` remplit un agenda. */
+const rendezVous = async (nav) => {
+  const p = await ouvre(nav, 3), A = "#ec"; await p.evaluate(() => { [...document.querySelectorAll(".platform-app")].find((e) => e.textContent.includes("Demande client")).id = "ec"; });
+  await p.evaluate(() => { const e = document.querySelector("#ec"), q = e.querySelector(".platform-requester"); q.querySelector("img").src = "/accueil-sx/avatar-ar.svg"; q.lastElementChild.textContent = "Anne-Marie Roux";
+    const R = [...e.querySelectorAll(".platform-calendar-row")]; R[1].remove(); const maya = R[2], libre = maya.children[1]; maya.querySelector(".platform-leave-span").replaceWith(libre.cloneNode(true), libre.cloneNode(true), libre.cloneNode(true)); });
+  const note = (label, lignes, tags) => p.evaluate(([l, L, G]) => { const e = document.querySelector("#ec"), b = e.querySelector(".platform-agent-label"); [...b.childNodes].filter((x) => x.nodeType === 3).forEach((x) => x.remove()); b.append(" " + l); e.querySelector(".platform-leave-note p").innerHTML = L.join("<br>"); [...e.querySelectorAll(".platform-tags .platform-status")].forEach((s, k) => { s.lastChild.textContent = G[k]; }); }, [label, lignes, tags]);
+  /** Les états d'une ligne : [nom, les cinq jours] ; null = pas encore vérifié. */
+  const ligne = (k, jours) => p.evaluate(([i, J]) => { const r = document.querySelectorAll("#ec .platform-calendar-row")[i]; J.forEach((j, n) => { const c = r.children[n + 1], a = c.querySelector(".platform-available"); const d = a.querySelector("i"); a.style.visibility = d.style.visibility = j ? "" : "hidden"; if (j) { a.lastChild.textContent = j; Object.assign(d.style, j === "Libre" ? { background: "", boxShadow: "" } : { background: "#b9bcc1", boxShadow: "0 0 0 2px #f0f1f3" }); a.style.color = j === "Libre" ? "" : "#9a9da3"; } }); }, [k, jours]);
+  return { p, A, note, ligne };
+};
+const JOURS = [["Pris", "Pris", "Libre", "Pris", "Libre"], ["Libre", "Pris", "Pris", "Libre", "Pris"], ["En congé", "En congé", "En congé", "En congé", "En congé"]];
+const POSE_RDV = (p) => p.evaluate(() => { const r = document.querySelectorAll("#ec .platform-calendar-row")[1], c = r.children[1], s = document.createElement("span"); s.className = "platform-leave-span"; s.style.gridColumn = "span 1"; s.innerHTML = '<span class="platform-leave-bar">Rendez-vous à 10\u00a0h</span>'; c.replaceWith(s); });
+/** Une photo pour un très gros plan : `n` points par pixel, au lieu de 3. */
+const loupe = async (p, nom, sel, cadre, n = 12) => { await p.waitForTimeout(250); const b = await p.evaluate(([q, c]) => { const a = document.querySelector(q).getBoundingClientRect(), f = document.querySelector(c).getBoundingClientRect(), x = Math.floor(a.x + 1e-3), y = Math.floor(a.y + 1e-3); return { x, y, width: Math.ceil(a.right - 1e-3) - x, height: Math.ceil(a.bottom - 1e-3) - y, fx: f.x, fy: f.y, dy: scrollY }; }, [sel, cadre]); const c = await p.context().newCDPSession(p); await c.send("Emulation.setDefaultBackgroundColorOverride", { color: { r: 0, g: 0, b: 0, a: 0 } }); const r = await c.send("Page.captureScreenshot", { format: "png", captureBeyondViewport: true, clip: { x: b.x, y: b.y + b.dy, width: b.width, height: b.height, scale: n } }); fs.writeFileSync(path.join(SORTIE, nom + ".png"), Buffer.from(r.data, "base64")); await c.send("Emulation.setDefaultBackgroundColorOverride", {}); boites[nom] = { x: Math.round(b.x - b.fx), y: Math.round(b.y - b.fy), l: b.width, h: b.height }; };
 
 const FAIT = {
   /** La fiche du client, et sa colonne « Activité » ligne à ligne. */
@@ -80,25 +95,31 @@ const FAIT = {
   },
   /** Film 3 : la même « Demande client », avec un rendez-vous à trouver. rdv-0 la fenêtre et la demande ; puis des morceaux : rdv-j1 à j3 un agenda de plus vérifié, rdv-j4 le rendez-vous posé, rdv-reponse la réponse rédigée, rdv-envoyee le bouton après le clic. */
   async rdv(nav) {
-    const p = await ouvre(nav, 3), A = "#ec"; await p.evaluate(() => { [...document.querySelectorAll(".platform-app")].find((e) => e.textContent.includes("Demande client")).id = "ec"; });
-    await p.evaluate(() => { const e = document.querySelector("#ec"), q = e.querySelector(".platform-requester"); q.querySelector("img").src = "/accueil-sx/avatar-ar.svg"; q.lastElementChild.textContent = "Anne-Marie Roux";
-      const R = [...e.querySelectorAll(".platform-calendar-row")]; R[1].remove(); const maya = R[2], libre = maya.children[1]; maya.querySelector(".platform-leave-span").replaceWith(libre.cloneNode(true), libre.cloneNode(true), libre.cloneNode(true)); });
-    const note = (label, lignes, tags) => p.evaluate(([l, L, G]) => { const e = document.querySelector("#ec"), b = e.querySelector(".platform-agent-label"); [...b.childNodes].filter((x) => x.nodeType === 3).forEach((x) => x.remove()); b.append(" " + l); e.querySelector(".platform-leave-note p").innerHTML = L.join("<br>"); [...e.querySelectorAll(".platform-tags .platform-status")].forEach((s, k) => { s.lastChild.textContent = G[k]; }); }, [label, lignes, tags]);
-    /** Les états d'une ligne : [nom, les cinq jours] ; null = pas encore vérifié. */
-    const ligne = (k, jours) => p.evaluate(([i, J]) => { const r = document.querySelectorAll("#ec .platform-calendar-row")[i]; J.forEach((j, n) => { const c = r.children[n + 1], a = c.querySelector(".platform-available"); const d = a.querySelector("i"); a.style.visibility = d.style.visibility = j ? "" : "hidden"; if (j) { a.lastChild.textContent = j; Object.assign(d.style, j === "Libre" ? { background: "", boxShadow: "" } : { background: "#b9bcc1", boxShadow: "0 0 0 2px #f0f1f3" }); a.style.color = j === "Libre" ? "" : "#9a9da3"; } }); }, [k, jours]);
+    const { p, A, note, ligne } = await rendezVous(nav);
     const VIDE = [null, null, null, null, null]; for (let k = 0; k < 3; k++) await ligne(k, VIDE);
     await note("Demande reçue à 9 h 04", ["Bonjour,", "Pouvez-vous passer la semaine prochaine", "pour prendre les mesures de la salle de réunion\u00a0?", "Anne-Marie Roux"], ["Roux Conseil", "Rendez-vous"]);
     await p.addStyleTag({ content: "#ec .platform-leave-summary{height:191px!important} #ec .platform-calendar,#ec .platform-actions{background:#fff} #ec .platform-actions{border-radius:0 0 11px 11px}" });
     await isole(p, A); await cale(p, A); await p.waitForTimeout(600); await prend(p, "rdv-0", A);
-    const J = [["Pris", "Pris", "Libre", "Pris", "Libre"], ["Libre", "Pris", "Pris", "Libre", "Pris"], ["En congé", "En congé", "En congé", "En congé", "En congé"]];
+    const J = JOURS;
     for (let k = 0; k < 3; k++) { await ligne(k, J[k]); await morceau(p, "rdv-j" + (k + 1), "#ec .platform-calendar", A); }
-    await p.evaluate(() => { const r = document.querySelectorAll("#ec .platform-calendar-row")[1], c = r.children[1], s = document.createElement("span"); s.className = "platform-leave-span"; s.style.gridColumn = "span 1"; s.innerHTML = '<span class="platform-leave-bar">Rendez-vous à 10\u00a0h</span>'; c.replaceWith(s); });
+    await POSE_RDV(p);
     await morceau(p, "rdv-j4", "#ec .platform-calendar", A);
     await note("Réponse rédigée", ["Bonjour Madame Roux,", "Maya Martin peut passer lundi 23 novembre à 10\u00a0h", "pour prendre les mesures de la salle de réunion.", "Alice Morel"], ["Agendas vérifiés", "Fiche retrouvée"]);
     await morceau(p, "rdv-reponse", "#ec .platform-leave-summary", A);
     for (const [n, s] of [["note", ".platform-leave-note"], ["bouton", ".platform-approve"], ["bande", ".platform-leave-summary"], ["agenda", ".platform-calendar"], ["lundi", ".platform-leave-span"]]) boites["rdv-" + n] = await p.evaluate((q) => { const a = document.querySelector("#ec " + q).getBoundingClientRect(), b = document.querySelector("#ec").getBoundingClientRect(); return { x: a.x - b.x, y: a.y - b.y, l: a.width, h: a.height }; }, s);
     await p.evaluate(() => { const b = document.querySelector("#ec .platform-approve"); Object.assign(b.style, { width: b.getBoundingClientRect().width + "px", whiteSpace: "nowrap" }); b.lastChild.textContent = "Réponse envoyée"; });
     await morceau(p, "rdv-envoyee", "#ec .platform-approve", A);
+  },
+  /** Film 3, « Votre équipe est prête » : la même fenêtre pendant l'entraînement de Rémi. La mention « Envois fermés : rien ne part. » est celle de /formation. La mention et le bouton sont pris de très près. */
+  async essai(nav) {
+    const { p, A, note, ligne } = await rendezVous(nav); for (let k = 0; k < 3; k++) await ligne(k, JOURS[k]); await POSE_RDV(p);
+    await note("Réponse rédigée", ["Bonjour Madame Roux,", "Maya Martin peut passer lundi 23 novembre à 10\u00a0h", "pour prendre les mesures de la salle de réunion.", "Rémi Lambert"], ["Agendas vérifiés", "Fiche retrouvée"]);
+    await p.addStyleTag({ content: "#ec .platform-leave-summary{height:191px!important} #ec .platform-calendar,#ec .platform-actions{background:#fff} #ec .platform-actions{border-radius:0 0 11px 11px} #ec .essai{margin-left:auto;margin-right:16px;font-size:13px;color:#6f7277;white-space:nowrap}" });
+    await p.evaluate(() => { const b = document.querySelector("#ec .platform-approve"), m = document.createElement("span"); m.className = "essai"; m.textContent = "Envois fermés\u00a0: rien ne part."; b.before(m); b.style.width = b.getBoundingClientRect().width + "px"; b.style.whiteSpace = "nowrap"; });
+    await isole(p, A); await cale(p, A); await p.waitForTimeout(600); await prend(p, "essai", A);
+    const dit = (t) => p.evaluate((x) => { document.querySelector("#ec .platform-approve").lastChild.textContent = x; }, t), B = "#ec .platform-approve";
+    await loupe(p, "essai-mention", "#ec .essai", A); await loupe(p, "essai-bouton", B, A);
+    await dit("Réponse validée"); await loupe(p, "essai-validee", B, A); await dit("Réponse envoyée"); await loupe(p, "essai-envoyee", B, A);
   },
   /** Film 3 : la fiche du client, avec la suite du rendez-vous dans « Activité ». */
   async suivi(nav) {
@@ -116,5 +137,5 @@ const FAIT = {
   fs.mkdirSync(SORTIE, { recursive: true }); const nav = await chromium.launch(), L = VEUT.length ? VEUT : Object.keys(FAIT), t0 = Date.now(); let rate = 0;
   await Promise.all([0, 1, 2].map(async (k) => { for (let i = k; i < L.length; i += 3) { try { await FAIT[L[i]](nav); console.log(L[i], "fait", Date.now() - t0); } catch (e) { rate++; console.log(L[i], "RATÉ", String(e).slice(0, 400)); } } }));
   // La facture change d'état sur place : sans perte, pour que rien d'autre ne bouge d'un niveau.
-  await nav.close(); if (!process.env.PNG) execFileSync("python3", ["-c", "import sys,glob,os\nfrom PIL import Image\nfor f in glob.glob(sys.argv[1]+'/*.png'):\n  Image.open(f).save(f[:-4]+'.webp',method=4,**(dict(lossless=True,quality=60) if 'facture' in f or 'rdv-' in f else dict(quality=93))); os.remove(f)", SORTIE]); const f = path.join(SORTIE, "boites.json"), avant = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {}; fs.writeFileSync(f, JSON.stringify({ ...avant, ...boites }, null, 1)); process.exit(rate ? 1 : 0);
+  await nav.close(); if (!process.env.PNG) execFileSync("python3", ["-c", "import sys,glob,os\nfrom PIL import Image\nfor f in glob.glob(sys.argv[1]+'/*.png'):\n  Image.open(f).save(f[:-4]+'.webp',method=4,**(dict(lossless=True,quality=60) if 'facture' in f or 'rdv-' in f or 'essai-' in f else dict(quality=93))); os.remove(f)", SORTIE]); const f = path.join(SORTIE, "boites.json"), avant = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {}; fs.writeFileSync(f, JSON.stringify({ ...avant, ...boites }, null, 1)); process.exit(rate ? 1 : 0);
 })();
