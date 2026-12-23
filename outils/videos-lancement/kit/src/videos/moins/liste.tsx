@@ -1,5 +1,6 @@
 import { Check } from "lucide-react";
 import React from "react";
+import { Ombre } from "../../kit/ombre";
 import { borne, ENCRE, O, T } from "../extrait/base";
 import { PLEIN } from "../film/debut";
 import { mele } from "../film/pieces";
@@ -39,7 +40,7 @@ const Rang: React.FC<{ y: number; l: Ligne; k: number; o?: number; dy?: number; 
 export const Liste: React.FC<{ f: Feuille; cx: number; cy: number; s: number; ouvre?: (k: number) => number; vu?: (k: number) => number; barre?: (k: number) => number; coche?: (k: number) => number; corps?: number; o?: number; titre?: number }> = ({ f, cx, cy, s, ouvre = () => 1, vu = () => 1, barre = () => 0, coche = () => 0, corps = 1, o = 1, titre = 1 }) => {
   const E = f.lignes.map((_, k) => ouvre(k)), n = E.reduce((a, b) => a + b, 0), h = haut(n), faites = f.lignes.filter((_, k) => coche(k) > 0.3 || E[k] < 0.5).length, reste = 6 - faites; let y = TETE;
   return o <= 0 ? null : <div style={{ position: "absolute", left: 0, top: 0, width: LARGE, height: h, transformOrigin: "0 0", transform: `translate(${cx - (LARGE * s) / 2}px,${cy - (h * s) / 2}px) scale(${s})`, opacity: o }}>
-    <i style={{ position: "absolute", inset: 0, borderRadius: 20, background: "#fff", opacity: corps, boxShadow: "0 0 0 1px rgba(60,40,25,.09), 0 2px 6px rgba(70,45,25,.05), 0 40px 84px -40px rgba(70,45,25,.36)" }} />
+    <div style={{ position: "absolute", inset: 0, opacity: corps }}><Ombre l={LARGE} h={h} dy={40} flou={84} retrait={40} c="70,45,25" o={0.36} /><i style={{ position: "absolute", inset: 0, borderRadius: 20, background: "#fff", boxShadow: "0 0 0 1px rgba(60,40,25,.09), 0 2px 6px rgba(70,45,25,.05)" }} /></div>
     <div style={{ opacity: corps }}><i style={{ position: "absolute", left: 0, top: TETE - 8, width: LARGE, height: 1, background: "#ece6df" }} /><T x={30} y={56} t={16} c="#85807a" e={-0.01}>{f.soc}</T><T x={LARGE - 30} y={31} t={16} c="#85807a" a="d" e={-0.01}>23 novembre</T><T x={LARGE - 30} y={56} t={16} g={600} c="#e0682a" a="d" e={-0.01}>{`${reste} à faire`}</T></div>
     <T x={30} y={29} t={26} g={600} e={-0.04} style={{ opacity: titre }}>Lundi matin</T>
     {f.lignes.map((l, k) => { const ici = y; y += E[k] * RANG; return <Rang key={k} y={ici} l={l} k={k} o={Math.min(vu(k), corps)} dy={(1 - vu(k)) * -10} barre={barre(k)} coche={coche(k)} />; })}
