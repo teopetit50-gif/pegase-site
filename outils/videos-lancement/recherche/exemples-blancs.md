@@ -545,12 +545,12 @@ C'est la vraie page d'accès d'un logiciel, et presque rien d'autre.
 | 0 à 2,5 | Une phrase seule, en gras, deux lignes. |
 | 2,6 à 3,4 | Coupe nette. Une fenêtre presque vide, x 12 à 88 % : un titre, un champ, un bouton noir. Immobile 0,8 s. |
 | 3,4 à 4,1 | Le curseur arrive sur le bouton et clique. |
-| 4,6 | La grande fenêtre laisse la place à une petite, **au centre**, x 20 à 80 %, y 17 à 83 %. Elle n'en bougera plus. |
+| 4,6 | La grande fenêtre laisse la place à une petite, **au centre**, x 20 à 80 %, y 17 à 83 %. Elle reste au centre jusqu'à la fin. |
 | 5,2 à 6,9 | Une liste s'ouvre : pour combien de temps, 7, 30, 60 ou 90 jours. Immobile. |
 | 7,2 à 10,3 | Un nom se tape dans le champ, s'efface, un autre se tape. Seul le texte change. |
 | 11,6 à 12,5 | Le curseur revient sur le bouton. Clic. |
 | 13,0 à 13,9 | **Le bouton passe du noir au gris**, avec un petit rond qui tourne. Rien d'autre ne bouge pendant 0,9 s. |
-| 14,1 | La même petite fenêtre, au même endroit, avec un autre contenu : le secret, dans un cadre gris, dont **la fin est floutée**. |
+| 14,1 | La même petite fenêtre, toujours au centre, un peu moins large (x 25 à 75 %), avec un autre contenu : le secret, dans un cadre gris, dont **la fin est floutée**. |
 
 **Ce que ça apprend** : une seule petite fenêtre, au même endroit, et c'est son contenu
 qui raconte. Et l'attente se joue sur **un bouton** : noir, on peut ; gris, on ne peut plus.
