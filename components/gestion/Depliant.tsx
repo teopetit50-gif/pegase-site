@@ -79,7 +79,7 @@ export default function Depliant({ entete, volets }: { entete: ReactNode; volets
             aria-hidden="true"
           />
           <div className="col-start-1 row-start-1 grid p-0 sm:p-6">
-            <div className="relative grid grid-cols-[minmax(0,1fr)] place-items-center overflow-hidden rounded-[18px] border border-stone-200 bg-stone-100/70 p-2 shadow-inner sm:p-6">
+            <div className="relative grid grid-cols-[minmax(0,1fr)] place-items-center overflow-hidden rounded-[18px] border border-[var(--omega-bleu-bord)] p-2 [background:var(--omega-lueur)] sm:p-6">
               {volets.map((v, i) => (
                 <div
                   key={v.id}

@@ -97,7 +97,7 @@ function Bulle({ children, texte, className }: { children: React.ReactNode; text
 }
 
 function Conseille() {
-  return <span className="rounded-md border border-blue-200 bg-blue-50 px-2 py-0.5 text-blue-600 text-xs">{FORMULES.conseille}</span>;
+  return <span className="text-neutral-500 text-sm">{FORMULES.conseille}</span>;
 }
 
 function Prix() {

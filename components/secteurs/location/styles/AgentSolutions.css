@@ -43,7 +43,7 @@
 .p-location .AgentSolutions_panel:last-child{border-bottom:0}
 .p-location .AgentSolutions_panel[data-in-view=false] *,.p-location .AgentSolutions_panel[data-in-view=false] :after,.p-location .AgentSolutions_panel[data-in-view=false] :before{animation-play-state:paused!important}
 .p-location .AgentSolutions_panelCopy{display:grid;gap:.65rem;align-content:start;justify-items:start;padding:clamp(1rem,1.8vw,1.4rem) clamp(1rem,2vw,1.5rem) clamp(.7rem,1.3vw,1rem)}
-.p-location .AgentSolutions_panelKicker{margin:0;display:inline-flex;align-items:center;min-height:1.35rem;border:1px solid #dbe4ff;border-radius:var(--folk-radius-xs);padding:0 .45rem;background:#eef2ff;color:#3730a3;font-family:var(--font-body);font-size:.68rem;font-weight:500;letter-spacing:-.01em;text-transform:none}
+.p-location .AgentSolutions_panelKicker{margin:0;display:inline-flex;align-items:center;min-height:1.35rem;color:var(--muted,#6b6f76);font-family:var(--font-body);font-size:.68rem;font-weight:500;letter-spacing:-.01em;text-transform:none}
 .p-location .AgentSolutions_panelMeta{display:flex;width:100%;max-width:64rem;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:.75rem 1.5rem}
 .p-location .AgentSolutions_panelMeta .AgentSolutions_panelHeadline{flex:1 1 auto;min-width:0;max-width:none;font-size:clamp(1.05rem,1.35vw,1.28rem)}
 .p-location .AgentSolutions_panelMeta .AgentSolutions_panelLink{flex:0 0 auto;margin-top:0}

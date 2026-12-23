@@ -47,12 +47,14 @@ import LienLangue from "@/components/LienLangue";
    « ERX » ajouté le 12/12 pour que la page /erx se trouve depuis partout ;
    le 20/12, « Agents » (qui menait à /offres#catalogue) devient
    « Il analyse », sa propre page (Teo : « on ne vend pas des agents ») ;
-   le 21/12, « Formation » (/formation) entre « Il analyse » et « Métiers » */
+   le 21/12, « Formation » (/formation) entre « Il analyse » et « Métiers » ;
+   le 22/12, « Cybersécurité » (/cybersecurite) après « Formation » (Teo) */
 const LIENS_BARRE: [string, string][] = [
   ["ERX", "/en/erx"],
   ["Software", "/en/offres"],
   ["It analyzes", "/il-analyse"],
   ["Training", "/en/formation"],
+  ["Cybersecurity", "/en/cybersecurite"],
   ["Industries", "/metiers"],
   ["Pricing", "/en/tarifs"],
 ];

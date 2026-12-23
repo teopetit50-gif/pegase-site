@@ -21,11 +21,7 @@
 
 export function PointVivant({ libelle = "en direct" }: { libelle?: string }) {
   return (
-    <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[#5f5f5f]">
-      <span className="relative inline-flex h-1.5 w-1.5">
-        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#171717]/45 opacity-60 motion-reduce:hidden" />
-        <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#171717]/75" />
-      </span>
+    <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#5f5f5f]">
       {libelle}
     </span>
   );
@@ -41,7 +37,7 @@ export function JaugeScan({
 }) {
   return (
     <div className={`relative h-1.5 w-full overflow-hidden rounded-full bg-[#171717]/[0.07] ${className}`}>
-      <div className="h-full rounded-full bg-[#171717]/85" style={{ width: `${valeur}%` }} />
+      <div className="h-full rounded-full bg-[var(--omega-bleu)]" style={{ width: `${valeur}%` }} />
       <span
         aria-hidden="true"
         /* 11/09 — LA LUEUR RESTE CLAIRE, contre l'instinct. Elle balaie

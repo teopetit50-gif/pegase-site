@@ -9,8 +9,8 @@ import EnTeteSection from "@/components/charte/EnTeteSection";
 import Appel from "@/components/charte/Appel";
 import Bouton from "@/components/charte/Bouton";
 import { Scene } from "@/components/charte/Cartes";
-import { Frise, Partage, Raisons } from "@/components/en/formation/Sections";
-import { Film, VideosParRole } from "@/components/en/formation/Videos";
+import { PremierReflexe, Raisons, SixEtapes } from "@/components/en/formation/Sections";
+import { Film, Programme } from "@/components/en/formation/Videos";
 import { APPEL, CHEMIN, ETAPES, HEROS, META, NOM, POURQUOI, REFLEXE, RESERVER, VIDEOS } from "@/components/en/formation/textes";
 import "@/app/formation/formation.css";
 
@@ -72,22 +72,20 @@ export default function PageFormation() {
 
           <Section>
             <EnTeteSection pastille={REFLEXE.pastille} titre={REFLEXE.titre} suite={REFLEXE.suite} chapo={REFLEXE.chapo} />
-            <Partage />
+            <PremierReflexe />
           </Section>
 
           <Section>
             <EnTeteSection pastille={VIDEOS.pastille} titre={VIDEOS.titre} chapo={VIDEOS.chapo} />
-            <div className="ch-contenu">
-              <VideosParRole />
-            </div>
+            <Programme />
           </Section>
 
           <Section>
             <EnTeteSection pastille={ETAPES.pastille} titre={ETAPES.titre} chapo={ETAPES.chapo} />
-            <Frise />
+            <SixEtapes />
           </Section>
 
-          <Section blocClassName="ch-bloc--nuit">
+          <Section>
             <EnTeteSection pastille={POURQUOI.pastille} titre={POURQUOI.titre} />
             <Raisons />
           </Section>

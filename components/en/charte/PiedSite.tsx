@@ -204,6 +204,11 @@ export default function PiedSite() {
                       </Link>
                     </li>
                     <li>
+                      <Link href={"/en/cybersecurite"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
+                        {"Cybersecurity"}
+                      </Link>
+                    </li>
+                    <li>
                       <Link href={"/en/vos-donnees"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
                         {"Where your data goes"}
                       </Link>

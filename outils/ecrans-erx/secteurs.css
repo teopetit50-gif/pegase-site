@@ -1,0 +1,121 @@
+/* ══════════════════════════════════════════════════════════════════════
+   Les écrans des pages métier (22/12/2026). Teo : « c'est sur le dashboard
+   espace2, c'est pas ça notre design ». Les captures de /espace2 des pages
+   Dentaire, Avocats, Architectes et Groupes sont remplacées par le logiciel
+   Omega d'aujourd'hui (actuel.css), avec le menu du métier.
+
+   Aucune étiquette colorée : un état s'écrit en texte, noir ou gris.
+   Chaque écran a sa forme : décisions, liste et volet, planning, durées
+   d'attente, échéancier, pièces comparées, sociétés, fiches reliées.
+   ══════════════════════════════════════════════════════════════════════ */
+.metier .cote { width: 200px; }
+.metier .contenu { padding: 22px 26px; gap: 16px; }
+.metier .contenu.colle { padding: 0; gap: 0; }
+.metier .titre-page h1 { font-size: 22px; }
+.metier h3 { font-size: 13px; font-weight: 500; margin: 0; }
+.metier .sous { color: var(--v-gris); font-size: 12px; }
+.metier .btn { height: 27px; padding: 0 11px; font-size: 12px; flex: none; }
+.metier .btn.noir { color: #fff; }
+.metier p { margin: 0; }
+.metier .bloc { border: 1px solid var(--v-filet); border-radius: 12px; padding: 14px 16px; }
+.metier .resume { gap: 12px; padding: 14px; }
+.metier .resume .texte { font-size: 15px; }
+
+/* Dentaire : aujourd'hui */
+.m-jour { display: grid; grid-template-columns: minmax(0, 1fr) 244px; gap: 14px; align-items: start; }
+.m-pile { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.m-lignes { border: 1px solid var(--v-filet); border-radius: 12px; padding: 0 16px; }
+.m-lignes > div { display: flex; align-items: center; gap: 14px; padding: 13px 0; border-top: 1px solid var(--v-filet-2); }
+.m-lignes > div:first-child { border-top: 0; }
+.m-lignes .txt { flex: 1; min-width: 0; }
+.m-lignes b { display: block; font-size: 13.5px; font-weight: 500; }
+.m-lignes .sous { display: block; margin-top: 2px; }
+.m-num { width: 24px; height: 24px; border-radius: 50%; background: var(--v-remplir); display: grid; place-items: center; font-size: 12px; font-weight: 500; flex: none; }
+.m-jauge { margin-top: 14px; }
+.m-jauge div { display: flex; justify-content: space-between; font-size: 12.5px; }
+.m-jauge div span { color: var(--v-gris); }
+.m-jauge i { display: block; height: 7px; border-radius: 4px; background: var(--v-remplir); margin-top: 6px; overflow: hidden; }
+.m-jauge i::before { content: ""; display: block; height: 100%; width: var(--p); border-radius: 4px; background: var(--v-encre); }
+.m-nuit { display: flex; flex-direction: column; gap: 9px; margin-top: 10px; font-size: 12.5px; color: var(--v-encre-2); line-height: 1.4; }
+
+/* Dentaire : créneaux, Groupes : plan (liste à gauche, détail à droite) */
+.m-deux { display: grid; grid-template-columns: 252px minmax(0, 1fr); height: 100%; min-height: 0; }
+.m-liste { border-right: 1px solid var(--v-filet); padding: 22px 14px; }
+.m-liste h1 { font-size: 20px; font-weight: 500; letter-spacing: -0.02em; padding: 0 10px 12px; margin: 0; }
+.m-liste > div { padding: 11px 12px; border-radius: 10px; }
+.m-liste > div.on { background: var(--v-remplir); }
+.m-liste b { display: block; font-size: 13px; font-weight: 500; }
+.m-detail { padding: 22px 26px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.m-detail h2 { font-size: 20px; font-weight: 500; letter-spacing: -0.02em; margin: 0; }
+.m-message { background: var(--v-cote); border-radius: 12px; padding: 14px 16px; font-size: 13px; line-height: 1.5; color: var(--v-encre-2); }
+.m-message .bas { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+
+/* Dentaire : planning des fauteuils */
+.m-planning { border: 1px solid var(--v-filet); border-radius: 12px; overflow: hidden; }
+.m-heures, .m-fauteuil { display: grid; grid-template-columns: 100px minmax(0, 1fr); }
+.m-heures > div { position: relative; height: 28px; border-bottom: 1px solid var(--v-filet); }
+.m-heures span { position: absolute; top: 7px; font-size: 11px; color: var(--v-pale); transform: translateX(6px); }
+.m-fauteuil { border-top: 1px solid var(--v-filet-2); }
+.m-fauteuil:nth-child(2) { border-top: 0; }
+.m-nom { padding: 15px 0 0 14px; font-size: 12.5px; font-weight: 500; border-right: 1px solid var(--v-filet); }
+.m-nom small { display: block; font-size: 11.5px; font-weight: 400; color: var(--v-gris); margin-top: 2px; }
+.m-piste { position: relative; height: 90px; background: repeating-linear-gradient(90deg, var(--v-filet-2) 0 1px, transparent 1px calc(100% / 9)); }
+.m-soin { position: absolute; top: 10px; bottom: 10px; border-radius: 8px; background: #ececE8; padding: 8px 7px; font-size: 11px; line-height: 1.35; overflow: hidden; color: var(--v-encre-2); }
+.m-soin b { display: block; font-weight: 500; color: var(--v-encre); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.m-soin.part { background: none; border: 1.5px dashed #c9c9c4; color: var(--v-pale); }
+.m-soin.part b { color: var(--v-pale); }
+.m-soin.vient { background: #121212; color: rgba(255, 255, 255, 0.72); }
+.m-soin.vient b { color: #fff; }
+.m-soin.libre { background: none; border: 1.5px dashed #121212; }
+.m-propose { display: flex; align-items: center; gap: 14px; border: 1px solid var(--v-filet); border-radius: 12px; padding: 14px 16px; }
+.m-propose .txt { flex: 1; }
+.m-propose b { font-size: 14px; font-weight: 500; display: block; }
+
+/* Dentaire : plans signés, la durée d'attente se voit */
+.m-attente { display: flex; align-items: center; gap: 10px; }
+.m-attente i { height: 6px; border-radius: 3px; background: var(--v-encre); width: calc(var(--j) * 1.6px); opacity: calc(0.25 + var(--j) / 56); }
+.metier .tab td { padding: 11px 10px; }
+.metier .tab td:first-child, .metier .tab th:first-child { padding-left: 0; }
+.metier .tab td:last-child, .metier .tab th:last-child { padding-right: 0; }
+.metier .tab b { font-weight: 500; }
+
+/* Avocats : l'échéancier */
+.m-ech h3 { padding: 4px 0 6px; color: var(--v-gris); font-weight: 400; font-size: 12px; }
+.m-ech .l { display: grid; grid-template-columns: 74px minmax(0, 1fr) 96px 92px; gap: 14px; align-items: center; padding: 9px 0; border-top: 1px solid var(--v-filet-2); }
+.m-ech .d b { display: block; font-size: 16px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.15; }
+.m-ech .d small { font-size: 11px; color: var(--v-gris); }
+.m-ech .t b { display: block; font-size: 13px; font-weight: 500; }
+.m-ech .t small { font-size: 11.5px; color: var(--v-gris); display: block; margin-top: 1px; }
+.m-ech .fin { text-align: right; display: flex; justify-content: flex-end; }
+
+/* Architectes : deux pièces lues ensemble */
+.m-ecarts { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 18px; min-height: 0; }
+.m-ecarts .l { padding: 9px 11px; border-radius: 9px; }
+.m-ecarts .l.on { background: var(--v-remplir); }
+.m-ecarts .l b { display: block; font-size: 12.5px; font-weight: 500; }
+.m-ecarts .l small { font-size: 11px; color: var(--v-gris); }
+.m-pieces { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.m-piece { border: 1px solid var(--v-filet); border-radius: 10px; padding: 12px 13px 14px; box-shadow: 0 10px 26px rgba(18, 18, 18, 0.05); }
+.m-piece small { font-size: 11px; color: var(--v-gris); }
+.m-piece u { display: block; height: 5px; border-radius: 3px; background: var(--v-remplir); margin-top: 8px; text-decoration: none; }
+.m-piece p { font-size: 13px; line-height: 1.4; margin-top: 10px; }
+.m-piece p b { font-weight: 500; border-bottom: 2px solid var(--v-encre); }
+
+/* Groupes : les propositions, une colonne par direction */
+.m-trois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--v-filet); border-radius: 12px; }
+.m-trois > div { padding: 14px 16px 16px; border-left: 1px solid var(--v-filet); display: flex; flex-direction: column; gap: 5px; }
+.m-trois > div:first-child { border-left: 0; }
+.m-trois b { font-size: 14px; font-weight: 500; line-height: 1.3; }
+.m-trois .bas { display: flex; gap: 7px; margin-top: auto; padding-top: 9px; }
+
+/* Groupes : trois codes, une seule fiche */
+.m-liens { position: relative; height: 236px; }
+.m-liens svg { position: absolute; left: 236px; top: 0; width: calc(100% - 236px - 212px); height: 100%; }
+.m-code { position: absolute; left: 0; width: 236px; height: 66px; border: 1px solid var(--v-filet); border-radius: 10px; padding: 10px 13px; background: #fff; }
+.m-code b, .m-fiche b { display: block; font-size: 13px; font-weight: 500; }
+.m-code small { font-size: 11.5px; color: var(--v-gris); }
+.m-code em { position: absolute; right: 13px; top: 11px; font-style: normal; font-size: 12.5px; }
+.m-fiche { position: absolute; right: 0; top: 48px; width: 212px; height: 140px; border-radius: 12px; background: #121212; color: #fff; padding: 15px 17px; }
+.m-fiche b { font-size: 15px; }
+.m-fiche small { color: rgba(255, 255, 255, 0.62); font-size: 11.5px; }
+.m-fiche strong { display: block; font-size: 25px; font-weight: 500; letter-spacing: -0.02em; margin-top: 20px; }

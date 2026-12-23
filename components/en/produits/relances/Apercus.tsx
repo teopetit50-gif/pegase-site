@@ -45,7 +45,7 @@ function Vue() {
         <div className={`${CARTE} flex flex-col gap-2 p-3`}>
           <div className="flex items-center justify-between gap-2">
             <span className={`text-xs font-medium ${ENCRE}`}>Reminders written overnight</span>
-            <Pastille pleine>Approve all</Pastille>
+            <span className="shrink-0 whitespace-nowrap rounded-md bg-[#0a0a0a] px-2 py-1 text-[10px] font-medium text-[#fff]">Approve all</span>
           </div>
           {PRETES.map(([qui, montant, palier]) => (
             <div key={qui} className={`pt-2 ${FILET}`}>
@@ -210,7 +210,7 @@ function Tresorerie() {
               <span className={`text-[10px] tabular-nums ${ENCRE}`}>{montant} €</span>
               <span className="flex h-24 w-full items-end md:h-32" aria-hidden="true">
                 <span
-                  className={`block w-full rounded-t-md ${k === 0 ? "bg-black/15" : "bg-[#0a0a0a]"}`}
+                  className={`block w-full rounded-t-md ${k === 0 ? "bg-black/15" : "bg-[var(--omega-bleu)]"}`}
                   style={{ height: `${niveau}%` }}
                 />
               </span>

@@ -42,7 +42,7 @@ export function Cloture() {
           className="absolute inset-0"
           style={{
             backgroundImage:
-              "radial-gradient(75% 60% at 50% 100%, color-mix(in oklab, var(--rel-fg) 9%, transparent), transparent 70%)",
+              "radial-gradient(60% 62% at 50% 108%, #0a55ff73 0%, #4a9dff4d 34%, #a9d3ff24 66%, #d6eaff00 100%)",
           }}
         />
         <div className="absolute inset-0 text-[#171717]/[0.06] [background-image:radial-gradient(currentColor_1px,transparent_1px)] [background-size:16px_16px] [mask-image:linear-gradient(to_bottom,transparent,black_35%,black_70%,transparent)]" />

@@ -7,7 +7,7 @@
    la scène du tableau de bord (celui de l'accueil, sx.css) et ce que les
    blocs de 21st (components/metiers/Blocs21st.tsx, CarteFlux.tsx) ne
    portent pas en classes : l'anneau de la carte G et son faisceau. Valeurs de la charte : filet
-   #dcdcda, scène #eeeee8, encre #121212, gris #84877f, orange #f06a00.
+   #dcdcda, scène #eeeee8, encre #121212, gris #84877f, bleu #0a55ff.
    Tout est borné à `.charte .m-page`.
    ══════════════════════════════════════════════════════════════════════ */
 

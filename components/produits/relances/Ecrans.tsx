@@ -43,7 +43,7 @@ export function Ecrans() {
         <ul className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
           {ECRANS.preuves.map((p) => (
             <li key={p} className="flex items-center gap-2 text-[#737373] text-sm">
-              <CircleCheck className="size-4 text-emerald-500" />
+              <CircleCheck className="size-4 text-[var(--omega-bleu)]" />
               {p}
             </li>
           ))}

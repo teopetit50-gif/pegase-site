@@ -8,7 +8,7 @@
    dit déjà : Paris, en France (Teo, 09/12/2026), le chiffrement TLS en transit et au repos,
    30 jours de rétention chez le fournisseur, aucun entraînement de modèle.
    Les trois couleurs du balayage sont celles des barres que la carte
-   voisine portait (#2d00f7, #f06a00, #16a34a). Pas de shadcn Card / Badge /
+   voisine porte (bleu nuit, bleu, ciel). Pas de shadcn Card / Badge /
    Avatar : du balisage simple, sur la palette de l'accueil. */
 
 import { Fingerprint, Lock, Server, ShieldCheck, Ban } from "lucide-react";
@@ -44,7 +44,7 @@ export default function SecuriteEngagements() {
       {/* le balayage, sous le contenu : seul le liseré de 2 px le laisse voir */}
       <div
         className="sx-shine-scan pointer-events-none absolute inset-0 opacity-90 blur-sm"
-        style={{ background: "linear-gradient(to bottom, #2d00f7, #f06a00, #16a34a)" }}
+        style={{ background: "linear-gradient(to bottom, #1d0fbf, #0a55ff, #67caf2)" }}
       />
 
       <div className="relative z-10 flex flex-col gap-4 rounded-[14px] bg-white p-5 text-[#171717]">
@@ -58,10 +58,7 @@ export default function SecuriteEngagements() {
               <span className="block text-[12px] text-[#84877f]">Quatre engagements écrits</span>
             </span>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#16a34a]/25 bg-[#16a34a]/[0.06] px-2.5 py-1 text-[11px] font-medium text-[#15803d]">
-            <span className="size-1.5 animate-pulse rounded-full bg-[#16a34a]" />
-            Protégées
-          </span>
+          <span className="text-[12px] font-medium text-[#171717]">Protégées</span>
         </div>
 
         <div className="grid grid-cols-2 gap-2.5">

@@ -52,8 +52,8 @@ function CarteEtape({ icone, titre, texte, points, className }: Etape & { classN
       <ul className="space-y-3">
         {points.map((point) => (
           <li key={point} className="flex items-start gap-3">
-            <span className="mt-[7px] flex size-4 shrink-0 items-center justify-center rounded-full bg-[#171717]/15">
-              <span className="size-2 rounded-full bg-[#171717]" />
+            <span className="mt-[7px] flex size-4 shrink-0 items-center justify-center rounded-full bg-[var(--omega-bleu-voile)]">
+              <span className="size-2 rounded-full bg-[var(--omega-bleu)]" />
             </span>
             <span className="text-[#737373] text-sm leading-relaxed">{point}</span>
           </li>

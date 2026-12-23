@@ -36,7 +36,7 @@ export function Heros() {
                     className="absolute inset-0 rel-animate-tour-lent"
                     style={{
                       background:
-                        "conic-gradient(from 0deg, transparent 0%, transparent 70%, #3b82f6 85%, #10b981 95%, transparent 100%)",
+                        "conic-gradient(from 0deg, transparent 0%, transparent 70%, #0a55ff 85%, #6fb4ff 95%, transparent 100%)",
                     }}
                   />
                 </div>
@@ -94,7 +94,7 @@ export function Heros() {
                   className="-inset-6 sm:-inset-20 lg:-inset-32 pointer-events-none absolute"
                   style={{
                     backgroundImage:
-                      "radial-gradient(60% 55% at 50% 35%, color-mix(in oklab, var(--rel-fg) 7%, transparent), transparent 70%), radial-gradient(45% 40% at 78% 78%, color-mix(in oklab, var(--rel-fg) 5%, transparent), transparent 70%)",
+                      "radial-gradient(40% 32% at 76% 34%, #0a55ff99 0%, #4a9dff5c 38%, #a9d3ff26 70%, #d6eaff00 100%), radial-gradient(36% 28% at 22% 72%, #229ffa66 0%, #6fc4fb3d 42%, #c9e9fb00 100%)",
                   }}
                 />
                 <div

@@ -4,8 +4,8 @@
    Balisage porté depuis le relevé de la référence, contenu posé par
    outils/sx/textes-fr.json. Pour changer un TEXTE : le dictionnaire, puis
    régénérer. Ne pas retoucher une classe sans repasser outils/sx/compare.mjs.
-   Retouche à la main : le lien « Formation » vers /formation (21/12/2026),
-   à reposer après toute régénération. */
+   Retouche à la main : le lien « Formation » vers /formation (21/12/2026)
+   et « Cybersécurité » vers /cybersecurite (22/12/2026), à reposer après toute régénération. */
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
@@ -197,6 +197,11 @@ export default function SxPied() {
                     <li>
                       <Link href={"/en/sous-traitance-donnees"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
                         {"Data processing agreement"}
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href={"/en/cybersecurite"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
+                        {"Cybersecurity"}
                       </Link>
                     </li>
                     <li>

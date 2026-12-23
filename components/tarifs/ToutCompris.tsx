@@ -1,157 +1,131 @@
 "use client";
 
 /* ══════════════════════════════════════════════════════════════════════
-   /tarifs — 2 · tout est compris (21/12/2026)
+   /tarifs — 2 · tout est compris (22/12/2026)
 
-   Repris de 21st.dev : vora-aryan · prestige-marquee-rows (Prestige UI,
-   licence MIT). Même mécanique : un cadre à filets, une rangée par
-   famille, le nom fixe à gauche (numéroté) et les éléments qui défilent,
-   chaque rangée à sa vitesse, celle du milieu à l'envers, arrêt en
-   douceur sous la souris, fondu aux deux bouts, une seule boucle posée à
-   plat si l'utilisateur réduit les animations. La boucle tourne sur une
-   horloge d'images (requestAnimationFrame), pas en CSS.
-   Écarts : le titre centré du bloc est remplacé par l'en-tête de la
-   charte (posé par la page) ; les pastilles perdent leurs pictogrammes
-   (des mots de gestion, pas des fonctions de logiciel) ; couleurs de la
-   charte.
+   Repris de Folio (modèle acheté par Teo) : la roue de « Suggested
+   queries », où une liste tourne d'un cran à la fois, l'élément du milieu
+   en grand et net, les autres qui rapetissent et s'effacent vers le haut et
+   le bas, chacun avec son petit pictogramme de couleur ; et le cadre de
+   « How it works », un seul bloc blanc coupé en trois colonnes par des
+   filets, le dessin en haut, le titre et la phrase dessous. Écarts voulus :
+   · trois roues au lieu d'une, une par famille, chacune à son pas ;
+   · la roue s'arrête sous la souris, hors de l'écran, et quand le visiteur
+     réduit les animations ; la liste complète est lue par un lecteur
+     d'écran ;
+   · filets, rayons et police de la charte.
+   Les rangées qui défilaient de côté (21/12) sont dans l'historique git.
    ══════════════════════════════════════════════════════════════════════ */
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ComponentType, type CSSProperties } from "react";
+import {
+  Activity,
+  ArrowLeftRight,
+  Banknote,
+  BellRing,
+  BookOpen,
+  Boxes,
+  Building2,
+  Coins,
+  DatabaseBackup,
+  Download,
+  FileText,
+  FolderOpen,
+  Hourglass,
+  Inbox,
+  Landmark,
+  Lightbulb,
+  MousePointerClick,
+  PackageOpen,
+  Radar,
+  RefreshCw,
+  ScrollText,
+  ShoppingCart,
+  Sunrise,
+  TrendingDown,
+  UserMinus,
+  UserRound,
+  Users,
+  Wallet,
+  type LucideProps,
+} from "lucide-react";
 import { COMPRIS } from "./textes";
 
-const ARRET = 0.32;
-const REPRISE = 0.9;
-const ALLURES = [
-  { vitesse: 30, envers: false },
-  { vitesse: 24, envers: true },
-  { vitesse: 36, envers: false },
+type Icone = ComponentType<LucideProps>;
+
+/* un pictogramme par élément, dans l'ordre des listes de textes.ts */
+const ICONES: Icone[][] = [
+  [Users, FileText, ShoppingCart, Wallet, Boxes, Landmark, Coins, Banknote, BellRing, BookOpen, Building2, FolderOpen, Inbox, ArrowLeftRight, ScrollText],
+  [Sunrise, TrendingDown, UserMinus, PackageOpen, Hourglass, Lightbulb, MousePointerClick],
+  [UserRound, RefreshCw, DatabaseBackup, Radar, FolderOpen, Download],
 ];
+const PAS = [2200, 2800, 2500]; // ms entre deux crans, une allure par roue
+const VUS = 3; // éléments visibles de chaque côté du milieu
 
-const requete = "(prefers-reduced-motion: reduce)";
-function abonner(rappel: () => void) {
-  const m = window.matchMedia(requete);
-  m.addEventListener("change", rappel);
-  return () => m.removeEventListener("change", rappel);
-}
-function useMouvementReduit() {
-  return useSyncExternalStore(abonner, () => window.matchMedia(requete).matches, () => false);
-}
-
-const boucler = (v: number, taille: number) => (taille ? ((v % taille) - taille) % taille : 0);
-const fondu = (pct: number) => {
-  const m = `linear-gradient(to right, transparent, #000 ${pct}%, #000 ${100 - pct}%, transparent)`;
-  return { maskImage: m, WebkitMaskImage: m };
-};
-
-function Defile({ children, vitesse, envers }: { children: (copie: boolean) => ReactNode; vitesse: number; envers: boolean }) {
-  const reduit = useMouvementReduit();
-  const vue = useRef<HTMLDivElement>(null);
-  const piste = useRef<HTMLDivElement>(null);
-  const tour = useRef<HTMLDivElement>(null);
-  const [tours, setTours] = useState(2);
-  const etat = useRef({ v: vitesse, taille: 0, arret: false, decalage: 0, visible: false });
+function Roue({ elements, icones, pas }: { elements: string[]; icones: Icone[]; pas: number }) {
+  const [cran, setCran] = useState(0);
+  const boite = useRef<HTMLDivElement>(null);
+  const arret = useRef(false);
+  const n = elements.length;
 
   useEffect(() => {
-    const el = tour.current;
-    const boite = vue.current;
-    if (!el || !boite || reduit) return;
-    const mesurer = () => {
-      const t = el.offsetWidth;
-      etat.current.taille = t;
-      if (t) setTours(Math.min(6, Math.max(2, Math.ceil(boite.clientWidth / t) + 1)));
-    };
-    mesurer();
-    const ro = new ResizeObserver(mesurer);
-    ro.observe(el);
-    ro.observe(boite);
-    return () => ro.disconnect();
-  }, [reduit]);
-
-  useEffect(() => {
-    const boite = vue.current;
-    if (!boite || reduit) return;
-    const io = new IntersectionObserver(([e]) => (etat.current.visible = e.isIntersecting), { rootMargin: "120px" });
-    io.observe(boite);
-    let image = 0;
-    let avant = performance.now();
-    const sens = envers ? 1 : -1;
-    const pas = (now: number) => {
-      const s = etat.current;
-      const dt = Math.min(0.05, (now - avant) / 1000);
-      avant = now;
-      if (s.visible) {
-        const cible = s.arret ? 0 : vitesse;
-        const tau = s.arret ? ARRET : REPRISE;
-        s.v += (cible - s.v) * (1 - Math.exp(-dt / tau));
-        if (s.arret && s.v < 2) s.v = 0;
-        if (s.v) {
-          s.decalage = boucler(s.decalage + sens * s.v * dt, s.taille);
-          if (piste.current) piste.current.style.transform = `translate3d(${s.decalage.toFixed(2)}px,0,0)`;
-        }
-      }
-      image = requestAnimationFrame(pas);
-    };
-    image = requestAnimationFrame(pas);
+    const el = boite.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let visible = false;
+    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.3 });
+    io.observe(el);
+    const t = setInterval(() => visible && !arret.current && setCran((c) => (c + 1) % n), pas);
     return () => {
-      cancelAnimationFrame(image);
       io.disconnect();
+      clearInterval(t);
     };
-  }, [envers, reduit, vitesse]);
+  }, [n, pas]);
 
-  if (reduit) {
-    return <div className="flex flex-wrap gap-2.5 px-5 py-4 min-[640px]:px-6 min-[640px]:py-6">{children(false)}</div>;
-  }
   return (
     <div
-      ref={vue}
-      className="relative min-w-0 flex-1 overflow-clip py-4 min-[640px]:py-6"
-      style={fondu(8)}
-      onPointerEnter={(e) => e.pointerType === "mouse" && (etat.current.arret = true)}
-      onPointerLeave={(e) => e.pointerType === "mouse" && (etat.current.arret = false)}
+      ref={boite}
+      className="tf-roue"
+      aria-hidden="true"
+      onPointerEnter={(e) => e.pointerType === "mouse" && (arret.current = true)}
+      onPointerLeave={() => (arret.current = false)}
     >
-      <div ref={piste} className="flex w-max will-change-transform">
-        <div ref={tour} className="flex shrink-0 gap-2.5 pr-2.5">
-          {children(false)}
-        </div>
-        {Array.from({ length: tours - 1 }, (_, k) => (
-          <div key={k} aria-hidden="true" className="flex shrink-0 gap-2.5 pr-2.5">
-            {children(true)}
-          </div>
-        ))}
-      </div>
+      {elements.map((texte, i) => {
+        const Ic = icones[i % icones.length] ?? Activity;
+        /* la place de l'élément autour du milieu, de −n/2 à n/2 */
+        const d = ((((i - cran + n / 2) % n) + n) % n) - n / 2;
+        const rang = Math.max(-VUS - 1, Math.min(VUS + 1, Math.round(d)));
+        return (
+          <span
+            key={texte}
+            className="tf-roue-place"
+            data-milieu={rang === 0}
+            style={{ "--d": rang, "--a": Math.abs(rang) } as CSSProperties}
+          >
+            <span className="ch-picto" data-ton={i % 6}>
+              <Ic className="size-4" strokeWidth={1.9} />
+            </span>
+            {texte}
+          </span>
+        );
+      })}
     </div>
-  );
-}
-
-function Element({ texte, copie }: { texte: string; copie: boolean }) {
-  return (
-    <span
-      aria-hidden={copie || undefined}
-      className="flex h-11 shrink-0 items-center whitespace-nowrap rounded-[10px] border border-black/[0.07] bg-white px-4 text-[15px] font-medium tracking-[-0.01em] text-[#202322] shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-colors duration-200 hover:border-black/[0.14]"
-    >
-      {texte}
-    </span>
   );
 }
 
 export default function ToutCompris() {
   return (
-    <div className="overflow-hidden rounded-[20px] border border-black/[0.07] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-      {COMPRIS.rangees.map((r, i) => {
-        const allure = ALLURES[i % ALLURES.length];
-        return (
-          <div key={r.nom} className={`flex flex-col min-[640px]:flex-row min-[640px]:items-stretch ${i > 0 ? "border-t border-black/[0.07]" : ""}`}>
-            <h3 className="flex shrink-0 items-center gap-2 px-5 pt-5 text-[14px] font-medium text-[#84877f] min-[640px]:w-48 min-[640px]:border-r min-[640px]:border-black/[0.07] min-[640px]:px-6 min-[640px]:py-0">
-              <span className="tabular-nums text-[#121212]/30">{String(i + 1).padStart(2, "0")}</span>
-              {r.nom}
-            </h3>
-            <div className="flex min-w-0 flex-1 bg-[#121212]/[0.018]">
-              <Defile vitesse={allure.vitesse} envers={allure.envers}>
-                {(copie) => r.elements.map((t) => <Element key={t} texte={t} copie={copie} />)}
-              </Defile>
-            </div>
-          </div>
-        );
-      })}
+    <div className="tf-roues">
+      {COMPRIS.rangees.map((r, i) => (
+        <div key={r.nom} className="tf-roues-col">
+          <Roue elements={r.elements} icones={ICONES[i]} pas={PAS[i]} />
+          <h3>{r.nom}</h3>
+          <p>{r.texte}</p>
+          <ul className="sr-only">
+            {r.elements.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </div>
   );
 }

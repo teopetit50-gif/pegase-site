@@ -268,25 +268,6 @@
 .offres .ed-vignette[data-retenu="oui"] {
   box-shadow: inset 0 0 0 1.5px var(--o-text);
 }
-.offres .ed-retenu {
-  position: absolute;
-  top: -7px;
-  right: -7px;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  height: 18px;
-  padding: 0 7px;
-  border-radius: 4px;
-  background: var(--o-text);
-  color: #ffffff;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  line-height: 1;
-}
-
 /* ——— 02 · LE BRIEF ——— */
 .offres .ed-maq--brief {
   gap: 14px;
@@ -378,17 +359,10 @@
   gap: 9px;
 }
 .offres .ed-badge {
-  display: inline-flex;
-  align-items: center;
-  height: 17px;
-  padding: 0 7px;
-  border-radius: 999px;
-  background: var(--o-text);
-  color: #ffffff;
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--o-text);
 }
 
 /* ——— 04 · LA MISE EN LIGNE ——— */

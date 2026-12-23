@@ -97,7 +97,7 @@ function SceneEtape({ n }: { n: number }) {
         <Pose i={0}>
           <div className="flex items-center justify-between">
             <p className="whitespace-nowrap text-[15px] font-medium text-[#121212]">{s.demo.titre}</p>
-            <span className="ml-2 whitespace-nowrap rounded-full bg-[#eeeee7] px-2 py-0.5 text-[12px] text-[#202322]">{s.demo.note}</span>
+            <span className="ml-2 whitespace-nowrap text-[14px] text-[#84877f]">{s.demo.note}</span>
           </div>
         </Pose>
         <Etats lignes={s.demo.lignes} />
@@ -374,7 +374,7 @@ export default function Parcours() {
                     </div>
                   </div>
                   <div
-                    className={`tf-dessin relative grid w-full place-items-center overflow-hidden rounded-2xl p-4 min-[768px]:aspect-[616/420] min-[768px]:max-h-[46svh] min-[768px]:p-6 ${on ? "bg-[#121212]/[0.04]" : ""}`}
+                    className={`tf-dessin relative grid w-full place-items-center overflow-hidden rounded-2xl p-4 min-[768px]:aspect-[616/420] min-[768px]:max-h-[46svh] min-[768px]:p-6 ${on ? "ch-teinte" : ""}`}
                     data-on={on}
                   >
                     <SceneEtape n={i} />

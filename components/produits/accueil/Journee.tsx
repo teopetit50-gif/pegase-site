@@ -22,16 +22,15 @@ function Carte({ heure, canal, texte, issue, dehors, transfert }: Demande) {
         <span className="text-neutral-300">·</span>
         <span className="font-mono text-[11px] uppercase text-neutral-500">{canal}</span>
         {dehors && (
-          <span className="ml-auto rounded-full bg-neutral-900 px-2 py-0.5 font-mono text-[10px] uppercase text-white">
+          <span className="ml-auto font-mono text-[11px] uppercase text-neutral-900">
             hors horaires
           </span>
         )}
       </div>
       <p className="mt-3 text-[15px] leading-snug text-neutral-900">« {texte} »</p>
-      <figcaption className="mt-3 flex items-center gap-2 text-[13px] text-neutral-500">
-        <span
-          className={`size-1.5 shrink-0 rounded-full ${transfert ? "bg-neutral-900" : "bg-emerald-500"}`}
-        />
+      <figcaption
+        className={`mt-3 text-[13px] ${transfert ? "font-medium text-neutral-900" : "text-neutral-500"}`}
+      >
         {issue}
       </figcaption>
     </figure>

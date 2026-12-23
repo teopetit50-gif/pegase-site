@@ -53,7 +53,7 @@ export default function Cellules({ items }: { items: { titre: string; texte: str
               className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-br from-[#ffffff]/95 via-[#ffffff]/75 to-[#ffffff]/90"
             />
             <div className="relative z-10">
-              <span className="text-[14px] tabular-nums text-[#0a0a0a]/25">{String(i + 1).padStart(2, "0")}</span>
+              <span className="text-[14px] tabular-nums text-[var(--omega-bleu-texte)]">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="mt-2 text-[18px] font-medium tracking-tight text-[#0a0a0a]">{item.titre}</h3>
               <p className="mt-1.5 text-[14px] leading-relaxed text-[#0a0a0a]/45">{item.texte}</p>
             </div>

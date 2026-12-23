@@ -108,7 +108,7 @@ export default function Agents({ charte = false }: { charte?: boolean }) {
                 <ul className="list-outside space-y-3 text-sm text-[#525252]">
                   {lignes.map((l) => (
                     <li key={l} className="flex items-start gap-2">
-                      <Check className="mt-1 size-3 shrink-0 text-[#0a0a0a]" strokeWidth={2.5} aria-hidden />
+                      <Check className="mt-1 size-3 shrink-0 text-[var(--omega-bleu)]" strokeWidth={2.5} aria-hidden />
                       {l}
                     </li>
                   ))}

@@ -54,7 +54,7 @@ export function Heros() {
       </div>
       <div className="relative bg-stone-100 px-4 pt-6 md:px-8 md:pt-10">
         <div
-          className="absolute inset-0 bg-gradient-to-br from-stone-50 via-stone-100 to-stone-200/70"
+          className="absolute inset-0 [background:var(--omega-halo)]"
           aria-hidden="true"
         />
         <div className="ge-pointille absolute inset-0 opacity-40" aria-hidden="true" />

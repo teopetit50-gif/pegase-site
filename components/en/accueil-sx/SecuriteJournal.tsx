@@ -33,7 +33,7 @@ const LIGNES: Ligne[] = [
     titre: "Follow-up sent",
     detail: "Approved by Maya, 10:42 am",
     etat: "Approved",
-    teinte: "#2d00f7",
+    teinte: "#24489b",
     mots: ["#relance", "#client"],
   },
   {
@@ -41,7 +41,7 @@ const LIGNES: Ligne[] = [
     titre: "Supplier invoice checked",
     detail: "Amount and VAT verified, 11:05 am",
     etat: "Checked",
-    teinte: "#f06a00",
+    teinte: "#0a55ff",
     mots: ["#achats", "#tva"],
   },
   {
@@ -49,7 +49,7 @@ const LIGNES: Ligne[] = [
     titre: "Customer request handled",
     detail: "Reply reviewed by Hugo, 11:20 am",
     etat: "Approved",
-    teinte: "#16a34a",
+    teinte: "#1787dd",
     mots: ["#demande", "#réponse"],
   },
 ];
@@ -81,11 +81,11 @@ export default function SecuriteJournal() {
                 <span className="mt-0.5 block text-[12px] text-[#84877f]">{detail}</span>
               </span>
             </div>
-            <span className="shrink-0 rounded-md bg-[#f1f1ee] px-2 py-0.5 text-[11px] font-medium text-[#3d3d3d]">{etat}</span>
+            <span className="shrink-0 text-[12px] font-medium text-[#171717]">{etat}</span>
           </div>
-          <div className="relative mt-2.5 flex gap-1.5 pl-11">
+          <div className="relative mt-2 flex gap-3 pl-11">
             {mots.map((m) => (
-              <span key={m} className="rounded-md bg-[#f5f5f2] px-1.5 py-0.5 text-[11px] text-[#84877f]">
+              <span key={m} className="text-[11px] text-[#84877f]">
                 {m}
               </span>
             ))}

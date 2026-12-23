@@ -221,6 +221,8 @@ export const MENU: Rubrique[] = [
       },
     ],
   },
+  /* 22/12/2026 — au premier niveau, comme dans la barre (Teo ne la trouvait pas) */
+  { label: "Cybersecurity", href: "/en/cybersecurite" },
   { label: "Industries", href: "/metiers" },
   { label: "Pricing", href: "/en/tarifs" },
   {

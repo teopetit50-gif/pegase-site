@@ -4,6 +4,7 @@ import { ViewTransition } from "react";
 import Footer from "@/components/en/Footer";
 import Arrivee from "@/components/en/Arrivee";
 import Apparitions from "@/components/Apparitions";
+import "@/components/charte/couleur.css";
 
 /* `overflow-x-clip` sur le conteneur — et surtout PAS `hidden` — pour absorber
    les sections qui sortent du cadre en 100vw (le hero de la home, 05/08) :

@@ -17,21 +17,23 @@ import Image from "next/image";
 import { ECRANS, ONGLETS_ECRANS } from "./textes";
 
 const DUREE = 16000;
-/* 11/11/2026 — Teo : « montre des captures du dashboard client à la place des faux écrans ».
-   Les quatre fenêtres fabriquées en HTML (Panneaux.tsx) sont remplacées par quatre vraies
-   captures de TIROMA (/espace2/tiroma, /creneaux, /fauteuils, /plans ; thème clair, données
-   d'exemple, 2880 × 1800), dans le même cadre de fenêtre que la référence. */
+/* 22/12/2026 — Teo, devant les captures de /espace2 : « c'est pas ça notre design ».
+   Les quatre écrans sont ceux du logiciel Omega d'aujourd'hui, avec le menu d'un cabinet
+   dentaire (outils/ecrans-erx, plans secteur-dentaire-* ; données d'exemple, 2880 × 1800). */
 const CAPTURES = [
-  { src: "/secteurs-dentaire/ecrans/dashboard-point-du-matin.png", alt: "Le point du matin de Tiroma\u00a0: trois décisions, les créneaux à sauver et les plans sans rendez-vous." },
-  { src: "/secteurs-dentaire/ecrans/dashboard-creneaux.png", alt: "Les créneaux et appels de Tiroma\u00a0: chaque créneau libéré avec les patients à appeler, dans l'ordre." },
-  { src: "/secteurs-dentaire/ecrans/dashboard-fauteuils.png", alt: "La charge des fauteuils de Tiroma, jour par jour." },
-  { src: "/secteurs-dentaire/ecrans/dashboard-plans.png", alt: "Les plans de traitement signés sans rendez-vous, avec leur montant et leur ancienneté." },
+  { src: "/secteurs-dentaire/ecrans/omega-matin.webp", alt: "Le point du matin\u00a0: trois décisions, les fauteuils du jour et ce qui a été préparé avant l'arrivée de l'équipe." },
+  { src: "/secteurs-dentaire/ecrans/omega-creneaux.webp", alt: "Un créneau libéré ce matin, avec les trois patients à appeler, dans l'ordre, et le message prêt à relire." },
+  { src: "/secteurs-dentaire/ecrans/omega-fauteuils.webp", alt: "La journée des trois fauteuils, heure par heure, avec deux soins que Tiroma propose de déplacer." },
+  { src: "/secteurs-dentaire/ecrans/omega-plans.webp", alt: "Les plans de traitement signés sans rendez-vous, du plus ancien au plus récent, avec leur montant et le créneau trouvé." },
 ];
 function PanneauCapture({ src, alt }: { src: string; alt: string }) {
   return (
     <div className="overflow-hidden rounded-lg border border-tir-border bg-tir-card shadow-[0px_2px_6px_0px_rgba(28,40,64,0.06),0px_6px_20px_-2px_rgba(28,40,64,0.08)]">
-      <div className="relative h-[340px] w-full sm:h-[420px] md:h-[500px] lg:h-[600px]">
-        <Image src={src} alt={alt} fill sizes="(max-width: 1280px) 100vw, 1280px" className="object-cover object-left-top" />
+      {/* au téléphone, l'écran garde sa taille et la carte s'arrête sous la liste : pas de vide en bas */}
+      <div className="relative h-[262px] w-full overflow-hidden sm:h-[420px] md:h-[500px] lg:h-[600px]">
+        <div className="absolute inset-x-0 top-0 h-[340px] sm:h-full">
+          <Image src={src} alt={alt} fill sizes="(max-width: 1280px) 100vw, 1280px" className="object-cover object-left-top" />
+        </div>
       </div>
     </div>
   );
@@ -99,7 +101,7 @@ export default function Onglets() {
               </button>
             ))}
           </div>
-          <div className="relative mx-auto mt-14 h-[360px] sm:h-[440px] md:h-[520px] lg:h-[640px]">
+          <div className="relative mx-auto mt-14 h-[282px] sm:h-[440px] md:h-[520px] lg:h-[640px]">
             {PANNEAUX.map((Panneau, i) => (
               <div key={i} className="absolute inset-x-0" style={style(i)} aria-hidden={i !== actif}>
                 <Panneau />
@@ -110,7 +112,7 @@ export default function Onglets() {
         <div className="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
           {["Lecture seule", "Tiroma lit votre logiciel sans jamais y écrire.", "Accès journalisés, droits par rôle, vos données restent les vôtres."].map((t) => (
             <div key={t} className="flex items-center gap-2 text-tir-muted-foreground text-sm">
-              <span className="flex size-4 items-center justify-center rounded-full bg-emerald-500">
+              <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-tir-foreground">
                 <svg aria-hidden="true" className="size-2.5 text-white" viewBox="0 0 12 12" fill="none">
                   <path d="M2.5 6.5l2.5 2.5 4.5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>

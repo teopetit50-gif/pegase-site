@@ -662,7 +662,7 @@ export function PanneauCalculateur() {
                   <span className="font-medium text-[7px] leading-[10px] tracking-[-0.14px] lg:text-[14px] lg:leading-5 lg:tracking-[-0.28px]">
                     {"Heures de fauteuil perdues par mois"}
                   </span>
-                  <span className="flex items-center gap-x-0.5 text-nowrap rounded-sm border-[0.5px] border-tir-border px-[2.5px] py-[0.5px] pl-[1.5px] font-medium text-[6px] text-tir-foreground leading-[8px] tracking-normal lg:gap-x-1 lg:rounded-lg lg:border lg:px-[5px] lg:py-px lg:pl-[3px] lg:text-[12px] lg:leading-4">
+                  <span className="flex items-center gap-x-0.5 text-nowrap font-medium text-[6px] text-tir-foreground leading-[8px] tracking-normal lg:gap-x-1 lg:text-[12px] lg:leading-4">
                     <svg aria-hidden="true" role="presentation" className="size-1.5 lg:size-3" width={12} height={12} viewBox="0 0 12 12" fill="none">
                       <path fillRule="evenodd" clipRule="evenodd" d="M0 4.8c0-1.68 0-2.52.327-3.162A3 3 0 0 1 1.638.327C2.28 0 3.12 0 4.8 0h2.4c1.68 0 2.52 0 3.162.327a3 3 0 0 1 1.311 1.311C12 2.28 12 3.12 12 4.8v2.4c0 1.68 0 2.52-.327 3.162a3 3 0 0 1-1.311 1.311C9.72 12 8.88 12 7.2 12H4.8c-1.68 0-2.52 0-3.162-.327a3 3 0 0 1-1.311-1.311C0 9.72 0 8.88 0 7.2V4.8Zm2.494-1.371c0-.517.418-.935.935-.935h1.135c.516 0 .935.418.935.935v1.87a.935.935 0 0 1-.935.935H3.429a.935.935 0 0 1-.935-.935v-1.87Zm4.942 2.337a.935.935 0 0 0-.935.935v1.87c0 .517.419.935.935.935h1.135a.935.935 0 0 0 .936-.935v-1.87a.935.935 0 0 0-.936-.935H7.436ZM6.501 3.43c0-.517.419-.935.935-.935h1.135c.517 0 .936.418.936.935v.402a.935.935 0 0 1-.936.935H7.436a.935.935 0 0 1-.935-.935v-.402ZM3.429 7.234a.935.935 0 0 0-.935.935v.402c0 .517.418.936.935.936h1.135a.935.935 0 0 0 .935-.936V8.17a.935.935 0 0 0-.935-.935H3.429Z" fill="#9162F9" />
                     </svg>
@@ -906,9 +906,9 @@ export function PanneauCalculateur() {
                               <span className="font-medium text-[7px] text-tir-foreground leading-[10px] tracking-[-0.14px] lg:text-[14px] lg:leading-5 lg:tracking-[-0.28px]">
                                 {"Valeur perdue par mois"}
                               </span>
-                              <span className="inline-flex items-center text-nowrap rounded-sm border-[#C7F4D3] border-[0.5px] bg-[#DDF9E4] px-[2.5px] py-[0.5px] pl-[3px]! font-medium text-[#075A39] text-[6px] leading-[8px] tracking-normal lg:rounded-lg lg:border lg:px-[5px] lg:py-px lg:text-[12px] lg:leading-4 dark:border-emerald-400/30 dark:bg-emerald-400/15 dark:text-emerald-300">
+                              <span className="inline-flex items-center text-nowrap font-medium text-tir-foreground text-[6px] leading-[8px] tracking-normal lg:text-[12px] lg:leading-4">
                                 <svg aria-hidden="true" role="presentation" width={12} height={12} viewBox="0 0 12 12" fill="none" className="mr-px size-1.5 lg:mr-0.5 lg:size-3">
-                                  <path d="M3.1715 8.82896L8.82835 3.1721M8.82835 3.1721L8.92937 7.31373M8.82835 3.1721L4.68673 3.07109" stroke="#075A39" strokeLinecap="round" strokeLinejoin="round" />
+                                  <path d="M3.1715 8.82896L8.82835 3.1721M8.82835 3.1721L8.92937 7.31373M8.82835 3.1721L4.68673 3.07109" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
                                 </svg>
                                 {"41 %"}
                               </span>
@@ -923,7 +923,7 @@ export function PanneauCalculateur() {
                                   <span className="font-medium text-[7px] text-tir-muted-foreground leading-[10px] tracking-[-0.14px] lg:text-[14px] lg:leading-5 lg:tracking-[-0.28px]">
                                     {"Durée moyenne d'un créneau"}
                                   </span>
-                                  <span className="inline-flex items-center text-nowrap rounded-sm border-[0.5px] border-tir-border bg-tir-muted px-[2.5px] py-[0.5px] font-medium text-[6px] text-tir-muted-foreground leading-[8px] tracking-normal lg:rounded-lg lg:border lg:px-[5px] lg:py-px lg:text-[12px] lg:leading-4">
+                                  <span className="inline-flex items-center text-nowrap font-medium text-[6px] text-tir-muted-foreground leading-[8px] tracking-normal lg:text-[12px] lg:leading-4">
                                     {"Annuel"}
                                   </span>
                                 </div>
@@ -931,7 +931,7 @@ export function PanneauCalculateur() {
                                   <span className="font-medium text-[7px] text-tir-muted-foreground leading-[10px] tracking-[-0.14px] lg:text-[14px] lg:leading-5 lg:tracking-[-0.28px]">
                                     {"Heures de fauteuil perdues par mois"}
                                   </span>
-                                  <span className="inline-flex items-center text-nowrap rounded-sm border-[0.5px] border-tir-border bg-tir-muted px-[2.5px] py-[0.5px] font-medium text-[6px] text-tir-muted-foreground leading-[8px] tracking-normal lg:rounded-lg lg:border lg:px-[5px] lg:py-px lg:text-[12px] lg:leading-4">
+                                  <span className="inline-flex items-center text-nowrap font-medium text-[6px] text-tir-muted-foreground leading-[8px] tracking-normal lg:text-[12px] lg:leading-4">
                                     {"45 min prévues"}
                                   </span>
                                 </div>
@@ -950,7 +950,7 @@ export function PanneauCalculateur() {
                                   <span className="font-medium text-[7px] text-tir-muted-foreground leading-[10px] tracking-[-0.14px] lg:text-[14px] lg:leading-5 lg:tracking-[-0.28px]">
                                     {"Durée moyenne d'un créneau"}
                                   </span>
-                                  <span className="inline-flex items-center text-nowrap rounded-sm border-[0.5px] border-tir-border bg-tir-muted px-[2.5px] py-[0.5px] font-medium text-[6px] text-tir-muted-foreground leading-[8px] tracking-normal lg:rounded-lg lg:border lg:px-[5px] lg:py-px lg:text-[12px] lg:leading-4">
+                                  <span className="inline-flex items-center text-nowrap font-medium text-[6px] text-tir-muted-foreground leading-[8px] tracking-normal lg:text-[12px] lg:leading-4">
                                     {"Annuel"}
                                   </span>
                                 </div>
@@ -958,7 +958,7 @@ export function PanneauCalculateur() {
                                   <span className="font-medium text-[7px] text-tir-muted-foreground leading-[10px] tracking-[-0.14px] lg:text-[14px] lg:leading-5 lg:tracking-[-0.28px]">
                                     {"Valeur perdue par mois"}
                                   </span>
-                                  <span className="inline-flex items-center text-nowrap rounded-sm border-[0.5px] border-tir-border bg-tir-muted px-[2.5px] py-[0.5px] font-medium text-[6px] text-tir-muted-foreground leading-[8px] tracking-normal lg:rounded-lg lg:border lg:px-[5px] lg:py-px lg:text-[12px] lg:leading-4">
+                                  <span className="inline-flex items-center text-nowrap font-medium text-[6px] text-tir-muted-foreground leading-[8px] tracking-normal lg:text-[12px] lg:leading-4">
                                     {"40 min demandées"}
                                   </span>
                                 </div>
@@ -976,7 +976,7 @@ export function PanneauCalculateur() {
                   <span className="font-medium text-[7px] leading-[10px] tracking-[-0.14px] lg:text-[14px] lg:leading-5 lg:tracking-[-0.28px]">
                     {"Le point du matin arrive là où vous êtes"}
                   </span>
-                  <span className="flex items-center gap-x-0.5 text-nowrap rounded-sm border-[0.5px] border-tir-border px-[2.5px] py-[0.5px] pl-[1.5px] font-medium text-[6px] text-tir-foreground leading-[8px] tracking-normal lg:gap-x-1 lg:rounded-lg lg:border lg:px-[5px] lg:py-px lg:pl-[3px] lg:text-[12px] lg:leading-4">
+                  <span className="flex items-center gap-x-0.5 text-nowrap font-medium text-[6px] text-tir-foreground leading-[8px] tracking-normal lg:gap-x-1 lg:text-[12px] lg:leading-4 text-tir-muted-foreground">
                     <svg aria-hidden="true" role="presentation" className="h-1.5 w-[6.5px] lg:h-3 lg:w-[13px]" width={13} height={12} viewBox="0 0 13 12" fill="none">
                       <path fillRule="evenodd" clipRule="evenodd" d="M.827 1.638C.5 2.28.5 3.12.5 4.8v2.4c0 1.68 0 2.52.327 3.162a3 3 0 0 0 1.311 1.311C2.78 12 3.62 12 5.3 12h2.4c1.68 0 2.52 0 3.162-.327a3 3 0 0 0 1.311-1.311C12.5 9.72 12.5 8.88 12.5 7.2V4.8c0-1.68 0-2.52-.327-3.162A3 3 0 0 0 10.862.327C10.22 0 9.38 0 7.7 0H5.3C3.62 0 2.78 0 2.138.327A3 3 0 0 0 .827 1.638Zm2.442 5.1V5.262c0-1.034 0-1.551.201-1.946.177-.348.46-.63.807-.807.395-.201.912-.201 1.946-.201h.554c1.034 0 1.55 0 1.946.2.347.178.63.46.807.808.2.395.2.912.2 1.946v1.476c0 1.034 0 1.551-.2 1.946-.177.348-.46.63-.807.807-.395.201-.912.201-1.946.201h-.554c-1.034 0-1.55 0-1.946-.2a1.846 1.846 0 0 1-.807-.808c-.2-.395-.2-.912-.2-1.946Zm3.693-3.23a.462.462 0 0 0-.923 0v.067a1.17 1.17 0 0 0-.762.319 1.105 1.105 0 0 0-.346.8c0 .305.127.593.346.8.218.208.509.321.808.321h.83c.069 0 .13.026.172.066.04.04.06.087.06.132a.182.182 0 0 1-.06.132.249.249 0 0 1-.172.066h-1.32a.462.462 0 1 0 0 .923h.443V7.2a.462.462 0 1 0 .923 0v-.067a1.17 1.17 0 0 0 .762-.32c.219-.208.346-.495.346-.8 0-.305-.127-.592-.346-.8a1.172 1.172 0 0 0-.808-.32h-.83a.249.249 0 0 1-.172-.067.183.183 0 0 1-.06-.132c0-.045.02-.092.06-.132a.249.249 0 0 1 .172-.065h1.301a.462.462 0 0 0 0-.923h-.424v-.066ZM4.192 8.4c0-.255.207-.462.462-.462h3.692a.462.462 0 0 1 0 .923H4.654a.462.462 0 0 1-.462-.461Z" fill="#FD9038" />
                     </svg>
@@ -1049,7 +1049,7 @@ export function PanneauCalculateur() {
                   <span className="font-medium text-[7px] leading-[10px] tracking-[-0.14px] lg:text-[14px] lg:leading-5 lg:tracking-[-0.28px]">
                     {"Fauteuils aujourd'hui"}
                   </span>
-                  <span className="flex items-center gap-x-0.5 text-nowrap rounded-sm border-[0.5px] border-tir-border px-[2.5px] py-[0.5px] pl-[1.5px] font-medium text-[6px] text-tir-foreground leading-[8px] tracking-normal lg:gap-x-1 lg:rounded-lg lg:border lg:px-[5px] lg:py-px lg:pl-[3px] lg:text-[12px] lg:leading-4">
+                  <span className="flex items-center gap-x-0.5 text-nowrap font-medium text-[6px] text-tir-foreground leading-[8px] tracking-normal lg:gap-x-1 lg:text-[12px] lg:leading-4">
                     <svg aria-hidden="true" role="presentation" className="h-1.5 w-[6.5px] lg:h-3 lg:w-[13px]" width={13} height={12} viewBox="0 0 13 12" fill="none">
                       <path fillRule="evenodd" clipRule="evenodd" d="M.827 1.638C.5 2.28.5 3.12.5 4.8v2.4c0 1.68 0 2.52.327 3.162a3 3 0 0 0 1.311 1.311C2.78 12 3.62 12 5.3 12h2.4c1.68 0 2.52 0 3.162-.327a3 3 0 0 0 1.311-1.311C12.5 9.72 12.5 8.88 12.5 7.2V4.8c0-1.68 0-2.52-.327-3.162A3 3 0 0 0 10.862.327C10.22 0 9.38 0 7.7 0H5.3C3.62 0 2.78 0 2.138.327A3 3 0 0 0 .827 1.638Zm2.442 5.1V5.262c0-1.034 0-1.551.201-1.946.177-.348.46-.63.807-.807.395-.201.912-.201 1.946-.201h.554c1.034 0 1.55 0 1.946.2.347.178.63.46.807.808.2.395.2.912.2 1.946v1.476c0 1.034 0 1.551-.2 1.946-.177.348-.46.63-.807.807-.395.201-.912.201-1.946.201h-.554c-1.034 0-1.55 0-1.946-.2a1.846 1.846 0 0 1-.807-.808c-.2-.395-.2-.912-.2-1.946Zm3.693-3.23a.462.462 0 0 0-.923 0v.067a1.17 1.17 0 0 0-.762.319 1.105 1.105 0 0 0-.346.8c0 .305.127.593.346.8.218.208.509.321.808.321h.83c.069 0 .13.026.172.066.04.04.06.087.06.132a.182.182 0 0 1-.06.132.249.249 0 0 1-.172.066h-1.32a.462.462 0 1 0 0 .923h.443V7.2a.462.462 0 1 0 .923 0v-.067a1.17 1.17 0 0 0 .762-.32c.219-.208.346-.495.346-.8 0-.305-.127-.592-.346-.8a1.172 1.172 0 0 0-.808-.32h-.83a.249.249 0 0 1-.172-.067.183.183 0 0 1-.06-.132c0-.045.02-.092.06-.132a.249.249 0 0 1 .172-.065h1.301a.462.462 0 0 0 0-.923h-.424v-.066ZM4.192 8.4c0-.255.207-.462.462-.462h3.692a.462.462 0 0 1 0 .923H4.654a.462.462 0 0 1-.462-.461Z" fill="#FD9038" />
                     </svg>
@@ -1064,7 +1064,7 @@ export function PanneauCalculateur() {
                       <span className="font-medium text-[6px] text-tir-muted-foreground leading-[8px] tracking-normal lg:text-[12px] lg:leading-4">
                         {"Fauteuil 1"}
                       </span>
-                      <span className="inline-flex items-center text-nowrap rounded-sm border-[0.5px] border-tir-border bg-tir-muted px-[2.5px] py-[0.5px] font-medium text-[6px] text-tir-muted-foreground leading-[8px] tracking-normal lg:rounded-lg lg:border lg:px-[5px] lg:py-px lg:text-[12px] lg:leading-4">
+                      <span className="inline-flex items-center text-nowrap font-medium text-[6px] text-tir-muted-foreground leading-[8px] tracking-normal lg:text-[12px] lg:leading-4">
                         {"92 %"}
                       </span>
                     </div>
@@ -1072,7 +1072,7 @@ export function PanneauCalculateur() {
                       <span className="font-medium text-[6px] text-tir-muted-foreground leading-[8px] tracking-normal lg:text-[12px] lg:leading-4">
                         {"Fauteuil 2"}
                       </span>
-                      <span className="inline-flex items-center text-nowrap rounded-sm border-[0.5px] border-tir-border bg-tir-muted px-[2.5px] py-[0.5px] font-medium text-[6px] text-tir-muted-foreground leading-[8px] tracking-normal lg:rounded-lg lg:border lg:px-[5px] lg:py-px lg:text-[12px] lg:leading-4">
+                      <span className="inline-flex items-center text-nowrap font-medium text-[6px] text-tir-muted-foreground leading-[8px] tracking-normal lg:text-[12px] lg:leading-4">
                         {"74 %"}
                       </span>
                     </div>
@@ -1080,7 +1080,7 @@ export function PanneauCalculateur() {
                       <span className="font-medium text-[6px] text-tir-muted-foreground leading-[8px] tracking-normal lg:text-[12px] lg:leading-4">
                         {"Fauteuil 3"}
                       </span>
-                      <span className="inline-flex items-center text-nowrap rounded-sm border-[0.5px] border-tir-border bg-tir-muted px-[2.5px] py-[0.5px] font-medium text-[6px] text-tir-muted-foreground leading-[8px] tracking-normal lg:rounded-lg lg:border lg:px-[5px] lg:py-px lg:text-[12px] lg:leading-4">
+                      <span className="inline-flex items-center text-nowrap font-medium text-[6px] text-tir-muted-foreground leading-[8px] tracking-normal lg:text-[12px] lg:leading-4">
                         {"51 %"}
                       </span>
                     </div>
@@ -1088,7 +1088,7 @@ export function PanneauCalculateur() {
                       <span className="font-medium text-[6px] text-tir-muted-foreground leading-[8px] tracking-normal lg:text-[12px] lg:leading-4">
                         {"Objectif"}
                       </span>
-                      <span className="inline-flex items-center text-nowrap rounded-sm border-[0.5px] border-tir-border bg-tir-muted px-[2.5px] py-[0.5px] font-medium text-[6px] text-tir-muted-foreground leading-[8px] tracking-normal lg:rounded-lg lg:border lg:px-[5px] lg:py-px lg:text-[12px] lg:leading-4">
+                      <span className="inline-flex items-center text-nowrap font-medium text-[6px] text-tir-muted-foreground leading-[8px] tracking-normal lg:text-[12px] lg:leading-4">
                         {"41 %"}
                       </span>
                     </div>
@@ -1096,7 +1096,7 @@ export function PanneauCalculateur() {
                       <span className="font-medium text-[6px] text-tir-muted-foreground leading-[8px] tracking-normal lg:text-[12px] lg:leading-4">
                         {"Agenda"}
                       </span>
-                      <span className="inline-flex items-center text-nowrap rounded-sm border-[0.5px] border-tir-border bg-tir-muted px-[2.5px] py-[0.5px] font-medium text-[6px] text-tir-muted-foreground leading-[8px] tracking-normal lg:rounded-lg lg:border lg:px-[5px] lg:py-px lg:text-[12px] lg:leading-4">
+                      <span className="inline-flex items-center text-nowrap font-medium text-[6px] text-tir-muted-foreground leading-[8px] tracking-normal lg:text-[12px] lg:leading-4">
                         {"34"}
                       </span>
                     </div>
@@ -1108,7 +1108,7 @@ export function PanneauCalculateur() {
                   <span className="font-medium text-[7px] leading-[10px] tracking-[-0.14px] lg:text-[14px] lg:leading-5 lg:tracking-[-0.28px]">
                     {"Valeur perdue par mois"}
                   </span>
-                  <span className="flex items-center gap-x-0.5 text-nowrap rounded-sm border-[0.5px] border-tir-border px-[2.5px] py-[0.5px] pl-[1.5px] font-medium text-[6px] text-tir-foreground leading-[8px] tracking-normal lg:gap-x-1 lg:rounded-lg lg:border lg:px-[5px] lg:py-px lg:pl-[3px] lg:text-[12px] lg:leading-4">
+                  <span className="flex items-center gap-x-0.5 text-nowrap font-medium text-[6px] text-tir-foreground leading-[8px] tracking-normal lg:gap-x-1 lg:text-[12px] lg:leading-4">
                     <svg aria-hidden="true" role="presentation" className="size-1.5 lg:size-3" width={12} height={12} viewBox="0 0 12 12" fill="none">
                       <path fillRule="evenodd" clipRule="evenodd" d="M0 4.8c0-1.68 0-2.52.327-3.162A3 3 0 0 1 1.638.327C2.28 0 3.12 0 4.8 0h2.4c1.68 0 2.52 0 3.162.327a3 3 0 0 1 1.311 1.311C12 2.28 12 3.12 12 4.8v2.4c0 1.68 0 2.52-.327 3.162a3 3 0 0 1-1.311 1.311C9.72 12 8.88 12 7.2 12H4.8c-1.68 0-2.52 0-3.162-.327a3 3 0 0 1-1.311-1.311C0 9.72 0 8.88 0 7.2V4.8Zm2.494-1.371c0-.517.418-.935.935-.935h1.135c.516 0 .935.418.935.935v1.87a.935.935 0 0 1-.935.935H3.429a.935.935 0 0 1-.935-.935v-1.87Zm4.942 2.337a.935.935 0 0 0-.935.935v1.87c0 .517.419.935.935.935h1.135a.935.935 0 0 0 .936-.935v-1.87a.935.935 0 0 0-.936-.935H7.436ZM6.501 3.43c0-.517.419-.935.935-.935h1.135c.517 0 .936.418.936.935v.402a.935.935 0 0 1-.936.935H7.436a.935.935 0 0 1-.935-.935v-.402ZM3.429 7.234a.935.935 0 0 0-.935.935v.402c0 .517.418.936.935.936h1.135a.935.935 0 0 0 .935-.936V8.17a.935.935 0 0 0-.935-.935H3.429Z" fill="#9162F9" />
                     </svg>
@@ -1224,9 +1224,8 @@ export function PanneauParcours() {
                 </div>
               </div>
               <div className="flex items-center gap-x-1 lg:gap-x-2">
-                <div className="flex items-center gap-x-[3px] rounded-sm border-[0.5px] border-[#C7F4D3] bg-[#DDF9E4] py-[0.5px] pr-[3px] pl-[2.5px] lg:gap-x-1.5 lg:rounded-lg lg:border lg:py-[1px] lg:pr-1.5 lg:pl-[5px] dark:border-emerald-500/30 dark:bg-emerald-500/15">
-                  <span className="size-1 rounded-full bg-[#0FC27B] lg:size-2" />
-                  <span className="font-medium text-[#075A39] text-[6px] leading-[8px] lg:text-[12px] lg:leading-4 dark:text-emerald-300">
+                <div className="flex items-center gap-x-[3px] lg:gap-x-1.5 text-tir-foreground">
+                  <span className="font-medium text-[6px] leading-[8px] lg:text-[12px] lg:leading-4 text-tir-foreground">
                     {"prêt"}
                   </span>
                 </div>
@@ -1239,7 +1238,7 @@ export function PanneauParcours() {
           <div className="relative isolate grid w-full flex-1 lg:grid-cols-[1fr_341px]">
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 bg-[#FBFBFB] dark:bg-tir-card" style={{ backgroundImage: "radial-gradient(circle, rgba(186, 187, 188, 0.4) 0.5px, transparent 0.5px)", backgroundSize: "10px 10px", backgroundPosition: "5px 5px" }} />
             <div className="relative overflow-hidden p-2 lg:p-4">
-              <span className="inline-flex items-center rounded-sm border-[0.5px] border-[#E0DCFE] bg-[#F1ECFE] px-[2.5px] py-[0.5px] font-medium text-[#6B47D8] text-[6px] leading-[8px] lg:rounded-lg lg:border lg:px-[5px] lg:py-px lg:text-[12px] lg:leading-4 dark:border-violet-500/30 dark:bg-violet-500/15 dark:text-violet-300">
+              <span className="inline-flex items-center font-medium text-[6px] leading-[8px] lg:text-[12px] lg:leading-4 text-tir-muted-foreground">
                 {"Relevé de 6 h 45 · exemple"}
               </span>
               <div className="mx-auto mt-2 flex max-w-[460px] flex-col items-stretch lg:mt-3">
@@ -1255,11 +1254,11 @@ export function PanneauParcours() {
                     </span>
                   </div>
                   <div className="absolute right-0 bottom-[calc(100%+4px)] z-10 lg:bottom-[calc(100%+8px)]">
-                    <span className="inline-flex items-center gap-x-[2.5px] text-nowrap rounded-[3px] border-[0.5px] border-[#C7F4D3] bg-[#DDF9E4] px-[2.5px] py-[0.5px] pr-[3px] font-medium text-[6px] leading-[8px] tracking-normal lg:gap-x-[5px] lg:rounded-md lg:border lg:px-[5px] lg:py-px lg:pr-1.5 lg:text-[12px] lg:leading-4 dark:border-emerald-500/30 dark:bg-emerald-500/15">
+                    <span className="inline-flex items-center gap-x-[2.5px] text-nowrap font-medium text-[6px] leading-[8px] tracking-normal lg:gap-x-[5px] lg:text-[12px] lg:leading-4 text-tir-foreground">
                       <svg aria-hidden="true" role="presentation" className="size-1.5 lg:size-3" viewBox="0 0 12 12" fill="none">
-                        <path d="M3 5.727 3.742 6.9c.442.699.663 1.048.947 1.17a1 1 0 0 0 .778.007c.286-.118.512-.464.965-1.156L9 3" stroke="#0FC27B" strokeLinecap="round" strokeLinejoin="round" />
+                        <path d="M3 5.727 3.742 6.9c.442.699.663 1.048.947 1.17a1 1 0 0 0 .778.007c.286-.118.512-.464.965-1.156L9 3" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
-                      <span className="font-medium text-[#0FC27B] text-[6px] leading-[8px] tracking-normal lg:text-[12px] lg:leading-4 dark:text-emerald-300">
+                      <span className="font-medium text-[6px] leading-[8px] tracking-normal lg:text-[12px] lg:leading-4 text-tir-foreground">
                         {"la veille · 19 h 04"}
                       </span>
                     </span>
@@ -1278,7 +1277,7 @@ export function PanneauParcours() {
                           {"Annulation reçue"}
                         </span>
                       </div>
-                      <span className="inline-flex items-center gap-x-0.5 text-nowrap rounded-sm border-[0.5px] border-tir-border bg-tir-muted px-[2.5px] py-[0.5px] pr-[3px] font-medium text-[6px] text-tir-muted-foreground leading-[8px] tracking-normal lg:gap-x-1 lg:rounded-lg lg:border lg:px-[5px] lg:py-px lg:pr-[6px] lg:text-[12px] lg:leading-4">
+                      <span className="inline-flex items-center gap-x-0.5 text-nowrap font-medium text-[6px] text-tir-muted-foreground leading-[8px] tracking-normal lg:gap-x-1 lg:text-[12px] lg:leading-4">
                         <span>
                           {"votre logiciel"}
                         </span>
@@ -1298,11 +1297,11 @@ export function PanneauParcours() {
                 </div>
                 <div className="relative mx-auto w-[260px] lg:w-[302px]">
                   <div className="absolute right-0 bottom-[calc(100%+4px)] z-10 lg:bottom-[calc(100%+8px)]">
-                    <span className="inline-flex items-center gap-x-[2.5px] text-nowrap rounded-[3px] border-[0.5px] border-[#C7F4D3] bg-[#DDF9E4] px-[2.5px] py-[0.5px] pr-[3px] font-medium text-[6px] leading-[8px] tracking-normal lg:gap-x-[5px] lg:rounded-md lg:border lg:px-[5px] lg:py-px lg:pr-1.5 lg:text-[12px] lg:leading-4 dark:border-emerald-500/30 dark:bg-emerald-500/15">
+                    <span className="inline-flex items-center gap-x-[2.5px] text-nowrap font-medium text-[6px] leading-[8px] tracking-normal lg:gap-x-[5px] lg:text-[12px] lg:leading-4 text-tir-foreground">
                       <svg aria-hidden="true" role="presentation" className="size-1.5 lg:size-3" viewBox="0 0 12 12" fill="none">
-                        <path d="M3 5.727 3.742 6.9c.442.699.663 1.048.947 1.17a1 1 0 0 0 .778.007c.286-.118.512-.464.965-1.156L9 3" stroke="#0FC27B" strokeLinecap="round" strokeLinejoin="round" />
+                        <path d="M3 5.727 3.742 6.9c.442.699.663 1.048.947 1.17a1 1 0 0 0 .778.007c.286-.118.512-.464.965-1.156L9 3" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
-                      <span className="font-medium text-[#0FC27B] text-[6px] leading-[8px] tracking-normal lg:text-[12px] lg:leading-4 dark:text-emerald-300">
+                      <span className="font-medium text-[6px] leading-[8px] tracking-normal lg:text-[12px] lg:leading-4 text-tir-foreground">
                         {"prêt"}
                       </span>
                     </span>
@@ -1326,7 +1325,7 @@ export function PanneauParcours() {
                           {"Créneau libéré"}
                         </span>
                       </div>
-                      <span className="inline-flex items-center gap-x-0.5 text-nowrap rounded-sm border-[0.5px] border-[#E0DCFE] bg-[#F1ECFE] px-[2.5px] py-[0.5px] pr-[3px] font-medium text-[#6B47D8] text-[6px] leading-[8px] tracking-normal lg:gap-x-1 lg:rounded-lg lg:border lg:px-[5px] lg:py-px lg:pr-[6px] lg:text-[12px] lg:leading-4 dark:border-violet-500/30 dark:bg-violet-500/15 dark:text-violet-300">
+                      <span className="inline-flex items-center gap-x-0.5 text-nowrap font-medium text-[6px] leading-[8px] tracking-normal lg:gap-x-1 lg:text-[12px] lg:leading-4 text-tir-muted-foreground">
                         <svg aria-hidden="true" role="presentation" className="size-1.5 lg:size-3" viewBox="0 0 12 12" fill="none">
                           <path d="M10.235 10.456a1.766 1.766 0 1 0-.002-3.53 1.766 1.766 0 0 0 .002 3.53ZM1.765 5.497a1.766 1.766 0 1 0-.001-3.531 1.766 1.766 0 0 0 .001 3.531ZM5.911 2.613a1.306 1.306 0 1 0 0-2.612 1.306 1.306 0 0 0 0 2.612ZM1.765 10.003a1.306 1.306 0 1 0-.001-2.612 1.306 1.306 0 0 0 0 2.612ZM5.948 7.39a1.175 1.175 0 1 0-.001-2.35 1.175 1.175 0 0 0 0 2.35ZM5.912 12a.925.925 0 1 0-.001-1.85.925.925 0 0 0 0 1.85ZM10.077 4.677a.925.925 0 1 0-.001-1.85.925.925 0 0 0 0 1.85Z" fill="currentColor" />
                         </svg>
@@ -1349,11 +1348,11 @@ export function PanneauParcours() {
                 </div>
                 <div className="relative mx-auto w-[260px] lg:w-[302px]">
                   <div className="absolute right-0 bottom-[calc(100%+4px)] z-10 lg:bottom-[calc(100%+8px)]">
-                    <span className="inline-flex items-center gap-x-[2.5px] text-nowrap rounded-[3px] border-[0.5px] border-[#C7F4D3] bg-[#DDF9E4] px-[2.5px] py-[0.5px] pr-[3px] font-medium text-[6px] leading-[8px] tracking-normal lg:gap-x-[5px] lg:rounded-md lg:border lg:px-[5px] lg:py-px lg:pr-1.5 lg:text-[12px] lg:leading-4 dark:border-emerald-500/30 dark:bg-emerald-500/15">
+                    <span className="inline-flex items-center gap-x-[2.5px] text-nowrap font-medium text-[6px] leading-[8px] tracking-normal lg:gap-x-[5px] lg:text-[12px] lg:leading-4 text-tir-foreground">
                       <svg aria-hidden="true" role="presentation" className="size-1.5 lg:size-3" viewBox="0 0 12 12" fill="none">
-                        <path d="M3 5.727 3.742 6.9c.442.699.663 1.048.947 1.17a1 1 0 0 0 .778.007c.286-.118.512-.464.965-1.156L9 3" stroke="#0FC27B" strokeLinecap="round" strokeLinejoin="round" />
+                        <path d="M3 5.727 3.742 6.9c.442.699.663 1.048.947 1.17a1 1 0 0 0 .778.007c.286-.118.512-.464.965-1.156L9 3" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
-                      <span className="font-medium text-[#0FC27B] text-[6px] leading-[8px] tracking-normal lg:text-[12px] lg:leading-4 dark:text-emerald-300">
+                      <span className="font-medium text-[6px] leading-[8px] tracking-normal lg:text-[12px] lg:leading-4 text-tir-foreground">
                         {"prêt"}
                       </span>
                     </span>
@@ -1371,7 +1370,7 @@ export function PanneauParcours() {
                           {"Proposition à l'assistante"}
                         </span>
                       </div>
-                      <span className="inline-flex items-center gap-x-0.5 text-nowrap rounded-sm border-[0.5px] border-tir-border bg-tir-muted px-[2.5px] py-[0.5px] pr-[3px] font-medium text-[6px] text-tir-muted-foreground leading-[8px] tracking-normal lg:gap-x-1 lg:rounded-lg lg:border lg:px-[5px] lg:py-px lg:pr-[6px] lg:text-[12px] lg:leading-4">
+                      <span className="inline-flex items-center gap-x-0.5 text-nowrap font-medium text-[6px] text-tir-muted-foreground leading-[8px] tracking-normal lg:gap-x-1 lg:text-[12px] lg:leading-4">
                         <span>
                           {"lecture seule"}
                         </span>
@@ -1394,17 +1393,17 @@ export function PanneauParcours() {
                   </svg>
                   <div className="relative grid grid-cols-3 gap-1.5 pt-[20px] lg:gap-3 lg:pt-[32px]">
                     <div className="flex justify-center">
-                      <span className="inline-flex items-center text-nowrap rounded-sm border-[0.5px] px-[2.5px] py-[0.5px] font-medium text-[6px] leading-[8px] tracking-normal lg:rounded-lg lg:border lg:px-[5px] lg:py-px lg:text-[12px] lg:leading-4 border-[#C7F4D3] bg-[#DDF9E4] text-[#095A39] dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300">
+                      <span className="inline-flex items-center text-nowrap font-medium text-[6px] leading-[8px] tracking-normal lg:text-[12px] lg:leading-4 text-tir-foreground">
                         {"Plan accepté"}
                       </span>
                     </div>
                     <div className="flex justify-center">
-                      <span className="inline-flex items-center text-nowrap rounded-sm border-[0.5px] px-[2.5px] py-[0.5px] font-medium text-[6px] leading-[8px] tracking-normal lg:rounded-lg lg:border lg:px-[5px] lg:py-px lg:text-[12px] lg:leading-4 border-tir-border bg-tir-muted text-tir-muted-foreground">
+                      <span className="inline-flex items-center text-nowrap font-medium text-[6px] leading-[8px] tracking-normal lg:text-[12px] lg:leading-4 text-tir-muted-foreground">
                         {"Liste d'attente"}
                       </span>
                     </div>
                     <div className="flex justify-center">
-                      <span className="inline-flex items-center text-nowrap rounded-sm border-[0.5px] px-[2.5px] py-[0.5px] font-medium text-[6px] leading-[8px] tracking-normal lg:rounded-lg lg:border lg:px-[5px] lg:py-px lg:text-[12px] lg:leading-4 border-tir-border bg-tir-muted text-tir-muted-foreground">
+                      <span className="inline-flex items-center text-nowrap font-medium text-[6px] leading-[8px] tracking-normal lg:text-[12px] lg:leading-4 text-tir-muted-foreground">
                         {"Contrôle dû"}
                       </span>
                     </div>
@@ -1424,7 +1423,7 @@ export function PanneauParcours() {
                             {"Appel du patient"}
                           </span>
                         </div>
-                        <span className="inline-flex items-center gap-x-0.5 text-nowrap rounded-sm border-[0.5px] border-tir-border bg-tir-muted px-[2.5px] py-[0.5px] pr-[3px] font-medium text-[6px] text-tir-muted-foreground leading-[8px] tracking-normal lg:gap-x-1 lg:rounded-lg lg:border lg:px-[5px] lg:py-px lg:pr-[6px] lg:text-[12px] lg:leading-4">
+                        <span className="inline-flex items-center gap-x-0.5 text-nowrap font-medium text-[6px] text-tir-muted-foreground leading-[8px] tracking-normal lg:gap-x-1 lg:text-[12px] lg:leading-4">
                           <span>
                             {"Tableau"}
                           </span>
@@ -1453,7 +1452,7 @@ export function PanneauParcours() {
                             {"Rendez-vous confirmé"}
                           </span>
                         </div>
-                        <span className="inline-flex items-center gap-x-0.5 text-nowrap rounded-sm border-[0.5px] border-tir-border bg-tir-muted px-[2.5px] py-[0.5px] pr-[3px] font-medium text-[6px] text-tir-muted-foreground leading-[8px] tracking-normal lg:gap-x-1 lg:rounded-lg lg:border lg:px-[5px] lg:py-px lg:pr-[6px] lg:text-[12px] lg:leading-4">
+                        <span className="inline-flex items-center gap-x-0.5 text-nowrap font-medium text-[6px] text-tir-muted-foreground leading-[8px] tracking-normal lg:gap-x-1 lg:text-[12px] lg:leading-4">
                           <span>
                             {"Plans et devis"}
                           </span>
@@ -1480,7 +1479,7 @@ export function PanneauParcours() {
                             {"Point du soir"}
                           </span>
                         </div>
-                        <span className="inline-flex items-center gap-x-0.5 text-nowrap rounded-sm border-[0.5px] border-tir-border bg-tir-muted px-[2.5px] py-[0.5px] pr-[3px] font-medium text-[6px] text-tir-muted-foreground leading-[8px] tracking-normal lg:gap-x-1 lg:rounded-lg lg:border lg:px-[5px] lg:py-px lg:pr-[6px] lg:text-[12px] lg:leading-4">
+                        <span className="inline-flex items-center gap-x-0.5 text-nowrap font-medium text-[6px] text-tir-muted-foreground leading-[8px] tracking-normal lg:gap-x-1 lg:text-[12px] lg:leading-4">
                           <span>
                             {"E-mail"}
                           </span>
@@ -1515,12 +1514,12 @@ export function PanneauParcours() {
                   <div className="border-tir-border border-b p-0.5">
                     <div className="flex items-center gap-x-2 rounded-md px-3.5 pt-2.5 pb-[9px]">
                       <svg width={18} height={18} fill="none" aria-hidden="true">
-                        <path fillRule="evenodd" clipRule="evenodd" d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16Zm3.152-9.636a.6.6 0 1 0-1.004-.657L9.181 9.71c-.252.384-.418.636-.558.813-.14.176-.2.205-.212.21a.48.48 0 0 1-.374-.003c-.012-.005-.072-.035-.209-.213a12.33 12.33 0 0 1-.544-.822l-.377-.595a.6.6 0 1 0-1.014.642l.377.595.015.024c.226.357.417.66.592.887.178.232.39.457.685.584.416.18.888.183 1.307.01.296-.122.512-.344.694-.573.178-.225.374-.524.606-.878l.015-.023 1.968-3.005Z" fill="#0FC27B" />
+                        <path fillRule="evenodd" clipRule="evenodd" d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16Zm3.152-9.636a.6.6 0 1 0-1.004-.657L9.181 9.71c-.252.384-.418.636-.558.813-.14.176-.2.205-.212.21a.48.48 0 0 1-.374-.003c-.012-.005-.072-.035-.209-.213a12.33 12.33 0 0 1-.544-.822l-.377-.595a.6.6 0 1 0-1.014.642l.377.595.015.024c.226.357.417.66.592.887.178.232.39.457.685.584.416.18.888.183 1.307.01.296-.122.512-.344.694-.573.178-.225.374-.524.606-.878l.015-.023 1.968-3.005Z" fill="#171717" />
                       </svg>
                       <span className="w-[58px] font-medium text-tir-foreground text-[14px] leading-5 tracking-[-0.28px]">
                         {"JEU"}
                       </span>
-                      <span className="flex items-center gap-x-1 text-nowrap rounded-lg border border-tir-border bg-tir-muted px-[5px] py-px pl-[3px] font-medium text-[#232529] text-[12px] leading-4 tracking-normal dark:text-tir-foreground">
+                      <span className="flex items-center gap-x-1 text-nowrap font-medium text-[12px] leading-4 tracking-normal dark:text-tir-foreground text-tir-muted-foreground">
                         <svg width={12} height={12} fill="none" aria-hidden="true">
                           <path d="M4.875 1.15a2.25 2.25 0 0 1 2.25 0L9.638 2.6a2.25 2.25 0 0 1 1.125 1.949v2.902A2.25 2.25 0 0 1 9.638 9.4l-2.513 1.45a2.25 2.25 0 0 1-2.25 0L2.362 9.4A2.25 2.25 0 0 1 1.237 7.45V4.549A2.25 2.25 0 0 1 2.362 2.6l2.513-1.45Z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
                           <path d="M6.006 3v.86M6.006 8.155v.86M4.49 8.157h2.212c.308 0 .603-.114.82-.315.218-.201.34-.475.34-.76 0-.284-.122-.558-.34-.759a1.209 1.209 0 0 0-.82-.315H5.31c-.308 0-.603-.113-.82-.314a1.035 1.035 0 0 1-.34-.76c0-.284.122-.558.34-.76.217-.2.512-.314.82-.314h2.18" stroke="currentColor" strokeLinecap="round" />
@@ -1537,12 +1536,12 @@ export function PanneauParcours() {
                   <div className="border-tir-border border-b p-0.5">
                     <div className="flex items-center gap-x-2 rounded-md px-3.5 pt-2.5 pb-[9px]">
                       <svg width={18} height={18} fill="none" aria-hidden="true">
-                        <path fillRule="evenodd" clipRule="evenodd" d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16Zm3.152-9.636a.6.6 0 1 0-1.004-.657L9.181 9.71c-.252.384-.418.636-.558.813-.14.176-.2.205-.212.21a.48.48 0 0 1-.374-.003c-.012-.005-.072-.035-.209-.213a12.33 12.33 0 0 1-.544-.822l-.377-.595a.6.6 0 1 0-1.014.642l.377.595.015.024c.226.357.417.66.592.887.178.232.39.457.685.584.416.18.888.183 1.307.01.296-.122.512-.344.694-.573.178-.225.374-.524.606-.878l.015-.023 1.968-3.005Z" fill="#0FC27B" />
+                        <path fillRule="evenodd" clipRule="evenodd" d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16Zm3.152-9.636a.6.6 0 1 0-1.004-.657L9.181 9.71c-.252.384-.418.636-.558.813-.14.176-.2.205-.212.21a.48.48 0 0 1-.374-.003c-.012-.005-.072-.035-.209-.213a12.33 12.33 0 0 1-.544-.822l-.377-.595a.6.6 0 1 0-1.014.642l.377.595.015.024c.226.357.417.66.592.887.178.232.39.457.685.584.416.18.888.183 1.307.01.296-.122.512-.344.694-.573.178-.225.374-.524.606-.878l.015-.023 1.968-3.005Z" fill="#171717" />
                       </svg>
                       <span className="w-[58px] font-medium text-tir-foreground text-[14px] leading-5 tracking-[-0.28px]">
                         {"LUN"}
                       </span>
-                      <span className="flex items-center gap-x-1 text-nowrap rounded-lg border border-tir-border bg-tir-muted px-[5px] py-px pl-[3px] font-medium text-[#232529] text-[12px] leading-4 tracking-normal dark:text-tir-foreground">
+                      <span className="flex items-center gap-x-1 text-nowrap font-medium text-[12px] leading-4 tracking-normal dark:text-tir-foreground text-tir-muted-foreground">
                         <svg width={12} height={12} fill="none" aria-hidden="true">
                           <path d="M4.875 1.15a2.25 2.25 0 0 1 2.25 0L9.638 2.6a2.25 2.25 0 0 1 1.125 1.949v2.902A2.25 2.25 0 0 1 9.638 9.4l-2.513 1.45a2.25 2.25 0 0 1-2.25 0L2.362 9.4A2.25 2.25 0 0 1 1.237 7.45V4.549A2.25 2.25 0 0 1 2.362 2.6l2.513-1.45Z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
                           <path d="M6.006 3v.86M6.006 8.155v.86M4.49 8.157h2.212c.308 0 .603-.114.82-.315.218-.201.34-.475.34-.76 0-.284-.122-.558-.34-.759a1.209 1.209 0 0 0-.82-.315H5.31c-.308 0-.603-.113-.82-.314a1.035 1.035 0 0 1-.34-.76c0-.284.122-.558.34-.76.217-.2.512-.314.82-.314h2.18" stroke="currentColor" strokeLinecap="round" />
@@ -1559,12 +1558,12 @@ export function PanneauParcours() {
                   <div className="border-tir-border border-b p-0.5">
                     <div className="flex items-center gap-x-2 rounded-md px-3.5 pt-2.5 pb-[9px]">
                       <svg width={18} height={18} fill="none" aria-hidden="true">
-                        <path fillRule="evenodd" clipRule="evenodd" d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16Zm3.152-9.636a.6.6 0 1 0-1.004-.657L9.181 9.71c-.252.384-.418.636-.558.813-.14.176-.2.205-.212.21a.48.48 0 0 1-.374-.003c-.012-.005-.072-.035-.209-.213a12.33 12.33 0 0 1-.544-.822l-.377-.595a.6.6 0 1 0-1.014.642l.377.595.015.024c.226.357.417.66.592.887.178.232.39.457.685.584.416.18.888.183 1.307.01.296-.122.512-.344.694-.573.178-.225.374-.524.606-.878l.015-.023 1.968-3.005Z" fill="#0FC27B" />
+                        <path fillRule="evenodd" clipRule="evenodd" d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16Zm3.152-9.636a.6.6 0 1 0-1.004-.657L9.181 9.71c-.252.384-.418.636-.558.813-.14.176-.2.205-.212.21a.48.48 0 0 1-.374-.003c-.012-.005-.072-.035-.209-.213a12.33 12.33 0 0 1-.544-.822l-.377-.595a.6.6 0 1 0-1.014.642l.377.595.015.024c.226.357.417.66.592.887.178.232.39.457.685.584.416.18.888.183 1.307.01.296-.122.512-.344.694-.573.178-.225.374-.524.606-.878l.015-.023 1.968-3.005Z" fill="#171717" />
                       </svg>
                       <span className="w-[58px] font-medium text-tir-foreground text-[14px] leading-5 tracking-[-0.28px]">
                         {"MAR"}
                       </span>
-                      <span className="flex items-center gap-x-1 text-nowrap rounded-lg border border-tir-border bg-tir-muted px-[5px] py-px pl-[3px] font-medium text-[#232529] text-[12px] leading-4 tracking-normal dark:text-tir-foreground">
+                      <span className="flex items-center gap-x-1 text-nowrap font-medium text-[12px] leading-4 tracking-normal dark:text-tir-foreground text-tir-muted-foreground">
                         <svg width={12} height={12} fill="none" aria-hidden="true">
                           <path d="M4.875 1.15a2.25 2.25 0 0 1 2.25 0L9.638 2.6a2.25 2.25 0 0 1 1.125 1.949v2.902A2.25 2.25 0 0 1 9.638 9.4l-2.513 1.45a2.25 2.25 0 0 1-2.25 0L2.362 9.4A2.25 2.25 0 0 1 1.237 7.45V4.549A2.25 2.25 0 0 1 2.362 2.6l2.513-1.45Z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
                           <path d="M6.006 3v.86M6.006 8.155v.86M4.49 8.157h2.212c.308 0 .603-.114.82-.315.218-.201.34-.475.34-.76 0-.284-.122-.558-.34-.759a1.209 1.209 0 0 0-.82-.315H5.31c-.308 0-.603-.113-.82-.314a1.035 1.035 0 0 1-.34-.76c0-.284.122-.558.34-.76.217-.2.512-.314.82-.314h2.18" stroke="currentColor" strokeLinecap="round" />
@@ -1581,12 +1580,12 @@ export function PanneauParcours() {
                   <div className="border-tir-border border-b p-0.5">
                     <div className="flex items-center gap-x-2 rounded-md px-3.5 pt-2.5 pb-[9px]">
                       <svg width={18} height={18} fill="none" aria-hidden="true">
-                        <path fillRule="evenodd" clipRule="evenodd" d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16Zm3.152-9.636a.6.6 0 1 0-1.004-.657L9.181 9.71c-.252.384-.418.636-.558.813-.14.176-.2.205-.212.21a.48.48 0 0 1-.374-.003c-.012-.005-.072-.035-.209-.213a12.33 12.33 0 0 1-.544-.822l-.377-.595a.6.6 0 1 0-1.014.642l.377.595.015.024c.226.357.417.66.592.887.178.232.39.457.685.584.416.18.888.183 1.307.01.296-.122.512-.344.694-.573.178-.225.374-.524.606-.878l.015-.023 1.968-3.005Z" fill="#0FC27B" />
+                        <path fillRule="evenodd" clipRule="evenodd" d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16Zm3.152-9.636a.6.6 0 1 0-1.004-.657L9.181 9.71c-.252.384-.418.636-.558.813-.14.176-.2.205-.212.21a.48.48 0 0 1-.374-.003c-.012-.005-.072-.035-.209-.213a12.33 12.33 0 0 1-.544-.822l-.377-.595a.6.6 0 1 0-1.014.642l.377.595.015.024c.226.357.417.66.592.887.178.232.39.457.685.584.416.18.888.183 1.307.01.296-.122.512-.344.694-.573.178-.225.374-.524.606-.878l.015-.023 1.968-3.005Z" fill="#171717" />
                       </svg>
                       <span className="w-[58px] font-medium text-tir-foreground text-[14px] leading-5 tracking-[-0.28px]">
                         {"MER"}
                       </span>
-                      <span className="flex items-center gap-x-1 text-nowrap rounded-lg border border-tir-border bg-tir-muted px-[5px] py-px pl-[3px] font-medium text-[#232529] text-[12px] leading-4 tracking-normal dark:text-tir-foreground">
+                      <span className="flex items-center gap-x-1 text-nowrap font-medium text-[12px] leading-4 tracking-normal dark:text-tir-foreground text-tir-muted-foreground">
                         <svg width={12} height={12} fill="none" aria-hidden="true">
                           <path d="M4.875 1.15a2.25 2.25 0 0 1 2.25 0L9.638 2.6a2.25 2.25 0 0 1 1.125 1.949v2.902A2.25 2.25 0 0 1 9.638 9.4l-2.513 1.45a2.25 2.25 0 0 1-2.25 0L2.362 9.4A2.25 2.25 0 0 1 1.237 7.45V4.549A2.25 2.25 0 0 1 2.362 2.6l2.513-1.45Z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
                           <path d="M6.006 3v.86M6.006 8.155v.86M4.49 8.157h2.212c.308 0 .603-.114.82-.315.218-.201.34-.475.34-.76 0-.284-.122-.558-.34-.759a1.209 1.209 0 0 0-.82-.315H5.31c-.308 0-.603-.113-.82-.314a1.035 1.035 0 0 1-.34-.76c0-.284.122-.558.34-.76.217-.2.512-.314.82-.314h2.18" stroke="currentColor" strokeLinecap="round" />
@@ -1603,12 +1602,12 @@ export function PanneauParcours() {
                   <div className="border-tir-border border-b p-0.5">
                     <div className="flex items-center gap-x-2 rounded-md px-3.5 pt-2.5 pb-[9px]">
                       <svg width={18} height={18} fill="none" aria-hidden="true">
-                        <path fillRule="evenodd" clipRule="evenodd" d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16Zm3.152-9.636a.6.6 0 1 0-1.004-.657L9.181 9.71c-.252.384-.418.636-.558.813-.14.176-.2.205-.212.21a.48.48 0 0 1-.374-.003c-.012-.005-.072-.035-.209-.213a12.33 12.33 0 0 1-.544-.822l-.377-.595a.6.6 0 1 0-1.014.642l.377.595.015.024c.226.357.417.66.592.887.178.232.39.457.685.584.416.18.888.183 1.307.01.296-.122.512-.344.694-.573.178-.225.374-.524.606-.878l.015-.023 1.968-3.005Z" fill="#0FC27B" />
+                        <path fillRule="evenodd" clipRule="evenodd" d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16Zm3.152-9.636a.6.6 0 1 0-1.004-.657L9.181 9.71c-.252.384-.418.636-.558.813-.14.176-.2.205-.212.21a.48.48 0 0 1-.374-.003c-.012-.005-.072-.035-.209-.213a12.33 12.33 0 0 1-.544-.822l-.377-.595a.6.6 0 1 0-1.014.642l.377.595.015.024c.226.357.417.66.592.887.178.232.39.457.685.584.416.18.888.183 1.307.01.296-.122.512-.344.694-.573.178-.225.374-.524.606-.878l.015-.023 1.968-3.005Z" fill="#171717" />
                       </svg>
                       <span className="w-[58px] font-medium text-tir-foreground text-[14px] leading-5 tracking-[-0.28px]">
                         {"JEU"}
                       </span>
-                      <span className="flex items-center gap-x-1 text-nowrap rounded-lg border border-tir-border bg-tir-muted px-[5px] py-px pl-[3px] font-medium text-[#232529] text-[12px] leading-4 tracking-normal dark:text-tir-foreground">
+                      <span className="flex items-center gap-x-1 text-nowrap font-medium text-[12px] leading-4 tracking-normal dark:text-tir-foreground text-tir-muted-foreground">
                         <svg width={12} height={12} fill="none" aria-hidden="true">
                           <path d="M4.875 1.15a2.25 2.25 0 0 1 2.25 0L9.638 2.6a2.25 2.25 0 0 1 1.125 1.949v2.902A2.25 2.25 0 0 1 9.638 9.4l-2.513 1.45a2.25 2.25 0 0 1-2.25 0L2.362 9.4A2.25 2.25 0 0 1 1.237 7.45V4.549A2.25 2.25 0 0 1 2.362 2.6l2.513-1.45Z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
                           <path d="M6.006 3v.86M6.006 8.155v.86M4.49 8.157h2.212c.308 0 .603-.114.82-.315.218-.201.34-.475.34-.76 0-.284-.122-.558-.34-.759a1.209 1.209 0 0 0-.82-.315H5.31c-.308 0-.603-.113-.82-.314a1.035 1.035 0 0 1-.34-.76c0-.284.122-.558.34-.76.217-.2.512-.314.82-.314h2.18" stroke="currentColor" strokeLinecap="round" />
@@ -1625,12 +1624,12 @@ export function PanneauParcours() {
                   <div className="border-tir-border border-b p-0.5">
                     <div className="flex items-center gap-x-2 rounded-md px-3.5 pt-2.5 pb-[9px]">
                       <svg width={18} height={18} fill="none" aria-hidden="true">
-                        <path fillRule="evenodd" clipRule="evenodd" d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16Zm3.152-9.636a.6.6 0 1 0-1.004-.657L9.181 9.71c-.252.384-.418.636-.558.813-.14.176-.2.205-.212.21a.48.48 0 0 1-.374-.003c-.012-.005-.072-.035-.209-.213a12.33 12.33 0 0 1-.544-.822l-.377-.595a.6.6 0 1 0-1.014.642l.377.595.015.024c.226.357.417.66.592.887.178.232.39.457.685.584.416.18.888.183 1.307.01.296-.122.512-.344.694-.573.178-.225.374-.524.606-.878l.015-.023 1.968-3.005Z" fill="#0FC27B" />
+                        <path fillRule="evenodd" clipRule="evenodd" d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16Zm3.152-9.636a.6.6 0 1 0-1.004-.657L9.181 9.71c-.252.384-.418.636-.558.813-.14.176-.2.205-.212.21a.48.48 0 0 1-.374-.003c-.012-.005-.072-.035-.209-.213a12.33 12.33 0 0 1-.544-.822l-.377-.595a.6.6 0 1 0-1.014.642l.377.595.015.024c.226.357.417.66.592.887.178.232.39.457.685.584.416.18.888.183 1.307.01.296-.122.512-.344.694-.573.178-.225.374-.524.606-.878l.015-.023 1.968-3.005Z" fill="#171717" />
                       </svg>
                       <span className="w-[58px] font-medium text-tir-foreground text-[14px] leading-5 tracking-[-0.28px]">
                         {"LUN"}
                       </span>
-                      <span className="flex items-center gap-x-1 text-nowrap rounded-lg border border-tir-border bg-tir-muted px-[5px] py-px pl-[3px] font-medium text-[#232529] text-[12px] leading-4 tracking-normal dark:text-tir-foreground">
+                      <span className="flex items-center gap-x-1 text-nowrap font-medium text-[12px] leading-4 tracking-normal dark:text-tir-foreground text-tir-muted-foreground">
                         <svg width={12} height={12} fill="none" aria-hidden="true">
                           <path d="M4.875 1.15a2.25 2.25 0 0 1 2.25 0L9.638 2.6a2.25 2.25 0 0 1 1.125 1.949v2.902A2.25 2.25 0 0 1 9.638 9.4l-2.513 1.45a2.25 2.25 0 0 1-2.25 0L2.362 9.4A2.25 2.25 0 0 1 1.237 7.45V4.549A2.25 2.25 0 0 1 2.362 2.6l2.513-1.45Z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
                           <path d="M6.006 3v.86M6.006 8.155v.86M4.49 8.157h2.212c.308 0 .603-.114.82-.315.218-.201.34-.475.34-.76 0-.284-.122-.558-.34-.759a1.209 1.209 0 0 0-.82-.315H5.31c-.308 0-.603-.113-.82-.314a1.035 1.035 0 0 1-.34-.76c0-.284.122-.558.34-.76.217-.2.512-.314.82-.314h2.18" stroke="currentColor" strokeLinecap="round" />
@@ -1647,12 +1646,12 @@ export function PanneauParcours() {
                   <div className="border-tir-border border-b p-0.5">
                     <div className="flex items-center gap-x-2 rounded-md px-3.5 pt-2.5 pb-[9px]">
                       <svg width={18} height={18} fill="none" aria-hidden="true">
-                        <path fillRule="evenodd" clipRule="evenodd" d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16Zm3.152-9.636a.6.6 0 1 0-1.004-.657L9.181 9.71c-.252.384-.418.636-.558.813-.14.176-.2.205-.212.21a.48.48 0 0 1-.374-.003c-.012-.005-.072-.035-.209-.213a12.33 12.33 0 0 1-.544-.822l-.377-.595a.6.6 0 1 0-1.014.642l.377.595.015.024c.226.357.417.66.592.887.178.232.39.457.685.584.416.18.888.183 1.307.01.296-.122.512-.344.694-.573.178-.225.374-.524.606-.878l.015-.023 1.968-3.005Z" fill="#0FC27B" />
+                        <path fillRule="evenodd" clipRule="evenodd" d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16Zm3.152-9.636a.6.6 0 1 0-1.004-.657L9.181 9.71c-.252.384-.418.636-.558.813-.14.176-.2.205-.212.21a.48.48 0 0 1-.374-.003c-.012-.005-.072-.035-.209-.213a12.33 12.33 0 0 1-.544-.822l-.377-.595a.6.6 0 1 0-1.014.642l.377.595.015.024c.226.357.417.66.592.887.178.232.39.457.685.584.416.18.888.183 1.307.01.296-.122.512-.344.694-.573.178-.225.374-.524.606-.878l.015-.023 1.968-3.005Z" fill="#171717" />
                       </svg>
                       <span className="w-[58px] font-medium text-tir-foreground text-[14px] leading-5 tracking-[-0.28px]">
                         {"MAR"}
                       </span>
-                      <span className="flex items-center gap-x-1 text-nowrap rounded-lg border border-tir-border bg-tir-muted px-[5px] py-px pl-[3px] font-medium text-[#232529] text-[12px] leading-4 tracking-normal dark:text-tir-foreground">
+                      <span className="flex items-center gap-x-1 text-nowrap font-medium text-[12px] leading-4 tracking-normal dark:text-tir-foreground text-tir-muted-foreground">
                         <svg width={12} height={12} fill="none" aria-hidden="true">
                           <path d="M4.875 1.15a2.25 2.25 0 0 1 2.25 0L9.638 2.6a2.25 2.25 0 0 1 1.125 1.949v2.902A2.25 2.25 0 0 1 9.638 9.4l-2.513 1.45a2.25 2.25 0 0 1-2.25 0L2.362 9.4A2.25 2.25 0 0 1 1.237 7.45V4.549A2.25 2.25 0 0 1 2.362 2.6l2.513-1.45Z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
                           <path d="M6.006 3v.86M6.006 8.155v.86M4.49 8.157h2.212c.308 0 .603-.114.82-.315.218-.201.34-.475.34-.76 0-.284-.122-.558-.34-.759a1.209 1.209 0 0 0-.82-.315H5.31c-.308 0-.603-.113-.82-.314a1.035 1.035 0 0 1-.34-.76c0-.284.122-.558.34-.76.217-.2.512-.314.82-.314h2.18" stroke="currentColor" strokeLinecap="round" />
@@ -1669,12 +1668,12 @@ export function PanneauParcours() {
                   <div className="border-tir-border border-b p-0.5">
                     <div className="flex items-center gap-x-2 rounded-md px-3.5 pt-2.5 pb-[9px]">
                       <svg width={18} height={18} fill="none" aria-hidden="true">
-                        <path fillRule="evenodd" clipRule="evenodd" d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16Zm3.152-9.636a.6.6 0 1 0-1.004-.657L9.181 9.71c-.252.384-.418.636-.558.813-.14.176-.2.205-.212.21a.48.48 0 0 1-.374-.003c-.012-.005-.072-.035-.209-.213a12.33 12.33 0 0 1-.544-.822l-.377-.595a.6.6 0 1 0-1.014.642l.377.595.015.024c.226.357.417.66.592.887.178.232.39.457.685.584.416.18.888.183 1.307.01.296-.122.512-.344.694-.573.178-.225.374-.524.606-.878l.015-.023 1.968-3.005Z" fill="#0FC27B" />
+                        <path fillRule="evenodd" clipRule="evenodd" d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16Zm3.152-9.636a.6.6 0 1 0-1.004-.657L9.181 9.71c-.252.384-.418.636-.558.813-.14.176-.2.205-.212.21a.48.48 0 0 1-.374-.003c-.012-.005-.072-.035-.209-.213a12.33 12.33 0 0 1-.544-.822l-.377-.595a.6.6 0 1 0-1.014.642l.377.595.015.024c.226.357.417.66.592.887.178.232.39.457.685.584.416.18.888.183 1.307.01.296-.122.512-.344.694-.573.178-.225.374-.524.606-.878l.015-.023 1.968-3.005Z" fill="#171717" />
                       </svg>
                       <span className="w-[58px] font-medium text-tir-foreground text-[14px] leading-5 tracking-[-0.28px]">
                         {"MER"}
                       </span>
-                      <span className="flex items-center gap-x-1 text-nowrap rounded-lg border border-tir-border bg-tir-muted px-[5px] py-px pl-[3px] font-medium text-[#232529] text-[12px] leading-4 tracking-normal dark:text-tir-foreground">
+                      <span className="flex items-center gap-x-1 text-nowrap font-medium text-[12px] leading-4 tracking-normal dark:text-tir-foreground text-tir-muted-foreground">
                         <svg width={12} height={12} fill="none" aria-hidden="true">
                           <path d="M4.875 1.15a2.25 2.25 0 0 1 2.25 0L9.638 2.6a2.25 2.25 0 0 1 1.125 1.949v2.902A2.25 2.25 0 0 1 9.638 9.4l-2.513 1.45a2.25 2.25 0 0 1-2.25 0L2.362 9.4A2.25 2.25 0 0 1 1.237 7.45V4.549A2.25 2.25 0 0 1 2.362 2.6l2.513-1.45Z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
                           <path d="M6.006 3v.86M6.006 8.155v.86M4.49 8.157h2.212c.308 0 .603-.114.82-.315.218-.201.34-.475.34-.76 0-.284-.122-.558-.34-.759a1.209 1.209 0 0 0-.82-.315H5.31c-.308 0-.603-.113-.82-.314a1.035 1.035 0 0 1-.34-.76c0-.284.122-.558.34-.76.217-.2.512-.314.82-.314h2.18" stroke="currentColor" strokeLinecap="round" />
@@ -1697,7 +1696,7 @@ export function PanneauParcours() {
                     <div className="relative flex flex-col rounded-xl border bg-tir-card px-[11px] py-[9px] border-[#E7F6EF] bg-[linear-gradient(263deg,rgba(15,194,123,0.08)_6.86%,rgba(15,194,123,0.02)_96.69%)] dark:border-emerald-500/20">
                       <div className="absolute top-[9px] right-[11px]">
                         <svg width={14} height={14} fill="none" aria-hidden="true">
-                          <g opacity=".6" stroke="#075A39" strokeWidth="1.1">
+                          <g opacity=".6" stroke="currentColor" strokeWidth="1.1">
                             <path d="m4.75 7.295.277.439c.425.67.637 1.006.91 1.124a.96.96 0 0 0 .746.006c.275-.113.492-.446.927-1.11L9.25 5.25" strokeLinecap="round" strokeLinejoin="round" />
                             <circle cx="7" cy="7" r="5.5" />
                           </g>

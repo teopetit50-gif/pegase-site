@@ -1,0 +1,240 @@
+/* /cybersecurite — une forme par section (22/12/2026), sans état :
+     Connexion  les quatre temps d'une connexion, reliés par un fil
+     FauxRib    la fiche et la facture côte à côte, le paiement arrêté
+     Incident   trois cartes basses, un petit écran dans chacune
+     Ecrit      les engagements en lignes, chacun relié à sa clause
+   Styles : app/cybersecurite/cybersecurite.css (préfixe `cy-`). */
+
+import Image from "next/image";
+import Link from "next/link";
+import { Carte, GrilleCartes, Scene } from "@/components/charte/Cartes";
+import { CONNEXION, CONTRAT, ECRIT, FRAUDE, INCIDENT } from "./textes";
+
+function Coche() {
+  return (
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+      <path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function Cadenas() {
+  return (
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+      <path d="M4 7.5h8v5.5H4zM5.7 7.5V5.2a2.3 2.3 0 0 1 4.6 0v2.3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/* ─── 01 · les quatre temps d'une connexion ─────────────────────────── */
+
+function DessinCompte() {
+  return (
+    <div className="cy-mini">
+      <small>{CONNEXION.dessin.motDePasse}</small>
+      <span className="cy-champ">••••••••••</span>
+    </div>
+  );
+}
+
+function DessinCode() {
+  return (
+    <div className="cy-mini">
+      <small>{CONNEXION.dessin.saisie}</small>
+      <span className="cy-code">
+        {["4", "8", "2", "0", "", ""].map((c, i) => (
+          <i key={i} className={i === 4 ? "is-actif" : undefined}>
+            {c}
+          </i>
+        ))}
+      </span>
+    </div>
+  );
+}
+
+function DessinDroits() {
+  return (
+    <ul className="cy-mini cy-mini--liste">
+      {CONNEXION.dessin.droits.map((d) => (
+        <li key={d.nom} className={d.ouvert ? undefined : "is-ferme"}>
+          {d.nom}
+          {d.ouvert ? <Coche /> : <Cadenas />}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function DessinJournal() {
+  return (
+    <ul className="cy-mini cy-mini--liste">
+      {CONNEXION.dessin.journal.map((l) => (
+        <li key={l}>
+          {l}
+          <Coche />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+const DESSINS = [DessinCompte, DessinCode, DessinDroits, DessinJournal];
+
+export function Connexion() {
+  return (
+    <ol className="cy-connexion">
+      {CONNEXION.etapes.map((e, i) => {
+        const Dessin = DESSINS[i];
+        return (
+          <li key={e.titre}>
+            <div className="cy-connexion-vue" aria-hidden="true">
+              <Dessin />
+            </div>
+            <span className="cy-connexion-point" aria-hidden="true" />
+            <h3>{e.titre}</h3>
+            <p>{e.texte}</p>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+/* ─── 03 · le faux RIB ──────────────────────────────────────────────── */
+
+function Piece({ cote, alerte = false }: { cote: { titre: string; fin: string; etat: string }; alerte?: boolean }) {
+  return (
+    <div className={`cy-piece ${alerte ? "is-alerte" : ""}`}>
+      <p className="cy-etiquette">{cote.titre}</p>
+      <strong>{FRAUDE.fournisseur}</strong>
+      <dl>
+        <dt>{FRAUDE.rib}</dt>
+        <dd>
+          FR76 •••• •••• <b>{cote.fin}</b>
+        </dd>
+      </dl>
+      <em>{cote.etat}</em>
+    </div>
+  );
+}
+
+export function FauxRib() {
+  return (
+    <div className="cy-rib">
+      <div className="cy-rib-pieces">
+        <Piece cote={FRAUDE.connu} />
+        <span className="cy-rib-signe" aria-hidden="true">
+          ≠
+        </span>
+        <Piece cote={FRAUDE.recu} alerte />
+      </div>
+      <div className="cy-rib-verdict">
+        <span className="cy-rib-cadenas">
+          <Cadenas />
+        </span>
+        <p>
+          <strong>
+            {FRAUDE.verdict} · <span>{FRAUDE.montant}</span>
+          </strong>
+          <span>{FRAUDE.consigne}</span>
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/* ─── 04 · prévenu, informé, aidé ───────────────────────────────────── */
+
+function EcranMessage() {
+  const { de, delai, objet, extrait } = INCIDENT.message;
+  return (
+    <div className="cy-mini cy-mini--message">
+      <span className="cy-avatar">
+        <Image src="/logo-pegase.png" alt="" width={18} height={18} />
+      </span>
+      <p>
+        <span>
+          {de} <small>{delai}</small>
+        </span>
+        <strong>{objet}</strong>
+        {extrait}
+      </p>
+    </div>
+  );
+}
+
+function EcranTouche() {
+  return (
+    <ul className="cy-mini cy-mini--liste">
+      {INCIDENT.touche.map((l) => (
+        <li key={l.nom} className={l.alerte ? "is-touche" : undefined}>
+          {l.nom}
+          <span>{l.etat}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function EcranDeclaration() {
+  return (
+    <div className="cy-mini">
+      <small>{INCIDENT.declaration.titre}</small>
+      <ul className="cy-mini--liste">
+        {INCIDENT.declaration.lignes.map((l) => (
+          <li key={l}>
+            {l}
+            <Coche />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+const ECRANS = [EcranMessage, EcranTouche, EcranDeclaration];
+
+export function Incident() {
+  return (
+    <div className="cy-incident">
+      <GrilleCartes colonnes={3}>
+        {INCIDENT.etapes.map((e, i) => {
+          const Ecran = ECRANS[i];
+          return (
+            <Carte
+              key={e.titre}
+              titre={e.titre}
+              texte={e.texte}
+              scene={
+                <div aria-hidden="true">
+                  <Scene basse className={`cy-scene-suite cy-scene-suite--${i + 1}`}>
+                    <Ecran />
+                  </Scene>
+                </div>
+              }
+            />
+          );
+        })}
+      </GrilleCartes>
+    </div>
+  );
+}
+
+/* ─── 05 · les engagements et leur clause ───────────────────────────── */
+
+export function Ecrit() {
+  return (
+    <ul className="cy-ecrit">
+      {ECRIT.lignes.map((l) => (
+        <li key={l.sujet}>
+          <h3>{l.sujet}</h3>
+          <p>{l.engagement}</p>
+          <Link className="ch-lien" href={`${CONTRAT}#${l.ancre}`} aria-label={`${ECRIT.lire} : ${l.sujet}`}>
+            {ECRIT.lire}
+            <span aria-hidden="true">→</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}

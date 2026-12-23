@@ -58,7 +58,7 @@ export default function Fond() {
   return (
     <div className="absolute inset-y-0 left-1/2 z-0 w-full max-w-[1344px] -translate-x-1/2 overflow-hidden sm:w-[calc(100%-2rem)] lg:w-[calc(100%-3.5rem)]">
       <div className="relative h-full w-full overflow-hidden bg-white">
-        <WovenCanvas />
+        <WovenCanvas encre="#b07c22" />
       </div>
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/75 via-white/35 to-transparent" />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/25 via-transparent to-white/65" />

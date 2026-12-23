@@ -69,7 +69,7 @@ export default function CarteFlux({
             ].map((d) => (
               <g key={d}>
                 <path d={d} stroke="#121212" strokeOpacity="0.2" strokeWidth="1" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-                <path d={d} className="m21-faisceau" stroke="#f06a00" strokeWidth="1" strokeLinecap="round" pathLength={100} vectorEffect="non-scaling-stroke" />
+                <path d={d} className="m21-faisceau" stroke="#0a55ff" strokeWidth="1" strokeLinecap="round" pathLength={100} vectorEffect="non-scaling-stroke" />
               </g>
             ))}
           </svg>

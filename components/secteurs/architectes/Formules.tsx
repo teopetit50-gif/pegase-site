@@ -131,7 +131,7 @@ export default function Formules() {
                 <div className="flex items-start justify-between gap-3">
                   <h3 className="text-[17px] font-medium text-[#0a0a0a]">{f.titre}</h3>
                   {f.avant ? (
-                    <span className="rounded-full bg-[#0a0a0a] px-2.5 py-0.5 text-[11px] font-medium text-white">Recommandée</span>
+                    <span className="text-sm text-[#737373]">Recommandée</span>
                   ) : null}
                 </div>
                 <span className="my-3 block text-2xl font-semibold tracking-tight text-[#0a0a0a]">{f.prix}</span>

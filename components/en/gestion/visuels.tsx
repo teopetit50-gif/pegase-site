@@ -213,7 +213,7 @@ export function TableauDeBord() {
               <span
                 key={nom}
                 className={`flex items-center gap-2 rounded-md px-2 py-1.5 text-[11px] ${
-                  k === 0 ? "bg-[#0a0a0a] font-medium text-[#fff]" : ENCRE
+                  k === 0 ? "bg-[var(--omega-bleu-voile)] font-medium text-[var(--omega-bleu-texte)]" : ENCRE
                 }`}
               >
                 <I className="h-3.5 w-3.5 shrink-0" strokeWidth={1.7} />
@@ -263,7 +263,7 @@ export function TableauDeBord() {
                 <span className={`truncate text-xs font-medium ${ENCRE}`}>Sales and purchases</span>
                 <span className={`flex shrink-0 items-center gap-3 text-[10px] ${SOURD}`}>
                   <span className="flex items-center gap-1">
-                    <span className="h-2 w-2 rounded-sm bg-[#0a0a0a]" />
+                    <span className="h-2 w-2 rounded-sm bg-[var(--omega-bleu)]" />
                      Sales </span>
                   <span className="flex items-center gap-1">
                     <span className="h-2 w-2 rounded-sm bg-black/15" />
@@ -284,7 +284,7 @@ export function TableauDeBord() {
                   {MOIS.map(([mois, ventes, achats], k) => (
                     <div key={mois} className="flex h-full min-w-0 flex-1 items-end justify-center gap-1">
                       <span
-                        className={`w-full max-w-6 rounded-t-sm ${k === MOIS.length - 1 ? "bg-[#0a0a0a]" : "bg-black/55"}`}
+                        className={`w-full max-w-6 rounded-t-sm ${k === MOIS.length - 1 ? "bg-[var(--omega-bleu)]" : "bg-[#0a55ff]/30"}`}
                         style={{ height: `${ventes}%` }}
                       />
                       <span className="w-full max-w-6 rounded-t-sm bg-black/15" style={{ height: `${achats}%` }} />
@@ -846,7 +846,7 @@ export function EcranNuit() {
               {plages.map(([debut, duree]) => (
                 <span
                   key={debut}
-                  className="absolute inset-y-0 rounded bg-[#0a0a0a]"
+                  className="absolute inset-y-0 rounded bg-[var(--omega-bleu)]"
                   style={{ left: `${debut}%`, width: `${duree}%` }}
                 />
               ))}
@@ -982,7 +982,7 @@ export function EcranPlanning() {
           <span className="h-2 w-2 rounded-sm bg-black/15" />
            Usual post </span>
         <span className="flex items-center gap-1">
-          <span className="h-2 w-2 rounded-sm bg-[#0a0a0a]" />
+          <span className="h-2 w-2 rounded-sm bg-[var(--omega-bleu)]" />
            This week&apos;s task </span>
         <span className="flex items-center gap-1">
           <span className="h-2 w-2 rounded-sm border border-dashed border-black/40" />

@@ -68,7 +68,7 @@ const G = "/sur-mesure/glyphes";
 
 export const ECRANS: Ecran[] = [
   {
-    id: "tableau", accentClass: "bg-orange-500", name: "Tableau du matin", role: "Ventes de la veille, par famille",
+    id: "tableau", accentClass: "bg-blue-900", name: "Tableau du matin", role: "Ventes de la veille, par famille",
     equipe: "Direction", location: "Votre logiciel de gestion", sujet: "Sujet n° 9", reponse: "Se construit",
     lastInteraction: "ce matin, 7 h 30", glyphe: `${G}/tableau.svg`, fil: "Les ventes de la veille",
     summary: "Les ventes de la veille sont dans le tableau à 7 h 30, classées par famille d'articles. Plus personne ne recopie le tableur avant la réunion.",
@@ -81,7 +81,7 @@ export const ECRANS: Ecran[] = [
     ],
   },
   {
-    id: "relance", accentClass: "bg-emerald-500", name: "Relance des devis", role: "Devis sans réponse, relance préparée",
+    id: "relance", accentClass: "bg-sky-400", name: "Relance des devis", role: "Devis sans réponse, relance préparée",
     equipe: "Commerce", location: "Votre logiciel de gestion", sujet: "Sujet n° 11", reponse: "S'ajoute",
     lastInteraction: "il y a 2 h", glyphe: `${G}/relance.svg`, fil: "6 devis sans réponse",
     summary: "Six devis sont sans réponse depuis sept jours. Chaque relance est écrite avec vos formules habituelles.",
@@ -107,7 +107,7 @@ export const ECRANS: Ecran[] = [
     ],
   },
   {
-    id: "documents", accentClass: "bg-rose-500", name: "Documents classés", role: "Pièces reçues, renommées et rangées",
+    id: "documents", accentClass: "bg-slate-400", name: "Documents classés", role: "Pièces reçues, renommées et rangées",
     equipe: "Administratif", location: "Votre boîte de réception", sujet: "Sujet n° 12", reponse: "S'ajoute",
     lastInteraction: "il y a 20 min", glyphe: `${G}/documents.svg`, fil: "14 pièces classées ce jour",
     summary: "Chaque pièce reçue est renommée selon votre règle et rangée dans le dossier de son client. Quand le dossier n'est pas sûr, la pièce reste de côté jusqu'à ce que vous la rangiez.",

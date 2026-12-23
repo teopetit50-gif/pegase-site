@@ -12,9 +12,10 @@
 
    Le dessin (ellipse inclinée, torsion, quarante brins, zone vitreuse du
    bas) est repris tel quel : c'est lui qui fait la ressemblance, et le
-   déplacer d'un degré se voit. SEUL ÉCART VOULU PAR TEO : la palette du
-   héros, bleue (BLEU ci-dessous) au lieu de l'orangé de la référence
-   (ORIGINE). Les bandeaux droits gardent la palette d'origine.
+   déplacer d'un degré se voit. SEUL ÉCART VOULU PAR TEO : la palette,
+   bleue (BLEU ci-dessous) au lieu de l'orangé de la référence — le héros
+   d'abord, puis les bandeaux droits le 22/12/2026 (« enlève aussi
+   l'orange sur le site, je veux du bleu »).
 
    Cadence : 30 images/s au plus, à l'arrêt hors écran, onglet caché ou
    « mouvement réduit » (une image fixe est alors dessinée).
@@ -24,10 +25,11 @@ import { useEffect, useRef, type CSSProperties } from "react";
 
 const PAS_MS = 1000 / 30;
 
-/** La palette de la référence — bleu-violet, puis rouges et orangés. */
-export const ORIGINE = ["#2D00F7", "#F4001D", "#F21A00", "#DD3700", "#F06A00", "#F28900"];
-/** La palette du héros d'Omega : même rampe, toute en bleus. */
+/** La palette d'Omega : la rampe de la référence, toute en bleus. */
 export const BLEU = ["#1D0FBF", "#0B36F0", "#0A55FF", "#0A78FF", "#229FFA", "#67CAF2"];
+/** Les bandeaux droits, fondus dans le blanc : sans le bleu-violet du
+    premier arrêt, qui tirait vers le mauve, ni le cyan pâle du dernier. */
+export const BLEU_BANDEAU = ["#0A2FB8", "#0B3FF0", "#0A55FF", "#0A78FF", "#229FFA", "#45B5FB"];
 
 const VERTEX = `
 attribute vec2 a_pos;
@@ -293,7 +295,7 @@ export default function RubanFibre({
 }: Props) {
   const toile = useRef<HTMLCanvasElement | null>(null);
   const f = { width: 26, twist: 100, thickness: 100, comb: 170, ...(faisceau || {}) };
-  const palette = couleurs ?? (variante === "arc" ? BLEU : ORIGINE);
+  const palette = couleurs ?? (variante === "arc" ? BLEU : BLEU_BANDEAU);
 
   /* Les réglages vivent dans une ref : la boucle de rendu les relit à chaque
      image, sans relancer le contexte WebGL quand une prop change. */

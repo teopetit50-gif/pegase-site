@@ -93,7 +93,7 @@ export function FeatureSteps({
                     className={cn(
                       "mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full border font-mono text-sm transition-colors",
                       courant
-                        ? "border-[#171717] bg-[#171717] text-[#ffffff]"
+                        ? "border-[var(--omega-bleu)] bg-[var(--omega-bleu)] text-[#ffffff]"
                         : "border-[#e6e6e6] bg-[#ffffff] text-[#737373]",
                     )}
                   >
@@ -114,7 +114,7 @@ export function FeatureSteps({
                     {/* Le fil du temps sous l'étape en cours. */}
                     <span className="mt-2 block h-px w-full overflow-hidden bg-[#e6e6e6]">
                       <span
-                        className="block h-full bg-[#171717]"
+                        className="block h-full bg-[var(--omega-bleu)]"
                         style={{
                           width: courant ? `${(reduit ? 1 : avance) * 100}%` : "0%",
                           transition: "width 80ms linear",

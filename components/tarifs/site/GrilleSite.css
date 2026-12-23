@@ -168,16 +168,9 @@
   color: var(--o-text, #09090b);
 }
 .offres .gs-badge {
-  padding: 4px 9px;
-  border: 1px solid var(--o-line, #e4e4e7);
-  background: var(--o-soft, #fafafa);
-  font-family: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
-  font-size: 10.5px;
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--o-text, #09090b);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--o-muted-strong, #52525b);
 }
 .offres .gs-accroche {
   margin-top: 10px;

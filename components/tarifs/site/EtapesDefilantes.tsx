@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Check, ImageIcon, Lock } from "lucide-react";
+import { ArrowRight, ImageIcon, Lock } from "lucide-react";
 import MiniSite from "@/components/modeles/MiniSite";
 import { CATEGORIES, MODELES, parCategorie } from "@/components/modeles/donnees";
 import { cn } from "@/lib/cn";
@@ -127,12 +127,6 @@ function MaqModele() {
         {VITRINES.map((m, i) => (
           <div key={m.slug} className="ed-vignette" data-retenu={i === 0 ? "oui" : "non"}>
             <MiniSite m={m} ton="clair" sizes="175px" />
-            {i === 0 && (
-              <span className="ed-retenu">
-                <Check size={10} strokeWidth={2.5} />
-                Retenu
-              </span>
-            )}
           </div>
         ))}
       </div>

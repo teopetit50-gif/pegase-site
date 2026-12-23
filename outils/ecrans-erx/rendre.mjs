@@ -3,95 +3,87 @@
      node outils/ecrans-erx/rendre.mjs [nom…]
 
    Chaque plan de travail `[data-ecran="nom"]` est isolé (?seul=nom), la
-   fenêtre prend sa taille CSS exacte, et la capture sort en PNG (fond
-   transparent pour les plans marqués `data-transparent`), puis en WebP
-   dans public/erx/ecrans/<nom>.webp (public/produit/<suite>.webp pour les
-   plans produit-*). Sans argument : tous les écrans.
+   fenêtre prend sa taille CSS exacte, et la capture sort en WebP :
+     secteur-<page>-<vue>  public/secteurs-<page>/ecrans/omega-<vue>.webp
+     produit-<vue>         public/produit/<vue>.webp
+     le reste              public/erx/ecrans/<nom>.webp
+   Fond transparent pour les plans `data-transparent`. Sans argument : tous.
 
-   Même principe que outils/ecrans-varelo/rendre.mjs ; celui-ci passe par
-   Playwright (`npx playwright install chromium` s'il manque) et par
-   Pillow (`python3 -m pip install pillow`) pour le WebP. */
-import { mkdtempSync, readFileSync, rmSync, mkdirSync } from "node:fs";
+   Chrome est piloté comme dans outils/ecrans-varelo/rendre.mjs (aucune
+   installation de Playwright) ; Pillow écrit le WebP. */
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-
-const { chromium } = createRequire(import.meta.url)("playwright");
+import { ouvrirSession } from "../ecrans-varelo/chrome.mjs";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const RACINE = join(ICI, "../..");
-const SORTIE = join(RACINE, "public/erx/ecrans");
 const PAGE = pathToFileURL(join(ICI, "ecrans.html")).href;
-const DENSITE = 2;
 const QUALITE = 86;
 
 const html = readFileSync(join(ICI, "ecrans.html"), "utf8");
 const tous = [...html.matchAll(/data-ecran="([a-z0-9-]+)"/g)].map((m) => m[1]);
 const voulus = process.argv.slice(2).length ? process.argv.slice(2) : tous;
 
-mkdirSync(SORTIE, { recursive: true });
+function sortie(nom) {
+  const metier = nom.match(/^secteur-([a-z]+)-(.+)$/);
+  if (metier) return join(RACINE, `public/secteurs-${metier[1]}/ecrans`, `omega-${metier[2]}.webp`);
+  if (nom.startsWith("produit-")) return join(RACINE, "public/produit", `${nom.slice(8)}.webp`);
+  return join(RACINE, "public/erx/ecrans", `${nom}.webp`);
+}
+
 const tmp = mkdtempSync(join(tmpdir(), "ecrans-erx-"));
-const navigateur = await chromium.launch();
+const s = await ouvrirSession({ largeur: 1600, hauteur: 1000, marque: "ecrans-erx", screencast: false });
 let echecs = 0;
 try {
-  const contexte = await navigateur.newContext({
-    viewport: { width: 1600, height: 1000 },
-    deviceScaleFactor: DENSITE,
-  });
-  const page = await contexte.newPage();
   for (const nom of voulus) {
     if (!tous.includes(nom)) {
       console.error("✗", nom, ": aucun plan de ce nom dans ecrans.html");
       echecs++;
       continue;
     }
-    await page.goto(`${PAGE}?seul=${nom}`, { waitUntil: "load" });
-    const plan = page.locator(`[data-ecran="${nom}"]`);
-    const dim = await plan.evaluate(async (e) => {
-      await document.fonts.ready;
-      await Promise.all([...e.querySelectorAll("img")].map((i) => i.decode().catch(() => null)));
-      const r = e.getBoundingClientRect();
-      return {
-        l: Math.round(r.width),
-        h: Math.round(r.height),
-        transparent: e.hasAttribute("data-transparent"),
-        cassees: [...e.querySelectorAll("img")].filter((i) => !i.naturalWidth).map((i) => i.getAttribute("src")),
-      };
-    });
-    if (dim.cassees.length) {
-      console.error("✗", nom, ": image introuvable", dim.cassees.join(", "));
+    await s.envoyer("Emulation.setDeviceMetricsOverride", { width: 1600, height: 1000, deviceScaleFactor: 2, mobile: false });
+    await s.envoyer("Page.navigate", { url: `${PAGE}?seul=${nom}` });
+    let dim = null;
+    for (let i = 0; i < 80 && !dim; i++) {
+      await s.dormir(250);
+      dim = await s.evaluer(`(async () => {
+        const e = document.querySelector('[data-ecran="${nom}"]');
+        if (!e || document.readyState !== 'complete' || !location.search.endsWith('seul=${nom}')) return null;
+        await document.fonts.ready;
+        const imgs = [...e.querySelectorAll('img')];
+        if (imgs.some(i => !i.complete)) return null;
+        const r = e.getBoundingClientRect();
+        /* un contenu coupé par le bas de la fenêtre se signale */
+        const coupes = [...e.querySelectorAll('.contenu')].filter(c => c.scrollHeight > c.clientHeight + 1 || c.scrollWidth > c.clientWidth + 1).map(c => (c.scrollHeight - c.clientHeight) + ' px');
+        return { l: Math.round(r.width), h: Math.round(r.height), t: e.hasAttribute('data-transparent'), coupes, cassees: imgs.filter(i => !i.naturalWidth).map(i => i.getAttribute('src')) };
+      })()`);
+    }
+    if (!dim || dim.cassees.length) {
+      console.error("✗", nom, ":", dim ? `image introuvable ${dim.cassees.join(", ")}` : "page non chargée");
       echecs++;
       continue;
     }
-    await page.setViewportSize({ width: dim.l, height: dim.h });
+    if (dim.coupes.length) console.warn("  contenu coupé :", dim.coupes.join(", "));
+    await s.envoyer("Emulation.setDeviceMetricsOverride", { width: dim.l, height: dim.h, deviceScaleFactor: 2, mobile: false });
+    await s.envoyer("Emulation.setDefaultBackgroundColorOverride", { color: dim.t ? { r: 0, g: 0, b: 0, a: 0 } : { r: 255, g: 255, b: 255, a: 1 } });
+    await s.dormir(250);
+    const c = await s.envoyer("Page.captureScreenshot", { format: "png", clip: { x: 0, y: 0, width: dim.l, height: dim.h, scale: 1 } });
     const png = join(tmp, `${nom}.png`);
-    await page.screenshot({
-      path: png,
-      clip: { x: 0, y: 0, width: dim.l, height: dim.h },
-      omitBackground: dim.transparent,
-    });
-    /* les vues produit-* servent à /offres : public/produit/<nom>.webp */
-    const webp = nom.startsWith("produit-")
-      ? join(RACINE, "public/produit", `${nom.slice(8)}.webp`)
-      : join(SORTIE, `${nom}.webp`);
+    writeFileSync(png, Buffer.from(c.result.data, "base64"));
+    const webp = sortie(nom);
     mkdirSync(dirname(webp), { recursive: true });
     const taille = execFileSync(
       "python3",
-      [
-        "-c",
-        "import sys\nfrom PIL import Image\nim = Image.open(sys.argv[1])\nim.save(sys.argv[2], 'WEBP', quality=int(sys.argv[3]), method=6)\nprint(f'{im.size[0]} × {im.size[1]}', im.mode)",
-        png,
-        webp,
-        String(QUALITE),
-      ],
+      ["-c", "import sys\nfrom PIL import Image\nim = Image.open(sys.argv[1])\nim.save(sys.argv[2], 'WEBP', quality=int(sys.argv[3]), method=6)\nprint(f'{im.size[0]} × {im.size[1]}', im.mode)", png, webp, String(QUALITE)],
       { encoding: "utf8" },
     ).trim();
-    console.log("✓", nom, "→", relative(RACINE, webp), `(${taille})`);
+    console.log("✓", relative(RACINE, webp), taille);
   }
 } finally {
-  await navigateur.close();
+  s.fermer();
   rmSync(tmp, { recursive: true, force: true });
 }
-if (echecs) process.exit(1);
+process.exit(echecs ? 1 : 0);

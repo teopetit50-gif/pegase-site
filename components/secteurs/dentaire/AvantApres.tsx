@@ -10,7 +10,7 @@ import Apparition, { GroupeApparition, MotsApparition } from "@/components/accue
 import { AVEC_TIROMA, SANS_TIROMA } from "./textes";
 
 function Fil({ items, teinte }: { items: string[]; teinte: "rose" | "vert" }) {
-  const pastille = teinte === "rose" ? "bg-rose-100 ring-1 ring-rose-200/60 text-rose-600" : "bg-emerald-100 ring-1 ring-emerald-200/60 text-emerald-700";
+  const pastille = teinte === "rose" ? "bg-tir-card ring-1 ring-tir-border text-tir-muted-foreground/50" : "bg-tir-foreground text-tir-background";
   return (
     <div className="relative flex-1">
       <div className="pointer-events-none relative flex h-full w-full select-none items-center justify-center overflow-hidden bg-tir-background p-4">
@@ -39,7 +39,7 @@ function Carte({ titre, texte, chip, items, teinte }: { titre: string; texte: st
     <div className="relative flex min-h-[540px] flex-col overflow-hidden rounded-2xl border border-tir-border bg-tir-background">
       <div className="pointer-events-none absolute inset-0 text-tir-foreground/[0.06] [background-image:radial-gradient(currentColor_1px,transparent_1px)] [background-size:14px_14px]" />
       <div className="relative p-8">
-        <span className={`inline-flex items-center gap-0.5 rounded-md px-1.5 py-px font-medium text-[10px] ${teinte === "rose" ? "bg-rose-100 text-rose-700" : "bg-emerald-100 text-emerald-700"}`}>{chip}</span>
+        <span className={"text-[11px] text-tir-muted-foreground"}>{chip}</span>
         <h3 className="mt-3 font-semibold text-tir-foreground text-lg leading-tight">{titre}</h3>
         <p className="mt-2 text-base text-tir-foreground/75 leading-relaxed">{texte}</p>
       </div>

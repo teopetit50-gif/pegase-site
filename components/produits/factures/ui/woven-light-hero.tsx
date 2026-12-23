@@ -266,6 +266,8 @@ export const WovenCanvas = ({
       /* `dst × (1 − src)` : la particule RETIRE de la lumière. Point 2 de
          l'en-tête — ne pas ajouter d'`opacity` ici, elle serait inerte. */
       blending: THREE.SubtractiveBlending,
+      /* exigé par three pour ce mélange : sans lui, il est ignoré */
+      premultipliedAlpha: true,
       transparent: true,
       depthWrite: false,
       sizeAttenuation: true,

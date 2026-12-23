@@ -1,0 +1,504 @@
+/* ══════════════════════════════════════════════════════════════════════
+   /cybersecurite — les dessins de la page (22/12/2026)
+
+   Tout le reste vient de la charte (components/charte/charte.css). Fond de
+   carte blanc, encre #202322, gris #84877f, filet #dcdcda. Préfixe `cy-`.
+
+   Une seule teinte, le bleu, à deux profondeurs (Teo, 22/12 : « de la
+   couleur pro et bien placée, pas trop », puis « enlève aussi l'orange, je
+   veux du bleu ») :
+     bleu       celui du ruban de l'accueil : ce qui est actif, à vous
+     bleu nuit  ce qui est arrêté : le RIB différent, le paiement bloqué
+   Le vert des statuts reste pour « vérifié », en petit.
+   Trois dégradés, pas un de plus, dans l'esprit de la galerie de 21st.dev
+   (« Workflow », « Atelier », « Prism Wake ») et aux couleurs de la maison :
+   le halo bleu du héros, le halo bleu nuit du faux RIB, et les trois coins
+   teintés de la section 04. Aucun texte n'est posé dessus. Ni titre ni
+   bouton ne se colorent. Pas de section sombre : Teo l'a refusée le 22/12
+   (« prend trop de place et démarque trop »).
+   ══════════════════════════════════════════════════════════════════════ */
+
+.charte .cy {
+  --cy-bleu: #0a55ff;
+  --cy-bleu-texte: #0b45d9;
+  --cy-bleu-voile: #e8efff;
+  --cy-vert: #16a34a;
+  --cy-vert-texte: #13783a;
+  --cy-nuit: #1b3a82;
+  --cy-nuit-texte: #1b3a82;
+  --cy-nuit-voile: #e3e9f6;
+}
+
+/* ─── les trois dégradés ────────────────────────────────────────────── */
+.charte .cy .cy-scene-heros,
+.charte .cy .cy-scene-rib { isolation: isolate; }
+.charte .cy .cy-scene-heros {
+  border-color: #cfe0f5;
+  background:
+    radial-gradient(46% 74% at 80% 26%, #0a55ff 0%, #1f74ffd9 22%, #4a9dff94 46%, #8cc6ff3d 72%, #bfe0ff00 100%),
+    radial-gradient(52% 78% at 16% 86%, #229ffad1 0%, #4db6fb9c 28%, #8fd3fa4d 60%, #c9e9fb00 100%),
+    #e3effa;
+}
+.charte .cy .cy-scene-rib {
+  border-color: #cbd6ec;
+  background:
+    radial-gradient(44% 76% at 82% 24%, #1b3a82c7 0%, #3a5fae8c 30%, #86a3d64d 60%, #d3def200 100%),
+    radial-gradient(46% 70% at 14% 92%, #0a55ff80 0%, #4a9dff52 34%, #a9d3ff29 66%, #dcebfb00 100%),
+    #e4ebf7;
+}
+/* un grain très fin : sans lui, un grand dégradé fait des bandes */
+.charte .cy .cy-scene-heros::before,
+.charte .cy .cy-scene-rib::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
+  opacity: 0.28;
+  mix-blend-mode: soft-light;
+}
+.charte .cy-etiquette {
+  color: #6f726b;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+/* ─── héros : la liste des accès ────────────────────────────────────── */
+.charte .cy-scene-heros { min-height: 480px; padding: 56px 24px; }
+.charte .cy-acces {
+  width: min(100%, 720px);
+  padding: 26px 28px 0;
+  overflow: hidden;
+  border: 1px solid #e6e6e0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(6, 32, 92, 0.06), 0 24px 56px -24px rgba(6, 40, 130, 0.4);
+}
+.charte .cy-acces ul { margin-top: 12px; }
+.charte .cy-acces li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1.1fr) minmax(0, 1.2fr) 104px;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 0;
+  border-top: 1px solid #ecece8;
+}
+.charte .cy-avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: #eeeee8;
+  color: #202322;
+  font-size: 15px;
+  font-weight: 500;
+}
+.charte .cy-acces li:nth-child(1) .cy-avatar { background: var(--cy-bleu-voile); color: var(--cy-bleu-texte); }
+.charte .cy-acces li:nth-child(2) .cy-avatar { background: var(--cy-nuit-voile); color: var(--cy-nuit-texte); }
+.charte .cy-avatar img { transition: opacity 0.25s ease; }
+.charte .cy-acces li.is-coupe .cy-avatar img { opacity: 0.45; }
+.charte .cy-acces-qui strong {
+  display: block;
+  color: #202322;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.charte .cy-acces-qui small,
+.charte .cy-acces-droits { color: #6f726b; font-size: 14px; line-height: 1.35; }
+.charte .cy-acces-etat {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  color: #202322;
+  font-size: 14px;
+}
+.charte .cy-acces-etat em { color: var(--cy-vert-texte); font-style: normal; }
+.charte .cy-acces li.is-coupe .cy-acces-etat em { color: #6f726b; }
+.charte .cy-bascule {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 26px;
+  border-radius: 999px;
+  background: #cfd0c9;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+/* la zone du doigt : 44 px de haut, sans grossir le dessin */
+.charte .cy-bascule::after { content: ""; position: absolute; inset: -9px 0; }
+.charte .cy-bascule > span {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  transition: transform 0.25s var(--ch-ease);
+}
+.charte .cy-bascule[aria-checked="true"] { background: var(--cy-bleu); }
+.charte .cy-bascule[aria-checked="true"] > span { transform: translateX(18px); }
+.charte .cy-bascule:focus-visible { outline: 2px solid #121212; outline-offset: 3px; }
+.charte .cy-acces-journal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0 -28px;
+  padding: 14px 28px;
+  border-top: 1px solid #ecece8;
+  background: #fafaf8;
+  color: #202322;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.charte .cy-acces-journal > span:first-child,
+.charte .cy-acces-journal small { color: #6f726b; font-size: 14px; }
+.charte .cy-acces-journal small { margin-left: auto; }
+
+/* ─── 01 : les quatre temps d'une connexion ─────────────────────────── */
+.charte .cy-connexion {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 48px clamp(24px, 4vw, 64px) 56px;
+}
+@media (min-width: 1280px) {
+  .charte .cy-connexion { padding-left: max(clamp(24px, 4vw, 64px), var(--ch-retrait)); }
+}
+.charte .cy-connexion li { position: relative; padding-right: 28px; }
+.charte .cy-connexion-vue { display: flex; align-items: flex-end; height: 132px; }
+.charte .cy-mini {
+  width: min(100%, 210px);
+  padding: 14px 16px;
+  border: 1px solid #e0e0da;
+  border-radius: 12px;
+  background: #fff;
+  color: #202322;
+  font-size: 14px;
+}
+.charte .cy-mini small { display: block; margin-bottom: 8px; color: #6f726b; font-size: 13px; }
+.charte .cy-champ {
+  display: block;
+  padding: 7px 10px;
+  border: 1px solid #dcdcda;
+  border-radius: 8px;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+}
+.charte .cy-code { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; }
+.charte .cy-code i {
+  display: grid;
+  place-items: center;
+  height: 32px;
+  border: 1px solid #dcdcda;
+  border-radius: 7px;
+  font-size: 15px;
+  font-style: normal;
+}
+.charte .cy-code i.is-actif { border-color: var(--cy-bleu); box-shadow: 0 0 0 1px var(--cy-bleu), 0 0 0 4px var(--cy-bleu-voile); }
+.charte .cy-mini--liste { padding-block: 8px; }
+.charte .cy-mini--liste li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+  line-height: 1.3;
+  white-space: pre;
+}
+.charte .cy-mini--liste li + li { border-top: 1px solid #ecece8; }
+.charte .cy-mini--liste svg { color: var(--cy-vert); }
+.charte .cy-mini--liste li.is-ferme,
+.charte .cy-mini--liste li.is-ferme svg { color: #6f726b; }
+/* le fil qui relie les quatre temps */
+.charte .cy-connexion-point { display: block; position: relative; height: 1px; margin: 32px -28px 26px 0; background: #bfc1b9; }
+.charte .cy-connexion-point::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: var(--cy-bleu);
+  box-shadow: 0 0 0 5px var(--ch-fond);
+}
+.charte .cy-connexion li:last-child .cy-connexion-point { margin-right: 0; background: linear-gradient(90deg, #bfc1b9, #bfc1b900); }
+.charte .cy-connexion h3 {
+  color: var(--ch-encre-section);
+  font-size: 20px;
+  font-weight: 450;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+.charte .cy-connexion h3 + p {
+  max-width: 260px;
+  margin-top: 8px;
+  color: #6f726b;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+/* ─── 02 : les protections emboîtées ────────────────────────────────── */
+.charte .cy-couches { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+.charte .cy-couches-dessin {
+  display: grid;
+  align-items: center;
+  padding: 48px clamp(24px, 4vw, 64px);
+  border-right: 1px solid var(--ch-filet);
+}
+@media (min-width: 1280px) {
+  .charte .cy-couches-dessin { padding-left: max(clamp(24px, 4vw, 64px), var(--ch-retrait)); }
+}
+.charte .cy-boite {
+  padding: 14px 18px 18px;
+  border: 1px solid #cfd0c9;
+  border-radius: 20px;
+  background: #ffffff59;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.charte .cy-boite .cy-boite { border-radius: 16px; }
+.charte .cy-boite .cy-boite .cy-boite { border-radius: 12px; }
+.charte .cy-boite > span {
+  display: block;
+  margin-bottom: 14px;
+  color: #6f726b;
+  font-size: 14px;
+  line-height: 1.3;
+  transition: color 0.25s ease;
+}
+.charte .cy-boite.is-actif { border-color: var(--cy-bleu); box-shadow: 0 0 0 1px var(--cy-bleu); }
+.charte .cy-boite.is-actif > span { color: var(--cy-bleu-texte); font-weight: 500; }
+.charte .cy-coeur { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.charte .cy-coeur li {
+  padding: 14px 16px;
+  border-radius: 9px;
+  background: linear-gradient(120deg, #1d1fd0, #0b3df5 45%, #0a68ff) 0 0 / 200% 200%;
+  color: #fff;
+  font-size: 15px;
+  line-height: 1.3;
+}
+/* un seul dégradé, vu à travers les quatre cases */
+.charte .cy-coeur li:nth-child(even) { background-position-x: 100%; }
+.charte .cy-coeur li:nth-child(n + 3) { background-position-y: 100%; }
+.charte .cy-couches-texte { display: flex; flex-direction: column; }
+.charte .cy-couches-texte ul { flex: 1; display: grid; }
+.charte .cy-couches-texte li { display: grid; border-bottom: 1px solid var(--ch-filet); }
+.charte .cy-couches-texte button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 26px clamp(24px, 3vw, 48px);
+  text-align: left;
+  cursor: pointer;
+}
+.charte .cy-couches-texte button::before {
+  content: "";
+  position: absolute;
+  inset: -1px auto -1px -1px;
+  width: 2px;
+  background: var(--cy-bleu);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.charte .cy-couches-texte button[aria-pressed="true"]::before { opacity: 1; }
+.charte .cy-couches-texte button:focus-visible { outline: 2px solid #121212; outline-offset: -4px; }
+.charte .cy-couches-texte strong {
+  display: block;
+  color: #202322;
+  font-size: 20px;
+  font-weight: 450;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+.charte .cy-couches-texte button span {
+  display: block;
+  max-width: 440px;
+  margin-top: 6px;
+  color: #6f726b;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.charte .cy-couches-texte .ch-lien { align-self: flex-start; margin: 22px clamp(24px, 3vw, 48px) 28px; }
+
+/* ─── 03 : le faux RIB ──────────────────────────────────────────────── */
+.charte .cy-scene-rib { min-height: 0; padding: 56px 24px; }
+.charte .cy-rib { width: min(100%, 780px); }
+.charte .cy-rib-pieces {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr);
+  align-items: center;
+}
+.charte .cy-piece {
+  padding: 22px 24px;
+  border: 1px solid #e0e0da;
+  border-radius: 14px;
+  background: #fff;
+}
+.charte .cy-piece > strong {
+  display: block;
+  margin-top: 14px;
+  color: #202322;
+  font-size: 22px;
+  font-weight: 450;
+  letter-spacing: -0.03em;
+}
+.charte .cy-piece dl { margin-top: 18px; padding-top: 14px; border-top: 1px solid #ecece8; }
+.charte .cy-piece dt { color: #6f726b; font-size: 13px; }
+.charte .cy-piece dd { margin-top: 4px; color: #202322; font-size: 16px; font-variant-numeric: tabular-nums; }
+.charte .cy-piece b { font-weight: 600; }
+.charte .cy-piece em { display: block; margin-top: 12px; color: #6f726b; font-size: 14px; font-style: normal; }
+.charte .cy-piece em { color: var(--cy-vert-texte); }
+.charte .cy-piece.is-alerte { border-color: var(--cy-nuit); }
+.charte .cy-piece.is-alerte b,
+.charte .cy-piece.is-alerte em { color: var(--cy-nuit-texte); }
+.charte .cy-rib-signe {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--cy-nuit);
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+}
+.charte .cy-rib-verdict {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+  padding: 18px 24px;
+  border-radius: 14px;
+  background: #202322;
+  color: #f5f5f2;
+}
+.charte .cy-rib-cadenas {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--cy-nuit);
+}
+.charte .cy-rib-verdict strong { display: block; font-size: 17px; font-weight: 500; letter-spacing: -0.01em; }
+.charte .cy-rib-verdict strong > span { white-space: nowrap; }
+.charte .cy-rib-verdict p > span { display: block; margin-top: 2px; color: #c3c5be; font-size: 15px; line-height: 1.4; }
+.charte .cy-conseil { max-width: 680px; margin-top: 24px; color: #6f726b; font-size: 16px; line-height: 1.5; }
+
+/* ─── 04 : prévenu, informé, aidé (trois cartes basses) ─────────────── */
+.charte .cy .cy-scene-suite { height: 212px; padding: 20px; }
+.charte .cy .cy-scene-suite--1 {
+  border-color: #d3e2f6;
+  background: radial-gradient(95% 150% at 96% -4%, #0a55ff8a 0%, #4a9dff59 32%, #a9d3ff2b 64%, #d6eaff00 100%), #e6f0fa;
+}
+.charte .cy .cy-scene-suite--2 {
+  border-color: #cfd9ec;
+  background: radial-gradient(95% 150% at 96% -4%, #1b3a8285 0%, #4f74bd52 32%, #a7bce229 64%, #dbe5f500 100%), #e8edf7;
+}
+.charte .cy .cy-scene-suite--3 {
+  border-color: #cfe5f3;
+  background: radial-gradient(95% 150% at 96% -4%, #229ffa80 0%, #67caf257 32%, #b5e2f72b 64%, #dcf1fb00 100%), #e7f3fa;
+}
+.charte .cy-scene-suite .cy-mini { width: min(100%, 290px); box-shadow: 0 14px 30px -18px rgba(20, 30, 50, 0.35); }
+.charte .cy-mini--message { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; padding: 16px; }
+.charte .cy-mini--message .cy-avatar { width: 36px; height: 36px; }
+.charte .cy-mini--message p { color: #6f726b; font-size: 14px; line-height: 1.4; }
+.charte .cy-mini--message p > span { display: flex; justify-content: space-between; gap: 8px; }
+.charte .cy-mini--message p small { display: inline; margin: 0; color: var(--cy-bleu-texte); }
+.charte .cy-mini--message strong { display: block; margin: 2px 0; color: #202322; font-size: 15px; font-weight: 500; }
+.charte .cy-mini > .cy-mini--liste { margin: -2px 0 -6px; padding: 0; }
+.charte .cy-mini--liste li > span { color: #6f726b; }
+.charte .cy-mini--liste li.is-touche > span { color: var(--cy-nuit-texte); }
+
+/* ─── 05 : les engagements et leur clause ───────────────────────────── */
+.charte .cy-ecrit li {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr) auto;
+  align-items: baseline;
+  gap: 8px 40px;
+  padding: 28px clamp(24px, 4vw, 64px);
+}
+@media (min-width: 1280px) {
+  .charte .cy-ecrit li { padding-left: max(clamp(24px, 4vw, 64px), var(--ch-retrait)); }
+}
+.charte .cy-ecrit li + li { border-top: 1px solid var(--ch-filet); }
+.charte .cy-ecrit h3 { color: #202322; font-size: 22px; font-weight: 450; line-height: 1.25; letter-spacing: -0.03em; }
+.charte .cy-ecrit p { max-width: 560px; color: #6f726b; font-size: 16px; line-height: 1.5; }
+.charte .cy-ecrit .ch-lien { white-space: nowrap; }
+.charte .cy-ecrit .ch-lien span,
+.charte .cy-couches-texte .ch-lien span { color: var(--cy-bleu); }
+
+/* ─── tablette ──────────────────────────────────────────────────────── */
+@media (max-width: 1000px) {
+  .charte .cy-connexion { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+  .charte .cy-connexion li:nth-child(2) .cy-connexion-point { margin-right: 0; background: linear-gradient(90deg, #bfc1b9, #bfc1b900); }
+  .charte .cy-couches { grid-template-columns: minmax(0, 1fr); }
+  .charte .cy-couches-dessin { padding: 40px clamp(24px, 4vw, 64px); border-right: 0; border-bottom: 1px solid var(--ch-filet); }
+  .charte .cy-couches-texte ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .charte .cy-couches-texte li:nth-child(odd) { border-right: 1px solid var(--ch-filet); }
+  .charte .cy-ecrit li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) auto; column-gap: 24px; }
+}
+
+/* tablette : la carte se couche, l'écran à gauche et le texte à droite */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .charte .cy-incident .ch-grille { --ch-colonnes: 1 !important; }
+  .charte .cy-incident .ch-carte {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 20px;
+    padding: 12px;
+    border-left: 0 !important;
+  }
+  .charte .cy-incident .ch-carte-texte { padding: 0 20px; }
+  .charte .cy .cy-scene-suite { height: 180px; }
+}
+
+/* ─── téléphone ─────────────────────────────────────────────────────── */
+@media (max-width: 760px) {
+  .charte .cy-scene-heros { min-height: 0; padding: 28px 12px; }
+  .charte .cy-acces { padding: 20px 18px 0; }
+  .charte .cy-acces li { grid-template-columns: 40px minmax(0, 1fr) auto; gap: 4px 12px; }
+  .charte .cy-acces-droits { grid-column: 2 / -1; grid-row: 2; }
+  /* l'interrupteur et le journal disent déjà l'état */
+  .charte .cy-acces li.is-omega .cy-acces-etat em { display: none; }
+  .charte .cy-acces-journal { margin: 0 -18px; padding: 14px 18px; }
+  .charte .cy-acces-journal small { margin-left: 0; }
+
+  .charte .cy-connexion { grid-template-columns: minmax(0, 1fr); row-gap: 36px; padding: 32px 20px 40px; }
+  .charte .cy-connexion li { padding-right: 0; }
+  .charte .cy-connexion-vue { height: auto; }
+  .charte .cy-mini { width: min(100%, 260px); }
+  .charte .cy-connexion-point,
+  .charte .cy-connexion li:nth-child(2) .cy-connexion-point { margin: 22px 0 20px; background: linear-gradient(90deg, #bfc1b9, #bfc1b900); }
+
+  .charte .cy-couches-dessin { padding: 28px 16px; }
+  .charte .cy-couches-texte ul { grid-template-columns: minmax(0, 1fr); }
+  .charte .cy-couches-texte li:nth-child(odd) { border-right: 0; }
+  .charte .cy-boite { padding: 12px 12px 12px; }
+  .charte .cy-boite > span { margin-bottom: 10px; }
+  .charte .cy-coeur li { padding: 12px; }
+  .charte .cy-couches-texte button { padding: 20px; }
+  .charte .cy-couches-texte .ch-lien { margin: 20px 20px 26px; }
+
+  .charte .cy-scene-rib { padding: 28px 12px; }
+  .charte .cy-rib-pieces { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .charte .cy-rib-signe { margin: -8px 0; z-index: 1; box-shadow: 0 0 0 5px #fbeee2; }
+  .charte .cy-rib-verdict { align-items: flex-start; padding: 18px; }
+
+  .charte .cy .cy-scene-suite { height: 184px; min-height: 0; padding: 16px; }
+
+  .charte .cy-ecrit li { grid-template-columns: minmax(0, 1fr); padding: 24px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .charte .cy *,
+  .charte .cy *::before { transition: none !important; }
+}

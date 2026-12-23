@@ -58,7 +58,7 @@ export default function Dossier() {
                       <span
                         data-slot="badge"
                         data-variant="secondary"
-                        className="group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border border-transparent px-2 py-0.5 font-medium whitespace-nowrap transition-all focus-visible:border-[#a1a1a1] focus-visible:ring-[3px] focus-visible:ring-[#a1a1a1]/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-[#e40014] aria-invalid:ring-[#e40014]/20 [&>svg]:pointer-events-none [&>svg]:size-3! bg-[#f5f5f5] text-[#171717] [a]:hover:bg-[#f5f5f5]/80 text-[11px]"
+                        className="shrink-0 whitespace-nowrap text-xs text-[#737373]"
                       >
                         41
                       </span>
@@ -85,7 +85,7 @@ export default function Dossier() {
                         <span
                           data-slot="badge"
                           data-variant="secondary"
-                          className="group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border border-transparent py-0.5 font-medium whitespace-nowrap transition-all focus-visible:border-[#a1a1a1] focus-visible:ring-[3px] focus-visible:ring-[#a1a1a1]/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-[#e40014] aria-invalid:ring-[#e40014]/20 [&>svg]:pointer-events-none [&>svg]:size-3! bg-[#f5f5f5] text-[#171717] [a]:hover:bg-[#f5f5f5]/80 min-w-5 px-1 text-[11px]"
+                          className="shrink-0 whitespace-nowrap text-xs text-[#737373]"
                         >
                           12
                         </span>
@@ -111,7 +111,7 @@ export default function Dossier() {
                         <span
                           data-slot="badge"
                           data-variant="secondary"
-                          className="group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border border-transparent py-0.5 font-medium whitespace-nowrap transition-all focus-visible:border-[#a1a1a1] focus-visible:ring-[3px] focus-visible:ring-[#a1a1a1]/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-[#e40014] aria-invalid:ring-[#e40014]/20 [&>svg]:pointer-events-none [&>svg]:size-3! bg-[#f5f5f5] text-[#171717] [a]:hover:bg-[#f5f5f5]/80 min-w-5 px-1 text-[11px]"
+                          className="shrink-0 whitespace-nowrap text-xs text-[#737373]"
                         >
                           9
                         </span>
@@ -137,7 +137,7 @@ export default function Dossier() {
                         <span
                           data-slot="badge"
                           data-variant="secondary"
-                          className="group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border border-transparent py-0.5 font-medium whitespace-nowrap transition-all focus-visible:border-[#a1a1a1] focus-visible:ring-[3px] focus-visible:ring-[#a1a1a1]/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-[#e40014] aria-invalid:ring-[#e40014]/20 [&>svg]:pointer-events-none [&>svg]:size-3! bg-[#f5f5f5] text-[#171717] [a]:hover:bg-[#f5f5f5]/80 min-w-5 px-1 text-[11px]"
+                          className="shrink-0 whitespace-nowrap text-xs text-[#737373]"
                         >
                           7
                         </span>
@@ -163,7 +163,7 @@ export default function Dossier() {
                         <span
                           data-slot="badge"
                           data-variant="secondary"
-                          className="group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border border-transparent py-0.5 font-medium whitespace-nowrap transition-all focus-visible:border-[#a1a1a1] focus-visible:ring-[3px] focus-visible:ring-[#a1a1a1]/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-[#e40014] aria-invalid:ring-[#e40014]/20 [&>svg]:pointer-events-none [&>svg]:size-3! bg-[#f5f5f5] text-[#171717] [a]:hover:bg-[#f5f5f5]/80 min-w-5 px-1 text-[11px]"
+                          className="shrink-0 whitespace-nowrap text-xs text-[#737373]"
                         >
                           8
                         </span>
@@ -189,7 +189,7 @@ export default function Dossier() {
                         <span
                           data-slot="badge"
                           data-variant="secondary"
-                          className="group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border border-transparent py-0.5 font-medium whitespace-nowrap transition-all focus-visible:border-[#a1a1a1] focus-visible:ring-[3px] focus-visible:ring-[#a1a1a1]/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-[#e40014] aria-invalid:ring-[#e40014]/20 [&>svg]:pointer-events-none [&>svg]:size-3! bg-[#f5f5f5] text-[#171717] [a]:hover:bg-[#f5f5f5]/80 min-w-5 px-1 text-[11px]"
+                          className="shrink-0 whitespace-nowrap text-xs text-[#737373]"
                         >
                           5
                         </span>
@@ -235,7 +235,7 @@ export default function Dossier() {
                                 <span
                                   data-slot="badge"
                                   data-variant="default"
-                                  className="group/badge inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border-transparent py-0.5 font-medium whitespace-nowrap transition-all focus-visible:border-[#a1a1a1] focus-visible:ring-[3px] focus-visible:ring-[#a1a1a1]/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-[#e40014] aria-invalid:ring-[#e40014]/20 [&>svg]:pointer-events-none [&>svg]:size-3! [a]:hover:bg-[#171717]/80 h-4 border-0 px-1.5 text-[9px] bg-[#0a0a0a] text-[#ffffff]"
+                                  className="shrink-0 whitespace-nowrap text-xs font-medium text-[#171717]"
                                 >
                                   Bloquant
                                 </span>
@@ -261,7 +261,7 @@ export default function Dossier() {
                                 <span
                                   data-slot="badge"
                                   data-variant="default"
-                                  className="group/badge inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border-transparent py-0.5 font-medium whitespace-nowrap transition-all focus-visible:border-[#a1a1a1] focus-visible:ring-[3px] focus-visible:ring-[#a1a1a1]/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-[#e40014] aria-invalid:ring-[#e40014]/20 [&>svg]:pointer-events-none [&>svg]:size-3! [a]:hover:bg-[#171717]/80 h-4 border-0 px-1.5 text-[9px] bg-transparent text-[#0a0a0a] ring-1 ring-inset ring-[#0a0a0a]/45"
+                                  className="shrink-0 whitespace-nowrap text-xs font-medium text-[#171717]"
                                 >
                                   À vérifier
                                 </span>
@@ -287,7 +287,7 @@ export default function Dossier() {
                                 <span
                                   data-slot="badge"
                                   data-variant="default"
-                                  className="group/badge inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border-transparent py-0.5 font-medium whitespace-nowrap transition-all focus-visible:border-[#a1a1a1] focus-visible:ring-[3px] focus-visible:ring-[#a1a1a1]/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-[#e40014] aria-invalid:ring-[#e40014]/20 [&>svg]:pointer-events-none [&>svg]:size-3! [a]:hover:bg-[#171717]/80 h-4 border-0 px-1.5 text-[9px] bg-[#0a0a0a]/10 text-[#0a0a0a]/60"
+                                  className="shrink-0 whitespace-nowrap text-xs font-medium text-[#171717]"
                                 >
                                   Mineur
                                 </span>
@@ -313,7 +313,7 @@ export default function Dossier() {
                                 <span
                                   data-slot="badge"
                                   data-variant="default"
-                                  className="group/badge inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border-transparent py-0.5 font-medium whitespace-nowrap transition-all focus-visible:border-[#a1a1a1] focus-visible:ring-[3px] focus-visible:ring-[#a1a1a1]/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-[#e40014] aria-invalid:ring-[#e40014]/20 [&>svg]:pointer-events-none [&>svg]:size-3! [a]:hover:bg-[#171717]/80 h-4 border-0 px-1.5 text-[9px] bg-transparent text-[#0a0a0a] ring-1 ring-inset ring-[#0a0a0a]/45"
+                                  className="shrink-0 whitespace-nowrap text-xs font-medium text-[#171717]"
                                 >
                                   À vérifier
                                 </span>
@@ -339,7 +339,7 @@ export default function Dossier() {
                                 <span
                                   data-slot="badge"
                                   data-variant="default"
-                                  className="group/badge inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border-transparent py-0.5 font-medium whitespace-nowrap transition-all focus-visible:border-[#a1a1a1] focus-visible:ring-[3px] focus-visible:ring-[#a1a1a1]/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-[#e40014] aria-invalid:ring-[#e40014]/20 [&>svg]:pointer-events-none [&>svg]:size-3! [a]:hover:bg-[#171717]/80 h-4 border-0 px-1.5 text-[9px] bg-transparent text-[#0a0a0a] ring-1 ring-inset ring-[#0a0a0a]/45"
+                                  className="shrink-0 whitespace-nowrap text-xs font-medium text-[#171717]"
                                 >
                                   À vérifier
                                 </span>
@@ -365,7 +365,7 @@ export default function Dossier() {
                                 <span
                                   data-slot="badge"
                                   data-variant="default"
-                                  className="group/badge inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border-transparent py-0.5 font-medium whitespace-nowrap transition-all focus-visible:border-[#a1a1a1] focus-visible:ring-[3px] focus-visible:ring-[#a1a1a1]/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-[#e40014] aria-invalid:ring-[#e40014]/20 [&>svg]:pointer-events-none [&>svg]:size-3! [a]:hover:bg-[#171717]/80 h-4 border-0 px-1.5 text-[9px] bg-transparent text-[#0a0a0a] ring-1 ring-inset ring-[#0a0a0a]/45"
+                                  className="shrink-0 whitespace-nowrap text-xs font-medium text-[#171717]"
                                 >
                                   À vérifier
                                 </span>
@@ -391,7 +391,7 @@ export default function Dossier() {
                                 <span
                                   data-slot="badge"
                                   data-variant="default"
-                                  className="group/badge inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border-transparent py-0.5 font-medium whitespace-nowrap transition-all focus-visible:border-[#a1a1a1] focus-visible:ring-[3px] focus-visible:ring-[#a1a1a1]/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-[#e40014] aria-invalid:ring-[#e40014]/20 [&>svg]:pointer-events-none [&>svg]:size-3! [a]:hover:bg-[#171717]/80 h-4 border-0 px-1.5 text-[9px] bg-[#0a0a0a] text-[#ffffff]"
+                                  className="shrink-0 whitespace-nowrap text-xs font-medium text-[#171717]"
                                 >
                                   Bloquant
                                 </span>
@@ -417,7 +417,7 @@ export default function Dossier() {
                                 <span
                                   data-slot="badge"
                                   data-variant="default"
-                                  className="group/badge inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border-transparent py-0.5 font-medium whitespace-nowrap transition-all focus-visible:border-[#a1a1a1] focus-visible:ring-[3px] focus-visible:ring-[#a1a1a1]/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-[#e40014] aria-invalid:ring-[#e40014]/20 [&>svg]:pointer-events-none [&>svg]:size-3! [a]:hover:bg-[#171717]/80 h-4 border-0 px-1.5 text-[9px] bg-[#0a0a0a] text-[#ffffff]"
+                                  className="shrink-0 whitespace-nowrap text-xs font-medium text-[#171717]"
                                 >
                                   Bloquant
                                 </span>
@@ -443,7 +443,7 @@ export default function Dossier() {
                                 <span
                                   data-slot="badge"
                                   data-variant="default"
-                                  className="group/badge inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border-transparent py-0.5 font-medium whitespace-nowrap transition-all focus-visible:border-[#a1a1a1] focus-visible:ring-[3px] focus-visible:ring-[#a1a1a1]/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-[#e40014] aria-invalid:ring-[#e40014]/20 [&>svg]:pointer-events-none [&>svg]:size-3! [a]:hover:bg-[#171717]/80 h-4 border-0 px-1.5 text-[9px] bg-[#0a0a0a] text-[#ffffff]"
+                                  className="shrink-0 whitespace-nowrap text-xs font-medium text-[#171717]"
                                 >
                                   Bloquant
                                 </span>
@@ -494,7 +494,7 @@ export default function Dossier() {
                           <span
                             data-slot="badge"
                             data-variant="outline"
-                            className="group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center overflow-hidden rounded-4xl border px-2 py-0.5 font-medium whitespace-nowrap transition-all focus-visible:border-[#a1a1a1] focus-visible:ring-[3px] focus-visible:ring-[#a1a1a1]/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-[#e40014] aria-invalid:ring-[#e40014]/20 [&>svg]:pointer-events-none [&>svg]:size-3! border-[#e5e5e5] text-[#0a0a0a] [a]:hover:bg-[#f5f5f5] [a]:hover:text-[#737373] gap-1 text-[11px]"
+                            className="shrink-0 whitespace-nowrap text-xs text-[#737373]"
                           >
                             <svg
                               xmlns="http://www.w3.org/2000/svg"

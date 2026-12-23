@@ -12,8 +12,9 @@ personne réelle n'y figure : « Maison Laurent SAS » et ses clients
 (`public/accueil/omega-video-16x9-hd.mp4`, de 0:27 à 0:34). Fenêtre à trois
 pastilles, barre latérale « Omega » et ses rubriques (Pilotage IA,
 Commercial, Achats et stock, Finance, RH, Outils), police Google Sans,
-pastilles arrondies, icône des agents en dégradé rouge, carte « Résumé de
-l'IA » en dégradé violet, rouge et orange. Les noms de la vidéo ne sont pas
+états en texte simple, logo d'Omega en noir, carte « Résumé de
+l'IA » en dégradé de bleus (elle était violet, rouge et orange jusqu'au
+22/12/2026). Les noms de la vidéo ne sont pas
 repris : seules la forme et la charte le sont.
 
 Chaque écran de `/erx` prend la place d'une image de `/secteurs/groupes`, au
@@ -41,6 +42,21 @@ Chaque écran de `/erx` prend la place d'une image de `/secteurs/groupes`, au
 | produit-aujourdhui | `public/produit/aujourdhui.webp` | 2880 × 1800 |
 | produit-ventes     | `public/produit/ventes.webp`     | 2880 × 1800 |
 | produit-banque     | `public/produit/banque.webp`     | 2880 × 1800 |
+
+Les pages métier montrent le même logiciel, avec le menu du métier (`data-menu`
+dans `ecrans.html`, règles dans `secteurs.css`). Ces huit écrans remplacent
+depuis le 22/12/2026 des captures de `/espace2`, qui n'est pas le dessin du
+logiciel vendu :
+
+| écran (ici)                  | image (2880 px de large)                           |
+|------------------------------|----------------------------------------------------|
+| secteur-dentaire-matin, -creneaux, -fauteuils, -plans | `public/secteurs-dentaire/ecrans/omega-*.webp` |
+| secteur-avocats-echeances    | `public/secteurs-avocats/ecrans/omega-echeances.webp` |
+| secteur-architectes-controle | `public/secteurs-architectes/ecrans/omega-controle.webp` |
+| secteur-groupes-matin, -plan | `public/secteurs-groupes/ecrans/omega-*.webp`      |
+
+**Aucune étiquette colorée** : un état (« Payée », « À valider », « En
+retard ») s'écrit en texte, noir ou gris, sans fond, sans point ni couleur.
 
 Les données se répondent d'un écran à l'autre : la facture FAC-0412 de
 « Comptoir du Midi » (1 840,00 €, échue le 2 décembre, dix jours de retard)
@@ -73,7 +89,8 @@ node outils/ecrans-erx/rendre.mjs survol-relance garantie-donnees
   dessine la fenêtre, la barre latérale et les vues pleines (Aujourd'hui,
   Boîte mail, Ventes, Banque et trésorerie).
 - `rendre.mjs` : isole chaque plan (`?seul=nom`), le photographie à la
-  densité 2 avec Playwright, écrit le WebP (qualité 86, Pillow).
+  densité 2 dans Chrome, écrit le WebP (qualité 86, Pillow) et signale un
+  contenu coupé par le bas de la fenêtre.
 
 **Après avoir refait une image**, reporter ses dimensions dans
 `components/erx/textes.ts` si elles changent. En local, `next dev` garde les
