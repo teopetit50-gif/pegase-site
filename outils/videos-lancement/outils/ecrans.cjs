@@ -2,7 +2,7 @@
    Ce script ouvre la page d'accueil servie en local, ne garde que ses fenêtres, y pose les textes de l'histoire,
    et en fait des images très nettes, fond transparent, avec la place de chaque morceau.
 
-   node ecrans.cjs http://localhost:3977 ../kit/public/ecrans [fiche facture groupe demande paiements tresorerie]
+   node ecrans.cjs http://localhost:3977 ../kit/public/ecrans [fiche facture attend groupe demande paiements tresorerie]
 
    Le site : un second dossier de travail, où rien n'est modifié.
      git worktree add --detach <dossier> origin/main ; cd <dossier> ; npm ci      (attendre la fin avant la suite)
@@ -51,6 +51,28 @@ const FAIT = {
     await prend(p, "facture-bouton", ".platform-passport button", A); await prend(p, "facture-case", `${N} .group:nth-child(1) span[aria-hidden]`, A);
     for (let k = 3; k <= 6; k++) boites["facture-c" + k] = await p.evaluate(([s, i, c]) => { const a = document.querySelectorAll(s + " .group")[i].querySelector("span[aria-hidden]").getBoundingClientRect(), b = document.querySelector(c).getBoundingClientRect(); return { x: a.x - b.x, y: a.y - b.y, l: a.width, h: a.height }; }, [N, k - 1, A]);
   },
+  /** Film 9, « Il attend. » : la même facture avant que l'étape 3 s'ouvre, l'extrait seul (une ligne survolée à la fois), le bouton seul en très grand, la ligne du journal.
+      Chaque état est une photo de la fenêtre entière, dans le même cadre : on passe de l'une à l'autre sans rien recaler. */
+  async attend(nav) {
+    const A = ".platform-onboarding", N = ".sx-onboarding-checklist", CSS = ".platform-onboarding>.platform-app{-webkit-mask-image:none!important;mask-image:none!important} .sx-onboarding-checklist .group div.shrink-0{height:26px}";
+    const p = await ouvre(nav, 3); await isole(p, A); await p.addStyleTag({ content: CSS });
+    await cache(p, ".platform-passport"); await prend(p, "attend-2b", A); await cache(p, ".platform-passport", false);
+    boites["attend-pli"] = await p.evaluate(([s, c]) => { const g = document.querySelectorAll(s + " .group"), b = document.querySelector(c).getBoundingClientRect(), r = g[2].getBoundingClientRect(); return { x: 0, y: r.y - b.y, l: b.width, h: r.height }; }, [N, A]);
+    await p.evaluate((s) => { document.querySelector(s).dataset.seul = "1"; }, A); const seul = await p.addStyleTag({ content: "[data-seul] *{visibility:hidden!important} [data-seul] .platform-passport,[data-seul] .platform-passport *{visibility:visible!important}" });
+    await prend(p, "attend-extrait", A);
+    for (let k = 0; k < 5; k++) { await p.evaluate((i) => document.querySelectorAll(".platform-passport dl>div").forEach((e, j) => Object.assign(e.style, j === i ? { background: "#f5f5f5", boxShadow: "0 0 0 4px #f5f5f5", borderRadius: "2px" } : { background: "", boxShadow: "" })), k); await prend(p, "attend-ligne-" + (k + 1), A); boites["attend-l" + (k + 1)] = await p.evaluate(([i, c]) => { const a = document.querySelectorAll(".platform-passport dl>div")[i].getBoundingClientRect(), b = document.querySelector(c).getBoundingClientRect(); return { x: a.x - b.x, y: a.y - b.y, l: a.width, h: a.height }; }, [k, A]); }
+    await seul.evaluate((e) => e.remove());
+    /* l'étape 3 encore fermée : une ligne comme les autres ; la fenêtre est plus courte d'autant */
+    await p.evaluate((s) => { const g = [...document.querySelectorAll(s + " .group")], n = g[4].cloneNode(true); n.querySelector("h4").textContent = "Contrôler le fournisseur"; g[2].replaceWith(n); g[3].className = g[4].className; document.querySelector(".platform-passport").style.display = "none"; }, N);
+    const etape = (k) => p.evaluate(([s, i]) => { const g = [...document.querySelectorAll(s + " .group")], v = window.__v || (window.__v = g[0].querySelector("span[aria-hidden]").cloneNode(true)), w = g[5].querySelector("span[aria-hidden]"); g.slice(0, 2).forEach((e, j) => { const c = e.querySelector("span[aria-hidden]"), m = j < i ? v : w; c.className = m.className; c.innerHTML = m.innerHTML; }); document.querySelectorAll(s + " .text-muted-foreground span.font-medium")[0].textContent = String(i); const r = document.querySelectorAll(s + " svg.-rotate-90 circle"), c2 = r[r.length - 1]; c2.style.strokeDashoffset = String(100 * (1 - i / 6)); c2.style.opacity = i ? 1 : 0; }, [N, k]);
+    for (const k of [0, 1, 2]) { await etape(k); await prend(p, "attend-" + k, A); }
+    for (const k of [1, 2]) boites["attend-c" + k] = await p.evaluate(([s, i, c]) => { const a = document.querySelectorAll(s + " .group")[i].querySelector("span[aria-hidden]").getBoundingClientRect(), b = document.querySelector(c).getBoundingClientRect(); return { x: a.x - b.x, y: a.y - b.y, l: a.width, h: a.height }; }, [N, k - 1, A]);
+    /* le bouton, en très grand : douze points par pixel */
+    const q = await ouvre(nav, 12), B = ".platform-passport button"; await isole(q, A); await q.addStyleTag({ content: CSS }); await isole(q, B); await prend(q, "attend-bouton-0", B, A);
+    await q.evaluate((s) => { const b = document.querySelector(s); b.style.width = b.getBoundingClientRect().width + "px"; b.lastChild.textContent = "Contrôle confirmé"; }, B); await prend(q, "attend-bouton-1", B, A); for (const k of [0, 1]) boites["attend-bouton-" + k].x = 538; /* le contour retiré autour du bouton le décale d'un point */
+    /* la ligne du journal : celle de la colonne « Activité » de l'accueil */
+    const j = await ouvre(nav, 8), L = ".sb-timeline li:nth-child(1)"; await j.evaluate((s) => { const e = document.querySelector(s); Object.assign(e.style, { width: "fit-content", paddingRight: "6px" }); e.querySelector("p").innerHTML = "<strong>Contrôle confirmé</strong> par Adam"; e.querySelector("small").textContent = "Achats · 14 h 06"; }, L); await j.addStyleTag({ content: ".sb-timeline li:before{display:none!important}" }); await isole(j, L); await prend(j, "attend-journal", L);
+  },
   /** La fenêtre du groupe : une société, une autre, puis toutes. */
   async groupe(nav) {
     const p = await ouvre(nav, 3), A = ".sb-app"; await SCI(p); await isole(p, A);
@@ -84,5 +106,5 @@ const FAIT = {
   fs.mkdirSync(SORTIE, { recursive: true }); const nav = await chromium.launch(), L = VEUT.length ? VEUT : Object.keys(FAIT), t0 = Date.now(); let rate = 0;
   await Promise.all([0, 1, 2].map(async (k) => { for (let i = k; i < L.length; i += 3) { try { await FAIT[L[i]](nav); console.log(L[i], "fait", Date.now() - t0); } catch (e) { rate++; console.log(L[i], "RATÉ", String(e).slice(0, 400)); } } }));
   // La facture change d'état sur place : sans perte, pour que rien d'autre ne bouge d'un niveau.
-  await nav.close(); if (!process.env.PNG) execFileSync("python3", ["-c", "import sys,glob,os\nfrom PIL import Image\nfor f in glob.glob(sys.argv[1]+'/*.png'):\n  Image.open(f).save(f[:-4]+'.webp',method=4,**(dict(lossless=True,quality=60) if 'facture' in f else dict(quality=93))); os.remove(f)", SORTIE]); const f = path.join(SORTIE, "boites.json"), avant = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {}; fs.writeFileSync(f, JSON.stringify({ ...avant, ...boites }, null, 1)); process.exit(rate ? 1 : 0);
+  await nav.close(); if (!process.env.PNG) execFileSync("python3", ["-c", "import sys,glob,os\nfrom PIL import Image\nfor f in glob.glob(sys.argv[1]+'/*.png'):\n  Image.open(f).save(f[:-4]+'.webp',method=4,**(dict(lossless=True,quality=60) if 'facture' in f or 'attend' in f else dict(quality=93))); os.remove(f)", SORTIE]); const f = path.join(SORTIE, "boites.json"), avant = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {}; fs.writeFileSync(f, JSON.stringify({ ...avant, ...boites }, null, 1)); process.exit(rate ? 1 : 0);
 })();
