@@ -2,7 +2,7 @@
    Ce script ouvre la page d'accueil servie en local, ne garde que ses fenêtres, y pose les textes de l'histoire,
    et en fait des images très nettes, fond transparent, avec la place de chaque morceau.
 
-   node ecrans.cjs http://localhost:3977 ../kit/public/ecrans [fiche facture groupe demande paiements tresorerie]
+   node ecrans.cjs http://localhost:3977 ../kit/public/ecrans [fiche facture groupe demande paiements tresorerie montants livraison question]
 
    Le site : un second dossier de travail, où rien n'est modifié.
      git worktree add --detach <dossier> origin/main ; cd <dossier> ; npm ci      (attendre la fin avant la suite)
@@ -12,6 +12,8 @@ const { chromium } = require("playwright"), fs = require("fs"), path = require("
 const [, , BASE, SORTIE, ...VEUT] = process.argv;
 const SURES = /^(127\.0\.0\.1|localhost)$/;
 const boites = {};
+/** Ce qu'un film a besoin de savoir en plus des places (lettres, mots) : un fichier par film. */
+const details = {}, detail = (film, v) => { details[film] = { ...details[film], ...v }; };
 
 const ouvre = async (nav, ech = 3, larg = 1440) => {
   const ctx = await nav.newContext({ viewport: { width: larg, height: 1200 }, deviceScaleFactor: ech, locale: "fr-FR", reducedMotion: "reduce" });
@@ -78,11 +80,44 @@ const FAIT = {
   /** Les autres fenêtres de l'accueil, telles quelles, pour les autres films. */
   async demande(nav) { const p = await ouvre(nav, 3); await p.evaluate(() => { [...document.querySelectorAll(".platform-app")].find((e) => e.textContent.includes("Demande client")).id = "ec"; }); await isole(p, "#ec"); await prend(p, "demande", "#ec"); },
   async paiements(nav) { const p = await ouvre(nav, 3); await p.evaluate(() => { [...document.querySelectorAll(".platform-app")].find((e) => e.textContent.includes("Paiements à venir")).id = "ec"; }); await isole(p, "#ec"); await prend(p, "paiements", "#ec"); },
-  async tresorerie(nav) { const p = await ouvre(nav, 3), s = '[data-slot="chart-card"]:has([data-slot="budget-flow-chart-plot"])'; await isole(p, s); await prend(p, "tresorerie", s); },
+  /* L'info-bulle du graphique et ses doublures de mesure restent cachées sur le site : `isole` les rendait visibles, l'une sur l'autre. */
+  async tresorerie(nav) { const p = await ouvre(nav, 3), s = '[data-slot="chart-card"]:has([data-slot="budget-flow-chart-plot"])'; await p.evaluate((q) => { for (const e of document.querySelectorAll(q + " *")) { const c = getComputedStyle(e); if (c.visibility === "hidden" || c.opacity === "0") e.dataset.muet = "1"; } document.querySelectorAll(q + ' [data-slot="budget-flow-chart-tooltip"]').forEach((e) => { e.dataset.muet = "1"; }); }, s); await isole(p, s); await p.addStyleTag({ content: "[data-muet],[data-muet] *{display:none!important}" }); await prend(p, "tresorerie", s); },
+  /** Les deux montants de la trésorerie, plus nets : on s'en approche de très près. */
+  async montants(nav) { const p = await ouvre(nav, 9), s = '[data-slot="chart-card"]:has([data-slot="budget-flow-chart-plot"])', q = s + ' [data-slot="budget-flow-chart-stat"]'; await isole(p, s); for (const k of [1, 2]) await prend(p, "tresorerie-m" + k, `${q}:nth-child(${k})`, s); },
+  /** Film « Demandez. » : la fiche du client répond à une question, mot à mot ; la livraison est la dernière ligne de son activité. */
+  async livraison(nav) {
+    const p = await ouvre(nav, 3), A = ".sb-app"; await SCI(p); await isole(p, A);
+    const REP = "La livraison de Roux Conseil est planifiée le jeudi 26 novembre. Le matériel est commandé chez Papeteries Dumas et les 18 articles sont réservés.";
+    await p.evaluate(([rep, L]) => {
+      const noeud = (d, t) => { const w = document.createTreeWalker(document.querySelector(".sb-app"), NodeFilter.SHOW_TEXT); while (w.nextNode()) if (w.currentNode.textContent.includes(d)) { w.currentNode.textContent = t; return w.currentNode.parentElement; } throw new Error(d); };
+      noeud("Roux Conseil ·", "Roux Conseil · Maison Laurent SAS"); noeud("Résumé de l'IA", "Réponse de l'IA");
+      const r = noeud("a signé son devis", ""); r.innerHTML = rep.split(" ").map((m) => `<span class="mot">${m}</span>`).join(" "); r.id = "reponse";
+      const li = [...document.querySelectorAll(".sb-timeline li")], svg = li.map((e) => e.querySelector(".sb-timeline-dot").innerHTML); li.slice(L.length).forEach((e) => e.remove());
+      L.forEach(([ico, fort, suite, sous], k) => { const e = li[k]; e.querySelector("p").innerHTML = `<strong>${fort}</strong> ${suite}`; e.querySelector("small").textContent = sous; e.querySelector(".sb-timeline-dot").innerHTML = svg[ico]; });
+    }, [REP, [[0, "Devis signé", "par Anne-Marie Roux", "Signature électronique · 28 oct."], [1, "Acompte rapproché", "avec le devis", "Banque · 30 oct."], [3, "Matériel commandé", "chez Papeteries Dumas", "Achats · 2 nov."], [4, "Stock réservé", "pour 18 articles, selon le devis", "Stock · 3 nov."], [6, "Livraison planifiée", "le jeudi 26 novembre", "Agenda · 3 nov."]]]);
+    await cache(p, "#reponse, .sb-timeline li"); await prend(p, "livraison", A); await cache(p, "#reponse, .sb-timeline li", false);
+    await cache(p, "#reponse .mot"); await prend(p, "livraison-cadre", "#reponse", A); await cache(p, "#reponse .mot", false);
+    for (let k = 1; k <= 5; k++) await prend(p, "livraison-a" + k, `.sb-timeline li:nth-child(${k})`, A);
+    boites["livraison-bandeau"] = await p.evaluate(() => { let e = document.querySelector("#reponse"); const b = document.querySelector(".sb-app").getBoundingClientRect(); while (e && e.getBoundingClientRect().height < 100) e = e.parentElement; const a = e.getBoundingClientRect(); return { x: a.x - b.x, y: a.y - b.y, l: a.width, h: a.height }; });
+    /* les mots seuls, sans le bandeau derrière */
+    const mots = await p.evaluate(() => { const b = document.querySelector("#reponse").getBoundingClientRect(); return [...document.querySelectorAll("#reponse .mot")].map((e) => { const a = e.getBoundingClientRect(); return [a.x - b.x, a.y - b.y, a.width, a.height].map((v) => Math.round(v * 100) / 100); }); });
+    await p.evaluate(() => { for (let e = document.querySelector("#reponse"); e; e = e.parentElement) { e.style.background = "transparent"; e.style.backdropFilter = "none"; } const s = document.createElement("style"); s.textContent = "body *{visibility:hidden!important;} #reponse,#reponse *{visibility:visible!important} *::before,*::after{display:none!important}"; document.head.append(s); });
+    await prend(p, "livraison-mots", "#reponse", A); detail("demandez", { mots });
+  },
+  /** Le bouton « Demander à l'IA » de la barre du haut, agrandi : ce qu'on y tape, dans sa police, et la place de chaque lettre. */
+  async question(nav) {
+    const p = await ouvre(nav, 10), A = ".sb-app .platform-ask-ai"; await isole(p, A); await p.addStyleTag({ content: `${A}::before,${A} svg{visibility:hidden!important}` });
+    await p.evaluate((s) => { Object.assign(document.querySelector(s).style, { whiteSpace: "nowrap", width: "max-content", flex: "none" }); }, A);
+    for (const [nom, t] of [["question-bouton", "Demander à l'IA"], ["question-1", "Quand livre-t-on Roux Conseil ?"], ["question-2", "Combien reste-t-il, une fois tout payé ?"]]) {
+      const lettres = await p.evaluate(([s, x]) => { const e = document.querySelector(s); e.lastChild.textContent = x.replace(" ?", "\u00a0?"); const n = e.lastChild, b = e.getBoundingClientRect(), r = document.createRange(); return [...n.textContent].map((_, i) => { r.setStart(n, i); r.setEnd(n, i + 1); return Math.round((r.getBoundingClientRect().right - b.x) * 100) / 100; }); }, [A, t]);
+      await prend(p, nom, A); detail("demandez", { [nom]: lettres });
+    }
+    detail("demandez", { icone: await p.evaluate((s) => document.querySelector(s + " svg").innerHTML, A) });
+  },
 };
 (async () => {
   fs.mkdirSync(SORTIE, { recursive: true }); const nav = await chromium.launch(), L = VEUT.length ? VEUT : Object.keys(FAIT), t0 = Date.now(); let rate = 0;
   await Promise.all([0, 1, 2].map(async (k) => { for (let i = k; i < L.length; i += 3) { try { await FAIT[L[i]](nav); console.log(L[i], "fait", Date.now() - t0); } catch (e) { rate++; console.log(L[i], "RATÉ", String(e).slice(0, 400)); } } }));
   // La facture change d'état sur place : sans perte, pour que rien d'autre ne bouge d'un niveau.
-  await nav.close(); if (!process.env.PNG) execFileSync("python3", ["-c", "import sys,glob,os\nfrom PIL import Image\nfor f in glob.glob(sys.argv[1]+'/*.png'):\n  Image.open(f).save(f[:-4]+'.webp',method=4,**(dict(lossless=True,quality=60) if 'facture' in f else dict(quality=93))); os.remove(f)", SORTIE]); const f = path.join(SORTIE, "boites.json"), avant = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {}; fs.writeFileSync(f, JSON.stringify({ ...avant, ...boites }, null, 1)); process.exit(rate ? 1 : 0);
+  await nav.close(); if (!process.env.PNG) execFileSync("python3", ["-c", "import sys,glob,os\nfrom PIL import Image\nfor f in glob.glob(sys.argv[1]+'/*.png'):\n  Image.open(f).save(f[:-4]+'.webp',method=4,**(dict(lossless=True,quality=60) if 'facture' in f else dict(quality=93))); os.remove(f)", SORTIE]); const f = path.join(SORTIE, "boites.json"), avant = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {}; fs.writeFileSync(f, JSON.stringify({ ...avant, ...boites }, null, 1)); for (const [n, v] of Object.entries(details)) { const g = path.join(SORTIE, n + ".json"), a = fs.existsSync(g) ? JSON.parse(fs.readFileSync(g, "utf8")) : {}; fs.writeFileSync(g, JSON.stringify({ ...a, ...v })); } process.exit(rate ? 1 : 0);
 })();
