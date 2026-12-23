@@ -21,8 +21,8 @@ export const FOND = "#f9f7f3", ENCRE = "#26251e", NOIR = "#0b0b09", GRIS = "#7d7
 /** La fenêtre d'Omega (extrait/logiciel.tsx), en clair : son filet, son gris de fond, son crème un peu moins jaune (il est posé sur un fond crème). Ses touches orange passent en bleu canard, la teinte du film. */
 export const TRAIT = "#e9ebea", BORD = "#e5e9e8", CREME = "#fcfbf8", GRISE = "#f2f1ee", CANARD = "#17837d", CANARD2 = "#0f5f5a";
 
-/** Morceaux du film : [seconde de l'exemple au début, à la fin, durée chez nous]. La frappe (7,4 à 11,0) est resserrée : notre question est plus courte. */
-export const MORCEAUX: [number, number, number][] = [[0, 7.4, 7.4], [7.4, 11, 2], [11, 32.4, 21.4], [76.2, 93, 16.8], [93, 95.4, 2.4]];
+/** Morceaux du film : [seconde de l'exemple au début, à la fin, durée chez nous]. On ne resserre que la frappe (notre texte est plus court) et des moments sans mouvement : tableau posé, page vide après lui, logo posé, dernier plan. Total : 48,0 s. */
+export const MORCEAUX: [number, number, number][] = [[0, 7.4, 7.4], [7.4, 11, 1.4], [11, 21.95, 10.95], [21.95, 22.85, 0.6], [22.85, 23.9, 1.05], [23.9, 24.5, 0.2], [24.5, 32.4, 7.9], [76.2, 91.4, 15.2], [91.4, 92.7, 1], [92.7, 93, 0.3], [93, 95.4, 2]];
 export const DUREE = MORCEAUX.reduce((a, m) => a + m[2], 0);
 export const versExemple = (t: number) => { let r = t; for (const [a, b, d] of MORCEAUX) { if (r < d) return a + (r / d) * (b - a); r -= d; } return MORCEAUX[MORCEAUX.length - 1][1]; };
 const Fige = createContext<number | null>(null);

@@ -1,4 +1,4 @@
-import { ArrowLeft, Banknote, Building2, Calculator, FileCheck2, Package, ReceiptText, Truck, type LucideIcon } from "lucide-react";
+import { ArrowLeft, Building2, Calculator, FileCheck2, Package, PackageCheck, ReceiptText, Truck, type LucideIcon } from "lucide-react";
 import React from "react";
 import { Bande, Boite, CANARD, CANARD2, CLAIR, CREME, ENCRE, GRIS, GRISE, Scene, T, TRAIT, arrive, borne, fondu, piste, useS } from "./base";
 
@@ -12,12 +12,12 @@ import { Bande, Boite, CANARD, CANARD2, CLAIR, CREME, ENCRE, GRIS, GRISE, Scene,
 export const LIGNES_DOSSIER: [LucideIcon, string, string, string][] = [
   [FileCheck2, "Devis accepté", "D-0312", "Ventes"],
   [Truck, "Bon de livraison créé", "BL-0871", "Stock"],
+  [PackageCheck, "Commande livrée", "38 articles", "Stock"],
   [Package, "Stock mis à jour", "2 dépôts", "Stock"],
   [ReceiptText, "Facture prête", "F-2054", "Ventes"],
   [Calculator, "Écriture passée en comptabilité", "F-2054", "Comptabilité"],
-  [Banknote, "Règlement attendu le 22 décembre", "F-2054", "Banque"],
 ];
-const DETAILS: [string, string][] = [["Client", "Lemaire SAS"], ["Devis", "Accepté"], ["Livraison", "Livrée"], ["Articles", "38"], ["Dépôts", "2"], ["Facture", "Prête"], ["Règlement", "Attendu"]];
+const DETAILS: [string, string][] = [["Client", "Lemaire SAS"], ["Devis", "Accepté"], ["Livraison", "Livrée"], ["Articles", "38"], ["Dépôts", "2"], ["Facture", "Prête"], ["Pièces", "À jour"]];
 export const L = 903, H = 519, VOLET = 622, L0 = 143, HL = 61, BANDE = 32;
 /** La fiche, dans son repère à l'échelle 1 (903 × 519). */
 export const Fiche: React.FC<{ surligne?: number }> = ({ surligne = 1 }) => <>
@@ -25,7 +25,7 @@ export const Fiche: React.FC<{ surligne?: number }> = ({ surligne = 1 }) => <>
   <ArrowLeft size={14} strokeWidth={2} color={GRIS} style={{ position: "absolute", left: 70, top: BANDE / 2 - 7 }} /><T x={90} y={BANDE / 2 + 5} t={14} c={GRIS} g={450}>Clients</T>
   <Boite x={26} y={47} l={36} h={36} r={9} f={GRISE} style={{ display: "grid", placeItems: "center" }}><Building2 size={19} strokeWidth={1.9} color="#55575b" /></Boite>
   <T x={74} y={74.5} t={26} g={600} e={-0.02}>Lemaire SAS</T>
-  <div style={{ position: "absolute", left: 18, top: 97, display: "flex", gap: 2 }}>{["Commande", "Factures", "Règlements", "Pièces"].map((t, i) => <span key={t} style={{ height: 31, padding: "0 11px", borderRadius: 8, display: "flex", alignItems: "center", fontSize: 15.2, fontWeight: i ? 400 : 520, background: i ? "transparent" : GRISE, color: i ? GRIS : ENCRE }}>{t}</span>)}</div>
+  <div style={{ position: "absolute", left: 18, top: 97, display: "flex", gap: 2 }}>{["Commande", "Factures", "Livraisons", "Pièces"].map((t, i) => <span key={t} style={{ height: 31, padding: "0 11px", borderRadius: 8, display: "flex", alignItems: "center", fontSize: 15.2, fontWeight: i ? 400 : 520, background: i ? "transparent" : GRISE, color: i ? GRIS : ENCRE }}>{t}</span>)}</div>
   <Boite x={0} y={L0 - 6} l={VOLET} h={1} f={TRAIT} />
   {LIGNES_DOSSIER.map(([I, t, num, ou], i) => { const y = L0 + i * HL, der = i === 5; return <React.Fragment key={t}>
     {der ? <Boite x={12} y={y + 1} l={VOLET - 24} h={HL - 5} r={10} f={CLAIR} style={{ opacity: surligne }} /> : i ? <Boite x={27} y={y - 1.5} l={VOLET - 54} h={1} f={TRAIT} /> : null}

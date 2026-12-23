@@ -31,7 +31,7 @@ type Ligne = { r: number; m: [string, boolean][] };
 const LIGNES: Ligne[] = [
   { r: 0, m: [["Où en est la commande de Lemaire SAS ?", false]] },
   { r: 2, m: [["Vérifiez le ", false], ["bon de livraison", true], [", le ", false], ["stock", true], [" des deux dépôts,", false]] },
-  { r: 3, m: [["la ", false], ["facture", true], [" et le ", false], ["paiement", true], [".", false]] },
+  { r: 3, m: [["la ", false], ["facture", true], [" et la ", false], ["comptabilité", true], [".", false]] },
   { r: 5, m: [["Répondez en une phrase, avec un tableau court.", false]] },
   { r: 7, m: [["Puis ouvrez son ", false], ["dossier", true], [".", false]] },
 ];

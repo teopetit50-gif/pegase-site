@@ -1,4 +1,4 @@
-import { Banknote, FileText, FolderOpen, Landmark, Package, ReceiptText, Truck, type LucideIcon } from "lucide-react";
+import { Calculator, FileText, FolderOpen, Package, ReceiptText, Truck, type LucideIcon } from "lucide-react";
 import React from "react";
 import { Boite, Curseur, ENCRE, FILET, GRIS, SARCELLE, Scene, T, VIF, arrive, balayage, borne, fondu, piste, useS } from "./base";
 
@@ -9,7 +9,7 @@ const ETAPES: Etape[] = [
   { I: Truck, y: 138, mot: "Retrouve", l1: " le bon de livraison BL-0871 de la commande", l2: "de Lemaire SAS :", tag: "Livraison", T: Truck, b: 0.62 },
   { I: Package, y: 250, mot: "Compare", l1: " le stock des deux dépôts :", tag: "Stock", T: Package, b: 1 },
   { I: ReceiptText, y: 330, mot: "Relit", l1: " la facture F-2054 et le devis D-0312", l2: "pour vérifier qu'ils concordent :", tag: "Ventes", T: FileText, lueur: 1, b: 0.7 },
-  { I: Landmark, y: 432, mot: "Vérifie", l1: " en banque le paiement de cette facture,", l2: "attendu le 22 décembre :", tag: "Banque", T: Banknote, lueur: 1, b: 0.45 },
+  { I: Calculator, y: 432, mot: "Vérifie", l1: " que l'écriture de cette facture est passée", l2: "en comptabilité :", tag: "Comptabilité", T: Calculator, lueur: 1, b: 0.45 },
   { I: FolderOpen, y: 546, mot: "Rassemble", l1: " le tout dans un seul dossier, celui du client :", tag: "Clients", T: FolderOpen, b: 0.25 },
 ];
 const Etiquette: React.FC<{ txt: string; I: LucideIcon; lueur?: number; o: number }> = ({ txt, I, lueur, o }) => (
@@ -28,7 +28,7 @@ const Etapes: React.FC = () => {
 };
 
 /* ——— 16,4 à 18,5 s · le défilement flou (image 17,25) ——— */
-const HAUT = ["Lecture du bon de livraison BL-0871", "38 articles sortis du stock", "Dépôt nord et dépôt sud à jour"], BAS = ["Devis D-0312 accepté", "Bon de livraison BL-0871 créé", "Stock mis à jour dans les deux dépôts", "Facture F-2054 prête", "Écriture passée en comptabilité", "Règlement attendu le 22 décembre"];
+const HAUT = ["Lecture du bon de livraison BL-0871", "38 articles sortis du stock", "Dépôt nord et dépôt sud à jour"], BAS = ["Devis D-0312 accepté", "Bon de livraison BL-0871 créé", "Stock mis à jour dans les deux dépôts", "Facture F-2054 prête", "Écriture passée en comptabilité", "Toutes les pièces réunies"];
 const Defile: React.FC = () => {
   const s = useS(), y = piste(s, [[16.45, 900], [17.25, 0], [17.6, -345], [18.1, -700], [18.5, -720]]), v = Math.abs(piste(s + 0.02, [[16.45, 900], [17.25, 0], [17.6, -345], [18.1, -700], [18.5, -720]]) - y);
   const ligne = (txt: string, yy: number) => <React.Fragment key={yy}><FileText size={19} strokeWidth={2} color="#6d6964" style={{ position: "absolute", left: 240, top: yy - 10 }} /><T x={287} y={yy + 8} t={25} c="#4a4843">{txt}</T></React.Fragment>;
@@ -45,7 +45,7 @@ const Defile: React.FC = () => {
 /* ——— 18,6 à 24,5 s · la phrase mot à mot, puis le tableau (images 19,5 et 22,5). Départ du tableau : 21st.dev 7469. ——— */
 const PHRASE = "La commande de Lemaire SAS est livrée, sa facture est prête.".split(" ");
 const COL = [183, 400, 633, 881, 1114], HAUTEUR = 82.3;
-const TABLE = [["Livraison", "BL-0871", "38 articles", "Livrée"], ["Facture", "F-2054", "Devis D-0312", "Prête"], ["Règlement", "F-2054", "22 décembre", "Attendu"]];
+const TABLE = [["Livraison", "BL-0871", "38 articles", "Livrée"], ["Facture", "F-2054", "Devis D-0312", "Prête"], ["Comptabilité", "F-2054", "Écriture", "Passée"]];
 const Reponse: React.FC = () => {
   const s = useS(), y = piste(s, [[20.55, 0], [20.9, -90], [21.2, -230], [21.9, -309], [22.9, -309], [23.2, -420], [23.6, -760], [24.2, -1180]]);
   return <div style={{ position: "absolute", inset: 0, WebkitMaskImage: "linear-gradient(180deg,rgba(0,0,0,.12) 0,rgba(0,0,0,.5) 34px,#000 84px)" }}><div style={{ position: "absolute", inset: 0, transform: `translateY(${y}px)` }}>
@@ -58,14 +58,14 @@ const Reponse: React.FC = () => {
       {["Étape", "Pièce", "Détail", "État"].map((t, i) => <T key={t} x={COL[i] - 183 + 23} y={34} t={21.5} c="#55524d">{t}</T>)}
       {TABLE.map((l, i) => { const a = fondu(s, 21.2 + i * 0.16, 0.25); return l.map((t, j) => <T key={`${i}${j}`} x={COL[j] - 183 + 23} y={52 + HAUTEUR * (i + 0.5) + 8} t={23} g={i === 2 && j === 3 ? 520 : j === 0 ? 450 : 400} c={i === 2 && j === 3 ? "#17837d" : j === 0 ? ENCRE : "#4b4843"} style={{ opacity: a }}>{t}</T>); })}
     </div>
-    <div style={{ opacity: fondu(s, 21.7, 0.3) }}><T x={187} y={938} t={33.5} serif>Tout est à jour, du stock à la comptabilité.</T><T x={187} y={980} t={33.5} serif>Il ne reste que le règlement, attendu le 22 décembre.</T></div>
+    <div style={{ opacity: fondu(s, 21.7, 0.3) }}><T x={187} y={938} t={33.5} serif>Tout est à jour, du stock à la comptabilité.</T></div>
   </div></div>;
 };
 const NOIRTEXTE = "#0b0b09";
 
 /* ——— 24,5 à 32,3 s · la phrase et la pièce, puis leur flou derrière le dossier (image 26,25) ——— */
 export const Piece: React.FC = () => {
-  const s = useS(), mots = "Voici le dossier de Lemaire SAS, avec ce qu'il reste à recevoir :".split(" ");
+  const s = useS(), mots = "Voici le dossier de Lemaire SAS, avec toutes ses pièces à jour :".split(" ");
   const flou = piste(s, [[26.62, 0], [26.95, 6.5], [31.9, 6.5], [32.25, 0]]), a = arrive(s, 25.85, 0.4), sort = fondu(s, 32.12, 0.22), clic = borne(1 - Math.abs(s - 26.55) / 0.1);
   return <div style={{ position: "absolute", inset: 0, filter: flou > 0.1 ? `blur(${flou}px)` : undefined, opacity: 1 - sort }}>
     <T x={184} y={264} t={37.6} e={0.014} serif>{mots.map((m, i) => { const p = fondu(s, 24.55 + i * 0.1, 0.24); return <span key={i} style={{ opacity: p > 0 ? 0.24 + 0.76 * p : 0 }}>{m}{" "}</span>; })}</T>
