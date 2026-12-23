@@ -3,17 +3,16 @@
 Un seul fil, de la première à la dernière image : un devis demande 24 cartouches, il en reste 12 en stock, 200 arrivent
 jeudi. Le devis est la seule pièce nette du plan 1 ; la réponse tient en trois mots au plan 25.
 
-Une image fixe par plan, dans `kit/src/videos/Omega4Cadres.tsx` (composition `Omega4Cadres`) ; la lumière, le verre, la
-boule et la main sont dans `kit/src/kit/Nuit.tsx`. Planche : `livraisons/cadres-4.jpg`, à lire de gauche à droite.
+Le film : composition `Film4` (`kit/src/videos/Film4.tsx`, plans dans `kit/src/videos/film-4/`), 1 440 images en base 30,
+soit 48,0 s. La lumière, le verre, la boule et la main sont dans `kit/src/kit/Nuit.tsx`. Toutes les coupes sont en tête de
+`film-4/monde.tsx` (`D`). Planche, une image par plan tirée du film : `livraisons/cadres-4.jpg`.
 
-La vidéo suivie (Evey) dure 48,4 s et reste hors du dépôt. Elle donne la place, la lumière et l'ordre des plans ; les
-instants sont les siens (`INSTANTS4`), sauf mention. Ce qui se lit dans les cartes suit « Une seule chose à lire »
-(`FINITIONS.md`).
+La vidéo suivie (Evey) dure 48,3 s et reste hors du dépôt. Elle donne la place, la lumière, l'ordre des plans et les
+gestes. Ce qui se lit dans les cartes suit `REGLES.md`, § 1.
 
-**Une seule teinte, le bleu nuit et ses clairs** (`FINITIONS.md`, « Une seule couleur par film »). Une seule chose par
-plan est en bleu vif. Les couleurs de la vidéo suivie restent dans le code :
-`npx remotion still src/index.ts Omega4Cadres sortie.jpg --frame=80 --props='{"palette":"evey"}'`. Le réglage est en tête
-de `Nuit.tsx` : `teint` ramène une couleur au bleu à clarté égale, `choix` donne les deux valeurs quand cela ne suffit pas.
+**Une seule teinte, le bleu nuit et ses clairs** (`REGLES.md`, § 2). Les couleurs de la vidéo suivie restent dans le code :
+`npx remotion still src/index.ts Film4 sortie.jpg --frame=80 --props='{"palette":"evey"}'`. Le réglage est en tête de
+`Nuit.tsx` : `teint` ramène une couleur au bleu à clarté égale, `choix` donne les deux valeurs quand cela ne suffit pas.
 
 | Plan | Pris à | À l'écran | Bleu vif | Dessin de la carte |
 |---|---|---|---|---|
@@ -21,7 +20,7 @@ de `Nuit.tsx` : `teint` ramène une couleur au bleu à clarté égale, `choix` d
 | 2 | 2,8 s | « Omega les relie. » | le dernier mot | |
 | 3 | 3,8 s | « Voici Omega. » et la boule | la boule | |
 | 4 | 4,8 s | « Il comprend votre entreprise. » | la boule | |
-| 5 | 6,8 s | « Voyez comment il travaille. » | | |
+| 5 | 6,8 s | retiré, pour laisser durer les plans 3 et 4 | | |
 | 6 | 8,4 s | « Vos règles », trois lignes | « Achat de plus de 500 € » | 21st.dev 23792 |
 | 7 | 10,8 s | « Ce qu'il lit » : une ligne prise, deux lisibles, les autres s'effacent | « Vos commandes » | 21st.dev 38984 |
 | 8 | 11,3 s | « Déposez vos fichiers. » dans sa zone en tirets | le fichier | 21st.dev 47199 |
@@ -38,25 +37,54 @@ de `Nuit.tsx` : `teint` ramène une couleur au bleu à clarté égale, `choix` d
 | 19 | 32,5 s | « Relisez avant l'envoi. », un bouton | « Valider » | 21st.dev 34745 |
 | 20 | 34,6 s ; bulle sur une barre : Lovable, 35,6 s | 12 en stock contre 24 demandées | la barre du stock | 21st.dev 47763 |
 | 21 | 37,0 s | « Donnez une consigne. », un champ, un bouton | « Enregistrer » | 21st.dev 34745 |
-| 22 | 38,3 s | « La règle est enregistrée. », câbles de lumière | | |
-| 23 | 39,8 s | Médaillon coché | | |
+| 22 | 38,3 s | « La règle est enregistrée. », fils de 2 px, la lumière file dans un ou deux à la fois | | |
+| 23 | 39,8 s | La pastille se referme en sceau coché | le sceau | |
 | 24 | 41,8 s ; la question seule : Attio, 2,3 s | « Puis-je livrer Bertin & Cie ? » | la boule | |
 | 25 | 43,6 s | « Oui, dès jeudi. », trois pièces allumées avec leur chiffre | la boule | |
 | 26 | 45,6 s | « Il comprend votre entreprise. », une pastille tient la place du « o », à la taille de la lettre | la pastille, en clair | |
-| 27 | 47,0 s | Signature Omega, « Réserver un appel », omegaai.fr | la boule | |
+| 27 | 47,0 s | Signature Omega, « Réserver un appel », omegaai.fr | la boule et le bouton | |
 
-## Passages (écrits, rien n'est animé)
+## Passages dans le film
 
-Mesurés image par image sur la vidéo suivie, à 30 images par seconde, numérotées à partir de 0. Le kit en compte 60 par
-seconde : doubler les nombres. « Élan » : images où le plan part avant la coupe ; « Arrivée » : images où le suivant freine.
-Bornes tirées de l'écart entre deux images voisines ; là où l'image est trop sombre pour cela (3 → 4, 14 → 15, 15 → 16,
-22 → 23, 24 → 25, 25 → 26), lues à l'œil sur les planches, à une ou deux images près.
+Images en base 30, numérotées à partir de 0. Partout : le plan sortant accélère pendant 9 à 11 images, la coupe tombe au
+plus vite, le suivant arrive lancé dans le même sens et freine. L'onde, elle, ne s'arrête jamais : elle change d'angle et de
+hauteur pendant le passage. Elle ne saute qu'à deux coupes, vers le blanc (102) et vers la nuit (226).
 
-- 18 coupes nettes, 8 passages d'un seul mouvement de caméra (3, 12, 16, 17, 18, 19, 20 et 24). Aucun fondu, sauf le dernier.
-- Le geste qui revient : le plan recule de quelques images, coupe, le suivant arrive trop grand et recule dans le même sens.
-- Ailleurs la caméra file à gauche (5, 9, 11, 13), ou pousse dans l'image avant un vide (1, 25).
-- L'arrivée fait environ les trois quarts du chemin en 4 images ; le reste se pose lentement.
-- Entre deux plans de nuit, l'onde continue sans sauter.
+| De → à | Image | Ce qui se passe | Écart avec la vidéo suivie |
+|---|---|---|---|
+| 1 → 2 | 52 | La caméra pousse dans la phrase ; « Omega » arrive petit et grandit, puis recul sur « relie. » | le mot est là dès la coupe, sans image noire |
+| 2 → 3 | 102 | La phrase recule, l'onde monte ; la boule et « Voici » arrivent trop grands | |
+| 3 → 4 | 160, sans coupe | « Voici Omega. » s'efface de droite à gauche, la boule glisse au centre et grossit | |
+| 4 → 6 | 226 | La phrase penche et file à gauche ; la carte entre par la droite, tournée | plan 5 retiré : le geste de 5 → 6 sert ici |
+| 6 → 7 | 282 | La carte monte ; la liste monte du bas, en grand | |
+| 7 → 8 | 342 | La main sort à droite, la liste file à gauche ; la main rentre à gauche avec le fichier | toute la liste part, pas la main seule |
+| 8 → 9 | 388 | Recul ; le bouton de verre arrive trop grand | |
+| 9 → 10 | 428 | Tout file à gauche ; les pièces arrivent une toutes les 3 images | |
+| 10 → 11 | 488 | Recul ; le planning arrive trop près | |
+| 11 → 12 | 534 | Le planning file à gauche ; la commande entre par la droite | |
+| 12 → 13 | 604, sans coupe | Un seul coup de caméra vers la conversation | |
+| 13 → 14 | 694 | La conversation file à gauche ; l'onde seule, « Puis » est déjà là | |
+| 14 → 15 | 742 | Recul ; le tableau arrive trop grand, trois lignes déjà lisibles | la carte n'arrive pas vide |
+| 15 → 16 | 806 | Recul ; la carte du devis arrive trop grande, le montant finit de monter | la carte n'arrive pas vide |
+| 16 → 17 | 850, sans coupe | La caméra descend à droite | |
+| 17 → 18 | 918, sans coupe | Elle remonte jusqu'à « Relire », la main y arrive en même temps | |
+| 18 → 19 | 942, sans coupe | La fenêtre naît du bouton, la carte passe au flou | |
+| 19 → 20 | 996, sans coupe | La fenêtre sort par le haut, la caméra descend sur les barres | |
+| 20 → 21 | 1056, sans coupe | La fenêtre naît de la barre ; la main s'écarte et revient cliquer | |
+| 21 → 22 | 1132 | Recul ; la pastille arrive trop grande, les fils s'étendent en 9 images | fils de 2 px, sans halo |
+| 22 → 23 | 1170, sans coupe | Les fils rentrent, la pastille se referme en sceau, la coche se trace | pas de coupe : la pastille devient le sceau |
+| 23 → 24 | 1202 | Recul ; la question arrive trop grande | |
+| 24 → 25 | 1258, sans coupe | La réponse remplace la question mot sur mot, les trois pièces s'allument une à une | |
+| 25 → 26 | 1322 | La caméra pousse dans la réponse ; la promesse arrive petite et grandit | la phrase est là dès la coupe |
+| 26 → 27 | 1374, sans coupe | La phrase tombe, la pastille du « o » monte, grandit et devient la boule d'Omega | pas de coupe : la fin naît de la phrase |
+
+Tout est posé à l'image 1 392 ; logo et adresse restent immobiles jusqu'à 1 439.
+
+## Passages de la vidéo suivie, mesurés
+
+À 30 images par seconde, numérotées à partir de 0. « Élan » : images où le plan part avant la coupe ; « Arrivée » : images où
+le suivant freine. Là où l'image est trop sombre (3 → 4, 14 → 15, 15 → 16, 22 → 23, 24 → 25, 25 → 26), bornes lues à l'œil, à
+une ou deux images près. 18 coupes nettes, 8 passages d'un seul mouvement de caméra.
 
 | De → à | Images | Élan | Arrivée | Passage |
 |---|---|---|---|---|
@@ -92,8 +120,8 @@ Bornes tirées de l'écart entre deux images voisines ; là où l'image est trop
 - Titres : 76 à 84 px sur 1920 (89 à 126 px dans la vidéo suivie). La phrase en biais du plan 11 est à 63 px avant la
   perspective.
 - Texte des cartes : 44 à 104 px, au-dessus de celles du film 3 (36 à 72 px). Conversation du plan 13 : 68 px, la taille
-  de Lovable. Sous 44 px, il ne reste que les pièces du plan 1, le fond du planning, le sous-titre du plan 8 (40 px) et
-  l'adresse du site (34 px).
+  de Lovable. Sous 44 px, il ne reste que les pièces du plan 1, le fond du planning et le sous-titre du plan 8 (40 px).
+  Adresse du site : 46 px.
 - Agrandissement des composants 21st.dev, mesuré sur leur code : 23792 × 3,7 ; 38984 × 4, texte × 5,8 ; 47199 × 4,3 ;
   1600 × 5,8 ; 7714, chiffre × 5 ; 641, l'ordre des étapes ; 19160, texte × 5,1 à 7,4 ; 34745 × 2,6 ; 47763 × 4,3. Du
   43111 viennent le verre et le filet, du 25157 les colonnes, des 12023 et 27942 le dessin, pas les tailles.

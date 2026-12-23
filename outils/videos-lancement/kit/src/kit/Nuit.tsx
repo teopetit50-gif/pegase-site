@@ -1,16 +1,14 @@
 import type { LucideIcon } from "lucide-react";
 import React, { useLayoutEffect, useRef } from "react";
-import { AbsoluteFill, getInputProps, staticFile } from "remotion";
-import { Mots, type Morceau } from "./Mots";
-import { GEIST, INTER, useF } from "./theme";
+import { getInputProps, staticFile } from "remotion";
+import { INTER, useF } from "./theme";
 
 /**
  * LA LUMIÈRE DE NUIT. Fond noir, une onde de lumière floue qui monte du bas, des panneaux de verre sombre qui la laissent passer,
  * et une boule de lumière qui revient à chaque étape. Tout est dessiné par le code : aucune image extérieure.
  */
 /**
- * LA PALETTE. Par défaut, une seule teinte du premier au dernier plan : le bleu nuit et ses clairs (FINITIONS.md, « Une seule couleur
- * par film »). Chaque couleur du code est écrite comme dans la vidéo suivie ; `teint` garde sa clarté et change sa teinte.
+ * LA PALETTE. Par défaut, une seule teinte du premier au dernier plan : le bleu nuit et ses clairs (REGLES.md, § 2). Chaque couleur du code est écrite comme dans la vidéo suivie ; `teint` garde sa clarté et change sa teinte.
  * Les couleurs de la vidéo suivie reviennent avec `--props='{"palette":"evey"}'`.
  */
 export const EVEY = (getInputProps() as { palette?: string }).palette === "evey";
@@ -32,8 +30,8 @@ export const bleuir = ([r, g, b]: number[]): number[] => {
 export const teint = (css: string): string => EVEY ? css : css.replace(/#([0-9a-f]{6}|[0-9a-f]{3})\b/gi, (_, h: string) => `rgb(${bleuir((h.length === 3 ? [...h].map((e) => e + e) : [h.slice(0, 2), h.slice(2, 4), h.slice(4)]).map((e) => parseInt(e, 16))).join(",")})`).replace(/rgba\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*,/g, (_, r, g, b) => `rgba(${bleuir([+r, +g, +b]).join(",")},`);
 /** Quand garder la clarté ne suffit pas : la valeur de la vidéo suivie, et la nôtre. */
 export const choix = <A,>(evey: A, bleu: A): A => (EVEY ? evey : bleu);
-export const N = { encre: teint("#f4f4f8"), gris: teint("#a3a5b3"), sourd: teint("#6f7283"), filet: teint("rgba(255,255,255,.09)"), champ: teint("rgba(6,6,10,.62)"), accent: teint("#5f55f3"), violet: teint("#7a45f6"), vert: teint("#1f9d3f"), clair: teint("#3ddc7a"), ambre: teint("#cf8a14"), orange: teint("#f2a93a"), rouge: teint("#c0152f") };
-export const texte: React.CSSProperties = { fontFamily: INTER, color: N.encre, letterSpacing: "-0.014em", whiteSpace: "nowrap" };
+const ENCRE = teint("#f4f4f8");
+export const texte: React.CSSProperties = { fontFamily: INTER, color: ENCRE, letterSpacing: "-0.014em", whiteSpace: "nowrap" };
 
 /** Du départ de l'onde (0) à son pied (1) : la couleur à chaque hauteur. */
 const RAMPES_EVEY = {
@@ -65,22 +63,27 @@ const table = (r: string) => {
   lut.set(r, t); return t;
 };
 
-/** L'onde : une rampe de couleurs dont la crête ondule. `angle` la couche, `amp` règle la vague, `phase` choisit l'instant. */
-export const Onde: React.FC<{ rampe: keyof typeof RAMPES; angle?: number; amp?: number; phase?: number; decale?: number; longueur?: number }> = ({ rampe, angle = 0, amp = 0.05, phase = 0, decale = 0, longueur = 1 }) => {
+const melee = (a: keyof typeof RAMPES, b: keyof typeof RAMPES | undefined, q: number) => {
+  const A = table(RAMPES[a]); if (!b || b === a || q <= 0) return A; const B = table(RAMPES[b]); if (q >= 1) return B;
+  const t = new Float32Array(A.length); for (let i = 0; i < t.length; i++) t[i] = A[i] + (B[i] - A[i]) * q; return t;
+};
+/** L'onde : une rampe de couleurs dont la crête ondule. `angle` la couche, `amp` règle la vague, `phase` choisit l'instant.
+ *  `vers` et `q` la font passer d'une rampe à l'autre, `pan` la fait filer sur le côté avec la caméra. */
+export const Onde: React.FC<{ rampe: keyof typeof RAMPES; angle?: number; amp?: number; phase?: number; decale?: number; longueur?: number; vers?: keyof typeof RAMPES; q?: number; pan?: number }> = ({ rampe, angle = 0, amp = 0.05, phase = 0, decale = 0, longueur = 1, vers, q = 0, pan = 0 }) => {
   const ref = useRef<HTMLCanvasElement>(null), t = useF() / 60 + phase;
   useLayoutEffect(() => {
     const W = 384, H = 216, x2 = ref.current?.getContext("2d"); if (!x2) return;
-    const im = x2.createImageData(W, H), T = table(RAMPES[rampe]), A = (angle * Math.PI) / 180, sa = Math.sin(A), ca = Math.cos(A), etendue = Math.abs(sa) * (16 / 9) + Math.abs(ca);
+    const im = x2.createImageData(W, H), T = melee(rampe, vers, q), A = (angle * Math.PI) / 180, sa = Math.sin(A), ca = Math.cos(A), etendue = Math.abs(sa) * (16 / 9) + Math.abs(ca);
     let g = 7;
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-      const X = (x / W - 0.5) * (16 / 9), Y = y / H - 0.5, u = (X * ca - Y * sa) * longueur, d = (X * sa + Y * ca) / etendue + 0.5;
+      const X = (x / W - 0.5) * (16 / 9), Y = y / H - 0.5, u = (X * ca - Y * sa) * longueur + pan, d = (X * sa + Y * ca) / etendue + 0.5;
       const e = u + 0.16 * Math.sin(d * 5.2 + u * 1.7 + t), v = d + decale + amp * (Math.sin(e * 3.1 + t * 1.3) + 0.6 * Math.sin(e * 5.3 - t * 1.9 + 1.4 + d * 2.6) + 0.34 * Math.sin(e * 8.3 + t * 2.3 + d * 7)) + amp * 0.9 * Math.max(0, d - 0.55) * Math.sin(e * 2.3 - t + d * 9);
       g = (g * 16807) % 2147483647; const i = Math.min(2047, Math.max(0, Math.round(v * 2047))) * 3, o = (y * W + x) * 4, b = g / 2147483647 - 0.5;
       for (let c = 0; c < 3; c++) im.data[o + c] = T[i + c] + b; im.data[o + 3] = 255;
     }
     x2.putImageData(im, 0, 0);
   });
-  return <canvas ref={ref} width={384} height={216} style={{ position: "absolute", left: -20, top: -12, width: 1960, height: 1104, filter: "blur(9px)" }} />;
+  return <canvas ref={ref} width={384} height={216} style={{ position: "absolute", left: -64, top: -36, width: 2048, height: 1152, filter: "blur(9px)" }} />;
 };
 
 /** Un grain à peine visible : il casse les paliers des dégradés sombres. */
@@ -117,12 +120,8 @@ export const Boule: React.FC<{ x: number; y: number; d: number; tour?: number; n
   </div>);
 };
 
-/** Le titre. Geist 500, serré, de 76 à 84 px. */
-export const Titre: React.FC<{ m: Morceau[]; y: number; x?: number; taille?: number; couleur?: string; dx?: number }> = ({ m, y, x, taille = 84, couleur = teint("#fff"), dx = 0 }) => (
-  <div style={{ position: "absolute", left: x ?? 0, right: x === undefined ? 0 : undefined, top: y, display: "flex", justifyContent: x === undefined ? "center" : "flex-start", transform: dx ? `translateX(${dx}px)` : undefined }}><Mots de={-30} taille={taille} police={GEIST} graisse={500} couleur={couleur} morceaux={m} aligne={x === undefined ? "center" : "left"} interligne={1.2} /></div>
-);
 /** Un mot rempli de la même lumière que l'onde. `plein` : épais, bombé, avec un halo. */
-export const MotLumiere: React.FC<{ children: string; plein?: boolean }> = ({ children, plein }) => (<span style={{ position: "relative", display: "inline-block", fontWeight: plein ? 900 : 500, marginLeft: "-0.14em", letterSpacing: plein ? "0.004em" : undefined, filter: plein ? teint("url(#bombe) drop-shadow(0 0 22px rgba(70,226,226,.36))") : undefined }}>
+export const MotLumiere: React.FC<{ children: string; plein?: boolean; graisse?: number }> = ({ children, plein, graisse = plein ? 900 : 500 }) => (<span style={{ position: "relative", display: "inline-block", fontWeight: graisse, marginLeft: "-0.14em", letterSpacing: plein ? "0.004em" : undefined, filter: plein ? teint("url(#bombe) drop-shadow(0 0 22px rgba(70,226,226,.36))") : undefined }}>
   {plein ? <svg width={0} height={0} style={{ position: "absolute" }}><filter id="bombe" x="-10%" y="-20%" width="120%" height="140%"><feMorphology in="SourceGraphic" operator="dilate" radius="1.4" result="gros0" /><feGaussianBlur in="gros0" stdDeviation="0.7" result="gros" /><feColorMatrix in="gros" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.500 0" result="a" /><feGaussianBlur in="a" stdDeviation="3.6" result="f" /><feSpecularLighting in="f" surfaceScale="5" specularConstant="0.75" specularExponent="16" lightingColor={teint("#ffffff")} result="l"><feDistantLight azimuth="245" elevation="42" /></feSpecularLighting><feComposite in="l" in2="a" operator="in" result="m" /><feComposite in="gros" in2="m" operator="arithmetic" k1="0" k2="1" k3="0.55" k4="0" /></filter></svg> : null}
   <span style={{ backgroundImage: plein ? teint("linear-gradient(96deg,#4fe8dd 4%,#7fc4ee 30%,#a493ee 56%,#c767e6 84%,#d85be6)") : teint("linear-gradient(96deg,#63c3f2 2%,#8f9df6 34%,#b77af2 66%,#d765ee)"), WebkitBackgroundClip: "text", color: "transparent", paddingRight: "0.06em", marginRight: "-0.06em", paddingBottom: "0.12em" }}>{children}</span></span>);
 
@@ -146,7 +145,5 @@ export const Main: React.FC<{ x: number; y: number; t?: number; saisit?: boolean
 /* ——— les pièces du logiciel ——— */
 export const Ligne: React.FC<{ g?: number; style?: React.CSSProperties; children: React.ReactNode }> = ({ g = 14, style, children }) => <div style={{ display: "flex", alignItems: "center", gap: g, ...style }}>{children}</div>;
 export const Bouton: React.FC<{ fond?: string; icone?: LucideIcon; t?: number; h?: number; couleur?: string; style?: React.CSSProperties; children: React.ReactNode }> = ({ fond, icone: I, t = 18, h = 40, couleur, style, children }) => (
-  <div style={{ ...texte, height: h, boxSizing: "border-box", padding: `0 ${h * 0.4}px`, borderRadius: h * 0.24, display: "flex", alignItems: "center", justifyContent: "center", gap: h * 0.24, fontSize: t, fontWeight: 500, color: couleur ?? teint("#fff"), background: fond ?? teint("rgba(6,6,9,.5)"), boxShadow: fond ? teint("inset 0 1px 0 rgba(255,255,255,.18)") : `inset 0 0 0 1px ${N.filet}`, ...style }}>{I ? <I size={t * 1.12} strokeWidth={2} /> : null}{children}</div>
+  <div style={{ ...texte, height: h, boxSizing: "border-box", padding: `0 ${h * 0.4}px`, borderRadius: h * 0.24, display: "flex", alignItems: "center", justifyContent: "center", gap: h * 0.24, fontSize: t, fontWeight: 500, color: couleur ?? teint("#fff"), background: fond ?? teint("rgba(6,6,9,.5)"), boxShadow: fond ? teint("inset 0 1px 0 rgba(255,255,255,.18)") : `inset 0 0 0 1px ${teint("rgba(255,255,255,.09)")}`, ...style }}>{I ? <I size={t * 1.12} strokeWidth={2} /> : null}{children}</div>
 );
-export const Etat: React.FC<{ ton: "vert" | "ambre" | "bleu" | "rouge"; t?: number; children: React.ReactNode }> = ({ ton, t = 18, children }) => { const [c, f] = { vert: [teint("#4be08a"), teint("rgba(24,150,80,.28)")], ambre: [teint("#f5b450"), teint("rgba(190,120,16,.28)")], bleu: [teint("#8db4ff"), teint("rgba(58,104,214,.3)")], rouge: [teint("#ff8b96"), teint("rgba(200,40,66,.28)")] }[ton]; return <span style={{ ...texte, fontSize: t, fontWeight: 500, color: c, background: f, padding: `${t * 0.32}px ${t * 0.62}px`, borderRadius: t * 0.5 }}>{children}</span>; };
-export const Pastille: React.FC<{ icone: LucideIcon; d: number; clair?: boolean; style?: React.CSSProperties }> = ({ icone: I, d, clair, style }) => <span style={{ width: d, height: d, borderRadius: d, flex: "none", display: "grid", placeItems: "center", background: clair ? teint("radial-gradient(120% 120% at 32% 18%,#ffffff 30%,#e4e2f2 78%,#c9c5e6)") : teint("linear-gradient(180deg,#1b2036,#0b0d18)"), boxShadow: clair ? teint(`0 0 0 ${d * 0.045}px rgba(24,20,40,.72), 0 0 0 ${d * 0.058}px rgba(255,255,255,.28), 0 ${d * 0.1}px ${d * 0.24}px rgba(0,0,0,.35)`) : teint("0 0 0 2px rgba(255,226,160,.5)"), ...style }}><I size={d * 0.46} strokeWidth={clair ? 1.9 : 1.8} color={clair ? teint("#1c1830") : teint("#f6efe0")} /></span>;
