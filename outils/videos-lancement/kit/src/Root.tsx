@@ -14,6 +14,7 @@ import { Cadres6, DUREE_CADRES_6 } from "./videos/Cadres6";
 import { Compta6, DUREE_COMPTA_6 } from "./videos/Compta6";
 import { DUREE_6, Omega6 } from "./videos/Omega6";
 import { Cloture, IMAGES_CLOTURE } from "./videos/cloture/Cloture";
+import { FauxRib, IMAGES_FAUXRIB } from "./videos/fauxrib/FauxRib";
 /** 60 i/s, comme les références. Dans le code, tout se règle en base 30 (useF, Plan). */
 export const FPS = 60;
 export const Root: React.FC = () => (<><Composition id="Demo" component={Demo} width={1920} height={1080} fps={FPS} durationInFrames={480 * (FPS / 30)} />
@@ -21,6 +22,7 @@ export const Root: React.FC = () => (<><Composition id="Demo" component={Demo} w
   <Composition id="Film" component={Film} width={1920} height={1080} fps={FPS} durationInFrames={IMAGES * (FPS / 30)} />
   <Composition id="Travail" component={Travail} width={1920} height={1080} fps={FPS} durationInFrames={IMAGES_TRAVAIL * (FPS / 30)} />
   <Composition id="Cloture" component={Cloture} width={1920} height={1080} fps={FPS} durationInFrames={IMAGES_CLOTURE * (FPS / 30)} />
+  <Composition id="FauxRib" component={FauxRib} width={1920} height={1080} fps={FPS} durationInFrames={IMAGES_FAUXRIB * (FPS / 30)} />
   <Composition id="Etalon" component={Etalon} width={1920} height={1080} fps={FPS} durationInFrames={DUREE_ETALON * (FPS / 30)} />
   <Composition id="Presentation" component={Presentation} width={1920} height={1080} fps={FPS} durationInFrames={DUREE_PRESENTATION * (FPS / 30)} />
   <Composition id="Pose" component={DemoPose} width={1920} height={1080} fps={FPS} durationInFrames={DUREE_POSE * (FPS / 30)} />
