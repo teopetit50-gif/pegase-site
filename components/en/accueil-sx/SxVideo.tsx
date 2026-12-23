@@ -13,7 +13,11 @@
 
    14/12 (Teo) : la version sous-titrée et avec le son (« Omega - présentation
    v4 - sous-titrée », envoyée sur le groupe), réencodée en 1280 px (8 Mo).
-   Le son ne se met qu'au clic et se coupe quand on quitte la section */
+   Le son ne se met qu'au clic et se coupe quand on quitte la section.
+
+   23/12 (Teo, « à la place de l'ancienne vidéo ») : le nouveau film, 50,5 s,
+   1920 × 1080, 9 Mo, musique seule. L'ancien fichier reste dans public/ pour
+   les pages déjà ouvertes. */
 import { VideoDemo } from "@/components/en/accueil-v3/interactifs";
 
 export default function SxVideo() {
@@ -24,7 +28,7 @@ export default function SxVideo() {
     >
       <div className="mx-auto w-full max-w-[820px] rounded-[20px] border border-black/[0.06] bg-white p-[8px] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_40px_-12px_rgba(0,0,0,0.10)] ipad:rounded-[24px] ipad:p-[12px]">
         <div className="relative aspect-video w-full overflow-hidden rounded-[12px] bg-[#f4f4f5]">
-          <VideoDemo src="/accueil/omega-video-16x9-son.mp4" affiche="" duree="1:32" />
+          <VideoDemo src="/accueil/omega-video-16x9-v15.mp4" affiche="" duree="0:51" inviteEnBas />
         </div>
       </div>
     </section>

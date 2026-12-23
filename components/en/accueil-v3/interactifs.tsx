@@ -244,7 +244,7 @@ function Reponse({
    sans le son. Un clic sur la vidéo (ou sur le bouton haut-parleur) met le
    son et la reprend au début. Dès qu'elle sort de l'écran, elle se met en
    pause et le son se coupe : en revenant, il faut cliquer de nouveau. */
-export function VideoDemo({ src, affiche, duree }: { src: string; affiche: string; duree: string }) {
+export function VideoDemo({ src, affiche, duree, inviteEnBas = false }: { src: string; affiche: string; duree: string; /* L'invitation au son en bas à gauche : au centre, elle cache les phrases du film. */ inviteEnBas?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [lecture, setLecture] = useState(false);
   const [son, setSon] = useState(false);
@@ -331,7 +331,7 @@ export function VideoDemo({ src, affiche, duree }: { src: string; affiche: strin
         aria-label={son ? "Mute the video" : "Watch the video with sound"}
         className="absolute inset-0 h-full w-full cursor-pointer"
       >
-        {!son && (
+        {!son && !inviteEnBas && (
           <span className="aa-sombre absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-full border border-white/[0.08] bg-neutral-950/70 px-4 py-2 text-sm font-medium text-white backdrop-blur-md">
             <Volume2 className="h-4 w-4" aria-hidden="true" />
              Watch with sound </span>
@@ -349,10 +349,11 @@ export function VideoDemo({ src, affiche, duree }: { src: string; affiche: strin
         <button
           type="button"
           onClick={basculerSon}
-          aria-label={son ? "Mute" : "Unmute"}
-          className="aa-sombre flex h-8 w-8 items-center justify-center rounded-md bg-neutral-950/70 backdrop-blur-md border border-white/[0.08] text-white/80 hover:text-white transition-colors"
+          aria-label={son ? "Mute" : inviteEnBas ? "Watch with sound" : "Unmute"}
+          className={`aa-sombre flex h-8 ${inviteEnBas && !son ? "gap-1.5 whitespace-nowrap px-2.5 text-xs font-medium" : "w-8"} items-center justify-center rounded-md bg-neutral-950/70 backdrop-blur-md border border-white/[0.08] text-white/80 hover:text-white transition-colors`}
         >
-          {son ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
+          {son || inviteEnBas ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
+          {inviteEnBas && !son && <span>Watch with sound</span>}
         </button>
       </div>
       <div className="aa-sombre pointer-events-none absolute bottom-4 right-4 px-2.5 py-1 rounded-md bg-neutral-950/70 backdrop-blur-md border border-white/[0.08]">
