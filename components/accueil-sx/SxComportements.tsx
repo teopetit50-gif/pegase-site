@@ -12,7 +12,7 @@
    ══════════════════════════════════════════════════════════════════════ */
 
 import { useEffect } from "react";
-import { aLEntree, bouger, composer, COURBES, decouper, ecrire, type Morceau } from "./entrees";
+import { aLEntree, bouger, composer, COURBES, decouper, type Morceau } from "./entrees";
 
 export default function SxComportements() {
   useEffect(() => {
@@ -89,9 +89,9 @@ export default function SxComportements() {
 
     /* 5. Le graphique en flux (« budget ») de la section plateforme. Sur la
           référence, sa largeur est MESURÉE (436 px par défaut au rendu
-          serveur) et cinq cotes en découlent : le tracé des cinq bandes,
-          les dégradés, l'ombre et la place de l'info-bulle. Mêmes formules,
-          appliquées aux mêmes attributs. */
+          serveur) et sept cotes en découlent : le tracé des cinq bandes,
+          les dégradés, l'ombre, le masque d'entrée et la place de
+          l'info-bulle. Mêmes formules, appliquées aux mêmes attributs. */
     const m3 = (v: number) => Math.round(v * 1000) / 1000;
     racine.querySelectorAll<HTMLElement>('[data-slot="budget-flow-chart-plot"]').forEach((cadre) => {
       const bandes = [...cadre.querySelectorAll<SVGPathElement>("path[data-flow]")].map((p) => {
@@ -110,6 +110,13 @@ export default function SxComportements() {
         }
         cadre.querySelectorAll('linearGradient[gradientUnits="userSpaceOnUse"]').forEach((g) => g.setAttribute("x2", String(L)));
         cadre.querySelector("filter")?.setAttribute("width", String(m3(l + 40)));
+        cadre.querySelector('linearGradient:not([gradientUnits]) stop')?.setAttribute("offset", String(m3(l / (l + 120))));
+        const masque = cadre.querySelector("mask");
+        if (masque) {
+          masque.setAttribute("x", String(m3(-(l + 120))));
+          masque.setAttribute("width", String(m3(2 * (l + 120))));
+          masque.querySelector("rect")?.setAttribute("width", String(m3(l + 120)));
+        }
         if (bulle) {
           const large = (jumeau?.offsetWidth || 165) + 24;
           bulle.style.left = `${Math.round(Math.min(Math.max(l / 2 - large / 2, 0), Math.max(0, l - large)))}px`;
@@ -221,12 +228,12 @@ export default function SxComportements() {
       cancelAnimationFrame(c.image);
       const cible = decouper(c.cible);
       if (calme) {
-        ecrire(c.visible, c.cible);
+        c.visible.textContent = c.cible;
         c.dernier = cible;
         return;
       }
       if (!c.vu) {
-        ecrire(c.visible, composer(cible, null, 0));
+        c.visible.textContent = composer(cible, null, 0);
         return;
       }
       const depuis = c.dernier;
@@ -234,7 +241,7 @@ export default function SxComportements() {
       const t0 = performance.now();
       const pas = (t: number) => {
         const n = Math.min((t - t0) / duree, 1);
-        ecrire(c.visible, composer(cible, depuis, 1 - Math.pow(1 - n, 4)));
+        c.visible.textContent = composer(cible, depuis, 1 - Math.pow(1 - n, 4));
         if (n < 1) c.image = requestAnimationFrame(pas);
         else c.dernier = cible;
       };
@@ -332,14 +339,14 @@ export default function SxComportements() {
       const m = els.map((e) => decouper(e.textContent || ""));
       return (p: number) => {
         if (garde?.()) return;
-        els.forEach((e, i) => ecrire(e, composer(m[i], null, p)));
+        els.forEach((e, i) => (e.textContent = composer(m[i], null, p)));
       };
     };
 
     /* 11 a. Le flux de trésorerie (« BudgetFlowChart »). À l'entrée : les
              chiffres montent, les barres de gauche poussent, les bandes se
-             dévoilent de gauche à droite, les barres de droite poussent,
-             puis les étiquettes et l'info-bulle. Au
+             dévoilent de gauche à droite (le masque SVG glisse), les barres
+             de droite poussent, puis les étiquettes et l'info-bulle. Au
              survol d'une bande ou de son montant : les autres bandes
              pâlissent, seules ses deux barres restent pleines, l'info-bulle
              glisse jusqu'à elle et recompte ses parts. */
@@ -347,20 +354,8 @@ export default function SxComportements() {
       const carte = cadre.closest<HTMLElement>('[data-slot="chart-card"]') ?? cadre;
       const bulle = cadre.querySelector<HTMLElement>('[data-slot="budget-flow-chart-tooltip"]');
       const jumeau = cadre.querySelector<HTMLElement>(":scope > span.invisible");
-      /* 24/12/2026 — la référence dévoile les bandes en faisant glisser un
-         masque SVG : les cinq tracés et leurs ombres floues sont redessinés à
-         chaque image, ce qui saccade au téléphone. Ici, un rideau du blanc de
-         la carte, au même bord fondu (120 px), glisse par-dessus : les bandes
-         sont dessinées une fois, seul le rideau bouge. Au repos il est sorti
-         du cadre (sx.css, « 11. »). */
-      const dessin = cadre.querySelector<SVGSVGElement>(":scope > svg");
-      dessin?.querySelector("g[mask]")?.removeAttribute("mask");
-      const cadreRideau = document.createElement("span");
-      cadreRideau.className = "sx-rideau";
-      cadreRideau.setAttribute("aria-hidden", "true");
-      const rideau = cadreRideau.appendChild(document.createElement("span"));
-      dessin?.after(cadreRideau);
-      menage.push(() => cadreRideau.remove());
+      const masque = cadre.querySelector("mask");
+      const voile = masque?.querySelector("rect");
       let survole = false;
       /* les montants, lus AVANT que l'entrée ne les remette à zéro */
       const sommes = new Map(
@@ -375,7 +370,13 @@ export default function SxComportements() {
             .ajouter(tous(carte, '[data-slot="budget-flow-chart-legend-item"]'), { opacity: 0, transform: "translateX(-6px)" }, { duree: 600, courbe: outQuad, a: 300, decale: 60 })
             .suivre(compteur(chiffres), { duree: 1800, courbe: outExpo, a: 200 })
             .ajouter(tous(carte, '[data-side="from"] [data-slot="budget-flow-chart-bar"]'), { transform: "scaleY(0)" }, { duree: 900, courbe: outExpo, a: 250, decale: 90 })
-            .ajouter([rideau], { transform: "translateX(-120px)" }, { duree: 1300, courbe: inOutSine, a: 450 })
+            .suivre(
+              (p) => {
+                const debut = Number(masque?.getAttribute("x")) || 0;
+                voile?.setAttribute("x", String(Math.round(debut * (1 - p) * 1000) / 1000));
+              },
+              { duree: 1300, courbe: inOutSine, a: 450 },
+            )
             .ajouter(tous(carte, '[data-side="to"] [data-slot="budget-flow-chart-bar"]'), { transform: "scaleY(0)" }, { duree: 900, courbe: outExpo, a: 1240, decale: 90 })
             .ajouter(tous(carte, '[data-slot="budget-flow-chart-badge"]'), { opacity: 0, transform: "scale(.7)" }, { duree: 500, courbe: outBack(1.7), a: 550, decale: 70 })
             .ajouter(tous(cadre, '[data-slot="budget-flow-chart-from-label"]'), { opacity: 0, transform: "translateX(-6px)" }, { duree: 600, courbe: outQuad, a: 750, decale: 60 })
@@ -430,7 +431,7 @@ export default function SxComportements() {
         const t0 = performance.now();
         const pas = (t: number) => {
           const n = Math.min((t - t0) / 600, 1);
-          ecrire(el, composer(cible, depuis, outExpo(n)));
+          el.textContent = composer(cible, depuis, outExpo(n));
           if (n < 1) comptes.set(el, requestAnimationFrame(pas));
         };
         comptes.set(el, requestAnimationFrame(pas));
@@ -449,7 +450,7 @@ export default function SxComportements() {
         const centre = (y0 + y1 + t) / 2;
         const dessus = centre - 18 - hauteur;
         const haut = Math.round(dessus >= 0 ? dessus : Math.max(0, Math.min(centre + 18, (cadre.clientHeight || 352) - hauteur)));
-        const l = cadre.clientWidth || 436;
+        const l = -(Number(masque?.getAttribute("x")) || -556) - 120;
         const large = (jumeau?.offsetWidth || 165) + 24;
         const gauche = Math.round(Math.min(Math.max(l / 2 - large / 2, 0), Math.max(0, l - large)));
         const avant = bulle.getBoundingClientRect();
@@ -491,8 +492,8 @@ export default function SxComportements() {
           f.montant,
           avec(valeursBulle[2]?.textContent || "+0 %", f.pVers),
         ];
-        valeursBulle.forEach((el, k) => (calme ? ecrire(el, textes[k]) : recompter(el, textes[k])));
-        valeursJumeau.forEach((el, k) => el && ecrire(el, textes[k]));
+        valeursBulle.forEach((el, k) => (calme ? (el.textContent = textes[k]) : recompter(el, textes[k])));
+        valeursJumeau.forEach((el, k) => el && (el.textContent = textes[k]));
         [f.de, f.vers].forEach((n, k) => {
           const point = points[k === 0 ? 0 : 2];
           if (!point || !legende[n]) return;
@@ -536,12 +537,12 @@ export default function SxComportements() {
             const valeur = col.querySelector<HTMLElement>('[data-slot="spend-column-chart-value"]');
             const texte = col.querySelector<HTMLElement>('[data-slot="spend-column-chart-value-text"]');
             const h = parseFloat(barre?.style.height || "") || 0;
-            const compter = compteur(texte ? [texte] : []);
+            const ecrire = compteur(texte ? [texte] : []);
             c.suivre(
               (p) => {
                 if (barre) barre.style.height = `${Math.round(h * p * 1000) / 1000}px`;
                 if (valeur) valeur.style.bottom = `${Math.round((h * p + 4) * 1000) / 1000}px`;
-                compter(p);
+                ecrire(p);
               },
               { duree: 1100, courbe: outExpo, a: 250 + 70 * r },
             );
@@ -569,24 +570,6 @@ export default function SxComportements() {
       };
       s.addEventListener("click", clic);
       menage.push(() => s.removeEventListener("click", clic));
-    }
-
-    /* 13. Les boucles décoratives (schéma de la marque, logos, pastilles)
-           s'arrêtent hors de l'écran. Elles tournaient sans être vues et
-           occupaient le téléphone en continu, ce qui faisait saccader tout
-           le reste de la page (24/12/2026). Les points qui suivent un tracé
-           sont des animations SVG : le CSS ne les arrête pas, `<svg>` si. */
-    if (typeof IntersectionObserver !== "undefined") {
-      const repos = new IntersectionObserver(
-        (entrees) =>
-          entrees.forEach(({ target, isIntersecting }) => {
-            target.toggleAttribute("data-hors-ecran", !isIntersecting);
-            tous<SVGSVGElement>(target, "svg.ib-diagram").forEach((d) => (isIntersecting ? d.unpauseAnimations() : d.pauseAnimations()));
-          }),
-        { rootMargin: "80px" },
-      );
-      racine.querySelectorAll("section").forEach((s) => repos.observe(s));
-      menage.push(() => repos.disconnect());
     }
 
     return () => menage.forEach((f) => f());

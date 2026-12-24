@@ -24,7 +24,7 @@
    ══════════════════════════════════════════════════════════════════════ */
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { aLEntree, bouger, composer, COURBES, css, decouper, ecrire } from "./entrees";
+import { aLEntree, bouger, composer, COURBES, css, decouper } from "./entrees";
 
 export type CategorieBarres = {
   cle: string;
@@ -152,7 +152,7 @@ export default function SxBarres({ categories }: { categories: CategorieBarres[]
     return aLEntree(carte, (c) => {
       const chiffres = q(carte, '[data-slot="pay-breakdown-chart-revenue"], [data-slot="pay-breakdown-chart-expenses"], [data-slot="pay-breakdown-chart-share"]');
       const m = chiffres.map((e) => decouper(e.textContent || ""));
-      c.suivre((p) => chiffres.forEach((e, i) => ecrire(e, composer(m[i], null, p))), { duree: 1600, courbe: outExpo, a: 0 })
+      c.suivre((p) => chiffres.forEach((e, i) => (e.textContent = composer(m[i], null, p))), { duree: 1600, courbe: outExpo, a: 0 })
         .ajouter(q(carte, '[data-slot="chart-change-badge"]'), { opacity: 0, transform: "scale(.6)" }, { duree: 600, courbe: outBack(2), a: 250, decale: 120 })
         .ajouter(q(carte, '[data-slot="pay-breakdown-chart-manage"]'), { opacity: 0, transform: "translateY(4px)" }, { duree: 500, courbe: outQuad, a: 200 })
         .ajouter(q(carte, '[data-slot="pay-breakdown-chart-divider"]'), { transform: "scaleX(0)" }, { duree: 900, courbe: outExpo, a: 150 });

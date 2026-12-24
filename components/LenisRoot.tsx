@@ -49,13 +49,6 @@ export default function LenisRoot() {
     const monter = () => {
       if (lenis || mq.matches) return;
       lenis = new Lenis({ lerp: 0.1, stopInertiaOnNavigate: true });
-      /* 24/12/2026 — Lenis écrit son état en classes sur <html> à chaque
-         début et à chaque fin de défilement. Aucune règle du site ne les
-         lit, mais Chrome recalculait alors le style de toute la page : un
-         arrêt de 100 ms, en plein pendant l'entrée des graphiques. On
-         neutralise cette écriture (méthode interne de lenis 1.3 : à revoir
-         si la version change). */
-      Object.defineProperty(lenis, "updateClassName", { value: () => {} });
       lenis.on("scroll", ScrollTrigger.update);
       tick = (t) => lenis?.raf(t * 1000);
       gsap.ticker.add(tick);
