@@ -514,6 +514,8 @@
   .p-erx .grp-accordeon-items button { padding-inline: 0 !important; }
   .charte .ag-scene { min-height: 0 !important; padding: 12px !important; }
   .charte .ag-scene img { width: 100% !important; height: auto !important; aspect-ratio: auto !important; }
+  /* les coins se réduisent avec l'écran */
+  .charte .ag-scene img, .charte .erx-charte .erx-ch-ecran img, .charte .erx-charte .erx-ch-heros .grp-heros-ecrans img { border-radius: 5px !important; }
 
   /* ── 10. Le doigt : un lien ou une question seuls gardent leur dessin, mais
      répondent sur une quarantaine de pixels de haut ───────────────────── */
