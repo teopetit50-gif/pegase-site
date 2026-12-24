@@ -1,0 +1,41 @@
+diff --git a/outils/videos-lancement/kit/src/kit/Decor.tsx b/outils/videos-lancement/kit/src/kit/Decor.tsx
+new file mode 100644
+index 0000000..649d35b
+--- /dev/null
++++ b/outils/videos-lancement/kit/src/kit/Decor.tsx
+@@ -0,0 +1,4 @@
++import React from "react";
++import { AbsoluteFill, getInputProps } from "remotion";
++/** Le fond du film. Avec `{"nu":true}`, le film sort sur transparent et le fond se pose après, à l'assemblage. */
++export const Decor: React.FC = () => (getInputProps() as { nu?: boolean }).nu ? null : <AbsoluteFill style={{ background: "#eef3f8" }} />;
+diff --git a/outils/videos-lancement/kit/src/videos/extrait/base.tsx b/outils/videos-lancement/kit/src/videos/extrait/base.tsx
+index 7f25b5c..cdc5629 100644
+--- a/outils/videos-lancement/kit/src/videos/extrait/base.tsx
++++ b/outils/videos-lancement/kit/src/videos/extrait/base.tsx
+@@ -27,7 +27,7 @@ export const arrive = (n: number, de: number, duree: number) => 1 - Math.pow(1 -
+ export const Clair = React.createContext(false);
+ export const useClair = () => React.useContext(Clair);
+ export const Plan: React.FC<{ de: number; a: number; fond?: string; children: React.ReactNode }> = ({ de, a, fond: f = "#fff", children }) => {
+-  const n = useN(), clair = useClair(), fond = clair && f === "#000" ? "#fff" : f; if (n < de || n >= a) return null;
++  const n = useN(), clair = useClair(), fond = clair && (f === "#000" || f === "#fff") ? undefined : f; if (n < de || n >= a) return null;
+   return <AbsoluteFill style={{ background: fond, overflow: "hidden" }}><div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, transform: `scale(1.5) ${CALE}`, transformOrigin: "0 0", fontFamily: GEIST, color: ENCRE, textRendering: "geometricPrecision" }}>{children}</div></AbsoluteFill>;
+ };
+ 
+diff --git a/outils/videos-lancement/kit/src/videos/garder/Garder.tsx b/outils/videos-lancement/kit/src/videos/garder/Garder.tsx
+index 364317f..3fd1dc8 100644
+--- a/outils/videos-lancement/kit/src/videos/garder/Garder.tsx
++++ b/outils/videos-lancement/kit/src/videos/garder/Garder.tsx
+@@ -1,3 +1,4 @@
++import { Decor } from "../../kit/Decor";
+ import React from "react";
+ import { AbsoluteFill, Img, staticFile } from "remotion";
+ import { Fenetre, Vue } from "../../kit/omega";
+@@ -212,7 +213,7 @@ const Dessus: React.FC = () => <Curseurs t={useI()} />;
+ /** La scène entière, vue d'un peu plus loin. */
+ const Loin: React.FC<{ a: number; children: React.ReactNode }> = ({ a, children }) => { const t = useI(), k = 1.5 * LOIN; return t < 0 || t >= a ? null : <div style={{ position: "absolute", left: 960 - 640 * k, top: 540 - 360 * k, width: 1280, height: 720, transformOrigin: "0 0", transform: `scale(${k}) rotate(0.02deg)`, fontFamily: GEIST, color: ENCRE, textRendering: "geometricPrecision" }}>{children}</div>; };
+ 
+-export const Garder: React.FC = () => <Clair.Provider value={true}><Depart.Provider value={-RETARD}><AbsoluteFill style={{ background: "#fff" }}>
++export const Garder: React.FC = () => <Clair.Provider value={true}><Depart.Provider value={-RETARD}><AbsoluteFill><Decor />
+   <Loin a={F.logo}><Scene /></Loin>
+   <Horloge i={(t) => (t < F.appel ? t - F.logo + 1396 : 1490 + Math.min(44, t - F.appel))}><Promesse loin={LOIN} lignes={[[["Remplacez", 1416.6], ["votre", 1421.4], ["logiciel,", 1425]], [["ou", 1432], ["gardez-le.", 1435]]]} /><Appel loin={LOIN} /></Horloge>
+   <Loin a={F.fin + 1}><Dessus /></Loin>
