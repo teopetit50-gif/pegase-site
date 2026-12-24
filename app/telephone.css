@@ -474,6 +474,9 @@
     -webkit-text-size-adjust: none;
     text-size-adjust: none;
   }
+  /* une maquette posée en absolu n'a pas de place à rendre : la réduire suffit.
+     Le coin qui ne bouge pas s'écrit à côté (`origin-top-right`). */
+  .reduit-pose { transform: scale(min(1, (var(--vw) - var(--marges, 48)) / var(--ecran))); }
 
   /* accueil : les cinq maquettes, la fiche client, les agents, la sécurité, la marque */
   .sx .platform-illustration .sm\:flex-row { flex-direction: row; align-items: center; }
