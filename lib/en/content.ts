@@ -253,7 +253,16 @@ export type Post = {
   /* photo de la cover composée (/blog) — bibliothèque public/photos,
      crédits dans CREDITS.txt */
   cover: string;
-  body: { h?: string; p: string }[];
+  /** un bloc : titre, question, paragraphe, liste, étapes, tableau, dans cet
+      ordre. Dans un texte : **gras** et [texte](/adresse). */
+  body: {
+    h?: string;
+    q?: string;
+    p?: string;
+    liste?: string[];
+    etapes?: string[];
+    tableau?: { legende: string; colonnes: string[]; lignes: string[][] };
+  }[];
 };
 
 /* 25/11 — trois articles perdent leur métier (Teo : « arrête de parler ou
@@ -266,6 +275,120 @@ export const ANCIENNES_ADRESSES: Record<string, string> = {
 };
 
 export const POSTS: Post[] = [
+  {
+    slug: "agent-ia-ou-chatbot",
+    initials: "AC",
+    author: "The Omega team",
+    date: "Dec 23, 2026",
+    iso: "2026-12-23",
+    cat: "Agents",
+    cover: "/photos/answr.jpg",
+    title: "AI agent or chatbot: what is the difference for a small business?",
+    excerpt:
+      "A chatbot answers a question, an AI agent does the task. One table, one example and five questions to choose what your business needs.",
+    resume:
+      "A chatbot answers a question, an AI agent does the task. One table, one example and five questions to choose what your business needs.",
+    body: [
+      {
+        p: "A chatbot answers a question. An AI agent does the task: it finds the information in your tools, prepares the work and shows it to you. If your customers always ask the same questions, a chatbot is enough. If the work behind the question is what takes your time, you need an agent.",
+      },
+      {
+        h: "The difference in one simple case",
+        p: "A customer writes to you: “Where is my order?”",
+      },
+      {
+        p: "A chatbot gives the answer planned for that question, such as the usual delivery time or the number to call. Someone on your team still has to open the software, find the order and reply.",
+      },
+      {
+        p: "An agent finds the order, checks whether it has shipped and prepares the reply with the right date. If the order is stuck, it alerts the person in charge of it.",
+      },
+      {
+        p: "Some recent chatbots can also look up an order, and the line between the two is not always clear. The safest test is to look at what you still have to do once the answer is given.",
+      },
+      {
+        h: "Chatbot and AI agent, point by point",
+        tableau: {
+          legende: "What sets a chatbot apart from an AI agent, point by point",
+          colonnes: ["What we compare", "Chatbot", "AI agent"],
+          lignes: [
+            ["What starts it", "A question", "A question, an overdue invoice, a document received or a set time"],
+            ["What it looks at", "The answers and documents it was given", "Your customers, your orders, your invoices and your messages"],
+            ["What you get", "An answer", "A task prepared or finished"],
+            ["What is left for you to do", "The work the question calls for", "Approve or correct"],
+            ["What it takes to set up", "A list of questions and answers", "Access to your data and written rules"],
+          ],
+        },
+      },
+      {
+        h: "When a chatbot is enough",
+        p: "A chatbot is enough when these three points are true:",
+        liste: [
+          "your customers always ask the same questions, about opening hours, the address, delivery times or returns;",
+          "the answer is the same for everyone;",
+          "nobody has anything to do after the answer.",
+        ],
+      },
+      { p: "A well-written questions page on your website may even do the job." },
+      {
+        h: "When you need an AI agent",
+        p: "An agent becomes useful when the task looks like this:",
+        liste: [
+          "the answer depends on the customer, their order or their history;",
+          "the task comes back every week and follows rules you can explain;",
+          "it means going from the inbox to the software, then to the spreadsheet;",
+          "it has to get done even when nobody asks for it.",
+        ],
+      },
+      {
+        p: "[Following up on invoices](/en/offres/relances-impayes) is the best example. A chatbot never chases anyone, because it waits to be spoken to. An agent looks at the overdue invoices every morning, checks that the payment has not arrived and prepares a message for each customer. You read it, correct it if needed and send it.",
+      },
+      {
+        h: "Five questions to ask before you choose",
+        p: "The word “agent” sells, and not everything that carries the name is one. In June 2025, the research firm Gartner [warned](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027) about chatbots and older automation tools simply renamed “agents”. It estimated that, out of thousands of vendors, about 130 offered real agents.",
+      },
+      {
+        p: "These five questions help you sort them out:",
+        etapes: [
+          "**What does it do when nobody is talking to it?** An agent also starts from a date, a document or an overdue invoice.",
+          "**Which tools can it read, and which ones can it write to?** Ask for the exact list.",
+          "**What goes out without my approval?** You are the one who sets that limit, and you must be able to change it.",
+          "**Where can I see what it has done?** Every action must keep its date and its reason.",
+          "**What does it do when it does not know?** It must stop and alert a person, without making up an answer.",
+        ],
+      },
+      {
+        p: "Then ask for a trial on three of your real invoices or three of your real messages, rather than a demo on made-up data.",
+      },
+      {
+        h: "What the law requires",
+        p: "Since August 2, 2026, [the European AI Act](https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act) has applied to tools that talk directly to your customers. Anyone exchanging with a chatbot or an agent must know that it is an AI, unless it is obvious. The obligation falls on the provider of the tool: check with them that the notice appears from the very first exchange.",
+      },
+      {
+        h: "Where to start",
+        p: "Choose a single task, the one that comes back every week and that everyone puts off. For one week, write down how much time it takes you. Then hand it to the agent, review everything it prepares and compare.",
+      },
+      {
+        p: "This is how we work at Omega. [Our agents](/en/agents-ia) work inside Omega, [our ERX (Enterprise Resource Execution)](/en/erx), which means business software that does part of the work. It replaces your current software or runs alongside it. At first, you approve everything. You then decide what can go out on its own, and accounting is always approved by a person.",
+      },
+      {
+        h: "Frequently asked questions",
+        q: "Is a consumer AI assistant an agent?",
+        p: "Not on its own. It answers what you ask, but it knows neither your customers nor your invoices until it is connected to your tools.",
+      },
+      {
+        q: "Can you have both?",
+        p: "Yes. The chatbot answers the simple questions on your website, and the agent handles the ones that call for real work.",
+      },
+      {
+        q: "Are AI agents only for large companies?",
+        p: "No. In a small team, the same person often handles the sale, the invoice and the follow-up, and that person is the one who gains time.",
+      },
+      {
+        q: "Do you have to change software to have an AI agent?",
+        p: "No. An agent can work with the software you already have, as long as it can read its data.",
+      },
+    ],
+  },
   {
     slug: "facturation-electronique-2026",
     initials: "PB",
