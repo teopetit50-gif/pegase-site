@@ -169,7 +169,6 @@ export const PAROLE = {
   titre: "Le problème que les agents règlent",
   texte: "Les demandes arrivent plus vite qu'on ne les traite. Les relances dépendent d'une seule personne.",
   lien: "Voir ce qu'ils reprennent",
-  photo: "/photos/tarifs-abonnement-facade.jpg",
 };
 
 export const APPEL = {

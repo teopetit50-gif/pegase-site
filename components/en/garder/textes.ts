@@ -2,6 +2,7 @@
    changer la page française ou outils/en/fr-en.json, puis relancer. */
 import { LIEN_AUDIT } from "@/components/en/espace2/portail";
 import type { VueSchema } from "@/components/schema/Schema";
+import type { NomDessin } from "@/components/en/charte/Dessins";
 
 /* ══════════════════════════════════════════════════════════════════════
    /garder-ou-remplacer — tous les textes de la page (12/12/2026)
@@ -251,8 +252,8 @@ export const REMPLACER = {
   },
 };
 
-/* ── Trois situations de départ, en trois cartes photo (public/photos,
-      crédits dans public/photos/CREDITS.txt) ────────────────────────── */
+/* ── Trois situations de départ, en trois cartes dessinées
+      (components/charte/Dessins.tsx) ─────────────────────────────────── */
 export const SITUATIONS = {
   titre: "The right path depends on your starting point",
   cartes: [
@@ -260,22 +261,19 @@ export const SITUATIONS = {
       amorce: "You keep if",
       titre: "Your software suits you",
       signes: ["Teams at ease", "Data in order", "Some tracking is missing", "Dashboards rebuilt by hand"],
-      photo: "/photos/tarifs-installation-bureau.jpg",
-      alt: "An open-plan office, workstations in rows",
+      dessin: "ajout" as NomDessin,
     },
     {
       amorce: "You replace if",
       titre: "Your software can't keep up",
       signes: ["Too many pieces of software", "Double entry", "Outdated tool", "Contract coming to an end"],
-      photo: "/photos/histoire-constat.jpg",
-      alt: "Stacks of paper files, marked with yellow tabs",
+      dessin: "doublons" as NomDessin,
     },
     {
       amorce: "You combine if",
       titre: "You prefer to move in stages",
       signes: ["One piece of software kept", "Another replaced", "The rest later"],
-      photo: "/photos/reach.jpg",
-      alt: "A meeting around a table, behind a glass wall",
+      dessin: "etapes" as NomDessin,
     },
   ],
 };

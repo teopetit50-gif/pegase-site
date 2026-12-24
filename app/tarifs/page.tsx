@@ -10,7 +10,7 @@ import Proposition from "@/components/tarifs/Proposition";
 import Parcours from "@/components/tarifs/Parcours";
 import FaqCartes from "@/components/tarifs/FaqCartes";
 import Bouton from "@/components/charte/Bouton";
-import { AppelPhoto } from "@/components/charte/Photo";
+import AppelDessin from "@/components/charte/AppelDessin";
 import { APPEL, BOUTON, COMPRIS, RESERVER } from "@/components/tarifs/textes";
 import "./tarifs.css";
 
@@ -32,7 +32,7 @@ import "./tarifs.css";
      3. systra-tools · lifted-step-deck          → Proposition
      4. floodesign · process-stepper-line-art    → Parcours
      5. AetherFlow · FAQ                         → FaqCartes
-     6. la fin de page en photo, comme Scale     → charte/Photo (AppelPhoto)
+     6. la fin de page et son dessin             → charte/AppelDessin
    Le 22/12, tous les textes ont été réécrits et le bloc 3 a changé deux
    fois (raisons en tête de Proposition.tsx).
    Les textes et leurs sources : components/tarifs/textes.ts. Aucun
@@ -88,9 +88,8 @@ export default function TarifsPage() {
             </div>
           </Section>
 
-          <AppelPhoto
-            src="/photos/brief.jpg"
-            cadrage="0% 50%"
+          <AppelDessin
+            dessin="reponses"
             titre={APPEL.titre}
             chapo={APPEL.chapo}
             points={APPEL.points}

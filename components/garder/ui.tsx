@@ -2,25 +2,38 @@
    /garder-ou-remplacer — les briques communes (12/12/2026)
 
    COPIÉES de components/secteurs/avocats/ui.tsx (le dessin Radius),
-   classe pour classe. Deux choses changent : le fond passé en caractères
-   (public/garder/fond-facade.jpg, une façade vitrée au lieu du Palais de
-   justice, voir page.tsx) et l'avatar, qui porte le signe d'Omega.
+   classe pour classe. Deux choses changent : le fond (`Fond`, une teinte) et
+   l'avatar, qui porte le signe d'Omega.
    · `Conteneur` : la colonne de 1500 px des sections (px 16 / 24 / 32 /
      48) ; `large` donne celle de 1280 px du héros et du bandeau ;
    · `Amorce`, `Titre`, `Chapo` : le trio de tête de chaque section (un
      écart : `text-balance` sur le titre, pour qu'aucun mot ne reste seul
      sur sa ligne quand un titre passe à la ligne) ;
    · `Halo` : les deux anneaux qui entourent chaque fenêtre d'exemple ;
-   · `Visuel` : la vignette 4:3 des cartes, sur le fond en caractères ;
+   · `Visuel` : la vignette 4:3 des cartes, sur un gris uni ;
    · `Trait` : une ligne icône + titre + texte ; `Pastille` : le carré
      d'icône des grilles ;
    · `Avatar`, `Fil` : le fil de messages d'une fenêtre d'exemple.
    ══════════════════════════════════════════════════════════════════════ */
-import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { Glyphe } from "./marque";
 
-export const FOND = "/garder/fond-facade.jpg";
+/* Le fond des panneaux. Jusqu'au 24/12, une photo de façade passée en
+   caractères : Teo ne veut ni photo de banque d'images, ni photo derrière un
+   écran. Les trois grands panneaux prennent la teinte du site (.ch-teinte,
+   charte.css), les petites vignettes un gris uni. */
+export function Fond() {
+  return (
+    <div
+      aria-hidden="true"
+      className="absolute inset-0"
+      style={{
+        background:
+          "radial-gradient(84% 112% at 100% 0%, #cbe1fd 0%, rgba(203, 225, 253, 0.56) 34%, rgba(203, 225, 253, 0.17) 66%, rgba(203, 225, 253, 0) 100%), #f1f5fa",
+      }}
+    />
+  );
+}
 
 export function Conteneur({ children, large = false, className = "" }: { children: ReactNode; large?: boolean; className?: string }) {
   return (
@@ -63,14 +76,9 @@ export function Halo({ rayon = "0.5rem", sombre = false }: { rayon?: string; som
   );
 }
 
-export function Visuel({ children, arrondi = true }: { children: ReactNode; arrondi?: boolean }) {
+export function Visuel({ children }: { children: ReactNode }) {
   return (
     <div className="ecran-reduit [--ecran:416] [--marges:68] pointer-events-none relative aspect-[4/3] select-none overflow-hidden rounded-md bg-[#f4f4f5]">
-      <Image alt="" fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover" src={FOND} />
-      <div
-        className={`pointer-events-none absolute inset-0 ${arrondi ? "rounded-md" : ""}`}
-        style={{ background: "linear-gradient(135deg,rgba(255,255,255,0.18),transparent 50%),linear-gradient(135deg,transparent 50%,rgba(0,0,0,0.06))" }}
-      />
       {children}
     </div>
   );

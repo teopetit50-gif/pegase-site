@@ -412,8 +412,8 @@
 
 /* ── 5. La phrase ───────────────────────────────────────────────────── */
 .lg-parole-grille { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); }
-.lg-parole-photo { position: relative; min-height: clamp(560px, 52vw, 860px); overflow: hidden; border-radius: 3px; }
-.lg-parole-photo img { object-fit: cover; object-position: 60% 50%; }
+.lg-parole-dessin { min-height: clamp(520px, 46vw, 760px); padding: 8%; border-radius: 3px; background: var(--lg-carte); }
+.lg-parole-dessin .ds > * { font-size: max(clamp(12px, 4.2cqw, 19px), 2.9cqw); }
 .lg-parole-texte { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding: clamp(32px, 5.5vw, 96px); padding-right: 0; color: var(--lg-texte); }
 .lg-phrase {
   max-width: 17em;
@@ -429,7 +429,7 @@
 .lg-parole-texte .lg-lien { margin-top: 14px; }
 @media (max-width: 767px) {
   .lg-parole-grille { grid-template-columns: minmax(0, 1fr); }
-  .lg-parole-photo { min-height: 0; aspect-ratio: 1.1; margin-inline: -16px; }
+  .lg-parole-dessin { min-height: 0; padding: 32px 16px; margin-inline: -16px; }
   .lg-parole-texte { gap: 32px; padding: 32px 0 0; }
 }
 

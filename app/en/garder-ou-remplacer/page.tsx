@@ -48,7 +48,7 @@ import "@/app/garder-ou-remplacer/garder.css";
      4. grille de six  — six engagements valables pour les deux chemins ;
      5. « plan »       — chemin 1, vous gardez : ce qu'Omega ajoute ;
      6. « rapport »    — chemin 2, vous remplacez : ce que cela demande ;
-     7. « matières »   — trois situations de départ, en cartes photo ;
+     7. « matières »   — trois situations de départ, en trois dessins ;
      8. formules       — les deux chemins côte à côte (bascule), sans prix ;
      9. bloc sombre    — vos données, avec les mots de /vos-donnees ;
     10. intégrations   — « Vos outils restent en place » ;
@@ -56,12 +56,11 @@ import "@/app/garder-ou-remplacer/garder.css";
    Puis « Pour aller plus loin » (components/idees/Voisines.tsx), hors de
    l'enveloppe, à la place du « Se combine avec » des pages métier.
 
-   LES VISUELS. Aucune photo du Palais de justice : le fond passé en
-   caractères est refait sur une façade vitrée (public/garder/fond-facade.jpg,
-   voir public/garder/LICENCES.txt) ; l'écran du héros est peint sur
-   des données d'exemple (public/erx/ecrans/enonce-logiciel.webp, atelier
-   outils/ecrans-erx) ; les trois cartes
-   photo viennent de public/photos.
+   LES VISUELS. Aucune photo (Teo, 23/12) : les grands panneaux ont la
+   teinte du site, les vignettes un gris uni (components/garder/ui.tsx) ;
+   l'écran du héros est peint sur des données d'exemple
+   (public/erx/ecrans/enonce-logiciel.webp, atelier outils/ecrans-erx) ;
+   les trois situations sont des dessins (components/charte/Dessins.tsx).
    ══════════════════════════════════════════════════════════════════════ */
 
 export const metadata: Metadata = metaPage({

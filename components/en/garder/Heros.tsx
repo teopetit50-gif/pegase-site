@@ -7,7 +7,7 @@
    colonnes dès `lg` séparées d'un filet, hauteur 100vh − 4rem, à gauche
    l'annonce fléchée, le h1 (30 → 36 → 48 px, 600, −.025em), le chapô et
    le bouton noir ; à droite la fenêtre de 400 / 500 / 600 px : le fond
-   passé en caractères, puis l'écran du logiciel décalé vers le bas et la
+   teinté, puis l'écran du logiciel décalé vers le bas et la
    droite, dans un cadre de verre à coin haut-gauche arrondi.
    Les mots : HERO (textes.ts). L'écran : « Votre logiciel de gestion »
    ouvert sur ses factures, peint sur des données d'exemple par l'atelier
@@ -19,7 +19,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CONTACT, HERO } from "@/components/en/garder/textes";
-import { Conteneur, FOND } from "@/components/garder/ui";
+import { Conteneur, Fond } from "@/components/garder/ui";
 
 export default function Heros() {
   return (
@@ -42,7 +42,7 @@ export default function Heros() {
           </div>
           <div className="ecran-reduit [--ecran:584] relative h-[500px] w-full max-md:h-[600px] lg:h-[600px] lg:pl-8">
             <div className="absolute inset-0 overflow-hidden lg:left-8">
-              <Image alt="" fill priority sizes="(max-width: 1024px) 100vw, 640px" className="object-cover" src={FOND} />
+              <Fond />
             </div>
             <div className="absolute bottom-0 right-0 overflow-hidden rounded-tl-xl bg-gradient-to-br from-white/60 via-white/20 to-white/40 p-[1.5px] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3),0_0_0_1px_rgba(255,255,255,0.4)_inset] ring-1 ring-white/40 backdrop-blur-xl left-12 top-12 lg:left-20">
               <div className="relative h-full w-full overflow-hidden rounded-tl-[10px] bg-white/10">

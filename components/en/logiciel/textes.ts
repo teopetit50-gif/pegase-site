@@ -171,7 +171,6 @@ export const PAROLE = {
   titre: "The problem the agents solve",
   texte: "Requests come in faster than they get handled. Follow-ups depend on a single person.",
   lien: "See what they take over",
-  photo: "/photos/tarifs-abonnement-facade.jpg",
 };
 
 export const APPEL = {

@@ -1,16 +1,17 @@
-import Image from "next/image";
 import Link from "next/link";
+import Dessin from "@/components/charte/Dessins";
 import { Fleche } from "./icones";
 import { APPEL, LIENS, PAROLE } from "./textes";
 
 /* Chez eux, le portrait et la phrase d'un client. Omega n'invente aucun
-   client : une photo de façade, et la phrase est la nôtre, sans guillemets. */
+   client : la phrase est la nôtre, sans guillemets, et le dessin montre le chiffre
+   qui manque (charte/Dessins.tsx). */
 export function Parole() {
   return (
     <section className="lg-bande lg-parole">
       <div className="lg-large lg-parole-grille">
-        <div className="lg-parole-photo">
-          <Image src={PAROLE.photo} alt="" fill sizes="(max-width: 767px) 100vw, 44vw" />
+        <div className="lg-parole-dessin">
+          <Dessin nom="manque" />
         </div>
         <div className="lg-parole-texte">
           <p className="lg-phrase">{PAROLE.phrase}</p>

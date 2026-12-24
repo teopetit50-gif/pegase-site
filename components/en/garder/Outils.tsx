@@ -27,7 +27,7 @@ const PICTOS = [Database, Calculator, Mail, CalendarDays, Table2, FolderOpen];
 function Carte({ titre, texte, children }: { titre: string; texte: string; children: React.ReactNode }) {
   return (
     <article className="flex flex-col gap-6 sm:gap-8">
-      <Visuel arrondi={false}>{children}</Visuel>
+      <Visuel>{children}</Visuel>
       <div className="flex flex-col gap-2 sm:gap-3">
         <h3 className="text-balance text-lg font-normal leading-[1.2] text-[#0f0e0d] sm:text-xl md:text-2xl">{titre}</h3>
         <p className="text-sm leading-normal text-[#524f49] sm:text-base">{texte}</p>

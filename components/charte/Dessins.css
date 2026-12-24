@@ -1,0 +1,99 @@
+/* Les dessins des pages (Dessins.tsx). Comme les couvertures du blog, la
+   taille du texte suit la largeur du cadre (cqw) : le même dessin tient dans
+   une carte de 320 px et dans un grand panneau. Préfixe `ds-`. */
+.ds {
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: #202322;
+  text-align: left;
+}
+.ds > * {
+  width: min(100%, 31em);
+  font-size: max(clamp(12px, 4.2cqw, 16px), 2.9cqw);
+  line-height: 1.4;
+  letter-spacing: normal;
+}
+.ds :is(p, dl, dd, ol, ul) { max-width: none; margin: 0; padding: 0; color: inherit; font-size: inherit; line-height: inherit; list-style: none; }
+/* la police du site n'a que deux graisses, 400 et 600 */
+.ds b { font-weight: 600; }
+.ds :is(span, dt) { color: #6f726b; }
+
+.ds-feuille { border: 1px solid #e4e4e1; border-radius: 0.75em; background: #fff; overflow: hidden; }
+.ds .ds-tete { display: flex; justify-content: space-between; gap: 1em; padding: 0.95em 1.15em; }
+.ds-feuille dl > div { display: flex; justify-content: space-between; gap: 1em; padding: 0.68em 1.15em; border-top: 1px solid #ecece9; }
+.ds-feuille dd { text-align: right; }
+
+/* le logiciel gardé, et la ligne qui s'y ajoute */
+.ds-ajout { display: grid; gap: 0.6em; }
+.ds .ds-plus { display: flex; justify-content: space-between; gap: 1em; padding: 0.85em 1.15em; border-radius: 0.75em; background: #202322; color: #fff; }
+.ds .ds-plus span { color: #c9ccc4; }
+
+/* trois fiches du même client, l'une sur l'autre */
+.ds-doublons li {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  width: 84%;
+  padding: 0.95em 1.15em 1.7em;
+  border: 1px solid #e4e4e1;
+  border-radius: 0.75em;
+  background: #fff;
+  box-shadow: 0 -0.4em 1em -0.6em #20232226;
+}
+.ds-doublons li + li { margin-top: -0.75em; }
+.ds-doublons li:nth-child(2) { margin-left: 8%; }
+.ds-doublons li:nth-child(3) { margin-left: 16%; padding-bottom: 0.95em; }
+.ds .ds-legende { margin-top: 1.1em; padding-left: 16%; }
+
+/* quatre mois, trois logiciels */
+.ds .ds-mois { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid #ecece9; }
+.ds-mois span { padding: 0.8em 0 0.8em 0.9em; font-size: 0.9em; }
+.ds-mois span + span { border-left: 1px solid #ecece9; }
+.ds .ds-etapes {
+  display: grid;
+  gap: 0.55em;
+  padding-block: 0.9em;
+  background: repeating-linear-gradient(90deg, #ecece9 0 1px, #0000 1px 25%);
+}
+.ds-etapes li { display: flex; justify-content: space-between; gap: 0.8em; padding: 0.62em 0.9em; border: 1px solid #d9d9d5; border-right: 0; border-radius: 0.55em 0 0 0.55em; background: #f4f4f2; }
+.ds-etapes li:first-child { border-left: 0; border-radius: 0; }
+.ds-etapes [data-vif] { margin-left: 25%; border-color: #202322; background: #202322; color: #fff; }
+.ds .ds-etapes [data-vif] span { color: #c9ccc4; }
+.ds-etapes [data-apres] { margin-left: 50%; border-style: dashed; border-color: #b9bcb4; background: #fff; }
+
+/* le compte de la fin du mois, et ses deux trous */
+.ds-manque { display: grid; gap: 0.6em; }
+.ds-manque [data-total] { align-items: baseline; padding-block: 0.9em; }
+.ds-manque [data-total] dt { color: #202322; }
+.ds-manque [data-total] dd { font-size: 1.55em; font-weight: 600; line-height: 1.15; }
+.ds-causes { display: grid; gap: 0.6em !important; }
+.ds-causes li { display: grid; grid-template-columns: 1fr auto; gap: 0.1em 1em; padding: 0.8em 1.15em; border: 1px dashed #b9bcb4; border-radius: 0.75em; }
+.ds-causes li > :first-child { order: 1; }
+.ds-causes li > :last-child { order: 2; }
+.ds-causes li > span { order: 3; }
+
+/* ce que vous nous dites, ce que nous répondons */
+.ds-reponses :is(.ds-tete, dl > div) { display: grid !important; grid-template-columns: 1.12fr 1fr; }
+.ds .ds-reponses .ds-tete { font-size: 0.88em; padding-block: 0.8em; }
+.ds .ds-reponses dt { color: #202322; }
+.ds-reponses dd { color: #55574f; text-align: left; }
+.ds-reponses dd b { color: #202322; }
+.ds-reponses dl > div { padding-block: 0.85em; }
+.ds-reponses dl > div:last-child { background: #f4f4f2; }
+
+/* le site en ligne, et la demande qui en arrive */
+.ds-site { padding-bottom: 3.4em; position: relative; }
+.ds-fenetre { width: 90%; border-radius: 0.75em; background: #fff; overflow: hidden; }
+.ds .ds-barre { display: flex; align-items: baseline; gap: 1.3em; padding: 0.85em 1.25em; border-bottom: 1px solid #ecece9; }
+.ds-barre b { margin-right: auto; }
+.ds-barre span { font-size: 0.88em; }
+.ds-page { padding: 1.6em 1.25em 4.2em; background: #f7f7f5; }
+.ds .ds-page p { max-width: 9em; font-family: var(--font-omega-titre), "Playfair Display", Georgia, serif; font-size: 1.95em; line-height: 1.12; letter-spacing: -0.03em; }
+.ds-page b { display: inline-block; margin-top: 1.2em; padding: 0.55em 1em; border-radius: 0.5em; background: #202322; color: #fff; font-weight: 400; }
+.ds-demande { position: absolute; right: 0; bottom: 0; width: 56%; padding: 0.9em 1.1em; border: 1px solid #e4e4e1; border-radius: 0.75em; background: #fff; box-shadow: 0 1em 2em -1em #0006; }
+.ds-demande :is(b, span) { display: block; }
+.ds-demande span { margin-top: 0.35em; }

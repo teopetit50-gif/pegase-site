@@ -22,11 +22,10 @@
    répète la demande et les étapes pour les lecteurs d'écran, comme le
    modèle.
    ══════════════════════════════════════════════════════════════════════ */
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import { ArrowUp, ChartColumn, ChevronRight, Database, PenLine, Puzzle, ScrollText, Search, Send, UserCheck, Workflow } from "lucide-react";
 import { AMORCES, GARDER } from "@/components/en/garder/textes";
-import { Amorce, Chapo, Conteneur, FOND, Halo, SECTION, Titre, Trait } from "@/components/garder/ui";
+import { Amorce, Chapo, Conteneur, Fond, Halo, SECTION, Titre, Trait } from "@/components/garder/ui";
 
 const PLAN = GARDER.plan;
 const ETAPES_ICONES = [Database, Search, PenLine, UserCheck, Send, ScrollText];
@@ -108,7 +107,7 @@ export default function Garder() {
           </div>
           <div className="ecran-reduit [--ecran:764] order-last w-full overflow-hidden rounded-md bg-[#f4f4f5] max-md:h-[674px] md:order-none md:col-span-7 md:min-h-[600px]" aria-hidden="true">
             <div className="relative flex h-full w-full select-none flex-col justify-center overflow-hidden gap-8 px-16 py-24 max-md:px-24 lg:px-24">
-              <Image alt="" fill sizes="(max-width: 768px) 100vw, 58vw" className="object-cover" src={FOND} />
+              <Fond />
               <div className="relative z-10 mx-auto flex w-full max-w-[28rem] flex-col gap-6">
                 <div className="relative">
                   <div className="pointer-events-none relative flex items-center gap-3 rounded-full bg-[#fafafa] py-2 pl-5 pr-2 shadow-sm">

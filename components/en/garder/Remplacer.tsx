@@ -16,12 +16,11 @@
    changement) : la page ne le cache pas. La carte montre ce que vous y
    gagnez : tout est réuni, un seul point du matin.
    ══════════════════════════════════════════════════════════════════════ */
-import Image from "next/image";
 import Link from "next/link";
 import { CalendarDays, DatabaseBackup, GraduationCap, Landmark, MoveDown, MoveUp, Package, Receipt, Route, ScrollText } from "lucide-react";
 import { Glyphe } from "@/components/garder/marque";
 import { AMORCES, CONTACT, REMPLACER } from "@/components/en/garder/textes";
-import { Amorce, Chapo, Conteneur, FOND, Halo, SECTION, Titre, Trait } from "@/components/garder/ui";
+import { Amorce, Chapo, Conteneur, Fond, Halo, SECTION, Titre, Trait } from "@/components/garder/ui";
 
 const POINT = REMPLACER.point;
 /* factures, banque, stocks, planning : ce que le point du matin réunit */
@@ -37,7 +36,7 @@ export default function Remplacer() {
             className="ecran-reduit [--ecran:764] @container relative order-last col-span-12 min-h-0 max-md:h-[744px] select-none overflow-hidden rounded-md bg-[#f4f4f5] md:order-none md:col-span-7 md:aspect-auto md:h-full md:min-h-[520px] lg:min-h-[600px]"
             aria-hidden="true"
           >
-            <Image alt="" fill sizes="(max-width: 768px) 100vw, 58vw" className="object-cover" src={FOND} />
+            <Fond />
             <div className="absolute inset-0 flex items-center justify-center p-8 max-md:p-10 lg:p-10">
               <div className="flex w-full max-w-[24rem] flex-col gap-4 @[400px]:gap-5">
                 <div className="relative">
@@ -69,7 +68,7 @@ export default function Remplacer() {
                   </div>
                   <Halo rayon="0.5rem" />
                 </div>
-                <div className="flex items-center justify-center gap-8 py-1 text-white">
+                <div className="flex items-center justify-center gap-8 py-1 text-[#524f49]">
                   <MoveDown className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
                   <MoveUp className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
                 </div>

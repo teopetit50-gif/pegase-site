@@ -131,7 +131,7 @@
   :is(
     .sx .ft-grid, .sx .sec-grid, .sx .ib-bento,
     .p-gestion #offre > .grid,
-    .p-garder #point-de-depart .grid.gap-10, .p-garder #situations .grid.gap-6, .p-garder #outils .grid.gap-10,
+    .p-garder #point-de-depart .grid.gap-10, .p-garder .gs-grille, .p-garder #outils .grid.gap-10,
     .p-mesure .grid.max-w-5xl.gap-4,
     .m-page .grid:has(> .m21-carte),
     .ia-signaux > ul, .ia-pile, .fo-raisons, .tf-roues, .cap-grille, .ed-liste,
@@ -216,7 +216,7 @@
      Les rangées posées dans un bloc qui a déjà sa marge de 24 px en
      ressortent, pour courir d'un bord à l'autre de l'écran. */
   :is(
-    .p-garder #point-de-depart .grid.gap-10, .p-garder #situations .grid.gap-6, .p-garder #outils .grid.gap-10,
+    .p-garder #point-de-depart .grid.gap-10, .p-garder .gs-grille, .p-garder #outils .grid.gap-10,
     .p-mesure .grid.max-w-5xl.gap-4, .ia-signaux > ul, .ia-pile,
     .tf-roues, .cap-grille, .ed-liste
   ) { margin-inline: -24px !important; padding-top: 0 !important; }
@@ -241,7 +241,6 @@
 
   /* /garder-ou-remplacer : 16 px partout, neuf cartes empilées */
   .p-garder :is(.max-w-7xl, .max-w-\[1500px\]) { padding-inline: 24px !important; }
-  .p-garder #situations .grid.gap-6 > * > .aspect-\[3\/4\] { aspect-ratio: 4 / 5 !important; }
   /* onze gouttières de 32 px : la colonne faisait 352 px, plus que l'écran */
   .p-garder .grid.grid-cols-12 { column-gap: 0 !important; }
   .p-garder .relative.h-40.w-40 { width: min(160px, calc(50% - 8px)) !important; height: auto !important; aspect-ratio: 1; }
@@ -323,7 +322,7 @@
 
   /* /tarifs */
   .tf-roues { --sous-rangee: 4px; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
-  .ch-appel-photo { padding: 0 24px 40px !important; }
+  .ch-appel-fin { padding: 0 24px 40px !important; }
 
   /* /reserver-un-audit : onze champs l'un sous l'autre. Les quatre courts vont
      par deux, le reste garde sa ligne. */

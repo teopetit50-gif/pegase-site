@@ -200,3 +200,16 @@
     padding: 2.5rem 2.5rem 2.75rem;
   }
 }
+
+/* ── trois situations de départ : le texte, puis son dessin ─────────── */
+.gs-grille { display: grid; gap: 24px; }
+@media (min-width: 720px) { .gs-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .gs-grille { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; } }
+.gs-carte { display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; border: 1px solid #e8e8e6; border-radius: 12px; background: #f7f7f5; }
+.gs-texte { padding: 28px 28px 0; }
+.gs-texte > p { color: #6f726b; font-size: 15px; line-height: 1.4; }
+.gs-texte h3 { margin-top: 6px; color: #202322; font-size: 22px; line-height: 1.25; }
+.gs-texte ul { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: 6px 24px; margin: 16px 0 0; padding: 0; color: #55574f; font-size: 15px; line-height: 1.4; list-style: none; }
+.gs-dessin { height: 330px; padding: 0 28px; }
+@media (min-width: 720px) and (max-width: 1023px) { .gs-carte:last-child { grid-column: 1 / -1; } }
+@media (max-width: 719px) { .gs-texte { padding: 24px 20px 0; } .gs-dessin { height: 290px; padding: 0 20px; } }

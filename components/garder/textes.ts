@@ -1,5 +1,6 @@
 import { LIEN_AUDIT } from "@/components/espace2/portail";
 import type { VueSchema } from "@/components/schema/Schema";
+import type { NomDessin } from "@/components/charte/Dessins";
 
 /* ══════════════════════════════════════════════════════════════════════
    /garder-ou-remplacer — tous les textes de la page (12/12/2026)
@@ -249,8 +250,8 @@ export const REMPLACER = {
   },
 };
 
-/* ── Trois situations de départ, en trois cartes photo (public/photos,
-      crédits dans public/photos/CREDITS.txt) ────────────────────────── */
+/* ── Trois situations de départ, en trois cartes dessinées
+      (components/charte/Dessins.tsx) ─────────────────────────────────── */
 export const SITUATIONS = {
   titre: "Le chemin qui convient dépend de votre point de départ",
   cartes: [
@@ -258,22 +259,19 @@ export const SITUATIONS = {
       amorce: "Vous gardez si",
       titre: "Votre logiciel vous convient",
       signes: ["Équipes à l'aise", "Données en ordre", "Un suivi manque", "Tableaux refaits à la main"],
-      photo: "/photos/tarifs-installation-bureau.jpg",
-      alt: "Un plateau de bureaux, postes de travail alignés",
+      dessin: "ajout" as NomDessin,
     },
     {
       amorce: "Vous remplacez si",
       titre: "Votre logiciel ne suit plus",
       signes: ["Trop de logiciels", "Doubles saisies", "Outil ancien", "Contrat à son terme"],
-      photo: "/photos/histoire-constat.jpg",
-      alt: "Des piles de dossiers papier, marquées de repères jaunes",
+      dessin: "doublons" as NomDessin,
     },
     {
       amorce: "Vous combinez si",
       titre: "Vous préférez avancer par étapes",
       signes: ["Un logiciel gardé", "Un autre remplacé", "Le reste plus tard"],
-      photo: "/photos/reach.jpg",
-      alt: "Une réunion autour d'une table, derrière une paroi vitrée",
+      dessin: "etapes" as NomDessin,
     },
   ],
 };
