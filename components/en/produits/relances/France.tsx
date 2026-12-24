@@ -2,9 +2,6 @@
 
 /* GÉNÉRÉ par outils/en/traduire.mjs depuis components/produits/relances/France.tsx — ne pas éditer :
    changer la page française ou outils/en/fr-en.json, puis relancer. */
-import { useState } from "react";
-import { VoirPlus } from "@/components/en/ui/VoirPlus";
-
 import { Check } from "lucide-react";
 import { FRANCE } from "@/lib/en/produits/relances";
 
@@ -42,7 +39,6 @@ function Drapeau({ className }: { className?: string }) {
 }
 
 export function France() {
-  const [tousPoints, setTousPoints] = useState(false);
   return (
     <section id="france" data-monde="clair" className="scroll-mt-24 py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -69,17 +65,11 @@ export function France() {
               </div>
             </div>
 
-            {/* 16/09 (Teo, par l'associé) — deux points sur téléphone, le
-                reste d'un geste : la liste en pesait près de 700 à elle
-                seule. Dès `md` elle est à côté du drapeau, dans la
-                colonne de droite, et ne coûte rien de plus. */}
             <div className="grid gap-px overflow-hidden rounded-xl bg-[#e6e6e6]">
-              {FRANCE.points.map((p, i) => (
+              {FRANCE.points.map((p) => (
                 <div
                   key={p.titre}
-                  className={`flex gap-3 bg-[#ffffff] p-5 ${
-                    i < 2 || tousPoints ? "" : "hidden md:flex"
-                  }`}
+                  className="flex gap-3 bg-[#ffffff] p-5"
                 >
                   <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-[#171717] text-[#ffffff]">
                     <Check className="size-3" />
@@ -91,15 +81,6 @@ export function France() {
                 </div>
               ))}
             </div>
-            {FRANCE.points.length > 2 ? (
-              <VoirPlus
-                pleineLargeur
-                className="mt-4 md:hidden"
-                ouvert={tousPoints}
-                onBascule={() => setTousPoints((v) => !v)}
-                libelle="Read more"
-              />
-            ) : null}
           </div>
 
           {/* Filigrane d'angle : le même drapeau, très effacé, pour occuper

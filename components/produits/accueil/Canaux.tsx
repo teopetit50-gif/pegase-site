@@ -30,12 +30,17 @@ import { CANAUX } from "@/lib/produits/accueil";
    Les valeurs `xl:` sont conservées seules : elles ont été relevées sur
    une section de 1256 à 1414 px, exactement la plage qui vaut désormais
    de 1280 jusqu'à l'infini. Le rendu au-delà de 1440 est donc celui de
-   1440, qui est recetté. */
+   1440, qui est recetté.
+
+   Au téléphone, la même disposition : deux tuiles de part et d'autre du
+   titre, deux de part et d'autre du bouton, les filets derrière. Les tuiles
+   se réduisent (`ecran-reduit`), le texte garde sa taille ; le titre et le
+   chapô se resserrent pour leur laisser la place. */
 const POSITIONS = [
-  "xl:left-10 top-39",
-  "xl:right-10 top-39",
-  "xl:left-100 top-82",
-  "xl:right-100 top-82",
+  "max-md:left-3 max-sm:top-21 sm:max-md:top-24 xl:left-10 xl:top-39",
+  "max-md:right-3 max-sm:top-21 sm:max-md:top-24 xl:right-10 xl:top-39",
+  "max-md:left-[12%] max-sm:top-51 sm:max-md:top-54 xl:left-100 xl:top-82",
+  "max-md:right-[12%] max-sm:top-51 sm:max-md:top-54 xl:right-100 xl:top-82",
 ];
 
 function Tuile({ nom, icone }: { nom: string; icone: React.ReactNode }) {
@@ -57,7 +62,7 @@ export function Canaux() {
       <div className="max-w-7xl mx-auto">
         <Apparition className="lg:max-w-xl xl:max-w-xl mx-auto text-center relative z-10">
           <Etiquette centre>{CANAUX.etiquette}</Etiquette>
-          <h2 className="mt-4 text-3xl max-sm:text-[26px] max-sm:leading-[30px] -tracking-[2px] max-sm:-tracking-[1px] sm:text-4xl lg:text-5xl font-medium text-neutral-900 lg:leading-14 mb-4">
+          <h2 className="mt-4 text-3xl max-sm:text-[26px] max-sm:leading-[30px] -tracking-[2px] max-sm:-tracking-[1px] sm:text-4xl lg:text-5xl font-medium text-neutral-900 lg:leading-14 mb-4 max-md:mx-auto max-md:max-w-53 max-md:text-wrap!">
             {CANAUX.titre}
           </h2>
           <p className="text-lg max-sm:text-[15px] max-sm:leading-[1.55] text-neutral-500 mb-8 lg:mb-11 font-normal mx-auto max-w-lg">{CANAUX.chapo}</p>
@@ -73,48 +78,46 @@ export function Canaux() {
             celui des tuiles : ils doivent rester accrochés aux tuiles
             qu'ils relient, et la section ne grandit plus après 1440. */}
         <svg
-          className="absolute left-10 top-50 hidden xl:block pointer-events-none"
+          className="absolute max-md:left-3 max-sm:top-26 sm:max-md:top-29 max-md:w-[23%] max-md:h-33 xl:left-10 xl:top-50 md:max-xl:hidden pointer-events-none"
           width="494"
           height="190"
           viewBox="0 0 494 190"
+          preserveAspectRatio="none"
           fill="none"
           aria-hidden="true"
         >
           <path
             d="M494 189.5H427c-21 0-41-10-55-26L263 27C250 10 230 .5 209 .5H0"
             stroke="#F1F1F1"
+            vectorEffect="non-scaling-stroke"
           />
         </svg>
         <svg
-          className="absolute xl:right-10 top-50 hidden xl:block pointer-events-none"
+          className="absolute max-md:right-3 max-sm:top-26 sm:max-md:top-29 max-md:w-[23%] max-md:h-33 xl:right-10 xl:top-50 md:max-xl:hidden pointer-events-none"
           width="494"
           height="190"
           viewBox="0 0 494 190"
+          preserveAspectRatio="none"
           fill="none"
           aria-hidden="true"
         >
           <path
             d="M0 189.5h67c21 0 41-10 55-26L231 27C244 10 264 .5 285 .5h209"
             stroke="#F1F1F1"
+            vectorEffect="non-scaling-stroke"
           />
         </svg>
 
         {CANAUX.tuiles.map((t, i) => {
           const Icone = ICONES[t.icone as keyof typeof ICONES];
           return (
-            <div key={t.nom} className={`absolute ${POSITIONS[i]} hidden xl:block z-10`}>
-              <Tuile nom={t.court} icone={<Icone className="size-7" />} />
+            <div key={t.nom} className={`absolute ${POSITIONS[i]} md:max-xl:hidden z-10`}>
+              <div className="ecran-reduit [--ecran:640] max-[349px]:[--ecran:800] min-[480px]:[--ecran:900]">
+                <Tuile nom={t.court} icone={<Icone className="size-7" />} />
+              </div>
             </div>
           );
         })}
-
-        {/* Au téléphone, les tuiles de l'ordinateur, réduites, sur une ligne */}
-        <div className="ecran-reduit [--ecran:560] relative mt-16 flex w-full justify-between md:hidden">
-          {CANAUX.tuiles.map((t) => {
-            const Icone = ICONES[t.icone as keyof typeof ICONES];
-            return <Tuile key={t.nom} nom={t.court} icone={<Icone className="size-7" />} />;
-          })}
-        </div>
 
         {/* En tablette, les tuiles flottantes n'ont pas la place : elles se
             rangent en ligne sous le texte plutôt que de se chevaucher. */}

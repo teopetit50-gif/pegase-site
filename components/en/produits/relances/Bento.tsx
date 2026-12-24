@@ -4,8 +4,6 @@
    changer la page française ou outils/en/fr-en.json, puis relancer. */
 import { Archive, CalendarClock, MessageSquare, TrendingUp } from "lucide-react";
 import { BENTO, PROTOCOLE } from "@/lib/en/produits/relances";
-import { useState } from "react";
-import { VoirPlus } from "@/components/en/ui/VoirPlus";
 
 import { FeatureCard } from "@/components/produits/relances/ui/grid-feature-cards";
 
@@ -65,19 +63,7 @@ function Frise() {
   );
 }
 
-/* Combien de cartes restent sur téléphone. Deux : assez pour montrer de
-   quoi parle le bloc, et la moitié de sa hauteur. */
-const CARTES_MOBILE = 2;
-
 export function Bento() {
-  /* 16/09/2026 (Teo, par l'associé) — « toute la page CASHD est cent fois
-     trop remplie sur mobile ». Arbitrage de l'associé : replier plutôt
-     que couper, rien de perdu. Les quatre cartes s'empilent sous 640 et
-     pèsent la moitié des 1 500 px de la section. Deux restent, deux
-     suivent d'un geste. Dès `sm` elles sont sur deux colonnes, dès `lg`
-     sur quatre : le repli n'y a plus lieu d'être, et le bouton n'est même
-     pas rendu. */
-  const [tout, setTout] = useState(false);
   return (
     <section id="detail" data-monde="clair" className="scroll-mt-24 py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -96,7 +82,6 @@ export function Bento() {
             <FeatureCard
               key={c.id}
               graine={i}
-              className={i < CARTES_MOBILE || tout ? undefined : "hidden sm:block"}
               fonctionnalite={{
                 titre: c.titre,
                 icone: ICONES[c.id],
@@ -105,15 +90,6 @@ export function Bento() {
             />
           ))}
         </div>
-        {BENTO.cartes.length > CARTES_MOBILE ? (
-          <VoirPlus
-            pleineLargeur
-            className="mt-6 sm:hidden"
-            ouvert={tout}
-            onBascule={() => setTout((v) => !v)}
-            libelle="Read more"
-          />
-        ) : null}
       </div>
     </section>
   );
