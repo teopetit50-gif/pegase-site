@@ -2,15 +2,20 @@
 Films 1, 3, 6, 9, 10 : dégradés de la famille 21st.dev choisie par Teo (Waves, Mint Chrome Ribbons, Volcanic Shore, Kelp Forest Layers, Northern Sea), redessinés et animés.
 Films 2, 5, 7 : le monde de la vidéo d'accueil. Films 4, 8 : les fonds de la vidéo Formation. Voir paysages.py.
 Tout est clair : du blanc nacré et une seule lueur de couleur, douce (Teo : « plus épuré, plus blanc, plus Apple »). Les titres sont noirs."""
-import numpy as np, cv2, math
+import numpy as np, cv2, math, os
 cv2.setNumThreads(1)
-W, H = 1920, 1080; F = np.float32
-def grille(p): y, x = np.mgrid[0:H // p, 0:W // p].astype(F); return (x + .5) * p, (y + .5) * p
-X4, Y4 = grille(4); U, V = X4 / W, Y4 / H
-X1 = (np.arange(W, dtype=F) + .5)[None]; Y1 = (np.arange(H, dtype=F) + .5)[:, None]
+VERT = bool(os.environ.get('VERT')) # VERT=1 : les mêmes fonds en hauteur, 1080 × 1920
+W, H = (1080, 1920) if VERT else (1920, 1080); F = np.float32
+# les recettes parlent toujours en 1920 × 1080 ; en hauteur, on y regarde une bande de 60 % de large, étirée jusqu'aux bords
+KX = .6 if VERT else 1.
+def vx(x): return 960 + (x / W - .5) * 1920 * KX if VERT else x
+def vy(y): return y * 1080 / H if VERT else y
+def grille(p): y, x = np.mgrid[0:H // p, 0:W // p].astype(F); return vx((x + .5) * p), vy((y + .5) * p)
+X4, Y4 = grille(4); U, V = X4 / 1920, Y4 / 1080
+X1 = vx((np.arange(W, dtype=F) + .5)[None]); Y1 = vy((np.arange(H, dtype=F) + .5)[:, None])
 _g = np.random.default_rng(7); GRAIN = cv2.GaussianBlur(_g.normal(0, 1, (H, W)).astype(F), (0, 0), .55); GRAIN = (GRAIN / GRAIN.std())[..., None].repeat(3, 2); FIN = _g.normal(0, .8, (H, W, 1)).astype(F).repeat(3, 2)
 def c(h): return np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)], F)
-def grand(a): return cv2.resize(a, (W, H), interpolation=cv2.INTER_CUBIC if a.shape[0] < 400 else cv2.INTER_LINEAR)
+def grand(a): return cv2.resize(a, (W, H), interpolation=cv2.INTER_CUBIC if a.shape[0] < H * .4 else cv2.INTER_LINEAR)
 GR = {1: 1.1, 3: 1., 6: 1.1, 9: 1.1, 10: 1.}
 def fini(a, n=0): return cv2.convertScaleAbs(np.maximum(a + (GRAIN * GR[n] if n in GR else FIN), 0))
 def doux(x, a=0., b=1.): x = np.clip((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x)
@@ -84,7 +89,7 @@ def niveau(t):
     n = min(max((t - 670) / 15, 0), 1); y = y + (S9(444) - S9(996)) * n * n * n * (10 - 15 * n + 6 * n * n)
     return cles(t, [(0, y), (718, S9(252)), (778, S9(660)), (838, 380, 60), (926, 900), (992, 560, 30)])
 def f9(t):
-    y = niveau(t) / H; s = t / 130; o = lambda k, a=.06: a * math.sin(s * (.7 + .11 * k) + k * 1.9)
+    y = niveau(t) / 1080; s = t / 130; o = lambda k, a=.06: a * math.sin(s * (.7 + .11 * k) + k * 1.9)
     L = lut(pal('#fcfeff #f4f9fd #dcedf9 #afd6f1 #c9e4f6 #e3f1fb #f8fcff')); on = y + .035 * np.sin(U * 4.2 + s) + .02 * np.sin(U * 9 - s * 1.3); d = V - on
     v = np.where(d < 0, .30 + d * .55, .30 + .20 * doux(d, 0, .05) + np.maximum(d, 0) * .62) + .05 * (fbm(U * 2.4 + s * .1, V * 3 - s * .06) - .5) * 2
     im = teinte(L, np.clip(v, .02, 1)); bord = np.exp(-((U - .5 - o(1)) / .62) ** 4)[..., None]; return grand(cv2.GaussianBlur(im + (c('#ffffff') - im) * (1 - bord) * .5 * doux(V, .02, .5)[..., None], (0, 0), 9))

@@ -1,7 +1,7 @@
 """Films 2, 5 et 7 : le monde 3D de la vidéo d'accueil. Films 4 et 8 : le ciel du soir et les collines fleuries de la vidéo Formation. La caméra bouge, jamais le premier plan."""
 import numpy as np, cv2, math
-from fonds import G, D, cles, doux, mel, c, X1, Y1, X4, Y4, grand, W, H, F
-_I = {}
+from fonds import G, D, cles, doux, mel, c, X1, Y1, X4, Y4, grand, W, H, F, VERT
+_I = {}; HAUT = (330, 560) if VERT else (190, 330)
 def img(n, f=None):
     if n not in _I: _I[n] = f() if f else cv2.cvtColor(cv2.imread('monde/' + n), cv2.COLOR_BGR2RGB)
     return _I[n]
@@ -22,7 +22,7 @@ def epure(im, kl, kc, flou, haut=0., vert=(-.05, 0, .30), blanc=(254, 254, 254))
     """en clair : on garde kl de l'écart de lumière au blanc et kc de la couleur ; flou doux (sigma en pixels) ; plus blanc en haut, derrière la phrase"""
     q = 4 if flou > 9 else 2 if flou > 3 else 1; im = im if q == 1 else cv2.resize(im, (W // q, H // q), interpolation=cv2.INTER_AREA); l = np.array([[.2126, .7152, .0722]]).repeat(3, 0); im = cv2.transform(im, np.hstack([np.eye(3) * kc + (kl - kc) * l, np.array(blanc, float)[:, None] * (1 - kl)]).astype(F))
     v = np.maximum(im[..., 1] - im[..., 2], 0); im = im + v[..., None] * np.array(vert, F) # la prairie : vert d'eau, jamais kaki
-    if haut: im = im + (np.array(blanc, F) - im) * (haut * np.exp(-((np.arange(H // q, dtype=F)[:, None, None] * q - 190) / 330) ** 2)).astype(F)
+    if haut: im = im + (np.array(blanc, F) - im) * (haut * np.exp(-((np.arange(H // q, dtype=F)[:, None, None] * q - HAUT[0]) / HAUT[1]) ** 2)).astype(F)
     im = cv2.GaussianBlur(im, (0, 0), flou / q) if flou else im; return np.minimum(im if q == 1 else grand(im), 255)
 PRE = (-.12, .30, .55)
 def derive(t): return 92 * math.sin(t / 200 + .4), 1.15 + .02 * math.sin(t / 240)
@@ -93,4 +93,27 @@ def f4(t):
 # ── 7. DEMANDEZ : lundi, au ras de la prairie ; chaque jour qui passe, le ciel défile ; avec Omega on revient à lundi, et on y reste. ──
 P7 = [(0, '', v(1650, .0)), (86, 'va', v(1600, .2)), (148, 'va', v(1120, .25), 24), (210, 'va', v(560, .3), 24), (276, 'va', v(30, .2), 24), (334, 'va', v(1650, .1), 34), (410, 'va', v(1730, 0)), (448, 'va', v(1600, .5)), (520, 'va', v(1680, .6)), (584, 'va', v(1560, .6)), (658, 'va', v(1700, .1)), (710, 'va', v(1640, .25)), (768, 'va', v(1730, .5)), (874, 'va', v(1600, .3)), (916, 'va', v(1700, .55)), (1022, 'va', v(1650, .1)), (1072, 'va', v(1620, 0)), (1120, 'va', v(1500, 0), 30)]
 def f7(t): return epure(suite(P7, t), .27, .38, 0, .35, PRE)
+# ── EN HAUTEUR (VERT=1, 1080 × 1920) : le monde fait 1920 × 3900, il remplit l'écran sans être agrandi ; l'horizon passe sous les écrans, à 76 % de la hauteur. ──
+if VERT:
+    def derive(t): return 70 * math.sin(t / 200 + .4), 1.02 + .015 * math.sin(t / 240)
+    def monde(t, y, fl):
+        x, s = derive(t); y = float(np.interp(y, [0, 1130, 2010, 2790], [0, 430, 1240, 1950])); return warp(img('monde.jpg'), s, 540 - 960 * s + x, 960 - (960 + y) * s).astype(F)
+    def butte(im, t, oy, tasse, fl, gx=0):
+        if oy > 1000: return im
+        x, s = derive(t); k = .72; n = 'butte-tasse' if tasse else 'butte'; src = img(n + '-f', _rgba(f'monde/{n}-vert.png')); s = 1 + (s - 1.02) * .6; y0 = 1920 - 1440 * k + (oy - 120) * 1.4 + 40
+        return sur(im, warp(src, k * s, 540 - 1280 * k * s + gx + x * .3, y0, cv2.BORDER_CONSTANT), max(y0, 0))
+    _m = masque
+    def masque(gen, t, de):
+        if gen != 'tache': return _m(gen, t, de)
+        r = D(t, de - 2, 19) * 2350; f = 260 + r * .35; y, x = np.mgrid[0:H // 4, 0:W // 4].astype(F) * 4; return doux(r + f * .2 - np.hypot(x - 540, y - 860), -f * .5, f * .5)
+    def crete(yh): return 1920 - (1080 - yh) * 1.45
+    def f8(t):
+        s0 = cles(t, S8, 26) * (1.004 - .012 * math.sin(t / 210)); s = s0 * .8; x = 26 * math.sin(t / 220 + .3); yh = np.interp(s0, [.86, 1.1, 1.5, 2.25], [735, 748, 770, 800])
+        p = cles(t, CI8, 40); k = np.clip(Y4 / yh, 0, 1); ci = mel(p[0], p[1], doux(k, 0, .95)); so = np.exp(-((1 - k) / .17) ** 2) * (.55 + .45 * np.exp(-((X4 - 1250 - 120 * math.sin(t / 260)) / 700) ** 2)); im = grand(mel(ci, p[2], .9 * so)); yh = crete(yh)
+        return epure(sur(im, warp(img('sol', _rgba(SOL)), s, 540 - 1215 * s + x, yh - 600 * s, cv2.BORDER_CONSTANT), yh - 110 * s - 60), .20, .36, 0, .28)
+    def f4(t):
+        S = img('soir', lambda: cv2.cvtColor(cv2.imread('nets/soir.webp'), cv2.COLOR_BGR2RGB)); cx, cy = cles(t, CA4); s = 1.42 + .012 * math.sin(t / 210); x = 560 + cx * 1.4 + 40 * math.sin(t / 150 + .6); y = cy * .33 + 6 * math.sin(t / 190); y = min(max(y, 0), 1440 * s - 1920)
+        te = cles(t, TE4); im = cv2.multiply(warp(S, s, -x, -y), (*map(float, te), 0), dtype=cv2.CV_32F); gx = 960 + 420 * math.sin(t / 170 + 1.1); so = np.exp(-((X4 - gx) / 560) ** 2 - ((Y4 - 760 + cy * .4) / 330) ** 2) * (.20 + .06 * math.sin(t / 47)); im = vers(im, c('#ffd9b4'), so); yh = crete(cles(t, HA4))
+        if yh > 2060: return epure(im, .25, .40, 0, .20)
+        k = 1.; b = warp(img('sol4', _rgba(SOL)), k, 540 - 1215 * k + (cx - 250) * -.35 + 20 * math.sin(t / 160), yh - 600 * k, cv2.BORDER_CONSTANT); b = cv2.multiply(b, (*map(float, te), 1)); return epure(sur(im, b, yh - 160), .25, .40, 0, .20)
 FONDS = {2: f2, 4: f4, 5: f5, 7: f7, 8: f8}

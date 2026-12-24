@@ -186,6 +186,36 @@ Musique originale (`outils/son.py`, modèle `outils/son-travail.json`), jamais c
 | des phrases posées une à une sur du blanc, avec un arrêt après chacune | « ça manque cruellement de dynamisme » | § 0 |
 | des textes plats, la même histoire dans tous les films | « leurs textes sont un peu trop nuls, ça ne montre pas l'idée d'Omega » | `IDEES.md` |
 
+## 10. Le format Instagram (Reel, 1080 × 1920)
+
+Teo, le 24/12 : « il faut que toutes ces vidéos soient au format Instagram », « qualité irréprochable ». Chaque film a donc une deuxième version, **vraiment refaite en hauteur**. Refusé d'avance : le film large posé au milieu avec des bandes, ou recadré sur son centre.
+
+**Le modèle, à ouvrir d'abord** : `kit/src/videos/silence-v/` (film 4). À comparer avec sa version large : `git diff --no-index` contre `kit/src/videos/silence/` de la branche `claude/omega-video-4-comprend`.
+
+**Ce qui ne change pas** : l'histoire, les phrases mot pour mot, l'ordre des plans, **l'instant de chaque mouvement** (les bruitages sont déjà calés), les trajets, les composants, les couleurs, la durée. **Ce qui change** : la place et la taille de chaque chose, et le nombre d'objets quand il n'y a plus la place.
+
+### Comment faire
+0. **Le film sur transparent, d'abord** : `git apply outils/videos-lancement/outils/vertical/transparent/film-<n>.patch` (dix à vingt lignes : le fond blanc devient `Decor`). Sans ce correctif, le fond ne peut pas être posé derrière.
+1. **Une copie** : `cp -r src/videos/<film> src/videos/<film>-v`, composition `<Film>V` en 1080 × 1920 dans `Root.tsx`, même durée. La version large ne bouge pas d'un point.
+2. **La scène fait 720 × 1280, agrandie 1,5 fois.** Plus de recul (`RECUL = 1`, coin à 0, 0), `BAS = 1280`, `MX = 360` pour tout ce qui était centré sur 640. Remplacer toutes les largeurs 1280 et hauteurs 720 des calques et des `clip-path`.
+3. **La grille** : marges de 48 (contenu de 624 de large) ; phrase à y = 224 sur une ligne, 174 et 231 sur deux ; l'objet commence à y = 286 et finit avant 1036.
+4. **Ce qu'Instagram recouvre** : rien d'important au-dessus de 147, au-dessous de 1013, ni à droite de 640 entre 640 et 1013 (en unités de la scène). `Z=1 planche.py` teinte ces zones.
+5. **Les phrases** : corps 44 (66 px à l'écran). Plus large que 624 ? Deux lignes, coupées entre deux groupes de mots, jamais un mot seul en bas, jamais une phrase rétrécie. Phrase seule au centre : 58 à 96. `outils/vertical/large.mjs` mesure une phrase.
+6. **Tout texte utile fait au moins 16 dans la scène** (24 px à l'écran) ; les petites mentions d'une fenêtre, 13. Ce qui serait plus petit s'enlève ou se simplifie.
+7. **Un objet large se recompose** : quatre colonnes en deux, un tableau de sept colonnes avec des mois courts, deux cartes côte à côte l'une sous l'autre (la seconde arrive par le bas). Moins d'objets, plus grands : le film 4 passe de douze clients à huit. Pas d'écran réduit pour rentrer dans la largeur.
+8. **Le tableau de bord est la version téléphone de la page d'accueil** : la même page, ouverte dans une fenêtre de 550 de large, donne une vraie fenêtre de 416 de large, sans barre de côté. `outils/vertical/ecrans-telephone.cjs`, fonction `silenceV`, `ouvre(nav, 5, 550)` ; sortie dans un nouveau dossier `kit/public/ecrans/<film>-v/`. Toujours les vrais composants, jamais un écran dessiné à la main.
+9. **Un petit objet seul** : la phrase et lui forment un bloc, centré entre 300 et 860. Pas de carte perdue en haut d'une page vide.
+10. **Les sorties** : ce qui partait sur le côté part toujours sur le côté, mais plus loin que 720 ; ce qui partait vers le bas ne traverse aucun autre objet.
+11. **Le curseur** entre par le bas à droite et ne cache jamais le mot qu'on lit.
+12. **La fin** : symbole et nom vers y = 480, phrase à 604, bouton à 712, adresse à 800.
+
+### Contrôler
+- `npx tsc --noEmit`, puis `outils/vertical/vues.mjs` et `planche.py` : une image par plan (largeur 480, cinq colonnes), puis une image toutes les six à huit **dans chaque passage** (neuf colonnes).
+- À chercher : un texte coupé ou recouvert, une carte qui passe sur une phrase, une phrase qui arrive sur un objet encore en mouvement, une chose trop près d'un bord, un trou, une ligne de texte trop petite, une trace d'un surlignage ou d'une onde qui dépasse.
+- `outils/repos.py` et `outils/rythme.py` sur un brouillon : mêmes seuils que la version large.
+- **Le rendu final, les fonds, les couleurs du film et les bruitages se font dans la session qui coordonne** (`fonds/animes/`, `VERT=1`). Le film doit donc rester lisible sans fond : rien de blanc à moitié transparent posé directement sur la page.
+- Si un son ne tombe plus juste parce qu'il y a moins d'objets (huit cartes au lieu de douze), écrire dans le message la liste des nouveaux instants, en images à 30 par seconde.
+
 ## 9. Ce qui ne se fait jamais
 
 - Aucun fichier de la vidéo suivie, de 21st.dev ou d'un tiers dans nos films ou dans le dépôt. **Le dépôt est public** : pas de `.mp4`, pas de planche qui montre l'image d'un tiers.
