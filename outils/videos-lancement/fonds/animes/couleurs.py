@@ -1,7 +1,7 @@
 """couleurs.py : le premier plan prend la couleur du fond de son film.
 Chaque pixel = un gris (le plus petit de r, v, b) + une couleur pure. Seule la couleur pure change, selon sa teinte : orange, rouge, rose, violet et ambre
 passent dans la famille du film ; les blancs, les gris, les verts et les bleus ne bougent pas. Un mélange (bord de lettre, transparence) reste un mélange."""
-import numpy as np, cv2
+import os, numpy as np, cv2
 c = lambda h: np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)], np.float32)
 #            violet     rose       rouge      orange     ambre
 FAM = dict(ardoise=('#17386F', '#1F4E94', '#2660B0', '#2A6BC4', '#6FA9E3'),
@@ -25,9 +25,25 @@ def table(fam):
         T[i] = pure(h) if q < hs[0] or q > hs[-1] else [np.interp(q, hs, [p[1][k] for p in P]) for k in range(3)]
     return T[None]
 _T = {}
-def ronds(t, s, v):
+def _formule(z, n):
+    """z : pixels rgb 8 bits ; rend les pixels recolorés et le masque des verts de rond de fenêtre"""
+    r = z.astype(np.float32); t, s, v = cv2.split(cv2.cvtColor(r, cv2.COLOR_RGB2HSV)); ch = v * s
+    p = cv2.remap(table(FILM[n]), t * (2048 / 360), np.zeros_like(t), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP); o = cv2.add(cv2.multiply(p, cv2.merge([ch] * 3)), cv2.merge([v - ch] * 3))
+    return cv2.convertScaleAbs(cv2.max(o, 0)), cv2.inRange(cv2.merge([t, s, v]), (116, .12, 25), (142, 1.01, 256))
+def _lut(n):
+    """la formule calculée une fois pour les 16,7 millions de couleurs, gardée sur le disque : octets r, v, b, puis 255 si vert de rond"""
+    f = f'lut/{FILM[n]}.npy'
+    if not os.path.exists(f):
+        os.makedirs('lut', exist_ok=True); L = np.empty(1 << 24, np.uint32)
+        for b in range(0, 256, 32):
+            i = np.arange(b << 16, (b + 32) << 16, dtype=np.uint32).reshape(2048, 1024); o, m = _formule(np.ascontiguousarray(i.view(np.uint8).reshape(2048, 1024, 4)[..., :3]), n)
+            L[b << 16:(b + 32) << 16] = np.dstack([o, m]).reshape(-1, 4).copy().view(np.uint32).ravel()
+        g = f'{f}.{os.getpid()}.npy'; np.save(g, L); os.replace(g, f)
+    return np.load(f)
+def _tsv(p): return cv2.cvtColor(p.reshape(1, 1, 4)[..., :3].astype(np.float32), cv2.COLOR_RGB2HSV)[0, 0]
+def ronds(z, m):
     """les trois ronds rouge, jaune et vert d'une fenêtre gardent leurs couleurs : les cadres du rouge et du jaune"""
-    m = cv2.inRange(cv2.merge([t, s, v]), (116, .12, 25), (142, 1.01, 256)); L = []
+    L = []
     if not cv2.countNonZero(m): return L
     n, _, q, k = cv2.connectedComponentsWithStats(m)
     for i in range(1, n):
@@ -37,15 +53,17 @@ def ronds(t, s, v):
         for e in np.arange(1.3, 2.3, .05):
             xj, xr = int(round(cx - e * w)), int(round(cx - 2 * e * w))
             if xr < 1: break
-            if 34 < t[yy, xj] < 54 and s[yy, xj] > .1 and (t[yy, xr] < 14 or t[yy, xr] > 346) and s[yy, xr] > .08:
+            j, r = _tsv(z[yy, xj]), _tsv(z[yy, xr])
+            if 34 < j[0] < 54 and j[1] > .1 and (r[0] < 14 or r[0] > 346) and r[1] > .08:
                 g = int(w * .5) + 2; L.append((max(xr - g, 0), max(yy - g, 0), xj + g, yy + g)); break
     return L
 def recolore(a, n):
     """a : image rgba 8 bits prémultipliée ; rend la même, aux couleurs du film n"""
-    if n not in _T: _T[n] = table(FILM[n])
+    if n not in _T: _T[n] = _lut(n)
     x, y, w, h = cv2.boundingRect(a[..., 3])
     if not w: return a
-    z = a[y:y + h, x:x + w]; r = cv2.cvtColor(z, cv2.COLOR_RGBA2RGB).astype(np.float32); t, s, v = cv2.split(cv2.cvtColor(r, cv2.COLOR_RGB2HSV)); ch = v * s
-    p = cv2.remap(_T[n], t * (2048 / 360), np.zeros_like(t), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP); o = cv2.add(cv2.multiply(p, cv2.merge([ch] * 3)), cv2.merge([v - ch] * 3)); o = cv2.convertScaleAbs(cv2.max(o, 0)); o = cv2.min(o, cv2.cvtColor(z[..., 3], cv2.COLOR_GRAY2RGB))
-    for x0, y0, x1, y1 in ronds(t, s, v): o[y0:y1 + 1, x0:x1 + 1] = z[y0:y1 + 1, x0:x1 + 1, :3]
-    b = a.copy(); b[y:y + h, x:x + w, :3] = o; return b
+    z = np.ascontiguousarray(a[y:y + h, x:x + w]); u = z.view(np.uint32)[..., 0]
+    o = np.take(_T[n], u & 0xFFFFFF).view(np.uint8).reshape(h, w, 4); r, v, b, m = cv2.split(o); al = z[..., 3]
+    o = cv2.merge([cv2.min(r, al), cv2.min(v, al), cv2.min(b, al), al])
+    for x0, y0, x1, y1 in ronds(z, m): o[y0:y1 + 1, x0:x1 + 1] = z[y0:y1 + 1, x0:x1 + 1]
+    s = a.copy(); s[y:y + h, x:x + w] = o; return s
