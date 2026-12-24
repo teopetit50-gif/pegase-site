@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import EcranLogiciel from "@/components/ui/EcranLogiciel";
 import { PauseOuLecture } from "./icones";
 import { HERO, LIENS } from "./textes";
 import { mouvementReduit, useVisible } from "./useVisible";
@@ -51,13 +50,13 @@ export default function Heros() {
         </div>
         <div className="lg-fenetre lg-fenetre--heros" data-apparitions="bloc">
           {HERO.vues.map((v, i) => (
-            <EcranLogiciel
+            <Image
               key={v.src}
               src={v.src}
               alt={v.alt}
               width={2880}
               height={1800}
-              sizes="72vw"
+              sizes="(max-width: 767px) 92vw, 74vw"
               loading={i === 0 ? "eager" : "lazy"}
               fetchPriority={i === 0 ? "high" : "auto"}
               data-ouverte={i === vue || undefined}
@@ -83,7 +82,7 @@ export default function Heros() {
             <PauseOuLecture enPause={pause} />
           </button>
         </div>
-        {/* au téléphone, la mention inscrite dans la fenêtre est hors cadre */}
+        {/* au téléphone, la mention inscrite dans la fenêtre est trop petite */}
         <small className="lg-mention">{HERO.exemple}</small>
       </div>
     </section>

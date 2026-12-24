@@ -1,5 +1,4 @@
-/* Photographie les écrans de ecrans.html, un par un, à la densité 2 (3 pour
-   les versions téléphone, `data-densite`).
+/* Photographie les écrans de ecrans.html, un par un, à la densité 2.
 
      node outils/ecrans-erx/rendre.mjs [nom…]
 
@@ -61,7 +60,7 @@ try {
         const r = e.getBoundingClientRect();
         /* un contenu coupé par le bas de la fenêtre se signale */
         const coupes = [...e.querySelectorAll('.contenu')].filter(c => c.scrollHeight > c.clientHeight + 1 || c.scrollWidth > c.clientWidth + 1).map(c => (c.scrollHeight - c.clientHeight) + ' px');
-        return { l: Math.round(r.width), h: Math.round(r.height), t: e.hasAttribute('data-transparent'), d: +(e.dataset.densite || 2), coupes, cassees: imgs.filter(i => !i.naturalWidth).map(i => i.getAttribute('src')) };
+        return { l: Math.round(r.width), h: Math.round(r.height), t: e.hasAttribute('data-transparent'), coupes, cassees: imgs.filter(i => !i.naturalWidth).map(i => i.getAttribute('src')) };
       })()`);
     }
     if (!dim || dim.cassees.length) {
@@ -70,7 +69,7 @@ try {
       continue;
     }
     if (dim.coupes.length) console.warn("  contenu coupé :", dim.coupes.join(", "));
-    await s.envoyer("Emulation.setDeviceMetricsOverride", { width: dim.l, height: dim.h, deviceScaleFactor: dim.d, mobile: false });
+    await s.envoyer("Emulation.setDeviceMetricsOverride", { width: dim.l, height: dim.h, deviceScaleFactor: 2, mobile: false });
     await s.envoyer("Emulation.setDefaultBackgroundColorOverride", { color: dim.t ? { r: 0, g: 0, b: 0, a: 0 } : { r: 255, g: 255, b: 255, a: 1 } });
     await s.dormir(250);
     const c = await s.envoyer("Page.captureScreenshot", { format: "png", clip: { x: 0, y: 0, width: dim.l, height: dim.h, scale: 1 } });

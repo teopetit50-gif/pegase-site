@@ -59,7 +59,7 @@
   border-radius: 10px;
   box-shadow: 0 30px 80px rgba(15, 15, 25, 0.14);
 }
-.charte .erx-charte .erx-ch-heros .grp-heros-ecrans :is(img, picture) + img {
+.charte .erx-charte .erx-ch-heros .grp-heros-ecrans img + img {
   position: absolute;
   right: 0;
   bottom: 0;

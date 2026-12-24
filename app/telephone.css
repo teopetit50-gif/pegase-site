@@ -24,7 +24,8 @@
 
    Sommaire : 1 la barre · 2 le cadre · 3 les titres · 4 les boutons ·
    5 les rangées qui glissent · 6 l'accueil · 7 le pied · 8 page par page ·
-   9 les écrans du logiciel · 10 les petits textes des maquettes.
+   9 les écrans du logiciel · 10 les petits textes des maquettes ·
+   11 le doigt.
    ══════════════════════════════════════════════════════════════════════ */
 
 /* ── 1. La barre du haut : le bouton y reste (Header.tsx, SxNav.tsx) ───── */
@@ -337,27 +338,14 @@
   .m-page .m-selecteur { padding-bottom: 28px !important; }
   .m-page .ch-bloc > div:has(> .grid > .absolute.top-6) { padding: 32px 24px 44px !important; }
 
-  /* /offres, la page Logiciel, au dessin de vesence.com/platform (24/12).
-     Au téléphone elle avait sa marge (32 px), ses boutons (noirs, en pilule)
-     et les écrans de l'ordinateur à moitié taille. Elle suit la règle commune,
-     et chaque module montre son écran de téléphone : la fenêtre dépasse par
-     le bas, coupée entre deux lignes (`--coupe`, sur les 344 px de l'image).
-     Les cartes débordent de 16 px : leur texte tombe sur la marge de 24. */
+  /* /offres, la page Logiciel (24/12) : elle garde ses écrans et ses schémas,
+     réglés dans app/offres/logiciel.css. Ici, la règle commune seulement : la
+     marge, les boutons, les titres. Les cartes débordent de 16 px : leur texte
+     tombe sur la marge de 24. */
   .lg { --lg-marge: 24px !important; }
   .lg-btn { height: 46px !important; padding-inline: 20px !important; border-color: rgb(0 0 0 / 0.1) !important; border-radius: 10px !important; }
   .lg h3.lg-nom { font-size: 24px !important; }
   .lg-phrase { font-size: 26px !important; }
-  .lg-fenetre--heros { width: calc(100% - 48px) !important; height: auto !important; aspect-ratio: 344 / 656 !important; margin-left: 0 !important; border-radius: 14px !important; }
-  .lg-fenetre--heros img { inset: 0 auto auto 0 !important; width: 100% !important; height: auto !important; }
-  /* la troisième vue, plus courte, finit sur un fond gris : la fenêtre le prolonge */
-  .lg-fenetre--heros:has(picture:nth-child(3) > img[data-ouverte]) { background: rgb(247 247 245); }
-  .lg-module-scene { height: auto !important; }
-  .lg-module-scene .lg-fenetre { width: calc(100% - 30px) !important; height: auto !important; aspect-ratio: 344 / var(--coupe, 391); margin-inline: auto !important; border-radius: 10px 10px 0 0 !important; }
-  .lg-module-scene .lg-fenetre img { width: 100% !important; margin: 0 !important; }
-  .lg #stock { --coupe: 385; }
-  .lg :is(#banque, #comptabilite) { --coupe: 408; }
-  .lg #catalogue { --coupe: 411; }
-  .lg #documents { --coupe: 361; }
 
   /* « Réserver un appel » était noir, avec une lueur, sur trois pages d'agents */
   .group\/star-button {
@@ -510,35 +498,23 @@
   .p-accueil a[href="#etapes"].inline-flex { height: 46px; padding: 0 20px !important; border: 1px solid rgb(0 0 0 / 0.1); border-radius: 10px !important; background: #fff !important; color: #121212 !important; font-family: inherit !important; font-size: 15px !important; font-weight: 400 !important; text-transform: none !important; letter-spacing: normal !important; }
 
   /* ── 9. Les écrans du logiciel ────────────────────────────────────────
-     Sous 768 px, chaque écran prend sa version téléphone (voir
-     components/ui/EcranLogiciel.tsx). Ici, la place qu'on lui donne : toute
-     la largeur du texte, et sa hauteur entière. Une fiche seule porte 14 px
-     de vide pour son ombre : on les rattrape, la carte tombe sur la marge. */
-  .charte .erx-charte .erx-ch-heros .grp-heros-ecrans { height: auto !important; min-height: 0 !important; padding-bottom: 0 !important; }
-  /* le tableau de bord s'arrête après le résumé de l'IA, au ras du cadre */
-  .charte .erx-charte .erx-ch-heros .grp-heros-ecrans img {
-    position: static !important;
-    width: 100% !important;
-    aspect-ratio: 344 / 560 !important;
-    object-fit: cover;
-    object-position: top;
-    border-bottom: 0 !important;
-    border-radius: 14px 14px 0 0 !important;
-  }
-  .charte .erx-charte .erx-ch-heros .grp-heros-ecrans picture + img { display: none !important; }
-  .charte .erx-charte .erx-ch-ecran { padding: 16px !important; }
-  .charte .erx-charte .erx-ch-ecran img { width: 100% !important; height: auto !important; border-radius: 12px; }
-  .p-erx .grp-survol-visuel { align-items: flex-start !important; aspect-ratio: 1032 / 1590; margin-inline: -14px; }
-  .p-erx .grp-survol-visuel img { width: 100% !important; margin: 0 !important; }
+     Les mêmes qu'à l'ordinateur, entiers et réduits (Teo, 24/12 :
+     « exactement les mêmes, juste ils sont réduits », comme sur scale.com).
+     Ni recadrage, ni version à part. Ici, seulement la place qu'on leur
+     donne : la largeur du texte, sans les marges emboîtées qui les
+     ramenaient à 250 px. */
+  /* /erx : les deux écrans du haut, posés l'un sur l'autre comme à l'ordinateur */
+  .charte .erx-charte .erx-ch-heros-fond { padding: 16px 12px !important; }
+  .charte .erx-charte .erx-ch-heros .grp-heros-ecrans { height: auto !important; min-height: 0 !important; padding: 0 !important; aspect-ratio: 1034 / 610; }
+  .charte .erx-charte .erx-ch-ecran { min-height: 0 !important; padding: 12px !important; }
+  .p-erx .grp-survol-visuel { aspect-ratio: 1800 / 1590; }
+  .p-erx .grp-survol-visuel img { width: 100% !important; }
   .p-erx .grp-accordeon-items button { padding-inline: 0 !important; }
+  .charte .ag-scene { min-height: 0 !important; padding: 12px !important; }
+  .charte .ag-scene img { width: 100% !important; height: auto !important; aspect-ratio: auto !important; }
 
-  .p-garder .relative.h-\[400px\] { height: auto !important; aspect-ratio: 342 / 600; }
+  /* la carte de relance de /garder-ou-remplacer, réduite avec son cadre */
   .p-garder .aspect-square:has(> .absolute.inset-0.flex > [class*="max-w-[24rem]"]) { aspect-ratio: 342 / 384 !important; }
-  .p-garder .relative.h-\[400px\] > .bottom-0.left-8 { top: 24px !important; left: 20px !important; }
-
-  .charte .ag-scene { min-height: 0 !important; padding: 16px !important; }
-  .charte .ag-scene img { aspect-ratio: auto !important; }
-  .charte .ag-exemple img { width: calc(100% + 28px) !important; max-width: none !important; margin-inline: -14px; }
 
   /* ── 10. Les petits textes des maquettes ──────────────────────────────
      Une maquette réduite garde sa taille, mais rien ne s'y écrit sous 10 px.
@@ -574,8 +550,8 @@
      recouvrait le titre et le bouton */
   .p-mesure .sticky.bottom-5 { position: static !important; margin-top: 24px !important; }
 
-  /* ── Le doigt : un lien ou une question seuls gardent leur dessin, mais
-     répondent sur une quarantaine de pixels de haut ─────────────────── */
+  /* ── 11. Le doigt : un lien ou une question seuls gardent leur dessin, mais
+     répondent sur une quarantaine de pixels de haut ───────────────────── */
   :is(.ch-lien, .ft-link, .mg-lien, .o-link, .sx-navbar > a:not(.barre-appel), .grp-survol-entree > *,
     .p-erx a:not([class]), .p-garder a.group.mb-6, .p-mesure h3 > button, .p-mesure li.shrink-0 > button,
     th > a:not([class]), .sx p > a.inline-flex, a.mt-8.font-mono, footer .gap-4 > a.text-xs) { position: relative; }

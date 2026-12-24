@@ -2,7 +2,6 @@
    changer la page française ou outils/en/fr-en.json, puis relancer. */
 import Image from "next/image";
 import Link from "next/link";
-import EcranLogiciel from "@/components/ui/EcranLogiciel";
 import { Fleche } from "@/components/logiciel/icones";
 import Sommaire from "@/components/en/logiciel/Sommaire";
 import { LIENS, MODULES } from "@/components/en/logiciel/textes";
@@ -41,7 +40,7 @@ export default function Modules() {
                       <Image src="/offres/mer.webp" alt="" fill sizes="(max-width: 1023px) 100vw, 78vw" />
                     </div>
                     <div className="lg-fenetre">
-                      <EcranLogiciel src={ecran(m.id)} alt={m.alt} width={2880} height={1872} sizes="66vw" />
+                      <Image src={ecran(m.id)} alt={m.alt} width={2880} height={1872} sizes="(max-width: 767px) 85vw, 66vw" />
                     </div>
                   </div>
                 </div>

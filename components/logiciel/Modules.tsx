@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import EcranLogiciel from "@/components/ui/EcranLogiciel";
 import { Fleche } from "./icones";
 import Sommaire from "./Sommaire";
 import { LIENS, MODULES } from "./textes";
@@ -39,7 +38,7 @@ export default function Modules() {
                       <Image src="/offres/mer.webp" alt="" fill sizes="(max-width: 1023px) 100vw, 78vw" />
                     </div>
                     <div className="lg-fenetre">
-                      <EcranLogiciel src={ecran(m.id)} alt={m.alt} width={2880} height={1872} sizes="66vw" />
+                      <Image src={ecran(m.id)} alt={m.alt} width={2880} height={1872} sizes="(max-width: 767px) 85vw, 66vw" />
                     </div>
                   </div>
                 </div>
