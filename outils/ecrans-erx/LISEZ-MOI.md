@@ -66,7 +66,7 @@ logiciel vendu :
 
 ## Les versions téléphone (23/12/2026)
 
-Onze plans `<nom>-telephone` : les écrans ci-dessus, rangés pour 344 px de
+Dix-huit plans `<nom>-telephone` : les écrans ci-dessus, rangés pour 344 px de
 large et photographiés à la densité 3 (1 032 px). Le script de `ecrans.html`
 **recopie le contenu du grand écran** (`data-copie`) et `telephone.css` le
 range : une donnée se corrige une seule fois, dans le grand. Après une
@@ -75,6 +75,12 @@ correction, refaire les deux images. Aucun texte sous 12 px.
 Sur le site, `components/ui/EcranLogiciel.tsx` donne la version téléphone sous
 768 px et la grande au-dessus. Il connaît la **hauteur** de chaque image : si
 elle change au rendu, la reporter dans ce fichier.
+
+Les sept plans `logiciel-<module>-telephone` sont montrés coupés par le bas
+sur `/offres`. L'endroit de la coupe (`--coupe`, entre deux lignes du tableau)
+est dans `app/telephone.css` : à revoir si une ligne change de place. La boîte
+mail et le tableau de bord du haut de page reprennent `hero-boite-telephone`
+et `hero-tableau-de-bord-telephone`.
 
 **Aucune étiquette colorée** : un état (« Payée », « À valider », « En
 retard ») s'écrit en texte, noir ou gris, sans fond, sans point ni couleur.

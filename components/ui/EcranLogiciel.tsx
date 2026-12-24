@@ -13,31 +13,41 @@ import Image, { getImageProps, type ImageProps } from "next/image";
    En haut de page, passer `loading="eager"` et `fetchPriority="high"` :
    `preload` ferait charger les deux (documentation de getImageProps). */
 
-/** L'écran large → le nom et la hauteur de sa version téléphone (1 032 px
- *  de large). Une hauteur qui change dans l'atelier se change ici. */
-const TELEPHONE: Record<string, [nom: string, hauteur: number]> = {
-  "/erx/ecrans/enonce-logiciel.webp": ["enonce-logiciel", 1893],
-  "/erx/ecrans/garantie-automatisation.webp": ["garantie-automatisation", 1293],
-  "/erx/ecrans/garantie-donnees.webp": ["garantie-donnees", 1515],
-  "/erx/ecrans/garantie-pourquoi.webp": ["garantie-pourquoi", 1755],
-  "/erx/ecrans/garantie-validation.webp": ["garantie-validation", 1698],
-  "/erx/ecrans/hero-boite.webp": ["hero-boite", 1848],
-  "/erx/ecrans/hero-tableau-de-bord.webp": ["hero-tableau-de-bord", 2217],
-  "/erx/ecrans/survol-documents.webp": ["survol-documents", 1377],
-  "/erx/ecrans/survol-piece.webp": ["survol-piece", 1590],
-  "/erx/ecrans/survol-question.webp": ["survol-question", 1533],
-  "/erx/ecrans/survol-relance.webp": ["survol-relance", 1554],
-  "/produit/tableau-de-bord.webp": ["hero-tableau-de-bord", 2217],
+/** L'écran large → la hauteur de sa version téléphone (1 032 px de large),
+ *  rangée à côté sous le même nom ; ou bien [un autre écran, sa hauteur].
+ *  Une hauteur qui change dans l'atelier se change ici. */
+const TELEPHONE: Record<string, number | [chemin: string, hauteur: number]> = {
+  "/erx/ecrans/enonce-logiciel": 1893,
+  "/erx/ecrans/garantie-automatisation": 1293,
+  "/erx/ecrans/garantie-donnees": 1515,
+  "/erx/ecrans/garantie-pourquoi": 1755,
+  "/erx/ecrans/garantie-validation": 1698,
+  "/erx/ecrans/hero-boite": 1848,
+  "/erx/ecrans/hero-tableau-de-bord": 2217,
+  "/erx/ecrans/survol-documents": 1377,
+  "/erx/ecrans/survol-piece": 1590,
+  "/erx/ecrans/survol-question": 1533,
+  "/erx/ecrans/survol-relance": 1554,
+  "/offres/ecrans/achats": 1656,
+  "/offres/ecrans/agents": 2100,
+  "/offres/ecrans/banque": 2091,
+  "/offres/ecrans/boite-mail": ["/erx/ecrans/hero-boite", 1848],
+  "/offres/ecrans/comptabilite": 2091,
+  "/offres/ecrans/documents": 1971,
+  "/offres/ecrans/stock": 2022,
+  "/offres/ecrans/ventes": 1656,
+  "/produit/tableau-de-bord": ["/erx/ecrans/hero-tableau-de-bord", 2217],
 };
 
 export default function EcranLogiciel({ alt, ...large }: ImageProps) {
-  const telephone = typeof large.src === "string" ? TELEPHONE[large.src] : undefined;
+  const ecran = typeof large.src === "string" ? large.src.replace(/\.webp$/, "") : "";
+  const telephone = TELEPHONE[ecran];
   if (!telephone) return <Image alt={alt} {...large} />;
-  const [nom, hauteur] = telephone;
+  const [chemin, hauteur] = typeof telephone === "number" ? [ecran, telephone] : telephone;
   const { props } = getImageProps({ alt, ...large });
   const {
     props: { srcSet, sizes },
-  } = getImageProps({ alt, src: `/erx/ecrans/${nom}-telephone.webp`, width: 1032, height: hauteur, sizes: "92vw" });
+  } = getImageProps({ alt, src: `${chemin}-telephone.webp`, width: 1032, height: hauteur, sizes: "92vw" });
   return (
     <picture style={{ display: "contents" }}>
       <source media="(max-width: 767px)" srcSet={srcSet} sizes={sizes} width={1032} height={hauteur} style={{ display: "none" }} />

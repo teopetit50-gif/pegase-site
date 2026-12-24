@@ -67,7 +67,7 @@
     .fo-reflexe-pas li, .fo-programme, .fo-etapes-corps, .fo-etapes-but, .fo-lecons-tete,
     .cy-connexion, .cy-couches-texte button, .cy-ecrit li,
     .ct-ecrire, .ct-directement-tete, .ct-voie, .vc-temps, .vc-rangee,
-    .it-cellule, .it-fiche, .of-cellule, .of-duo__texte, .of-scinde__texte, .of-rangee__tete, .of-citation__texte,
+    .it-cellule, .it-fiche,
     .rdv-corps-form, .sm-cellule, .sm-outils, .sm-citation__texte, .sm-regle__texte,
     .tf-prix-col, .tf-tier > *, .tf-cote) { padding-inline: 24px !important; }
 
@@ -84,7 +84,7 @@
      « Réserver un appel » a le dessin du bouton blanc de la charte (Teo,
      25/11 : « le bouton gris, mets-le comme le blanc, partout »), et il
      vient après le texte qui le présente, jamais avant. */
-  a[href*="/reserver-un-audit"]:is(.ch-btn, .vd-cta, .o-btn, .scb-tout, .grp-mini,
+  a[href*="/reserver-un-audit"]:is(.ch-btn, .lg-btn, .vd-cta, .o-btn, .scb-tout, .grp-mini,
     .inline-flex.justify-center, .inline-flex.uppercase, .inline-block.text-center):not(.v2 *, header *, footer *, nav *) {
     display: inline-flex !important;
     align-items: center !important;
@@ -123,8 +123,7 @@
     .p-mesure .grid.max-w-5xl.gap-4,
     .m-page .grid:has(> .m21-carte),
     .ia-signaux > ul, .ia-pile, .fo-raisons, .tf-roues, .cap-grille, .ed-liste,
-    .charte .ch-grille:has(> .ch-carte),
-    .p-offres .grid.xl\:grid-cols-4
+    .charte .ch-grille:has(> .ch-carte)
   ) {
     display: flex !important;
     flex-direction: row !important;
@@ -248,7 +247,7 @@
      ressortent, pour courir d'un bord à l'autre de l'écran. */
   :is(
     .p-garder #point-de-depart .grid.gap-10, .p-garder #situations .grid.gap-6, .p-garder #outils .grid.gap-10,
-    .p-mesure .grid.max-w-5xl.gap-4, .ia-signaux > ul, .ia-pile, .p-offres .grid.xl\:grid-cols-4,
+    .p-mesure .grid.max-w-5xl.gap-4, .ia-signaux > ul, .ia-pile,
     .tf-roues, .cap-grille, .ed-liste
   ) { margin-inline: -24px !important; padding-top: 0 !important; }
   .scb-wrap { padding-inline: 24px !important; }
@@ -310,48 +309,25 @@
   .m-page .m-selecteur { padding-bottom: 28px !important; }
   .m-page .ch-bloc > div:has(> .grid > .absolute.top-6) { padding: 32px 24px 44px !important; }
 
-  /* /offres : le schéma des agents. Dessiné pour 1 408 px
-     puis réduit au quart, son texte tombait à 3 px. Il se lit maintenant de haut
-     en bas : l'entrée, les quatre étapes dans le cadre de la boucle, la sortie,
-     et le retour en pointillés qui remonte vers la boucle. */
-  .smd-ajuste { height: auto !important; overflow: visible !important; }
-  .smd-ajuste .smd-ajuste__in { width: auto !important; transform: none !important; }
-  .ofd-cy { flex-direction: column !important; align-items: stretch !important; padding: 0 !important; }
-  :is(.ofd-cy-entree, .ofd-cy-sortie-haut) { flex-direction: column !important; align-items: stretch !important; width: auto !important; }
-  .ofd-cy-carte { width: 100% !important; min-height: 0 !important; padding: 13px 16px !important; }
-  .ofd-cy-texte { margin-top: 4px !important; font-size: 13px !important; }
-  .ofd-cy-sous { display: inline !important; }
-  .ofd-cy-fleche { align-self: center; width: 1px !important; height: 22px !important; }
-  .ofd-cy-fleche::after { inset: auto auto 0 50% !important; transform: translateX(-50%) rotate(135deg) !important; }
-  .ofd-cy-boucle { display: flex !important; flex-direction: column; gap: 20px !important; width: auto !important; padding: 12px; }
-  .ofd-cy-anneau { inset: 0 !important; border-radius: 16px !important; }
-  .ofd-cy-axe { display: none !important; }
-  .ofd-cy-case--gauche { order: 1; }
-  .ofd-cy-case--haut { order: 2; }
-  .ofd-cy-case--droite { order: 3; }
-  .ofd-cy-case--bas { order: 4; }
-  .ofd-cy-case::after { content: ""; position: absolute; inset: auto auto -12px 50% !important; width: 6px; height: 6px; border-top: 1px solid rgb(0 0 0 / 0.45); border-right: 1px solid rgb(0 0 0 / 0.45); transform: translateX(-50%) rotate(135deg) !important; }
-  .ofd-cy-case--bas::after { display: none; }
-  .ofd-cy-sortie { width: auto !important; height: auto !important; padding: 0 24px 0 12px; }
-  :is(.ofd-cy-sortie-haut, .ofd-cy-sortie-bas) { position: static !important; height: auto !important; }
-  .ofd-cy-descente { position: relative !important; inset: auto !important; width: 0 !important; height: 22px !important; margin-inline: auto; }
-  .ofd-cy-retour {
-    inset: 0 11px 22px auto !important;
-    width: 13px !important;
-    height: auto !important;
-    border: 1px dashed rgb(0 0 0 / 0.22) !important;
-    border-width: 0 1px 1px 0 !important;
-    border-radius: 0 0 12px 0;
-  }
-  .ofd-cy-retour::after { inset: 0 -4px auto auto !important; transform: rotate(-45deg) !important; }
-
-  /* /offres : la fin de page gardait la hauteur d'un écran d'ordinateur */
-  .p-offres section.min-h-dvh { min-height: 0 !important; }
-  .p-offres section.min-h-dvh .min-h-\[874px\] { min-height: 0 !important; padding: 0 24px 300px !important; }
-  .p-offres section.min-h-dvh .mx-\[16px\] { margin-inline: 0 !important; }
-  .p-offres section.min-h-dvh .h-\[874px\] { height: 640px !important; }
-  /* l'étiquette sous la citation ne touche plus la phrase du dessus */
-  .p-offres p + .ch-pastille { margin-top: 20px !important; }
+  /* /offres, la page Logiciel, au dessin de vesence.com/platform (24/12).
+     Au téléphone elle avait sa marge (32 px), ses boutons (noirs, en pilule)
+     et les écrans de l'ordinateur à moitié taille. Elle suit la règle commune,
+     et chaque module montre son écran de téléphone : la fenêtre dépasse par
+     le bas, coupée entre deux lignes (`--coupe`, sur les 344 px de l'image).
+     Les cartes débordent de 16 px : leur texte tombe sur la marge de 24. */
+  .lg { --lg-marge: 24px !important; }
+  .lg-btn { height: 46px !important; padding-inline: 20px !important; border-color: rgb(0 0 0 / 0.1) !important; border-radius: 10px !important; }
+  .lg h3.lg-nom { font-size: 24px !important; }
+  .lg-phrase { font-size: 26px !important; }
+  .lg-fenetre--heros { width: calc(100% - 48px) !important; height: auto !important; aspect-ratio: 344 / 616 !important; margin-left: 0 !important; border-radius: 14px !important; }
+  .lg-fenetre--heros img { inset: 0 auto auto 0 !important; width: 100% !important; height: auto !important; }
+  .lg-module-scene { height: auto !important; }
+  .lg-module-scene .lg-fenetre { width: calc(100% - 30px) !important; height: auto !important; aspect-ratio: 344 / var(--coupe, 391); margin-inline: auto !important; border-radius: 10px 10px 0 0 !important; }
+  .lg-module-scene .lg-fenetre img { width: 100% !important; margin: 0 !important; }
+  .lg #stock { --coupe: 385; }
+  .lg :is(#banque, #comptabilite) { --coupe: 408; }
+  .lg #catalogue { --coupe: 411; }
+  .lg #documents { --coupe: 361; }
 
   /* « Réserver un appel » était noir, avec une lueur, sur trois pages d'agents */
   .group\/star-button {
