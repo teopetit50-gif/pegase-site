@@ -54,3 +54,18 @@ Teo a refusé l'image d'un gros interrupteur. L'accès de Hugo se ferme par un m
 ## Phrases enlevées depuis la version 3
 
 « Les autres restent ouverts. » (le message d'Omega le dit) ; « Votre comptable se connecte. » en haut le matin (elle se tape dans le champ). Gardées pour un autre film : « Vos données sont chiffrées. » et « À Paris. »
+
+## Version en hauteur (1080 × 1920)
+
+Composition `PasseV`, dossier `kit/src/videos/passe-v/`. Mêmes phrases, mêmes instants (`Q` vient de `passe/Passe.tsx`), mêmes trajets, recomposés dans la grille du paragraphe 10 de `REGLES.md`.
+
+- **Carte de connexion** : 624 × 680, seule à l'écran. L'en-tête reste en haut, le champ au milieu, le bouton en bas.
+- **Essais refusés** : trois lignes pleine largeur sous les cases, empilées une à une.
+- **Le code de Maya** : deux rangs de trois grandes cases.
+- **La liste des accès** : une colonne à gauche pour le rond d'Omega. Elle se serre en haut quand le message arrive dessous.
+- **Hugo en grand** : le nom, puis « Ouvert » ou « Coupé » sur la ligne du dessous. Au retour, la réponse d'Omega arrive seule sous la liste.
+- **La fenêtre** : version téléphone de l'accueil. Au lieu du recul de caméra, la page défile jusqu'à l'activité et suit les lignes qui arrivent ; le haut de la fenêtre reste en place. Deux cartes « À venir » remplacent le devis.
+- **Pas de téléphone dessiné** : le film ne dit pas par où le code arrive.
+
+Contrôle : `outils/repos-10-passe-v.json` avec `outils/repos.py`. Dans `outils/rythme.py`, le cadre occupé et la distance aux bords sont réglés pour le format large ; en hauteur, `SilenceV` les dépasse aussi.
+Bruitages : les instants de `outils/son-10-passe.json` restent bons. À ajouter si on veut : un pop léger à 891 (seconde carte « À venir ») et un souffle léger à 949 (la page suit les lignes).

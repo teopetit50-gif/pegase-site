@@ -1,3 +1,4 @@
+import { Decor } from "../../kit/Decor";
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { Morceau, Vue } from "../../kit/omega";
@@ -199,4 +200,4 @@ const Corps: React.FC = () => { useT(); return <>
   <PlanI de={0} a={Q.appel}><Cadre><Liste /><Voleur /><ChezMaya /><Matin /><Ouverte /><Phrases /></Cadre></PlanI>
   <Horloge i={(t) => t - Q.appel + 1490}><AbsoluteFill style={{ transform: `scale(${TAILLE})` }}><Appel /></AbsoluteFill></Horloge>
 </>; };
-export const Passe: React.FC = () => <Clair.Provider value={true}><Depart.Provider value={-RETARD}><AbsoluteFill style={{ background: "#fff" }}><Corps /></AbsoluteFill></Depart.Provider></Clair.Provider>;
+export const Passe: React.FC = () => <Clair.Provider value={true}><Depart.Provider value={-RETARD}><AbsoluteFill><Decor /><Corps /></AbsoluteFill></Depart.Provider></Clair.Provider>;
