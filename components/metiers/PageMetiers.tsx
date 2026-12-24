@@ -14,6 +14,7 @@
    23/12/2026 : /metiers présente les trois métiers ; chaque métier a sa
    page, avec son grand titre et ses questions (raison dans textes.ts).
    ══════════════════════════════════════════════════════════════════════ */
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { BellRing, Sparkles, Wrench, Building, Building2, Calculator, CreditCard, DatabaseBackup, FileText, FolderOpen, Factory, HandCoins, HardHat, History, Inbox, Landmark, LineChart, Mic, Package, Store, Truck, Users } from "lucide-react";
 import PageShell from "@/components/PageShell";
@@ -172,12 +173,13 @@ function Socle() {
 /* ── 4 bis · Les mêmes modules, en une liste : ce qu'une page de métier en dit ── */
 function SocleCourt() {
   const c = COMMUN.court;
+  const { cases } = COMMUN.socle;
   return (
     <Section>
       <EnTeteSection pastille={c.sourcil} titre={c.titre} suite={c.suite} />
       <div className="ch-contenu">
-        <ul className="m-modules">
-          {COMMUN.socle.cases.map((k) => (
+        <ul className="m-modules" style={{ "--rangs-2": Math.ceil(cases.length / 2), "--rangs-4": Math.ceil(cases.length / 4) } as CSSProperties}>
+          {cases.map((k) => (
             <li key={k.nom}>{k.nom}</li>
           ))}
         </ul>
