@@ -20,14 +20,14 @@ def vers(im, cl, m): # im va vers la couleur cl selon le masque m
     m3 = cv2.cvtColor(m if m.shape == (H, W) else plein(m), cv2.COLOR_GRAY2RGB); return cv2.add(cv2.multiply(im, 1 - m3), cv2.multiply(m3, (*map(float, cl), 0)))
 def epure(im, kl, kc, flou, haut=0., vert=(-.05, 0, .30), blanc=(254, 254, 254)):
     """en clair : on garde kl de l'écart de lumière au blanc et kc de la couleur ; flou doux (sigma en pixels) ; plus blanc en haut, derrière la phrase"""
-    im = cv2.resize(im, (480, 270), interpolation=cv2.INTER_AREA); l = np.array([[.2126, .7152, .0722]]).repeat(3, 0); im = cv2.transform(im, np.hstack([np.eye(3) * kc + (kl - kc) * l, np.array(blanc, float)[:, None] * (1 - kl)]).astype(F))
+    q = 4 if flou > 9 else 2; im = cv2.resize(im, (W // q, H // q), interpolation=cv2.INTER_AREA); l = np.array([[.2126, .7152, .0722]]).repeat(3, 0); im = cv2.transform(im, np.hstack([np.eye(3) * kc + (kl - kc) * l, np.array(blanc, float)[:, None] * (1 - kl)]).astype(F))
     v = np.maximum(im[..., 1] - im[..., 2], 0); im = im + v[..., None] * np.array(vert, F) # la prairie : vert d'eau, jamais kaki
-    if haut: im = im + (np.array(blanc, F) - im) * (haut * np.exp(-((Y4 - 190) / 330) ** 2))[..., None].astype(F)
-    return np.minimum(grand(cv2.GaussianBlur(im, (0, 0), flou / 4)), 255)
+    if haut: im = im + (np.array(blanc, F) - im) * (haut * np.exp(-((np.arange(H // q, dtype=F)[:, None, None] * q - 190) / 330) ** 2)).astype(F)
+    return np.minimum(grand(cv2.GaussianBlur(im, (0, 0), flou / q)), 255)
 PRE = (-.12, .30, .55)
 def derive(t): return 92 * math.sin(t / 200 + .4), 1.15 + .02 * math.sin(t / 240)
 def monde(t, y, fl):
-    fl = .72 + .28 * min(max(fl, 0), 1)
+    fl = .10 + .34 * min(max(fl, 0), 1)
     x, s = derive(t); b = min(max(fl, 0), 1) * 2; y = min(max(y, 0), 2790); N = ['monde.jpg', 'monde-f1.jpg', 'monde-f2.jpg']
     def un(n): im = img(n); e = im.shape[1] / 1920; return warp(im, s / e, 960 - 960 * s + x, 540 - (540 + y) * s)
     i = min(int(b), 1); r = b - i
@@ -62,11 +62,11 @@ def v(y, fl=0., oy=1100, tasse=0, h=None): d = dict(y=y, fl=fl, oy=oy, tasse=tas
 # ── 2. REMPLACER OU GARDER : on part de la prairie, on monte au ciel, on revient à la même prairie. ──
 P2 = [(0, '', v(2010)), (64, 'va', v(2150, .6)), (130, 'va', v(1130, .25), 26), (184, 'va', v(2010, .12), 26), (248, 'va', v(2150, .5)), (296, 'tache', v(180, .15)), (362, 'leve', v(2790, .55)), (446, 'tache', v(420, .7)), (527, 'va', v(1130, .75), 24), (605, 'va', v(2150, .7), 26),
       (737, 'leve', v(2790, .5)), (839, 'va', v(2010, .3), 26), (899, 'tache', v(1130, .3)), (977, 'va', v(2010, .1), 26), (1031, 'va', v(1130, 0), 26), (1170, 'va', v(1000, 0), 30)]
-def f2(t): return epure(suite(P2, t), .17, .27, 18, .30, PRE)
+def f2(t): return epure(suite(P2, t), .22, .33, 4, .30, PRE)
 # ── 5. RACONTEZ VOTRE JOURNÉE : une journée passe, du matin au soir, puis le matin suivant, la tasse est posée. ──
 P5 = [(0, '', v(1330, .1, 120, h=0.)), (88, 'va', v(1130, .2, 210, h=.45), 26), (188, 'va', v(20, .3, 1100, h=1.), 28), (248, 'tache', v(2330, .7, h=1.)), (316, 'va', v(2600, .8, h=1.), 24), (356, 'va', v(2300, .7, h=1.25), 24), (458, 'va', v(1130, .5, h=1.6), 26), (506, 'leve', v(2790, .6, h=1.4)),
       (614, 'tache', v(1130, .4, h=.1)), (670, 'va', v(1330, .15, 120, 1, h=.35), 28), (740, 'va', v(1180, .3, 1100, h=.8), 26), (788, 'glisse', v(2420, .8, h=1.)), (868, 'tache', v(1330, 0, 120, 1, h=1.75))]
-def f5(t): return epure(suite(P5, t), .16, .30, 18, .20, PRE)
+def f5(t): return epure(suite(P5, t), .21, .33, 4, .22, PRE)
 # ── 8. L'ENTREPRISE GRANDIT : la caméra recule à chaque étape ; on voit de plus en plus grand. ──
 S8 = [(0, 2.25), (43, 2.05), (103, 1.98), (178, 1.9), (238, 1.82), (298, 1.72), (373, 1.5), (433, 1.44), (508, 1.33), (565, 1.27), (628, 1.21), (745, 1.08), (805, 1.03), (898, .92), (1033, .86, 40)]
 FL8 = [(0, .0), (43, 1.), (238, .1), (298, 1.), (373, .1), (433, 1.), (898, 0.)]
@@ -92,5 +92,5 @@ def f4(t):
     k = .93; b = warp(img('sol4', _rgba(SOL, 8)), k, 960 - 1215 * k + (cx - 250) * -.35 + 20 * math.sin(t / 160), yh - 600 * k, cv2.BORDER_CONSTANT); b = cv2.multiply(b, (*map(float, te), 1)); return epure(sur(im, b, yh - 160), .19, .33, 18, .22)
 # ── 7. DEMANDEZ : lundi, au ras de la prairie ; chaque jour qui passe, le ciel défile ; avec Omega on revient à lundi, et on y reste. ──
 P7 = [(0, '', v(1650, .0)), (86, 'va', v(1600, .2)), (148, 'va', v(1120, .25), 24), (210, 'va', v(560, .3), 24), (276, 'va', v(30, .2), 24), (334, 'va', v(1650, .1), 34), (410, 'va', v(1730, 0)), (448, 'va', v(1600, .5)), (520, 'va', v(1680, .6)), (584, 'va', v(1560, .6)), (658, 'va', v(1700, .1)), (710, 'va', v(1640, .25)), (768, 'va', v(1730, .5)), (874, 'va', v(1600, .3)), (916, 'va', v(1700, .55)), (1022, 'va', v(1650, .1)), (1072, 'va', v(1620, 0)), (1120, 'va', v(1500, 0), 30)]
-def f7(t): return epure(suite(P7, t), .17, .27, 18, .35, PRE)
+def f7(t): return epure(suite(P7, t), .22, .33, 4, .35, PRE)
 FONDS = {2: f2, 4: f4, 5: f5, 7: f7, 8: f8}

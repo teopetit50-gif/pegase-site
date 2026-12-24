@@ -6,16 +6,16 @@ Version claire, titres noirs dans les dix films. Elle garde les formes et les mo
 
 | Film | Fond | Ce qu'il raconte |
 |---|---|---|
-| 1 | dégradé « Waves », pêche puis bleu gris puis or pâle | l'heure affichée : le soir, la nuit, le matin |
+| 1 | dégradé « Waves », bleu ardoise la nuit, bleu ciel le matin | l'heure affichée : le soir, la nuit, le matin |
 | 2 | prairie et ciel de la vidéo d'accueil | on part de la prairie, on monte, on revient au même endroit |
-| 3 | rubans « Mint Chrome Ribbons » | une couleur par personne, toutes ensemble quand l'équipe est prête |
+| 3 | rubans « Mint Chrome Ribbons » | argent, puis un bleu par personne, le plus vif quand l'équipe est prête |
 | 4 | ciel du soir et collines de la vidéo Formation | août en fleurs, novembre vide, puis les fleurs reviennent |
 | 5 | ciel, prairie et butte au fauteuil de la vidéo d'accueil | une journée, du matin au soir |
-| 6 | nappes « Volcanic Shore » et « Northern Sea » | la fausse facture d'un côté, la vraie de l'autre |
+| 6 | nappes « Volcanic Shore » et « Northern Sea » | gris du côté de la fausse facture, bleu du côté de la vraie |
 | 7 | ciel de la vidéo d'accueil | chaque jour qui passe, on monte ; avec Omega on reste à lundi |
 | 8 | collines et ciel violet de la vidéo Formation | la caméra recule quand l'entreprise grandit |
 | 9 | nappes « Kelp Forest Layers » | le niveau monte quand Omega travaille, s'arrête quand il attend |
-| 10 | bandes « Northern Sea », puis aube rosée | la lumière se ferme à chaque essai, s'ouvre quand elle entre |
+| 10 | bandes « Northern Sea », grises, puis bleu clair | la lumière se ferme à chaque essai, s'ouvre quand elle entre |
 
 1. `nu.mjs` rend le film sur transparent, par morceaux de 210 images (`inputProps {nu: true}`, lu par `Decor.tsx`).
 2. `fonds.py` (dégradés) et `paysages.py` (paysages) : `FONDS[film](t)` donne le fond à l'instant t, en images à 30 par seconde.
