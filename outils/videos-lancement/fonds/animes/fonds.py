@@ -1,7 +1,7 @@
 """Un fond animé par film. FONDS[n](t) → image 1920×1080 RGB (flottants) ; t en images à 30 par seconde.
 Films 1, 3, 6, 9, 10 : dégradés de la famille 21st.dev choisie par Teo (Waves, Mint Chrome Ribbons, Volcanic Shore, Kelp Forest Layers, Northern Sea), redessinés et animés.
 Films 2, 5, 7 : le monde de la vidéo d'accueil. Films 4, 8 : les fonds de la vidéo Formation. Voir paysages.py.
-Les sombres sont relevés : jamais de noir. La partie sombre est derrière les phrases, qui sont blanches."""
+Tout est clair : du blanc nacré et une seule lueur de couleur, douce (Teo : « plus épuré, plus blanc, plus Apple »). Les titres sont noirs."""
 import numpy as np, cv2, math
 cv2.setNumThreads(1)
 W, H = 1920, 1080; F = np.float32
@@ -11,7 +11,7 @@ X1 = (np.arange(W, dtype=F) + .5)[None]; Y1 = (np.arange(H, dtype=F) + .5)[:, No
 _g = np.random.default_rng(7); GRAIN = cv2.GaussianBlur(_g.normal(0, 1, (H, W)).astype(F), (0, 0), .55); GRAIN = (GRAIN / GRAIN.std())[..., None].repeat(3, 2); FIN = _g.normal(0, .8, (H, W, 1)).astype(F).repeat(3, 2)
 def c(h): return np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)], F)
 def grand(a): return cv2.resize(a, (W, H), interpolation=cv2.INTER_CUBIC if a.shape[0] < 400 else cv2.INTER_LINEAR)
-GR = {1: 3.2, 3: 2.2, 6: 2.6, 9: 2.4, 10: 2.4}
+GR = {1: 1.1, 3: 1., 6: 1.1, 9: 1.1, 10: 1.}
 def fini(a, n=0): return cv2.convertScaleAbs(np.maximum(a + (GRAIN * GR[n] if n in GR else FIN), 0))
 def doux(x, a=0., b=1.): x = np.clip((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x)
 def mel(a, b, m): return a + (b - a) * (m[..., None] if getattr(m, 'ndim', 0) else m)
@@ -48,20 +48,20 @@ N1, N2, RET, PAS1 = 215, 659, 313, 786
 def heure(t):
     cran = lambda de: G(de + (t - de) * 2, de); nuit = lambda de: sum(cran(de + k * 4.3) for k in range(8))
     return 18 + sum(cran(d) for d in (3, 11.5, 20, 28.5)) + nuit(N1) - 8 * G(t, RET) + nuit(N2) + cran(PAS1 + 8) + cran(PAS1 + 20) + 14 * G(958 + (t - 958) * .8, 958) + 8 * D(t, 1066, 96)
-_soir, _brune, _nuit, _aube, _jour = pal('#4a1f1a #8d3827 #c4543a #f19934 #ffe6bd'), pal('#22313b #35424c #6e4038 #c4543a #f0a45c'), pal('#1f323d #2b4652 #41616d #6e8c96 #bfd3d2'), pal('#33404b #7a4338 #cb5c33 #f5a640 #ffe8c0'), pal('#3e5a68 #5f7f8c #d08a50 #f8c06c #fff1d2')
+_soir, _brune, _nuit, _aube, _jour = pal('#fdfcfb #fdf7f2 #fdeade #fcd6c0 #f9bfa3'), pal('#fbfcfd #f3f5f8 #e6eaf0 #eddcdb #f3c4b0'), pal('#f8fafb #ebf1f4 #d7e4ea #bcd2dc #a3c1ce'), pal('#fcfcfc #f7f3f2 #fbe5d8 #fcd2ae #fbbf8c'), pal('#fefdfb #fdf8ee #fdeed0 #fce0ac #fbd08a')
 _HP = [(18, _soir, .02), (20, _soir, -.04), (22, _brune, -.10), (24, _nuit, -.10), (28.5, _nuit, -.04), (30, _aube, -.02), (32, _jour, -.02), (38, _jour, 0.), (42, _soir, 0.), (44, _soir, -.04), (46, _brune, -.10), (48, _nuit, -.08), (51.5, _nuit, -.04), (54, _aube, -.06)]
 def f1(t):
     q = heure(t); i = min(sum(q >= h[0] for h in _HP) - 1, len(_HP) - 2); a, b = _HP[i], _HP[i + 1]; m = min(max((q - a[0]) / (b[0] - a[0]), 0), 1); m = m * m * (3 - 2 * m); P, dy = a[1] + (b[1] - a[1]) * m, a[2] + (b[2] - a[2]) * m
     s = t / 30 + q * .55; px, py = (U - .5) * 1.78 * 1.15, (V - .5) * 1.15
-    y = V + np.sin(U * 5.4 + s * .8) * .07 + (fbm(px * 2 + s * .1 + 4, py * 2 + s * .07) - .5) * .42 + dy; return grand(ombre(teinte(lut(P), (y - .02) / 1.02), .16))
+    y = V + np.sin(U * 5.4 + s * .8) * .07 + (fbm(px * 2 + s * .1 + 4, py * 2 + s * .07) - .5) * .42 + dy; return grand(cv2.GaussianBlur(teinte(lut(P), (y - .02) / 1.02), (0, 0), 7))
 
 # ── 3. LES ÉQUIPES : « Mint Chrome Ribbons ». Un ruban de couleur par personne, tous ensemble quand ils sont prêts. ──
-P3 = dict(log=pal('#2c363d #3d4a53 #6d7c87 #a6b5c0 #dfe8ec'), remi=pal('#222c32 #34434c #62747f #9ce0ce #e2fcf0'), alice=pal('#34202a #6e2d38 #b34a45 #f08f72 #ffdcc4'), paul=pal('#33261c #6e4a26 #9c6327 #e0a042 #ffe6b8'), tous=pal('#26343b #3f6a68 #ab4d3e #e48c42 #ffe2b4'), fin=pal('#222c32 #34434c #62747f #9ce0ce #e2fcf0'))
+P3 = dict(log=pal('#eceff2 #f8f9fa #dde3e8 #f1f4f6 #ffffff'), remi=pal('#e9f1f0 #f9fbfb #d3e6e1 #c6ecdf #f8fffc'), alice=pal('#f6ecea #fdfaf9 #f7dbd4 #f9cbbe #fff8f4'), paul=pal('#f6f0e4 #fdfbf6 #f6e5c5 #f8d9a6 #fffaf0'), tous=pal('#e2f1ec #fbfdfc #f8dcd0 #fbd5ae #fffbf3'))
 E3 = [(0, 'log'), (76, 'remi'), (662, 'alice'), (758, 'paul'), (852, 'tous'), (1010, 'remi'), (1076, 'tous')]
 def f3(t):
     P = cles(t, [(d, P3[n]) for d, n in E3]); s = t / 240 + .33 * sum(G(t, d, 32) for d, _ in E3[1:]) + .10 * sum(G(t, d, 28) for d in (184, 256, 392, 450, 544, 588, 700, 800, 920, 968))
     z = V * 1.55 + U * .35 + s; tri = np.arcsin(.93 * np.sin(2 * math.pi * (z + .10 * np.sin(2 * math.pi * z)))) / 1.2; w = .03 * np.sin(2 * math.pi * (U * .8 - s * .5))
-    g = U * .80 + V * .34 + .155 * tri + w - .07 + .03 * math.sin(t / 130); return grand(ombre(cv2.GaussianBlur(teinte(lut(P, [0, .26, .52, .78, 1]), g), (0, 0), 5), .20))
+    g = U * .80 + V * .34 + .155 * tri + w - .07 + .03 * math.sin(t / 130); return grand(cv2.GaussianBlur(teinte(lut(P, [0, .26, .52, .78, 1]), g), (0, 0), 11))
 
 # ── 6. LE FAUX RIB : « Volcanic Shore » du côté de la fausse, « Northern Sea » du côté de la vraie. ──
 _A = np.array([0, .14, .28, .42, .56, 1]); _O = np.array([.92, .77648, .46, .14352, 0, 0])
@@ -73,9 +73,9 @@ def nappes(fond, L, ry=.508, rx=1.5):
 E6 = [(0, (0, 0)), (150, (30, 90)), (250, (-1500, 90)), (380, (60, 0)), (522, (0, 0)), (610, (1700, 0)), (868, (1050, 0)), (1000, (0, 0)), (1072, (1900, 0))]
 def f6(t):
     s = t / 120; o = lambda k, a=.05: a * math.sin(s * (.7 + .13 * k) + k * 1.7); j = .05 * sum(G(t, d, 30) for d, _ in E6[1:]) ; j = .05 * math.sin(j * 40)
-    B = nappes('#f3d9c6', [(.55 + o(1), .04 + j, '#2c2523'), (.43 + o(2), .27 + j, '#4a211b'), (.55 + o(3), .56 + o(4, .03) - j, '#b3261e'), (.48 + o(5), .79 + o(6, .03) - j, '#ff7a45'), (.56 + o(7), 1.0, '#f6e3d3')])
-    A = nappes('#cfdfdd', [(.45 - o(1), .04 + j, '#1f3640'), (.57 - o(2), .28 + j, '#2a4c5c'), (.45 - o(3), .56 + o(5, .03) - j, '#3f6a7c'), (.52 - o(4), .80 + o(3, .03) - j, '#86a9b4'), (.44 - o(6), 1.0, '#e2eeec')])
-    d0, ang = cles(t, E6, 26); r = math.radians(ang); d = (X4 - 960) * math.cos(r) + (Y4 - 540) * math.sin(r) - d0 + 60 * np.sin(Y4 / 300 + s); return grand(ombre(A + (B - A) * doux(d, -330, 330)[..., None], .14))
+    B = nappes('#fdf3ec', [(.55 + o(1), .04 + j, '#faf7f5'), (.43 + o(2), .27 + j, '#f7ebe6'), (.55 + o(3), .56 + o(4, .03) - j, '#f3b7ab'), (.48 + o(5), .79 + o(6, .03) - j, '#fcc7a8'), (.56 + o(7), 1.0, '#fff5ec')])
+    A = nappes('#f1f6f7', [(.45 - o(1), .04 + j, '#f8fafb'), (.57 - o(2), .28 + j, '#e6eef2'), (.45 - o(3), .56 + o(5, .03) - j, '#bfd6e0'), (.52 - o(4), .80 + o(3, .03) - j, '#d6e6ec'), (.44 - o(6), 1.0, '#f8fcfc')])
+    d0, ang = cles(t, E6, 26); r = math.radians(ang); d = (X4 - 960) * math.cos(r) + (Y4 - 540) * math.sin(r) - d0 + 60 * np.sin(Y4 / 300 + s); return grand(cv2.GaussianBlur(A + (B - A) * doux(d, -420, 420)[..., None], (0, 0), 8))
 
 # ── 9. OMEGA ATTEND : « Kelp Forest Layers ». Le niveau monte quand Omega travaille, et s'arrête quand Omega s'arrête. ──
 def S9(y): return .78 * y + 88.2 # le repère de la ligne du seuil
@@ -85,18 +85,20 @@ def niveau(t):
     return cles(t, [(0, y), (718, S9(252)), (778, S9(660)), (838, 380, 60), (926, 900), (992, 560, 30)])
 def f9(t):
     y = niveau(t) / H; s = t / 130; o = lambda k, a=.06: a * math.sin(s * (.7 + .11 * k) + k * 1.9)
-    L = lut(pal('#17332b #1c4a3b #2b6b4c #3b8455 #7f9145 #c2b45a #eaf0c4')); on = y + .035 * np.sin(U * 4.2 + s) + .02 * np.sin(U * 9 - s * 1.3); d = V - on
+    L = lut(pal('#fcfefc #f7fbf8 #e8f5ec #cfe9d8 #dff0dc #eff6e4 #fcfdf6')); on = y + .035 * np.sin(U * 4.2 + s) + .02 * np.sin(U * 9 - s * 1.3); d = V - on
     v = np.where(d < 0, .30 + d * .55, .30 + .20 * doux(d, 0, .05) + np.maximum(d, 0) * .62) + .05 * (fbm(U * 2.4 + s * .1, V * 3 - s * .06) - .5) * 2
-    im = teinte(L, np.clip(v, .02, 1)); bord = np.exp(-((U - .5 - o(1)) / .62) ** 4)[..., None]; return grand(cv2.GaussianBlur(im + (c('#a9bf94') - im) * (1 - bord) * .42 * doux(V, .02, .5)[..., None], (0, 0), 3))
+    im = teinte(L, np.clip(v, .02, 1)); bord = np.exp(-((U - .5 - o(1)) / .62) ** 4)[..., None]; return grand(cv2.GaussianBlur(im + (c('#ffffff') - im) * (1 - bord) * .5 * doux(V, .02, .5)[..., None], (0, 0), 9))
 
 # ── 10. LE MOT DE PASSE : « Northern Sea ». La nuit, la lumière se referme à chaque essai ; au matin elle revient, et s'ouvre quand elle entre. ──
-_mer, _ferme, _matin = pal('#1d323c #2b4551 #3f5e6b #7894 #c7d9d8 #f2f5f4'.replace('#7894', '#78949d')), pal('#1d2a33 #263a46 #334f5c #4f6d79 #8ba4aa #c7d9d8'), pal('#4a3039 #854c54 #bd7568 #efb08c #fde2ca #fff8ef')
+_mer, _ferme, _matin = pal('#cfe0e9 #dce8ee #e9f1f4 #f4f8f9 #fbfdfd #ffffff'), pal('#c8d5de #d6dfe6 #e4eaef #eff3f5 #f8fafb #ffffff'), pal('#f9cdb9 #fbdccb #fdeadd #fef4ec #fffaf6 #ffffff')
 def f10(t):
     P = cles(t, [(0, _mer), (184, _ferme), (302, _mer), (366, _ferme), (450, _mer), (626, _ferme), (654, _mer), (730, _matin, 30)]); serre = cles(t, [(0, .12), (127, .16), (184, .24), (203, .26), (302, .16), (368, .24), (392, .29), (412, .34), (432, .39), (450, .18), (530, .14), (630, .34), (654, .20), (730, .10, 30), (868, -.05, 36), (985, .07, 30), (1060, .10, 30)])
     a = math.radians(cles(t, [(0, 205), (302, 192), (450, 214), (730, 158, 36), (868, 144, 40), (1060, 160, 40)]) + 7 * math.sin(t / 95)); x, y = (U - .5) * 1.78, V - .5; g = .5 + (x * math.cos(a) + y * math.sin(a)) / 2.05 + .035 * np.sin(y * 4 + t / 60) - serre
-    return grand(ombre(teinte(lut(P, [0, .28, .48, .66, .84, 1]), g), .12 + .14 * G(t, 868)))
+    return grand(cv2.GaussianBlur(teinte(lut(P, [0, .28, .48, .66, .84, 1]), g), (0, 0), 6))
 
-FONDS = {1: f1, 3: f3, 6: f6, 9: f9, 10: f10}
+BL = {1: .24, 3: .26, 6: .16, 9: .12, 10: .24} # part de blanc en plus
+def _bl(f, k): return lambda t: cv2.addWeighted(f(t).astype(F), 1 - k, np.zeros((H, W, 3), F), 0, 254 * k)
+FONDS = {n: _bl(f, BL[n]) for n, f in {1: f1, 3: f3, 6: f6, 9: f9, 10: f10}.items()}
 def pose(fond8, rgba):
     """premier plan prémultiplié par-dessus le fond"""
     a = cv2.cvtColor(255 - rgba[..., 3], cv2.COLOR_GRAY2RGB); return cv2.add(cv2.multiply(fond8, a, scale=1 / 255), rgba[..., :3])

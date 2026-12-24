@@ -116,13 +116,12 @@ Teo, le 23/12 : « les trucs bougent, le dashboard flotte et se déplace un peti
 ## 4. L'image
 
 1. **Une seule chose à lire par écran** : la phrase. Le reste se regarde : la fenêtre, où une seule zone travaille à la fois.
-2. **Le fond bouge et change avec l'histoire, et chaque film a le sien** (Teo, le 24/12 : « les images de fond ne changent pas », « faut pas que tous les films soient comme ça »). Trois familles, mélangées sur les dix films : les dégradés flous de 21st.dev qu'il a choisis (films 1, 3, 6, 9, 10), le paysage de la vidéo d'accueil (2, 5, 7), le ciel et les collines fleuries de la vidéo Formation (4, 8). Esprit tech, startup, pro. Tout est calculé dans `fonds/animes/` et posé **derrière** le film déjà rendu sur transparent : changer un fond ne touche ni un écran, ni un texte, ni une transition.
+2. **Le fond bouge et change avec l'histoire, et chaque film a le sien** (Teo, le 24/12 : « les images de fond ne changent pas », « faut pas que tous les films soient comme ça »). Trois familles, mélangées sur les dix films : les dégradés flous de 21st.dev qu'il a choisis (films 1, 3, 6, 9, 10), le paysage de la vidéo d'accueil (2, 5, 7), le ciel et les collines fleuries de la vidéo Formation (4, 8). **Clair et épuré, style Apple** (Teo, le 24/12 : « un petit peu trop coloré… plus épurées, plus blanches ») : du blanc, une seule teinte légère par moment, les paysages très flous sous un voile blanc. Tout est calculé dans `fonds/animes/` et posé **derrière** le film déjà rendu sur transparent : changer un fond ne touche ni un écran, ni un texte, ni une transition.
    - Le fond change **sur le même trajet que l'écran** (`G(t, de)`), puis dérive très lentement entre deux idées. Il raconte la même chose que le film : l'heure, les mois, le niveau, le vrai et le faux.
-   - **Refusés** : bleus et violets saturés (« c'est de la merde »), scène de nuit en photo, fond trop blanc, fond immobile, vraie photo de paysage (« j'aime pas du tout »), fond noir, **pavé sombre** ou carte noire. `<Clair.Provider value={true}>` reste : les cartes sont claires.
-   - **Texte posé hors d'une carte : blanc.** Exceptions, les films 4 et 7 (ciels clairs) : titres noirs. Un mot en couleur dans un titre disparaît sur ces fonds : blanc aussi.
+   - **Refusés** : bleus et violets saturés (« c'est de la merde »), couleurs fortes ou sombres, scène de nuit en photo, blanc uni sans rien, fond immobile, vraie photo de paysage (« j'aime pas du tout »), fond noir, **pavé sombre** ou carte noire. `<Clair.Provider value={true}>` reste : les cartes sont claires.
+   - **Texte posé hors d'une carte : noir**, comme dans les films d'origine, mot clé en orange. Les titres blancs ne servaient qu'aux fonds foncés.
    - **Rien de blanc ou de pêche à moitié transparent directement sur le fond** : ça vire au gris. Lueurs et ondes en orange (`rgba(247,130,76,…)`) ; une plaque qui pâlit garde une plaque blanche dessous.
    - **La phrase de fin au-dessus de l'horizon**, jamais sur les fleurs.
-   - Ce qui a été changé dans les dix films, mot pour mot : `fonds/blanc.py`.
 3. **Une seule couleur d'habillage par film**, et des gris. Les vraies fenêtres gardent les leurs. Pas de pastilles d'icônes de couleur dessinées en plus.
 4. Phrase au-dessus d'un écran : 34 à 42 px en 1280 (§ 0.1). Phrase seule au centre : 57 à 66 px. Un cran plus petit que l'envie : Teo trouve vite un texte « un tout petit peu trop gros ».
 5. **Le niveau de détail est celui de la vidéo suivie** : police, graisse, interlettrage, filets, ombres, rayons, icônes. On compare les deux images en grand, côte à côte.
@@ -179,6 +178,7 @@ Musique originale (`outils/son.py`, modèle `outils/son-travail.json`), jamais c
 | les dix films sur le même fond blanc | « pourquoi les designs sont tous les mêmes, regarde le fond de la vidéo d'accueil » | § 4.2 |
 | un fond immobile, le même du début à la fin | « les images de fond ne changent pas, compare avec la vidéo de la page d'accueil » | § 4.2 |
 | des fonds bleus et violets saturés | « j'aime pas du tout les couleurs, va sur 21st.dev » | § 4.2 |
+| des fonds aux couleurs fortes, avec des titres blancs | « un petit peu trop coloré, plus épuré, plus Apple, plus blanc » | § 4.2 |
 | des panoramas tirés de vraies photos | « c'est de la vraie photo, donc j'aime pas du tout » | § 4.2 |
 | des phrases posées une à une sur du blanc, avec un arrêt après chacune | « ça manque cruellement de dynamisme » | § 0 |
 | des textes plats, la même histoire dans tous les films | « leurs textes sont un peu trop nuls, ça ne montre pas l'idée d'Omega » | `IDEES.md` |

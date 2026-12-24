@@ -1,16 +1,18 @@
 # Les fonds des dix films
 
-## Les fonds animés, dans `animes/` (le 24/12/2026 au soir, ceux des films livrés)
+## Les fonds animés, dans `animes/` (le 24/12/2026)
+
+Version claire, titres noirs dans les dix films. Elle garde les formes et les mouvements du tableau, avec beaucoup plus de blanc : `BL` dans `fonds.py`, `epure()` dans `paysages.py`. La version aux couleurs fortes est au commit précédent.
 
 | Film | Fond | Ce qu'il raconte |
 |---|---|---|
-| 1 | dégradé « Waves », braise puis pétrole puis or | l'heure affichée : le soir, la nuit, le matin |
+| 1 | dégradé « Waves », pêche puis bleu gris puis or pâle | l'heure affichée : le soir, la nuit, le matin |
 | 2 | prairie et ciel de la vidéo d'accueil | on part de la prairie, on monte, on revient au même endroit |
 | 3 | rubans « Mint Chrome Ribbons » | une couleur par personne, toutes ensemble quand l'équipe est prête |
-| 4 | ciel du soir et collines de la vidéo Formation, titres noirs | août en fleurs, novembre vide, puis les fleurs reviennent |
+| 4 | ciel du soir et collines de la vidéo Formation | août en fleurs, novembre vide, puis les fleurs reviennent |
 | 5 | ciel, prairie et butte au fauteuil de la vidéo d'accueil | une journée, du matin au soir |
 | 6 | nappes « Volcanic Shore » et « Northern Sea » | la fausse facture d'un côté, la vraie de l'autre |
-| 7 | ciel de la vidéo d'accueil, titres noirs | chaque jour qui passe, on monte ; avec Omega on reste à lundi |
+| 7 | ciel de la vidéo d'accueil | chaque jour qui passe, on monte ; avec Omega on reste à lundi |
 | 8 | collines et ciel violet de la vidéo Formation | la caméra recule quand l'entreprise grandit |
 | 9 | nappes « Kelp Forest Layers » | le niveau monte quand Omega travaille, s'arrête quand il attend |
 | 10 | bandes « Northern Sea », puis aube rosée | la lumière se ferme à chaque essai, s'ouvre quand elle entre |
