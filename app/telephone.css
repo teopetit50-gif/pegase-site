@@ -557,6 +557,16 @@
   .p-mesure h3 > button::after { inset: -22px 0 !important; }
 }
 
+/* Un champ se remplit sans que la page bouge : sous 16 px, Safari sur iPhone
+   agrandit toute la page dès qu'on touche un champ, et la laisse agrandie
+   (relevé le 24/12 : tous les champs du site étaient à 15 px). Le texte d'aide
+   reste à 15 px, comme les menus voisins : l'œil ne voit rien changer.
+   La seconde condition est le téléphone tenu couché. */
+@media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+  :is(input, select, textarea):is(.rv-champ, .rdv-champ, .it-recherche *):not(.v2 *, .auth1 *) { font-size: 16px !important; }
+  :is(input, textarea):is(.rv-champ, .rdv-champ, .it-recherche *):not(.v2 *, .auth1 *)::placeholder { font-size: 15px !important; }
+}
+
 /* les plus petits téléphones (360 px) : les trois onglets d'un schéma restent
    sur une ligne */
 @media (max-width: 379px) {
