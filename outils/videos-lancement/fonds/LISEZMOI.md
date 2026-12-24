@@ -44,3 +44,7 @@ Les dégradés sont recalculés par ce code d'après les recettes de 21st.dev ; 
 | 10 | `10-prairie-floue` | prairie de la vidéo d'accueil, floutée |
 
 `nettoie.py`, `nettoie2.py` : retirent le texte de la vidéo d'accueil. `lisse.py` : ciels sans blocs. `blanc.py` : titres en blanc dans le code de chaque film (à lancer sur une copie des dix branches). `rend.mjs`, `monte-video.py` : rendu et compression. `trous-fonds.py` : tout ce qui était dessiné dans le film sur fond blanc l'est encore dans le nouveau, image par image. Les chemins sont ceux du dossier de travail de la session qui a fait les films : à adapter.
+
+Un texte animé par `transform: scale()` peut sauter de 2 à 3 pixels sur l'image où l'échelle retombe exactement à 1 (Chrome change d'espacement). `tremble.py` le voit. Remède : finir à `0.9999`, comme dans `retouches/film-9.patch`.
+
+Dans `ctl-v.py`, « manque » compte aussi une étiquette de la même couleur que son fond : regarder l'image avant de conclure. Si l'étiquette se confond avec le fond, c'est elle qu'il faut éclaircir.
