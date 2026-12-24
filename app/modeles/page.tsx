@@ -151,7 +151,7 @@ export default function ModelesPage() {
           >
             <p className="text-[17px]">Plusieurs enseignes, ou rien qui vous convienne&nbsp;?</p>
             <p className="mx-auto mt-3 max-w-[46ch] text-[13.5px] leading-relaxed text-[color:var(--m-doux)]">
-              Un site dessiné pour vous, le même socle sur plusieurs enseignes, un espace client à part&nbsp;: nous le construisons. Décrivez ce que vous avez en tête, le périmètre se chiffre après un diagnostic.
+              Un site dessiné pour vous, le même socle sur plusieurs enseignes, un espace client à part&nbsp;: nous le construisons. Décrivez ce que vous avez en tête, le périmètre se chiffre pendant l&apos;appel.
             </p>
             <span className="mt-5 inline-flex items-center justify-center gap-1.5 text-[13.5px] font-medium underline-offset-4 group-hover:underline">
               Décrire votre besoin

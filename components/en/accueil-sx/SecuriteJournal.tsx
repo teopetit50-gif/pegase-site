@@ -34,7 +34,7 @@ const LIGNES: Ligne[] = [
     detail: "Approved by Maya, 10:42 am",
     etat: "Approved",
     teinte: "#2d00f7",
-    mots: ["#relance", "#client"],
+    mots: ["#follow-up", "#customer"],
   },
   {
     Icone: FileSearch,
@@ -42,7 +42,7 @@ const LIGNES: Ligne[] = [
     detail: "Amount and VAT verified, 11:05 am",
     etat: "Checked",
     teinte: "#f06a00",
-    mots: ["#achats", "#tva"],
+    mots: ["#purchasing", "#vat"],
   },
   {
     Icone: MessageSquare,
@@ -50,7 +50,7 @@ const LIGNES: Ligne[] = [
     detail: "Reply reviewed by Hugo, 11:20 am",
     etat: "Approved",
     teinte: "#16a34a",
-    mots: ["#demande", "#réponse"],
+    mots: ["#request", "#reply"],
   },
 ];
 

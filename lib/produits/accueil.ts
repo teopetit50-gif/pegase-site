@@ -100,7 +100,7 @@ export const HERO = {
    Le ruban porte donc les demandes elles-mêmes, annoncées comme des
    exemples — c'est ce que le moteur lit toute la journée. */
 export const BANDEAU = {
-  intro: ["Ce qui arrive", "le soir et le week-end", ", exemples"],
+  intro: ["Exemples de demandes", "reçues le soir", "et le week-end"],
   items: [
     "« Vous livrez sur la zone industrielle\u00a0? »",
     "« Votre prix pour 40 palettes\u00a0? »",
@@ -483,19 +483,19 @@ export const FRANCAIS = {
   titre: "Conçu et suivi en France.",
   faits: [
     {
-      cle: "Éditeur",
+      etiquette: "Éditeur",
       titre: "Une entreprise française",
       texte:
         "Établie en France, sous droit français.",
     },
     {
-      cle: "Suivi",
+      etiquette: "Suivi",
       titre: "Suivi chaque mois",
       texte:
         "Nous suivons l'agent chaque mois, sur vos cas réels.",
     },
     {
-      cle: "Langue",
+      etiquette: "Langue",
       titre: "Écrit et parlé en français",
       texte:
         "Les réponses reprennent le vocabulaire de votre entreprise. Notre équipe vous répond en français.",

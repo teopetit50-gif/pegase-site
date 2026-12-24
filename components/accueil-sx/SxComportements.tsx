@@ -159,7 +159,30 @@ export default function SxComportements() {
           if (i === n) a.setAttribute("aria-current", "step");
           else a.removeAttribute("aria-current");
         });
+      /* 23/12/2026 — sur téléphone, les cinq panneaux se suivent de côté, un
+         seul à l'écran (app/telephone.css) : l'entrée active est celle du
+         panneau calé à gauche, et un clic fait glisser la rangée au lieu de
+         descendre dans la page. */
+      const pile = racine.querySelector<HTMLElement>(".platform-stack");
+      const onglets = racine.querySelector<HTMLElement>(".platform-nav");
+      const enRangee = () => !!pile && pile.scrollWidth > pile.clientWidth + 4;
+      let vuEnRangee = -1;
       const suivre = () => {
+        if (pile && enRangee()) {
+          const bord = pile.getBoundingClientRect().left;
+          const ecarts = panneaux.map((p) => Math.abs(p.getBoundingClientRect().left - bord));
+          const n = ecarts.indexOf(Math.min(...ecarts));
+          if (n === vuEnRangee) return;
+          activer(n);
+          const a = liensPlateforme[n];
+          if (onglets && a && vuEnRangee >= 0) {
+            const ecart = a.getBoundingClientRect().left - onglets.getBoundingClientRect().left;
+            onglets.scrollTo({ left: onglets.scrollLeft + ecart - 24, behavior: calme ? "instant" : "smooth" });
+          }
+          vuEnRangee = n;
+          return;
+        }
+        vuEnRangee = -1;
         const seuil = 0.3 * window.innerHeight;
         let n = 0;
         panneaux.forEach((p, i) => {
@@ -169,14 +192,22 @@ export default function SxComportements() {
       };
       window.addEventListener("scroll", suivre, { passive: true });
       window.addEventListener("resize", suivre);
+      pile?.addEventListener("scroll", suivre, { passive: true });
       suivre();
       menage.push(() => {
         window.removeEventListener("scroll", suivre);
         window.removeEventListener("resize", suivre);
+        pile?.removeEventListener("scroll", suivre);
       });
       liensPlateforme.forEach((a, i) => {
         const clic = (e: MouseEvent) => {
           e.preventDefault();
+          const cible = panneaux[i];
+          if (pile && cible && enRangee()) {
+            const ecart = cible.getBoundingClientRect().left - pile.getBoundingClientRect().left;
+            pile.scrollTo({ left: pile.scrollLeft + ecart, behavior: calme ? "instant" : "smooth" });
+            return;
+          }
           activer(i);
           const id = (a.getAttribute("href") || "").slice(1);
           document.getElementById(id)?.scrollIntoView({ behavior: calme ? "instant" : "smooth", block: "start" });
@@ -518,6 +549,25 @@ export default function SxComportements() {
         }),
       );
     });
+
+    /* 12. La marque : choisir une société met sa lettre et son nom sur
+           l'écran du téléphone et sur le devis. Les boutons étaient dessinés
+           mais sans effet (23/12/2026). La coche suit le bouton choisi :
+           c'est le seul nœud qui change de place. */
+    const societes = tous(racine, ".wl-kit-brand");
+    const coche = racine.querySelector(".wl-kit-brand > svg");
+    for (const s of societes) {
+      const clic = () => {
+        societes.forEach((x) => x.setAttribute("aria-pressed", String(x === s)));
+        if (coche) s.append(coche);
+        const lettre = s.querySelector(".wl-mark")?.textContent || "";
+        const nom = s.querySelector("strong")?.textContent || "";
+        tous(racine, ".wl-preview .wl-mark").forEach((m) => (m.textContent = lettre));
+        tous(racine, ".wl-app-head > strong, .wl-slip-head > strong").forEach((n) => (n.textContent = nom));
+      };
+      s.addEventListener("click", clic);
+      menage.push(() => s.removeEventListener("click", clic));
+    }
 
     return () => menage.forEach((f) => f());
   }, []);

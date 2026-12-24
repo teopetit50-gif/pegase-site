@@ -1051,7 +1051,7 @@ export const MODELES: Modele[] = [
 ];
 
 /* chemin d'une capture — les fichiers vivent dans public/modeles/ */
-export const capture = (m: Modele, i = 0) => `/en/modeles/${m.slug}${m.pages[i] ?? ""}.jpg`;
+export const capture = (m: Modele, i = 0) => `/modeles/${m.slug}${m.pages[i] ?? ""}.jpg`;
 
 /* ——— rangement du catalogue (03/08, Teo : « range les design et site par
    catégorie […] tu mets 3 et un bouton voir plus ») ———

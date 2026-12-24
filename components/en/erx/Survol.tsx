@@ -42,7 +42,7 @@ export default function Survol({ sansTitre = false }: { sansTitre?: boolean }) {
                   la ligne (chez eux, une espace simple) */}
               <span>{"\u00a0↗"}</span>
             </button>
-            <Link href={AUDIT} aria-label={`${SURVOL.lien} : ${e.texte}`}>
+            <Link href={AUDIT} aria-label={`${SURVOL.lien}: ${e.texte}`}>
               {SURVOL.lien}
             </Link>
           </div>

@@ -109,7 +109,7 @@ export function Bento() {
             className="mt-6 sm:hidden"
             ouvert={tout}
             onBascule={() => setTout((v) => !v)}
-            libelle={`Lire la suite (${BENTO.cartes.length - CARTES_MOBILE} autres)`}
+            libelle="Lire la suite"
           />
         ) : null}
       </div>

@@ -102,7 +102,7 @@ export function Chiffre({ libelle, valeur, sous }: { libelle: string; valeur: st
   return (
     <div className={`${CARTE} flex min-w-0 flex-col gap-0.5 p-3`}>
       <span className={`truncate text-[11px] ${SOURD}`}>{libelle}</span>
-      <span className={`truncate text-base font-medium tracking-tight tabular-nums md:text-lg ${ENCRE}`}>{valeur}</span>
+      <span className={`truncate text-lg font-medium tracking-tight tabular-nums ${ENCRE}`}>{valeur}</span>
       {sous ? <span className={`truncate text-[10px] ${SOURD}`}>{sous}</span> : null}
     </div>
   );

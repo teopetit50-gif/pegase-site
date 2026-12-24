@@ -23,7 +23,7 @@ import { FAQ } from "@/lib/en/produits/factures";
 export default function Faq() {
   return (
     <div className="mx-0 grid gap-8 lg:mx-5 lg:grid-cols-12 lg:gap-16">
-      <div className="lg:col-span-5">
+      <div className="max-md:hidden lg:col-span-5">
         <p className="max-w-sm text-[15px] leading-relaxed text-[#737373]">
            Short answers, including on what the agent doesn&apos;t do. </p>
       </div>

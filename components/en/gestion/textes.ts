@@ -253,7 +253,7 @@ export const OFFRE: Colonne[] = [
   {
     nom: "Call",
     valeur: "1 h",
-    suffixe: "offerte",
+    suffixe: "free",
     bouton: { libelle: "Book a call", href: AUDIT, plein: true },
     lignes: ["You walk us through your day", "We leave with the next steps"],
     points: [

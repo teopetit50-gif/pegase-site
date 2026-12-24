@@ -135,7 +135,7 @@ export function EstimationRetenue({ noms }: { noms: Record<string, string> }) {
         {postes.length && pieces ? ", " : null}
         {pieces ? (
           <strong className="font-medium text-[#050505]">
-            {pieces.toLocaleString("fr-FR")}  documents per month </strong>
+            {pieces.toLocaleString("en-US")}  documents per month </strong>
         ) : null}
          . It goes with your request: the meeting starts from your numbers instead of asking for them again, and the meeting is what sets the price.{" "}
         <Link href="/en/tarifs" className="underline underline-offset-4 hover:text-[#050505]">

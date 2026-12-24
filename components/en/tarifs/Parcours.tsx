@@ -323,7 +323,7 @@ export default function Parcours() {
                     ref={(el) => void (points.current[i] = el)}
                     type="button"
                     onClick={() => aller(i)}
-                    aria-label={`Step ${i + 1} : ${s.titre}`}
+                    aria-label={`Step ${i + 1}: ${s.titre}`}
                     aria-current={i === actif ? "step" : undefined}
                     className="tf-point absolute top-1/2 grid size-6 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full text-[12px] tabular-nums"
                   >

@@ -143,7 +143,7 @@ export function HowItWorks({
               pleineLargeur
               ouvert={tout}
               onBascule={() => setTout((v) => !v)}
-              libelle={`Read more (${etapes.length - 1} autres)`}
+              libelle="Read more"
             />
           </div>
         ) : null}

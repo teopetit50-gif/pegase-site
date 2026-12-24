@@ -231,7 +231,7 @@ export function Ecrit() {
         <li key={l.sujet}>
           <h3>{l.sujet}</h3>
           <p>{l.engagement}</p>
-          <Link className="ch-lien" href={`${CONTRAT}#${l.ancre}`} aria-label={`${ECRIT.lire} : ${l.sujet}`}>
+          <Link className="ch-lien" href={`${CONTRAT}#${l.ancre}`} aria-label={`${ECRIT.lire}: ${l.sujet}`}>
             {ECRIT.lire}
             <span aria-hidden="true">→</span>
           </Link>

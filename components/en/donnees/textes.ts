@@ -221,7 +221,7 @@ export const HEBERGEMENT = {
     },
     {
       cle: "local" as const,
-      titre: "With you, on your servers",
+      titre: "With you, on your servers",
       texte: "For companies that forbid any data from leaving.",
       points: [
         "The agents installed on your machine, in your network",

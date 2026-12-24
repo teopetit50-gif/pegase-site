@@ -58,7 +58,7 @@ export function Metiers() {
                     </span>
                   </div>
                   <p className="mt-5 text-xl max-sm:text-[17px] font-medium -tracking-[0.2px] text-neutral-900">
-                    « {s.demande} »
+                    “{s.demande}”
                   </p>
                   <figcaption
                     className={`mt-5 text-base max-sm:text-[15px] ${

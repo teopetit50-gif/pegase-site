@@ -9,12 +9,14 @@ import { CONVERSATION } from "@/lib/produits/accueil";
  * tiré mot pour mot de la fiche FRONTD.
  */
 
-function Cadre({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+/* Au téléphone, un panneau se compose à sa largeur d'ordinateur (512 px dans une
+   carte, 593 px seul) et se réduit d'un bloc : `ecran-reduit`, app/telephone.css. */
+function Cadre({ children, seul = false }: { children: React.ReactNode; seul?: boolean }) {
   return (
     <div
       className={
-        "w-full rounded-2xl bg-white border border-neutral-200/80 a-ombre-integration overflow-hidden " +
-        className
+        "ecran-reduit w-full rounded-2xl bg-white border border-neutral-200/80 a-ombre-integration overflow-hidden " +
+        (seul ? "[--ecran:593]" : "[--ecran:512] [--marges:96]")
       }
     >
       {children}
@@ -33,7 +35,7 @@ function EnTete({ gauche, droite }: { gauche: string; droite: string }) {
 
 export function PanneauConversation() {
   return (
-    <Cadre>
+    <Cadre seul>
       <EnTete gauche={CONVERSATION.contexte} droite={CONVERSATION.sousTitre} />
       <div className="flex flex-col gap-3 px-5 py-6">
         {CONVERSATION.messages.map((m, i) => (

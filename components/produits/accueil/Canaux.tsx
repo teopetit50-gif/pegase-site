@@ -38,6 +38,19 @@ const POSITIONS = [
   "xl:right-100 top-82",
 ];
 
+function Tuile({ nom, icone }: { nom: string; icone: React.ReactNode }) {
+  return (
+    <div className="inline-flex flex-col items-center gap-3">
+      <div className="border size-20 inline-flex a-ombre-integration items-center justify-center border-black/10 bg-white rounded-xl text-neutral-900">
+        {icone}
+      </div>
+      <span className="border inline-flex items-center justify-center h-7 rounded-full px-3 py-1 font-medium text-neutral-900 border-black/10 bg-white text-sm whitespace-nowrap">
+        {nom}
+      </span>
+    </div>
+  );
+}
+
 export function Canaux() {
   return (
     <section data-monde="clair" id="canaux" className="scroll-mt-24 bg-white rounded-xl px-3 py-12 max-sm:py-14 lg:py-25 relative overflow-hidden">
@@ -89,23 +102,23 @@ export function Canaux() {
         {CANAUX.tuiles.map((t, i) => {
           const Icone = ICONES[t.icone as keyof typeof ICONES];
           return (
-            <div
-              key={t.nom}
-              className={`absolute ${POSITIONS[i]} hidden xl:inline-flex gap-3 items-center z-10 flex-col`}
-            >
-              <div className="border size-20 inline-flex a-ombre-integration items-center justify-center border-black/10 bg-white rounded-xl text-neutral-900">
-                <Icone className="size-7" />
-              </div>
-              <span className="border inline-flex items-center justify-center h-7 rounded-full px-3 py-1 font-medium text-neutral-900 border-black/10 bg-white text-sm whitespace-nowrap">
-                {t.court}
-              </span>
+            <div key={t.nom} className={`absolute ${POSITIONS[i]} hidden xl:block z-10`}>
+              <Tuile nom={t.court} icone={<Icone className="size-7" />} />
             </div>
           );
         })}
 
-        {/* Sous xl, les tuiles flottantes n'ont pas la place : elles se
+        {/* Au téléphone, les tuiles de l'ordinateur, réduites, sur une ligne */}
+        <div className="ecran-reduit [--ecran:560] relative mt-16 flex w-full justify-between md:hidden">
+          {CANAUX.tuiles.map((t) => {
+            const Icone = ICONES[t.icone as keyof typeof ICONES];
+            return <Tuile key={t.nom} nom={t.court} icone={<Icone className="size-7" />} />;
+          })}
+        </div>
+
+        {/* En tablette, les tuiles flottantes n'ont pas la place : elles se
             rangent en ligne sous le texte plutôt que de se chevaucher. */}
-        <div className="xl:hidden mt-10 flex flex-wrap justify-center gap-4">
+        <div className="max-md:hidden xl:hidden mt-10 flex flex-wrap justify-center gap-4">
           {CANAUX.tuiles.map((t) => {
             const Icone = ICONES[t.icone as keyof typeof ICONES];
             return (

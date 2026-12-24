@@ -312,6 +312,18 @@ function HeaderDuSite() {
               voyait encore. Le site ne propose plus qu'un geste, réserver un
               audit. Les clients entrent par app.omegaai.fr, ou par le lien
               de leurs e-mails. */}
+          {/* 23/12/2026 (Teo : « corrige tout ») — sous 1280 px, le bouton reste
+              dans la barre, comme sur scale.com : on réserve depuis n'importe
+              quel endroit de la page. Absent des pages de réservation, où il
+              mènerait à la page qu'on lit. Dessin : app/telephone.css. */}
+          {pathname.includes("/reserver") ? null : (
+            <Link
+              href="/en/reserver-un-audit"
+              onClick={() => setOpen(false)}
+              className="barre-appel desktop-sm:hidden"
+            >
+               Book a call </Link>
+          )}
           {/* burger 2 barres — se croise en X à l'ouverture */}
           <button
             type="button"

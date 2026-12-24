@@ -205,7 +205,7 @@ export const RACCORDEMENT = [
     n: "01",
     titre: "We list your tools",
     texte:
-      "During the audit, we list the tools your teams really use, and the data to bring over if Omega becomes your ERX.",
+      "On site, we list the tools your teams really use, and the data to bring over if Omega becomes your ERX.",
   },
   {
     n: "02",

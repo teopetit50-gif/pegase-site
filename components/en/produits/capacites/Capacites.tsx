@@ -129,7 +129,7 @@ export function GrilleCapacites({ donnees }: { donnees: Catalogue }) {
               >
                 {deployees.includes(f.nom)
                   ? "Show less"
-                  : `See the ${f.lignes.length - LIGNES_MOBILE} autres`}
+                  : `See the ${f.lignes.length - LIGNES_MOBILE} others`}
                 <Chevron />
               </button>
             ) : null}
@@ -217,7 +217,7 @@ export function EchelleGroupe({ donnees }: { donnees: BlocEchelle }) {
       </div>
       {donnees.cartes.length > CARTES_MOBILE ? (
         <button type="button" className="cap-plus cap-plus--bloc" aria-expanded={tout} onClick={() => setTout((v) => !v)}>
-          {tout ? "Show less" : `See the ${donnees.cartes.length - CARTES_MOBILE} autres`}
+          {tout ? "Show less" : `See the ${donnees.cartes.length - CARTES_MOBILE} others`}
           <Chevron />
         </button>
       ) : null}

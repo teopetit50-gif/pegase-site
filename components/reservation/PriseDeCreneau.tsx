@@ -557,7 +557,7 @@ export default function PriseDeCreneau({
   const titreRecap =
     parcours === "installation"
       ? "Réunion d'installation"
-      : (format?.nom ?? "Audit");
+      : (format?.nom ?? "Appel");
   const sousRecap =
     parcours === "installation"
       ? "45 min · en visioconférence"
@@ -586,7 +586,7 @@ export default function PriseDeCreneau({
   return (
     <div className="rv-cadre">
       {/* ═══ colonne récapitulatif ═══ */}
-      <aside className="r-carte !p-7">
+      <aside className="r-carte !p-7 max-[767px]:!p-0">
         <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#616161]">
           Votre demande
         </div>
@@ -711,7 +711,7 @@ export default function PriseDeCreneau({
       </aside>
 
       {/* ═══ colonne principale ═══ */}
-      <div className="r-carte !p-7 sm:!p-9">
+      <div className="r-carte !p-7 sm:!p-9 max-[767px]:!p-0">
         <div className="rv-etapes mb-7">
           {etapes.map((nom, i) => (
             <span key={nom} className="contents">
@@ -819,7 +819,7 @@ export default function PriseDeCreneau({
                       : /* 15/09 — l'audit aussi est rattaché au compte. On
                            dit ce qu'il APPORTE (retrouver son créneau et la
                            suite), pas qu'il est exigé. */
-                        "Votre rendez-vous est rattaché à un compte : vous y retrouvez votre créneau, ce qui suit l'audit, et votre espace client le jour où vous installez. Connectez-vous, ou créez votre compte en une minute : votre adresse, un code reçu par e-mail, un mot de passe."
+                        "Votre rendez-vous est rattaché à un compte : vous y retrouvez votre créneau, ce qui suit l'appel, et votre espace client le jour où vous installez. Connectez-vous, ou créez votre compte en une minute : votre adresse, un code reçu par e-mail, un mot de passe."
                   }
                   emailInitial={c.email}
                 />

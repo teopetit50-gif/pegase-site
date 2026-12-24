@@ -51,9 +51,9 @@ export const QUESTION = {
     "Nous branchons Omega sur vos outils et nous reprenons les données de votre ancien logiciel. Vous posez ensuite vos questions avec vos mots.",
   exemple: "Données d'exemple",
   echanges: [
-    { q: "Combien de factures ne sont pas payées ?", r: "7 factures, pour 14 630,00 €. Trois sont en retard." },
-    { q: "Quels articles sont passés sous leur seuil ?", r: "La pompe à eau et le raccord laiton de 20 mm. La commande est préparée." },
-    { q: "Qui n'a pas répondu à son devis ?", r: "Garage du Lac, devis de 2 214,40 €. Il a déjà été relancé une fois." },
+    { q: "Combien de factures ne sont pas payées\u00a0?", r: "7 factures, pour 14\u00a0630,00\u00a0€. Trois sont en retard." },
+    { q: "Quels articles sont passés sous leur seuil\u00a0?", r: "La pompe à eau et le raccord laiton de 20\u00a0mm. La commande est préparée." },
+    { q: "Qui n'a pas répondu à son devis\u00a0?", r: "Garage du Lac, devis de 2\u00a0214,40\u00a0€. Il a déjà été relancé une fois." },
   ],
 };
 

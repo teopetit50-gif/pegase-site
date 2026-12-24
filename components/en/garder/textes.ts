@@ -99,7 +99,7 @@ export const VUES: VueSchema[] = [
     description:
       "Today, your business software feeds three tasks done by hand, through exports, copy-paste and re-entry: follow-ups, one at a time; the morning dashboard, rebuilt in a spreadsheet; documents, renamed and filed.",
     source: { titre: "Your business software", legende: "your customers, your invoices, your stock", icone: "logiciel" },
-    fils: ["export", "copier-coller", "ressaisie"],
+    fils: ["export", "copy-paste", "re-entry"],
     pointille: true,
     feuilles: [
       { titre: "Follow-ups", legende: "one by one", icone: "relance", etiquette: "By hand", ton: "main" },
@@ -181,8 +181,8 @@ export const FIL_RELANCE = {
 export const REPRISE = {
   titre: "Data migration · example",
   lignes: [
-    { quoi: "Customers and suppliers", etat: "repris", source: "From your business software" },
-    { quoi: "Invoices and payments", etat: "repris", source: "With their history" },
+    { quoi: "Customers and suppliers", etat: "carried over", source: "From your business software" },
+    { quoi: "Invoices and payments", etat: "carried over", source: "With their history" },
     { quoi: "Documents", etat: "filed", source: "From your shared folders" },
   ],
 };
@@ -232,7 +232,7 @@ export const GARDER = {
 /* ── Chemin 2 : vous le remplacez. Ce que ce chemin demande est dit. ── */
 export const REMPLACER = {
   titreL1: "One piece of software,",
-  titreL2: "the whole company in one place",
+  titreL2: "the whole company in one place",
   texte:
     "Your customers, your invoices, your stock and your documents are in Omega. This path requires three things, which we plan with you.",
   bouton: "Book a call",
@@ -348,7 +348,8 @@ export const DONNEES = {
 /* ── « Vos outils restent en place » : le chemin 1, côté outils. Les
       phrases sur les droits sont celles de /integrations. ───────────── */
 export const OUTILS = {
-  titre: "Your tools stay in place",
+  titreL1: "Your tools",
+  titreL2: "stay in place",
   liste: ["Business software", "Accounting", "Messaging", "Calendar", "Spreadsheet", "Shared folders"],
   cartes: [
     { titre: "Email and calendar", texte: "The morning briefing arrives in your inbox. Due dates are read from your software, meetings from your calendar." },

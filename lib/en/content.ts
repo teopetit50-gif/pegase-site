@@ -422,10 +422,10 @@ export const POSTS: Post[] = [
       },
       {
         h: "What Omega.AI does, and what it doesn't",
-        p: "We don't sell compliance: connecting to a registered platform and converting to the Factur-X format are the job of your invoicing tool and your accountant, and that's as it should be. What the audit brings is the starting point nobody does: the real state of your customer file, SIREN by SIREN, address by address. That's where rejected invoices come from, and it's work that takes a few hours done calmly versus weeks in a rush.",
+        p: "We don't sell compliance: connecting to a registered platform and converting to the Factur-X format are the job of your invoicing tool and your accountant, and that's as it should be. What we bring is the starting point nobody does: the real state of your customer file, SIREN by SIREN, address by address. That's where rejected invoices come from, and it's work that takes a few hours done calmly versus weeks in a rush.",
       },
       {
-        p: "The timeline is known, the texts are published, the platforms are registered. What remains open is the order in which businesses will get started, and the last ones will pay for their delay in hours of corrections. A thirty-minute audit is enough to measure where you stand.",
+        p: "The timeline is known, the texts are published, the platforms are registered. What remains open is the order in which businesses will get started, and the last ones will pay for their delay in hours of corrections. A one-hour call is enough to measure where you stand.",
       },
     ],
   },
@@ -463,7 +463,7 @@ export const POSTS: Post[] = [
         p: "For customers who pay on receipt, the follow-up agent writes on the right dates, with messages you approve, offering a bank transfer or payment in installments. The morning briefing gives you the picture in two minutes: orders to deliver, quotes pending, follow-ups sent.",
       },
       {
-        p: "The agents work in Omega, with your sales and your accounting; if you'd rather start with them, they first connect to your customer file, your email and WhatsApp. And installation starts with a measurement: the free audit counts the usable dormant customers in the file and the requests left unanswered. If the figure doesn't justify an agent, the recommendation is to install nothing.",
+        p: "The agents work in Omega, with your sales and your accounting; if you'd rather start with them, they first connect to your customer file, your email and WhatsApp. And installation starts with a measurement: together we count the usable dormant customers in the file and the requests left unanswered. If the figure doesn't justify an agent, the recommendation is to install nothing.",
       },
     ],
   },
@@ -501,7 +501,7 @@ export const POSTS: Post[] = [
         p: "The customer requests agent welcomes quote requests that come in by email and WhatsApp (the need, the quantity, the timeline, the attachments), and flags anything that looks urgent to you immediately. The supplier invoices agent reads those that arrive by email and records them in the purchase journal after checking them, ready for your accountant.",
       },
       {
-        p: "The agents work in Omega, with your sales and your accounting; if you'd rather start with them, they first connect to your current tools. Installation starts with a measurement, not a promise: the free audit counts the quotes left without follow-up over the last three months and their total amount. It's often the most surprising figure of the meeting, and if the calculation doesn't justify anything, the recommendation is to install nothing.",
+        p: "The agents work in Omega, with your sales and your accounting; if you'd rather start with them, they first connect to your current tools. Installation starts with a measurement, not a promise: together we count the quotes left without follow-up over the last three months and their total value. It's often the most surprising figure of the meeting, and if the numbers don't justify anything, the recommendation is to install nothing.",
       },
     ],
   },
@@ -543,7 +543,7 @@ export const POSTS: Post[] = [
         p: "The morning briefing sets out the previous day: requests received, those waiting for a decision, re-engagement messages sent. It reads in two minutes before the first meeting. Our rule applies here as everywhere: template messages are approved by you before going live, and anything outside the scope goes up to a human instead of going out unchecked.",
       },
       {
-        p: "The agents work in Omega, with your sales and your accounting; if you'd rather start with them, they first connect to your email, WhatsApp and your contacts spreadsheet. And installation starts with a measurement, not a promise: the free audit counts the requests left unanswered within twenty-four hours and the usable dormant contacts. If the figure doesn't justify an agent, the recommendation is to install nothing.",
+        p: "The agents work in Omega, with your sales and your accounting; if you'd rather start with them, they first connect to your email, WhatsApp and your contacts spreadsheet. And installation starts with a measurement, not a promise: together we count the requests left unanswered within twenty-four hours and the usable dormant contacts. If the figure doesn't justify an agent, the recommendation is to install nothing.",
       },
     ],
   },
@@ -562,11 +562,11 @@ export const POSTS: Post[] = [
       "Chèque TIC: who qualifies in Guadeloupe, which expenses the Region can fund and how we put the application together with you.",
     body: [
       {
-        p: "The Guadeloupe Region supports the digital transformation of businesses through the Chèque TIC scheme: a grant that covers part of the cost of a digital project, depending on the type of expenses. The share funded and the cap are set by the Region, which decides on each application; we check your eligibility with you during the audit. An Omega.AI automation project (installing an agent, connecting tools, training) may fall under this scheme.",
+        p: "The Guadeloupe Region supports the digital transformation of businesses through the Chèque TIC scheme: a grant that covers part of the cost of a digital project, depending on the type of expenses. The share funded and the cap are set by the Region, which decides on each application; we check your eligibility with you during the call. An Omega.AI automation project (installing an agent, connecting tools, training) may fall under this scheme.",
       },
       {
         h: "Who is eligible",
-        p: "The scheme is for very small businesses registered in Guadeloupe for at least one year, up to date with their social and tax obligations. The precise criteria (headcount, revenue, priority sectors, caps) are set by the Region and change with the budgets voted. It's the first thing we check during the audit: your eligibility is confirmed before any commitment, not after.",
+        p: "The scheme is for very small businesses registered in Guadeloupe for at least one year, up to date with their social and tax obligations. The precise criteria (headcount, revenue, priority sectors, caps) are set by the Region and change with the budgets voted. It's the first thing we check during the call: your eligibility is confirmed before any commitment, not after.",
       },
       {
         h: "What the scheme covers",
@@ -577,7 +577,7 @@ export const POSTS: Post[] = [
         p: "A grant application requires administrative documents, a detailed quote, and a description of the project and its impact. It's work most business owners put off, and that's exactly why we take it on. Omega.AI puts the application together with you: we write the technical description, prepare the quote in the expected format, and follow the review until the decision.",
       },
       {
-        p: "Timing matters: regional budgets are voted then used up, and applications filed early in the year are reviewed faster. If your business is eligible, every month of waiting is a month of grant potentially lost and of a problem left untreated. The free audit includes the eligibility check: it's the starting point.",
+        p: "Timing matters: regional budgets are voted then used up, and applications filed early in the year are reviewed faster. If your business is eligible, every month of waiting is a month of grant potentially lost and of a problem left untreated. The call is on us and includes the eligibility check: it's the starting point.",
       },
     ],
   },
@@ -646,7 +646,7 @@ export const POSTS: Post[] = [
         p: "A follow-up agent doesn't get tired and forgets nothing: quote followed up at D+3 then D+7, overdue invoice followed up at D+7 then D+21, formal notice prepared beyond that, each message adapted to how late the payment is, each message submitted for your approval as soon as it goes above the threshold you set. Businesses that switch to systematic follow-up see the same thing: customers pay first the suppliers who follow up regularly.",
       },
       {
-        p: "The calculation is simple: add up your invoices more than thirty days overdue, add the quotes left unanswered last month, and compare with the cost of a follow-up agent. That's exactly the figure the free audit establishes in thirty minutes. For a business registered in Guadeloupe, the audit also checks its eligibility for the Chèque TIC grant, run by the Region, which can fund part of the setup.",
+        p: "The calculation is simple: add up your invoices more than thirty days overdue, add the quotes left unanswered last month, and compare with the cost of a follow-up agent. That's exactly the figure we work out with you during the call, on us. For a business registered in Guadeloupe, we also check its eligibility for the Chèque TIC grant, run by the Region, which can fund part of the setup.",
       },
     ],
   },

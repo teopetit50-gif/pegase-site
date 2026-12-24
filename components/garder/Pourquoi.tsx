@@ -32,7 +32,7 @@ function Carte({ titre, texte, children }: { titre: string; texte: string; child
 /* la fenêtre décalée vers le bas et la droite, avec son halo */
 function Fenetre({ children }: { children: React.ReactNode }) {
   return (
-    <div className="absolute bottom-[-1.5rem] left-8 right-[-1.5rem] top-8 sm:left-10 sm:top-10 md:left-12 md:top-12">
+    <div className="absolute bottom-[-1.5rem] right-[-1.5rem] left-12 top-12">
       {children}
       <Halo rayon="0.5rem" />
     </div>
@@ -61,7 +61,7 @@ export default function Pourquoi() {
             <Fenetre>
               <div className="grid h-full grid-rows-[auto_1fr] overflow-hidden rounded-tl-lg bg-[#fafafa] shadow-sm ring-1 ring-white/60">
                 <div className="flex items-center justify-between gap-2 border-b border-[#e5e5e3] px-3 py-2">
-                  <h4 className="text-[11px] font-medium text-[#0f0e0d] sm:text-xs md:text-sm">{REPRISE.titre}</h4>
+                  <h4 className="font-medium text-[#0f0e0d] text-sm">{REPRISE.titre}</h4>
                 </div>
                 <div className="flex flex-col">
                   {REPRISE.lignes.map((l, i) => (
@@ -70,10 +70,10 @@ export default function Pourquoi() {
                         <DatabaseBackup className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
                       </div>
                       <div className="flex min-w-0 flex-col">
-                        <h5 className="text-[11px] font-medium leading-normal text-[#0f0e0d] sm:text-xs md:text-sm">
+                        <h5 className="font-medium leading-normal text-[#0f0e0d] text-sm">
                           {l.quoi} · {l.etat}
                         </h5>
-                        <p className="text-[10px] leading-normal text-[#524f49] sm:text-[11px] md:text-xs">{l.source}</p>
+                        <p className="leading-normal text-[#524f49] text-xs">{l.source}</p>
                       </div>
                     </div>
                   ))}
@@ -82,10 +82,10 @@ export default function Pourquoi() {
             </Fenetre>
           </Carte>
           <Carte titre={c3.titre} texte={c3.texte}>
-            <div className="absolute inset-0 flex items-center justify-center p-8 sm:p-10 md:p-12">
-              <div className="grid grid-cols-3 gap-4 sm:gap-5 md:gap-6">
+            <div className="absolute inset-0 flex items-center justify-center p-12">
+              <div className="grid grid-cols-3 gap-6">
                 {PICTOS.map((Icone, i) => (
-                  <div key={i} className="relative grid aspect-square w-10 place-items-center rounded-lg bg-white text-[#0f0e0d] shadow-sm sm:w-12 md:w-14">
+                  <div key={i} className="relative grid aspect-square place-items-center rounded-lg bg-white text-[#0f0e0d] shadow-sm w-14">
                     <Icone className="h-2/5 w-2/5" aria-hidden="true" />
                     <Halo rayon="0.5rem" />
                   </div>

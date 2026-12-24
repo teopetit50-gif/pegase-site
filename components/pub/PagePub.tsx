@@ -53,7 +53,7 @@ export default function PagePub({ a }: { a: Accroche }) {
             <Link href={LIEN_DIAGNOSTIC} className="r-btn r-btn--noir w-full sm:w-auto">
               {a.bouton}
             </Link>
-            <p className="ap-note">30 minutes en visio, gratuit, sans engagement.</p>
+            <p className="ap-note">Une heure en visio, offerte, sans engagement.</p>
           </div>
         </section>
 
@@ -102,7 +102,7 @@ export default function PagePub({ a }: { a: Accroche }) {
           <div data-reveal className="ap-encart">
             <h2 className="r-h4">Voir ça sur votre cas</h2>
             <p className="mt-3 max-w-[60ch] text-[15px] leading-[24px] text-[#3d3d3d]">
-              Un créneau de 30 minutes en visio&nbsp;: vous décrivez votre quotidien, nous
+              Un appel d&apos;une heure en visio&nbsp;: vous décrivez votre quotidien, nous
               montrons ce que ça donne chez vous, et vous repartez avec un chiffre.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">

@@ -12,10 +12,14 @@
    d'encours, dont 21 960,00 € échus chez 5 débiteurs, répartis par
    ancienneté dans la balance âgée. Ce sont des exemples, comme l'était le
    jeu de démonstration des captures.
+
+   Un seul dessin, sans point d'arrêt (24/12, Teo : « que tout soit la même
+   chose, juste en plus réduit ») : au téléphone, app/telephone.css le compose
+   à sa largeur d'ordinateur et le réduit d'un bloc.
    ══════════════════════════════════════════════════════════════════════ */
 import { CARTE, Chiffre, ENCRE, FILET, Jauge, Ligne, Pastille, SOURD } from "@/components/vignettes/briques";
 
-const FOND = "flex w-full flex-col gap-2 bg-[#fafafa] p-3 md:gap-3 md:p-4";
+const FOND = "flex w-full flex-col gap-3 bg-[#fafafa] p-4";
 
 /* ── héros : la vue d'ensemble ── */
 const PRETES: [string, string, string][] = [
@@ -35,13 +39,13 @@ const AGES: [string, string, number][] = [
 function Vue() {
   return (
     <div className={FOND}>
-      <div className="grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3">
+      <div className="grid grid-cols-4 gap-3">
         <Chiffre libelle="You're owed" valeur="€39,293.12" sous="14 invoices" />
         <Chiffre libelle="Of which overdue" valeur="€21,960.00" sous="from 5 debtors" />
         <Chiffre libelle="Reminders ready" valeur="6" sous="to approve this morning" />
         <Chiffre libelle="Payment time" valeur="47 days" sous="on average" />
       </div>
-      <div className="grid gap-2 md:grid-cols-[1.15fr_0.85fr] md:gap-3">
+      <div className="grid grid-cols-[1.15fr_0.85fr] gap-3">
         <div className={`${CARTE} flex flex-col gap-2 p-3`}>
           <div className="flex items-center justify-between gap-2">
             <span className={`text-xs font-medium ${ENCRE}`}>Reminders written overnight</span>
@@ -88,7 +92,7 @@ function Debiteurs() {
         <span className={`text-[11px] ${SOURD}`}>7 customers · 5 overdue</span>
       </div>
       <div className={`${CARTE} flex flex-col p-1`}>
-        <div className={`hidden grid-cols-[1.3fr_0.9fr_1.2fr_0.8fr] gap-2 px-2 py-1.5 text-[10px] font-medium md:grid ${SOURD}`}>
+        <div className={`grid grid-cols-[1.3fr_0.9fr_1.2fr_0.8fr] gap-2 px-2 py-1.5 text-[10px] font-medium ${SOURD}`}>
           <span>Customer</span>
           <span>Status</span>
           <span>Where the reminder stands</span>
@@ -97,13 +101,13 @@ function Debiteurs() {
         {DEBITEURS.map(([client, etat, relance, du, retard], k) => (
           <div
             key={client}
-            className={`grid grid-cols-[1fr_auto] items-center gap-2 px-2 py-1.5 text-[11px] md:grid-cols-[1.3fr_0.9fr_1.2fr_0.8fr] ${k ? FILET : ""}`}
+            className={`grid grid-cols-[1.3fr_0.9fr_1.2fr_0.8fr] items-center gap-2 px-2 py-1.5 text-[11px] ${k ? FILET : ""}`}
           >
             <span className={`truncate font-medium ${ENCRE}`}>{client}</span>
-            <span className="hidden md:block">
+            <span>
               <Pastille pleine={retard}>{etat}</Pastille>
             </span>
-            <span className={`hidden truncate md:block ${SOURD}`}>{relance}</span>
+            <span className={`truncate ${SOURD}`}>{relance}</span>
             <span className={`whitespace-nowrap text-right tabular-nums ${ENCRE}`}>{du}</span>
           </div>
         ))}
@@ -127,7 +131,7 @@ function Relances() {
         <span className={`text-xs font-medium ${ENCRE}`}>Follow-ups</span>
         <span className={`text-[11px] ${SOURD}`}>7 receivables tracked</span>
       </div>
-      <div className="grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3">
+      <div className="grid grid-cols-4 gap-3">
         {COLONNES.map(([etat, cartes], c) => (
           <div key={etat} className="flex min-w-0 flex-col gap-2 rounded-xl bg-black/[0.04] p-2">
             <div className="flex items-center justify-between gap-1">
@@ -153,8 +157,8 @@ function Relances() {
 
 /* ── écran 3 : Envois, le journal de ce qui est parti ── */
 const ENVOIS: [string, string, string, string, string][] = [
-  ["08 h 02", "Lemaire SAS", "Reminder · invoice F-2031", "Email", "Sent"],
-  ["08 h 02", "Garnier Services", "Reminder · invoice F-2041", "Email", "Read"],
+  ["08:02", "Lemaire SAS", "Reminder · invoice F-2031", "Email", "Sent"],
+  ["08:02", "Garnier Services", "Reminder · invoice F-2041", "Email", "Read"],
   ["Yesterday, 5:40 pm", "Sté Alpha", "Reminder · invoice F-2027", "Email", "Replied"],
   ["Yesterday, 5:40 pm", "Transports Morel", "Formal notice · F-1988", "Letter", "Sent"],
   ["Monday, 9:15 am", "Durand SARL", "Reminder · invoice F-2019", "Email", "Read"],
@@ -171,12 +175,12 @@ function Envois() {
       <div className={`${CARTE} flex flex-col p-1`}>
         {ENVOIS.map(([quand, qui, objet, canal, statut], k) => (
           <div key={qui + objet} className={`flex items-center gap-2 px-2 py-1.5 text-[11px] ${k ? FILET : ""}`}>
-            <span className={`hidden w-24 shrink-0 tabular-nums md:block ${SOURD}`}>{quand}</span>
-            <span className="flex min-w-0 flex-1 flex-col md:flex-row md:gap-2">
+            <span className={`w-24 shrink-0 tabular-nums ${SOURD}`}>{quand}</span>
+            <span className="flex min-w-0 flex-1 gap-2">
               <span className={`truncate font-medium ${ENCRE}`}>{qui}</span>
               <span className={`truncate ${SOURD}`}>{objet}</span>
             </span>
-            <span className="hidden md:block">
+            <span>
               <Pastille>{canal}</Pastille>
             </span>
             <Pastille pleine={statut === "Replied"}>{statut}</Pastille>
@@ -189,11 +193,11 @@ function Envois() {
 
 /* ── écran 4 : Trésorerie, la balance âgée ── */
 const COLONNES_AGE: [string, string, number][] = [
-  ["Not yet due", "17 333", 100],
-  ["1-30 j", "9 450", 55],
-  ["31-60 j", "6 090", 35],
-  ["61-90 j", "4 270", 25],
-  ["+ 90 d", "2 150", 12],
+  ["Not yet due", "€17,333", 100],
+  ["1-30 d", "€9,450", 55],
+  ["31-60 d", "€6,090", 35],
+  ["61-90 d", "€4,270", 25],
+  ["+ 90 d", "€2,150", 12],
 ];
 
 function Tresorerie() {
@@ -203,12 +207,12 @@ function Tresorerie() {
         <span className={`text-xs font-medium ${ENCRE}`}>Cash flow</span>
         <span className={`text-[11px] ${SOURD}`}>aged balance as of November 22</span>
       </div>
-      <div className="grid gap-2 md:grid-cols-[1.3fr_0.7fr] md:gap-3">
-        <div className={`${CARTE} flex items-end gap-2 p-3 md:gap-4`}>
+      <div className="grid grid-cols-[1.3fr_0.7fr] gap-3">
+        <div className={`${CARTE} flex items-end gap-4 p-3`}>
           {COLONNES_AGE.map(([tranche, montant, niveau], k) => (
             <div key={tranche} className="flex min-w-0 flex-1 flex-col items-center gap-1">
-              <span className={`text-[10px] tabular-nums ${ENCRE}`}>{montant} €</span>
-              <span className="flex h-24 w-full items-end md:h-32" aria-hidden="true">
+              <span className={`text-[10px] tabular-nums ${ENCRE}`}>{montant}</span>
+              <span className="flex h-32 w-full items-end" aria-hidden="true">
                 <span
                   className={`block w-full rounded-t-md ${k === 0 ? "bg-black/15" : "bg-[var(--omega-bleu)]"}`}
                   style={{ height: `${niveau}%` }}
@@ -218,7 +222,7 @@ function Tresorerie() {
             </div>
           ))}
         </div>
-        <div className="grid grid-cols-2 gap-2 md:grid-cols-1 md:gap-3">
+        <div className="grid gap-3">
           <Chiffre libelle="Average payment time" valeur="47 days" sous="3 days less than in October" />
           <Chiffre libelle="Collected this month" valeur="€18,240.00" sous="9 invoices paid" />
         </div>

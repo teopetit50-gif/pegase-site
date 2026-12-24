@@ -132,11 +132,11 @@ const QUESTIONS: QuestionFaq[] = [
   },
   {
     q: "Mon outil n'est pas dans la liste. Que se passe-t-il ?",
-    r: "Cette liste n'est pas une limite. Si votre outil donne accès à ses données, par une API, des exports ou sa base, nous construisons le raccordement sur mesure. Nous vous le confirmons pendant l'audit.",
+    r: "Cette liste n'est pas une limite. Si votre outil donne accès à ses données, par une API, des exports ou sa base, nous construisons le raccordement sur mesure. Nous vous le confirmons pendant l'appel.",
   },
   {
     q: "Combien de temps prend un raccordement ?",
-    r: "Les connecteurs du catalogue sont posés pendant la mise en place. Un raccordement sur mesure reçoit son prix et son délai à l'audit, avant tout engagement.",
+    r: "Les connecteurs du catalogue sont posés pendant la mise en place. Un raccordement sur mesure reçoit son prix et son délai dans votre proposition, avant tout engagement.",
   },
   {
     q: "Omega envoie-t-il des messages à ma place ?",
@@ -173,7 +173,7 @@ export default function Integrations() {
               actions={
                 <>
                   <Bouton href="/reserver-un-audit" icone="calendrier">
-                    Réserver un audit offert
+                    Réserver un appel
                   </Bouton>
                   <Bouton href="#catalogue" icone="chevron">
                     Chercher mon outil
@@ -303,16 +303,16 @@ export default function Integrations() {
 
           {/* ════════ 8 · L'APPEL ════════ */}
           <Appel
-            pastille="Audit"
+            pastille="Appel"
             titre="Faisons la liste de vos outils."
             chapo={
               <>
-                Pendant l&apos;audit, nous passons en revue chacun de vos outils et ce que les agents peuvent en faire. Ceux qui manquent au catalogue reçoivent leur prix et leur délai avant tout engagement.
+                Pendant l&apos;appel, nous passons en revue chacun de vos outils et ce que les agents peuvent en faire. Ceux qui manquent au catalogue reçoivent leur prix et leur délai avant tout engagement.
               </>
             }
             actions={
               <Bouton href="/reserver-un-audit" icone="calendrier">
-                Réserver un audit offert
+                Réserver un appel
               </Bouton>
             }
           />

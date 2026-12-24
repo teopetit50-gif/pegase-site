@@ -130,7 +130,7 @@ export const OUTILS = {
    cher socialement, surtout sur un petit territoire. */
 export const PRINCIPE = {
   sourcil: "You deliver first and invoice afterwards",
-  titre: "At 7 am, your follow-ups are already written.",
+  titre: "At 7 am, your follow-\u2060ups are already written.",
   chapo:
     "A late invoice waits for someone to find the time. After six months, the follow-up turns into a dispute.",
   cartes: [

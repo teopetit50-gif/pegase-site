@@ -134,11 +134,11 @@ const QUESTIONS: QuestionFaq[] = [
   },
   {
     q: "My tool isn't on the list. What happens?",
-    r: "This list is not a limit. If your tool gives access to its data, through an API, exports or its database, we build the connection on a custom basis. We confirm it during the audit.",
+    r: "This list is not a limit. If your tool gives access to its data, through an API, exports or its database, we build the connection on a custom basis. We confirm it during the call.",
   },
   {
     q: "How long does a connection take?",
-    r: "Catalog connectors are set up during onboarding. A custom connection gets its price and timeline at the audit, before any commitment.",
+    r: "Catalog connectors are set up during onboarding. A custom connection gets its price and timeline in your proposal, before any commitment.",
   },
   {
     q: "Does Omega send messages on my behalf?",
@@ -174,7 +174,7 @@ export default function Integrations() {
               actions={
                 <>
                   <Bouton href="/en/reserver-un-audit" icone="calendrier">
-                     Book a free audit </Bouton>
+                     Book a call </Bouton>
                   <Bouton href="#catalogue" icone="chevron">
                      Find my tool </Bouton>
                 </>
@@ -298,15 +298,15 @@ export default function Integrations() {
 
           {/* ════════ 8 · L'APPEL ════════ */}
           <Appel
-            pastille="Audit"
+            pastille="Call"
             titre="Let's list your tools."
             chapo={
               <>
-                 During the audit, we go through each of your tools and what the agents can do with it. Any missing from the catalog get their price and timeline before any commitment. </>
+                 During the call, we go through each of your tools and what the agents can do with it. Any missing from the catalog get their price and timeline before any commitment. </>
             }
             actions={
               <Bouton href="/en/reserver-un-audit" icone="calendrier">
-                 Book a free audit </Bouton>
+                 Book a call </Bouton>
             }
           />
         </div>

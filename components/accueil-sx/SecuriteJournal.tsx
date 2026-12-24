@@ -37,7 +37,7 @@ const LIGNES: Ligne[] = [
   {
     Icone: FileSearch,
     titre: "Facture fournisseur contrôlée",
-    detail: "Montant et TVA vérifiés, 11 h 05",
+    detail: "Montant et TVA vérifiés, 11\u00a0h\u00a005",
     etat: "Contrôlée",
     teinte: "#f06a00",
     mots: ["#achats", "#tva"],

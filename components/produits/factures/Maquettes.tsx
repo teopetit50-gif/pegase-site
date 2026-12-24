@@ -12,8 +12,9 @@ import { JaugeScan, PointVivant } from "@/components/produits/factures/Vivant";
    rounded-lg, bord blanc 8 %) occupe le reste.
 
    ÉCART ASSUMÉ : sous lg, la référence remplace tout par une capture PNG.
-   FILED n'a pas de capture — on affiche le panneau lui-même, sans le
-   flanc. Rien n'est masqué derrière une image absente.
+   FILED n'a pas de capture — la tablette affiche le panneau lui-même, sans
+   le flanc ; le téléphone, l'écran de l'ordinateur entier, réduit d'un bloc
+   (Teo, 24/12 ; `ecran-reduit`, app/telephone.css).
 
    Les données affichées sont des données d'exemple : la mention est portée
    dans le chrome de chaque panneau.
@@ -43,24 +44,26 @@ import { JaugeScan, PointVivant } from "@/components/produits/factures/Vivant";
    où le seuil de contraste des textes ne s'applique pas. */
 
 const CADRE =
-  "relative mx-0 mt-8 aspect-[1.05] w-full overflow-hidden rounded-xl border border-[#e2e0e6] bg-[radial-gradient(circle_at_50%_0%,rgba(94,73,86,0.10),transparent_68%),linear-gradient(#f1f0f2,#f1f0f2)] shadow-[inset_0_1px_0_rgba(23,23,23,0.07),inset_0_-1px_0_rgba(255,255,255,0.9)] lg:mx-5 lg:aspect-video lg:w-[calc(100%-2.5rem)]";
+  "ecran-reduit [--ecran:1248] relative aspect-[1.05] w-full overflow-hidden rounded-xl border border-[#e2e0e6] bg-[radial-gradient(circle_at_50%_0%,rgba(94,73,86,0.10),transparent_68%),linear-gradient(#f1f0f2,#f1f0f2)] shadow-[inset_0_1px_0_rgba(23,23,23,0.07),inset_0_-1px_0_rgba(255,255,255,0.9)] max-md:aspect-video lg:aspect-video";
 
 const PANNEAU =
   "relative flex h-full min-h-0 flex-1 flex-col overflow-hidden rounded-lg border border-[#171717]/[0.17] bg-white text-[#171717] shadow-[0_18px_40px_-24px_rgba(23,23,23,0.42)]";
 
 export function Vitrine({ children }: { children: React.ReactNode }) {
   return (
-    <div className={CADRE}>
-      <div className="flex h-full w-full p-3 lg:p-0">{children}</div>
-      {/* L'évanouissement du bas est un DÉGRADÉ posé par-dessus, pas un
-          `mask-image`. Un masque force le cadre entier dans sa propre
-          couche de composition : tout le texte du panneau y perd le
-          lissage sous-pixel et paraît crénelé. Le rendu est le même,
-          le texte reste net. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[16%] bg-gradient-to-b from-transparent to-[#f1f0f2]"
-      />
+    <div className="mt-8 lg:px-5">
+      <div className={CADRE}>
+        <div className="flex h-full w-full p-3 max-md:p-0 lg:p-0">{children}</div>
+        {/* L'évanouissement du bas est un DÉGRADÉ posé par-dessus, pas un
+            `mask-image`. Un masque force le cadre entier dans sa propre
+            couche de composition : tout le texte du panneau y perd le
+            lissage sous-pixel et paraît crénelé. Le rendu est le même,
+            le texte reste net. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[16%] bg-gradient-to-b from-transparent to-[#f1f0f2]"
+        />
+      </div>
     </div>
   );
 }
@@ -74,7 +77,7 @@ function Flanc() {
   return (
     <aside
       aria-hidden="true"
-      className="sticky top-0 hidden h-full w-[18%] shrink-0 self-start overflow-hidden px-3 py-4 text-[#2b2b2b] lg:block lg:px-5 lg:py-5"
+      className="sticky top-0 hidden h-full w-[18%] shrink-0 self-start overflow-hidden px-3 py-4 text-[#2b2b2b] max-md:block lg:block max-md:px-5 lg:px-5 max-md:py-5 lg:py-5"
     >
       <div className="mb-6 flex items-center gap-2">
         <span className="inline-block h-4 w-4 rounded-[3px] border border-[#171717]/25 bg-[#171717]/[0.06]" />
@@ -110,7 +113,7 @@ function Chrome({ titre, note }: { titre: string; note: string }) {
     <div className="flex h-11 shrink-0 items-center justify-between gap-2 border-b border-[#171717]/[0.14] px-5">
       <div className="flex min-w-0 items-center gap-2">
         <span className="truncate text-[13px] text-[#171717]">{titre}</span>
-        <span className="hidden font-mono text-[11px] uppercase tracking-[0.1em] text-[#4d4d4d] sm:inline">
+        <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#4d4d4d] inline">
           {note}
         </span>
       </div>
@@ -185,13 +188,13 @@ export function PanneauFile() {
       <section className={PANNEAU}>
         <Chrome titre="Boîte fournisseurs" note="6 pièces cette semaine" />
 
-        <header className="relative z-10 hidden h-[70px] shrink-0 border-b border-[#171717]/[0.14] px-5 lg:block">
+        <header className="relative z-10 hidden h-[70px] shrink-0 border-b border-[#171717]/[0.14] px-5 max-md:block lg:block">
           <div className="flex h-[34px] items-end gap-6 font-mono text-[11px] uppercase tracking-[0.14em] text-[#4d4d4d]">
             <span>Août</span>
             <span className="text-[#4d4d4d]">Septembre</span>
           </div>
           <div className="flex h-[36px] items-center">
-            <div className="w-[110px] shrink-0 lg:w-[160px]" />
+            <div className="w-[110px] shrink-0 max-md:w-[160px] lg:w-[160px]" />
             <div className="relative flex-1">
               {JOURS.map((j, i) => (
                 <span
@@ -210,7 +213,7 @@ export function PanneauFile() {
             pastilles s'y coupent en plein mot. La référence sert une capture
             PNG à cet endroit ; on sert la même information en liste, qui se
             lit vraiment. */}
-        <div className="flex min-h-0 flex-1 flex-col justify-around overflow-hidden px-5 py-2 lg:hidden">
+        <div className="flex min-h-0 flex-1 flex-col justify-around overflow-hidden px-5 py-2 max-md:hidden lg:hidden">
           {LIGNES.map((l) => (
             <div key={l.nom} className="border-b border-[#171717]/[0.11] py-2 last:border-0">
               <div className="flex items-baseline justify-between gap-3">
@@ -234,7 +237,7 @@ export function PanneauFile() {
           ))}
         </div>
 
-        <div className="hidden min-h-0 flex-1 flex-col justify-between overflow-hidden px-5 py-3 lg:flex">
+        <div className="hidden min-h-0 flex-1 flex-col justify-between overflow-hidden px-5 py-3 max-md:flex lg:flex">
           {LIGNES.map((l) => (
             <div key={l.nom} className="flex items-center gap-4">
               <div className="w-[170px] shrink-0">
@@ -294,27 +297,27 @@ export function PanneauTableau() {
       <section className={PANNEAU}>
         <Chrome titre="Dépenses fournisseurs" note="septembre 2026" />
 
-        <div className="min-h-0 flex-1 overflow-hidden px-5 py-4 lg:py-5">
+        <div className="min-h-0 flex-1 overflow-hidden px-5 py-4 max-md:py-5 lg:py-5">
           {/* Trois colonnes à 390 donnaient des libellés sur deux lignes,
               serrés les uns contre les autres. On les met en ligne sous sm. */}
-          <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4 lg:mb-5">
+          <div className="mb-4 grid grid-cols-3 gap-4 max-md:mb-5 lg:mb-5">
             {[
               { l: "Pièces traitées", v: "1 284" },
               { l: "En attente de vous", v: "12" },
               { l: "Doublons écartés", v: "37" },
             ].map((s) => (
-              <div key={s.l} className="flex items-baseline justify-between gap-3 sm:block">
-                <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#4d4d4d] sm:mb-1">
+              <div key={s.l} className="items-baseline justify-between gap-3 block">
+                <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#4d4d4d] mb-1">
                   {s.l}
                 </div>
-                <div className="font-display text-[22px] leading-none tracking-[-0.02em] text-[#171717] lg:text-[26px]">
+                <div className="font-display text-[22px] leading-none tracking-[-0.02em] text-[#171717] max-md:text-[26px] lg:text-[26px]">
                   {s.v}
                 </div>
               </div>
             ))}
           </div>
 
-          <div className="mb-4 rounded-[4px] border border-[#171717]/[0.15] px-4 py-3 lg:mb-5">
+          <div className="mb-4 rounded-[4px] border border-[#171717]/[0.15] px-4 py-3 max-md:mb-5 lg:mb-5">
             <div className="mb-2 flex items-center justify-between">
               <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#4d4d4d]">
                 Engagé ce mois
@@ -327,11 +330,11 @@ export function PanneauTableau() {
             <JaugeScan valeur={73.7} />
           </div>
 
-          <div className="mb-4 lg:mb-5">
+          <div className="mb-4 max-md:mb-5 lg:mb-5">
             <div className="mb-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#4d4d4d]">
               Pièces par fournisseur
             </div>
-            <div className="flex h-[92px] items-end gap-[6px] lg:h-[104px]">
+            <div className="flex h-[92px] items-end gap-[6px] max-md:h-[104px] lg:h-[104px]">
               {BARRES.map((b) => (
                 <div key={b.c} className="flex flex-1 flex-col items-center gap-1.5">
                   <div
@@ -344,7 +347,7 @@ export function PanneauTableau() {
             </div>
           </div>
 
-          <div className="hidden lg:block">
+          <div className="hidden max-md:block lg:block">
             <div className="mb-2 grid grid-cols-[1fr_56px_1fr] gap-3 font-mono text-[11px] uppercase tracking-[0.1em] text-[#4d4d4d]">
               <span>Fournisseur</span>
               <span className="text-right">Pièces</span>

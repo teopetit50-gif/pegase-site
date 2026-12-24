@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import DeuxPhrases from "./DeuxPhrases";
 import Pastille from "./Pastille";
 
 /* Le bandeau d'appel de fin de page, centré, sans le halo de l'accueil. */
@@ -20,7 +21,7 @@ export default function Appel({
       <div className="ch-bloc ch-appel" data-gutter-guide="bottom">
         {pastille && <Pastille>{pastille}</Pastille>}
         <h2 className="ch-titre">
-          {titre}
+          {typeof titre === "string" && !suite ? <DeuxPhrases texte={titre} /> : titre}
           {suite && (
             <>
               {" "}

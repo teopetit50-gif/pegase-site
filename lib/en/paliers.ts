@@ -567,7 +567,7 @@ export function comparatifPaliers(
       {
         libelle: "Included volume",
         aide: "All the units processed by the system: invoices read, requests received, follow-ups sent, re-engagements. Volume is what determines the amount, never the number of users.",
-        valeurs: parPalier((_p, i) => `${volumes[i].toLocaleString("fr-FR")} per month`),
+        valeurs: parPalier((_p, i) => `${volumes[i].toLocaleString("en-US")} per month`),
       },
       {
         libelle: "Roles in service",

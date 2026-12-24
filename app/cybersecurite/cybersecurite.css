@@ -432,10 +432,12 @@
   .charte .cy-connexion { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
   .charte .cy-connexion li:nth-child(2) .cy-connexion-point { margin-right: 0; background: linear-gradient(90deg, #bfc1b9, #bfc1b900); }
   .charte .cy-couches { grid-template-columns: minmax(0, 1fr); }
-  .charte .cy-couches-dessin { padding: 40px clamp(24px, 4vw, 64px); border-right: 0; border-bottom: 1px solid var(--ch-filet); }
   .charte .cy-couches-texte ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .charte .cy-couches-texte li:nth-child(odd) { border-right: 1px solid var(--ch-filet); }
   .charte .cy-ecrit li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) auto; column-gap: 24px; }
+}
+@media (min-width: 768px) and (max-width: 1000px) {
+  .charte .cy-couches-dessin { padding: 40px clamp(24px, 4vw, 64px); border-right: 0; border-bottom: 1px solid var(--ch-filet); }
 }
 
 /* tablette : la carte se couche, l'écran à gauche et le texte à droite */
@@ -450,42 +452,23 @@
     border-left: 0 !important;
   }
   .charte .cy-protection .ch-carte-texte { padding: 0 20px; }
+}
+@media (min-width: 768px) and (max-width: 1000px) {
   .charte .cy .cy-scene-suite { height: 180px; }
 }
 
 /* ─── téléphone ─────────────────────────────────────────────────────── */
 @media (max-width: 760px) {
-  .charte .cy-scene-heros { min-height: 0; padding: 28px 12px; }
-  .charte .cy-acces { padding: 20px 18px 0; }
-  .charte .cy-acces li { grid-template-columns: 40px minmax(0, 1fr) auto; gap: 4px 12px; }
-  .charte .cy-acces-droits { grid-column: 2 / -1; grid-row: 2; }
-  /* l'interrupteur et le journal disent déjà l'état */
-  .charte .cy-acces li.is-omega .cy-acces-etat em { display: none; }
-  .charte .cy-acces-journal { margin: 0 -18px; padding: 14px 18px; }
-  .charte .cy-acces-journal small { margin-left: 0; }
 
   .charte .cy-connexion { grid-template-columns: minmax(0, 1fr); row-gap: 36px; padding: 32px 20px 40px; }
   .charte .cy-connexion li { padding-right: 0; }
   .charte .cy-connexion-vue { height: auto; }
-  .charte .cy-mini { width: min(100%, 260px); }
   .charte .cy-connexion-point,
   .charte .cy-connexion li:nth-child(2) .cy-connexion-point { margin: 22px 0 20px; background: linear-gradient(90deg, #bfc1b9, #bfc1b900); }
-
-  .charte .cy-couches-dessin { padding: 28px 16px; }
   .charte .cy-couches-texte ul { grid-template-columns: minmax(0, 1fr); }
   .charte .cy-couches-texte li:nth-child(odd) { border-right: 0; }
-  .charte .cy-boite { padding: 12px 12px 12px; }
-  .charte .cy-boite > span { margin-bottom: 10px; }
-  .charte .cy-coeur li { padding: 12px; }
   .charte .cy-couches-texte button { padding: 20px; }
   .charte .cy-couches-texte .ch-lien { margin: 20px 20px 26px; }
-
-  .charte .cy-scene-rib { padding: 28px 12px; }
-  .charte .cy-rib-pieces { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .charte .cy-rib-signe { margin: -8px 0; z-index: 1; box-shadow: 0 0 0 5px #fbeee2; }
-  .charte .cy-rib-verdict { align-items: flex-start; padding: 18px; }
-
-  .charte .cy .cy-scene-suite { height: 184px; min-height: 0; padding: 16px; }
 
   .charte .cy-ecrit li { grid-template-columns: minmax(0, 1fr); padding: 24px 20px; }
 }

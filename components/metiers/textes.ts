@@ -223,7 +223,7 @@ export const METIERS: Metier[] = [
       ],
       resume:
         "Deux devis demandent un regard. Joseph Bâtiment commande plus que ce que le dépôt a en stock, et la remise de Carrelages Marie dépasse son tarif habituel.",
-      voir: "Voir les 2 devis",
+      voir: "Voir les 2\u00a0devis",
       valider: "Envoyer les devis",
     },
     enPlus: {
@@ -344,7 +344,7 @@ export const METIERS: Metier[] = [
       ],
       resume:
         "Deux situations demandent un regard. L'avenant de l'École Jean-Moulin n'est pas signé, et l'avancement de la Villa Duret n'a pas été confirmé sur place.",
-      voir: "Voir les 2 situations",
+      voir: "Voir les 2\u00a0situations",
       valider: "Envoyer les situations",
     },
     enPlus: {
@@ -465,7 +465,7 @@ export const METIERS: Metier[] = [
       ],
       resume:
         "Deux factures demandent un regard. La phase DCE du groupe scolaire n'est pas encore validée par le client, et le montant de la clôture Martin dépasse celui prévu à sa mission.",
-      voir: "Voir les 2 factures",
+      voir: "Voir les 2\u00a0factures",
       valider: "Envoyer les factures",
     },
     enPlus: {

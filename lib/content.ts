@@ -420,10 +420,10 @@ export const POSTS: Post[] = [
       },
       {
         h: "Ce qu'Omega.AI fait, et ce qu'il ne fait pas",
-        p: "Nous ne vendons pas de mise en conformité\u00a0: le raccordement à une plateforme immatriculée et la conversion au format Factur-X relèvent de votre outil de facturation et de votre comptable, et c'est très bien ainsi. Ce que l'audit apporte, c'est le point de départ que personne ne fait\u00a0: l'état réel de votre fichier client, SIREN par SIREN, adresse par adresse. C'est là que se logent les factures rejetées, et c'est un travail qui coûte quelques heures à froid contre des semaines dans l'urgence.",
+        p: "Nous ne vendons pas de mise en conformité\u00a0: le raccordement à une plateforme immatriculée et la conversion au format Factur-X relèvent de votre outil de facturation et de votre comptable, et c'est très bien ainsi. Ce que nous apportons, c'est le point de départ que personne ne fait\u00a0: l'état réel de votre fichier client, SIREN par SIREN, adresse par adresse. C'est là que se logent les factures rejetées, et c'est un travail qui coûte quelques heures à froid contre des semaines dans l'urgence.",
       },
       {
-        p: "Le calendrier est connu, les textes sont publiés, les plateformes sont immatriculées. Ce qui reste ouvert, c'est l'ordre dans lequel les entreprises s'y mettront, et les dernières paieront leur retard en heures de correction. Un audit de trente minutes suffit à mesurer où vous en êtes.",
+        p: "Le calendrier est connu, les textes sont publiés, les plateformes sont immatriculées. Ce qui reste ouvert, c'est l'ordre dans lequel les entreprises s'y mettront, et les dernières paieront leur retard en heures de correction. Un appel d'une heure suffit à mesurer où vous en êtes.",
       },
     ],
   },
@@ -461,7 +461,7 @@ export const POSTS: Post[] = [
         p: "Pour les clients qui règlent à réception, l'agent de relance écrit aux bonnes dates, avec des messages que vous validez, en proposant le virement ou un règlement en plusieurs fois. Le point du matin pose l'état en deux minutes\u00a0: les commandes à livrer, les devis en attente, les relances parties.",
       },
       {
-        p: "Les agents travaillent dans Omega, avec vos ventes et votre comptabilité\u00a0; si vous préférez commencer par eux, ils se branchent d'abord sur votre fichier clients, votre messagerie et WhatsApp. Et l'installation commence par une mesure\u00a0: l'audit offert compte les clients dormants exploitables du fichier et les demandes restées sans réponse. Si le chiffre ne justifie pas un agent, la recommandation est de ne rien installer.",
+        p: "Les agents travaillent dans Omega, avec vos ventes et votre comptabilité\u00a0; si vous préférez commencer par eux, ils se branchent d'abord sur votre fichier clients, votre messagerie et WhatsApp. Et l'installation commence par une mesure\u00a0: nous comptons avec vous les clients dormants exploitables du fichier et les demandes restées sans réponse. Si le chiffre ne justifie pas un agent, la recommandation est de ne rien installer.",
       },
     ],
   },
@@ -499,7 +499,7 @@ export const POSTS: Post[] = [
         p: "L'agent des demandes clients accueille les demandes de devis qui arrivent par mail et WhatsApp (le besoin, la quantité, le délai, les pièces jointes), et vous signale immédiatement tout ce qui ressemble à une urgence. L'agent des factures fournisseurs lit celles qui arrivent par mail et les range au journal d'achats après les avoir contrôlées, prêtes pour votre expert-comptable.",
       },
       {
-        p: "Les agents travaillent dans Omega, avec vos ventes et votre comptabilité\u00a0; si vous préférez commencer par eux, ils se branchent d'abord sur vos outils actuels. L'installation commence par une mesure, pas par une promesse\u00a0: l'audit offert compte les devis restés sans relance sur les trois derniers mois et leur montant cumulé. C'est souvent le chiffre le plus surprenant de l'entretien, et si le calcul ne justifie rien, la recommandation est de ne rien installer.",
+        p: "Les agents travaillent dans Omega, avec vos ventes et votre comptabilité\u00a0; si vous préférez commencer par eux, ils se branchent d'abord sur vos outils actuels. L'installation commence par une mesure, pas par une promesse\u00a0: nous comptons avec vous les devis restés sans relance sur les trois derniers mois et leur montant cumulé. C'est souvent le chiffre le plus surprenant de l'entretien, et si le calcul ne justifie rien, la recommandation est de ne rien installer.",
       },
     ],
   },
@@ -541,7 +541,7 @@ export const POSTS: Post[] = [
         p: "Le point du matin pose l'état de la veille\u00a0: les demandes arrivées, celles qui attendent une décision, les reprises de contact parties. Il se lit en deux minutes avant le premier rendez-vous. Notre règle s'applique ici comme partout\u00a0: les messages types sont validés par vous avant la mise en route, et tout ce qui sort du cadre remonte à un humain au lieu de partir sans contrôle.",
       },
       {
-        p: "Les agents travaillent dans Omega, avec vos ventes et votre comptabilité\u00a0; si vous préférez commencer par eux, ils se branchent d'abord sur votre messagerie, WhatsApp et votre tableur de contacts. Et l'installation commence par une mesure, pas par une promesse\u00a0: l'audit offert compte les demandes restées sans réponse sous vingt-quatre heures et les contacts dormants exploitables. Si le chiffre ne justifie pas un agent, la recommandation est de ne rien installer.",
+        p: "Les agents travaillent dans Omega, avec vos ventes et votre comptabilité\u00a0; si vous préférez commencer par eux, ils se branchent d'abord sur votre messagerie, WhatsApp et votre tableur de contacts. Et l'installation commence par une mesure, pas par une promesse\u00a0: nous comptons avec vous les demandes restées sans réponse sous vingt-quatre heures et les contacts dormants exploitables. Si le chiffre ne justifie pas un agent, la recommandation est de ne rien installer.",
       },
     ],
   },
@@ -560,11 +560,11 @@ export const POSTS: Post[] = [
       "Chèque TIC\u00a0: qui peut en bénéficier en Guadeloupe, quelles dépenses la Région peut financer et comment nous montons le dossier avec vous.",
     body: [
       {
-        p: "La Région Guadeloupe soutient la transformation numérique des entreprises à travers le dispositif Chèque TIC\u00a0: une subvention qui prend en charge une partie du coût d'un projet numérique, selon la nature des dépenses. La part financée et le plafond sont fixés par la Région, qui décide de chaque dossier\u00a0; nous vérifions votre éligibilité avec vous pendant l'audit. Un projet d'automatisation Omega.AI (installation d'un agent, raccordement aux outils, formation) peut relever de ce dispositif.",
+        p: "La Région Guadeloupe soutient la transformation numérique des entreprises à travers le dispositif Chèque TIC\u00a0: une subvention qui prend en charge une partie du coût d'un projet numérique, selon la nature des dépenses. La part financée et le plafond sont fixés par la Région, qui décide de chaque dossier\u00a0; nous vérifions votre éligibilité avec vous pendant l'appel. Un projet d'automatisation Omega.AI (installation d'un agent, raccordement aux outils, formation) peut relever de ce dispositif.",
       },
       {
         h: "Qui est éligible",
-        p: "Le dispositif s'adresse aux très petites entreprises immatriculées en Guadeloupe depuis au moins un an, à jour de leurs obligations sociales et fiscales. Les critères précis (effectif, chiffre d'affaires, secteurs prioritaires, plafonds) sont fixés par la Région et évoluent selon les enveloppes votées. C'est la première chose que nous vérifions lors de l'audit\u00a0: votre éligibilité est confirmée avant tout engagement, pas après.",
+        p: "Le dispositif s'adresse aux très petites entreprises immatriculées en Guadeloupe depuis au moins un an, à jour de leurs obligations sociales et fiscales. Les critères précis (effectif, chiffre d'affaires, secteurs prioritaires, plafonds) sont fixés par la Région et évoluent selon les enveloppes votées. C'est la première chose que nous vérifions pendant l'appel\u00a0: votre éligibilité est confirmée avant tout engagement, pas après.",
       },
       {
         h: "Ce que le dispositif couvre",
@@ -575,7 +575,7 @@ export const POSTS: Post[] = [
         p: "Un dossier de subvention demande des pièces administratives, un devis détaillé, une description du projet et de son impact. C'est un travail que la plupart des dirigeants repoussent, et c'est exactement pour cela que nous le prenons en charge. Omega.AI constitue le dossier avec vous\u00a0: nous rédigeons la description technique, préparons le devis au format attendu, et suivons l'instruction jusqu'à la décision.",
       },
       {
-        p: "Le calendrier joue un rôle\u00a0: les enveloppes régionales sont votées puis consommées, et les dossiers déposés tôt dans l'exercice sont instruits plus vite. Si votre entreprise est éligible, chaque mois d'attente est un mois de subvention potentiellement perdue et de problème non traité. L'audit gratuit inclut la vérification d'éligibilité\u00a0: c'est le point de départ.",
+        p: "Le calendrier joue un rôle\u00a0: les enveloppes régionales sont votées puis consommées, et les dossiers déposés tôt dans l'exercice sont instruits plus vite. Si votre entreprise est éligible, chaque mois d'attente est un mois de subvention potentiellement perdue et de problème non traité. L'appel, offert, comprend la vérification d'éligibilité\u00a0: c'est le point de départ.",
       },
     ],
   },
@@ -644,7 +644,7 @@ export const POSTS: Post[] = [
         p: "Un agent de relance ne se fatigue pas et n'oublie rien\u00a0: devis relancé à J+3 puis J+7, facture échue relancée à J+7 puis J+21, mise en demeure préparée au-delà, chaque message adapté à l'ancienneté du retard, chaque envoi soumis à votre validation dès qu'il dépasse le seuil que vous réglez. Les entreprises qui passent à la relance systématique constatent le même phénomène\u00a0: les clients paient d'abord les fournisseurs qui relancent avec régularité.",
       },
       {
-        p: "Le calcul à faire est simple\u00a0: additionnez vos factures échues de plus de trente jours, ajoutez les devis restés sans réponse le mois dernier, et comparez au coût d'un agent de relance. C'est précisément le chiffre que l'audit gratuit établit en trente minutes. Pour une entreprise immatriculée en Guadeloupe, l'audit vérifie aussi son éligibilité au Chèque TIC, porté par la Région, qui peut financer une partie de l'installation.",
+        p: "Le calcul à faire est simple\u00a0: additionnez vos factures échues de plus de trente jours, ajoutez les devis restés sans réponse le mois dernier, et comparez au coût d'un agent de relance. C'est précisément le chiffre que nous établissons avec vous pendant l'appel, offert. Pour une entreprise immatriculée en Guadeloupe, nous vérifions aussi son éligibilité au Chèque TIC, porté par la Région, qui peut financer une partie de l'installation.",
       },
     ],
   },

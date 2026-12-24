@@ -274,9 +274,9 @@ export function TableauDeBord() {
               {/* 209 px dès xl : l'écran entier fait alors 737 px de haut, comme la capture de la
                   référence dans le même cadre (1 180 × 736 à 1440) */}
               <div className="relative my-2 h-28 md:h-36 xl:h-[13.0625rem]">
-                {[150, 100, 50, 0].map((v, k) => (
+                {["€150k", "€100k", "€50k", "0"].map((v, k) => (
                   <div key={v} className="absolute inset-x-0 flex h-0 items-center gap-2" style={{ top: `${(k * 100) / 3}%` }}>
-                    <span className={`w-9 shrink-0 text-right text-[9px] tabular-nums ${SOURD}`}>{v ? `${v} €k` : "0"}</span>
+                    <span className={`w-9 shrink-0 text-right text-[9px] tabular-nums ${SOURD}`}>{v}</span>
                     <span className="h-px flex-1 bg-black/[0.06]" />
                   </div>
                 ))}
@@ -360,10 +360,10 @@ export function TableauDeBord() {
 
 const COLS_DEVIS = "grid grid-cols-[minmax(0,1fr)_1.75rem_2.75rem_3.5rem] gap-2";
 const LIGNES_DEVIS: [string, string, string, string][] = [
-  ["A4 paper, box of 5 reams", "6", "62,00", "372,00"],
-  ["Black ink cartridge", "24", "8,90", "213,60"],
-  ["Lever arch file", "120", "3,45", "414,00"],
-  ["C4 envelopes, box of 250", "4", "38,50", "154,00"],
+  ["A4 paper, box of 5 reams", "6", "62.00", "372.00"],
+  ["Black ink cartridge", "24", "8.90", "213.60"],
+  ["Lever arch file", "120", "3.45", "414.00"],
+  ["C4 envelopes, box of 250", "4", "38.50", "154.00"],
 ];
 
 function Totaux({ ht, tva, ttc }: { ht: string; tva: string; ttc: string }) {
@@ -396,7 +396,7 @@ export function EcranDevis() {
         </div>
         {LIGNES_DEVIS.map(([quoi, qte, pu, total]) => (
           <div key={quoi} className={`${COLS_DEVIS} ${RANGEE} ${FILET}`}>
-            <span className={`truncate ${ENCRE}`}>{quoi}</span>
+            <span className={`truncate max-sm:whitespace-normal max-sm:text-balance ${ENCRE}`}>{quoi}</span>
             <span className={`${NOMBRE} ${SOURD}`}>{qte}</span>
             <span className={`${NOMBRE} ${SOURD}`}>{pu}</span>
             <span className={`${NOMBRE} ${ENCRE}`}>{total}</span>
@@ -436,9 +436,9 @@ const SUIVI: [string, boolean][] = [
   ["Invoiced", false],
 ];
 const LIGNES_COMMANDE: [string, string, string, string][] = [
-  ["Black ink cartridge", "200", "6,20", "1 240,00"],
-  ["A4 paper, box of 5 reams", "10", "48,00", "480,00"],
-  ["Lever arch file", "150", "2,40", "360,00"],
+  ["Black ink cartridge", "200", "6.20", "1,240.00"],
+  ["A4 paper, box of 5 reams", "10", "48.00", "480.00"],
+  ["Lever arch file", "150", "2.40", "360.00"],
 ];
 
 export function EcranCommande() {
@@ -474,7 +474,7 @@ export function EcranCommande() {
         </div>
         {LIGNES_COMMANDE.map(([quoi, qte, pu, total]) => (
           <div key={quoi} className={`${COLS_DEVIS} ${RANGEE} ${FILET}`}>
-            <span className={`truncate ${ENCRE}`}>{quoi}</span>
+            <span className={`truncate max-sm:whitespace-normal max-sm:text-balance ${ENCRE}`}>{quoi}</span>
             <span className={`${NOMBRE} ${SOURD}`}>{qte}</span>
             <span className={`${NOMBRE} ${SOURD}`}>{pu}</span>
             <span className={`${NOMBRE} ${ENCRE}`}>{total}</span>
@@ -533,7 +533,7 @@ export function EcranArticle() {
         {MOUVEMENTS.map(([date, quoi, qte, apres, niveau]) => (
           <div key={date} className={`${COLS_MOUVEMENTS} ${RANGEE} ${FILET}`}>
             <span className={`whitespace-nowrap tabular-nums ${SOURD}`}>{date}</span>
-            <span className={`truncate ${ENCRE}`}>{quoi}</span>
+            <span className={`truncate max-sm:whitespace-normal max-sm:text-balance ${ENCRE}`}>{quoi}</span>
             <span className={`${NOMBRE} ${SOURD}`}>{qte}</span>
             <span className={`${NOMBRE} font-medium ${ENCRE}`}>{apres}</span>
             <Jauge niveau={niveau} />
@@ -551,12 +551,12 @@ export function EcranArticle() {
 /* ══════════ 01 · banque : le rapprochement d'un relevé ══════════ */
 
 const RELEVE: [string, string, string, string, boolean][] = [
-  ["TRF BERTIN ET CIE", "+ 1 240,00", "F-2048", "Reconciled", false],
-  ["TRF ROUX CONSEIL", "+ 3 860,40", "F-2049", "Reconciled", false],
-  ["DD STE ELECTRA", "− 1 032,48", "Invoice 8841", "Reconciled", false],
-  ["TRF LEMAIRE SAS", "+ 684,00", "F-2044", "Suggested", true],
-  ["CARD FUEL", "− 86,40", "Expense report", "Suggested", true],
-  ["DD WAREHOUSE RENT", "− 2 300,00", "No document", "To justify", false],
+  ["TRF BERTIN ET CIE", "+€1,240.00", "F-2048", "Reconciled", false],
+  ["TRF ROUX CONSEIL", "+€3,860.40", "F-2049", "Reconciled", false],
+  ["DD STE ELECTRA", "−€1,032.48", "Invoice 8841", "Reconciled", false],
+  ["TRF LEMAIRE SAS", "+€684.00", "F-2044", "Suggested", true],
+  ["CARD FUEL", "−€86.40", "Expense report", "Suggested", true],
+  ["DD WAREHOUSE RENT", "−€2,300.00", "No document", "To justify", false],
 ];
 
 export function EcranRapprochement() {
@@ -574,7 +574,7 @@ export function EcranRapprochement() {
           <div key={ligne} className={`grid grid-cols-[minmax(0,1.25fr)_minmax(0,0.9fr)_4.25rem] gap-2 ${RANGEE} ${FILET}`}>
             <span className="flex min-w-0 flex-col">
               <span className={`truncate text-[10px] ${ENCRE}`}>{ligne}</span>
-              <span className={`whitespace-nowrap text-[10px] tabular-nums ${SOURD}`}>{montant} €</span>
+              <span className={`whitespace-nowrap text-[10px] tabular-nums ${SOURD}`}>{montant}</span>
             </span>
             <span className="flex min-w-0 items-center gap-1">
               <Link2 className={`hidden h-3 w-3 shrink-0 sm:block ${SOURD}`} strokeWidth={1.8} />
@@ -646,8 +646,8 @@ const COMPTES: [string, string, string][] = [
   ["411000", "Customers", "Sales"],
   ["607000", "Purchases of goods", "Purchasing"],
   ["707000", "Sales of goods", "Sales"],
-  ["445660", "Input VAT", "TVA"],
-  ["445710", "Output VAT", "TVA"],
+  ["445660", "Input VAT", "VAT"],
+  ["445710", "Output VAT", "VAT"],
 ];
 
 export function EcranComptes() {
@@ -687,9 +687,9 @@ export function EcranComptes() {
 
 const TRAIT = "h-1 rounded-full bg-black/10";
 const LIGNES_FACTURE: [string, string, string][] = [
-  ["Lever arch file", "40", "138,00"],
-  ["A4 paper, box of 5 reams", "2", "124,00"],
-  ["Black ink cartridge", "10", "89,00"],
+  ["Lever arch file", "40", "138.00"],
+  ["A4 paper, box of 5 reams", "2", "124.00"],
+  ["Black ink cartridge", "10", "89.00"],
 ];
 
 export function EcranModele() {
@@ -733,7 +733,7 @@ export function EcranModele() {
             </div>
             {LIGNES_FACTURE.map(([quoi, qte, total]) => (
               <div key={quoi} className={`grid grid-cols-[minmax(0,1fr)_1.5rem_3rem] gap-2 py-1 text-[10px] ${FILET}`}>
-                <span className={`truncate ${ENCRE}`}>{quoi}</span>
+                <span className={`truncate max-sm:whitespace-normal max-sm:text-balance ${ENCRE}`}>{quoi}</span>
                 <span className={`${NOMBRE} ${SOURD}`}>{qte}</span>
                 <span className={`${NOMBRE} ${ENCRE}`}>{total}</span>
               </div>
@@ -776,7 +776,7 @@ const REPRISE: [LucideIcon, string, string, string, boolean][] = [
 export function EcranReprise() {
   return (
     <Fenetre titre="Go-live · Bringing over your data" alt={ECRANS.reprise}>
-      <Tete titre="From your current software" sous="4 of 5 imports done" droite={<Pastille>80 %</Pastille>} />
+      <Tete titre="From your current software" sous="4 of 5 imports done" droite={<Pastille>80%</Pastille>} />
       <Jauge niveau={80} />
       <div className={`${CARTE} flex flex-col p-1`}>
         {REPRISE.map(([I, quoi, combien, etat, fait], k) => (
@@ -820,7 +820,7 @@ const NUIT: [LucideIcon, string, string, [number, number][]][] = [
   [FileText, "Supplier invoices", "12 invoices read", [[56, 19]]],
   [UserRoundCheck, "Inactive customers", "8 messages drafted", [[78, 13]]],
 ];
-const HEURES = ["22 h", "0 h", "2 h", "4 h", "6 h"];
+const HEURES = ["10 pm", "12 am", "2 am", "4 am", "6 am"];
 
 export function EcranNuit() {
   return (

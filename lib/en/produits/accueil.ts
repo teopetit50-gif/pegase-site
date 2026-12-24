@@ -102,7 +102,7 @@ export const HERO = {
    Le ruban porte donc les demandes elles-mêmes, annoncées comme des
    exemples — c'est ce que le moteur lit toute la journée. */
 export const BANDEAU = {
-  intro: ["What comes in", "in the evening and at weekends", ", examples"],
+  intro: ["Sample requests", "received in the evening", "and at weekends"],
   items: [
     "“Do you deliver to the industrial park?”",
     "“What's your price for 40 pallets?”",
@@ -364,7 +364,7 @@ export const JOURNEE = {
   mention: "Sample requests, not a customer's actual log",
   demandes: [
     {
-      heure: "6 h 30",
+      heure: "6:30 am",
       canal: "Email",
       texte: "What's the delivery time for 200 boxes?",
       issue: "Answered at 6:31 am",
@@ -372,7 +372,7 @@ export const JOURNEE = {
       transfert: false,
     },
     {
-      heure: "21 h 47",
+      heure: "9:47 pm",
       canal: "WhatsApp",
       texte: "Could you present your offer to us on Saturday?",
       issue: `Appointment booked Saturday 9:30 am`,
@@ -380,7 +380,7 @@ export const JOURNEE = {
       transfert: false,
     },
     {
-      heure: "23 h 05",
+      heure: "11:05 pm",
       canal: "WhatsApp",
       texte: "Our delivery hasn't arrived, it's urgent.",
       issue: "Handed over: the on-call person is called",
@@ -485,19 +485,19 @@ export const FRANCAIS = {
   titre: "Designed and supported in France.",
   faits: [
     {
-      cle: "Éditeur",
+      etiquette: "Publisher",
       titre: "A French company",
       texte:
         "Established in France, under French law.",
     },
     {
-      cle: "Suivi",
+      etiquette: "Follow-up",
       titre: "Monthly check-in",
       texte:
         "We monitor the agent every month, on your real cases.",
     },
     {
-      cle: "Langue",
+      etiquette: "Language",
       titre: "Written and spoken in French",
       texte:
         "Replies use your company's vocabulary. Our team answers you in French.",

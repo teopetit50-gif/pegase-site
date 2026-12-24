@@ -14,7 +14,7 @@ export const ACCROCHES: Accroche[] = [
     titre: "Chaque appel manqué vous revient par SMS, avec le numéro.",
     chapo:
       "Quand la ligne est prise ou le téléphone posé, l'appelant reçoit un message et vous recevez une fiche. Rien à installer sur votre téléphone, aucun changement de numéro.",
-    bouton: "Voir ça en 30 minutes",
+    bouton: "Voir ça en une heure",
     cePasse: [
       {
         titre: "L'appelant reçoit un SMS",
@@ -51,7 +51,7 @@ export const ACCROCHES: Accroche[] = [
     titre: "Votre boîte mail se classe toute seule.",
     chapo:
       "Factures, contrats, devis, courriers : chaque pièce reçue est lue, rangée au bon endroit et transmise à la personne qui doit l'avoir. Vous n'ouvrez plus les pièces jointes une par une.",
-    bouton: "Voir ça en 30 minutes",
+    bouton: "Voir ça en une heure",
     cePasse: [
       {
         titre: "Lue",
@@ -89,7 +89,7 @@ export const ACCROCHES: Accroche[] = [
     titre: "Chaque demande reçoit une réponse le jour même.",
     chapo:
       "Formulaire du site, e-mail, message : chaque demande entrante est lue, qualifiée et reçoit un premier retour. Vous voyez d'un coup d'œil celles qui attendent votre décision.",
-    bouton: "Voir ça en 30 minutes",
+    bouton: "Voir ça en une heure",
     cePasse: [
       {
         titre: "Reçue",

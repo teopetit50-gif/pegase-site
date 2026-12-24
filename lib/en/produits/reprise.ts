@@ -171,7 +171,7 @@ export const FONCTIONNALITES = {
          Garder ces valeurs COURTES : l'étiquette est en `whitespace-nowrap`
          et celle posée à 68 % sort du cadre au-delà de ~30 signes au total. */
       { gauche: "18%", haut: "38%", delai: 0, drapeau: "18 months", texte: "Servicing skipped twice" },
-      { gauche: "44%", haut: "24%", delai: 200, drapeau: "6 sem.", texte: "Part arrived, never fitted" },
+      { gauche: "44%", haut: "24%", delai: 200, drapeau: "6 wks", texte: "Part arrived, never fitted" },
       { gauche: "68%", haut: "46%", delai: 400, drapeau: "3 years", texte: "€4,200 then nothing" },
     ],
   },
@@ -189,9 +189,9 @@ export const FONCTIONNALITES = {
     lignes: [
       { code: "12m", texte: "No order for twelve months" },
       { code: "€€", texte: "At least €300 in total purchases" },
-      { code: "RDV", texte: "Annual servicing due again" },
-      { code: "PCE", texte: "Part arrived, never collected" },
-      { code: "1/T", texte: "One message per quarter at most" },
+      { code: "SVC", texte: "Annual servicing due again" },
+      { code: "PRT", texte: "Part arrived, never collected" },
+      { code: "1/Q", texte: "One message per quarter at most" },
       { code: "@", texte: "By email, from your address" },
       { code: "×", texte: "Never an account in dispute" },
       { code: "1×", texte: "A single message per account per wave" },
@@ -239,7 +239,7 @@ export const FONCTIONNALITES = {
     phrase: "Hello Martin, I see your",
     phraseCitee: "visit on March 14, 2025, ref. 4821, €615",
     nbSources: 3,
-    fin: " : the annual servicing that goes with it is due again. Shall I hold a slot for you?",
+    fin: ": the annual servicing that goes with it is due again. Shall I hold a slot for you?",
   },
 };
 
@@ -253,7 +253,7 @@ export const CHIFFRES = {
      source, et ses quatre valeurs ont été recentrées avec le reste : plus de
      note sur 100, et les deux cadences réelles à la place. */
   cellules: [
-    { valeur: "7 h 30", libelle: "The customer base is reread every morning" },
+    { valeur: "7:30 am", libelle: "The customer base is reread every morning" },
     { valeur: "Tuesday 9 am", libelle: "The week's wave goes out" },
     { valeur: "Only 1", libelle: "One message per account at a time" },
     { valeur: "Stop", libelle: "A reply stops the sequence" },

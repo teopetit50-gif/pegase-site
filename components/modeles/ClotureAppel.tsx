@@ -64,7 +64,7 @@ import "./ClotureAppel.css";
    place au multi-enseignes — il reste traité en pleine page sur
    /tarifs/site, mais en tête de clôture il signait « aide aux TPE ». */
 const FAITS = [
-  { fort: "30 minutes", doux: "en visio ou sur place" },
+  { fort: "Une heure", doux: "en visio ou sur place" },
   { fort: "Gratuit", doux: "et sans engagement" },
   { fort: "Plusieurs sites", doux: "un seul interlocuteur pour tous" },
 ];
@@ -146,7 +146,7 @@ export default function ClotureAppel() {
           </Link>
 
           <p className="text-[13px] leading-relaxed text-white/55 sm:basis-full lg:max-w-[30ch] lg:basis-auto">
-            Trois formules, chiffrées à l&apos;audit et payées une fois. Plusieurs enseignes ou un besoin hors catalogue&nbsp;: sur devis, après diagnostic.
+            Trois formules, chiffrées pendant l&apos;appel et payées une fois. Plusieurs enseignes ou un besoin hors catalogue&nbsp;: sur devis.
           </p>
         </div>
       </div>

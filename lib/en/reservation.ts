@@ -603,7 +603,7 @@ export const FAQ: QuestionFaq[] = [
          le 15/09 — et c'est cette réponse-là qui restait en arrière. */
       /* 01/09 — le prix devient public (voir /tarifs/site) : la réponse
          le donne plutôt que de le garder pour l'audit. */
-      `Yes, and you can already visit ${MODELES.length} : every template in the catalog is online and can be browsed for real. You choose the look, we rewrite all the content for your trade. Three plans, ${FORMULES_SITE.map((f) => f.nom).join(", ")}, depending on the number of pages and revision rounds; the price is set at the audit.`,
+      `Yes, and you can already visit ${MODELES.length}: every template in the catalog is online and can be browsed for real. You choose the look, we rewrite all the content for your trade. Three plans, ${FORMULES_SITE.map((f) => f.nom).join(", ")}, depending on the number of pages and revision rounds; the price is set at the audit.`,
       "The audit is for looking at what happens once a visitor has clicked: where the request goes, who sees it, how long it takes to get a reply, and what becomes of the quote. That's the part we price first, because it decides what the website brings in, at three requests a week or at three hundred.",
     ],
   },

@@ -88,7 +88,7 @@ export default function MiniSite({
           src={capture(m, page)}
           alt={
             page === 0
-              ? `Template preview ${m.nom} : ${m.style}`
+              ? `Template preview ${m.nom}: ${m.style}`
               : `Template ${m.nom}, inner page`
           }
           fill

@@ -18,7 +18,7 @@ type Demande = (typeof JOURNEE.demandes)[number];
 
 function Carte({ heure, canal, texte, issue, dehors, transfert }: Demande) {
   return (
-    <figure className="m-0 w-full rounded-2xl bg-white p-4 shadow-[0_0_0_1px_rgba(0,0,0,.04),0_2px_4px_rgba(0,0,0,.04),0_12px_24px_rgba(0,0,0,.05)] sm:p-5">
+    <figure className="m-0 w-full rounded-2xl bg-white shadow-[0_0_0_1px_rgba(0,0,0,.04),0_2px_4px_rgba(0,0,0,.04),0_12px_24px_rgba(0,0,0,.05)] p-5">
       <div className="flex items-center gap-2">
         <span className="font-mono text-[11px] uppercase text-neutral-900">{heure}</span>
         <span className="text-neutral-300">·</span>
@@ -28,7 +28,7 @@ function Carte({ heure, canal, texte, issue, dehors, transfert }: Demande) {
              outside opening hours </span>
         )}
       </div>
-      <p className="mt-3 text-[15px] leading-snug text-neutral-900">« {texte} »</p>
+      <p className="mt-3 text-[15px] leading-snug text-neutral-900">“{texte}”</p>
       <figcaption
         className={`mt-3 text-[13px] ${transfert ? "font-medium text-neutral-900" : "text-neutral-500"}`}
       >
@@ -101,7 +101,7 @@ export function Journee() {
                 composition du registre. */}
             <div
               ref={cadre}
-              className="relative flex h-[330px] w-full flex-col overflow-hidden sm:h-[380px]"
+              className="ecran-reduit [--ecran:593] relative flex h-[380px] w-full flex-col overflow-hidden"
             >
               {anime ? (
                 <AnimatedList delay={1500}>

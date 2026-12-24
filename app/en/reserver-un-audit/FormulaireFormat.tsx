@@ -221,7 +221,7 @@ export default function FormulaireFormat() {
         />
         <MenuSobre
           nom="origine"
-          libelle={`How did you hear about ${EDITEUR} ?`}
+          libelle={`How did you hear about ${EDITEUR}?`}
           pleine
           erreur={erreur("origine")}
           options={ORIGINES.map((o) => ({ valeur: o, libelle: o }))}

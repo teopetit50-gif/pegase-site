@@ -129,13 +129,12 @@ pseudo-éléments, les positions).
     et le pied mènent aux agents et à la gestion, plus à /secteurs.
     Textes : `outils/sx/textes.py` ; menu : `SxMenuMobile.tsx` ; pastilles :
     `sx.css`, « 8. ».
-17. **Au téléphone, les écrans d'exemple ont leur version courte** (Teo,
-    25/11 : « trop gros, trop zoomés », puis « une version plus petite pour
-    mobile mais plus lisible »). Sous 768 px : titre sans outils, deux
-    colonnes par tableau, agenda en pastilles, trésorerie sans légende,
-    fiche client réduite au résumé, à l'à-venir et au facturé. `sx.css`,
-    « 9. ». Une miniature par `zoom` avait été essayée puis retirée :
-    lisible à peine.
+17. **Au téléphone, les écrans d'exemple sont ceux de l'ordinateur, entiers
+    et réduits** (Teo, 24/12 : « que tout soit la même chose, juste en plus
+    réduit et pas modifié », comme sur scale.com). Remplace la version
+    courte du 25/11 (deux colonnes par tableau, agenda en pastilles), et les
+    corrections du point 12 qui recomposaient la fiche. La règle est
+    commune à tout le site : `app/telephone.css`, « 9. ».
 
 18. **Les graphiques sont vivants** (Teo, 25/11, captures du flux et de la
     jauge : « c'est censé s'afficher en mode vivant, ça se met au fur et à

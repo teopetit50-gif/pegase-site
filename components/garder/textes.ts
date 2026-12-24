@@ -205,7 +205,7 @@ export const ENGAGEMENTS = {
 /* ── Chemin 1 : vous gardez votre logiciel ───────────────────────────── */
 export const GARDER = {
   titreL1: "Votre logiciel ne change pas.",
-  titreL2: "Omega ajoute ce qui manque",
+  titreL2: "Omega ajoute ce\u00a0qui\u00a0manque",
   texte:
     "Omega s'installe à côté de votre logiciel. Vos équipes gardent leurs habitudes, et le travail qui revient arrive fait.",
   traits: [
@@ -230,7 +230,7 @@ export const GARDER = {
 /* ── Chemin 2 : vous le remplacez. Ce que ce chemin demande est dit. ── */
 export const REMPLACER = {
   titreL1: "Un seul logiciel,",
-  titreL2: "toute l'entreprise au même endroit",
+  titreL2: "toute l'entreprise au\u00a0même\u00a0endroit",
   texte:
     "Vos clients, vos factures, vos stocks et vos documents sont dans Omega. Ce chemin demande trois choses, que nous cadrons avec vous.",
   bouton: "Réserver un appel",
@@ -346,7 +346,8 @@ export const DONNEES = {
 /* ── « Vos outils restent en place » : le chemin 1, côté outils. Les
       phrases sur les droits sont celles de /integrations. ───────────── */
 export const OUTILS = {
-  titre: "Vos outils restent en place",
+  titreL1: "Vos outils",
+  titreL2: "restent en place",
   liste: ["Logiciel de gestion", "Comptabilité", "Messagerie", "Agenda", "Tableur", "Dossiers partagés"],
   cartes: [
     { titre: "Messagerie et agenda", texte: "Le point du matin arrive dans votre messagerie. Les échéances sont lues dans votre logiciel, les rendez-vous dans votre agenda." },

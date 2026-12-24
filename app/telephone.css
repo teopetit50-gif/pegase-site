@@ -1,0 +1,569 @@
+/* ══════════════════════════════════════════════════════════════════════
+   LA VERSION TÉLÉPHONE, UNE SEULE RÈGLE POUR TOUT LE SITE — 23/12/2026
+
+   Teo, le 23/12 : « regarde comment scale.com fait pour avoir une version
+   mobile propre, et dis-moi pourquoi nous c'est pas encore ça », puis
+   « corrige tout ». Relevé à 390 px, chez eux puis chez nous :
+
+                              scale.com        omegaai.fr avant
+     bandes sur les côtés     aucune           rayées, 26 px de chaque côté
+     marge du texte           24 px partout    de 12 à 53 px selon la page
+     grand titre              36 px            40 px, jusqu'à 7 lignes
+     titre de section         28 px            32 px
+     bouton principal         un dessin        neuf dessins
+     accueil                  12 écrans        23 écrans
+
+   La cause était la même partout : chaque page vient d'un modèle dessiné
+   pour l'ordinateur, puis serrée. Ici, une feuille chargée en dernier
+   décide pour toutes les pages, sous 768 px seulement. L'ordinateur n'est
+   pas touché. Pour revenir en arrière : retirer son import de
+   app/layout.tsx.
+
+   Les `!important` sont voulus : la feuille de chaque page se charge après
+   celle-ci, et beaucoup de tailles viennent de classes utilitaires.
+
+   Sommaire : 1 la barre · 2 le cadre · 3 les titres · 4 les boutons ·
+   5 les rangées qui glissent · 6 l'accueil · 7 le pied · 8 page par page ·
+   9 les écrans et les schémas, réduits · 10 le doigt.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. La barre du haut : le bouton y reste (Header.tsx, SxNav.tsx) ───── */
+.barre-appel { display: none; }
+@media (max-width: 1279.98px) {
+  .barre-appel {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    margin-left: auto;
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid rgb(0 0 0 / 0.1);
+    border-radius: 10px;
+    background: #fff;
+    color: #121212;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1;
+    white-space: nowrap;
+    pointer-events: auto;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .barre-appel:active { transform: scale(0.97); }
+  .barre-appel:focus-visible { outline: 2px solid #121212; outline-offset: 2px; }
+  .sx-navbar > .barre-appel + button { margin-left: 8px; }
+}
+@media (min-width: 768px) and (max-width: 1279.98px) {
+  /* accueil, la fiche client : date et nom entiers sur deux lignes */
+  .sx .sb-upcoming p { white-space: normal; }
+}
+
+@media (max-width: 767px) {
+  .ch-barre-rangee, .sx-navbar { padding-inline: 24px !important; }
+
+  /* ── 2. Le cadre : plus de bandes rayées, 24 px de marge ──────────────
+     Les blocs vont d'un bord à l'autre (leurs filets aussi) ; c'est le
+     texte, à l'intérieur, qui prend la marge. */
+  [aria-hidden="true"][class*="inset-y-0"][class*="max-w-[1920px]"] { display: none !important; }
+  .charte .ch-section { padding-inline: 0 !important; }
+  .sx [class*="px-[32px]"][class*="ipad:px-[52px]"] { padding-inline: 0 !important; }
+  .charte :is(.ch-intro, .ch-contenu, .ch-appel, .ch-faq-item,
+    .ia-onglets, .ia-savoirs > li:nth-child(n), .ia-signaux, .ia-ligne, .ia-jour > div,
+    .fo-reflexe-pas li, .fo-programme, .fo-etapes-corps, .fo-etapes-but, .fo-lecons-tete,
+    .cy-connexion, .cy-couches-texte button, .cy-ecrit li,
+    .ct-ecrire, .ct-directement-tete, .ct-voie, .vc-temps, .vc-rangee,
+    .it-cellule, .it-fiche,
+    .rdv-corps-form, .sm-cellule, .sm-outils, .sm-citation__texte, .sm-regle__texte,
+    .tf-prix-col, .tf-tier > *, .tf-cote) { padding-inline: 24px !important; }
+
+  /* ── 3. Les titres : 36 px en haut de page, 28 px ensuite ───────────── */
+  h1:not(.v2 *, .sr-only) { font-size: 36px !important; line-height: 1.08 !important; }
+  h2:not(.v2 *, .sr-only, .section-label, .text-small, .text-stone-500, .bc-titre, .r-h4, .leg-titre, .tf-prix-panneau *) {
+    font-size: 28px !important;
+    line-height: 1.12 !important;
+  }
+  .ch-appel h2.ch-titre, .cta-band h2 { font-size: 28px !important; line-height: 1.12 !important; }
+  h2[class*="whitespace-nowrap"]:not(.v2 *) { white-space: normal !important; }
+
+  /* un titre à deux tons tient sa phrase grise dans son propre bloc : Chrome
+     n'équilibre pas les lignes d'un titre qui contient un retour forcé, et la
+     phrase finissait sur un mot seul (« Chaque action est / tracée. ») */
+  :is(h1, h2, h3) > br:has(+ span) { display: none; }
+  :is(h1, h2, h3) > br + span { display: block; text-wrap: balance; }
+  /* les mêmes titres écrits sans retour : « Every module you / need. The same data. » */
+  .lg-titre > .lg-gris, .p-gestion .ge-h2 > span, .tf-parcours .ch-titre > span { display: block !important; text-wrap: balance; }
+
+  /* ── 4. Les boutons ───────────────────────────────────────────────────
+     « Réserver un appel » a le dessin du bouton blanc de la charte (Teo,
+     25/11 : « le bouton gris, mets-le comme le blanc, partout »), et il
+     vient après le texte qui le présente, jamais avant. */
+  a[href*="/reserver-un-audit"]:is(.ch-btn, .lg-btn, .vd-cta, .o-btn, .scb-tout, .grp-mini,
+    .inline-flex.justify-center, .inline-flex.uppercase, .inline-block.text-center):not(.v2 *, header *, footer *, nav *) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    padding: 0 20px !important;
+    border: 1px solid rgb(0 0 0 / 0.1) !important;
+    border-radius: 10px !important;
+    background: #fff !important;
+    color: #121212 !important;
+    font-family: inherit !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+    text-decoration: none !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+  }
+  .charte .ch-intro--cote:has(.ch-actions) { display: flex !important; flex-direction: column; align-items: flex-start; gap: 0 !important; }
+  .charte .ch-intro--cote:has(.ch-actions) > div { display: contents; }
+  .charte .ch-intro--cote:has(.ch-actions) .ch-chapo { order: 1; margin-top: 16px !important; }
+  .charte .ch-intro--cote:has(.ch-actions) .ch-actions { order: 2; margin-top: 24px !important; }
+
+  /* ── 5. Les rangées qui glissent ──────────────────────────────────────
+     Des cartes de même rang ne s'empilent plus : elles se suivent de côté,
+     calées une par une, et le bord de la suivante dépasse. Rien n'est
+     retiré de la page. */
+  :is(
+    .sx .ft-grid, .sx .sec-grid, .sx .ib-bento,
+    .p-gestion #offre > .grid,
+    .p-garder #point-de-depart .grid.gap-10, .p-garder #situations .grid.gap-6, .p-garder #outils .grid.gap-10,
+    .p-mesure .grid.max-w-5xl.gap-4,
+    .m-page .grid:has(> .m21-carte),
+    .ia-signaux > ul, .ia-pile, .fo-raisons, .tf-roues, .cap-grille, .ed-liste,
+    .charte .ch-grille:has(> .ch-carte)
+  ) {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: stretch;
+    gap: 12px !important;
+    margin-inline: 0 !important;
+    padding: 24px 24px var(--sous-rangee, 0px) !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 24px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+
+    &::-webkit-scrollbar { display: none; }
+    & > * {
+      flex: 0 0 calc(100% - 20px) !important;
+      min-width: 0;
+      scroll-snap-align: start;
+    }
+  }
+
+  /* ── 6. L'accueil ─────────────────────────────────────────────────────
+     De 23 écrans de téléphone à une douzaine. */
+  /* le premier écran finit au bas de la fenêtre, barre comprise */
+  .sx main.min-h-dvh { min-height: calc(100dvh - 64px) !important; }
+  .sx main [class*="min-h-[583px]"] { min-height: 460px !important; }
+  .sx main [class*="mx-[32px]"] { margin-inline: 0 !important; }
+  .sx main [class*="left-[32px]"] { left: 0 !important; right: 0 !important; }
+  .sx main .h-px[class*="w-[calc(100%-64px)]"] { width: 100% !important; }
+  .sx main .px-\[30px\] { padding-inline: 24px !important; }
+  .sx main p.px-\[14px\] { padding-inline: 0 !important; }
+  .sx main .ft-eyebrow:has(> b:only-child) { padding-inline: 4px !important; }
+  .sx section > .rounded-\[20px\] { width: calc(100% - 48px) !important; }
+
+  .sx .platform-intro { padding-inline: 24px !important; }
+  .sx .platform-intro a.inline-flex { margin-left: -16px; }
+
+  /* cinq maquettes, l'une sous l'autre comme sur l'ordinateur (voir 9) */
+  .sx .platform-nav { position: static !important; padding: 10px 24px !important; scrollbar-width: none; scroll-padding-inline: 24px; }
+  .sx .platform-nav::-webkit-scrollbar { display: none; }
+  .sx .platform-panel-copy { padding: 32px 24px 26px !important; }
+
+  .sx .sb-benefits li { padding: 20px 24px !important; gap: 10px !important; }
+  .sx .sb-benefits p { max-width: none !important; }
+
+  /* les agents : une carte, un lien */
+  .sx :is(.ft-card, .sec-card) { padding: 0 !important; border: 0 !important; }
+  .sx :is(.ft-copy, .ft-actions) { padding-inline: 0 !important; }
+  .sx .ft-card .ft-actions { margin-top: auto !important; padding-top: 18px; }
+  .sx .ft-chip { display: inline-flex !important; align-items: center; justify-content: center; height: 40px !important; }
+  .sx .ft-section, .sx .sec-section { padding-bottom: 40px; }
+
+  .sx .wl-card.is-kit { padding: 24px 24px 32px !important; }
+  .sx .wl-card.is-kit .ft-copy { padding-inline: 0 !important; }
+  .sx .wl-card:not(.is-kit) { padding: 8px 0 40px !important; border-top: 1px solid var(--platform-line); }
+
+  .sx .ts-quote { gap: 24px !important; padding: 28px 24px !important; }
+  .sx .faq-item { padding-inline: 24px !important; }
+  .sx .faq-intro { padding-bottom: 28px !important; }
+  .sx .cta-band { padding-inline: 24px !important; }
+
+  /* ── 7. Le pied : deux colonnes au lieu d'une ─────────────────────────
+     Mêmes liens ; ils passent de 12 à 14 px et s'espacent pour le doigt. */
+  :is(.ch-pied, .sgf) div[class*="px-[32px]"] { padding-inline: 0 !important; }
+  :is(.ch-pied, .sgf) p[class*="px-[32px]"] { padding-inline: 24px !important; }
+  :is(.ch-pied, .sgf) .grid.grid-cols-1 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
+  :is(.ch-pied, .sgf) .grid.grid-cols-1 > div { border: 0 !important; padding-inline: 12px 0; }
+  :is(.ch-pied, .sgf) .grid.grid-cols-1 > div:nth-child(even) { border-left: 1px solid rgb(255 255 255 / 0.1) !important; padding-inline: 0; }
+  :is(.ch-pied, .sgf) .grid.grid-cols-1 > div:nth-child(n + 3) { border-top: 1px solid rgb(255 255 255 / 0.1) !important; }
+  :is(.ch-pied, .sgf) .grid.grid-cols-1 > div > span[data-gutter-guide] { display: none !important; }
+  :is(.ch-pied, .sgf) .grid.grid-cols-1 ul { gap: 0 !important; }
+  :is(.ch-pied, .sgf) .grid.grid-cols-1 li a { display: block; padding-block: 6px; font-size: 14px; line-height: 1.3; opacity: 0.65; }
+  :is(.ch-pied, .sgf) .grid.grid-cols-1 .pb-8 { padding-bottom: 20px !important; }
+
+  /* ── 8. Page par page ─────────────────────────────────────────────────
+     Les rangées posées dans un bloc qui a déjà sa marge de 24 px en
+     ressortent, pour courir d'un bord à l'autre de l'écran. */
+  :is(
+    .p-garder #point-de-depart .grid.gap-10, .p-garder #situations .grid.gap-6, .p-garder #outils .grid.gap-10,
+    .p-mesure .grid.max-w-5xl.gap-4, .ia-signaux > ul, .ia-pile,
+    .tf-roues, .cap-grille, .ed-liste
+  ) { margin-inline: -24px !important; padding-top: 0 !important; }
+  .scb-wrap { padding-inline: 24px !important; }
+
+  /* /gestion : la trame du bureau (filets de côté, bandes hachurées, losanges)
+     mangeait 41 px de chaque bord. Il en reste un filet entre deux sections. */
+  .p-gestion section.border-x { grid-column: full !important; border-inline: 0 !important; }
+  .p-gestion .ge-repere { display: none !important; }
+  .p-gestion .ge-hachure { height: 1px !important; border: 0 !important; background: #e7e5e4 !important; }
+  .p-gestion .relative[aria-hidden="true"]:has(> .h-px):has(+ [aria-hidden="true"] > .ge-hachure),
+  .p-gestion .relative[aria-hidden="true"]:has(> .ge-hachure) + .relative[aria-hidden="true"]:has(> .h-px) { display: none !important; }
+  .p-gestion section :is(.px-4.py-8, .px-4.pt-8, .px-4.py-6, .px-8.py-8, .px-6.py-8, .px-6.py-10, .p-8, .px-4.pt-6) { padding-inline: 24px !important; }
+  .p-gestion #modules .p-2 { padding: 40px 24px 32px !important; }
+  .p-gestion #modules :is(.px-2.pt-4, .px-6.py-6, .px-4.pb-6) { padding-inline: 0 !important; }
+  .p-gestion #demarrage ul > li > .p-6 { padding: 20px 24px !important; border-radius: 0 !important; }
+  .p-gestion ul.grid-cols-2.gap-px > li .rounded-\[10px\] { border-radius: 0 !important; }
+  .p-gestion #questions :is(button, .px-4.pb-6) { padding-inline: 24px !important; border-radius: 0 !important; }
+  .p-gestion #offre > .grid { gap: 0 !important; padding: 0 !important; background: #fff !important; scroll-padding-inline: 0; }
+  .p-gestion #offre > .grid > * { flex-basis: calc(100% - 28px) !important; border-right: 1px solid #e7e5e4; }
+  .p-gestion #offre > .grid > .hidden { display: none !important; }
+
+  /* /garder-ou-remplacer : 16 px partout, neuf cartes empilées */
+  .p-garder :is(.max-w-7xl, .max-w-\[1500px\]) { padding-inline: 24px !important; }
+  .p-garder #situations .grid.gap-6 > * > .aspect-\[3\/4\] { aspect-ratio: 4 / 5 !important; }
+  /* onze gouttières de 32 px : la colonne faisait 352 px, plus que l'écran */
+  .p-garder .grid.grid-cols-12 { column-gap: 0 !important; }
+  .p-garder .relative.h-40.w-40 { width: min(160px, calc(50% - 8px)) !important; height: auto !important; aspect-ratio: 1; }
+  .p-garder .flex:has(> .relative.h-40.w-40) { gap: 16px !important; }
+  .p-garder #engagements article { flex-direction: row !important; gap: 16px !important; padding: 18px 0 !important; border-right: 0 !important; }
+  .p-garder #engagements .grid.rounded-md { border: 0 !important; border-radius: 0 !important; }
+  .p-garder #engagements article:last-child { border-bottom: 0 !important; }
+
+  /* /sur-mesure : les bandes hachurées se réduisent à un filet, la courbe
+     passe sous les chiffres au lieu de les traverser, les trois offres se
+     suivent de côté. */
+  .p-mesure [aria-hidden="true"].h-10.border-y { height: 1px !important; border-bottom: 0 !important; background: none !important; }
+  /* les pictogrammes qui tournent passaient derrière la phrase du dernier appel : on garde les cercles */
+  .p-mesure .msr-contre-orbite { display: none !important; }
+  .p-mesure .relative.overflow-hidden:has(> svg > path) > svg { top: auto !important; height: 150px !important; }
+  .p-mesure .relative.overflow-hidden:has(> svg > path) .pb-72 { padding-bottom: 170px !important; }
+
+  /* /vos-donnees : les listes s'alignent sur la marge du texte (20 → 24) */
+  .charte :is(.dn-etapes li, .c7 tbody tr:not(.c7-groupe), .c7 .c7-groupe th, .dn-note) { padding-inline: 24px !important; }
+
+  /* /metiers : les dix-neuf modules se lisent en liste, l'icône à gauche */
+  .m-page .ch-bloc > :is(.m-selecteur, .grid, .mx-auto.max-w-\[720px\], .relative) { padding-inline: 24px !important; }
+  /* un cadre qui va d'un bord à l'autre de l'écran n'a ni coins arrondis ni
+     filets sur les côtés : ils se colleraient au bord. La fenêtre est celle de
+     l'ordinateur, réduite avec son cadre (section 9). */
+  .m-page .m-scene-ecran { padding: 44px 56px 50px !important; border-inline: 0 !important; border-radius: 0 !important; }
+  .m-page .grid:has(> .rounded-2xl) { gap: 0 !important; padding-block: 8px !important; }
+  .m-page .grid > .rounded-2xl { flex-direction: row !important; align-items: flex-start; gap: 14px !important; padding: 16px 0 !important; border-width: 0 0 1px !important; border-radius: 0 !important; }
+  .m-page .grid > .rounded-2xl:last-child { border-bottom: 0 !important; }
+  .m-page .grid > .rounded-2xl > .size-10 { flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px; }
+  .m-page .grid > .rounded-2xl p { margin-top: 3px !important; }
+  .m-page .ch-titre--page > span { display: block; margin-top: 12px; font-size: 22px; line-height: 1.25; }
+  .m-page .m-selecteur-note { padding-inline: 24px !important; }
+  .m-page .m-selecteur { padding-bottom: 28px !important; }
+  .m-page .ch-bloc > div:has(> .grid > .absolute.top-6) { padding: 32px 24px 44px !important; }
+
+  /* /offres, la page Logiciel : la marge et les boutons du reste du site ; ses
+     écrans se règlent dans app/offres/logiciel.css */
+  .lg { --lg-marge: 24px !important; }
+  .lg-btn { height: 46px !important; padding-inline: 20px !important; border-color: rgb(0 0 0 / 0.1) !important; border-radius: 10px !important; }
+
+  /* « Réserver un appel » était noir, avec une lueur, sur trois pages d'agents */
+  .group\/star-button {
+    height: 46px !important;
+    padding: 0 !important;
+    border: 1px solid rgb(0 0 0 / 0.1) !important;
+    border-radius: 10px !important;
+    background: #fff !important;
+    color: #121212 !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+  }
+  /* la barre d'onglets du héros se pose sous la fiche : flottante, elle en
+     recouvrait le titre et le bouton */
+  .p-mesure .sticky.bottom-5 { position: static !important; margin-top: 24px !important; }
+  .group\/star-button span[aria-hidden] { display: none !important; }
+  .group\/star-button span { color: #121212 !important; background: none !important; -webkit-text-fill-color: #121212; padding-inline: 10px !important; }
+  .group\/star-button > span > span { padding-inline: 0 !important; }
+
+  /* /cybersecurite */
+  .cy-couches-dessin { padding-inline: 24px !important; }
+  .cy-couches-texte > .ch-lien { margin-left: 24px !important; }
+
+  /* /integrations */
+  .it-page .it-recherche { margin-inline: 4px !important; }
+  .it-page .it-familles { padding-inline: 24px !important; }
+  .it-page .it-compte { padding-inline: 24px !important; }
+  .csy-carte { padding-inline: 24px !important; }
+
+  /* /formation : quatre grandes fiches empilées tenaient trois écrans */
+  /* cartes en ruban de la charte : l'image était à 36 px et le texte à 44, tout passe à la marge de 24 */
+  .charte .ch-grille > .ch-carte { padding: 0 0 28px !important; border-bottom: 0 !important; }
+  .charte .ch-grille > .ch-carte > .ch-carte-texte { padding-inline: 0 !important; }
+  .fo-raisons { --sous-rangee: 36px; }
+  .fo-legende--film { padding-left: 0 !important; }
+  .fo-raisons > li { padding: 0 !important; border: 0 !important; background: none !important; }
+  .fo-raisons .fo-raison-ecran { margin-top: 0 !important; }
+  .fo-raisons > li > .fo-fen { margin-inline: 0 !important; }
+
+  /* /tarifs */
+  .tf-roues { --sous-rangee: 4px; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+  .ch-appel-photo { padding: 0 24px 40px !important; }
+
+  /* /reserver-un-audit : onze champs l'un sous l'autre. Les quatre courts vont
+     par deux, le reste garde sa ligne. */
+  .rdv-champs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 12px !important; }
+  .rdv-champs > :nth-child(n + 5) { grid-column: 1 / -1 !important; }
+  .rdv-corps-carte { padding: 24px 24px 40px !important; }
+  .rdv-logos { display: flex !important; flex-wrap: wrap; justify-content: center; align-items: end; gap: 20px 12px !important; }
+  .rdv-logos > li { flex: 0 0 calc((100% - 24px) / 3); min-width: 0; }
+
+  /* /reserver : une carte dans la carte, 52 px de marge et sept jours par ligne */
+  .resa .rv-cadre > .r-carte { border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
+  .resa .rv-cadre { grid-template-columns: minmax(0, 1fr) !important; gap: 28px !important; }
+  .resa aside > div:has(> #rv-format) { display: none !important; }
+  .resa .rv-etapes { flex-wrap: nowrap; justify-content: space-between; gap: 6px; white-space: nowrap; }
+  .resa .rv-etape { gap: 6px; font-size: 12px; }
+  .resa .rv-etape i { width: 18px; height: 18px; font-size: 11px; }
+  .resa .rv-etape-lien { flex: 1 1 4px; min-width: 4px; }
+
+  /* /blog, et la suite des articles : le premier article en grand, les autres
+     en liste, la photo à gauche et le texte à côté, plus dessus. */
+  .offres .bc-grille { gap: 0 !important; }
+  .offres .bc-carte--une { margin-bottom: 12px; border-radius: 14px; }
+  .offres .bc-carte:not(.bc-carte--une) {
+    display: grid !important;
+    grid-template: auto 1fr / 104px minmax(0, 1fr);
+    column-gap: 16px;
+    aspect-ratio: auto !important;
+    padding: 18px 0;
+    border-top: 1px solid rgb(0 0 0 / 0.08);
+    border-radius: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
+  .offres .bc-carte:not(.bc-carte--une) .bc-photo { position: relative; inset: auto; grid-row: 1 / 3; width: 104px; height: 104px; border-radius: 10px; }
+  .offres .bc-carte:not(.bc-carte--une) :is(.bc-voile, .bc-chapo, .bc-ico) { display: none !important; }
+  .offres .bc-carte:not(.bc-carte--une) .bc-haut { position: static; }
+  .offres .bc-carte:not(.bc-carte--une) .bc-cat { padding: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; color: #737373; font-size: 13px; font-weight: 400; }
+  .offres .bc-carte:not(.bc-carte--une) .bc-bas { position: static; gap: 8px; padding: 6px 0 0; }
+  .offres .bc-carte:not(.bc-carte--une) .bc-titre { color: #121212 !important; font-size: 18px !important; line-height: 1.25 !important; display: block !important; text-wrap: balance; }
+  /* une question d'article ne finit pas sur un mot seul */
+  .charte .ch-article .b-rte h3 { text-wrap: balance; }
+  .offres .bc-carte:not(.bc-carte--une) .bc-meta { color: #737373 !important; font-size: 13px; }
+
+  /* /modeles : dix-sept grandes cartes faisaient douze écrans. Deux colonnes :
+     l'image, le nom, le style et les deux liens ; la fiche complète reste sur
+     ordinateur et derrière la démonstration. */
+  .modeles #catalogue { padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; }
+  .modeles .mg-grille { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 28px 12px !important; }
+  .modeles .mg-carte { padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
+  .modeles .mg-carte :is(.m-pages, .mg-texte > .leading-relaxed) { display: none !important; }
+  .modeles .mg-carte .ml-1.truncate.font-mono { display: none !important; } /* « votre-entreprise.fr », coupé dans une demi-largeur */
+  .modeles .mg-texte { padding: 10px 0 0 !important; }
+  .modeles .mg-texte .mt-auto { flex-direction: column; align-items: flex-start !important; gap: 6px !important; padding-top: 10px !important; font-size: 13px; }
+  .modeles .hd-btn { height: 46px; padding: 0 20px !important; border: 1px solid rgb(0 0 0 / 0.1); background: #fff !important; color: #121212 !important; font-size: 15px; font-weight: 400; }
+  .modeles .hd-btn .hd-chevron { display: none !important; }
+  .modeles .hd-btn-contour { border-color: transparent !important; padding-inline: 8px !important; }
+  .modeles .hd-scene { padding-block: 72px 56px !important; }
+
+  /* /tarifs/site */
+  .offres section[class*="py-[110px]"], .offres section[class*="py-[120px]"] { padding-block: 64px !important; }
+  .offres section[class*="pb-[110px]"] { padding-bottom: 64px !important; }
+  .offres section[class*="pt-[80px]"] { padding-top: 40px !important; }
+  .offres .mt-24.grid { margin-top: 56px !important; }
+  .gs-repere, .gs-hachures { display: none !important; }
+  .gs-grille { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .gs-grille::-webkit-scrollbar { display: none; }
+  .gs-grille > .gs-carte { flex: 0 0 88%; scroll-snap-align: start; border-right: 1px solid #e5e5e5; }
+  .gs-grille > .gs-carte:last-child { border-right: 0; }
+
+  /* les quatre pages d'agents : six familles de capacités empilées */
+  .cap-grille { align-items: flex-start !important; }
+
+  /* /offres/relances-impayes */
+  .p-relances .rel-conteneur .max-w-7xl { padding-inline: 24px !important; }
+  .p-relances #commencer .pb-20 { padding-bottom: 72px !important; }
+
+  /* /offres/factures-fournisseurs : deux filets à 15 px traversaient le texte */
+  .p-factures > .pointer-events-none.absolute { display: none !important; }
+  .p-factures .px-\[15px\] { padding-inline: 24px !important; }
+  .p-factures > section:first-of-type { min-height: 0 !important; padding: 24px 0 40px !important; }
+  .p-factures > section:first-of-type > .max-w-\[1400px\] { padding-inline: 24px !important; }
+  .p-factures > section:first-of-type > .bottom-12 { position: static !important; margin-top: 12px; }
+
+  /* /offres/nouvelles-affaires : deux écrans de points pour une phrase, et des
+     bandes hachurées partout */
+  .p-reprise .rp-carte-carrousel {
+    transform: translateX(calc(-50% + var(--card-offset-desktop))) scale(var(--card-scale)) rotateY(var(--card-rotate)) !important;
+  }
+  .p-reprise .rp-colonne > .pb-0 { padding: 48px 24px 40px !important; }
+  .p-reprise .rp-colonne > .pb-0 > .rp-fondu { opacity: 0.45; }
+  .p-reprise .border-x:has([class*="h-[200vh]"]) { border: 0 !important; -webkit-mask-image: none !important; mask-image: none !important; }
+  .p-reprise .sticky.top-10 { position: relative !important; top: 0 !important; margin: 0 !important; }
+  .p-reprise .sticky.top-10 > svg { display: none !important; }
+  .p-reprise .sticky.top-10 :is([class*="h-[200vh]"], [class*="h-[100vh]"]) { position: static !important; height: auto !important; }
+  .p-reprise .p-6 { padding-inline: 24px !important; }
+  .p-reprise .sticky.top-10 p.flex { padding: 48px 24px 0 !important; font-size: 26px; line-height: 1.25; }
+  .p-reprise .sticky.top-10 .text-black { opacity: 1 !important; }
+  .p-reprise .sticky.top-10 .mt-8 { margin: 20px 0 48px !important; }
+  .p-reprise .h-8.rp-dashed { height: 1px !important; background: #d9d9d9 !important; }
+  .p-reprise [class*="repeating-linear-gradient(315deg"] { background-image: none !important; }
+  .p-reprise h2 > span { display: block !important; margin-top: 10px; font-size: 20px !important; line-height: 1.3 !important; }
+  .p-reprise .mx-6 { margin-inline: 0 !important; border-inline: 0 !important; }
+
+  /* /offres/demandes-clients : trois marges emboîtées, 12 puis 28 puis 36 px */
+  .p-accueil > .p-3 { padding: 0 !important; }
+  .p-accueil > .p-3 section.rounded-xl { padding-inline: 24px !important; border-radius: 0 !important; }
+  .p-accueil > .p-3 section.rounded-xl > .max-w-7xl { padding-inline: 0 !important; }
+  .p-accueil #haut { margin-bottom: 0 !important; }
+  .p-accueil .bg-black.p-3 { margin-top: 0 !important; padding: 0 !important; border-radius: 0 !important; background: none !important; }
+  .p-accueil .bg-black.p-3 > .rounded-xl { border-radius: 0 !important; }
+  .p-accueil a[href="#etapes"].inline-flex { height: 46px; padding: 0 20px !important; border: 1px solid rgb(0 0 0 / 0.1); border-radius: 10px !important; background: #fff !important; color: #121212 !important; font-family: inherit !important; font-size: 15px !important; font-weight: 400 !important; text-transform: none !important; letter-spacing: normal !important; }
+
+  /* ── 9. Les écrans et les schémas : ceux de l'ordinateur, réduits ─────
+     Teo, le 24/12 : « sur Scale AI, les schémas ou les dashboards sont
+     exactement les mêmes, juste ils sont réduits, ils sont pas adaptés au
+     format mobile », puis « que tout soit la même chose, juste en plus
+     réduit et pas modifié ». Une maquette ne perd donc ni colonne, ni menu,
+     ni texte au téléphone : elle se compose à sa largeur d'ordinateur, et
+     `zoom` la réduit d'un bloc à la place qu'elle a.
+
+     zoom = (largeur de l'écran − ses marges) ÷ (sa largeur à 1440 px),
+     jamais plus de 1 ; les marges valent 48 sauf mention contraire. `--vw`
+     est la largeur de l'écran, sans unité, par paliers (en bas de la
+     feuille) : la division d'une longueur par une autre n'est pas encore lue
+     partout. Entre deux paliers, la maquette se compose un peu plus large,
+     jamais plus étroite.
+     Une maquette écrite en composant pose `ecran-reduit [--ecran:1248]`. */
+  :is(
+    .ecran-reduit,
+    .sx .platform-illustration, .sx :is(.ft-card, .sec-card, .wl-card.is-kit) > .ft-stage,
+    .cy-acces, .cy-scene-rib > *, .cy-couches-dessin > *, .cy-scene-suite,
+    .dn-carte, .dn-trajet, .bf-demo, .dn-lieu,
+    .ia-cadre, .ia-scene-large > *, .ia-tache-ecran, .ia-signal-vue, .ia-pile .ia-bulle,
+    .fo-reflexe-scene, .fo-etape-ecran, .fo-raison-ecran,
+    .m-scene-ecran, .sch-toile
+  ) { zoom: min(1, (var(--vw) - var(--marges, 48)) / var(--ecran)); }
+
+  /* accueil : les cinq maquettes, la fiche client, les agents, la sécurité, la marque */
+  .sx .platform-illustration { --ecran: 971; --marges: 0; }
+  .sx .platform-illustration.sb-stage { --ecran: 1296; }
+  .sx .platform-illustration .sm\:flex-row { flex-direction: row; align-items: center; }
+  .sx .platform-illustration .sm\:mt-0 { margin-top: 0; }
+  .sx .platform-illustration .md\:max-w-xs { max-width: 20rem; }
+  .sx .ft-card > .ft-stage { --ecran: 624; --marges: 68; }
+  .sx .sec-card > .ft-stage { --ecran: 408; --marges: 68; }
+  .sx .wl-card.is-kit > .ft-stage { --ecran: 1272; }
+
+  /* les scènes de la charte : le fond se resserre, la maquette garde la place */
+  .charte .cy :is(.cy-scene-heros, .cy-scene-rib),
+  .charte .dn .dn-scene-trajet.ch-scene,
+  .charte .ia-scene-large.ia-scene-large { min-height: 0; padding: 24px 12px; }
+  .cy-acces { --ecran: 720; --marges: 74; }
+  .cy-scene-rib > * { --ecran: 780; --marges: 74; }
+  .cy-couches-dessin { padding: 28px 24px !important; }
+  .cy-couches-dessin > * { --ecran: 577; }
+  .cy-scene-suite { --ecran: 408; --marges: 68; }
+  .cy-connexion .cy-mini { width: 210px; }
+  .dn-carte { --ecran: 1181; }
+  .dn-trajet { --ecran: 960; --marges: 74; }
+  .bf-demo { --ecran: 357; --marges: 74; }
+  .charte .bf-case--large .bf-demo { --ecran: 377; min-height: 362px; }
+  .dn-lieu { --ecran: 556; --marges: 74; }
+  .ia-cadre { --ecran: 580; --marges: 32; }
+  .charte .ia-cadre .ia-carte-question { font-size: 30px; }
+  .ia-scene-large > * { --ecran: 860; --marges: 74; }
+  .ia-tache-ecran { --ecran: 525; --marges: 82; }
+  .charte .ia-signaux li > .ia-signal-vue { --ecran: 630; --marges: 106; flex: none; height: 275px; }
+  .charte .ia-signaux li:is(:nth-child(2), :nth-child(3)) > .ia-signal-vue { --ecran: 430; }
+  .ia-pile .ia-bulle { --ecran: 520; --marges: 106; }
+  .charte .fo-reflexe-scene.fo-reflexe-scene { --ecran: 1296; --marges: 0; padding-inline: 58px; }
+  .charte .fo-facture-total.fo-facture-total { font-size: 46px; }
+  .charte .fo-etape-ecran.fo-etape-ecran { --ecran: 543; align-self: start; padding-inline: 37px; }
+  .fo-raison-ecran { --ecran: 694; --marges: 68; }
+  .fo-raisons > li:nth-child(2) .fo-raison-ecran { --ecran: 453; }
+  .fo-raisons > li:nth-child(3) .fo-raison-ecran { --ecran: 478; }
+  .fo-raisons > li:nth-child(4) .fo-raison-ecran { --ecran: 669; }
+  .m-scene-ecran { --ecran: 1296; --marges: 0; }
+  .sch .sch-toile { --ecran: 960; min-height: 460px; }
+  .p-garder .sch .sch-toile { --marges: 74; }
+  .sch .sch-fig { grid-template-rows: none; align-content: start; }
+
+  /* /erx : les deux écrans du haut, posés l'un sur l'autre comme à l'ordinateur */
+  .charte .erx-charte .erx-ch-heros-fond { padding: 16px 12px !important; }
+  .charte .erx-charte .erx-ch-heros .grp-heros-ecrans { height: auto !important; min-height: 0 !important; padding: 0 !important; aspect-ratio: 1034 / 610; }
+  .charte .erx-charte .erx-ch-ecran { min-height: 0 !important; padding: 12px !important; }
+  .p-erx .grp-survol-visuel { aspect-ratio: 1800 / 1590; }
+  .p-erx .grp-survol-visuel img { width: 100% !important; }
+  .p-erx .grp-accordeon-items button { padding-inline: 0 !important; }
+  .charte .ag-scene { min-height: 0 !important; padding: 12px !important; }
+  .charte .ag-scene img { width: 100% !important; height: auto !important; aspect-ratio: auto !important; }
+
+  /* ── 10. Le doigt : un lien ou une question seuls gardent leur dessin, mais
+     répondent sur une quarantaine de pixels de haut ───────────────────── */
+  :is(.ch-lien, .ft-link, .mg-lien, .o-link, .sx-navbar > a:not(.barre-appel), .grp-survol-entree > *,
+    .p-erx a:not([class]), .p-garder a.group.mb-6, .p-mesure h3 > button, .p-mesure li.shrink-0 > button,
+    th > a:not([class]), .sx p > a.inline-flex, a.mt-8.font-mono, footer .gap-4 > a.text-xs) { position: relative; }
+  :is(.ch-lien, .ft-link, .mg-lien, .o-link, .sx-navbar > a:not(.barre-appel), .grp-survol-entree > *,
+    .p-erx a:not([class]), .p-garder a.group.mb-6, .p-mesure h3 > button, .p-mesure li.shrink-0 > button,
+    th > a:not([class]), .sx p > a.inline-flex, a.mt-8.font-mono, footer .gap-4 > a.text-xs)::after { content: ""; position: absolute; inset: -10px -6px; }
+  .grp-survol-entree > *::after { inset: -5px 0 !important; }
+  .mg-lien::after { inset: -7px -6px !important; }
+  .p-mesure h3 > button::after { inset: -22px 0 !important; }
+}
+
+/* les plus petits téléphones (360 px) : les trois onglets d'un schéma restent
+   sur une ligne */
+@media (max-width: 379px) {
+  .sch-onglets { flex-wrap: nowrap !important; }
+  .sch-onglet { padding-inline: 8px !important; font-size: 12.5px !important; white-space: nowrap; }
+}
+
+/* tablette en portrait (768 à 1 023 px) : titre, phrase, puis bouton, comme sur
+   téléphone et sur ordinateur (finition-texte.css) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .charte .ch-intro--cote:has(.ch-actions) { gap: 0; }
+  .charte .ch-intro--cote:has(.ch-actions) > div { display: contents; }
+  .charte .ch-intro--cote:has(.ch-actions) .ch-pastille { justify-self: start; }
+  .charte .ch-intro--cote:has(.ch-actions) .ch-chapo { order: 1; margin-top: 20px; }
+  .charte .ch-intro--cote:has(.ch-actions) .ch-actions { order: 2; }
+  /* accueil : le texte d'introduction ne touche plus les filets */
+  .sx p[class*="max-w-[680px]"][class*="ipad:px-0"] { padding-inline: 24px; }
+}
+
+/* la largeur de l'écran, sans unité, pour la section 9 */
+:root { --vw: 300; }
+@media (min-width: 320px) { :root { --vw: 320; } }
+@media (min-width: 340px) { :root { --vw: 340; } }
+@media (min-width: 360px) { :root { --vw: 360; } }
+@media (min-width: 375px) { :root { --vw: 375; } }
+@media (min-width: 390px) { :root { --vw: 390; } }
+@media (min-width: 402px) { :root { --vw: 402; } }
+@media (min-width: 412px) { :root { --vw: 412; } }
+@media (min-width: 430px) { :root { --vw: 430; } }
+@media (min-width: 440px) { :root { --vw: 440; } }
+@media (min-width: 460px) { :root { --vw: 460; } }
+@media (min-width: 480px) { :root { --vw: 480; } }
+@media (min-width: 510px) { :root { --vw: 510; } }
+@media (min-width: 540px) { :root { --vw: 540; } }
+@media (min-width: 570px) { :root { --vw: 570; } }
+@media (min-width: 600px) { :root { --vw: 600; } }
+@media (min-width: 640px) { :root { --vw: 640; } }
+@media (min-width: 680px) { :root { --vw: 680; } }
+@media (min-width: 720px) { :root { --vw: 720; } }

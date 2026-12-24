@@ -66,7 +66,7 @@ import "@/components/modeles/ClotureAppel.css";
    place au multi-enseignes — il reste traité en pleine page sur
    /tarifs/site, mais en tête de clôture il signait « aide aux TPE ». */
 const FAITS = [
-  { fort: "30 minutes", doux: "by video call or on site" },
+  { fort: "One hour", doux: "by video call or on site" },
   { fort: "Free", doux: "and no commitment" },
   { fort: "Several websites", doux: "one contact for all of them" },
 ];
@@ -144,7 +144,7 @@ export default function ClotureAppel() {
              See the three plans </Link>
 
           <p className="text-[13px] leading-relaxed text-white/55 sm:basis-full lg:max-w-[30ch] lg:basis-auto">
-             Three plans, priced at the audit and paid once. Several brands or a need outside the catalog: on quote, after an assessment. </p>
+             Three plans, priced during the call and paid once. Several brands or a need outside the catalog: on quote. </p>
         </div>
       </div>
 

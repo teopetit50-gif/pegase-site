@@ -67,7 +67,7 @@ export default function ClotureSite() {
 
       <div className="o-wrap relative flex flex-col items-center text-center">
         <h2 data-reveal className="o-h2 max-w-[620px]">
-          Réservez votre audit. Nous faisons le reste.
+          Réservez votre appel. Nous faisons le reste.
         </h2>
         <p data-reveal className="o-lead mt-5 max-w-[600px]">
           Un modèle, votre brief, et nous écrivons tout à votre métier et à votre marque. Le règlement se fait avec nous, au téléphone, et votre éligibilité au Chèque TIC se vérifie avant tout engagement.
@@ -86,7 +86,7 @@ export default function ClotureSite() {
           className="mt-9 flex w-full max-w-[320px] flex-col gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:justify-center"
         >
           <Link href="/reserver-un-audit" className="o-btn o-btn--primary w-full sm:w-auto">
-            Réserver un audit
+            Réserver un appel
           </Link>
           <Link href="/contact" className="o-btn o-btn--ghost w-full sm:w-auto">
             Nous joindre
@@ -99,9 +99,9 @@ export default function ClotureSite() {
         {/* la mention discrète de l'autre porte : pour qui s'est trompé
             d'aiguillage, sans re-poser deux portes ici */}
         <p data-reveal className="o-small mt-[72px] max-w-[520px] !text-[13px] !leading-[20px]">
-          Plusieurs enseignes, plusieurs services, une charte à respecter&nbsp;? Le site n&apos;est alors qu&apos;une surface de plus dans un ensemble qui se mesure d&apos;abord — périmètre, données, intégrations. On commence par une enseigne pilote, et le prix est établi à l&apos;issue d&apos;un diagnostic.{" "}
+          Plusieurs enseignes, plusieurs services, une charte à respecter&nbsp;? Le site n&apos;est alors qu&apos;une surface de plus dans un ensemble qui se mesure d&apos;abord — périmètre, données, intégrations. On commence par une enseigne pilote, et le prix est établi pendant l&apos;appel.{" "}
           <Link href="/reserver-un-audit" className="underline underline-offset-4 hover:text-white">
-            Demander un diagnostic
+            Réserver un appel
           </Link>
         </p>
       </div>
