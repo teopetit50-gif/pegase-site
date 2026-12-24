@@ -1,0 +1,2 @@
+# brouillon-v.sh <n> <Composition> : le film en hauteur, petit, rendu à part sur fond uni → brouillon/<n>.mp4 (sert à trouver un morceau qui manquerait dans le grand)
+D=/tmp/claude-0/s/405638185804/scratchpad/da; cd $D/f$1/outils/videos-lancement/kit; npx remotion render $D/f$1/paquet-v $2 $D/brouillon/$1.mp4 --scale=0.25 --concurrency=4 --muted --crf=12 --jpeg-quality=95 --browser-executable=/usr/bin/google-chrome --gl=swangle --log=error 2>&1 | grep -viE "mem|^$" | tail -5

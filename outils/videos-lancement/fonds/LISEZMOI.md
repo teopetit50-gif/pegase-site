@@ -22,7 +22,7 @@ Version claire, titres noirs dans les dix films. Elle garde les formes et les mo
 3. `essai.py`, `bande.py`, `contraste.py` : planches et lisibilité, sans rien rendre en entier.
 4. `couleurs.py` met le premier plan dans la famille de couleur du film (`FAM`, `FILM`). `comp.py` pose le premier plan sur le fond, `flux.sh` les enchaîne, `colle.py` met les morceaux bout à bout, `ctl-comp.py` contrôle.
 
-**En hauteur, pour Instagram** : `VERT=1` devant n'importe quel outil donne la version 1080 × 1920 (mêmes recettes, mêmes instants ; les paysages remplissent l'écran sans être agrandis). `film-v.sh <film> <Composition> <images>` rend et assemble ; `vplanche.py` montre le film sur son vrai fond.
+**En hauteur, pour Instagram** : `VERT=1` devant n'importe quel outil donne la version 1080 × 1920 (mêmes recettes, mêmes instants ; les paysages remplissent l'écran sans être agrandis). `film-v.sh <film> <Composition> <images>` rend et assemble ; `vplanche.py` montre le film sur son vrai fond ; `brouillon-v.sh` puis `ctl-v.py` comparent le rendu final à un petit rendu fait à part (morceau manquant, à-coup du fond).
 
 Les dégradés sont recalculés par ce code d'après les recettes de 21st.dev ; aucun fichier de 21st.dev n'est ici. Les décors de la vidéo d'accueil (`monde/`) ne sont pas dans ce dépôt public. Les chemins sont ceux du dossier de travail : à adapter.
 
