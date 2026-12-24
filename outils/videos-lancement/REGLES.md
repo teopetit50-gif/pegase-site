@@ -96,7 +96,7 @@ Teo, le 23/12 : « tu ne dois plus jamais utiliser le dashboard Espace 2 ou tout
 
 Teo, le 23/12 : « les trucs bougent, le dashboard flotte et se déplace un petit peu dans les airs au lieu d'être fixe ».
 
-1. **Une fois arrivé, un élément ne bouge plus d'un pixel** jusqu'à son départ : ni zoom lent, ni dérive, ni flottement, ni respiration, ni lumière qui tourne derrière. `tient(cles, a, b)` de `kit/src/videos/film/suit.ts` fige un trajet entre deux images.
+1. **Une fois arrivé, un élément ne bouge plus d'un pixel** jusqu'à son départ : ni zoom lent, ni dérive, ni flottement, ni respiration. Seul le fond bouge, tout derrière (§ 4.2). `tient(cles, a, b)` de `kit/src/videos/film/suit.ts` fige un trajet entre deux images.
 2. **Ça se mesure** : `outils/repos.py`. Écart 0 pendant chaque repos, hors de ce qui travaille vraiment (une lettre tapée, une ligne qui s'ajoute, un curseur).
 3. Une barre de saisie ne se voit que pendant la frappe. Un curseur entre, clique, ressort ; il n'attend pas sur l'écran.
 4. **Immobile ne veut pas dire à l'arrêt** : la fenêtre tient, son contenu travaille (§ 0.2).
@@ -116,8 +116,10 @@ Teo, le 23/12 : « les trucs bougent, le dashboard flotte et se déplace un peti
 ## 4. L'image
 
 1. **Une seule chose à lire par écran** : la phrase. Le reste se regarde : la fenêtre, où une seule zone travaille à la fois.
-2. **Le fond est celui des vidéos du site**, plus jamais blanc (Teo, le 24/12 : « pourquoi les designs sont tous les mêmes, regarde le fond de la vidéo de la page d'accueil et les vidéos de la formation »). Dix fonds prêts, un par film, dans `fonds/` : une image **immobile** du premier au dernier plan, posée par `Decor.tsx` derrière tout le reste (`public/fond.jpg`). Aucune vraie photo de paysage (« c'est de la vraie photo, donc j'aime pas du tout »), aucun fond noir, **aucun pavé sombre** ni carte noire. `<Clair.Provider value={true}>` reste : les cartes sont claires.
-   - **Texte posé hors d'une carte : blanc.** Exception, le film 7 (nuages clairs) : titres noirs. Un mot en couleur dans un titre disparaît sur ces fonds : blanc aussi.
+2. **Le fond bouge et change avec l'histoire, et chaque film a le sien** (Teo, le 24/12 : « les images de fond ne changent pas », « faut pas que tous les films soient comme ça »). Trois familles, mélangées sur les dix films : les dégradés flous de 21st.dev qu'il a choisis (films 1, 3, 6, 9, 10), le paysage de la vidéo d'accueil (2, 5, 7), le ciel et les collines fleuries de la vidéo Formation (4, 8). Esprit tech, startup, pro. Tout est calculé dans `fonds/animes/` et posé **derrière** le film déjà rendu sur transparent : changer un fond ne touche ni un écran, ni un texte, ni une transition.
+   - Le fond change **sur le même trajet que l'écran** (`G(t, de)`), puis dérive très lentement entre deux idées. Il raconte la même chose que le film : l'heure, les mois, le niveau, le vrai et le faux.
+   - **Refusés** : bleus et violets saturés (« c'est de la merde »), scène de nuit en photo, fond trop blanc, fond immobile, vraie photo de paysage (« j'aime pas du tout »), fond noir, **pavé sombre** ou carte noire. `<Clair.Provider value={true}>` reste : les cartes sont claires.
+   - **Texte posé hors d'une carte : blanc.** Exceptions, les films 4 et 7 (ciels clairs) : titres noirs. Un mot en couleur dans un titre disparaît sur ces fonds : blanc aussi.
    - **Rien de blanc ou de pêche à moitié transparent directement sur le fond** : ça vire au gris. Lueurs et ondes en orange (`rgba(247,130,76,…)`) ; une plaque qui pâlit garde une plaque blanche dessous.
    - **La phrase de fin au-dessus de l'horizon**, jamais sur les fleurs.
    - Ce qui a été changé dans les dix films, mot pour mot : `fonds/blanc.py`.
@@ -175,6 +177,8 @@ Musique originale (`outils/son.py`, modèle `outils/son-travail.json`), jamais c
 | une vidéo qui ne suit aucun exemple | « ça ne ressemble en rien aux vidéos que je t'ai montrées » | § 4.5 |
 | une histoire de relance de facture | « c'est de la merde » | § 1.4 |
 | les dix films sur le même fond blanc | « pourquoi les designs sont tous les mêmes, regarde le fond de la vidéo d'accueil » | § 4.2 |
+| un fond immobile, le même du début à la fin | « les images de fond ne changent pas, compare avec la vidéo de la page d'accueil » | § 4.2 |
+| des fonds bleus et violets saturés | « j'aime pas du tout les couleurs, va sur 21st.dev » | § 4.2 |
 | des panoramas tirés de vraies photos | « c'est de la vraie photo, donc j'aime pas du tout » | § 4.2 |
 | des phrases posées une à une sur du blanc, avec un arrêt après chacune | « ça manque cruellement de dynamisme » | § 0 |
 | des textes plats, la même histoire dans tous les films | « leurs textes sont un peu trop nuls, ça ne montre pas l'idée d'Omega » | `IDEES.md` |
