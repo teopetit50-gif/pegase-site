@@ -51,6 +51,8 @@
   .barre-appel:active { transform: scale(0.97); }
   .barre-appel:focus-visible { outline: 2px solid #121212; outline-offset: 2px; }
   .sx-navbar > .barre-appel + button { margin-left: 8px; }
+  /* accueil, la fiche client : date et nom entiers sur deux lignes */
+  .sx .sb-upcoming p { white-space: normal; }
 }
 
 @media (max-width: 767px) {
