@@ -12,6 +12,7 @@ import { Extrait } from "./videos/extrait/Extrait";
 import { Film, IMAGES } from "./videos/film/Film";
 import { IMAGES as IMAGES_RECIT, Recit } from "./videos/recit/Recit";
 import { IMAGES as IMAGES_JOURNEE, Journee } from "./videos/journee/Journee";
+import { JourneeV } from "./videos/journee-v/Journee";
 import { IMAGES as IMAGES_REGLE, RegleSurVous } from "./videos/reglesurvous/RegleSurVous";
 import { IMAGES as IMAGES_TRAVAIL, Travail } from "./videos/travail/Travail";
 import { IMAGES as IMAGES_SUITE, Suite } from "./videos/suite/Suite";
@@ -30,6 +31,7 @@ export const Root: React.FC = () => (<><Composition id="Demo" component={Demo} w
   <Composition id="Travail" component={Travail} width={1920} height={1080} fps={FPS} durationInFrames={IMAGES_TRAVAIL * (FPS / 30)} />
   <Composition id="Recit" component={Recit} width={1920} height={1080} fps={FPS} durationInFrames={IMAGES_RECIT * (FPS / 30)} />
   <Composition id="Journee" component={Journee} width={1920} height={1080} fps={FPS} durationInFrames={IMAGES_JOURNEE * (FPS / 30)} />
+  <Composition id="JourneeV" component={JourneeV} width={1080} height={1920} fps={FPS} durationInFrames={IMAGES_JOURNEE * (FPS / 30)} />
   <Composition id="RegleSurVous" component={RegleSurVous} width={1920} height={1080} fps={FPS} durationInFrames={IMAGES_REGLE * (FPS / 30)} />
   <Composition id="Suite" component={Suite} width={1920} height={1080} fps={FPS} durationInFrames={IMAGES_SUITE * (FPS / 30)} />
   <Composition id="Etalon" component={Etalon} width={1920} height={1080} fps={FPS} durationInFrames={DUREE_ETALON * (FPS / 30)} />
