@@ -52,7 +52,7 @@ export default function SxHero() {
                   </h1>
                 </div>
                 <p className={"max-w-[680px] px-[14px] ipad:px-0 font-tight text-[14px] leading-[25.5px] tracking-[-0.28px] text-[#121212] opacity-80 ipad:text-[17px] ipad:tracking-[-0.34px]"}>
-                  {"Omega est un logiciel de gestion d'entreprise où des agents IA font une partie du travail. Il réunit vos ventes, vos achats, votre stock, votre banque et votre comptabilité. Nous l'installons chez vous."}
+                  {"Omega réunit toute votre gestion en seize modules, des ventes à la comptabilité. Des agents y font le travail qui revient. Nous l'installons chez vous."}
                 </p>
                 <div className={"flex flex-wrap items-center justify-center gap-[16px]"}>
                   <Button asChild variant={"link"}>

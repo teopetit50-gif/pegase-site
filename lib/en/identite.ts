@@ -9,6 +9,6 @@
    (puis relancer outils/en/traduire.mjs pour l'anglais).
    ══════════════════════════════════════════════════════════════════════ */
 export const PHRASE =
-  "Omega is business management software where AI agents do part of the work. It brings together sales, purchasing, stock, banking, accounting and documents.";
+  "Omega is an ERX, business management software where AI agents do the recurring work. It brings together sales, purchasing, stock, production, banking, cash flow, payment reminders, accounting and documents.";
 export const ZONES =
   "We work in Guadeloupe, in Martinique, across France, in Europe and internationally.";
