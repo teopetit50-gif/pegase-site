@@ -10,11 +10,9 @@
    seuil 0,25). Chaque étape a sa cible, sa durée, sa courbe et son instant
    de départ, relevés dans son code (outils : /tmp/sx/releve/js).
 
-   Ici, sans bibliothèque : l'API Web Animations pour l'opacité et les
-   transformations (une image-clé de DÉPART seulement, l'arrivée est l'état
-   du balisage), requestAnimationFrame pour ce qui n'est pas du CSS (texte
-   des compteurs, attribut x du masque SVG, hauteurs). Mêmes courbes, écrites
-   en `linear()` quand le navigateur le sait.
+   Ici, sans bibliothèque : requestAnimationFrame écrit l'opacité, les
+   transformations, les nombres et les hauteurs, avec les mêmes courbes. Seuls
+   les gestes ponctuels du survol (`bouger`) passent par `Element.animate`.
    ══════════════════════════════════════════════════════════════════════ */
 
 export type Courbe = (t: number) => number;
@@ -53,28 +51,57 @@ export function css(c: Courbe): string {
 
 type Reglage = { duree: number; courbe: Courbe; a: number; decale?: number };
 
+/* ── AUCUN CALQUE PENDANT L'ENTRÉE (24/12/2026) ───────────────────────────
+   Teo : « à chaque fois qu'on descend ça réinitialise la page », « l'animation
+   fait encore crasher le site ». Le navigateur recharge une page qui dépasse
+   son plafond de mémoire, et arriver sur les maquettes coûtait 800 Mo d'un
+   coup dans le moteur de Safari. Il donne à chaque élément confié à
+   `Element.animate` un calque à lui, à la taille d'AVANT la réduction au
+   téléphone (components/ui/Reduit.tsx) : il y en avait 155 en attente.
+   La chorégraphie s'écrit donc dans le style, image par image : la maquette
+   reste un seul dessin. */
+
+/** « translateY(6px) scale(.94) », à la fraction `p` du chemin vers l'immobile. */
+const versLeRepos = (t: string, p: number) =>
+  t.replace(/([a-zA-Z]+)\((-?[\d.]+)(px|%)?\)/g, (_, nom: string, v: string, unite = "") => {
+    const repos = nom.startsWith("scale") ? 1 : 0;
+    return `${nom}(${Math.round((Number(v) + (repos - Number(v)) * p) * 1000) / 1000}${unite})`;
+  });
+
+/** Pose `el` à l'image-clé `de` ; `maj` l'amène à son repos, `rendre` lui
+    rend le style qu'il avait. */
+function aLaMain(el: HTMLElement | SVGElement, de: Keyframe) {
+  const s = el.style;
+  const avant = { opacity: s.opacity, transform: s.transform, transition: s.transition };
+  const repos = Number(getComputedStyle(el).opacity);
+  let dernier = -1;
+  /* une transition du balisage animerait chaque image, et ferait un calque */
+  s.transition = "none";
+  return {
+    maj: (p: number) => {
+      if (p === dernier) return;
+      dernier = p;
+      if (de.opacity !== undefined) s.opacity = String(Number(de.opacity) + (repos - Number(de.opacity)) * p);
+      if (de.transform) s.transform = p === 1 ? "none" : versLeRepos(String(de.transform), p);
+    },
+    rendre: () => void Object.assign(s, avant),
+  };
+}
+
 /** Une chronologie : on y ajoute des étapes, elle se pose à l'état de
     départ tout de suite, et `jouer()` la lance. */
 export class Chrono {
-  private anims: Animation[] = [];
   private suivis: Array<{ maj: (p: number) => void; duree: number; courbe: Courbe; a: number }> = [];
   private image = 0;
+  private rendus: Array<() => void> = [];
 
   /** Anime `cibles` DEPUIS l'image-clé `de` jusqu'à leur état du balisage. */
   ajouter(cibles: Element[], de: Keyframe, { duree, courbe, a, decale = 0 }: Reglage) {
     cibles.forEach((el, i) => {
-      try {
-        const anim = el.animate([{ ...de, offset: 0 }], {
-          duration: duree,
-          delay: a + i * decale,
-          easing: css(courbe),
-          fill: "backwards",
-        });
-        anim.pause();
-        this.anims.push(anim);
-      } catch {
-        /* navigateur trop ancien : l'élément reste à son état final */
-      }
+      if (!(el instanceof HTMLElement || el instanceof SVGElement)) return;
+      const { maj, rendre } = aLaMain(el, de);
+      this.rendus.push(rendre);
+      this.suivre(maj, { duree, courbe, a: a + i * decale });
     });
     return this;
   }
@@ -87,7 +114,6 @@ export class Chrono {
   }
 
   jouer() {
-    for (const a of this.anims) a.play();
     if (!this.suivis.length) return;
     const t0 = performance.now();
     const pas = (t: number) => {
@@ -97,16 +123,23 @@ export class Chrono {
         s.maj(s.courbe(n));
         if (n < 1) reste = true;
       }
-      if (reste) this.image = requestAnimationFrame(pas);
+      /* le style d'origine revient une image après l'arrivée : ses
+         transitions ne voient alors plus rien bouger */
+      this.image = requestAnimationFrame(reste ? pas : () => this.rendre());
     };
     this.image = requestAnimationFrame(pas);
+  }
+
+  private rendre() {
+    for (const r of this.rendus) r();
+    this.rendus = [];
   }
 
   /** Tout à l'état final, tout de suite. */
   finir() {
     cancelAnimationFrame(this.image);
-    for (const a of this.anims) a.cancel();
     for (const s of this.suivis) s.maj(1);
+    this.rendre();
   }
 }
 
@@ -169,16 +202,34 @@ export const decouper = (t: string): Morceau[] =>
       : m,
   );
 
+/* un formateur se construit une fois : `toLocaleString` en refait un à chaque
+   appel, soit une vingtaine par image pendant qu'un graphique compte */
+const formateurs = new Map<string, Intl.NumberFormat>();
+const formater = (v: number, decimales: number, groupe: boolean) => {
+  const cle = `${decimales}${groupe}`;
+  let f = formateurs.get(cle);
+  if (!f) {
+    f = new Intl.NumberFormat(LANGUE, { minimumFractionDigits: decimales, maximumFractionDigits: decimales, useGrouping: groupe });
+    formateurs.set(cle, f);
+  }
+  return f.format(v);
+};
+
+/** Écrit un texte sans remplacer son nœud, et seulement s'il change :
+    remplacer le nœud relance les règles `:has()` de toute la page. */
+export function ecrire(el: Element, texte: string) {
+  const n = el.firstChild;
+  if (n instanceof Text && !n.nextSibling) {
+    if (n.data !== texte) n.data = texte;
+  } else el.textContent = texte;
+}
+
 export const composer = (cible: Morceau[], depuis: Morceau[] | null, p: number) =>
   cible
     .map((m, i) => {
       if (typeof m === "string") return m;
       const d = depuis?.[i];
       const v0 = d && typeof d !== "string" ? d.valeur : 0;
-      return (v0 + (m.valeur - v0) * p).toLocaleString(LANGUE, {
-        minimumFractionDigits: m.decimales,
-        maximumFractionDigits: m.decimales,
-        useGrouping: m.groupe,
-      });
+      return formater(v0 + (m.valeur - v0) * p, m.decimales, m.groupe);
     })
     .join("");

@@ -12,7 +12,47 @@
    ══════════════════════════════════════════════════════════════════════ */
 
 import { useEffect } from "react";
-import { aLEntree, bouger, composer, COURBES, decouper, type Morceau } from "./entrees";
+import { aLEntree, bouger, composer, COURBES, decouper, ecrire, type Morceau } from "./entrees";
+
+/* 24/12/2026 — dévoile les bandes du flux de trésorerie, de gauche à droite.
+   La référence glisse un masque SVG par-dessus trois ombres floues : tout
+   était recalculé à chaque image, et c'est là que Safari rechargeait la page
+   (Teo : « c'est surtout cette animation qui fait crasher le site »). Même
+   dessin, sans masque : un voile blanc, couleur de la carte, dont le bord
+   fondu avance ; les ombres reviennent, une seule fois, quand il est parti. */
+const FONDU = 120;
+const SVG = "http://www.w3.org/2000/svg";
+function devoiler(cadre: HTMLElement): (p: number) => void {
+  const dessin = cadre.querySelector("svg");
+  if (!dessin) return () => {};
+  const creer = (nom: string, attributs: Record<string, string>) => {
+    const el = document.createElementNS(SVG, nom);
+    for (const [k, v] of Object.entries(attributs)) el.setAttribute(k, v);
+    return el;
+  };
+  const ombres = [...dessin.querySelectorAll("path[filter]")].map((b) => [b, b.getAttribute("filter") || ""] as const);
+  const bord = creer("linearGradient", { id: "sx-flux-voile", y1: "0", y2: "0" });
+  bord.append(
+    creer("stop", { offset: "0", "stop-color": "#fff", "stop-opacity": "0" }),
+    creer("stop", { offset: "1", "stop-color": "#fff" }),
+  );
+  /* un cheveu plus large que les bandes, sinon leur tranche se devine */
+  const voile = creer("rect", { x: "-0.25%", y: "-20", width: "100.5%", height: "392", fill: "url(#sx-flux-voile)", "pointer-events": "none" });
+  const fondu = FONDU / (cadre.clientWidth || 436);
+  for (const [b] of ombres) b.removeAttribute("filter");
+  dessin.append(bord, voile);
+  return (p) => {
+    if (p === 1) {
+      bord.remove();
+      voile.remove();
+      for (const [b, ombre] of ombres) b.setAttribute("filter", ombre);
+      return;
+    }
+    const x = (1 + fondu) * p - fondu;
+    bord.setAttribute("x1", x.toFixed(4));
+    bord.setAttribute("x2", (x + fondu).toFixed(4));
+  };
+}
 
 export default function SxComportements() {
   useEffect(() => {
@@ -90,8 +130,7 @@ export default function SxComportements() {
     /* 5. Le graphique en flux (« budget ») de la section plateforme. Sur la
           référence, sa largeur est MESURÉE (436 px par défaut au rendu
           serveur) et sept cotes en découlent : le tracé des cinq bandes,
-          les dégradés, l'ombre, le masque d'entrée et la place de
-          l'info-bulle. Mêmes formules, appliquées aux mêmes attributs. */
+          les dégradés, l'ombre et la place de l'info-bulle. Mêmes formules, appliquées aux mêmes attributs. */
     const m3 = (v: number) => Math.round(v * 1000) / 1000;
     racine.querySelectorAll<HTMLElement>('[data-slot="budget-flow-chart-plot"]').forEach((cadre) => {
       const bandes = [...cadre.querySelectorAll<SVGPathElement>("path[data-flow]")].map((p) => {
@@ -110,13 +149,6 @@ export default function SxComportements() {
         }
         cadre.querySelectorAll('linearGradient[gradientUnits="userSpaceOnUse"]').forEach((g) => g.setAttribute("x2", String(L)));
         cadre.querySelector("filter")?.setAttribute("width", String(m3(l + 40)));
-        cadre.querySelector('linearGradient:not([gradientUnits]) stop')?.setAttribute("offset", String(m3(l / (l + 120))));
-        const masque = cadre.querySelector("mask");
-        if (masque) {
-          masque.setAttribute("x", String(m3(-(l + 120))));
-          masque.setAttribute("width", String(m3(2 * (l + 120))));
-          masque.querySelector("rect")?.setAttribute("width", String(m3(l + 120)));
-        }
         if (bulle) {
           const large = (jumeau?.offsetWidth || 165) + 24;
           bulle.style.left = `${Math.round(Math.min(Math.max(l / 2 - large / 2, 0), Math.max(0, l - large)))}px`;
@@ -228,12 +260,12 @@ export default function SxComportements() {
       cancelAnimationFrame(c.image);
       const cible = decouper(c.cible);
       if (calme) {
-        c.visible.textContent = c.cible;
+        ecrire(c.visible, c.cible);
         c.dernier = cible;
         return;
       }
       if (!c.vu) {
-        c.visible.textContent = composer(cible, null, 0);
+        ecrire(c.visible, composer(cible, null, 0));
         return;
       }
       const depuis = c.dernier;
@@ -241,7 +273,7 @@ export default function SxComportements() {
       const t0 = performance.now();
       const pas = (t: number) => {
         const n = Math.min((t - t0) / duree, 1);
-        c.visible.textContent = composer(cible, depuis, 1 - Math.pow(1 - n, 4));
+        ecrire(c.visible, composer(cible, depuis, 1 - Math.pow(1 - n, 4)));
         if (n < 1) c.image = requestAnimationFrame(pas);
         else c.dernier = cible;
       };
@@ -339,13 +371,13 @@ export default function SxComportements() {
       const m = els.map((e) => decouper(e.textContent || ""));
       return (p: number) => {
         if (garde?.()) return;
-        els.forEach((e, i) => (e.textContent = composer(m[i], null, p)));
+        els.forEach((e, i) => ecrire(e, composer(m[i], null, p)));
       };
     };
 
     /* 11 a. Le flux de trésorerie (« BudgetFlowChart »). À l'entrée : les
              chiffres montent, les barres de gauche poussent, les bandes se
-             dévoilent de gauche à droite (le masque SVG glisse), les barres
+             dévoilent de gauche à droite (voir `devoiler`), les barres
              de droite poussent, puis les étiquettes et l'info-bulle. Au
              survol d'une bande ou de son montant : les autres bandes
              pâlissent, seules ses deux barres restent pleines, l'info-bulle
@@ -354,8 +386,6 @@ export default function SxComportements() {
       const carte = cadre.closest<HTMLElement>('[data-slot="chart-card"]') ?? cadre;
       const bulle = cadre.querySelector<HTMLElement>('[data-slot="budget-flow-chart-tooltip"]');
       const jumeau = cadre.querySelector<HTMLElement>(":scope > span.invisible");
-      const masque = cadre.querySelector("mask");
-      const voile = masque?.querySelector("rect");
       let survole = false;
       /* les montants, lus AVANT que l'entrée ne les remette à zéro */
       const sommes = new Map(
@@ -370,13 +400,7 @@ export default function SxComportements() {
             .ajouter(tous(carte, '[data-slot="budget-flow-chart-legend-item"]'), { opacity: 0, transform: "translateX(-6px)" }, { duree: 600, courbe: outQuad, a: 300, decale: 60 })
             .suivre(compteur(chiffres), { duree: 1800, courbe: outExpo, a: 200 })
             .ajouter(tous(carte, '[data-side="from"] [data-slot="budget-flow-chart-bar"]'), { transform: "scaleY(0)" }, { duree: 900, courbe: outExpo, a: 250, decale: 90 })
-            .suivre(
-              (p) => {
-                const debut = Number(masque?.getAttribute("x")) || 0;
-                voile?.setAttribute("x", String(Math.round(debut * (1 - p) * 1000) / 1000));
-              },
-              { duree: 1300, courbe: inOutSine, a: 450 },
-            )
+            .suivre(devoiler(cadre), { duree: 1300, courbe: inOutSine, a: 450 })
             .ajouter(tous(carte, '[data-side="to"] [data-slot="budget-flow-chart-bar"]'), { transform: "scaleY(0)" }, { duree: 900, courbe: outExpo, a: 1240, decale: 90 })
             .ajouter(tous(carte, '[data-slot="budget-flow-chart-badge"]'), { opacity: 0, transform: "scale(.7)" }, { duree: 500, courbe: outBack(1.7), a: 550, decale: 70 })
             .ajouter(tous(cadre, '[data-slot="budget-flow-chart-from-label"]'), { opacity: 0, transform: "translateX(-6px)" }, { duree: 600, courbe: outQuad, a: 750, decale: 60 })
@@ -431,7 +455,7 @@ export default function SxComportements() {
         const t0 = performance.now();
         const pas = (t: number) => {
           const n = Math.min((t - t0) / 600, 1);
-          el.textContent = composer(cible, depuis, outExpo(n));
+          ecrire(el, composer(cible, depuis, outExpo(n)));
           if (n < 1) comptes.set(el, requestAnimationFrame(pas));
         };
         comptes.set(el, requestAnimationFrame(pas));
@@ -450,7 +474,7 @@ export default function SxComportements() {
         const centre = (y0 + y1 + t) / 2;
         const dessus = centre - 18 - hauteur;
         const haut = Math.round(dessus >= 0 ? dessus : Math.max(0, Math.min(centre + 18, (cadre.clientHeight || 352) - hauteur)));
-        const l = -(Number(masque?.getAttribute("x")) || -556) - 120;
+        const l = cadre.clientWidth || 436;
         const large = (jumeau?.offsetWidth || 165) + 24;
         const gauche = Math.round(Math.min(Math.max(l / 2 - large / 2, 0), Math.max(0, l - large)));
         const avant = bulle.getBoundingClientRect();
@@ -492,8 +516,8 @@ export default function SxComportements() {
           f.montant,
           avec(valeursBulle[2]?.textContent || "+0 %", f.pVers),
         ];
-        valeursBulle.forEach((el, k) => (calme ? (el.textContent = textes[k]) : recompter(el, textes[k])));
-        valeursJumeau.forEach((el, k) => el && (el.textContent = textes[k]));
+        valeursBulle.forEach((el, k) => (calme ? ecrire(el, textes[k]) : recompter(el, textes[k])));
+        valeursJumeau.forEach((el, k) => el && ecrire(el, textes[k]));
         [f.de, f.vers].forEach((n, k) => {
           const point = points[k === 0 ? 0 : 2];
           if (!point || !legende[n]) return;
@@ -537,12 +561,12 @@ export default function SxComportements() {
             const valeur = col.querySelector<HTMLElement>('[data-slot="spend-column-chart-value"]');
             const texte = col.querySelector<HTMLElement>('[data-slot="spend-column-chart-value-text"]');
             const h = parseFloat(barre?.style.height || "") || 0;
-            const ecrire = compteur(texte ? [texte] : []);
+            const compter = compteur(texte ? [texte] : []);
             c.suivre(
               (p) => {
                 if (barre) barre.style.height = `${Math.round(h * p * 1000) / 1000}px`;
                 if (valeur) valeur.style.bottom = `${Math.round((h * p + 4) * 1000) / 1000}px`;
-                ecrire(p);
+                compter(p);
               },
               { duree: 1100, courbe: outExpo, a: 250 + 70 * r },
             );

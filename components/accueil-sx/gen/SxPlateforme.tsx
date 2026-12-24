@@ -594,7 +594,7 @@ export default function SxPlateforme() {
                     </div>
                     <div className={"platform-agent platform-payroll-review"}>
                       <div className={"pointer-events-none absolute inset-0"} aria-hidden={"true"}>
-                        <RubanFibre variante="droit" />
+                        <RubanFibre variante="droit" photo="/accueil-sx/bandeau-relances.webp" />
                       </div>
                       <div className={"platform-review-copy"}>
                         <div className={"platform-agent-label"}>
@@ -742,7 +742,7 @@ export default function SxPlateforme() {
                                 <div className={"block w-full text-left rounded-lg"}>
                                   <div className={"relative overflow-hidden rounded-lg transition-colors onboarding-verification-panel mx-4 border border-transparent"}>
                                     <div className={"pointer-events-none absolute inset-0"} aria-hidden={"true"}>
-                                      <RubanFibre variante="droit" />
+                                      <RubanFibre variante="droit" photo="/accueil-sx/bandeau-factures.webp" />
                                     </div>
                                     <div className={"relative flex items-center justify-between gap-3 py-3 pr-2 pl-4"}>
                                       <div className={"flex w-full gap-3"}>
@@ -963,7 +963,7 @@ export default function SxPlateforme() {
                     </div>
                     <div className={"platform-agent platform-payroll-review platform-shared-review platform-leave-summary"}>
                       <div className={"pointer-events-none absolute inset-0"} aria-hidden={"true"}>
-                        <RubanFibre variante="droit" />
+                        <RubanFibre variante="droit" photo="/accueil-sx/bandeau-demande.webp" />
                       </div>
                       <div className={"platform-shared-review-content"}>
                         <div className={"platform-agent-label"}>
@@ -1545,7 +1545,7 @@ export default function SxPlateforme() {
                     </div>
                     <div className={"platform-agent platform-payroll-review platform-shared-review "}>
                       <div className={"pointer-events-none absolute inset-0"} aria-hidden={"true"}>
-                        <RubanFibre variante="droit" />
+                        <RubanFibre variante="droit" photo="/accueil-sx/bandeau-paiements.webp" />
                       </div>
                       <div className={"platform-shared-review-content"}>
                         <div className={"platform-agent-label"}>
@@ -1874,15 +1874,8 @@ export default function SxPlateforme() {
                                   <filter id={"_R_tamhdavb_-shadow"} filterUnits={"userSpaceOnUse"} x={"-20"} y={"-20"} width={"476"} height={"392"} colorInterpolationFilters={"sRGB"}>
                                     <feDropShadow dx={"0"} dy={"2"} stdDeviation={"1.8"} floodColor={"#000"} floodOpacity={"0.16"} />
                                   </filter>
-                                  <linearGradient id={"_R_tamhdavb_-feather"} x1={"0"} y1={"0"} x2={"1"} y2={"0"}>
-                                    <stop offset={"0.784"} stopColor={"#fff"} />
-                                    <stop offset={"1"} stopColor={"#000"} />
-                                  </linearGradient>
-                                  <mask id={"_R_tamhdavb_-flow"} maskUnits={"userSpaceOnUse"} x={"-556"} y={"-20"} width={"1112"} height={"392"}>
-                                    <rect x={"0"} y={"-20"} width={"556"} height={"392"} fill={"url(#_R_tamhdavb_-feather)"} />
-                                  </mask>
                                 </defs>
-                                <g mask={"url(#_R_tamhdavb_-flow)"}>
+                                <g>
                                   <g className={"transition-opacity duration-300 opacity-100"}>
                                     <path data-slot={"budget-flow-chart-band"} data-flow={"1"} d={"M 0 161.193 C 218 161.193 218 42.316 436 42.316 L 436 83.579 C 218 83.579 218 202.456 0 202.456 Z"} fill={"url(#_R_tamhdavb_-band-1)"} className={"cursor-pointer"} style={{ "opacity": "1" } as CSSProperties} />
                                   </g>

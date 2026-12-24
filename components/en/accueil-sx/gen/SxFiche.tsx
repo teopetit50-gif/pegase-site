@@ -358,7 +358,7 @@ export default function SxFiche() {
                       <div className={"sb-record-main"}>
                         <div className={"platform-agent platform-payroll-review platform-shared-review sb-record-summary"}>
                           <div className={"pointer-events-none absolute inset-0"} aria-hidden={"true"}>
-                            <RubanFibre variante="droit" />
+                            <RubanFibre variante="droit" photo="/accueil-sx/bandeau-fiche.webp" />
                           </div>
                           <div className={"platform-shared-review-content"}>
                             <div className={"platform-agent-label"}>

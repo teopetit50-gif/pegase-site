@@ -286,7 +286,7 @@ const estReduiteSurIOS = (c: Element) => {
   return !!cadre && getComputedStyle(cadre).transform !== "none" && CSS.supports("-webkit-touch-callout", "none");
 };
 
-export default function RubanFibre({
+function RubanPeint({
   variante = "arc",
   couleurs,
   fond = "#EEEEEE",
@@ -520,6 +520,20 @@ export default function RubanFibre({
       ) : (
         <canvas ref={toile} aria-hidden="true" style={PLEIN_CADRE} />
       )}
+    </div>
+  );
+}
+
+/** `photo` : l'image de la toile, à la place de la toile (les cinq bandeaux de
+    l'accueil). Ils ne bougent pas, et leurs cinq contextes WebGL prenaient 140
+    à 170 Mo au moment d'arriver sur les maquettes, où Safari rechargeait la
+    page (24/12/2026). Pour les refaire : outils/sx/photographier-bandeaux.mjs. */
+export default function RubanFibre({ photo, ...peint }: Props & { photo?: string }) {
+  if (!photo) return <RubanPeint {...peint} />;
+  return (
+    <div style={{ position: "relative", overflow: "hidden", width: "100%", height: "100%", ...peint.style }}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- déjà à sa taille et à son poids */}
+      <img src={photo} alt="" aria-hidden="true" loading="lazy" decoding="async" style={PLEIN_CADRE} />
     </div>
   );
 }

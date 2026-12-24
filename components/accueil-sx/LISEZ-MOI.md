@@ -12,7 +12,7 @@ Référence : `https://synnax-ai-native-software-landing-template-v1.21st.app/`
 |---|---|
 | `gen/Sx*.tsx` | 15 blocs **générés** depuis le HTML rendu de la référence, classes intactes. Ne pas les éditer à la main : `outils/sx/convertir.py`. |
 | `sx.css` | ses règles maison, recopiées et scopées sous `.sx` (`:where(.sx)`, spécificité inchangée), sa couche `ui-sdk` (sous le preflight), et — à la fin — les **écarts et raccords**. |
-| `RubanFibre.tsx` | l'arc du héros (shader WebGL porté) ; palette `BLEU`, le seul écart de dessin voulu. Les bandeaux « résumé de l'IA » gardent la palette d'origine. |
+| `RubanFibre.tsx` | l'arc du héros (shader WebGL porté) ; palette `BLEU`, le seul écart de dessin voulu. Les bandeaux « résumé de l'IA » gardent la palette d'origine. Sur l'accueil, ils sont des images (point 21). |
 | `SxRegles.tsx` | les hachures des marges, mesurées dans le navigateur. |
 | `SxBarres.tsx` | la jauge à barres de la fiche (nombre de barres = largeur mesurée). |
 | `SxMotSymbole.tsx` | le mot géant du pied, dessiné lettre par lettre (« OMEGA »). |
@@ -179,6 +179,28 @@ pseudo-éléments, les positions).
     et dans `LIENS_BARRE` de `components/Header.tsx`, qui doivent rester
     identiques. Le même jour, « Sur mesure » (pied) et « Découvrir le
     sur-mesure » (tarifs) mènent à la nouvelle page `/sur-mesure`.
+
+21. **Le graphique de trésorerie ne fait plus recharger la page** (Teo,
+    24/12/2026, capture sur Mac : « c'est surtout cette animation qui fait
+    crasher le site »). Suite du point 17, qui réglait l'iPhone et l'iPad.
+    Dans le moteur de Safari, arriver sur ce graphique prenait encore
+    400 Mo d'un coup au téléphone et 840 à 950 sur Mac ; il en reste 230 et
+    490. Avec un plafond de 1 400 Mo, l'ancienne page est tuée juste avant
+    le graphique, celle-ci le passe. Quatre écarts avec la référence, sans
+    changement de dessin :
+    - `entrees.ts` écrit les entrées dans le style, image par image, au lieu
+      de `Element.animate` (un calque par élément, 155 en attente) ;
+    - le flux se dévoile sous un voile blanc au bord fondu, plus sous un
+      masque SVG, et ses trois ombres floues sont ôtées pendant le
+      mouvement (`devoiler`, `SxComportements.tsx`) ;
+    - le verre flou des cadres est retiré à toutes les largeurs : il
+      floutait un fond uni (`sx.css`, `.platform-glass:before`) ;
+    - les cinq bandeaux « résumé de l'IA » sont des images, à toutes les
+      largeurs (prop `photo` de `RubanFibre`, refaites par
+      `outils/sx/photographier-bandeaux.mjs`).
+    Écrits à la main dans `gen/` et `sx.css` : une régénération par
+    `convertir.py` les efface. Une animation d'ici se vérifie dans le moteur
+    de Safari, pas seulement dans Chrome, où ce défaut ne se voyait pas.
 
 ## Ce qui n'est pas porté
 
