@@ -24,7 +24,7 @@ const DESSINS = {
       </div>
       <div className="cv-case" data-vif>
         <b>AI agent</b>
-        <p>Your order left this morning. You will receive it on Thursday.</p>
+        <p>It left this morning. You will receive it on Thursday.</p>
         <span>Order found</span>
       </div>
     </div>
@@ -56,7 +56,7 @@ const DESSINS = {
   anciensClients: (
     <div className="cv-feuille">
       <p className="cv-tete">
-        <b>Customers to win back</b>
+        <b>Past customers</b>
         <span>Last purchase</span>
       </p>
       <dl>

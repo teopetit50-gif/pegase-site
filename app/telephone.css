@@ -351,8 +351,12 @@
   .offres .ca-une .ca-titre { font-size: 24px !important; line-height: 1.22; }
   .offres .ca-carte:not(.ca-une) .ca-chapo { display: none; }
   .offres .ca-meta { margin-top: 10px; }
+  .charte .ch-article .o-link.mb-3 { margin-bottom: 4px !important; }
   /* une question d'article ne finit pas sur un mot seul */
   .charte .ch-article .b-rte h3 { text-wrap: balance; }
+
+  /* /integrations : pas de filet collé au bord droit de l'écran */
+  .it-page :is(.it-mur-case:nth-child(4n), .it-fiche) { border-right: 0 !important; }
 
   /* /modeles : dix-sept grandes cartes faisaient douze écrans. Deux colonnes :
      l'image, le nom, le style et les deux liens ; la fiche complète reste sur

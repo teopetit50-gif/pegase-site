@@ -22,7 +22,7 @@ const DESSINS = {
       </div>
       <div className="cv-case" data-vif>
         <b>Agent IA</b>
-        <p>Votre commande est partie ce matin. Vous la recevez jeudi.</p>
+        <p>Elle est partie ce matin. Vous la recevez jeudi.</p>
         <span>Commande retrouvée</span>
       </div>
     </div>

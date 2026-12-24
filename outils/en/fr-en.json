@@ -5573,7 +5573,7 @@
  "Adresse": "Address",
  "12 rue des Halles": "12 rue des Halles",
  "À compléter": "To be completed",
- "Clients à revoir": "Customers to win back",
+ "Clients à revoir": "Past customers",
  "Dernier achat": "Last purchase",
  "Il y a 14 mois": "14 months ago",
  "Il y a 11 mois": "11 months ago",
@@ -5613,5 +5613,6 @@
  "8&nbsp;050,00&nbsp;€": "€8,050.00",
  "30 à 60 jours": "30 to 60 days",
  "4&nbsp;740,00&nbsp;€": "€4,740.00",
- "Plus de 60 jours": "Over 60 days"
+ "Plus de 60 jours": "Over 60 days",
+ "Elle est partie ce matin. Vous la recevez jeudi.": "It left this morning. You will receive it on Thursday."
 }
