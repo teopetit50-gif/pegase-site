@@ -1,7 +1,7 @@
 /* GÉNÉRÉ par outils/en/traduire.mjs depuis app/agents-ia/page.tsx — ne pas éditer :
    changer la page française ou outils/en/fr-en.json, puis relancer. */
 import type { Metadata } from "next";
-import EcranLogiciel from "@/components/ui/EcranLogiciel";
+import Image from "next/image";
 import Link from "next/link";
 import { metaPage } from "@/lib/seo";
 import PageShell from "@/components/en/PageShell";
@@ -67,14 +67,13 @@ export default function PageAgentsIa() {
             />
             <div className="ch-contenu">
               <Scene className="ag-scene">
-                <EcranLogiciel
+                <Image
                   src={HEROS.ecran.src}
                   width={HEROS.ecran.l}
                   height={HEROS.ecran.h}
                   alt={HEROS.ecran.alt}
                   sizes="(max-width: 1100px) 92vw, 1040px"
-                  loading="eager"
-                  fetchPriority="high"
+                  priority
                 />
               </Scene>
             </div>
@@ -117,7 +116,7 @@ export default function PageAgentsIa() {
                   </li>
                 ))}
               </ol>
-              <EcranLogiciel
+              <Image
                 src={EXEMPLE.ecran.src}
                 width={EXEMPLE.ecran.l}
                 height={EXEMPLE.ecran.h}

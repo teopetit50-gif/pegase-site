@@ -7,7 +7,6 @@
 <link rel="stylesheet" href="ecrans.css" />
 <link rel="stylesheet" href="actuel.css" />
 <link rel="stylesheet" href="secteurs.css" />
-<link rel="stylesheet" href="telephone.css" />
 </head>
 <body>
 <!-- Les neuf écrans peints de /erx. Données d'exemple : aucune société, aucun
@@ -134,7 +133,7 @@
       </div>
       <div class="corps-carte">
         <p class="titre-fiche">Comptoir du Midi</p>
-        <p class="gris" style="margin-top:3px"><span class="mono">FAC-0412</span> · 1 840,00 € · échue depuis 10&nbsp;jours</p>
+        <p class="gris" style="margin-top:3px"><span class="mono">FAC-0412</span> · 1 840,00 € · échue depuis 10 jours</p>
         <div class="pourquoi">
           <p class="sur">Pourquoi</p>
           <div><span class="puce">Factures</span><span>Échéance du 2 décembre dépassée</span></div>
@@ -1002,33 +1001,6 @@
   </div>
 </section>
 
-<!-- ═══ LES VERSIONS TÉLÉPHONE (sous 768 px) : le même contenu, recopié du
-     plan nommé par `data-copie`, rangé pour 344 px par telephone.css. ═══ -->
-<section data-ecran="hero-tableau-de-bord-telephone" data-copie="hero-tableau-de-bord" data-densite="3" class="opaque tel"></section>
-<section data-ecran="hero-boite-telephone" data-copie="hero-boite" data-densite="3" class="opaque tel"></section>
-<section data-ecran="enonce-logiciel-telephone" data-copie="enonce-logiciel" data-densite="3" class="opaque tel"></section>
-<section data-ecran="survol-relance-telephone" data-copie="survol-relance" data-densite="3" class="tel fiche" data-transparent></section>
-<section data-ecran="survol-piece-telephone" data-copie="survol-piece" data-densite="3" class="tel fiche" data-transparent></section>
-<section data-ecran="survol-question-telephone" data-copie="survol-question" data-densite="3" class="tel fiche" data-transparent></section>
-<section data-ecran="survol-documents-telephone" data-copie="survol-documents" data-densite="3" class="tel fiche" data-transparent></section>
-<section data-ecran="garantie-validation-telephone" data-copie="garantie-validation" data-densite="3" class="opaque tel fiche"></section>
-<section data-ecran="garantie-pourquoi-telephone" data-copie="garantie-pourquoi" data-densite="3" class="opaque tel fiche"></section>
-<section data-ecran="garantie-automatisation-telephone" data-copie="garantie-automatisation" data-densite="3" class="opaque tel fiche"></section>
-<section data-ecran="garantie-donnees-telephone" data-copie="garantie-donnees" data-densite="3" class="opaque tel fiche"></section>
-<section data-ecran="logiciel-ventes-telephone" data-copie="logiciel-ventes" data-densite="3" class="opaque tel"></section>
-<section data-ecran="logiciel-achats-telephone" data-copie="logiciel-achats" data-densite="3" class="opaque tel"></section>
-<section data-ecran="logiciel-stock-telephone" data-copie="logiciel-stock" data-densite="3" class="opaque tel"></section>
-<section data-ecran="logiciel-banque-telephone" data-copie="logiciel-banque" data-densite="3" class="opaque tel"></section>
-<section data-ecran="logiciel-comptabilite-telephone" data-copie="logiciel-comptabilite" data-densite="3" class="opaque tel"></section>
-<section data-ecran="logiciel-documents-telephone" data-copie="logiciel-documents" data-densite="3" class="opaque tel"></section>
-<section data-ecran="logiciel-agents-telephone" data-copie="logiciel-agents" data-densite="3" class="opaque tel"></section>
-
-<script>
-  for (const plan of document.querySelectorAll("[data-copie]")) {
-    plan.innerHTML = document.querySelector(`[data-ecran="${plan.dataset.copie}"]`).innerHTML;
-    plan.querySelector(".omega-app")?.removeAttribute("style");
-  }
-</script>
 <script>
   /* la fenêtre et la barre latérale du dashboard actuel, posées dans chaque
      .omega-app ; data-actif désigne l'entrée allumée */
@@ -1080,7 +1052,6 @@
     const contenu = app.querySelector(".contenu");
     app.innerHTML = '<div class="chrome"><i></i><i></i><i></i>' + societe + '<span class="pousse">Données d\'exemple</span></div><div class="corps"><nav class="cote">' + nav + "</nav></div>";
     app.querySelector(".corps").append(contenu);
-    if (app.closest(".tel")) app.insertAdjacentHTML("afterbegin", '<div class="barre-tel"><span class="signe"><img src="../../public/logo-pegase-blanc.png" alt=""></span>Omega<svg viewBox="0 0 24 24"><use href="#i-cherche"/></svg></div>');
   }
 </script>
 <script>

@@ -24,7 +24,7 @@
 
    Sommaire : 1 la barre · 2 le cadre · 3 les titres · 4 les boutons ·
    5 les rangées qui glissent · 6 l'accueil · 7 le pied · 8 page par page ·
-   9 les écrans du logiciel · 10 les petits textes des maquettes.
+   9 les écrans et les schémas, réduits.
    ══════════════════════════════════════════════════════════════════════ */
 
 /* ── 1. La barre du haut : le bouton y reste (Header.tsx, SxNav.tsx) ───── */
@@ -51,6 +51,8 @@
   .barre-appel:active { transform: scale(0.97); }
   .barre-appel:focus-visible { outline: 2px solid #121212; outline-offset: 2px; }
   .sx-navbar > .barre-appel + button { margin-left: 8px; }
+}
+@media (min-width: 768px) and (max-width: 1279.98px) {
   /* accueil, la fiche client : date et nom entiers sur deux lignes */
   .sx .sb-upcoming p { white-space: normal; }
 }
@@ -173,80 +175,23 @@
   .sx .platform-intro { padding-inline: 24px !important; }
   .sx .platform-intro a.inline-flex { margin-left: -16px; }
 
-  /* cinq maquettes : une à la fois, sous leurs onglets */
+  /* cinq maquettes, l'une sous l'autre comme sur l'ordinateur (voir 9) */
   .sx .platform-nav { position: static !important; padding: 10px 24px !important; scrollbar-width: none; scroll-padding-inline: 24px; }
   .sx .platform-nav::-webkit-scrollbar { display: none; }
-  .sx .platform-stack {
-    display: flex !important;
-    align-items: stretch;
-    padding-bottom: 0 !important;
-    border-left: 0 !important;
-    overflow-x: auto;
-    overflow-y: hidden;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-  .sx .platform-stack::-webkit-scrollbar { display: none; }
-  .sx .platform-scroll-anchor { position: absolute !important; }
-  .sx .platform-panel {
-    position: relative !important;
-    top: auto !important;
-    display: flex !important;
-    flex: 0 0 calc(100% - 28px);
-    flex-direction: column;
-    min-width: 0;
-    scroll-snap-align: start;
-    border-right: 1px solid var(--platform-line);
-  }
-  .sx .platform-panel:last-child { border-right: 0; }
-  .sx .platform-panel-copy { min-height: 132px !important; padding: 24px 24px 22px !important; border-top: 0 !important; }
-  .sx .platform-panel > .platform-illustration { flex: 1; align-items: flex-start !important; padding: 24px 12px 28px !important; }
+  .sx .platform-panel-copy { padding: 32px 24px 26px !important; }
 
-  /* la fiche client : le haut suffit, le bas s'efface */
-  .sx .sb-stage { padding: 24px 24px 0 !important; }
-  .sx .sb-stage::before, .sx .sb-stage::after, .sx .sb-stage-guide { display: none !important; }
-  .sx .sb-visual {
-    max-height: 560px;
-    overflow: hidden;
-    -webkit-mask-image: linear-gradient(#000 80%, transparent);
-    mask-image: linear-gradient(#000 80%, transparent);
-  }
   .sx .sb-benefits li { padding: 20px 24px !important; gap: 10px !important; }
   .sx .sb-benefits p { max-width: none !important; }
 
   /* les agents : une carte, un lien */
   .sx :is(.ft-card, .sec-card) { padding: 0 !important; border: 0 !important; }
   .sx :is(.ft-copy, .ft-actions) { padding-inline: 0 !important; }
-  .sx .ft-card .ft-actions > :is(.ft-link, .ft-tools) { display: none !important; }
   .sx .ft-card .ft-actions { margin-top: auto !important; padding-top: 18px; }
   .sx .ft-chip { display: inline-flex !important; align-items: center; justify-content: center; height: 40px !important; }
   .sx .ft-section, .sx .sec-section { padding-bottom: 40px; }
 
-  /* les deux boutons d'une carte d'accord (« Voir les 2 cas », « Valider les
-     relances ») tiennent chacun sur une ligne, sans leur pictogramme */
-  .platform-section .platform-actions { gap: 8px !important; }
-  .platform-section .platform-actions button { white-space: nowrap; justify-content: center; padding-inline: 8px !important; }
-  .platform-section .platform-actions button svg { display: none; }
-  /* tableaux des maquettes : un nom long passe à deux lignes plutôt que
-     d'être coupé (« Fournitures · Papeteries Dumas ») */
-  .platform-app td .truncate { white-space: normal; line-height: 1.1; }
-
-  /* la marque : les quatre sociétés sur une ligne, l'écran du téléphone juste
-     dessous. Seule la société choisie montre son nom : « Alpes Distribution »
-     se coupait au bord de la carte. Les autres gardent leur lettre à l'écran
-     et leur nom pour les lecteurs d'écran. */
   .sx .wl-card.is-kit { padding: 24px 24px 32px !important; }
   .sx .wl-card.is-kit .ft-copy { padding-inline: 0 !important; }
-  .sx .wl-kit-brands { flex-direction: row !important; overflow: visible; gap: 4px !important; }
-  .sx .wl-kit-brand { position: relative; flex: 0 0 auto !important; width: auto !important; min-height: 44px; padding: 7px 4px !important; gap: 8px !important; }
-  .sx .wl-kit-brand[aria-pressed="true"] { flex: 1 1 0 !important; min-width: 0; padding-inline: 7px !important; }
-  .sx .wl-kit-brand[aria-pressed="true"] :is(strong, small) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .sx .wl-kit-brand[aria-pressed="false"] > span:nth-child(2) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .sx .wl-kit-brand > svg { display: none; }
-  .sx .wl-kit { width: 100%; min-width: 0; }
-  .sx .wl-card.is-kit .ft-stage { padding: 20px 16px 0 !important; overflow: hidden; }
-  .sx .wl-card.is-kit .wl-preview { height: 330px; align-items: flex-start !important; overflow: hidden; }
   .sx .wl-card:not(.is-kit) { padding: 8px 0 40px !important; border-top: 1px solid var(--platform-line); }
 
   .sx .ts-quote { gap: 24px !important; padding: 28px 24px !important; }
@@ -337,27 +282,10 @@
   .m-page .m-selecteur { padding-bottom: 28px !important; }
   .m-page .ch-bloc > div:has(> .grid > .absolute.top-6) { padding: 32px 24px 44px !important; }
 
-  /* /offres, la page Logiciel, au dessin de vesence.com/platform (24/12).
-     Au téléphone elle avait sa marge (32 px), ses boutons (noirs, en pilule)
-     et les écrans de l'ordinateur à moitié taille. Elle suit la règle commune,
-     et chaque module montre son écran de téléphone : la fenêtre dépasse par
-     le bas, coupée entre deux lignes (`--coupe`, sur les 344 px de l'image).
-     Les cartes débordent de 16 px : leur texte tombe sur la marge de 24. */
+  /* /offres, la page Logiciel : la marge et les boutons du reste du site ; ses
+     écrans se règlent dans app/offres/logiciel.css */
   .lg { --lg-marge: 24px !important; }
   .lg-btn { height: 46px !important; padding-inline: 20px !important; border-color: rgb(0 0 0 / 0.1) !important; border-radius: 10px !important; }
-  .lg h3.lg-nom { font-size: 24px !important; }
-  .lg-phrase { font-size: 26px !important; }
-  .lg-fenetre--heros { width: calc(100% - 48px) !important; height: auto !important; aspect-ratio: 344 / 656 !important; margin-left: 0 !important; border-radius: 14px !important; }
-  .lg-fenetre--heros img { inset: 0 auto auto 0 !important; width: 100% !important; height: auto !important; }
-  /* la troisième vue, plus courte, finit sur un fond gris : la fenêtre le prolonge */
-  .lg-fenetre--heros:has(picture:nth-child(3) > img[data-ouverte]) { background: rgb(247 247 245); }
-  .lg-module-scene { height: auto !important; }
-  .lg-module-scene .lg-fenetre { width: calc(100% - 30px) !important; height: auto !important; aspect-ratio: 344 / var(--coupe, 391); margin-inline: auto !important; border-radius: 10px 10px 0 0 !important; }
-  .lg-module-scene .lg-fenetre img { width: 100% !important; margin: 0 !important; }
-  .lg #stock { --coupe: 385; }
-  .lg :is(#banque, #comptabilite) { --coupe: 408; }
-  .lg #catalogue { --coupe: 411; }
-  .lg #documents { --coupe: 361; }
 
   /* « Réserver un appel » était noir, avec une lueur, sur trois pages d'agents */
   .group\/star-button {
@@ -507,58 +435,30 @@
   .p-accueil .bg-black.p-3 > .rounded-xl { border-radius: 0 !important; }
   .p-accueil a[href="#etapes"].inline-flex { height: 46px; padding: 0 20px !important; border: 1px solid rgb(0 0 0 / 0.1); border-radius: 10px !important; background: #fff !important; color: #121212 !important; font-family: inherit !important; font-size: 15px !important; font-weight: 400 !important; text-transform: none !important; letter-spacing: normal !important; }
 
-  /* ── 9. Les écrans du logiciel ────────────────────────────────────────
-     Sous 768 px, chaque écran prend sa version téléphone (voir
-     components/ui/EcranLogiciel.tsx). Ici, la place qu'on lui donne : toute
-     la largeur du texte, et sa hauteur entière. Une fiche seule porte 14 px
-     de vide pour son ombre : on les rattrape, la carte tombe sur la marge. */
-  .charte .erx-charte .erx-ch-heros .grp-heros-ecrans { height: auto !important; min-height: 0 !important; padding-bottom: 0 !important; }
-  /* le tableau de bord s'arrête après le résumé de l'IA, au ras du cadre */
-  .charte .erx-charte .erx-ch-heros .grp-heros-ecrans img {
-    position: static !important;
-    width: 100% !important;
-    aspect-ratio: 344 / 560 !important;
-    object-fit: cover;
-    object-position: top;
-    border-bottom: 0 !important;
-    border-radius: 14px 14px 0 0 !important;
-  }
-  .charte .erx-charte .erx-ch-heros .grp-heros-ecrans picture + img { display: none !important; }
-  .charte .erx-charte .erx-ch-ecran { padding: 16px !important; }
-  .charte .erx-charte .erx-ch-ecran img { width: 100% !important; height: auto !important; border-radius: 12px; }
-  .p-erx .grp-survol-visuel { align-items: flex-start !important; aspect-ratio: 1032 / 1590; margin-inline: -14px; }
-  .p-erx .grp-survol-visuel img { width: 100% !important; margin: 0 !important; }
-  .p-erx .grp-accordeon-items button { padding-inline: 0 !important; }
+  /* ── 9. Les écrans et les schémas : ceux de l'ordinateur, réduits ─────
+     Teo, le 24/12 : « sur Scale AI, les schémas ou les dashboards sont
+     exactement les mêmes, juste ils sont réduits, ils sont pas adaptés au
+     format mobile », puis « que tout soit la même chose, juste en plus
+     réduit et pas modifié ». Une maquette ne perd donc ni colonne, ni menu,
+     ni texte au téléphone : elle se compose à sa largeur d'ordinateur, et
+     `zoom` la réduit d'un bloc à la place qu'elle a.
 
-  .p-garder .relative.h-\[400px\] { height: auto !important; aspect-ratio: 342 / 600; }
-  .p-garder .aspect-square:has(> .absolute.inset-0.flex > [class*="max-w-[24rem]"]) { aspect-ratio: 342 / 384 !important; }
-  .p-garder .relative.h-\[400px\] > .bottom-0.left-8 { top: 24px !important; left: 20px !important; }
+     zoom = (largeur de l'écran − ses marges) ÷ (sa largeur à 1440 px).
+     `--vw` est la largeur de l'écran, sans unité, par paliers (en bas de la
+     feuille) : la division d'une longueur par une autre n'est pas encore
+     lue partout. Entre deux paliers, la maquette se compose un peu plus
+     large, jamais plus étroite. */
 
-  .charte .ag-scene { min-height: 0 !important; padding: 16px !important; }
-  .charte .ag-scene img { aspect-ratio: auto !important; }
-  .charte .ag-exemple img { width: calc(100% + 28px) !important; max-width: none !important; margin-inline: -14px; }
-
-  /* ── 10. Les petits textes des maquettes ──────────────────────────────
-     Une maquette réduite garde sa taille, mais rien ne s'y écrit sous 10 px.
-     Ce qui ne servait que de décor à cette échelle s'efface. */
-  .sx :is(.platform-status, .platform-leave-bar, .platform-question-meta span) { font-size: 11px !important; }
-  .sx :is(.platform-requester-avatar, .platform-requester-avatar span, .platform-date small, .ft-pdf) { font-size: 10px !important; letter-spacing: 0 !important; }
-  .sx .wl-app-tabs span { font-size: 10.5px !important; }
-  /* le graphique de la fiche client est réduit à 72 % : 14,5 px s'y lisent 10,4 */
-  .sx .sb-record-main .pointer-events-none.absolute > [class*="typo-label-01"] { font-size: 14.5px !important; line-height: 1.25 !important; }
-  .sx .ib-diagram text { font-size: 10.5px; }
-  .sx :is(.ib-wide .ib-diagram text, .ts-wordmark small) { display: none; }
-
-  .p-gestion :is(.text-\[9px\], .w-9.shrink-0.text-right) { font-size: 10.5px !important; }
-
-  .p-garder .absolute.inset-0.flex > [class*="max-w-[24rem]"] :is(.text-\[12px\], .text-\[13px\]) { font-size: 14px !important; }
-  .p-garder .inline-flex.shrink-0 > .text-\[10px\] { font-size: 11px !important; }
-  .p-garder svg:has(textPath) text { font-size: 10px !important; letter-spacing: 0 !important; }
-
-  .p-factures :is(.text-\[9px\], .relative.p-5 > .relative.flex.items-center > span, .relative.p-5 > .mt-5.flex > span) { font-size: 10.5px !important; }
-  .p-reprise .flex.h-6.w-6 > .flex.h-5.w-5 { width: 24px; height: 24px; font-size: 10px !important; letter-spacing: -0.02em; }
-  .p-relances .rounded-md.whitespace-nowrap.shrink-0 { font-size: 11px !important; }
-  .offres .b-compo-badge { font-size: 10.5px !important; }
+  /* accueil : 971 px à 1440, puis la fiche client, 1 296 px */
+  .sx .platform-illustration:not(.sb-stage) { zoom: calc(var(--vw) / 971); }
+  .sx .platform-illustration.sb-stage { zoom: calc(var(--vw) / 1296); }
+  .sx .platform-illustration .sm\:flex-row { flex-direction: row; align-items: center; }
+  .sx .platform-illustration .sm\:mt-0 { margin-top: 0; }
+  .sx .platform-illustration .md\:max-w-xs { max-width: 20rem; }
+  /* les agents (624 px), la sécurité (408 px), la marque (1 272 px) */
+  .sx .ft-card > .ft-stage { zoom: calc((var(--vw) - 68) / 624); }
+  .sx .sec-card > .ft-stage { zoom: calc((var(--vw) - 68) / 408); }
+  .sx .wl-card.is-kit > .ft-stage { zoom: calc((var(--vw) - 48) / 1272); }
 
   /* /sur-mesure réduit ses maquettes d'un bloc (`zoom`, app/sur-mesure/
      mobile.css, à la demande de Teo) : on ne les regrossit pas, on n'écrit
@@ -597,3 +497,24 @@
   /* accueil : le texte d'introduction ne touche plus les filets */
   .sx p[class*="max-w-[680px]"][class*="ipad:px-0"] { padding-inline: 24px; }
 }
+
+/* la largeur de l'écran, sans unité, pour la section 9 */
+:root { --vw: 300; }
+@media (min-width: 320px) { :root { --vw: 320; } }
+@media (min-width: 340px) { :root { --vw: 340; } }
+@media (min-width: 360px) { :root { --vw: 360; } }
+@media (min-width: 375px) { :root { --vw: 375; } }
+@media (min-width: 390px) { :root { --vw: 390; } }
+@media (min-width: 402px) { :root { --vw: 402; } }
+@media (min-width: 412px) { :root { --vw: 412; } }
+@media (min-width: 430px) { :root { --vw: 430; } }
+@media (min-width: 440px) { :root { --vw: 440; } }
+@media (min-width: 460px) { :root { --vw: 460; } }
+@media (min-width: 480px) { :root { --vw: 480; } }
+@media (min-width: 510px) { :root { --vw: 510; } }
+@media (min-width: 540px) { :root { --vw: 540; } }
+@media (min-width: 570px) { :root { --vw: 570; } }
+@media (min-width: 600px) { :root { --vw: 600; } }
+@media (min-width: 640px) { :root { --vw: 640; } }
+@media (min-width: 680px) { :root { --vw: 680; } }
+@media (min-width: 720px) { :root { --vw: 720; } }

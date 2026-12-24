@@ -3,7 +3,7 @@
 /* GÉNÉRÉ par outils/en/traduire.mjs depuis components/erx/Accordeon.tsx — ne pas éditer :
    changer la page française ou outils/en/fr-en.json, puis relancer. */
 import { useState } from "react";
-import EcranLogiciel from "@/components/ui/EcranLogiciel";
+import Image from "next/image";
 import Link from "next/link";
 import { ACCORDEON } from "@/components/en/erx/textes";
 
@@ -47,7 +47,7 @@ export default function Accordeon({ sansTitre = false }: { sansTitre?: boolean }
         aria-label={e.titre}
       >
         {ACCORDEON.elements.map((x, i) => (
-          <EcranLogiciel
+          <Image
             key={x.titre}
             className={n === i ? "grp-actif" : undefined}
             src={x.ecran.src}
