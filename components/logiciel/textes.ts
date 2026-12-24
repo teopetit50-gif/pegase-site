@@ -116,7 +116,7 @@ export const MODULES = {
       id: "documents",
       nom: "Documents",
       fort: "Renommés et classés à l'arrivée.",
-      texte: "Facture, bon de livraison ou relevé : chaque pièce rejoint le dossier de son client ou de son fournisseur.",
+      texte: "Facture, bon de livraison ou relevé : chaque pièce rejoint le dossier de son client ou de son fournisseur.",
       lien: { libelle: "Voir ce qu'il lit", href: "/il-analyse" },
       alt: "Exemple des documents reçus : leur nouveau nom, leur nom d'arrivée et le dossier où ils sont classés.",
     },
@@ -136,7 +136,7 @@ export const MODULES = {
     { nom: "Factures fournisseurs", texte: "Chaque facture lue, contrôlée et transmise", href: "/agents-ia#factures" },
   ],
   surMesure: {
-    titre: "Il vous manque un module ?",
+    titre: "Il vous manque un module ?",
     suite: "Nous le construisons dans votre ERX.",
     bouton: "Découvrir le sur-mesure",
   },
@@ -146,7 +146,7 @@ export const POURQUOI = {
   etiquette: "Pourquoi",
   titre: "Une seule base.",
   texte:
-    "Ventes, stock et comptabilité lisent les mêmes chiffres. Rien à installer : Omega s'ouvre dans le navigateur, au bureau, au dépôt ou chez un client.",
+    "Ventes, stock et comptabilité lisent les mêmes chiffres. Rien à installer : Omega s'ouvre dans le navigateur, au bureau, au dépôt ou chez un client.",
   outils: [
     { nom: "Gmail", logo: "gmail" },
     { nom: "WhatsApp", logo: "whatsapp" },
