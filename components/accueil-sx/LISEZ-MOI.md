@@ -141,12 +141,23 @@ pseudo-éléments, les positions).
     petites lignes, sans rien déplacer. `sx.css`, « 13. ».
     **La mémoire de l'iPhone** (Teo, 24/12 : « à chaque fois qu'on descend
     ça réinitialise la page »). Dans un écran réduit, un seul morceau
-    flouté, animé ou dessiné en WebGL oblige Safari à garder tout l'écran à
-    la taille de l'ordinateur : l'accueil montait à 1 150 Mo, contre 257
-    pour scale.com. Les flous y sont retirés d'office, les cinq bandeaux
-    dégradés deviennent leur propre image (`RubanFibre`), les listes de la
-    fiche ne défilent pas. Avant de toucher aux animations de l'accueil :
-    `outils/iphone/memoire.sh 430 819 /`, et rester sous 450 Mo.
+    flouté, dessiné en WebGL, ou animé par `transform` ou `opacity` (une
+    transition suffit) oblige Safari à garder tout l'écran à la taille de
+    l'ordinateur : 25 Mo pour un point de 6 px. L'accueil montait à
+    1 190 Mo et l'iPhone de Teo rechargeait la page ; à 380, il la gardait.
+    Les flous y sont retirés d'office, les cinq bandeaux dégradés
+    deviennent leur propre image (`RubanFibre`), les listes de la fiche ne
+    défilent pas, le point « Aperçu » est peint, la barre de l'écran de
+    marque se découvre par `clip-path`. Avant de toucher aux animations de
+    l'accueil : `outils/iphone/memoire.sh 430 819 /`, sous 380 Mo.
+    **La fluidité** (Teo, le même jour : « ça laguait, c'était pas
+    fluide »). Ce qui bouge en boucle dans un SVG, un masque, un flou ou
+    une ombre se recalcule à chaque image, où qu'on soit dans la page :
+    l'accueil prenait 25 ms par image sur tout son long, il en prend 5. Une
+    boucle se fait donc en HTML, par-dessus le dessin, et s'arrête hors de
+    l'écran (`components/Veille.tsx`). Au doigt, ni Lenis ni
+    `touch-action` : Safari attendrait la page avant de la faire défiler.
+    `FLUIDE=1` donne le temps par image (en-tête d'`outils/iphone/memoire.sh`).
 
 18. **Les graphiques sont vivants** (Teo, 25/11, captures du flux et de la
     jauge : « c'est censé s'afficher en mode vivant, ça se met au fur et à
