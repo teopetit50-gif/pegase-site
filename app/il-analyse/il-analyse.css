@@ -53,7 +53,6 @@
 .charte .ia-cadre .ia-carte { width: 100%; box-shadow: none; }
 @media (max-width: 760px) {
   .charte .ia-halo { padding: 64px 16px 56px; }
-  .charte .ia-cadre { padding: 7px; border-radius: 22px; }
 }
 
 .charte .ia-carte {
@@ -132,10 +131,7 @@
 
 .charte .ia-autre p { color: #84877f; font-size: 16px; }
 
-@media (max-width: 760px) {
-  .charte .ia-carte { padding: 22px; }
-  .charte .ia-liste { padding: 18px; }
-}
+
 
 /* ─── commandes interactives (21/12/2026, d'après 21st.dev : Publish Button,
    One Button, Segmented Control ; components/il-analyse/Interactifs.tsx) ── */
@@ -212,15 +208,8 @@
   outline: none;
 }
 .charte .ia-segment-boutons button:focus-visible { box-shadow: inset 0 0 0 1.5px #121212; }
-@media (max-width: 760px) {
-  /* le bouton à deux positions prend la largeur de la carte, sans la dépasser */
-  .charte .ia-scene-large { padding: 14px; }
-  .charte .ia-liste .ia-segment { display: block; width: 100%; }
-  .charte .ia-liste .ia-segment-case { padding: 7px 0; font-size: 12.5px; letter-spacing: normal; }
-}
-@media (max-width: 380px) {
-  .charte .ia-liste .ia-segment-case { font-size: 11.5px; letter-spacing: normal; }
-}
+
+
 @media (prefers-reduced-motion: reduce) {
   .charte .ia-preparer-texte, .charte .ia-anneau, .charte .ia-coche { animation: none; }
   .charte .ia-anneau-trait { animation-duration: 0.01s; }
@@ -356,8 +345,6 @@
   .charte .ia-onglets-barre i { bottom: 0; }
   .charte .ia-fenetre { margin-top: 44px; }
   .charte .ia-tache { padding: 24px 16px 20px; }
-  .charte .ia-tache-ecran { padding: 14px 12px 0; }
-  .charte .ia-tache-ecran > div { padding: 16px 14px 6px; }
   .charte .ia-tache li { gap: 10px; }
 }
 
@@ -458,6 +445,8 @@
   .charte .ia-signaux { padding: 28px 20px 48px; }
   .charte .ia-signaux ul { gap: 14px; }
   .charte .ia-signaux li { grid-column: 1 / -1 !important; padding: 18px; border-radius: 20px; }
+}
+@media (min-width: 768px) and (max-width: 860px) {
   .charte .ia-signal-vue { padding: 20px 16px 16px; }
   .charte .ia-trace { height: 150px; }
 }
@@ -484,8 +473,6 @@
 @media (max-width: 760px) {
   .charte .ia-pile { gap: 14px; }
   .charte .ia-pile > li { position: static; grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 26px 18px 18px; }
-  .charte .ia-pile .ia-bulle { padding: 20px; }
-  .charte .ia-pile .ia-bulle p { font-size: 17px; }
 }
 
 /* ─── 06 · avant, avec Omega, en lignes pleines ────────────────────── */

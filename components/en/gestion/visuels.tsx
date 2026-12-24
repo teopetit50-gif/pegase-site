@@ -191,14 +191,18 @@ const PIECES: [string, string, string, string, string, boolean][] = [
    et une colonne `auto` ne s'alignerait pas d'une rangée à l'autre */
 const COLS_PIECES = "grid grid-cols-[1.3fr_1fr_0.6fr_5.25rem_4.75rem] gap-2";
 
+/* Le même écran partout : au téléphone et à la tablette il est réduit en
+   entier par `zoom` (.ge-tableau, gestion.css), sans rien retirer ni
+   déplacer (Teo, 24/12 : « c'est les mêmes composants, juste qu'ils sont
+   beaucoup plus petits que sur ordi »). */
 export function TableauDeBord() {
   return (
-    <div role="img" aria-label={ECRANS.tableau} className="ge-ecran flex w-full flex-col bg-[#fafafa] text-left">
-      <div className="flex items-center gap-2 border-b border-black/[0.06] bg-[#f5f5f5] px-3 py-2 md:px-4">
+    <div role="img" aria-label={ECRANS.tableau} className="ge-ecran ge-tableau flex w-full flex-col bg-[#fafafa] text-left">
+      <div className="flex items-center gap-2 border-b border-black/[0.06] bg-[#f5f5f5] px-4 py-2">
         <Points />
         <span className={`truncate text-[11px] ${SOURD}`}>Omega · Operations</span>
         <span
-          className={`ml-auto hidden w-60 items-center gap-1.5 rounded-md border border-black/[0.07] bg-[#fff] px-2 py-1 text-[11px] md:flex ${SOURD}`}
+          className={`ml-auto flex w-60 items-center gap-1.5 rounded-md border border-black/[0.07] bg-[#fff] px-2 py-1 text-[11px] ${SOURD}`}
         >
           <Search className="h-3 w-3 shrink-0" strokeWidth={1.8} />
           <span className="truncate">Search for a customer, a document…</span>
@@ -206,7 +210,7 @@ export function TableauDeBord() {
       </div>
       <div className="flex min-w-0">
         {/* le menu : les six modules, puis les quatre agents */}
-        <div className="hidden w-48 shrink-0 flex-col gap-3 border-r border-black/[0.06] bg-[#fff] p-3 xl:flex">
+        <div className="flex w-48 shrink-0 flex-col gap-3 border-r border-black/[0.06] bg-[#fff] p-3">
           <div className="flex flex-col gap-0.5">
             <span className={`px-2 pb-1 text-[10px] font-medium ${SOURD}`}>Operations</span>
             {RAIL_GESTION.map(([I, nom], k) => (
@@ -239,7 +243,7 @@ export function TableauDeBord() {
           </div>
         </div>
 
-        <div className="flex min-w-0 flex-1 flex-col gap-2 p-3 md:gap-3 md:p-4 xl:p-5">
+        <div className="flex min-w-0 flex-1 flex-col gap-3 p-5">
           <Tete
             titre="Dashboard"
             sous="November 2026 · 2 warehouses"
@@ -250,15 +254,15 @@ export function TableauDeBord() {
             }
           />
 
-          <div className="grid grid-cols-2 gap-2 md:gap-3 lg:grid-cols-4">
+          <div className="grid grid-cols-4 gap-3">
             <Chiffre libelle="Sales this month" valeur="€128,400" sous="42 invoices" />
             <Chiffre libelle="To collect" valeur="€39,293.12" sous="14 invoices" />
             <Chiffre libelle="To pay" valeur="€14,870.40" sous="9 invoices received" />
             <Chiffre libelle="In the bank" valeur="€54,210.36" sous="today" />
           </div>
 
-          <div className="grid gap-2 md:gap-3 lg:grid-cols-3">
-            <div className={`${CARTE} flex min-w-0 flex-col gap-2 p-3 lg:col-span-2`}>
+          <div className="grid grid-cols-3 gap-3">
+            <div className={`${CARTE} flex min-w-0 flex-col col-span-2 gap-2 p-3`}>
               <div className="flex items-center justify-between gap-2">
                 <span className={`truncate text-xs font-medium ${ENCRE}`}>Sales and purchases</span>
                 <span className={`flex shrink-0 items-center gap-3 text-[10px] ${SOURD}`}>
@@ -268,19 +272,19 @@ export function TableauDeBord() {
                   <span className="flex items-center gap-1">
                     <span className="h-2 w-2 rounded-sm bg-black/15" />
                      Purchasing </span>
-                  <span className="hidden md:inline">Last 6 months</span>
+                  <span>Last 6 months</span>
                 </span>
               </div>
-              {/* 209 px dès xl : l'écran entier fait alors 737 px de haut, comme la capture de la
+              {/* 209 px : l'écran entier fait alors 737 px de haut, comme la capture de la
                   référence dans le même cadre (1 180 × 736 à 1440) */}
-              <div className="relative my-2 h-28 md:h-36 xl:h-[13.0625rem]">
+              <div className="relative my-2 h-[13.0625rem]">
                 {["€150k", "€100k", "€50k", "0"].map((v, k) => (
                   <div key={v} className="absolute inset-x-0 flex h-0 items-center gap-2" style={{ top: `${(k * 100) / 3}%` }}>
                     <span className={`w-9 shrink-0 text-right text-[9px] tabular-nums ${SOURD}`}>{v}</span>
                     <span className="h-px flex-1 bg-black/[0.06]" />
                   </div>
                 ))}
-                <div className="absolute inset-y-0 left-11 right-0 flex items-end gap-2 md:gap-4">
+                <div className="absolute inset-y-0 left-11 right-0 flex items-end gap-4">
                   {MOIS.map(([mois, ventes, achats], k) => (
                     <div key={mois} className="flex h-full min-w-0 flex-1 items-end justify-center gap-1">
                       <span
@@ -292,7 +296,7 @@ export function TableauDeBord() {
                   ))}
                 </div>
               </div>
-              <div className={`flex gap-2 pl-11 text-[10px] md:gap-4 ${SOURD}`}>
+              <div className={`flex gap-4 pl-11 text-[10px] ${SOURD}`}>
                 {MOIS.map(([mois]) => (
                   <span key={mois} className="min-w-0 flex-1 truncate text-center">
                     {mois}
@@ -301,7 +305,7 @@ export function TableauDeBord() {
               </div>
             </div>
 
-            <div className={`${CARTE} hidden min-w-0 flex-col gap-2 p-3 lg:flex`}>
+            <div className={`${CARTE} flex min-w-0 flex-col gap-2 p-3`}>
               <div className="flex items-center justify-between gap-2">
                 <span className={`truncate text-xs font-medium ${ENCRE}`}>To do today</span>
                 <Pastille>6</Pastille>
@@ -316,8 +320,8 @@ export function TableauDeBord() {
             </div>
           </div>
 
-          <div className="hidden gap-3 lg:grid lg:grid-cols-3">
-            <div className={`${CARTE} flex min-w-0 flex-col p-1 lg:col-span-2`}>
+          <div className="grid grid-cols-3 gap-3">
+            <div className={`${CARTE} flex min-w-0 col-span-2 flex-col p-1`}>
               <div className={`${COLS_PIECES} ${ENTETE}`}>
                 <span>Latest documents</span>
                 <span>Party</span>
@@ -396,7 +400,7 @@ export function EcranDevis() {
         </div>
         {LIGNES_DEVIS.map(([quoi, qte, pu, total]) => (
           <div key={quoi} className={`${COLS_DEVIS} ${RANGEE} ${FILET}`}>
-            <span className={`truncate max-sm:whitespace-normal max-sm:text-balance ${ENCRE}`}>{quoi}</span>
+            <span className={`truncate ${ENCRE}`}>{quoi}</span>
             <span className={`${NOMBRE} ${SOURD}`}>{qte}</span>
             <span className={`${NOMBRE} ${SOURD}`}>{pu}</span>
             <span className={`${NOMBRE} ${ENCRE}`}>{total}</span>
@@ -474,7 +478,7 @@ export function EcranCommande() {
         </div>
         {LIGNES_COMMANDE.map(([quoi, qte, pu, total]) => (
           <div key={quoi} className={`${COLS_DEVIS} ${RANGEE} ${FILET}`}>
-            <span className={`truncate max-sm:whitespace-normal max-sm:text-balance ${ENCRE}`}>{quoi}</span>
+            <span className={`truncate ${ENCRE}`}>{quoi}</span>
             <span className={`${NOMBRE} ${SOURD}`}>{qte}</span>
             <span className={`${NOMBRE} ${SOURD}`}>{pu}</span>
             <span className={`${NOMBRE} ${ENCRE}`}>{total}</span>
@@ -533,7 +537,7 @@ export function EcranArticle() {
         {MOUVEMENTS.map(([date, quoi, qte, apres, niveau]) => (
           <div key={date} className={`${COLS_MOUVEMENTS} ${RANGEE} ${FILET}`}>
             <span className={`whitespace-nowrap tabular-nums ${SOURD}`}>{date}</span>
-            <span className={`truncate max-sm:whitespace-normal max-sm:text-balance ${ENCRE}`}>{quoi}</span>
+            <span className={`truncate ${ENCRE}`}>{quoi}</span>
             <span className={`${NOMBRE} ${SOURD}`}>{qte}</span>
             <span className={`${NOMBRE} font-medium ${ENCRE}`}>{apres}</span>
             <Jauge niveau={niveau} />
@@ -577,7 +581,7 @@ export function EcranRapprochement() {
               <span className={`whitespace-nowrap text-[10px] tabular-nums ${SOURD}`}>{montant}</span>
             </span>
             <span className="flex min-w-0 items-center gap-1">
-              <Link2 className={`hidden h-3 w-3 shrink-0 sm:block ${SOURD}`} strokeWidth={1.8} />
+              <Link2 className={`h-3 w-3 shrink-0 ${SOURD}`} strokeWidth={1.8} />
               <span className={`truncate ${piece === "No document" ? SOURD : ENCRE}`}>{piece}</span>
             </span>
             <span className="flex justify-end">
@@ -670,7 +674,7 @@ export function EcranComptes() {
           </div>
         ))}
       </div>
-      <div className={`${CARTE} grid gap-x-3 gap-y-1 px-2.5 py-2 sm:grid-cols-2`}>
+      <div className={`${CARTE} grid grid-cols-2 gap-x-3 gap-y-1 px-2.5 py-2`}>
         <Ligne g="VAT rate" d="20% and 10%" />
         <Ligne g="Return" d="monthly" />
       </div>
@@ -700,7 +704,7 @@ export function EcranModele() {
         <Pastille pleine>Invoice</Pastille>
         <Pastille>Delivery note</Pastille>
         <Pastille>Credit note</Pastille>
-        <span className={`ml-auto hidden min-w-0 truncate text-[10px] sm:block ${SOURD}`}>Your letterhead everywhere</span>
+        <span className={`ml-auto min-w-0 truncate text-[10px] ${SOURD}`}>Your letterhead everywhere</span>
       </div>
       {/* la feuille */}
       <div className="rounded-md bg-black/[0.04] p-2.5">
@@ -733,7 +737,7 @@ export function EcranModele() {
             </div>
             {LIGNES_FACTURE.map(([quoi, qte, total]) => (
               <div key={quoi} className={`grid grid-cols-[minmax(0,1fr)_1.5rem_3rem] gap-2 py-1 text-[10px] ${FILET}`}>
-                <span className={`truncate max-sm:whitespace-normal max-sm:text-balance ${ENCRE}`}>{quoi}</span>
+                <span className={`truncate ${ENCRE}`}>{quoi}</span>
                 <span className={`${NOMBRE} ${SOURD}`}>{qte}</span>
                 <span className={`${NOMBRE} ${ENCRE}`}>{total}</span>
               </div>
@@ -788,7 +792,7 @@ export function EcranReprise() {
               <span className={`truncate text-[11px] font-medium leading-tight ${ENCRE}`}>{quoi}</span>
               <span className={`truncate text-[10px] leading-tight ${SOURD}`}>{combien}</span>
             </span>
-            <span className="hidden w-12 shrink-0 lg:block">
+            <span className="w-12 shrink-0">
               <Jauge niveau={fait ? 100 : 60} />
             </span>
             <Pastille pleine={!fait}>{etat}</Pastille>
@@ -894,7 +898,7 @@ export function EcranModules() {
         <span className={`text-xs font-medium ${ENCRE}`}>Operations</span>
         <Pastille>6 active</Pastille>
       </div>
-      <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+      <div className="grid grid-cols-3 gap-1.5">
         {SIX.map((nom) => (
           <span key={nom} className="flex min-w-0 items-center gap-1.5 rounded-md border border-black/[0.07] px-2 py-1.5">
             <span className="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full bg-[#0a0a0a] text-[#fff]">
@@ -939,8 +943,7 @@ const EQUIPE: [string, string, [string, "p" | "t" | "a"][]][] = [
   ["Sonia L.", "Counter", [["Counter", "p"], ["Counter", "p"], ["Leave", "a"], ["Counter", "p"], ["Counter", "p"]]],
   ["Marc D.", "South warehouse", [["Warehouse", "p"], ["Stock count", "t"], ["Warehouse", "p"], ["Warehouse", "p"], ["Leave", "a"]]],
 ];
-/* quatre jours sur téléphone, cinq dès sm : à cinq, une case de 36 px coupait « Tournée » */
-const COLS_PLANNING = "grid grid-cols-[3.5rem_repeat(4,minmax(0,1fr))] gap-1 sm:grid-cols-[4.25rem_repeat(5,minmax(0,1fr))]";
+const COLS_PLANNING = "grid grid-cols-[4.25rem_repeat(5,minmax(0,1fr))] gap-1";
 const TON = {
   p: `bg-black/[0.06] ${ENCRE}`,
   t: "bg-[#0a0a0a] text-[#fff]",
@@ -954,8 +957,8 @@ export function EcranPlanning() {
       <div className={`${CARTE} flex flex-col gap-1 p-2`}>
         <div className={`${COLS_PLANNING} text-[9px] font-medium ${SOURD}`}>
           <span />
-          {JOURS.map((j, k) => (
-            <span key={j} className={`truncate text-center ${k === 4 ? "hidden sm:block" : ""}`}>
+          {JOURS.map((j) => (
+            <span key={j} className="truncate text-center">
               {j}
             </span>
           ))}
@@ -969,7 +972,7 @@ export function EcranPlanning() {
             {semaine.map(([poste, ton], k) => (
               <span
                 key={k}
-                className={`truncate rounded px-0.5 py-1.5 text-center text-[9px] font-medium ${TON[ton]} ${k === 4 ? "hidden sm:block" : ""}`}
+                className={`truncate rounded px-0.5 py-1.5 text-center text-[9px] font-medium ${TON[ton]}`}
               >
                 {poste}
               </span>

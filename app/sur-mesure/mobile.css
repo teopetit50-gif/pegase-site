@@ -47,11 +47,11 @@
     font-size: 19px;
     line-height: 1.42;
   }
-  .p-mesure .text-base {
+  .p-mesure .text-base:not(.ecran-reduit, .ecran-reduit *) {
     font-size: 15px;
     line-height: 1.5;
   }
-  .p-mesure .text-lg {
+  .p-mesure .text-lg:not(.ecran-reduit, .ecran-reduit *) {
     font-size: 16.5px;
     line-height: 1.45;
   }
@@ -65,36 +65,36 @@
     padding-top: 44px;
     padding-bottom: 44px;
   }
-  .p-mesure .py-24 {
+  .p-mesure .py-24:not(.ecran-reduit, .ecran-reduit *) {
     padding-top: 48px;
     padding-bottom: 48px;
   }
-  .p-mesure .pt-24 {
+  .p-mesure .pt-24:not(.ecran-reduit, .ecran-reduit *) {
     padding-top: 48px;
   }
-  .p-mesure .py-16:not(section) {
+  .p-mesure .py-16:not(section):not(.ecran-reduit, .ecran-reduit *) {
     padding-top: 44px;
     padding-bottom: 44px;
   }
-  .p-mesure .pt-16 {
+  .p-mesure .pt-16:not(.ecran-reduit, .ecran-reduit *) {
     padding-top: 40px;
   }
-  .p-mesure .mt-16 {
+  .p-mesure .mt-16:not(.ecran-reduit, .ecran-reduit *) {
     margin-top: 40px;
   }
-  .p-mesure .mt-12 {
+  .p-mesure .mt-12:not(.ecran-reduit, .ecran-reduit *) {
     margin-top: 32px;
   }
 
   /* ── Blocs ──────────────────────────────────────────────────────── */
   /* La grille de mots sous le héros : dix cases de 62 px sur cinq rangées. */
-  .p-mesure .py-7 {
+  .p-mesure .py-7:not(.ecran-reduit, .ecran-reduit *) {
     padding-top: 15px;
     padding-bottom: 15px;
   }
   /* Les chiffres : `pb-72` réserve 288 px à la courbe peinte en fond du
      bloc (svg `absolute inset-0`) ; elle se resserre, rien d'autre. */
-  .p-mesure .pb-72 {
+  .p-mesure .pb-72:not(.ecran-reduit, .ecran-reduit *) {
     padding-bottom: 150px;
   }
   /* Règle du modèle pour son ancien comparatif des formules (`md:hidden`).
@@ -106,34 +106,8 @@
   }
 
   /* ── Maquettes : réduites d'un bloc, comme sur scale.com ────────── */
-  /* La pile de fiches du héros. `zoom` réduit la mise en page
-     elle-même (pas seulement l'image, comme `transform`) : la fiche se
-     compose sur 390 / 0,72 = 540 px et rend 390, sans trou dessous. */
-  .p-mesure section > .mt-12.px-4 {
-    zoom: 0.72;
-  }
-  /* Second cran, sur capture de Teo (« ces sections sont encore trop
-     grosses ») : les visuels de la méthode — l'accueil « Bonjour Claire »,
-     les trois fiches de service, le vocal, le réglage, la demande de
-     validation, la liste des modules — étaient composés pour une
-     cellule de ~400 px et s'affichaient à l'échelle 1, pleine largeur. */
-  .p-mesure #features .mt-16.max-w-4xl {
-    zoom: 0.8;
-  }
-  .p-mesure #features .max-w-xl.self-center {
-    zoom: 0.76;
-  }
-  /* Réduite, la pile de trois fiches laissait dépasser les deux fiches
-     latérales (ici Achats et Magasin) de part et d'autre de celle
-     du milieu, noms tranchés. Teo, sur le modèle : « masque les fiches
-     qui dépassent ». Seule reste celle du milieu, Direction. */
-  .p-mesure #features .max-w-xl.self-center .absolute.top-12.w-72 {
-    display: none;
-  }
-  .p-mesure #features .max-w-sm.self-center {
-    zoom: 0.8;
-  }
-  .p-mesure #features .h-\[320px\] {
-    zoom: 0.74;
-  }
+  /* 24/12 (Teo : « exactement les mêmes, juste ils sont réduits ») : la pile
+     de fiches du héros et les visuels de la méthode se composent à leur
+     largeur d'ordinateur, fiches latérales et colonne de droite comprises,
+     et `ecran-reduit` les réduit (app/telephone.css, section 9). */
 }

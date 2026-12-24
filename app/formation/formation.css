@@ -234,19 +234,10 @@
 .charte .fo-reflexe-pas button:focus-visible { outline: 0; }
 .charte .fo-reflexe-pas li:has(button:focus-visible) { outline: 2px solid #121212; outline-offset: -3px; }
 .charte .fo-reflexe-pas p { margin-top: 8px; color: #6d7068; font-size: 16px; line-height: 1.45; }
-@media (max-width: 1000px) {
+@media (min-width: 768px) and (max-width: 1000px) {
   .charte .fo-reflexe-scene { grid-template-columns: minmax(0, 1fr); padding-block: 36px; }
 }
 @media (max-width: 760px) {
-  .charte .fo-reflexe-scene { padding: 24px 16px; }
-  .charte .fo-journal { display: none; }
-  .charte .fo-facture-tete, .charte .fo-facture-pied { padding-inline: 16px; }
-  .charte .fo-facture-corps { padding: 18px 16px; }
-  .charte .fo-facture-client span:last-child,
-  .charte .fo-facture-tete > span { display: none; }
-  .charte .fo-facture-pied { min-height: 84px; }
-  .charte .fo-jalons { flex-direction: column; align-items: flex-start; gap: 8px; }
-  .charte .fo-jalons li:not(:last-child)::after { content: none; }
   .charte .fo-reflexe-pas { grid-template-columns: minmax(0, 1fr); }
   .charte .fo-reflexe-pas li { padding: 22px 20px 24px; }
   .charte .fo-reflexe-pas li + li { border-top: 1px solid var(--ch-filet); border-left: 0; }
@@ -460,12 +451,13 @@
   .charte .fo-roue li:not(:last-child)::before,
   .charte .fo-roue li:not(:last-child)::after { content: none; }
   .charte .fo-roue b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .charte .fo-etape-ecran { min-height: 330px; }
   .charte .fo-etapes-but { padding: 26px 20px 30px; }
+}
+@media (min-width: 768px) and (max-width: 900px) {
+  .charte .fo-etape-ecran { min-height: 330px; }
 }
 @media (max-width: 760px) {
   .charte .fo-etape-texte { min-height: 136px; }
-  .charte .fo-etape-ecran { padding: 20px 14px; }
 }
 
 /* ─── 04 · les raisons : une grille à filets, un écran par case ─────── */
@@ -521,43 +513,19 @@
   .charte .fo-raisons > li:nth-child(even) { border-left: 0; }
   .charte .fo-raisons > li + li { border-top: 1px solid var(--ch-filet); }
   .charte .fo-raisons h3 { max-width: 560px; }
-  .charte .fo-raison-ecran { padding-top: 26px; }
   .charte .fo-raisons > li:nth-child(3) { background: none; }
   .charte .fo-raisons > li:nth-child(4) { background: #f4f4f5; }
 }
-@media (min-width: 761px) and (max-width: 1100px) {
+@media (min-width: 768px) and (max-width: 1100px) {
+  .charte .fo-raison-ecran { padding-top: 26px; }
+}
+@media (min-width: 768px) and (max-width: 1100px) {
   .charte .fo-mur { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
   .charte .fo-raisons > li,
   .charte .fo-raisons > li[data-fonce] { padding: 28px 16px 34px; }
   .charte .fo-raisons h3 { padding-inline: 4px; }
-  .charte .fo-fen-tete { padding-inline: 14px; }
-  .charte .fo-lignes { padding-inline: 14px; }
-  .charte .fo-table--situation :is(th, td):is(:nth-child(3), :nth-child(4)),
-  .charte .fo-table--ecriture :is(th, td):first-child { display: none; }
-  .charte .fo-part i { width: 34px; }
-  .charte .fo-table td { padding-inline: 6px; font-size: 14px; }
-  .charte .fo-table th { padding-inline: 6px; }
-  .charte .fo-table :is(th, td):first-child { padding-left: 14px; }
-  .charte .fo-table :is(th, td):last-child { padding-right: 14px; }
-  .charte .fo-table--ecriture :is(th, td):nth-child(2) { padding-left: 14px; line-height: 1.25; white-space: normal; }
-  .charte .fo-table--situation th:first-child { line-height: 1.25; white-space: normal; }
-  .charte .fo-lignes--suivi li[data-cours] { margin-inline: -14px; padding-inline: 14px; }
-  .charte .fo-lignes--suivi .fo-pointeur { top: 52px; left: 118px; }
-  .charte .fo-fen-outils .fo-identite > span { display: none; }
-  .charte .fo-ligne-texte b { font-size: 15px; }
-  .charte .fo-lignes .fo-vignette { width: 76px; }
-  .charte .fo-lignes--regles .fo-identite { width: 127px; }
-  .charte .fo-appoint { right: 12px; gap: 12px; width: calc(100% - 24px); padding-right: 12px; }
-  .charte .fo-appoint .fo-vignette { width: 104px; }
-  /* juste sous le bouton de lecture, sans le couvrir ni mordre sur le titre */
-  .charte .fo-appoint .fo-pointeur { top: 53px; left: 61px; }
-  .charte .fo-appoint .fo-pointeur b { margin-top: 5px; }
-  .charte .fo-mur { gap: 16px 12px; padding: 14px; }
-  .charte .fo-ses-videos { grid-template-columns: minmax(0, 1fr); }
-  .charte .fo-ses-videos li { padding: 12px 14px; }
-  .charte .fo-ses-videos li + li { border-top: 1px solid #f0f0f1; border-left: 0; }
 }
 
 /* ─── 05 · bientôt, la page Formation dans l'ERX ────────────────────────
@@ -610,8 +578,6 @@
 @media (max-width: 760px) {
   .charte .fo-vues-choix { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
   .charte .fo-vues-choix button { min-height: 44px; padding-bottom: 12px; font-size: 16px; line-height: 1.2; }
-  .charte .fo-vues-cadre { aspect-ratio: 1 / 1.04; margin-top: 22px; }
-  .charte .fo-vues-cadre img { width: var(--large); max-width: none; margin-left: var(--gauche); }
   .charte .fo-vues-legende { flex-direction: column; gap: 6px; font-size: 16px; }
   .charte .fo-vues-legende span { min-height: 2.8em; } /* deux lignes pour tous : rien ne saute au changement */
   .charte .fo-lecons-tete { flex-direction: column; padding: 30px 20px 26px; }

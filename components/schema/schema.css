@@ -426,10 +426,6 @@
 
 /* ── le téléphone : cartes debout, pastilles en quinconce ──────────── */
 @media (max-width: 640px) {
-  .sch {
-    --sch-rangee: 84px;
-    gap: 16px;
-  }
 
   .sch-onglet {
     padding: 0 11px;
@@ -438,58 +434,6 @@
 
   .sch-phrase {
     font-size: 15px;
-  }
-
-  .sch-toile {
-    padding: 22px 8px;
-  }
-
-  .sch-fil {
-    height: calc(56px + var(--sch-coiffe));
-  }
-
-  .sch-feuilles > .sch-noeud {
-    padding-inline: 3px;
-  }
-
-  .sch-feuilles .sch-carte {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    height: 100%;
-    padding: 10px 9px;
-    border-radius: 14px;
-  }
-
-  .sch-feuilles .sch-noeud {
-    height: 100%;
-  }
-
-  .sch-feuilles .sch-icone {
-    width: 30px;
-    height: 30px;
-  }
-
-  .sch-feuilles .sch-nom {
-    font-size: 12.5px;
-  }
-
-  .sch-feuilles .sch-legende {
-    font-size: 11.5px;
-  }
-
-  .sch-eventail .sch-pastille {
-    padding: 1px 6px;
-    font-size: 10.5px;
-  }
-
-  /* la pastille du fil du milieu descend d'un cran : elles ne se chevauchent plus */
-  .sch-eventail .sch-pastille:nth-of-type(2) {
-    top: calc((100% - var(--sch-coiffe)) * 0.74);
-  }
-
-  .sch-eventail .sch-pastille:nth-of-type(odd) {
-    top: calc((100% - var(--sch-coiffe)) * 0.4);
   }
 }
 

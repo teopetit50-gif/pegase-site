@@ -126,7 +126,7 @@ function Entete() {
 
 function Pile({ ordre }: { ordre: Ecran[] }) {
   return (
-    <div className="relative mx-auto w-full max-w-7xl" style={{ paddingTop: (ordre.length - 1) * 32 }}>
+    <div className="ecran-reduit [--ecran:1216] [--marges:32] relative mx-auto w-full max-w-7xl" style={{ paddingTop: (ordre.length - 1) * 32 }}>
       <div className="relative">
         {ordre.map((c, i) => (
           <motion.article
@@ -149,11 +149,11 @@ function Pile({ ordre }: { ordre: Ecran[] }) {
 
 function Barre({ c }: { c: Ecran }) {
   return (
-    <div className="flex h-11 items-center gap-x-2 border-[#171717]/10 border-b bg-[#f5f5f5]/40 px-4 max-sm:gap-x-1 max-sm:px-3">
+    <div className="flex h-11 items-center gap-x-2 border-[#171717]/10 border-b bg-[#f5f5f5]/40 px-4">
       <span aria-hidden="true" className={cn("size-2 shrink-0 rotate-45 rounded-[2px]", c.accentClass)} />
-      <span className="shrink-0 font-medium text-[#171717] text-sm tracking-tight max-sm:text-[13px]">{c.name}</span>
-      <span className="text-[#737373] text-sm max-sm:text-[13px]">·</span>
-      <span className="truncate text-[#737373] text-sm tracking-tight max-sm:text-[13px]">{c.role}</span>
+      <span className="shrink-0 font-medium text-[#171717] text-sm tracking-tight">{c.name}</span>
+      <span className="text-[#737373] text-sm">·</span>
+      <span className="truncate text-[#737373] text-sm tracking-tight">{c.role}</span>
     </div>
   );
 }
@@ -189,7 +189,7 @@ function Onglets({ actif, choisir }: { actif: string; choisir: (id: string) => v
 function Fiche({ c }: { c: Ecran }) {
   return (
     <div className="relative w-full bg-[#ffffff]">
-      <div className="grid grid-rows-[auto_auto] lg:grid-cols-[319px_1fr] lg:grid-rows-[auto_1fr]">
+      <div className="grid grid-rows-[auto_auto] max-md:grid-cols-[319px_1fr] lg:grid-cols-[319px_1fr] max-md:grid-rows-[auto_1fr] lg:grid-rows-[auto_1fr]">
         <Identite c={c} />
         <Essentiel c={c} />
         <Details c={c} />
@@ -200,7 +200,7 @@ function Fiche({ c }: { c: Ecran }) {
 
 function Identite({ c }: { c: Ecran }) {
   return (
-    <div className="relative flex flex-col border-[#171717]/15 border-b bg-[#ffffff] p-6 lg:border-r">
+    <div className="relative flex flex-col border-[#171717]/15 border-b bg-[#ffffff] p-6 max-md:border-r lg:border-r">
       <div className="size-10 overflow-hidden rounded-full border border-[#e6e6e6]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={c.glyphe} alt="" width={40} height={40} className="size-full object-cover" />
@@ -242,7 +242,7 @@ function Case({ label, droite, className, teinte, accent, children }: { label: s
 
 function Essentiel({ c }: { c: Ecran }) {
   return (
-    <div className="hidden bg-[#ffffff] px-6 pt-8 pb-8 lg:row-span-2 lg:block">
+    <div className="hidden bg-[#ffffff] px-6 pt-8 pb-8 max-md:row-span-2 lg:row-span-2 max-md:block lg:block">
       <div className="flex items-center gap-x-1.5 pl-1 font-semibold text-[#171717] text-sm tracking-tight">
         <LayoutGrid className="size-3.5 text-[#737373]" strokeWidth={1.75} />
         {L.essentiel}
@@ -261,7 +261,7 @@ function Essentiel({ c }: { c: Ecran }) {
         <Case label={L.avenir} droite={<CalendarDays className="size-3.5 text-[#737373]" strokeWidth={1.75} />}>
           <div className="flex items-center justify-between gap-x-4">
             <div className="flex flex-1 flex-col overflow-hidden">
-              <span className="truncate font-medium text-[#171717] text-sm tracking-tight max-sm:whitespace-normal">{c.upcoming.title}</span>
+              <span className="truncate font-medium text-[#171717] text-sm tracking-tight">{c.upcoming.title}</span>
               <span className="font-medium text-[#737373] text-xs">{c.upcoming.dateLine}</span>
             </div>
             <div className="flex w-6 flex-col rounded-lg border border-[#e6e6e6] bg-[#f5f5f5] p-0.5">
@@ -273,7 +273,7 @@ function Essentiel({ c }: { c: Ecran }) {
         <Case label={L.demande} droite={<Building2 className="size-3.5 text-[#737373]" strokeWidth={1.75} />}>
           <div className="flex items-center justify-between gap-x-4">
             <div className="flex flex-1 flex-col overflow-hidden">
-              <span className="truncate font-medium text-[#171717] text-sm tracking-tight max-sm:whitespace-normal">{c.sujet}</span>
+              <span className="truncate font-medium text-[#171717] text-sm tracking-tight">{c.sujet}</span>
               <span className="truncate font-medium text-[#737373] text-xs">{c.reponse}</span>
             </div>
             <div className="inline-flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-emerald-50 text-emerald-600 ring-1 ring-emerald-200/70 ring-inset">
@@ -372,12 +372,12 @@ function Activites({ liste }: { liste: Activite[] }) {
 
 function Ligne({ icone, label, valeur }: { icone: React.ReactNode; label: string; valeur: React.ReactNode }) {
   return (
-    <div className="grid h-8 grid-cols-[124px_1fr] items-center max-sm:h-auto max-sm:min-h-8 lg:grid-cols-[110px_1fr]">
+    <div className="grid h-8 grid-cols-[124px_1fr] items-center max-md:grid-cols-[110px_1fr] lg:grid-cols-[110px_1fr]">
       <div className="flex items-center gap-x-1.5 text-[#737373]">
         <span className="inline-flex shrink-0">{icone}</span>
         <span className="truncate font-medium text-xs tracking-normal">{label}</span>
       </div>
-      {typeof valeur === "string" ? <span className="truncate font-medium text-[#171717] text-sm tracking-tight max-sm:whitespace-normal">{valeur}</span> : valeur}
+      {typeof valeur === "string" ? <span className="truncate font-medium text-[#171717] text-sm tracking-tight">{valeur}</span> : valeur}
     </div>
   );
 }
@@ -385,7 +385,7 @@ function Ligne({ icone, label, valeur }: { icone: React.ReactNode; label: string
 function Details({ c }: { c: Ecran }) {
   const i = "size-3.5";
   return (
-    <div className="border-[#171717]/15 bg-[#ffffff] px-4 pt-3 pb-6 lg:border-r">
+    <div className="border-[#171717]/15 bg-[#ffffff] px-4 pt-3 pb-6 max-md:border-r lg:border-r">
       <div className="flex items-center gap-x-1.5 text-[#737373]">
         <ChevronDown className={i} strokeWidth={1.75} />
         <span className="font-medium text-xs tracking-normal">{L.details}</span>

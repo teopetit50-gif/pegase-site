@@ -215,6 +215,30 @@
   }
 }
 
+/* ── téléphone : les fenêtres de l'ordinateur, entières et réduites (24/12/2026,
+   Teo : « juste qu'ils sont beaucoup plus petits que sur ordi »). L'écran
+   d'un onglet fait 712 px à l'ordinateur, les autres 440, le tableau de
+   bord du héros 1 180. ── */
+@media (max-width: 1279px) { .p-gestion .ge-tableau { zoom: 0.82; } }
+@media (max-width: 1023px) { .p-gestion .ge-tableau { zoom: 0.62; } }
+@media (max-width: 767px) { .p-gestion .ge-tableau { zoom: 0.44; } }
+@media (max-width: 479px) { .p-gestion .ge-tableau { zoom: 0.3; } }
+@media (max-width: 359px) { .p-gestion .ge-tableau { zoom: 0.25; } }
+@media (max-width: 479px) {
+  .p-gestion .ge-ecran:not(.ge-tableau) { zoom: 0.7; }
+  .p-gestion .ge-vue-onglet .ge-ecran { zoom: 0.44; }
+}
+@media (max-width: 359px) {
+  .p-gestion .ge-ecran:not(.ge-tableau) { zoom: 0.54; }
+  .p-gestion .ge-vue-onglet .ge-ecran { zoom: 0.34; }
+}
+@media (min-width: 480px) and (max-width: 767px) {
+  .p-gestion .ge-vue-onglet .ge-ecran { zoom: 0.7; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .p-gestion .ge-vue-volet .ge-ecran { zoom: 0.68; }
+}
+
 /* ── l'écran de l'accordéon ── il se retire puis revient à l'échelle 0,96 */
 .p-gestion .ge-ecran-sort {
   animation: ge-ecran-sort 0.35s cubic-bezier(0.25, 1, 0.5, 1) both;

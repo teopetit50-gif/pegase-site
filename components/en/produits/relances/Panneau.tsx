@@ -1,5 +1,6 @@
 /* GÉNÉRÉ par outils/en/traduire.mjs depuis components/produits/relances/Panneau.tsx — ne pas éditer :
    changer la page française ou outils/en/fr-en.json, puis relancer. */
+import type { CSSProperties } from "react";
 import { ApercuRelances } from "@/components/en/produits/relances/Apercus";
 
 /* Le cadre d'application relevé sur la référence : `rounded-lg
@@ -45,9 +46,11 @@ import { ApercuRelances } from "@/components/en/produits/relances/Apercus";
    raconte l'ancien montage ; les images de `public/produits/relances/` ne
    sont plus appelées. `alt` devient l'étiquette lue par les lecteurs
    d'écran, à la place des dizaines de chiffres de l'aperçu. */
-export function Panneau({ apercu, alt }: { apercu: string; alt: string }) {
+/* `largeur` : celle du panneau à 1440 px. Au téléphone il se compose à cette
+   largeur et se réduit d'un bloc (`ecran-reduit`, app/telephone.css). */
+export function Panneau({ apercu, alt, largeur = 840 }: { apercu: string; alt: string; largeur?: number }) {
   return (
-    <div role="img" aria-label={alt} className="overflow-hidden rounded-lg border border-[#e6e6e6] bg-[#ffffff] shadow-[0px_2px_6px_0px_rgba(28,40,64,0.06),0px_6px_20px_-2px_rgba(28,40,64,0.08)] sm:rounded-xl">
+    <div role="img" aria-label={alt} style={{ "--ecran": largeur } as CSSProperties} className="ecran-reduit overflow-hidden rounded-xl border border-[#e6e6e6] bg-[#ffffff] shadow-[0px_2px_6px_0px_rgba(28,40,64,0.06),0px_6px_20px_-2px_rgba(28,40,64,0.08)]">
       <ApercuRelances cle={apercu} />
     </div>
   );

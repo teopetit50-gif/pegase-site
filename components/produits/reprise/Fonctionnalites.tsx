@@ -41,8 +41,8 @@ function CarteChamp() {
         <div className="p-6 sm:p-8">
           <Intitule titre={F.carteCarte.titre} suite={F.carteCarte.suite} />
         </div>
-        <div aria-hidden="true" className="relative flex-1">
-          <div className="absolute inset-0 flex items-center justify-center px-8 max-sm:opacity-40">
+        <div aria-hidden="true" className="ecran-reduit [--ecran:573] [--marges:0] relative flex-1 max-md:h-[251px] max-md:flex-none">
+          <div className="absolute inset-0 flex items-center justify-center px-8">
             <div className="grid grid-cols-[repeat(22,minmax(0,1fr))] gap-x-2.5 gap-y-2.5">
               {grille.map((i) => (
                 <span
@@ -57,33 +57,12 @@ function CarteChamp() {
               ))}
             </div>
           </div>
-          {/* Sous sm, les étiquettes en `whitespace-nowrap` dispersées en
-              pourcentage débordent du cadre : à 390 px, celle posée à 18 %
-              commence à −10 px. On les empile donc au centre, même
-              information, aucun débordement ; au-delà de sm on retrouve la
-              dispersion de la référence.
-              `dark:bg-muted/95` retiré ici et plus bas — page figée en clair,
+          {/* `dark:bg-muted/95` retiré ici et plus bas — page figée en clair,
               et `bg-muted` ne veut PAS dire la même chose sur ce site. */}
-          <div className="absolute inset-x-0 top-1/2 z-10 flex -translate-y-1/2 flex-col items-center gap-2 sm:hidden">
-            {F.carteCarte.epingles.map((e) => (
-              <div
-                key={e.texte}
-                className="flex items-center gap-1.5 rounded border bg-[#f5f5f5]/95 px-2 py-1 font-medium text-[10px] shadow-sm backdrop-blur-sm"
-              >
-                <span className="relative flex size-2 items-center justify-center">
-                  <span className="absolute size-3 animate-ping rounded-full bg-blue-500/20" />
-                  <span className="absolute size-2 rounded-full bg-blue-500" />
-                </span>
-                <span className="text-[#737373]">{e.drapeau}</span>
-                <span>{e.texte}</span>
-              </div>
-            ))}
-          </div>
-
           {F.carteCarte.epingles.map((e) => (
             <div
               key={e.texte}
-              className="absolute z-10 hidden rp-fondu opacity-0 sm:block"
+              className="absolute z-10 rp-fondu opacity-0"
               style={{
                 left: e.gauche,
                 top: e.haut,
@@ -145,7 +124,7 @@ function CartePalette() {
           <div
             data-sonde="palette"
             className={cn(
-              "w-full max-w-[300px] overflow-hidden rounded-lg border bg-[#fafafa] text-[#272727] shadow-lg transition-all duration-200",
+              "ecran-reduit [--ecran:300] w-full max-w-[300px] overflow-hidden rounded-lg border bg-[#fafafa] text-[#272727] shadow-lg transition-all duration-200",
               ouvert ? "scale-100 opacity-100" : "scale-95 opacity-0",
             )}
           >
@@ -181,7 +160,7 @@ function CartePalette() {
                         {l.code}
                       </div>
                     </div>
-                    <span className="ml-2 truncate font-medium max-sm:ml-1 max-sm:text-[13px] max-sm:tracking-tight">{l.texte}</span>
+                    <span className="ml-2 truncate font-medium">{l.texte}</span>
                   </div>
                 ))}
               </div>
@@ -234,14 +213,14 @@ function CarteLangue() {
         </div>
         <div
           aria-hidden="true"
-          className="relative z-10 flex flex-col gap-2 overflow-hidden px-6 pb-6 sm:px-20"
+          className="ecran-reduit [--ecran:573] [--marges:0] relative z-10 flex flex-col gap-2 overflow-hidden px-20 pb-6"
         >
           {F.carteLangue.echanges.map((e, i) => (
             <div
               key={e.texte}
               data-sonde="bulle"
               className={cn(
-                "max-w-[85%] rounded-lg border px-3 py-2 text-xs transition-all duration-500 sm:text-sm",
+                "max-w-[85%] rounded-lg border px-3 py-2 text-sm transition-all duration-500",
                 e.role === "vous"
                   ? "self-end bg-[#171717] text-[#fafafa]"
                   /* ex-`bg-muted` : chez la référence c'est EXACTEMENT le fond

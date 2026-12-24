@@ -34,7 +34,7 @@ const BLEU_CLAIR = "#60a5fa";
 const BORD = "#d9d9d9";
 const POP = "#fafafa";
 
-export default function Graphique({ etroit }: { etroit: boolean }) {
+export default function Graphique() {
   return (
     <ResponsiveContainer width="100%" height="100%">
       <AreaChart data={C.graphique.series} /* Marges latérales : sans elles, la première et la dernière
@@ -42,7 +42,7 @@ export default function Graphique({ etroit }: { etroit: boolean }) {
         /* La marge doit valoir au moins la moitié du libellé le plus large,
            sinon la première et la dernière graduation sont rognées :
            « 0–30 j » perdait son « 0 » avec 10 px. */
-        margin={{ top: 8, right: etroit ? 22 : 28, left: etroit ? 22 : 28, bottom: 8 }}>
+        margin={{ top: 8, right: 28, left: 28, bottom: 8 }}>
         <defs>
           <linearGradient id="rp-deg-dormants" x1="0" y1="0" x2="0" y2="1">
             <stop offset="5%" stopColor={BLEU} stopOpacity={0.5} />
@@ -59,9 +59,9 @@ export default function Graphique({ etroit }: { etroit: boolean }) {
           tickLine={false}
           axisLine={false}
           tickMargin={10}
-          interval={etroit ? 1 : 0}
+          interval={0}
           className="[&_text]:fill-[#737373]"
-          style={{ fontSize: etroit ? 10 : 12 }}
+          style={{ fontSize: 12 }}
         />
         <Tooltip
           cursor={{ stroke: BORD }}

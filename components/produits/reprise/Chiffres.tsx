@@ -9,7 +9,7 @@ import { cn } from "./cn";
 /* 14/09/2026 — le tracé recharts vit dans ./Graphique.tsx et n'est demandé
    qu'à l'entrée dans la fenêtre : 380 ko qui ne retardent plus l'affichage
    de la page. Les teintes et les valeurs de bord sont parties avec lui. Le
-   cadre de hauteur (h-80 / md:h-96) reste ICI, donc la place est réservée
+   cadre de hauteur (170 px / md:h-96) reste ICI, donc la place est réservée
    avant que le morceau n'arrive — rien ne saute. */
 const Graphique = dynamic(() => import("./Graphique"), { ssr: false });
 
@@ -20,17 +20,6 @@ const HACHURE =
 export function Chiffres() {
   const bloc = useRef<HTMLDivElement>(null);
   const [vu, setVu] = useState(false);
-  /* Six graduations (« 0–30 j », « 1–3 mois »…) dans les ~250 px utiles d'un
-     écran de 390 se chevauchent. Sous sm on n'en affiche qu'une sur deux et
-     on resserre les marges — le tracé, lui, ne change pas. */
-  const [etroit, setEtroit] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 639px)");
-    const suivre = () => setEtroit(mq.matches);
-    suivre();
-    mq.addEventListener("change", suivre);
-    return () => mq.removeEventListener("change", suivre);
-  }, []);
   useEffect(() => {
     const e = bloc.current;
     if (!e) return;
@@ -69,12 +58,14 @@ export function Chiffres() {
                   <p className="font-medium text-[#0a0a0a] text-sm">{C.graphique.intitule}</p>
                   <p className="text-[#737373] text-xs">{C.graphique.mention}</p>
                 </div>
-                <div className="h-80 w-full md:h-96">
+                <div className="rp-courbe h-[170px] w-full md:h-96">
+                  <div>
                   {/* `vu` sert déjà de sonde d'entrée à l'écran pour la
                       montée du bloc ; il commande maintenant AUSSI le
                       chargement du morceau recharts. Tant qu'il est faux
                       la case reste vide — mais à sa hauteur définitive. */}
-                  {vu ? <Graphique etroit={etroit} /> : null}
+                  {vu ? <Graphique /> : null}
+                  </div>
                 </div>
               </div>
             </div>
