@@ -105,7 +105,7 @@ export function Heros() {
                   <br className="br-titre" />
                   {HEROS.titre[1]}
                 </h1>
-                <p className="max-w-xs rp-fondu-haut px-4 text-center text-[#737373] text-sm leading-relaxed tracking-tight rp-delai-200 sm:max-w-md sm:px-0 sm:text-base md:max-w-2xl md:text-lg lg:text-xl">
+                <p className="mx-auto max-w-xs rp-fondu-haut px-4 text-center text-[#737373] text-sm leading-relaxed tracking-tight rp-delai-200 sm:max-w-md sm:px-0 sm:text-base md:max-w-2xl md:text-lg lg:text-xl">
                   {HEROS.chapo}
                 </p>
               </div>

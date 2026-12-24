@@ -267,7 +267,7 @@
   .charte :is(.dn-etapes li, .c7 tbody tr:not(.c7-groupe), .c7 .c7-groupe th, .dn-note) { padding-inline: 24px !important; }
 
   /* /metiers : les dix-neuf modules se lisent en liste, l'icône à gauche */
-  .m-page .ch-bloc > :is(.m-selecteur, .grid, .mx-auto.max-w-\[720px\], .relative) { padding-inline: 24px !important; }
+  .m-page .ch-bloc > :is(.grid, .mx-auto.max-w-\[720px\], .relative) { padding-inline: 24px !important; }
   /* un cadre qui va d'un bord à l'autre de l'écran n'a ni coins arrondis ni
      filets sur les côtés : ils se colleraient au bord. La fenêtre est celle de
      l'ordinateur, réduite avec son cadre (section 9). */
@@ -279,7 +279,6 @@
   .m-page .grid > .rounded-2xl p { margin-top: 3px !important; }
   .m-page .ch-titre--page > span { display: block; margin-top: 12px; font-size: 22px; line-height: 1.25; }
   .m-page .m-selecteur-note { padding-inline: 24px !important; }
-  .m-page .m-selecteur { padding-bottom: 28px !important; }
   .m-page .ch-bloc > div:has(> .grid > .absolute.top-6) { padding: 32px 24px 44px !important; }
 
   /* /offres, la page Logiciel : la marge et les boutons du reste du site ; ses
@@ -301,13 +300,18 @@
   /* la barre d'onglets du héros se pose sous la fiche : flottante, elle en
      recouvrait le titre et le bouton */
   .p-mesure .sticky.bottom-5 { position: static !important; margin-top: 24px !important; }
+  /* les rubriques des questions restent à leur place : collées sous la barre,
+     elles laissaient passer le texte au-dessus d'elles et en tache derrière */
+  :is(.p-mesure, .p-relances) nav.sticky.top-16 { position: static !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
   .group\/star-button span[aria-hidden] { display: none !important; }
   .group\/star-button span { color: #121212 !important; background: none !important; -webkit-text-fill-color: #121212; padding-inline: 10px !important; }
   .group\/star-button > span > span { padding-inline: 0 !important; }
 
   /* /cybersecurite */
-  .cy-couches-dessin { padding-inline: 24px !important; }
+  .cy-couches-dessin { padding-inline: 24px !important; border-right: 0 !important; }
   .cy-couches-texte > .ch-lien { margin-left: 24px !important; }
+  /* le repère bleu : à -1 px, l'écran en coupait la moitié */
+  .cy-couches-texte button::before { left: 0 !important; }
 
   /* /integrations */
   .it-page .it-recherche { margin-inline: 4px !important; }
@@ -336,6 +340,7 @@
   .rdv-corps-carte { padding: 24px 24px 40px !important; }
   .rdv-logos { display: flex !important; flex-wrap: wrap; justify-content: center; align-items: end; gap: 20px 12px !important; }
   .rdv-logos > li { flex: 0 0 calc((100% - 24px) / 3); min-width: 0; }
+  .rdv-logos .rdv-marque { max-width: 76px; }
 
   /* /reserver : une carte dans la carte, 52 px de marge et sept jours par ligne */
   .resa .rv-cadre > .r-carte { border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }

@@ -11,12 +11,14 @@
    Tout est borné à `.charte .m-page`.
    ══════════════════════════════════════════════════════════════════════ */
 
-/* ── le sélecteur : des onglets sous le titre de page ── */
+/* ── le sélecteur : des onglets sous le titre de page, dont le filet du bas
+   suffit ; même marge que lui, et de l'air avant le filet suivant ── */
 .charte .m-page .m-selecteur {
-  margin-top: 40px;
-  padding-top: 24px;
-  border-top: 1px solid #dcdcda;
+  padding: 24px clamp(24px, 4vw, 64px) 28px;
   scroll-margin-top: 96px;
+}
+@media (min-width: 1280px) {
+  .charte .m-page .m-selecteur { padding-left: var(--ch-retrait); }
 }
 .charte .m-page .m-selecteur-titre {
   font-size: 13px;
