@@ -20,7 +20,8 @@
    Exactitude : le document de Yacer « Omega pour la formation » (21/12,
    tiré du code). Omega fait seul ce qui se calcule, propose ce qui demande
    un jugement, une personne valide tout ce qui engage l'entreprise
-   (écriture, facture, mail, relance, paiement). Le stock et la lecture IA
+   (écriture, facture, paiement). Les envois (mail, relance) partent seuls
+   ou sont validés : le client choisit (Teo, 23/12/2026). Le stock et la lecture IA
    des factures scannées sont prévus : la page n'en parle pas. Aucun prix,
    aucun nom de client, aucun chiffre de client ; le « 10 jours » est
    l'exemple de la démonstration de Yacer à la R1 Sodimat du 3/12.
@@ -53,7 +54,7 @@ export const PROPOSITION = {
   etiquette: "Analyse",
   constat: "Sur les trois derniers mois, vous relancez vos clients en moyenne 10 jours après l'échéance.",
   question: "Je prépare ces relances chaque jour, à J+10 ?",
-  note: "Chaque relance attend votre validation avant de partir.",
+  note: "Elles partent seules, ou attendent votre accord.",
   oui: "Oui, préparer",
   non: "Pas maintenant",
 };
@@ -283,7 +284,7 @@ export const PROPOSE = {
 export const DECIDE = {
   pastille: "05 — Il s'adapte",
   titre: "Il travaille à votre façon.",
-  chapo: "Vos délais, vos seuils, vos validations : il reprend vos règles telles quelles. Il fait seul ce qui se calcule, et tout ce qui engage l'entreprise attend votre clic.",
+  chapo: "Vos délais, vos seuils, vos validations : il reprend vos règles telles quelles. Vous choisissez ce qui part seul et ce qui attend votre accord.",
   liste: "Vos règles",
   seul: "Exécuter seul",
   valider: "Préparer à valider",
@@ -329,10 +330,10 @@ export const MATIN = {
 export const MAIN = {
   pastille: "Contrôle",
   titre: "Vous gardez la main.",
-  chapo: "Omega prépare, une personne valide. Chaque écriture, chaque envoi et chaque paiement attend un clic, et chaque action est tracée avec son auteur.",
+  chapo: "Chaque envoi part seul ou attend votre accord, selon votre choix. Les écritures et les paiements attendent toujours un clic. Tout est tracé.",
   etapes: [
     { titre: "Omega prépare", texte: "L'écriture, l'envoi ou le paiement." },
-    { titre: "Une personne valide", texte: "D'un clic, ou corrige avant." },
+    { titre: "Une personne valide", texte: "Sauf les envois que vous laissez partir." },
     { titre: "L'action est tracée", texte: "Avec son auteur." },
   ],
 };
