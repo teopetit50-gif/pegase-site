@@ -48,7 +48,7 @@ export function FilJournee({
   moments: { heure: string; titre: string; texte: string; icone: Icone }[];
 }) {
   return (
-    <div className="mx-auto w-full max-w-[720px] rounded-2xl border border-[#dcdcda] bg-white px-6 py-8 min-[640px]:px-10">
+    <div className="mx-auto w-full max-w-[720px] rounded-2xl border border-[#dcdcda] bg-white px-6 py-8 max-sm:rounded-none max-sm:border-0 min-[640px]:px-10">
       <div className="flex flex-col gap-4">
         <div className="flex items-center gap-3 text-xs font-medium text-[#84877f] before:h-px before:flex-1 before:bg-[#dcdcda] after:h-px after:flex-1 after:bg-[#dcdcda]">
           <span className="shrink-0 px-1 tracking-wide uppercase">{jour}</span>

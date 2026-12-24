@@ -149,11 +149,11 @@ function Pile({ ordre }: { ordre: Ecran[] }) {
 
 function Barre({ c }: { c: Ecran }) {
   return (
-    <div className="flex h-11 items-center gap-x-2 border-[#171717]/10 border-b bg-[#f5f5f5]/40 px-4">
+    <div className="flex h-11 items-center gap-x-2 border-[#171717]/10 border-b bg-[#f5f5f5]/40 px-4 max-sm:gap-x-1 max-sm:px-3">
       <span aria-hidden="true" className={cn("size-2 shrink-0 rotate-45 rounded-[2px]", c.accentClass)} />
-      <span className="font-medium text-[#171717] text-sm tracking-tight">{c.name}</span>
-      <span className="text-[#737373] text-sm">·</span>
-      <span className="truncate text-[#737373] text-sm tracking-tight">{c.role}</span>
+      <span className="shrink-0 font-medium text-[#171717] text-sm tracking-tight max-sm:text-[13px]">{c.name}</span>
+      <span className="text-[#737373] text-sm max-sm:text-[13px]">·</span>
+      <span className="truncate text-[#737373] text-sm tracking-tight max-sm:text-[13px]">{c.role}</span>
     </div>
   );
 }
@@ -261,7 +261,7 @@ function Essentiel({ c }: { c: Ecran }) {
         <Case label={L.avenir} droite={<CalendarDays className="size-3.5 text-[#737373]" strokeWidth={1.75} />}>
           <div className="flex items-center justify-between gap-x-4">
             <div className="flex flex-1 flex-col overflow-hidden">
-              <span className="truncate font-medium text-[#171717] text-sm tracking-tight">{c.upcoming.title}</span>
+              <span className="truncate font-medium text-[#171717] text-sm tracking-tight max-sm:whitespace-normal">{c.upcoming.title}</span>
               <span className="font-medium text-[#737373] text-xs">{c.upcoming.dateLine}</span>
             </div>
             <div className="flex w-6 flex-col rounded-lg border border-[#e6e6e6] bg-[#f5f5f5] p-0.5">
@@ -273,7 +273,7 @@ function Essentiel({ c }: { c: Ecran }) {
         <Case label={L.demande} droite={<Building2 className="size-3.5 text-[#737373]" strokeWidth={1.75} />}>
           <div className="flex items-center justify-between gap-x-4">
             <div className="flex flex-1 flex-col overflow-hidden">
-              <span className="truncate font-medium text-[#171717] text-sm tracking-tight">{c.sujet}</span>
+              <span className="truncate font-medium text-[#171717] text-sm tracking-tight max-sm:whitespace-normal">{c.sujet}</span>
               <span className="truncate font-medium text-[#737373] text-xs">{c.reponse}</span>
             </div>
             <div className="inline-flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-emerald-50 text-emerald-600 ring-1 ring-emerald-200/70 ring-inset">
@@ -372,12 +372,12 @@ function Activites({ liste }: { liste: Activite[] }) {
 
 function Ligne({ icone, label, valeur }: { icone: React.ReactNode; label: string; valeur: React.ReactNode }) {
   return (
-    <div className="grid h-8 grid-cols-[124px_1fr] items-center lg:grid-cols-[110px_1fr]">
+    <div className="grid h-8 grid-cols-[124px_1fr] items-center max-sm:h-auto max-sm:min-h-8 lg:grid-cols-[110px_1fr]">
       <div className="flex items-center gap-x-1.5 text-[#737373]">
         <span className="inline-flex shrink-0">{icone}</span>
         <span className="truncate font-medium text-xs tracking-normal">{label}</span>
       </div>
-      {typeof valeur === "string" ? <span className="truncate font-medium text-[#171717] text-sm tracking-tight">{valeur}</span> : valeur}
+      {typeof valeur === "string" ? <span className="truncate font-medium text-[#171717] text-sm tracking-tight max-sm:whitespace-normal">{valeur}</span> : valeur}
     </div>
   );
 }

@@ -187,9 +187,14 @@ export const FONCTIONNALITES = {
     lignes: [
       { code: "12m", texte: "Sans commande depuis douze mois" },
       { code: "€€", texte: "Au moins 300 € d'achats cumulés" },
+      // en:retirer-debut
       { code: "RDV", texte: "Entretien annuel redevenu dû" },
       { code: "PCE", texte: "Pièce arrivée, jamais reprise" },
       { code: "1/T", texte: "Un message par trimestre au plus" },
+      // en:retirer-fin
+      // en:ajouter { code: "SVC", texte: "Annual servicing due again" },
+      // en:ajouter { code: "PRT", texte: "Part arrived, never collected" },
+      // en:ajouter { code: "1/Q", texte: "One message per quarter at most" },
       { code: "@", texte: "Par courriel, depuis votre adresse" },
       { code: "×", texte: "Jamais un compte en litige" },
       { code: "1×", texte: "Un seul message par compte et par vague" },

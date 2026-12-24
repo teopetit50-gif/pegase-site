@@ -107,14 +107,14 @@ function Flanc() {
 
 function Chrome({ titre, note }: { titre: string; note: string }) {
   return (
-    <div className="flex h-11 shrink-0 items-center justify-between gap-2 border-b border-[#171717]/[0.14] px-5">
+    <div className="flex h-11 shrink-0 items-center justify-between gap-2 border-b border-[#171717]/[0.14] px-5 max-sm:px-4">
       <div className="flex min-w-0 items-center gap-2">
         <span className="truncate text-[13px] text-[#171717]">{titre}</span>
         <span className="hidden font-mono text-[11px] uppercase tracking-[0.1em] text-[#4d4d4d] sm:inline">
           {note}
         </span>
       </div>
-      <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.1em] text-[#5f5f5f]">
+      <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.1em] text-[#5f5f5f] max-sm:text-[10px] max-sm:tracking-[0.04em]">
         données d&apos;exemple
       </span>
     </div>

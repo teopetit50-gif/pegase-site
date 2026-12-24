@@ -226,6 +226,9 @@
   .platform-section .platform-actions { gap: 8px !important; }
   .platform-section .platform-actions button { white-space: nowrap; justify-content: center; padding-inline: 8px !important; }
   .platform-section .platform-actions button svg { display: none; }
+  /* tableaux des maquettes : un nom long passe à deux lignes plutôt que
+     d'être coupé (« Fournitures · Papeteries Dumas ») */
+  .platform-app td .truncate { white-space: normal; line-height: 1.1; }
 
   /* la marque : les quatre sociétés sur une ligne, l'écran du téléphone juste
      dessous. Seule la société choisie montre son nom : « Alpes Distribution »
@@ -282,7 +285,7 @@
   .p-gestion section :is(.px-4.py-8, .px-4.pt-8, .px-4.py-6, .px-8.py-8, .px-6.py-8, .px-6.py-10, .p-8, .px-4.pt-6) { padding-inline: 24px !important; }
   .p-gestion #modules .p-2 { padding: 40px 24px 32px !important; }
   .p-gestion #modules :is(.px-2.pt-4, .px-6.py-6, .px-4.pb-6) { padding-inline: 0 !important; }
-  .p-gestion #demarrage ul > li > .p-6 { padding: 20px 24px !important; }
+  .p-gestion #demarrage ul > li > .p-6 { padding: 20px 24px !important; border-radius: 0 !important; }
   .p-gestion #questions :is(button, .px-4.pb-6) { padding-inline: 24px !important; border-radius: 0 !important; }
   .p-gestion #offre > .grid { gap: 0 !important; padding: 0 !important; background: #fff !important; scroll-padding-inline: 0; }
   .p-gestion #offre > .grid > * { flex-basis: calc(100% - 28px) !important; border-right: 1px solid #e7e5e4; }
@@ -318,7 +321,9 @@
 
   /* /metiers : les dix-neuf modules se lisent en liste, l'icône à gauche */
   .m-page .ch-bloc > :is(.m-selecteur, .grid, .mx-auto.max-w-\[720px\], .relative) { padding-inline: 24px !important; }
-  .m-page .m-scene-ecran { padding-inline: 24px !important; }
+  /* un cadre qui va d'un bord à l'autre de l'écran n'a ni coins arrondis ni
+     filets sur les côtés : ils se colleraient au bord */
+  .m-page .m-scene-ecran { padding-inline: 24px !important; border-inline: 0 !important; border-radius: 0 !important; }
   .m-page .grid:has(> .rounded-2xl) { gap: 0 !important; padding-block: 8px !important; }
   .m-page .grid > .rounded-2xl { flex-direction: row !important; align-items: flex-start; gap: 14px !important; padding: 16px 0 !important; border-width: 0 0 1px !important; border-radius: 0 !important; }
   .m-page .grid > .rounded-2xl:last-child { border-bottom: 0 !important; }
@@ -387,7 +392,7 @@
   .fo-raisons > li > .fo-fen { margin-inline: 0 !important; }
 
   /* /tarifs */
-  .tf-roues { --sous-rangee: 4px; }
+  .tf-roues { --sous-rangee: 4px; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
   .ch-appel-photo { padding: 0 24px 40px !important; }
 
   /* /reserver-un-audit : onze champs l'un sous l'autre. Les quatre courts vont

@@ -53,7 +53,7 @@ export function Demarrage() {
                   marge={60}
                   className="group flex flex-1 flex-col gap-3 rounded-[10px] bg-white p-6 transition-colors hover:bg-stone-100"
                 >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-stone-50">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-stone-50 max-sm:-ml-2 max-sm:bg-transparent">
                     <I
                       className="h-6 w-6 text-[#403630]"
                       fill="currentColor"

@@ -397,7 +397,7 @@ export function EcranDevis() {
         </div>
         {LIGNES_DEVIS.map(([quoi, qte, pu, total]) => (
           <div key={quoi} className={`${COLS_DEVIS} ${RANGEE} ${FILET}`}>
-            <span className={`truncate ${ENCRE}`}>{quoi}</span>
+            <span className={`truncate max-sm:whitespace-normal max-sm:text-balance ${ENCRE}`}>{quoi}</span>
             <span className={`${NOMBRE} ${SOURD}`}>{qte}</span>
             <span className={`${NOMBRE} ${SOURD}`}>{pu}</span>
             <span className={`${NOMBRE} ${ENCRE}`}>{total}</span>
@@ -475,7 +475,7 @@ export function EcranCommande() {
         </div>
         {LIGNES_COMMANDE.map(([quoi, qte, pu, total]) => (
           <div key={quoi} className={`${COLS_DEVIS} ${RANGEE} ${FILET}`}>
-            <span className={`truncate ${ENCRE}`}>{quoi}</span>
+            <span className={`truncate max-sm:whitespace-normal max-sm:text-balance ${ENCRE}`}>{quoi}</span>
             <span className={`${NOMBRE} ${SOURD}`}>{qte}</span>
             <span className={`${NOMBRE} ${SOURD}`}>{pu}</span>
             <span className={`${NOMBRE} ${ENCRE}`}>{total}</span>
@@ -534,7 +534,7 @@ export function EcranArticle() {
         {MOUVEMENTS.map(([date, quoi, qte, apres, niveau]) => (
           <div key={date} className={`${COLS_MOUVEMENTS} ${RANGEE} ${FILET}`}>
             <span className={`whitespace-nowrap tabular-nums ${SOURD}`}>{date}</span>
-            <span className={`truncate ${ENCRE}`}>{quoi}</span>
+            <span className={`truncate max-sm:whitespace-normal max-sm:text-balance ${ENCRE}`}>{quoi}</span>
             <span className={`${NOMBRE} ${SOURD}`}>{qte}</span>
             <span className={`${NOMBRE} font-medium ${ENCRE}`}>{apres}</span>
             <Jauge niveau={niveau} />
@@ -735,7 +735,7 @@ export function EcranModele() {
             </div>
             {LIGNES_FACTURE.map(([quoi, qte, total]) => (
               <div key={quoi} className={`grid grid-cols-[minmax(0,1fr)_1.5rem_3rem] gap-2 py-1 text-[10px] ${FILET}`}>
-                <span className={`truncate ${ENCRE}`}>{quoi}</span>
+                <span className={`truncate max-sm:whitespace-normal max-sm:text-balance ${ENCRE}`}>{quoi}</span>
                 <span className={`${NOMBRE} ${SOURD}`}>{qte}</span>
                 <span className={`${NOMBRE} ${ENCRE}`}>{total}</span>
               </div>

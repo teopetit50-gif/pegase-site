@@ -37,7 +37,7 @@ function CarteChamp() {
   const grille = Array.from({ length: 22 * 9 }, (_, i) => i);
   return (
     <div className="min-h-[20rem] md:h-[400px]">
-      <div className="relative flex h-full flex-col overflow-hidden border-[#d9d9d9] border-r border-b bg-[#f5f5f5]">
+      <div className="relative flex h-full flex-col overflow-hidden border-[#d9d9d9] border-r border-b bg-[#f5f5f5] max-sm:border-r-0">
         <div className="p-6 sm:p-8">
           <Intitule titre={F.carteCarte.titre} suite={F.carteCarte.suite} />
         </div>
@@ -181,7 +181,7 @@ function CartePalette() {
                         {l.code}
                       </div>
                     </div>
-                    <span className="ml-2 truncate font-medium">{l.texte}</span>
+                    <span className="ml-2 truncate font-medium max-sm:ml-1 max-sm:text-[13px] max-sm:tracking-tight">{l.texte}</span>
                   </div>
                 ))}
               </div>
@@ -227,7 +227,7 @@ function CarteLangue() {
 
   return (
     <div ref={bloc} className="min-h-[20rem] md:h-[400px]">
-      <div className="relative flex h-full flex-col overflow-hidden border-[#d9d9d9] border-r bg-[#f5f5f5]">
+      <div className="relative flex h-full flex-col overflow-hidden border-[#d9d9d9] border-r bg-[#f5f5f5] max-sm:border-r-0">
         <TramePoints id="trame-langue" />
         <div className="relative z-10 p-6 sm:p-8">
           <Intitule titre={F.carteLangue.titre} suite={F.carteLangue.suite} />
@@ -321,7 +321,7 @@ export function Fonctionnalites() {
               <CarteLangue />
               <CarteTrace />
             </div>
-            <div className="mx-6 mt-5 md:hidden">
+            <div className="px-6 pt-5 pb-6 md:hidden">
               <VoirPlus
                 pleineLargeur
                 ouvert={tout}

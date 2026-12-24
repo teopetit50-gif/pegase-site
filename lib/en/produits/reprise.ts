@@ -189,9 +189,9 @@ export const FONCTIONNALITES = {
     lignes: [
       { code: "12m", texte: "No order for twelve months" },
       { code: "€€", texte: "At least €300 in total purchases" },
-      { code: "RDV", texte: "Annual servicing due again" },
-      { code: "PCE", texte: "Part arrived, never collected" },
-      { code: "1/T", texte: "One message per quarter at most" },
+      { code: "SVC", texte: "Annual servicing due again" },
+      { code: "PRT", texte: "Part arrived, never collected" },
+      { code: "1/Q", texte: "One message per quarter at most" },
       { code: "@", texte: "By email, from your address" },
       { code: "×", texte: "Never an account in dispute" },
       { code: "1×", texte: "A single message per account per wave" },

@@ -35,7 +35,10 @@ export type CleIcone = keyof typeof ICONES;
 
 /* ── G · la carte à flux : deux pastilles reliées à une liste qui défile ──
    Géométrie relevée dans un cadre 352 × 210 : pastilles de 42 px à
-   gauche (centres 53 et 157), jonction à x = 123, liste à droite. */
+   gauche (centres 53 et 157), jonction à x = 123, liste à droite.
+   --pas : la hauteur d'une ligne et son écart. Sur téléphone la liste n'a plus
+   que 155 px : la note passe sous le nom, qui peut prendre deux lignes, au
+   lieu d'être coupé (« PC Pôle enfance » devenait « P… »). */
 export default function CarteFlux({
   titre,
   texte,
@@ -54,7 +57,6 @@ export default function CarteFlux({
     const t = window.setInterval(() => setI((n) => (n + 1) % items.length), 2200);
     return () => window.clearInterval(t);
   }, [items.length]);
-  const pas = 46; /* hauteur d'une ligne + écart */
   return (
     <div className="m21-carte flex h-[380px] flex-col gap-6 overflow-hidden rounded-xl bg-white p-4 text-sm">
       <div aria-hidden="true" className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden">
@@ -81,18 +83,18 @@ export default function CarteFlux({
             <img src="/logo-pegase.png" alt="" className="size-[18px] invert" />
           </span>
           <div className="absolute inset-y-0 left-[46%] right-0 z-[2] flex items-center">
-            <div className="relative h-[138px] w-full overflow-hidden">
+            <div className="relative h-[138px] w-full overflow-hidden max-sm:h-[190px]">
               <ul
-                className="absolute inset-x-0 top-0 flex flex-col gap-[8px] px-px transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                style={{ transform: `translateY(${-i * pas}px)` }}
+                className="absolute inset-x-0 top-0 flex flex-col gap-[8px] px-px transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] [--pas:46px] max-sm:[--pas:66px]"
+                style={{ transform: `translateY(calc(var(--pas) * ${-i}))` }}
               >
                 {[items[items.length - 1], ...items, ...items.slice(0, 2)].map((it, n) => (
                   <li
                     key={`${it.nom}-${n}`}
-                    className={`flex h-[38px] items-center justify-between gap-3 rounded-xl border border-[#e5e5e0] bg-white px-3 transition-opacity duration-500 ${n === i + 1 ? "opacity-100" : "opacity-45"}`}
+                    className={`flex h-[38px] items-center justify-between gap-3 rounded-xl border border-[#e5e5e0] bg-white px-3 transition-opacity duration-500 max-sm:h-[58px] max-sm:flex-col max-sm:items-start max-sm:justify-center max-sm:gap-[2px] max-sm:px-2.5 ${n === i + 1 ? "opacity-100" : "opacity-45"}`}
                   >
-                    <span className="truncate text-[13px] text-[#121212]">{it.nom}</span>
-                    <span className="shrink-0 text-[11px] text-[#84877f]">{it.note}</span>
+                    <span className="max-w-full truncate text-[13px] text-[#121212] max-sm:whitespace-normal max-sm:text-[12.5px] max-sm:leading-[16px]">{it.nom}</span>
+                    <span className="shrink-0 text-[11px] text-[#84877f] max-sm:leading-[14px]">{it.note}</span>
                   </li>
                 ))}
               </ul>
