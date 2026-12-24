@@ -12,7 +12,7 @@ def un(f):
         a=b; i+=1
     return R
 for n in sys.argv[1:]:
-    with ThreadPoolExecutor(2) as x: R=sorted(sum(x.map(un,sorted(glob.glob(f'nu/{n}v/*.mkv'))),[]))
+    with ThreadPoolExecutor(4) as x: R=sorted(sum(x.map(un,sorted(glob.glob(f'nu/{n}v/*.mkv'))),[]))
     r=np.array([q[1] for q in R]); I=[q[0] for q in R]
     S=[(I[k],round(r[k],2),R[k][3]) for k in range(1,len(r)-1) if r[k]>.12 and r[k]>4*max(r[k-1],r[k+1],.004)]
     print('film',n,'images',len(R),'posées',int((r<.02).sum()),'sauts isolés',S)

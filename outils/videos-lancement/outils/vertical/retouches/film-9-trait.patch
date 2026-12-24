@@ -1,0 +1,32 @@
+--- a/outils/videos-lancement/kit/src/videos/attend-v/suite.tsx
++++ b/outils/videos-lancement/kit/src/videos/attend-v/suite.tsx
+@@ -18,7 +18,7 @@
+ const TRAIT = (y: number) => ({ x: MARGE, y: y - 1.5, l: LARGEUR, h: 3 });
+ /** Le journal et sa feuille s'effacent ensemble, à la fin. */
+ const sortie = (t: number) => borne((t - F.logo + 15) / 5);
+-/** L'instant où la feuille aplatie est devenue le trait : ensuite, il passe devant les étiquettes, avec son point. */
++/** L'instant où la feuille aplatie est devenue le trait : ensuite, il passe derrière les étiquettes (il ne raye aucun texte) ; son point reste devant, à droite des noms. */
+ const POSE_TRAIT = F.seuil + 15;
+ /** La feuille : la ligne de la fenêtre s'agrandit, puis s'aplatit et devient le trait du seuil. Le trait s'efface sur place ; l'étiquette où se tient Omega s'ouvre et devient le journal. */
+ export const Carte: React.FC = () => {
+@@ -40,7 +40,7 @@
+ 
+ /* ── 12, 13, 14 : un trait, un point, neuf étiquettes. Ce qui est sous le trait part seul, ce qui est au-dessus attend. Aucun montant : la hauteur suffit.
+    En hauteur, ce qui est au-dessus tient toute la largeur, une étiquette par rang ; ce qui est dessous est sur deux colonnes ── */
+-const BAS = 938, YS = 594, PRISE = F.seuil + 24, LACHE = F.seuil + 41, XP = 618;
++const BAS = 938, YS = 594, PRISE = F.seuil + 24, LACHE = F.seuil + 41, XP = 641;
+ /** Les rangs : trois au-dessus du seuil, trois au-dessous. Omega descend d'un intervalle à l'autre, au milieu, puis remonte le long du bord. */
+ const LB = 302, HB = 80, RG = [330, 424, 518, 670, 764, 858], COL = (c: number) => MARGE + (LB + 20) * c, ENTRE = (RG[4] + RG[5]) / 2;
+ /** La hauteur du trait : tirée par le curseur. */
+@@ -78,9 +78,9 @@
+   const tenu = arrive(t, PRISE, 5) - arrive(t, LACHE, 7), y = niveau(t), point = arrive(t, A + 11, 8), pose = 1 - passe(t, A - 1), yt = vuY(t, y) + (CARTE.y + CARTE.h / 2 - BAS) * pose;
+   const m0 = main(t, [[0, 0, 760, 1330], [A + 8, PRISE - 1, XP + 5, BAS + 5], [LACHE + 4, LACHE + 22, 770, 1330]]), pris = t > PRISE - 1 && t < LACHE + 4, my = pris ? y + 5 : t >= LACHE + 4 ? m0.y + (YS - BAS) * (1 - borne((t - LACHE - 4) / 18)) : m0.y;
+   const sous = (e: Envoi) => borne((RG[e.r] - y) / 60 + 0.5) * (t > PRISE ? 1 : 0);
+-  return <>{HAUTS.map((e, k) => <Bloc key={e.n} e={e} de={A + 4 + 1.5 * k} attend={leve(t, ATTENTES[k], 7)} />)}
++  return <>{t >= POSE_TRAIT && <Trait y={yt} o={reste(t)} />}
++    {HAUTS.map((e, k) => <Bloc key={e.n} e={e} de={A + 4 + 1.5 * k} attend={leve(t, ATTENTES[k], 7)} />)}
+     {PETITS.map((e, k) => <Bloc key={e.n} e={e} de={A + 7 + 1.5 * e.c + 1.5 * (e.r - 3)} sous={sous(e)} fait={leve(t, PARTS[k], 8)} />)}
+-    {t >= POSE_TRAIT && <Trait y={yt} o={reste(t)} />}
+     {point > 0 && <svg width={LA} height={HA} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", opacity: reste(t) }}><circle r={15} fill={NOIR} stroke="#fff" strokeWidth={5} transform={`translate(${XP},${yt}) scale(${point * (1 + 0.16 * tenu)})`} /></svg>}
+     {t > A + 7 && t < LACHE + 23 && <Curseur x={pris ? XP + 5 : m0.x} y={my} k={0.62 - 0.05 * tenu} />}</>;
+ };
