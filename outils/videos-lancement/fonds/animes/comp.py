@@ -1,6 +1,6 @@
 """comp.py <film> <première image> : le premier plan nu/<film>/<de>.mkv posé sur son fond → comp/<film>/<de>.mp4"""
 import sys, os, subprocess, time, numpy as np, cv2, fonds, couleurs
-n, de = int(sys.argv[1]), int(sys.argv[2]); W, H = 1920, 1080; src, out = f'nu/{n}/{de:05d}.mkv', f'comp/{n}/{de:05d}.mp4'
+cv2.setNumThreads(1); n, de = int(sys.argv[1]), int(sys.argv[2]); W, H = 1920, 1080; src, out = f'nu/{n}/{de:05d}.mkv', f'comp/{n}/{de:05d}.mp4'
 if os.path.exists(out) and os.path.getmtime(out) > os.path.getmtime(src): sys.exit(0)
 if n in (2, 4, 5, 7, 8): fonds.FONDS.update(__import__('paysages').FONDS)
 os.makedirs(f'comp/{n}', exist_ok=True); t0 = time.time()
