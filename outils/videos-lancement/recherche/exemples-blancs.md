@@ -14,8 +14,10 @@ la 7, la 8, la 3 et la 2, les autres, j'aime pas. » Donc :
   devant les planches des six nouvelles : « Je garde les six ». Les parties « L'écriture » restent : elles ne parlent que
   du texte, et les idées sont gardées.
 
-Les dix films déjà faits gardent leur mise en scène. Les six nouvelles vidéos servent aux
-prochains films, ou à un film que Teo demande de refaire.
+**Teo, le 24/12, ensuite** : « on est un peu en train de refaire la DA. Envoie-leur les
+vidéos. Elles vont, du coup, se baser sur ces modèles-là, qu'elles vont devoir, du coup,
+copier. Et le reste, ça va être un mélange avec la première instruction que j'ai donnée. »
+Les dix vidéos servent donc aussi aux dix films déjà faits : voir « La DA de chaque vidéo ».
 
 La page d'avant, faite pour les anciens sujets, est gardée dans
 `exemples-blancs-anciens-sujets.md` : ses mesures restent bonnes.
@@ -56,6 +58,39 @@ Les six nouvelles ont été choisies sur ces quatre points.
 | 8. Grandir | `projet` 1 à 17 | **aimée** | Une ligne de plus dans une liste, à deux tailles | `famille` : on présente quelqu'un, puis un autre |
 | 9. Il attend | `relais` 35,4 à 44,5 | **gardée** | Un interrupteur sous la fenêtre dit qui a la main | « It finds the post. It brings it to you. » |
 | 10. Le mot de passe volé | `jeton` 2,6 à 17,3 | **gardée** | Une seule petite fenêtre au centre, qui change de contenu | La première phrase tapée est déjà l'objet du film |
+
+## La DA de chaque vidéo
+
+Couleurs relevées sur les images, à quelques unités près. Dix vidéos claires, et pourtant
+aucune ne ressemble à une autre : c'est le fond, la seule couleur vive et la forme des cartes
+qui changent.
+
+| Film | Vidéo | Fond | La couleur | Les cartes | Le texte |
+|---|---|---|---|---|---|
+| 1 | `boite` | Vert à peine teinté `#f5fdf9`, puis blanc `#fdfdfd` pour l'heure seule | Vert pâle `#d6f9e6`, sur une ligne entière | Une grande feuille, coins très ronds, ombre teintée du fond | Sans empattement ; gris, et noir gras pour la ligne neuve |
+| 2 | `acote` | **Deux fonds** : beige `#edede4`, puis crème `#f9f7f4` | Un halo corail autour du panneau qui s'ouvre, puis plus rien | Une fenêtre de navigateur entière, ombre longue et douce | Celui de la fenêtre |
+| 3 | `explique` | Blanc `#fbfbfb`, le même partout | Bleu `#6d99ee`, sur deux mots de la phrase | Petites fenêtres espacées, ombre très large sous chacune | Sans empattement, gras serré, taille moyenne |
+| 4 | `pourquoi` | Gris très clair `#f9f9f9` | Rose `#f5edee` derrière la ligne en cause, vert `#edf5f0` derrière la suivante | Filet gris d'un pixel, **aucune ombre** | Petit et net ; la phrase en noir gras |
+| 5 | `progres` | Crème `#f9f7f4`, quadrillage à peine visible | Bleu `#3386d6`, sur les ronds des numéros | Bulles beiges `#edede4`, sans ombre ni filet | Rond pour la personne, à empattements pour la réponse |
+| 6 | `alerte` | Gris `#f6f6f6` | Rouge, sur une étiquette et un nombre | Une ligne = une carte blanche, ombre courte | Petit, gris et noir |
+| 7 | `depenses` | Blanc pur `#fdfdfd` | Aucune : noir, blanc, gris | Presque pas de cartes : le texte est posé sur la page | Grand interligne, gras sur le seul chiffre |
+| 8 | `projet` | Crème `#f9f7f4` pour les phrases ; **dégradé** beige pour la fenêtre, `#f0ede7` en haut, `#d7cfbe` en bas | Aucune | Une fenêtre étroite, ombre brune et douce | Grandes phrases fines, jamais grasses |
+| 9 | `relais` | Blanc pur `#fdfdfd` | Noir, sur le côté allumé de l'interrupteur | La fenêtre s'efface dans le blanc en haut | Deux lignes nettes, le reste pâle |
+| 10 | `jeton` | Blanc pur `#fdfdfd` | Noir, sur le bouton | Une petite fenêtre, filet fin, ombre très large et très pâle | Titre gras serré, gris dessous |
+
+**Le fond change au milieu du film dans trois vidéos**, `boite`, `acote` et `projet` : un fond
+pour les phrases, un autre pour la fenêtre. C'est la façon la plus simple de ne pas garder la
+même image quarante secondes, sans rien toucher au premier plan.
+
+**Ce qui passe avant ces vidéos**, parce que Teo l'a dit sur nos films :
+
+- **La taille.** « Trop zoomé », puis « Cette taille est bonne ». Les gros plans de `boite`,
+  `progres` et `relais` se copient pour le moment où ils arrivent, **pas pour leur taille**.
+- **Le premier plan.** « tout ce qui est design, composant, manière de faire, transition et
+  tout, tu gardes. C'est juste que le fond, peut-être à la limite, tu changes les couleurs. »
+- **Dix films différents.** « Mais pas que tu recopies tout mot pour mot et qu'elles se
+  ressemblent toutes. »
+- Les écrans d'Omega restent ceux de la page d'accueil. Rien ne flotte, aucun fond noir.
 
 ## Ce que ces textes ont en commun
 
@@ -235,8 +270,8 @@ d'un coup il ne voit plus que ça. C'est « Personne ne l'a vu. Omega, si. », s
 
 **Chez nous, plan par plan** : les deux courbes de `/il-analyse` se tracent, tranquilles.
 « Personne ne l'a vu. » Le curseur s'arrête sur le mois où l'une décroche ; le reste pâlit.
-« Omega, si. » Coupe : `fiche-site` ou `tresorerie`, floue à gauche, et la phrase d'Omega
-nette, sur fond pêche très pâle.
+« Omega, si. » Coupe : `fiche-site` ou `tresorerie`, pâlie à gauche (pâle, pas floue : nos
+règles refusent le flou), et la phrase d'Omega nette, sur fond pêche très pâle.
 
 **En renfort, `courbes` 33,2 à 35,6** : comment tracer deux courbes. La phrase d'abord, au
 centre ; elle glisse à gauche ; les chiffres roulent et se posent ; cette année et l'an
