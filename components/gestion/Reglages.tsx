@@ -52,7 +52,7 @@ export function Reglages() {
               className="group flex h-full flex-col outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#4b4038]/40"
             >
               {/* dans un lien, l'écran est un décor : le lien se lit à son titre et à son texte */}
-              <div className="relative h-56 w-full overflow-hidden md:h-64" aria-hidden="true">
+              <div className="relative h-64 w-full overflow-hidden max-[479px]:h-[184px]" aria-hidden="true">
                 <div className={`relative h-full w-full overflow-hidden bg-gradient-to-br ${FONDS[i % FONDS.length]}`}>
                   <div className="ge-pointille absolute inset-0 opacity-40" />
                   <div className="ge-fondu-bas absolute inset-0 px-6 pt-6 sm:px-8">

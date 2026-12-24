@@ -5566,7 +5566,7 @@
  "Où en est ma commande&nbsp;?": "Where is my order?",
  "Nos commandes partent sous cinq jours.": "Our orders ship within five days.",
  "À vous de vérifier": "Left for you to check",
- "Elle est partie ce matin. Vous la recevez jeudi.": "It left this morning. You will receive it on Thursday.",
+ "Votre commande est partie ce matin. Vous la recevez jeudi.": "Your order left this morning. You will receive it on Thursday.",
  "Commande retrouvée": "Order found",
  "Facture 0412": "Invoice 0412",
  "1&nbsp;840,00&nbsp;€": "€1,840.00",
@@ -5613,5 +5613,6 @@
  "8&nbsp;050,00&nbsp;€": "€8,050.00",
  "30 à 60 jours": "30 to 60 days",
  "4&nbsp;740,00&nbsp;€": "€4,740.00",
- "Plus de 60 jours": "Over 60 days"
+ "Plus de 60 jours": "Over 60 days",
+ "Elle est partie ce matin. Vous la recevez jeudi.": "It left this morning. You will receive it on Thursday."
 }

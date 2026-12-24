@@ -11,6 +11,8 @@
    · les couleurs par défaut : le bleu d'Omega, pas l'orange et le violet ;
    · `duration` est fixe (l'original tirait au sort à chaque rendu) ;
    · prefers-reduced-motion : le trait reste, la lumière ne part pas ;
+   · la mesure est ramenée aux pixels du conteneur : au téléphone, le
+     schéma entier est réduit par `zoom` ;
    · les deux éléments sont aussi observés, pas seulement le conteneur :
      une étiquette qui passe à la ligne déplace le départ du trait.
    ══════════════════════════════════════════════════════════════════════ */
@@ -60,11 +62,12 @@ export function AnimatedBeam({
       const c = boite.getBoundingClientRect();
       const ra = a.getBoundingClientRect();
       const rb = b.getBoundingClientRect();
-      const x1 = ra.left - c.left + ra.width / 2;
-      const y1 = ra.top - c.top + ra.height / 2;
-      const x2 = rb.left - c.left + rb.width / 2;
-      const y2 = rb.top - c.top + rb.height / 2;
-      setMesure({ d: `M ${x1},${y1} Q ${(x1 + x2) / 2},${y1 - curvature} ${x2},${y2}`, l: c.width, h: c.height });
+      const e = c.width / (boite.offsetWidth || c.width || 1) || 1;
+      const x1 = (ra.left - c.left + ra.width / 2) / e;
+      const y1 = (ra.top - c.top + ra.height / 2) / e;
+      const x2 = (rb.left - c.left + rb.width / 2) / e;
+      const y2 = (rb.top - c.top + rb.height / 2) / e;
+      setMesure({ d: `M ${x1},${y1} Q ${(x1 + x2) / 2},${y1 - curvature} ${x2},${y2}`, l: c.width / e, h: c.height / e });
     };
     /* l'observateur appelle une première fois dès qu'on l'arme */
     const ro = new ResizeObserver(tracer);

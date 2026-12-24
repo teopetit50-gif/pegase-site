@@ -84,7 +84,7 @@ export default function Depliant({ entete, volets }: { entete: ReactNode; volets
                 <div
                   key={v.id}
                   aria-hidden={i !== montre}
-                  className={`col-start-1 row-start-1 w-full min-w-0 max-w-[27rem] ${i === montre ? "" : "invisible"} ${
+                  className={`ge-vue-volet col-start-1 row-start-1 w-full min-w-0 max-w-[27rem] ${i === montre ? "" : "invisible"} ${
                     i === montre && phase === "sort" ? "ge-ecran-sort" : ""
                   } ${i === montre && phase === "entre" ? "ge-ecran-entre" : ""}`}
                 >

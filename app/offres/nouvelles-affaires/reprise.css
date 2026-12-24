@@ -189,6 +189,13 @@
     }
   }
 
+  /* 24/12/2026 — la courbe garde ses six repères : dessinée deux fois plus
+     grande, puis réduite de moitié au téléphone. */
+  .p-reprise .rp-courbe > div { height: 100%; }
+  @media (max-width: 767px) {
+    .p-reprise .rp-courbe > div { width: 200%; height: 200%; transform: scale(.5); transform-origin: 0 0; }
+  }
+
   /* Surlignage de la ligne active dans la palette de segments. */
   .p-reprise .rp-ligne-active {
     transition: box-shadow .15s ease-out;
