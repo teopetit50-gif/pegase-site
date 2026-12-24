@@ -21,6 +21,7 @@
    ══════════════════════════════════════════════════════════════════════ */
 import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { PARCOURS } from "./textes";
+import { Reduit } from "@/components/ui/Reduit";
 
 const ADOUCI = 90;
 const RETARD = 0.82;
@@ -375,7 +376,7 @@ export default function Parcours() {
                     className={`tf-dessin relative grid w-full place-items-center overflow-hidden rounded-2xl p-4 min-[768px]:aspect-[616/420] min-[768px]:max-h-[46svh] min-[768px]:p-6 ${on ? "ch-teinte" : ""}`}
                     data-on={on}
                   >
-                    <SceneEtape n={i} />
+                    <Reduit><SceneEtape n={i} /></Reduit>
                   </div>
                 </article>
               );

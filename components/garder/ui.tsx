@@ -17,6 +17,7 @@
    ══════════════════════════════════════════════════════════════════════ */
 import type { CSSProperties, ReactNode } from "react";
 import { Glyphe } from "./marque";
+import { Reduit } from "@/components/ui/Reduit";
 
 /* Le fond des panneaux. Jusqu'au 24/12, une photo de façade passée en
    caractères : Teo ne veut ni photo de banque d'images, ni photo derrière un
@@ -78,9 +79,11 @@ export function Halo({ rayon = "0.5rem", sombre = false }: { rayon?: string; som
 
 export function Visuel({ children }: { children: ReactNode }) {
   return (
-    <div className="ecran-reduit [--ecran:416] [--marges:68] pointer-events-none relative aspect-[4/3] select-none overflow-hidden rounded-md bg-[#f4f4f5]">
+    <Reduit ecran={416} marges={68}>
+    <div className="pointer-events-none relative aspect-[4/3] select-none overflow-hidden rounded-md bg-[#f4f4f5]">
       {children}
     </div>
+    </Reduit>
   );
 }
 

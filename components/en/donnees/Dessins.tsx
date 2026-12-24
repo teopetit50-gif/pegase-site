@@ -17,11 +17,13 @@ import { BentoFeatures, Case, useVu } from "@/components/ui/bento-features";
 import { WorldMap } from "@/components/ui/world-map";
 import { CADRE, DEPARTS, PARIS, POINTS_EUROPE, POINTS_FRANCE } from "@/components/donnees/carte-europe";
 import { GARANTIES, HEROS, TRAJET } from "@/components/en/donnees/textes";
+import { Reduit } from "@/components/ui/Reduit";
 
 /* ─── le héros ──────────────────────────────────────────────────────── */
 
 export function CarteParis() {
   return (
+    <Reduit ecran={1181}>
     <div className="dn-carte" data-apparitions="bloc">
       <div className="dn-carte-fond">
         <WorldMap
@@ -49,6 +51,7 @@ export function CarteParis() {
         </dl>
       </div>
     </div>
+    </Reduit>
   );
 }
 
@@ -90,6 +93,7 @@ export function Trajet() {
   const sources = [mails, messages, fichiers];
   const suites = [modele, equipe, base];
   return (
+    <Reduit ecran={960} marges={74}>
     <div className="dn-trajet" ref={boite} data-apparitions="bloc">
       <p className="sr-only">{TRAJET.schema}</p>
       <AnimatedBeam containerRef={boite} fromRef={mails} toRef={agent} />
@@ -118,6 +122,7 @@ export function Trajet() {
         ))}
       </ul>
     </div>
+    </Reduit>
   );
 }
 

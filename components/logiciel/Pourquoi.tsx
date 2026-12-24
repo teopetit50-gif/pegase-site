@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { PauseOuLecture } from "./icones";
 import { POURQUOI } from "./textes";
 import { mouvementReduit, useVisible } from "./useVisible";
+import { Reduit } from "@/components/ui/Reduit";
 
 /* « Une seule base » : dix outils éparpillés sur la mer viennent se ranger
    autour de la fenêtre d'Omega, puis repartent. Places en % de la scène :
@@ -43,6 +44,7 @@ export default function Pourquoi() {
             <h2>{POURQUOI.titre}</h2>
             <p>{POURQUOI.texte}</p>
           </div>
+          <Reduit ecran={689} marges={18}>
           <div className="lg-pourquoi-scene" ref={scene} data-range={range || undefined}>
             <div className="lg-mer" aria-hidden="true">
               <Image src="/offres/mer.webp" alt="" fill sizes="100vw" />
@@ -86,6 +88,7 @@ export default function Pourquoi() {
               })}
             </ul>
           </div>
+          </Reduit>
         </div>
         <div className="lg-pourquoi-pied">
           <button type="button" className="lg-pause" onClick={() => setPause((p) => !p)}>

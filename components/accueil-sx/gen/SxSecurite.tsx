@@ -11,6 +11,7 @@ import SecuriteEngagements from "../SecuriteEngagements";
 import SecuriteJournal from "../SecuriteJournal";
 import SecuriteAcces from "../SecuriteAcces";
 import Link from "next/link";
+import { Reduit } from "@/components/ui/Reduit";
 
 export default function SxSecurite() {
   return (
@@ -36,9 +37,11 @@ export default function SxSecurite() {
         </header>
         <div className={"sec-grid"}>
           <article className={"sec-card"} data-gutter-guide={"bottom"}>
+            <Reduit ecran={408} marges={68}>
             <div className={"ft-stage"} aria-hidden={"true"}>
               <SecuriteEngagements />
             </div>
+            </Reduit>
             <div className={"ft-copy"}>
               <h3>
                 {"Quatre engagements écrits"}
@@ -59,9 +62,11 @@ export default function SxSecurite() {
             </div>
           </article>
           <article className={"sec-card"} data-gutter-guide={"bottom"}>
+            <Reduit ecran={408} marges={68}>
             <div className={"ft-stage"} aria-hidden={"true"}>
               <SecuriteJournal />
             </div>
+            </Reduit>
             <div className={"ft-copy"}>
               <h3>
                 {"Chaque action est tracée"}
@@ -82,9 +87,11 @@ export default function SxSecurite() {
             </div>
           </article>
           <article className={"sec-card"} data-gutter-guide={"bottom"}>
+            <Reduit ecran={408} marges={68}>
             <div className={"ft-stage"} aria-hidden={"true"}>
               <SecuriteAcces />
             </div>
+            </Reduit>
             <div className={"ft-copy"}>
               <h3>
                 {"Des accès contrôlés à chaque niveau"}

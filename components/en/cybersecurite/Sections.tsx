@@ -11,6 +11,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Carte, GrilleCartes, Scene } from "@/components/charte/Cartes";
 import { CONNEXION, CONTRAT, ECRIT, FRAUDE, PROTECTION } from "@/components/en/cybersecurite/textes";
+import { Reduit } from "@/components/ui/Reduit";
 
 function Coche() {
   return (
@@ -209,9 +210,11 @@ export function Protection() {
               texte={e.texte}
               scene={
                 <div aria-hidden="true">
+                  <Reduit ecran={408} marges={68}>
                   <Scene basse className="cy-scene-suite">
                     <Ecran />
                   </Scene>
+                  </Reduit>
                 </div>
               }
             />

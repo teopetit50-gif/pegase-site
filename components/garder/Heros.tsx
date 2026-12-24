@@ -18,6 +18,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CONTACT, HERO } from "./textes";
 import { Conteneur, Fond } from "./ui";
+import { Reduit } from "@/components/ui/Reduit";
 
 export default function Heros() {
   return (
@@ -38,7 +39,8 @@ export default function Heros() {
               </Link>
             </div>
           </div>
-          <div className="ecran-reduit [--ecran:584] relative h-[500px] w-full max-md:h-[600px] lg:h-[600px] lg:pl-8">
+          <Reduit ecran={584}>
+          <div className="relative h-[500px] w-full max-md:h-[600px] lg:h-[600px] lg:pl-8">
             <div className="absolute inset-0 overflow-hidden lg:left-8">
               <Fond />
             </div>
@@ -49,6 +51,7 @@ export default function Heros() {
               </div>
             </div>
           </div>
+          </Reduit>
         </div>
       </Conteneur>
     </section>

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { QUESTION } from "./textes";
 import { mouvementReduit, useVisible } from "./useVisible";
+import { Reduit } from "@/components/ui/Reduit";
 
 /* La carte à deux colonnes : le titre à gauche, un champ de question posé sur
    la mer à droite. La question s'écrit, la réponse arrive dessous, puis la
@@ -37,6 +38,7 @@ export default function Question() {
           </div>
           <div className="lg-question-scene" data-apparitions="non">
             <Image src="/offres/mer.webp" alt="" fill sizes="(max-width: 1023px) 100vw, 60vw" className="lg-question-mer" />
+            <Reduit ecran={529} marges={62}>
             <div className="lg-champ" aria-hidden="true">
               <p>
                 {q.slice(0, lettres)}
@@ -49,9 +51,12 @@ export default function Question() {
                 </svg>
               </span>
             </div>
+            </Reduit>
+            <Reduit ecran={529} marges={62}>
             <p className="lg-reponse" data-visible={fini || undefined} aria-hidden="true">
               {r}
             </p>
+            </Reduit>
             <small>{QUESTION.exemple}</small>
             {/* la même chose, posée une fois pour les lecteurs d'écran */}
             <ul className="sr-only">

@@ -255,7 +255,6 @@
 @media (max-width: 767px) {
   .lg-question-texte { padding: 26px 9px 28px; }
   .lg-question-scene { min-height: 260px; padding: 24px 16px 32px; }
-  .lg-champ, .lg-reponse { zoom: 0.62; }
   .lg-question-scene small { font-size: 10px; }
 }
 
@@ -396,9 +395,9 @@
 @media (max-width: 1023px) { .lg-base { width: 38cqw; } }
 @media (max-width: 767px) {
   .lg-pourquoi-texte p { font-size: 16px; }
-  /* le schéma de la tablette, réduit : `zoom` réduit aussi sa place. Les
-     positions passent en %, sûres sous `zoom` dans tous les navigateurs. */
-  .lg-pourquoi-scene { zoom: 0.54; container-type: normal; }
+  /* le schéma de la tablette, réduit d'un bloc (components/ui/Reduit.tsx),
+     ses positions en % */
+  .lg-pourquoi-scene { container-type: normal; }
   .lg-base { width: 38%; }
   .lg-outils li {
     left: calc(var(--x) * 1%);
@@ -448,9 +447,4 @@
 }
 @media (prefers-reduced-motion: reduce) and (max-width: 767px) {
   .lg-outils li { left: calc(var(--rx) * 1%); top: calc(var(--ry) * 1%); transform: translate(-50%, -50%); }
-}
-@media (max-width: 359px) { .lg-pourquoi-scene { zoom: 0.46; } }
-@media (min-width: 480px) and (max-width: 767px) {
-  .lg-champ, .lg-reponse { zoom: 0.8; }
-  .lg-pourquoi-scene { zoom: 0.76; }
 }

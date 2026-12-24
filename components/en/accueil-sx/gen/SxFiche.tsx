@@ -11,6 +11,7 @@ import { ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import RubanFibre from "@/components/accueil-sx/RubanFibre";
 import SxBarres from "@/components/en/accueil-sx/SxBarres";
+import { Reduit } from "@/components/ui/Reduit";
 
 export default function SxFiche() {
   return (
@@ -44,6 +45,7 @@ export default function SxFiche() {
             </div>
           </div>
         </header>
+        <Reduit ecran={1296} marges={0}>
         <div className={"platform-illustration sb-stage"}>
           <span className={"sb-stage-guide is-top"} data-gutter-guide={"top"} aria-hidden={"true"} />
           <span className={"sb-stage-guide is-bottom"} data-gutter-guide={"top"} aria-hidden={"true"} />
@@ -537,6 +539,7 @@ export default function SxFiche() {
                             </div>
                           </section>
                         </div>
+                        <Reduit facteur={0.72}>
                         <div data-slot={"chart-card"} data-charts={""} className={"relative flex flex-col gap-6 overflow-hidden rounded-3xl bg-surface-white p-5 font-rounded text-fg-loud antialiased w-full sb-earnings"} role={"group"} aria-label={"Invoiced to date"}>
                           <div className={"flex flex-wrap items-center gap-x-6 gap-y-4"}>
                             <div data-slot={"pay-breakdown-chart-figure"} className={"flex min-w-[200px] flex-1 flex-col gap-2.5"}>
@@ -578,8 +581,10 @@ export default function SxFiche() {
                             />
                           </div>
                         </div>
+                        </Reduit>
                       </div>
                       <div className={"sb-record-side"}>
+                        <Reduit facteur={0.72}>
                         <div data-slot={"chart-card"} data-charts={""} className={"relative flex flex-col gap-6 overflow-hidden rounded-3xl bg-surface-white p-5 font-rounded text-fg-loud antialiased w-full sb-spend"} role={"group"} aria-label={"Project expenses"}>
                           <div className={"flex items-center justify-between gap-4"}>
                             <div className={"flex min-w-0 items-center gap-3"}>
@@ -797,6 +802,7 @@ export default function SxFiche() {
                             </div>
                           </div>
                         </div>
+                        </Reduit>
                         <section className={"sb-block"} aria-label={"Activity"}>
                           <div className={"sb-activity-head"}>
                             <h3>
@@ -943,6 +949,7 @@ export default function SxFiche() {
             </div>
           </div>
         </div>
+        </Reduit>
         <ul className={"sb-benefits"} data-gutter-guide={"top"}>
           <li data-gutter-guide={"top"}>
             <span className={"sb-benefit-icon"} aria-hidden={"true"}>

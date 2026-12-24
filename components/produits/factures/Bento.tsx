@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatedPath } from "@/components/produits/factures/ui/animated-path";
+import { Reduit } from "@/components/ui/Reduit";
 
 /* ══════════════════════════════════════════════════════════════════════
    La grille de `#fonctionnement`, relevée sur l'IMPLÉMENTATION de la
@@ -102,11 +103,13 @@ function Article({
 /* Le double emboîtement de la référence : cadre masqué, puis fenêtre. */
 function Fenetre({ children }: { children: React.ReactNode }) {
   return (
-    <div className="ecran-reduit [--ecran:542] [--marges:98] relative w-full overflow-hidden rounded-[14px] border border-[#171717]/[0.12] p-[5px] [-webkit-mask-image:linear-gradient(to_bottom,#000_0%,#000_76%,transparent_100%)] [mask-image:linear-gradient(to_bottom,#000_0%,#000_76%,transparent_100%)]">
+    <Reduit ecran={542} marges={98}>
+    <div className="relative w-full overflow-hidden rounded-[14px] border border-[#171717]/[0.12] p-[5px] [-webkit-mask-image:linear-gradient(to_bottom,#000_0%,#000_76%,transparent_100%)] [mask-image:linear-gradient(to_bottom,#000_0%,#000_76%,transparent_100%)]">
       <div className="mx-auto w-full max-w-[620px] overflow-hidden rounded-[8px] border border-[#171717]/[0.12] bg-[linear-gradient(145deg,#ffffff,#efeef0)] font-sans">
         {children}
       </div>
     </div>
+    </Reduit>
   );
 }
 

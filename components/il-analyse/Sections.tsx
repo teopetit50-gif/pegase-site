@@ -29,6 +29,7 @@ import { useEffect, useId, useRef, useState, type ComponentType } from "react";
 import { Copy, Hourglass, TrendingDown, UserMinus, type LucideProps } from "lucide-react";
 import { Bulle } from "./Ecrans";
 import { ANALYSE, CONNAIT, CONSEIL, MAIN, MATIN, PROPOSE, TRAVAIL } from "./textes";
+import { Reduit } from "@/components/ui/Reduit";
 
 function Coche() {
   return (
@@ -123,6 +124,7 @@ function Tache({ index }: { index: number }) {
     <section className="ia-tache">
       <h3>{c.titre}</h3>
       <p>{c.texte}</p>
+      <Reduit ecran={525} marges={82}>
       <div className="ia-tache-ecran">
         <div>
           <p className="ia-tache-nom">{c.ecran.titre}</p>
@@ -142,6 +144,7 @@ function Tache({ index }: { index: number }) {
           </ul>
         </div>
       </div>
+      </Reduit>
       {c.href && (
         <Link className="ch-lien" href={c.href}>
           {TRAVAIL.lien}
@@ -258,6 +261,7 @@ export function Signaux() {
               </span>
               <h3>{c.titre}</h3>
               <p>{c.texte}</p>
+              <Reduit ecran={i === 1 || i === 2 ? 430 : 630} marges={106}>
               <div className="ia-signal-vue">
                 <Trace />
                 <p className="ia-signal-legende" aria-hidden="true">
@@ -268,6 +272,7 @@ export function Signaux() {
                   ))}
                 </p>
               </div>
+              </Reduit>
             </li>
           );
         })}

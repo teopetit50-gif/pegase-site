@@ -19,6 +19,7 @@ import { CalendarDays, DatabaseBackup, GraduationCap, Landmark, MoveDown, MoveUp
 import { Glyphe } from "./marque";
 import { AMORCES, CONTACT, REMPLACER } from "./textes";
 import { Amorce, Chapo, Conteneur, Fond, Halo, SECTION, Titre, Trait } from "./ui";
+import { Reduit } from "@/components/ui/Reduit";
 
 const POINT = REMPLACER.point;
 /* factures, banque, stocks, planning : ce que le point du matin réunit */
@@ -30,8 +31,9 @@ export default function Remplacer() {
     <section id="vous-remplacez" data-monde="clair" className={SECTION} aria-labelledby="vous-remplacez-titre">
       <Conteneur>
         <div className="grid grid-cols-12 gap-8 lg:gap-12">
+          <Reduit className="order-last col-span-12" ecran={764}>
           <div
-            className="ecran-reduit [--ecran:764] @container relative order-last col-span-12 min-h-0 max-md:h-[744px] select-none overflow-hidden rounded-md bg-[#f4f4f5] md:order-none md:col-span-7 md:aspect-auto md:h-full md:min-h-[520px] lg:min-h-[600px]"
+            className="@container relative order-last col-span-12 min-h-0 max-md:h-[744px] select-none overflow-hidden rounded-md bg-[#f4f4f5] md:order-none md:col-span-7 md:aspect-auto md:h-full md:min-h-[520px] lg:min-h-[600px]"
             aria-hidden="true"
           >
             <Fond />
@@ -85,6 +87,7 @@ export default function Remplacer() {
               </div>
             </div>
           </div>
+          </Reduit>
           <div className="col-span-12 flex flex-col justify-center gap-10 md:col-span-5 md:gap-12">
             <header className="flex flex-col gap-4">
               <Amorce>{AMORCES.remplacer}</Amorce>

@@ -160,14 +160,18 @@
 }
 
 /* un seul dessin visible : les six panneaux partagent la même case */
-.charte .tf-dessin > * { opacity: 0; transition: opacity 0.16s cubic-bezier(0.22, 1, 0.36, 1); }
-.charte .tf-dessin[data-on="true"] > * { opacity: 1; transition-duration: 0.3s; transition-delay: 80ms; }
+.charte .tf-dessin > .reduit > div > * { opacity: 0; transition: opacity 0.16s cubic-bezier(0.22, 1, 0.36, 1); }
+.charte .tf-dessin[data-on="true"] > .reduit > div > * { opacity: 1; transition-duration: 0.3s; transition-delay: 80ms; }
 
+@media (max-width: 767px) {
+  .charte .tf-dessin > .reduit { --k: 1; }
+  .charte .tf-dessin > .reduit > div { display: grid; place-items: center; }
+}
 /* la frise tient dans l'écran d'un téléphone court */
 @media (max-width: 767px) and (max-height: 760px) {
   .charte .tf-parcours .ch-titre { font-size: 24px; }
   .charte .tf-dessin { padding: 10px; }
-  .charte .tf-dessin > * { zoom: 0.76; }
+  .charte .tf-dessin > .reduit { --k: 0.76; }
   .charte .tf-recu > span { display: none; }
 }
 

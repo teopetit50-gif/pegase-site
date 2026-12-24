@@ -3,6 +3,7 @@
 import { Database } from "lucide-react";
 import { CarteComparaison, Comparison2 } from "@/components/ui/comparison-2";
 import { HEBERGEMENT } from "@/components/en/donnees/textes";
+import { Reduit } from "@/components/ui/Reduit";
 
 /* 04 : les deux hébergements. Le dessin en tête de carte dit la seule chose
    qui change : de quel côté du mur se trouve la base. */
@@ -19,6 +20,7 @@ function Base() {
 function Lieu({ cle }: { cle: "paris" | "local" }) {
   const d = HEBERGEMENT.dessin;
   return (
+    <Reduit ecran={556} marges={74}>
     <div className={`dn-lieu dn-lieu--${cle}`} aria-hidden="true">
       <div>
         <span>{d.bureaux}</span>
@@ -31,6 +33,7 @@ function Lieu({ cle }: { cle: "paris" | "local" }) {
         {cle === "paris" ? <Base /> : <span className="dn-lieu-rien">{d.rien}</span>}
       </div>
     </div>
+    </Reduit>
   );
 }
 

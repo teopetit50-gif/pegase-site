@@ -15,6 +15,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import "./schema.css";
+import { Reduit } from "@/components/ui/Reduit";
 
 /* ══════════════════════════════════════════════════════════════════════
    Le schéma « Aujourd'hui / Avec Omega » (12/12/2026)
@@ -242,6 +243,7 @@ export default function Schema({ vues, nom }: { vues: VueSchema[]; nom: string }
           >
             <figure className="sch-fig">
               <p className="sch-phrase">{vue.phrase}</p>
+              <Reduit ecran={960}>
               <div className="sch-toile">
                 <div className="sch-flux" role="img" aria-label={vue.description}>
                   {vue.source && <Carte noeud={vue.source} classe="sch-source" />}
@@ -259,6 +261,7 @@ export default function Schema({ vues, nom }: { vues: VueSchema[]; nom: string }
                   </div>
                 </div>
               </div>
+              </Reduit>
               <figcaption className="sch-note">{vue.note}</figcaption>
             </figure>
           </div>

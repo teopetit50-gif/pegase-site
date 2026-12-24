@@ -47,11 +47,11 @@
     font-size: 19px;
     line-height: 1.42;
   }
-  .p-mesure .text-base:not(.ecran-reduit, .ecran-reduit *) {
+  .p-mesure .text-base:not(.reduit *) {
     font-size: 15px;
     line-height: 1.5;
   }
-  .p-mesure .text-lg:not(.ecran-reduit, .ecran-reduit *) {
+  .p-mesure .text-lg:not(.reduit *) {
     font-size: 16.5px;
     line-height: 1.45;
   }
@@ -65,36 +65,36 @@
     padding-top: 44px;
     padding-bottom: 44px;
   }
-  .p-mesure .py-24:not(.ecran-reduit, .ecran-reduit *) {
+  .p-mesure .py-24:not(.reduit *) {
     padding-top: 48px;
     padding-bottom: 48px;
   }
-  .p-mesure .pt-24:not(.ecran-reduit, .ecran-reduit *) {
+  .p-mesure .pt-24:not(.reduit *) {
     padding-top: 48px;
   }
-  .p-mesure .py-16:not(section):not(.ecran-reduit, .ecran-reduit *) {
+  .p-mesure .py-16:not(section):not(.reduit *) {
     padding-top: 44px;
     padding-bottom: 44px;
   }
-  .p-mesure .pt-16:not(.ecran-reduit, .ecran-reduit *) {
+  .p-mesure .pt-16:not(.reduit *) {
     padding-top: 40px;
   }
-  .p-mesure .mt-16:not(.ecran-reduit, .ecran-reduit *) {
+  .p-mesure .mt-16:not(.reduit *) {
     margin-top: 40px;
   }
-  .p-mesure .mt-12:not(.ecran-reduit, .ecran-reduit *) {
+  .p-mesure .mt-12:not(.reduit *) {
     margin-top: 32px;
   }
 
   /* ── Blocs ──────────────────────────────────────────────────────── */
   /* La grille de mots sous le héros : dix cases de 62 px sur cinq rangées. */
-  .p-mesure .py-7:not(.ecran-reduit, .ecran-reduit *) {
+  .p-mesure .py-7:not(.reduit *) {
     padding-top: 15px;
     padding-bottom: 15px;
   }
   /* Les chiffres : `pb-72` réserve 288 px à la courbe peinte en fond du
      bloc (svg `absolute inset-0`) ; elle se resserre, rien d'autre. */
-  .p-mesure .pb-72:not(.ecran-reduit, .ecran-reduit *) {
+  .p-mesure .pb-72:not(.reduit *) {
     padding-bottom: 150px;
   }
   /* Règle du modèle pour son ancien comparatif des formules (`md:hidden`).
@@ -109,5 +109,5 @@
   /* 24/12 (Teo : « exactement les mêmes, juste ils sont réduits ») : la pile
      de fiches du héros et les visuels de la méthode se composent à leur
      largeur d'ordinateur, fiches latérales et colonne de droite comprises,
-     et `ecran-reduit` les réduit (app/telephone.css, section 9). */
+     et `Reduit` les réduit (app/telephone.css, section 9). */
 }

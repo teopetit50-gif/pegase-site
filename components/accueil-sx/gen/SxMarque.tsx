@@ -10,6 +10,7 @@
    Régénérer ce bloc avec convertir.py ferait revenir les deux cartes. */
 import type { CSSProperties } from "react";
 import InkOrbitFeatures from "@/components/ui/ink-orbit-features";
+import { Reduit } from "@/components/ui/Reduit";
 
 export default function SxMarque() {
   return (
@@ -35,6 +36,7 @@ export default function SxMarque() {
         </header>
         <div className={"wl-grid"} style={{ "--wl-brand": "#0f766e", "--wl-radius": "12px" } as CSSProperties}>
           <article className={"wl-card is-kit"} data-gutter-guide={"bottom"}>
+            <Reduit ecran={1272}>
             <div className={"ft-stage"}>
               <div className={"wl-kit"}>
                 <div className={"wl-kit-head"}>
@@ -440,6 +442,7 @@ export default function SxMarque() {
                 </div>
               </div>
             </div>
+            </Reduit>
             <div className={"ft-copy"}>
               <h3>
                 {"Réglez votre marque une fois."}

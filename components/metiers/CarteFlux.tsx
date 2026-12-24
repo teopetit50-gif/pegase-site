@@ -16,6 +16,7 @@ import {
   Users,
   HardHat,
 } from "lucide-react";
+import { Reduit } from "@/components/ui/Reduit";
 
 const ICONES = {
   reserves: ClipboardCheck,
@@ -40,7 +41,7 @@ export type CleIcone = keyof typeof ICONES;
    plus que 155 à 230 px : la note passe sous le nom, qui peut prendre deux
    lignes, au lieu d'être coupé (« PC Pôle enfance » devenait « P… »).
    Au téléphone, le schéma est celui de l'ordinateur, réduit d'un bloc
-   (`ecran-reduit`, app/telephone.css). */
+   (components/ui/Reduit.tsx). */
 export default function CarteFlux({
   titre,
   texte,
@@ -61,7 +62,8 @@ export default function CarteFlux({
   }, [items.length]);
   return (
     <div className="m21-carte flex h-[380px] flex-col gap-6 max-md:h-auto overflow-hidden rounded-xl bg-white p-4 text-sm">
-      <div aria-hidden="true" className="ecran-reduit [--ecran:608] [--marges:100] relative flex min-h-0 flex-1 items-center justify-center overflow-hidden max-md:h-[266px] max-md:flex-none">
+      <Reduit ecran={608} marges={100}>
+      <div aria-hidden="true" className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden max-md:h-[266px] max-md:flex-none">
         <div className="relative h-[210px] w-full max-w-[480px]">
           <svg viewBox="0 0 352 210" preserveAspectRatio="none" className="absolute inset-0 size-full" fill="none">
             {[
@@ -106,6 +108,7 @@ export default function CarteFlux({
           </div>
         </div>
       </div>
+      </Reduit>
       <div className="flex shrink-0 flex-col gap-2">
         <h3 className="text-lg font-semibold tracking-[-0.01em] text-[#121212]">{titre}</h3>
         <p className="text-sm leading-relaxed text-[#84877f]">{texte}</p>

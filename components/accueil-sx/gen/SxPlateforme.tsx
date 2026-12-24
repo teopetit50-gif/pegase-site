@@ -5,6 +5,7 @@
 /* eslint-disable @next/next/no-img-element */
 import type { CSSProperties } from "react";
 import RubanFibre from "../RubanFibre";
+import { Reduit } from "@/components/ui/Reduit";
 
 export default function SxPlateforme() {
   return (
@@ -58,6 +59,7 @@ export default function SxPlateforme() {
                   {"."}
                 </p>
               </div>
+              <Reduit ecran={971} marges={0}>
               <div className={"platform-illustration"} data-gutter-guide={"top"}>
                 <div className={"platform-glass"}>
                   <div className={"platform-app platform-payroll"}>
@@ -623,6 +625,7 @@ export default function SxPlateforme() {
                   </div>
                 </div>
               </div>
+              </Reduit>
             </article>
             <span id={"platform-onboarding"} className={"platform-scroll-anchor"} />
             <article data-platform-panel={"true"} data-gutter-guide={"bottom"} className={"platform-panel"} style={{ "zIndex": "2" } as CSSProperties}>
@@ -635,6 +638,7 @@ export default function SxPlateforme() {
                   {". Les agents les lisent, les rapprochent de la commande et préparent l'écriture."}
                 </p>
               </div>
+              <Reduit ecran={971} marges={0}>
               <div className={"platform-illustration"} data-gutter-guide={"top"}>
                 <div className={"platform-glass"}>
                   <div className={"platform-onboarding"}>
@@ -905,6 +909,7 @@ export default function SxPlateforme() {
                   </div>
                 </div>
               </div>
+              </Reduit>
             </article>
             <span id={"platform-time-off"} className={"platform-scroll-anchor"} />
             <article data-platform-panel={"true"} data-gutter-guide={"bottom"} className={"platform-panel"} style={{ "zIndex": "3" } as CSSProperties}>
@@ -917,6 +922,7 @@ export default function SxPlateforme() {
                   {"."}
                 </p>
               </div>
+              <Reduit ecran={971} marges={0}>
               <div className={"platform-illustration"} data-gutter-guide={"top"}>
                 <div className={"platform-glass"}>
                   <div className={"platform-app"}>
@@ -1179,6 +1185,7 @@ export default function SxPlateforme() {
                   </div>
                 </div>
               </div>
+              </Reduit>
             </article>
             <span id={"platform-compliance"} className={"platform-scroll-anchor"} />
             <article data-platform-panel={"true"} data-gutter-guide={"bottom"} className={"platform-panel"} style={{ "zIndex": "4" } as CSSProperties}>
@@ -1191,6 +1198,7 @@ export default function SxPlateforme() {
                   {"."}
                 </p>
               </div>
+              <Reduit ecran={971} marges={0}>
               <div className={"platform-illustration"} data-gutter-guide={"top"}>
                 <div className={"platform-glass"}>
                   <div className={"platform-app"}>
@@ -1583,6 +1591,7 @@ export default function SxPlateforme() {
                   </div>
                 </div>
               </div>
+              </Reduit>
             </article>
             <span id={"platform-insights"} className={"platform-scroll-anchor"} />
             <article data-platform-panel={"true"} data-gutter-guide={"bottom"} className={"platform-panel"} style={{ "zIndex": "5" } as CSSProperties}>
@@ -1595,6 +1604,7 @@ export default function SxPlateforme() {
                   {" sur lesquels elle repose."}
                 </p>
               </div>
+              <Reduit ecran={971} marges={0}>
               <div className={"platform-illustration"} data-gutter-guide={"top"}>
                 <div className={"platform-insights"}>
                   <div className={"platform-question"}>
@@ -2085,6 +2095,7 @@ export default function SxPlateforme() {
                   </div>
                 </div>
               </div>
+              </Reduit>
             </article>
           </div>
         </div>

@@ -34,7 +34,7 @@ import { CANAUX } from "@/lib/produits/accueil";
 
    Au téléphone, la même disposition : deux tuiles de part et d'autre du
    titre, deux de part et d'autre du bouton, les filets derrière. Les tuiles
-   se réduisent (`ecran-reduit`), le texte garde sa taille ; le titre et le
+   se réduisent (`reduit-pose`), le texte garde sa taille ; le titre et le
    chapô se resserrent pour leur laisser la place. */
 const POSITIONS = [
   "max-md:left-3 max-sm:top-21 sm:max-md:top-24 xl:left-10 xl:top-39",
@@ -112,7 +112,9 @@ export function Canaux() {
           const Icone = ICONES[t.icone as keyof typeof ICONES];
           return (
             <div key={t.nom} className={`absolute ${POSITIONS[i]} md:max-xl:hidden z-10`}>
-              <div className="ecran-reduit [--ecran:640] max-[349px]:[--ecran:800] min-[480px]:[--ecran:900]">
+              <div
+                className={`reduit-pose ${i % 2 ? "origin-top-right" : "origin-top-left"} [--ecran:640] max-[349px]:[--ecran:800] min-[480px]:[--ecran:900]`}
+              >
                 <Tuile nom={t.court} icone={<Icone className="size-7" />} />
               </div>
             </div>
