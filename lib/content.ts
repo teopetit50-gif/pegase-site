@@ -245,6 +245,9 @@ export type Post = {
   cat: string;
   title: string;
   excerpt: string;
+  /** le résumé pour Google, Bing et les partages : 160 caractères au plus
+      (23/12/2026, relevé de Bing). `excerpt` reste le texte affiché. */
+  resume: string;
   /* photo de la cover composée (/blog) — bibliothèque public/photos,
      crédits dans CREDITS.txt */
   cover: string;
@@ -272,6 +275,8 @@ export const POSTS: Post[] = [
     title: "Facturation électronique\u00a0: ce qui change au 1ᵉʳ septembre 2026",
     excerpt:
       "Toutes les entreprises devront recevoir des factures électroniques. Ce que la loi impose, le calendrier réel, et pourquoi attendre décembre coûtera plus cher que s'y mettre maintenant.",
+    resume:
+      "Facture électronique\u00a0: ce que la loi impose aux entreprises, le calendrier réel et ce qu'il faut préparer pour recevoir puis envoyer vos factures.",
     body: [
       {
         p: "La réforme de la facturation électronique n'est plus un horizon lointain\u00a0: au 1ᵉʳ septembre 2026, toutes les entreprises établies en France, quelle que soit leur taille, doivent être en mesure de recevoir des factures électroniques au format structuré. Les grandes entreprises et les ETI devront également en émettre à cette date\u00a0; les PME, TPE et micro-entreprises suivront pour l'émission au 1ᵉʳ septembre 2027.",
@@ -308,6 +313,8 @@ export const POSTS: Post[] = [
     title: "Vos anciens clients sont votre meilleure publicité",
     excerpt:
       "Un client satisfait reviendra, chez vous ou chez un concurrent. Comment une PME fait revenir ses clients au bon moment, sans embaucher personne pour les rappeler.",
+    resume:
+      "Un client satisfait reviendra, chez vous ou chez un concurrent. Comment une PME fait revenir ses clients au bon moment, sans embaucher.",
     body: [
       {
         p: "Une PME n'a pas un problème de clients\u00a0: elle en voit passer toute l'année. Son problème, c'est ce qui se passe après la dernière facture. Le dossier se ferme, et plus personne n'y pense, jusqu'à ce que le client revienne de lui-même, dans un an, plus tard ou jamais. Pourtant la date de son prochain besoin est souvent écrite d'avance\u00a0: un entretien se refait à l'année, un contrat arrive à échéance, un stock s'épuise au même rythme. Ce besoin-là, quelqu'un y répondra. La seule question est de savoir qui.",
@@ -344,6 +351,8 @@ export const POSTS: Post[] = [
     title: "Les devis qu'on ne relance jamais",
     excerpt:
       "Des heures à chiffrer, puis plus rien\u00a0: le devis part et le suivi s'arrête, parce que le travail du jour passe d'abord. Ce qu'une relance organisée change pour une PME, sans y passer ses soirées.",
+    resume:
+      "Le devis part, puis le suivi s'arrête parce que le travail du jour passe d'abord. Ce qu'une relance organisée change pour une PME.",
     body: [
       {
         p: "Un devis coûte cher à produire\u00a0: comprendre le besoin, chiffrer, vérifier les prix fournisseurs, mettre en page, souvent une heure ou deux par proposition. Et puis il part, et il ne se passe plus rien. Le travail du jour prend le dessus, la relance se fait « quand on y pense », c'est-à-dire tard, ou jamais. Le client, lui, a souvent demandé plusieurs devis\u00a0: il signe fréquemment avec l'entreprise qui a rappelé la première, pas avec la moins chère.",
@@ -380,6 +389,8 @@ export const POSTS: Post[] = [
     title: "Le premier qui répond décroche le client",
     excerpt:
       "Les demandes arrivent par le site, WhatsApp, le mail et le téléphone, pendant que les journées se passent ailleurs. Comment une PME répond à chaque demande écrite sans embaucher, et ce qu'on mesure avant d'installer quoi que ce soit.",
+    resume:
+      "Les demandes arrivent par le site, WhatsApp, le mail et le téléphone. Comment une PME répond à chaque demande écrite sans embaucher.",
     body: [
       {
         p: "Un client qui cherche ne contacte jamais une seule entreprise\u00a0: il écrit à toutes celles qui semblent répondre à son besoin, souvent le soir même de sa recherche. Et il juge d'abord une chose\u00a0: la vitesse et la tenue de la première réponse. L'entreprise qui répond en premier prend l'avantage, et c'est rarement une question de compétence, presque toujours une question de disponibilité.",
@@ -420,6 +431,8 @@ export const POSTS: Post[] = [
     title: "Chèque TIC\u00a0: ce que la Région peut financer",
     excerpt:
       "Le dispositif de la Région Guadeloupe peut financer une partie d'un projet d'automatisation, pour les entreprises éligibles qui y sont immatriculées. Nous détaillons qui peut en bénéficier, les dépenses couvertes et la façon dont nous montons le dossier avec vous.",
+    resume:
+      "Chèque TIC\u00a0: qui peut en bénéficier en Guadeloupe, quelles dépenses la Région peut financer et comment nous montons le dossier avec vous.",
     body: [
       {
         p: "La Région Guadeloupe soutient la transformation numérique des entreprises à travers le dispositif Chèque TIC\u00a0: une subvention qui prend en charge une partie du coût d'un projet numérique, selon la nature des dépenses. La part financée et le plafond sont fixés par la Région, qui décide de chaque dossier\u00a0; nous vérifions votre éligibilité avec vous pendant l'appel. Un projet d'automatisation Omega.AI (installation d'un agent, raccordement aux outils, formation) peut relever de ce dispositif.",
@@ -452,6 +465,8 @@ export const POSTS: Post[] = [
     title: "RGPD : où sont hébergées vos données chez Omega.AI",
     excerpt:
       "Un espace dédié par client\u00a0: chiffré, hébergé à Paris, en France, jamais mélangé, jamais revendu, effaçable sur demande. Ce que cela change pour une entreprise responsable de son fichier clients.",
+    resume:
+      "Un espace par client, chiffré, hébergé à Paris, jamais mélangé ni revendu, effaçable sur demande. Ce que cela change pour votre entreprise.",
     body: [
       {
         p: "Automatiser son entreprise, c'est confier à des machines l'accès à ce qu'elle a de plus sensible\u00a0: le fichier clients, les factures, les échanges commerciaux. La question de savoir où ces données transitent et qui peut y accéder n'est pas un détail technique\u00a0: c'est une obligation légale et un choix stratégique.",
@@ -485,6 +500,8 @@ export const POSTS: Post[] = [
     title: "Le vrai coût d'attendre un paiement",
     excerpt:
       "Les retards de paiement immobilisent une part de votre trésorerie chez vos clients. Combien votre entreprise laisse dormir, et comment une relance systématique le récupère.",
+    resume:
+      "Les retards de paiement bloquent votre trésorerie chez vos clients. Combien votre entreprise laisse dormir, et comment le récupérer.",
     body: [
       {
         p: "Le retard de paiement est un mal structurel\u00a0: un délai contractuel à trente jours qui se règle à soixante, une facture échue que personne ne rappelle, un devis resté sans réponse. Derrière le constat général, une réalité par entreprise\u00a0: des dizaines de milliers d'euros de travail déjà livré, déjà facturé, et toujours pas payé.",

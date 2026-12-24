@@ -70,7 +70,7 @@ export type Role = { id: string; nom: string; texte: string; gestes: Geste[] };
 
 export const META = {
   description:
-    "We install Omega, then each person gets the videos for their job and practises on your real files. Nothing reaches your customers until your team is ready.",
+    "Each person gets the videos for their job and practises on your real files. Nothing reaches your customers until your team is ready.",
 };
 
 export const HEROS = {
