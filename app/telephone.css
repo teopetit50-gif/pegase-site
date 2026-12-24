@@ -509,6 +509,8 @@
   .sx :is(.platform-status, .platform-leave-bar, .platform-question-meta span) { font-size: 11px !important; }
   .sx :is(.platform-requester-avatar, .platform-requester-avatar span, .platform-date small, .ft-pdf) { font-size: 10px !important; letter-spacing: 0 !important; }
   .sx .wl-app-tabs span { font-size: 10.5px !important; }
+  /* le graphique de la fiche client est réduit à 72 % : 14,5 px s'y lisent 10,4 */
+  .sx .sb-record-main .pointer-events-none.absolute > [class*="typo-label-01"] { font-size: 14.5px !important; line-height: 1.25 !important; }
   .sx .ib-diagram text { font-size: 10.5px; }
   .sx :is(.ib-wide .ib-diagram text, .ts-wordmark small) { display: none; }
 
