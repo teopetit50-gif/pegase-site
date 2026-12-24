@@ -56,7 +56,7 @@ export function Heros() {
           aria-hidden="true"
         />
         <div className="ge-pointille absolute inset-0 opacity-40" aria-hidden="true" />
-        <div className="relative overflow-hidden rounded-t-[18px] border border-b-0 border-stone-200">
+        <div className="relative overflow-hidden rounded-t-[7px] border md:rounded-t-[18px] border-b-0 border-stone-200">
           <TableauDeBord />
         </div>
       </div>

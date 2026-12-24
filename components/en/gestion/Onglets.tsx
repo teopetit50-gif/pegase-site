@@ -142,7 +142,7 @@ export default function Onglets({ titre, onglets }: { titre: ReactNode; onglets:
                   </div>
                 </div>
                 <div className="relative min-w-0 grow self-center px-4 pb-6 sm:px-6 lg:max-w-[44.5rem] lg:basis-[44.5rem] lg:px-0 lg:pb-0">
-                  <div className="relative w-full overflow-hidden rounded-[10px]">{o.visuel}</div>
+                  <div className="ge-vue-onglet relative w-full overflow-hidden rounded-[10px]">{o.visuel}</div>
                 </div>
               </div>
             ))}
