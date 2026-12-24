@@ -11,6 +11,7 @@ import { Extrait } from "./videos/extrait/Extrait";
 import { Film, IMAGES } from "./videos/film/Film";
 import { Endroit, IMAGES as IMAGES_ENDROIT } from "./videos/endroit/Endroit";
 import { Garder, IMAGES as IMAGES_GARDER } from "./videos/garder/Garder";
+import { GarderV } from "./videos/garder-v/GarderV";
 import { IMAGES as IMAGES_TRAVAIL, Travail } from "./videos/travail/Travail";
 import { IMAGES as IMAGES_SUITE, Suite } from "./videos/suite/Suite";
 import { DemoCartes, DUREE_CARTES } from "./videos/DemoCartes";
@@ -24,6 +25,7 @@ export const Root: React.FC = () => (<><Composition id="Demo" component={Demo} w
   <Composition id="Film" component={Film} width={1920} height={1080} fps={FPS} durationInFrames={IMAGES * (FPS / 30)} />
   <Composition id="Travail" component={Travail} width={1920} height={1080} fps={FPS} durationInFrames={IMAGES_TRAVAIL * (FPS / 30)} />
   <Composition id="Garder" component={Garder} width={1920} height={1080} fps={FPS} durationInFrames={IMAGES_GARDER * (FPS / 30)} />
+  <Composition id="GarderV" component={GarderV} width={1080} height={1920} fps={FPS} durationInFrames={IMAGES_GARDER * (FPS / 30)} />
   <Composition id="Endroit" component={Endroit} width={1920} height={1080} fps={FPS} durationInFrames={IMAGES_ENDROIT * (FPS / 30)} />
   <Composition id="Suite" component={Suite} width={1920} height={1080} fps={FPS} durationInFrames={IMAGES_SUITE * (FPS / 30)} />
   <Composition id="Etalon" component={Etalon} width={1920} height={1080} fps={FPS} durationInFrames={DUREE_ETALON * (FPS / 30)} />

@@ -1,3 +1,4 @@
+import { Decor } from "../../kit/Decor";
 import React from "react";
 import { AbsoluteFill, Img, staticFile } from "remotion";
 import { Fenetre, Vue } from "../../kit/omega";
@@ -212,7 +213,7 @@ const Dessus: React.FC = () => <Curseurs t={useI()} />;
 /** La scène entière, vue d'un peu plus loin. */
 const Loin: React.FC<{ a: number; children: React.ReactNode }> = ({ a, children }) => { const t = useI(), k = 1.5 * LOIN; return t < 0 || t >= a ? null : <div style={{ position: "absolute", left: 960 - 640 * k, top: 540 - 360 * k, width: 1280, height: 720, transformOrigin: "0 0", transform: `scale(${k}) rotate(0.02deg)`, fontFamily: GEIST, color: ENCRE, textRendering: "geometricPrecision" }}>{children}</div>; };
 
-export const Garder: React.FC = () => <Clair.Provider value={true}><Depart.Provider value={-RETARD}><AbsoluteFill style={{ background: "#fff" }}>
+export const Garder: React.FC = () => <Clair.Provider value={true}><Depart.Provider value={-RETARD}><AbsoluteFill><Decor />
   <Loin a={F.logo}><Scene /></Loin>
   <Horloge i={(t) => (t < F.appel ? t - F.logo + 1396 : 1490 + Math.min(44, t - F.appel))}><Promesse loin={LOIN} lignes={[[["Remplacez", 1416.6], ["votre", 1421.4], ["logiciel,", 1425]], [["ou", 1432], ["gardez-le.", 1435]]]} /><Appel loin={LOIN} /></Horloge>
   <Loin a={F.fin + 1}><Dessus /></Loin>

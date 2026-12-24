@@ -132,6 +132,52 @@ const FAIT = {
     await p.evaluate((b) => document.querySelectorAll(b).forEach((e) => { Object.assign(e.style, { left: "4px", width: "52px", padding: "2px 0", display: "flex", justifyContent: "center" }); }), D("badge"));
     await isole(p, s); await prend(p, "mois", s);
   },
+  /** Film 2 en hauteur : la vraie version téléphone des deux mêmes fenêtres. La page est ouverte dans 550 points de large (site du 21/12/2026, 829b22d : depuis le 24/12, le téléphone montre l'écran d'ordinateur réduit).
+      node ecrans.cjs http://localhost:3977 ../kit/public/ecrans/garder-v garderV garderVGros groupeV */
+  async garderVGros(nav) { await this.garderV(nav, true); },
+  async garderV(nav, gros) {
+    const p = await ouvre(nav, gros ? 9 : 5, 550), A = ".platform-onboarding"; await isole(p, A);
+    await p.addStyleTag({ content: `.platform-onboarding>.platform-app{-webkit-mask-image:none!important;mask-image:none!important} .sx-onboarding-checklist .group div.shrink-0{height:26px} [data-parti]{display:none!important}
+      .sx-onboarding-checklist .mb-4{flex-direction:row!important;align-items:center!important;margin-bottom:10px!important} .sx-onboarding-checklist .mb-4>div{margin-top:0!important}
+      .platform-onboarding .platform-passport{position:relative!important;inset:auto!important;transform:none!important;width:auto!important;margin:0!important;box-shadow:none!important;border:0!important;padding:0!important;display:flex!important} .platform-onboarding .platform-passport[data-parti]{display:none!important}
+      .platform-passport .platform-passport-content,.platform-passport .platform-passport-details{width:100%!important;max-width:none!important} .onboarding-verification-panel p{max-width:252px!important}
+      .platform-passport .platform-passport-details{padding-left:22px!important;padding-right:22px!important;box-sizing:border-box!important} .platform-passport .platform-agent-label{padding-left:0!important;margin-left:-2px!important}` });
+    await p.evaluate((e) => {
+      const N = document.querySelector(".sx-onboarding-checklist"), G = [...N.querySelectorAll(".group")], O = document.querySelector(".platform-passport"), c = (g) => g.querySelector("span[aria-hidden]"), liste = G[0].parentElement;
+      liste.before(O); O.querySelector("button").remove(); const dl = O.querySelectorAll("dl>div"), der = dl[dl.length - 1]; der.querySelector("dt").textContent = "Montant TTC"; der.querySelector("dd").textContent = `1${e}284,00${e}€`;
+      const fermee = G[4].cloneNode(true); fermee.querySelector("h4").textContent = "Contrôler le fournisseur"; G[2].before(fermee); const vide = [c(G[3]).className, c(G[3]).innerHTML], plein = [c(G[0]).className, c(G[0]).innerHTML];
+      const titre = [...N.querySelector("h3").childNodes].find((n) => n.nodeType === 3), sous = O.querySelector("p"), dit = sous.textContent, r = N.querySelectorAll("svg.-rotate-90 circle"), arc = r[r.length - 1], bord = G[3].className;
+      window.__etat = (n, { ouverte, extrait, lu, fini, nom }) => {
+        titre.textContent = nom; G.forEach((g, k) => { const [cl, h] = k < n ? plein : vide; c(g).className = cl; c(g).innerHTML = h; });
+        N.querySelectorAll(".text-muted-foreground span.font-medium")[0].textContent = String(n); arc.style.strokeDashoffset = String(100 * (1 - n / 6)); arc.style.opacity = n ? "" : "0";
+        fermee.toggleAttribute("data-parti", !!ouverte); G[2].toggleAttribute("data-parti", !ouverte); G[3].className = ouverte ? bord : fermee.className; O.toggleAttribute("data-parti", !extrait); liste.toggleAttribute("data-parti", !!extrait); sous.textContent = lu ? "Lu dans la pièce jointe du courriel." : dit;
+        if (fini) for (const b of [...document.querySelectorAll(".platform-onboarding button")].filter((x) => x.textContent.trim() === "Confirmer le contrôle")) { b.style.width = b.getBoundingClientRect().width + "px"; b.lastChild.textContent = "Contrôle confirmé"; }
+      };
+    }, "\u00a0");
+    const D = "Facture Papeteries Dumas", etat = (n, o) => p.evaluate(([a, b]) => window.__etat(a, b), [n, o]), place = async (n, q, k = 0) => { boites[n] = await p.evaluate(([c, s, i]) => { const f = document.querySelector(c).getBoundingClientRect(), a = [...document.querySelectorAll(s)].filter((x) => x.getBoundingClientRect().width)[i].getBoundingClientRect(); return { x: a.x - f.x, y: a.y - f.y, l: a.width, h: a.height }; }, [A, q, k]); };
+    if (process.env.VOIR) { for (const [k, [n, o]] of [[0, { nom: "En attente d'une facture" }], [1, { nom: D, extrait: 1, lu: 1 }], [2, { nom: D, extrait: 1 }], [2, { nom: D, ouverte: 1 }]].entries()) { await etat(n, o); await prend(p, "voir-" + k, A); } return; }
+    if (gros) { await etat(2, { nom: D, ouverte: 1 }); await prend(p, "gros-0", ".onboarding-verification-panel", A); await etat(3, { nom: D, ouverte: 1, fini: 1 }); await prend(p, "gros-1", ".onboarding-verification-panel", A); return; }
+    await etat(0, { nom: "En attente d'une facture" }); await prend(p, "attente", A); for (let k = 0; k < 6; k++) await place("r" + (k + 1), ".sx-onboarding-checklist .group", k); await place("compte", ".sx-onboarding-checklist .mb-4>div");
+    await etat(1, { nom: D, extrait: 1, lu: 1 }); await prend(p, "lu", A); await place("extrait", ".platform-passport"); for (let k = 0; k < 5; k++) { await place("v" + (k + 1), ".platform-passport dd", k); await place("n" + (k + 1), ".platform-passport dl>div", k); } await place("sous", ".platform-passport p");
+    await etat(2, { nom: D, extrait: 1 }); await prend(p, "pareil", A);
+    await etat(2, { nom: D }); await prend(p, "etapes-2", A); await etat(2, { nom: D, ouverte: 1 }); await prend(p, "etapes-2o", A); for (let k = 0; k < 6; k++) await place("o" + (k + 1), ".sx-onboarding-checklist .group", k); await place("bloc", ".onboarding-verification-panel"); await place("bouton", ".onboarding-verification-panel button");
+    for (let n = 3; n < 7; n++) { await etat(n, { nom: D, ouverte: 1, fini: 1 }); await prend(p, "etapes-" + n, A); }
+  },
+  /** Omega à la place du logiciel : les paiements de toutes les sociétés, avec les modules dans la barre d'onglets de la version téléphone. */
+  async groupeV(nav) {
+    const p = await ouvre(nav, 5, 550), A = ".sb-app"; await isole(p, A);
+    await p.addStyleTag({ content: ".sb-app{height:478.4px!important;min-height:0!important;overflow:hidden} .sb-app{grid-template-rows:36px 1fr!important} .sb-app .sb-topbar{height:36px!important;min-height:0!important} .sb-app .platform-status{background:transparent!important;border:0!important;padding:0!important;color:#17181a!important;font-size:14px!important;font-weight:600!important} .sb-app .platform-status.is-muted{color:#8a8a8a!important;font-weight:400!important} .sb-app .platform-status i,.sb-app .platform-status::before,.sb-app .platform-payroll-tools,.sb-app .platform-tool-divider,.sb-app .platform-header-pill,.sb-app th:nth-child(2),.sb-app th:nth-child(3),.sb-app td:nth-child(2),.sb-app td:nth-child(3),.sb-app col:nth-child(2),.sb-app col:nth-child(3){display:none!important}" });
+    await p.evaluate(() => {
+      const app = [...document.querySelectorAll(".platform-app")].find((e) => e.textContent.includes("Paiements à venir")), m = document.querySelector(".sb-app-main"), T = (e, t) => { const n = [...e.childNodes].filter((x) => x.nodeType === 3 && x.textContent.trim()); if (n.length) n[0].textContent = t; else e.append(t); };
+      const barre = document.querySelector(".sb-record-tabs"); m.innerHTML = ""; m.append(barre, app.querySelector(".platform-panel-header"), app.querySelector(".platform-data-table")); m.dataset.pane = "1";
+      const L = ["Ventes", "Achats", "Stock", "Banque", "Comptabilité", "Documents"], K = [...barre.children]; const actif = K[0].className, repos = K[1].className; K.forEach((e, k) => { if (!L[k]) return e.remove(); T(e.querySelector("span") || e, L[k]); e.className = k === 3 ? actif : repos; });
+      const b = m.querySelector("tbody"), r = b.children[0]; while (b.children.length < 7) b.append(r.cloneNode(true)); const F = [["07", "Loyer · SCI des Quais", 1], ["07", "Fournitures · Papeteries Dumas", 1], ["09", "Emballages · Cartons Vidal", 1], ["10", "Mobilier · Atelier Bertin", 0], ["11", "Travaux · Étanchéité Morel", 0], ["11", "Énergie · Contrat annuel", 1], ["15", "Véhicules · Loca Pro", 0]];
+      [...b.children].forEach((tr, k) => { const [j, f, ok] = F[k], td = tr.children, dt = td[0].querySelector(".platform-date"); T(dt.querySelector("strong") || dt, j); td[0].querySelector("span.truncate").textContent = f; const s = td[3].querySelector(".platform-status"); s.className = "platform-status" + (ok ? "" : " is-muted"); s.textContent = ok ? "Prête à payer" : "À valider"; });
+      for (let q = b; q !== m; q = q.parentElement) Object.assign(q.style, { flex: "none", height: "auto", maxHeight: "none" }); const c = m.querySelectorAll("col"); c[0].style.width = "68%"; c[3].style.width = "32%"; m.querySelector("table").style.tableLayout = "fixed";
+    });
+    await p.waitForTimeout(400); await prend(p, "groupe", A);
+    for (let k = 0; k < 6; k++) boites["onglet" + (k + 1)] = await p.evaluate(([i, a]) => { const f = document.querySelector(a).getBoundingClientRect(), e = document.querySelector(".sb-record-tabs").children[i].getBoundingClientRect(); return { x: e.x - f.x, y: e.y - f.y, l: e.width, h: e.height }; }, [k, A]);
+  },
   async tresorerie(nav) { const p = await ouvre(nav, 3), s = '[data-slot="chart-card"]:has([data-slot="budget-flow-chart-plot"])'; await p.evaluate((q) => { for (const e of document.querySelectorAll(q + " *")) { const c = getComputedStyle(e); if (c.visibility === "hidden" || c.opacity === "0") e.dataset.muet = "1"; } document.querySelectorAll(q + ' [data-slot="budget-flow-chart-tooltip"]').forEach((e) => { e.dataset.muet = "1"; }); }, s); await isole(p, s); await p.addStyleTag({ content: "[data-muet],[data-muet] *{display:none!important}" }); await prend(p, "tresorerie", s); },
 };
 (async () => {

@@ -27,7 +27,7 @@ export const arrive = (n: number, de: number, duree: number) => 1 - Math.pow(1 -
 export const Clair = React.createContext(false);
 export const useClair = () => React.useContext(Clair);
 export const Plan: React.FC<{ de: number; a: number; fond?: string; children: React.ReactNode }> = ({ de, a, fond: f = "#fff", children }) => {
-  const n = useN(), clair = useClair(), fond = clair && f === "#000" ? "#fff" : f; if (n < de || n >= a) return null;
+  const n = useN(), clair = useClair(), fond = clair && (f === "#000" || f === "#fff") ? undefined : f; if (n < de || n >= a) return null;
   return <AbsoluteFill style={{ background: fond, overflow: "hidden" }}><div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, transform: `scale(1.5) ${CALE}`, transformOrigin: "0 0", fontFamily: GEIST, color: ENCRE, textRendering: "geometricPrecision" }}>{children}</div></AbsoluteFill>;
 };
 
