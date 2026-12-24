@@ -137,7 +137,7 @@ Teo : « les transitions, c'est bien » pour le film modèle. Garder leur façon
 
 ## 6. Le son
 
-Musique originale (`outils/son.py`, modèle `outils/son-travail.json`), jamais celle de la vidéo suivie. Un clic par clic, une coche par ligne qui s'ajoute, un impact pour les deux ou trois vrais temps forts. −14 LUFS, crête sous −1 dB. Pas de voix.
+Musique originale (`outils/son.py`, modèle `outils/son-travail.json`), jamais celle de la vidéo suivie. Un clic par clic, une coche par ligne qui s'ajoute, un impact pour les deux ou trois vrais temps forts. −14 LUFS, crête sous −1 dB. La voix se pose à la fin, sur le mp4 fini, sans toucher aux images : voir `voix/README.md`.
 
 ## 7. La fabrication
 
