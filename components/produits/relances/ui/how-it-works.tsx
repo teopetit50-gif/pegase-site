@@ -2,8 +2,6 @@
 
 import { cn } from "@/components/produits/relances/utils";
 import type React from "react";
-import { useState } from "react";
-import { VoirPlus } from "@/components/ui/VoirPlus";
 
 /* Composant 21st.dev « how-it-works », adapté.
    Trois écarts au code d'origine, tous notés ici :
@@ -76,21 +74,6 @@ export function HowItWorks({
   chapo: string;
   etapes: readonly Etape[];
 }) {
-  /* 16/09/2026 (Teo, par l'associé) — « toute la page est cent fois trop
-     remplie sur mobile, mettre beaucoup moins de texte ». Arbitrage de
-     l'associé le même jour : replier plutôt que couper — « rien de perdu,
-     tout derrière un geste ».
-
-     Les trois cartes s'empilent sous 768 et pèsent près de 1 500 px à
-     elles seules, titre et chapô compris. La première reste, les autres
-     suivent d'un geste. Sur ordinateur elles sont sur TROIS COLONNES et
-     coûtent la hauteur d'une seule : le repli n'y a aucun sens, et le
-     bouton n'y est même pas rendu (`md:hidden`).
-
-     Les cartes cachées restent dans le DOM (`hidden md:block`) : même
-     balisage partout, rien ne clignote au montage, et la recherche dans
-     la page les trouve. */
-  const [tout, setTout] = useState(false);
   return (
     <section
       data-monde="clair"
@@ -127,24 +110,10 @@ export function HowItWorks({
         </div>
 
         <div className="mx-auto grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
-          {etapes.map((e, i) => (
-            <CarteEtape
-              key={e.titre}
-              {...e}
-              className={i === 0 || tout ? undefined : "hidden md:block"}
-            />
+          {etapes.map((e) => (
+            <CarteEtape key={e.titre} {...e} />
           ))}
         </div>
-        {etapes.length > 1 ? (
-          <div className="mx-auto mt-6 max-w-4xl md:hidden">
-            <VoirPlus
-              pleineLargeur
-              ouvert={tout}
-              onBascule={() => setTout((v) => !v)}
-              libelle="Lire la suite"
-            />
-          </div>
-        ) : null}
       </div>
     </section>
   );

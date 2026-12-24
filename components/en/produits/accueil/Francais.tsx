@@ -2,9 +2,6 @@
 
 /* GÉNÉRÉ par outils/en/traduire.mjs depuis components/produits/accueil/Francais.tsx — ne pas éditer :
    changer la page française ou outils/en/fr-en.json, puis relancer. */
-import { useState } from "react";
-import { VoirPlus } from "@/components/en/ui/VoirPlus";
-
 import { Apparition } from "@/components/produits/accueil/Apparition";
 import { Etiquette } from "@/components/produits/accueil/Bouton";
 import { FRANCAIS } from "@/lib/en/produits/accueil";
@@ -17,12 +14,7 @@ import Lien from "@/components/Lien";
  * trois faits. Ce qui est écrit ici est aligné sur les mentions légales
  * d'omegaai.fr — notamment « Union européenne » pour l'hébergement, et
  * pas « France », qui serait faux. */
-/* 16/09/2026 (Teo, par l'associé) — deux faits sur téléphone, le reste
-   d'un geste. Empilés, les trois pavés font près de 900 px pour une
-   section de réassurance placée en fin de page. Dès `lg` ils sont sur
-   trois colonnes et la coupe n'a plus lieu d'être. */
 export function Francais() {
-  const [tout, setTout] = useState(false);
   return (
     <section data-monde="clair" id="francais" className="scroll-mt-24 bg-white rounded-xl px-3 py-12 max-sm:py-14 lg:py-25">
       <div className="max-w-7xl mx-auto">
@@ -45,9 +37,7 @@ export function Francais() {
             </Apparition>
 
             <div
-              className={`mt-10 grid gap-px overflow-hidden rounded-xl bg-neutral-200/80 sm:mt-14 lg:grid-cols-3 ${
-                tout ? "" : "max-lg:[&>*:nth-child(n+3)]:hidden"
-              }`}
+              className="mt-10 grid gap-px overflow-hidden rounded-xl bg-neutral-200/80 sm:mt-14 lg:grid-cols-3"
             >
               {FRANCAIS.faits.map((f, i) => (
                 <Apparition key={f.etiquette} delai={80 * i} className="bg-white p-6 sm:p-8">
@@ -59,13 +49,6 @@ export function Francais() {
                 </Apparition>
               ))}
             </div>
-            <VoirPlus
-              pleineLargeur
-              className="mt-4 lg:hidden"
-              ouvert={tout}
-              onBascule={() => setTout((v) => !v)}
-              libelle="Read more"
-            />
 
             <Lien
               href={FRANCAIS.lien.href}

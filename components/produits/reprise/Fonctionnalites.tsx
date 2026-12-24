@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { VoirPlus } from "@/components/ui/VoirPlus";
 import { Search } from "lucide-react";
 import { FONCTIONNALITES as F } from "@/lib/produits/reprise";
 import { Cadre, TitreSection } from "./Cadre";
@@ -270,17 +269,7 @@ function CarteTrace() {
   );
 }
 
-/* 16/09/2026 (Teo, par l'associé) — deux cartes sur téléphone, le reste
-   d'un geste. Ces cartes portent chacune une maquette d'au moins 20 rem :
-   empilées, elles font 1 800 px à elles seules. Dès `md` elles sont sur
-   deux colonnes et la coupe n'a plus lieu d'être.
-
-   La coupe passe par une variante Tailwind sur le CONTENEUR plutôt que
-   par une classe sur chaque carte : les cartes portent leurs propres
-   bordures de grille (`border-r`, `border-b`), et les envelopper aurait
-   décalé ces traits d'un pixel. */
 export function Fonctionnalites() {
-  const [tout, setTout] = useState(false);
   return (
     <section id="fonctionnement" data-monde="clair" className="scroll-mt-20">
       <section>
@@ -290,23 +279,13 @@ export function Fonctionnalites() {
           </div>
           <div className={cn("relative", HACHURE)}>
             <div
-              className={`mx-6 grid grid-cols-1 border-[#d9d9d9] border-r border-l md:mx-16 md:grid-cols-2 ${
-                tout ? "" : "max-md:[&>*:nth-child(n+3)]:hidden"
-              }`}
+              className="mx-6 grid grid-cols-1 border-[#d9d9d9] border-r border-l md:mx-16 md:grid-cols-2"
             >
               <CarteChamp />
               <CartePalette />
               <Citation />
               <CarteLangue />
               <CarteTrace />
-            </div>
-            <div className="px-6 pt-5 pb-6 md:hidden">
-              <VoirPlus
-                pleineLargeur
-                ouvert={tout}
-                onBascule={() => setTout((v) => !v)}
-                libelle="Lire la suite"
-              />
             </div>
           </div>
         </Cadre>

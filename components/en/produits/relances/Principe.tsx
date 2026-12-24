@@ -2,7 +2,7 @@
    changer la page française ou outils/en/fr-en.json, puis relancer. */
 import { PenLine, ShieldCheck, Table2 } from "lucide-react";
 import { PRINCIPE } from "@/lib/en/produits/relances";
-import { HowItWorks } from "@/components/en/produits/relances/ui/how-it-works";
+import { HowItWorks } from "@/components/produits/relances/ui/how-it-works";
 
 /* Les trois temps de la matinée, sur le composant `how-it-works`.
 

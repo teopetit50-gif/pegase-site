@@ -3,7 +3,6 @@
 /* GÉNÉRÉ par outils/en/traduire.mjs depuis components/produits/relances/Questions.tsx — ne pas éditer :
    changer la page française ou outils/en/fr-en.json, puis relancer. */
 import { useEffect, useState } from "react";
-import { VoirPlus } from "@/components/en/ui/VoirPlus";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { QUESTIONS } from "@/lib/en/produits/relances";
@@ -39,10 +38,6 @@ export function Questions() {
     `${QUESTIONS.categories[0].id}-0`,
   );
   const [visible, setVisible] = useState<string>(QUESTIONS.categories[0].id);
-  /* 16/09 — sur téléphone on n'ouvre que les deux premières catégories ;
-     le reste attend un geste. Sans état séparé : `ouvert` porte la
-     question dépliée, pas la longueur de la liste. */
-  const [toutesCategories, setToutesCategories] = useState(false);
 
   useEffect(() => {
     const cibles = QUESTIONS.categories
@@ -107,18 +102,11 @@ export function Questions() {
           </nav>
 
           <div className="space-y-12 max-md:mt-6 md:col-span-3">
-            {/* 16/09 (Teo, par l'associé) — sur téléphone, les catégories
-                au-delà de la deuxième attendent le bouton du bas : la
-                section pesait 1 250 px de rangées fermées. Le sommaire de
-                gauche est déjà masqué sous `md`, donc rien ne pointe vers
-                une catégorie qu'on aurait cachée. Dès `md`, tout est là. */}
-            {QUESTIONS.categories.map((c, iCat) => (
+            {QUESTIONS.categories.map((c) => (
               <div
                 key={c.id}
                 id={c.id}
-                className={`scroll-mt-28 space-y-4 ${
-                  iCat < 2 || toutesCategories ? "" : "hidden md:block"
-                }`}
+                className="scroll-mt-28 space-y-4"
               >
                 <h3 className="pl-6 font-semibold text-[#171717] text-lg">{c.titre}</h3>
                 <div className="-space-y-1">
@@ -175,15 +163,6 @@ export function Questions() {
                 </div>
               </div>
             ))}
-            {QUESTIONS.categories.length > 2 ? (
-              <VoirPlus
-                pleineLargeur
-                className="md:hidden"
-                ouvert={toutesCategories}
-                onBascule={() => setToutesCategories((v) => !v)}
-                libelle="Read more"
-              />
-            ) : null}
           </div>
         </div>
       </div>
