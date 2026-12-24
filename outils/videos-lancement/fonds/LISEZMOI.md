@@ -24,6 +24,8 @@ Version claire, titres noirs dans les dix films. Elle garde les formes et les mo
 
 **En hauteur, pour Instagram** : `VERT=1` devant n'importe quel outil donne la version 1080 × 1920 (mêmes recettes, mêmes instants ; les paysages remplissent l'écran sans être agrandis). `film-v.sh <film> <Composition> <images>` rend et assemble ; `vplanche.py` montre le film sur son vrai fond ; `brouillon-v.sh` puis `ctl-v.py` comparent le rendu final à un petit rendu fait à part (morceau manquant, à-coup du fond).
 
+`recoit.sh <film> <branche>` récupère et assemble le code d'un film ; `tout-v.sh <film> <Composition> <images>` enchaîne rendu, montage, contrôle et bruitages, un film à la fois. Sur le film fini : `isole.py` cherche une image seule de son espèce, `tremble.py` un texte posé qui saute d'une fraction de pixel, `lagv.py` le calage des bruitages. `outils/vertical/retouches/` : ce qui a été corrigé au dernier moment dans le code d'un film.
+
 Les dégradés sont recalculés par ce code d'après les recettes de 21st.dev ; aucun fichier de 21st.dev n'est ici. Les décors de la vidéo d'accueil (`monde/`) ne sont pas dans ce dépôt public. Les chemins sont ceux du dossier de travail : à adapter.
 
 ## Les fonds fixes (première version, remplacée)

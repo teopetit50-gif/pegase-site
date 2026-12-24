@@ -76,10 +76,13 @@ def nappes(fond, L, ry=.508, rx=1.5):
     for cx, cy, h in reversed(L): r = np.hypot((U - cx) / rx, (V - cy) / ry); im += (c(h) - im) * np.interp(r, _A, _O).astype(F)[..., None]
     return im
 E6 = [(0, (0, 0)), (150, (30, 90)), (250, (-1500, 90)), (380, (60, 0)), (522, (0, 0)), (610, (1700, 0)), (868, (1050, 0)), (1000, (0, 0)), (1072, (1900, 0))]
+# en hauteur, la vraie est toujours en haut et la fausse toujours en bas : la séparation suit les deux factures
+E6V = [(0, 17.7), (168, -38.8, 17), (252, -1100), (522, 17.7), (606, 1100), (868, 620), (1003, 17.7), (1040, 1100)]
 def f6(t):
     s = t / 120; o = lambda k, a=.05: a * math.sin(s * (.7 + .13 * k) + k * 1.7); j = .05 * sum(G(t, d, 30) for d, _ in E6[1:]) ; j = .05 * math.sin(j * 40)
     B = nappes('#f3f4f6', [(.55 + o(1), .04 + j, '#fafafb'), (.43 + o(2), .27 + j, '#e8eaed'), (.55 + o(3), .56 + o(4, .03) - j, '#b9bfc8'), (.48 + o(5), .79 + o(6, .03) - j, '#d0d4da'), (.56 + o(7), 1.0, '#f7f8f9')])
     A = nappes('#f0f7fc', [(.45 - o(1), .04 + j, '#f9fbfe'), (.57 - o(2), .28 + j, '#e0eefa'), (.45 - o(3), .56 + o(5, .03) - j, '#a4cff1'), (.52 - o(4), .80 + o(3, .03) - j, '#c6e2f7'), (.44 - o(6), 1.0, '#f8fbff')])
+    if VERT: return grand(cv2.GaussianBlur(A + (B - A) * doux(Y4 - 540 - cles(t, E6V, 26) + 45 * np.sin((X4 - 960) / 260 + s), -420, 420)[..., None], (0, 0), 8))
     d0, ang = cles(t, E6, 26); r = math.radians(ang); d = (X4 - 960) * math.cos(r) + (Y4 - 540) * math.sin(r) - d0 + 60 * np.sin(Y4 / 300 + s); return grand(cv2.GaussianBlur(A + (B - A) * doux(d, -420, 420)[..., None], (0, 0), 8))
 
 # ── 9. OMEGA ATTEND : « Kelp Forest Layers ». Le niveau monte quand Omega travaille, et s'arrête quand Omega s'arrête. ──
