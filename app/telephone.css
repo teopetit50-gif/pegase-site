@@ -271,6 +271,13 @@
   /* /garder-ou-remplacer : 16 px partout, neuf cartes empilées */
   .p-garder :is(.max-w-7xl, .max-w-\[1500px\]) { padding-inline: 24px !important; }
   .p-garder #situations .grid.gap-6 > * > .aspect-\[3\/4\] { aspect-ratio: 4 / 5 !important; }
+  /* onze gouttières de 32 px : la colonne faisait 352 px, plus que l'écran */
+  .p-garder .grid.grid-cols-12 { column-gap: 0 !important; }
+  .p-garder .relative.h-40.w-40 { width: min(160px, calc(50% - 8px)) !important; height: auto !important; aspect-ratio: 1; }
+  .p-garder .flex:has(> .relative.h-40.w-40) { gap: 16px !important; }
+  /* la fiche qui défile : sans sa flèche de décor, chaque étape tient dans sa ligne */
+  .p-garder #vous-gardez .will-change-transform > div { padding-inline: 16px !important; }
+  .p-garder #vous-gardez .will-change-transform .ms-auto { display: none !important; }
   .p-garder #engagements article { flex-direction: row !important; gap: 16px !important; padding: 18px 0 !important; border-right: 0 !important; }
   .p-garder #engagements .grid.rounded-md { border: 0 !important; border-radius: 0 !important; }
   .p-garder #engagements article:last-child { border-bottom: 0 !important; }
@@ -420,6 +427,7 @@
   .modeles .mg-grille { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 28px 12px !important; }
   .modeles .mg-carte { padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
   .modeles .mg-carte :is(.m-pages, .mg-texte > .leading-relaxed) { display: none !important; }
+  .modeles .mg-carte .ml-1.truncate.font-mono { display: none !important; } /* « votre-entreprise.fr », coupé dans une demi-largeur */
   .modeles .mg-texte { padding: 10px 0 0 !important; }
   .modeles .mg-texte .mt-auto { flex-direction: column; align-items: flex-start !important; gap: 6px !important; padding-top: 10px !important; font-size: 13px; }
   .modeles .hd-btn { height: 46px; padding: 0 20px !important; border: 1px solid rgb(0 0 0 / 0.1); background: #fff !important; color: #121212 !important; font-size: 15px; font-weight: 400; }
@@ -529,7 +537,6 @@
   .p-reprise .flex.h-6.w-6 > .flex.h-5.w-5 { width: 24px; height: 24px; font-size: 10px !important; letter-spacing: -0.02em; }
   .p-relances .rounded-md.whitespace-nowrap.shrink-0 { font-size: 11px !important; }
   .offres .b-compo-badge { font-size: 10.5px !important; }
-  .modeles .mg-carte .ml-1.truncate.font-mono { margin-left: 0 !important; letter-spacing: -0.05em; }
 
   /* /sur-mesure réduit ses maquettes d'un bloc (`zoom`, app/sur-mesure/
      mobile.css, à la demande de Teo) : on ne les regrossit pas, on n'écrit
@@ -540,4 +547,11 @@
   .p-mesure #features .max-w-sm.self-center .text-\[13px\] { font-size: 14.6px !important; }
   .p-mesure #features .h-\[320px\] .text-\[13px\] { font-size: 14.2px !important; }
   .p-mesure #features .size-5.items-center { font-size: 13.6px !important; letter-spacing: -0.05em; }
+}
+
+/* les plus petits téléphones (360 px) : les trois onglets d'un schéma restent
+   sur une ligne */
+@media (max-width: 379px) {
+  .sch-onglets { flex-wrap: nowrap !important; }
+  .sch-onglet { padding-inline: 8px !important; font-size: 12.5px !important; white-space: nowrap; }
 }
