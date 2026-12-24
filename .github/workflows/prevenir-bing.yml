@@ -1,0 +1,38 @@
+# Prévenir Bing après chaque mise en ligne d'omegaai.fr — 24/12/2026.
+#
+# Vercel signale à GitHub chaque déploiement terminé, qu'il vienne d'une
+# session ou de deploiement-vercel.yml. Sur la production de pegase-site2,
+# outils/indexnow.mjs envoie à Bing les pages modifiées depuis deux jours.
+# Aucun secret : la clé est publique par principe (public/<clé>.txt).
+#
+# « Run workflow », sur la page Actions, envoie tout le plan du site.
+name: Prévenir Bing
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  signal:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       startsWith(github.event.deployment.environment, 'Production') &&
+       endsWith(github.event.deployment.environment, 'pegase-site2'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: outils/indexnow.mjs
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Envoyer les pages modifiées
+        run: node outils/indexnow.mjs ${{ github.event_name == 'workflow_dispatch' && '--tout' || '' }}

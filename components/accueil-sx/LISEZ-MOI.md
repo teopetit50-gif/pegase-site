@@ -135,6 +135,10 @@ pseudo-éléments, les positions).
     courte du 25/11 (deux colonnes par tableau, agenda en pastilles), et les
     corrections du point 12 qui recomposaient la fiche. La règle est
     commune à tout le site : `app/telephone.css`, « 9. ».
+    Une retouche le même jour, sur la seule fiche client (Teo : « les
+    textes sont un petit peu compliqués à lire, fais-les un tout petit peu
+    plus visibles ») : gris foncés, trait à 500, un demi-point aux plus
+    petites lignes, sans rien déplacer. `sx.css`, « 13. ».
 
 18. **Les graphiques sont vivants** (Teo, 25/11, captures du flux et de la
     jauge : « c'est censé s'afficher en mode vivant, ça se met au fur et à

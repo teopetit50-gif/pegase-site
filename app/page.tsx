@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { metaPage } from "@/lib/seo";
 import DonneesStructurees from "@/components/seo/DonneesStructurees";
 import { PHRASE } from "@/lib/identite";
+import { COURRIEL, TELEPHONE_AFFICHE } from "@/lib/reservation";
 import { SITE_URL } from "@/lib/site";
 import { googleSansAccueil } from "./_polices/google-sans-accueil";
 import "@/components/accueil-sx/sx.css";
@@ -61,7 +62,10 @@ export default function Home() {
        la référence, dont l'enveloppe et le pied sont les deux enfants. */
     <div className={`sx flex min-h-full flex-col ${googleSansAccueil.variable}`}>
       {/* 23/12/2026 — qui est Omega et ce qu'est le logiciel, pour Google et
-          les IA : rien ici que la page ne dise déjà. */}
+          les IA : rien ici que le site ne dise déjà.
+          24/12/2026 — le téléphone et l'e-mail (page Contact), et la société
+          éditrice telle que l'écrivent les mentions légales : elle édite le
+          SITE. Le jour où Omega est immatriculée, la changer ici aussi. */}
       <DonneesStructurees
         donnees={{
           "@graph": [
@@ -69,19 +73,36 @@ export default function Home() {
               "@type": "Organization",
               "@id": `${SITE_URL}/#organisation`,
               name: "Omega",
-              alternateName: ["Omega ERX", "Omega.AI"],
+              alternateName: ["Omega ERX", "Omega AI", "Omega.AI"],
               url: SITE_URL,
               logo: `${SITE_URL}/icones/omega-apple.png`,
               description: PHRASE,
               areaServed: ["Guadeloupe", "Martinique", "France", "Europe"],
+              telephone: TELEPHONE_AFFICHE,
+              email: COURRIEL,
+              contactPoint: {
+                "@type": "ContactPoint",
+                contactType: "sales",
+                telephone: TELEPHONE_AFFICHE,
+                email: COURRIEL,
+                url: `${SITE_URL}/contact`,
+              },
+            },
+            {
+              "@type": "Organization",
+              "@id": `${SITE_URL}/#editeur`,
+              name: "ORVAL CONSULTING",
+              legalName: "ORVAL CONSULTING",
+              identifier: { "@type": "PropertyValue", propertyID: "SIREN", value: "981 724 602" },
             },
             {
               "@type": "WebSite",
               "@id": `${SITE_URL}/#site`,
               name: "Omega",
-              alternateName: ["Omega ERX", "Omega.AI"],
+              alternateName: ["Omega ERX", "Omega AI", "Omega.AI"],
               url: SITE_URL,
-              publisher: { "@id": `${SITE_URL}/#organisation` },
+              about: { "@id": `${SITE_URL}/#organisation` },
+              publisher: { "@id": `${SITE_URL}/#editeur` },
             },
             {
               "@type": "SoftwareApplication",
