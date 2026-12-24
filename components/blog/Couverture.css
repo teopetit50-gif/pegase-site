@@ -18,9 +18,14 @@
 .charte .cv > * {
   width: min(100%, 33em);
   font-family: var(--font-google-sans), Arial, sans-serif;
-  font-size: clamp(12px, 4.2cqw, 17px);
+  font-size: max(clamp(12px, 4.2cqw, 17px), 3cqw);
   line-height: 1.4;
   letter-spacing: normal;
+}
+/* en tête d'article : un cadre plus large que haut, et son propre arrondi */
+.charte .b-cover:has(> .cv) { border-radius: 12px; }
+@media (min-width: 640px) {
+  .charte .b-cover > .cv { aspect-ratio: 16 / 9; }
 }
 .charte .cv p,
 .charte .cv dl,
