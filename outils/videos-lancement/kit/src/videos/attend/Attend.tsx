@@ -1,3 +1,4 @@
+import { Decor } from "../../kit/Decor";
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { Clair, Curseur, Depart, Loin } from "../extrait/base";
@@ -29,6 +30,6 @@ const Clique: React.FC = () => { const t = useT(); if (t < F.appel + 32 || t > F
 const Fin: React.FC = () => { const t = useT(), n = t - F.appel; return <><Horloge i={(t) => (t < F.appel ? 1396 + Math.min(t - F.logo, 93.9) : 1490 + (n < 36 ? n : t < FERME ? 36 : 36 + t - FERME))}><Promesse lignes={[[["Vous", 1416.6], ["gardez", 1422]], [["la", 1429], ["main.", 1433]]]} /><Appel presse={clic(t, CLIQUE)} /></Horloge><Clique /></>; };
 /** La phrase et l'objet, d'un seul bloc, au milieu de l'image. */
 const Bloc: React.FC<{ children: React.ReactNode }> = ({ children }) => <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, transform: `translateY(${hauteur(useI())}px)` }}>{children}</div>;
-export const Attend: React.FC = () => <Clair.Provider value={true}><Loin.Provider value={RECUL}><Depart.Provider value={-RETARD}><AbsoluteFill style={{ background: "#fff" }}>
+export const Attend: React.FC = () => <Clair.Provider value={true}><Loin.Provider value={RECUL}><Depart.Provider value={-RETARD}><AbsoluteFill><Decor />
   <PlanI de={0} a={F.logo}><Bloc><Bouton /><Suite /><Debut /><LeGuide /><CurseurAdam /><Phrases /></Bloc></PlanI><Fin />
 </AbsoluteFill></Depart.Provider></Loin.Provider></Clair.Provider>;

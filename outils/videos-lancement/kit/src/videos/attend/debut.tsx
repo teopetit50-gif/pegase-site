@@ -39,7 +39,7 @@ export const Debut: React.FC = () => {
   const range = (de: number, cx: number, cy: number, [x, y]: [number, number]) => { const g = main(t, [[0, 0, 0, 0], [de, de + 12, 1, 1]]).x, s = Math.pow(0.034, g), w = (s - 1) / (0.034 - 1); return { transformOrigin: `${cx}px ${cy}px`, transform: `translate(${(x - cx) * w}px,${(y - cy) * w}px) scale(${s})`, opacity: 1 - borne((g - 0.93) / 0.07) }; };
   const bas = vient(t, -5), bas2 = vient(t, -1);
   return <>
-    {t < A2 && <SousPhrase fond="#fff"><div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, transform: `translateY(${bas2 - defile}px)` }}><Extrait />
+    {t < A2 && <SousPhrase><div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, transform: `translateY(${bas2 - defile}px)` }}><Extrait />
       {t > D2 && BONS.map(([a, b, c], k) => <div key={a} style={{ position: "absolute", left: BON.x, top: BON.y + DEPART + PASN * k, width: BON.l, height: H_CARTE }}><Feuille l={BON.l} h={H_CARTE} fond={CREME} ombre={0.5} /><EnTete n={a} qui={b} quoi={c} /></div>)}</div></SousPhrase>}
     {t > D2 && <div style={{ position: "absolute", inset: 0, ...range(RANGE + 2, BON.x + BON.l / 2, 430, CASE("attend-c2")) }}>
       {t < OUVRE + 12 && <div style={{ position: "absolute", left: BON.x, top: BON.y + COURSE + PASN, width: BON.l, height: H_CARTE, opacity: 1 - borne((ouvre - 0.15) / 0.4), transform: `translateY(${-defile + ouvre * (BON.h - H_CARTE)}px)` }}><Feuille l={BON.l} h={H_CARTE} fond={CREME} ombre={0.5} /><EnTete n="BC-0419" qui="Net Service" quoi="Entretien" /></div>}

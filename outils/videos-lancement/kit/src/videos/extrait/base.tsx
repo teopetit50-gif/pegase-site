@@ -29,7 +29,7 @@ export const useClair = () => React.useContext(Clair);
 /** Recul de tout un film (REGLES § 0, « Pas trop près ») : 0.78 = chaque plan rétréci autour du centre de l'image, sans être coupé. 1 : rien ne change. */
 export const Loin = createContext(1);
 export const Plan: React.FC<{ de: number; a: number; fond?: string; children: React.ReactNode }> = ({ de, a, fond: f = "#fff", children }) => {
-  const n = useN(), z = useContext(Loin), clair = useClair(), fond = clair && f === "#000" ? "#fff" : f; if (n < de || n >= a) return null;
+  const n = useN(), z = useContext(Loin), clair = useClair(), fond = clair && (f === "#000" || f === "#fff") ? undefined : f; if (n < de || n >= a) return null;
   return <AbsoluteFill style={{ background: fond, overflow: "hidden" }}><div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, transform: `${z === 1 ? "" : `translate(${960 * (1 - z)}px,${540 * (1 - z)}px) `}scale(${1.5 * z}) ${CALE}`, transformOrigin: "0 0", fontFamily: GEIST, color: ENCRE, textRendering: "geometricPrecision" }}>{children}</div></AbsoluteFill>;
 };
 
