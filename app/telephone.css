@@ -331,6 +331,8 @@
   /* les rubriques des questions restent à leur place : collées sous la barre,
      elles laissaient passer le texte au-dessus d'elles et en tache derrière */
   :is(.p-mesure, .p-relances) nav.sticky.top-16 { position: static !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  /* les quatre étapes étaient à 20 px du bord, 24 partout ailleurs */
+  .p-mesure .grid.divide-y.divide-dashed > .p-5 { padding-inline: 24px !important; }
   .group\/star-button span[aria-hidden] { display: none !important; }
   .group\/star-button span { color: #121212 !important; background: none !important; -webkit-text-fill-color: #121212; padding-inline: 10px !important; }
   .group\/star-button > span > span { padding-inline: 0 !important; }
