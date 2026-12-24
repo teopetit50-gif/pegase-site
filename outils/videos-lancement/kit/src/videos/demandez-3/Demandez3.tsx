@@ -1,3 +1,4 @@
+import { Decor } from "../../kit/Decor";
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { Clair, Curseur, borne, Depart, arrive } from "../extrait/base";
@@ -40,7 +41,7 @@ const Film: React.FC = () => {
       ...P.ATTEND.map(([k, d], n) => [d - 6, n ? 0.45 : 0.6, Z.x, y(k), 21] as [number, number, number, number, number]), [J.barre3 - 1, 0.85, P.XR, P.YR, P.RB], [J.fiche - 2, 0.65, P.GF.x + 216 * P.SF, P.GF.y + 161.5 * P.SF, 15], [P.ZOOM_F, 0.7, P.GV.x, P.yLigne(1), 24], ...[2].map((k) => [P.LIGNE_F(k) - 4, 0.45, P.GV.x, P.yLigne(k), 24] as [number, number, number, number, number]), [P.LIGNE_F(4) + 5, 0.5, P.GV.x, P.yLigne(4) - P.defile(1e5), 24], [J.trois - 2, 0.7, P.GL(2).x + 48, P.GL(2).y + 65, 0]];
     return K.reduce<[number, number, number]>((a, [de, d, x, yy, r]) => { const p = va(t, de, d); return [lie(a[0], x, p), lie(a[1], yy, p), lie(a[2], r, p)]; }, [Z.x, y(1), 21 * arrive(t, P.ZOOM_A + 6, 9)]);
   }, G = guide(), logo = t >= J.logo + 6, xl = 640 - (640 - P.XM) * va(t, J.logo + 8, 0.85), ol = borne((t - J.logo - 3) / 4);
-  return <PlanI de={0} a={J.fin}><div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, transform: `translateY(14px) scale(${ECHELLE})` }}>{/* un fond qui ne change jamais de taille : sans lui, un objet qui entre hors cadre fait tressauter tous les textes */}<i style={{ position: "absolute", left: -500, top: -400, width: 2300, height: 1600, background: "#fff" }} />
+  return <PlanI de={0} a={J.fin}><div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, transform: `translateY(14px) scale(${ECHELLE})` }}>{/* un fond qui ne change jamais de taille : sans lui, un objet qui entre hors cadre fait tressauter tous les textes */}<i style={{ position: "absolute", left: -500, top: -400, width: 2300, height: 1600, background: "rgba(255,255,255,.004)" }} />
     {(avant || sortie < 1) && t < J.barre3 && <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, opacity: 1 - sortie }}>
       <Repondeur t={t} />{t > J.barre2 && (() => { const s = forme(t, DEDANS, [[J.barre2 + 2, P.GR(0), 0.8]]); return <div style={{ opacity: 1 - borne((t - OUVRE + 5) / 4) }}><Carte g={s}><P.Demande t={t} k={0} g={s} de={J.barre2 + 14} /></Carte></div>; })()}<Carte g={g} arc={arc} teinte={[PERLE, gris]} ombre={1 - gris} coin={gris > 0 ? lie(g.r, 16, gris) : undefined}><Envoi t={t} /><Releve t={t} /><Tableur t={t} /><Crois t={t} /><P.Question t={t} /><P.Tresorerie t={t} /><P.Barre t={t} de={J.barre2} a={PLONGE} texte={P.QUESTION2} tape={J.barre2 + 15} duree={24} />{avant && <P.Bouton x={lie(P.XR, XZ, plonge)} y={lie(P.YR, YZ, plonge)} r={P.RB * rond2 * lie(1, ZR, plonge)} t={t} k={J.clic2} />}</Carte>
       <P.Bouton x={1112} y={494} r={36 * rq} t={t} k={O - 5} /></div>}
@@ -63,4 +64,4 @@ const Film: React.FC = () => {
     {t > J.barre2 + 24 && t < OUVRE + 16 && (() => { const m = main(t, [[0, 0, 1600, 420], [J.barre2 + 25, PLONGE + 1, P.XR + 10, P.YR + 12]]), s = main(t, [[0, 0, XZ + 10 * ZR, YZ + 12 * ZR], [OUVRE, OUVRE + 15, 1010, 930]]), X = avant ? lie(m.x, XZ + (m.x - P.XR) * ZR, plonge) : s.x, Y = avant ? lie(m.y, YZ + (m.y - P.YR) * ZR, plonge) : s.y; return <Curseur x={X} y={Y} k={lie(0.72, 1, plonge) - 0.1 * clic(t, J.clic2)} />; })()}
   </div></PlanI>;
 };
-export const Demandez3: React.FC = () => { const pret = usePolice(); return <Clair.Provider value={true}><Depart.Provider value={-RETARD}><AbsoluteFill style={{ background: "#fff" }}>{pret && <Film />}</AbsoluteFill></Depart.Provider></Clair.Provider>; };
+export const Demandez3: React.FC = () => { const pret = usePolice(); return <Clair.Provider value={true}><Depart.Provider value={-RETARD}><AbsoluteFill><Decor />{pret && <Film />}</AbsoluteFill></Depart.Provider></Clair.Provider>; };

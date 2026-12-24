@@ -1,0 +1,40 @@
+diff --git a/outils/videos-lancement/kit/src/kit/Decor.tsx b/outils/videos-lancement/kit/src/kit/Decor.tsx
+new file mode 100644
+index 0000000..649d35b
+--- /dev/null
++++ b/outils/videos-lancement/kit/src/kit/Decor.tsx
+@@ -0,0 +1,4 @@
++import React from "react";
++import { AbsoluteFill, getInputProps } from "remotion";
++/** Le fond du film. Avec `{"nu":true}`, le film sort sur transparent et le fond se pose après, à l'assemblage. */
++export const Decor: React.FC = () => (getInputProps() as { nu?: boolean }).nu ? null : <AbsoluteFill style={{ background: "#eef3f8" }} />;
+diff --git a/outils/videos-lancement/kit/src/videos/erx/Erx.tsx b/outils/videos-lancement/kit/src/videos/erx/Erx.tsx
+index 8a57025..189b58e 100644
+--- a/outils/videos-lancement/kit/src/videos/erx/Erx.tsx
++++ b/outils/videos-lancement/kit/src/videos/erx/Erx.tsx
+@@ -1,3 +1,4 @@
++import { Decor } from "../../kit/Decor";
+ import React from "react";
+ import { AbsoluteFill } from "remotion";
+ import { Clair, Depart } from "../extrait/base";
+@@ -16,6 +17,6 @@ export const IMAGES = F.fin;
+     La minuscule rotation cale les lettres, comme dans `Plan` : sans lui, un texte posé saute d'une fraction de pixel dès qu'un curseur entre. */
+ const Scene: React.FC<{ children: React.ReactNode }> = ({ children }) => <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, transformOrigin: "640px 360px", transform: `scale(${ECH}) rotate(-0.04deg)` }}>{children}</div>;
+ /** Un seul plan, du premier au dernier instant : chaque objet devient le suivant, rien n'est coupé. */
+-export const Erx: React.FC = () => <Clair.Provider value={true}><Depart.Provider value={-RETARD}><AbsoluteFill style={{ background: "#fff" }}><PlanI de={0} a={F.fin + 1}>
++export const Erx: React.FC = () => <Clair.Provider value={true}><Depart.Provider value={-RETARD}><AbsoluteFill><Decor /><PlanI de={0} a={F.fin + 1}>
+   <Scene><Nuits /><Matin /><Signature /><Tournant /><Adresse /><Texte /><Suivi /><Main /></Scene>
+ </PlanI></AbsoluteFill></Depart.Provider></Clair.Provider>;
+diff --git a/outils/videos-lancement/kit/src/videos/extrait/base.tsx b/outils/videos-lancement/kit/src/videos/extrait/base.tsx
+index 7f25b5c..cdc5629 100644
+--- a/outils/videos-lancement/kit/src/videos/extrait/base.tsx
++++ b/outils/videos-lancement/kit/src/videos/extrait/base.tsx
+@@ -27,7 +27,7 @@ export const arrive = (n: number, de: number, duree: number) => 1 - Math.pow(1 -
+ export const Clair = React.createContext(false);
+ export const useClair = () => React.useContext(Clair);
+ export const Plan: React.FC<{ de: number; a: number; fond?: string; children: React.ReactNode }> = ({ de, a, fond: f = "#fff", children }) => {
+-  const n = useN(), clair = useClair(), fond = clair && f === "#000" ? "#fff" : f; if (n < de || n >= a) return null;
++  const n = useN(), clair = useClair(), fond = clair && (f === "#000" || f === "#fff") ? undefined : f; if (n < de || n >= a) return null;
+   return <AbsoluteFill style={{ background: fond, overflow: "hidden" }}><div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, transform: `scale(1.5) ${CALE}`, transformOrigin: "0 0", fontFamily: GEIST, color: ENCRE, textRendering: "geometricPrecision" }}>{children}</div></AbsoluteFill>;
+ };
+ 
