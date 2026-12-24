@@ -17,7 +17,7 @@ export const BIENTOT = {
   pastille: "05 — Bientôt",
   titre: "Une page Formation,",
   suite: "dans votre ERX.",
-  chapo: "Les vidéos, les cours et l'avancement de votre équipe, au même endroit. Nous la préparons : voici à quoi elle ressemblera.",
+  chapo: "Les vidéos, les cours et l'avancement de votre équipe, au même endroit. Nous la préparons : voici à quoi elle ressemblera.",
   choix: "Les écrans de la page Formation",
   mention: "Images d'illustration",
   /* `large` et `gauche` cadrent l'écran au téléphone : sa largeur, puis ce qui

@@ -91,7 +91,7 @@ const D_FEATURES: InkFeatures = {
   },
   integrations: {
     title: "Vos outils restent branchés",
-    description: "Tableurs, documents, stockage : Omega se connecte à ce que vous utilisez déjà.",
+    description: "Tableurs, documents, stockage : Omega se connecte à ce que vous utilisez déjà.",
     tools: ["Tableur", "Drive", "Documents", "Recherche"],
   },
   insights: {

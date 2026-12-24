@@ -218,7 +218,7 @@ export const ETAPES = {
     { titre: "Chaque personne reçoit ses vidéos.", texte: "Celles de son rôle, et rien d'autre." },
     {
       titre: "Votre équipe s'entraîne, sans risque.",
-      texte: "Sur vos vrais dossiers : tant que les envois sont fermés, rien ne part chez vos clients.",
+      texte: "Sur vos vrais dossiers : tant que les envois sont fermés, rien ne part chez vos clients.",
     },
     {
       titre: "Nous ouvrons les envois.",
@@ -252,9 +252,9 @@ export const ETAPES = {
       client: "Comptoir du Midi",
       piece: "FAC-0412",
       montant: "1 840,00 €",
-      message: "Bonjour, votre facture FAC-0412 reste ouverte. Pouvez-vous nous donner une date de règlement ?",
+      message: "Bonjour, votre facture FAC-0412 reste ouverte. Pouvez-vous nous donner une date de règlement ?",
       bouton: "Valider",
-      note: "Envois fermés : rien ne part.",
+      note: "Envois fermés : rien ne part.",
     },
     envois: {
       // en:retirer-debut
@@ -269,7 +269,7 @@ export const ETAPES = {
     },
     nouveaute: { titre: "Nouveau dans votre ERX", bouton: "Voir la vidéo" },
   },
-  but: "Notre but : en quatrième semaine, chacun fait son travail seul dans Omega.",
+  but: "Notre but : en quatrième semaine, chacun fait son travail seul dans Omega.",
 };
 
 /* Quatre arguments, un écran du logiciel pour chacun. Données d'exemple.
