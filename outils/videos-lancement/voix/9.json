@@ -1,0 +1,28 @@
+{
+  "film": 9,
+  "duree": 39.53,
+  "phrases": [
+    {"de": 0.17, "a": 1.88, "ecran": "Il lit la facture.", "dit": "Il lit la facture."},
+    {"de": 2.33, "a": 3.68, "ecran": "Il retrouve la commande.", "dit": "Il retrouve la commande."},
+    {"de": 4.13, "a": 7.22, "ecran": "Il compare les montants.", "dit": "Il compare les montants."},
+    {"de": 7.67, "a": 8.5, "ecran": "Et il s'arrête.", "dit": "Et il s'arrête."},
+    {"de": 10.13, "a": 10.92, "ecran": "Ce n'est pas une panne.", "dit": "Ce n'est pas une panne.", "serre": true},
+    {"de": 11.37, "a": 12.08, "ecran": "Il attend Adam.", "dit": "Il attend Adam.", "serre": true},
+    {"de": 12.53, "a": 14.58, "ecran": "Adam lit d'abord.", "dit": "Adam lit d'abord."},
+    {"de": 15.03, "a": 16.38, "ecran": "Il confirme.", "dit": "Il confirme."},
+    {"de": 16.83, "a": 18.68, "ecran": "Omega reprend.", "dit": "Omega reprend."},
+    {"de": 19.13, "a": 21.18, "ecran": "La comptabilité attend toujours votre accord.", "dit": "La comptabilité attend toujours votre accord.", "serre": true},
+    {"de": 21.63, "a": 23.68, "ecran": "Pour le reste, vous fixez un seuil.", "dit": "Pour le reste, vous fixez un seuil."},
+    {"de": 24.13, "a": 25.68, "ecran": "En dessous, il agit.", "dit": "En dessous, il agit."},
+    {"de": 26.13, "a": 27.68, "ecran": "Au-dessus, il attend.", "dit": "Au-dessus, il attend."},
+    {"de": 28.13, "a": 30.68, "ecran": "Le journal garde qui a dit oui.", "dit": "Le journal garde qui a dit oui."},
+    {"de": 31.13, "a": 32.72, "ecran": "Quand il s'arrête, c'est à vous.", "dit": "Quand il s'arrête, c'est à vous."},
+    {"de": 34.17, "a": 34.87, "ecran": "Omega", "dit": "Omega."},
+    {"de": 34.92, "a": 36.22, "ecran": "Vous gardez la main.", "dit": "Vous gardez la main."}
+  ],
+  "silences": [
+    {"de": 8.5, "a": 10.1, "pourquoi": "Omega attend Adam : seule l'heure change, la musique est coupée. C'est le film."},
+    {"de": 32.75, "a": 34.1, "pourquoi": "la respiration avant le logo"},
+    {"de": 36.3, "a": 39.53, "pourquoi": "« Réservez votre appel offert » n'a que 2,5 s environ avant de s'effacer : à lire, pas à dire"}
+  ]
+}

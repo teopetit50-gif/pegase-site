@@ -1,0 +1,52 @@
+[
+ {
+  "n": 1,
+  "desc": "A French man in his late forties, deep low chest voice, calm, quiet and composed, fluent steady pace. Brand film narration at night. Native speaker of standard metropolitan French from Paris, no foreign accent, no regional accent. Recorded in a dry studio, close microphone, no background noise. Natural human delivery, sentences flow without long pauses, never theatrical, not an announcer.",
+  "texte": "Il est vingt-deux heures. Tout le monde est rentré. Votre logiciel aussi. À six heures, rien n'a bougé. Oméga, lui, commence : il lit la facture, il retrouve la commande, et il compare les montants."
+ },
+ {
+  "n": 2,
+  "desc": "A French woman around forty, warm rounded medium voice, reassuring, sincere, a hint of a smile, fluent steady pace. Brand film narration. Native speaker of standard metropolitan French from Paris, no foreign accent, no regional accent. Recorded in a dry studio, close microphone, no background noise. Natural human delivery, sentences flow without long pauses, never theatrical, not an announcer.",
+  "texte": "Ce logiciel a quatorze ans. Alice le connaît par cœur. Oméga peut le remplacer. Elle préfère le garder ? C'est possible. Oméga s'installe à côté, il lit la facture, et la compare à la commande."
+ },
+ {
+  "n": 3,
+  "desc": "A young French woman in her mid twenties, bright clear high voice, friendly and light, lively fluent pace. Product video narration. Native speaker of standard metropolitan French from Paris, no foreign accent, no regional accent. Recorded in a dry studio, close microphone, no background noise. Natural human delivery, sentences flow without long pauses, never theatrical, not an announcer.",
+  "texte": "Votre nouveau logiciel est installé. Rémi n'ose pas cliquer. Chez Oméga, on commence par Rémi. Il s'entraîne sur vos vrais dossiers. Il se trompe ? Il recommence. Alice s'entraîne aussi."
+ },
+ {
+  "n": 4,
+  "desc": "A French man in his mid thirties, clear medium baritone voice, precise and attentive, conversational, fluent steady pace. Product video narration. Native speaker of standard metropolitan French from Paris, no foreign accent, no regional accent. Recorded in a dry studio, close microphone, no background noise. Natural human delivery, sentences flow without long pauses, never theatrical, not an announcer.",
+  "texte": "Vos clients commandent chaque mois. Il en manque un. Vous l'avez vu ? Votre logiciel montre les commandes reçues, pas celle qui manque. Oméga connaît le rythme de chaque client, et il vous le dit."
+ },
+ {
+  "n": 5,
+  "desc": "A French man in his late fifties, warm slightly husky grainy voice, kind, human, fluent natural pace, like talking to a friend. Storytelling narration. Native speaker of standard metropolitan French from Paris, no foreign accent, no regional accent. Recorded in a dry studio, close microphone, no background noise. Natural human delivery, sentences flow without long pauses, never theatrical, not an announcer.",
+  "texte": "Vous croyez vous plaindre. Vous écrivez votre logiciel. Oméga vous écoute une heure, et tout vous revient par écrit. Ce qui existe, on le règle. Ce qui n'existe pas, on le construit."
+ },
+ {
+  "n": 6,
+  "desc": "A French man around forty, low firm voice, serious, restrained tension, very precise articulation, fluent steady pace. Investigative documentary narration. Native speaker of standard metropolitan French from Paris, no foreign accent, no regional accent. Recorded in a dry studio, close microphone, no background noise. Natural human delivery, sentences flow without long pauses, never theatrical, not an announcer.",
+  "texte": "Une de ces deux factures est fausse. Même logo, même date, même montant. Ce n'est pas votre fournisseur, et sa facture est dans votre pile. Oméga, lui, les compare tous. Il relit douze mois de paiements."
+ },
+ {
+  "n": 7,
+  "desc": "A French woman in her mid thirties, crisp confident medium voice, direct, dynamic, quick fluent pace. Technology product video narration. Native speaker of standard metropolitan French from Paris, no foreign accent, no regional accent. Recorded in a dry studio, close microphone, no background noise. Natural human delivery, sentences flow without long pauses, never theatrical, not an announcer.",
+  "texte": "Lundi, quelqu'un s'arrête. Mardi, quelqu'un cherche. Mercredi, quelqu'un additionne. Lundi, la même question à Oméga. Les abonnements paient les loyers, et la réserve ne bouge pas."
+ },
+ {
+  "n": 8,
+  "desc": "A young French man in his mid twenties, bright light tenor voice, upbeat but professional, quick fluent pace. Startup launch video narration. Native speaker of standard metropolitan French from Paris, no foreign accent, no regional accent. Recorded in a dry studio, close microphone, no background noise. Natural human delivery, sentences flow without long pauses, never theatrical, not an announcer.",
+  "texte": "Lundi, Maya arrive. Il lui faut un compte. Le forfait ne compte pas les personnes. Puis vous rachetez Alpes Distribution. D'habitude, ça fait deux logiciels. Avec Oméga, un seul suffit."
+ },
+ {
+  "n": 9,
+  "desc": "A French woman in her late fifties, deep mature low voice, elegant, calm authority, fluent steady pace. Premium brand film narration. Native speaker of standard metropolitan French from Paris, no foreign accent, no regional accent. Recorded in a dry studio, close microphone, no background noise. Natural human delivery, sentences flow without long pauses, never theatrical, not an announcer.",
+  "texte": "Il lit la facture. Il retrouve la commande. Il compare les montants, et il s'arrête. Ce n'est pas une panne. Il attend Adam. Pour le reste, vous fixez un seuil. En dessous, il agit."
+ },
+ {
+  "n": 10,
+  "desc": "A French woman around thirty, soft low intimate voice, slightly breathy, discreet suspense, fluent steady pace. Thriller style narration. Native speaker of standard metropolitan French from Paris, no foreign accent, no regional accent. Recorded in a dry studio, close microphone, no background noise. Natural human delivery, sentences flow without long pauses, never theatrical, not an announcer.",
+  "texte": "Votre comptable se connecte. Il est trois heures du matin. Elle dort. Quelqu'un a son mot de passe. À chaque connexion, Oméga demande un code. Ce code, c'est elle qui l'a."
+ }
+]

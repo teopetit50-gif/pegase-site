@@ -1,0 +1,23 @@
+{
+  "film": 10,
+  "duree": 37.73,
+  "phrases": [
+    {"de": 0.2, "a": 1.25, "ecran": "Votre comptable se connecte.", "dit": "Votre comptable se connecte.", "serre": true},
+    {"de": 1.73, "a": 4.02, "ecran": "Il est 3 h du matin. Elle dort.", "dit": "Il est trois heures du matin. Elle dort."},
+    {"de": 4.37, "a": 5.48, "ecran": "Quelqu'un a son mot de passe.", "dit": "Quelqu'un a son mot de passe.", "serre": true},
+    {"de": 6.2, "a": 6.82, "ecran": "C'est le bon.", "dit": "C'est le bon."},
+    {"de": 7.47, "a": 10.15, "ecran": "À chaque connexion, Omega demande un code.", "dit": "À chaque connexion, Omega demande un code."},
+    {"de": 10.5, "a": 12.22, "ecran": "Ce code, c'est elle qui l'a.", "dit": "Ce code, c'est elle qui l'a."},
+    {"de": 12.57, "a": 13.82, "ecran": "Il n'entre pas.", "dit": "Il n'entre pas."},
+    {"de": 15.33, "a": 17.62, "ecran": "Et si on vole le téléphone de Hugo ?", "dit": "Et si on vole le téléphone de Hugo ?"},
+    {"de": 17.97, "a": 19.85, "ecran": "Vous nous prévenez.", "dit": "Vous nous prévenez."},
+    {"de": 20.23, "a": 24.25, "ecran": "Nous fermons son accès.", "dit": "Nous fermons son accès."},
+    {"de": 24.6, "a": 27.12, "ecran": "8 h 30.", "dit": "Huit heures trente."},
+    {"de": 27.47, "a": 28.95, "ecran": "C'est bien elle.", "dit": "C'est bien elle."},
+    {"de": 29.37, "a": 32.22, "ecran": "Elle entre.", "dit": "Elle entre."},
+    {"de": 33.24, "a": 34.68, "ecran": "Un mot de passe volé ne suffit pas pour entrer.", "dit": "Un mot de passe volé ne suffit pas pour entrer.", "serre": true}
+  ],
+  "silences": [
+    {"de": 13.97, "a": 15.13, "pourquoi": "après « Il n'entre pas. » : seul le voleur bouge, il s'en va"}
+  ]
+}

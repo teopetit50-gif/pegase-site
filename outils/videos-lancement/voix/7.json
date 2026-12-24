@@ -1,0 +1,33 @@
+{
+  "film": 7,
+  "duree": 41.93,
+  "phrases": [
+    {"de": 0.17, "a": 2.58, "ecran": "Lundi, 8 h 42.", "dit": "Lundi, huit heures quarante-deux."},
+    {"de": 3.23, "a": 4.65, "ecran": "Lundi, quelqu'un s'arrête.", "dit": "Lundi, quelqu'un s'arrête."},
+    {"de": 5.13, "a": 6.72, "ecran": "Mardi, quelqu'un cherche.", "dit": "Mardi, quelqu'un cherche."},
+    {"de": 7.2, "a": 8.82, "ecran": "Mercredi, quelqu'un additionne.", "dit": "Mercredi, quelqu'un additionne.", "serre": true},
+    {"de": 9.5, "a": 10.82, "ecran": "Jeudi, il répond.", "dit": "Jeudi, il répond."},
+    {"de": 10.1, "a": 11.05, "ecran": "« Oui, je crois. »", "dit": "Oui, je crois.", "qui": "Paul Girard, celui à qui on a demandé", "serre": true},
+    {"de": 11.8, "a": 13.52, "ecran": "Lundi, la même question à Omega.", "dit": "Lundi, la même question à Omega."},
+    {"de": 15.5, "a": 16.95, "ecran": "Oui. Voici le calcul.", "dit": "Oui. Voici le calcul.", "qui": "Omega"},
+    {"de": 17.63, "a": 19.08, "ecran": "Les abonnements paient les loyers.", "dit": "Les abonnements paient les loyers.", "serre": true},
+    {"de": 19.77, "a": 21.52, "ecran": "Les acomptes et les factures paient les salaires.", "dit": "Les acomptes et les factures paient les salaires.", "serre": true},
+    {"de": 22.2, "a": 23.35, "ecran": "La réserve ne bouge pas.", "dit": "La réserve ne bouge pas.", "serre": true},
+    {"de": 24.0, "a": 25.25, "ecran": "Demandez encore.", "dit": "Demandez encore."},
+    {"de": 25.83, "a": 28.78, "ecran": "Trois. Les voici.", "dit": "Trois. Les voici.", "qui": "Omega"},
+    {"de": 29.43, "a": 30.22, "ecran": "Et encore.", "dit": "Et encore."},
+    {"de": 30.83, "a": 33.72, "ecran": "Le 26. C'est planifié.", "dit": "Le vingt-six. C'est planifié.", "qui": "Omega"},
+    {"de": 34.33, "a": 35.38, "ecran": "On est toujours lundi.", "dit": "On est toujours lundi.", "serre": true},
+    {"de": 36.03, "a": 37.15, "ecran": "Et personne ne s'est arrêté.", "dit": "Et personne ne s'est arrêté.", "serre": true},
+    {"de": 38.13, "a": 38.62, "ecran": "Omega", "dit": "Omega."},
+    {"de": 38.8, "a": 39.72, "ecran": "Demandez.", "dit": "Demandez."}
+  ],
+  "silences": [
+    {"de": 13.6, "a": 15.45, "pourquoi": "« Oui. », la réponse d'Omega, seule à l'écran : c'est la surprise du film"},
+    {"de": 39.85, "a": 41.93, "pourquoi": "le bouton et l'adresse : il reste 1,8 s, trop court pour la phrase du rendez-vous"}
+  ],
+  "pas_dit": [
+    {"ecran": "les trois questions tapées", "pourquoi": "elles se lisent à l'écran, et la réponse arrive avant qu'on ait fini de les dire"},
+    {"ecran": "« Je regarde et je vous dis. »", "pourquoi": "tombe pendant « Lundi, quelqu'un s'arrête. »"}
+  ]
+}

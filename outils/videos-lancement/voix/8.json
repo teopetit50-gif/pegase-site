@@ -1,0 +1,28 @@
+{
+  "film": 8,
+  "duree": 40.5,
+  "phrases": [
+    {"de": 0.07, "a": 1.1, "ecran": "Voici Maison Laurent.", "dit": "Voici Maison Laurent.", "serre": true},
+    {"de": 1.57, "a": 3.1, "ecran": "Lundi, Maya arrive.", "dit": "Lundi, Maya arrive."},
+    {"de": 3.57, "a": 4.65, "ecran": "Il lui faut un compte.", "dit": "Il lui faut un compte.", "serre": true},
+    {"de": 5.93, "a": 7.12, "ecran": "Combien de plus par mois ?", "dit": "Combien de plus par mois ?", "serre": true},
+    {"de": 8.6, "a": 9.58, "ecran": "Rien.", "dit": "Rien."},
+    {"de": 10.23, "a": 12.08, "ecran": "Le forfait ne compte pas les personnes.", "dit": "Le forfait ne compte pas les personnes.", "serre": true},
+    {"de": 12.8, "a": 14.07, "ecran": "Puis vous rachetez Alpes Distribution.", "dit": "Puis vous rachetez Alpes Distribution.", "serre": true},
+    {"de": 14.57, "a": 16.57, "ecran": "D’habitude, ça fait deux logiciels.", "dit": "D'habitude, ça fait deux logiciels."},
+    {"de": 17.07, "a": 18.58, "ecran": "Avec Omega, un seul suffit.", "dit": "Avec Omega, un seul suffit."},
+    {"de": 19.27, "a": 20.52, "ecran": "Ici, ça fait une ligne de plus.", "dit": "Ici, ça fait une ligne de plus.", "serre": true},
+    {"de": 21.0, "a": 24.42, "ecran": "Elle garde son nom, ses numéros, son en-tête.", "dit": "Elle garde son nom, ses numéros, son en-tête.", "morceaux": [{"de": 21.0, "dit": "Elle garde son nom,"}, {"de": 22.03, "dit": "ses numéros,"}, {"de": 22.87, "dit": "son en-tête."}]},
+    {"de": 24.93, "a": 26.18, "ecran": "Puis une troisième.", "dit": "Puis une troisième."},
+    {"de": 26.97, "a": 29.55, "ecran": "Vous voyez tout sur un écran.", "dit": "Vous voyez tout sur un écran."},
+    {"de": 30.33, "a": 32.1, "ecran": "Voici Holding Laurent.", "dit": "Voici Holding Laurent."},
+    {"de": 32.57, "a": 33.78, "ecran": "C’est toujours le même logiciel.", "dit": "C'est toujours le même logiciel.", "serre": true},
+    {"de": 34.9, "a": 35.45, "ecran": "Omega.", "dit": "Omega."},
+    {"de": 35.55, "a": 37.35, "ecran": "Changez de taille. Pas de logiciel.", "dit": "Changez de taille. Pas de logiciel.", "serre": true}
+  ],
+  "silences": [
+    {"de": 7.12, "a": 8.6, "pourquoi": "un temps entre la question et la réponse ; « + ? par mois » est à l'écran, puis « Rien. » se pose"},
+    {"de": 9.58, "a": 10.23, "pourquoi": "« Rien. » reste seul, la musique est coupée"},
+    {"de": 37.5, "a": 40.5, "pourquoi": "« Réservez votre appel offert sur omegaai.fr. » n'a que 3 s, moins que les 3,5 s demandées : il se lit, il ne se dit pas"}
+  ]
+}

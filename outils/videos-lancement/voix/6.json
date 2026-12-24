@@ -1,0 +1,25 @@
+{
+  "film": 6,
+  "duree": 42.0,
+  "phrases": [
+    {"de": 0.2, "a": 2.47, "ecran": "Une de ces deux factures est fausse.", "dit": "Une de ces deux factures est fausse."},
+    {"de": 2.87, "a": 5.07, "ecran": "Même logo, même date, même montant.", "dit": "Même logo, même date, même montant.", "note": "Trois temps à l'écran : « même date » à 3,67, « même montant » à 4,40. Une respiration à chaque virgule suffit à les suivre."},
+    {"de": 5.47, "a": 8.07, "ecran": "Regardez le RIB.", "dit": "Regardez le rib."},
+    {"de": 8.47, "a": 10.67, "ecran": "Ce n'est pas votre fournisseur.", "dit": "Ce n'est pas votre fournisseur."},
+    {"de": 11.07, "a": 12.47, "ecran": "Et sa facture est dans votre pile.", "dit": "Et sa facture est dans votre pile.", "serre": true, "note": "Serrée : la phrase suivante arrive à 12,87. Elle peut commencer à 13,1 sans gêne, la voix a donc jusqu'à 13,0."},
+    {"de": 12.87, "a": 14.67, "ecran": "Chez vous, qui compare les RIB ?", "dit": "Chez vous, qui compare les rib ?"},
+    {"de": 15.07, "a": 17.17, "ecran": "Omega, lui, les compare tous.", "dit": "Omega, lui, les compare tous."},
+    {"de": 17.57, "a": 20.07, "ecran": "Il ouvre la fiche du fournisseur.", "dit": "Il ouvre la fiche du fournisseur."},
+    {"de": 20.47, "a": 22.47, "ecran": "Il relit douze mois de paiements.", "dit": "Il relit douze mois de paiements."},
+    {"de": 22.87, "a": 24.27, "ecran": "Pas un seul vers ce compte.", "dit": "Pas un seul vers ce compte."},
+    {"de": 24.67, "a": 28.77, "ecran": "Il suspend le paiement et il vous prévient.", "dit": "Il suspend le paiement et il vous prévient.", "note": "Deux temps à l'écran : « et il vous prévient » arrive à 25,93, avec l'alerte."},
+    {"de": 29.17, "a": 31.37, "ecran": "Vous appelez le numéro que vous avez déjà.", "dit": "Vous appelez le numéro que vous avez déjà.", "serre": true, "note": "Serrée : finir à 31,7 au plus tard, le fournisseur répond à 31,77."},
+    {"de": 31.77, "a": 33.17, "ecran": "« On n'a pas changé de compte. »", "dit": "On n'a pas changé de compte.", "qui": "le fournisseur, au téléphone"},
+    {"de": 33.57, "a": 35.1, "ecran": "La fausse ne sera pas payée.", "dit": "La fausse ne sera pas payée."},
+    {"de": 36.23, "a": 38.02, "ecran": "Quand un RIB •••• 4471 change, rien ne part sans vous.", "dit": "Quand un rib change, rien ne part sans vous.", "serre": true, "note": "« rien » s'affiche à 37,0. Peut déborder jusqu'à 39,0 : le logo n'a pas encore de texte."},
+    {"de": 39.17, "a": 41.85, "ecran": "Omega. Le logiciel qui fait le travail.", "dit": "Omega. Le logiciel qui fait le travail.", "note": "« Réservez votre appel offert sur omegaai.fr. » reste à lire, sans voix : il ne reste qu'une demi-seconde après la signature."}
+  ],
+  "silences": [
+    {"de": 6.7, "a": 8.4, "pourquoi": "les deux RIB se comparent chiffre par chiffre, puis le faux passe en orange : la surprise du film"}
+  ]
+}

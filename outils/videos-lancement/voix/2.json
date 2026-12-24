@@ -1,0 +1,30 @@
+{
+  "film": 2,
+  "duree": 41.67,
+  "phrases": [
+    {"de": 0.17, "a": 1.92, "ecran": "Ce logiciel a quatorze ans.", "dit": "Ce logiciel a quatorze ans."},
+    {"de": 2.33, "a": 4.12, "ecran": "Alice le connaît par cœur.", "dit": "Alice le connaît par cœur."},
+    {"de": 4.53, "a": 5.85, "ecran": "Omega peut le remplacer.", "dit": "Omega peut le remplacer.", "serre": true},
+    {"de": 6.33, "a": 6.92, "ecran": "Elle préfère le garder ?", "dit": "Elle préfère le garder ?", "serre": true},
+    {"de": 7.3, "a": 7.92, "ecran": "C’est possible.", "dit": "C’est possible.", "serre": true},
+    {"de": 8.47, "a": 9.65, "ecran": "Omega s’installe à côté.", "dit": "Omega s’installe à côté.", "serre": true},
+    {"de": 10.07, "a": 11.85, "ecran": "Une facture arrive.", "dit": "Une facture arrive."},
+    {"de": 12.27, "a": 14.65, "ecran": "D’habitude, Alice la recopie.", "dit": "D’habitude, Alice la recopie."},
+    {"de": 15.07, "a": 17.35, "ecran": "Omega la lit.", "dit": "Omega la lit."},
+    {"de": 17.77, "a": 19.95, "ecran": "Il la compare à la commande.", "dit": "Il la compare à la commande."},
+    {"de": 20.37, "a": 21.95, "ecran": "Puis il attend Alice.", "dit": "Puis il attend Alice."},
+    {"de": 22.37, "a": 24.35, "ecran": "Alice confirme.", "dit": "Alice confirme."},
+    {"de": 24.77, "a": 27.75, "ecran": "La facture est dans son logiciel.", "dit": "La facture est dans son logiciel."},
+    {"de": 28.17, "a": 29.75, "ecran": "Personne ne l’a recopiée.", "dit": "Personne ne l’a recopiée."},
+    {"de": 30.17, "a": 32.35, "ecran": "Demain, Alice ouvrira le même.", "dit": "Demain, Alice ouvrira le même."},
+    {"de": 32.77, "a": 33.95, "ecran": "Il a quatorze ans.", "dit": "Il a quatorze ans."},
+    {"de": 34.4, "a": 35.65, "ecran": "Il en aura quinze.", "dit": "Il en aura quinze."},
+    {"de": 36.3, "a": 36.85, "ecran": "Omega", "dit": "Omega."},
+    {"de": 36.9, "a": 38.92, "ecran": "Remplacez votre logiciel, ou gardez-le.", "dit": "Remplacez votre logiciel, ou gardez-le.", "serre": true}
+  ],
+  "silences": [
+    {"de": 21.75, "a": 22.25, "pourquoi": "Omega attend la réponse d'Alice : le seul silence de l'histoire"},
+    {"de": 26.9, "a": 27.95, "pourquoi": "Omega finit de remplir la ligne tout seul : le sommet du film, à regarder"},
+    {"de": 35.5, "a": 36.05, "pourquoi": "la musique est coupée, juste avant le signe d'Omega"}
+  ]
+}

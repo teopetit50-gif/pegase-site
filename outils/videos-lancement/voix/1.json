@@ -1,0 +1,28 @@
+{
+  "film": 1,
+  "duree": 41.5,
+  "phrases": [
+    { "de": 1.93, "a": 2.35, "ecran": "Il est 22 h.", "dit": "Il est vingt-deux heures.", "serre": true },
+    { "de": 3.2, "a": 4.28, "ecran": "Tout le monde est rentré.", "dit": "Tout le monde est rentré.", "serre": true },
+    { "de": 4.97, "a": 6.55, "ecran": "Votre logiciel aussi.", "dit": "Votre logiciel aussi." },
+    { "de": 8.9, "a": 9.82, "ecran": "À 6 h, rien n'a bougé.", "dit": "À six heures, rien n'a bougé.", "serre": true },
+    { "de": 10.63, "a": 11.22, "ecran": "Reprenons à 22 h.", "dit": "Reprenons à vingt-deux heures.", "serre": true },
+    { "de": 12.1, "a": 12.75, "ecran": "Omega, lui, commence.", "dit": "Omega, lui, commence.", "serre": true },
+    { "de": 13.43, "a": 15.62, "ecran": "Il lit la facture.", "dit": "Il lit la facture." },
+    { "de": 16.43, "a": 17.28, "ecran": "Il retrouve la commande.", "dit": "Il retrouve la commande.", "serre": true },
+    { "de": 17.97, "a": 19.42, "ecran": "Il compare les montants.", "dit": "Il compare les montants." },
+    { "de": 20.1, "a": 21.42, "ecran": "Puis il prend la suivante.", "dit": "Puis il prend la suivante.", "serre": true },
+    { "de": 23.97, "a": 25.02, "ecran": "À 6 h, douze factures sont lues.", "dit": "À six heures, douze factures sont lues.", "serre": true },
+    { "de": 25.87, "a": 27.78, "ecran": "Rien n'est parti. Tout attend votre accord.", "dit": "Rien n'est parti. Tout attend votre accord.", "serre": true },
+    { "de": 28.43, "a": 29.48, "ecran": "Vous dites oui.", "dit": "Vous dites oui." },
+    { "de": 30.13, "a": 31.62, "ecran": "Le reste suit.", "dit": "Le reste suit." },
+    { "de": 32.3, "a": 33.82, "ecran": "Ce soir, à 22 h, il recommence.", "dit": "Ce soir, à vingt-deux heures, il recommence.", "serre": true },
+    { "de": 34.5, "a": 35.88, "ecran": "Un ERP range.", "dit": "Un E R P range.", "note": "trois lettres dites une à une : e, erre, pé" },
+    { "de": 36.47, "a": 37.55, "ecran": "Un ERX exécute.", "dit": "Un E R X exécute.", "serre": true, "note": "trois lettres dites une à une : e, erre, ixe ; la phrase du film, sans se presser" },
+    { "de": 38.77, "a": 39.52, "ecran": "Omega", "dit": "Omega." }
+  ],
+  "silences": [
+    { "de": 6.93, "a": 8.83, "pourquoi": "la première nuit : l'heure tourne, rien ne bouge" },
+    { "de": 39.67, "a": 41.5, "pourquoi": "« Réservez votre appel offert sur omegaai.fr. » se lit seulement : il reste 1,8 s, il en faudrait 3,5" }
+  ]
+}
