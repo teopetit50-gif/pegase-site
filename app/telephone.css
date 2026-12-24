@@ -435,7 +435,9 @@
   .offres .bc-carte:not(.bc-carte--une) .bc-haut { position: static; }
   .offres .bc-carte:not(.bc-carte--une) .bc-cat { padding: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; color: #737373; font-size: 13px; font-weight: 400; }
   .offres .bc-carte:not(.bc-carte--une) .bc-bas { position: static; gap: 8px; padding: 6px 0 0; }
-  .offres .bc-carte:not(.bc-carte--une) .bc-titre { color: #121212 !important; font-size: 18px !important; line-height: 1.25 !important; }
+  .offres .bc-carte:not(.bc-carte--une) .bc-titre { color: #121212 !important; font-size: 18px !important; line-height: 1.25 !important; display: block !important; text-wrap: balance; }
+  /* une question d'article ne finit pas sur un mot seul */
+  .charte .ch-article .b-rte h3 { text-wrap: balance; }
   .offres .bc-carte:not(.bc-carte--une) .bc-meta { color: #737373 !important; font-size: 13px; }
 
   /* /modeles : dix-sept grandes cartes faisaient douze écrans. Deux colonnes :
@@ -571,6 +573,18 @@
   /* la barre d'onglets du haut se pose sous la carte : flottante, elle en
      recouvrait le titre et le bouton */
   .p-mesure .sticky.bottom-5 { position: static !important; margin-top: 24px !important; }
+
+  /* ── Le doigt : un lien ou une question seuls gardent leur dessin, mais
+     répondent sur une quarantaine de pixels de haut ─────────────────── */
+  :is(.ch-lien, .ft-link, .mg-lien, .o-link, .sx-navbar > a:not(.barre-appel), .grp-survol-entree > *,
+    .p-erx a:not([class]), .p-garder a.group.mb-6, .p-mesure h3 > button, .p-mesure li.shrink-0 > button,
+    th > a:not([class]), .sx p > a.inline-flex, a.mt-8.font-mono, footer .gap-4 > a.text-xs) { position: relative; }
+  :is(.ch-lien, .ft-link, .mg-lien, .o-link, .sx-navbar > a:not(.barre-appel), .grp-survol-entree > *,
+    .p-erx a:not([class]), .p-garder a.group.mb-6, .p-mesure h3 > button, .p-mesure li.shrink-0 > button,
+    th > a:not([class]), .sx p > a.inline-flex, a.mt-8.font-mono, footer .gap-4 > a.text-xs)::after { content: ""; position: absolute; inset: -10px -6px; }
+  .grp-survol-entree > *::after { inset: -5px 0 !important; }
+  .mg-lien::after { inset: -7px -6px !important; }
+  .p-mesure h3 > button::after { inset: -22px 0 !important; }
 }
 
 /* les plus petits téléphones (360 px) : les trois onglets d'un schéma restent
