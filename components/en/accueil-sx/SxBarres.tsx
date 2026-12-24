@@ -51,6 +51,22 @@ const TEINTES: Record<CategorieBarres["couleur"], string[]> = {
 
 const milli = (v: number) => Math.round(1000 * v) / 1000;
 
+/* Une barre pousse depuis son pied. Le mouvement s'écrit dans l'attribut
+   `transform` du dessin, pas dans le style : quand le style d'un élément de
+   dessin change, Safari repasse toutes les règles de la page dessus, soit
+   99 fois par image pour cette jauge (24/12/2026 : 11 → 7 ms par image). */
+const PIED = HAUT + 1;
+const pousser = (barre: Element) => {
+  let dernier = -1;
+  return (p: number) => {
+    const e = milli(p);
+    if (e === dernier) return;
+    dernier = e;
+    if (e === 1) barre.removeAttribute("transform");
+    else barre.setAttribute("transform", `matrix(1 0 0 ${e} 0 ${milli(PIED * (1 - e))})`);
+  };
+};
+
 /* courbes du survol (référence : outBack(2) pour soulever, outBack(1.6)
    pour faire paraître l'info-bulle) */
 const SOULEVER = COURBES.outBack(2);
@@ -162,10 +178,10 @@ export default function SxBarres({ categories }: { categories: CategorieBarres[]
       q(cadre, '[data-slot="pay-breakdown-chart-tick"]').forEach((t) => {
         const a = 300 + 6 * Number(t.getAttribute("data-index"));
         if (!t.hasAttribute("data-marker")) {
-          c.ajouter([t], { transform: "scaleY(0)" }, { duree: 700, courbe: outExpo, a });
+          c.suivre(pousser(t), { duree: 700, courbe: outExpo, a });
           return;
         }
-        c.ajouter([t], { transform: "scaleY(0)" }, { duree: 900, courbe: outBack(1.4), a });
+        c.suivre(pousser(t), { duree: 900, courbe: outBack(1.4), a });
         const etiquette = reperes[Number(t.getAttribute("data-category"))];
         if (etiquette) c.ajouter([etiquette], { opacity: 0, transform: "translateX(-6px)" }, { duree: 500, courbe: outQuad, a: a + 120 });
       });
@@ -250,7 +266,7 @@ export default function SxBarres({ categories }: { categories: CategorieBarres[]
               data-index={i}
               data-category={b.categorie}
               data-marker={b.repere || undefined}
-              className={`origin-bottom transition-opacity duration-300 motion-reduce:transition-none [transform-box:fill-box]${
+              className={`transition-opacity duration-300 motion-reduce:transition-none${
                 categorieVisee !== null && b.categorie !== categorieVisee ? " opacity-35" : ""
               }`}
             >

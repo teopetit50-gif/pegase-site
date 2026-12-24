@@ -88,12 +88,51 @@ function aLaMain(el: HTMLElement | SVGElement, de: Keyframe) {
   };
 }
 
+/* ── CE QUI ATTEND LE CALME (24/12/2026) ─────────────────────────────────
+   Au téléphone, deux graphiques entrent souvent en même temps. Safari
+   recalcule une ombre à chaque image tant que quelque chose bouge près
+   d'elle : une ombre retirée le temps d'une entrée ne revient donc qu'une
+   fois TOUS les graphiques arrivés, pas seulement le sien. */
+let enCours = 0;
+let attente: Array<() => void> = [];
+/** Appelle `f` dès que plus aucun graphique n'entre (tout de suite s'il n'y en a pas). */
+export function auCalme(f: () => void) {
+  if (enCours) attente.push(f);
+  else f();
+}
+
+/* ── LA CARTE TIENT SA TAILLE PENDANT SON ENTRÉE (24/12/2026) ─────────────
+   Des nombres changent à chaque image. Sans taille fixe, chacun oblige
+   Safari à recalculer toute la page, la grille de réduction comprise, puis à
+   tout repeindre. Avec une largeur et une hauteur en pixels, sur une carte
+   qui coupe déjà ce qui dépasse, le calcul s'arrête à elle : 26 → 14 ms par
+   image pour la jauge à barres. Elle est rendue à la fin, ou dès que l'écran
+   change de largeur (téléphone tourné). */
+function tenir(carte: HTMLElement): () => void {
+  const s = carte.style;
+  const avant = { width: s.width, height: s.height };
+  const { width, height } = getComputedStyle(carte);
+  const ecran = window.innerWidth;
+  const rendre = () => {
+    window.removeEventListener("resize", tourner);
+    Object.assign(s, avant);
+  };
+  const tourner = () => {
+    if (window.innerWidth !== ecran) rendre();
+  };
+  s.width = width;
+  s.height = height;
+  window.addEventListener("resize", tourner);
+  return rendre;
+}
+
 /** Une chronologie : on y ajoute des étapes, elle se pose à l'état de
     départ tout de suite, et `jouer()` la lance. */
 export class Chrono {
-  private suivis: Array<{ maj: (p: number) => void; duree: number; courbe: Courbe; a: number }> = [];
+  private suivis: Array<{ maj: (p: number) => void; duree: number; courbe: Courbe; a: number; fini?: boolean }> = [];
   private image = 0;
   private rendus: Array<() => void> = [];
+  private joue = false;
 
   /** Anime `cibles` DEPUIS l'image-clé `de` jusqu'à leur état du balisage. */
   ajouter(cibles: Element[], de: Keyframe, { duree, courbe, a, decale = 0 }: Reglage) {
@@ -113,15 +152,22 @@ export class Chrono {
     return this;
   }
 
-  jouer() {
+  /** Lance l'entrée ; `carte` garde sa taille jusqu'à la fin. */
+  jouer(carte?: Element) {
     if (!this.suivis.length) return;
+    if (carte instanceof HTMLElement) this.rendus.push(tenir(carte));
+    this.joue = true;
+    enCours++;
     const t0 = performance.now();
     const pas = (t: number) => {
       let reste = false;
+      /* une étape pas encore partie, ou déjà arrivée, n'écrit plus rien */
       for (const s of this.suivis) {
-        const n = Math.min(Math.max((t - t0 - s.a) / s.duree, 0), 1);
-        s.maj(s.courbe(n));
+        if (s.fini) continue;
+        const n = Math.min((t - t0 - s.a) / s.duree, 1);
+        if (n > 0) s.maj(s.courbe(n));
         if (n < 1) reste = true;
+        else s.fini = true;
       }
       /* le style d'origine revient une image après l'arrivée : ses
          transitions ne voient alors plus rien bouger */
@@ -133,12 +179,18 @@ export class Chrono {
   private rendre() {
     for (const r of this.rendus) r();
     this.rendus = [];
+    if (!this.joue) return;
+    this.joue = false;
+    if (--enCours) return;
+    const suite = attente;
+    attente = [];
+    for (const f of suite) f();
   }
 
   /** Tout à l'état final, tout de suite. */
   finir() {
     cancelAnimationFrame(this.image);
-    for (const s of this.suivis) s.maj(1);
+    for (const s of this.suivis) if (!s.fini) s.maj(1);
     this.rendre();
   }
 }
@@ -151,14 +203,14 @@ export function aLEntree(bloc: Element, construire: (c: Chrono) => void): () => 
   const c = new Chrono();
   construire(c);
   if (typeof IntersectionObserver === "undefined") {
-    c.jouer();
+    c.jouer(bloc);
     return () => c.finir();
   }
   const vue = new IntersectionObserver(
     (entrees) => {
       if (entrees.some((e) => e.isIntersecting)) {
         vue.disconnect();
-        c.jouer();
+        c.jouer(bloc);
       }
     },
     { threshold: 0.25 },

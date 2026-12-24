@@ -50,6 +50,16 @@ export const metadata: Metadata = {
   },
 };
 
+/* 24/12/2026 — SANS MOLETTE SUR UN ÉCRAN TACTILE. Teo : « ça laguait, c'était
+   pas fluide ». React et GSAP écoutent la molette de souris sur toute la page.
+   Le moteur de l'iPhone reparcourt alors la page entière à chaque image où
+   quelque chose bouge, pour savoir où cette molette pourrait servir : 3 ms par
+   image, un quart de son travail, pour un geste qui n'existe pas au doigt. Là
+   où aucun pointeur ne survole (téléphone, tablette sans souris), cette écoute
+   n'est donc jamais posée. Le script est dans <head> : il doit passer avant
+   React, qui la pose en démarrant. */
+const SANS_MOLETTE = `(function(){if(!window.matchMedia||!matchMedia("(any-hover: none)").matches)return;var p=EventTarget.prototype,e=p.addEventListener;p.addEventListener=function(t){if(t!=="wheel"&&t!=="mousewheel")return e.apply(this,arguments)}})()`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -63,6 +73,9 @@ export default function RootLayout({
       className={`${omega.variable} ${omegaTitre.variable} ${omegaMono.variable} antialiased`}
       suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SANS_MOLETTE }} />
+      </head>
       {/* Vercel Web Analytics — sans cookie, donc pas de bandeau consentement.
           Le script ne collecte qu'une fois « Web Analytics » activé sur le
           projet Vercel (dashboard → pegase-site → Analytics → Enable). */}

@@ -12,14 +12,15 @@
    ══════════════════════════════════════════════════════════════════════ */
 
 import { useEffect } from "react";
-import { aLEntree, bouger, composer, COURBES, decouper, ecrire, type Morceau } from "./entrees";
+import { aLEntree, auCalme, bouger, composer, COURBES, decouper, ecrire, type Morceau } from "./entrees";
 
 /* 24/12/2026 — dévoile les bandes du flux de trésorerie, de gauche à droite.
    La référence glisse un masque SVG par-dessus trois ombres floues : tout
    était recalculé à chaque image, et c'est là que Safari rechargeait la page
    (Teo : « c'est surtout cette animation qui fait crasher le site »). Même
    dessin, sans masque : un voile blanc, couleur de la carte, dont le bord
-   fondu avance ; les ombres reviennent, une seule fois, quand il est parti. */
+   fondu avance ; les ombres reviennent, une seule fois, quand il est parti
+   et que plus aucun graphique ne bouge (`auCalme`, entrees.ts). */
 const FONDU = 120;
 const SVG = "http://www.w3.org/2000/svg";
 function devoiler(cadre: HTMLElement): (p: number) => void {
@@ -45,7 +46,7 @@ function devoiler(cadre: HTMLElement): (p: number) => void {
     if (p === 1) {
       bord.remove();
       voile.remove();
-      for (const [b, ombre] of ombres) b.setAttribute("filter", ombre);
+      auCalme(() => ombres.forEach(([b, ombre]) => b.setAttribute("filter", ombre)));
       return;
     }
     const x = (1 + fondu) * p - fondu;
