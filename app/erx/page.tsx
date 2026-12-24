@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { metaPage } from "@/lib/seo";
 import PageShell from "@/components/PageShell";
 import Voisines from "@/components/idees/Voisines";
-import Image from "next/image";
+import EcranLogiciel from "@/components/ui/EcranLogiciel";
 import Link from "next/link";
 import Cadre from "@/components/charte/Cadre";
 import Section from "@/components/charte/Section";
@@ -147,7 +147,7 @@ export default function PageErx() {
             </Colonnes>
             <div className="ch-contenu erx-ch-suite">
             <Scene trame className="erx-ch-ecran">
-              <Image
+              <EcranLogiciel
                 src={ENONCE_1.ecran.src}
                 width={ENONCE_1.ecran.l}
                 height={ENONCE_1.ecran.h}

@@ -17,7 +17,7 @@
    temps du cycle.
    ══════════════════════════════════════════════════════════════════════ */
 import type React from "react";
-import Image from "next/image";
+import EcranLogiciel from "@/components/ui/EcranLogiciel";
 import StarButton from "./bouton-etoile";
 import BoutonFilet from "./bouton-filet";
 import { CONTROLE, HERO, LIENS } from "./textes";
@@ -34,7 +34,7 @@ export default function Controle({ charte = false }: { charte?: boolean }) {
               style={{ "--reveal-y": "16px" } as React.CSSProperties}
             >
               <div className="w-full overflow-hidden rounded-[14px] bg-[#ffffff] shadow-lg shadow-black/[0.06] ring-1 ring-[#0a0a0a]/[0.08]">
-                <Image
+                <EcranLogiciel
                   src={CONTROLE.capture.src}
                   width={2880}
                   height={1800}

@@ -23,7 +23,8 @@
    celle-ci, et beaucoup de tailles viennent de classes utilitaires.
 
    Sommaire : 1 la barre · 2 le cadre · 3 les titres · 4 les boutons ·
-   5 les rangées qui glissent · 6 l'accueil · 7 le pied · 8 page par page.
+   5 les rangées qui glissent · 6 l'accueil · 7 le pied · 8 page par page ·
+   9 les écrans du logiciel · 10 les petits textes des maquettes.
    ══════════════════════════════════════════════════════════════════════ */
 
 /* ── 1. La barre du haut : le bouton y reste (Header.tsx, SxNav.tsx) ───── */
@@ -283,20 +284,8 @@
   .p-mesure .relative.overflow-hidden:has(> svg > path) > svg { top: auto !important; height: 150px !important; }
   .p-mesure .relative.overflow-hidden:has(> svg > path) .pb-72 { padding-bottom: 170px !important; }
 
-  /* /vos-donnees */
-  .vd .vd-wrap { padding-inline: 24px !important; }
-  .vd main > .px-4.pb-12 { padding-inline: 24px !important; }
-  .vd h1 br.br-titre:first-of-type { display: none; }
-  .vd .vd-tbl { min-width: 0 !important; display: block; }
-  .vd .vd-tbl thead { display: none; }
-  .vd .vd-tbl :is(tbody, tr, td) { display: block; width: 100% !important; }
-  .vd .vd-tbl tr { padding: 18px 0; }
-  .vd .vd-tbl td { padding: 0 !important; border: 0 !important; background: none !important; }
-  .vd .vd-tbl td + td { padding: 12px 0 0 20px !important; }
-  .vd .vd-tbl tbody tr { border-top: 1px solid rgb(0 0 0 / 0.08); background: none !important; }
-  .vd .vd-tbl tbody tr:first-child { border-top: 0; }
-  .vd .vd-stats .vd-chiffre { font-size: 24px !important; }
-  .vd .vd-stats > * { padding-inline: 12px !important; min-width: 0; }
+  /* /vos-donnees : les listes s'alignent sur la marge du texte (20 → 24) */
+  .charte :is(.dn-etapes li, .c7 tbody tr:not(.c7-groupe), .c7 .c7-groupe th, .dn-note) { padding-inline: 24px !important; }
 
   /* /metiers : les dix-neuf modules se lisent en liste, l'icône à gauche */
   .m-page .ch-bloc > :is(.m-selecteur, .grid, .mx-auto.max-w-\[720px\], .relative) { padding-inline: 24px !important; }
@@ -308,6 +297,8 @@
   .m-page .grid > .rounded-2xl p { margin-top: 3px !important; }
   .m-page .ch-titre--page > span { display: block; margin-top: 12px; font-size: 22px; line-height: 1.25; }
   .m-page .m-selecteur-note { padding-inline: 24px !important; }
+  .m-page .m-selecteur { padding-bottom: 28px !important; }
+  .m-page .ch-bloc > div:has(> .grid > .absolute.top-6) { padding: 32px 24px 44px !important; }
 
   /* /offres : le schéma des agents. Dessiné pour 1 408 px
      puis réduit au quart, son texte tombait à 3 px. Il se lit maintenant de haut
@@ -392,7 +383,7 @@
 
   /* /reserver : une carte dans la carte, 52 px de marge et sept jours par ligne */
   .resa .rv-cadre > .r-carte { border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
-  .resa .rv-cadre { gap: 28px !important; }
+  .resa .rv-cadre { grid-template-columns: minmax(0, 1fr) !important; gap: 28px !important; }
   .resa aside > div:has(> #rv-format) { display: none !important; }
   .resa .rv-etapes { flex-wrap: nowrap; justify-content: space-between; gap: 6px; white-space: nowrap; }
   .resa .rv-etape { gap: 6px; font-size: 12px; }
@@ -488,4 +479,65 @@
   .p-accueil .bg-black.p-3 { margin-top: 0 !important; padding: 0 !important; border-radius: 0 !important; background: none !important; }
   .p-accueil .bg-black.p-3 > .rounded-xl { border-radius: 0 !important; }
   .p-accueil a[href="#etapes"].inline-flex { height: 46px; padding: 0 20px !important; border: 1px solid rgb(0 0 0 / 0.1); border-radius: 10px !important; background: #fff !important; color: #121212 !important; font-family: inherit !important; font-size: 15px !important; font-weight: 400 !important; text-transform: none !important; letter-spacing: normal !important; }
+
+  /* ── 9. Les écrans du logiciel ────────────────────────────────────────
+     Sous 768 px, chaque écran prend sa version téléphone (voir
+     components/ui/EcranLogiciel.tsx). Ici, la place qu'on lui donne : toute
+     la largeur du texte, et sa hauteur entière. Une fiche seule porte 14 px
+     de vide pour son ombre : on les rattrape, la carte tombe sur la marge. */
+  .charte .erx-charte .erx-ch-heros .grp-heros-ecrans { height: auto !important; min-height: 0 !important; padding-bottom: 0 !important; }
+  /* le tableau de bord s'arrête après le résumé de l'IA, au ras du cadre */
+  .charte .erx-charte .erx-ch-heros .grp-heros-ecrans img {
+    position: static !important;
+    width: 100% !important;
+    aspect-ratio: 344 / 560 !important;
+    object-fit: cover;
+    object-position: top;
+    border-bottom: 0 !important;
+    border-radius: 14px 14px 0 0 !important;
+  }
+  .charte .erx-charte .erx-ch-heros .grp-heros-ecrans picture + img { display: none !important; }
+  .charte .erx-charte .erx-ch-ecran { padding: 16px !important; }
+  .charte .erx-charte .erx-ch-ecran img { width: 100% !important; height: auto !important; border-radius: 12px; }
+  .p-erx .grp-survol-visuel { align-items: flex-start !important; aspect-ratio: 1032 / 1590; margin-inline: -14px; }
+  .p-erx .grp-survol-visuel img { width: 100% !important; margin: 0 !important; }
+  .p-erx .grp-accordeon-items button { padding-inline: 0 !important; }
+
+  .p-garder .relative.h-\[400px\] { height: auto !important; aspect-ratio: 342 / 600; }
+  .p-garder .relative.h-\[400px\] > .bottom-0.left-8 { top: 24px !important; left: 20px !important; }
+
+  .charte .ag-scene { min-height: 0 !important; padding: 16px !important; }
+  .charte .ag-scene img { aspect-ratio: auto !important; }
+  .charte .ag-exemple img { width: calc(100% + 28px) !important; max-width: none !important; margin-inline: -14px; }
+
+  /* ── 10. Les petits textes des maquettes ──────────────────────────────
+     Une maquette réduite garde sa taille, mais rien ne s'y écrit sous 10 px.
+     Ce qui ne servait que de décor à cette échelle s'efface. */
+  .sx :is(.platform-status, .platform-leave-bar, .platform-question-meta span) { font-size: 11px !important; }
+  .sx :is(.platform-requester-avatar, .platform-requester-avatar span, .platform-date small, .ft-pdf) { font-size: 10px !important; letter-spacing: 0 !important; }
+  .sx .wl-app-tabs span { font-size: 10.5px !important; }
+  .sx .ib-diagram text { font-size: 10.5px; }
+  .sx :is(.ib-wide .ib-diagram text, .ts-wordmark small) { display: none; }
+
+  .p-gestion :is(.text-\[9px\], .w-9.shrink-0.text-right) { font-size: 10.5px !important; }
+
+  .p-garder .absolute.inset-0.flex > [class*="max-w-[24rem]"] :is(.text-\[12px\], .text-\[13px\]) { font-size: 14px !important; }
+  .p-garder .inline-flex.shrink-0 > .text-\[10px\] { font-size: 11px !important; }
+  .p-garder svg:has(textPath) text { font-size: 10px !important; letter-spacing: 0 !important; }
+
+  .p-factures :is(.text-\[9px\], .relative.p-5 > .relative.flex.items-center > span, .relative.p-5 > .mt-5.flex > span) { font-size: 10.5px !important; }
+  .p-reprise .flex.h-6.w-6 > .flex.h-5.w-5 { width: 24px; height: 24px; font-size: 10px !important; letter-spacing: -0.02em; }
+  .p-relances .rounded-md.whitespace-nowrap.shrink-0 { font-size: 11px !important; }
+  .offres .b-compo-badge { font-size: 10.5px !important; }
+  .modeles .mg-carte .ml-1.truncate.font-mono { margin-left: 0 !important; letter-spacing: -0.05em; }
+
+  /* /sur-mesure réduit ses maquettes d'un bloc (`zoom`, app/sur-mesure/
+     mobile.css, à la demande de Teo) : on ne les regrossit pas, on n'écrit
+     plus dessous de 10 px une fois réduit. */
+  .p-mesure section > .mt-12.px-4 .text-xs { font-size: 13.4px !important; }
+  .p-mesure #features .mt-16.max-w-4xl :is(.text-\[8px\], .text-\[9px\], .text-\[10px\]) { font-size: 13px !important; line-height: 1.35 !important; }
+  .p-mesure #features :is(.max-w-xl.self-center, .max-w-sm.self-center, .h-\[320px\]) :is(.text-xs, .text-\[12px\]) { font-size: 13.8px !important; }
+  .p-mesure #features .max-w-sm.self-center .text-\[13px\] { font-size: 14.6px !important; }
+  .p-mesure #features .h-\[320px\] .text-\[13px\] { font-size: 14.2px !important; }
+  .p-mesure #features .size-5.items-center { font-size: 13.6px !important; letter-spacing: -0.05em; }
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import EcranLogiciel from "@/components/ui/EcranLogiciel";
 import Link from "next/link";
 import { ACCORDEON } from "./textes";
 
@@ -45,7 +45,7 @@ export default function Accordeon({ sansTitre = false }: { sansTitre?: boolean }
         aria-label={e.titre}
       >
         {ACCORDEON.elements.map((x, i) => (
-          <Image
+          <EcranLogiciel
             key={x.titre}
             className={n === i ? "grp-actif" : undefined}
             src={x.ecran.src}
