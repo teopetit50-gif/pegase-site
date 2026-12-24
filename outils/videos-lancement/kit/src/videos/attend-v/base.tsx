@@ -29,10 +29,8 @@ export const Adam: React.FC<{ x: number; y: number; k?: number }> = ({ x, y, k =
 export const Guide: React.FC<{ x: number; y: number; r: number }> = ({ x, y, r }) => <div style={{ position: "absolute", left: 0, top: 0, width: 108, height: 108, transformOrigin: "0 0", transform: `translate(${x - r}px,${y - r}px) scale(${r / 54})` }}><Rond r={54} signe="#fff" fond={O} /></div>;
 /** La scène en hauteur : 720 × 1280, agrandie 1,5 fois. Marges de 48. Rien d'important au-dessus de 147, au-dessous de 1013, ni à droite de 640 entre 640 et 1013. */
 export const LA = 720, HA = 1280, MX = LA / 2, MARGE = 48, LARGEUR = LA - 2 * MARGE, HAUT_OBJET = 286;
-/** Rien de ce qui s'approche ne passe sous la phrase : le haut de la page reste vide. Le fond presque nul garde les textes posés au même point de calcul d'une image à l'autre. */
-export const SousPhrase: React.FC<{ o?: number; libre?: boolean; children: React.ReactNode }> = ({ o = 1, libre, children }) => <div style={{ position: "absolute", left: -140, top: 0, width: LA + 280, height: HA, overflow: "hidden", background: "rgba(255,255,255,.004)", opacity: o, maskImage: libre ? undefined : "linear-gradient(transparent 262px,#000 276px)" }}><div style={{ position: "absolute", left: 140, top: 0, width: LA, height: HA }}>{children}</div></div>;
-/** Un calque à soi, de la taille de la scène : ce qui est posé dedans garde le même point de calcul d'une image à l'autre, quoi qu'il se passe autour. */
-export const Calque: React.FC<{ children: React.ReactNode }> = ({ children }) => <div style={{ position: "absolute", left: 0, top: 0, width: LA, height: HA, willChange: "transform" }}>{children}</div>;
+/** Rien de ce qui s'approche ne passe sous la phrase : coupe nette à 272, sans masque ni calque. Au rendu en continu, un masque décale les textes d'un demi-pixel et un calque (willChange) laisse des images trouées. */
+export const SousPhrase: React.FC<{ o?: number; libre?: boolean; children: React.ReactNode }> = ({ o = 1, libre, children }) => { const haut = libre ? 0 : 272; return <div style={{ position: "absolute", left: -140, top: haut, width: LA + 280, height: HA - haut, overflow: "hidden", opacity: o }}><div style={{ position: "absolute", left: 140, top: -haut, width: LA, height: HA }}>{children}</div></div>; };
 export type Point = [number, number];
 export type Cle5 = [number, number, number, number, number, Point[]?];
 /** Un chemin par des points, coins arrondis. q va de 0 à 1 et compte la distance parcourue. */

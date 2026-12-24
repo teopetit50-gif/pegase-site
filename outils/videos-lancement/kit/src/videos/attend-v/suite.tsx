@@ -59,6 +59,7 @@ const HAUTS: Envoi[] = [{ i: Hammer, n: "Devis de chantier", c: 0, r: 0 }, { i: 
 const PETITS: Envoi[] = [{ i: Mail, n: "Réponse au client", c: 0, r: 3 }, { i: MailCheck, n: "Accusé de réception", c: 1, r: 3 }, { i: Truck, n: "Livraison confirmée", c: 0, r: 4 }, { i: PackageCheck, n: "Commande de papier", c: 1, r: 4 }, { i: CalendarCheck, n: "Rendez-vous confirmé", c: 0, r: 5 }, { i: FileText, n: "Compte rendu envoyé", c: 1, r: 5 }];
 /** Il part rang par rang, de haut en bas ; il attend de bas en haut. */
 export const PARTS = [728, 735.5, 743, 750.5, 758, 765.5], ATTENTES = [810, 800, 790];
+/* Le fond de « À valider » finit par « fe » : opaque à 99,6 %, il ne crée pas de calque à part (voir Amorce, dans AttendV). */
 /** Une étiquette : blanche tant qu'elle attend, pêche une fois sous le trait, orange et cochée quand elle est partie. */
 const Bloc: React.FC<{ e: Envoi; de: number; sous?: number; fait?: number; attend?: number }> = ({ e, de, sous = 0, fait = 0, attend = 0 }) => {
   const t = useI(), a = leve(t, de, 10), I = e.i, haut = e.r < 3, l = haut ? LARGEUR : LB, c = haut ? 23 : 18.6, ic = haut ? 28 : 25; if (a <= 0) return null;
@@ -67,7 +68,7 @@ const Bloc: React.FC<{ e: Envoi; de: number; sous?: number; fait?: number; atten
     <Ombre l={l} h={HB} dy={10} flou={26} retrait={14} c="48,38,28" o={0.13 * (1 - sous)} /><svg width={l} height={HB} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}><rect x={-0.5} y={-0.5} width={l + 1} height={HB + 1} rx={16} fill="#fff" stroke={FILET} />{sous > 0 && <rect width={l} height={HB} rx={16} fill={PECHE} opacity={sous} />}</svg>
     {nom(NOIR)}
     {fait > 0 && <div style={{ position: "absolute", left: 0, top: 0, width: l, height: HB, clipPath: `inset(0 ${(1 - fait) * 100}% 0 0 round 16px)` }}><i style={{ position: "absolute", left: 0, top: 0, width: l, height: HB, background: O }} />{nom("#fff")}</div>}
-    {haut && <><T x={l - 38} y={HB / 2} t={19} c="#8b8d91" a="d" style={{ opacity: 1 - borne(attend * 3) }}>Prêt à partir</T>{attend > 0 && <span style={{ position: "absolute", right: 24, top: HB / 2 - 18, height: 36, padding: "0 14px", borderRadius: 10, background: "#ececef", fontSize: 19, fontWeight: 550, letterSpacing: "-.01em", lineHeight: "36px", color: NOIR, clipPath: `inset(0 ${(1 - attend) * 100}% 0 0 round 10px)` }}>À valider</span>}</>}
+    {haut && <><T x={l - 38} y={HB / 2} t={19} c="#8b8d91" a="d" style={{ opacity: 1 - borne(attend * 3) }}>Prêt à partir</T>{attend > 0 && <span style={{ position: "absolute", right: 24, top: HB / 2 - 18, height: 36, padding: "0 14px", borderRadius: 10, background: "#ececeffe", fontSize: 19, fontWeight: 550, letterSpacing: "-.01em", lineHeight: "36px", color: NOIR, clipPath: `inset(0 ${(1 - attend) * 100}% 0 0 round 10px)` }}>À valider</span>}</>}
     {fait > 0 && !haut && <svg width={30} height={30} viewBox="-15 -15 30 30" style={{ position: "absolute", left: l - 43, top: HB / 2 - 15, overflow: "visible" }}><g transform={`scale(${0.3 + 0.7 * fait})`}><circle r={13.5} fill="#fff" /><path d="M-5.4 .4L-1.7 4.1L5.6-3.9" fill="none" stroke={O} strokeWidth={2.8} strokeLinecap="round" strokeLinejoin="round" /></g></svg>}
   </div>;
 };
