@@ -7,6 +7,6 @@
    (puis relancer outils/en/traduire.mjs pour l'anglais).
    ══════════════════════════════════════════════════════════════════════ */
 export const PHRASE =
-  "Omega est un logiciel de gestion d'entreprise où des agents IA font une partie du travail. Il réunit les ventes, les achats, le stock, la banque, la comptabilité et les documents.";
+  "Omega est un ERX, un logiciel de gestion d'entreprise où des agents IA font le travail qui revient. Il réunit les ventes, les achats, le stock, la production, la banque, la trésorerie, les relances, la comptabilité et les documents.";
 export const ZONES =
   "Nous travaillons en Guadeloupe, en Martinique, dans toute la France, en Europe et à l'international.";
