@@ -39,11 +39,6 @@ export default function SxPied() {
                   </h3>
                   <ul className={"flex flex-col gap-1.5"}>
                     <li>
-                      <Link href={"/en/agents-ia"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
-                        {"AI agents for small business"}
-                      </Link>
-                    </li>
-                    <li>
                       <Link href={"/en/agents-ia#relances"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
                         {"Follow-ups"}
                       </Link>
@@ -110,11 +105,6 @@ export default function SxPied() {
                     <li>
                       <Link href={"/en/gestion#modules"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
                         {"Accounting"}
-                      </Link>
-                    </li>
-                    <li>
-                      <Link href={"/en/erx"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
-                        {"What is an ERX?"}
                       </Link>
                     </li>
                     <li>

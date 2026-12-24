@@ -41,11 +41,6 @@ export default function PiedSite() {
                   </h3>
                   <ul className={"flex flex-col gap-1.5"}>
                     <li>
-                      <Link href={"/agents-ia"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
-                        {"Agents IA pour PME"}
-                      </Link>
-                    </li>
-                    <li>
                       <Link href={"/agents-ia#relances"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
                         {"Relances"}
                       </Link>
@@ -112,11 +107,6 @@ export default function PiedSite() {
                     <li>
                       <Link href={"/gestion#modules"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
                         {"Comptabilité"}
-                      </Link>
-                    </li>
-                    <li>
-                      <Link href={"/erx"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
-                        {"Qu'est-ce qu'un ERX ?"}
                       </Link>
                     </li>
                     <li>

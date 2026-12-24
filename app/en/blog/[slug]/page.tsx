@@ -83,7 +83,7 @@ export default async function ArticlePage({
   if (!post) notFound();
 
   const url = `${SITE_URL}/en/blog/${post.slug}`;
-  const autres = POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
+  const autres = POSTS.filter((p) => !p.discret && p.slug !== post.slug).slice(0, 3);
 
   return (
     <PageShell>

@@ -83,10 +83,6 @@ export default function SxFaq() {
               <div>
                 <p>
                   {"Un ERP enregistre vos ventes, vos achats et votre comptabilité. Un ERX fait aussi une partie du travail : relances, saisie des factures, contrôle des paiements, réponses aux clients. C'est le nom que le cabinet Gartner donne depuis 2026 à la génération qui suit l'ERP."}
-                  {" "}
-                  <Link href={"/erx"} className={"underline underline-offset-[3px]"}>
-                    {"Lire la définition de l'ERX"}
-                  </Link>
                 </p>
               </div>
             </div>
