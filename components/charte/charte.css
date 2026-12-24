@@ -246,7 +246,6 @@
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
-  touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   transition: opacity 0.2s ease-out, transform 0.2s ease-out;
 }

@@ -647,6 +647,19 @@
   .sx .platform-panel .reduit-tablette { --marges: 336 !important; }
 }
 
+/* Ce qui bouge dans une maquette réduite (24/12/2026, Teo : « ça laguait, c'était
+   pas fluide »). Un point animé par `transform` ou `opacity` oblige Safari à
+   garder toute sa maquette à part, 25 Mo pour 6 px : ici son halo est peint, par
+   paliers d'un demi-pixel. Et l'ombre floue d'un pixel de la fenêtre, qui ne se
+   voit plus une fois réduite, était recalculée à chaque image. */
+@media (max-width: 1023.98px) {
+  .sx .wl-live i::before { display: none; }
+  .sx .wl-live i { box-shadow: 0 0 0 2px #16a34a2e; animation: wl-halo 2.4s steps(4) infinite; }
+  .sx .platform-glass > .platform-app, .sx .platform-glass > .platform-onboarding > .platform-app { box-shadow: 0 0 0 1px #2023220d; }
+}
+@media (prefers-reduced-motion: reduce) { .sx .wl-live i { animation: none; } }
+@keyframes wl-halo { 50% { box-shadow: 0 0 0 4px #16a34a14; } }
+
 /* iPad à l'horizontale : Safari n'y réduit pas non plus les textes d'un `zoom`
    (seul le moteur de l'iPhone et de l'iPad connaît `-webkit-touch-callout`).
    Les deux graphiques de la fiche client prennent la réduction du téléphone. */

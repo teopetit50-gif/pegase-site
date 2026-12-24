@@ -791,6 +791,7 @@ const IB_CSS = `
 .ib-line-draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s cubic-bezier(.4,.1,.2,1)}
 [data-in="true"] .ib-line-draw{stroke-dashoffset:0}
 .ib-glow{animation:ib-pulse 2s ease-in-out infinite}
+@media (max-width:1023.98px){.ib-dash{animation-timing-function:steps(24)}}
 @keyframes ib-dash{to{stroke-dashoffset:-14}}
 @keyframes ib-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(1.35)}}
 @keyframes ib-sheet-in{from{opacity:0;transform:translate(calc(var(--u)*14),calc(var(--u)*-10)) rotate(4deg)}to{opacity:1;transform:none}}

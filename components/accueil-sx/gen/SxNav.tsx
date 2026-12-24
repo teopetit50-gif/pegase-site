@@ -82,7 +82,7 @@ export default function SxNav() {
         <Link href={"/reserver-un-audit"} className={"barre-appel desktop-sm:hidden"}>
           {"Réserver un appel"}
         </Link>
-        <button type={"button"} aria-label={"Ouvrir le menu"} className={"group -mr-[10px] inline-flex min-h-11 min-w-11 cursor-pointer touch-manipulation items-center justify-center transition-[opacity,transform] duration-200 ease-out [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#121212] active:scale-[0.97] motion-reduce:active:scale-100 desktop-sm:hidden [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-70"}>
+        <button type={"button"} aria-label={"Ouvrir le menu"} className={"group -mr-[10px] inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center transition-[opacity,transform] duration-200 ease-out [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#121212] active:scale-[0.97] motion-reduce:active:scale-100 desktop-sm:hidden [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-70"}>
           {/* 23/12/2026 — les deux barres du menu des autres pages (Header.tsx), qui se croisent à l'ouverture */}
           <span aria-hidden={"true"} className={"relative block h-[10px] w-[20px]"}>
             <span className={"absolute top-0 left-0 block h-[2px] w-full rounded-full bg-[#0f1013] transition-all duration-300 group-aria-expanded:top-1/2 group-aria-expanded:-translate-y-1/2 group-aria-expanded:rotate-45"} />

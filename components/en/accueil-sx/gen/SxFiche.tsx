@@ -570,7 +570,7 @@ export default function SxFiche() {
                             </span>
                           </div>
                           <div aria-hidden={"true"} data-slot={"pay-breakdown-chart-divider"} className={"h-px origin-left bg-border-soft"} />
-                          <div role={"slider"} tabIndex={0} aria-label={"Collected to date, by category"} aria-orientation={"horizontal"} aria-valuemin={1} aria-valuemax={10} aria-valuenow={1} aria-valuetext={"Services, Nov 3–6 · 32 h: €1,006.08"} data-slot={"pay-breakdown-chart-meter"} className={"relative shrink-0 cursor-pointer touch-pan-y rounded-md outline-none focus-visible:ring-2 focus-visible:ring-primary-blue-500/40"} style={{ "height": "124px" } as CSSProperties}>
+                          <div role={"slider"} tabIndex={0} aria-label={"Collected to date, by category"} aria-orientation={"horizontal"} aria-valuemin={1} aria-valuemax={10} aria-valuenow={1} aria-valuetext={"Services, Nov 3–6 · 32 h: €1,006.08"} data-slot={"pay-breakdown-chart-meter"} className={"relative shrink-0 cursor-pointer desktop-sm:touch-pan-y rounded-md outline-none focus-visible:ring-2 focus-visible:ring-primary-blue-500/40"} style={{ "height": "124px" } as CSSProperties}>
                             <SxBarres
                               categories={[
                                 { cle: "normal-hours", etiquette: "Services", part: "75%", couleur: "purple", montants: [1006.08, 1257.6] },

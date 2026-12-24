@@ -14,6 +14,12 @@
        pause, comme avant, mais l'observateur persiste lui aussi ;
      · prefers-reduced-motion est suivi EN DIRECT : la préférence changée
        en cours de session démonte (ou remonte) Lenis.
+     · PAS SUR UN ÉCRAN TACTILE (24/12/2026, Teo : « ça laguait, c'était pas
+       fluide »). Lenis n'adoucit que la molette : au doigt il ne change rien
+       au défilement, mais ses écouteurs `touchstart` et `touchmove` ne sont
+       pas passifs, et Safari attend alors la réponse de la page avant de
+       faire défiler. Il tient aussi une boucle d'images qui ne s'arrête
+       jamais. Au téléphone et sur tablette, c'est le défilement du système.
 
    ScrollTrigger reste synchronisé (lenis → ScrollTrigger.update, une seule
    boucle sur gsap.ticker) ; PageMotion ne garde que les reveals.
@@ -29,6 +35,7 @@ gsap.registerPlugin(ScrollTrigger);
 export default function LenisRoot() {
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const doigt = window.matchMedia("(hover: none) and (pointer: coarse)");
     const root = document.documentElement;
     let lenis: Lenis | null = null;
     let tick: ((t: number) => void) | null = null;
@@ -47,7 +54,7 @@ export default function LenisRoot() {
     };
 
     const monter = () => {
-      if (lenis || mq.matches) return;
+      if (lenis || mq.matches || doigt.matches) return;
       lenis = new Lenis({ lerp: 0.1, stopInertiaOnNavigate: true });
       lenis.on("scroll", ScrollTrigger.update);
       tick = (t) => lenis?.raf(t * 1000);
@@ -66,12 +73,14 @@ export default function LenisRoot() {
       lenis = null;
       tick = null;
     };
-    const onChange = () => (mq.matches ? demonter() : monter());
+    const onChange = () => (mq.matches || doigt.matches ? demonter() : monter());
 
     monter();
     mq.addEventListener("change", onChange);
+    doigt.addEventListener("change", onChange);
     return () => {
       mq.removeEventListener("change", onChange);
+      doigt.removeEventListener("change", onChange);
       demonter();
     };
   }, []);

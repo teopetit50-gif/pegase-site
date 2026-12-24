@@ -34,7 +34,7 @@
 :where(.sx) :is([data-slot=field-description],[data-slot=field-error],[data-slot=accordion-panel],[data-slot=collapsible-panel],[data-slot=tabs-panel],[data-slot=popover-content],[data-slot=hover-card-content],[data-slot=tooltip-content],[data-slot=dialog-content],[data-slot=alert-dialog-content]){line-height:var(--ui-line-height)}
 :where(.sx) a{color:var(--ui-foreground);text-decoration:underline;-webkit-text-decoration-color:var(--ui-input);text-decoration-color:var(--ui-input);text-underline-offset:.1875rem}
 :where(.sx) a:hover{text-decoration-color:currentColor}
-:where(.sx) :where(a,button,input,select,textarea,label,summary,[data-slot]){touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:where(.sx) :where(a,button,input,select,textarea,label,summary,[data-slot]){-webkit-tap-highlight-color:transparent}
 :where(.sx) :is(a,summary):focus-visible{outline:4px solid var(--ui-ring);outline-offset:0}
 :where(.sx) hr{height:1px;margin:calc(var(--ui-spacing) * 4) 0;background:var(--ui-border);border:0;align-self:stretch}
 :where(.sx) code{padding:1px calc(var(--ui-spacing) * 1);border-radius:calc(var(--ui-radius) / 2);background:var(--ui-muted);font-family:var(--ui-font-mono);font-size:.9em}
