@@ -192,7 +192,7 @@ export const SCHEMA: { titre: string; nom: string; vues: VueSchema[] } = {
       description:
         "Diagram. Your business software brings everything together. Three dotted lines come out of it, an export, a copy-paste and a re-entry, to three tasks done by hand: follow-ups one by one, the morning spreadsheet rebuilt, documents renamed and filed.",
       source: LOGICIEL,
-      fils: ["export", "copier-coller", "ressaisie"],
+      fils: ["export", "copy-paste", "re-entry"],
       pointille: true,
       feuilles: [
         { titre: "Follow-ups", legende: "one by one", icone: "relance", etiquette: "By hand", ton: "main" },

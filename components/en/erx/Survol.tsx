@@ -4,6 +4,7 @@
    changer la page française ou outils/en/fr-en.json, puis relancer. */
 import { Fragment, useState } from "react";
 import Image from "next/image";
+import EcranLogiciel from "@/components/ui/EcranLogiciel";
 import Link from "next/link";
 import { AUDIT, SURVOL } from "@/components/en/erx/textes";
 
@@ -57,7 +58,7 @@ export default function Survol({ sansTitre = false }: { sansTitre?: boolean }) {
       <div className="grp-survol-visuel" aria-live="polite">
         {SURVOL.entrees.map((e, i) => (
           <Fragment key={e.texte}>
-            <Image
+            <EcranLogiciel
               className={i === actif ? "grp-survol-bas grp-actif" : "grp-survol-bas"}
               src={e.bas.src}
               width={e.bas.l}

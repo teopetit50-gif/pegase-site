@@ -98,7 +98,7 @@ const D_FEATURES: InkFeatures = {
   },
   insights: {
     title: "The trend, week after week",
-    description: "What has been invoiced, and where the coming weeks are heading. Hover over the curve to read each week.",
+    description: "What has been invoiced, and where the coming weeks are heading.",
     values: [22, 26, 24, 31, 29, 36, 34, 41, 39, 47, 52, 58],
     forecastFrom: 8,
   },

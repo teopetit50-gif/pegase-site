@@ -2,6 +2,7 @@
    changer la page française ou outils/en/fr-en.json, puis relancer. */
 import type { ReactNode } from "react";
 import Image from "next/image";
+import EcranLogiciel from "@/components/ui/EcranLogiciel";
 import Verre from "@/components/erx/Verre";
 import { HEROS } from "@/components/en/erx/textes";
 
@@ -28,22 +29,22 @@ export function SceneHeros() {
           <Verre />
         </div>
         <div className="grp-heros-ecrans">
-          <Image
+          <EcranLogiciel
             src={grand.src}
             width={grand.l}
             height={grand.h}
             alt={grand.alt}
             sizes="(max-width: 760px) 82vw, 56vw"
-            preload
+            loading="eager"
             fetchPriority="high"
           />
+          {/* masqué sur téléphone, donc sans `preload` : il n'y est pas téléchargé */}
           <Image
             src={petit.src}
             width={petit.l}
             height={petit.h}
             alt={petit.alt}
             sizes="(max-width: 760px) 48vw, 30vw"
-            preload
           />
         </div>
       </div>

@@ -97,7 +97,7 @@ export function France() {
                 className="mt-4 md:hidden"
                 ouvert={tousPoints}
                 onBascule={() => setTousPoints((v) => !v)}
-                libelle={`Read more (${FRANCE.points.length - 2} autres)`}
+                libelle="Read more"
               />
             ) : null}
           </div>

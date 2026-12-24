@@ -102,7 +102,7 @@ export const HERO = {
    Le ruban porte donc les demandes elles-mêmes, annoncées comme des
    exemples — c'est ce que le moteur lit toute la journée. */
 export const BANDEAU = {
-  intro: ["What comes in", "in the evening and at weekends", ", examples"],
+  intro: ["Sample requests", "received in the evening", "and at weekends"],
   items: [
     "“Do you deliver to the industrial park?”",
     "“What's your price for 40 pallets?”",

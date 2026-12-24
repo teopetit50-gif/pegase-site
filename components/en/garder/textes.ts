@@ -99,7 +99,7 @@ export const VUES: VueSchema[] = [
     description:
       "Today, your business software feeds three tasks done by hand, through exports, copy-paste and re-entry: follow-ups, one at a time; the morning dashboard, rebuilt in a spreadsheet; documents, renamed and filed.",
     source: { titre: "Your business software", legende: "your customers, your invoices, your stock", icone: "logiciel" },
-    fils: ["export", "copier-coller", "ressaisie"],
+    fils: ["export", "copy-paste", "re-entry"],
     pointille: true,
     feuilles: [
       { titre: "Follow-ups", legende: "one by one", icone: "relance", etiquette: "By hand", ton: "main" },

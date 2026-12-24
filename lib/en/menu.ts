@@ -172,7 +172,7 @@ export const MENU: Rubrique[] = [
     vedette: {
       href: "/en/offres",
       label: "All modules",
-      texte: "Everything combines, with a single audit.",
+      texte: "Everything combines, in the same ERX.",
     },
     entrees: [
       {

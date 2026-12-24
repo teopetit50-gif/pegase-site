@@ -328,7 +328,7 @@ export function Fonctionnalites() {
                 pleineLargeur
                 ouvert={tout}
                 onBascule={() => setTout((v) => !v)}
-                libelle="Read more (3 others)"
+                libelle="Read more"
               />
             </div>
           </div>

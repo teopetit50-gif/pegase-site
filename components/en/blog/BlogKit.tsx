@@ -121,10 +121,10 @@ export function BlogCta() {
   return (
     <Appel
       titre="And for your business?"
-      chapo="An article speaks in general. The audit speaks about you: in thirty minutes, we put a figure on what your heaviest process costs you."
+      chapo="An article speaks in general. The call is about you: in one hour, we put a figure on what your heaviest task costs you."
       actions={
-        <Bouton href="/en/reserver-un-audit" icone="chevron">
-           Get started </Bouton>
+        <Bouton href="/en/reserver-un-audit" icone="calendrier">
+           Book a call </Bouton>
       }
     />
   );

@@ -40,7 +40,6 @@ export default function EcranLogiciel({ alt, ...large }: ImageProps) {
   return (
     <picture style={{ display: "contents" }}>
       <source media="(max-width: 767px)" srcSet={srcSet} sizes={sizes} width={1032} height={hauteur} />
-      {/* eslint-disable-next-line @next/next/no-img-element -- attributs donnés par next/image */}
       <img {...props} alt={alt} />
     </picture>
   );

@@ -7,8 +7,9 @@
    Retouches à la main : le lien « ERX » vers /erx (12/12/2026), absent de
    la référence, le lien de langue English / Français (14/12/2026) et le
    lien « Formation » vers /formation (21/12/2026), puis « Cybersécurité »
-   vers /cybersecurite (22/12/2026) et « Vos données » vers /vos-donnees
-   (23/12/2026). À reposer après toute régénération (LISEZ-MOI, écart 20). */
+   vers /cybersecurite (22/12/2026), « Vos données » vers /vos-donnees, le
+   bouton de la barre et l'icône du menu sur téléphone (23/12/2026). À
+   reposer après toute régénération (LISEZ-MOI, écart 20). */
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
@@ -79,8 +80,16 @@ export default function SxNav() {
             </Button>
           </div>
         </div>
-        <button type={"button"} aria-label={"Open menu"} className={"-mr-[10px] inline-flex min-h-11 min-w-11 cursor-pointer touch-manipulation items-center justify-center transition-[opacity,transform] duration-200 ease-out [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#121212] active:scale-[0.97] motion-reduce:active:scale-100 desktop-sm:hidden [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-70"}>
-          <img src={"/accueil-sx/menu.svg"} alt={""} aria-hidden={"true"} className={"block size-[24px] max-w-none"} />
+        {/* 23/12/2026 — ajouté à la main : sous 1280 px, le bouton reste dans la barre (app/telephone.css) */}
+        <Link href={"/en/reserver-un-audit"} className={"barre-appel desktop-sm:hidden"}>
+          {"Book a call"}
+        </Link>
+        <button type={"button"} aria-label={"Open menu"} className={"group -mr-[10px] inline-flex min-h-11 min-w-11 cursor-pointer touch-manipulation items-center justify-center transition-[opacity,transform] duration-200 ease-out [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#121212] active:scale-[0.97] motion-reduce:active:scale-100 desktop-sm:hidden [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-70"}>
+          {/* 23/12/2026 — les deux barres du menu des autres pages (Header.tsx), qui se croisent à l'ouverture */}
+          <span aria-hidden={"true"} className={"relative block h-[10px] w-[20px]"}>
+            <span className={"absolute top-0 left-0 block h-[2px] w-full rounded-full bg-[#0f1013] transition-all duration-300 group-aria-expanded:top-1/2 group-aria-expanded:-translate-y-1/2 group-aria-expanded:rotate-45"} />
+            <span className={"absolute bottom-0 left-0 block h-[2px] w-[65%] rounded-full bg-[#0f1013] transition-all duration-300 group-aria-expanded:bottom-1/2 group-aria-expanded:w-full group-aria-expanded:translate-y-1/2 group-aria-expanded:-rotate-45"} />
+          </span>
         </button>
       </nav>
     </div>
