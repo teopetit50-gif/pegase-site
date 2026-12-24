@@ -148,7 +148,7 @@ const FAQ_SITE: { q: string; a: string }[] = [
   },
   {
     q: "Que comprend chaque formule\u00a0?",
-    a: `Les trois partent d'un modèle du catalogue, réécrit en français à votre métier et à votre marque, avec vos visuels et vos coordonnées, le nom de domaine la première année, la mise en ligne et le formulaire branché. Ce qui change, c'est l'ampleur\u00a0: ${FORMULES_SITE.map((f) => `${f.nom}, ${pluriel(f.pages, "page", "pages")} et ${pluriel(f.allersRetours, "aller-retour", "allers-retours")}`).join("\u00a0; ")}, avec en plus une mise en page adaptée pour le Complet. Les mentions légales ne comptent pas dans les pages. Une page ou un aller-retour de plus se chiffre dans votre proposition\u00a0; un aller-retour, c'est une liste de corrections envoyée en une fois. Un besoin hors catalogue — boutique en ligne, espace membre, logiciel particulier, plusieurs enseignes sur un même socle — se chiffre sur devis, après diagnostic.`,
+    a: `Les trois partent d'un modèle du catalogue, réécrit en français à votre métier et à votre marque, avec vos visuels et vos coordonnées, le nom de domaine la première année, la mise en ligne et le formulaire branché. Ce qui change, c'est l'ampleur\u00a0: ${FORMULES_SITE.map((f) => `${f.nom}, ${pluriel(f.pages, "page", "pages")} et ${pluriel(f.allersRetours, "aller-retour", "allers-retours")}`).join("\u00a0; ")}, avec en plus une mise en page adaptée pour le Complet. Les mentions légales ne comptent pas dans les pages. Une page ou un aller-retour de plus se chiffre dans votre proposition\u00a0; un aller-retour, c'est une liste de corrections envoyée en une fois. Un besoin hors catalogue — boutique en ligne, espace membre, logiciel particulier, plusieurs enseignes sur un même socle — se chiffre sur devis, après un appel.`,
   },
   {
     q: "Que devient ce que le site enregistre ?",
@@ -156,7 +156,7 @@ const FAQ_SITE: { q: string; a: string }[] = [
   },
   {
     q: "Nous avons plusieurs enseignes. Et nous ?",
-    a: "Le socle est le même, posé autant de fois qu'il y a d'enseignes : chacune garde son allure, son domaine et ses textes, et vous lisez l'ensemble au même endroit — demandes reçues, devis en cours, règlements, avis, par enseigne ou consolidés. Les règles de relance s'écrivent une fois et s'appliquent partout, avec les exceptions que vous posez. Ce périmètre-là ne se commande pas en ligne : il commence par une enseigne pilote et se chiffre après un diagnostic.",
+    a: "Le socle est le même, posé autant de fois qu'il y a d'enseignes : chacune garde son allure, son domaine et ses textes, et vous lisez l'ensemble au même endroit — demandes reçues, devis en cours, règlements, avis, par enseigne ou consolidés. Les règles de relance s'écrivent une fois et s'appliquent partout, avec les exceptions que vous posez. Ce périmètre-là ne se commande pas en ligne : il commence par une enseigne pilote et se chiffre après un appel.",
   },
   {
     q: "Le Chèque TIC, concrètement ?",
@@ -168,7 +168,7 @@ const FAQ_SITE: { q: string; a: string }[] = [
   },
   {
     q: "Et si aucun modèle ne convient ?",
-    a: "Le catalogue est fait pour être parcouru : chaque modèle est en ligne, pas en capture. Si aucun ne convient, décrivez ce que vous attendez — une charte à respecter, une arborescence imposée, un espace client à part. Un site dessiné pour vous se chiffre sur devis, après diagnostic, comme tout besoin hors catalogue.",
+    a: "Le catalogue est fait pour être parcouru : chaque modèle est en ligne, pas en capture. Si aucun ne convient, décrivez ce que vous attendez — une charte à respecter, une arborescence imposée, un espace client à part. Un site dessiné pour vous se chiffre sur devis, après un appel, comme tout besoin hors catalogue.",
   },
 ];
 
@@ -270,7 +270,7 @@ export default function TarifsSitePage() {
               Pages comptées hors mentions légales. Au-delà de la formule, une page ou un
               aller-retour de plus se chiffre dans votre proposition — un aller-retour, c&apos;est
               une liste de corrections envoyée en une fois. Boutique, espace membre ou plusieurs
-              enseignes&nbsp;: sur devis, après diagnostic.
+              enseignes&nbsp;: sur devis, après un appel.
             </p>
 
             {/* ——— la suite — le site nourrit les postes, la maintenance

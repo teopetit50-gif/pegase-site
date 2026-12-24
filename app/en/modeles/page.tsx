@@ -150,7 +150,7 @@ export default function ModelesPage() {
           >
             <p className="text-[17px]">Several brands, or nothing that suits you?</p>
             <p className="mx-auto mt-3 max-w-[46ch] text-[13.5px] leading-relaxed text-[color:var(--m-doux)]">
-               A site designed for you, the same foundation across several brands, a separate customer portal: we build it. Describe what you have in mind; the scope is priced after an assessment. </p>
+               A site designed for you, the same foundation across several brands, a separate customer portal: we build it. Describe what you have in mind; the scope is priced during the call. </p>
             <span className="mt-5 inline-flex items-center justify-center gap-1.5 text-[13.5px] font-medium underline-offset-4 group-hover:underline">
                Describe your need <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden>
                 <path

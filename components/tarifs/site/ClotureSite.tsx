@@ -99,9 +99,9 @@ export default function ClotureSite() {
         {/* la mention discrète de l'autre porte : pour qui s'est trompé
             d'aiguillage, sans re-poser deux portes ici */}
         <p data-reveal className="o-small mt-[72px] max-w-[520px] !text-[13px] !leading-[20px]">
-          Plusieurs enseignes, plusieurs services, une charte à respecter&nbsp;? Le site n&apos;est alors qu&apos;une surface de plus dans un ensemble qui se mesure d&apos;abord — périmètre, données, intégrations. On commence par une enseigne pilote, et le prix est établi à l&apos;issue d&apos;un diagnostic.{" "}
+          Plusieurs enseignes, plusieurs services, une charte à respecter&nbsp;? Le site n&apos;est alors qu&apos;une surface de plus dans un ensemble qui se mesure d&apos;abord — périmètre, données, intégrations. On commence par une enseigne pilote, et le prix est établi pendant l&apos;appel.{" "}
           <Link href="/reserver-un-audit" className="underline underline-offset-4 hover:text-white">
-            Demander un diagnostic
+            Réserver un appel
           </Link>
         </p>
       </div>
