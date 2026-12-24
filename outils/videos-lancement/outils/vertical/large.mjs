@@ -1,0 +1,5 @@
+/* Largeur d'une phrase de titre pour 1 px de corps (Geist 500, -.055em). Depuis kit/ : node ../outils/vertical/large.mjs "La phrase." … */
+import { createRequire } from "module"; import fs from "fs"; import path from "path"; const { chromium } = createRequire("/opt/")("playwright");
+const f = fs.readdirSync("public", { recursive: true }).find((x) => /geist/i.test(x) && !/mono/i.test(x) && /woff2$/.test(x)), b = await chromium.launch(), p = await b.newPage();
+await p.setContent(`<style>@font-face{font-family:G;src:url(data:font/woff2;base64,${fs.readFileSync(path.join("public", f)).toString("base64")});font-weight:100 900}span{font:500 100px G;letter-spacing:-.055em;white-space:nowrap;text-rendering:geometricPrecision}</style>` + process.argv.slice(2).map((m) => `<div><span>${m}</span></div>`).join(""));
+await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300); console.log(JSON.stringify(Object.fromEntries(await p.$$eval("span", (L) => L.map((x) => [x.textContent, +(x.getBoundingClientRect().width / 100).toFixed(3)]))))); await b.close();

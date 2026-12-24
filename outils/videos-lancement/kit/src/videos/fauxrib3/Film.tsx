@@ -1,3 +1,4 @@
+import { Decor } from "../../kit/Decor";
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { Clair, Depart, Rond } from "../extrait/base";
@@ -195,4 +196,4 @@ const Tout: React.FC = () => { const t = useI(); return <div style={{ position: 
   <Pastille x={574} y={645} r={23} de={F.reponse + 29} a={F.fausse - 1} signe="coche" /><Pastille x={CENTRE.x + 424} y={645} r={27} de={F.fausse + 47} a={PLONGE - 1} signe="coche" />
   <Fin /><Guide /><Phrases /></div>; };
 export const IMAGES_FAUXRIB3 = F.fin;
-export const FauxRib3: React.FC = () => <Clair.Provider value={true}><Depart.Provider value={-RETARD}><AbsoluteFill style={{ background: "#fff" }}><Tout /></AbsoluteFill></Depart.Provider></Clair.Provider>;
+export const FauxRib3: React.FC = () => <Clair.Provider value={true}><Depart.Provider value={-RETARD}><AbsoluteFill><Decor /><Tout /></AbsoluteFill></Depart.Provider></Clair.Provider>;
