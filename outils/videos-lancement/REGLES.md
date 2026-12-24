@@ -137,7 +137,7 @@ Teo : « les transitions, c'est bien » pour le film modèle. Garder leur façon
 
 ## 6. Le son
 
-Musique originale (`outils/son.py`, modèle `outils/son-travail.json`), jamais celle de la vidéo suivie. Un clic par clic, une coche par ligne qui s'ajoute, un impact pour les deux ou trois vrais temps forts. −14 LUFS, crête sous −1 dB. La voix se pose à la fin, sur le mp4 fini, sans toucher aux images : voir `voix/README.md`.
+Musique originale (`outils/son.py`, modèle `outils/son-travail.json`), jamais celle de la vidéo suivie. Un clic par clic, une coche par ligne qui s'ajoute, un impact pour les deux ou trois vrais temps forts. −14 LUFS, crête sous −1 dB. **Pas de voix** : essayée sur les films 2 et 6 le 24/12/2026, refusée par Teo. Il veut les films « avec juste les bruitages » : `son.py` sort aussi les effets seuls (troisième argument), montés à −19 LUFS, crête sous −2 dB.
 
 ## 7. La fabrication
 

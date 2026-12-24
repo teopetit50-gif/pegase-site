@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Bande-son originale, synthétisée : musique + effets calés à l'image. Aucun échantillon, aucun droit à demander.
-usage : python3 son.py <config.json> <sortie.wav>
+usage : python3 son.py <config.json> <sortie.wav> [bruitages.wav]      le troisième fichier : les effets seuls, sans musique
 
 config = {
   "duree": 40.0, "ips": 30, "bpm": 100, "graine": 1,
@@ -101,3 +101,6 @@ sec = mus - bat * act; mix = mus + .3 * rev(sec) + fx + .2 * rev(fx); mix = filt
 fin = int(cfg.get("fondu_fin", 1.2) * SR); mix[-fin:] *= np.linspace(1, 0, fin)[:, None] ** 1.5
 mix = np.tanh(mix / np.percentile(np.abs(mix), 99.7) * .82); mix *= 10 ** (-1.2 / 20) / np.abs(mix).max()
 wavfile.write(sys.argv[2], SR, (mix * 32767).astype(np.int16)); print("écrit", sys.argv[2], round(N / SR, 2), "s")
+if len(sys.argv) > 3:
+    br = filt(fx + .2 * rev(fx), 28, "high"); br[-fin:] *= np.linspace(1, 0, fin)[:, None] ** 1.5
+    wavfile.write(sys.argv[3], SR, (br * 10 ** (-3 / 20) / np.abs(br).max() * 32767).astype(np.int16)); print("écrit", sys.argv[3], "(bruitages seuls)")

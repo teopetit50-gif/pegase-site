@@ -1,5 +1,7 @@
 # La voix des dix films
 
+> **Abandonnée.** Le 24/12/2026, après l'essai sur les films 2 et 6 : « j'aime pas les voix, les pose pas, donne toutes les vidéos finies avec juste les bruitages ». Ne pas reposer de voix sans une nouvelle demande de Teo. Ce dossier garde les feuilles et la méthode.
+
 Demande de Teo, le 23/12/2026 : « tu dois poser la voix sur chacune des vidéos. Les voix doivent être différentes. Tu peux peut-être faire 2 vidéos avec la même voix, mais sinon les voix doivent changer. »
 
 **Les images ne bougent plus.** On ajoute la voix au son du film fini ; aucun rendu n'est à refaire.
@@ -7,7 +9,7 @@ Demande de Teo, le 23/12/2026 : « tu dois poser la voix sur chacune des vidéos
 ## Qui fait quoi
 
 1. **Chaque session a écrit la feuille de son film** : `voix/<n>.json`, sur sa branche.
-2. **La coordination pose toutes les voix**, au même endroit : elle a rapatrié les dix mp4. Teo, le 24/12/2026 : « si les voix c'est trop de la merde, oublie, on les posera après ». Donc d'abord un essai sur deux films (2 et 6), jugé à l'oreille par Teo ; les huit autres seulement s'il dit oui. Les dix films sans voix lui ont déjà été envoyés.
+2. **La coordination a posé l'essai** sur les films 2 et 6, au même endroit, à partir des mp4 finis.
 3. Une voix par film. Les répliques d'autres personnes (la cliente du film 5, le fournisseur du film 6…) ont leur propre voix.
 
 Les voix sont inventées de toutes pièces par un modèle libre, utilisable pour du commercial. On n'imite jamais une vraie personne. Le compte ElevenLabs de l'environnement est gratuit, sans droit commercial, et sert à une autre session : ne pas l'utiliser.
