@@ -17,7 +17,16 @@ la 7, la 8, la 3 et la 2, les autres, j'aime pas. » Donc :
 **Teo, le 24/12, ensuite** : « on est un peu en train de refaire la DA. Envoie-leur les
 vidéos. Elles vont, du coup, se baser sur ces modèles-là, qu'elles vont devoir, du coup,
 copier. Et le reste, ça va être un mélange avec la première instruction que j'ai donnée. »
-Les dix vidéos servent donc aussi aux dix films déjà faits : voir « La DA de chaque vidéo ».
+
+**Puis, à la session qui coordonne, pour les fonds des dix films déjà faits** : « tu dois faire
+un mélange de ces fonds et des vidéos où ça reprend un peu le même style que la vidéo de la
+page d'accueil, donc la même photo de fond. Et aussi n'oublie pas la vidéo dans formation. »
+« Ces fonds » sont les dégradés de 21st.dev. C'est la consigne la plus récente, donc :
+
+- **les dix films déjà faits** prennent ces fonds-là, posés par la session qui coordonne, et
+  leur premier plan ne change pas ;
+- **les dix vidéos de cette page** servent aux prochains films, ou à un film que Teo demande
+  de refaire.
 
 La page d'avant, faite pour les anciens sujets, est gardée dans
 `exemples-blancs-anciens-sujets.md` : ses mesures restent bonnes.
@@ -60,6 +69,9 @@ Les six nouvelles ont été choisies sur ces quatre points.
 | 10. Le mot de passe volé | `jeton` 2,6 à 17,3 | **gardée** | Une seule petite fenêtre au centre, qui change de contenu | La première phrase tapée est déjà l'objet du film |
 
 ## La DA de chaque vidéo
+
+Pour les prochains films. Les fonds des dix films déjà faits viennent d'ailleurs : voir le haut
+de la page.
 
 Couleurs relevées sur les images, à quelques unités près. Dix vidéos claires, et pourtant
 aucune ne ressemble à une autre : c'est le fond, la seule couleur vive et la forme des cartes
