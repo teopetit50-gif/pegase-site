@@ -282,7 +282,7 @@ export const POSTS: Post[] = [
     date: "Dec 23, 2026",
     iso: "2026-12-23",
     cat: "Agents",
-    cover: "/photos/collect.jpg",
+    cover: "/photos/answr.jpg",
     title: "AI agent or chatbot: what is the difference for a small business?",
     excerpt:
       "A chatbot answers a question, an AI agent does the task. One table, one example and five questions to choose what your business needs.",

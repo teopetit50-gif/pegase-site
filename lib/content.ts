@@ -280,7 +280,7 @@ export const POSTS: Post[] = [
     date: "23 déc. 2026",
     iso: "2026-12-23",
     cat: "Agents",
-    cover: "/photos/collect.jpg",
+    cover: "/photos/answr.jpg",
     title: "Agent IA ou chatbot\u00a0: quelle différence pour une PME\u00a0?",
     excerpt:
       "Un chatbot répond à une question, un agent IA fait la tâche. Un tableau, un exemple et cinq questions pour choisir ce qu'il faut à votre PME.",
@@ -304,7 +304,7 @@ export const POSTS: Post[] = [
         p: "Certains chatbots récents savent aussi consulter une commande, et la limite entre les deux n'est pas toujours nette. Le plus sûr est de regarder ce qu'il vous reste à faire une fois la réponse donnée.",
       },
       {
-        h: "Chatbot et agent IA, point par point",
+        h: "Chatbot et agent\u00a0IA, point par point",
         tableau: {
           legende: "Ce qui distingue un chatbot d'un agent IA, point par point",
           colonnes: ["Ce qu'on compare", "Chatbot", "Agent IA"],
