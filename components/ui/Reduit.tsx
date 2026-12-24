@@ -9,6 +9,9 @@
    `marges` : ce qu'il reste de chaque côté au téléphone, additionné
               (48 si rien n'est dit : 24 à gauche, 24 à droite).
    `facteur` : à la place d'`ecran`, une réduction fixe.
+   `tablette` : la réduction vaut aussi sur une tablette en portrait (768 à
+              1 023 px), pour un écran dont la composition d'ordinateur n'y
+              tient pas.
 
    À l'ordinateur les deux boîtes n'existent pas (`display: contents`) : la
    maquette garde sa place et ses règles. La réduction est dans
@@ -21,14 +24,14 @@
 
 import type { CSSProperties, ReactNode } from "react";
 
-type Props = { ecran?: number; marges?: number; facteur?: number; className?: string; children: ReactNode };
+type Props = { ecran?: number; marges?: number; facteur?: number; tablette?: boolean; className?: string; children: ReactNode };
 
-export function Reduit({ ecran, marges, facteur, className = "", children }: Props) {
+export function Reduit({ ecran, marges, facteur, tablette, className = "", children }: Props) {
   return (
     /* `bloc` : la maquette entre d'un seul tenant (components/Apparitions.tsx),
        sinon son entrée remplacerait la réduction */
     <div
-      className={`reduit ${className}`.trim()}
+      className={`reduit ${tablette ? "reduit-tablette " : ""}${className}`.trim()}
       data-apparitions="bloc"
       style={{ "--ecran": ecran, "--marges": marges, "--k": facteur } as CSSProperties}
     >

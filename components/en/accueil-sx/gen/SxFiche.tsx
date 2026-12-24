@@ -45,7 +45,7 @@ export default function SxFiche() {
             </div>
           </div>
         </header>
-        <Reduit ecran={1296} marges={0}>
+        <Reduit ecran={1296} marges={0} tablette>
         <div className={"platform-illustration sb-stage"}>
           <span className={"sb-stage-guide is-top"} data-gutter-guide={"top"} aria-hidden={"true"} />
           <span className={"sb-stage-guide is-bottom"} data-gutter-guide={"top"} aria-hidden={"true"} />
@@ -539,7 +539,7 @@ export default function SxFiche() {
                             </div>
                           </section>
                         </div>
-                        <Reduit facteur={0.72}>
+                        <Reduit facteur={0.72} tablette>
                         <div data-slot={"chart-card"} data-charts={""} className={"relative flex flex-col gap-6 overflow-hidden rounded-3xl bg-surface-white p-5 font-rounded text-fg-loud antialiased w-full sb-earnings"} role={"group"} aria-label={"Invoiced to date"}>
                           <div className={"flex flex-wrap items-center gap-x-6 gap-y-4"}>
                             <div data-slot={"pay-breakdown-chart-figure"} className={"flex min-w-[200px] flex-1 flex-col gap-2.5"}>
@@ -584,7 +584,7 @@ export default function SxFiche() {
                         </Reduit>
                       </div>
                       <div className={"sb-record-side"}>
-                        <Reduit facteur={0.72}>
+                        <Reduit facteur={0.72} tablette>
                         <div data-slot={"chart-card"} data-charts={""} className={"relative flex flex-col gap-6 overflow-hidden rounded-3xl bg-surface-white p-5 font-rounded text-fg-loud antialiased w-full sb-spend"} role={"group"} aria-label={"Project expenses"}>
                           <div className={"flex items-center justify-between gap-4"}>
                             <div className={"flex min-w-0 items-center gap-3"}>

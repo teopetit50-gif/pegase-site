@@ -5,6 +5,7 @@ import { ArrowRight, ImageIcon, Lock } from "lucide-react";
 import MiniSite from "@/components/modeles/MiniSite";
 import { CATEGORIES, MODELES, parCategorie } from "@/components/modeles/donnees";
 import { cn } from "@/lib/cn";
+import { Reduit } from "@/components/ui/Reduit";
 import "./EtapesDefilantes.css";
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -48,10 +49,9 @@ import "./EtapesDefilantes.css";
       et ses jetons.
 
    ÉCARTS ASSUMÉS.
-   · Sous 64 rem les maquettes ne sont pas affichées : à 390 px, une
-     mosaïque de quatre vitrines ou deux colonnes de fausses lignes ne se
-     lisent plus. Les étapes deviennent des cartes numérotées, toutes en
-     encre pleine — elles sont décoratives (aria-hidden), rien ne se perd.
+   · Sous 64 rem le volet n'a plus la place de coller à côté du texte :
+     chaque étape devient une carte numérotée et porte son dessin, celui du
+     volet, réduit d'un bloc (components/ui/Reduit.tsx).
    · Trois modes, un seul balisage (data-mode) : « repos » au premier
      rendu ET si JavaScript ne s'exécute pas — aucune étape n'est éteinte
      tant que le composant ne pilote pas vraiment l'étape courante ;
@@ -322,13 +322,17 @@ export default function EtapesDefilantes({ className }: { className?: string }) 
               <h3 className="o-h4 ed-titre">{e.titre}</h3>
               <p className="ed-sous">{e.sousTitre}</p>
               <p className="o-small ed-corps">{e.texte}</p>
-              {pose && (
-                <div className="ed-maquette-posee" aria-hidden="true">
+              {/* le dessin de l'étape, posé sous son texte : au téléphone et
+                  sur tablette, celui du volet, réduit d'un bloc ; à
+                  l'ordinateur, seulement en mouvement réduit (la feuille
+                  décide) */}
+              <div className="ed-maquette-posee" aria-hidden="true">
+                <Reduit ecran={560} marges={110} tablette>
                   <div className="o-card-soft ed-carte">
                     <Calque rang={i} vif />
                   </div>
-                </div>
-              )}
+                </Reduit>
+              </div>
             </li>
           );
         })}

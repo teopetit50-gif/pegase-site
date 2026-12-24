@@ -62,7 +62,7 @@
 }
 .charte .it-page .it-mur {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   margin: 0 -1px -1px 0;
   padding: 0;
   list-style: none;
@@ -71,27 +71,19 @@
   position: relative;
   display: grid;
   place-items: center;
-  height: 64px;
+  height: 52px;
   border-right: 1px solid var(--ch-filet);
   border-bottom: 1px solid var(--ch-filet);
   color: var(--ch-encre-section);
 }
-/* 16 cases sous 768, 32 de 768 à 1279, 36 au-delà */
-.charte .it-page .it-mur-case:nth-child(n + 17) {
-  display: none;
-}
+/* les trente-six cases à toutes les largeurs : six par rangée au téléphone,
+   neuf sur tablette, douze au-delà */
 @media (min-width: 768px) {
   .charte .it-page .it-mur {
-    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-columns: repeat(9, minmax(0, 1fr));
   }
   .charte .it-page .it-mur-case {
     height: 76px;
-  }
-  .charte .it-page .it-mur-case:nth-child(n + 17) {
-    display: grid;
-  }
-  .charte .it-page .it-mur-case:nth-child(n + 33) {
-    display: none;
   }
 }
 @media (min-width: 1280px) {
@@ -100,9 +92,6 @@
   }
   .charte .it-page .it-mur-case {
     height: 92px;
-  }
-  .charte .it-page .it-mur-case:nth-child(n + 33) {
-    display: grid;
   }
 }
 /* la case allumée blanchit un peu, le logo prend sa couleur */

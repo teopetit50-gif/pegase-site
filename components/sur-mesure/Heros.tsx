@@ -127,7 +127,7 @@ function Entete() {
 
 function Pile({ ordre }: { ordre: Ecran[] }) {
   return (
-    <Reduit ecran={1216} marges={32}>
+    <Reduit ecran={1216} marges={32} tablette>
     <div className="relative mx-auto w-full max-w-7xl" style={{ paddingTop: (ordre.length - 1) * 32 }}>
       <div className="relative">
         {ordre.map((c, i) => (
@@ -192,7 +192,7 @@ function Onglets({ actif, choisir }: { actif: string; choisir: (id: string) => v
 function Fiche({ c }: { c: Ecran }) {
   return (
     <div className="relative w-full bg-[#ffffff]">
-      <div className="grid grid-rows-[auto_auto] max-md:grid-cols-[319px_1fr] lg:grid-cols-[319px_1fr] max-md:grid-rows-[auto_1fr] lg:grid-rows-[auto_1fr]">
+      <div className="grid grid-cols-[319px_1fr] grid-rows-[auto_1fr]">
         <Identite c={c} />
         <Essentiel c={c} />
         <Details c={c} />
@@ -203,7 +203,7 @@ function Fiche({ c }: { c: Ecran }) {
 
 function Identite({ c }: { c: Ecran }) {
   return (
-    <div className="relative flex flex-col border-[#171717]/15 border-b bg-[#ffffff] p-6 max-md:border-r lg:border-r">
+    <div className="relative flex flex-col border-[#171717]/15 border-r border-b bg-[#ffffff] p-6">
       <div className="size-10 overflow-hidden rounded-full border border-[#e6e6e6]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={c.glyphe} alt="" width={40} height={40} className="size-full object-cover" />
@@ -245,7 +245,7 @@ function Case({ label, droite, className, teinte, accent, children }: { label: s
 
 function Essentiel({ c }: { c: Ecran }) {
   return (
-    <div className="hidden bg-[#ffffff] px-6 pt-8 pb-8 max-md:row-span-2 lg:row-span-2 max-md:block lg:block">
+    <div className="row-span-2 bg-[#ffffff] px-6 pt-8 pb-8">
       <div className="flex items-center gap-x-1.5 pl-1 font-semibold text-[#171717] text-sm tracking-tight">
         <LayoutGrid className="size-3.5 text-[#737373]" strokeWidth={1.75} />
         {L.essentiel}
@@ -375,7 +375,7 @@ function Activites({ liste }: { liste: Activite[] }) {
 
 function Ligne({ icone, label, valeur }: { icone: React.ReactNode; label: string; valeur: React.ReactNode }) {
   return (
-    <div className="grid h-8 grid-cols-[124px_1fr] items-center max-md:grid-cols-[110px_1fr] lg:grid-cols-[110px_1fr]">
+    <div className="grid h-8 grid-cols-[110px_1fr] items-center">
       <div className="flex items-center gap-x-1.5 text-[#737373]">
         <span className="inline-flex shrink-0">{icone}</span>
         <span className="truncate font-medium text-xs tracking-normal">{label}</span>
@@ -388,7 +388,7 @@ function Ligne({ icone, label, valeur }: { icone: React.ReactNode; label: string
 function Details({ c }: { c: Ecran }) {
   const i = "size-3.5";
   return (
-    <div className="border-[#171717]/15 bg-[#ffffff] px-4 pt-3 pb-6 max-md:border-r lg:border-r">
+    <div className="border-[#171717]/15 border-r bg-[#ffffff] px-4 pt-3 pb-6">
       <div className="flex items-center gap-x-1.5 text-[#737373]">
         <ChevronDown className={i} strokeWidth={1.75} />
         <span className="font-medium text-xs tracking-normal">{L.details}</span>

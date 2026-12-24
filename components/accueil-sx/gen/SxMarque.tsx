@@ -36,7 +36,7 @@ export default function SxMarque() {
         </header>
         <div className={"wl-grid"} style={{ "--wl-brand": "#0f766e", "--wl-radius": "12px" } as CSSProperties}>
           <article className={"wl-card is-kit"} data-gutter-guide={"bottom"}>
-            <Reduit ecran={1272}>
+            <Reduit ecran={1272} tablette>
             <div className={"ft-stage"}>
               <div className={"wl-kit"}>
                 <div className={"wl-kit-head"}>

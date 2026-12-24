@@ -78,6 +78,7 @@
 .charte .m-page .m-apercu-fiche {
   width: 100%;
   max-width: 340px;
+  margin-inline: auto;
   padding: 18px 20px 8px;
   border: 1px solid #dcdcda;
   border-radius: 12px;

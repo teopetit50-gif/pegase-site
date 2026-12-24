@@ -85,6 +85,7 @@ function Liste() {
             lien={{ href: `/metiers/${m.slug}`, label: l.lien }}
             scene={
               <Scene className="m-apercu">
+                <Reduit facteur={1} tablette>
                 <div className="m-apercu-fiche">
                   <p>{m.tableau.titre}</p>
                   <ul>
@@ -96,6 +97,7 @@ function Liste() {
                     ))}
                   </ul>
                 </div>
+                </Reduit>
               </Scene>
             }
           />
@@ -111,7 +113,7 @@ function Ecran({ metier }: { metier: Metier }) {
   return (
     <Section id="ecran">
       <EnTeteSection titre={metier.ecran.titre} suite={metier.ecran.suite} />
-      <Reduit ecran={1296} marges={0}>
+      <Reduit ecran={1296} marges={0} tablette>
       <Scene trame className="m-scene-ecran">
         {/* le panneau de l'accueil vit sous .sx .platform-section */}
         <div className="sx" style={{ background: "transparent", width: "100%" }}>

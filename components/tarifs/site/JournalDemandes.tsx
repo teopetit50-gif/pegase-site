@@ -4,6 +4,7 @@ import { useEffect, useRef, type CSSProperties } from "react";
 import { useInView } from "motion/react";
 import { BellRing, CornerUpLeft, FileText, Receipt } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { Reduit } from "@/components/ui/Reduit";
 import "./JournalDemandes.css";
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -105,7 +106,7 @@ type Ligne = {
   heure: string;
   /** ce qui est arrivé — la seule colonne qui se tronque */
   titre: string;
-  /** où ça en est ; caché sous 640 px */
+  /** où ça en est */
   etat: string;
   /** le type de ligne, qui choisit son trait */
   genre: Genre;
@@ -176,6 +177,7 @@ export default function JournalDemandes({ className }: { className?: string }) {
   }, [vu]);
 
   return (
+    <Reduit ecran={560}>
     <div ref={racine} className={cn("jd", className)}>
       <div className="jd-barre">
         <span aria-hidden className="jd-pastilles">
@@ -201,5 +203,6 @@ export default function JournalDemandes({ className }: { className?: string }) {
         ))}
       </ul>
     </div>
+    </Reduit>
   );
 }

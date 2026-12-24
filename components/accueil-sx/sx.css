@@ -587,7 +587,6 @@
 :where(.sx) .platform-calculation>div:last-child{color:#46593b;font-weight:600}
 @media (min-width:1600px){:where(.sx) .platform-nav{padding-left:48px;padding-right:32px}:where(.sx) .platform-nav a:before{left:-48px}}
 @media (max-width:1000px){:where(.sx) .platform-layout{grid-template-columns:200px minmax(0,1fr)}:where(.sx) .platform-nav{padding-left:12px;padding-right:10px}:where(.sx) .platform-nav a{gap:8px;font-size:12px}:where(.sx) .platform-nav a:before{left:-12px}:where(.sx) .platform-panel-copy{padding:32px 24px}:where(.sx) .platform-panel-copy>p{font-size:14px}:where(.sx) .platform-intro{padding-bottom:24px}}
-@media (min-width:768px) and (max-width:1000px){:where(.sx) .platform-illustration{min-height:400px;padding:30px 18px}}
 @media (max-width:760px){:where(.sx) .platform-intro{padding:0 20px 18px}:where(.sx) .platform-intro h2{font-size:30px}:where(.sx) .platform-layout{display:block}:where(.sx) .platform-nav{z-index:10;border-bottom:1px solid var(--platform-line);scrollbar-width:thin;background:#fffffff5;flex-direction:row;gap:4px;padding:10px 12px;top:0;overflow-x:auto}:where(.sx) .platform-nav a{border:1px solid #0000;border-radius:5px;padding:10px;font-size:11px}:where(.sx) .platform-nav-arrow{display:none}:where(.sx) .platform-nav a.is-active{background:#f4f4f5;border-color:#e4e4e7}:where(.sx) .platform-nav a:before{display:none}:where(.sx) .platform-stack{border-left:0;padding-bottom:0}:where(.sx) .platform-panel{scroll-margin-top:64px;position:relative;top:auto}:where(.sx) .platform-panel-copy{min-height:0;padding:32px 20px 28px}}
 @media (prefers-reduced-motion:reduce){:where(.sx) .platform-section *{scroll-behavior:auto;transition:none!important}}
 :where(.sx) .platform-scroll-anchor{height:0;scroll-margin-top:24px;display:block}
@@ -820,7 +819,6 @@
 :where(.sx) .sb-record-bar .sb-record-tabs{border-bottom:0;min-width:0;margin-left:auto;padding:0}
 :where(.sx) .sb-record-bar .sb-record-tabs span{align-items:center;padding:0;display:flex}
 :where(.sx) .sb-record-bar .sb-record-identity>div{white-space:nowrap}
-@media (min-width:768px) and (max-width:900px){:where(.sx) .sb-record-bar{flex-wrap:wrap}:where(.sx) .sb-record-bar .sb-record-identity{padding-bottom:0}:where(.sx) .sb-record-bar .sb-record-tabs{flex:1 0 100%;height:38px;margin-left:0}:where(.sx) .sb-record-header .platform-header-avatars,:where(.sx) .sb-record-header .platform-payroll-tools>button[aria-label=Share],:where(.sx) .sb-record-header .platform-payroll-tools>.platform-tool-divider:first-of-type{display:none}}
 :where(.sx) .sb-record-identity{align-items:center;gap:10px;min-width:0;display:flex}
 :where(.sx) .sb-record-identity strong{letter-spacing:normal;font-size:15px;font-weight:600;display:block}
 :where(.sx) .sb-record-name{align-items:center;gap:8px;display:flex}
@@ -876,7 +874,6 @@
 :where(.sx) .sb-benefit-icon{color:#202322;place-items:center;width:24px;height:24px;margin-left:-2px;display:grid}
 @media (min-width:1280px){:where(.sx) .sb-benefits li:first-child{padding-left:max(20px, var(--platform-content-inset))}}
 @media (max-width:1000px){:where(.sx) .sb-benefits{grid-template-columns:repeat(2,minmax(0,1fr))}:where(.sx) .sb-benefits li:nth-child(3){border-left:0}:where(.sx) .sb-benefits li:nth-child(n+3){border-top:1px solid var(--platform-line)}}
-@media (min-width:768px) and (max-width:1000px){:where(.sx) .sb-record-body{grid-template-columns:1fr}:where(.sx) .sb-record-side{padding:0 16px 16px}}
 @media (max-width:600px){:where(.sx) .sb-intro{padding-top:48px}:where(.sx) .sb-benefits{grid-template-columns:1fr}:where(.sx) .sb-benefits li+li{border-left:0;border-top:1px solid var(--platform-line)}:where(.sx) .sb-benefits li{padding:24px 20px}}
 :where(.sx) .sb-record-avatar img{object-fit:cover;object-position:top;border-radius:inherit;width:100%;height:100%}
 :where(.sx) .platform-illustration .sb-app{grid-template-columns:clamp(184px,18%,216px) minmax(0,1fr);max-width:none;font-size:12px;display:grid}
@@ -914,7 +911,7 @@
 :where(.sx) .sb-breadcrumb [aria-current]{color:#171717;text-overflow:ellipsis;font-weight:550;overflow:hidden}
 :where(.sx) .sb-topbar-tools{align-items:center;gap:12px;margin-left:auto;display:flex}
 :where(.sx) .sb-topbar-meta{color:#a3a3a3;white-space:nowrap;font-size:11px}
-@media (min-width:768px) and (max-width:1100px){:where(.sx) .platform-illustration .sb-app{grid-template-columns:184px minmax(0,1fr)}}
+@media (min-width:1024px) and (max-width:1100px){:where(.sx) .platform-illustration .sb-app{grid-template-columns:184px minmax(0,1fr)}}
 
 :where(.sx) .sb-app-main>.sb-record{flex-direction:column;flex:1;display:flex}
 :where(.sx) .sb-app-main .sb-record-body{flex:1}
@@ -1211,9 +1208,9 @@
 :where(.sx) .wl-invoice-foot{color:#737373;align-items:center;gap:7px;margin-top:12px;font-size:11px;display:flex}
 :where(.sx) .wl-btn{border-radius:calc(var(--wl-radius) * .6);background:var(--wl-brand);color:#fff;margin-left:auto;padding:6px 12px;font-size:11px;font-weight:550}
 @media (min-width:1280px){:where(.sx) .wl-card.is-kit,:where(.sx) .wl-card.is-clients{padding-left:max(12px, calc(var(--platform-content-inset) - 12px))}}
-@media (min-width:768px) and (max-width:1100px){:where(.sx) .wl-card.is-kit .ft-stage{grid-template-columns:264px auto;column-gap:40px;padding:36px 28px}:where(.sx) .wl-payslip{width:304px}}
+@media (min-width:1024px) and (max-width:1100px){:where(.sx) .wl-card.is-kit .ft-stage{grid-template-columns:264px auto;column-gap:40px;padding:36px 28px}:where(.sx) .wl-payslip{width:304px}}
 @media (max-width:1000px){:where(.sx) .wl-grid{grid-template-columns:minmax(0,1fr)}:where(.sx) .wl-card.is-pricing{border-left:0}}
-@media (min-width:768px) and (max-width:900px){:where(.sx) .wl-card.is-kit .ft-stage{grid-template-columns:minmax(0,1fr);justify-items:center;gap:36px}:where(.sx) .wl-card .ft-stage{min-height:0}:where(.sx) .wl-kit{width:min(100%,400px)}}
+@media (min-width:768px) and (max-width:900px){:where(.sx) .wl-card:not(.is-kit) .ft-stage{min-height:0}}
 @media (max-width:760px){:where(.sx) .wl-intro{padding-top:48px}}
 
 @media (prefers-reduced-motion:reduce){:where(.sx) .wl-grid{transition:none}:where(.sx) .wl-live i{animation:none}:where(.sx) .wl-app-leave i b{transition:none!important;transform:none!important}}
@@ -1569,9 +1566,9 @@ html:has(.sx)::-webkit-scrollbar-thumb:hover{background:#5c5c5c}
            flux (« 32,0 k€ », « 100 % ») tenaient dans une bande de 65 px et
            s'empilaient ; restent les barres, leurs parts et le flux.
 
-      Rien ici au-dessus de 600 px, sauf la règle « Partager » (900, comme
-      celle de la référence). */
-@media (min-width:768px) and (max-width:900px){.sx .sb-record-header .platform-payroll-tools>button[aria-label=Partager]{display:none}}
+      Rien ici au-dessus de 600 px. Depuis le 24/12, les écrans de l'accueil
+      sont ceux de l'ordinateur, réduits, jusqu'à 1 023 px : plus aucune
+      règle ne les recompose pour la tablette (app/telephone.css, 9). */
 @media (max-width:600px){.sx div:has(> a[href="/offres"] + a[href="/contact"]){flex-wrap:wrap;justify-content:center;row-gap:12px}}
 
 /* 8. LES MODULES MÉTIER, EN SOBRE (25/11, Teo, capture du sélecteur, du

@@ -224,6 +224,11 @@
   .p-gestion .ge-vue-onglet .ge-reduit { --ecran: 712; }
   .p-gestion .ge-vue-volet .ge-reduit { --marges: 66; }
 }
+@media (max-width: 479px) {
+  /* les quatre réglages montrent la même part de leur fenêtre qu'à l'ordinateur :
+     24 px de marge, puis 232 px à l'échelle de l'écran */
+  .p-gestion .ge-carte-vue { height: calc(24px + 232px * (var(--vw) - 48) / 440); }
+}
 @media (min-width: 768px) and (max-width: 1279px) {
   .p-gestion .ge-reduit-tableau { --k: 0.82; }
   .p-gestion .ge-reduit-tableau, .p-gestion .ge-vue-volet .ge-reduit {

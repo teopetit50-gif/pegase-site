@@ -61,7 +61,7 @@ export default function SxPlateforme() {
                   {"."}
                 </p>
               </div>
-              <Reduit ecran={971} marges={0}>
+              <Reduit ecran={971} marges={0} tablette>
               <div className={"platform-illustration"} data-gutter-guide={"top"}>
                 <div className={"platform-glass"}>
                   <div className={"platform-app platform-payroll"}>
@@ -640,7 +640,7 @@ export default function SxPlateforme() {
                   {". Agents read them, match them to the order and prepare the journal entry."}
                 </p>
               </div>
-              <Reduit ecran={971} marges={0}>
+              <Reduit ecran={971} marges={0} tablette>
               <div className={"platform-illustration"} data-gutter-guide={"top"}>
                 <div className={"platform-glass"}>
                   <div className={"platform-onboarding"}>
@@ -924,7 +924,7 @@ export default function SxPlateforme() {
                   {"."}
                 </p>
               </div>
-              <Reduit ecran={971} marges={0}>
+              <Reduit ecran={971} marges={0} tablette>
               <div className={"platform-illustration"} data-gutter-guide={"top"}>
                 <div className={"platform-glass"}>
                   <div className={"platform-app"}>
@@ -1200,7 +1200,7 @@ export default function SxPlateforme() {
                   {"."}
                 </p>
               </div>
-              <Reduit ecran={971} marges={0}>
+              <Reduit ecran={971} marges={0} tablette>
               <div className={"platform-illustration"} data-gutter-guide={"top"}>
                 <div className={"platform-glass"}>
                   <div className={"platform-app"}>
@@ -1606,7 +1606,7 @@ export default function SxPlateforme() {
                   {" behind it."}
                 </p>
               </div>
-              <Reduit ecran={971} marges={0}>
+              <Reduit ecran={971} marges={0} tablette>
               <div className={"platform-illustration"} data-gutter-guide={"top"}>
                 <div className={"platform-insights"}>
                   <div className={"platform-question"}>

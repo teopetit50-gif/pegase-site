@@ -376,7 +376,7 @@ export default function Parcours() {
                     className={`tf-dessin relative grid w-full place-items-center overflow-hidden rounded-2xl p-4 min-[768px]:aspect-[616/420] min-[768px]:max-h-[46svh] min-[768px]:p-6 ${on ? "ch-teinte" : ""}`}
                     data-on={on}
                   >
-                    <Reduit><SceneEtape n={i} /></Reduit>
+                    <Reduit tablette><SceneEtape n={i} /></Reduit>
                   </div>
                 </article>
               );

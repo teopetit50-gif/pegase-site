@@ -18,12 +18,11 @@
      defile — dès 64 rem, deux colonnes : l'étape courante en encre, les
               autres à .35, le volet collant à 120 px du haut ;
      pose   — mouvement réduit : une colonne, chaque étape suivie de sa
-              maquette (dès 48 rem), plus rien ne bouge.
+              maquette, plus rien ne bouge.
 
-   Sous 64 rem les maquettes ne sont pas affichées du tout : à 390 px une
-   mosaïque de quatre vitrines, ou deux colonnes de fausses lignes, ne se
-   lisent plus — les étapes deviennent des cartes numérotées. Elles sont
-   décoratives (aria-hidden), rien ne se perd.
+   Sous 64 rem les étapes deviennent des cartes numérotées, et chacune garde
+   son dessin : celui du volet, entier, réduit d'un bloc (Teo, 24/12 : « la
+   même chose, juste en plus réduit »).
    ══════════════════════════════════════════════════════════════════════ */
 
 /* ——————————————————————————————————————————————————————————
@@ -72,7 +71,7 @@
   list-style: none;
 }
 
-/* sous 64 rem : des cartes numérotées, toutes lisibles, sans maquette */
+/* sous 64 rem : des cartes numérotées, toutes lisibles, avec leur dessin */
 .offres .ed-etape {
   border: 1px solid var(--o-line);
   border-radius: 16px;
@@ -176,16 +175,47 @@
   top: var(--ed-collant);
 }
 
-/* la maquette inline du mode « pose » : sous 48 rem elle reste masquée,
-   comme sous 64 rem en mode défilé — même raison, même décision. */
+/* le dessin posé dans l'étape. Au téléphone il est au bas de la carte, à la
+   même hauteur d'une carte à l'autre ; sur une tablette en portrait il passe à
+   droite du texte, comme le volet à l'ordinateur. `--vw` : app/telephone.css. */
 .offres .ed-maquette-posee {
-  display: none;
+  margin-top: auto;
+  padding-top: 20px;
 }
-@media (min-width: 48rem) {
+@media (max-width: 47.999rem) {
+  .offres .ed-etape {
+    display: flex;
+    flex-direction: column;
+  }
+}
+@media (min-width: 48rem) and (max-width: 63.999rem) {
+  .offres .ed-etape {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) calc((var(--vw) - 476) * 1px);
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: 32px;
+  }
+  .offres .ed-etape > * {
+    grid-column: 1;
+  }
+  .offres .ed-etape > .ed-maquette-posee {
+    grid-area: 1 / 2 / -1 / 3;
+    margin: 0;
+    padding: 0;
+  }
+  .offres .ed-maquette-posee .reduit {
+    --marges: 476 !important;
+  }
+}
+@media (min-width: 64rem) {
+  .offres .ed-maquette-posee {
+    display: none;
+  }
   .offres .ed[data-mode="pose"] .ed-maquette-posee {
     display: block;
     max-width: 560px;
     margin-top: 22px;
+    padding-top: 0;
   }
 }
 

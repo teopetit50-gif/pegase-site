@@ -52,13 +52,14 @@
   .barre-appel:focus-visible { outline: 2px solid #121212; outline-offset: 2px; }
   .sx-navbar > .barre-appel + button { margin-left: 8px; }
 }
-@media (min-width: 768px) and (max-width: 1279.98px) {
+@media (min-width: 1024px) and (max-width: 1279.98px) {
   /* accueil, la fiche client : date et nom entiers sur deux lignes */
   .sx .sb-upcoming p { white-space: normal; }
 }
 
 /* l'enveloppe des maquettes (components/ui/Reduit.tsx) : à partir de 768 px, elle
-   n'existe pas, la maquette garde sa place et ses règles */
+   n'existe pas, la maquette garde sa place et ses règles ; avec `tablette`, elle
+   existe jusqu'à 1 023 px (plus bas) */
 .reduit, .reduit > div { display: contents; }
 
 @media (max-width: 767px) {
@@ -286,8 +287,10 @@
      passe sous les chiffres au lieu de les traverser, les trois offres se
      suivent de côté. */
   .p-mesure [aria-hidden="true"].h-10.border-y { height: 1px !important; border-bottom: 0 !important; background: none !important; }
-  /* les pictogrammes qui tournent passaient derrière la phrase du dernier appel : on garde les cercles */
-  .p-mesure .msr-contre-orbite { display: none !important; }
+  /* les cercles du dernier appel et leurs pictogrammes : ceux de l'ordinateur,
+     à la moitié. Plus larges que l'écran, ils partaient de la gauche et leur
+     centre sortait à droite. */
+  .p-mesure [class*="mask-t-from-30"] { inset-inline: 50% auto !important; bottom: -440px !important; margin: 0 0 0 -400px !important; transform: scale(0.5); }
   .p-mesure .relative.overflow-hidden:has(> svg > path) > svg { top: auto !important; height: 150px !important; }
   .p-mesure .relative.overflow-hidden:has(> svg > path) .pb-72 { padding-bottom: 170px !important; }
 
@@ -395,7 +398,7 @@
   .charte .ch-article .b-rte h3 { text-wrap: balance; }
 
   /* /integrations : pas de filet collé au bord droit de l'écran */
-  .it-page :is(.it-mur-case:nth-child(4n), .it-fiche) { border-right: 0 !important; }
+  .it-page :is(.it-mur-case:nth-child(6n), .it-fiche) { border-right: 0 !important; }
 
   /* /modeles : dix-sept grandes cartes faisaient douze écrans. Deux colonnes :
      l'image, le nom, le style et les deux liens ; la fiche complète reste sur
@@ -591,6 +594,44 @@
   .charte .ch-intro--cote:has(.ch-actions) .ch-actions { order: 2; }
   /* accueil : le texte d'introduction ne touche plus les filets */
   .sx p[class*="max-w-[680px]"][class*="ipad:px-0"] { padding-inline: 24px; }
+  /* un écran d'ordinateur qui ne tient pas dans cette largeur se réduit d'un
+     bloc, comme au téléphone (section 9) : <Reduit tablette> */
+  .reduit-tablette {
+    --k: min(1, (var(--vw) - var(--marges, 48)) / var(--ecran));
+    display: grid;
+    grid-template: repeat(calc(var(--k) * 1000), minmax(0, 0.001fr)) / minmax(0, 1fr);
+    width: 100%;
+    min-width: 0;
+  }
+  .reduit-tablette > div {
+    display: block;
+    grid-area: 1 / 1 / -1 / -1;
+    place-self: start;
+    width: calc(100% / var(--k));
+    transform: scale(var(--k));
+    transform-origin: 0 0;
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+  }
+  /* accueil : les cinq maquettes à droite du menu, la fiche client, la marque */
+  .sx .reduit-tablette { --marges: 104 !important; }
+  .sx .platform-panel .reduit-tablette { --marges: 305 !important; }
+  .sx .wl-card .reduit-tablette { --marges: 128 !important; }
+  .sx :is(.sb-earnings, .sb-spend)[data-charts] { zoom: 1; }
+  /* /metiers : les trois fiches côte à côte, et l'écran de chaque métier */
+  .m-page .reduit-tablette { --marges: 104 !important; }
+  .m-page .m-scene-ecran { padding: 44px 56px 50px !important; }
+  .m-page .m-apercu { min-height: 190px !important; padding: 14px !important; }
+  .m-page .m-apercu .reduit-tablette { --k: calc(((var(--vw) - 175) / 3 - 28) / 340) !important; }
+  /* /sur-mesure : la colonne fait 736 px à toutes ces largeurs, pour un écran de 1 216 */
+  .p-mesure .reduit-tablette { --k: 0.6052; }
+  /* ses cercles, un peu plus larges que la colonne, restent au milieu */
+  .p-mesure [class*="mask-t-from-30"] { inset-inline: 50% auto !important; margin: 0 0 0 -400px !important; }
+}
+
+@media (min-width: 1001px) and (max-width: 1023.98px) {
+  /* accueil : au-delà de 1 000 px, le menu des cinq maquettes prend 230 px */
+  .sx .platform-panel .reduit-tablette { --marges: 336 !important; }
 }
 
 /* la largeur de l'écran, sans unité, pour la section 9 */
@@ -613,3 +654,12 @@
 @media (min-width: 640px) { :root { --vw: 640; } }
 @media (min-width: 680px) { :root { --vw: 680; } }
 @media (min-width: 720px) { :root { --vw: 720; } }
+@media (min-width: 768px) { :root { --vw: 768; } }
+@media (min-width: 800px) { :root { --vw: 800; } }
+@media (min-width: 810px) { :root { --vw: 810; } }
+@media (min-width: 820px) { :root { --vw: 820; } }
+@media (min-width: 834px) { :root { --vw: 834; } }
+@media (min-width: 880px) { :root { --vw: 880; } }
+@media (min-width: 920px) { :root { --vw: 920; } }
+@media (min-width: 960px) { :root { --vw: 960; } }
+@media (min-width: 1000px) { :root { --vw: 1000; } }
