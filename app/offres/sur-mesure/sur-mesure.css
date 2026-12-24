@@ -13,7 +13,7 @@
    ce fichier et son import supprime la page, sans effet de bord ailleurs.
    Il ne touche NI au bloc `.offres` de globals.css (/, /blog,
    /integrations, /tarifs/site), NI au bloc `.vd` (/vos-donnees), NI au
-   bloc `.ofd` de app/offres/nos-offres.css (/offres).
+   bloc `.ofd` de ancien app/offres/nos-offres.css, commit 22dfa2f (/offres).
 
    Ces trois derniers décalquent d'autres pages du MÊME site : l'échelle
    typographique, les rayons et le bouton « FlatCta » se répondent d'un
@@ -105,7 +105,7 @@
       déjà plus long que l'anglais. Geist tient +2,33 % avec le même
       squelette de grotesque neutre.
 
-      Cette page suit donc `.ofd` (app/offres/nos-offres.css) : même
+      Cette page suit donc `.ofd` (ancien app/offres/nos-offres.css, commit 22dfa2f) : même
       substitut d'Aeonik sur les deux décalques. NE PAS LES DÉSYNCHRONISER
       — deux substituts différents sur deux pages voisines sont pires que
       le défaut d'origine, et c'est exactement ce qui s'est produit ici

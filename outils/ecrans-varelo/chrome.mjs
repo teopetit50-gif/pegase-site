@@ -11,6 +11,8 @@ import { join } from 'node:path';
 /** Le binaire de Playwright est versionné dans son chemin : le découvrir,
  *  jamais le coder en dur — il change à chaque mise à jour. */
 export function trouverChrome() {
+  /* 24/12/2026 : dans une session en ligne (Linux), le Chromium préinstallé */
+  for (const p of [process.env.CHROME, '/opt/pw-browsers/chromium']) if (p && existsSync(p)) return p;
   const cache = join(homedir(), 'Library/Caches/ms-playwright');
   if (existsSync(cache)) {
     const dossiers = readdirSync(cache)
@@ -44,6 +46,7 @@ export async function ouvrirSession({ largeur = 1440, hauteur = 900,
     `--remote-debugging-port=${port}`, '--headless=new',
     '--use-angle=swiftshader', '--enable-unsafe-swiftshader',
     '--no-first-run', '--no-default-browser-check', '--hide-scrollbars',
+    ...(process.getuid?.() === 0 ? ['--no-sandbox'] : []),
     `--user-data-dir=/tmp/cdp-${marque}-${port}`, 'about:blank',
   ], { stdio: ['ignore', 'ignore', 'pipe'] });
   proc.stderr.on('data', () => {});
