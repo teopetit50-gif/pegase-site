@@ -634,6 +634,31 @@
   .sx .platform-panel .reduit-tablette { --marges: 336 !important; }
 }
 
+/* iPad à l'horizontale : Safari n'y réduit pas non plus les textes d'un `zoom`
+   (seul le moteur de l'iPhone et de l'iPad connaît `-webkit-touch-callout`).
+   Les deux graphiques de la fiche client prennent la réduction du téléphone. */
+@supports (-webkit-touch-callout: none) {
+  @media (min-width: 1024px) {
+    .sx .reduit:has(> div > [data-charts]) {
+      display: grid;
+      grid-template: repeat(calc(var(--k) * 1000), minmax(0, 0.001fr)) / minmax(0, 1fr);
+      width: 100%;
+      min-width: 0;
+    }
+    .sx .reduit:has(> div > [data-charts]) > div {
+      display: block;
+      grid-area: 1 / 1 / -1 / -1;
+      place-self: start;
+      width: calc(100% / var(--k));
+      transform: scale(var(--k));
+      transform-origin: 0 0;
+      -webkit-text-size-adjust: none;
+      text-size-adjust: none;
+    }
+    .sx :is(.sb-earnings, .sb-spend)[data-charts] { zoom: 1; }
+  }
+}
+
 /* la largeur de l'écran, sans unité, pour la section 9 */
 :root { --vw: 300; }
 @media (min-width: 320px) { :root { --vw: 320; } }
