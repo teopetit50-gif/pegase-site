@@ -8,18 +8,18 @@ import { mouvementReduit, useVisible } from "./useVisible";
 
 /* « Une seule base » : dix outils éparpillés sur la mer viennent se ranger
    autour de la fenêtre d'Omega, puis repartent. Places en % de la scène :
-   [éparpillé x, y, angle], [rangé x, y], [rangé sur téléphone x, y]. */
-const PLACES: [number, number, number, number, number, number, number][] = [
-  [30, 27, -6, 19, 26, 18, 7],
-  [47, 14, 5, 19, 38, 50, 7],
-  [24, 60, 4, 19, 50, 82, 7],
-  [62, 24, 7, 19, 62, 18, 17],
-  [78, 34, -5, 19, 74, 50, 17],
-  [41, 44, -4, 81, 26, 82, 17],
-  [58, 52, 6, 81, 38, 18, 84],
-  [75, 62, 8, 81, 50, 50, 84],
-  [38, 76, -7, 81, 62, 82, 84],
-  [61, 78, -5, 81, 74, 50, 94],
+   éparpillé x, y, angle, puis rangé x, y. */
+const PLACES: [number, number, number, number, number][] = [
+  [30, 27, -6, 19, 26],
+  [47, 14, 5, 19, 38],
+  [24, 60, 4, 19, 50],
+  [62, 24, 7, 19, 62],
+  [78, 34, -5, 19, 74],
+  [41, 44, -4, 81, 26],
+  [58, 52, 6, 81, 38],
+  [75, 62, 8, 81, 50],
+  [38, 76, -7, 81, 62],
+  [61, 78, -5, 81, 74],
 ];
 
 export default function Pourquoi() {
@@ -61,7 +61,7 @@ export default function Pourquoi() {
             </div>
             <ul className="lg-outils">
               {POURQUOI.outils.map((o, i) => {
-                const [x, y, a, rx, ry, tx, ty] = PLACES[i];
+                const [x, y, a, rx, ry] = PLACES[i];
                 return (
                   <li
                     key={o.nom}
@@ -72,8 +72,6 @@ export default function Pourquoi() {
                         "--a": `${a}deg`,
                         "--rx": rx,
                         "--ry": ry,
-                        "--tx": tx,
-                        "--ty": ty,
                         "--retard": `${i * 45}ms`,
                       } as CSSProperties
                     }

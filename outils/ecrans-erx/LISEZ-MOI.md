@@ -64,6 +64,12 @@ logiciel vendu :
 | secteur-architectes-controle | `public/secteurs-architectes/ecrans/omega-controle.webp` |
 | secteur-groupes-matin, -plan | `public/secteurs-groupes/ecrans/omega-*.webp`      |
 
+**Au téléphone, le même écran, entier, réduit** (Teo, 24/12/2026 : « sur
+Scale AI, les schémas ou les dashboards sont exactement les mêmes, juste ils
+sont réduits, ils sont pas adaptés au format mobile »). Vérifié sur
+`scale.com/data-engine` à 390 px. Donc pas de plan « téléphone », pas de
+recadrage, pas de maquette recomposée en colonne ; `/offres` est l'exemple.
+
 **Aucune étiquette colorée** : un état (« Payée », « À valider », « En
 retard ») s'écrit en texte, noir ou gris, sans fond, sans point ni couleur.
 

@@ -38,7 +38,7 @@ export default function Modules() {
                       <Image src="/offres/mer.webp" alt="" fill sizes="(max-width: 1023px) 100vw, 78vw" />
                     </div>
                     <div className="lg-fenetre">
-                      <Image src={ecran(m.id)} alt={m.alt} width={2880} height={1872} sizes="(max-width: 767px) 660px, 66vw" />
+                      <Image src={ecran(m.id)} alt={m.alt} width={2880} height={1872} sizes="(max-width: 767px) 85vw, 66vw" />
                     </div>
                   </div>
                 </div>
