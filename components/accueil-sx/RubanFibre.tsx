@@ -18,9 +18,15 @@
 
    Cadence : 30 images/s au plus, à l'arrêt hors écran, onglet caché ou
    « mouvement réduit » (une image fixe est alors dessinée).
+
+   iPhone et iPad, dans une maquette réduite (24/12/2026) : la coupe droite
+   ne bouge pas, elle y est donc remplacée par sa propre image dès qu'elle
+   est dessinée. Une toile WebGL oblige Safari à garder toute la maquette
+   en mémoire à la taille de l'ordinateur ; l'accueil montait à 1 150 Mo et
+   la page se rechargeait toute seule (app/telephone.css, 9).
    ══════════════════════════════════════════════════════════════════════ */
 
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 const PAS_MS = 1000 / 30;
 
@@ -271,6 +277,15 @@ function compiler(gl: WebGLRenderingContext, type: number, source: string) {
   return null;
 }
 
+const PLEIN_CADRE: CSSProperties = { position: "absolute", inset: 0, width: "100%", height: "100%", maxWidth: "none", display: "block" };
+
+/** Dans une maquette que <Reduit> réduit en ce moment, sur iPhone ou iPad
+    (seul leur moteur connaît `-webkit-touch-callout`). */
+const estReduiteSurIOS = (c: Element) => {
+  const cadre = c.closest(".reduit")?.firstElementChild;
+  return !!cadre && getComputedStyle(cadre).transform !== "none" && CSS.supports("-webkit-touch-callout", "none");
+};
+
 export default function RubanFibre({
   variante = "arc",
   couleurs,
@@ -292,6 +307,10 @@ export default function RubanFibre({
   style,
 }: Props) {
   const toile = useRef<HTMLCanvasElement | null>(null);
+  const [copie, setCopie] = useState<string | null>(null);
+  useEffect(() => {
+    if (copie) return () => URL.revokeObjectURL(copie);
+  }, [copie]);
   const f = { width: 26, twist: 100, thickness: 100, comb: 170, ...(faisceau || {}) };
   const palette = couleurs ?? (variante === "arc" ? BLEU : ORIGINE);
 
@@ -423,7 +442,18 @@ export default function RubanFibre({
       gl.uniform1f(u("uThin"), s.epaisseur);
       gl.uniform1f(u("uComb"), s.peigne);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-      if (!droit && !calme.matches) planifier();
+      if (droit) figer();
+      else if (!calme.matches) planifier();
+    };
+    /* la copie se prend tout de suite après le dessin : la toile se vide ensuite */
+    const figer = () => {
+      if (!estReduiteSurIOS(c)) return;
+      c.toBlob((b) => {
+        if (!b || detruit) return;
+        arreter();
+        gl.getExtension("WEBGL_lose_context")?.loseContext();
+        setCopie(URL.createObjectURL(b));
+      });
     };
 
     const bouge = (e: PointerEvent) => {
@@ -459,7 +489,7 @@ export default function RubanFibre({
       window.addEventListener("pointermove", bouge, { passive: true });
       document.addEventListener("pointerleave", quitte);
     }
-    return () => {
+    function arreter() {
       detruit = true;
       cancelAnimationFrame(image);
       vue.disconnect();
@@ -468,20 +498,23 @@ export default function RubanFibre({
       calme.removeEventListener("change", relancer);
       window.removeEventListener("pointermove", bouge);
       document.removeEventListener("pointerleave", quitte);
+      if (!gl) return;
       gl.deleteBuffer(tampon);
       gl.deleteProgram(prog);
       gl.deleteShader(vs);
       gl.deleteShader(fs);
-    };
+    }
+    return arreter;
   }, [variante]);
 
   return (
     <div style={{ position: "relative", overflow: "hidden", background: "transparent", width: "100%", height: "100%", ...style }}>
-      <canvas
-        ref={toile}
-        aria-hidden="true"
-        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block" }}
-      />
+      {copie ? (
+        /* eslint-disable-next-line @next/next/no-img-element -- une copie en mémoire, rien à optimiser */
+        <img src={copie} alt="" aria-hidden="true" style={PLEIN_CADRE} />
+      ) : (
+        <canvas ref={toile} aria-hidden="true" style={PLEIN_CADRE} />
+      )}
     </div>
   );
 }

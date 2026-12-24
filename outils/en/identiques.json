@@ -401,5 +401,6 @@
  "en_US",
  "fr_FR",
  "BlogPosting",
- "Pause"
+ "Pause",
+ "WEBGL_lose_context"
 ]

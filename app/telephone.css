@@ -516,6 +516,16 @@
      Le coin qui ne bouge pas s'écrit à côté (`origin-top-right`). */
   .reduit-pose { transform: scale(min(1, (var(--vw) - var(--marges, 48)) / var(--ecran))); }
 
+  /* Rien, dans une maquette réduite, n'est gardé à part. Dès qu'un morceau y
+     est flouté (`backdrop-filter`), annoncé (`will-change`) ou défile, Safari
+     sur iPhone garde en mémoire toute la maquette à la taille de
+     l'ordinateur, une fois par morceau : l'accueil montait à 1 150 Mo et la
+     page se rechargeait en descendant (Teo, 24/12). Sans eux : 360 Mo. Se
+     mesure avec outils/iphone/memoire.sh. */
+  .reduit > div *, .reduit > div *::before, .reduit > div *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; will-change: auto !important; }
+  /* et un doigt posé sur une liste de la fiche fait défiler la page, pas la liste */
+  .sx .reduit :is(.sb-timeline, .sb-record-tabs) { overflow: hidden; }
+
   /* accueil : les cinq maquettes, la fiche client, les agents, la sécurité, la marque */
   .sx .platform-illustration .sm\:flex-row { flex-direction: row; align-items: center; }
   .sx .platform-illustration .sm\:mt-0 { margin-top: 0; }
@@ -613,6 +623,9 @@
     -webkit-text-size-adjust: none;
     text-size-adjust: none;
   }
+  /* rien n'y est gardé à part (mémoire de Safari, voir section 9) */
+  .reduit-tablette > div *, .reduit-tablette > div *::before, .reduit-tablette > div *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; will-change: auto !important; }
+  .sx .reduit-tablette :is(.sb-timeline, .sb-record-tabs) { overflow: hidden; }
   /* accueil : les cinq maquettes à droite du menu, la fiche client, la marque */
   .sx .reduit-tablette { --marges: 104 !important; }
   .sx .platform-panel .reduit-tablette { --marges: 305 !important; }

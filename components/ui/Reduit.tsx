@@ -20,6 +20,12 @@
    Jamais `zoom` : sur iPhone, Safari réduit les cadres mais pas les
    textes, et refuse de les afficher sous 9 px. Tout se chevauchait
    (Teo, 23/12/2026, captures à l'appui).
+
+   Dedans, ni flou, ni liste qui défile, ni toile WebGL : chacun oblige
+   l'iPhone à garder toute la maquette en mémoire à la taille de
+   l'ordinateur, et la page finit par se recharger toute seule (Teo,
+   24/12/2026). Les flous et les `will-change` y sont retirés d'office ;
+   le reste se mesure avec outils/iphone/memoire.sh.
    ══════════════════════════════════════════════════════════════════════ */
 
 import type { CSSProperties, ReactNode } from "react";
