@@ -40,11 +40,11 @@ export default function Heros() {
               </Link>
             </div>
           </div>
-          <div className="relative h-[400px] w-full sm:h-[500px] lg:h-[600px] lg:pl-8">
+          <div className="ecran-reduit [--ecran:584] relative h-[500px] w-full max-md:h-[600px] lg:h-[600px] lg:pl-8">
             <div className="absolute inset-0 overflow-hidden lg:left-8">
               <Image alt="" fill priority sizes="(max-width: 1024px) 100vw, 640px" className="object-cover" src={FOND} />
             </div>
-            <div className="absolute bottom-0 left-8 right-0 top-8 overflow-hidden rounded-tl-xl bg-gradient-to-br from-white/60 via-white/20 to-white/40 p-[1.5px] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3),0_0_0_1px_rgba(255,255,255,0.4)_inset] ring-1 ring-white/40 backdrop-blur-xl sm:left-12 sm:top-12 lg:left-20">
+            <div className="absolute bottom-0 right-0 overflow-hidden rounded-tl-xl bg-gradient-to-br from-white/60 via-white/20 to-white/40 p-[1.5px] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3),0_0_0_1px_rgba(255,255,255,0.4)_inset] ring-1 ring-white/40 backdrop-blur-xl left-12 top-12 lg:left-20">
               <div className="relative h-full w-full overflow-hidden rounded-tl-[10px] bg-white/10">
                 <Image alt={HERO.alt} fill priority sizes="(max-width: 1024px) 100vw, 640px" className="object-cover object-left-top" src={HERO.ecran} />
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/70 to-transparent" aria-hidden="true" />

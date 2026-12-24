@@ -65,7 +65,7 @@ export function Halo({ rayon = "0.5rem", sombre = false }: { rayon?: string; som
 
 export function Visuel({ children, arrondi = true }: { children: ReactNode; arrondi?: boolean }) {
   return (
-    <div className="pointer-events-none relative aspect-[4/3] select-none overflow-hidden rounded-md bg-[#f4f4f5]">
+    <div className="ecran-reduit [--ecran:416] [--marges:68] pointer-events-none relative aspect-[4/3] select-none overflow-hidden rounded-md bg-[#f4f4f5]">
       <Image alt="" fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover" src={FOND} />
       <div
         className={`pointer-events-none absolute inset-0 ${arrondi ? "rounded-md" : ""}`}
@@ -112,18 +112,18 @@ export function Fil({ titre, messages, icone }: { titre: string; messages: Messa
     <div className="grid h-full grid-rows-[auto_1fr] overflow-hidden rounded-tl-lg bg-[#fafafa] shadow-sm ring-1 ring-white/60">
       <div className="flex items-center gap-1.5 border-b border-[#e5e5e3] px-3 py-2">
         {icone}
-        <span className="text-[11px] font-medium text-[#0f0e0d] sm:text-xs md:text-sm">{titre}</span>
+        <span className="font-medium text-[#0f0e0d] text-sm">{titre}</span>
       </div>
       <div className="flex flex-col gap-3 py-3">
         {messages.map((m, i) => (
           <div key={i} className="flex flex-row items-start gap-2 pl-3 pr-9">
             <Avatar de={m.de} />
             <div className="flex min-w-0 flex-col">
-              <div className="flex items-baseline gap-1.5 text-[11px] font-medium text-[#0f0e0d] sm:text-xs md:text-sm">
+              <div className="flex items-baseline gap-1.5 font-medium text-[#0f0e0d] text-sm">
                 {m.de}
-                <span className="text-[10px] font-normal text-[#6e6a65] sm:text-[11px]">{m.heure}</span>
+                <span className="font-normal text-[#6e6a65] text-[11px]">{m.heure}</span>
               </div>
-              <p className="text-[11px] leading-normal text-[#524f49] sm:text-xs md:text-sm">
+              <p className="leading-normal text-[#524f49] text-sm">
                 {m.mention ? <span className="font-medium text-[#0f0e0d]">{m.mention} </span> : null}
                 {m.texte}
               </p>

@@ -418,8 +418,7 @@
   .charte .dn-etapes :is(h3, p) { margin-top: 0; }
   .charte .bf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 1000px) {
-  /* la carte se rapproche de la France, la fiche passe dessous */
+@media (min-width: 768px) and (max-width: 1000px) {
   .charte .dn-carte-fond { overflow: hidden; -webkit-mask-image: none; mask-image: none; }
   .charte .wm { width: 172%; margin-left: -54%; }
   .charte .dn-fiche { position: static; width: auto; margin: 0 16px 16px; }
@@ -433,31 +432,6 @@
 
 /* ─── téléphone ─────────────────────────────────────────────────────── */
 @media (max-width: 760px) {
-  .charte .wm { width: 262%; margin-left: -108%; }
-  .charte .wm-repere { font-size: 14px; transform: translate(-50%, calc(-100% - 13px)); }
-  .charte .dn-fiche { margin: 0 12px 12px; padding: 18px 18px 6px; }
-  .charte .dn-fiche dl { grid-template-columns: minmax(0, 1fr); }
-
-  /* le schéma garde ses trois colonnes, le texte passe sous les ronds */
-  .charte .dn .dn-scene-trajet { padding: 32px 10px; }
-  .charte .dn-trajet { grid-template-columns: 96px minmax(0, 1fr) 96px; }
-  .charte .dn-sources,
-  .charte .dn-suites { gap: 28px; }
-  .charte .dn-noeud,
-  .charte .dn-noeud--base { flex-direction: column; gap: 8px; width: 96px; padding: 0; border: 0; background: none; box-shadow: none; text-align: center; }
-  .charte .dn-noeud-rond { width: 52px; height: 52px; box-shadow: 0 10px 22px -14px rgba(20, 30, 50, 0.5); }
-  .charte .dn-noeud--base .dn-noeud-rond { border-color: var(--dn-bleu); box-shadow: 0 0 0 1px var(--dn-bleu); }
-  .charte .dn-noeud strong { font-size: 15px; }
-  .charte .dn-noeud small { min-height: 2.7em; font-size: 13px; }
-  .charte .dn-agent-rond { width: 72px; height: 72px; box-shadow: 0 0 0 6px #ffffff8c, var(--dn-ombre); }
-  .charte .dn-agent-rond img { width: 28px; height: 28px; }
-  /* « Lit et prépare » est redit par l'étape 02, juste dessous */
-  .charte .dn-agent small { display: none; }
-  .charte .dn-lieu-base svg { display: none; }
-  /* le fond de la scène : le trait passe derrière le nom */
-  .charte .dn-agent strong { padding-inline: 8px; background: var(--ch-scene); }
-  /* à la hauteur du rond du milieu, pas du nœud entier */
-  .charte .dn-agent { top: -31px; }
 
   .charte .dn-etapes li { grid-template-columns: 20px minmax(0, 1fr); gap: 2px 12px; padding: 18px 20px; }
   .charte .dn-etapes h3 { font-size: 18px; }
@@ -478,18 +452,10 @@
   .charte .k2 { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .charte .bf-case--large { grid-column: auto; grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .charte .bf-case--large .bf-texte { gap: 12px; padding: 16px 12px 8px; }
-  .charte .bf-case--large .bf-demo { padding: 8px 0 0; min-height: 0; }
-  .charte .bf-demo { min-height: 0; padding: 14px; }
-  .charte .dn-refus { padding: 14px 18px; }
-  /* l'état passe sous le nom : les deux ne tiennent pas sur une ligne */
-  .charte .dn-envoi .dn-cle { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 12px; padding: 9px 0; }
-  .charte .dn-envoi em { grid-area: 2 / 1; margin: 0; text-align: left; }
-  .charte .dn-envoi .dn-cle > span { grid-area: 1 / 2 / span 2; }
 
   .charte .k2-tete { padding: 24px 12px 20px; }
   .charte .k2-carte ul,
   .charte .k2-pied { margin-inline: 12px; }
-  .charte .dn-lieu { min-height: 196px; padding-block: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

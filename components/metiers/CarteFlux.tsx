@@ -36,9 +36,11 @@ export type CleIcone = keyof typeof ICONES;
 /* ── G · la carte à flux : deux pastilles reliées à une liste qui défile ──
    Géométrie relevée dans un cadre 352 × 210 : pastilles de 42 px à
    gauche (centres 53 et 157), jonction à x = 123, liste à droite.
-   --pas : la hauteur d'une ligne et son écart. Sous 1280 px la liste n'a plus
-   que 155 à 230 px : la note passe sous le nom, qui peut prendre deux lignes, au
-   lieu d'être coupé (« PC Pôle enfance » devenait « P… »). */
+   --pas : la hauteur d'une ligne et son écart. De 768 à 1279 px la liste n'a
+   plus que 155 à 230 px : la note passe sous le nom, qui peut prendre deux
+   lignes, au lieu d'être coupé (« PC Pôle enfance » devenait « P… »).
+   Au téléphone, le schéma est celui de l'ordinateur, réduit d'un bloc
+   (`ecran-reduit`, app/telephone.css). */
 export default function CarteFlux({
   titre,
   texte,
@@ -58,8 +60,8 @@ export default function CarteFlux({
     return () => window.clearInterval(t);
   }, [items.length]);
   return (
-    <div className="m21-carte flex h-[380px] flex-col gap-6 overflow-hidden rounded-xl bg-white p-4 text-sm">
-      <div aria-hidden="true" className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden">
+    <div className="m21-carte flex h-[380px] flex-col gap-6 max-md:h-auto overflow-hidden rounded-xl bg-white p-4 text-sm">
+      <div aria-hidden="true" className="ecran-reduit [--ecran:608] [--marges:100] relative flex min-h-0 flex-1 items-center justify-center overflow-hidden max-md:h-[266px] max-md:flex-none">
         <div className="relative h-[210px] w-full max-w-[480px]">
           <svg viewBox="0 0 352 210" preserveAspectRatio="none" className="absolute inset-0 size-full" fill="none">
             {[
@@ -83,18 +85,18 @@ export default function CarteFlux({
             <img src="/logo-pegase.png" alt="" className="size-[18px] invert" />
           </span>
           <div className="absolute inset-y-0 left-[46%] right-0 z-[2] flex items-center">
-            <div className="relative h-[138px] w-full overflow-hidden max-xl:h-[190px]">
+            <div className="relative h-[138px] w-full overflow-hidden md:max-xl:h-[190px]">
               <ul
-                className="absolute inset-x-0 top-0 flex flex-col gap-[8px] px-px transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] [--pas:46px] max-xl:[--pas:66px]"
+                className="absolute inset-x-0 top-0 flex flex-col gap-[8px] px-px transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] [--pas:46px] md:max-xl:[--pas:66px]"
                 style={{ transform: `translateY(calc(var(--pas) * ${-i}))` }}
               >
                 {[items[items.length - 1], ...items, ...items.slice(0, 2)].map((it, n) => (
                   <li
                     key={`${it.nom}-${n}`}
-                    className={`flex h-[38px] items-center justify-between gap-3 rounded-xl border border-[#e5e5e0] bg-white px-3 transition-opacity duration-500 max-xl:h-[58px] max-xl:flex-col max-xl:items-start max-xl:justify-center max-xl:gap-[2px] max-xl:px-2.5 ${n === i + 1 ? "opacity-100" : "opacity-45"}`}
+                    className={`flex h-[38px] items-center justify-between gap-3 rounded-xl border border-[#e5e5e0] bg-white px-3 transition-opacity duration-500 md:max-xl:h-[58px] md:max-xl:flex-col md:max-xl:items-start md:max-xl:justify-center md:max-xl:gap-[2px] md:max-xl:px-2.5 ${n === i + 1 ? "opacity-100" : "opacity-45"}`}
                   >
-                    <span className="max-w-full truncate text-[13px] text-[#121212] max-xl:whitespace-normal max-xl:text-[12.5px] max-xl:leading-[16px]">{it.nom}</span>
-                    <span className="shrink-0 text-[11px] text-[#84877f] max-xl:leading-[14px]">{it.note}</span>
+                    <span className="max-w-full truncate text-[13px] text-[#121212] md:max-xl:whitespace-normal md:max-xl:text-[12.5px] md:max-xl:leading-[16px]">{it.nom}</span>
+                    <span className="shrink-0 text-[11px] text-[#84877f] md:max-xl:leading-[14px]">{it.note}</span>
                   </li>
                 ))}
               </ul>

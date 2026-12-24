@@ -31,39 +31,39 @@ function Os({ className }: { className?: string }) {
  *  seulement des blocs pulsés. On garde ce parti : pas de fausse capture. */
 function CarteMaquette() {
   return (
-    <div className="flex h-[400px] w-[280px] flex-col gap-6 rounded-xl border border-[#d9d9d9] bg-[#f5f5f5]/90 py-6 text-[#0a0a0a] shadow-2xl backdrop-blur-sm sm:h-[500px] sm:w-[400px] md:h-[600px] md:w-[520px] lg:w-[680px]">
-      <div className="space-y-4 p-4 sm:space-y-5 sm:p-6 md:space-y-6 md:p-8">
+    <div className="flex flex-col gap-6 rounded-xl border border-[#d9d9d9] bg-[#f5f5f5]/90 py-6 text-[#0a0a0a] shadow-2xl backdrop-blur-sm h-[600px] w-[520px] max-md:w-[680px] lg:w-[680px]">
+      <div className="space-y-6 p-8">
         <div className="flex items-center gap-3">
-          <Os className="h-10 w-10 rounded-full sm:h-11 sm:w-11 md:h-12 md:w-12" />
+          <Os className="rounded-full h-12 w-12" />
           <div className="flex-1 space-y-1.5">
-            <Os className="h-4 w-3/5 sm:h-5" />
-            <Os className="h-3 w-2/5 sm:h-4" />
+            <Os className="w-3/5 h-5" />
+            <Os className="w-2/5 h-4" />
           </div>
-          <Os className="h-8 w-8 sm:h-9 sm:w-9" />
+          <Os className="h-9 w-9" />
         </div>
-        <Os className="h-28 w-full rounded-lg sm:h-36 md:h-44 lg:h-52" />
-        <div className="flex gap-2 sm:gap-3 md:gap-4">
-          <div className="flex-1 space-y-1.5 rounded-lg bg-[#f5f5f5]/30 p-2 sm:p-3 md:p-4">
-            <Os className="h-5 w-12 sm:h-6 sm:w-14 md:h-7 md:w-16" />
-            <Os className="h-2 w-full sm:h-2.5 md:h-3" />
+        <Os className="w-full rounded-lg h-44 max-md:h-52 lg:h-52" />
+        <div className="flex gap-4">
+          <div className="flex-1 space-y-1.5 rounded-lg bg-[#f5f5f5]/30 p-4">
+            <Os className="h-7 w-16" />
+            <Os className="w-full h-3" />
           </div>
-          <div className="flex-1 space-y-1.5 rounded-lg bg-[#f5f5f5]/30 p-2 sm:p-3 md:p-4">
-            <Os className="h-5 w-10 sm:h-6 sm:w-12 md:h-7 md:w-14" />
-            <Os className="h-2 w-full sm:h-2.5 md:h-3" />
+          <div className="flex-1 space-y-1.5 rounded-lg bg-[#f5f5f5]/30 p-4">
+            <Os className="h-7 w-14" />
+            <Os className="w-full h-3" />
           </div>
-          <div className="hidden flex-1 space-y-1.5 rounded-lg bg-[#f5f5f5]/30 p-2 sm:p-3 md:block md:p-4">
-            <Os className="h-5 w-12 sm:h-6 md:h-7 md:w-16" />
-            <Os className="h-2 w-full sm:h-2.5 md:h-3" />
+          <div className="flex-1 space-y-1.5 rounded-lg bg-[#f5f5f5]/30 block p-4">
+            <Os className="h-7 w-16" />
+            <Os className="w-full h-3" />
           </div>
         </div>
-        <div className="space-y-2 sm:space-y-2.5 md:space-y-3">
-          <Os className="h-3 w-full sm:h-3.5 md:h-4" />
-          <Os className="h-3 w-11/12 sm:h-3.5 md:h-4" />
-          <Os className="h-3 w-4/5 sm:h-3.5 md:h-4" />
+        <div className="space-y-3">
+          <Os className="w-full h-4" />
+          <Os className="w-11/12 h-4" />
+          <Os className="w-4/5 h-4" />
         </div>
         <div className="flex gap-2">
-          <Os className="h-5 w-14 rounded-full sm:h-6 sm:w-16 md:w-20" />
-          <Os className="h-5 w-16 rounded-full sm:h-6 sm:w-20 md:w-24" />
+          <Os className="rounded-full h-6 w-20" />
+          <Os className="rounded-full h-6 w-24" />
         </div>
       </div>
     </div>
@@ -136,8 +136,8 @@ export function Heros() {
               </p>
 
               <div aria-hidden="true" className="mt-4 w-full sm:mt-6 md:mt-8">
-                <div className="relative z-10 h-[220px] w-full overflow-hidden sm:h-[280px] md:h-[340px] lg:h-[380px]">
-                  <div className="relative flex h-[400px] w-full items-start justify-center sm:h-[500px] md:h-[600px]">
+                <div className="ecran-reduit [--ecran:1150] relative z-10 w-full overflow-hidden h-[340px] max-md:h-[380px] lg:h-[380px]">
+                  <div className="relative flex w-full items-start justify-center h-[600px]">
                     {[0, 1, 2].map((i) => {
                       const position = ((i - tour) % 3 + 3) % 3 - 1;
                       return (

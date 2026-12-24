@@ -104,8 +104,8 @@ export default function Garder() {
               })}
             </div>
           </div>
-          <div className="order-last w-full overflow-hidden rounded-md bg-[#f4f4f5] md:order-none md:col-span-7 md:min-h-[600px]" aria-hidden="true">
-            <div className="relative flex h-full w-full select-none flex-col justify-center gap-6 overflow-hidden px-6 py-12 sm:px-10 sm:py-16 md:gap-8 md:px-16 md:py-24 lg:px-24">
+          <div className="ecran-reduit [--ecran:764] order-last w-full overflow-hidden rounded-md bg-[#f4f4f5] max-md:h-[674px] md:order-none md:col-span-7 md:min-h-[600px]" aria-hidden="true">
+            <div className="relative flex h-full w-full select-none flex-col justify-center overflow-hidden gap-8 px-16 py-24 max-md:px-24 lg:px-24">
               <Image alt="" fill sizes="(max-width: 768px) 100vw, 58vw" className="object-cover" src={FOND} />
               <div className="relative z-10 mx-auto flex w-full max-w-[28rem] flex-col gap-6">
                 <div className="relative">

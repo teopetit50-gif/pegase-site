@@ -34,20 +34,20 @@ export default function Remplacer() {
       <Conteneur>
         <div className="grid grid-cols-12 gap-8 lg:gap-12">
           <div
-            className="@container relative order-last col-span-12 aspect-square min-h-0 select-none overflow-hidden rounded-md bg-[#f4f4f5] md:order-none md:col-span-7 md:aspect-auto md:h-full md:min-h-[520px] lg:min-h-[600px]"
+            className="ecran-reduit [--ecran:764] @container relative order-last col-span-12 min-h-0 max-md:h-[744px] select-none overflow-hidden rounded-md bg-[#f4f4f5] md:order-none md:col-span-7 md:aspect-auto md:h-full md:min-h-[520px] lg:min-h-[600px]"
             aria-hidden="true"
           >
             <Image alt="" fill sizes="(max-width: 768px) 100vw, 58vw" className="object-cover" src={FOND} />
-            <div className="absolute inset-0 flex items-center justify-center p-6 sm:p-8 lg:p-10">
-              <div className="flex w-full max-w-[24rem] flex-col gap-4 @[400px]:gap-5 max-md:w-[24rem] max-md:max-w-none max-md:shrink-0 max-md:origin-center max-md:scale-[min(1.2,calc((100cqw-2*2rem)/24rem))]">
+            <div className="absolute inset-0 flex items-center justify-center p-8 max-md:p-10 lg:p-10">
+              <div className="flex w-full max-w-[24rem] flex-col gap-4 @[400px]:gap-5">
                 <div className="relative">
                   <div className="relative isolate overflow-visible rounded-lg bg-[#fafafa] shadow-sm ring-1 ring-black/[0.06]">
-                    <div className="absolute left-1/2 top-0 z-[100] grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[#fafafa] p-[3px] md:h-20 md:w-20">
+                    <div className="absolute left-1/2 top-0 z-[100] grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[#fafafa] p-[3px] h-20 w-20">
                       <span className="grid h-full w-full place-items-center rounded-full bg-[#0f0e0d] text-[#fafafa]">
-                        <Glyphe className="size-5 md:size-9" />
+                        <Glyphe className="size-9" />
                       </span>
                     </div>
-                    <div className="flex items-center justify-between gap-4 px-6 py-4 pt-8 md:pt-12">
+                    <div className="flex items-center justify-between gap-4 px-6 py-4 pt-12">
                       <h3 className="text-sm font-medium leading-tight text-[#0f0e0d]">{POINT.titre}</h3>
                     </div>
                     <hr className="m-0 h-0 border-0 border-t border-[#e5e5e3]" />

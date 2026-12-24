@@ -109,11 +109,10 @@ export function Heros() {
                 />
                 {/* Le fondu du bas vaut 8 % de la hauteur : 48 px sous un
                     panneau de 602 px — il tombe dans le vide sous la dernière
-                    ligne. Sous un panneau de 342 px il n'en vaut que 27 et
-                    ronge les données, la photo transparaissant à travers le
-                    tableau. On ne l'applique donc qu'à partir de `sm`. */}
+                    ligne. Au téléphone le panneau est le même, réduit d'un
+                    bloc : le fondu se réduit avec lui. */}
                 <div
-                  className="relative z-10 [--fondu:100%] sm:[--fondu:92%]"
+                  className="relative z-10 [--fondu:92%]"
                   style={{
                     maskImage:
                       "linear-gradient(to bottom, black 0%, black var(--fondu), transparent 100%)",
@@ -125,6 +124,7 @@ export function Heros() {
                       la même capture que le premier écran, plus bas */}
                   <Panneau
                     apercu="vue"
+                    largeur={1230}
                     alt="The reminders overview: what you're owed, the reminders written overnight and the amounts outstanding by age."
                   />
                 </div>

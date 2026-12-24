@@ -246,21 +246,16 @@
   .p-garder .grid.grid-cols-12 { column-gap: 0 !important; }
   .p-garder .relative.h-40.w-40 { width: min(160px, calc(50% - 8px)) !important; height: auto !important; aspect-ratio: 1; }
   .p-garder .flex:has(> .relative.h-40.w-40) { gap: 16px !important; }
-  /* la fiche qui défile : sans sa flèche de décor, chaque étape tient dans sa ligne */
-  .p-garder #vous-gardez .will-change-transform > div { padding-inline: 16px !important; }
-  .p-garder #vous-gardez .will-change-transform .ms-auto { display: none !important; }
   .p-garder #engagements article { flex-direction: row !important; gap: 16px !important; padding: 18px 0 !important; border-right: 0 !important; }
   .p-garder #engagements .grid.rounded-md { border: 0 !important; border-radius: 0 !important; }
   .p-garder #engagements article:last-child { border-bottom: 0 !important; }
 
   /* /sur-mesure : les bandes hachurées se réduisent à un filet, la courbe
      passe sous les chiffres au lieu de les traverser, les trois offres se
-     suivent de côté. La fiche du haut montre moins de lignes, mais on les lit :
-     à 0,72 elles tombaient à 8 px. */
+     suivent de côté. */
   .p-mesure [aria-hidden="true"].h-10.border-y { height: 1px !important; border-bottom: 0 !important; background: none !important; }
   /* les pictogrammes qui tournent passaient derrière la phrase du dernier appel : on garde les cercles */
   .p-mesure .msr-contre-orbite { display: none !important; }
-  .p-mesure section > .mt-12.px-4 { zoom: 0.86 !important; padding-inline: 28px !important; }
   .p-mesure .relative.overflow-hidden:has(> svg > path) > svg { top: auto !important; height: 150px !important; }
   .p-mesure .relative.overflow-hidden:has(> svg > path) .pb-72 { padding-bottom: 170px !important; }
 
@@ -270,8 +265,9 @@
   /* /metiers : les dix-neuf modules se lisent en liste, l'icône à gauche */
   .m-page .ch-bloc > :is(.m-selecteur, .grid, .mx-auto.max-w-\[720px\], .relative) { padding-inline: 24px !important; }
   /* un cadre qui va d'un bord à l'autre de l'écran n'a ni coins arrondis ni
-     filets sur les côtés : ils se colleraient au bord */
-  .m-page .m-scene-ecran { padding-inline: 24px !important; border-inline: 0 !important; border-radius: 0 !important; }
+     filets sur les côtés : ils se colleraient au bord. La fenêtre est celle de
+     l'ordinateur, réduite avec son cadre (section 9). */
+  .m-page .m-scene-ecran { padding: 44px 56px 50px !important; border-inline: 0 !important; border-radius: 0 !important; }
   .m-page .grid:has(> .rounded-2xl) { gap: 0 !important; padding-block: 8px !important; }
   .m-page .grid > .rounded-2xl { flex-direction: row !important; align-items: flex-start; gap: 14px !important; padding: 16px 0 !important; border-width: 0 0 1px !important; border-radius: 0 !important; }
   .m-page .grid > .rounded-2xl:last-child { border-bottom: 0 !important; }
@@ -298,6 +294,9 @@
     font-size: 15px !important;
     font-weight: 400 !important;
   }
+  /* la barre d'onglets du héros se pose sous la fiche : flottante, elle en
+     recouvrait le titre et le bouton */
+  .p-mesure .sticky.bottom-5 { position: static !important; margin-top: 24px !important; }
   .group\/star-button span[aria-hidden] { display: none !important; }
   .group\/star-button span { color: #121212 !important; background: none !important; -webkit-text-fill-color: #121212; padding-inline: 10px !important; }
   .group\/star-button > span > span { padding-inline: 0 !important; }
@@ -405,12 +404,12 @@
   .p-factures > section:first-of-type { min-height: 0 !important; padding: 24px 0 40px !important; }
   .p-factures > section:first-of-type > .max-w-\[1400px\] { padding-inline: 24px !important; }
   .p-factures > section:first-of-type > .bottom-12 { position: static !important; margin-top: 12px; }
-  .p-factures #fonctionnement li:has(> .truncate) { flex-wrap: wrap; row-gap: 2px; }
-  .p-factures #fonctionnement li > .truncate { flex: 0 0 100%; padding-left: 32px; white-space: normal; }
 
-  /* /offres/nouvelles-affaires : quatre cartes vides en haut, puis deux écrans
-     de points pour une phrase ; et des bandes hachurées partout */
-  .p-reprise [aria-hidden="true"]:has(> div > div > .rp-carte-carrousel) { display: none !important; }
+  /* /offres/nouvelles-affaires : deux écrans de points pour une phrase, et des
+     bandes hachurées partout */
+  .p-reprise .rp-carte-carrousel {
+    transform: translateX(calc(-50% + var(--card-offset-desktop))) scale(var(--card-scale)) rotateY(var(--card-rotate)) !important;
+  }
   .p-reprise .rp-colonne > .pb-0 { padding: 48px 24px 40px !important; }
   .p-reprise .rp-colonne > .pb-0 > .rp-fondu { opacity: 0.45; }
   .p-reprise .border-x:has([class*="h-[200vh]"]) { border: 0 !important; -webkit-mask-image: none !important; mask-image: none !important; }
@@ -443,36 +442,65 @@
      ni texte au téléphone : elle se compose à sa largeur d'ordinateur, et
      `zoom` la réduit d'un bloc à la place qu'elle a.
 
-     zoom = (largeur de l'écran − ses marges) ÷ (sa largeur à 1440 px).
-     `--vw` est la largeur de l'écran, sans unité, par paliers (en bas de la
-     feuille) : la division d'une longueur par une autre n'est pas encore
-     lue partout. Entre deux paliers, la maquette se compose un peu plus
-     large, jamais plus étroite. */
+     zoom = (largeur de l'écran − ses marges) ÷ (sa largeur à 1440 px),
+     jamais plus de 1 ; les marges valent 48 sauf mention contraire. `--vw` est la largeur de l'écran, sans unité, par
+     paliers (en bas de la feuille) : la division d'une longueur par une
+     autre n'est pas encore lue partout. Entre deux paliers, la maquette se
+     compose un peu plus large, jamais plus étroite.
+     Une maquette écrite en composant pose `ecran-reduit [--ecran:1248]`. */
+  :is(
+    .ecran-reduit,
+    .sx .platform-illustration, .sx :is(.ft-card, .sec-card, .wl-card.is-kit) > .ft-stage,
+    .cy-acces, .cy-scene-rib > *, .cy-couches-dessin > *, .cy-scene-suite,
+    .dn-carte, .dn-trajet, .bf-demo, .dn-lieu,
+    .ia-cadre, .ia-scene-large > *, .ia-tache-ecran, .ia-signal-vue, .ia-pile .ia-bulle,
+    .fo-reflexe-scene, .fo-etape-ecran, .fo-raison-ecran,
+    .m-scene-ecran, .sch-toile
+  ) { zoom: min(1, (var(--vw) - var(--marges, 48)) / var(--ecran)); }
 
-  /* accueil : 971 px à 1440, puis la fiche client, 1 296 px */
-  .sx .platform-illustration:not(.sb-stage) { zoom: calc(var(--vw) / 971); }
-  .sx .platform-illustration.sb-stage { zoom: calc(var(--vw) / 1296); }
+  /* accueil : les cinq maquettes, la fiche client, les agents, la sécurité, la marque */
+  .sx .platform-illustration { --ecran: 971; --marges: 0; }
+  .sx .platform-illustration.sb-stage { --ecran: 1296; }
   .sx .platform-illustration .sm\:flex-row { flex-direction: row; align-items: center; }
   .sx .platform-illustration .sm\:mt-0 { margin-top: 0; }
   .sx .platform-illustration .md\:max-w-xs { max-width: 20rem; }
-  /* les agents (624 px), la sécurité (408 px), la marque (1 272 px) */
-  .sx .ft-card > .ft-stage { zoom: calc((var(--vw) - 68) / 624); }
-  .sx .sec-card > .ft-stage { zoom: calc((var(--vw) - 68) / 408); }
-  .sx .wl-card.is-kit > .ft-stage { zoom: calc((var(--vw) - 48) / 1272); }
+  .sx .ft-card > .ft-stage { --ecran: 624; --marges: 68; }
+  .sx .sec-card > .ft-stage { --ecran: 408; --marges: 68; }
+  .sx .wl-card.is-kit > .ft-stage { --ecran: 1272; }
 
-  /* /sur-mesure réduit ses maquettes d'un bloc (`zoom`, app/sur-mesure/
-     mobile.css, à la demande de Teo) : on ne les regrossit pas, on n'écrit
-     plus dessous de 10 px une fois réduit. */
-  .p-mesure section > .mt-12.px-4 .text-xs { font-size: 14.2px !important; }
-  .p-mesure article > .flex.h-11 > .font-medium { flex-shrink: 0; white-space: nowrap; }
-  .p-mesure #features .mt-16.max-w-4xl :is(.text-\[8px\], .text-\[9px\], .text-\[10px\]) { font-size: 13px !important; line-height: 1.35 !important; }
-  .p-mesure #features :is(.max-w-xl.self-center, .max-w-sm.self-center, .h-\[320px\]) :is(.text-xs, .text-\[12px\]) { font-size: 13.8px !important; }
-  .p-mesure #features .max-w-sm.self-center .text-\[13px\] { font-size: 14.6px !important; }
-  .p-mesure #features .h-\[320px\] .text-\[13px\] { font-size: 14.2px !important; }
-  .p-mesure #features .size-5.items-center { font-size: 13.6px !important; letter-spacing: -0.05em; }
-  /* la barre d'onglets du haut se pose sous la carte : flottante, elle en
-     recouvrait le titre et le bouton */
-  .p-mesure .sticky.bottom-5 { position: static !important; margin-top: 24px !important; }
+  /* les scènes de la charte : le fond se resserre, la maquette garde la place */
+  .charte .cy :is(.cy-scene-heros, .cy-scene-rib),
+  .charte .dn .dn-scene-trajet.ch-scene,
+  .charte .ia-scene-large.ia-scene-large { min-height: 0; padding: 24px 12px; }
+  .cy-acces { --ecran: 720; --marges: 74; }
+  .cy-scene-rib > * { --ecran: 780; --marges: 74; }
+  .cy-couches-dessin { padding: 28px 24px !important; }
+  .cy-couches-dessin > * { --ecran: 577; }
+  .cy-scene-suite { --ecran: 408; --marges: 68; }
+  .cy-connexion .cy-mini { width: 210px; }
+  .dn-carte { --ecran: 1181; }
+  .dn-trajet { --ecran: 960; --marges: 74; }
+  .bf-demo { --ecran: 357; --marges: 74; }
+  .charte .bf-case--large .bf-demo { --ecran: 377; min-height: 362px; }
+  .dn-lieu { --ecran: 556; --marges: 74; }
+  .ia-cadre { --ecran: 580; --marges: 32; }
+  .charte .ia-cadre .ia-carte-question { font-size: 30px; }
+  .ia-scene-large > * { --ecran: 860; --marges: 74; }
+  .ia-tache-ecran { --ecran: 525; --marges: 82; }
+  .charte .ia-signaux li > .ia-signal-vue { --ecran: 630; --marges: 106; flex: none; height: 275px; }
+  .charte .ia-signaux li:is(:nth-child(2), :nth-child(3)) > .ia-signal-vue { --ecran: 430; }
+  .ia-pile .ia-bulle { --ecran: 520; --marges: 106; }
+  .charte .fo-reflexe-scene.fo-reflexe-scene { --ecran: 1296; --marges: 0; padding-inline: 58px; }
+  .charte .fo-facture-total.fo-facture-total { font-size: 46px; }
+  .charte .fo-etape-ecran.fo-etape-ecran { --ecran: 543; align-self: start; padding-inline: 37px; }
+  .fo-raison-ecran { --ecran: 694; --marges: 68; }
+  .fo-raisons > li:nth-child(2) .fo-raison-ecran { --ecran: 453; }
+  .fo-raisons > li:nth-child(3) .fo-raison-ecran { --ecran: 478; }
+  .fo-raisons > li:nth-child(4) .fo-raison-ecran { --ecran: 669; }
+  .m-scene-ecran { --ecran: 1296; --marges: 0; }
+  .sch .sch-toile { --ecran: 960; min-height: 460px; }
+  .p-garder .sch .sch-toile { --marges: 74; }
+  .sch .sch-fig { grid-template-rows: none; align-content: start; }
 }
 
 /* les plus petits téléphones (360 px) : les trois onglets d'un schéma restent
@@ -480,10 +508,6 @@
 @media (max-width: 379px) {
   .sch-onglets { flex-wrap: nowrap !important; }
   .sch-onglet { padding-inline: 8px !important; font-size: 12.5px !important; white-space: nowrap; }
-  /* la carte et les sceaux rétrécissent avec l'écran : leurs lettres grandissent d'autant */
-  .p-garder .absolute.inset-0.flex > [class*="max-w-[24rem]"] :is(.text-\[12px\], .text-\[13px\], .text-sm) { font-size: 15.6px !important; }
-  .p-garder .aspect-square:has(> .absolute.inset-0.flex > [class*="max-w-[24rem]"]) { aspect-ratio: 312 / 392 !important; }
-  .p-garder svg:has(textPath) text { font-size: 10.8px !important; }
 }
 
 /* tablette en portrait (768 à 1 023 px) : titre, phrase, puis bouton, comme sur

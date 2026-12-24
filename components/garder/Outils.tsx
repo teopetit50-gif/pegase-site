@@ -50,7 +50,7 @@ export default function Outils() {
         </header>
         <div className="grid grid-cols-1 gap-10 sm:gap-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-12">
           <Carte titre={c1.titre} texte={c1.texte}>
-            <div className="absolute bottom-[-1.5rem] left-8 right-[-1.5rem] top-8 sm:left-10 sm:top-10 md:left-12 md:top-12">
+            <div className="absolute bottom-[-1.5rem] right-[-1.5rem] left-12 top-12">
               <div className="relative h-full w-full">
                 <Fil titre={OUTILS.fil.titre} messages={OUTILS.fil.messages} icone={<Hash className="h-3.5 w-3.5 text-[#0f0e0d]" aria-hidden="true" />} />
                 <Halo rayon="0.5rem" />
@@ -58,7 +58,7 @@ export default function Outils() {
             </div>
           </Carte>
           <Carte titre={c2.titre} texte={c2.texte}>
-            <div className="absolute inset-0 flex items-center justify-center p-6 sm:p-8 md:p-10">
+            <div className="absolute inset-0 flex items-center justify-center p-10">
               <div className="relative w-full max-w-[22rem]">
                 <div className="pointer-events-none relative flex flex-col rounded-2xl bg-[#fafafa] shadow-sm">
                   <div className="px-4 pb-2 pt-4">
@@ -80,16 +80,16 @@ export default function Outils() {
           </Carte>
           <Carte titre={c3.titre} texte={c3.texte}>
             <div
-              className="absolute inset-0 flex flex-col items-center justify-center gap-4 sm:gap-5 md:gap-6"
+              className="absolute inset-0 flex flex-col items-center justify-center gap-6"
               style={{ WebkitMaskImage: "radial-gradient(ellipse at center, black 40%, transparent 95%)", maskImage: "radial-gradient(ellipse at center, black 40%, transparent 95%)" }}
             >
               {[OUTILS.liste.slice(0, 3), OUTILS.liste.slice(3)].map((rangee, r) => (
-                <div key={r} className="flex gap-4 sm:gap-5 md:gap-6">
+                <div key={r} className="flex gap-6">
                   {rangee.map((o, i) => {
                     const Icone = PICTOS[r * 3 + i];
                     return (
                       <div key={o} className="relative" role="img" aria-label={o}>
-                        <div className="relative grid h-11 w-11 place-items-center rounded-lg bg-white text-[#0f0e0d] shadow-sm sm:h-12 sm:w-12 md:h-14 md:w-14">
+                        <div className="relative grid place-items-center rounded-lg bg-white text-[#0f0e0d] shadow-sm h-14 w-14">
                           <Icone className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
                         </div>
                         <Halo rayon="0.5rem" />

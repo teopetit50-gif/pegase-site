@@ -103,7 +103,7 @@ function Article({
 /* Le double emboîtement de la référence : cadre masqué, puis fenêtre. */
 function Fenetre({ children }: { children: React.ReactNode }) {
   return (
-    <div className="relative w-full overflow-hidden rounded-[14px] border border-[#171717]/[0.12] p-[5px] [-webkit-mask-image:linear-gradient(to_bottom,#000_0%,#000_76%,transparent_100%)] [mask-image:linear-gradient(to_bottom,#000_0%,#000_76%,transparent_100%)]">
+    <div className="ecran-reduit [--ecran:542] [--marges:98] relative w-full overflow-hidden rounded-[14px] border border-[#171717]/[0.12] p-[5px] [-webkit-mask-image:linear-gradient(to_bottom,#000_0%,#000_76%,transparent_100%)] [mask-image:linear-gradient(to_bottom,#000_0%,#000_76%,transparent_100%)]">
       <div className="mx-auto w-full max-w-[620px] overflow-hidden rounded-[8px] border border-[#171717]/[0.12] bg-[linear-gradient(145deg,#ffffff,#efeef0)] font-sans">
         {children}
       </div>
@@ -245,7 +245,7 @@ function CarteSemaine() {
           {/* Le sous-titre disparaît sous sm : à 390 il cassait le titre
               en deux lignes et le libellé lui-même en « 7 DERNIERS /
               JOURS ». */}
-          <span className="hidden whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.16em] text-[#737373] sm:inline">
+          <span className="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.16em] text-[#737373] inline">
             7 derniers jours
           </span>
         </div>
