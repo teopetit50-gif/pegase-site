@@ -288,6 +288,8 @@
      suivent de côté. La fiche du haut montre moins de lignes, mais on les lit :
      à 0,72 elles tombaient à 8 px. */
   .p-mesure [aria-hidden="true"].h-10.border-y { height: 1px !important; border-bottom: 0 !important; background: none !important; }
+  /* les pictogrammes qui tournent passaient derrière la phrase du dernier appel : on garde les cercles */
+  .p-mesure .msr-contre-orbite { display: none !important; }
   .p-mesure section > .mt-12.px-4 { zoom: 0.86 !important; padding-inline: 28px !important; }
   .p-mesure .relative.overflow-hidden:has(> svg > path) > svg { top: auto !important; height: 150px !important; }
   .p-mesure .relative.overflow-hidden:has(> svg > path) .pb-72 { padding-bottom: 170px !important; }
@@ -348,7 +350,8 @@
   .p-offres section.min-h-dvh .min-h-\[874px\] { min-height: 0 !important; padding: 0 24px 300px !important; }
   .p-offres section.min-h-dvh .mx-\[16px\] { margin-inline: 0 !important; }
   .p-offres section.min-h-dvh .h-\[874px\] { height: 640px !important; }
-  .p-offres .of-citation__texte .ch-pastille { margin-top: 20px; }
+  /* l'étiquette sous la citation ne touche plus la phrase du dessus */
+  .p-offres p + .ch-pastille { margin-top: 20px !important; }
 
   /* « Réserver un appel » était noir, avec une lueur, sur trois pages d'agents */
   .group\/star-button {
@@ -367,13 +370,20 @@
 
   /* /cybersecurite */
   .cy-couches-dessin { padding-inline: 24px !important; }
+  .cy-couches-texte > .ch-lien { margin-left: 24px !important; }
 
   /* /integrations */
   .it-page .it-recherche { margin-inline: 4px !important; }
   .it-page .it-familles { padding-inline: 24px !important; }
+  .it-page .it-compte { padding-inline: 24px !important; }
+  .csy-carte { padding-inline: 24px !important; }
 
   /* /formation : quatre grandes fiches empilées tenaient trois écrans */
+  /* cartes en ruban de la charte : l'image était à 36 px et le texte à 44, tout passe à la marge de 24 */
+  .charte .ch-grille > .ch-carte { padding: 0 0 28px !important; border-bottom: 0 !important; }
+  .charte .ch-grille > .ch-carte > .ch-carte-texte { padding-inline: 0 !important; }
   .fo-raisons { --sous-rangee: 36px; }
+  .fo-legende--film { padding-left: 0 !important; }
   .fo-raisons > li { padding: 0 !important; border: 0 !important; background: none !important; }
   .fo-raisons .fo-raison-ecran { margin-top: 0 !important; }
   .fo-raisons > li > .fo-fen { margin-inline: 0 !important; }
@@ -387,7 +397,8 @@
   .rdv-champs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 12px !important; }
   .rdv-champs > :nth-child(n + 5) { grid-column: 1 / -1 !important; }
   .rdv-corps-carte { padding: 24px 24px 40px !important; }
-  .rdv-logos { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 20px 12px !important; }
+  .rdv-logos { display: flex !important; flex-wrap: wrap; justify-content: center; align-items: end; gap: 20px 12px !important; }
+  .rdv-logos > li { flex: 0 0 calc((100% - 24px) / 3); min-width: 0; }
 
   /* /reserver : une carte dans la carte, 52 px de marge et sept jours par ligne */
   .resa .rv-cadre > .r-carte { border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
@@ -472,7 +483,8 @@
   .p-reprise .sticky.top-10 { position: relative !important; top: 0 !important; margin: 0 !important; }
   .p-reprise .sticky.top-10 > svg { display: none !important; }
   .p-reprise .sticky.top-10 :is([class*="h-[200vh]"], [class*="h-[100vh]"]) { position: static !important; height: auto !important; }
-  .p-reprise .sticky.top-10 p.flex { padding: 48px 20px 0 !important; font-size: 26px; line-height: 1.25; }
+  .p-reprise .p-6 { padding-inline: 24px !important; }
+  .p-reprise .sticky.top-10 p.flex { padding: 48px 24px 0 !important; font-size: 26px; line-height: 1.25; }
   .p-reprise .sticky.top-10 .text-black { opacity: 1 !important; }
   .p-reprise .sticky.top-10 .mt-8 { margin: 20px 0 48px !important; }
   .p-reprise .h-8.rp-dashed { height: 1px !important; background: #d9d9d9 !important; }
