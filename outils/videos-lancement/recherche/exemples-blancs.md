@@ -10,9 +10,12 @@ ressemblent pas.
 la 7, la 8, la 3 et la 2, les autres, j'aime pas. » Donc :
 
 - films **2, 3, 7 et 8** : vidéo aimée, on la suit ;
-- films **1, 4, 5, 6, 9 et 10** : vidéo refusée, remplacée ici par une autre. **Teo n'a pas
-  encore vu les six nouvelles.** Les parties « L'écriture » restent : elles ne parlent que
+- films **1, 4, 5, 6, 9 et 10** : vidéo refusée, remplacée ici par une autre. Teo, le 24/12,
+  devant les planches des six nouvelles : « Je garde les six ». Les parties « L'écriture » restent : elles ne parlent que
   du texte, et les idées sont gardées.
+
+Les dix films déjà faits gardent leur mise en scène. Les six nouvelles vidéos servent aux
+prochains films, ou à un film que Teo demande de refaire.
 
 La page d'avant, faite pour les anciens sujets, est gardée dans
 `exemples-blancs-anciens-sujets.md` : ses mesures restent bonnes.
@@ -43,16 +46,16 @@ Les six nouvelles ont été choisies sur ces quatre points.
 
 | Film | Vidéo | Avis de Teo | Sa mise en scène, que les neuf autres n'ont pas | L'écriture à prendre |
 |---|---|---|---|---|
-| 1. La nuit | `boite` 10,9 à 16,8 | à voir | Une ligne arrive dans une liste ; la vue la suit jusqu'à son heure ; l'heure reste seule | « Work doesn't sleep. » puis « You should. » |
+| 1. La nuit | `boite` 10,9 à 16,8 | **gardée** | Une ligne arrive dans une liste ; la vue la suit jusqu'à son heure ; l'heure reste seule | « Work doesn't sleep. » puis « You should. » |
 | 2. Garder son logiciel | `acote` 4,8 à 18 | **aimée** | La même fenêtre revient trois fois, un panneau s'ouvre à côté | `deuxcotes` : quatre phrases plates, une par étape |
 | 3. La formation | `explique` 5 à 20 et 48 à 65 | **aimée** | Une demande devient une vidéo, revue à trois endroits | « 94-page spec » contre « something people actually watch » |
-| 4. Il voit ce que personne ne voit | `pourquoi` 5,9 à 8,6 et 27,5 à 33,5 | à voir | Tout l'écran pâlit sauf une barre, puis sauf la ligne qui explique | `cuisine` : « …prices haven't gone up. » « Your portions have. » |
-| 5. Raconter sa journée | `progres` 34,7 à 45 | à voir | Trois phrases en vrac s'empilent, puis reviennent en liste numérotée | On laisse la personne parler mal |
-| 6. Le faux RIB | `alerte` 13,2 à 24,9 | à voir | Une ligne reste, les autres s'effacent, la question s'ouvre dessous | « Two voice agents. One call. » puis « That never ends. » |
+| 4. Il voit ce que personne ne voit | `pourquoi` 5,9 à 8,6 et 27,5 à 33,5 | **gardée** | Tout l'écran pâlit sauf une barre, puis sauf la ligne qui explique | `cuisine` : « …prices haven't gone up. » « Your portions have. » |
+| 5. Raconter sa journée | `progres` 34,7 à 45 | **gardée** | Trois phrases en vrac s'empilent, puis reviennent en liste numérotée | On laisse la personne parler mal |
+| 6. Le faux RIB | `alerte` 13,2 à 24,9 | **gardée** | Une ligne reste, les autres s'effacent, la question s'ouvre dessous | « Two voice agents. One call. » puis « That never ends. » |
 | 7. Une question, sa réponse | `depenses` 21 à 30 | **aimée** | Une question seule sur le blanc, la preuve avant la conclusion | La réponse commence par le fait |
 | 8. Grandir | `projet` 1 à 17 | **aimée** | Une ligne de plus dans une liste, à deux tailles | `famille` : on présente quelqu'un, puis un autre |
-| 9. Il attend | `relais` 35,4 à 44,5 | à voir | Un interrupteur sous la fenêtre dit qui a la main | « It finds the post. It brings it to you. » |
-| 10. Le mot de passe volé | `jeton` 2,6 à 17,3 | à voir | Une seule petite fenêtre au centre, qui change de contenu | La première phrase tapée est déjà l'objet du film |
+| 9. Il attend | `relais` 35,4 à 44,5 | **gardée** | Un interrupteur sous la fenêtre dit qui a la main | « It finds the post. It brings it to you. » |
+| 10. Le mot de passe volé | `jeton` 2,6 à 17,3 | **gardée** | Une seule petite fenêtre au centre, qui change de contenu | La première phrase tapée est déjà l'objet du film |
 
 ## Ce que ces textes ont en commun
 
@@ -631,8 +634,8 @@ ffmpeg -ss 39 -to 43 -i /tmp/ref/relais.mp4 -vf "fps=10,scale=480:-2,tile=5x8" /
 
 - Tout a été relevé sur des images arrêtées. Le son n'a pas été écouté : une voix peut
   dire plus que ce qui est écrit à l'écran.
-- Teo a vu les dix premiers choix et n'en a gardé que quatre (2, 3, 7, 8). Il n'a pas encore
-  vu les six remplaçantes.
+- Teo a gardé les six remplaçantes sur des planches d'images arrêtées. Rien ne dit qu'il a
+  ouvert les vidéos elles-mêmes.
 - Aucune vidéo claire et publique trouvée qui raconte mot pour mot un faux fournisseur
   ou un mot de passe volé. Celles qui en parlent sont sombres, filmées avec des gens,
   ou de simples tutoriels. `alerte` et `jeton` montrent la même **forme**
