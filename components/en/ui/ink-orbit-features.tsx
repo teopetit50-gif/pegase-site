@@ -15,7 +15,14 @@
    - textes en français, et aucun chiffre présenté comme un résultat réel :
      la courbe est un exemple, les personnes sont des dessins ;
    - plus de bascule clair/sombre ni d'effet qui pose un état au montage
-     (la règle react-hooks/set-state-in-effect du dépôt le refuse). */
+     (la règle react-hooks/set-state-in-effect du dépôt le refuse).
+
+   24/12/2026 (Teo : « ça lague, c'est pas fluide ») — rien ne bouge sans
+   arrêt DANS le SVG : à chaque image, l'iPhone recalculait et repeignait
+   tout le schéma (48 ms, il en faut moins de 16). Les billes, les pastilles,
+   le halo et le document qui arrive sont posés par-dessus en HTML, à la même
+   place et au même rythme, et ne jouent que sur `transform` et `opacity`.
+   Les minuteries s'arrêtent quand la carte n'est plus à l'écran. */
 
 import React from "react";
 
@@ -78,6 +85,34 @@ function nearestIndex(xs: number[], x: number): number {
   let best = 0;
   for (let i = 1; i < xs.length; i++) if (Math.abs(xs[i] - x) < Math.abs(xs[best] - x)) best = i;
   return best;
+}
+
+/* Une cote du dessin, à l'échelle où il est affiché (`--u` = une unité du
+   viewBox, posée par <Vif>). */
+const u = (n: number) => "calc(var(--u) * " + +n.toFixed(2) + ")";
+
+type Point = [number, number];
+
+// Les points d'une courbe de Bézier, à pas égal : la bille avance à vitesse constante.
+function surLaCourbe(a: Point, b: Point, c: Point, d: Point, n = 14): Point[] {
+  const fins = Array.from({ length: 201 }, (_, i): Point => {
+    const t = i / 200;
+    const s = 1 - t;
+    const k = [s * s * s, 3 * s * s * t, 3 * s * t * t, t * t * t];
+    const en = (j: 0 | 1) => k[0] * a[j] + k[1] * b[j] + k[2] * c[j] + k[3] * d[j];
+    return [en(0), en(1)];
+  });
+  const parcouru = [0];
+  for (let i = 1; i < fins.length; i++) parcouru.push(parcouru[i - 1] + Math.hypot(fins[i][0] - fins[i - 1][0], fins[i][1] - fins[i - 1][1]));
+  return Array.from({ length: n + 1 }, (_, i) => fins[parcouru.findIndex((l) => l >= (parcouru[200] * i) / n - 1e-6)]);
+}
+
+// Les images d'un trajet : chaque point à sa part du chemin, comptée depuis le coin (x0, y0) du passage.
+function trajet(nom: string, points: Point[], x0: number, y0: number): string {
+  const parcouru = [0];
+  for (let i = 1; i < points.length; i++) parcouru.push(parcouru[i - 1] + Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]));
+  const total = parcouru[parcouru.length - 1] || 1;
+  return "@keyframes " + nom + "{" + points.map(([x, y], i) => +((parcouru[i] / total) * 100).toFixed(2) + "%{transform:translate(" + u(x - x0) + "," + u(y - y0) + ")}").join("") + "}";
 }
 
 /* --------------------------------------------------------------- defaults */
@@ -145,7 +180,7 @@ export default function InkOrbitFeatures({
       <style>{IB_CSS}</style>
       <div className="ib-reveal" ref={featRef as never} data-in={featIn}>
         <div className="ib-bento">
-          <FlowCard brand={brand} documentLabel={documentLabel} team={team} features={F} uid={uid} reduced={reduced} inView={featIn} />
+          <FlowCard brand={brand} documentLabel={documentLabel} team={team} features={F} uid={uid} reduced={reduced} />
           <IntegrationsCard copy={F.integrations} reduced={reduced} />
           <InsightsCard copy={F.insights} uid={uid} reduced={reduced} />
         </div>
@@ -176,6 +211,28 @@ function useInView(threshold = 0.2) {
     return () => io.disconnect();
   }, [inView, threshold]);
   return [ref, inView] as const;
+}
+
+// vrai tant que l'élément est à l'écran, faux dès qu'il en sort
+function useVisible() {
+  const ref = React.useRef<HTMLDivElement | null>(null);
+  const [visible, setVisible] = React.useState(false);
+  React.useEffect(() => {
+    if (!ref.current) return;
+    const io = new IntersectionObserver((es) => setVisible(es[es.length - 1].isIntersecting), { rootMargin: "80px 0px" });
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, []);
+  return [ref, visible] as const;
+}
+
+// La couche de ce qui bouge, calée sur un dessin de `large` unités.
+function Vif({ large, children }: { large: number; children: React.ReactNode }) {
+  return (
+    <div className="ib-vif" aria-hidden="true" style={{ "--u": "calc(100cqw / " + large + ")" } as React.CSSProperties}>
+      {children}
+    </div>
+  );
 }
 
 function Brackets() {
@@ -275,6 +332,16 @@ function ToolGlyph({ index }: { index: number }) {
   );
 }
 
+// Les quatre liaisons du grand schéma, et leurs billes.
+const L1 = "M117,67 C196,67 210,100 262,100";
+const L2 = "M117,73 C186,73 206,120 262,120";
+const R1 = "M378,100 C412,100 418,86 450,86";
+const R2 = "M378,120 C412,120 418,134 450,134";
+const PASSAGES = [
+  { x: 110, y: 60, w: 152, h: 66, billes: [0, 1] },
+  { x: 378, y: 78, w: 72, h: 64, billes: [2, 3] },
+];
+
 function FlowCard({
   brand,
   documentLabel,
@@ -282,7 +349,6 @@ function FlowCard({
   features,
   uid,
   reduced,
-  inView,
 }: {
   brand: string;
   documentLabel: string;
@@ -290,15 +356,16 @@ function FlowCard({
   features: InkFeatures;
   uid: string;
   reduced: boolean;
-  inView: boolean;
 }) {
+  const [cadre, visible] = useVisible();
   const [docs, setDocs] = React.useState(128);
   const [side, setSide] = React.useState("" as "" | "left" | "right");
+  const [vise, setVise] = React.useState(-1);
   React.useEffect(() => {
-    if (reduced || !inView) return;
+    if (reduced || !visible) return;
     const t = setInterval(() => setDocs((n) => n + 1), 2800);
     return () => clearInterval(t);
-  }, [reduced, inView]);
+  }, [reduced, visible]);
   const pos = [
     { x: 58, y: 38 },
     { x: 104, y: 22 },
@@ -307,18 +374,15 @@ function FlowCard({
     { x: 146, y: 114 },
   ];
   const team = pos.map((p, i) => ({ ...p, name: noms[i] ?? "" }));
-  const L1 = "M117,67 C196,67 210,100 262,100";
-  const L2 = "M117,73 C186,73 206,120 262,120";
-  const R1 = "M378,100 C412,100 418,86 450,86";
-  const R2 = "M378,120 C412,120 418,134 450,134";
   const chip = brand.split(" ")[0].toUpperCase();
   const chipLong = chip.length * 6.7 > 58;
   const rays = uid + "rays";
   const glow = uid + "glow";
   return (
-    <div className="ib-frame ib-frame-hover ib-wide">
+    <div className="ib-frame ib-frame-hover ib-wide" ref={cadre} data-vif="">
       <Brackets />
       <div className="ib-card" style={{ padding: 0, overflow: "hidden" }}>
+        <div className="ib-scene">
         <svg className="ib-diagram" viewBox="0 0 640 178" role="img" aria-label={"The team's work goes through " + brand + " and comes out as documents on your letterhead"}>
           <defs>
             <radialGradient id={glow} cx="320" cy="110" r="190" gradientUnits="userSpaceOnUse">
@@ -363,7 +427,17 @@ function FlowCard({
               </g>
             </g>
             {team.map((m, i) => (
-              <g key={i} className="ib-av" tabIndex={0} role="img" aria-label={m.name}>
+              <g
+                key={i}
+                className="ib-av"
+                tabIndex={0}
+                role="img"
+                aria-label={m.name}
+                onMouseEnter={() => setVise(i)}
+                onMouseLeave={() => setVise(-1)}
+                onFocus={(e) => e.currentTarget.matches(":focus-visible") && setVise(i)}
+                onBlur={() => setVise(-1)}
+              >
                 <svg x={m.x - 11} y={m.y - 11} width="22" height="22" viewBox="0 0 22 22" overflow="visible">
                   <clipPath id={uid + "avc" + i}>
                     <circle cx="11" cy="11" r="11" />
@@ -373,14 +447,7 @@ function FlowCard({
                   </g>
                   <circle cx="11" cy="11" r="10.5" fill="none" stroke="var(--ib-paper)" strokeWidth="1.5" />
                 </svg>
-                <circle
-                  cx={m.x + 8}
-                  cy={m.y + 8}
-                  r="2.6"
-                  fill={i === 4 ? "var(--ib-faint)" : "#22c55e"}
-                  stroke="var(--ib-paper)"
-                  className={i === 4 ? undefined : "ib-presence"}
-                />
+                {i === 4 && <circle cx={m.x + 8} cy={m.y + 8} r="2.6" fill="var(--ib-faint)" stroke="var(--ib-paper)" />}
                 <g className="ib-av-tip" transform={"translate(" + m.x + "," + (m.y - 18) + ")"}>
                   <rect x={-m.name.length * 2.45 - 6} y="-9" width={m.name.length * 4.9 + 12} height="14" rx="2" fill="var(--ib-inv)" />
                   <text x="0" y="1" textAnchor="middle" fontSize="7.5" fill="var(--ib-inv-ink)" fontFamily="var(--ib-sans)">
@@ -398,16 +465,10 @@ function FlowCard({
           {[R1, R2].map((d, i) => (
             <path key={d} d={d} className={"ib-flow" + (side === "right" ? " ib-flow-on" : "") + (i ? " ib-dash" : "")} />
           ))}
-          {!reduced &&
-            [L1, L2, R1, R2].map((d, i) => (
-              <circle key={"p" + i} r="2.2" className="ib-pkt">
-                <animateMotion dur={2.2 + (i % 2) * 0.6 + "s"} begin={i * 0.35 + "s"} repeatCount="indefinite" path={d} />
-              </circle>
-            ))}
 
           {/* la puce centrale */}
           <g transform="translate(262,88)">
-            <rect x="-4" y="-4" width="124" height="52" rx="8" fill="none" stroke="var(--ib-line)" className={reduced ? undefined : "ib-glow"} />
+            {reduced && <rect x="-4" y="-4" width="124" height="52" rx="8" fill="none" stroke="var(--ib-line)" />}
             <rect width="116" height="44" rx="6" className="ib-node" style={{ filter: "drop-shadow(0 6px 10px rgba(0,0,0,.08))" }} />
             <g transform="translate(13,14)">
               <Mark size={16} />
@@ -430,31 +491,66 @@ function FlowCard({
 
           {/* la pile de documents */}
           <g onMouseEnter={() => setSide("right")} onMouseLeave={() => setSide("")}>
-            {[2, 1, 0].map((k) => (
-              <g key={docs - k} transform={"translate(" + (450 + k * 12) + "," + (40 - k * 10) + ")"} opacity={1 - k * 0.25}>
-                <g className={"ib-sheet" + (k === 0 ? " ib-sheet-new" : "")}>
-                  <rect width="138" height="102" rx="3" fill="var(--ib-raise)" stroke="var(--ib-line-strong)" />
-                  {k === 0 && (
-                    <>
-                      <g transform="translate(10,8)">
-                        <Mark size={10} />
-                      </g>
-                      <text x="24" y="16" fontSize="7" fill="var(--ib-muted)" fontFamily="var(--ib-mono)">
-                        {documentLabel + " #" + docs}
-                      </text>
-                      <rect x="10" y="24" width="64" height="5" rx="1" fill="var(--ib-ink)" opacity=".75" />
-                      <rect x="10" y="33" width="92" height="3" rx="1" fill="var(--ib-line-strong)" />
-                      <rect x="10" y="39" width="80" height="3" rx="1" fill="var(--ib-line-strong)" />
-                      <path d="M10 54h118M10 62h118M10 70h118" stroke="var(--ib-line)" strokeWidth="1" />
-                      <rect x="10" y="78" width="54" height="3" rx="1" fill="var(--ib-line-strong)" />
-                      <rect x="92" y="82" width="36" height="10" rx="2" fill="var(--ib-ink)" opacity=".85" />
-                    </>
-                  )}
-                </g>
-              </g>
+            {[2, 1].map((k) => (
+              <rect
+                key={k}
+                x={450 + k * 12}
+                y={40 - k * 10}
+                width="138"
+                height="102"
+                rx="3"
+                fill="var(--ib-raise)"
+                stroke="var(--ib-line-strong)"
+                opacity={1 - k * 0.25}
+              />
             ))}
+            {/* la place du document du dessus, pour le survol */}
+            <rect x="450" y="40" width="138" height="102" fill="transparent" />
           </g>
         </svg>
+
+        <Vif large={640}>
+          {/* les pastilles de présence ; au survol, elles suivent leur portrait */}
+          {team.slice(0, 4).map((m, i) => (
+            <span
+              key={i}
+              className={"ib-suit" + (vise === i ? " ib-suit-on" : "")}
+              style={{ left: u(m.x + 4.9), top: u(m.y + 4.9), width: u(6.2), height: u(6.2), transformOrigin: "calc(50% - " + u(8) + ") calc(50% - " + u(16) + ")" }}
+            >
+              <i className="ib-presence" style={{ borderWidth: u(1) }} />
+            </span>
+          ))}
+          {/* les billes : le passage coupe la bille à ses deux bouts, là où la
+              puce et le document la cachaient */}
+          {!reduced &&
+            PASSAGES.map((p) => (
+              <span key={p.x} className="ib-passage" style={{ left: u(p.x), top: u(p.y), width: u(p.w), height: u(p.h) }}>
+                {p.billes.map((i) => (
+                  <i key={i} className="ib-pkt" style={{ animationName: "ib-bille-" + i, animationDuration: 2.2 + (i % 2) * 0.6 + "s", animationDelay: i * 0.35 + "s" }} />
+                ))}
+              </span>
+            ))}
+          {!reduced && <i className="ib-glow" style={{ left: u(257.5), top: u(83.5), width: u(125), height: u(53), border: "solid var(--ib-line)", borderWidth: u(1), borderRadius: u(8.5) }} />}
+          {/* le document qui arrive sur la pile */}
+          <div key={docs} className="ib-sheet-new" style={{ left: u(450), top: u(40), width: u(138), height: u(102) }}>
+            <svg width="100%" height="100%" viewBox="0 0 138 102" overflow="visible">
+              <rect width="138" height="102" rx="3" fill="var(--ib-raise)" stroke="var(--ib-line-strong)" />
+              <g transform="translate(10,8)">
+                <Mark size={10} />
+              </g>
+              <text x="24" y="16" fontSize="7" fill="var(--ib-muted)" fontFamily="var(--ib-mono)">
+                {documentLabel + " #" + docs}
+              </text>
+              <rect x="10" y="24" width="64" height="5" rx="1" fill="var(--ib-ink)" opacity=".75" />
+              <rect x="10" y="33" width="92" height="3" rx="1" fill="var(--ib-line-strong)" />
+              <rect x="10" y="39" width="80" height="3" rx="1" fill="var(--ib-line-strong)" />
+              <path d="M10 54h118M10 62h118M10 70h118" stroke="var(--ib-line)" strokeWidth="1" />
+              <rect x="10" y="78" width="54" height="3" rx="1" fill="var(--ib-line-strong)" />
+              <rect x="92" y="82" width="36" height="10" rx="2" fill="var(--ib-ink)" opacity=".85" />
+            </svg>
+          </div>
+        </Vif>
+        </div>
         <div className="ib-wide-copy" style={{ padding: "0 22px 20px" }}>
           <div>
             <h3>{features.collaboration.title}</h3>
@@ -470,46 +566,45 @@ function FlowCard({
   );
 }
 
+// Les quatre outils, et le chemin qui mène à chacun depuis la puce.
+const OUTILS = [
+  { x: 66, y: 34 },
+  { x: 66, y: 116 },
+  { x: 234, y: 34 },
+  { x: 234, y: 116 },
+];
+function versOutil(i: number): Point[] {
+  const { x, y } = OUTILS[i];
+  const dir = x < 150 ? -1 : 1;
+  return [[150 + dir * 17, 75], [150 + dir * 42, 75], [150 + dir * 42, y], [x - dir * 15, y]];
+}
+
 function IntegrationsCard({ copy, reduced }: { copy: InkFeatures["integrations"]; reduced: boolean }) {
+  const [cadre, visible] = useVisible();
   const [hover, setHover] = React.useState(-1);
   const [auto, setAuto] = React.useState(0);
   React.useEffect(() => {
-    if (reduced || hover >= 0) return;
+    if (reduced || hover >= 0 || !visible) return;
     const t = setInterval(() => setAuto((a) => (a + 1) % 4), 1700);
     return () => clearInterval(t);
-  }, [reduced, hover]);
+  }, [reduced, hover, visible]);
   const on = hover >= 0 ? hover : reduced ? -1 : auto;
-  const tiles = [
-    { x: 66, y: 34 },
-    { x: 66, y: 116 },
-    { x: 234, y: 34 },
-    { x: 234, y: 116 },
-  ];
-  const path = (i: number) => {
-    const t = tiles[i];
-    const dir = t.x < 150 ? -1 : 1;
-    return "M" + (150 + dir * 17) + ",75 H" + (150 + dir * 42) + " V" + t.y + " H" + (t.x - dir * 15);
-  };
   return (
-    <div className="ib-frame ib-frame-hover">
+    <div className="ib-frame ib-frame-hover" ref={cadre} data-vif="">
       <Brackets />
       <div className="ib-card">
+        <div className="ib-scene">
         <svg className="ib-diagram" viewBox="0 0 300 150" role="group" aria-label="Integrations">
-          {tiles.map((_, i) => (
-            <path key={i} d={path(i)} className={"ib-flow" + (on === i ? " ib-flow-on" : "")} />
+          {OUTILS.map((_, i) => (
+            <path key={i} d={"M" + versOutil(i).join("L")} className={"ib-flow" + (on === i ? " ib-flow-on" : "")} />
           ))}
-          {!reduced && on >= 0 && (
-            <circle key={on} r="2.2" className="ib-pkt">
-              <animateMotion dur="1.1s" repeatCount="indefinite" path={path(on)} />
-            </circle>
-          )}
           <g transform="translate(133,58)">
             <rect width="34" height="34" rx="7" className="ib-node" style={{ filter: "drop-shadow(0 4px 8px rgba(0,0,0,.08))" }} />
             <g transform="translate(8,8)">
               <Mark size={18} />
             </g>
           </g>
-          {tiles.map((t, i) => (
+          {OUTILS.map((t, i) => (
             <g
               key={i}
               className={"ib-tool" + (on === i ? " ib-tool-on" : "")}
@@ -543,6 +638,14 @@ function IntegrationsCard({ copy, reduced }: { copy: InkFeatures["integrations"]
             {on >= 0 ? "sync · " + (copy.tools[on] ?? "").toLowerCase() : copy.tools.length + " connected"}
           </text>
         </svg>
+        {!reduced && on >= 0 && (
+          <Vif large={300}>
+            <span className="ib-passage" style={{ left: u(OUTILS[on].x < 150 ? 81 : 167), top: 0, width: u(52), height: u(150) }}>
+              <i key={on} className="ib-pkt" style={{ animationName: "ib-outil-" + on, animationDuration: "1.1s" }} />
+            </span>
+          </Vif>
+        )}
+        </div>
         <div style={{ marginTop: "auto" }}>
           <h3>{copy.title}</h3>
           <p>{copy.description}</p>
@@ -570,9 +673,16 @@ function InsightsCard({ copy, uid, reduced }: { copy: InkFeatures["insights"]; u
     setHover(nearestIndex(points.map((q) => q[0]), ((e.clientX - r.left) / r.width) * W));
   };
   return (
-    <div className="ib-frame ib-frame-hover" ref={ref as never} data-in={inView}>
+    <div className="ib-frame ib-frame-hover" ref={ref as never} data-in={inView} data-vif="">
       <Brackets />
       <div className="ib-card">
+        <div className="ib-scene">
+        {/* le halo du dernier point passe sous la courbe */}
+        {!reduced && hover < 0 && (
+          <Vif large={W}>
+            <i className="ib-glow" style={{ left: u(last[0] - 7), top: u(last[1] - 7), width: u(14), height: u(14), borderRadius: "50%", background: "var(--ib-ink)", opacity: 0.15 }} />
+          </Vif>
+        )}
         <svg
           className="ib-diagram ib-chart"
           viewBox={"0 0 " + W + " " + (H + 6)}
@@ -596,7 +706,6 @@ function InsightsCard({ copy, uid, reduced }: { copy: InkFeatures["insights"]; u
           <text x={points[split][0] - 4} y={H - 18} textAnchor="end" fontSize="7" fill="var(--ib-faint)" fontFamily="var(--ib-mono)">
              FORECAST </text>
           {hover >= 0 && <line x1={p[0]} x2={p[0]} y1="8" y2={H - 14} stroke="var(--ib-ink)" strokeOpacity=".35" />}
-          {!reduced && hover < 0 && <circle cx={last[0]} cy={last[1]} r="7" fill="var(--ib-ink)" opacity=".15" className="ib-glow" />}
           <circle cx={p[0]} cy={p[1]} r="3.2" fill="var(--ib-raise)" stroke="var(--ib-ink)" strokeWidth="1.5" />
           <g transform={"translate(" + clamp(p[0], 40, W - 40) + "," + (p[1] < 34 ? p[1] + 22 : p[1] - 12) + ")"}>
             <rect x="-30" y="-11" width="60" height="15" rx="2" fill="var(--ib-inv)" />
@@ -605,6 +714,7 @@ function InsightsCard({ copy, uid, reduced }: { copy: InkFeatures["insights"]; u
             </text>
           </g>
         </svg>
+        </div>
         <div style={{ marginTop: "auto" }}>
           <h3>{copy.title}</h3>
           <p>{copy.description}</p>
@@ -613,6 +723,15 @@ function InsightsCard({ copy, uid, reduced }: { copy: InkFeatures["insights"]; u
     </div>
   );
 }
+
+/* Les trajets des billes, calculés une fois pour toutes. */
+const BILLES = [
+  trajet("ib-bille-0", surLaCourbe([117, 67], [196, 67], [210, 100], [262, 100]), PASSAGES[0].x, PASSAGES[0].y),
+  trajet("ib-bille-1", surLaCourbe([117, 73], [186, 73], [206, 120], [262, 120]), PASSAGES[0].x, PASSAGES[0].y),
+  trajet("ib-bille-2", surLaCourbe([378, 100], [412, 100], [418, 86], [450, 86]), PASSAGES[1].x, PASSAGES[1].y),
+  trajet("ib-bille-3", surLaCourbe([378, 120], [412, 120], [418, 134], [450, 134]), PASSAGES[1].x, PASSAGES[1].y),
+  ...OUTILS.map((o, i) => trajet("ib-outil-" + i, versOutil(i), o.x < 150 ? 81 : 167, 0)),
+].join("");
 
 /* Thème clair seul, sur le fond #f5f5f2 de l'accueil et sa police.
    26/11 (Teo : « les cartes sont trop grosses ») — le bloc tient dans
@@ -643,21 +762,27 @@ const IB_CSS = `
 .ib-card h3{font-size:15px;font-weight:550;letter-spacing:-.01em}
 .ib-card p{font-size:13.5px;line-height:1.5;color:var(--ib-muted);max-width:44ch;margin-top:4px}
 .ib-diagram{width:100%;height:auto;overflow:visible}
-.ib-bento>.ib-frame:not(.ib-wide) .ib-diagram{max-width:320px;margin:8px auto 0}
+.ib-scene{position:relative;width:100%;container-type:inline-size}
+.ib-bento>.ib-frame:not(.ib-wide) .ib-scene{max-width:320px;margin:8px auto 0}
+.ib-vif{position:absolute;inset:0;pointer-events:none}
+.ib-vif :where(span,i,div){position:absolute;display:block}
+.ib-chart{position:relative}
 .ib-wide-copy{display:grid;grid-template-columns:1fr;gap:16px}
 @container (min-width:560px){.ib-wide-copy{grid-template-columns:1fr 1fr}}
 .ib-flow{stroke:var(--ib-line-strong);fill:none;stroke-width:1.2;transition:stroke .3s}
 .ib-flow-on{stroke:var(--ib-ink)}
 .ib-dash{stroke-dasharray:3 4;animation:ib-dash 1.2s linear infinite}
-.ib-pkt{fill:var(--ib-ink)}
+.ib-passage{overflow:hidden}
+.ib-pkt{left:calc(var(--u)*-2.2);top:calc(var(--u)*-2.2);width:calc(var(--u)*4.4);height:calc(var(--u)*4.4);border-radius:50%;background:var(--ib-ink);animation:linear infinite backwards}
 .ib-node{fill:var(--ib-raise);stroke:var(--ib-line-strong);transition:stroke .3s,transform .3s}
 .ib-av{cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1);transform-box:fill-box;transform-origin:center}
 .ib-av:hover,.ib-av:focus-visible{transform:scale(1.18)}
 .ib-av-tip{opacity:0;transition:opacity .2s;pointer-events:none}
 .ib-av:hover .ib-av-tip,.ib-av:focus .ib-av-tip{opacity:1}
-.ib-presence{animation:ib-pulse 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-.ib-sheet{transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s}
-.ib-sheet-new{animation:ib-sheet-in .7s cubic-bezier(.2,.8,.2,1) both}
+.ib-suit{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.ib-suit-on{transform:scale(1.18)}
+.ib-presence{inset:0;border:solid var(--ib-paper);border-radius:50%;background:#22c55e padding-box;animation:ib-pulse 2.2s ease-in-out infinite}
+.ib-sheet-new{transform-origin:0 0;animation:ib-sheet-in .7s cubic-bezier(.2,.8,.2,1) both}
 .ib-tool{cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1);transform-box:fill-box;transform-origin:center}
 .ib-tool:hover,.ib-tool-on{transform:translateY(-2px)}
 .ib-tool rect{transition:stroke .3s}
@@ -665,10 +790,11 @@ const IB_CSS = `
 .ib-chart{cursor:crosshair}
 .ib-line-draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s cubic-bezier(.4,.1,.2,1)}
 [data-in="true"] .ib-line-draw{stroke-dashoffset:0}
-.ib-glow{animation:ib-pulse 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.ib-glow{animation:ib-pulse 2s ease-in-out infinite}
 @keyframes ib-dash{to{stroke-dashoffset:-14}}
 @keyframes ib-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(1.35)}}
-@keyframes ib-sheet-in{from{opacity:0;transform:translate(14px,-10px) rotate(4deg)}to{opacity:1;transform:none}}
+@keyframes ib-sheet-in{from{opacity:0;transform:translate(calc(var(--u)*14),calc(var(--u)*-10)) rotate(4deg)}to{opacity:1;transform:none}}
+${BILLES}
 .ib-bento>.ib-frame{display:flex;flex-direction:column}
 .ib-bento>.ib-frame>.ib-card{flex:1}
 @media (prefers-reduced-motion:reduce){

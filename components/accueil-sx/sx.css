@@ -1097,8 +1097,10 @@
 :where(.sx) .wl-kit-head{justify-content:space-between;align-items:center;gap:8px;padding:8px 10px 4px;display:flex}
 :where(.sx) .wl-kit-head strong{letter-spacing:normal;font-size:13px;font-weight:600}
 :where(.sx) .wl-live{color:#737373;align-items:center;gap:6px;font-size:11px;display:inline-flex}
-:where(.sx) .wl-live i{background:#16a34a;border-radius:99px;width:6px;height:6px;animation:2.4s ease-in-out infinite wl-pulse;box-shadow:0 0 0 2px #16a34a2e}
-@keyframes wl-pulse{50%{box-shadow:0 0 0 4px #16a34a14}}
+:where(.sx) .wl-live i{background:#16a34a;border-radius:99px;width:6px;height:6px;position:relative}
+/* 24/12/2026 — l'anneau bat en `transform` et `opacity` : une ombre animée se repeint à chaque image */
+:where(.sx) .wl-live i::before{content:"";background:#16a34a;border-radius:99px;position:absolute;inset:-4px;opacity:.18;transform:scale(.7143);animation:2.4s ease-in-out infinite wl-pulse}
+@keyframes wl-pulse{50%{opacity:.08;transform:none}}
 :where(.sx) .wl-kit-label{color:#a3a3a3;letter-spacing:.02em;padding:12px 10px 6px;font-size:10.5px;font-weight:550}
 :where(.sx) .wl-kit-brands{flex-direction:column;gap:2px;display:flex}
 :where(.sx) .wl-kit-brand{color:#171717;text-align:left;cursor:pointer;border-radius:10px;align-items:center;gap:10px;width:100%;padding:7px 10px 7px 8px;transition:background-color .2s;display:flex}
@@ -1215,7 +1217,7 @@
 @media (min-width:768px) and (max-width:900px){:where(.sx) .wl-card:not(.is-kit) .ft-stage{min-height:0}}
 @media (max-width:760px){:where(.sx) .wl-intro{padding-top:48px}}
 
-@media (prefers-reduced-motion:reduce){:where(.sx) .wl-grid{transition:none}:where(.sx) .wl-live i{animation:none}:where(.sx) .wl-app-leave i b{transition:none!important;transform:none!important}}
+@media (prefers-reduced-motion:reduce){:where(.sx) .wl-grid{transition:none}:where(.sx) .wl-live i::before{animation:none}:where(.sx) .wl-app-leave i b{transition:none!important;transform:none!important}}
 :where(.sx) .ts-intro{padding-top:72px}
 :where(.sx) .ts-intro h2{max-width:900px}
 :where(.sx) .ts-grid{grid-template-columns:repeat(5,minmax(0,1fr));display:grid;position:relative}

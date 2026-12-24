@@ -18,6 +18,10 @@
   --breakpoint-laptop: 1440px;
 }
 
+/* 24/12/2026 — components/Veille.tsx : une animation sans fin dont le bloc est
+   sorti de l'écran est en pause, et reprend où elle en était. */
+[data-veille], [data-veille]::before, [data-veille]::after { animation-play-state: paused !important; }
+
 
 /* ══════════════════════════════════════════════════════════════════════
    11/09/2026 — les quatre pages produit rapatriées des sites SaaS

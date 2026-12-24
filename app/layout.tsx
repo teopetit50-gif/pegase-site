@@ -3,6 +3,7 @@ import { omega, omegaMono, omegaTitre } from "./_polices";
 import { Analytics } from "@vercel/analytics/next";
 import Header from "@/components/Header";
 import LenisRoot from "@/components/LenisRoot";
+import Veille from "@/components/Veille";
 import PixelMeta from "@/components/pub/PixelMeta";
 import Consentement from "@/components/pub/Consentement";
 import "./globals.css";
@@ -70,6 +71,8 @@ export default function RootLayout({
             du sous-arbre de page, et survivent aux navigations. Avant, chaque
             page les remontait (barre noire d'une image, inertie perdue). */}
         <LenisRoot />
+        {/* 24/12/2026 — les animations sans fin dorment hors de l'écran */}
+        <Veille />
         <Header />
         {children}
         <Analytics />

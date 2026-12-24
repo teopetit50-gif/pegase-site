@@ -67,7 +67,10 @@ export default function SxComportements() {
           référence : `data-compact = scrollY > 32`). */
     const barre = racine.querySelector<HTMLElement>(".sx-navbar-sticky");
     if (barre) {
-      const maj = () => barre.setAttribute("data-compact", String(window.scrollY > 32));
+      const maj = () => {
+        const compacte = String(window.scrollY > 32);
+        if (barre.getAttribute("data-compact") !== compacte) barre.setAttribute("data-compact", compacte);
+      };
       maj();
       window.addEventListener("scroll", maj, { passive: true });
       menage.push(() => window.removeEventListener("scroll", maj));
@@ -187,12 +190,16 @@ export default function SxComportements() {
     const liensPlateforme = [...racine.querySelectorAll<HTMLAnchorElement>(".platform-nav a")];
     const panneaux = [...racine.querySelectorAll<HTMLElement>("[data-platform-panel]")];
     if (liensPlateforme.length && panneaux.length) {
-      const activer = (n: number) =>
+      let montre = -1;
+      const activer = (n: number) => {
+        if (n === montre) return;
+        montre = n;
         liensPlateforme.forEach((a, i) => {
           a.classList.toggle("is-active", i === n);
           if (i === n) a.setAttribute("aria-current", "step");
           else a.removeAttribute("aria-current");
         });
+      };
       /* 23/12/2026 — sur téléphone, les cinq panneaux se suivent de côté, un
          seul à l'écran (app/telephone.css) : l'entrée active est celle du
          panneau calé à gauche, et un clic fait glisser la rangée au lieu de

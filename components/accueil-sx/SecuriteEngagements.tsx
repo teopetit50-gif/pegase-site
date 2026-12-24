@@ -9,7 +9,15 @@
    30 jours de rétention chez le fournisseur, aucun entraînement de modèle.
    Les trois couleurs du balayage sont celles des barres que la carte
    voisine portait (#2d00f7, #f06a00, #16a34a). Pas de shadcn Card / Badge /
-   Avatar : du balisage simple, sur la palette de l'accueil. */
+   Avatar : du balisage simple, sur la palette de l'accueil.
+
+   24/12/2026 (Teo : « ça lague ») — le balayage était un masque déplacé sur
+   un calque flouté : repeint à chaque image, il occupait à lui seul 40 ms du
+   moteur graphique de l'iPhone, même loin de l'écran, et ralentissait toute
+   la page. Même lumière, même vitesse, sans masque ni flou : une fenêtre
+   aux bords fondus monte (`transform`), et le dégradé qu'elle découvre fait
+   le chemin inverse, donc reste en place. Ses couleurs sont celles d'avant,
+   déjà mêlées à moitié au gris du cadre, comme le flou les rendait. */
 
 import { Fingerprint, Lock, Server, ShieldCheck, Ban } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -25,27 +33,22 @@ export default function SecuriteEngagements() {
   return (
     <div
       className="sx-shine relative w-[min(100%,340px)] overflow-hidden rounded-2xl p-[2px]"
+      data-vif=""
       style={{ background: "#ebebed" }}
     >
       <style>{`
-        @keyframes sx-shine-scan {
-          0% { mask-position: 0% -100%; -webkit-mask-position: 0% -100%; }
-          100% { mask-position: 0% 200%; -webkit-mask-position: 0% 200%; }
-        }
-        .sx-shine-scan {
-          mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 25%, transparent 40%);
-          -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 25%, transparent 40%);
-          mask-size: 100% 300%;
-          -webkit-mask-size: 100% 300%;
-          animation: sx-shine-scan 3.2s linear infinite;
-        }
-        @media (prefers-reduced-motion: reduce) { .sx-shine-scan { animation: none; opacity: 0 } }
+        .sx-shine-scan, .sx-shine-scan > i, .sx-shine-scan::after { position: absolute; left: 0; right: 0; top: 0; pointer-events: none; }
+        .sx-shine-scan { height: 120%; overflow: hidden; animation: sx-shine-monte 1.6s linear infinite; }
+        .sx-shine-scan > i { height: 83.3333%; background: linear-gradient(to bottom, #8c76f2, #eeab77, #81c79c); animation: sx-shine-reste 1.6s linear infinite; }
+        .sx-shine-scan::after { content: ""; bottom: 0; background: linear-gradient(to bottom, #ebebed, rgb(235 235 237 / 0) 37.5%, rgb(235 235 237 / 0) 62.5%, #ebebed); }
+        @keyframes sx-shine-monte { from { transform: translateY(83.3333%); } to { transform: translateY(-166.6667%); } }
+        @keyframes sx-shine-reste { from { transform: translateY(-100%); } to { transform: translateY(200%); } }
+        @media (prefers-reduced-motion: reduce) { .sx-shine-scan { display: none; } }
       `}</style>
       {/* le balayage, sous le contenu : seul le liseré de 2 px le laisse voir */}
-      <div
-        className="sx-shine-scan pointer-events-none absolute inset-0 opacity-90 blur-sm"
-        style={{ background: "linear-gradient(to bottom, #2d00f7, #f06a00, #16a34a)" }}
-      />
+      <div className="sx-shine-scan" aria-hidden="true">
+        <i />
+      </div>
 
       <div className="relative z-10 flex flex-col gap-4 rounded-[14px] bg-white p-5 text-[#171717]">
         <div className="flex items-center justify-between gap-3">
