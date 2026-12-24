@@ -413,7 +413,7 @@ export const QUESTIONS = {
 export const FRANCAIS = {
   titre: "Ce produit est écrit en France.",
   suite:
-    "Vous réglez ce qui part seul : sous votre seuil, le message part ; au-dessus, une personne valide.",
+    "Vous réglez ce qui part seul : sous votre seuil, le message part ; au-\u2060dessus, une personne valide.",
   cellules: [
     {
       icone: "editeur" as const,

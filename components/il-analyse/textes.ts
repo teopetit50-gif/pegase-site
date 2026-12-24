@@ -52,7 +52,7 @@ export const HEROS = {
 /* La carte du héros : une analyse telle que l'ERX l'affiche. */
 export const PROPOSITION = {
   etiquette: "Analyse",
-  constat: "Sur les trois derniers mois, vous relancez vos clients en moyenne 10 jours après l'échéance.",
+  constat: "Sur les trois derniers mois, vous relancez vos clients en moyenne 10\u00a0jours après l'échéance.",
   question: "Je prépare ces relances chaque jour, à J+10 ?",
   note: "Elles partent seules, ou attendent votre accord.",
   oui: "Oui, préparer",

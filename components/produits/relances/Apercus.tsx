@@ -51,7 +51,7 @@ function Vue() {
             </div>
           ))}
           <p className={`rounded-md bg-black/[0.04] px-2 py-1.5 text-[11px] italic leading-snug ${SOURD}`}>
-            « Bonjour, sauf erreur de notre part, la facture F-2031 de 2 150,00 € reste à régler… »
+            « Bonjour, sauf erreur de notre part, la facture F-2031 de 2 150,00 € reste à régler… »
           </p>
         </div>
         <div className={`${CARTE} flex flex-col gap-2 p-3`}>
@@ -189,11 +189,11 @@ function Envois() {
 
 /* ── écran 4 : Trésorerie, la balance âgée ── */
 const COLONNES_AGE: [string, string, number][] = [
-  ["Non échu", "17 333", 100],
-  ["1-30 j", "9 450", 55],
-  ["31-60 j", "6 090", 35],
-  ["61-90 j", "4 270", 25],
-  ["+ 90 j", "2 150", 12],
+  ["Non échu", "17 333 €", 100],
+  ["1-30 j", "9 450 €", 55],
+  ["31-60 j", "6 090 €", 35],
+  ["61-90 j", "4 270 €", 25],
+  ["+ 90 j", "2 150 €", 12],
 ];
 
 function Tresorerie() {
@@ -207,7 +207,7 @@ function Tresorerie() {
         <div className={`${CARTE} flex items-end gap-2 p-3 md:gap-4`}>
           {COLONNES_AGE.map(([tranche, montant, niveau], k) => (
             <div key={tranche} className="flex min-w-0 flex-1 flex-col items-center gap-1">
-              <span className={`text-[10px] tabular-nums ${ENCRE}`}>{montant} €</span>
+              <span className={`text-[10px] tabular-nums ${ENCRE}`}>{montant}</span>
               <span className="flex h-24 w-full items-end md:h-32" aria-hidden="true">
                 <span
                   className={`block w-full rounded-t-md ${k === 0 ? "bg-black/15" : "bg-[var(--omega-bleu)]"}`}

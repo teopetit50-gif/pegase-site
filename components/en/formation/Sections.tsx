@@ -357,7 +357,7 @@ export function Raisons() {
                     <td>
                       <span className="fo-part">
                         <i style={{ "--part": `${l.part}%` } as CSSProperties} />
-                        {`${l.part} %`}
+                        {`${l.part}%`}
                       </span>
                     </td>
                     <td>{l.cumul}</td>

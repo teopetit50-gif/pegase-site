@@ -33,7 +33,7 @@ export default function Carrousel({ sansTitre = false }: { sansTitre?: boolean }
       <article className="grp-carte" aria-live="polite">
         <Image src="/icones/omega-onglet.png" width={120} height={45} alt="Omega" />
         <p className="grp-etiquette">{CARROUSEL.etiquette}</p>
-        <blockquote>«&#8239;{c.citation}&#8239;»</blockquote>
+        <blockquote>“{c.citation}”</blockquote>
         <p>
           {c.role}
           <br />

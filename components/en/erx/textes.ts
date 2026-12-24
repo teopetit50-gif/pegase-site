@@ -152,7 +152,7 @@ export const ENONCE_0 = {
 
 /* ── 2. énoncé 1 ───────────────────────────────────────────────────── */
 export const ENONCE_1 = {
-  titre: "The software first. The agents on top.",
+  titre: "The software first.\nThe agents on top.",
   paragraphes: [
     "Omega handles your sales, purchasing, stock, banking, accounting and documents.",
     "Agents read this data all day and do the recurring work.",
@@ -182,7 +182,7 @@ const LOGICIEL = {
 } as const;
 
 export const SCHEMA: { titre: string; nom: string; vues: VueSchema[] } = {
-  titre: "The work changes hands.",
+  titre: "The work\nchanges hands.",
   nom: "Your business software, with an ERP then with an ERX",
   vues: [
     {
@@ -213,7 +213,7 @@ export const SCHEMA: { titre: string; nom: string; vues: VueSchema[] } = {
         etiquette: "The agents",
         lignes: [
           { qui: "The agents", verbe: "prepare", quoi: "each task" },
-          { qui: "You", verbe: "validez", quoi: "what goes out" },
+          { qui: "You", verbe: "approve", quoi: "what goes out" },
         ],
       },
       feuilles: [
@@ -267,7 +267,7 @@ export const SURVOL = {
       dessus: null as Ecran | null,
     },
     {
-      texte: "Documents file themselves",
+      texte: "Documents get filed",
       bas: E(
         "survol-documents",
         1800,
@@ -413,7 +413,7 @@ export const ENONCE_2 = {
   renvoi: {
     avant: "",
     lien: { texte: "Keep your software or replace it", href: CHEMINS },
-    apres: " : we discuss it on the call.",
+    apres: ": we discuss it on the call.",
   },
   boutons: [{ texte: "Book a call", href: AUDIT }],
 };

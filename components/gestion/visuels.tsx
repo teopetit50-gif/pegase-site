@@ -275,9 +275,9 @@ export function TableauDeBord() {
               {/* 209 px dès xl : l'écran entier fait alors 737 px de haut, comme la capture de la
                   référence dans le même cadre (1 180 × 736 à 1440) */}
               <div className="relative my-2 h-28 md:h-36 xl:h-[13.0625rem]">
-                {[150, 100, 50, 0].map((v, k) => (
+                {["150 k€", "100 k€", "50 k€", "0"].map((v, k) => (
                   <div key={v} className="absolute inset-x-0 flex h-0 items-center gap-2" style={{ top: `${(k * 100) / 3}%` }}>
-                    <span className={`w-9 shrink-0 text-right text-[9px] tabular-nums ${SOURD}`}>{v ? `${v} k€` : "0"}</span>
+                    <span className={`w-9 shrink-0 text-right text-[9px] tabular-nums ${SOURD}`}>{v}</span>
                     <span className="h-px flex-1 bg-black/[0.06]" />
                   </div>
                 ))}
@@ -552,12 +552,12 @@ export function EcranArticle() {
 /* ══════════ 01 · banque : le rapprochement d'un relevé ══════════ */
 
 const RELEVE: [string, string, string, string, boolean][] = [
-  ["VIR BERTIN ET CIE", "+ 1 240,00", "F-2048", "Rapprochée", false],
-  ["VIR ROUX CONSEIL", "+ 3 860,40", "F-2049", "Rapprochée", false],
-  ["PRLV STE ELECTRA", "− 1 032,48", "Facture 8841", "Rapprochée", false],
-  ["VIR LEMAIRE SAS", "+ 684,00", "F-2044", "Proposée", true],
-  ["CB CARBURANT", "− 86,40", "Note de frais", "Proposée", true],
-  ["PRLV LOYER DEPOT", "− 2 300,00", "Aucune pièce", "À justifier", false],
+  ["VIR BERTIN ET CIE", "+ 1 240,00 €", "F-2048", "Rapprochée", false],
+  ["VIR ROUX CONSEIL", "+ 3 860,40 €", "F-2049", "Rapprochée", false],
+  ["PRLV STE ELECTRA", "− 1 032,48 €", "Facture 8841", "Rapprochée", false],
+  ["VIR LEMAIRE SAS", "+ 684,00 €", "F-2044", "Proposée", true],
+  ["CB CARBURANT", "− 86,40 €", "Note de frais", "Proposée", true],
+  ["PRLV LOYER DEPOT", "− 2 300,00 €", "Aucune pièce", "À justifier", false],
 ];
 
 export function EcranRapprochement() {
@@ -575,7 +575,7 @@ export function EcranRapprochement() {
           <div key={ligne} className={`grid grid-cols-[minmax(0,1.25fr)_minmax(0,0.9fr)_4.25rem] gap-2 ${RANGEE} ${FILET}`}>
             <span className="flex min-w-0 flex-col">
               <span className={`truncate text-[10px] ${ENCRE}`}>{ligne}</span>
-              <span className={`whitespace-nowrap text-[10px] tabular-nums ${SOURD}`}>{montant} €</span>
+              <span className={`whitespace-nowrap text-[10px] tabular-nums ${SOURD}`}>{montant}</span>
             </span>
             <span className="flex min-w-0 items-center gap-1">
               <Link2 className={`hidden h-3 w-3 shrink-0 sm:block ${SOURD}`} strokeWidth={1.8} />
@@ -823,7 +823,10 @@ const NUIT: [LucideIcon, string, string, [number, number][]][] = [
   [FileText, "Factures fournisseurs", "12 factures lues", [[56, 19]]],
   [UserRoundCheck, "Clients inactifs", "8 messages rédigés", [[78, 13]]],
 ];
+// en:retirer-debut
 const HEURES = ["22 h", "0 h", "2 h", "4 h", "6 h"];
+// en:retirer-fin
+// en:ajouter const HEURES = ["10 pm", "12 am", "2 am", "4 am", "6 am"];
 
 export function EcranNuit() {
   return (

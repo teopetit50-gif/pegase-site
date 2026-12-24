@@ -1,6 +1,7 @@
 /* GÉNÉRÉ par outils/en/traduire.mjs depuis components/produits/accueil/Cloture.tsx — ne pas éditer :
    changer la page française ou outils/en/fr-en.json, puis relancer. */
 import { Bouton, Etiquette } from "@/components/produits/accueil/Bouton";
+import DeuxPhrases from "@/components/charte/DeuxPhrases";
 import { CLOTURE } from "@/lib/en/produits/accueil";
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -35,7 +36,7 @@ export function Cloture() {
         <div className="max-w-3xl text-center flex-col items-center flex mx-auto px-4">
           <Etiquette centre>{CLOTURE.etiquette}</Etiquette>
           <h2 className="mt-4 text-3xl max-sm:text-[28px] max-sm:leading-[32px] sm:text-4xl lg:text-5xl xl:text-6xl font-medium text-neutral-900 xl:leading-none mb-11 max-sm:mb-8">
-            {CLOTURE.titre}
+            <DeuxPhrases texte={CLOTURE.titre} />
           </h2>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Bouton href={CLOTURE.principal.href}>{CLOTURE.principal.libelle}</Bouton>

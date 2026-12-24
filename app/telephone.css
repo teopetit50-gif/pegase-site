@@ -80,6 +80,14 @@
   .ch-appel h2.ch-titre, .cta-band h2 { font-size: 28px !important; line-height: 1.12 !important; }
   h2[class*="whitespace-nowrap"]:not(.v2 *) { white-space: normal !important; }
 
+  /* un titre à deux tons tient sa phrase grise dans son propre bloc : Chrome
+     n'équilibre pas les lignes d'un titre qui contient un retour forcé, et la
+     phrase finissait sur un mot seul (« Chaque action est / tracée. ») */
+  :is(h1, h2, h3) > br:has(+ span) { display: none; }
+  :is(h1, h2, h3) > br + span { display: block; text-wrap: balance; }
+  /* les mêmes titres écrits sans retour : « Every module you / need. The same data. » */
+  .lg-titre > .lg-gris, .p-gestion .ge-h2 > span, .tf-parcours .ch-titre > span { display: block !important; text-wrap: balance; }
+
   /* ── 4. Les boutons ───────────────────────────────────────────────────
      « Réserver un appel » a le dessin du bouton blanc de la charte (Teo,
      25/11 : « le bouton gris, mets-le comme le blanc, partout »), et il
@@ -213,12 +221,24 @@
   .sx .ft-chip { display: inline-flex !important; align-items: center; justify-content: center; height: 40px !important; }
   .sx .ft-section, .sx .sec-section { padding-bottom: 40px; }
 
-  /* la marque : les sociétés en ligne, l'écran du téléphone juste dessous */
+  /* les deux boutons d'une carte d'accord (« Voir les 2 cas », « Valider les
+     relances ») tiennent chacun sur une ligne, sans leur pictogramme */
+  .platform-section .platform-actions { gap: 8px !important; }
+  .platform-section .platform-actions button { white-space: nowrap; justify-content: center; padding-inline: 8px !important; }
+  .platform-section .platform-actions button svg { display: none; }
+
+  /* la marque : les quatre sociétés sur une ligne, l'écran du téléphone juste
+     dessous. Seule la société choisie montre son nom : « Alpes Distribution »
+     se coupait au bord de la carte. Les autres gardent leur lettre à l'écran
+     et leur nom pour les lecteurs d'écran. */
   .sx .wl-card.is-kit { padding: 24px 24px 32px !important; }
   .sx .wl-card.is-kit .ft-copy { padding-inline: 0 !important; }
-  .sx .wl-kit-brands { flex-direction: row !important; overflow-x: auto; scrollbar-width: none; gap: 6px !important; }
-  .sx .wl-kit-brands::-webkit-scrollbar { display: none; }
-  .sx .wl-kit-brand { flex: 0 0 auto !important; width: auto !important; }
+  .sx .wl-kit-brands { flex-direction: row !important; overflow: visible; gap: 4px !important; }
+  .sx .wl-kit-brand { position: relative; flex: 0 0 auto !important; width: auto !important; min-height: 44px; padding: 7px 4px !important; gap: 8px !important; }
+  .sx .wl-kit-brand[aria-pressed="true"] { flex: 1 1 0 !important; min-width: 0; padding-inline: 7px !important; }
+  .sx .wl-kit-brand[aria-pressed="true"] :is(strong, small) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sx .wl-kit-brand[aria-pressed="false"] > span:nth-child(2) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .sx .wl-kit-brand > svg { display: none; }
   .sx .wl-kit { width: 100%; min-width: 0; }
   .sx .wl-card.is-kit .ft-stage { padding: 20px 16px 0 !important; overflow: hidden; }
   .sx .wl-card.is-kit .wl-preview { height: 330px; align-items: flex-start !important; overflow: hidden; }
@@ -319,8 +339,10 @@
   .lg-btn { height: 46px !important; padding-inline: 20px !important; border-color: rgb(0 0 0 / 0.1) !important; border-radius: 10px !important; }
   .lg h3.lg-nom { font-size: 24px !important; }
   .lg-phrase { font-size: 26px !important; }
-  .lg-fenetre--heros { width: calc(100% - 48px) !important; height: auto !important; aspect-ratio: 344 / 616 !important; margin-left: 0 !important; border-radius: 14px !important; }
+  .lg-fenetre--heros { width: calc(100% - 48px) !important; height: auto !important; aspect-ratio: 344 / 656 !important; margin-left: 0 !important; border-radius: 14px !important; }
   .lg-fenetre--heros img { inset: 0 auto auto 0 !important; width: 100% !important; height: auto !important; }
+  /* la troisième vue, plus courte, finit sur un fond gris : la fenêtre le prolonge */
+  .lg-fenetre--heros:has(picture:nth-child(3) > img[data-ouverte]) { background: rgb(247 247 245); }
   .lg-module-scene { height: auto !important; }
   .lg-module-scene .lg-fenetre { width: calc(100% - 30px) !important; height: auto !important; aspect-ratio: 344 / var(--coupe, 391); margin-inline: auto !important; border-radius: 10px 10px 0 0 !important; }
   .lg-module-scene .lg-fenetre img { width: 100% !important; margin: 0 !important; }

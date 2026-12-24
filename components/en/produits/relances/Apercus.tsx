@@ -153,8 +153,8 @@ function Relances() {
 
 /* ── écran 3 : Envois, le journal de ce qui est parti ── */
 const ENVOIS: [string, string, string, string, string][] = [
-  ["08 h 02", "Lemaire SAS", "Reminder · invoice F-2031", "Email", "Sent"],
-  ["08 h 02", "Garnier Services", "Reminder · invoice F-2041", "Email", "Read"],
+  ["08:02", "Lemaire SAS", "Reminder · invoice F-2031", "Email", "Sent"],
+  ["08:02", "Garnier Services", "Reminder · invoice F-2041", "Email", "Read"],
   ["Yesterday, 5:40 pm", "Sté Alpha", "Reminder · invoice F-2027", "Email", "Replied"],
   ["Yesterday, 5:40 pm", "Transports Morel", "Formal notice · F-1988", "Letter", "Sent"],
   ["Monday, 9:15 am", "Durand SARL", "Reminder · invoice F-2019", "Email", "Read"],
@@ -189,11 +189,11 @@ function Envois() {
 
 /* ── écran 4 : Trésorerie, la balance âgée ── */
 const COLONNES_AGE: [string, string, number][] = [
-  ["Not yet due", "17 333", 100],
-  ["1-30 j", "9 450", 55],
-  ["31-60 j", "6 090", 35],
-  ["61-90 j", "4 270", 25],
-  ["+ 90 d", "2 150", 12],
+  ["Not yet due", "€17,333", 100],
+  ["1-30 d", "€9,450", 55],
+  ["31-60 d", "€6,090", 35],
+  ["61-90 d", "€4,270", 25],
+  ["+ 90 d", "€2,150", 12],
 ];
 
 function Tresorerie() {
@@ -207,7 +207,7 @@ function Tresorerie() {
         <div className={`${CARTE} flex items-end gap-2 p-3 md:gap-4`}>
           {COLONNES_AGE.map(([tranche, montant, niveau], k) => (
             <div key={tranche} className="flex min-w-0 flex-1 flex-col items-center gap-1">
-              <span className={`text-[10px] tabular-nums ${ENCRE}`}>{montant} €</span>
+              <span className={`text-[10px] tabular-nums ${ENCRE}`}>{montant}</span>
               <span className="flex h-24 w-full items-end md:h-32" aria-hidden="true">
                 <span
                   className={`block w-full rounded-t-md ${k === 0 ? "bg-black/15" : "bg-[var(--omega-bleu)]"}`}

@@ -50,8 +50,8 @@ export function Francais() {
               }`}
             >
               {FRANCAIS.faits.map((f, i) => (
-                <Apparition key={f.cle} delai={80 * i} className="bg-white p-6 sm:p-8">
-                  <span className="font-mono text-[11px] uppercase text-neutral-400">{f.cle}</span>
+                <Apparition key={f.etiquette} delai={80 * i} className="bg-white p-6 sm:p-8">
+                  <span className="font-mono text-[11px] uppercase text-neutral-400">{f.etiquette}</span>
                   <h3 className="mt-3 text-xl max-sm:text-[17px] font-medium -tracking-[0.2px] text-neutral-900">
                     {f.titre}
                   </h3>

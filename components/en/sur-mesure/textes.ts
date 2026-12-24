@@ -74,7 +74,7 @@ export const ECRANS: Ecran[] = [
     equipe: "Management", location: "Your business software", sujet: "Topic no. 9", reponse: "Gets built",
     lastInteraction: "this morning, 7:30 am", glyphe: `${G}/tableau.svg`, fil: "Yesterday's sales",
     summary: "Yesterday's sales are in the dashboard at 7:30 am, grouped by product family. No one copies the spreadsheet before the meeting anymore.",
-    upcoming: { title: "Next delivery", dateLine: "Tue, Dec 9, 7:30 am", day: "MAR", date: "09" },
+    upcoming: { title: "Next delivery", dateLine: "Tue, Dec 9, 7:30 am", day: "TUE", date: "09" },
     reglage: { step: 3, label: "Columns by family", total: 9 },
     activities: [
       { type: "recit", actor: "Management", action: "described", target: "their morning dashboard", time: "Appointment", glyphe: `${G}/direction.svg` },
@@ -87,12 +87,12 @@ export const ECRANS: Ecran[] = [
     equipe: "Sales", location: "Your business software", sujet: "Topic no. 11", reponse: "Gets added",
     lastInteraction: "2 h ago", glyphe: `${G}/relance.svg`, fil: "6 unanswered quotes",
     summary: "Six quotes have gone unanswered for seven days. Each follow-up is written with your usual wording.",
-    upcoming: { title: "Follow-ups to approve", dateLine: "Mon, Dec 8, 9:00 am", day: "LUN", date: "08" },
+    upcoming: { title: "Follow-ups to approve", dateLine: "Mon, Dec 8, 9:00 am", day: "MON", date: "08" },
     reglage: { step: 2, label: "Delay set to seven days", total: 9 },
     activities: [
       { type: "recit", actor: "Sales", action: "asked for", target: "quote follow-ups", time: "Appointment", glyphe: `${G}/commerce.svg` },
       { type: "reponse", actor: "Omega", action: "added", target: "the follow-up", time: "Proposal", glyphe: "" },
-      { type: "validation", actor: "Sales", action: "valide", target: "each message", time: "In service", glyphe: `${G}/commerce.svg`, success: true },
+      { type: "validation", actor: "Sales", action: "approves", target: "each message", time: "In service", glyphe: `${G}/commerce.svg`, success: true },
     ],
   },
   {
@@ -100,7 +100,7 @@ export const ECRANS: Ecran[] = [
     equipe: "Warehouse", location: "Your business software", sujet: "Topic no. 10", reponse: "Gets set up",
     lastInteraction: "1 h ago", glyphe: `${G}/stock.svg`, fil: "4 items below threshold",
     summary: "Four items dropped below their threshold overnight. The list reaches the warehouse before opening, with the remaining quantity of each.",
-    upcoming: { title: "Next check", dateLine: "Tue, Dec 9, 6:00 am", day: "MAR", date: "09" },
+    upcoming: { title: "Next check", dateLine: "Tue, Dec 9, 6:00 am", day: "TUE", date: "09" },
     reglage: { step: 5, label: "Threshold reviewed per item", total: 9 },
     activities: [
       { type: "recit", actor: "Warehouse", action: "reported", target: "stockouts spotted too late", time: "Appointment", glyphe: `${G}/magasin.svg` },
@@ -113,7 +113,7 @@ export const ECRANS: Ecran[] = [
     equipe: "Administration", location: "Your inbox", sujet: "Topic no. 12", reponse: "Gets added",
     lastInteraction: "20 min ago", glyphe: `${G}/documents.svg`, fil: "14 documents filed today",
     summary: "Every document received is renamed according to your rule and filed in its customer's folder. When the folder isn't certain, the document stays aside until you file it.",
-    upcoming: { title: "Documents to check", dateLine: "Mon, Dec 8, 5:00 pm", day: "LUN", date: "08" },
+    upcoming: { title: "Documents to check", dateLine: "Mon, Dec 8, 5:00 pm", day: "MON", date: "08" },
     reglage: { step: 1, label: "Folder names", total: 9 },
     activities: [
       { type: "recit", actor: "Administration", action: "showed", target: "their naming rule", time: "Appointment", glyphe: `${G}/administratif.svg` },

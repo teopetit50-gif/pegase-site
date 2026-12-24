@@ -61,7 +61,9 @@ export function Citations() {
       <div className="max-w-4xl mx-auto text-center ">
         <div key={i} className="aa-fade-in" aria-live="polite">
           <blockquote className="text-2xl md:text-4xl lg:text-5xl font-normal text-white leading-[1.2] tracking-tight mb-12 md:mb-16">
-             “{c.texte}” </blockquote>
+            
+            “{c.texte}”
+          </blockquote>
           <div className="flex items-center justify-center mb-6">
             <Image src="/logo-pegase-blanc.png" alt="" width={32} height={32} className="w-8 h-8 opacity-90" />
           </div>

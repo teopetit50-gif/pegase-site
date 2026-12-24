@@ -483,19 +483,19 @@ export const FRANCAIS = {
   titre: "Conçu et suivi en France.",
   faits: [
     {
-      cle: "Éditeur",
+      etiquette: "Éditeur",
       titre: "Une entreprise française",
       texte:
         "Établie en France, sous droit français.",
     },
     {
-      cle: "Suivi",
+      etiquette: "Suivi",
       titre: "Suivi chaque mois",
       texte:
         "Nous suivons l'agent chaque mois, sur vos cas réels.",
     },
     {
-      cle: "Langue",
+      etiquette: "Langue",
       titre: "Écrit et parlé en français",
       texte:
         "Les réponses reprennent le vocabulaire de votre entreprise. Notre équipe vous répond en français.",

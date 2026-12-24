@@ -240,7 +240,7 @@ function Carte({
       >
         <Image
           src={capture(m)}
-          alt={`Template preview ${m.nom}\u00a0: ${m.style}`}
+          alt={`Template preview ${m.nom}: ${m.style}`}
           fill
           sizes="(max-width: 767px) 200px, (max-width: 1023px) 320px, 400px"
           priority={priority}

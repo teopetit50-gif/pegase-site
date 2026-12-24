@@ -449,7 +449,7 @@ export default function SxFiche() {
                                   {"Deposit"}
                                 </dt>
                                 <dd>
-                                  {"30 %"}
+                                  {"30%"}
                                 </dd>
                               </div>
                               <div>
@@ -532,7 +532,7 @@ export default function SxFiche() {
                                 </span>
                               </span>
                               <strong>
-                                {"76 %"}
+                                {"76%"}
                               </strong>
                             </div>
                           </section>
@@ -570,10 +570,10 @@ export default function SxFiche() {
                           <div role={"slider"} tabIndex={0} aria-label={"Collected to date, by category"} aria-orientation={"horizontal"} aria-valuemin={1} aria-valuemax={10} aria-valuenow={1} aria-valuetext={"Services, Nov 3–6 · 32 h: €1,006.08"} data-slot={"pay-breakdown-chart-meter"} className={"relative shrink-0 cursor-pointer touch-pan-y rounded-md outline-none focus-visible:ring-2 focus-visible:ring-primary-blue-500/40"} style={{ "height": "124px" } as CSSProperties}>
                             <SxBarres
                               categories={[
-                                { cle: "normal-hours", etiquette: "Services", part: "75 %", couleur: "purple", montants: [1006.08, 1257.6] },
-                                { cle: "overtime", etiquette: "Supplies", part: "10 %", couleur: "blue", montants: [188.64, 125.76] },
-                                { cle: "benefits", etiquette: "Travel", part: "9 %", couleur: "orange", montants: [150, 64.29, 51.42] },
-                                { cle: "employer-contributions", etiquette: "Options", part: "6 %", couleur: "green", montants: [128.57, 22.64, 24.5] },
+                                { cle: "normal-hours", etiquette: "Services", part: "75%", couleur: "purple", montants: [1006.08, 1257.6] },
+                                { cle: "overtime", etiquette: "Supplies", part: "10%", couleur: "blue", montants: [188.64, 125.76] },
+                                { cle: "benefits", etiquette: "Travel", part: "9%", couleur: "orange", montants: [150, 64.29, 51.42] },
+                                { cle: "employer-contributions", etiquette: "Options", part: "6%", couleur: "green", montants: [128.57, 22.64, 24.5] },
                               ]}
                             />
                           </div>

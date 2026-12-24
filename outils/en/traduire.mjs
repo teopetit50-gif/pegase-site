@@ -49,10 +49,26 @@ for (const t of JSON.parse(fs.readFileSync(path.join(DOSSIER, "identiques.json")
 /** Un montant seul, écrit à la française : « 3 019,50 € » → « €3,019.50 »,
     « 2,6 k€ » → « €2.6k », « −1 021,40 € » → « −€1,021.40 ». */
 function montantEn(t) {
-  const m = /^([−-]?)(\d[\d ]*)(?:,(\d+))? ?(k€|€)$/.exec(t);
+  const m = /^([+−-]?) ?(\d[\d ]*)(?:,(\d+))? ?(k€|€)$/.exec(t);
   if (!m) return null;
   const entier = m[2].replace(/ /g, "").replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   return `${m[1]}€${entier}${m[3] ? "." + m[3] : ""}${m[4] === "k€" ? "k" : ""}`;
+}
+/** 23/12/2026 — les morceaux sans aucune lettre, que le dictionnaire ne voit
+    pas : « Omega ? » gardait son espace, « 62,00 » sa virgule, « … » ses
+    chevrons. Rend le morceau à l'anglaise, ou null si rien ne change.
+    « 1 284 » → « 1,284 » (un seul groupe : un SIREN garde ses espaces). */
+function typographieEn(brut) {
+  const nu = (brut ?? "").replace(/&(nbsp|#160|#8239|#x202f);/gi, "\u00a0");
+  if (!nu.trim() || /[A-Za-zÀ-ÿ]/.test(nu) || traduction(norm(nu)) !== undefined) return null;
+  const t = nu
+    .replace(/^\s+(?=[:;?!](\s|$))/, "")
+    .replace(/«\s*/g, "“")
+    .replace(/\s*»/g, "”")
+    .replace(/(\d|^)\s+%/g, "$1%")
+    .replace(/^([+−-]?) ?(\d{1,3}(?:\s\d{3})*),(\d{2})$/, (_m, signe, entier, cents) => `${signe}${entier.replace(/\s/g, ",")}.${cents}`)
+    .replace(/^(\d{1,3})\s(\d{3})$/, (m, a, b) => (b.endsWith("00") && a.endsWith("00") ? m : `${a},${b}`));
+  return t === nu ? null : t;
 }
 const traduction = (k) => (DICO[k] !== undefined ? DICO[k] : montantEn(k) ?? undefined);
 /* fichiers dont les textes ne servent pas aux pages traduites (données
@@ -88,7 +104,7 @@ function lienEn(valeur, autoriserRacine) {
 }
 
 /* ── normalisation : les espaces de mise en page ne comptent pas ───────── */
-const norm = (s) => s.replace(/\s+/g, " ").trim();
+const norm = (s) => s.replace(/\u2060/g, "").replace(/\s+/g, " ").trim(); // ni le « mot joint » qui soude « au-dessus »
 
 /* ── ce qui n'est pas du texte ─────────────────────────────────────────── */
 const ATTRS_NON_TEXTE = new Set([
@@ -241,7 +257,10 @@ function analyser(f) {
     }
     if (ts.isJsxText(n)) {
       const t = n.getFullText(sf);
-      if (norm(t) && (/[A-Za-zÀ-ÿ]/.test(t) || /\d.*€/.test(t))) textes.push({ debut: n.getStart(sf), fin: n.getEnd(), brut: n.text, genre: "jsx" });
+      /* un texte qui commence par « : » ou « ? » perd l'espace qui le précède : on reprend depuis le début du nœud */
+      const debut = /^[^\S\n]+([:;?!%](\s|$)|»)/.test(n.text) ? n.getFullStart() : n.getStart(sf);
+      if (norm(t) && (/[A-Za-zÀ-ÿ]/.test(t) || /\d.*€/.test(t))) textes.push({ debut, fin: n.getEnd(), brut: n.text, genre: "jsx" });
+      else if (typographieEn(n.text) !== null) textes.push({ debut, fin: n.getEnd(), brut: debut === n.getFullStart() ? n.text : n.text.trimStart(), genre: "jsx" });
     }
     if (ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n)) {
       const attr = attrDe(n);
@@ -254,7 +273,10 @@ function analyser(f) {
       }
       const exclu = (attr && ATTRS_NON_TEXTE.has(attr)) || (prop && PROPS_NON_TEXTE.has(prop)) || comparaison(n) || dansAppelExclu(n)
         || (n.parent && ts.isPropertyAssignment(n.parent) && n.parent.name === n);
-      if (!exclu && ressembleTexte(v)) textes.push({ debut: n.getStart(sf), fin: n.getEnd(), brut: v, genre: "chaine", quote: src[n.getStart(sf)] });
+      const appel = n.parent && ts.isCallExpression(n.parent) && ts.isPropertyAccessExpression(n.parent.expression) ? n.parent.expression.name.text : "";
+      if (v === "fr-FR" && /^toLocale/.test(appel)) textes.push({ debut: n.getStart(sf), fin: n.getEnd(), brut: v, genre: "chaine", quote: src[n.getStart(sf)], en: "en-US" });
+      else if (!exclu && typographieEn(v) !== null) textes.push({ debut: n.getStart(sf), fin: n.getEnd(), brut: v, genre: "chaine", quote: src[n.getStart(sf)] });
+      else if (!exclu && ressembleTexte(v)) textes.push({ debut: n.getStart(sf), fin: n.getEnd(), brut: v, genre: "chaine", quote: src[n.getStart(sf)] });
       else if ((!exclu || (logique(n) && !structurel(n))) && traduction(norm(v)) !== undefined && traduction(norm(v)) !== v) textes.push({ debut: n.getStart(sf), fin: n.getEnd(), brut: v, genre: "chaine", quote: src[n.getStart(sf)] });
     }
     if (ts.isTemplateExpression(n)) {
@@ -274,7 +296,8 @@ function analyser(f) {
       const morceaux = [n.head, ...n.templateSpans.map((s) => s.literal)];
       for (const m of morceaux) {
         const v = m.text;
-        if (ressembleTexte(v) && !dansAppelExclu(n) && !(attrDe(n) && ATTRS_NON_TEXTE.has(attrDe(n)))) {
+        const connu = traduction(norm(v)) !== undefined && traduction(norm(v)) !== norm(v);
+        if ((ressembleTexte(v) || (norm(v) && connu) || typographieEn(v) !== null) && !dansAppelExclu(n) && !(attrDe(n) && ATTRS_NON_TEXTE.has(attrDe(n)))) {
           // le morceau brut entre ` ou } et ${ ou `
           const debut = m.getStart(sf) + 1;
           const fin = m.getEnd() - (ts.isTemplateTail(m) ? 1 : 2);
@@ -302,6 +325,7 @@ function parcourir(f, pile = new Set()) {
   let copie = false;
   for (const t of a.textes) {
     const k = norm(t.brut);
+    if (t.en || typographieEn(t.brut) !== null) { copie = true; continue; }
     const en = traduction(k);
     if (en === undefined) {
       if (!manquants.has(k)) manquants.set(k, new Set());
@@ -325,17 +349,20 @@ for (const p of PAGES) {
 /* ── écrire les copies ─────────────────────────────────────────────────── */
 const echapper = (s, q) => {
   if (q === "`") return s.replace(/\\/g, "\\\\").replace(/`/g, "\\`").replace(/\$\{/g, "\\${");
-  return s.replace(/\\/g, "\\\\").replace(new RegExp(q, "g"), "\\" + q).replace(/\n/g, "\\n");
+  return s.replace(/\\/g, "\\\\").replace(new RegExp(q, "g"), "\\" + q).replace(/\n/g, "\\n").replace(/\u2060/g, "\\u2060");
 };
 const echapperJsx = (s) => s.replace(/[{}<>]/g, (c) => `{"${c}"}`).replace(/'/g, "&apos;").replace(/"/g, "&quot;");
 
 function traduireBrut(brut) {
+  const typo = typographieEn(brut);
+  if (typo !== null) return typo;
   const k = norm(brut);
   const en = traduction(k);
   if (en === undefined || en === k) return null;
   // garder les espaces de tête et de queue (ils comptent dans « Votre prix se fixe pendant un »)
-  const tete = /^\s*/.exec(brut)[0].replace(/\n\s*/g, " ");
-  const queue = /\s*$/.exec(brut)[0].replace(/\n\s*/g, " ");
+  // sauf devant « : » et « ? », et au bord des guillemets : l'anglais n'en met pas
+  const tete = /^\s+([:;?!](\s|$)|»)/.test(brut) ? "" : /^\s*/.exec(brut)[0].replace(/\n\s*/g, " ");
+  const queue = /«\s*$/.test(brut) ? "" : /\s*$/.exec(brut)[0].replace(/\n\s*/g, " ");
   return tete + en + queue;
 }
 
@@ -367,7 +394,7 @@ function ecrire(f) {
   }
   for (const t of a.textes) {
     if (pris.has(t.debut)) continue;
-    const en = traduireBrut(t.brut);
+    const en = t.en ?? traduireBrut(t.brut);
     if (en === null) continue;
     let txt;
     if (t.genre === "jsx") txt = echapperJsx(en);

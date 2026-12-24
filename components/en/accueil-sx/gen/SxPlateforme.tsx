@@ -1813,7 +1813,7 @@ export default function SxPlateforme() {
                                 <div data-slot={"budget-flow-chart-bar"} data-bar={"0"} className={"absolute w-15 overflow-hidden rounded-lg shadow-[0_0_0_1px_var(--bar-ring)] left-2.5 pointer-events-auto bg-primary-blue-200 [--bar-ring:var(--primary-blue-200)]"} style={{ "top": "0", "height": "157.193px", "opacity": "1" } as CSSProperties}>
                                   <span data-slot={"budget-flow-chart-badge"} className={"typo-label-03-medium absolute top-2 left-1 w-[52px] rounded bg-surface-loud/24 py-0.5 text-center text-fg-white transition-opacity duration-200 opacity-100"}>
                                     <span data-count={"0.47"} data-kind={"share"}>
-                                      {"47 %"}
+                                      {"47%"}
                                     </span>
                                   </span>
                                   <span aria-hidden={"true"} className={"pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_2px_1.8px_rgb(255_255_255/0.24),inset_0_-1px_1.8px_rgb(0_0_0/0.16)]"} />
@@ -1823,7 +1823,7 @@ export default function SxPlateforme() {
                                 <div data-slot={"budget-flow-chart-bar"} data-bar={"1"} className={"absolute w-15 overflow-hidden rounded-lg shadow-[0_0_0_1px_var(--bar-ring)] left-2.5 pointer-events-auto bg-primary-orange-200 [--bar-ring:var(--primary-orange-300)]"} style={{ "top": "161.193px", "height": "123.86px", "opacity": "1" } as CSSProperties}>
                                   <span data-slot={"budget-flow-chart-badge"} className={"typo-label-03-medium absolute top-2 left-1 w-[52px] rounded bg-surface-loud/24 py-0.5 text-center text-fg-white transition-opacity duration-200 opacity-100"}>
                                     <span data-count={"0.36"} data-kind={"share"}>
-                                      {"36 %"}
+                                      {"36%"}
                                     </span>
                                   </span>
                                   <span aria-hidden={"true"} className={"pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_2px_1.8px_rgb(255_255_255/0.24),inset_0_-1px_1.8px_rgb(0_0_0/0.16)]"} />
@@ -1833,7 +1833,7 @@ export default function SxPlateforme() {
                                 <div data-slot={"budget-flow-chart-bar"} data-bar={"2"} className={"absolute w-15 overflow-hidden rounded-lg shadow-[0_0_0_1px_var(--bar-ring)] left-2.5 pointer-events-auto bg-primary-purple-500 [--bar-ring:var(--primary-purple-500)]"} style={{ "top": "289.053px", "height": "62.947px", "opacity": "1" } as CSSProperties}>
                                   <span data-slot={"budget-flow-chart-badge"} className={"typo-label-03-medium absolute top-2 left-1 w-[52px] rounded bg-surface-loud/24 py-0.5 text-center text-fg-white transition-opacity duration-200 opacity-100"}>
                                     <span data-count={"0.17"} data-kind={"share"}>
-                                      {"17 %"}
+                                      {"17%"}
                                     </span>
                                   </span>
                                   <span aria-hidden={"true"} className={"pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_2px_1.8px_rgb(255_255_255/0.24),inset_0_-1px_1.8px_rgb(0_0_0/0.16)]"} />
@@ -1921,27 +1921,27 @@ export default function SxPlateforme() {
                               </div>
                               <span aria-hidden={"true"} data-slot={"budget-flow-chart-to-label"} data-flow-to={"0"} className={"pointer-events-none absolute right-2.5 transition-opacity duration-300 opacity-100"} style={{ "top": "10px" } as CSSProperties}>
                                 <span data-count={"1"} data-kind={"share"} className={"typo-label-03-medium hug-w block whitespace-nowrap text-fg-normal"}>
-                                  {"100 %"}
+                                  {"100%"}
                                 </span>
                               </span>
                               <span aria-hidden={"true"} data-slot={"budget-flow-chart-to-label"} data-flow-to={"1"} className={"pointer-events-none absolute right-2.5 transition-opacity duration-300 opacity-100"} style={{ "top": "52.316px" } as CSSProperties}>
                                 <span data-count={"0.67"} data-kind={"share"} className={"typo-label-03-medium hug-w block whitespace-nowrap text-fg-normal"}>
-                                  {"67 %"}
+                                  {"67%"}
                                 </span>
                               </span>
                               <span aria-hidden={"true"} data-slot={"budget-flow-chart-to-label"} data-flow-to={"2"} className={"pointer-events-none absolute right-2.5 transition-opacity duration-300 opacity-100"} style={{ "top": "89.895px" } as CSSProperties}>
                                 <span data-count={"0.33"} data-kind={"share"} className={"typo-label-03-medium hug-w block whitespace-nowrap text-fg-normal"}>
-                                  {"33 %"}
+                                  {"33%"}
                                 </span>
                               </span>
                               <span aria-hidden={"true"} data-slot={"budget-flow-chart-to-label"} data-flow-to={"3"} className={"pointer-events-none absolute right-2.5 transition-opacity duration-300 opacity-100"} style={{ "top": "122.211px" } as CSSProperties}>
                                 <span data-count={"0.67"} data-kind={"share"} className={"typo-label-03-medium hug-w block whitespace-nowrap text-fg-normal"}>
-                                  {"67 %"}
+                                  {"67%"}
                                 </span>
                               </span>
                               <span aria-hidden={"true"} data-slot={"budget-flow-chart-to-label"} data-flow-to={"4"} className={"pointer-events-none absolute right-2.5 transition-opacity duration-300 opacity-100"} style={{ "top": "283.404px" } as CSSProperties}>
                                 <span data-count={"0.33"} data-kind={"share"} className={"typo-label-03-medium hug-w block whitespace-nowrap text-fg-normal"}>
-                                  {"33 %"}
+                                  {"33%"}
                                 </span>
                               </span>
                               <div aria-hidden={"true"} data-slot={"budget-flow-chart-tooltip"} className={"pointer-events-none absolute flex flex-col items-start gap-2 overflow-hidden rounded-2xl bg-surface-loud p-3 whitespace-nowrap transition-opacity duration-200 shadow-[0_4px_3.6px_rgb(0_0_0/0.25),0_0_0_1px_#121212,0_2px_3.6px_rgb(0_0_0/0.06),0_4px_14.4px_rgb(0_0_0/0.08)] opacity-100"} style={{ "left": "124px", "top": "19px" } as CSSProperties}>
@@ -1962,7 +1962,7 @@ export default function SxPlateforme() {
                                   </span>
                                   <span className={"typo-label-03-medium hug-w whitespace-nowrap text-fg-white"}>
                                     <span data-count={"1"} data-kind={"reductions"} className={"hug-w"}>
-                                      {"−100 %"}
+                                      {"−100%"}
                                     </span>
                                   </span>
                                 </span>
@@ -1993,7 +1993,7 @@ export default function SxPlateforme() {
                                   </span>
                                   <span className={"typo-label-03-medium hug-w whitespace-nowrap text-fg-white"}>
                                     <span data-count={"0.67"} data-kind={"additions"} className={"hug-w"}>
-                                      {"+67 %"}
+                                      {"+67%"}
                                     </span>
                                   </span>
                                 </span>
@@ -2016,7 +2016,7 @@ export default function SxPlateforme() {
                                     {"Of source"}
                                   </span>
                                   <span className={"typo-label-03-medium hug-w whitespace-nowrap text-fg-white"}>
-                                    {"−100 %"}
+                                    {"−100%"}
                                   </span>
                                 </span>
                                 <span className={"flex items-center gap-1.5 py-0.5"}>
@@ -2043,7 +2043,7 @@ export default function SxPlateforme() {
                                     {"Of category"}
                                   </span>
                                   <span className={"typo-label-03-medium hug-w whitespace-nowrap text-fg-white"}>
-                                    {"+67 %"}
+                                    {"+67%"}
                                   </span>
                                 </span>
                               </span>
@@ -2053,7 +2053,7 @@ export default function SxPlateforme() {
                                 <div data-slot={"budget-flow-chart-bar"} data-bar={"3"} className={"absolute w-15 overflow-hidden rounded-lg shadow-[0_0_0_1px_var(--bar-ring)] left-0.5 pointer-events-auto bg-primary-yellow-500 [--bar-ring:var(--primary-yellow-500)]"} style={{ "top": "0", "height": "38.316px", "opacity": "1" } as CSSProperties}>
                                   <span data-slot={"budget-flow-chart-badge"} className={"typo-label-03-medium absolute top-2 left-1 w-[52px] rounded bg-surface-loud/24 py-0.5 text-center text-fg-white transition-opacity duration-200 opacity-100"}>
                                     <span data-count={"0.11"} data-kind={"share"}>
-                                      {"11 %"}
+                                      {"11%"}
                                     </span>
                                   </span>
                                   <span aria-hidden={"true"} className={"pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_2px_1.8px_rgb(255_255_255/0.24),inset_0_-1px_1.8px_rgb(0_0_0/0.16)]"} />
@@ -2063,7 +2063,7 @@ export default function SxPlateforme() {
                                 <div data-slot={"budget-flow-chart-bar"} data-bar={"4"} className={"absolute w-15 overflow-hidden rounded-lg shadow-[0_0_0_1px_var(--bar-ring)] left-0.5 pointer-events-auto bg-primary-orange-500 [--bar-ring:var(--primary-orange-500)]"} style={{ "top": "42.316px", "height": "65.895px", "opacity": "1" } as CSSProperties}>
                                   <span data-slot={"budget-flow-chart-badge"} className={"typo-label-03-medium absolute top-2 left-1 w-[52px] rounded bg-surface-loud/24 py-0.5 text-center text-fg-white transition-opacity duration-200 opacity-100"}>
                                     <span data-count={"0.19"} data-kind={"share"}>
-                                      {"19 %"}
+                                      {"19%"}
                                     </span>
                                   </span>
                                   <span aria-hidden={"true"} className={"pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_2px_1.8px_rgb(255_255_255/0.24),inset_0_-1px_1.8px_rgb(0_0_0/0.16)]"} />
@@ -2073,7 +2073,7 @@ export default function SxPlateforme() {
                                 <div data-slot={"budget-flow-chart-bar"} data-bar={"5"} className={"absolute w-15 overflow-hidden rounded-lg shadow-[0_0_0_1px_var(--bar-ring)] left-0.5 pointer-events-auto bg-primary-blue-500 [--bar-ring:var(--primary-blue-500)]"} style={{ "top": "112.211px", "height": "239.789px", "opacity": "1" } as CSSProperties}>
                                   <span data-slot={"budget-flow-chart-badge"} className={"typo-label-03-medium absolute top-2 left-1 w-[52px] rounded bg-surface-loud/24 py-0.5 text-center text-fg-white transition-opacity duration-200 opacity-100"}>
                                     <span data-count={"0.7"} data-kind={"share"}>
-                                      {"70 %"}
+                                      {"70%"}
                                     </span>
                                   </span>
                                   <span aria-hidden={"true"} className={"pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_2px_1.8px_rgb(255_255_255/0.24),inset_0_-1px_1.8px_rgb(0_0_0/0.16)]"} />

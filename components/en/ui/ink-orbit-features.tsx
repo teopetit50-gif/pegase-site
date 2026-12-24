@@ -579,7 +579,7 @@ function InsightsCard({ copy, uid, reduced }: { copy: InkFeatures["insights"]; u
           onPointerMove={onMove}
           onPointerLeave={() => setHover(-1)}
           role="img"
-          aria-label={copy.title + " : courbe d'exemple"}
+          aria-label={copy.title + ": sample chart"}
         >
           <defs>
             <linearGradient id={fill} x1="0" y1="0" x2="0" y2="1">

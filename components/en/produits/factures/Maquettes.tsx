@@ -300,7 +300,7 @@ export function PanneauTableau() {
               serrés les uns contre les autres. On les met en ligne sous sm. */}
           <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4 lg:mb-5">
             {[
-              { l: "Documents processed", v: "1 284" },
+              { l: "Documents processed", v: "1,284" },
               { l: "Waiting for you", v: "12" },
               { l: "Duplicates discarded", v: "37" },
             ].map((s) => (

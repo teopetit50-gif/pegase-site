@@ -167,7 +167,7 @@ export const POURQUOI = {
 };
 
 export const PAROLE = {
-  phrase: "The number missing at month-end is an unanswered quote or an invoice nobody followed up.",
+  phrase: "The number missing at month end is an unanswered quote or an invoice nobody followed up.",
   titre: "The problem the agents solve",
   texte: "Requests come in faster than they get handled. Follow-ups depend on a single person.",
   lien: "See what they take over",

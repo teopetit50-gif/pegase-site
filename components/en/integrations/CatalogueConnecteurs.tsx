@@ -149,8 +149,8 @@ export default function CatalogueConnecteurs({
       <div className="it-resultats">
         <p className="it-compte" aria-live="polite">
           {q
-            ? `${nb} result${nb > 1 ? "s" : ""} for “ ${requete.trim()} »`
-            : `${nb} connecteur${nb > 1 ? "s" : ""}`}
+            ? `${nb} result${nb > 1 ? "s" : ""} for “${requete.trim()}”`
+            : `${nb} connector${nb > 1 ? "s" : ""}`}
         </p>
 
         <div className="it-liste-cadre">
@@ -182,7 +182,7 @@ export default function CatalogueConnecteurs({
         {nb === 0 && (
           <div className="it-vide">
             <p className="it-vide-titre">
-               No tool in the catalog matches “ {requete.trim()} ».
+               No tool in the catalog matches “{requete.trim()}”.
             </p>
             <p className="it-vide-texte">
                If your tool gives access to its data, we connect it on a custom basis. We confirm it during the call, before any commitment. </p>

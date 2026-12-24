@@ -156,7 +156,7 @@ export const ECRIT = {
     { sujet: "Notre équipe", engagement: "Seules les personnes qui installent ou assistent accèdent à vos données. Elles sont tenues à la confidentialité.", ancre: "confidentialite" },
     { sujet: "Nos sous-traitants", engagement: "Aucun n'est ajouté ni remplacé sans votre accord écrit. Leur liste vous est donnée sur demande.", ancre: "sous-traitants-ulterieurs" },
     { sujet: "Votre contrôle", engagement: "Vous pouvez faire réaliser un audit une fois par an, par vous-même ou par un auditeur indépendant.", ancre: "documentation-et-audits" },
-    { sujet: "En cas d'incident", engagement: "Vous êtes prévenu par e-mail dans les 24 heures qui suivent sa découverte, et nous vous aidons dans les démarches.", ancre: "violations-de-donnees" },
+    { sujet: "En cas d'incident", engagement: "Vous êtes prévenu par e-mail dans les 24\u00a0heures qui suivent sa découverte, et nous vous aidons dans les démarches.", ancre: "violations-de-donnees" },
     { sujet: "La fin du contrat", engagement: "Vous repartez avec un export complet, sans frais. La base est effacée trente jours après.", ancre: "fin-du-traitement" },
   ],
   lire: "Lire la clause",

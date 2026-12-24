@@ -36,17 +36,16 @@ function Carte({ titre, texte, children }: { titre: string; texte: string; child
 
 export default function Outils() {
   const [c1, c2, c3] = OUTILS.cartes;
-  const [mots1, mots2] = OUTILS.titre.split(" restent ");
   return (
     <section id="outils" data-monde="clair" className={SECTION} aria-labelledby="outils-titre">
       <Conteneur>
         <header className="mb-10 flex flex-col gap-4 sm:mb-12 md:mb-16">
           <Amorce>{AMORCES.outils}</Amorce>
           <Titre id="outils-titre">
-            {mots1}
+            {OUTILS.titreL1}
             {" "}
             <br className="br-titre" />
-            restent {mots2}
+            {OUTILS.titreL2}
           </Titre>
         </header>
         <div className="grid grid-cols-1 gap-10 sm:gap-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-12">

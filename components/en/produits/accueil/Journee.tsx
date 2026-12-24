@@ -28,7 +28,7 @@ function Carte({ heure, canal, texte, issue, dehors, transfert }: Demande) {
              outside opening hours </span>
         )}
       </div>
-      <p className="mt-3 text-[15px] leading-snug text-neutral-900">« {texte} »</p>
+      <p className="mt-3 text-[15px] leading-snug text-neutral-900">“{texte}”</p>
       <figcaption
         className={`mt-3 text-[13px] ${transfert ? "font-medium text-neutral-900" : "text-neutral-500"}`}
       >
