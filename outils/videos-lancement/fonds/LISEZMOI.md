@@ -13,4 +13,4 @@
 | 9 | `9-soir-doux` | ciel du soir, flouté |
 | 10 | `10-prairie-floue` | prairie de la vidéo d'accueil, floutée |
 
-`nettoie.py`, `nettoie2.py` : retirent le texte de la vidéo d'accueil. `lisse.py` : ciels sans blocs. `blanc.py` : titres en blanc dans le code de chaque film (à lancer sur une copie des dix branches). `rend.mjs`, `monte-video.py` : rendu et compression. Les chemins sont ceux du dossier de travail de la session qui a fait les films : à adapter.
+`nettoie.py`, `nettoie2.py` : retirent le texte de la vidéo d'accueil. `lisse.py` : ciels sans blocs. `blanc.py` : titres en blanc dans le code de chaque film (à lancer sur une copie des dix branches). `rend.mjs`, `monte-video.py` : rendu et compression. `trous-fonds.py` : tout ce qui était dessiné dans le film sur fond blanc l'est encore dans le nouveau, image par image. Les chemins sont ceux du dossier de travail de la session qui a fait les films : à adapter.
