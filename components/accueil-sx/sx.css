@@ -1604,17 +1604,10 @@ html:has(.sx)::-webkit-scrollbar-thumb:hover{background:#5c5c5c}
 .sx .wl-slip-net{background:#f4f4f5;color:#121212}
 .sx .wl-chip.is-brand{background:#f1f1ef;color:#404040}
 
-/* 9. LES ÉCRANS D'EXEMPLE, EN VERSION TÉLÉPHONE (25/11, Teo : « les
-      tableaux de l'accueil sont trop gros, trop zoomés », puis, devant la
-      miniature : « fais une version plus petite pour mobile mais plus
-      lisible »). La référence garde au téléphone l'écran de l'ordinateur,
-      empilé : 712 à 2 027 px de haut par écran, des tableaux coupés à une
-      colonne. Sous 768 px, chaque écran garde son code et ne montre que
-      l'essentiel, en texte de 12 px ou plus : le titre sans les outils, deux
-      colonnes par tableau (client ou facture, et statut), l'agenda en
-      pastilles, la trésorerie sans légende, la fiche client sans ses blocs
-      secondaires. Rien n'est dessiné à part : ce sont les mêmes écrans. */
-
+/* 9. LES ÉCRANS D'EXEMPLE AU TÉLÉPHONE : ceux de l'ordinateur, entiers et
+      réduits d'un bloc (Teo, 24/12 : « que tout soit la même chose, juste en
+      plus réduit et pas modifié »). Remplace la version courte du 25/11. La
+      règle vaut pour tout le site : app/telephone.css, « 9. ». */
 
 /* 10. LE BOUTON DU MOT GÉANT (25/11, Teo, capture du pied : « ça aussi
        c'est mal fait »). Devenu un lien nu (variante « link »), il se
