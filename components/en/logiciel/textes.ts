@@ -79,7 +79,7 @@ export const MODULES = {
       nom: "Sales",
       fort: "From quote to payment.",
       texte: "An approved sale updates stock and accounting.",
-      lien: { libelle: "See follow-ups", href: "/en/offres/relances-impayes" },
+      lien: { libelle: "See follow-ups", href: "/en/agents-ia#relances" },
       alt: "Example of the Sales module: quotes, their amount and status, from draft to invoice.",
     },
     {
@@ -87,7 +87,7 @@ export const MODULES = {
       nom: "Purchasing",
       fort: "From order to invoice.",
       texte: "A delivery received updates stock, and the invoice is matched to its order.",
-      lien: { libelle: "See invoices", href: "/en/offres/factures-fournisseurs" },
+      lien: { libelle: "See invoices", href: "/en/agents-ia#factures" },
       alt: "Example of the Purchasing module: supplier orders, their date and status, from suggestion to matched invoice.",
     },
     {
@@ -132,10 +132,10 @@ export const MODULES = {
     },
   ] as Module[],
   agents: [
-    { nom: "Follow-ups", texte: "Unanswered quotes and overdue invoices", href: "/en/offres/relances-impayes" },
-    { nom: "Inactive customers", texte: "Getting back in touch with past customers", href: "/en/offres/nouvelles-affaires" },
-    { nom: "Customer requests", texte: "A reply to every request, at any hour", href: "/en/offres/demandes-clients" },
-    { nom: "Supplier invoices", texte: "Every invoice read, checked and forwarded", href: "/en/offres/factures-fournisseurs" },
+    { nom: "Follow-ups", texte: "Unanswered quotes and overdue invoices", href: "/en/agents-ia#relances" },
+    { nom: "Inactive customers", texte: "Getting back in touch with past customers", href: "/en/agents-ia#clients-inactifs" },
+    { nom: "Customer requests", texte: "A reply to every request, at any hour", href: "/en/agents-ia#demandes" },
+    { nom: "Supplier invoices", texte: "Every invoice read, checked and forwarded", href: "/en/agents-ia#factures" },
   ],
   surMesure: {
     titre: "Missing a module?",

@@ -340,7 +340,7 @@ export const POSTS: Post[] = [
         ],
       },
       {
-        p: "La [relance des factures](/offres/relances-impayes) est le meilleur exemple. Un chatbot ne relance personne, parce qu'il attend qu'on lui parle. Un agent regarde chaque matin les factures échues, vérifie que le règlement n'est pas arrivé et prépare un message pour chaque client. Vous lisez, vous corrigez si besoin et vous envoyez.",
+        p: "La [relance des factures](/agents-ia#relances) est le meilleur exemple. Un chatbot ne relance personne, parce qu'il attend qu'on lui parle. Un agent regarde chaque matin les factures échues, vérifie que le règlement n'est pas arrivé et prépare un message pour chaque client. Vous lisez, vous corrigez si besoin et vous envoyez.",
       },
       {
         h: "Cinq questions à poser avant de choisir",

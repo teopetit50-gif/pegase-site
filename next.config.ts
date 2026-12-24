@@ -166,6 +166,20 @@ const nextConfig: NextConfig = {
       /* même jour, « Oui, ferme-les » : la démo de tableau de bord d'un groupe
          (octobre, écran Varelo), que plus aucune page ne propose. */
       { source: "/espace3/:page*", destination: "/metiers", permanent: false },
+      /* 24/12/2026 — « Retirer ces pages » : les quatre pages d'agents étaient
+         les pages d'accueil des anciens SaaS (CASHD, FILED, FRONTD, RELOAD),
+         rapatriées le 11/09. /agents-ia présente les quatre agents : chaque
+         ancienne adresse mène à sa ligne. Le code reste dans app/offres/ et
+         components/produits/. Pour rouvrir une page : retirer sa ligne ici, la
+         remettre dans app/sitemap.ts, lib/langues.ts et outils/en/pages.json. */
+      { source: "/offres/relances-impayes", destination: "/agents-ia#relances", permanent: true },
+      { source: "/en/offres/relances-impayes", destination: "/en/agents-ia#relances", permanent: true },
+      { source: "/offres/factures-fournisseurs", destination: "/agents-ia#factures", permanent: true },
+      { source: "/en/offres/factures-fournisseurs", destination: "/en/agents-ia#factures", permanent: true },
+      { source: "/offres/demandes-clients", destination: "/agents-ia#demandes", permanent: true },
+      { source: "/en/offres/demandes-clients", destination: "/en/agents-ia#demandes", permanent: true },
+      { source: "/offres/nouvelles-affaires", destination: "/agents-ia#clients-inactifs", permanent: true },
+      { source: "/en/offres/nouvelles-affaires", destination: "/en/agents-ia#clients-inactifs", permanent: true },
       /* 30/07 : /articles devient /blog (reproduction de la référence
          blog.ocoya.com, liste + articles). Slugs inchangés. */
       /* 01/08 : /offres/moteurs n'a jamais existé mais circulait — 404 sèche. */
@@ -181,13 +195,13 @@ const nextConfig: NextConfig = {
          Les vieilles URL /moteurs/payd et /solutions/payd restent servies :
          elles tombent d'abord sur /offres/payd, qui rebondit ici. Deux sauts,
          mais aucune adresse morte depuis juillet. */
-      { source: "/offres/payd", destination: "/offres/relances-impayes", permanent: true },
-      { source: "/offres/answr", destination: "/offres/demandes-clients", permanent: true },
+      { source: "/offres/payd", destination: "/agents-ia#relances", permanent: true },
+      { source: "/offres/answr", destination: "/agents-ia#demandes", permanent: true },
       /* 27/09/2026 — OFFLOAD n'est plus l'ancien moteur de FILED : c'est le
-         nouveau nom de RELOAD. Son adresse mène donc à sa page, et REPUT
-         (le nouveau nom de FRONTD) prend la sienne. */
-      { source: "/offres/offload", destination: "/offres/nouvelles-affaires", permanent: true },
-      { source: "/offres/reput", destination: "/offres/demandes-clients", permanent: true },
+         nouveau nom de RELOAD. Son adresse mène donc à sa ligne, et REPUT
+         (le nouveau nom de FRONTD) à la sienne. */
+      { source: "/offres/offload", destination: "/agents-ia#clients-inactifs", permanent: true },
+      { source: "/offres/reput", destination: "/agents-ia#demandes", permanent: true },
       /* 27/09/2026 — PULSE et VAULT ne sont plus des paquets depuis le 15/09 :
          leurs deux fiches restaient joignables à la main, les derniers
          endroits du site où ces noms s'écrivaient encore. Elles retombent
@@ -195,8 +209,8 @@ const nextConfig: NextConfig = {
       { source: "/offres/brief", destination: "/offres", permanent: true },
       { source: "/offres/point-du-matin", destination: "/offres", permanent: true },
       { source: "/offres/securite", destination: "/offres", permanent: true },
-      { source: "/offres/revive", destination: "/offres/nouvelles-affaires", permanent: true },
-      { source: "/offres/publiq", destination: "/offres/nouvelles-affaires", permanent: true },
+      { source: "/offres/revive", destination: "/agents-ia#clients-inactifs", permanent: true },
+      { source: "/offres/publiq", destination: "/agents-ia#clients-inactifs", permanent: true },
       { source: "/offres/postd", destination: "/offres", permanent: true },
       { source: "/offres/reach", destination: "/offres", permanent: true },
       { source: "/offres/hired", destination: "/offres", permanent: true },

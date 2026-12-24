@@ -46,22 +46,22 @@ export default function PiedSite() {
                       </Link>
                     </li>
                     <li>
-                      <Link href={"/offres/relances-impayes"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
+                      <Link href={"/agents-ia#relances"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
                         {"Relances"}
                       </Link>
                     </li>
                     <li>
-                      <Link href={"/offres/demandes-clients"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
+                      <Link href={"/agents-ia#demandes"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
                         {"Demandes clients"}
                       </Link>
                     </li>
                     <li>
-                      <Link href={"/offres/nouvelles-affaires"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
+                      <Link href={"/agents-ia#clients-inactifs"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
                         {"Clients inactifs"}
                       </Link>
                     </li>
                     <li>
-                      <Link href={"/offres/factures-fournisseurs"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
+                      <Link href={"/agents-ia#factures"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
                         {"Factures fournisseurs"}
                       </Link>
                     </li>

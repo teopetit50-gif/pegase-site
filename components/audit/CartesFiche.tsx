@@ -134,7 +134,7 @@ export function CarteRemede({ remede }: { remede: Remede }) {
    qui se remplit d'encre sur `.resa a:hover` — rien à redéfinir ici. */
 export function CarteMoteur({ moteur }: { moteur: MoteurReco }) {
   return (
-    <Link href={`/offres/${moteur.slug}`} className="fic-moteur-lien">
+    <Link href={moteur.href} className="fic-moteur-lien">
       <article data-reveal className="fic-carte fic-carte--moteur">
         <div className="fic-moteur-tete">
           <span className="fic-moteur-code">{nomPaquet(moteur.system)}</span>
