@@ -1,3 +1,4 @@
+import { Decor } from "../../kit/Decor";
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { Clair, Depart } from "../extrait/base";
@@ -16,6 +17,6 @@ export const IMAGES = F.fin;
     La minuscule rotation cale les lettres, comme dans `Plan` : sans lui, un texte posé saute d'une fraction de pixel dès qu'un curseur entre. */
 const Scene: React.FC<{ children: React.ReactNode }> = ({ children }) => <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, transformOrigin: "640px 360px", transform: `scale(${ECH}) rotate(-0.04deg)` }}>{children}</div>;
 /** Un seul plan, du premier au dernier instant : chaque objet devient le suivant, rien n'est coupé. */
-export const Erx: React.FC = () => <Clair.Provider value={true}><Depart.Provider value={-RETARD}><AbsoluteFill style={{ background: "#fff" }}><PlanI de={0} a={F.fin + 1}>
+export const Erx: React.FC = () => <Clair.Provider value={true}><Depart.Provider value={-RETARD}><AbsoluteFill><Decor /><PlanI de={0} a={F.fin + 1}>
   <Scene><Nuits /><Matin /><Signature /><Tournant /><Adresse /><Texte /><Suivi /><Main /></Scene>
 </PlanI></AbsoluteFill></Depart.Provider></Clair.Provider>;

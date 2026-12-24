@@ -1,0 +1,66 @@
+diff --git a/outils/videos-lancement/kit/src/kit/Decor.tsx b/outils/videos-lancement/kit/src/kit/Decor.tsx
+new file mode 100644
+index 0000000..649d35b
+--- /dev/null
++++ b/outils/videos-lancement/kit/src/kit/Decor.tsx
+@@ -0,0 +1,4 @@
++import React from "react";
++import { AbsoluteFill, getInputProps } from "remotion";
++/** Le fond du film. Avec `{"nu":true}`, le film sort sur transparent et le fond se pose après, à l'assemblage. */
++export const Decor: React.FC = () => (getInputProps() as { nu?: boolean }).nu ? null : <AbsoluteFill style={{ background: "#eef3f8" }} />;
+diff --git a/outils/videos-lancement/kit/src/videos/attend/Attend.tsx b/outils/videos-lancement/kit/src/videos/attend/Attend.tsx
+index 8cecd24..06b2fc9 100644
+--- a/outils/videos-lancement/kit/src/videos/attend/Attend.tsx
++++ b/outils/videos-lancement/kit/src/videos/attend/Attend.tsx
+@@ -1,3 +1,4 @@
++import { Decor } from "../../kit/Decor";
+ import React from "react";
+ import { AbsoluteFill } from "remotion";
+ import { Clair, Curseur, Depart, Loin } from "../extrait/base";
+@@ -29,6 +30,6 @@ const Clique: React.FC = () => { const t = useT(); if (t < F.appel + 32 || t > F
+ const Fin: React.FC = () => { const t = useT(), n = t - F.appel; return <><Horloge i={(t) => (t < F.appel ? 1396 + Math.min(t - F.logo, 93.9) : 1490 + (n < 36 ? n : t < FERME ? 36 : 36 + t - FERME))}><Promesse lignes={[[["Vous", 1416.6], ["gardez", 1422]], [["la", 1429], ["main.", 1433]]]} /><Appel presse={clic(t, CLIQUE)} /></Horloge><Clique /></>; };
+ /** La phrase et l'objet, d'un seul bloc, au milieu de l'image. */
+ const Bloc: React.FC<{ children: React.ReactNode }> = ({ children }) => <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, transform: `translateY(${hauteur(useI())}px)` }}>{children}</div>;
+-export const Attend: React.FC = () => <Clair.Provider value={true}><Loin.Provider value={RECUL}><Depart.Provider value={-RETARD}><AbsoluteFill style={{ background: "#fff" }}>
++export const Attend: React.FC = () => <Clair.Provider value={true}><Loin.Provider value={RECUL}><Depart.Provider value={-RETARD}><AbsoluteFill><Decor />
+   <PlanI de={0} a={F.logo}><Bloc><Bouton /><Suite /><Debut /><LeGuide /><CurseurAdam /><Phrases /></Bloc></PlanI><Fin />
+ </AbsoluteFill></Depart.Provider></Loin.Provider></Clair.Provider>;
+diff --git a/outils/videos-lancement/kit/src/videos/attend/bouton.tsx b/outils/videos-lancement/kit/src/videos/attend/bouton.tsx
+index f4f2f13..7d53236 100644
+--- a/outils/videos-lancement/kit/src/videos/attend/bouton.tsx
++++ b/outils/videos-lancement/kit/src/videos/attend/bouton.tsx
+@@ -32,7 +32,7 @@ export const Bouton: React.FC = () => {
+   const rang = Math.floor((t - LIGNE1) / PAS) + 1, lu = rang >= 1 && rang <= 5 && c <= 0 ? rang : 0;
+   const etat = COCHES.filter((x) => t >= x).length, ext = arrive(t, RANGE + 22, 10), presse = clic(t, CLIC);
+   const dans = (base: Camera) => ({ position: "absolute" as const, left: 0, top: 0, width: L, height: HAUT, transformOrigin: "0 0", transform: `translate(${(v.x - base.x) / base.s}px,${(v.y - base.y) / base.s}px) scale(${v.s / base.s})` });
+-  return <><SousPhrase fond="#fff" o={1 - borne((t - F.compta + 1) / 3.5)}>
++  return <><SousPhrase o={1 - borne((t - F.compta + 1) / 3.5)}>
+     {fenetre > 0 && <div style={{ opacity: fenetre }}><Pose v={VUE}><Feuille l={L} h={HAUT} /><div style={{ position: "absolute", left: 0, top: 0, width: L, height: HAUT, clipPath: "inset(0 round 11.5px)" }}><div style={dans(VUE)}>{d > 0 ? <Vue nom={"facture-" + (etat + 1)} style={{ clipPath: "none" }} /> : <><Vue nom="attend-2b" o={borne((t - RANGE - 13.5) / 3)} style={{ clipPath: "none" }} />{t > RANGE + 22 && <Vue nom="attend-extrait" o={borne((t - RANGE - 21) / 1.5)} style={{ clipPath: "none", transform: `translateY(${(1 - ext) * 260}px)` }} />}</>}</div></div></Pose></div>}
+     {extrait > 0 && <div style={{ opacity: extrait }}><Pose v={LIT}><div style={{ position: "absolute", left: X.x, top: X.y }}><Feuille l={X.l} h={X.h} r={12} /></div><div style={{ position: "absolute", left: 0, top: 0, width: L, height: HAUT, clipPath: `inset(${X.y}px ${L - X.x - X.l}px ${HAUT - X.y - X.h}px ${X.x}px round 12px)` }}><div style={dans(LIT)}><Vue nom={lu ? "attend-ligne-" + lu : "attend-extrait"} style={{ clipPath: "none" }} /></div></div></Pose>
+       <div style={{ position: "absolute", left: FAC.x, top: FAC.y, transform: `translateY(${(1 - b + c) * 150}px)` }}><Facture lu={[0, 1, 2, 3].map((k) => leve(t, LIGNE1 + PAS * k, 5))} /></div></div>}
+diff --git a/outils/videos-lancement/kit/src/videos/attend/debut.tsx b/outils/videos-lancement/kit/src/videos/attend/debut.tsx
+index d47533c..4d9b004 100644
+--- a/outils/videos-lancement/kit/src/videos/attend/debut.tsx
++++ b/outils/videos-lancement/kit/src/videos/attend/debut.tsx
+@@ -39,7 +39,7 @@ export const Debut: React.FC = () => {
+   const range = (de: number, cx: number, cy: number, [x, y]: [number, number]) => { const g = main(t, [[0, 0, 0, 0], [de, de + 12, 1, 1]]).x, s = Math.pow(0.034, g), w = (s - 1) / (0.034 - 1); return { transformOrigin: `${cx}px ${cy}px`, transform: `translate(${(x - cx) * w}px,${(y - cy) * w}px) scale(${s})`, opacity: 1 - borne((g - 0.93) / 0.07) }; };
+   const bas = vient(t, -5), bas2 = vient(t, -1);
+   return <>
+-    {t < A2 && <SousPhrase fond="#fff"><div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, transform: `translateY(${bas2 - defile}px)` }}><Extrait />
++    {t < A2 && <SousPhrase><div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, transform: `translateY(${bas2 - defile}px)` }}><Extrait />
+       {t > D2 && BONS.map(([a, b, c], k) => <div key={a} style={{ position: "absolute", left: BON.x, top: BON.y + DEPART + PASN * k, width: BON.l, height: H_CARTE }}><Feuille l={BON.l} h={H_CARTE} fond={CREME} ombre={0.5} /><EnTete n={a} qui={b} quoi={c} /></div>)}</div></SousPhrase>}
+     {t > D2 && <div style={{ position: "absolute", inset: 0, ...range(RANGE + 2, BON.x + BON.l / 2, 430, CASE("attend-c2")) }}>
+       {t < OUVRE + 12 && <div style={{ position: "absolute", left: BON.x, top: BON.y + COURSE + PASN, width: BON.l, height: H_CARTE, opacity: 1 - borne((ouvre - 0.15) / 0.4), transform: `translateY(${-defile + ouvre * (BON.h - H_CARTE)}px)` }}><Feuille l={BON.l} h={H_CARTE} fond={CREME} ombre={0.5} /><EnTete n="BC-0419" qui="Net Service" quoi="Entretien" /></div>}
+diff --git a/outils/videos-lancement/kit/src/videos/extrait/base.tsx b/outils/videos-lancement/kit/src/videos/extrait/base.tsx
+index 4da3f6a..c952eb6 100644
+--- a/outils/videos-lancement/kit/src/videos/extrait/base.tsx
++++ b/outils/videos-lancement/kit/src/videos/extrait/base.tsx
+@@ -29,7 +29,7 @@ export const useClair = () => React.useContext(Clair);
+ /** Recul de tout un film (REGLES § 0, « Pas trop près ») : 0.78 = chaque plan rétréci autour du centre de l'image, sans être coupé. 1 : rien ne change. */
+ export const Loin = createContext(1);
+ export const Plan: React.FC<{ de: number; a: number; fond?: string; children: React.ReactNode }> = ({ de, a, fond: f = "#fff", children }) => {
+-  const n = useN(), z = useContext(Loin), clair = useClair(), fond = clair && f === "#000" ? "#fff" : f; if (n < de || n >= a) return null;
++  const n = useN(), z = useContext(Loin), clair = useClair(), fond = clair && (f === "#000" || f === "#fff") ? undefined : f; if (n < de || n >= a) return null;
+   return <AbsoluteFill style={{ background: fond, overflow: "hidden" }}><div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, transform: `${z === 1 ? "" : `translate(${960 * (1 - z)}px,${540 * (1 - z)}px) `}scale(${1.5 * z}) ${CALE}`, transformOrigin: "0 0", fontFamily: GEIST, color: ENCRE, textRendering: "geometricPrecision" }}>{children}</div></AbsoluteFill>;
+ };
+ 
