@@ -5,11 +5,13 @@ import PageShell from "@/components/PageShell";
 import Cadre from "@/components/charte/Cadre";
 import "@/components/charte/pages/blog.css";
 import {
-  BlogCover,
   BlogCta,
   IconeCalendrier,
+  tempsLecture,
 } from "@/components/blog/BlogKit";
 import CartesArticles from "@/components/blog/CartesArticles";
+import CorpsArticle from "@/components/blog/CorpsArticle";
+import Couverture from "@/components/blog/Couverture";
 import { ANCIENNES_ADRESSES, POSTS } from "@/lib/content";
 import { fr } from "@/lib/typo";
 import { SITE_URL } from "@/lib/site";
@@ -17,21 +19,11 @@ import { metaPage } from "@/lib/seo";
 import DonneesStructurees from "@/components/seo/DonneesStructurees";
 
 /* ══════════════════════════════════════════════════════════════════════
-   /blog/[slug] — page article (30/07/2026)
-
-   Reprise à l'identique des pages article de la référence
-   (blog.ocoya.com/blog/…), demandée par Teo : date + pastille catégorie
-   sur la première ligne, H1 48 Jakarta 700, cover composée 760 arrondie
-   30, rail de partage en cercles gris à gauche du corps, rich text
-   16/1.8 muted avec intertitres 38, rangée « à lire ensuite » puis CTA.
-   Le contenu (textes, photos) reste celui de Omega — même règle que
-   /offres et /blog.
-
-   Le rail de partage de la référence pointe vers ses profils sociaux ;
-   Omega n'en a pas — les trois cercles partagent donc L'ARTICLE
-   (sharer Facebook / intent X / partage LinkedIn), même dessin, geste
-   utile. Sous 1280 px le rail disparaît, comme chez la référence dont
-   la colonne absorbe le gabarit mobile.
+   /blog/[slug] : la page d'un article (30/07/2026). Date et catégorie, le
+   titre, qui écrit et le temps de lecture, le dessin de l'article, le
+   corps avec les liens de partage à sa gauche, puis trois articles à lire.
+   Les liens de partage envoient L'ARTICLE, Omega n'a pas de profil à y
+   montrer. Aucune photo depuis le 23/12/2026 (Couverture.tsx).
    ══════════════════════════════════════════════════════════════════════ */
 
 export function generateStaticParams() {
@@ -95,7 +87,7 @@ export default async function ArticlePage({
   const url = `${SITE_URL}/blog/${post.slug}`;
   // en:retirer-fin
   // en:ajouter const url = `${SITE_URL}/en/blog/${post.slug}`;
-  const autres = POSTS.filter((p) => p.slug !== post.slug);
+  const autres = POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
 
   return (
     <PageShell>
@@ -134,7 +126,9 @@ export default async function ArticlePage({
                 {fr(post.title)}
               </h1>
               {/* 23/12/2026 — qui écrit : Google et les IA le demandent */}
-              <p className="mt-5 text-[16px] text-[#6f726b]">{post.author}</p>
+              <p className="mt-5 text-[16px] text-[#6f726b]">
+                {post.author}, {tempsLecture(post)} min de lecture
+              </p>
             </div>
           </div>
 
@@ -175,18 +169,11 @@ export default async function ArticlePage({
               </div>
 
               <div data-reveal className="b-cover">
-                <BlogCover post={post} sizes="(max-width: 800px) 92vw, 760px" priority />
+                <Couverture dessin={post.dessin} />
               </div>
 
               {/* corps — la typo vit dans .b-rte (globals.css) */}
-              <div className="b-rte mt-12 sm:mt-14">
-                {post.body.map((b, idx) => (
-                  <div key={idx}>
-                    {b.h && <h2>{fr(b.h)}</h2>}
-                    <p>{fr(b.p)}</p>
-                  </div>
-                ))}
-              </div>
+              <CorpsArticle body={post.body} />
             </div>
           </div>
 

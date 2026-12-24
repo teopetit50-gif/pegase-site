@@ -1,0 +1,179 @@
+/* Les couvertures dessinées du blog (Couverture.tsx). La taille du texte
+   suit la largeur du cadre (cqw) : le même dessin sert à 330 px dans la
+   grille et à 760 px en tête d'article. Préfixe `cv-`. */
+.charte .cv {
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  padding: 5%;
+  overflow: hidden;
+  border: 1px solid #e8e8e6;
+  border-radius: 12px;
+  background: #f7f7f5;
+  color: #202322;
+  text-align: left;
+}
+.charte .cv > * {
+  width: min(100%, 33em);
+  font-family: var(--font-google-sans), Arial, sans-serif;
+  font-size: max(clamp(12px, 4.2cqw, 17px), 3cqw);
+  line-height: 1.4;
+  letter-spacing: normal;
+}
+/* en tête d'article : un cadre plus large que haut, et son propre arrondi */
+.charte .b-cover:has(> .cv) { border-radius: 12px; }
+@media (min-width: 640px) {
+  .charte .b-cover > .cv { aspect-ratio: 16 / 9; }
+}
+.charte .cv p,
+.charte .cv dl,
+.charte .cv ol { margin: 0; padding: 0; list-style: none; }
+.charte .cv b { font-weight: 500; }
+.charte .cv span,
+.charte .cv dt { color: #6f726b; }
+
+/* la feuille blanche, commune à la plupart des dessins */
+.charte .cv-feuille {
+  border: 1px solid #e4e4e1;
+  border-radius: 0.75em;
+  background: #fff;
+  overflow: hidden;
+}
+.charte .cv-tete {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.95em 1.15em !important;
+}
+.charte .cv-feuille dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.68em 1.15em;
+  border-top: 1px solid #ecece9;
+}
+.charte .cv-feuille dd { text-align: right; }
+.charte .cv-feuille dl > [data-vif] { background: var(--omega-bleu-voile); }
+.charte .cv-feuille dl > [data-vif] dt { color: #202322; }
+.charte .cv-pied {
+  padding: 0.75em 1.15em !important;
+  border-top: 1px solid #ecece9;
+  color: #6f726b;
+}
+
+/* une question, deux réponses */
+.charte .cv-deux {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75em;
+}
+.charte .cv-bulle {
+  grid-column: 1 / -1;
+  justify-self: center;
+  margin-bottom: 0.35em !important;
+  padding: 0.6em 1.05em !important;
+  border-radius: 1.3em;
+  background: #202322;
+  color: #fff;
+}
+.charte .cv-case {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  padding: 1em 1.1em;
+  border: 1px solid #e4e4e1;
+  border-radius: 0.75em;
+  background: #fff;
+}
+.charte .cv-case span { margin-top: auto; padding-top: 0.5em; font-size: 0.88em; }
+.charte .cv-case[data-vif] { border-color: var(--omega-bleu-bord); background: var(--omega-bleu-voile); }
+
+/* le suivi du devis : quatre dates sur un fil */
+.charte .cv-frise {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6em;
+  padding: 1.5em 1.15em 1.35em !important;
+  border-top: 1px solid #ecece9;
+}
+.charte .cv-frise li { position: relative; padding-top: 1.35em; }
+.charte .cv-frise li::before {
+  content: "";
+  position: absolute;
+  top: 0.28em;
+  left: 0;
+  right: -0.6em;
+  height: 1px;
+  background: #d5d5d1;
+}
+.charte .cv-frise li:last-child::before { right: auto; width: 0.6em; }
+.charte .cv-frise li::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0.62em;
+  height: 0.62em;
+  border: 1px solid #a9aca4;
+  border-radius: 50%;
+  background: #fff;
+}
+.charte .cv-frise li[data-vif]::after { border-color: var(--omega-bleu); background: var(--omega-bleu); }
+.charte .cv-frise :is(b, span) { display: block; }
+.charte .cv-frise b { font-size: 0.93em; line-height: 1.25; }
+.charte .cv-frise span { margin-top: 0.25em; font-size: 0.88em; }
+
+/* les heures : trois lignes, celle du milieu avance */
+.charte .cv-heures { display: grid; gap: 0.6em !important; }
+.charte .cv-heures li {
+  display: grid;
+  gap: 0.1em;
+  width: 78%;
+  padding: 0.75em 1.1em;
+  border: 1px solid #e4e4e1;
+  border-radius: 0.75em;
+  background: #fff;
+}
+.charte .cv-heures span { font-size: 0.88em; }
+.charte .cv-heures li[data-vif] {
+  justify-self: end;
+  border-color: var(--omega-bleu-bord);
+  background: var(--omega-bleu-voile);
+}
+
+/* la jauge du dossier */
+.charte .cv-jauge { height: 4px; margin: 0 1.15em 0.95em; border-radius: 4px; background: #ecece9; }
+.charte .cv-jauge i { display: block; width: 75%; height: 100%; border-radius: 4px; background: var(--omega-bleu); }
+
+/* quatre réponses en cases à filets */
+.charte .cv-quatre {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid #e4e4e1;
+  border-radius: 0.75em;
+  background: #fff;
+  overflow: hidden;
+}
+.charte .cv-quatre > div { padding: 1.15em 1.15em 1.3em; }
+.charte .cv-quatre > div:nth-child(even) { border-left: 1px solid #ecece9; }
+.charte .cv-quatre > div:nth-child(n + 3) { border-top: 1px solid #ecece9; }
+.charte .cv-quatre > [data-vif] { background: var(--omega-bleu-voile); }
+.charte .cv-quatre dt { font-size: 0.88em; }
+.charte .cv-quatre dd { margin-top: 0.3em; font-weight: 500; line-height: 1.3; }
+
+/* l'ancienneté des factures : trois barres */
+.charte .cv-barres { display: grid; gap: 0.95em; padding: 1.1em 1.15em 1.35em !important; border-top: 1px solid #ecece9; }
+.charte .cv-barres li { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 1em; }
+.charte .cv-barres li::after {
+  content: "";
+  width: 100%;
+  height: 0.5em;
+  margin-top: 0.45em;
+  border-radius: 0.25em;
+  background: linear-gradient(#c9ccc4, #c9ccc4) 0 0 / var(--l) 100% no-repeat, #f1f1ee;
+}
+.charte .cv-barres li[data-vif]::after {
+  background: linear-gradient(var(--omega-bleu), var(--omega-bleu)) 0 0 / var(--l) 100% no-repeat, #f1f1ee;
+}

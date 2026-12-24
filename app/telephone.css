@@ -403,30 +403,17 @@
   .resa .rv-etape i { width: 18px; height: 18px; font-size: 11px; }
   .resa .rv-etape-lien { flex: 1 1 4px; min-width: 4px; }
 
-  /* /blog, et la suite des articles : le premier article en grand, les autres
-     en liste, la photo à gauche et le texte à côté, plus dessus. */
-  .offres .bc-grille { gap: 0 !important; }
-  .offres .bc-carte--une { margin-bottom: 12px; border-radius: 14px; }
-  .offres .bc-carte:not(.bc-carte--une) {
-    display: grid !important;
-    grid-template: auto 1fr / 104px minmax(0, 1fr);
-    column-gap: 16px;
-    aspect-ratio: auto !important;
-    padding: 18px 0;
-    border-top: 1px solid rgb(0 0 0 / 0.08);
-    border-radius: 0 !important;
-    background: none !important;
-    box-shadow: none !important;
-  }
-  .offres .bc-carte:not(.bc-carte--une) .bc-photo { position: relative; inset: auto; grid-row: 1 / 3; width: 104px; height: 104px; border-radius: 10px; }
-  .offres .bc-carte:not(.bc-carte--une) :is(.bc-voile, .bc-chapo, .bc-ico) { display: none !important; }
-  .offres .bc-carte:not(.bc-carte--une) .bc-haut { position: static; }
-  .offres .bc-carte:not(.bc-carte--une) .bc-cat { padding: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; color: #737373; font-size: 13px; font-weight: 400; }
-  .offres .bc-carte:not(.bc-carte--une) .bc-bas { position: static; gap: 8px; padding: 6px 0 0; }
-  .offres .bc-carte:not(.bc-carte--une) .bc-titre { color: #121212 !important; font-size: 18px !important; line-height: 1.25 !important; display: block !important; text-wrap: balance; }
+  /* /blog, et la suite des articles : les mêmes cartes qu'à l'ordinateur, l'une
+     sous l'autre, le dessin à la largeur du texte. Le résumé ne reste qu'à
+     l'article en tête. */
+  .offres .ca-grille { gap: 40px !important; }
+  .offres .ca-texte { padding-top: 16px; }
+  .offres .ca-titre { font-size: 20px !important; }
+  .offres .ca-une .ca-titre { font-size: 24px !important; line-height: 1.22; }
+  .offres .ca-carte:not(.ca-une) .ca-chapo { display: none; }
+  .offres .ca-meta { margin-top: 10px; }
   /* une question d'article ne finit pas sur un mot seul */
   .charte .ch-article .b-rte h3 { text-wrap: balance; }
-  .offres .bc-carte:not(.bc-carte--une) .bc-meta { color: #737373 !important; font-size: 13px; }
 
   /* /modeles : dix-sept grandes cartes faisaient douze écrans. Deux colonnes :
      l'image, le nom, le style et les deux liens ; la fiche complète reste sur
