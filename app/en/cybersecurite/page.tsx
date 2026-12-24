@@ -29,6 +29,7 @@ import {
   RESERVER,
 } from "@/components/en/cybersecurite/textes";
 import "@/app/cybersecurite/cybersecurite.css";
+import { Reduit } from "@/components/ui/Reduit";
 
 /* ══════════════════════════════════════════════════════════════════════
    /cybersecurite — « Chaque accès est vérifié. Chaque action est tracée. »
@@ -97,7 +98,9 @@ export default function PageCybersecurite() {
             <EnTeteSection pastille={FRAUDE.pastille} titre={FRAUDE.titre} suite={FRAUDE.suite} chapo={FRAUDE.chapo} />
             <div className="ch-contenu">
               <Scene trame className="cy-scene-rib">
+                <Reduit ecran={780} marges={74}>
                 <FauxRib />
+                </Reduit>
               </Scene>
               <p className="cy-conseil">{FRAUDE.conseil}</p>
             </div>

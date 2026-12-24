@@ -19,6 +19,7 @@
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { Glyphe } from "./marque";
+import { Reduit } from "@/components/ui/Reduit";
 
 export const FOND = "/garder/fond-facade.jpg";
 
@@ -65,7 +66,8 @@ export function Halo({ rayon = "0.5rem", sombre = false }: { rayon?: string; som
 
 export function Visuel({ children, arrondi = true }: { children: ReactNode; arrondi?: boolean }) {
   return (
-    <div className="ecran-reduit [--ecran:416] [--marges:68] pointer-events-none relative aspect-[4/3] select-none overflow-hidden rounded-md bg-[#f4f4f5]">
+    <Reduit ecran={416} marges={68}>
+    <div className="pointer-events-none relative aspect-[4/3] select-none overflow-hidden rounded-md bg-[#f4f4f5]">
       <Image alt="" fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover" src={FOND} />
       <div
         className={`pointer-events-none absolute inset-0 ${arrondi ? "rounded-md" : ""}`}
@@ -73,6 +75,7 @@ export function Visuel({ children, arrondi = true }: { children: ReactNode; arro
       />
       {children}
     </div>
+    </Reduit>
   );
 }
 

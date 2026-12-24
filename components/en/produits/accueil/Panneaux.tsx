@@ -1,6 +1,7 @@
 /* GÉNÉRÉ par outils/en/traduire.mjs depuis components/produits/accueil/Panneaux.tsx — ne pas éditer :
    changer la page française ou outils/en/fr-en.json, puis relancer. */
 import { CONVERSATION } from "@/lib/en/produits/accueil";
+import { Reduit } from "@/components/ui/Reduit";
 
 /* Les quatre panneaux produit.
  *
@@ -12,17 +13,16 @@ import { CONVERSATION } from "@/lib/en/produits/accueil";
  */
 
 /* Au téléphone, un panneau se compose à sa largeur d'ordinateur (512 px dans une
-   carte, 593 px seul) et se réduit d'un bloc : `ecran-reduit`, app/telephone.css. */
+   carte, 593 px seul) et se réduit d'un bloc (components/ui/Reduit.tsx). */
 function Cadre({ children, seul = false }: { children: React.ReactNode; seul?: boolean }) {
   return (
+    <Reduit ecran={seul ? 593 : 512} marges={seul ? 48 : 96}>
     <div
-      className={
-        "ecran-reduit w-full rounded-2xl bg-white border border-neutral-200/80 a-ombre-integration overflow-hidden " +
-        (seul ? "[--ecran:593]" : "[--ecran:512] [--marges:96]")
-      }
+      className="w-full rounded-2xl bg-white border border-neutral-200/80 a-ombre-integration overflow-hidden"
     >
       {children}
     </div>
+    </Reduit>
   );
 }
 

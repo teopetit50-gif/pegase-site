@@ -5,6 +5,7 @@
 /* eslint-disable @next/next/no-img-element */
 import type { CSSProperties } from "react";
 import Link from "next/link";
+import { Reduit } from "@/components/ui/Reduit";
 
 export default function SxAgents() {
   return (
@@ -67,6 +68,7 @@ export default function SxAgents() {
         </header>
         <div className={"ft-grid"}>
           <article className={"ft-card"} data-gutter-guide={"bottom"}>
+            <Reduit ecran={624} marges={68}>
             <div className={"ft-stage"} aria-hidden={"true"}>
               <ul className={"ft-approvals"}>
                 <li>
@@ -141,6 +143,7 @@ export default function SxAgents() {
                 </li>
               </ul>
             </div>
+            </Reduit>
             <div className={"ft-copy"}>
               <h3>
                 {"Agent de relance"}
@@ -173,6 +176,7 @@ export default function SxAgents() {
             </div>
           </article>
           <article className={"ft-card"} data-gutter-guide={"bottom"}>
+            <Reduit ecran={624} marges={68}>
             <div className={"ft-stage"} aria-hidden={"true"}>
               <div className={"ft-docs"}>
                 <div className={"ft-docs-rail"}>
@@ -244,6 +248,7 @@ export default function SxAgents() {
                 </div>
               </div>
             </div>
+            </Reduit>
             <div className={"ft-copy"}>
               <h3>
                 {"Factures fournisseurs"}
@@ -276,6 +281,7 @@ export default function SxAgents() {
             </div>
           </article>
           <article className={"ft-card"} data-gutter-guide={"bottom"}>
+            <Reduit ecran={624} marges={68}>
             <div className={"ft-stage"} aria-hidden={"true"}>
               <div className={"ft-ask"}>
                 <div className={"ft-ask-input"}>
@@ -341,6 +347,7 @@ export default function SxAgents() {
                 </ul>
               </div>
             </div>
+            </Reduit>
             <div className={"ft-copy"}>
               <h3>
                 {"Clients inactifs"}
@@ -373,6 +380,7 @@ export default function SxAgents() {
             </div>
           </article>
           <article className={"ft-card"} data-gutter-guide={"bottom"}>
+            <Reduit ecran={624} marges={68}>
             <div className={"ft-stage"} aria-hidden={"true"}>
               <div className={"ft-window"}>
                 <div className={"ft-window-bar"}>
@@ -420,6 +428,7 @@ export default function SxAgents() {
                 </div>
               </div>
             </div>
+            </Reduit>
             <div className={"ft-copy"}>
               <h3>
                 {"Demandes clients"}

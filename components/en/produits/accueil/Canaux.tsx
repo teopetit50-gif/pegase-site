@@ -4,6 +4,7 @@ import { Apparition } from "@/components/produits/accueil/Apparition";
 import { Bouton, Etiquette } from "@/components/produits/accueil/Bouton";
 import { ICONES } from "@/components/produits/accueil/Icones";
 import { CANAUX } from "@/lib/en/produits/accueil";
+import { Reduit } from "@/components/ui/Reduit";
 
 /* La référence fait flotter six logos d'éditeurs autour du texte (Github,
    Drive, Notion, Zapier, Stripe, Slack). Deux règles s'appliquent : on ne
@@ -111,12 +112,14 @@ export function Canaux() {
         })}
 
         {/* Au téléphone, les tuiles de l'ordinateur, réduites, sur une ligne */}
-        <div className="ecran-reduit [--ecran:560] relative mt-16 flex w-full justify-between md:hidden">
+        <Reduit ecran={560}>
+        <div className="relative mt-16 flex w-full justify-between md:hidden">
           {CANAUX.tuiles.map((t) => {
             const Icone = ICONES[t.icone as keyof typeof ICONES];
             return <Tuile key={t.nom} nom={t.court} icone={<Icone className="size-7" />} />;
           })}
         </div>
+        </Reduit>
 
         {/* En tablette, les tuiles flottantes n'ont pas la place : elles se
             rangent en ligne sous le texte plutôt que de se chevaucher. */}

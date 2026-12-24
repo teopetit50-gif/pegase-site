@@ -9,6 +9,7 @@ import { FONCTIONNALITES as F } from "@/lib/en/produits/reprise";
 import { Cadre, TitreSection } from "@/components/produits/reprise/Cadre";
 import { TramePoints } from "@/components/en/produits/reprise/Manifeste";
 import { cn } from "@/components/produits/reprise/cn";
+import { Reduit } from "@/components/ui/Reduit";
 
 /* Hachure de fond des grilles bento, relevée telle quelle (pas 10 px, 315°).
    Sa jumelle `dark:[background-image:…]` est retirée : page figée en clair. */
@@ -43,7 +44,8 @@ function CarteChamp() {
         <div className="p-6 sm:p-8">
           <Intitule titre={F.carteCarte.titre} suite={F.carteCarte.suite} />
         </div>
-        <div aria-hidden="true" className="ecran-reduit [--ecran:573] [--marges:0] relative flex-1 max-md:h-[251px] max-md:flex-none">
+        <Reduit ecran={573} marges={0}>
+        <div aria-hidden="true" className="relative flex-1 max-md:h-[251px] max-md:flex-none">
           <div className="absolute inset-0 flex items-center justify-center px-8">
             <div className="grid grid-cols-[repeat(22,minmax(0,1fr))] gap-x-2.5 gap-y-2.5">
               {grille.map((i) => (
@@ -85,6 +87,7 @@ function CarteChamp() {
             </div>
           ))}
         </div>
+        </Reduit>
       </div>
     </div>
   );
@@ -123,10 +126,11 @@ function CartePalette() {
           aria-hidden="true"
           className="pointer-events-none relative z-10 flex flex-1 items-center justify-center px-6 pb-6 sm:px-8"
         >
+          <Reduit ecran={300}>
           <div
             data-sonde="palette"
             className={cn(
-              "ecran-reduit [--ecran:300] w-full max-w-[300px] overflow-hidden rounded-lg border bg-[#fafafa] text-[#272727] shadow-lg transition-all duration-200",
+              "w-full max-w-[300px] overflow-hidden rounded-lg border bg-[#fafafa] text-[#272727] shadow-lg transition-all duration-200",
               ouvert ? "scale-100 opacity-100" : "scale-95 opacity-0",
             )}
           >
@@ -168,6 +172,7 @@ function CartePalette() {
               </div>
             </div>
           </div>
+          </Reduit>
         </div>
       </div>
     </div>
@@ -213,9 +218,10 @@ function CarteLangue() {
         <div className="relative z-10 p-6 sm:p-8">
           <Intitule titre={F.carteLangue.titre} suite={F.carteLangue.suite} />
         </div>
+        <Reduit ecran={573} marges={0}>
         <div
           aria-hidden="true"
-          className="ecran-reduit [--ecran:573] [--marges:0] relative z-10 flex flex-col gap-2 overflow-hidden px-20 pb-6"
+          className="relative z-10 flex flex-col gap-2 overflow-hidden px-20 pb-6"
         >
           {F.carteLangue.echanges.map((e, i) => (
             <div
@@ -236,6 +242,7 @@ function CarteLangue() {
             </div>
           ))}
         </div>
+        </Reduit>
       </div>
     </div>
   );

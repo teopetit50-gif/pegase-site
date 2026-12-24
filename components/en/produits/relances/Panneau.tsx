@@ -1,7 +1,7 @@
 /* GÉNÉRÉ par outils/en/traduire.mjs depuis components/produits/relances/Panneau.tsx — ne pas éditer :
    changer la page française ou outils/en/fr-en.json, puis relancer. */
-import type { CSSProperties } from "react";
 import { ApercuRelances } from "@/components/en/produits/relances/Apercus";
+import { Reduit } from "@/components/ui/Reduit";
 
 /* Le cadre d'application relevé sur la référence : `rounded-lg
    sm:rounded-xl`, filet `#e6e6e6`, fond blanc, et deux ombres distinctes
@@ -47,11 +47,13 @@ import { ApercuRelances } from "@/components/en/produits/relances/Apercus";
    sont plus appelées. `alt` devient l'étiquette lue par les lecteurs
    d'écran, à la place des dizaines de chiffres de l'aperçu. */
 /* `largeur` : celle du panneau à 1440 px. Au téléphone il se compose à cette
-   largeur et se réduit d'un bloc (`ecran-reduit`, app/telephone.css). */
+   largeur et se réduit d'un bloc (components/ui/Reduit.tsx). */
 export function Panneau({ apercu, alt, largeur = 840 }: { apercu: string; alt: string; largeur?: number }) {
   return (
-    <div role="img" aria-label={alt} style={{ "--ecran": largeur } as CSSProperties} className="ecran-reduit overflow-hidden rounded-xl border border-[#e6e6e6] bg-[#ffffff] shadow-[0px_2px_6px_0px_rgba(28,40,64,0.06),0px_6px_20px_-2px_rgba(28,40,64,0.08)]">
+    <Reduit ecran={largeur}>
+    <div role="img" aria-label={alt} className="overflow-hidden rounded-xl border border-[#e6e6e6] bg-[#ffffff] shadow-[0px_2px_6px_0px_rgba(28,40,64,0.06),0px_6px_20px_-2px_rgba(28,40,64,0.08)]">
       <ApercuRelances cle={apercu} />
     </div>
+    </Reduit>
   );
 }

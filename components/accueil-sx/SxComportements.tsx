@@ -118,7 +118,7 @@ export default function SxComportements() {
           masque.querySelector("rect")?.setAttribute("width", String(m3(l + 120)));
         }
         if (bulle) {
-          const large = (jumeau?.getBoundingClientRect().width || 165) + 24;
+          const large = (jumeau?.offsetWidth || 165) + 24;
           bulle.style.left = `${Math.round(Math.min(Math.max(l / 2 - large / 2, 0), Math.max(0, l - large)))}px`;
         }
       };
@@ -451,15 +451,18 @@ export default function SxComportements() {
         const dessus = centre - 18 - hauteur;
         const haut = Math.round(dessus >= 0 ? dessus : Math.max(0, Math.min(centre + 18, (cadre.clientHeight || 352) - hauteur)));
         const l = -(Number(masque?.getAttribute("x")) || -556) - 120;
-        const large = (jumeau?.getBoundingClientRect().width || 165) + 24;
+        const large = (jumeau?.offsetWidth || 165) + 24;
         const gauche = Math.round(Math.min(Math.max(l / 2 - large / 2, 0), Math.max(0, l - large)));
         const avant = bulle.getBoundingClientRect();
         bulle.style.left = `${gauche}px`;
         bulle.style.top = `${haut}px`;
         bulle.getAnimations().forEach((a) => a.id === "glisse" && a.cancel());
         const apres = bulle.getBoundingClientRect();
-        const dx = avant.left - apres.left;
-        const dy = avant.top - apres.top;
+        /* au téléphone la maquette est réduite : les écarts se lisent à l'écran,
+           le déplacement s'écrit dans ses pixels à elle */
+        const echelle = apres.width / (bulle.offsetWidth || apres.width || 1) || 1;
+        const dx = (avant.left - apres.left) / echelle;
+        const dy = (avant.top - apres.top) / echelle;
         if (glisser && !calme && (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5)) {
           const a = bouger(bulle, { transform: `translate(${dx}px, ${dy}px)` }, 550, outExpo);
           if (a) a.id = "glisse";

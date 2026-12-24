@@ -28,6 +28,7 @@ import CarteFlux, { type CleIcone } from "./CarteFlux";
 import { EtapesLigne, FilJournee, GrilleModules } from "./Blocs21st";
 import TableauMetier from "./TableauMetier";
 import { COMMUN, METIERS, RESERVER, SUR_MESURE, type Metier } from "./textes";
+import { Reduit } from "@/components/ui/Reduit";
 
 /* ── 1 · Le titre de page ; sur la page d'un métier, le choix des autres ── */
 function Titre({ metier }: { metier?: Metier }) {
@@ -109,6 +110,7 @@ function Ecran({ metier }: { metier: Metier }) {
   return (
     <Section id="ecran">
       <EnTeteSection titre={metier.ecran.titre} suite={metier.ecran.suite} />
+      <Reduit ecran={1296} marges={0}>
       <Scene trame className="m-scene-ecran">
         {/* le panneau de l'accueil vit sous .sx .platform-section */}
         <div className="sx" style={{ background: "transparent", width: "100%" }}>
@@ -117,6 +119,7 @@ function Ecran({ metier }: { metier: Metier }) {
           </div>
         </div>
       </Scene>
+      </Reduit>
     </Section>
   );
 }

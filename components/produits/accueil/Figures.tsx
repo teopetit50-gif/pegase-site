@@ -1,4 +1,5 @@
 import { CIRCUITS_FIGURE } from "@/lib/produits/accueil";
+import { Reduit } from "@/components/ui/Reduit";
 
 /* ══════════════════════════════════════════════════════════════════════
    Le schéma du tri, écrit en HTML plutôt qu'en SVG.
@@ -20,7 +21,8 @@ export function SchemaCircuits() {
   const { entrees, sorties, mention } = CIRCUITS_FIGURE;
 
   return (
-    <figure className="ecran-reduit [--ecran:512] [--marges:96] m-0 w-full rounded-2xl border border-neutral-200/80 bg-white a-ombre-integration p-6">
+    <Reduit ecran={512} marges={96}>
+    <figure className="m-0 w-full rounded-2xl border border-neutral-200/80 bg-white a-ombre-integration p-6">
       <div className="flex flex-col gap-4 max-md:flex-row lg:flex-row max-md:items-center lg:items-center">
         {/* Entrées */}
         <div className="flex shrink-0 gap-2 max-md:w-32 lg:w-32 max-md:flex-col lg:flex-col">
@@ -61,5 +63,6 @@ export function SchemaCircuits() {
 
       <figcaption className="mt-4 font-mono text-[10px] uppercase text-neutral-400">{mention}</figcaption>
     </figure>
+    </Reduit>
   );
 }

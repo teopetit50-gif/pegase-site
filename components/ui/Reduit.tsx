@@ -1,0 +1,38 @@
+/* ══════════════════════════════════════════════════════════════════════
+   Reduit — au téléphone, une maquette est celle de l'ordinateur, réduite
+   d'un seul bloc (Teo, 24/12/2026 : « exactement les mêmes, juste ils sont
+   réduits »).
+
+   <Reduit ecran={1248} marges={48}><Maquette /></Reduit>
+
+   `ecran`  : la largeur de la maquette à 1440 px.
+   `marges` : ce qu'il reste de chaque côté au téléphone, additionné
+              (48 si rien n'est dit : 24 à gauche, 24 à droite).
+   `facteur` : à la place d'`ecran`, une réduction fixe.
+
+   À l'ordinateur les deux boîtes n'existent pas (`display: contents`) : la
+   maquette garde sa place et ses règles. La réduction est dans
+   app/telephone.css, section 9.
+
+   Jamais `zoom` : sur iPhone, Safari réduit les cadres mais pas les
+   textes, et refuse de les afficher sous 9 px. Tout se chevauchait
+   (Teo, 23/12/2026, captures à l'appui).
+   ══════════════════════════════════════════════════════════════════════ */
+
+import type { CSSProperties, ReactNode } from "react";
+
+type Props = { ecran?: number; marges?: number; facteur?: number; className?: string; children: ReactNode };
+
+export function Reduit({ ecran, marges, facteur, className = "", children }: Props) {
+  return (
+    /* `bloc` : la maquette entre d'un seul tenant (components/Apparitions.tsx),
+       sinon son entrée remplacerait la réduction */
+    <div
+      className={`reduit ${className}`.trim()}
+      data-apparitions="bloc"
+      style={{ "--ecran": ecran, "--marges": marges, "--k": facteur } as CSSProperties}
+    >
+      <div>{children}</div>
+    </div>
+  );
+}

@@ -9,10 +9,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { ACCES, COUCHES } from "./textes";
+import { Reduit } from "@/components/ui/Reduit";
 
 export function Acces() {
   const [ouvert, setOuvert] = useState(false);
   return (
+    <Reduit ecran={720} marges={74}>
     <div className="cy-acces">
       <p className="cy-etiquette">{ACCES.titre}</p>
       <ul>
@@ -53,6 +55,7 @@ export function Acces() {
         <small>{ACCES.instant}</small>
       </p>
     </div>
+    </Reduit>
   );
 }
 
@@ -87,7 +90,9 @@ export function Couches() {
   return (
     <div className="cy-couches">
       <div className="cy-couches-dessin" aria-hidden="true">
+        <Reduit ecran={577}>
         <Boites niveau={0} actif={actif} choisir={setActif} />
+        </Reduit>
       </div>
       <div className="cy-couches-texte">
         <ul aria-label={COUCHES.liste}>

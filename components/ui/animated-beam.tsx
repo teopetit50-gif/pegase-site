@@ -12,7 +12,7 @@
    · `duration` est fixe (l'original tirait au sort à chaque rendu) ;
    · prefers-reduced-motion : le trait reste, la lumière ne part pas ;
    · la mesure est ramenée aux pixels du conteneur : au téléphone, le
-     schéma entier est réduit par `zoom` ;
+     schéma entier est réduit (components/ui/Reduit.tsx) ;
    · les deux éléments sont aussi observés, pas seulement le conteneur :
      une étiquette qui passe à la ligne déplace le départ du trait.
    ══════════════════════════════════════════════════════════════════════ */

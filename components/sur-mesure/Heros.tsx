@@ -31,6 +31,7 @@ import Lien from "@/components/Lien";
 import { Button } from "./bouton";
 import { SigneOmega } from "./marque";
 import { ECRANS, CONTACT, HERO, MARQUE, LIBELLES_FICHE as L, ONGLETS, type Ecran, type Activite } from "./textes";
+import { Reduit } from "@/components/ui/Reduit";
 
 /* Icônes Hugeicons de la référence (résumé, entreprise), recopiées du rendu serveur. */
 function IconeResume({ className }: { className?: string }) {
@@ -126,7 +127,8 @@ function Entete() {
 
 function Pile({ ordre }: { ordre: Ecran[] }) {
   return (
-    <div className="ecran-reduit [--ecran:1216] [--marges:32] relative mx-auto w-full max-w-7xl" style={{ paddingTop: (ordre.length - 1) * 32 }}>
+    <Reduit ecran={1216} marges={32}>
+    <div className="relative mx-auto w-full max-w-7xl" style={{ paddingTop: (ordre.length - 1) * 32 }}>
       <div className="relative">
         {ordre.map((c, i) => (
           <motion.article
@@ -144,6 +146,7 @@ function Pile({ ordre }: { ordre: Ecran[] }) {
         ))}
       </div>
     </div>
+    </Reduit>
   );
 }
 

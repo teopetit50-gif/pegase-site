@@ -1,6 +1,7 @@
 "use client";
 
 import { JaugeScan, PointVivant } from "@/components/produits/factures/Vivant";
+import { Reduit } from "@/components/ui/Reduit";
 
 /* Les deux vitrines d'application de la référence, reprises au cadre.
 
@@ -14,7 +15,7 @@ import { JaugeScan, PointVivant } from "@/components/produits/factures/Vivant";
    ÉCART ASSUMÉ : sous lg, la référence remplace tout par une capture PNG.
    FILED n'a pas de capture — la tablette affiche le panneau lui-même, sans
    le flanc ; le téléphone, l'écran de l'ordinateur entier, réduit d'un bloc
-   (Teo, 24/12 ; `ecran-reduit`, app/telephone.css).
+   (Teo, 24/12 ; components/ui/Reduit.tsx).
 
    Les données affichées sont des données d'exemple : la mention est portée
    dans le chrome de chaque panneau.
@@ -44,7 +45,7 @@ import { JaugeScan, PointVivant } from "@/components/produits/factures/Vivant";
    où le seuil de contraste des textes ne s'applique pas. */
 
 const CADRE =
-  "ecran-reduit [--ecran:1248] relative aspect-[1.05] w-full overflow-hidden rounded-xl border border-[#e2e0e6] bg-[radial-gradient(circle_at_50%_0%,rgba(94,73,86,0.10),transparent_68%),linear-gradient(#f1f0f2,#f1f0f2)] shadow-[inset_0_1px_0_rgba(23,23,23,0.07),inset_0_-1px_0_rgba(255,255,255,0.9)] max-md:aspect-video lg:aspect-video";
+  "relative aspect-[1.05] w-full overflow-hidden rounded-xl border border-[#e2e0e6] bg-[radial-gradient(circle_at_50%_0%,rgba(94,73,86,0.10),transparent_68%),linear-gradient(#f1f0f2,#f1f0f2)] shadow-[inset_0_1px_0_rgba(23,23,23,0.07),inset_0_-1px_0_rgba(255,255,255,0.9)] max-md:aspect-video lg:aspect-video";
 
 const PANNEAU =
   "relative flex h-full min-h-0 flex-1 flex-col overflow-hidden rounded-lg border border-[#171717]/[0.17] bg-white text-[#171717] shadow-[0_18px_40px_-24px_rgba(23,23,23,0.42)]";
@@ -52,6 +53,7 @@ const PANNEAU =
 export function Vitrine({ children }: { children: React.ReactNode }) {
   return (
     <div className="mt-8 lg:px-5">
+      <Reduit ecran={1248}>
       <div className={CADRE}>
         <div className="flex h-full w-full p-3 max-md:p-0 lg:p-0">{children}</div>
         {/* L'évanouissement du bas est un DÉGRADÉ posé par-dessus, pas un
@@ -64,6 +66,7 @@ export function Vitrine({ children }: { children: React.ReactNode }) {
           className="pointer-events-none absolute inset-x-0 bottom-0 h-[16%] bg-gradient-to-b from-transparent to-[#f1f0f2]"
         />
       </div>
+      </Reduit>
     </div>
   );
 }

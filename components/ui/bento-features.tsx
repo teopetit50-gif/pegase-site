@@ -18,6 +18,7 @@
    ══════════════════════════════════════════════════════════════════════ */
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Reduit } from "@/components/ui/Reduit";
 
 /** Vrai à partir du moment où l'élément est entré dans l'écran. */
 export function useVu<T extends HTMLElement>() {
@@ -58,7 +59,9 @@ export function Case({
 }) {
   return (
     <article className={`bf-case ${large ? "bf-case--large" : ""}`} data-apparitions="bloc">
+      <Reduit ecran={large ? 377 : 357} marges={74}>
       <div className="bf-demo">{children}</div>
+      </Reduit>
       <div className="bf-texte">
         <h3>{titre}</h3>
         <p>{texte}</p>

@@ -85,6 +85,7 @@ import {
   SOURD,
 } from "@/components/vignettes/briques";
 import { ECRANS } from "./textes";
+import { Reduit } from "@/components/ui/Reduit";
 
 /* ── les pièces communes ── */
 
@@ -101,6 +102,7 @@ function Points() {
 /* la fenêtre des onglets : une barre de titre, un corps blanc */
 function Fenetre({ titre, alt, children }: { titre: string; alt: string; children: React.ReactNode }) {
   return (
+    <Reduit className="ge-reduit">
     <div
       role="img"
       aria-label={alt}
@@ -112,6 +114,7 @@ function Fenetre({ titre, alt, children }: { titre: string; alt: string; childre
       </div>
       <div className="flex flex-col gap-2 p-3">{children}</div>
     </div>
+    </Reduit>
   );
 }
 
@@ -190,11 +193,12 @@ const PIECES: [string, string, string, string, string, boolean][] = [
 const COLS_PIECES = "grid grid-cols-[1.3fr_1fr_0.6fr_5.25rem_4.75rem] gap-2";
 
 /* Le même écran partout : au téléphone et à la tablette il est réduit en
-   entier par `zoom` (.ge-tableau, gestion.css), sans rien retirer ni
+   entier (components/ui/Reduit.tsx, gestion.css), sans rien retirer ni
    déplacer (Teo, 24/12 : « c'est les mêmes composants, juste qu'ils sont
    beaucoup plus petits que sur ordi »). */
 export function TableauDeBord() {
   return (
+    <Reduit className="ge-reduit-tableau" ecran={1180}>
     <div role="img" aria-label={ECRANS.tableau} className="ge-ecran ge-tableau flex w-full flex-col bg-[#fafafa] text-left">
       <div className="flex items-center gap-2 border-b border-black/[0.06] bg-[#f5f5f5] px-4 py-2">
         <Points />
@@ -358,6 +362,7 @@ export function TableauDeBord() {
         </div>
       </div>
     </div>
+    </Reduit>
   );
 }
 

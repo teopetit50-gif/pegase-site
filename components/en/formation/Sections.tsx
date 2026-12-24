@@ -42,6 +42,7 @@ import {
 } from "lucide-react";
 import { Avatar, Curseur, Fenetre, geste, Identite, Vignette } from "@/components/en/formation/Ecrans";
 import { ETAPES, POURQUOI, REFLEXE } from "@/components/en/formation/textes";
+import { Reduit } from "@/components/ui/Reduit";
 
 const T = { size: 16, strokeWidth: 1.6, "aria-hidden": true } as const;
 
@@ -88,6 +89,7 @@ export function PremierReflexe() {
 
   return (
     <div className="fo-reflexe" ref={bloc} data-etat={etat} data-marche={marche || undefined}>
+      <Reduit ecran={1296} marges={0}>
       <div className="fo-reflexe-scene" aria-hidden="true">
         <div className="fo-facture">
           <p className="fo-facture-tete">
@@ -161,6 +163,7 @@ export function PremierReflexe() {
           </ul>
         </div>
       </div>
+      </Reduit>
 
       <ol className="fo-reflexe-pas">
         {REFLEXE.cartes.map((c, i) => (
@@ -318,9 +321,11 @@ export function SixEtapes() {
                 <h3>{e.titre}</h3>
                 <p>{e.texte}</p>
               </div>
+              <Reduit ecran={543}>
               <div className="fo-etape-ecran" aria-hidden="true">
                 <EcranEtape rang={i} />
               </div>
+              </Reduit>
             </div>
           ))}
         </div>
@@ -340,6 +345,7 @@ export function Raisons() {
     <ul className="fo-raisons">
       <li>
         <h3>{travail.titre}</h3>
+        <Reduit ecran={694} marges={68}>
         <div className="fo-raison-ecran fo-raison-ecran--travail" data-apparitions="bloc" aria-hidden="true">
           <Fenetre icone={<FileText {...T} />} titre={travail.fenetre} sous={travail.client} outils={<Avatar qui="rl" />}>
             <table className="fo-table fo-table--situation">
@@ -383,10 +389,12 @@ export function Raisons() {
             <Curseur nom={vous} />
           </p>
         </div>
+        </Reduit>
       </li>
 
       <li data-fonce="oui">
         <h3>{parGeste.titre}</h3>
+        <Reduit ecran={453} marges={68}>
         <div className="fo-raison-ecran" data-apparitions="bloc" aria-hidden="true">
           <Fenetre icone={<Clapperboard {...T} />} titre={parGeste.fenetre} outils={<Identite qui="pg" />}>
             <ul className="fo-mur">
@@ -399,10 +407,12 @@ export function Raisons() {
             </ul>
           </Fenetre>
         </div>
+        </Reduit>
       </li>
 
       <li data-fonce="oui">
         <h3>{arrivant.titre}</h3>
+        <Reduit ecran={478} marges={68}>
         <div className="fo-raison-ecran" data-apparitions="bloc" aria-hidden="true">
           <div className="fo-fen">
             <p className="fo-fen-tete">
@@ -427,10 +437,12 @@ export function Raisons() {
             </ul>
           </div>
         </div>
+        </Reduit>
       </li>
 
       <li>
         <h3>{expert.titre}</h3>
+        <Reduit ecran={669} marges={68}>
         <div className="fo-raison-ecran" data-apparitions="bloc" aria-hidden="true">
           <Fenetre icone={<BookOpen {...T} />} titre={expert.fenetre} sous={expert.piece} outils={<Identite qui="gm" />}>
             <table className="fo-table fo-table--ecriture">
@@ -470,6 +482,7 @@ export function Raisons() {
             </ul>
           </Fenetre>
         </div>
+        </Reduit>
       </li>
     </ul>
   );

@@ -11,6 +11,7 @@
 
 import { BoutonPasMaintenant, BoutonPreparer, SelecteurMode } from "./Interactifs";
 import { DECIDE, PROPOSITION } from "./textes";
+import { Reduit } from "@/components/ui/Reduit";
 
 function Signe() {
   return (
@@ -26,6 +27,7 @@ function Signe() {
 export function CarteProposition() {
   return (
     <div className="ia-halo ch-teinte">
+      <Reduit ecran={580} marges={32}>
       <div className="ia-cadre">
         <div className="ia-carte">
           <div className="ia-carte-tete">
@@ -41,6 +43,7 @@ export function CarteProposition() {
           </div>
         </div>
       </div>
+      </Reduit>
     </div>
   );
 }
@@ -48,6 +51,7 @@ export function CarteProposition() {
 /* La petite bulle de proposition, dans les cartes de « Il propose ». */
 export function Bulle({ texte }: { texte: string }) {
   return (
+    <Reduit ecran={520} marges={106}>
     <div className="ia-bulle">
       <span className="ia-signe"><Signe /></span>
       <p>{texte}</p>
@@ -56,12 +60,14 @@ export function Bulle({ texte }: { texte: string }) {
         <BoutonPasMaintenant libelle="Pas maintenant" petit />
       </div>
     </div>
+    </Reduit>
   );
 }
 
 /* La liste des solutions acceptées. */
 export function Automatisations() {
   return (
+    <Reduit ecran={860} marges={74}>
     <div className="ia-liste">
       <p className="ia-liste-titre">{DECIDE.liste}</p>
       <ul>
@@ -80,5 +86,6 @@ export function Automatisations() {
         ))}
       </ul>
     </div>
+    </Reduit>
   );
 }

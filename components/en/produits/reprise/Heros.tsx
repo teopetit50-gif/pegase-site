@@ -11,6 +11,7 @@ import { Bouton } from "@/components/produits/reprise/Bouton";
 import { Manifeste } from "@/components/en/produits/reprise/Manifeste";
 import { DrapeauFrance } from "@/components/en/produits/reprise/France";
 import { cn } from "@/components/produits/reprise/cn";
+import { Reduit } from "@/components/ui/Reduit";
 
 /* Lueur bleue relevée sur la référence : ellipse rgba(37,99,235,…) masquée
    par un dégradé vers le haut, posée aux deux coins bas du héros. */
@@ -136,7 +137,8 @@ export function Heros() {
               </p>
 
               <div aria-hidden="true" className="mt-4 w-full sm:mt-6 md:mt-8">
-                <div className="ecran-reduit [--ecran:1150] relative z-10 w-full overflow-hidden h-[340px] max-md:h-[380px] lg:h-[380px]">
+                <Reduit ecran={1150}>
+                <div className="relative z-10 w-full overflow-hidden h-[340px] max-md:h-[380px] lg:h-[380px]">
                   <div className="relative flex w-full items-start justify-center h-[600px]">
                     {[0, 1, 2].map((i) => {
                       const position = ((i - tour) % 3 + 3) % 3 - 1;
@@ -157,6 +159,7 @@ export function Heros() {
                     })}
                   </div>
                 </div>
+                </Reduit>
               </div>
             </div>
           </Cadre>

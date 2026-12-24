@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatedList } from "@/components/produits/accueil/ui/animated-list";
 import { Etiquette } from "@/components/produits/accueil/Bouton";
 import { JOURNEE } from "@/lib/en/produits/accueil";
+import { Reduit } from "@/components/ui/Reduit";
 
 /* Les demandes arrivent devant le visiteur, une par une, la plus récente en
    tête — la mécanique vient du registre Magic UI (voir
@@ -99,9 +100,10 @@ export function Journee() {
             {/* Hauteur fixe + dégradé en pied : les cartes les plus anciennes
                 glissent sous le voile au lieu de pousser la page. C'est la
                 composition du registre. */}
+            <Reduit ecran={593}>
             <div
               ref={cadre}
-              className="ecran-reduit [--ecran:593] relative flex h-[380px] w-full flex-col overflow-hidden"
+              className="relative flex h-[380px] w-full flex-col overflow-hidden"
             >
               {anime ? (
                 <AnimatedList delay={1500}>
@@ -118,6 +120,7 @@ export function Journee() {
               )}
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white" />
             </div>
+            </Reduit>
           </div>
         </div>
       </div>
