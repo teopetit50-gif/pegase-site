@@ -1,5 +1,5 @@
 """comp.py <film> <première image> : le premier plan nu/<film>/<de>.mkv posé sur son fond → comp/<film>/<de>.mp4"""
-import sys, os, subprocess, time, numpy as np, cv2, fonds
+import sys, os, subprocess, time, numpy as np, cv2, fonds, couleurs
 n, de = int(sys.argv[1]), int(sys.argv[2]); W, H = 1920, 1080; src, out = f'nu/{n}/{de:05d}.mkv', f'comp/{n}/{de:05d}.mp4'
 if os.path.exists(out) and os.path.getmtime(out) > os.path.getmtime(src): sys.exit(0)
 if n in (2, 4, 5, 7, 8): fonds.FONDS.update(__import__('paysages').FONDS)
@@ -15,7 +15,7 @@ while True:
         if not r: break
         k += r
     if k < len(buf): break
-    b = fonds.fini(fonds.FONDS[n](f / 2), n); p = cv2.resize(b, (160, 90), interpolation=cv2.INTER_AREA).astype(np.float32); P.append(p); s.stdin.write(fonds.pose(b, np.frombuffer(buf, np.uint8).reshape(H, W, 4)).tobytes()); f += 1
+    b = fonds.fini(fonds.FONDS[n](f / 2), n); p = cv2.resize(b, (160, 90), interpolation=cv2.INTER_AREA).astype(np.float32); P.append(p); s.stdin.write(fonds.pose(b, couleurs.recolore(np.frombuffer(buf, np.uint8).reshape(H, W, 4), n)).tobytes()); f += 1
 s.stdin.close(); c = s.wait() or e.wait()
 if c or k: print('ÉCHEC', n, de, f - de); sys.exit(1)
 np.save(f'comp/{n}/{de:05d}.npy', np.array(P)); os.replace(out + '.tmp.mp4', out); print(f'film {n} {de} {f - de} images {time.time() - t0:.0f} s {os.path.getsize(out) / 1e6:.1f} Mo', flush=True)

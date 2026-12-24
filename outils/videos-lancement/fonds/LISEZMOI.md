@@ -20,7 +20,7 @@ Version claire, titres noirs dans les dix films. Elle garde les formes et les mo
 1. `nu.mjs` rend le film sur transparent, par morceaux de 210 images (`inputProps {nu: true}`, lu par `Decor.tsx`).
 2. `fonds.py` (dégradés) et `paysages.py` (paysages) : `FONDS[film](t)` donne le fond à l'instant t, en images à 30 par seconde.
 3. `essai.py`, `bande.py`, `contraste.py` : planches et lisibilité, sans rien rendre en entier.
-4. `comp.py` pose le premier plan sur le fond, `flux.sh` les enchaîne, `colle.py` met les morceaux bout à bout, `ctl-comp.py` contrôle.
+4. `couleurs.py` met le premier plan dans la famille de couleur du film (`FAM`, `FILM`). `comp.py` pose le premier plan sur le fond, `flux.sh` les enchaîne, `colle.py` met les morceaux bout à bout, `ctl-comp.py` contrôle.
 
 Les dégradés sont recalculés par ce code d'après les recettes de 21st.dev ; aucun fichier de 21st.dev n'est ici. Les décors de la vidéo d'accueil (`monde/`) ne sont pas dans ce dépôt public. Les chemins sont ceux du dossier de travail : à adapter.
 
