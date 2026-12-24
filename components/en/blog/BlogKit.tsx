@@ -23,7 +23,7 @@ import type { Post } from "@/lib/en/content";
    au supérieur) — aucune valeur saisie à la main, donc jamais fausse. */
 export function tempsLecture(post: Post): number {
   const mots = post.body
-    .map((b) => `${b.h ?? ""} ${b.p}`)
+    .flatMap((b) => [b.h, b.q, b.p, ...(b.liste ?? []), ...(b.etapes ?? []), ...(b.tableau?.lignes.flat() ?? [])])
     .join(" ")
     .trim()
     .split(/\s+/).length;

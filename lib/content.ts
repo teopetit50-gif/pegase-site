@@ -251,7 +251,16 @@ export type Post = {
   /* photo de la cover composée (/blog) — bibliothèque public/photos,
      crédits dans CREDITS.txt */
   cover: string;
-  body: { h?: string; p: string }[];
+  /** un bloc : titre, question, paragraphe, liste, étapes, tableau, dans cet
+      ordre. Dans un texte : **gras** et [texte](/adresse). */
+  body: {
+    h?: string;
+    q?: string;
+    p?: string;
+    liste?: string[];
+    etapes?: string[];
+    tableau?: { legende: string; colonnes: string[]; lignes: string[][] };
+  }[];
 };
 
 /* 25/11 — trois articles perdent leur métier (Teo : « arrête de parler ou
@@ -264,6 +273,120 @@ export const ANCIENNES_ADRESSES: Record<string, string> = {
 };
 
 export const POSTS: Post[] = [
+  {
+    slug: "agent-ia-ou-chatbot",
+    initials: "AC",
+    author: "L'équipe Omega",
+    date: "23 déc. 2026",
+    iso: "2026-12-23",
+    cat: "Agents",
+    cover: "/photos/collect.jpg",
+    title: "Agent IA ou chatbot\u00a0: quelle différence pour une PME\u00a0?",
+    excerpt:
+      "Un chatbot répond à une question, un agent IA fait la tâche. Un tableau, un exemple et cinq questions pour choisir ce qu'il faut à votre PME.",
+    resume:
+      "Un chatbot répond à une question, un agent IA fait la tâche. Un tableau, un exemple et cinq questions pour choisir ce qu'il faut à votre PME.",
+    body: [
+      {
+        p: "Un chatbot répond à une question. Un agent IA fait la tâche : il cherche l'information dans vos outils, prépare le travail et vous le présente. Si vos clients posent toujours les mêmes questions, un chatbot suffit. Si c'est le travail derrière la question qui vous prend du temps, il vous faut un agent.",
+      },
+      {
+        h: "La différence sur un cas simple",
+        p: "Un client vous écrit : « Où en est ma commande ? »",
+      },
+      {
+        p: "Un chatbot donne la réponse prévue pour cette question, par exemple le délai habituel ou le numéro à appeler. Quelqu'un chez vous doit encore ouvrir le logiciel, retrouver la commande et répondre.",
+      },
+      {
+        p: "Un agent retrouve la commande, regarde si elle est partie et prépare la réponse avec la bonne date. Si la commande est bloquée, il prévient la personne qui s'en occupe.",
+      },
+      {
+        p: "Certains chatbots récents savent aussi consulter une commande, et la limite entre les deux n'est pas toujours nette. Le plus sûr est de regarder ce qu'il vous reste à faire une fois la réponse donnée.",
+      },
+      {
+        h: "Chatbot et agent IA, point par point",
+        tableau: {
+          legende: "Ce qui distingue un chatbot d'un agent IA, point par point",
+          colonnes: ["Ce qu'on compare", "Chatbot", "Agent IA"],
+          lignes: [
+            ["Ce qui le fait démarrer", "Une question", "Une question, une facture échue, un document reçu ou une heure fixée"],
+            ["Ce qu'il consulte", "Les réponses et les documents qu'on lui a donnés", "Vos clients, vos commandes, vos factures et vos messages"],
+            ["Ce que vous obtenez", "Une réponse", "Une tâche préparée ou terminée"],
+            ["Ce qu'il vous reste à faire", "Le travail que la question demande", "Valider ou corriger"],
+            ["Ce qu'il faut pour l'installer", "Une liste de questions et de réponses", "Un accès à vos données et des règles écrites"],
+          ],
+        },
+      },
+      {
+        h: "Quand un chatbot suffit",
+        p: "Un chatbot suffit quand ces trois points sont vrais :",
+        liste: [
+          "vos clients posent toujours les mêmes questions, sur les horaires, l'adresse, les délais ou les retours ;",
+          "la réponse est la même pour tout le monde ;",
+          "personne n'a rien à faire après la réponse.",
+        ],
+      },
+      { p: "Une page de questions bien écrite sur votre site peut même faire l'affaire." },
+      {
+        h: "Quand il vous faut un agent IA",
+        p: "Un agent devient utile quand la tâche ressemble à ceci :",
+        liste: [
+          "la réponse dépend du client, de sa commande ou de son historique ;",
+          "la tâche revient chaque semaine et suit des règles que vous savez expliquer ;",
+          "elle oblige à passer de la messagerie au logiciel, puis au tableur ;",
+          "elle doit se faire même quand personne ne la demande.",
+        ],
+      },
+      {
+        p: "La [relance des factures](/offres/relances-impayes) est le meilleur exemple. Un chatbot ne relance personne, parce qu'il attend qu'on lui parle. Un agent regarde chaque matin les factures échues, vérifie que le règlement n'est pas arrivé et prépare un message pour chaque client. Vous lisez, vous corrigez si besoin et vous envoyez.",
+      },
+      {
+        h: "Cinq questions à poser avant de choisir",
+        p: "Le mot « agent » fait vendre, et tout ce qui porte ce nom n'en est pas un. En juin 2025, le cabinet Gartner [a alerté](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027) sur des chatbots et d'anciens outils d'automatisation simplement rebaptisés « agents ». Il estimait que, sur des milliers de vendeurs, environ 130 proposaient de vrais agents.",
+      },
+      {
+        p: "Ces cinq questions vous aident à faire le tri :",
+        etapes: [
+          "**Que fait-il quand personne ne lui parle ?** Un agent démarre aussi à partir d'une date, d'un document ou d'une facture échue.",
+          "**Dans quels outils peut-il lire, et dans lesquels peut-il écrire ?** Demandez la liste exacte.",
+          "**Qu'est-ce qui part sans mon accord ?** C'est à vous de fixer cette limite, et de pouvoir la changer.",
+          "**Où puis-je voir ce qu'il a fait ?** Chaque action doit garder sa date et sa raison.",
+          "**Que fait-il quand il ne sait pas ?** Il doit s'arrêter et prévenir une personne, sans inventer de réponse.",
+        ],
+      },
+      {
+        p: "Demandez ensuite un essai sur trois de vos vraies factures ou trois de vos vrais messages, plutôt qu'une démonstration sur des données inventées.",
+      },
+      {
+        h: "Ce que la loi demande",
+        p: "Depuis le 2 août 2026, [le règlement européen sur l'IA](https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act) s'applique aux outils qui parlent directement à vos clients. Une personne qui échange avec un chatbot ou un agent doit savoir qu'il s'agit d'une IA, sauf quand c'est évident. L'obligation porte sur le fournisseur de l'outil : vérifiez avec lui que l'information apparaît dès le premier échange.",
+      },
+      {
+        h: "Par quoi commencer",
+        p: "Choisissez une seule tâche, celle qui revient chaque semaine et que tout le monde repousse. Notez pendant une semaine le temps qu'elle vous prend. Confiez-la ensuite à l'agent, relisez tout ce qu'il prépare et comparez.",
+      },
+      {
+        p: "C'est ainsi que nous travaillons chez Omega. [Nos agents](/agents-ia) travaillent dans Omega, [notre ERX](/erx), c'est-à-dire un logiciel de gestion qui fait une partie du travail. Il remplace votre logiciel actuel ou s'installe à côté. Au départ, vous validez tout. Vous décidez ensuite de ce qui peut partir seul, et la comptabilité reste toujours validée par une personne.",
+      },
+      {
+        h: "Questions fréquentes",
+        q: "Un assistant IA grand public est-il un agent ?",
+        p: "Pas à lui seul. Il répond à ce que vous lui demandez, mais il ne connaît ni vos clients ni vos factures tant qu'il n'est pas relié à vos outils.",
+      },
+      {
+        q: "Peut-on avoir les deux ?",
+        p: "Oui. Le chatbot répond aux questions simples sur votre site, et l'agent traite celles qui demandent un vrai travail.",
+      },
+      {
+        q: "Un agent IA est-il réservé aux grandes entreprises ?",
+        p: "Non. Dans une petite équipe, la même personne fait souvent la vente, la facture et la relance, et c'est elle qui gagne du temps.",
+      },
+      {
+        q: "Faut-il changer de logiciel pour avoir un agent IA ?",
+        p: "Non. Un agent peut travailler avec le logiciel que vous avez déjà, à condition de pouvoir en lire les données.",
+      },
+    ],
+  },
   {
     slug: "facturation-electronique-2026",
     initials: "PB",

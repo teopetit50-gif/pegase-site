@@ -12,6 +12,7 @@ import {
   IconeCalendrier,
 } from "@/components/en/blog/BlogKit";
 import CartesArticles from "@/components/en/blog/CartesArticles";
+import CorpsArticle from "@/components/en/blog/CorpsArticle";
 import { ANCIENNES_ADRESSES, POSTS } from "@/lib/en/content";
 import { fr } from "@/lib/typo";
 import { SITE_URL } from "@/lib/en/site";
@@ -175,14 +176,7 @@ export default async function ArticlePage({
               </div>
 
               {/* corps — la typo vit dans .b-rte (globals.css) */}
-              <div className="b-rte mt-12 sm:mt-14">
-                {post.body.map((b, idx) => (
-                  <div key={idx}>
-                    {b.h && <h2>{fr(b.h)}</h2>}
-                    <p>{fr(b.p)}</p>
-                  </div>
-                ))}
-              </div>
+              <CorpsArticle body={post.body} />
             </div>
           </div>
 
