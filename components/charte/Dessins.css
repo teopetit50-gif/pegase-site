@@ -51,7 +51,7 @@
 
 /* quatre mois, trois logiciels */
 .ds .ds-mois { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid #ecece9; }
-.ds-mois span { padding: 0.8em 0 0.8em 0.9em; font-size: 0.9em; }
+.ds-mois span { padding: 0.8em 0 0.8em 1em; font-size: 0.9em; }
 .ds-mois span + span { border-left: 1px solid #ecece9; }
 .ds .ds-etapes {
   display: grid;
@@ -78,7 +78,7 @@
 
 /* ce que vous nous dites, ce que nous répondons */
 .ds-reponses :is(.ds-tete, dl > div) { display: grid !important; grid-template-columns: 1.12fr 1fr; }
-.ds .ds-reponses .ds-tete { font-size: 0.88em; padding-block: 0.8em; }
+.ds .ds-reponses .ds-tete { font-size: 0.88em; padding: 0.8em 1.31em; }
 .ds .ds-reponses dt { color: #202322; }
 .ds-reponses dd { color: #55574f; text-align: left; }
 .ds-reponses dd b { color: #202322; }
@@ -91,9 +91,9 @@
 .ds .ds-barre { display: flex; align-items: baseline; gap: 1.3em; padding: 0.85em 1.25em; border-bottom: 1px solid #ecece9; }
 .ds-barre b { margin-right: auto; }
 .ds-barre span { font-size: 0.88em; }
-.ds-page { padding: 1.6em 1.25em 4.2em; background: #f7f7f5; }
+.ds-page { padding: 1.6em 1.25em 5em; background: #f7f7f5; }
 .ds .ds-page p { max-width: 9em; font-family: var(--font-omega-titre), "Playfair Display", Georgia, serif; font-size: 1.95em; line-height: 1.12; letter-spacing: -0.03em; }
 .ds-page b { display: inline-block; margin-top: 1.2em; padding: 0.55em 1em; border-radius: 0.5em; background: #202322; color: #fff; font-weight: 400; }
-.ds-demande { position: absolute; right: 0; bottom: 0; width: 56%; padding: 0.9em 1.1em; border: 1px solid #e4e4e1; border-radius: 0.75em; background: #fff; box-shadow: 0 1em 2em -1em #0006; }
+.ds-demande { position: absolute; right: 0; bottom: 0; width: max(56%, 16.4em); padding: 0.9em 1.1em; border: 1px solid #e4e4e1; border-radius: 0.75em; background: #fff; box-shadow: 0 1em 2em -1em #0006; }
 .ds-demande :is(b, span) { display: block; }
 .ds-demande span { margin-top: 0.35em; }
