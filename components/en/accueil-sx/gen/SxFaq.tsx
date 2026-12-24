@@ -85,10 +85,6 @@ export default function SxFaq() {
               <div>
                 <p>
                   {"An ERP records your sales, purchasing and accounting. An ERX also does part of the work: follow-ups, invoice entry, payment checks, customer replies. It's the name Gartner has given since 2026 to the generation that follows the ERP."}
-                  {" "}
-                  <Link href={"/en/erx"} className={"underline underline-offset-[3px]"}>
-                    {"Read the definition of ERX"}
-                  </Link>
                 </p>
               </div>
             </div>

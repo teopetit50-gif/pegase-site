@@ -253,6 +253,9 @@ export type Post = {
   /** la couverture dessinée (components/blog/Couverture.tsx) : jamais de
       photo de banque d'images sur le blog (Teo, 23/12/2026) */
   dessin: Dessin;
+  /** en ligne et dans le plan du site, mais ni dans la liste du blog ni sous
+      « À lire ensuite » : pour Google et les IA (Teo, 24/12/2026) */
+  discret?: boolean;
   /** un bloc : titre, question, paragraphe, liste, étapes, tableau, dans cet
       ordre. Dans un texte : **gras** et [texte](/adresse). */
   body: {
@@ -277,6 +280,7 @@ export const ANCIENNES_ADRESSES: Record<string, string> = {
 export const POSTS: Post[] = [
   {
     slug: "agent-ia-ou-chatbot",
+    discret: true,
     initials: "AC",
     author: "L'équipe Omega",
     date: "23 déc. 2026",

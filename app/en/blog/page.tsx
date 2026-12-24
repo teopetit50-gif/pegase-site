@@ -59,7 +59,7 @@ export default function BlogPage() {
           </Section>
           <Section>
             <div className="ch-contenu">
-              <CartesArticles articles={POSTS} />
+              <CartesArticles articles={POSTS.filter((p) => !p.discret)} />
             </div>
           </Section>
           <BlogCta />
