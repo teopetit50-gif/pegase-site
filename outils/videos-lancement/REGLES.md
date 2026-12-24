@@ -116,7 +116,11 @@ Teo, le 23/12 : « les trucs bougent, le dashboard flotte et se déplace un peti
 ## 4. L'image
 
 1. **Une seule chose à lire par écran** : la phrase. Le reste se regarde : la fenêtre, où une seule zone travaille à la fois.
-2. **Fond blanc, du premier au dernier plan.** Teo, le 23/12 : « j'aime pas les fonds noirs, garde blanc ». Le problème, le logo et l'adresse aussi. Une lumière pêche très claire est permise derrière un titre. Si la vidéo suivie est sombre, on garde sa mise en page et son rythme, et on la passe en clair : `<Clair.Provider value={true}>` (`extrait/base.tsx`) le fait pour les pièces communes. **Aucun pavé sombre** non plus, ni carte noire.
+2. **Le fond est celui des vidéos du site**, plus jamais blanc (Teo, le 24/12 : « pourquoi les designs sont tous les mêmes, regarde le fond de la vidéo de la page d'accueil et les vidéos de la formation »). Dix fonds prêts, un par film, dans `fonds/` : une image **immobile** du premier au dernier plan, posée par `Decor.tsx` derrière tout le reste (`public/fond.jpg`). Aucune vraie photo de paysage (« c'est de la vraie photo, donc j'aime pas du tout »), aucun fond noir, **aucun pavé sombre** ni carte noire. `<Clair.Provider value={true}>` reste : les cartes sont claires.
+   - **Texte posé hors d'une carte : blanc.** Exception, le film 7 (nuages clairs) : titres noirs. Un mot en couleur dans un titre disparaît sur ces fonds : blanc aussi.
+   - **Rien de blanc ou de pêche à moitié transparent directement sur le fond** : ça vire au gris. Lueurs et ondes en orange (`rgba(247,130,76,…)`) ; une plaque qui pâlit garde une plaque blanche dessous.
+   - **La phrase de fin au-dessus de l'horizon**, jamais sur les fleurs.
+   - Ce qui a été changé dans les dix films, mot pour mot : `fonds/blanc.py`.
 3. **Une seule couleur d'habillage par film**, et des gris. Les vraies fenêtres gardent les leurs. Pas de pastilles d'icônes de couleur dessinées en plus.
 4. Phrase au-dessus d'un écran : 34 à 42 px en 1280 (§ 0.1). Phrase seule au centre : 57 à 66 px. Un cran plus petit que l'envie : Teo trouve vite un texte « un tout petit peu trop gros ».
 5. **Le niveau de détail est celui de la vidéo suivie** : police, graisse, interlettrage, filets, ombres, rayons, icônes. On compare les deux images en grand, côte à côte.
@@ -151,7 +155,8 @@ Musique originale (`outils/son.py`, modèle `outils/son-travail.json`), jamais c
 7. **Ombre d'une grande fenêtre** : en grand, le navigateur coupe net une ombre CSS très floue. `Fenetre` est corrigée (23/12). Pour toute autre grande carte, poser `Ombre` (`kit/src/kit/ombre.tsx`) à la place du `boxShadow` flou ; `outils/ombres.py` fait la même chose en image.
 8. **Un `Morceau` posé sur une fenêtre à une échelle non entière tremble d'un demi-pixel à l'arrêt** (vu dans les films 7 et 10, `repos.py` le signale). Photographier plutôt la fenêtre entière dans chaque état.
 9. **Compression** : partir des images du rendu et ne comprimer qu'une fois ; deux passages font battre les textes immobiles. Réglage le plus calme mesuré, déjà dans `outils/monter.py` : `-qp 12 -x264-params keyint=9999:scenecut=0:bframes=0:ipratio=1.0:deblock=-1,-1:no-fast-pskip=1:no-dct-decimate=1` (`-qp` à la place de `-crf`, trouvé par le film 10 : 8 points clignotaient encore sur « appel offert », plus aucun ; fichier presque deux fois plus lourd ; `bframes=0`, trouvé par le film 8 : sur l'exemple, 12 points sautaient dans un plan posé, plus aucun sans images B, pour le même poids), avec `-force_key_frames` au **départ de chaque phrase**, jamais au milieu d'une phrase posée, même si un objet bouge dessous à ce moment-là (film 2 : placée là, une image clé la fait battre, écart 61) ; sinon une image clé tombe au milieu d'une phrase posée et ses lettres battent. `outils/monter.py` (film 3) fige en plus chaque arrêt sur une seule image. Contrôle : `outils/battement.py`. **Le blanc doit rester blanc** : réduire avec `scale=1920:1080:flags=area+accurate_rnd+full_chroma_int:in_color_matrix=bt601:in_range=full:out_color_matrix=bt709:out_range=tv`. Sans ces options, le fond sort à 251 au lieu de 255, un gris qui se voit sur une page blanche.
-10. Envoi à Teo depuis la session du film, avec ce qui n'a pas été vérifié (son non écouté, lecture continue non regardée).
+10. **Film sur un fond détaillé** : `fonds/rend.mjs` rend en 3840 × 2160 et réduit à la volée, sans perte et sans remplir le disque ; `fonds/lisse.py` enlève les blocs de compression des ciels et double le fond pixel pour pixel ; `fonds/monte-video.py` comprime une seule fois.
+11. Envoi à Teo depuis la session du film, avec ce qui n'a pas été vérifié (son non écouté, lecture continue non regardée).
 
 ## 8. Ce qui a déjà été refusé, pour ne pas le refaire
 
@@ -169,6 +174,8 @@ Musique originale (`outils/son.py`, modèle `outils/son-travail.json`), jamais c
 | une flèche au feutre sur la phrase | « ça ne fait pas très pro » | § 4.6 |
 | une vidéo qui ne suit aucun exemple | « ça ne ressemble en rien aux vidéos que je t'ai montrées » | § 4.5 |
 | une histoire de relance de facture | « c'est de la merde » | § 1.4 |
+| les dix films sur le même fond blanc | « pourquoi les designs sont tous les mêmes, regarde le fond de la vidéo d'accueil » | § 4.2 |
+| des panoramas tirés de vraies photos | « c'est de la vraie photo, donc j'aime pas du tout » | § 4.2 |
 | des phrases posées une à une sur du blanc, avec un arrêt après chacune | « ça manque cruellement de dynamisme » | § 0 |
 | des textes plats, la même histoire dans tous les films | « leurs textes sont un peu trop nuls, ça ne montre pas l'idée d'Omega » | `IDEES.md` |
 
