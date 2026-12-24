@@ -51,6 +51,8 @@
   .barre-appel:active { transform: scale(0.97); }
   .barre-appel:focus-visible { outline: 2px solid #121212; outline-offset: 2px; }
   .sx-navbar > .barre-appel + button { margin-left: 8px; }
+  /* accueil, la fiche client : date et nom entiers sur deux lignes */
+  .sx .sb-upcoming p { white-space: normal; }
 }
 
 @media (max-width: 767px) {
@@ -286,6 +288,7 @@
   .p-gestion #modules .p-2 { padding: 40px 24px 32px !important; }
   .p-gestion #modules :is(.px-2.pt-4, .px-6.py-6, .px-4.pb-6) { padding-inline: 0 !important; }
   .p-gestion #demarrage ul > li > .p-6 { padding: 20px 24px !important; border-radius: 0 !important; }
+  .p-gestion ul.grid-cols-2.gap-px > li .rounded-\[10px\] { border-radius: 0 !important; }
   .p-gestion #questions :is(button, .px-4.pb-6) { padding-inline: 24px !important; border-radius: 0 !important; }
   .p-gestion #offre > .grid { gap: 0 !important; padding: 0 !important; background: #fff !important; scroll-padding-inline: 0; }
   .p-gestion #offre > .grid > * { flex-basis: calc(100% - 28px) !important; border-right: 1px solid #e7e5e4; }
