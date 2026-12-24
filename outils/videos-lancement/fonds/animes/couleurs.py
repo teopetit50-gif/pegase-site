@@ -50,12 +50,13 @@ def ronds(z, m):
         x, y, w, h, a = map(int, q[i])
         if not (4 <= w <= 40 and abs(w - h) <= 2 and a > .6 * w * h): continue
         cx, cy = k[i]; yy = int(round(cy))
+        E = [] # tous les écarts qui tombent dans le jaune et dans le rouge ; leur milieu donne le centre des ronds
         for e in np.arange(1.3, 2.3, .05):
             xj, xr = int(round(cx - e * w)), int(round(cx - 2 * e * w))
-            if xr < 1: break
-            j, r = _tsv(z[yy, xj]), _tsv(z[yy, xr])
-            if 34 < j[0] < 54 and j[1] > .1 and (r[0] < 14 or r[0] > 346) and r[1] > .08:
-                g = int(w * .5) + 2; L.append((max(xr - g, 0), max(yy - g, 0), xj + g, yy + g)); break
+            if xr < 0: break
+            u, r = _tsv(z[yy, xj]), _tsv(z[yy, xr])
+            if 34 < u[0] < 54 and u[1] > .1 and (r[0] < 14 or r[0] > 346) and r[1] > .08: E.append(e)
+        if E: e = (E[0] + E[-1]) / 2; g = int(w * .5) + 3; L.append((max(int(cx - 2 * e * w) - g, 0), max(yy - g, 0), int(cx - e * w) + g, yy + g))
     return L
 def recolore(a, n):
     """a : image rgba 8 bits prémultipliée ; rend la même, aux couleurs du film n"""
