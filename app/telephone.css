@@ -525,6 +525,7 @@
   .p-erx .grp-accordeon-items button { padding-inline: 0 !important; }
 
   .p-garder .relative.h-\[400px\] { height: auto !important; aspect-ratio: 342 / 600; }
+  .p-garder .aspect-square:has(> .absolute.inset-0.flex > [class*="max-w-[24rem]"]) { aspect-ratio: 342 / 384 !important; }
   .p-garder .relative.h-\[400px\] > .bottom-0.left-8 { top: 24px !important; left: 20px !important; }
 
   .charte .ag-scene { min-height: 0 !important; padding: 16px !important; }
@@ -554,7 +555,8 @@
   /* /sur-mesure réduit ses maquettes d'un bloc (`zoom`, app/sur-mesure/
      mobile.css, à la demande de Teo) : on ne les regrossit pas, on n'écrit
      plus dessous de 10 px une fois réduit. */
-  .p-mesure section > .mt-12.px-4 .text-xs { font-size: 13.4px !important; }
+  .p-mesure section > .mt-12.px-4 .text-xs { font-size: 14.2px !important; }
+  .p-mesure article > .flex.h-11 > .font-medium { flex-shrink: 0; white-space: nowrap; }
   .p-mesure #features .mt-16.max-w-4xl :is(.text-\[8px\], .text-\[9px\], .text-\[10px\]) { font-size: 13px !important; line-height: 1.35 !important; }
   .p-mesure #features :is(.max-w-xl.self-center, .max-w-sm.self-center, .h-\[320px\]) :is(.text-xs, .text-\[12px\]) { font-size: 13.8px !important; }
   .p-mesure #features .max-w-sm.self-center .text-\[13px\] { font-size: 14.6px !important; }
@@ -567,4 +569,8 @@
 @media (max-width: 379px) {
   .sch-onglets { flex-wrap: nowrap !important; }
   .sch-onglet { padding-inline: 8px !important; font-size: 12.5px !important; white-space: nowrap; }
+  /* la carte et les sceaux rétrécissent avec l'écran : leurs lettres grandissent d'autant */
+  .p-garder .absolute.inset-0.flex > [class*="max-w-[24rem]"] :is(.text-\[12px\], .text-\[13px\], .text-sm) { font-size: 15.6px !important; }
+  .p-garder .aspect-square:has(> .absolute.inset-0.flex > [class*="max-w-[24rem]"]) { aspect-ratio: 312 / 392 !important; }
+  .p-garder svg:has(textPath) text { font-size: 10.8px !important; }
 }
