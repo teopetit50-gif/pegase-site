@@ -42,6 +42,16 @@ Chaque écran de `/erx` prend la place d'une image de `/secteurs/groupes`, au
 | produit-ventes     | `public/produit/ventes.webp`     | 2880 × 1800 |
 | produit-banque     | `public/produit/banque.webp`     | 2880 × 1800 |
 
+La page « Logiciel » (`/offres`, refaite le 24/12/2026) montre un écran par
+module, en plus de `produit-tableau-de-bord` et d'`enonce-logiciel` dans son
+héros. Les plans `logiciel-*` sortent dans `public/offres/ecrans/` ; sauf la
+boîte mail, la page n'en montre que le haut (la fenêtre dépasse par le bas) :
+
+| écran (ici)          | image                                | taille      |
+|----------------------|--------------------------------------|-------------|
+| logiciel-boite-mail  | `public/offres/ecrans/boite-mail.webp` (héros) | 2880 × 1800 |
+| logiciel-ventes, -achats, -stock, -banque, -comptabilite, -documents, -agents | `public/offres/ecrans/<module>.webp` | 2880 × 1872 |
+
 Les pages métier montrent le même logiciel, avec le menu du métier (`data-menu`
 dans `ecrans.html`, règles dans `secteurs.css`). Ces huit écrans remplacent
 depuis le 22/12/2026 des captures de `/espace2`, qui n'est pas le dessin du

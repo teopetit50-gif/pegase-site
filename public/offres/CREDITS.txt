@@ -1,0 +1,11 @@
+mer.webp
+    Œuvre   : « Seascape », Pierre-Auguste Renoir, 1879, huile sur toile
+    Musée   : The Art Institute of Chicago, Potter Palmer Collection, 1922.438
+    Source  : https://www.artic.edu/artworks/81557
+    Licence : domaine public (CC0, « is_public_domain » dans l'API du musée)
+    Recadrée (sans le ciel d'orage ni la signature) et éclaircie de 10 %.
+    Sert à la page Logiciel (/offres), derrière les écrans.
+
+ecrans/*.webp
+    Écrans du logiciel sur données d'exemple, peints par outils/ecrans-erx
+    (plans « logiciel-… »).

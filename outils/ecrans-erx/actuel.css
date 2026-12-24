@@ -629,3 +629,33 @@ body {
 .omega-app.logiciel .tab th {
   padding-top: 12px;
 }
+
+/* ── la page logiciel (/offres), 24/12/2026 ─────────────────────────── */
+[data-ecran^="logiciel-"] .tab td {
+  white-space: nowrap;
+}
+.p-valider {
+  border: 1px solid var(--v-filet);
+  border-radius: 12px;
+}
+.l-valider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px 9px 14px;
+  font-size: 12.5px;
+}
+.l-valider + .l-valider {
+  border-top: 1px solid var(--v-filet-2);
+}
+.l-valider b {
+  font-weight: 500;
+  flex: 0 0 210px;
+}
+.l-valider span {
+  color: var(--v-gris);
+  flex: 1;
+}
+.l-valider em {
+  font-style: normal;
+}

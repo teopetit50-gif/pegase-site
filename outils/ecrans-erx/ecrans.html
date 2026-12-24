@@ -627,6 +627,207 @@
 </section>
 
 
+<!-- ═══ LA PAGE LOGICIEL, /offres (24/12/2026) : un écran par module, dans la
+     même fenêtre, à 1000 px de large (zoom 1,44) pour rester lisible à 800 px
+     sur la page. logiciel-<vue> sort dans public/offres/ecrans/. ═══ -->
+
+<section data-ecran="logiciel-ventes" class="opaque" style="width:1440px;height:936px;overflow:hidden">
+  <div class="omega-app" data-actif="ventes" style="zoom:1.44;width:1000px;height:650px">
+    <div class="contenu">
+      <div class="titre-page"><div><h1>Ventes</h1><p>Devis, livraisons et factures</p></div><span class="pousse btn noir"><svg class="ico"><use href="#i-plus"/></svg>Nouveau devis</span></div>
+      <div class="filtres"><span class="on">Devis</span><span>Commandes</span><span>Livraisons</span><span>Factures</span></div>
+      <table class="tab">
+        <thead><tr><th>N° devis</th><th>Client</th><th>Date</th><th class="n">Total HT</th><th>Statut</th></tr></thead>
+        <tbody>
+          <tr><td>D-2026-0341</td><td>Menuiserie des Deux Rives</td><td class="gris">12/12/2026</td><td class="n">1 433,05 €</td><td><span class="pastille p-gris nue">Brouillon</span></td></tr>
+          <tr><td>D-2026-0340</td><td>Serres du Vallon</td><td class="gris">11/12/2026</td><td class="n">1 505,70 €</td><td><span class="pastille p-vert nue">Accepté · à facturer</span></td></tr>
+          <tr><td>D-2026-0339</td><td>Atelier des Tilleuls</td><td class="gris">10/12/2026</td><td class="n">711,06 €</td><td><span class="pastille p-gris nue">Envoyé au client</span></td></tr>
+          <tr><td>D-2026-0337</td><td>Imprimerie du Canal</td><td class="gris">09/12/2026</td><td class="n">4 980,00 €</td><td><span class="pastille p-vert nue">Facturé</span></td></tr>
+          <tr><td>D-2026-0336</td><td>Garage du Lac</td><td class="gris">08/12/2026</td><td class="n">2 214,40 €</td><td><span class="pastille p-gris nue">Relancé · sans réponse</span></td></tr>
+          <tr><td>D-2026-0334</td><td>Transports du Plateau</td><td class="gris">05/12/2026</td><td class="n">3 120,00 €</td><td><span class="pastille p-vert nue">Facturé</span></td></tr>
+          <tr><td>D-2026-0331</td><td>Comptoir du Midi</td><td class="gris">03/12/2026</td><td class="n">1 840,00 €</td><td><span class="pastille p-vert nue">Facturé</span></td></tr>
+          <tr><td>D-2026-0329</td><td>Menuiserie des Deux Rives</td><td class="gris">01/12/2026</td><td class="n">960,00 €</td><td><span class="pastille p-gris nue">Refusé</span></td></tr>
+          <tr><td>D-2026-0327</td><td>Serres du Vallon</td><td class="gris">28/11/2026</td><td class="n">2 090,00 €</td><td><span class="pastille p-vert nue">Facturé</span></td></tr>
+          <tr><td>D-2026-0325</td><td>Atelier des Tilleuls</td><td class="gris">26/11/2026</td><td class="n">720,00 €</td><td><span class="pastille p-vert nue">Facturé</span></td></tr>
+          <tr><td>D-2026-0322</td><td>Garage du Lac</td><td class="gris">24/11/2026</td><td class="n">1 150,00 €</td><td><span class="pastille p-vert nue">Facturé</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section data-ecran="logiciel-achats" class="opaque" style="width:1440px;height:936px;overflow:hidden">
+  <div class="omega-app" data-actif="achats" style="zoom:1.44;width:1000px;height:650px">
+    <div class="contenu">
+      <div class="titre-page"><div><h1>Achats</h1><p>Commandes, réceptions et factures fournisseurs</p></div><span class="pousse btn noir"><svg class="ico"><use href="#i-plus"/></svg>Nouvelle commande</span></div>
+      <div class="filtres"><span class="on">Commandes</span><span>Réceptions</span><span>Factures</span></div>
+      <table class="tab">
+        <thead><tr><th>N°</th><th>Fournisseur</th><th>Attendue le</th><th class="n">Total HT</th><th>État</th></tr></thead>
+        <tbody>
+          <tr><td>CF-2296</td><td>Fournitures du Canal</td><td class="gris">18/12/2026</td><td class="n">412,80 €</td><td><span class="pastille p-gris nue">Proposée · à valider</span></td></tr>
+          <tr><td>CF-2295</td><td>Pompes du Littoral</td><td class="gris">16/12/2026</td><td class="n">3 450,00 €</td><td><span class="pastille p-gris nue">Envoyée</span></td></tr>
+          <tr><td>CF-2294</td><td>Robinetterie du Pont</td><td class="gris">15/12/2026</td><td class="n">864,50 €</td><td><span class="pastille p-gris nue">Envoyée</span></td></tr>
+          <tr><td>CF-2291</td><td>Fournitures du Canal</td><td class="gris">11/12/2026</td><td class="n">207,00 €</td><td><span class="pastille p-vert nue">Reçue · facture rapprochée</span></td></tr>
+          <tr><td>CF-2290</td><td>Aciers du Plateau</td><td class="gris">11/12/2026</td><td class="n">1 920,00 €</td><td><span class="pastille p-vert nue">Reçue · stock à jour</span></td></tr>
+          <tr><td>CF-2288</td><td>Quincaillerie des Quais</td><td class="gris">09/12/2026</td><td class="n">318,20 €</td><td><span class="pastille p-gris nue">Reçue en partie</span></td></tr>
+          <tr><td>CF-2286</td><td>Aciers du Plateau</td><td class="gris">05/12/2026</td><td class="n">2 740,00 €</td><td><span class="pastille p-vert nue">Reçue · facture rapprochée</span></td></tr>
+          <tr><td>CF-2283</td><td>Robinetterie du Pont</td><td class="gris">02/12/2026</td><td class="n">596,00 €</td><td><span class="pastille p-vert nue">Reçue · facture rapprochée</span></td></tr>
+          <tr><td>CF-2280</td><td>Pompes du Littoral</td><td class="gris">28/11/2026</td><td class="n">1 275,00 €</td><td><span class="pastille p-vert nue">Reçue · facture rapprochée</span></td></tr>
+          <tr><td>CF-2277</td><td>Quincaillerie des Quais</td><td class="gris">26/11/2026</td><td class="n">184,60 €</td><td><span class="pastille p-vert nue">Reçue · facture rapprochée</span></td></tr>
+          <tr><td>CF-2274</td><td>Fournitures du Canal</td><td class="gris">24/11/2026</td><td class="n">530,40 €</td><td><span class="pastille p-vert nue">Reçue · facture rapprochée</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section data-ecran="logiciel-stock" class="opaque" style="width:1440px;height:936px;overflow:hidden">
+  <div class="omega-app" data-actif="stock" style="zoom:1.44;width:1000px;height:650px">
+    <div class="contenu">
+      <div class="titre-page"><div><h1>Articles et stock</h1><p>Chaque article, par dépôt, avec son seuil</p></div><span class="pousse btn"><svg class="ico"><use href="#i-cherche"/></svg>Rechercher</span></div>
+      <div class="m-propose"><svg class="ico"><use href="#i-stock"/></svg><div class="txt"><b>Deux articles sont passés sous leur seuil</b><span class="sous">La commande CF-2296 est préparée chez Fournitures du Canal.</span></div><span class="btn noir">Voir la commande</span></div>
+      <table class="tab">
+        <thead><tr><th>Référence</th><th>Article</th><th>Dépôt</th><th class="n">En stock</th><th class="n">Seuil</th><th>État</th></tr></thead>
+        <tbody>
+          <tr><td class="gris">PE-3104</td><td>Pompe à eau</td><td>Central</td><td class="n">1</td><td class="n gris">2</td><td><span class="pastille p-vert nue">Sous le seuil</span></td></tr>
+          <tr><td class="gris">RL-2010</td><td>Raccord laiton 20 mm</td><td>Central</td><td class="n">34</td><td class="n gris">40</td><td><span class="pastille p-vert nue">Sous le seuil</span></td></tr>
+          <tr><td class="gris">VA-0512</td><td>Vanne quart de tour 1/2</td><td>Central</td><td class="n">86</td><td class="n gris">25</td><td><span class="pastille p-gris nue">En stock</span></td></tr>
+          <tr><td class="gris">VA-0534</td><td>Vanne quart de tour 3/4</td><td>Nord</td><td class="n">41</td><td class="n gris">20</td><td><span class="pastille p-gris nue">En stock</span></td></tr>
+          <tr><td class="gris">TU-1600</td><td>Tube multicouche 16 mm</td><td>Central</td><td class="n">620 m</td><td class="n gris">200 m</td><td><span class="pastille p-gris nue">En stock</span></td></tr>
+          <tr><td class="gris">CO-0090</td><td>Coude 90° laiton</td><td>Nord</td><td class="n">118</td><td class="n gris">50</td><td><span class="pastille p-gris nue">En stock</span></td></tr>
+          <tr><td class="gris">CL-0041</td><td>Clapet antiretour</td><td>Central</td><td class="n">27</td><td class="n gris">10</td><td><span class="pastille p-gris nue">En stock</span></td></tr>
+          <tr><td class="gris">JO-0207</td><td>Joint fibre 20/27</td><td>Central</td><td class="n">940</td><td class="n gris">300</td><td><span class="pastille p-gris nue">En stock</span></td></tr>
+          <tr><td class="gris">FI-0118</td><td>Filtre à tamis</td><td>Nord</td><td class="n">19</td><td class="n gris">8</td><td><span class="pastille p-gris nue">En stock</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section data-ecran="logiciel-banque" class="opaque" style="width:1440px;height:936px;overflow:hidden">
+  <div class="omega-app" data-actif="banque" style="zoom:1.44;width:1000px;height:650px">
+    <div class="contenu">
+      <div class="titre-page"><div><h1>Banque et trésorerie</h1><p>Vos comptes, rapprochés chaque matin</p></div><span class="pousse pastille p-vert">À jour ce matin</span></div>
+      <div class="cartes-solde">
+        <div class="chiffre"><small>Compte courant</small><b>33 403,60 €</b><em>14 opérations rapprochées</em></div>
+        <div class="chiffre"><small>À encaisser sous 30 jours</small><b>14 630,00 €</b><em>7 factures</em></div>
+        <div class="chiffre"><small>À payer sous 30 jours</small><b>10 762,00 €</b><em>5 fournisseurs</em></div>
+      </div>
+      <table class="tab">
+        <thead><tr><th>Date</th><th>Opération</th><th>Rapprochée avec</th><th class="n">Montant</th><th>État</th></tr></thead>
+        <tbody>
+          <tr><td class="gris">12/12</td><td>Virement Serres du Vallon</td><td class="gris">FAC-0398</td><td class="n">+ 2 090,00 €</td><td><span class="pastille p-vert nue">Rapprochée</span></td></tr>
+          <tr><td class="gris">11/12</td><td>Prélèvement Fournitures du Canal</td><td class="gris">F-2291</td><td class="n">− 248,40 €</td><td><span class="pastille p-vert nue">Rapprochée</span></td></tr>
+          <tr><td class="gris">11/12</td><td>Virement Atelier des Tilleuls</td><td class="gris">FAC-0404</td><td class="n">+ 720,00 €</td><td><span class="pastille p-vert nue">Rapprochée</span></td></tr>
+          <tr><td class="gris">10/12</td><td>Paiement carte · 2 opérations</td><td class="gris">à identifier</td><td class="n">− 86,20 €</td><td><span class="pastille p-gris nue">À vérifier</span></td></tr>
+          <tr><td class="gris">09/12</td><td>Virement Garage du Lac</td><td class="gris">FAC-0401</td><td class="n">+ 1 150,00 €</td><td><span class="pastille p-vert nue">Rapprochée</span></td></tr>
+          <tr><td class="gris">08/12</td><td>Prélèvement Aciers du Plateau</td><td class="gris">F-2268</td><td class="n">− 3 288,00 €</td><td><span class="pastille p-vert nue">Rapprochée</span></td></tr>
+          <tr><td class="gris">05/12</td><td>Virement Transports du Plateau</td><td class="gris">FAC-0395</td><td class="n">+ 560,00 €</td><td><span class="pastille p-vert nue">Rapprochée</span></td></tr>
+          <tr><td class="gris">04/12</td><td>Frais bancaires de novembre</td><td class="gris">écriture proposée</td><td class="n">− 24,90 €</td><td><span class="pastille p-gris nue">À vérifier</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section data-ecran="logiciel-comptabilite" class="opaque" style="width:1440px;height:936px;overflow:hidden">
+  <div class="omega-app" data-actif="compta" style="zoom:1.44;width:1000px;height:650px">
+    <div class="contenu">
+      <div class="titre-page"><div><h1>Comptabilité</h1><p>Les écritures du mois et votre TVA</p></div><span class="pousse pastille p-ambre">3 écritures à valider</span></div>
+      <div class="cartes-solde">
+        <div class="chiffre"><small>TVA collectée</small><b>7 102,40 €</b><em>sur les ventes de décembre</em></div>
+        <div class="chiffre"><small>TVA déductible</small><b>2 318,60 €</b><em>sur les achats de décembre</em></div>
+        <div class="chiffre"><small>TVA à payer</small><b>4 783,80 €</b><em>à ce jour</em></div>
+      </div>
+      <table class="tab">
+        <thead><tr><th>Date</th><th>Pièce</th><th>Compte</th><th class="n">Débit</th><th class="n">Crédit</th><th>État</th></tr></thead>
+        <tbody>
+          <tr><td class="gris">12/12</td><td>FAC-0398</td><td>512 Banque</td><td class="n">2 090,00 €</td><td class="n"></td><td><span class="pastille p-vert nue">Validée</span></td></tr>
+          <tr><td class="gris">12/12</td><td>FAC-0398</td><td>411 Clients</td><td class="n"></td><td class="n">2 090,00 €</td><td><span class="pastille p-vert nue">Validée</span></td></tr>
+          <tr><td class="gris">11/12</td><td>F-2291</td><td>607 Achats de marchandises</td><td class="n">207,00 €</td><td class="n"></td><td><span class="pastille p-gris nue">À valider</span></td></tr>
+          <tr><td class="gris">11/12</td><td>F-2291</td><td>44566 TVA déductible</td><td class="n">41,40 €</td><td class="n"></td><td><span class="pastille p-gris nue">À valider</span></td></tr>
+          <tr><td class="gris">11/12</td><td>F-2291</td><td>401 Fournisseurs</td><td class="n"></td><td class="n">248,40 €</td><td><span class="pastille p-gris nue">À valider</span></td></tr>
+          <tr><td class="gris">09/12</td><td>FAC-0431</td><td>411 Clients</td><td class="n">2 310,00 €</td><td class="n"></td><td><span class="pastille p-vert nue">Validée</span></td></tr>
+          <tr><td class="gris">09/12</td><td>FAC-0431</td><td>707 Ventes de marchandises</td><td class="n"></td><td class="n">1 925,00 €</td><td><span class="pastille p-vert nue">Validée</span></td></tr>
+          <tr><td class="gris">09/12</td><td>FAC-0431</td><td>44571 TVA collectée</td><td class="n"></td><td class="n">385,00 €</td><td><span class="pastille p-vert nue">Validée</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section data-ecran="logiciel-documents" class="opaque" style="width:1440px;height:936px;overflow:hidden">
+  <div class="omega-app" data-actif="boite" style="zoom:1.44;width:1000px;height:650px">
+    <div class="contenu">
+      <div class="titre-page"><div><h1>Boîte mail</h1><p>Les documents reçus, renommés et classés</p></div><span class="pousse btn"><svg class="ico"><use href="#i-cherche"/></svg>Rechercher</span></div>
+      <div class="filtres"><span class="on">Classé</span><span>Tout</span><span>À valider</span><span>Factures</span><span>Commandes</span></div>
+      <table class="tab">
+        <thead><tr><th>Document</th><th>Classé dans</th><th class="n">Reçu</th></tr></thead>
+        <tbody>
+          <tr><td><b style="font-weight:500;display:block">Facture F-2291 · 248,40 €</b><span style="color:var(--v-pale);font-size:11px">reçu sous le nom scan_0091.pdf</span></td><td class="gris">Achats / Fournitures du Canal</td><td class="n">08:42</td></tr>
+          <tr><td><b style="font-weight:500;display:block">Bon de livraison BL-0388</b><span style="color:var(--v-pale);font-size:11px">reçu sous le nom IMG_2291.jpg</span></td><td class="gris">Achats / Aciers du Plateau</td><td class="n">07:58</td></tr>
+          <tr><td><b style="font-weight:500;display:block">Relevé de compte · novembre</b><span style="color:var(--v-pale);font-size:11px">reçu sous le nom document(3).pdf</span></td><td class="gris">Banque / Relevés</td><td class="n">06:10</td></tr>
+          <tr><td><b style="font-weight:500;display:block">Devis signé D-2026-0340</b><span style="color:var(--v-pale);font-size:11px">reçu sous le nom devis_final_v2.pdf</span></td><td class="gris">Ventes / Serres du Vallon</td><td class="n">hier</td></tr>
+          <tr><td><b style="font-weight:500;display:block">Avoir A-118</b><span style="color:var(--v-pale);font-size:11px">reçu sous le nom avoir118.pdf</span></td><td class="gris">Achats / Fournitures du Canal</td><td class="n">hier</td></tr>
+          <tr><td><b style="font-weight:500;display:block">Grille de prix 2027</b><span style="color:var(--v-pale);font-size:11px">reçu sous le nom tarifs-new.xlsx</span></td><td class="gris">Achats / Aciers du Plateau</td><td class="n">10/12</td></tr>
+          <tr><td><b style="font-weight:500;display:block">Attestation d'assurance 2027</b><span style="color:var(--v-pale);font-size:11px">reçu sous le nom IMG_2274.jpg</span></td><td class="gris">Administratif / Assurances</td><td class="n">09/12</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section data-ecran="logiciel-agents" class="opaque" style="width:1440px;height:936px;overflow:hidden">
+  <div class="omega-app" data-actif="journal" style="zoom:1.44;width:1000px;height:650px">
+    <div class="contenu">
+      <div class="titre-page"><div><h1>Journal des décisions</h1><p>Ce que les agents préparent, et ce que vous décidez</p></div><span class="pousse pastille p-ambre">3 à valider</span></div>
+      <div class="p-valider">
+        <div class="l-valider"><svg class="ico"><use href="#i-envoi"/></svg><b>Relance · FAC-0412</b><span>Comptoir du Midi</span><em class="btn noir">Valider</em><em class="btn">Lire</em></div>
+        <div class="l-valider"><svg class="ico"><use href="#i-courrier"/></svg><b>Votre pièce est arrivée</b><span>Garage du Lac</span><em class="btn noir">Valider</em><em class="btn">Lire</em></div>
+        <div class="l-valider"><svg class="ico"><use href="#i-devis"/></svg><b>Relance du devis D-2026-0336</b><span>Garage du Lac</span><em class="btn noir">Valider</em><em class="btn">Lire</em></div>
+      </div>
+      <table class="tab">
+        <thead><tr><th>Date</th><th>Agent</th><th>Ce qu'il a préparé</th><th>Destinataire</th><th>Décision</th></tr></thead>
+        <tbody>
+          <tr><td class="gris">11/12 16:04</td><td>Relances</td><td>Relance de facture</td><td>Atelier des Tilleuls</td><td><span class="pastille p-vert nue">Validée</span></td></tr>
+          <tr><td class="gris">11/12 15:41</td><td>Demandes clients</td><td>Réponse à une demande</td><td>Serres du Vallon</td><td><span class="pastille p-vert nue">Validée</span></td></tr>
+          <tr><td class="gris">11/12 11:20</td><td>Factures fournisseurs</td><td>Facture F-2291 lue</td><td>Achats</td><td><span class="pastille p-gris nue">Fait seul</span></td></tr>
+          <tr><td class="gris">10/12 17:02</td><td>Relances</td><td>Relance de devis</td><td>Transports du Plateau</td><td><span class="pastille p-vert nue">Refusée</span></td></tr>
+          <tr><td class="gris">10/12 09:15</td><td>Clients inactifs</td><td>Reprise de contact</td><td>Imprimerie du Canal</td><td><span class="pastille p-gris nue">Modifiée</span></td></tr>
+          <tr><td class="gris">09/12 14:30</td><td>Relances</td><td>Relance de facture</td><td>Garage du Lac</td><td><span class="pastille p-vert nue">Validée</span></td></tr>
+          <tr><td class="gris">09/12 10:12</td><td>Factures fournisseurs</td><td>Facture F-2268 lue</td><td>Achats</td><td><span class="pastille p-gris nue">Fait seul</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section data-ecran="logiciel-boite-mail" class="opaque" style="width:1440px;height:900px">
+  <div class="omega-app" data-actif="boite">
+    <div class="contenu">
+      <div class="titre-page"><div><h1>Boîte mail</h1><p>Ce qui est arrivé, et ce que les agents en ont fait</p></div><span class="pousse pastille p-ambre">2 à valider</span></div>
+      <div class="filtres"><span class="on">Tout</span><span>À valider</span><span>Classé</span><span>Factures</span><span>Commandes</span></div>
+      <table class="tab">
+        <thead><tr><th>De</th><th>Objet</th><th>Ce que l'agent a fait</th><th>État</th><th class="n">Reçu</th></tr></thead>
+        <tbody>
+          <tr><td><b>Fournitures du Canal</b></td><td class="gris">Facture F-2291 de décembre</td><td><span class="agent-dit">Lue, rapprochée de la commande CF-2291</span></td><td><span class="pastille p-vert">Fait seul</span></td><td class="n gris">08:42</td></tr>
+          <tr><td><b>Garage du Lac</b></td><td class="gris">Ma pompe est-elle arrivée ?</td><td><span class="agent-dit">Réponse préparée : la pièce est au comptoir</span></td><td><span class="pastille p-ambre">À valider</span></td><td class="n gris">08:15</td></tr>
+          <tr><td><b>Aciers du Plateau</b></td><td class="gris">Bon de livraison BL-0388</td><td><span class="agent-dit">Classé dans Achats, stock mis à jour</span></td><td><span class="pastille p-vert">Fait seul</span></td><td class="n gris">07:58</td></tr>
+          <tr><td><b>Menuiserie des Deux Rives</b></td><td class="gris">Demande de devis, 40 raccords</td><td><span class="agent-dit">Devis DV-0341 préparé, prix de la grille</span></td><td><span class="pastille p-ambre">À valider</span></td><td class="n gris">07:31</td></tr>
+          <tr><td><b>Votre banque</b></td><td class="gris">Relevé de compte · novembre</td><td><span class="agent-dit">Classé, 14 opérations rapprochées</span></td><td><span class="pastille p-vert">Fait seul</span></td><td class="n gris">06:10</td></tr>
+          <tr><td><b>Serres du Vallon</b></td><td class="gris">Paiement facture FAC-0398</td><td><span class="agent-dit">Paiement lettré, facture soldée</span></td><td><span class="pastille p-vert">Fait seul</span></td><td class="n gris">hier</td></tr>
+          <tr><td><b>Transports du Plateau</b></td><td class="gris">Changement d'adresse de livraison</td><td><span class="agent-dit">Fiche client mise à jour</span></td><td><span class="pastille p-bleu">Signalé</span></td><td class="n gris">hier</td></tr>
+          <tr><td><b>Atelier des Tilleuls</b></td><td class="gris">Commande de 12 vannes</td><td><span class="agent-dit">Commande saisie, livraison prévue jeudi</span></td><td><span class="pastille p-vert">Fait seul</span></td><td class="n gris">hier</td></tr>
+          <tr><td><b>Fournitures du Canal</b></td><td class="gris">Avoir A-118</td><td><span class="agent-dit">Avoir rattaché à la facture F-2265</span></td><td><span class="pastille p-vert">Fait seul</span></td><td class="n gris">hier</td></tr>
+          <tr><td><b>Aciers du Plateau</b></td><td class="gris">Nouvelle grille de prix 2027</td><td><span class="agent-dit">Grille enregistrée, appliquée au 1er janvier</span></td><td><span class="pastille p-bleu">Signalé</span></td><td class="n gris">10/12</td></tr>
+          <tr><td><b>Imprimerie du Canal</b></td><td class="gris">Copie de la facture FAC-0409</td><td><span class="agent-dit">Copie envoyée, comme convenu dans vos règles</span></td><td><span class="pastille p-vert">Fait seul</span></td><td class="n gris">10/12</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+
 <!-- ═══ LES PAGES MÉTIER (22/12/2026) : le même logiciel, avec le menu du
      métier. secteur-<page>-<vue> sort dans public/secteurs-<page>/ecrans/
      omega-<vue>.webp. Personnes, sociétés et montants inventés. ═══ -->

@@ -89,17 +89,6 @@ html .charte .erx-charte .erx-ch-heros-fond { border-color: var(--omega-bleu-bor
 html .charte .erx-charte .erx-ch-heros .grp-heros-verre { display: none; }
 html .charte .erx-charte .grp-survol-entree.grp-actif svg { color: var(--omega-bleu); }
 
-/* ─── Logiciel : le voile gris du héros prend la teinte ────────────── */
-html .charte .p-offres {
-  --hero-10-glow-wash: linear-gradient(to bottom, #dfeafa 0%, #edf3fb 48%, #f8fafd 100%);
-  --hero-10-glow-bloom: radial-gradient(ellipse 85% 90% at 50% 0%, #0a55ff24 0%, #7fb3fb1f 48%, transparent 76%);
-  --hero-10-glow-mid: #0a55ff14;
-  --hero-10-glow-wide: #7fb3fb14;
-  --omega-globe-1: linear-gradient(to right, #d8e8fb 16.8%, #fff0 36.9%, #fff0 63.3%, #d8e8fb 83.2%);
-  --omega-globe-2: linear-gradient(to bottom, #fff0 0%, #b5d3fa 44.5%);
-  --omega-globe-3: linear-gradient(to bottom, #fff0 0%, #7fb3fb 63.6%);
-}
-
 /* ─── Gestion et Relances : les coches et les jauges des écrans ───────
    Pièces communes (components/vignettes/briques.tsx), aussi employées à
    l'accueil : le bleu se pose ici, sur ces deux pages seulement. */

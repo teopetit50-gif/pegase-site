@@ -7,6 +7,7 @@
    fenêtre prend sa taille CSS exacte, et la capture sort en WebP :
      secteur-<page>-<vue>  public/secteurs-<page>/ecrans/omega-<vue>.webp
      produit-<vue>         public/produit/<vue>.webp
+     logiciel-<vue>        public/offres/ecrans/<vue>.webp
      le reste              public/erx/ecrans/<nom>.webp
    Fond transparent pour les plans `data-transparent`. Sans argument : tous.
 
@@ -32,6 +33,7 @@ function sortie(nom) {
   const metier = nom.match(/^secteur-([a-z]+)-(.+)$/);
   if (metier) return join(RACINE, `public/secteurs-${metier[1]}/ecrans`, `omega-${metier[2]}.webp`);
   if (nom.startsWith("produit-")) return join(RACINE, "public/produit", `${nom.slice(8)}.webp`);
+  if (nom.startsWith("logiciel-")) return join(RACINE, "public/offres/ecrans", `${nom.slice(9)}.webp`);
   return join(RACINE, "public/erx/ecrans", `${nom}.webp`);
 }
 
