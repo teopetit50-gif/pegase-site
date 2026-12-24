@@ -77,7 +77,7 @@ export const MODULES = {
       nom: "Ventes",
       fort: "Du devis à l'encaissement.",
       texte: "Une vente validée met à jour le stock et la comptabilité.",
-      lien: { libelle: "Voir les relances", href: "/offres/relances-impayes" },
+      lien: { libelle: "Voir les relances", href: "/agents-ia#relances" },
       alt: "Exemple du module Ventes : les devis, leur montant et leur statut, du brouillon à la facture.",
     },
     {
@@ -85,7 +85,7 @@ export const MODULES = {
       nom: "Achats",
       fort: "De la commande à la facture.",
       texte: "Une livraison réceptionnée met à jour le stock, et la facture est rapprochée de sa commande.",
-      lien: { libelle: "Voir les factures", href: "/offres/factures-fournisseurs" },
+      lien: { libelle: "Voir les factures", href: "/agents-ia#factures" },
       alt: "Exemple du module Achats : les commandes fournisseurs, leur date et leur état, de la proposition à la facture rapprochée.",
     },
     {
@@ -130,10 +130,10 @@ export const MODULES = {
     },
   ] as Module[],
   agents: [
-    { nom: "Relances", texte: "Les devis sans réponse et les factures échues", href: "/offres/relances-impayes" },
-    { nom: "Clients inactifs", texte: "La reprise de contact avec vos anciens clients", href: "/offres/nouvelles-affaires" },
-    { nom: "Demandes clients", texte: "Une réponse à chaque demande, à toute heure", href: "/offres/demandes-clients" },
-    { nom: "Factures fournisseurs", texte: "Chaque facture lue, contrôlée et transmise", href: "/offres/factures-fournisseurs" },
+    { nom: "Relances", texte: "Les devis sans réponse et les factures échues", href: "/agents-ia#relances" },
+    { nom: "Clients inactifs", texte: "La reprise de contact avec vos anciens clients", href: "/agents-ia#clients-inactifs" },
+    { nom: "Demandes clients", texte: "Une réponse à chaque demande, à toute heure", href: "/agents-ia#demandes" },
+    { nom: "Factures fournisseurs", texte: "Chaque facture lue, contrôlée et transmise", href: "/agents-ia#factures" },
   ],
   surMesure: {
     titre: "Il vous manque un module ?",

@@ -342,7 +342,7 @@ export const POSTS: Post[] = [
         ],
       },
       {
-        p: "[Following up on invoices](/en/offres/relances-impayes) is the best example. A chatbot never chases anyone, because it waits to be spoken to. An agent looks at the overdue invoices every morning, checks that the payment has not arrived and prepares a message for each customer. You read it, correct it if needed and send it.",
+        p: "[Following up on invoices](/en/agents-ia#relances) is the best example. A chatbot never chases anyone, because it waits to be spoken to. An agent looks at the overdue invoices every morning, checks that the payment has not arrived and prepares a message for each customer. You read it, correct it if needed and send it.",
       },
       {
         h: "Five questions to ask before you choose",

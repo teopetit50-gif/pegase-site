@@ -67,7 +67,7 @@ export const TRAVAIL = {
     {
       titre: "Relances d'impayés",
       texte: "La liste du jour est prête, une relance par client avec toutes ses factures.",
-      href: "/offres/relances-impayes",
+      href: "/agents-ia#relances",
       ecran: {
         titre: "Relances du jour",
         lignes: [
@@ -80,7 +80,7 @@ export const TRAVAIL = {
     {
       titre: "Clients à faire revenir",
       texte: "Ceux qui n'achètent plus sont repérés, le message est préparé.",
-      href: "/offres/nouvelles-affaires",
+      href: "/agents-ia#clients-inactifs",
       ecran: {
         titre: "Clients à faire revenir",
         lignes: [
@@ -93,7 +93,7 @@ export const TRAVAIL = {
     {
       titre: "Mails et demandes",
       texte: "Chaque mail arrive trié, avec une réponse prête.",
-      href: "/offres/demandes-clients",
+      href: "/agents-ia#demandes",
       ecran: {
         titre: "Mails du matin",
         lignes: [
@@ -106,7 +106,7 @@ export const TRAVAIL = {
     {
       titre: "Factures fournisseurs",
       texte: "Chaque facture est lue, ses doublons repérés, son écriture proposée.",
-      href: "/offres/factures-fournisseurs",
+      href: "/agents-ia#factures",
       ecran: {
         titre: "Facture reçue",
         lignes: [

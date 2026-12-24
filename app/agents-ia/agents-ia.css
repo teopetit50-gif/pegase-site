@@ -21,6 +21,9 @@
   border-radius: 12px;
 }
 
+/* une tâche : l'adresse d'arrivée des liens du site (/agents-ia#relances) */
+.charte .ag-tache { scroll-margin-top: 120px; }
+
 .charte .ag-lien { text-decoration: underline; text-underline-offset: 3px; }
 .charte .ag-note {
   max-width: 720px;

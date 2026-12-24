@@ -81,7 +81,7 @@ export const ACCROCHES: Accroche[] = [
       },
     ],
     note: "Rien n'est écrit à vos fournisseurs ni à vos clients. Ça lit, ça range, ça transmet en interne.",
-    produit: { href: "/offres/factures-fournisseurs", libelle: "Le détail du poste" },
+    produit: { href: "/agents-ia#factures", libelle: "Le détail du poste" },
   },
   {
     slug: "demandes",
@@ -119,6 +119,6 @@ export const ACCROCHES: Accroche[] = [
       },
     ],
     note: "Le premier retour est un message de service, relu par vous avant la mise en place. Aucun engagement n'est pris à votre place.",
-    produit: { href: "/offres/demandes-clients", libelle: "Le détail du poste" },
+    produit: { href: "/agents-ia#demandes", libelle: "Le détail du poste" },
   },
 ];

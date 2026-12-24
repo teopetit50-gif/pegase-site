@@ -84,11 +84,11 @@ export default function PageAgentsIa() {
                 legende={TACHES.legende}
                 colonnes={TACHES.colonnes}
                 lignes={TACHES.lignes.map((l) => ({
-                  cle: l.href,
+                  cle: l.ancre,
                   cases: [
-                    <Link key="nom" href={l.href}>
+                    <span key="nom" id={l.ancre} className="ag-tache">
                       {l.nom}
-                    </Link>,
+                    </span>,
                     l.agent,
                     l.vous,
                   ],
