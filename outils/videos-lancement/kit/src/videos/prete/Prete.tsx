@@ -1,3 +1,4 @@
+import { Decor } from "../../kit/Decor";
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { appui, Carte, chemin, Ecran, Etat, Forme, Guide, mele, passe, Titres, trajet } from "../../kit/Suite";
@@ -69,7 +70,7 @@ export const Scene: React.FC = () => {
   return <Plan de={-N} a={N}>
     <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, transformOrigin: "640px 360px", transform: `scale(${TAILLE})` }}>
       {/* un fond fixe, plus grand que tout ce qui sort de l'image : sans lui, le navigateur redessine les textes un quart de pixel plus loin quand la flèche entre */}
-      <i style={{ position: "absolute", left: -800, top: -400, width: 3400, height: 1600, background: "#fff" }} />
+      <i style={{ position: "absolute", left: -800, top: -400, width: 3400, height: 1600, background: "rgba(255,255,255,.004)" }} />
       {/* la carte, du début à la fin */}
       {t < T.prets + 8 && <Carte f={f} o={1 - borne((t - T.prets - 3) / 4)} fond={t >= T.ferme + 13 && t < T.ouvre + 16 ? melange(O, ouv) : "#fff"}>
         {t < T.message + 17 && <Installation f={f} t={t} />}
@@ -100,6 +101,6 @@ const melange = (c: string, p: number) => { const k = [1, 3, 5].map((i) => parse
 /** Sur la fin commune, la flèche clique, puis s'en va : c'est au spectateur. L'adresse reste posée jusqu'à la dernière image, celle qu'on voit quand la vidéo s'arrête. */
 const TIENT = 1533;
 const Clique: React.FC<{ t: number }> = ({ t }) => { const A = T.appel, [x, y] = chemin(t, [[0, 0, 1330, 800], [A + 20, A + 38, 640 + 110 * TAILLE_FIN, 360 + 17 * TAILLE_FIN], [A + 58, A + 76, 1330, 800]]); return t < A ? null : <Plan de={-N} a={N} fond="transparent"><Curseur x={x} y={y} k={0.62 * (1 - 0.14 * appui(t, A + 41))} /></Plan>; };
-export const Prete: React.FC = () => { const t = useT(); return <Clair.Provider value={true}><Depart.Provider value={-RETARD}><AbsoluteFill style={{ background: "#fff" }}>
+export const Prete: React.FC = () => { const t = useT(); return <Clair.Provider value={true}><Depart.Provider value={-RETARD}><AbsoluteFill><Decor />
   {t < T.logo ? <Scene /> : <><Horloge i={(x) => { const i = x - T.logo + 1396; const j = i < 1456 ? i : i + 8; return Math.min(j, TIENT); }}><Promesse lignes={[[["On", 1416.6], ["ouvre", 1420], ["quand", 1424]], [["votre", 1429], ["équipe", 1433], ["est", 1437], ["prête.", 1441]]]} loin={TAILLE_FIN} /><Appel loin={TAILLE_FIN} /></Horloge><Clique t={t} /></>}
 </AbsoluteFill></Depart.Provider></Clair.Provider>; };
