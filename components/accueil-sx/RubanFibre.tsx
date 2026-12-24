@@ -476,10 +476,15 @@ export default function RubanFibre({
       dernier = -Infinity;
       planifier();
     };
-    const vue = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      relancer();
-    });
+    /* la coupe droite se dessine un écran et demi à l'avance : arrivée à
+       l'écran, elle est déjà une image */
+    const vue = new IntersectionObserver(
+      ([e]) => {
+        visible = e.isIntersecting;
+        relancer();
+      },
+      droit ? { rootMargin: "150% 0px" } : undefined,
+    );
     vue.observe(c);
     const taille = new ResizeObserver(relancer);
     taille.observe(c);

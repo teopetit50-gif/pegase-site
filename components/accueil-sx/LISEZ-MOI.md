@@ -139,6 +139,14 @@ pseudo-éléments, les positions).
     textes sont un petit peu compliqués à lire, fais-les un tout petit peu
     plus visibles ») : gris foncés, trait à 500, un demi-point aux plus
     petites lignes, sans rien déplacer. `sx.css`, « 13. ».
+    **La mémoire de l'iPhone** (Teo, 24/12 : « à chaque fois qu'on descend
+    ça réinitialise la page »). Dans un écran réduit, un seul morceau
+    flouté, animé ou dessiné en WebGL oblige Safari à garder tout l'écran à
+    la taille de l'ordinateur : l'accueil montait à 1 150 Mo, contre 257
+    pour scale.com. Les flous y sont retirés d'office, les cinq bandeaux
+    dégradés deviennent leur propre image (`RubanFibre`), les listes de la
+    fiche ne défilent pas. Avant de toucher aux animations de l'accueil :
+    `outils/iphone/memoire.sh 430 819 /`, et rester sous 450 Mo.
 
 18. **Les graphiques sont vivants** (Teo, 25/11, captures du flux et de la
     jauge : « c'est censé s'afficher en mode vivant, ça se met au fur et à
