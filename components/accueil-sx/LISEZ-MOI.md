@@ -148,6 +148,15 @@ pseudo-éléments, les positions).
     part du facturé » (la référence y met aussi le libellé de la ligne,
     que nos textes n'ont pas). Rien ne bouge si le visiteur a demandé moins
     d'animations.
+    **Fluidité** (Teo, 24/12, iPhone : « cette animation n'est pas
+    fluide »). Quatre règles à garder, chacune mesurée : les chiffres
+    s'écrivent par `ecrire()`, jamais par `textContent` (la page a des
+    règles `:has()`, chaque nœud remplacé relance le calcul des styles) ;
+    les courbes sont des Bézier, pas des `linear()` (Safari ne les confie
+    pas à la carte graphique) ; une entrée ne se prépare qu'à l'approche de
+    l'écran, et les boucles décoratives s'arrêtent dehors (§ 13) ; le flux
+    se dévoile par un rideau qui glisse, pas par un masque SVG redessiné à
+    chaque image.
 19. **Section ERP : un logo et cinq passages surlignés** (Yacer, 07/12/2026,
     captures à l'appui : « un logo Omega là, pas affiché sur mobile », « un
     fond derrière les VA des phrases qui expliquent le logiciel »). Le logo

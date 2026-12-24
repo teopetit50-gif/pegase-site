@@ -11,43 +11,45 @@
    Ici, sans bibliothèque : l'API Web Animations pour l'opacité et les
    transformations (une image-clé de DÉPART seulement, l'arrivée est l'état
    du balisage), requestAnimationFrame pour ce qui n'est pas du CSS (texte
-   des compteurs, attribut x du masque SVG, hauteurs). Mêmes courbes, écrites
-   en `linear()` quand le navigateur le sait.
+   des compteurs, hauteurs).
+
+   24/12/2026 — LA FLUIDITÉ AU TÉLÉPHONE (Teo, capture du flux de trésorerie :
+   « cette animation n'est pas fluide »). Trois causes ici, mesurées :
+     · les courbes étaient écrites en `linear()` à 41 points : Safari sur
+       iPhone ne confie pas ces animations-là à la puce graphique
+       (KeyframeEffect::canBeAccelerated). Elles sont en Bézier ;
+     · un compteur remplaçait son nœud de texte à chaque image, ce qui
+       relance les règles `:has()` de la page : il en change le contenu ;
+     · toutes les entrées de la page étaient préparées dès le chargement, un
+       calque par élément : elles le sont à l'approche de leur bloc.
    ══════════════════════════════════════════════════════════════════════ */
 
 export type Courbe = (t: number) => number;
 
-const retour = (s: number): Courbe => (t) => {
-  const u = t - 1;
-  return 1 + (s + 1) * u * u * u + s * u * u;
+/* L'écriture CSS de chaque courbe. outQuad et outBack sont des polynômes de
+   degré 3 au plus : leur Bézier est exacte. Les deux autres sont ajustées
+   (écart maximal : 0,3 % pour outExpo, 0,02 % pour inOutSine). */
+const BEZIERS = new WeakMap<Courbe, string>();
+const avecBezier = (c: Courbe, bezier: string): Courbe => {
+  BEZIERS.set(c, `cubic-bezier(${bezier})`);
+  return c;
 };
+
+const retour = (s: number): Courbe =>
+  avecBezier((t) => {
+    const u = t - 1;
+    return 1 + (s + 1) * u * u * u + s * u * u;
+  }, `.3333, ${Math.round((1 + s / 3) * 10000) / 10000}, .6667, 1`);
 
 /** Les courbes d'anime.js v4 employées par la référence. */
 export const COURBES = {
-  outExpo: ((t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t))) as Courbe,
-  outQuad: ((t) => 1 - (1 - t) * (1 - t)) as Courbe,
-  inOutSine: ((t) => -(Math.cos(Math.PI * t) - 1) / 2) as Courbe,
+  outExpo: avecBezier((t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t)), ".15, 1, .32, 1"),
+  outQuad: avecBezier((t) => 1 - (1 - t) * (1 - t), ".3333, .6667, .6667, 1"),
+  inOutSine: avecBezier((t) => -(Math.cos(Math.PI * t) - 1) / 2, ".3642, 0, .6358, 1"),
   outBack: retour,
 };
 
-/* Équivalents approchés pour un navigateur sans `linear()`. */
-const APPROCHES = new Map<Courbe, string>([
-  [COURBES.outExpo, "cubic-bezier(.16,1,.3,1)"],
-  [COURBES.outQuad, "cubic-bezier(.5,1,.89,1)"],
-  [COURBES.inOutSine, "cubic-bezier(.37,0,.63,1)"],
-]);
-const memo = new Map<Courbe, string>();
-let lineaireConnu: boolean | null = null;
-export function css(c: Courbe): string {
-  if (lineaireConnu === null) lineaireConnu = typeof CSS !== "undefined" && CSS.supports("animation-timing-function", "linear(0, 1)");
-  if (!lineaireConnu) return APPROCHES.get(c) ?? "cubic-bezier(.34,1.56,.64,1)";
-  let s = memo.get(c);
-  if (!s) {
-    s = `linear(${Array.from({ length: 41 }, (_, i) => Math.round(c(i / 40) * 10000) / 10000).join(", ")})`;
-    memo.set(c, s);
-  }
-  return s;
-}
+export const css = (c: Courbe): string => BEZIERS.get(c) ?? "ease-out";
 
 type Reglage = { duree: number; courbe: Courbe; a: number; decale?: number };
 
@@ -108,30 +110,54 @@ export class Chrono {
   }
 }
 
-/** Lance `construire` une fois, quand un quart de `bloc` est visible ;
-    rend la fonction de ménage. Rien ne bouge si le visiteur a demandé
-    moins d'animations. */
+/** À quelle distance de l'écran une entrée se prépare, en hauteurs d'écran.
+    Sur iPhone le défilement n'attend pas la page : plus court, un coup de
+    doigt rapide montrerait le graphique fini avant qu'il ne se rejoue. Plus
+    long, le graphique d'après se prépare pendant que celui-ci joue, et le
+    ralentit (mesuré : 8 ms par image à 0,35, 12 ms à 0,5). */
+const APPROCHE = 0.35;
+
+/** Prépare l'entrée de `bloc` quand il approche de l'écran, et la joue une
+    fois, quand un quart en est visible ; rend la fonction de ménage. Rien ne
+    bouge si le visiteur a demandé moins d'animations. */
 export function aLEntree(bloc: Element, construire: (c: Chrono) => void): () => void {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {};
-  const c = new Chrono();
-  construire(c);
+  let c: Chrono | null = null;
+  const preparer = () => {
+    if (!c) construire((c = new Chrono()));
+    return c;
+  };
   if (typeof IntersectionObserver === "undefined") {
-    c.jouer();
-    return () => c.finir();
+    preparer().jouer();
+    return () => c?.finir();
   }
+  const approche = new IntersectionObserver(
+    (entrees) => {
+      if (!entrees.some((e) => e.isIntersecting)) return;
+      approche.disconnect();
+      preparer();
+    },
+    { rootMargin: `${APPROCHE * 100}% 0px` },
+  );
   const vue = new IntersectionObserver(
     (entrees) => {
-      if (entrees.some((e) => e.isIntersecting)) {
-        vue.disconnect();
-        c.jouer();
-      }
+      if (!entrees.some((e) => e.isIntersecting)) return;
+      vue.disconnect();
+      approche.disconnect();
+      preparer().jouer();
     },
     { threshold: 0.25 },
   );
+  /* déjà proche au chargement : tout de suite, sans attendre l'observateur */
+  const r = bloc.getBoundingClientRect();
+  const marge = window.innerHeight * APPROCHE;
+  if (r.top < window.innerHeight + marge && r.bottom > -marge) preparer();
+  else approche.observe(bloc);
   vue.observe(bloc);
   return () => {
+    approche.disconnect();
     vue.disconnect();
-    c.finir();
+    c?.finir();
   };
 }
 
@@ -173,16 +199,33 @@ export const decouper = (t: string): Morceau[] =>
       : m,
   );
 
+/* un formateur se construit une fois : `toLocaleString` en refait un à chaque
+   appel, soit une vingtaine par image pendant qu'un graphique compte */
+const formateurs = new Map<string, Intl.NumberFormat>();
+const formater = (v: number, decimales: number, groupe: boolean) => {
+  const cle = `${decimales}${groupe}`;
+  let f = formateurs.get(cle);
+  if (!f) {
+    f = new Intl.NumberFormat(LANGUE, { minimumFractionDigits: decimales, maximumFractionDigits: decimales, useGrouping: groupe });
+    formateurs.set(cle, f);
+  }
+  return f.format(v);
+};
+
+/** Écrit un texte sans remplacer son nœud, et seulement s'il change. */
+export function ecrire(el: Element, texte: string) {
+  const n = el.firstChild;
+  if (n instanceof Text && !n.nextSibling) {
+    if (n.data !== texte) n.data = texte;
+  } else el.textContent = texte;
+}
+
 export const composer = (cible: Morceau[], depuis: Morceau[] | null, p: number) =>
   cible
     .map((m, i) => {
       if (typeof m === "string") return m;
       const d = depuis?.[i];
       const v0 = d && typeof d !== "string" ? d.valeur : 0;
-      return (v0 + (m.valeur - v0) * p).toLocaleString(LANGUE, {
-        minimumFractionDigits: m.decimales,
-        maximumFractionDigits: m.decimales,
-        useGrouping: m.groupe,
-      });
+      return formater(v0 + (m.valeur - v0) * p, m.decimales, m.groupe);
     })
     .join("");

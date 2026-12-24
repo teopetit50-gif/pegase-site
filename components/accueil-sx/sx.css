@@ -1625,6 +1625,16 @@ html:has(.sx)::-webkit-scrollbar-thumb:hover{background:#5c5c5c}
 .sx .opacity-45{opacity:.45}
 .sx .opacity-40{opacity:.4}
 .sx .opacity-35{opacity:.35}
+/* 24/12/2026 — le rideau qui dévoile les bandes du flux (SxComportements,
+   « 11 a. ») : la fenêtre a la taille du dessin, le rideau y entre par la
+   gauche, couvre tout, et sort par la droite. Il est au repos dehors. Le
+   dessin garde le bord gauche net que lui donnait son masque. */
+.sx .sx-rideau{position:absolute;inset:-20px -6px -20px 0;overflow:hidden;pointer-events:none}
+.sx .sx-rideau>span{position:absolute;inset:0 auto 0 0;width:calc(100% + 120px);transform:translateX(calc(100% - 120px));background:linear-gradient(to right,rgb(255 255 255/0),#fff 120px)}
+.sx [data-slot=budget-flow-chart-plot]>svg{clip-path:inset(-20px -120px -20px 0)}
+/* 24/12/2026 — les boucles décoratives s'arrêtent hors de l'écran
+   (SxComportements, « 13. »). */
+.sx [data-hors-ecran] :is(.ib-dash,.ib-presence,.ib-glow,.wl-live i,.sx-shine-scan,.logo-marquee-track){animation-play-state:paused}
 .sx .sxb-bulle{position:absolute;z-index:10;display:flex;flex-direction:column;align-items:flex-start;gap:8px;overflow:hidden;border-radius:10px;background:var(--surface-loud);padding:8px 12px;white-space:nowrap;pointer-events:none;box-shadow:inset 0 2px 8px rgb(255 255 255/.24),0 0 0 1px var(--surface-muted),0 2px 4px rgb(0 0 0/.06),0 4px 16px rgb(0 0 0/.08);transition:opacity .18s ease-out}
 .sx .sxb-bulle-cachee{opacity:0}
 .sx .sxb-bulle-pale{color:var(--fg-disable)}
