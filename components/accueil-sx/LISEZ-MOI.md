@@ -157,6 +157,12 @@ pseudo-éléments, les positions).
     boucle se fait donc en HTML, par-dessus le dessin, et s'arrête hors de
     l'écran (`components/Veille.tsx`). Au doigt, ni Lenis ni
     `touch-action` : Safari attendrait la page avant de la faire défiler.
+    Ni écoute de la molette (`app/layout.tsx`) : elle lui faisait reparcourir
+    toute la page à chaque image. L'arrivée des graphiques (`entrees.ts`) :
+    la carte garde sa taille en pixels le temps de son entrée, sinon chaque
+    nombre qui monte recalcule la page entière ; un mouvement répété dans un
+    SVG s'écrit dans l'attribut `transform`, pas dans le style ; une ombre
+    retirée revient quand plus aucun graphique ne bouge (`auCalme`).
     `FLUIDE=1` donne le temps par image (en-tête d'`outils/iphone/memoire.sh`).
 
 18. **Les graphiques sont vivants** (Teo, 25/11, captures du flux et de la
