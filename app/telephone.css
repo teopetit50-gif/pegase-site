@@ -562,6 +562,9 @@
   .p-mesure #features .max-w-sm.self-center .text-\[13px\] { font-size: 14.6px !important; }
   .p-mesure #features .h-\[320px\] .text-\[13px\] { font-size: 14.2px !important; }
   .p-mesure #features .size-5.items-center { font-size: 13.6px !important; letter-spacing: -0.05em; }
+  /* la barre d'onglets du haut se pose sous la carte : flottante, elle en
+     recouvrait le titre et le bouton */
+  .p-mesure .sticky.bottom-5 { position: static !important; margin-top: 24px !important; }
 }
 
 /* les plus petits téléphones (360 px) : les trois onglets d'un schéma restent
@@ -573,4 +576,16 @@
   .p-garder .absolute.inset-0.flex > [class*="max-w-[24rem]"] :is(.text-\[12px\], .text-\[13px\], .text-sm) { font-size: 15.6px !important; }
   .p-garder .aspect-square:has(> .absolute.inset-0.flex > [class*="max-w-[24rem]"]) { aspect-ratio: 312 / 392 !important; }
   .p-garder svg:has(textPath) text { font-size: 10.8px !important; }
+}
+
+/* tablette en portrait (768 à 1 023 px) : titre, phrase, puis bouton, comme sur
+   téléphone et sur ordinateur (finition-texte.css) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .charte .ch-intro--cote:has(.ch-actions) { gap: 0; }
+  .charte .ch-intro--cote:has(.ch-actions) > div { display: contents; }
+  .charte .ch-intro--cote:has(.ch-actions) .ch-pastille { justify-self: start; }
+  .charte .ch-intro--cote:has(.ch-actions) .ch-chapo { order: 1; margin-top: 20px; }
+  .charte .ch-intro--cote:has(.ch-actions) .ch-actions { order: 2; }
+  /* accueil : le texte d'introduction ne touche plus les filets */
+  .sx p[class*="max-w-[680px]"][class*="ipad:px-0"] { padding-inline: 24px; }
 }
