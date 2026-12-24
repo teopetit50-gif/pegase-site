@@ -900,26 +900,30 @@ export const aplatir = (c: Connecteur): ConnecteurAffiche => ({
 export const connecteur = (nom: string) => CONNECTEURS.find((c) => c.nom === nom);
 
 /* Les outils que chaque agent lit et met à jour le plus souvent, pour la
-   section « Chaque agent, ses outils ». Les slugs mènent aux fiches
-   /offres/<slug> ; les rôles reprennent ceux de lib/integrations.ts. */
+   section « Chaque agent, ses outils ». `href` mène à sa ligne sur
+   /agents-ia ; les rôles reprennent ceux de lib/integrations.ts. */
 export const AGENT_CONNECTEURS = [
   {
     slug: "relances-impayes",
+    href: "/agents-ia#relances",
     role: "Devis sans réponse et factures échues",
     outils: ["Gmail", "Outlook", "Excel", "Pennylane", "Qonto", "Stripe"],
   },
   {
     slug: "demandes-clients",
+    href: "/agents-ia#demandes",
     role: "Réponse à toute heure et demande d'avis",
     outils: ["WhatsApp Business", "Gmail", "Google Calendar", "Fiche d'établissement Google", "Notion"],
   },
   {
     slug: "factures-fournisseurs",
+    href: "/agents-ia#factures",
     role: "Lues, contrôlées, classées",
     outils: ["Gmail", "Outlook", "Google Drive", "Pennylane", "Sage"],
   },
   {
     slug: "nouvelles-affaires",
+    href: "/agents-ia#clients-inactifs",
     role: "Recontactés un par un, classés par valeur",
     outils: ["Shopify", "HubSpot", "Brevo", "Google Sheets", "Gmail"],
   },

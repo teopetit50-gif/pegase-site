@@ -35,25 +35,25 @@ export const TACHES = {
   lignes: [
     {
       nom: "Chase overdue invoices",
-      href: "/en/offres/relances-impayes",
+      ancre: "relances",
       agent: "A message for each overdue invoice, based on the delay and the customer's history, with the invoice attached.",
       vous: "The message, or your correction.",
     },
     {
       nom: "Enter supplier invoices",
-      href: "/en/offres/factures-fournisseurs",
+      ancre: "factures",
       agent: "The invoice read, its amounts checked, and the document filed.",
       vous: "The entry, before it reaches accounting.",
     },
     {
       nom: "Answer customers",
-      href: "/en/offres/demandes-clients",
+      ancre: "demandes",
       agent: "The reply to the email or WhatsApp message, with what your company actually knows.",
       vous: "The reply, before it goes out.",
     },
     {
       nom: "Get back in touch with inactive customers",
-      href: "/en/offres/nouvelles-affaires",
+      ancre: "clients-inactifs",
       agent: "The list of customers who no longer order, and a message based on their last purchase.",
       vous: "Which customers to contact, and the message.",
     },

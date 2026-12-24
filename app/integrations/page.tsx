@@ -261,6 +261,7 @@ export default function Integrations() {
               className="it-agents"
               systemes={AGENT_CONNECTEURS.map((a) => ({
                 slug: a.slug,
+                href: a.href,
                 role: a.role,
                 /* aplati ici : CartesSystemes est un composant client, il
                    ne reçoit que du sérialisable, jamais simple-icons */

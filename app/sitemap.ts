@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { FAMILLES, POSTS } from "@/lib/content";
+import { POSTS } from "@/lib/content";
 import { METIERS } from "@/components/metiers/textes";
 import { SITE_URL } from "@/lib/site";
 import { existeEnAnglais, versAnglais } from "@/lib/langues";
@@ -9,8 +9,8 @@ import { existeEnAnglais, versAnglais } from "@/lib/langues";
 
    Le site n'en avait aucun : Google devait deviner l'existence des douze
    fiches moteurs et des articles en suivant les liens. Les listes sont
-   dérivées des mêmes sources que les pages (FAMILLES, POSTS), donc un
-   moteur ou un article ajouté demain y entre tout seul.
+   dérivées des mêmes sources que les pages (METIERS, POSTS), donc un
+   métier ou un article ajouté demain y entre tout seul.
 
    Les URL redirigées — /audit, /articles, /moteurs, /solutions — (et plus
    /contact depuis le 08/09 : c'est la page du service client)
@@ -25,7 +25,7 @@ import { existeEnAnglais, versAnglais } from "@/lib/langues";
 const MODIFIEES: Record<string, string> = {
   "/": "2026-12-23",
   "/erx": "2026-12-23",
-  "/agents-ia": "2026-12-23",
+  "/agents-ia": "2026-12-24",
   "/metiers": "2026-12-23",
   ...Object.fromEntries(METIERS.map((m) => [`/metiers/${m.slug}`, "2026-12-23"])),
   "/cybersecurite": "2026-12-22",
@@ -84,25 +84,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "/sous-traitance-donnees", priorite: 0.2, frequence: "yearly" },
   ];
 
-  /* 15/09/2026 — seuls les QUATRE paquets qui s'installent entrent au plan du
-     site. Les deux compris (PULSE, VAULT) ne sont plus affichés ni liés nulle
-     part : leurs pages existent encore, mais les déclarer ici reviendrait à
-     les proposer à l'indexation comme des offres de plus. */
-  const AFFICHES = new Set([
-    "relances-impayes",
-    "nouvelles-affaires",
-    "demandes-clients",
-    "factures-fournisseurs",
-  ]);
-
-  const moteurs = FAMILLES.flatMap((f) => f.moteurs)
-    .filter((m) => AFFICHES.has(m.slug))
-    .map((m) => ({
-      url: `/offres/${m.slug}`,
-      priorite: 0.8,
-      frequence: "monthly" as const,
-    }));
-
+  /* 24/12/2026 — les quatre pages d'agents (/offres/relances-impayes…) sont
+     retirées et mènent à /agents-ia (next.config.ts). */
   const articles = POSTS.map((p) => ({
     url: `/blog/${p.slug}`,
     maj: p.iso,
@@ -114,7 +97,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
      existe dans les deux langues est déclarée deux fois, et chacune porte
      les adresses des deux versions (hreflang) : Google sert la française
      aux francophones et l'anglaise aux autres. */
-  return [...fixes, ...moteurs, ...articles].flatMap((e) => {
+  return [...fixes, ...articles].flatMap((e) => {
     const maj = "maj" in e ? (e.maj as string) : MODIFIEES[e.url];
     const base = {
       ...(maj ? { lastModified: maj } : {}),
