@@ -10,6 +10,13 @@
   outline-offset: 6px;
   border-radius: 12px;
 }
+/* plus la carte est étroite, plus son dessin est haut */
+@media (min-width: 720px) and (max-width: 1279px) {
+  .charte .ca-carte .cv { aspect-ratio: 5 / 4; }
+}
+@media (min-width: 1024px) {
+  .charte .ca-carte:is(.ca-une, .ca-deux) .cv { aspect-ratio: 16 / 11; }
+}
 /* le bleu ne sert qu'à l'article en tête : ailleurs, un gris */
 .offres .ca-carte:not(.ca-une) .cv {
   --omega-bleu: #202322;
@@ -38,7 +45,7 @@
   line-height: 1.4;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 720px) {
   .offres .ca-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .offres .ca-grille:not([data-pair]) .ca-une { grid-column: 1 / -1; }
 }

@@ -6,7 +6,7 @@
   display: grid;
   place-items: center;
   width: 100%;
-  aspect-ratio: 16 / 11;
+  aspect-ratio: 4 / 3;
   padding: 5%;
   overflow: hidden;
   border: 1px solid #e8e8e6;
@@ -30,7 +30,8 @@
 .charte .cv p,
 .charte .cv dl,
 .charte .cv ol { margin: 0; padding: 0; list-style: none; }
-.charte .cv b { font-weight: 500; }
+/* la police du site n'a que deux graisses, 400 et 600 */
+.charte .cv b { font-weight: 600; }
 .charte .cv span,
 .charte .cv dt { color: #6f726b; }
 
@@ -82,7 +83,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.5em;
-  padding: 1em 1.1em;
+  padding: 0.9em 0.95em;
   border: 1px solid #e4e4e1;
   border-radius: 0.75em;
   background: #fff;
@@ -161,7 +162,7 @@
 .charte .cv-quatre > div:nth-child(n + 3) { border-top: 1px solid #ecece9; }
 .charte .cv-quatre > [data-vif] { background: var(--omega-bleu-voile); }
 .charte .cv-quatre dt { font-size: 0.88em; }
-.charte .cv-quatre dd { margin-top: 0.3em; font-weight: 500; line-height: 1.3; }
+.charte .cv-quatre dd { margin-top: 0.3em; font-weight: 600; line-height: 1.3; }
 
 /* l'ancienneté des factures : trois barres */
 .charte .cv-barres { display: grid; gap: 0.95em; padding: 1.1em 1.15em 1.35em !important; border-top: 1px solid #ecece9; }
