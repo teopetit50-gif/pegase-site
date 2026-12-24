@@ -8,7 +8,8 @@ import Image, { getImageProps, type ImageProps } from "next/image";
    (outils/ecrans-erx, plans « …-telephone »). Au-dessus, rien ne change.
 
    Une seule des deux images est téléchargée. La balise <picture> n'a pas de
-   boîte (`display: contents`) : les règles écrites pour `img` tiennent.
+   boîte (`display: contents`) : les règles écrites pour `img` tiennent. Et
+   <source> est masquée : sinon elle prend une case dans une grille.
    En haut de page, passer `loading="eager"` et `fetchPriority="high"` :
    `preload` ferait charger les deux (documentation de getImageProps). */
 
@@ -39,7 +40,7 @@ export default function EcranLogiciel({ alt, ...large }: ImageProps) {
   } = getImageProps({ alt, src: `/erx/ecrans/${nom}-telephone.webp`, width: 1032, height: hauteur, sizes: "92vw" });
   return (
     <picture style={{ display: "contents" }}>
-      <source media="(max-width: 767px)" srcSet={srcSet} sizes={sizes} width={1032} height={hauteur} />
+      <source media="(max-width: 767px)" srcSet={srcSet} sizes={sizes} width={1032} height={hauteur} style={{ display: "none" }} />
       <img {...props} alt={alt} />
     </picture>
   );
