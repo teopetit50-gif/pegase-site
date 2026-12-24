@@ -60,7 +60,7 @@ export default function Outils() {
           <Carte titre={c2.titre} texte={c2.texte}>
             <div className="absolute inset-0 flex items-center justify-center p-10">
               <div className="relative w-full max-w-[22rem]">
-                <div className="pointer-events-none relative flex flex-col rounded-2xl bg-[#fafafa] shadow-sm">
+                <div className="pointer-events-none relative flex flex-col rounded-2xl bg-white shadow-sm">
                   <div className="px-4 pb-2 pt-4">
                     <p className="text-sm text-[#0f0e0d]">{OUTILS.demande}</p>
                   </div>

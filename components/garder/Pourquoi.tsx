@@ -59,7 +59,7 @@ export default function Pourquoi() {
           </Carte>
           <Carte titre={c2.titre} texte={c2.texte}>
             <Fenetre>
-              <div className="grid h-full grid-rows-[auto_1fr] overflow-hidden rounded-tl-lg bg-[#fafafa] shadow-sm ring-1 ring-white/60">
+              <div className="grid h-full grid-rows-[auto_1fr] overflow-hidden rounded-tl-lg bg-white shadow-sm ring-1 ring-black/[0.06]">
                 <div className="flex items-center justify-between gap-2 border-b border-[#e5e5e3] px-3 py-2">
                   <h4 className="font-medium text-[#0f0e0d] text-sm">{REPRISE.titre}</h4>
                 </div>

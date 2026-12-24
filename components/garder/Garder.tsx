@@ -40,7 +40,7 @@ function Etapes() {
   }, [n]);
   return (
     <div className="relative">
-      <div className="pointer-events-none relative isolate grid grid-rows-[auto_1fr] overflow-visible rounded-lg bg-[#fafafa] shadow-sm">
+      <div className="pointer-events-none relative isolate grid grid-rows-[auto_1fr] overflow-visible rounded-lg bg-white shadow-sm">
         <div className="flex items-center justify-between gap-3 px-6 py-4">
           <h4 className="text-sm font-medium leading-[1.2] text-[#0f0e0d]">{PLAN.titre}</h4>
         </div>
@@ -108,7 +108,7 @@ export default function Garder() {
               <Fond />
               <div className="relative z-10 mx-auto flex w-full max-w-[28rem] flex-col gap-6">
                 <div className="relative">
-                  <div className="pointer-events-none relative flex items-center gap-3 rounded-full bg-[#fafafa] py-2 pl-5 pr-2 shadow-sm">
+                  <div className="pointer-events-none relative flex items-center gap-3 rounded-full bg-white py-2 pl-5 pr-2 shadow-sm">
                     <p className="min-w-0 flex-1 truncate text-sm text-[#0f0e0d]">{PLAN.demande}</p>
                     <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0f0e0d] text-[#fafafa]">
                       <ArrowUp className="h-4 w-4" aria-hidden="true" />

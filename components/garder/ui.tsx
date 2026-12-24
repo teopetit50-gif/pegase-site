@@ -117,7 +117,7 @@ export type Message = { de: string; heure: string; texte: string; mention?: stri
    lignes ; ici la marge droite des messages (pr-9) les fait revenir avant le bord. */
 export function Fil({ titre, messages, icone }: { titre: string; messages: Message[]; icone: ReactNode }) {
   return (
-    <div className="grid h-full grid-rows-[auto_1fr] overflow-hidden rounded-tl-lg bg-[#fafafa] shadow-sm ring-1 ring-white/60">
+    <div className="grid h-full grid-rows-[auto_1fr] overflow-hidden rounded-tl-lg bg-white shadow-sm ring-1 ring-black/[0.06]">
       <div className="flex items-center gap-1.5 border-b border-[#e5e5e3] px-3 py-2">
         {icone}
         <span className="font-medium text-[#0f0e0d] text-sm">{titre}</span>

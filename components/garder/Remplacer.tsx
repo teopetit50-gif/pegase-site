@@ -38,8 +38,9 @@ export default function Remplacer() {
             <div className="absolute inset-0 flex items-center justify-center p-8 max-md:p-10 lg:p-10">
               <div className="flex w-full max-w-[24rem] flex-col gap-4 @[400px]:gap-5">
                 <div className="relative">
-                  <div className="relative isolate overflow-visible rounded-lg bg-[#fafafa] shadow-sm ring-1 ring-black/[0.06]">
-                    <div className="absolute left-1/2 top-0 z-[100] grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[#fafafa] p-[3px] h-20 w-20">
+                  <Halo rayon="0.5rem" />
+                  <div className="relative isolate overflow-visible rounded-lg bg-white shadow-sm ring-1 ring-black/[0.06]">
+                    <div className="absolute left-1/2 top-0 z-[100] grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white p-[3px] h-20 w-20">
                       <span className="grid h-full w-full place-items-center rounded-full bg-[#0f0e0d] text-[#fafafa]">
                         <Glyphe className="size-9" />
                       </span>
@@ -64,14 +65,13 @@ export default function Remplacer() {
                       </div>
                     </div>
                   </div>
-                  <Halo rayon="0.5rem" />
                 </div>
                 <div className="flex items-center justify-center gap-8 py-1 text-[#524f49]">
                   <MoveDown className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
                   <MoveUp className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
                 </div>
                 <div className="relative">
-                  <div className="relative flex items-start gap-3 rounded-lg bg-[#fafafa] p-4 shadow-sm ring-1 ring-black/[0.06]">
+                  <div className="relative flex items-start gap-3 rounded-lg bg-white p-4 shadow-sm ring-1 ring-black/[0.06]">
                     <div className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-[#f4f4f5] text-[#0f0e0d]">
                       <ScrollText className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                     </div>
