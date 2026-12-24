@@ -1,0 +1,119 @@
+/* ══════════════════════════════════════════════════════════════════════
+   /antilles (24/12/2026) — ce que la charte n'a pas : la facture contrôlée.
+   Le bleu d'Omega à trois endroits : derrière la facture, sur la ligne de
+   l'écart, sur les chiffres des étapes. Préfixe `an-`.
+   ══════════════════════════════════════════════════════════════════════ */
+.charte .an h3 {
+  color: var(--ch-encre-section);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.charte .an li > p {
+  margin-top: 8px;
+  color: #55574f;
+  font-size: 16px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.charte .an-lien { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── le contrôle : les trois gestes à gauche, la facture à droite ── */
+.charte .an-controle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 32px 64px;
+  align-items: center;
+}
+.charte .an-controle li { padding: 20px 0; border-top: 1px solid var(--ch-filet); }
+.charte .an-controle li:first-child { padding-top: 0; border-top: 0; }
+.charte .an-controle li:last-child { padding-bottom: 0; }
+
+.charte .an-facture {
+  margin: 0;
+  padding: clamp(16px, 3vw, 40px);
+  border: 1px solid var(--omega-bleu-bord);
+  border-radius: 16px;
+  background: var(--omega-lueur-pale);
+}
+.charte .an-facture figcaption,
+.charte .an-facture table {
+  width: 100%;
+  background: #fff;
+}
+.charte .an-facture figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 18px 20px;
+  border-radius: 10px 10px 0 0;
+  color: var(--ch-encre-section);
+  font-size: 16px;
+}
+.charte .an-facture figcaption strong { font-weight: 500; }
+.charte .an-facture figcaption span { color: #55574f; font-size: 14px; }
+.charte .an-facture table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 0 0 10px 10px;
+  overflow: hidden;
+}
+.charte .an-facture :is(th, td) {
+  padding: 13px 20px;
+  border-top: 1px solid var(--ch-filet);
+  color: #55574f;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+  vertical-align: baseline;
+}
+.charte .an-facture td {
+  padding-left: 0;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.charte .an-total :is(th, td) { color: var(--ch-encre-section); font-weight: 500; }
+.charte .an-ecart :is(th, td) {
+  background: var(--omega-bleu-voile);
+  color: var(--omega-bleu-texte);
+  font-weight: 500;
+}
+
+/* ── ce que vous confiez en premier, puis les quatre étapes ── */
+.charte .an-texte {
+  max-width: 720px;
+  color: #55574f;
+  font-size: 18px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.charte .an-etapes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px 40px;
+  margin-top: 56px;
+}
+.charte .an-etapes span {
+  display: block;
+  margin-bottom: 20px;
+  color: var(--omega-bleu-texte);
+  font-size: 44px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+@media (max-width: 1000px) {
+  .charte .an-controle { grid-template-columns: minmax(0, 1fr); }
+  .charte .an-etapes { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 40px; }
+  .charte .an-etapes span { margin-bottom: 12px; font-size: 34px; }
+}
+@media (max-width: 560px) {
+  .charte .an-etapes { grid-template-columns: minmax(0, 1fr); }
+  .charte .an-facture :is(th, td) { padding: 12px 14px; font-size: 15px; }
+  .charte .an-facture td { padding-left: 0; }
+  .charte .an-facture figcaption { padding: 16px 14px; }
+}

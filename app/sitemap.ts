@@ -23,7 +23,8 @@ import { existeEnAnglais, versAnglais } from "@/lib/langues";
    sa date ici ; une page sans date n'en déclare pas. Les articles portent la
    leur (lib/content.ts, champ `iso`). */
 const MODIFIEES: Record<string, string> = {
-  "/": "2026-12-23",
+  "/": "2026-12-24",
+  "/antilles": "2026-12-24",
   "/erx": "2026-12-23",
   "/agents-ia": "2026-12-24",
   "/metiers": "2026-12-23",
@@ -50,6 +51,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
        (next.config.ts) : elle sort du plan. Entrent la page qui explique les
        agents, et les pages Métiers, absentes depuis leur ouverture. */
     { url: "/agents-ia", priorite: 0.9, frequence: "monthly" },
+    /* 24/12/2026 — la page Guadeloupe et Martinique, en français seulement. */
+    { url: "/antilles", priorite: 0.8, frequence: "monthly" },
     { url: "/metiers", priorite: 0.8, frequence: "monthly" },
     ...METIERS.map((m) => ({
       url: `/metiers/${m.slug}`,

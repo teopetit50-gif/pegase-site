@@ -27,7 +27,17 @@ const EN_PLUS: { cle: string; q: string; r: ReactNode }[] = [
   {
     cle: "ou",
     q: "Où travaillez-vous ?",
-    r: "En Guadeloupe et en Martinique, dans toute la France, en Europe et à l'international. Le premier appel se fait en visioconférence.",
+    // en:retirer-debut
+    r: (
+      <>
+        <Link href={"/antilles"} className={"underline underline-offset-[3px]"}>
+          {"En Guadeloupe et en Martinique"}
+        </Link>
+        {", dans toute la France, en Europe et à l'international. Le premier appel se fait en visioconférence."}
+      </>
+    ),
+    // en:retirer-fin
+    // en:ajouter r: "In Guadeloupe and Martinique, across France, in Europe and internationally. The first call takes place by video.",
   },
   {
     cle: "pour-qui",
