@@ -247,6 +247,9 @@ export type Post = {
   cat: string;
   title: string;
   excerpt: string;
+  /** le résumé pour Google, Bing et les partages : 160 caractères au plus
+      (23/12/2026, relevé de Bing). `excerpt` reste le texte affiché. */
+  resume: string;
   /* photo de la cover composée (/blog) — bibliothèque public/photos,
      crédits dans CREDITS.txt */
   cover: string;
@@ -274,6 +277,8 @@ export const POSTS: Post[] = [
     title: "E-invoicing: what changes on September 1, 2026",
     excerpt:
       "All businesses will have to receive electronic invoices. What the law requires, the real timeline, and why waiting until December will cost more than getting started now.",
+    resume:
+      "Electronic invoicing in France: what the law requires, the real timeline, and what to prepare to receive and then send your invoices.",
     body: [
       {
         p: "The e-invoicing reform is no longer a distant horizon: from September 1, 2026, all businesses established in France, whatever their size, must be able to receive electronic invoices in a structured format. Large companies and mid-sized companies will also have to issue them from that date; SMEs and micro-businesses will follow for issuing on September 1, 2027.",
@@ -310,6 +315,8 @@ export const POSTS: Post[] = [
     title: "Your former customers are your best advertising",
     excerpt:
       "A satisfied customer will come back, to you or to a competitor. How a small business brings its customers back at the right time, without hiring anyone to call them.",
+    resume:
+      "A satisfied customer will come back, to you or to a competitor. How a small business brings customers back at the right time, without hiring.",
     body: [
       {
         p: "A small business doesn't have a customer problem: it sees them come through all year. Its problem is what happens after the last invoice. The file closes, and nobody thinks about it anymore, until the customer comes back on their own, in a year, later or never. Yet the date of their next need is often written in advance: a service is redone every year, a contract comes to an end, stock runs out at the same pace. Someone will answer that need. The only question is who.",
@@ -346,6 +353,8 @@ export const POSTS: Post[] = [
     title: "The quotes nobody ever follows up",
     excerpt:
       "Hours spent pricing, then nothing: the quote goes out and the follow-up stops, because the day's work comes first. What organized follow-up changes for a small business, without spending your evenings on it.",
+    resume:
+      "The quote goes out, then follow-up stops because the day's work comes first. What organised follow-up changes for a small business.",
     body: [
       {
         p: "A quote is expensive to produce: understanding the need, pricing, checking supplier prices, laying it out, often an hour or two per proposal. And then it goes out, and nothing more happens. The day's work takes over, follow-up happens “when we think of it”, meaning late, or never. The customer, meanwhile, has often asked for several quotes: they frequently sign with the company that called back first, not the cheapest one.",
@@ -382,6 +391,8 @@ export const POSTS: Post[] = [
     title: "The first to reply wins the customer",
     excerpt:
       "Requests come in through the website, WhatsApp, email and phone, while the days are spent elsewhere. How a small business answers every written request without hiring, and what we measure before installing anything.",
+    resume:
+      "Requests come in through the website, WhatsApp, email and phone. How a small business answers every written request without hiring.",
     body: [
       {
         p: "A customer who is looking never contacts just one business: they write to every one that seems to meet their need, often the same evening they search. And they judge one thing first: the speed and quality of the first reply. The business that replies first gains the advantage, and it's rarely a question of skill, almost always a question of availability.",
@@ -422,6 +433,8 @@ export const POSTS: Post[] = [
     title: "Chèque TIC: what the Region can fund",
     excerpt:
       "The Guadeloupe Region's scheme can fund part of an automation project, for eligible businesses registered there. We explain who can benefit, the expenses covered and how we put the application together with you.",
+    resume:
+      "Chèque TIC: who qualifies in Guadeloupe, which expenses the Region can fund and how we put the application together with you.",
     body: [
       {
         p: "The Guadeloupe Region supports the digital transformation of businesses through the Chèque TIC scheme: a grant that covers part of the cost of a digital project, depending on the type of expenses. The share funded and the cap are set by the Region, which decides on each application; we check your eligibility with you during the audit. An Omega.AI automation project (installing an agent, connecting tools, training) may fall under this scheme.",
@@ -454,6 +467,8 @@ export const POSTS: Post[] = [
     title: "GDPR: where your data is hosted at Omega.AI",
     excerpt:
       "A dedicated space per customer: encrypted, hosted in Paris, France, never mixed, never resold, deletable on request. What it changes for a business responsible for its customer file.",
+    resume:
+      "One space per client, encrypted, hosted in Paris, never mixed or resold, erased on request. What that changes for your business.",
     body: [
       {
         p: "Automating your business means giving machines access to its most sensitive assets: the customer file, invoices, sales exchanges. Where that data goes and who can access it is not a technical detail: it's a legal obligation and a strategic choice.",
@@ -487,6 +502,8 @@ export const POSTS: Post[] = [
     title: "The real cost of waiting for a payment",
     excerpt:
       "Late payments tie up part of your cash at your customers'. How much your business leaves sleeping, and how systematic follow-up recovers it.",
+    resume:
+      "Late payments lock up your cash at your customers'. How much your business leaves sleeping, and how to recover it.",
     body: [
       {
         p: "Late payment is a structural problem: a contractual 30-day term that gets paid at sixty, an overdue invoice nobody chases, a quote left unanswered. Behind the general picture lies a reality for each business: tens of thousands of euros of work already delivered, already invoiced, and still not paid.",

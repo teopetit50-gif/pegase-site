@@ -71,7 +71,7 @@ export type Role = { id: string; nom: string; texte: string; gestes: Geste[] };
 
 export const META = {
   description:
-    "Nous installons Omega, puis chaque personne reçoit les vidéos de son poste et s'entraîne sur vos vrais dossiers. Rien ne part chez vos clients tant que votre équipe n'est pas prête.",
+    "Chaque personne reçoit les vidéos de son poste et s'entraîne sur vos vrais dossiers. Rien ne part chez vos clients tant que votre équipe n'est pas prête.",
 };
 
 export const HEROS = {

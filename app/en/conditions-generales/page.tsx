@@ -79,7 +79,7 @@ export const metadata: Metadata = {
   alternates: langues("/en/conditions-generales"),
   title: titreSite("Terms and conditions"),
   description:
-    "Omega.AI terms of sale and use: ERX subscription, pack installation, AI per task, payment, termination, reversibility, liability.",
+    "Omega.AI general terms of sale and use: ERX subscription, packs, pay-per-item AI, payment, termination, liability.",
 };
 
 const SECTIONS: SectionLegale[] = [

@@ -52,7 +52,7 @@ export const metadata: Metadata = {
   alternates: langues("/en/sous-traitance-donnees"),
   title: titreSite("Data processing agreement"),
   description:
-    "Omega.AI data processing agreement (article 28 of the GDPR): description of processing, security, sub-processors, data breaches, deletion and audits.",
+    "Omega.AI data processing agreement (Article 28 GDPR): processing, security, sub-processors, data breaches, erasure.",
 };
 
 const SECTIONS: SectionLegale[] = [

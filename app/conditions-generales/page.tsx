@@ -77,7 +77,7 @@ export const metadata: Metadata = {
   alternates: langues("/conditions-generales"),
   title: titreSite("Conditions générales"),
   description:
-    "Conditions générales de vente et d'utilisation d'Omega.AI : abonnement à l'ERX, installation des packs, IA à la pièce, paiement, résiliation, réversibilité, responsabilité.",
+    "Conditions générales de vente et d'utilisation d'Omega.AI : abonnement à l'ERX, packs, IA à la pièce, paiement, résiliation, responsabilité.",
 };
 
 const SECTIONS: SectionLegale[] = [

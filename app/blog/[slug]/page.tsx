@@ -49,7 +49,7 @@ export async function generateMetadata({
   return metaPage({
     titre: post.title,
     court: true,
-    description: post.excerpt,
+    description: post.resume,
     // en:retirer-debut
     chemin: `/blog/${slug}`,
     // en:retirer-fin
@@ -103,7 +103,7 @@ export default async function ArticlePage({
         donnees={{
           "@type": "BlogPosting",
           headline: post.title,
-          description: post.excerpt,
+          description: post.resume,
           datePublished: post.iso,
           author: { "@type": "Organization", name: "Omega", url: SITE_URL },
           publisher: { "@type": "Organization", name: "Omega", url: SITE_URL },

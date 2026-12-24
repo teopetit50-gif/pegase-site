@@ -236,7 +236,10 @@ export default function SxBarres({ categories }: { categories: CategorieBarres[]
   return (
     <>
       <svg ref={svg} aria-hidden="true" className="pointer-events-none absolute inset-0 size-full overflow-visible">
-        {barres.map((b, i) => {
+        {/* 23/12/2026 — les barres n'arrivent qu'une fois la largeur mesurée :
+            écrites d'avance pour 940 px, elles pesaient 65 Ko dans la page et
+            étaient de toute façon recalculées ici. */}
+        {mesure && barres.map((b, i) => {
           const h = b.repere ? HAUT : BAS;
           const y = HAUT - h;
           const leve = survol !== null && b.ligne === survol && !b.repere;

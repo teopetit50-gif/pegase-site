@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   alternates: langues("/sous-traitance-donnees"),
   title: titreSite("Sous-traitance des données"),
   description:
-    "Accord de sous-traitance des données d'Omega.AI (article 28 du RGPD) : description du traitement, sécurité, sous-traitants, violations de données, effacement et audits.",
+    "Accord de sous-traitance des données d'Omega.AI (article 28 du RGPD) : traitement, sécurité, sous-traitants, violations de données, effacement.",
 };
 
 const SECTIONS: SectionLegale[] = [
