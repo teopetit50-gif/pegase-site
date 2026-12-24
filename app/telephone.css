@@ -167,7 +167,25 @@
      De 23 écrans de téléphone à une douzaine. */
   /* le premier écran finit au bas de la fenêtre, barre comprise */
   .sx main.min-h-dvh { min-height: calc(100dvh - 64px) !important; }
-  .sx main [class*="min-h-[583px]"] { min-height: 460px !important; }
+  /* le ruban se pose sous les boutons, quelle que soit la hauteur de l'écran :
+     accroché au bas du cadre, il remontait derrière eux dans Safari, barres
+     affichées. L'anneau dépasse de 38,5 % de la largeur le filet du bas, sous
+     lequel la toile descend encore de 92 px (--fibre-extension). */
+  .sx main [class*="min-h-[583px]"] { min-height: 0 !important; flex-direction: column; align-items: center; }
+  .sx main [class*="min-h-[583px]"] > [class*="--fibre-extension"] {
+    position: relative !important;
+    inset: auto !important;
+    order: 1;
+    flex: 1 0 calc(38.5vw + 100px);
+    align-self: stretch;
+    margin-bottom: -92px;
+  }
+  /* la toile reste plus haute que large : c'est ce qui donne à l'anneau sa taille */
+  .sx main [class*="min-h-[583px]"] > [class*="--fibre-extension"] > div {
+    position: absolute !important;
+    inset: auto 0 0 !important;
+    height: calc(110vw + 92px) !important;
+  }
   .sx main [class*="mx-[32px]"] { margin-inline: 0 !important; }
   .sx main [class*="left-[32px]"] { left: 0 !important; right: 0 !important; }
   .sx main .h-px[class*="w-[calc(100%-64px)]"] { width: 100% !important; }
@@ -225,6 +243,16 @@
     .tf-roues, .cap-grille, .ed-liste
   ) { margin-inline: -24px !important; padding-top: 0 !important; }
   .scb-wrap { padding-inline: 24px !important; }
+
+  /* Les grilles dont les filets viennent du fond (`gap-px`) : tant que les cases
+     n'étaient pas entrées, ce fond se voyait seul, en bloc gris plein. Le trait
+     passe sur la case, au même pixel. */
+  .gap-px:is(.bg-stone-200, [class*="bg-neutral-200"], [class*="bg-[#e6e6e6]"]),
+  .modeles .bf-grille { background: transparent !important; }
+  .gap-px:is([class*="bg-neutral-200"], [class*="bg-[#e6e6e6]"]) > * { outline: 1px solid #e6e6e6; }
+  .gap-px.bg-stone-200 > * { outline: 1px solid var(--color-stone-200); }
+  .p-gestion #offre > .grid > * { outline: 0; }
+  .modeles .bf-cellule { outline: 1px solid #ebebeb; }
 
   /* /gestion : la trame du bureau (filets de côté, bandes hachurées, losanges)
      mangeait 41 px de chaque bord. Il en reste un filet entre deux sections. */
@@ -485,7 +513,7 @@
   .sx :is(.sb-earnings, .sb-spend)[data-charts] { zoom: 1; }
   /* les logos dessinés en texte : `zoom` les laissait à leur taille sur iPhone */
   .sx .ts-cell.ts-logo { grid-template-columns: minmax(0, 1fr); overflow: hidden; }
-  .sx .ts-wordmark { zoom: 1; transform: scale(0.6); }
+  .sx .ts-wordmark { zoom: 1; width: max-content; transform: scale(0.6); }
 
   /* les scènes de la charte : le fond se resserre, la maquette garde la place */
   .charte .cy :is(.cy-scene-heros, .cy-scene-rib),

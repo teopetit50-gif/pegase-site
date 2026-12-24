@@ -101,9 +101,15 @@
 .charte .m-page .m-apercu-fiche li span:last-child { flex-shrink: 0; color: #6f726b; font-variant-numeric: tabular-nums; }
 .charte .m-page .m-selecteur-note--liste { padding: 24px clamp(20px, 4vw, 64px) 40px; margin-top: 0; font-size: 15px; }
 
-/* ── la page d'un métier : les autres modules, en une liste ── */
+/* ── la page d'un métier : les autres modules, en une liste qui se lit de haut
+   en bas. Une grille, pas `columns` : pendant l'entrée des lignes, Safari les
+   peignait toutes dans la première colonne, par-dessus la section suivante. ── */
 .charte .m-page .m-modules {
-  columns: 4;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template: repeat(var(--rangs-4), auto) / none;
+  grid-auto-columns: minmax(0, 1fr);
+  align-content: start;
   column-gap: 40px;
   font-size: 16px;
   color: #121212;
@@ -111,8 +117,7 @@
 .charte .m-page .m-modules li {
   padding: 11px 0;
   border-bottom: 1px solid #dcdcda;
-  break-inside: avoid;
 }
 .charte .m-page .m-modules-lien { margin-top: 28px; }
-@media (max-width: 1000px) { .charte .m-page .m-modules { columns: 2; column-gap: 24px; } }
+@media (max-width: 1000px) { .charte .m-page .m-modules { grid-template-rows: repeat(var(--rangs-2), auto); column-gap: 24px; } }
 @media (max-width: 480px) { .charte .m-page .m-modules { font-size: 15px; } }
