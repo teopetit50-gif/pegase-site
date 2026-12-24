@@ -183,7 +183,7 @@ export default function JournalDemandes({ className }: { className?: string }) {
             <i key={k} className="jd-pastille" />
           ))}
         </span>
-        <span className="jd-titre-barre">Omega.AI : demandes reçues par le site</span>
+        <span className="jd-titre-barre">Omega.AI : demandes reçues par le site</span>
       </div>
 
       <ul role="list" className="jd-liste">

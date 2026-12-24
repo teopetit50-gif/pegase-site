@@ -1066,7 +1066,7 @@ export const CATEGORIES = [
   {
     cle: "chantier" as const,
     titre: "Vous montrez ce que vous réalisez",
-    pour: "Bâtiment, ingénierie, industrie, création : le travail se voit, donc il se prouve en images.",
+    pour: "Bâtiment, ingénierie, industrie, création : le travail se voit, donc il se prouve en images.",
   },
   {
     cle: "rendezvous" as const,

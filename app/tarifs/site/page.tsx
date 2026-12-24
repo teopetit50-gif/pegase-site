@@ -143,7 +143,7 @@ const COMPRIS_SITE: string[] = [
    prix d'une formule se fixe à l'audit et s'écrit dans la proposition. ——— */
 const FAQ_SITE: { q: string; a: string }[] = [
   {
-    q: "À qui appartient le site ?",
+    q: "À qui appartient le site ?",
     a: "À vous, dès le premier jour. Le nom de domaine est au vôtre, les accès vous sont remis, et si nous nous quittons, le site part avec vous, fichiers et contenus compris. Rien n'est loué, rien n'est retenu. Sans maintenance, rien ne s'éteint sans prévenir : l'hébergement et le domaine passent à votre nom, et nous vous accompagnons pour la bascule.",
   },
   {
@@ -151,11 +151,11 @@ const FAQ_SITE: { q: string; a: string }[] = [
     a: `Les trois partent d'un modèle du catalogue, réécrit en français à votre métier et à votre marque, avec vos visuels et vos coordonnées, le nom de domaine la première année, la mise en ligne et le formulaire branché. Ce qui change, c'est l'ampleur\u00a0: ${FORMULES_SITE.map((f) => `${f.nom}, ${pluriel(f.pages, "page", "pages")} et ${pluriel(f.allersRetours, "aller-retour", "allers-retours")}`).join("\u00a0; ")}, avec en plus une mise en page adaptée pour le Complet. Les mentions légales ne comptent pas dans les pages. Une page ou un aller-retour de plus se chiffre dans votre proposition\u00a0; un aller-retour, c'est une liste de corrections envoyée en une fois. Un besoin hors catalogue — boutique en ligne, espace membre, logiciel particulier, plusieurs enseignes sur un même socle — se chiffre sur devis, après un appel.`,
   },
   {
-    q: "Que devient ce que le site enregistre ?",
+    q: "Que devient ce que le site enregistre ?",
     a: "Cela vous appartient, et cela reste lisible : les demandes reçues, la page d'où elles viennent, ce qui est cherché sans être trouvé, ce qui n'aboutit pas. Vous le lisez en clair dans votre espace, pas en courbes d'audience. Ça sert à deux choses : corriger ce que le site dit mal, et déclencher ce qui doit l'être — un devis relancé, un client déjà venu qui revient sur une gamme, une demande hors catalogue signalée au responsable. Rien n'est revendu ni cédé ; le détail du traitement est sur la page « Où vont vos données ».",
   },
   {
-    q: "Nous avons plusieurs enseignes. Et nous ?",
+    q: "Nous avons plusieurs enseignes. Et nous ?",
     a: "Le socle est le même, posé autant de fois qu'il y a d'enseignes : chacune garde son allure, son domaine et ses textes, et vous lisez l'ensemble au même endroit — demandes reçues, devis en cours, règlements, avis, par enseigne ou consolidés. Les règles de relance s'écrivent une fois et s'appliquent partout, avec les exceptions que vous posez. Ce périmètre-là ne se commande pas en ligne : il commence par une enseigne pilote et se chiffre après un appel.",
   },
   {
@@ -163,11 +163,11 @@ const FAQ_SITE: { q: string; a: string }[] = [
     a: `Le dispositif de la Région Guadeloupe peut financer une partie d'un projet numérique, pour une entreprise éligible qui y est immatriculée. Il porte sur la création du site, un investissement sur facture, pas sur une mensualité. Votre éligibilité est vérifiée pendant l'appel, avant tout engagement, et si un dossier se justifie, nous le montons avec vous.`,
   },
   {
-    q: "Pourquoi la maintenance est-elle comprise avec l'abonnement ?",
+    q: "Pourquoi la maintenance est-elle comprise avec l'abonnement ?",
     a: `Parce qu'un site branché sur les systèmes vit avec eux : ce qu'il reçoit alimente la relance, les avis et le point du matin, et ce qu'il enregistre dit quoi corriger sur le site lui-même. Entretenir la vitrine fait partie du travail, et la facturer à part n'aurait pas de sens. Sans abonnement actif, elle reste disponible au mois, sans engagement, au prix écrit dans votre proposition.`,
   },
   {
-    q: "Et si aucun modèle ne convient ?",
+    q: "Et si aucun modèle ne convient ?",
     a: "Le catalogue est fait pour être parcouru : chaque modèle est en ligne, pas en capture. Si aucun ne convient, décrivez ce que vous attendez — une charte à respecter, une arborescence imposée, un espace client à part. Un site dessiné pour vous se chiffre sur devis, après un appel, comme tout besoin hors catalogue.",
   },
 ];

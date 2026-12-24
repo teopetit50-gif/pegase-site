@@ -125,7 +125,7 @@ export const FRAUDE = {
   verdict: "Paiement bloqué",
   consigne: "Une personne de votre équipe vérifie, puis décide.",
   conseil:
-    "Notre conseil : avant d'accepter un nouveau RIB, appelez votre fournisseur au numéro que vous avez déjà.",
+    "Notre conseil : avant d'accepter un nouveau RIB, appelez votre fournisseur au numéro que vous avez déjà.",
 };
 
 export const PROTECTION = {
@@ -135,7 +135,7 @@ export const PROTECTION = {
   chapo: "Vous vous occupez de votre entreprise. Nous nous occupons de sa sécurité.",
   etapes: [
     { titre: "Vos données sont sauvegardées.", texte: "Des copies chiffrées de votre base sont faites régulièrement." },
-    { titre: "Un accès se coupe sur demande.", texte: "Un téléphone volé, un mot de passe partagé ? Prévenez-nous, nous fermons l'accès." },
+    { titre: "Un accès se coupe sur demande.", texte: "Un téléphone volé, un mot de passe partagé ? Prévenez-nous, nous fermons l'accès." },
     { titre: "Nos protections évoluent.", texte: "Nous les gardons au niveau des meilleures pratiques. Le contrat nous interdit de les affaiblir." },
   ],
   /* les trois petits écrans */
@@ -165,34 +165,34 @@ export const ECRIT = {
 export const QUESTIONS = {
   titre: "Vos questions",
   suite: "sur la sécurité.",
-  aparte: "Votre responsable informatique a une liste de questions ? Envoyez-la-nous.",
+  aparte: "Votre responsable informatique a une liste de questions ? Envoyez-la-nous.",
   ecrire: "Nous écrire",
   liste: [
     {
-      q: "Un salarié quitte l'entreprise. Que se passe-t-il ?",
+      q: "Un salarié quitte l'entreprise. Que se passe-t-il ?",
       r: "Son accès est à son nom, il se coupe donc sans toucher à celui des autres. Ce qu'il a fait reste inscrit au journal.",
     },
     {
-      q: "Omega peut-il écrire à un client sans mon accord ?",
+      q: "Omega peut-il écrire à un client sans mon accord ?",
       r: "Vous réglez un seuil. En dessous, l'agent agit seul. Au-dessus, une personne valide. La comptabilité est toujours validée.",
     },
     {
-      q: "Pouvez-vous installer Omega sur nos propres serveurs ?",
+      q: "Pouvez-vous installer Omega sur nos propres serveurs ?",
       r: "Oui, pour les entreprises qui interdisent toute sortie de données. L'hébergement et les sauvegardes sont alors à votre charge.",
     },
     {
-      q: "Que devons-nous faire de notre côté ?",
+      q: "Que devons-nous faire de notre côté ?",
       r: "Donner un compte à chaque personne, nous signaler les départs, et protéger la messagerie que vous raccordez à Omega.",
     },
     {
-      q: "J'ai repéré une faille. À qui l'écrire ?",
+      q: "J'ai repéré une faille. À qui l'écrire ?",
       r: "À contact@omegaai.fr. Dites-nous ce que vous avez vu et comment le reproduire, sans ouvrir ni copier les données d'une autre entreprise.",
     },
   ],
 };
 
 export const APPEL = {
-  titre: "Une question sur la sécurité ?",
+  titre: "Une question sur la sécurité ?",
   suite: "Posez-la pendant l'appel.",
   bouton: "Réserver un appel",
 };
