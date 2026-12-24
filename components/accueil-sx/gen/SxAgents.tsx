@@ -150,10 +150,10 @@ export default function SxAgents() {
               </p>
             </div>
             <div className={"ft-actions"}>
-              <Link href={"/offres/relances-impayes"} className={"ft-chip text-center"}>
+              <Link href={"/agents-ia#relances"} className={"ft-chip text-center"}>
                 {"Découvrir"}
               </Link>
-              <Link href={"/offres/relances-impayes"} className={"ft-link"} aria-label={"Détails"}>
+              <Link href={"/agents-ia#relances"} className={"ft-link"} aria-label={"Détails"}>
                 <span aria-hidden={"true"}>
                   {"Détails"}
                 </span>
@@ -253,10 +253,10 @@ export default function SxAgents() {
               </p>
             </div>
             <div className={"ft-actions"}>
-              <Link href={"/offres/factures-fournisseurs"} className={"ft-chip text-center"}>
+              <Link href={"/agents-ia#factures"} className={"ft-chip text-center"}>
                 {"Découvrir"}
               </Link>
-              <Link href={"/offres/factures-fournisseurs"} className={"ft-link"} aria-label={"Détails"}>
+              <Link href={"/agents-ia#factures"} className={"ft-link"} aria-label={"Détails"}>
                 <span aria-hidden={"true"}>
                   {"Détails"}
                 </span>
@@ -350,10 +350,10 @@ export default function SxAgents() {
               </p>
             </div>
             <div className={"ft-actions"}>
-              <Link href={"/offres/nouvelles-affaires"} className={"ft-chip text-center"}>
+              <Link href={"/agents-ia#clients-inactifs"} className={"ft-chip text-center"}>
                 {"Découvrir"}
               </Link>
-              <Link href={"/offres/nouvelles-affaires"} className={"ft-link"} aria-label={"Détails"}>
+              <Link href={"/agents-ia#clients-inactifs"} className={"ft-link"} aria-label={"Détails"}>
                 <span aria-hidden={"true"}>
                   {"Détails"}
                 </span>
@@ -429,10 +429,10 @@ export default function SxAgents() {
               </p>
             </div>
             <div className={"ft-actions"}>
-              <Link href={"/offres/demandes-clients"} className={"ft-chip text-center"}>
+              <Link href={"/agents-ia#demandes"} className={"ft-chip text-center"}>
                 {"Découvrir"}
               </Link>
-              <Link href={"/offres/demandes-clients"} className={"ft-link"} aria-label={"Détails"}>
+              <Link href={"/agents-ia#demandes"} className={"ft-link"} aria-label={"Détails"}>
                 <span aria-hidden={"true"}>
                   {"Détails"}
                 </span>

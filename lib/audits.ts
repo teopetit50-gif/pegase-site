@@ -41,8 +41,9 @@ export type Remede = {
 export type MoteurReco = {
   /* code du paquet tel que dans lib/content.ts (CASHD, FRONTD…) */
   system: string;
-  /* slug de sa page — /offres/relances-impayes, etc. */
   slug: string;
+  /* sa ligne sur /agents-ia */
+  href: string;
   raison: string;
   douleurs: string; /* « douleurs 1 et 2 » — le renvoi lisible */
 };
@@ -134,6 +135,7 @@ export const AUDITS: Audit[] = [
       {
         system: "CASHD",
         slug: "relances-impayes",
+        href: "/agents-ia#relances",
         raison:
           "Relance vos devis puis vos factures aux intervalles que vous choisissez, avec des messages que vous validez. La relance part à la date d'échéance : pas quand la journée le permet enfin.",
         douleurs: "douleurs 1 et 2",
@@ -141,6 +143,7 @@ export const AUDITS: Audit[] = [
       {
         system: "REPUT",
         slug: "demandes-clients",
+        href: "/agents-ia#demandes",
         raison:
           "Reçoit les demandes (mail, WhatsApp), dans une seule file, répond aux questions simples sans jamais donner de prix ni de délai, et vous transmet le reste. Plus rien n'attend quarante-huit heures.",
         douleurs: "douleur 3",
@@ -148,6 +151,7 @@ export const AUDITS: Audit[] = [
       {
         system: "FILED",
         slug: "factures-fournisseurs",
+        href: "/agents-ia#factures",
         raison:
           "Lit les factures fournisseurs reçues par mail, en extrait les montants et les range au journal d'achats : prêtes pour la comptabilité, sans saisie le week-end.",
         douleurs: "douleur 4",

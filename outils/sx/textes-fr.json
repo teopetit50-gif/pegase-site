@@ -799,14 +799,14 @@
    "Book a demo": "/gestion"
   },
   "s3": {
-   "Deploy##1": "/offres/relances-impayes",
-   "Details##1": "/offres/relances-impayes",
-   "Deploy##2": "/offres/factures-fournisseurs",
-   "Details##2": "/offres/factures-fournisseurs",
-   "Deploy##3": "/offres/nouvelles-affaires",
-   "Details##3": "/offres/nouvelles-affaires",
-   "Deploy##4": "/offres/demandes-clients",
-   "Details##4": "/offres/demandes-clients"
+   "Deploy##1": "/agents-ia#relances",
+   "Details##1": "/agents-ia#relances",
+   "Deploy##2": "/agents-ia#factures",
+   "Details##2": "/agents-ia#factures",
+   "Deploy##3": "/agents-ia#clients-inactifs",
+   "Details##3": "/agents-ia#clients-inactifs",
+   "Deploy##4": "/agents-ia#demandes",
+   "Details##4": "/agents-ia#demandes"
   },
   "s4": {
    "See integrations": "/offres",
@@ -832,10 +832,10 @@
   },
   "pied": {
    "LinkedIn": "/offres#catalogue",
-   "Payroll": "/offres/relances-impayes",
-   "Onboarding": "/offres/demandes-clients",
-   "Time off": "/offres/nouvelles-affaires",
-   "Compliance": "/offres/factures-fournisseurs",
+   "Payroll": "/agents-ia#relances",
+   "Onboarding": "/agents-ia#demandes",
+   "Time off": "/agents-ia#clients-inactifs",
+   "Compliance": "/agents-ia#factures",
    "Insights": "/sur-mesure",
    "X": "/gestion",
    "Agents": "/gestion#modules",

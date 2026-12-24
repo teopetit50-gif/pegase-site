@@ -587,10 +587,10 @@ export const PIED = {
     {
       titre: "Agents",
       liens: [
-        { label: "Relances", href: "/offres/relances-impayes" },
-        { label: "Demandes clients", href: "/offres/demandes-clients" },
-        { label: "Clients inactifs", href: "/offres/nouvelles-affaires" },
-        { label: "Factures fournisseurs", href: "/offres/factures-fournisseurs" },
+        { label: "Relances", href: "/agents-ia#relances" },
+        { label: "Demandes clients", href: "/agents-ia#demandes" },
+        { label: "Clients inactifs", href: "/agents-ia#clients-inactifs" },
+        { label: "Factures fournisseurs", href: "/agents-ia#factures" },
         { label: "Sur mesure", href: "/offres/sur-mesure" },
       ],
     },

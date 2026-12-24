@@ -68,6 +68,7 @@ export type PastilleOutil = { title: string; hex?: string; path?: string; sigle?
 
 export type Systeme = {
   slug: string;
+  href: string;
   role: string;
   outils: PastilleOutil[];
 };
@@ -110,7 +111,7 @@ export default function CartesSystemes({
         return (
           <Link
             key={m.slug}
-            href={`/offres/${m.slug}`}
+            href={m.href}
             data-reveal
             className="csy-porte"
             onPointerEnter={(e) => {

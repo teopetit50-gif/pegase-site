@@ -33,25 +33,25 @@ export const TACHES = {
   lignes: [
     {
       nom: "Relancer les factures en retard",
-      href: "/offres/relances-impayes",
+      ancre: "relances",
       agent: "Un message pour chaque facture échue, selon le retard et l'historique du client, facture jointe.",
       vous: "L'envoi, ou votre correction.",
     },
     {
       nom: "Saisir les factures fournisseurs",
-      href: "/offres/factures-fournisseurs",
+      ancre: "factures",
       agent: "La lecture de la facture, le contrôle de ses montants et son classement.",
       vous: "L'écriture, avant la comptabilité.",
     },
     {
       nom: "Répondre aux clients",
-      href: "/offres/demandes-clients",
+      ancre: "demandes",
       agent: "La réponse au mail ou au message WhatsApp, avec ce que votre entreprise sait vraiment.",
       vous: "La réponse, avant qu'elle parte.",
     },
     {
       nom: "Reprendre contact avec les clients inactifs",
-      href: "/offres/nouvelles-affaires",
+      ancre: "clients-inactifs",
       agent: "La liste des clients qui ne commandent plus, et un message fondé sur leur dernier achat.",
       vous: "Les clients à recontacter et le message.",
     },
