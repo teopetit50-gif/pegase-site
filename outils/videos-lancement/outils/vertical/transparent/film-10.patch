@@ -1,0 +1,38 @@
+diff --git a/outils/videos-lancement/kit/src/kit/Decor.tsx b/outils/videos-lancement/kit/src/kit/Decor.tsx
+new file mode 100644
+index 0000000..649d35b
+--- /dev/null
++++ b/outils/videos-lancement/kit/src/kit/Decor.tsx
+@@ -0,0 +1,4 @@
++import React from "react";
++import { AbsoluteFill, getInputProps } from "remotion";
++/** Le fond du film. Avec `{"nu":true}`, le film sort sur transparent et le fond se pose après, à l'assemblage. */
++export const Decor: React.FC = () => (getInputProps() as { nu?: boolean }).nu ? null : <AbsoluteFill style={{ background: "#eef3f8" }} />;
+diff --git a/outils/videos-lancement/kit/src/videos/extrait/base.tsx b/outils/videos-lancement/kit/src/videos/extrait/base.tsx
+index 7f25b5c..cdc5629 100644
+--- a/outils/videos-lancement/kit/src/videos/extrait/base.tsx
++++ b/outils/videos-lancement/kit/src/videos/extrait/base.tsx
+@@ -27,7 +27,7 @@ export const arrive = (n: number, de: number, duree: number) => 1 - Math.pow(1 -
+ export const Clair = React.createContext(false);
+ export const useClair = () => React.useContext(Clair);
+ export const Plan: React.FC<{ de: number; a: number; fond?: string; children: React.ReactNode }> = ({ de, a, fond: f = "#fff", children }) => {
+-  const n = useN(), clair = useClair(), fond = clair && f === "#000" ? "#fff" : f; if (n < de || n >= a) return null;
++  const n = useN(), clair = useClair(), fond = clair && (f === "#000" || f === "#fff") ? undefined : f; if (n < de || n >= a) return null;
+   return <AbsoluteFill style={{ background: fond, overflow: "hidden" }}><div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 720, transform: `scale(1.5) ${CALE}`, transformOrigin: "0 0", fontFamily: GEIST, color: ENCRE, textRendering: "geometricPrecision" }}>{children}</div></AbsoluteFill>;
+ };
+ 
+diff --git a/outils/videos-lancement/kit/src/videos/passe/Passe.tsx b/outils/videos-lancement/kit/src/videos/passe/Passe.tsx
+index 76df495..599f111 100644
+--- a/outils/videos-lancement/kit/src/videos/passe/Passe.tsx
++++ b/outils/videos-lancement/kit/src/videos/passe/Passe.tsx
+@@ -1,3 +1,4 @@
++import { Decor } from "../../kit/Decor";
+ import React from "react";
+ import { AbsoluteFill } from "remotion";
+ import { Morceau, Vue } from "../../kit/omega";
+@@ -199,4 +200,4 @@ const Corps: React.FC = () => { useT(); return <>
+   <PlanI de={0} a={Q.appel}><Cadre><Liste /><Voleur /><ChezMaya /><Matin /><Ouverte /><Phrases /></Cadre></PlanI>
+   <Horloge i={(t) => t - Q.appel + 1490}><AbsoluteFill style={{ transform: `scale(${TAILLE})` }}><Appel /></AbsoluteFill></Horloge>
+ </>; };
+-export const Passe: React.FC = () => <Clair.Provider value={true}><Depart.Provider value={-RETARD}><AbsoluteFill style={{ background: "#fff" }}><Corps /></AbsoluteFill></Depart.Provider></Clair.Provider>;
++export const Passe: React.FC = () => <Clair.Provider value={true}><Depart.Provider value={-RETARD}><AbsoluteFill><Decor /><Corps /></AbsoluteFill></Depart.Provider></Clair.Provider>;

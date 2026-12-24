@@ -1,3 +1,4 @@
+import { Decor } from "../../kit/Decor";
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { appui, Carte, chemin, Etat, Forme, Guide, mele, passe, plonge, Titres, trajet } from "../../kit/Suite";
@@ -38,9 +39,9 @@ const Garde: React.FC<{ t: number }> = ({ t }) => { const fin = PLIE - 1; if (t 
   {["Elle garde son nom,", "ses numéros,", "son en-tête."].map((m, p) => m.split(" ").map((w, i) => { const d = MORCEAUX[p] + i * 2, a = arrive(t, d, 9), q = borne((t - fin + 5 - k++ * 0.4) / 6), vif = t >= MORCEAUX[p] && t < (MORCEAUX[p + 1] ?? N) && !(p === 0 && i < 2); return <span key={m + w} style={{ display: "inline-block", color: vif ? "#ee6f26" : undefined, transform: `translateY(${((1 - a) * 1.25 - q * q * 1.35) * 41}px) rotate(${(1 - a) * 5}deg)`, opacity: Math.min(borne((t - d + 0.5) / 2), 1 - borne((q - 0.55) / 0.45)) }}>{w}</span>; }))}</div>; };
 const Omega: React.FC<{ f: Forme; o: number; dy: number }> = ({ f, o, dy }) => o <= 0 ? null : <div style={{ position: "absolute", left: 0, top: 0, transform: `translate(${f.x}px,${f.y + dy}px)`, width: f.l, height: f.h, display: "flex", alignItems: "center", justifyContent: "center", gap: 20, fontSize: 64, fontWeight: 560, letterSpacing: "-.045em", color: "#111214", opacity: o }}><Rond r={38} signe="#fff" />Omega</div>;
 
-export const Grandit: React.FC = () => <Clair.Provider value={true}><Depart.Provider value={-RETARD}><AbsoluteFill style={{ background: "#fff" }}><AbsoluteFill className="scene" style={{ transform: `scale(${TAILLE})` }}>
+export const Grandit: React.FC = () => <Clair.Provider value={true}><Depart.Provider value={-RETARD}><AbsoluteFill><Decor /><AbsoluteFill className="scene" style={{ transform: `scale(${TAILLE})` }}>
   {/* un fond de taille fixe, plus grand que tout : sinon le groupe change de taille quand la flèche entre, et les filets bougent d'une nuance */}
-  <i style={{ position: "absolute", left: -900, top: -700, width: 3720, height: 2480, background: "#fff" }} />
+  <i style={{ position: "absolute", left: -900, top: -700, width: 3720, height: 2480, background: "rgba(255,255,255,.004)" }} />
   <style>{".scene > div { overflow: visible !important }" /* sans quoi ce qui entre, les ombres et les ronds du logo seraient coupés au milieu du blanc */}</style>
   <Film />
   <Horloge i={(t) => { const n = t - F.logo + 1396; return n < 1453 ? n : n + 4; }}><Promesse lignes={[[["Changez", 1416.6], ["de", 1420.6], ["taille.", 1424]], [["Pas", 1431], ["de", 1434.4], ["logiciel.", 1437.4]]]} /></Horloge>
