@@ -48,3 +48,5 @@ Les dégradés sont recalculés par ce code d'après les recettes de 21st.dev ; 
 Un texte animé par `transform: scale()` peut sauter de 2 à 3 pixels sur l'image où l'échelle retombe exactement à 1 (Chrome change d'espacement). `tremble.py` le voit. Remède : finir à `0.9999`, comme dans `retouches/film-9.patch`.
 
 Dans `ctl-v.py`, « manque » compte aussi une étiquette de la même couleur que son fond : regarder l'image avant de conclure. Si l'étiquette se confond avec le fond, c'est elle qu'il faut éclaircir.
+
+En hauteur, le paysage se prend de loin (retour de Teo, 25/12 : « un peu trop zoomé », les champs) : échelle 0,78 pour la prairie, 0,66 à 0,72 pour les collines fleuries, 1 pour le ciel du soir. L'écran ne doit jamais être rempli d'herbe ou d'un seul nuage. `recadre.sh <film>…` remonte un film sur un fond modifié sans refaire le premier plan.

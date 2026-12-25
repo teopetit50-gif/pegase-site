@@ -42,8 +42,9 @@ def etat(P, i, t):
     p = P[i]
     if p[1] != 'va' or i == 0: return p[2]
     a = etat(P, i - 1, t); k = G(t, p[0], p[3] if len(p) > 3 else 21); v = {q: a[q] + (p[2][q] - a[q]) * k for q in a if q != 'tasse'}; v['tasse'] = p[2]['tasse'] if k > .5 else a['tasse']; return v
+def cadre(e): return e
 def plan(P, i, t):
-    e, h = etat(P, i, t), .5; v = abs(etat(P, i, t + h)['y'] - etat(P, i, t - h)['y']) # vitesse verticale : le lointain se floute pendant le trajet
+    e, h = cadre(etat(P, i, t)), .5; v = abs(etat(P, i, t + h)['y'] - etat(P, i, t - h)['y']) # vitesse verticale : le lointain se floute pendant le trajet
     im = monde(t, e['y'], max(e['fl'], min(v / 70, 1))); im = butte(im, t, e['oy'], e['tasse'], e['fl']); h = e.get('h')
     if h is not None: # la lumière du jour : matin rosé, plein jour, fin de journée dorée
         g = np.array([np.interp(h, [0, 1, 2], [.98, 1, 1.05]), np.interp(h, [0, 1, 2], [.86, 1, .86]), np.interp(h, [0, 1, 2], [.98, 1, .80])], F); f = abs(h - 1)
@@ -93,27 +94,39 @@ def f4(t):
 # ── 7. DEMANDEZ : lundi, au ras de la prairie ; chaque jour qui passe, le ciel défile ; avec Omega on revient à lundi, et on y reste. ──
 P7 = [(0, '', v(1650, .0)), (86, 'va', v(1600, .2)), (148, 'va', v(1120, .25), 24), (210, 'va', v(560, .3), 24), (276, 'va', v(30, .2), 24), (334, 'va', v(1650, .1), 34), (410, 'va', v(1730, 0)), (448, 'va', v(1600, .5)), (520, 'va', v(1680, .6)), (584, 'va', v(1560, .6)), (658, 'va', v(1700, .1)), (710, 'va', v(1640, .25)), (768, 'va', v(1730, .5)), (874, 'va', v(1600, .3)), (916, 'va', v(1700, .55)), (1022, 'va', v(1650, .1)), (1072, 'va', v(1620, 0)), (1120, 'va', v(1500, 0), 30)]
 def f7(t): return epure(suite(P7, t), .27, .38, 0, .35, PRE)
-# ── EN HAUTEUR (VERT=1, 1080 × 1920) : le monde fait 1920 × 3900, il remplit l'écran sans être agrandi ; l'horizon passe sous les écrans, à 76 % de la hauteur. ──
+# ── EN HAUTEUR (VERT=1, 1080 × 1920) : le paysage est vu de loin, presque aussi large qu'en 16:9 (demande de Teo, 25/12 : « trop zoomé, les champs »). ──
+# Une image réduite se prend dans une copie déjà réduite : sans ça, l'herbe et les fleurs scintillent.
 if VERT:
-    def derive(t): return 70 * math.sin(t / 200 + .4), 1.02 + .015 * math.sin(t / 240)
+    def reduit(n, k, f): return img(f'{n}@{k}', lambda: (lambda a: cv2.resize(a, None, fx=k, fy=k, interpolation=cv2.INTER_AREA))(img(n, f)))
+    def loin(n, f, s, tx, ty): # entre deux tailles de copie, un mélange : pas de saut de netteté pendant un recul
+        K = (1, .72, .52); s = float(s)
+        if s >= 1: return warp(img(n, f), s, tx, ty, cv2.BORDER_CONSTANT)
+        i = 0 if s > .72 else 1; a, b = K[i], K[i + 1]; m = min(max((a - s) / (a - b), 0), 1); A = warp(reduit(n, a, f) if a < 1 else img(n, f), s / a, tx, ty, cv2.BORDER_CONSTANT)
+        return A if m < .02 else cv2.addWeighted(A, 1 - m, warp(reduit(n, b, f), s / b, tx, ty, cv2.BORDER_CONSTANT), m, 0)
+    def derive(t): return 62 * math.sin(t / 200 + .4), .78 + .012 * math.sin(t / 240)
     def monde(t, y, fl):
-        x, s = derive(t); y = float(np.interp(y, [0, 1130, 2010, 2790], [0, 430, 1240, 1950])); return warp(img('monde.jpg'), s, 540 - 960 * s + x, 960 - (960 + y) * s).astype(F)
+        x, s = derive(t); haut = float(np.interp(y, [0, 1130, 2010, 2790], [0, .30, .72, 1])) * (3900 - 1920 / s); return warp(reduit('monde.jpg', .8, None), s / .8, 540 - 960 * s + x, -haut * s).astype(F)
     def butte(im, t, oy, tasse, fl, gx=0):
         if oy > 1000: return im
-        x, s = derive(t); k = .72; n = 'butte-tasse' if tasse else 'butte'; src = img(n + '-f', _rgba(f'monde/{n}-vert.png')); s = 1 + (s - 1.02) * .6; y0 = 1920 - 1440 * k + (oy - 120) * 1.4 + 40
-        return sur(im, warp(src, k * s, 540 - 1280 * k * s + gx + x * .3, y0, cv2.BORDER_CONSTANT), max(y0, 0))
+        x, s = derive(t); k = .60; n = 'butte-tasse' if tasse else 'butte'; src = img(n + '-f', _rgba(f'monde/{n}-vert.png')); s = 1 + (s - .78) * .6; y0 = 1920 - 1440 * k + (oy - 120) * 1.4 + 40
+        return sur(im, loin(n + '-f', None, k * s, 540 - 1280 * k * s + gx + x * .3, y0), max(y0, 0))
+    def cadre(e): # quand la butte et la chaise sont là, on lève les yeux : du ciel derrière elles, pas la prairie
+        m = min(max((1100 - e['oy']) / 800, 0), 1); return {**e, 'y': e['y'] * (1 - m * m * (3 - 2 * m))}
     _m = masque
     def masque(gen, t, de):
         if gen != 'tache': return _m(gen, t, de)
         r = D(t, de - 2, 19) * 2350; f = 260 + r * .35; y, x = np.mgrid[0:H // 4, 0:W // 4].astype(F) * 4; return doux(r + f * .2 - np.hypot(x - 540, y - 860), -f * .5, f * .5)
     def crete(yh): return 1920 - (1080 - yh) * 1.45
     def f8(t):
-        s0 = cles(t, S8, 26) * (1.004 - .012 * math.sin(t / 210)); s = s0 * .8; x = 26 * math.sin(t / 220 + .3); yh = np.interp(s0, [.86, 1.1, 1.5, 2.25], [735, 748, 770, 800])
-        p = cles(t, CI8, 40); k = np.clip(Y4 / yh, 0, 1); ci = mel(p[0], p[1], doux(k, 0, .95)); so = np.exp(-((1 - k) / .17) ** 2) * (.55 + .45 * np.exp(-((X4 - 1250 - 120 * math.sin(t / 260)) / 700) ** 2)); im = grand(mel(ci, p[2], .9 * so)); yh = crete(yh)
-        return epure(sur(im, warp(img('sol', _rgba(SOL)), s, 540 - 1215 * s + x, yh - 600 * s, cv2.BORDER_CONSTANT), yh - 110 * s - 60), .20, .36, 0, .28)
+        s0 = cles(t, S8, 26) * (1.004 - .012 * math.sin(t / 210)); s = s0 * .66; x = 26 * math.sin(t / 220 + .3); yh = np.interp(s0, [.86, 1.1, 1.5, 2.25], [735, 748, 770, 800])
+        p = cles(t, CI8, 40); k = np.clip(Y4 / yh, 0, 1); ci = mel(p[0], p[1], doux(k, 0, .95)); so = np.exp(-((1 - k) / .17) ** 2) * (.55 + .45 * np.exp(-((X4 - 1250 - 120 * math.sin(t / 260)) / 700) ** 2)); im = grand(mel(ci, p[2], .9 * so)); yh = np.interp(s0, [.84, 1.1, 1.5, 2.25], [1512, 1494, 1484, 1512])
+        return epure(sur(im, loin('sol', _rgba(SOL), s, 540 - 1215 * s + x, yh - 600 * s), yh - 110 * s - 60), .20, .36, 0, .28)
+    def cielhaut(): # le ciel du soir prolongé de 660 lignes vers le haut : le dégradé continue, de plus en plus doucement
+        a = cv2.cvtColor(cv2.imread('nets/soir.webp'), cv2.COLOR_BGR2RGB).astype(F); L = cv2.GaussianBlur(a[:240], (0, 0), 24); h0 = L[40:41]; p = (L[40:41] - L[200:201]) / 160; q = np.arange(700, 0, -1, dtype=F)[:, None, None]; e = h0 + p * 260 * (1 - np.exp(-q / 260))
+        g = np.random.default_rng(4).normal(0, .8, (700, 2560, 1)).astype(F); m = np.linspace(0, 1, 80, dtype=F)[:, None, None]; o = np.vstack([e + g, a[40:]]); o[700:780] = (h0 - p * np.arange(80, dtype=F)[:, None, None]) * (1 - m) + a[40:120] * m; return np.clip(o, 0, 255).astype(np.uint8)
     def f4(t):
-        S = img('soir', lambda: cv2.cvtColor(cv2.imread('nets/soir.webp'), cv2.COLOR_BGR2RGB)); cx, cy = cles(t, CA4); s = 1.42 + .012 * math.sin(t / 210); x = 560 + cx * 1.4 + 40 * math.sin(t / 150 + .6); y = cy * .33 + 6 * math.sin(t / 190); y = min(max(y, 0), 1440 * s - 1920)
+        S = img('soir-haut', cielhaut); cx, cy = cles(t, CA4); s = 1.0 + .010 * math.sin(t / 210); x = 420 + cx * 1.4 + 40 * math.sin(t / 150 + .6); y = 40 + cy * .33 + 6 * math.sin(t / 190); y = min(max(y, 0), 2100 * s - 1920)
         te = cles(t, TE4); im = cv2.multiply(warp(S, s, -x, -y), (*map(float, te), 0), dtype=cv2.CV_32F); gx = 960 + 420 * math.sin(t / 170 + 1.1); so = np.exp(-((X4 - gx) / 560) ** 2 - ((Y4 - 760 + cy * .4) / 330) ** 2) * (.20 + .06 * math.sin(t / 47)); im = vers(im, c('#ffd9b4'), so); yh = crete(cles(t, HA4))
         if yh > 2060: return epure(im, .25, .40, 0, .20)
-        k = 1.; b = warp(img('sol4', _rgba(SOL)), k, 540 - 1215 * k + (cx - 250) * -.35 + 20 * math.sin(t / 160), yh - 600 * k, cv2.BORDER_CONSTANT); b = cv2.multiply(b, (*map(float, te), 1)); return epure(sur(im, b, yh - 160), .25, .40, 0, .20)
+        k = .72; b = loin('sol', _rgba(SOL), k, 540 - 1215 * k + (cx - 250) * -.35 + 20 * math.sin(t / 160), yh - 600 * k); b = cv2.multiply(b, (*map(float, te), 1)); return epure(sur(im, b, yh - 160), .25, .40, 0, .20)
 FONDS = {2: f2, 4: f4, 5: f5, 7: f7, 8: f8}
