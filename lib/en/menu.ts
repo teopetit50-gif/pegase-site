@@ -229,6 +229,8 @@ export const MENU: Rubrique[] = [
       },
     ],
   },
+  /* 26/12/2026 — l'IA qui construit ce qui manque, au premier niveau comme dans la barre */
+  { label: "Kratos", href: "/kratos" },
   /* 22/12/2026 — au premier niveau, comme dans la barre (Teo ne la trouvait pas) */
   { label: "Cybersecurity", href: "/en/cybersecurite" },
   /* 23/12/2026 — idem (Teo : « elle n'y est pas ») : sortie de « Ressources » */

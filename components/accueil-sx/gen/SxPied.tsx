@@ -110,6 +110,11 @@ export default function SxPied() {
                         {"Garder ou remplacer"}
                       </Link>
                     </li>
+                    <li>
+                      <Link href={"/kratos"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
+                        {"Kratos"}
+                      </Link>
+                    </li>
                   </ul>
                 </div>
               </div>
