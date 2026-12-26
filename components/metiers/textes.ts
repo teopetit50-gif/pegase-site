@@ -29,6 +29,11 @@
    réécrit à la mesure d'ici ; leurs logiciels et leurs noms restent fermés.
    Dentaire : /sous-traitance-donnees n'admet les données de santé qu'après
    un accord écrit, la page le dit donc dans ses questions.
+
+   26/12/2026, le soir — Teo : « ça fait trop de modules à défiler ; si demain
+   il y en a 15, c'est trop long ». Les cartes de /metiers et les onglets des
+   pages deviennent un seul champ avec recherche (ChoixMetier.tsx) : la page
+   garde la même longueur quel que soit le nombre de métiers.
    ══════════════════════════════════════════════════════════════════════ */
 
 export const RESERVER = "/reserver-un-audit";
@@ -48,13 +53,18 @@ export const COMMUN = {
     suite: "Chacun avec ses écrans, ses mots et ses règles.",
     lien: "Voir la page",
   },
+  /* 26/12/2026 — le champ « Votre métier » (ChoixMetier.tsx) */
+  champ: {
+    invite: "Choisir parmi {n} métiers",
+    chercher: "Chercher un métier",
+    vide: "Votre métier n'est pas dans la liste ? Omega se règle pour toute entreprise.",
+  },
   court: {
     sourcil: "Le reste de votre gestion",
     titre: "Tous les autres modules sont là aussi.",
     suite: "Sur les mêmes données, pour toute l'entreprise.",
     lien: "Ce que fait chaque module",
   },
-  absent: "Votre métier n'est pas dans la liste ? Omega se règle pour toute entreprise.",
   socle: {
     sourcil: "Pour toute entreprise",
     titre: "Ce que reçoit toute entreprise.",
@@ -167,6 +177,8 @@ export type Barres = { titre: string; lignes: { nom: string; part: number; note:
 export type Metier = {
   slug: string;
   choix: string;
+  /** 26/12 — les autres mots qui mènent à lui dans la recherche du sélecteur */
+  mots: string;
   /** « En plus pour … » */
   pour: string;
   /** 23/12 — le grand titre de la page du métier et son chapô */
@@ -174,7 +186,7 @@ export type Metier = {
   chapo: string;
   /** le titre et le résumé qu'affiche Google (lib/seo.ts) */
   seo: { titre: string; court: boolean; resume: string };
-  /** la phrase de sa carte sur /metiers */
+  /** la phrase sous son aperçu, sur /metiers */
   carte: string;
   /** le titre de la section de l'écran, et sa suite */
   ecran: { titre: string; suite: string };
@@ -200,6 +212,7 @@ export const METIERS: Metier[] = [
   {
     slug: "commerce-de-gros",
     choix: "Commerce de gros et quincaillerie",
+    mots: "grossiste négoce négociant quincaillier matériaux fournitures distributeur dépôt",
     pour: "le commerce de gros",
     h1: "Le logiciel de gestion des grossistes et des quincailleries.",
     chapo:
@@ -321,6 +334,7 @@ export const METIERS: Metier[] = [
   {
     slug: "btp",
     choix: "BTP",
+    mots: "bâtiment travaux publics construction chantier artisan maçon plombier électricien",
     pour: "le BTP",
     h1: "Le logiciel de gestion des entreprises du BTP.",
     chapo:
@@ -442,6 +456,7 @@ export const METIERS: Metier[] = [
   {
     slug: "architectes",
     choix: "Architectes",
+    mots: "architecture agence maître d'œuvre permis",
     pour: "les architectes",
     h1: "Le logiciel de gestion des cabinets d'architectes.",
     chapo:
@@ -558,6 +573,7 @@ export const METIERS: Metier[] = [
   {
     slug: "cabinets-dentaires",
     choix: "Cabinets dentaires",
+    mots: "dentiste dentaire orthodontiste",
     pour: "les cabinets dentaires",
     h1: "Le logiciel de gestion des cabinets dentaires.",
     chapo:
@@ -678,6 +694,7 @@ export const METIERS: Metier[] = [
   {
     slug: "location-de-voitures",
     choix: "Loueurs de voitures",
+    mots: "location automobile auto véhicule utilitaire agence",
     pour: "les loueurs de voitures",
     h1: "Le logiciel de gestion des loueurs de voitures.",
     chapo:
@@ -799,6 +816,7 @@ export const METIERS: Metier[] = [
   {
     slug: "avocats",
     choix: "Cabinets d'avocats",
+    mots: "avocate avocat juriste juridique droit",
     pour: "les cabinets d'avocats",
     h1: "Le logiciel de gestion des cabinets d'avocats.",
     chapo:
@@ -920,6 +938,7 @@ export const METIERS: Metier[] = [
   {
     slug: "hotels",
     choix: "Hôtels",
+    mots: "hôtelier hôtellerie chambres réception",
     pour: "les hôtels",
     h1: "Le logiciel de gestion des hôtels.",
     chapo:
@@ -1040,6 +1059,7 @@ export const METIERS: Metier[] = [
   {
     slug: "groupes",
     choix: "Groupes de sociétés",
+    mots: "holding filiale société groupe reporting",
     pour: "les groupes de sociétés",
     h1: "Le logiciel de gestion des groupes de sociétés.",
     chapo:

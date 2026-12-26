@@ -11,48 +11,100 @@
    Tout est borné à `.charte .m-page`.
    ══════════════════════════════════════════════════════════════════════ */
 
-/* ── le sélecteur : des onglets sous le titre de page, dont le filet du bas
-   suffit ; même marge que lui, et de l'air avant le filet suivant ── */
+/* ── le sélecteur : un champ fermé sous le titre, dont la liste s'ouvre
+   par-dessus la page (26/12/2026, components/metiers/ChoixMetier.tsx) ── */
 .charte .m-page .m-selecteur {
-  padding: 24px clamp(24px, 4vw, 64px) 28px;
+  padding: 24px clamp(24px, 4vw, 64px) 32px;
   scroll-margin-top: 96px;
 }
 @media (min-width: 1280px) {
   .charte .m-page .m-selecteur { padding-left: var(--ch-retrait); }
 }
-.charte .m-page .m-selecteur-titre {
-  font-size: 13px;
-  color: #84877f;
-}
-.charte .m-page .m-onglets {
+/* pendant l'entrée des éléments (Apparitions.tsx), chacun forme sa propre
+   couche : sans ce rang, la section suivante passait par-dessus la liste */
+.charte .m-page .ch-section:has(.m-choix) { z-index: 5; }
+.charte .m-page .m-champ { max-width: 440px; }
+.charte .m-page .m-champ-titre { font-size: 13px; color: #6f726b; }
+.charte .m-page .m-choix { position: relative; }
+.charte .m-page .m-champ-titre:not(.sr-only) + .m-choix { margin-top: 10px; }
+.charte .m-page .m-choix > summary {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
-}
-.charte .m-page .m-onglet {
-  display: inline-flex;
   align-items: center;
-  min-height: 40px;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
   padding: 0 16px;
   border: 1px solid #dcdcda;
-  border-radius: 8px;
+  border-radius: 10px;
   background: #fff;
-  font-size: 15px;
+  font-size: 16px;
   color: #121212;
-  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+  cursor: pointer;
+  list-style: none;
+  transition: border-color 0.2s;
 }
-.charte .m-page .m-onglet:hover { border-color: #b9b9b4; }
-.charte .m-page .m-onglet[aria-current="page"] {
-  background: #121212;
-  border-color: #121212;
-  color: #fff;
+.charte .m-page .m-choix > summary::-webkit-details-marker { display: none; }
+.charte .m-page .m-choix > summary:hover { border-color: #b9b9b4; }
+.charte .m-page .m-choix > summary > span { min-width: 0; }
+.charte .m-page .m-choix > summary > span[data-vide] { color: #6f726b; }
+.charte .m-page .m-choix > summary > svg { flex-shrink: 0; color: #6f726b; transition: transform 0.2s; }
+.charte .m-page .m-choix[open] > summary { border-color: #121212; }
+.charte .m-page .m-choix[open] > summary > svg { transform: rotate(180deg); }
+.charte .m-page .m-choix-panneau {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  border: 1px solid #dcdcda;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 18px 48px -16px #20232247;
 }
-.charte .m-page .m-selecteur-note {
-  margin-top: 12px;
-  font-size: 13px;
-  color: #84877f;
+.charte .m-page .m-choix-recherche {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  border-bottom: 1px solid #ececea;
+  color: #6f726b;
 }
+.charte .m-page .m-choix-recherche > svg { flex-shrink: 0; }
+/* 16 px : en dessous, Safari zoome la page à la première lettre */
+.charte .m-page .m-choix-recherche input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  border: 0;
+  outline: 0;
+  background: none;
+  font-size: 16px;
+  color: #121212;
+}
+.charte .m-page .m-choix-recherche input::placeholder { color: #6f726b; opacity: 1; }
+/* cinq lignes et demie : la moitié qui dépasse dit que la liste continue */
+.charte .m-page .m-choix-liste {
+  max-height: 254px;
+  padding: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.charte .m-page .m-choix-liste a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 16px;
+  color: #121212;
+}
+.charte .m-page .m-choix-liste a:is(:hover, :focus-visible) { background: #f3f3f0; }
+.charte .m-page .m-choix-liste a:focus-visible { outline: 2px solid #121212; outline-offset: -2px; }
+.charte .m-page .m-choix-vide { padding: 18px 16px 20px; font-size: 15px; line-height: 1.5; color: #6f726b; }
 
 /* ── la scène du tableau de bord ── */
 .charte .m-page .m-scene-ecran { padding: 44px clamp(8px, 4vw, 56px) 50px; }
@@ -73,8 +125,21 @@
   .charte .m-page .m21-faisceau { animation: none; stroke-opacity: 0; }
 }
 
-/* ── /metiers : les métiers côte à côte (23/12/2026) ── */
-.charte .m-page .m-apercu { padding: 28px 24px; }
+/* ── /metiers : le champ à gauche, l'aperçu du métier survolé à droite ── */
+.charte .m-page .m-choisir .m-selecteur { padding-top: 6px; }
+.charte .m-page .m-choisir-droite { display: none; }
+@media (min-width: 1024px) {
+  .charte .m-page .m-choisir { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .charte .m-page .m-choisir-droite { display: block; padding: 32px; border-left: 1px solid var(--ch-filet); }
+}
+.charte .m-page .m-apercu { min-height: 0; padding: 28px 24px; }
+.charte .m-page .m-apercu-texte { padding-top: 20px; }
+.charte .m-page .m-apercu-texte h3 { font-size: 20px; color: #121212; }
+.charte .m-page .m-apercu-texte p { margin: 6px 0 14px; font-size: 15px; line-height: 1.5; color: #6f726b; }
+@media (prefers-reduced-motion: no-preference) {
+  .charte .m-page .m-apercu-fiche { animation: m-apercu 0.25s ease-out; }
+  @keyframes m-apercu { from { opacity: 0; transform: translateY(6px); } }
+}
 .charte .m-page .m-apercu-fiche {
   width: 100%;
   max-width: 340px;
@@ -102,20 +167,6 @@
   white-space: nowrap;
 }
 .charte .m-page .m-apercu-fiche li span:last-child { flex-shrink: 0; color: #6f726b; font-variant-numeric: tabular-nums; }
-/* 26/12/2026 — huit métiers, quatre de front. Sous 1280 px les noms des fiches
-   seraient coupés : deux de front (`!important` : le nombre de colonnes est écrit
-   dans la page, components/charte/Cartes.tsx). De 1280 à 1399, marges resserrées. */
-@media (min-width: 761px) and (max-width: 1279.98px) {
-  .charte .m-page #choisir .ch-grille { --ch-colonnes: 2 !important; }
-  .charte .m-page #choisir .ch-grille > .ch-carte { border-left: 1px solid var(--ch-filet); }
-  .charte .m-page #choisir .ch-grille > .ch-carte:nth-child(2n + 1) { border-left: 0; }
-}
-@media (min-width: 1280px) and (max-width: 1399.98px) {
-  .charte .m-page .m-apercu { padding-inline: 16px; }
-  .charte .m-page .m-apercu-fiche { padding-inline: 14px; }
-  .charte .m-page .m-apercu-fiche li { gap: 10px; }
-}
-.charte .m-page .m-selecteur-note--liste { padding: 24px clamp(20px, 4vw, 64px) 40px; margin-top: 0; font-size: 15px; }
 
 /* ── la page d'un métier : les autres modules, en une liste qui se lit de haut
    en bas. Une grille, pas `columns` : pendant l'entrée des lignes, Safari les

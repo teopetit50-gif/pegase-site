@@ -309,7 +309,6 @@
   .m-page .grid > .rounded-2xl > .size-10 { flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px; }
   .m-page .grid > .rounded-2xl p { margin-top: 3px !important; }
   .m-page .ch-titre--page > span { display: block; margin-top: 12px; font-size: 22px; line-height: 1.25; }
-  .m-page .m-selecteur-note { padding-inline: 24px !important; }
   .m-page .ch-bloc > div:has(> .grid > .absolute.top-6) { padding: 32px 24px 44px !important; }
 
   /* « Réserver un appel » était noir, avec une lueur, sur trois pages d'agents */
@@ -626,11 +625,9 @@
   .sx .platform-panel .reduit-tablette { --marges: 305 !important; }
   .sx .wl-card .reduit-tablette { --marges: 128 !important; }
   .sx :is(.sb-earnings, .sb-spend)[data-charts] { zoom: 1; }
-  /* /metiers : les fiches, deux de front, et l'écran de chaque métier */
+  /* /metiers : l'écran de chaque métier */
   .m-page .reduit-tablette { --marges: 104 !important; }
   .m-page .m-scene-ecran { padding: 44px 56px 50px !important; }
-  .m-page .m-apercu { min-height: 190px !important; padding: 14px !important; }
-  .m-page .m-apercu .reduit-tablette { --k: min(1, ((var(--vw) - 152) / 2 - 28) / 340) !important; }
   /* /sur-mesure : la colonne fait 736 px à toutes ces largeurs, pour un écran de 1 216 */
   .p-mesure .reduit-tablette { --k: 0.6052; }
   /* ses cercles, un peu plus larges que la colonne, restent au milieu */

@@ -39,7 +39,8 @@
 }
 
 /* ─── Métiers ─────────────────────────────────────────────────────── */
-html .charte .m-page .m-onglet[aria-current="page"] { border-color: var(--omega-bleu); background: var(--omega-bleu); }
+html .charte .m-page .m-choix-liste a[aria-current="page"] { background: var(--omega-bleu-voile); color: var(--omega-bleu-texte); }
+html .charte .m-page .m-apercu { border-color: var(--omega-bleu-bord); background: var(--omega-lueur); }
 html .charte .m-page .m-scene-ecran { border-color: var(--omega-bleu-bord); background: var(--omega-halo); }
 html .charte .m-page .m21-faisceau { stroke: var(--omega-bleu); }
 /* le tableau de l'accueil : ses dégradés orange et violet passent au bleu */

@@ -13,7 +13,8 @@
    sont des composants de 21st.dev choisis par Teo (voir Blocs21st.tsx).
    23/12/2026 : /metiers présente les métiers ; chaque métier a sa
    page, avec son grand titre et ses questions (raison dans textes.ts).
-   26/12/2026 : ils sont huit, sur quatre colonnes (deux rangs pleins).
+   26/12/2026 : ils sont huit, et se choisissent dans un champ avec
+   recherche (ChoixMetier.tsx) : la page ne s'allonge plus à chaque ajout.
    ══════════════════════════════════════════════════════════════════════ */
 import type { CSSProperties } from "react";
 import Link from "next/link";
@@ -25,12 +26,19 @@ import EnTeteSection from "@/components/charte/EnTeteSection";
 import Bouton from "@/components/charte/Bouton";
 import Appel from "@/components/charte/Appel";
 import Faq from "@/components/charte/Faq";
-import { Carte, GrilleCartes, Scene } from "@/components/charte/Cartes";
+import { Scene } from "@/components/charte/Cartes";
 import CarteFlux, { type CleIcone } from "./CarteFlux";
+import { ChampMetier, ChoisirMetier } from "./ChoixMetier";
 import { EtapesLigne, FilJournee, GrilleModules } from "./Blocs21st";
 import TableauMetier from "./TableauMetier";
 import { COMMUN, METIERS, RESERVER, SUR_MESURE, type Metier } from "./textes";
 import { Reduit } from "@/components/ui/Reduit";
+
+const TEXTES_CHAMP = {
+  ...COMMUN.champ,
+  titre: COMMUN.choisir,
+  appel: { href: RESERVER, texte: COMMUN.bouton },
+};
 
 /* ── 1 · Le titre de page ; sur la page d'un métier, le choix des autres ── */
 function Titre({ metier }: { metier?: Metier }) {
@@ -51,60 +59,38 @@ function Titre({ metier }: { metier?: Metier }) {
       />
       {metier ? (
         <div className="m-selecteur" id="choisir">
-          <p className="m-selecteur-titre">{COMMUN.choisir}</p>
-          <nav aria-label="Métiers" className="m-onglets">
-            {METIERS.map((m) => (
-              <Link
-                key={m.slug}
-                href={`/metiers/${m.slug}`}
-                scroll={false}
-                aria-current={m.slug === metier.slug ? "page" : undefined}
-                className="m-onglet"
-              >
-                {m.choix}
-              </Link>
-            ))}
-          </nav>
+          <ChampMetier
+            actuel={metier.slug}
+            textes={TEXTES_CHAMP}
+            metiers={METIERS.map((m) => ({ slug: m.slug, choix: m.choix, mots: m.mots }))}
+          />
         </div>
       ) : null}
     </Section>
   );
 }
 
-/* ── 1 bis · /metiers : les métiers côte à côte (23/12/2026) ── */
+/* ── 1 bis · /metiers : un champ et un seul aperçu (26/12/2026) ── */
 function Liste() {
   const l = COMMUN.liste;
   return (
     <Section id="choisir">
-      <EnTeteSection pastille={l.sourcil} titre={l.titre} suite={l.suite} />
-      <GrilleCartes colonnes={4}>
-        {METIERS.map((m) => (
-          <Carte
-            key={m.slug}
-            titre={m.choix}
-            texte={m.carte}
-            lien={{ href: `/metiers/${m.slug}`, label: l.lien }}
-            scene={
-              <Scene className="m-apercu">
-                <Reduit facteur={1} tablette>
-                <div className="m-apercu-fiche">
-                  <p>{m.tableau.titre}</p>
-                  <ul>
-                    {m.tableau.lignes.slice(0, 4).map((r) => (
-                      <li key={r.nom}>
-                        <span>{r.nom}</span>
-                        <span>{r.montant}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                </Reduit>
-              </Scene>
-            }
-          />
-        ))}
-      </GrilleCartes>
-      <p className="m-selecteur-note m-selecteur-note--liste">{COMMUN.absent}</p>
+      <ChoisirMetier
+        textes={TEXTES_CHAMP}
+        lien={l.lien}
+        metiers={METIERS.map((m) => ({
+          slug: m.slug,
+          choix: m.choix,
+          mots: m.mots,
+          texte: m.carte,
+          fiche: {
+            titre: m.tableau.titre,
+            lignes: m.tableau.lignes.slice(0, 4).map((r) => ({ nom: r.nom, montant: r.montant })),
+          },
+        }))}
+      >
+        <EnTeteSection pastille={l.sourcil} titre={l.titre} suite={l.suite} disposition="pile" filet={false} />
+      </ChoisirMetier>
     </Section>
   );
 }
