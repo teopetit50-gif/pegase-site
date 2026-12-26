@@ -42,7 +42,7 @@ export default function Question() {
         </div>
         <div className="lg-question-cote">
           <div className="lg-scene lg-scene--question" data-apparitions="non">
-            <Peinture x={18} y={36} zoom={1.25} />
+            <Peinture x={18} y={60} zoom={1.3} />
             <Reduit ecran={529} marges={48}>
               <div className="lg-champ" aria-hidden="true">
                 <p>

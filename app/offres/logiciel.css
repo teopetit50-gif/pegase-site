@@ -332,7 +332,8 @@
 /* ── Téléphone ──────────────────────────────────────────────────────── */
 @media (max-width: 767px) {
   .charte .lg-scene { border-inline: 0; border-radius: 0; }
-  .charte .lg-cadre { padding: 0 0 24px !important; }
+  /* plus précis que la marge commune des .ch-contenu (app/telephone.css) */
+  .charte .lg .ch-contenu.lg-cadre { padding: 0 0 24px !important; }
   .charte .lg-cadre > .lg-scene { border-top: 0; }
   .charte .lg-mention { display: block; }
   .charte .lg-scene--heros { padding-block: 24px 16px; }

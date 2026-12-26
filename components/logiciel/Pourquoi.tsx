@@ -42,7 +42,7 @@ export default function Pourquoi() {
       <EnTeteSection pastille={POURQUOI.etiquette} titre={POURQUOI.titre} chapo={POURQUOI.texte} />
       <div className="ch-contenu lg-cadre">
         <div className="lg-scene" data-apparitions="bloc">
-          <Peinture x={70} y={70} zoom={1.1} />
+          <Peinture x={70} y={85} zoom={1.2} />
           <Reduit ecran={689} marges={0}>
           <div className="lg-pourquoi-scene" ref={scene} data-range={range || undefined}>
             <div className="lg-base">

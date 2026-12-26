@@ -16,15 +16,16 @@ import { LIENS, MODULES } from "@/components/en/logiciel/textes";
    #catalogue de l'ancienne page. */
 const ecran = (id: string) => `/offres/ecrans/${id === "catalogue" ? "agents" : id}.webp`;
 
-/* le morceau de toile de chaque module : x, y, zoom */
+/* le morceau de toile de chaque module : x, y, zoom. Tous pris dans les vagues
+   et l'écume : le ciel sombre, répété sept fois, alourdissait la page. */
 const MORCEAUX: [number, number, number][] = [
-  [30, 88, 1.25],
-  [88, 46, 1.45],
-  [12, 22, 1.35],
-  [62, 70, 1.6],
-  [96, 96, 1.3],
-  [44, 34, 1.5],
-  [8, 74, 1.4],
+  [10, 100, 1.6],
+  [95, 80, 1.5],
+  [45, 95, 1.7],
+  [0, 75, 1.6],
+  [100, 100, 1.4],
+  [60, 85, 1.8],
+  [25, 90, 1.5],
 ];
 
 export default function Modules() {

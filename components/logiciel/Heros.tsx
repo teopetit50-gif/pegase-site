@@ -49,7 +49,7 @@ export default function Heros() {
       />
       <div className="ch-contenu lg-cadre">
         <div className="lg-scene lg-scene--heros" ref={scene}>
-          <Peinture tot />
+          <Peinture y={80} zoom={1.2} tot />
           <div className="lg-fenetre lg-fenetre--heros" data-apparitions="bloc">
             {HERO.vues.map((v, i) => (
               <Image
