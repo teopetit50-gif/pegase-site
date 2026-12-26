@@ -1,0 +1,90 @@
+import type { Metadata } from "next";
+import { metaPage } from "@/lib/seo";
+import PageShell from "@/components/PageShell";
+import Cadre from "@/components/charte/Cadre";
+import Section from "@/components/charte/Section";
+import EnTeteSection from "@/components/charte/EnTeteSection";
+import Appel from "@/components/charte/Appel";
+import Bouton from "@/components/charte/Bouton";
+import Faq from "@/components/charte/Faq";
+import EnMarche from "@/components/kratos/EnMarche";
+import { Calcul, Controle, Essai, LogoKratos, Pile, Regle, Roue, Scene, Sources } from "@/components/kratos/Sections";
+import { APPEL, CHEMIN, ESSAI, HEROS, META, PARCOURS, QUESTIONS, RESERVER, TEMPS, TOUS, VERIFICATION } from "@/components/kratos/textes";
+import "./kratos.css";
+
+/* ══════════════════════════════════════════════════════════════════════
+   /kratos — « Dites ce qui vous manque. Kratos le construit. » (26/12/2026)
+
+   Teo : « on va faire une page pour Kratos, tout de A à Z », puis « moi, je
+   veux que ça finisse dans le sens où le mec voit le truc, voilà à quoi ça
+   ressemblerait dans le dashboard ». Le haut de page est donc une vraie
+   conversation, pour huit métiers, qui finit sur l'écran du client et sur ce
+   qu'il fait ensuite : l'allumer, ou nous l'envoyer pour un devis.
+
+   Le fil : la démonstration, le parcours de A à Z (01), le temps gagné (02),
+   l'essai sur trois mois (03), la vérification (04), tous les métiers (05),
+   les questions.
+
+   Textes : components/kratos/textes.ts. Métiers et écrans : metiers.ts.
+   Sections : Sections.tsx, mises en marche par moteur.ts.
+   Page en français seulement, comme /il-analyse et /metiers.
+   ══════════════════════════════════════════════════════════════════════ */
+
+export const metadata: Metadata = metaPage({ chemin: CHEMIN, titre: META.titre, description: META.description, court: true });
+
+const appel = (texte: string) => (
+  <Bouton href={RESERVER} icone="calendrier">
+    {texte}
+  </Bouton>
+);
+
+export default function PageKratos() {
+  return (
+    <PageShell>
+      <Cadre>
+        <div className="kr-page">
+          <Section>
+            <EnTeteSection niveau={1} haut pastille={<LogoKratos />} titre={HEROS.titre} suite={HEROS.suite} chapo={HEROS.chapo} actions={appel(HEROS.bouton)} />
+            <Regle />
+            <Scene />
+          </Section>
+
+          <Section>
+            <EnTeteSection pastille={PARCOURS.pastille} titre={PARCOURS.titre} suite={PARCOURS.suite} chapo={PARCOURS.chapo} />
+            <Pile />
+          </Section>
+
+          <Section>
+            <EnTeteSection pastille={TEMPS.pastille} titre={TEMPS.titre} suite={TEMPS.suite} chapo={TEMPS.chapo} />
+            <Calcul />
+          </Section>
+
+          <Section>
+            <EnTeteSection pastille={ESSAI.pastille} titre={ESSAI.titre} suite={ESSAI.suite} chapo={ESSAI.chapo} />
+            <Essai />
+          </Section>
+
+          <Section>
+            <EnTeteSection pastille={VERIFICATION.pastille} titre={VERIFICATION.titre} suite={VERIFICATION.suite} chapo={VERIFICATION.chapo} />
+            <Controle />
+          </Section>
+
+          <Section>
+            <EnTeteSection pastille={TOUS.pastille} titre={TOUS.titre} suite={TOUS.suite} chapo={TOUS.chapo} />
+            <Roue />
+          </Section>
+
+          <Faq pastille={QUESTIONS.pastille} titre={QUESTIONS.titre} questions={QUESTIONS.liste} />
+
+          <Appel titre={APPEL.titre} suite={APPEL.suite} chapo={APPEL.chapo} actions={appel(APPEL.bouton)} />
+
+          <Section>
+            <Sources />
+          </Section>
+
+          <EnMarche />
+        </div>
+      </Cadre>
+    </PageShell>
+  );
+}

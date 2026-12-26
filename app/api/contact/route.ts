@@ -52,6 +52,9 @@ const SUJETS: Record<string, string> = {
   site: "Mon site",
   autre: "Autre chose",
   feedback: "Feedback de l'espace client",
+  /* 26/12/2026 — la page /kratos : le visiteur y décrit ce qui lui manque et
+     demande un devis (components/kratos/moteur.ts). */
+  kratos: "Demande de devis Kratos",
 };
 
 function texte(v: unknown, max: number): string {
@@ -162,7 +165,15 @@ export async function POST(req: Request) {
   }
 
   const qui =`${prenom} ${nom}${entreprise ? ` (${entreprise})` : ""}`;
-  const provenance = sujetCle === "feedback" ? "le panneau Feedback de l'espace client, omegaai.fr/espace2" : "le formulaire du service client, omegaai.fr/contact";
+  const provenance =
+    sujetCle === "feedback"
+      ? "le panneau Feedback de l'espace client, omegaai.fr/espace2"
+      : sujetCle === "kratos"
+        ? "la page Kratos, omegaai.fr/kratos"
+        : "le formulaire du service client, omegaai.fr/contact";
+  /* une demande de devis se reconnaît d'un coup d'œil dans la boîte : la page
+     promet une réponse sous une heure */
+  const objet = sujetCle === "kratos" ? `${sujet} — ${qui}` : `Service client — ${sujet} — ${qui}`;
   const lignes = [
     `De : ${qui}`,
     `E-mail : ${email}`,
@@ -190,7 +201,7 @@ export async function POST(req: Request) {
         from: process.env.MAIL_EXPEDITEUR?.trim() || EXPEDITEUR_PAR_DEFAUT,
         to: [COURRIEL],
         reply_to: email,
-        subject: `Service client — ${sujet} — ${qui}`,
+        subject: objet,
         text: lignes.join("\n"),
         html,
       }),
