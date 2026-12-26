@@ -1,47 +1,49 @@
 /* GÉNÉRÉ par outils/en/traduire.mjs depuis components/logiciel/Fin.tsx — ne pas éditer :
    changer la page française ou outils/en/fr-en.json, puis relancer. */
-import Image from "next/image";
 import Link from "next/link";
-import { Fleche } from "@/components/logiciel/icones";
+import AppelCharte from "@/components/charte/Appel";
+import Bouton from "@/components/charte/Bouton";
+import Peinture from "@/components/charte/Peinture";
+import Section from "@/components/charte/Section";
 import { APPEL, LIENS, PAROLE } from "@/components/en/logiciel/textes";
 
-/* Chez eux, le portrait et la phrase d'un client. Omega n'invente aucun
-   client : une photo de façade, et la phrase est la nôtre, sans guillemets. */
+/* La phrase de la maison, sans guillemets : Omega n'invente aucun client. À
+   gauche, la peinture seule dans sa case. */
 export function Parole() {
   return (
-    <section className="lg-bande lg-parole">
-      <div className="lg-large lg-parole-grille">
-        <div className="lg-parole-photo">
-          <Image src={PAROLE.photo} alt="" fill sizes="(max-width: 767px) 100vw, 44vw" />
+    <Section>
+      <div className="lg-parole">
+        <div className="lg-parole-toile">
+          <div className="lg-scene" data-apparitions="bloc">
+            <Peinture x={74} y={62} zoom={1.7} />
+          </div>
         </div>
         <div className="lg-parole-texte">
           <p className="lg-phrase">{PAROLE.phrase}</p>
           <div>
             <p className="lg-parole-titre">{PAROLE.titre}</p>
             <p>{PAROLE.texte}</p>
-            <Link href={LIENS.agents} className="lg-lien">
+            <Link href={LIENS.agents} className="ch-lien">
               {PAROLE.lien}
-              <Fleche />
+              <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>
       </div>
-    </section>
+    </Section>
   );
 }
 
 export function Appel() {
   return (
-    <section className="lg-bande lg-appel">
-      <div className="lg-large">
-        <div>
-          <h2>{APPEL.titre}</h2>
-          <p>{APPEL.texte}</p>
-        </div>
-        <Link href={LIENS.audit} className="lg-btn">
+    <AppelCharte
+      titre={APPEL.titre}
+      suite={APPEL.texte}
+      actions={
+        <Bouton href={LIENS.audit} icone="calendrier">
           {APPEL.bouton}
-        </Link>
-      </div>
-    </section>
+        </Bouton>
+      }
+    />
   );
 }

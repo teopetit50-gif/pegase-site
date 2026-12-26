@@ -4,11 +4,12 @@
    du héros et sur les chiffres des trois étapes. Préfixe `ag-`.
    ══════════════════════════════════════════════════════════════════════ */
 .charte .ag-scene {
+  isolation: isolate;
   padding: clamp(12px, 3vw, 48px) clamp(8px, 4vw, 64px);
   border-color: var(--omega-bleu-bord);
   background: var(--omega-lueur-pale);
 }
-.charte .ag-scene img {
+.charte .ag-scene > img {
   display: block;
   width: 100%;
   max-width: 1040px;
@@ -94,5 +95,5 @@
 
 /* téléphone : on s'approche du tableau (qui écrit, ce que l'agent a fait) */
 @media (max-width: 760px) {
-  .charte .ag-scene img { aspect-ratio: 1; object-position: 41% top; }
+  .charte .ag-scene > img { aspect-ratio: 1; object-position: 41% top; }
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { metaPage } from "@/lib/seo";
 import PageShell from "@/components/PageShell";
 import Cadre from "@/components/charte/Cadre";
+import SxBande from "@/components/accueil-sx/gen/SxBande";
 import Heros from "@/components/logiciel/Heros";
 import Question from "@/components/logiciel/Question";
 import Modules from "@/components/logiciel/Modules";
@@ -10,30 +11,29 @@ import { Appel, Parole } from "@/components/logiciel/Fin";
 import "./logiciel.css";
 
 /* ══════════════════════════════════════════════════════════════════════
-   /offres — LA PAGE « LOGICIEL », AU DESSIN DE VESENCE.COM/PLATFORM
+   /offres — LA PAGE « LOGICIEL »
 
    24/12/2026 — Teo : « la page logiciel, copie une page du site où on a
-   récupéré la police, je n'aime pas trop son design ». La police vient de
-   vesence.com (app/_polices, app/finition-texte.css) ; leur page
-   équivalente est « Platform Overview ». Elle remplace le dessin de
-   /secteurs/architectes, posé le 12/12.
+   récupéré la police ». L'ordre des blocs, les proportions et la peinture
+   derrière les écrans viennent de vesence.com/platform.
 
-   CE QUI EST REPRIS : l'ordre des blocs, les proportions, les cartes
-   claires, la peinture fondue derrière les écrans, le sommaire qui suit.
-   CE QUI EST À NOUS : les mots (components/logiciel/textes.ts), les écrans
-   d'Omega (outils/ecrans-erx) et la peinture, une marine de Renoir du
-   domaine public (public/offres/CREDITS.txt).
+   26/12/2026 — Teo : « c'est pas le même design que les autres pages, il
+   faut que tu l'adaptes à Omega, tu remplaces pas, tu adaptes ; les photos
+   de fond style tableau bleu, j'aime bien ». Même contenu, même ordre, même
+   peinture ; le dessin passe à la charte : marges hachurées, sections à
+   filet, pastilles, titres en deux tons, bouton blanc, scènes arrondies
+   (components/charte). Les cotes propres à la page sont dans logiciel.css.
 
-     Platform Overview                → Heros, trois vues qui se relaient
-     Connected to the tools…          → Question
-     Inside the platform              → Modules (#catalogue = les agents)
-     Why, « All the context… »        → Pourquoi
-     Portrait et mot d'un client      → Parole : une façade et notre phrase,
-                                        Omega n'invente aucun client
-     In the tools your team…          → Appel
+     Heros      l'en-tête, puis trois vues du logiciel qui se relaient
+     Question   une question posée avec ses mots, la réponse dessous
+     Modules    un module par case, sommaire collant (#catalogue = agents)
+     SxBande    la trame en pointillés de l'accueil
+     Pourquoi   dix outils qui se rangent autour d'une seule base
+     Parole     la peinture seule, et notre phrase
+     Appel      la fin de page de la charte
 
-   Partent avec l'ancien dessin : le schéma du cycle, le globe, la rangée
-   de logos et les quatre cartes du blog (tout est au commit 22dfa2f).
+   Les écrans viennent d'outils/ecrans-erx, la peinture est une marine de
+   Renoir du domaine public (public/offres/CREDITS.txt).
    ══════════════════════════════════════════════════════════════════════ */
 
 export const metadata: Metadata = metaPage({
@@ -46,11 +46,14 @@ export const metadata: Metadata = metaPage({
 export default function OffresPage() {
   return (
     <PageShell>
-      <Cadre gouttieres={false}>
+      <Cadre>
         <div className="lg">
           <Heros />
           <Question />
           <Modules />
+          <div className="lg-trame">
+            <SxBande />
+          </div>
           <Pourquoi />
           <Parole />
           <Appel />

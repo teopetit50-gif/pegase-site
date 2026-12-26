@@ -27,6 +27,7 @@
 .charte .erx-charte .erx-ch-heros { margin: 0; }
 .charte .erx-charte .erx-ch-heros-fond {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
   border: 1px solid var(--ch-scene-bord);
   border-radius: 12px;

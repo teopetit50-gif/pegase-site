@@ -1,13 +1,15 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import EnTeteSection from "@/components/charte/EnTeteSection";
+import Peinture from "@/components/charte/Peinture";
+import Section from "@/components/charte/Section";
 import { PauseOuLecture } from "./icones";
 import { POURQUOI } from "./textes";
 import { mouvementReduit, useVisible } from "./useVisible";
 import { Reduit } from "@/components/ui/Reduit";
 
-/* « Une seule base » : dix outils éparpillés sur la mer viennent se ranger
+/* « Une seule base » : dix outils éparpillés sur la peinture viennent se ranger
    autour de la fenêtre d'Omega, puis repartent. Places en % de la scène :
    éparpillé x, y, angle, puis rangé x, y. */
 const PLACES: [number, number, number, number, number][] = [
@@ -36,19 +38,13 @@ export default function Pourquoi() {
   }, [visible, pause, range]);
 
   return (
-    <section className="lg-bande lg-pourquoi">
-      <div className="lg-large">
-        <p className="lg-etiquette">{POURQUOI.etiquette}</p>
-        <div className="lg-carte" data-apparitions="bloc">
-          <div className="lg-pourquoi-texte">
-            <h2>{POURQUOI.titre}</h2>
-            <p>{POURQUOI.texte}</p>
-          </div>
-          <Reduit ecran={689} marges={18}>
+    <Section>
+      <EnTeteSection pastille={POURQUOI.etiquette} titre={POURQUOI.titre} chapo={POURQUOI.texte} />
+      <div className="ch-contenu lg-cadre">
+        <div className="lg-scene" data-apparitions="bloc">
+          <Peinture x={70} y={70} zoom={1.1} />
+          <Reduit ecran={689} marges={0}>
           <div className="lg-pourquoi-scene" ref={scene} data-range={range || undefined}>
-            <div className="lg-mer" aria-hidden="true">
-              <Image src="/offres/mer.webp" alt="" fill sizes="100vw" />
-            </div>
             <div className="lg-base">
               <p>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -89,14 +85,12 @@ export default function Pourquoi() {
             </ul>
           </div>
           </Reduit>
-        </div>
-        <div className="lg-pourquoi-pied">
           <button type="button" className="lg-pause" onClick={() => setPause((p) => !p)}>
             <PauseOuLecture enPause={pause} />
             {pause ? POURQUOI.lecture : POURQUOI.pause}
           </button>
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

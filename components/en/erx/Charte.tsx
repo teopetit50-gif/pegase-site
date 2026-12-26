@@ -2,7 +2,7 @@
    changer la page française ou outils/en/fr-en.json, puis relancer. */
 import type { ReactNode } from "react";
 import Image from "next/image";
-import Verre from "@/components/erx/Verre";
+import Peinture from "@/components/charte/Peinture";
 import { HEROS } from "@/components/en/erx/textes";
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -17,16 +17,15 @@ import { HEROS } from "@/components/en/erx/textes";
    filet. Ces deux pièces sont celles qui n'existaient pas encore.
    ══════════════════════════════════════════════════════════════════════ */
 
-/* Le héros devient une scène : le verre animé derrière, les deux écrans
-   du logiciel superposés, la légende dessous. */
+/* Le héros devient une scène : la peinture derrière, pâle (26/12 ; elle prend
+   la place du verre animé, déjà masqué), les deux écrans du logiciel
+   superposés, la légende dessous. */
 export function SceneHeros() {
   const [grand, petit] = HEROS.ecrans;
   return (
     <figure className="ch-contenu erx-ch-heros">
       <div className="erx-ch-heros-fond">
-        <div className="grp-heros-verre" aria-hidden="true">
-          <Verre />
-        </div>
+        <Peinture x={84} y={40} zoom={1.3} pale tot />
         <div className="grp-heros-ecrans">
           <Image
             src={grand.src}

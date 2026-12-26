@@ -3,8 +3,8 @@
 /* ══════════════════════════════════════════════════════════════════════
    /offres, la page « Logiciel » — textes (24/12/2026)
 
-   Le dessin vient de vesence.com/platform (voir app/offres/page.tsx). Les
-   mots viennent d'Omega : ceux de l'ancienne page (commit 22dfa2f,
+   L'ordre des blocs vient de vesence.com/platform, le dessin est celui de
+   la charte (voir app/offres/page.tsx). Les mots viennent d'Omega : ceux de l'ancienne page (commit 22dfa2f,
    components/offres-archi) et des onglets de /gestion, resserrés à la
    longueur des leurs. Les écrans sont sur données d'exemple
    (outils/ecrans-erx).
@@ -19,7 +19,8 @@ export const LIENS = {
 };
 
 export const HERO = {
-  marque: "Omega",
+  pastille: "Software",
+  marque: "Omega.",
   titre: "One ERX.",
   texte:
     "Sales, purchasing, stock, banking, accounting and documents, on the same data. Agents handle the day's follow-ups and data entry.",
@@ -48,7 +49,9 @@ export const HERO = {
 };
 
 export const QUESTION = {
-  titre: "Connected to the tools you keep.",
+  pastille: "Your tools",
+  titre: "Connected to the tools",
+  suite: "you keep.",
   texte:
     "We connect Omega to your tools and bring over the data from your old software. Then you ask your questions in your own words.",
   exemple: "Sample data",
@@ -171,7 +174,6 @@ export const PAROLE = {
   titre: "The problem the agents solve",
   texte: "Requests come in faster than they get handled. Follow-ups depend on a single person.",
   lien: "See what they take over",
-  photo: "/photos/tarifs-abonnement-facade.jpg",
 };
 
 export const APPEL = {

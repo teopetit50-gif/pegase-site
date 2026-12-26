@@ -95,13 +95,13 @@
   :is(h1, h2, h3) > br:has(+ span) { display: none; }
   :is(h1, h2, h3) > br + span { display: block; text-wrap: balance; }
   /* les mêmes titres écrits sans retour : « Every module you / need. The same data. » */
-  .lg-titre > .lg-gris, .p-gestion .ge-h2 > span, .tf-parcours .ch-titre > span { display: block !important; text-wrap: balance; }
+  .p-gestion .ge-h2 > span, .tf-parcours .ch-titre > span { display: block !important; text-wrap: balance; }
 
   /* ── 4. Les boutons ───────────────────────────────────────────────────
      « Réserver un appel » a le dessin du bouton blanc de la charte (Teo,
      25/11 : « le bouton gris, mets-le comme le blanc, partout »), et il
      vient après le texte qui le présente, jamais avant. */
-  a[href*="/reserver-un-audit"]:is(.ch-btn, .lg-btn, .vd-cta, .o-btn, .scb-tout, .grp-mini,
+  a[href*="/reserver-un-audit"]:is(.ch-btn, .vd-cta, .o-btn, .scb-tout, .grp-mini,
     .inline-flex.justify-center, .inline-flex.uppercase, .inline-block.text-center):not(.v2 *, header *, footer *, nav *) {
     display: inline-flex !important;
     align-items: center !important;
@@ -311,11 +311,6 @@
   .m-page .ch-titre--page > span { display: block; margin-top: 12px; font-size: 22px; line-height: 1.25; }
   .m-page .m-selecteur-note { padding-inline: 24px !important; }
   .m-page .ch-bloc > div:has(> .grid > .absolute.top-6) { padding: 32px 24px 44px !important; }
-
-  /* /offres, la page Logiciel : la marge et les boutons du reste du site ; ses
-     écrans se règlent dans app/offres/logiciel.css */
-  .lg { --lg-marge: 24px !important; }
-  .lg-btn { height: 46px !important; padding-inline: 20px !important; border-color: rgb(0 0 0 / 0.1) !important; border-radius: 10px !important; }
 
   /* « Réserver un appel » était noir, avec une lueur, sur trois pages d'agents */
   .group\/star-button {
@@ -560,9 +555,9 @@
   .p-erx .grp-survol-visuel img { width: 100% !important; }
   .p-erx .grp-accordeon-items button { padding-inline: 0 !important; }
   .charte .ag-scene { min-height: 0 !important; padding: 12px !important; }
-  .charte .ag-scene img { width: 100% !important; height: auto !important; aspect-ratio: auto !important; }
+  .charte .ag-scene > img { width: 100% !important; height: auto !important; aspect-ratio: auto !important; }
   /* les coins se réduisent avec l'écran */
-  .charte .ag-scene img, .charte .erx-charte .erx-ch-ecran img, .charte .erx-charte .erx-ch-heros .grp-heros-ecrans img { border-radius: 5px !important; }
+  .charte .ag-scene > img, .charte .erx-charte .erx-ch-ecran img, .charte .erx-charte .erx-ch-heros .grp-heros-ecrans img { border-radius: 5px !important; }
 
   /* ── 10. Le doigt : un lien ou une question seuls gardent leur dessin, mais
      répondent sur une quarantaine de pixels de haut ───────────────────── */

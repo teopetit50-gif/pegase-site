@@ -1,16 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import Bouton from "@/components/charte/Bouton";
+import EnTeteSection from "@/components/charte/EnTeteSection";
+import Peinture from "@/components/charte/Peinture";
+import Section from "@/components/charte/Section";
 import { PauseOuLecture } from "./icones";
 import { HERO, LIENS } from "./textes";
 import { mouvementReduit, useVisible } from "./useVisible";
 
-/* Le héros : le nom en gris, le titre dessous, le bouton calé à droite, puis
-   la fenêtre du logiciel posée sur la mer. Chez eux une démonstration filmée ;
-   ici trois vues du logiciel qui se relaient toutes les cinq secondes. Choisir
-   une vue arrête le défilement. */
+/* Le héros : l'en-tête de la charte, puis la fenêtre du logiciel posée sur la
+   peinture. Trois vues se relaient toutes les cinq secondes ; choisir une vue
+   arrête le défilement. */
 const DUREE = 5000;
 
 export default function Heros() {
@@ -26,65 +28,71 @@ export default function Heros() {
   }, [vue, pause, visible]);
 
   return (
-    <section className="lg-heros">
-      <div className="lg-large lg-heros-tete">
-        <div>
-          <h1 className="lg-titre-page">
-            <span className="lg-gris">{HERO.marque}</span> <span>{HERO.titre}</span>
-          </h1>
-          <p className="lg-chapo">{HERO.texte}</p>
-        </div>
-        <div className="lg-actions">
-          <Link href={LIENS.erx} className="lg-btn lg-btn--clair">
-            {HERO.comprendre}
-          </Link>
-          <Link href={LIENS.audit} className="lg-btn" data-cta-hero="">
-            {HERO.bouton}
-          </Link>
-        </div>
-      </div>
-
-      <div className="lg-scene" ref={scene}>
-        <div className="lg-mer" aria-hidden="true">
-          <Image src="/offres/mer.webp" alt="" fill sizes="100vw" />
-        </div>
-        <div className="lg-fenetre lg-fenetre--heros" data-apparitions="bloc">
-          {HERO.vues.map((v, i) => (
-            <Image
-              key={v.src}
-              src={v.src}
-              alt={v.alt}
-              width={2880}
-              height={1800}
-              sizes="(max-width: 767px) 92vw, 74vw"
-              loading={i === 0 ? "eager" : "lazy"}
-              fetchPriority={i === 0 ? "high" : "auto"}
-              data-ouverte={i === vue || undefined}
-              aria-hidden={i !== vue || undefined}
-            />
-          ))}
-        </div>
-        <div className="lg-commandes">
-          {HERO.vues.map((v, i) => (
+    <Section>
+      <EnTeteSection
+        niveau={1}
+        haut
+        pastille={HERO.pastille}
+        titre={HERO.marque}
+        suite={HERO.titre}
+        chapo={HERO.texte}
+        actions={
+          <>
+            <Bouton href={LIENS.audit} icone="calendrier">
+              {HERO.bouton}
+            </Bouton>
+            <Bouton href={LIENS.erx} icone="chevron">
+              {HERO.comprendre}
+            </Bouton>
+          </>
+        }
+      />
+      <div className="ch-contenu lg-cadre">
+        <div className="lg-scene lg-scene--heros" ref={scene}>
+          <Peinture tot />
+          <div className="lg-fenetre lg-fenetre--heros" data-apparitions="bloc">
+            {HERO.vues.map((v, i) => (
+              <Image
+                key={v.src}
+                src={v.src}
+                alt={v.alt}
+                width={2880}
+                height={1800}
+                sizes="(max-width: 767px) 92vw, 74vw"
+                loading={i === 0 ? "eager" : "lazy"}
+                fetchPriority={i === 0 ? "high" : "auto"}
+                data-ouverte={i === vue || undefined}
+                aria-hidden={i !== vue || undefined}
+              />
+            ))}
+          </div>
+          <div className="lg-commandes">
+            {HERO.vues.map((v, i) => (
+              <button
+                key={v.nom}
+                type="button"
+                aria-pressed={i === vue}
+                onClick={() => {
+                  setVue(i);
+                  setPause(true);
+                }}
+              >
+                {v.nom}
+              </button>
+            ))}
             <button
-              key={v.nom}
               type="button"
-              aria-pressed={i === vue}
-              onClick={() => {
-                setVue(i);
-                setPause(true);
-              }}
+              className="lg-commandes-pause"
+              onClick={() => setPause((p) => !p)}
+              aria-label={pause ? HERO.lecture : HERO.pause}
             >
-              {v.nom}
+              <PauseOuLecture enPause={pause} />
             </button>
-          ))}
-          <button type="button" className="lg-pause" onClick={() => setPause((p) => !p)} aria-label={pause ? HERO.lecture : HERO.pause}>
-            <PauseOuLecture enPause={pause} />
-          </button>
+          </div>
         </div>
         {/* au téléphone, la mention inscrite dans la fenêtre est trop petite */}
         <small className="lg-mention">{HERO.exemple}</small>
       </div>
-    </section>
+    </Section>
   );
 }

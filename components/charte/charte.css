@@ -480,6 +480,19 @@
   .charte .ch-appel { padding: 64px 20px 72px; }
 }
 
+/* ─── la peinture (Peinture.tsx) : au fond d'une scène ───────────────── */
+.charte .ch-peinture {
+  position: absolute;
+  z-index: -1;
+  top: calc((1 - var(--pz, 1)) * var(--py, 50%));
+  left: calc((1 - var(--pz, 1)) * var(--px, 50%));
+  width: calc(var(--pz, 1) * 100%);
+  height: calc(var(--pz, 1) * 100%);
+  pointer-events: none;
+}
+.charte .ch-peinture img { object-fit: cover; object-position: var(--px, 50%) var(--py, 50%); }
+.charte .ch-peinture--pale { opacity: 0.5; }
+
 /* ─── les photos (Photo.tsx) : seules dans leur cadre, rien dessus ──── */
 .charte .ch-grande-photo { position: relative; aspect-ratio: 1152 / 540; overflow: hidden; border-radius: 16px; background: #f4f4f5; }
 .charte .ch-appel-photo { padding: 16px; }

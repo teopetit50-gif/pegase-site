@@ -1,8 +1,8 @@
 /* ══════════════════════════════════════════════════════════════════════
    /offres, la page « Logiciel » — textes (24/12/2026)
 
-   Le dessin vient de vesence.com/platform (voir app/offres/page.tsx). Les
-   mots viennent d'Omega : ceux de l'ancienne page (commit 22dfa2f,
+   L'ordre des blocs vient de vesence.com/platform, le dessin est celui de
+   la charte (voir app/offres/page.tsx). Les mots viennent d'Omega : ceux de l'ancienne page (commit 22dfa2f,
    components/offres-archi) et des onglets de /gestion, resserrés à la
    longueur des leurs. Les écrans sont sur données d'exemple
    (outils/ecrans-erx).
@@ -17,7 +17,8 @@ export const LIENS = {
 };
 
 export const HERO = {
-  marque: "Omega",
+  pastille: "Logiciel",
+  marque: "Omega.",
   titre: "Un seul ERX.",
   texte:
     "Ventes, achats, stock, banque, comptabilité et documents, sur les mêmes données. Des agents y font les relances et les saisies du jour.",
@@ -46,7 +47,9 @@ export const HERO = {
 };
 
 export const QUESTION = {
-  titre: "Branché sur les outils que vous gardez.",
+  pastille: "Vos outils",
+  titre: "Branché sur les outils",
+  suite: "que vous gardez.",
   texte:
     "Nous branchons Omega sur vos outils et nous reprenons les données de votre ancien logiciel. Vous posez ensuite vos questions avec vos mots.",
   exemple: "Données d'exemple",
@@ -169,7 +172,6 @@ export const PAROLE = {
   titre: "Le problème que les agents règlent",
   texte: "Les demandes arrivent plus vite qu'on ne les traite. Les relances dépendent d'une seule personne.",
   lien: "Voir ce qu'ils reprennent",
-  photo: "/photos/tarifs-abonnement-facade.jpg",
 };
 
 export const APPEL = {

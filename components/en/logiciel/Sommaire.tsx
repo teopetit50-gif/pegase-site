@@ -5,8 +5,9 @@
 import { useEffect, useState } from "react";
 import { MODULES } from "@/components/en/logiciel/textes";
 
-/* Le sommaire qui reste à gauche pendant qu'on descend : un point noir devant
-   le module qu'on lit. Sur téléphone, deux rangées de liens au-dessus. */
+/* Le sommaire qui reste à gauche pendant qu'on descend : un trait bleu sur le
+   filet, à hauteur du module qu'on lit (le même qu'à Cybersécurité). Sur
+   téléphone, deux rangées de liens au-dessus. */
 export default function Sommaire() {
   const [actif, setActif] = useState(MODULES.liste[0].id);
 

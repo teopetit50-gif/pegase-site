@@ -6,6 +6,7 @@ import Link from "next/link";
 import { metaPage } from "@/lib/seo";
 import PageShell from "@/components/en/PageShell";
 import Cadre from "@/components/charte/Cadre";
+import Peinture from "@/components/charte/Peinture";
 import Section from "@/components/charte/Section";
 import EnTeteSection from "@/components/charte/EnTeteSection";
 import Bouton from "@/components/charte/Bouton";
@@ -67,6 +68,7 @@ export default function PageAgentsIa() {
             />
             <div className="ch-contenu">
               <Scene className="ag-scene">
+                <Peinture x={24} y={80} zoom={1.3} pale tot />
                 <Image
                   src={HEROS.ecran.src}
                   width={HEROS.ecran.l}
