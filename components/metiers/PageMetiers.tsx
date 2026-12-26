@@ -11,12 +11,13 @@
    questions, appel). Le tableau de bord est celui de l'accueil
    (TableauMetier), au contenu du métier. Les blocs des sections 3 à 6
    sont des composants de 21st.dev choisis par Teo (voir Blocs21st.tsx).
-   23/12/2026 : /metiers présente les trois métiers ; chaque métier a sa
+   23/12/2026 : /metiers présente les métiers ; chaque métier a sa
    page, avec son grand titre et ses questions (raison dans textes.ts).
+   26/12/2026 : ils sont huit, sur quatre colonnes (deux rangs pleins).
    ══════════════════════════════════════════════════════════════════════ */
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { BellRing, Sparkles, Wrench, Building, Building2, Calculator, CreditCard, DatabaseBackup, FileText, FolderOpen, Factory, HandCoins, HardHat, History, Inbox, Landmark, LineChart, Mic, Package, Store, Truck, Users } from "lucide-react";
+import { BedDouble, BellRing, CalendarX, Camera, Car, ConciergeBell, FlaskConical, Scale, Sun, TriangleAlert, Sparkles, Wrench, Building, Building2, Calculator, CreditCard, DatabaseBackup, FileText, FolderOpen, Factory, HandCoins, HardHat, History, Inbox, Landmark, LineChart, Mic, Package, Store, Truck, Users } from "lucide-react";
 import PageShell from "@/components/PageShell";
 import Cadre from "@/components/charte/Cadre";
 import Section from "@/components/charte/Section";
@@ -70,13 +71,13 @@ function Titre({ metier }: { metier?: Metier }) {
   );
 }
 
-/* ── 1 bis · /metiers : les trois métiers côte à côte (23/12/2026) ── */
+/* ── 1 bis · /metiers : les métiers côte à côte (23/12/2026) ── */
 function Liste() {
   const l = COMMUN.liste;
   return (
     <Section id="choisir">
       <EnTeteSection pastille={l.sourcil} titre={l.titre} suite={l.suite} />
-      <GrilleCartes colonnes={3}>
+      <GrilleCartes colonnes={4}>
         {METIERS.map((m) => (
           <Carte
             key={m.slug}
@@ -132,6 +133,11 @@ const ICONES_CARTES: Record<string, [CleIcone, CleIcone, CleIcone, CleIcone]> = 
   "commerce-de-gros": ["comptoir", "arrivage", "tarifs", "stock"],
   btp: ["chantier", "sousTraitants", "situation", "retenue"],
   architectes: ["reserves", "micro", "facture", "calendrier"],
+  "cabinets-dentaires": ["creneau", "laboratoire", "plan", "controle"],
+  "location-de-voitures": ["vehicule", "photos", "amende", "entretien"],
+  avocats: ["pieces", "chronologie", "facture", "delais"],
+  hotels: ["chambre", "messages", "extras", "commission"],
+  groupes: ["communs", "situation", "calendrier", "tresorerie"],
 };
 
 function EnPlus({ metier }: { metier: Metier }) {
@@ -198,6 +204,11 @@ const ICONES_JOURNEE = {
   "commerce-de-gros": [Store, Truck, Landmark, BellRing],
   btp: [HardHat, FileText, Users, LineChart],
   architectes: [Mic, Building2, Landmark],
+  "cabinets-dentaires": [Sun, CalendarX, FlaskConical, HandCoins],
+  "location-de-voitures": [Sun, Camera, Car, TriangleAlert],
+  avocats: [Scale, FolderOpen, Inbox, HandCoins],
+  hotels: [ConciergeBell, BedDouble, Users, FileText],
+  groupes: [Building2, Users, FileText, LineChart],
 } as const;
 
 function Journee({ metier }: { metier: Metier }) {
@@ -254,7 +265,7 @@ function AppelFinal() {
 
 /* La page d'un métier : elle ne parle que de lui. Les questions sont les
    siennes, plus celle qui rassure tout le monde (« Qui décide de ce qui
-   part ? »). Sans métier, c'est /metiers : les trois métiers, les modules en
+   part ? »). Sans métier, c'est /metiers : tous les métiers, les modules en
    détail et le démarrage. */
 export default function PageMetiers({ metier }: { metier?: Metier }) {
   const decide = COMMUN.faq.questions[1];

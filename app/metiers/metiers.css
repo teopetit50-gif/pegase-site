@@ -73,7 +73,7 @@
   .charte .m-page .m21-faisceau { animation: none; stroke-opacity: 0; }
 }
 
-/* ── /metiers : les trois métiers côte à côte (23/12/2026) ── */
+/* ── /metiers : les métiers côte à côte (23/12/2026) ── */
 .charte .m-page .m-apercu { padding: 28px 24px; }
 .charte .m-page .m-apercu-fiche {
   width: 100%;
@@ -102,6 +102,19 @@
   white-space: nowrap;
 }
 .charte .m-page .m-apercu-fiche li span:last-child { flex-shrink: 0; color: #6f726b; font-variant-numeric: tabular-nums; }
+/* 26/12/2026 — huit métiers, quatre de front. Sous 1280 px les noms des fiches
+   seraient coupés : deux de front (`!important` : le nombre de colonnes est écrit
+   dans la page, components/charte/Cartes.tsx). De 1280 à 1399, marges resserrées. */
+@media (min-width: 761px) and (max-width: 1279.98px) {
+  .charte .m-page #choisir .ch-grille { --ch-colonnes: 2 !important; }
+  .charte .m-page #choisir .ch-grille > .ch-carte { border-left: 1px solid var(--ch-filet); }
+  .charte .m-page #choisir .ch-grille > .ch-carte:nth-child(2n + 1) { border-left: 0; }
+}
+@media (min-width: 1280px) and (max-width: 1399.98px) {
+  .charte .m-page .m-apercu { padding-inline: 16px; }
+  .charte .m-page .m-apercu-fiche { padding-inline: 14px; }
+  .charte .m-page .m-apercu-fiche li { gap: 10px; }
+}
 .charte .m-page .m-selecteur-note--liste { padding: 24px clamp(20px, 4vw, 64px) 40px; margin-top: 0; font-size: 15px; }
 
 /* ── la page d'un métier : les autres modules, en une liste qui se lit de haut

@@ -27,8 +27,11 @@ const MODIFIEES: Record<string, string> = {
   "/antilles": "2026-12-24",
   "/erx": "2026-12-23",
   "/agents-ia": "2026-12-24",
-  "/metiers": "2026-12-23",
-  ...Object.fromEntries(METIERS.map((m) => [`/metiers/${m.slug}`, "2026-12-23"])),
+  "/metiers": "2026-12-26",
+  ...Object.fromEntries(METIERS.map((m) => [`/metiers/${m.slug}`, "2026-12-26"])),
+  "/metiers/commerce-de-gros": "2026-12-23",
+  "/metiers/btp": "2026-12-23",
+  "/metiers/architectes": "2026-12-23",
   "/cybersecurite": "2026-12-22",
 };
 

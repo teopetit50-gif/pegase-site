@@ -21,6 +21,14 @@
    est commun (les dix-neuf modules détaillés, le démarrage) ne vit plus que
    sur /metiers, qui présente les trois métiers côte à côte. Les boutons
    mènent au formulaire de l'appel d'une heure (/reserver-un-audit).
+
+   26/12/2026 — cinq métiers de plus (Teo : « rajoute ce qu'on proposait à
+   l'époque ») : ceux des anciennes pages /secteurs, fermées le 23/12.
+   Cabinets dentaires, loueurs de voitures, cabinets d'avocats, hôtels et
+   groupes de sociétés. Le fond vient de ces pages (components/secteurs/),
+   réécrit à la mesure d'ici ; leurs logiciels et leurs noms restent fermés.
+   Dentaire : /sous-traitance-donnees n'admet les données de santé qu'après
+   un accord écrit, la page le dit donc dans ses questions.
    ══════════════════════════════════════════════════════════════════════ */
 
 export const RESERVER = "/reserver-un-audit";
@@ -36,7 +44,7 @@ export const COMMUN = {
   choisir: "Votre métier",
   liste: {
     sourcil: "Votre métier",
-    titre: "Trois métiers, déjà réglés.",
+    titre: "Choisissez votre métier.",
     suite: "Chacun avec ses écrans, ses mots et ses règles.",
     lien: "Voir la page",
   },
@@ -543,6 +551,608 @@ export const METIERS: Metier[] = [
         {
           q: "Que se passe-t-il si une pièce de permis manque ?",
           r: "Elle est signalée dans le calendrier des permis, avec le délai d'instruction en cours.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "cabinets-dentaires",
+    choix: "Cabinets dentaires",
+    pour: "les cabinets dentaires",
+    h1: "Le logiciel de gestion des cabinets dentaires.",
+    chapo:
+      "L'agenda, les plans de traitement, les devis et les règlements se suivent ensemble. Un créneau annulé arrive avec les patients qui peuvent le prendre, et chaque plan signé est suivi jusqu'à son dernier règlement.",
+    seo: {
+      titre: "Logiciel de gestion pour cabinet dentaire",
+      court: false,
+      resume:
+        "Créneaux annulés, plans signés sans rendez-vous, retours du laboratoire, restes à charge : Omega est réglé pour les cabinets dentaires.",
+    },
+    carte: "Les créneaux annulés, les plans de traitement, le laboratoire et les restes à charge.",
+    ecran: {
+      titre: "Avant le premier patient.",
+      suite: "Les plans signés ont leur prochain créneau. Omega signale les deux qui demandent un regard.",
+    },
+    tableau: {
+      titre: "Plans à planifier",
+      filtre: "Tous les praticiens",
+      colonnes: ["Patient", "Soin", "Devis", "Reste dû", "Statut"],
+      lignes: [
+        { initiales: "ML", fond: VERT, nom: "Mme Lacroix", piece: "Couronne · 2 séances", montant: "620 €", reste: "120 €", statut: "Créneau trouvé" },
+        { initiales: "MD", fond: BLEU, nom: "M. Dorval", piece: "Implant · 3 séances", montant: "1 950 €", reste: "1 450 €", statut: "Créneau trouvé" },
+        { initiales: "MR", fond: BRUN, nom: "Mme Renaud", piece: "Bridge · 3 séances", montant: "1 480 €", reste: "390 €", statut: "Mutuelle à relancer", alerte: true, coche: true },
+        { initiales: "MP", fond: ROSE, nom: "M. Perrin", piece: "Composite · 1 séance", montant: "95 €", reste: "0 €", statut: "Créneau trouvé" },
+        { initiales: "MF", fond: GRIS, nom: "Mme Faure", piece: "Couronne · 2 séances", montant: "580 €", reste: "80 €", statut: "Devis bientôt échu", alerte: true, coche: true },
+        { initiales: "MC", fond: VERT, nom: "M. Colin", piece: "Gouttière · 1 séance", montant: "320 €", reste: "180 €", statut: "Créneau trouvé" },
+        { initiales: "MA", fond: BLEU, nom: "Mme Aubry", piece: "Prothèse · 4 séances", montant: "1 260 €", reste: "240 €", statut: "Créneau trouvé" },
+        { initiales: "MK", fond: BRUN, nom: "M. Keller", piece: "Inlay · 2 séances", montant: "390 €", reste: "90 €", statut: "Créneau trouvé" },
+      ],
+      resume:
+        "Deux plans demandent un regard. La mutuelle de Mme Renaud n'a pas encore répondu, et le devis de Mme Faure arrive à échéance dans six jours.",
+      voir: "Voir les 2\u00a0plans",
+      valider: "Proposer les créneaux",
+    },
+    enPlus: {
+      a: {
+        titre: "Créneaux annulés repris",
+        texte: "Chaque annulation arrive avec les patients qui peuvent prendre la place. L'assistante n'a plus qu'à appeler.",
+        colonnes: [
+          { nom: "Libéré", cartes: [{ nom: "Jeudi 14 h", note: "1 h" }, { nom: "Vendredi 10 h", note: "45 min" }] },
+          { nom: "Proposé", cartes: [{ nom: "Mercredi 11 h", note: "30 min" }] },
+          { nom: "Repris", cartes: [{ nom: "Mardi 9 h", note: "45 min" }, { nom: "Mardi 16 h 30", note: "30 min" }] },
+        ],
+      },
+      b: {
+        titre: "Laboratoire et implants",
+        texte: "Deux jours avant la pose, Omega vérifie que la prothèse est revenue et que l'implant est en stock.",
+        lignes: [
+          { titre: "Poses de jeudi vérifiées", note: "3 poses", quand: "8 h" },
+          { titre: "Une couronne manque", note: "Encore au laboratoire", quand: "8 h" },
+          { titre: "Laboratoire relancé", note: "Message relu, puis envoyé", quand: "9 h" },
+        ],
+      },
+      c: {
+        titre: "Plans suivis jusqu'au bout",
+        texte: "Séances restantes, accord de la mutuelle, reste à charge : un devis signé ne s'oublie plus.",
+        etapes: ["Un patient signe son devis", "Ses séances sont proposées", "Ses règlements sont suivis"],
+      },
+      d: {
+        titre: "Contrôles dus",
+        texte: "Les patients à revoir remontent en face des trous de l'agenda, du plus ancien au plus récent.",
+        lignes: [
+          { nom: "Mme Girard", part: 100, note: "14 mois", alerte: true },
+          { nom: "M. Lenoir", part: 92, note: "13 mois" },
+          { nom: "Famille Weber", part: 86, note: "12 mois" },
+          { nom: "Mme Blanc", part: 78, note: "11 mois" },
+        ],
+      },
+    },
+    journee: {
+      titre: "Une journée au cabinet dentaire",
+      texte: "Quatre moments, du premier patient aux restes à charge.",
+      moments: [
+        {
+          heure: "7 h 30",
+          titre: "Le point du matin",
+          texte: "Avant le premier patient, l'équipe voit les créneaux libérés, les plans signés sans rendez-vous et les poses à vérifier.",
+        },
+        {
+          heure: "10 h",
+          titre: "Une annulation",
+          texte: "Un patient annule sa séance de l'après-midi. Omega propose trois patients à qui ce créneau convient, selon la durée du soin et le praticien.",
+        },
+        {
+          heure: "14 h",
+          titre: "Le laboratoire",
+          texte: "Une couronne attendue pour jeudi n'est pas revenue. L'assistante est prévenue, et le message au laboratoire est prêt.",
+        },
+        {
+          heure: "18 h",
+          titre: "Les restes à charge",
+          texte: "Les règlements du jour sont rapprochés des plans de traitement. Ceux qui sont en retard ont leur relance prête.",
+        },
+      ],
+    },
+    faq: {
+      titre: "Les questions d'un cabinet dentaire.",
+      questions: [
+        {
+          q: "Faut-il changer de logiciel dentaire ?",
+          r: "Non. Omega s'occupe de la gestion du cabinet et laisse en place le logiciel qui contient vos dossiers patients.",
+        },
+        {
+          q: "Que deviennent les données des patients ?",
+          r: "Les données de santé n'entrent dans Omega qu'après un accord écrit, qui en fixe les garanties. Omega ne lit aucune radio et ne donne aucun avis médical.",
+        },
+        {
+          q: "Qui prend la place d'un patient qui annule ?",
+          r: "Vous fixez l'ordre. Par défaut, un plan accepté passe avant la liste d'attente, puis viennent les contrôles dus. C'est votre assistante qui appelle.",
+        },
+        {
+          q: "Et quand la mutuelle a répondu ?",
+          r: "Omega vérifie qu'un rendez-vous a suivi l'accord. Il signale aussi le devis qui arrive à échéance, avant qu'il faille le refaire.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "location-de-voitures",
+    choix: "Loueurs de voitures",
+    pour: "les loueurs de voitures",
+    h1: "Le logiciel de gestion des loueurs de voitures.",
+    chapo:
+      "Chaque véhicule est suivi du départ au retour, et jusqu'à sa revente. Les photos du retour sont comparées à celles du départ, la facture se chiffre sur votre barème et chaque amende retrouve son contrat.",
+    seo: {
+      titre: "Logiciel de gestion pour location de voitures",
+      court: true,
+      resume:
+        "États des lieux, dommages facturés, amendes et péages, entretien de la flotte : Omega est réglé pour les agences de location de voitures.",
+    },
+    carte: "Les états des lieux, les retours à facturer, les amendes et l'entretien de la flotte.",
+    ecran: {
+      titre: "Lundi, avant l'ouverture.",
+      suite: "Les retours du week-end sont chiffrés. Omega signale les deux qui demandent un regard.",
+    },
+    tableau: {
+      titre: "Retours du week-end",
+      filtre: "Toutes les agences",
+      colonnes: ["Véhicule", "Retour", "À facturer", "Dépôt", "Statut"],
+      lignes: [
+        { initiales: "GK", fond: VERT, nom: "Citadine GK-412", piece: "Carburant manquant", montant: "34 €", reste: "800 €", statut: "Prêt" },
+        { initiales: "HD", fond: BLEU, nom: "Utilitaire HD-731", piece: "Retard de 3 h", montant: "45 €", reste: "1 000 €", statut: "Prêt" },
+        { initiales: "FB", fond: BRUN, nom: "SUV FB-208", piece: "Rayure sur portière", montant: "290 €", reste: "1 200 €", statut: "Photo à vérifier", alerte: true, coche: true },
+        { initiales: "GN", fond: ROSE, nom: "Citadine GN-640", piece: "Jante abîmée", montant: "140 €", reste: "800 €", statut: "Prêt" },
+        { initiales: "FW", fond: GRIS, nom: "Monospace FW-319", piece: "Pare-brise fissuré", montant: "420 €", reste: "1 500 €", statut: "Hors barème", alerte: true, coche: true },
+        { initiales: "EL", fond: VERT, nom: "Berline EL-056", piece: "Rien à signaler", montant: "0 €", reste: "1 200 €", statut: "Dépôt à rendre" },
+        { initiales: "HA", fond: BLEU, nom: "Citadine HA-875", piece: "Nettoyage", montant: "60 €", reste: "800 €", statut: "Prêt" },
+        { initiales: "GT", fond: BRUN, nom: "SUV GT-127", piece: "240 km en plus", montant: "72 €", reste: "1 200 €", statut: "Prêt" },
+      ],
+      resume:
+        "Deux retours demandent un regard. La photo de départ du SUV FB-208 ne montre pas toute la portière, et votre barème ne prévoit pas le pare-brise du monospace FW-319.",
+      voir: "Voir les 2\u00a0retours",
+      valider: "Envoyer les factures",
+    },
+    enPlus: {
+      a: {
+        titre: "Remise en location",
+        texte: "Dès qu'un véhicule rentre, sa remise en état est lancée, avec l'heure du prochain départ.",
+        colonnes: [
+          { nom: "Rentré", cartes: [{ nom: "Citadine GK-412", note: "8 h" }, { nom: "SUV FB-208", note: "8 h 30" }] },
+          { nom: "Nettoyage", cartes: [{ nom: "Berline EL-056", note: "9 h" }] },
+          { nom: "Atelier", cartes: [{ nom: "Monospace FW-319", note: "Jeudi" }] },
+          { nom: "Prêt", cartes: [{ nom: "Citadine HA-875", note: "10 h" }, { nom: "Utilitaire HD-731", note: "11 h" }] },
+        ],
+      },
+      b: {
+        titre: "États des lieux comparés",
+        texte: "Le client signe au départ. Au retour, chaque photo est comparée à celle prise sous le même angle.",
+        lignes: [
+          { titre: "Départ signé", note: "12 photos", quand: "Vendredi" },
+          { titre: "Retour photographié", note: "12 photos", quand: "Dimanche" },
+          { titre: "Rayure chiffrée", note: "Sur votre barème", quand: "Dimanche" },
+        ],
+      },
+      c: {
+        titre: "Amendes et péages",
+        texte: "Chaque avis est rattaché au contrat du jour, et le conducteur est désigné dans le délai.",
+        etapes: ["Un avis arrive", "Son contrat est retrouvé", "La désignation est prête"],
+      },
+      d: {
+        titre: "Entretien et sortie de flotte",
+        texte: "Les révisions se placent entre deux réservations. Un véhicule qui coûte plus qu'il ne rapporte est signalé.",
+        lignes: [
+          { nom: "Berline EL-056", part: 80, note: "Révision mardi" },
+          { nom: "Utilitaire HD-731", part: 95, note: "Contrôle technique", alerte: true },
+          { nom: "Citadine GN-640", part: 60, note: "Pneus jeudi" },
+          { nom: "SUV GT-127", part: 100, note: "À revendre" },
+        ],
+      },
+    },
+    journee: {
+      titre: "Une journée à l'agence",
+      texte: "Quatre moments, de l'ouverture aux amendes.",
+      moments: [
+        {
+          heure: "7 h 30",
+          titre: "Avant l'ouverture",
+          texte: "L'agence voit les retours à facturer, les véhicules à préparer et les départs du jour.",
+        },
+        {
+          heure: "9 h",
+          titre: "Un départ",
+          texte: "L'agent photographie le véhicule, angle par angle. Le client signe l'état des lieux sur le téléphone.",
+        },
+        {
+          heure: "15 h",
+          titre: "Un retour",
+          texte: "Une rayure n'était pas là au départ. Les deux photos sont côte à côte, et le montant suit votre barème.",
+        },
+        {
+          heure: "17 h",
+          titre: "Les amendes",
+          texte: "Un avis de contravention est arrivé. Omega retrouve le contrat et prépare la désignation du conducteur.",
+        },
+      ],
+    },
+    faq: {
+      titre: "Les questions d'un loueur de voitures.",
+      questions: [
+        {
+          q: "Comment un dommage est-il facturé ?",
+          r: "La photo du retour est comparée à celle du départ, puis le montant est calculé sur votre barème. L'agence valide avant l'envoi.",
+        },
+        {
+          q: "Que se passe-t-il quand une amende arrive ?",
+          r: "Omega la rattache au contrat en cours à cette date et prépare la désignation du conducteur, à faire dans les 45 jours.",
+        },
+        {
+          q: "Et si un client conteste le débit ?",
+          r: "L'état des lieux signé, les photos datées, le contrat et le barème sont réunis dans un même dossier, prêt pour la banque.",
+        },
+        {
+          q: "Faut-il remplacer notre logiciel de réservation ?",
+          r: "Non. Omega s'installe aussi à côté de lui et suit ce qui se passe entre deux contrats.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "avocats",
+    choix: "Cabinets d'avocats",
+    pour: "les cabinets d'avocats",
+    h1: "Le logiciel de gestion des cabinets d'avocats.",
+    chapo:
+      "Dossiers, pièces, délais et honoraires au même endroit. Chaque fait renvoie à la pièce et à la page qui le fondent, et chaque note d'honoraires est suivie jusqu'à son règlement.",
+    seo: {
+      titre: "Logiciel de gestion pour cabinet d'avocats",
+      court: false,
+      resume:
+        "Pièces lues et classées, délais de procédure, conventions et notes d'honoraires : Omega est réglé pour les cabinets d'avocats.",
+    },
+    carte: "Les pièces, les délais de procédure, les conventions et les notes d'honoraires.",
+    ecran: {
+      titre: "Fin de mois au cabinet.",
+      suite: "Les notes d'honoraires sont préparées. Omega signale les deux qui demandent un regard.",
+    },
+    tableau: {
+      titre: "Notes d'honoraires",
+      filtre: "Tous les associés",
+      colonnes: ["Dossier", "Convention", "Honoraires", "Reste dû", "Statut"],
+      lignes: [
+        { initiales: "BM", fond: VERT, nom: "Bail Morel", piece: "Forfait · instance", montant: "2 400 €", reste: "1 200 €", statut: "Prête" },
+        { initiales: "SV", fond: BLEU, nom: "Succession Vidal", piece: "Temps passé · 9 h", montant: "1 980 €", reste: "1 980 €", statut: "Prête" },
+        { initiales: "LP", fond: BRUN, nom: "Copropriété Les Pins", piece: "Forfait · expertise", montant: "3 200 €", reste: "3 200 €", statut: "Forfait dépassé", alerte: true, coche: true },
+        { initiales: "LR", fond: ROSE, nom: "Licenciement Roche", piece: "Forfait · instance", montant: "1 800 €", reste: "900 €", statut: "Prête" },
+        { initiales: "CL", fond: GRIS, nom: "Chantier Lambert", piece: "Temps passé · 14 h", montant: "3 080 €", reste: "3 080 €", statut: "Convention à signer", alerte: true, coche: true },
+        { initiales: "SD", fond: VERT, nom: "Société Duval", piece: "Abonnement · conseil", montant: "650 €", reste: "650 €", statut: "Prête" },
+        { initiales: "RA", fond: BLEU, nom: "Recours Aubin", piece: "Forfait · appel", montant: "2 900 €", reste: "2 900 €", statut: "Prête" },
+        { initiales: "DM", fond: BRUN, nom: "Divorce Meyer", piece: "Forfait · amiable", montant: "1 500 €", reste: "750 €", statut: "Prête" },
+      ],
+      resume:
+        "Deux notes demandent un regard. Les heures passées sur la copropriété Les Pins dépassent le forfait prévu, et la convention du chantier Lambert n'est pas encore signée.",
+      voir: "Voir les 2\u00a0notes",
+      valider: "Envoyer les notes",
+    },
+    enPlus: {
+      a: {
+        titre: "Pièces de chaque dossier",
+        texte: "Chaque pièce garde son numéro, son origine et sa date. Vous voyez celles que le cabinet attend encore.",
+        colonnes: [
+          { nom: "Attendue", cartes: [{ nom: "Relevés bancaires", note: "Vidal" }, { nom: "Rapport d'expertise", note: "Les Pins" }] },
+          { nom: "Reçue", cartes: [{ nom: "Bail signé", note: "Morel" }] },
+          { nom: "Lue", cartes: [{ nom: "Constat du 4 mai", note: "Lambert" }, { nom: "Contrat de travail", note: "Roche" }] },
+          { nom: "Communiquée", cartes: [{ nom: "Pièce n° 12", note: "Morel" }] },
+        ],
+      },
+      b: {
+        titre: "Chronologie reliée aux pièces",
+        texte: "Omega lit chaque pièce, même scannée. Chaque fait est daté et renvoie à la page qui le fonde.",
+        lignes: [
+          { titre: "Pièces adverses reçues", note: "9 pièces", quand: "8 h" },
+          { titre: "14 faits datés", note: "Chacun relié à sa page", quand: "9 h" },
+          { titre: "2 contradictions", note: "Présentées côte à côte", quand: "9 h" },
+        ],
+      },
+      c: {
+        titre: "Conventions et honoraires",
+        texte: "Avant chaque note, le temps passé est comparé à la convention signée avec le client.",
+        etapes: ["Une diligence est notée", "Le forfait est vérifié", "La note est préparée"],
+      },
+      d: {
+        titre: "Délais de procédure",
+        texte: "Les délais de tous les dossiers sont classés, du plus proche au plus lointain.",
+        lignes: [
+          { nom: "Conclusions d'appel", part: 90, note: "8 jours", alerte: true },
+          { nom: "Dires à l'expert", part: 70, note: "14 jours" },
+          { nom: "Réplique Morel", part: 45, note: "25 jours" },
+          { nom: "Appel incident", part: 20, note: "43 jours" },
+        ],
+      },
+    },
+    journee: {
+      titre: "Une journée au cabinet d'avocats",
+      texte: "Quatre moments, de l'audience aux honoraires.",
+      moments: [
+        {
+          heure: "7 h",
+          titre: "Avant l'audience",
+          texte: "Les délais de la semaine et les pièces attendues sont réunis, dossier par dossier.",
+        },
+        {
+          heure: "11 h",
+          titre: "Les pièces du confrère",
+          texte: "Elles viennent d'arriver. Omega les lit et montre ce qu'elles confirment ou contredisent dans votre dossier.",
+        },
+        {
+          heure: "15 h",
+          titre: "Un nouveau client",
+          texte: "Il vous a écrit par mail. Une réponse est prête, avec une proposition de rendez-vous.",
+        },
+        {
+          heure: "18 h",
+          titre: "Les honoraires",
+          texte: "Les notes en retard ont leur relance prête, et un forfait dépassé est signalé avant la facture.",
+        },
+      ],
+    },
+    faq: {
+      titre: "Les questions d'un cabinet d'avocats.",
+      questions: [
+        {
+          q: "Omega rédige-t-il nos actes ?",
+          r: "Non. Il lit les pièces, date les faits et signale les contradictions. La rédaction et la stratégie restent au cabinet.",
+        },
+        {
+          q: "Et le secret professionnel ?",
+          r: "Omega ne lit que les dossiers que vous lui ouvrez, et chaque accès est inscrit au journal. Vos pièces n'entraînent aucun modèle.",
+        },
+        {
+          q: "Lit-il les pièces scannées ?",
+          r: "Oui. Chaque fait relevé renvoie à la page de sa pièce, que vous ouvrez pour vérifier.",
+        },
+        {
+          q: "Peut-on suivre plusieurs types de convention ?",
+          r: "Oui. Forfait, temps passé ou abonnement : chaque dossier suit la sienne, et un dépassement est signalé.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "hotels",
+    choix: "Hôtels",
+    pour: "les hôtels",
+    h1: "Le logiciel de gestion des hôtels.",
+    chapo:
+      "Omega suit chaque séjour, de la demande au dernier règlement. Les extras sont vérifiés avant le départ, les commissions des plateformes sont contrôlées, et la comptabilité se prépare avec les mêmes données.",
+    seo: {
+      titre: "Logiciel de gestion pour hôtel : séjours et commissions",
+      court: true,
+      resume:
+        "Demandes des clients, chambres annulées, extras sur la note, commissions des plateformes : Omega est réglé pour les hôtels.",
+    },
+    carte: "Les demandes des clients, les chambres annulées, les extras et les commissions des plateformes.",
+    ecran: {
+      titre: "Un matin à la réception.",
+      suite: "Les notes des départs sont vérifiées. Omega signale les deux qui demandent un regard.",
+    },
+    tableau: {
+      titre: "Départs du jour",
+      filtre: "Toutes les chambres",
+      colonnes: ["Client", "Séjour", "Note", "Extras", "Statut"],
+      lignes: [
+        { initiales: "EF", fond: VERT, nom: "Emma Fischer", piece: "Ch. 8 · 2 nuits", montant: "236 €", reste: "24 €", statut: "Prête" },
+        { initiales: "TL", fond: BLEU, nom: "Thomas Lemaire", piece: "Ch. 12 · 1 nuit", montant: "142 €", reste: "18 €", statut: "Prête" },
+        { initiales: "FM", fond: BRUN, nom: "Famille Moreau", piece: "Ch. 21 · 3 nuits", montant: "864 €", reste: "54 €", statut: "Parking à ajouter", alerte: true, coche: true },
+        { initiales: "CV", fond: ROSE, nom: "Claire Vasseur", piece: "Ch. 14 · 2 nuits", montant: "258 €", reste: "0 €", statut: "Prête" },
+        { initiales: "SA", fond: GRIS, nom: "Société Arvel", piece: "Séminaire · 5 ch.", montant: "2 150 €", reste: "310 €", statut: "Acompte à déduire", alerte: true, coche: true },
+        { initiales: "PR", fond: VERT, nom: "Paul Renard", piece: "Ch. 3 · 4 nuits", montant: "492 €", reste: "46 €", statut: "Prête" },
+        { initiales: "LR", fond: BLEU, nom: "Lucia Romano", piece: "Ch. 17 · 1 nuit", montant: "128 €", reste: "12 €", statut: "Prête" },
+        { initiales: "FO", fond: BRUN, nom: "Famille Ortega", piece: "Ch. 5 · 2 nuits", montant: "310 €", reste: "38 €", statut: "Prête" },
+      ],
+      resume:
+        "Deux notes demandent un regard. Trois nuits de parking manquent sur celle de la famille Moreau, et l'acompte de la société Arvel n'est pas encore déduit.",
+      voir: "Voir les 2\u00a0notes",
+      valider: "Valider les départs",
+    },
+    enPlus: {
+      a: {
+        titre: "Chambres annulées reproposées",
+        texte: "Une chambre qui se libère est proposée aux clients qui attendaient ces dates. Le premier qui confirme la prend.",
+        colonnes: [
+          { nom: "Annulée", cartes: [{ nom: "Chambre 14, samedi", note: "17 h 52" }, { nom: "Chambre 6, vendredi", note: "18 h 10" }] },
+          { nom: "Proposée", cartes: [{ nom: "Chambre 9, dimanche", note: "3 clients" }] },
+          { nom: "Reprise", cartes: [{ nom: "Chambre 21, jeudi", note: "En direct" }, { nom: "Chambre 3, samedi", note: "En direct" }] },
+        ],
+      },
+      b: {
+        titre: "Demandes des clients",
+        texte: "Un client écrit la nuit, dans sa langue. La réponse vient de vos disponibilités et de vos règles.",
+        lignes: [
+          { titre: "Question en allemand", note: "Arrivée après minuit", quand: "23 h 40" },
+          { titre: "Réponse en allemand", note: "La marche à suivre", quand: "23 h 41" },
+          { titre: "Veilleur prévenu", note: "Chambre 8", quand: "23 h 41" },
+        ],
+      },
+      c: {
+        titre: "Extras sur la note",
+        texte: "Parking, petit-déjeuner, minibar : ce qui a été consommé est comparé à la note avant le départ.",
+        etapes: ["Un départ est prévu", "Ses extras sont vérifiés", "La note est complète"],
+      },
+      d: {
+        titre: "Commissions des plateformes",
+        texte: "Chaque facture de plateforme est rapprochée des séjours réels. Une commission de trop remonte avec son motif.",
+        lignes: [
+          { nom: "Séjour annulé", part: 100, note: "À contester", alerte: true },
+          { nom: "Séjour écourté", part: 70, note: "À contester", alerte: true },
+          { nom: "Client non venu", part: 45, note: "À vérifier" },
+          { nom: "38 autres séjours", part: 20, note: "Conformes" },
+        ],
+      },
+    },
+    journee: {
+      titre: "Une journée à l'hôtel",
+      texte: "Quatre moments, de la nuit passée aux factures.",
+      moments: [
+        {
+          heure: "7 h",
+          titre: "La réception ouvre",
+          texte: "Les demandes de la nuit ont leur réponse, et les notes des départs sont vérifiées.",
+        },
+        {
+          heure: "11 h",
+          titre: "Une annulation",
+          texte: "La chambre 14 se libère pour samedi. Trois clients attendaient cette date, et leur message est prêt.",
+        },
+        {
+          heure: "15 h",
+          titre: "Les arrivées",
+          texte: "Les heures d'arrivée et les demandes particulières sont connues. Le lit bébé de la chambre 22 est déjà noté.",
+        },
+        {
+          heure: "18 h",
+          titre: "Les factures",
+          texte: "Celles de la blanchisserie et des fournisseurs sont lues, rapprochées des commandes et prêtes à payer.",
+        },
+      ],
+    },
+    faq: {
+      titre: "Les questions d'un hôtelier.",
+      questions: [
+        {
+          q: "Faut-il changer de logiciel de réservation ?",
+          r: "Non. Omega s'installe aussi à côté de votre logiciel de réservation et de votre caisse, et vérifie ce qui se perd entre les deux.",
+        },
+        {
+          q: "Comment répond-il aux clients ?",
+          r: "À partir de vos disponibilités et des informations que votre équipe a validées. Ce qu'il ne sait pas part à la réception.",
+        },
+        {
+          q: "Comment contrôle-t-il les commissions ?",
+          r: "Il compare la facture de la plateforme aux séjours réels. Un écart arrive avec son motif et une contestation à relire.",
+        },
+        {
+          q: "Et pour le restaurant ou le spa ?",
+          r: "Ce qui est mis sur la chambre est rapproché de la note avant le départ. Vous voyez les ventes de chaque activité sur la même page.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "groupes",
+    choix: "Groupes de sociétés",
+    pour: "les groupes de sociétés",
+    h1: "Le logiciel de gestion des groupes de sociétés.",
+    chapo:
+      "Chaque société garde ses comptes, et la direction voit l'ensemble. Un client, un fournisseur ou un contrat n'a qu'une fiche dans tout le groupe, avec ce qu'il représente pour chaque société.",
+    seo: {
+      titre: "Logiciel de gestion pour groupe de sociétés",
+      court: false,
+      resume:
+        "Trésorerie de chaque société, clients communs, contrats à dénoncer, reportings : Omega est réglé pour les groupes de plusieurs sociétés.",
+    },
+    carte: "Les chiffres de chaque société, les clients communs, les contrats et les reportings.",
+    ecran: {
+      titre: "Le groupe, ce lundi.",
+      suite: "Les chiffres de chaque société sont arrivés. Omega signale les deux qui demandent un regard.",
+    },
+    tableau: {
+      titre: "Sociétés du groupe",
+      filtre: "Tous les pôles",
+      colonnes: ["Société", "Pôle", "Ventes", "Trésorerie", "Statut"],
+      lignes: [
+        { initiales: "NN", fond: VERT, nom: "Négoce Nord", piece: "Distribution", montant: "412 k€", reste: "186 k€", statut: "À jour" },
+        { initiales: "AV", fond: BLEU, nom: "Ateliers Vallon", piece: "Industrie", montant: "268 k€", reste: "94 k€", statut: "À jour" },
+        { initiales: "TV", fond: BRUN, nom: "Transports Vallon", piece: "Logistique", montant: "154 k€", reste: "41 k€", statut: "Reporting en retard", alerte: true, coche: true },
+        { initiales: "VI", fond: ROSE, nom: "Vallon Immobilier", piece: "Immobilier", montant: "73 k€", reste: "210 k€", statut: "À jour" },
+        { initiales: "NS", fond: GRIS, nom: "Négoce Sud", piece: "Distribution", montant: "385 k€", reste: "62 k€", statut: "Écart à expliquer", alerte: true, coche: true },
+        { initiales: "VS", fond: VERT, nom: "Vallon Services", piece: "Services", montant: "97 k€", reste: "38 k€", statut: "À jour" },
+        { initiales: "GV", fond: BLEU, nom: "Garage Vallon", piece: "Automobile", montant: "121 k€", reste: "55 k€", statut: "À jour" },
+        { initiales: "VE", fond: BRUN, nom: "Vallon Énergie", piece: "Énergie", montant: "88 k€", reste: "47 k€", statut: "À jour" },
+      ],
+      resume:
+        "Deux sociétés demandent un regard. Transports Vallon n'a pas rendu son reporting du mois, et les ventes de Négoce Sud ne correspondent pas à ses encaissements.",
+      voir: "Voir les 2\u00a0sociétés",
+      valider: "Envoyer la synthèse",
+    },
+    enPlus: {
+      a: {
+        titre: "Clients et fournisseurs communs",
+        texte: "Le même client porte trois noms dans trois sociétés. Omega propose une seule fiche, et une personne confirme.",
+        colonnes: [
+          { nom: "À réunir", cartes: [{ nom: "Hôtel du Port", note: "3 codes" }, { nom: "Mairie de Vallon", note: "2 codes" }] },
+          { nom: "À confirmer", cartes: [{ nom: "SCI Les Palmiers", note: "2 codes" }] },
+          { nom: "Réunis", cartes: [{ nom: "Cuisines Morel", note: "4 codes" }, { nom: "Garage Central", note: "2 codes" }] },
+        ],
+      },
+      b: {
+        titre: "Contrats à dénoncer",
+        texte: "Chaque contrat garde son préavis. La lettre est prête avant la date limite.",
+        lignes: [
+          { titre: "Entretien ascenseurs", note: "Préavis de 3 mois", quand: "12 janv." },
+          { titre: "Location de copieurs", note: "Préavis de 6 mois", quand: "31 janv." },
+          { titre: "Assurance de la flotte", note: "Préavis de 2 mois", quand: "28 févr." },
+        ],
+      },
+      c: {
+        titre: "Reportings de chaque société",
+        texte: "Les chiffres arrivent, ils sont contrôlés, puis ils rejoignent la synthèse du groupe.",
+        etapes: ["Une société clôt son mois", "Ses chiffres sont vérifiés", "La synthèse est à jour"],
+      },
+      d: {
+        titre: "Trésorerie du groupe",
+        texte: "Vous voyez la trésorerie de chaque société et celle du groupe, semaine par semaine.",
+        lignes: [
+          { nom: "Vallon Immobilier", part: 100, note: "210 k€" },
+          { nom: "Négoce Nord", part: 88, note: "186 k€" },
+          { nom: "Négoce Sud", part: 30, note: "62 k€", alerte: true },
+          { nom: "Transports Vallon", part: 20, note: "41 k€" },
+        ],
+      },
+    },
+    journee: {
+      titre: "Une journée au siège",
+      texte: "Quatre moments, du point du matin aux reportings.",
+      moments: [
+        {
+          heure: "8 h",
+          titre: "Le groupe sur une page",
+          texte: "Ventes, trésorerie et retards de chaque société sont à jour. Chaque chiffre s'ouvre sur la société d'où il vient.",
+        },
+        {
+          heure: "11 h",
+          titre: "Un client commun",
+          texte: "Il a des factures en retard dans trois sociétés. La direction voit le total et décide d'une seule relance.",
+        },
+        {
+          heure: "15 h",
+          titre: "Un contrat",
+          texte: "Sa date limite de dénonciation approche. Omega a compté le préavis et préparé la lettre.",
+        },
+        {
+          heure: "17 h",
+          titre: "Les reportings",
+          texte: "Il en manque un. Le rappel à la société concernée est prêt, et la synthèse indique ce qui manque.",
+        },
+      ],
+    },
+    faq: {
+      titre: "Les questions d'un groupe.",
+      questions: [
+        {
+          q: "Chaque société peut-elle garder son logiciel ?",
+          r: "Oui. Omega lit alors ses données sans rien y écrire. Une société peut aussi passer sur Omega, à son rythme.",
+        },
+        {
+          q: "Combien un client doit-il à tout le groupe ?",
+          r: "Ses comptes dans chaque société sont réunis sous une seule fiche, avec le total dû et le détail par société.",
+        },
+        {
+          q: "Qui réunit deux fiches ?",
+          r: "Une personne de chez vous. Omega propose le rapprochement, elle le confirme ou le refuse, et il reste réversible.",
+        },
+        {
+          q: "Par où commence-t-on ?",
+          r: "Par quelques sociétés et un premier besoin. Les autres rejoignent le groupe une fois que celui-ci fonctionne.",
         },
       ],
     },

@@ -9,7 +9,7 @@ export const metadata: Metadata = metaPage({
   titre: "Logiciel de gestion par métier : BTP, grossistes, architectes",
   court: true,
   description:
-    "Omega est réglé pour votre métier : BTP, commerce de gros et quincaillerie, architectes. Les mêmes modules de gestion, plus ce que votre métier demande.",
+    "BTP, commerce de gros, architectes, cabinets dentaires, loueurs de voitures, avocats, hôtels, groupes : les mêmes modules, plus ce que votre métier demande.",
 });
 
 export default function MetiersPage() {

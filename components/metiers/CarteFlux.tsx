@@ -3,18 +3,34 @@
    Blocs21st.tsx). Composant client : la liste défile toute seule. */
 import { useEffect, useState } from "react";
 import {
+  ArrowLeftRight,
+  BedDouble,
+  CalendarClock,
   CalendarDays,
+  CalendarX,
+  Camera,
+  Car,
   ClipboardCheck,
+  ClipboardList,
+  ConciergeBell,
   FileText,
+  FlaskConical,
+  FolderOpen,
+  Landmark,
+  ListOrdered,
+  MessagesSquare,
   Mic,
   Package,
+  Percent,
   Receipt,
   ShieldCheck,
   Store,
   Tags,
+  TriangleAlert,
   Truck,
   Users,
   HardHat,
+  Wrench,
 } from "lucide-react";
 import { Reduit } from "@/components/ui/Reduit";
 
@@ -31,6 +47,23 @@ const ICONES = {
   arrivage: Truck,
   tarifs: Tags,
   stock: Package,
+  creneau: CalendarX,
+  laboratoire: FlaskConical,
+  plan: ClipboardList,
+  controle: CalendarClock,
+  vehicule: Car,
+  photos: Camera,
+  amende: TriangleAlert,
+  entretien: Wrench,
+  pieces: FolderOpen,
+  chronologie: ListOrdered,
+  delais: CalendarClock,
+  chambre: BedDouble,
+  messages: MessagesSquare,
+  extras: ConciergeBell,
+  commission: Percent,
+  communs: ArrowLeftRight,
+  tresorerie: Landmark,
 };
 export type CleIcone = keyof typeof ICONES;
 

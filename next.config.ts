@@ -153,6 +153,12 @@ const nextConfig: NextConfig = {
       { source: "/secteurs/btp", destination: "/metiers/btp", permanent: true },
       { source: "/secteurs/architectes", destination: "/metiers/architectes", permanent: true },
       { source: "/secteurs/architectes-nivara", destination: "/metiers/architectes", permanent: true },
+      /* 26/12/2026 — ces cinq métiers ont leur page dans /metiers. */
+      { source: "/secteurs/dentaire", destination: "/metiers/cabinets-dentaires", permanent: true },
+      { source: "/secteurs/location-automobile", destination: "/metiers/location-de-voitures", permanent: true },
+      { source: "/secteurs/avocats", destination: "/metiers/avocats", permanent: true },
+      { source: "/secteurs/hotellerie", destination: "/metiers/hotels", permanent: true },
+      { source: "/secteurs/groupes", destination: "/metiers/groupes", permanent: true },
       { source: "/secteurs", destination: "/metiers", permanent: true },
       { source: "/secteurs/:page*", destination: "/metiers", permanent: true },
       { source: "/essai-blocs", destination: "/", permanent: false },
