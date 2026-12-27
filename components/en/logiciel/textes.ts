@@ -12,7 +12,7 @@
 
 export const LIENS = {
   audit: "/en/reserver-un-audit",
-  erx: "/en/erx",
+  erx: "#erx",
   studio: "/studio",
   agents: "/en/agents-ia",
   donnees: "/en/vos-donnees",

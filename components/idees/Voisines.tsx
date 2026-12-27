@@ -23,7 +23,7 @@ export type PageIdee = "erx" | "garder-ou-remplacer" | "studio";
 
 const PAGES: Record<PageIdee, { href: string; nom: string; raison: string; lien: string; icone: LucideIcon }> = {
   erx: {
-    href: "/erx",
+    href: "/offres#erx",
     nom: "Un ERP range. Un ERX exécute.",
     raison:
       "Votre logiciel de gestion réunit vos données. Les agents posés par-dessus font le travail qui restait à la main.",

@@ -6,6 +6,7 @@ import PageShell from "@/components/en/PageShell";
 import Cadre from "@/components/charte/Cadre";
 import SxBande from "@/components/accueil-sx/gen/SxBande";
 import Heros from "@/components/en/logiciel/Heros";
+import { Definition, Garanties, QuestionsErx, Situations } from "@/components/en/logiciel/Erx";
 import Question from "@/components/en/logiciel/Question";
 import Modules from "@/components/en/logiciel/Modules";
 import Pourquoi from "@/components/en/logiciel/Pourquoi";
@@ -26,11 +27,19 @@ import "@/app/offres/logiciel.css";
    filet, pastilles, titres en deux tons, bouton blanc, scènes arrondies
    (components/charte). Les cotes propres à la page sont dans logiciel.css.
 
+   27/12/2026 — Teo : « pourquoi on ferait pas une et même page ? ». La page
+   /erx, « ce qu'est un ERX », entre ici : quatre blocs, marqués (erx), dans
+   components/logiciel/Erx.tsx. /erx mène à #erx (next.config.ts).
+
      Heros      l'en-tête, puis trois vues du logiciel qui se relaient
+     Definition ce qu'est un ERX, et le tableau ERP / ERX (erx)
      Question   une question posée avec ses mots, la réponse dessous
      Modules    un module par case, sommaire collant (#catalogue = agents)
      SxBande    la trame en pointillés de l'accueil
      Pourquoi   dix outils qui se rangent autour d'une seule base
+     Situations huit situations types, poste par poste (erx)
+     Garanties  ce que vous réglez, ce qui est validé, où sont les données (erx)
+     QuestionsErx  trois questions repliées (erx)
      Parole     la peinture seule, et notre phrase
      Appel      la fin de page de la charte
 
@@ -40,9 +49,10 @@ import "@/app/offres/logiciel.css";
 
 export const metadata: Metadata = metaPage({
   chemin: "/en/offres",
-  titre: "The modules: sales, purchasing, stock, banking",
+  titre: "What is an ERX? Definition, modules, ERP vs ERX",
   description:
-    "Sales, purchasing, stock, banking, accounting and documents share the same data. AI agents follow up, enter and reply.",
+    "An ERX is business management software that does part of the work, where an ERP only records it. Sales, purchasing, stock, banking and accounting in one place.",
+  court: true,
 });
 
 export default function OffresPage() {
@@ -51,12 +61,16 @@ export default function OffresPage() {
       <Cadre>
         <div className="lg">
           <Heros />
+          <Definition />
           <Question />
           <Modules />
           <div className="lg-trame">
             <SxBande />
           </div>
           <Pourquoi />
+          <Situations />
+          <Garanties />
+          <QuestionsErx />
           <Parole />
           <Appel />
         </div>

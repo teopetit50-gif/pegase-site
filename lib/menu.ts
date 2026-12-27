@@ -117,6 +117,9 @@
      /sur-mesure ; /offres/sur-mesure reste en ligne, liée depuis /offres,
      l'accueil, le pied et la nouvelle page. Quatre entrées par colonne.
 
+   · 27/12 — « L'ERX » sort de la colonne « Le logiciel » : /erx a rejoint
+     /offres, que la vedette ouvre déjà (Teo : « une et même page »).
+
    · 27/12 — « Sur mesure » quitte la colonne « Le logiciel » : la page est
      remplacée par /studio (Teo), déjà au premier niveau.
 
@@ -176,12 +179,6 @@ export const MENU: Rubrique[] = [
       texte: "Tout se combine, dans le même ERX.",
     },
     entrees: [
-      {
-        href: "/erx",
-        label: "L'ERX",
-        texte: "Un logiciel de gestion, et des agents qui exécutent",
-        colonne: "Le logiciel",
-      },
       {
         href: "/gestion",
         label: "Gestion",

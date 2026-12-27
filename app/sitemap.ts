@@ -25,7 +25,7 @@ import { existeEnAnglais, versAnglais } from "@/lib/langues";
 const MODIFIEES: Record<string, string> = {
   "/": "2026-12-24",
   "/antilles": "2026-12-24",
-  "/erx": "2026-12-23",
+  "/offres": "2026-12-27",
   "/agents-ia": "2026-12-24",
   "/metiers": "2026-12-26",
   ...Object.fromEntries(METIERS.map((m) => [`/metiers/${m.slug}`, "2026-12-26"])),
@@ -42,10 +42,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "/offres", priorite: 0.9, frequence: "weekly" },
     /* 22/11 — la page du logiciel de gestion (l'ERP), ouverte ce jour. */
     { url: "/gestion", priorite: 0.9, frequence: "monthly" },
-    /* 12/12 — les pages d'idée : ce qu'est un ERX, les deux chemins (garder
-       son logiciel ou le remplacer). Des portes d'entrée, au même rang que
-       /gestion. Le sur-mesure, c'est /studio depuis le 27/12. */
-    { url: "/erx", priorite: 0.9, frequence: "monthly" },
+    /* 12/12 — la page d'idée des deux chemins (garder son logiciel ou le
+       remplacer), au même rang que /gestion. 27/12 : « ce qu'est un ERX » a
+       rejoint /offres, et le sur-mesure, c'est /studio. */
     { url: "/garder-ou-remplacer", priorite: 0.9, frequence: "monthly" },
     /* 20/12 — « Il analyse » : la page qui remplace l'entrée « Agents ». */
     { url: "/il-analyse", priorite: 0.9, frequence: "monthly" },

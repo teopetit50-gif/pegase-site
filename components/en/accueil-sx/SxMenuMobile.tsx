@@ -21,7 +21,6 @@ import { Button } from "@/components/ui/button";
    ══════════════════════════════════════════════════════════════════════ */
 
 const ENTREES: [string, string][] = [
-  ["ERX", "/en/erx"],
   ["Software", "/en/offres"],
   ["Studio", "/studio"],
   ["It analyzes", "/il-analyse"],
