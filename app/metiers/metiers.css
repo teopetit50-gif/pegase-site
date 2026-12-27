@@ -257,7 +257,3 @@
 @media (prefers-reduced-motion: no-preference) {
   .charte .m-page .m-sujet[data-ouvert] .m-sujet-panneau ul { animation: m-apercu 0.25s ease-out; }
 }
-@media (max-width: 480px) {
-  .charte .m-page .m-sujet button { padding-inline: 20px; }
-  .charte .m-page .m-sujet-panneau { padding-inline: 20px; }
-}

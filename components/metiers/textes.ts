@@ -207,7 +207,8 @@ export type Metier = {
     c: { titre: string; texte: string } & Regle;
     d: { titre: string; texte: string } & Barres;
   };
-  journee: { titre: string; texte: string; moments: { heure: string; titre: string; texte: string }[] };
+  /** `bref` : le même moment en une ligne, pour le téléphone (Teo, 27/12 : « trop de texte ») */
+  journee: { titre: string; texte: string; moments: { heure: string; titre: string; bref: string; texte: string }[] };
   /** les questions du métier ; « Qui décide de ce qui part ? » s'y ajoute (COMMUN.faq) */
   faq: { titre: string; questions: { q: string; r: string }[] };
 };
@@ -299,22 +300,22 @@ export const METIERS: Metier[] = [
       moments: [
         {
           heure: "7 h 30",
-          titre: "Au comptoir",
+          titre: "Au comptoir", bref: "Le devis se prépare aux tarifs du client.",
           texte: "Un artisan demande un devis pour son chantier. Le vendeur le prépare avec les tarifs de ce client et le stock réel du dépôt.",
         },
         {
           heure: "11 h",
-          titre: "Les arrivages",
+          titre: "Les arrivages", bref: "Le stock est à jour, les écarts sont signalés.",
           texte: "Le conteneur est arrivé. Les quantités reçues entrent en stock, et les écarts avec la commande sont signalés au fournisseur.",
         },
         {
           heure: "16 h",
-          titre: "Les impayés",
+          titre: "Les impayés", bref: "Chaque client en retard reçoit son relevé.",
           texte: "Omega relance les clients en retard, chacun avec son relevé, et prévient le dirigeant pour les gros montants.",
         },
         {
           heure: "17 h",
-          titre: "Les clients silencieux",
+          titre: "Les clients silencieux", bref: "Un message est prêt pour chacun.",
           texte: "Trois artisans réguliers n'ont rien commandé depuis deux mois. Omega les signale et prépare un message pour chacun.",
         },
       ],
@@ -421,22 +422,22 @@ export const METIERS: Metier[] = [
       moments: [
         {
           heure: "7 h",
-          titre: "Sur le chantier",
+          titre: "Sur le chantier", bref: "L'avancement se note sur le téléphone.",
           texte: "Le chef de chantier note l'avancement depuis son téléphone. Le dirigeant suit chaque chantier depuis son bureau.",
         },
         {
           heure: "12 h",
-          titre: "La situation de travaux",
+          titre: "La situation de travaux", bref: "Elle se calcule, retenue comprise.",
           texte: "Fin du mois : la situation se calcule sur l'avancement réel, retenue de garantie comprise.",
         },
         {
           heure: "17 h",
-          titre: "Les sous-traitants",
+          titre: "Les sous-traitants", bref: "Leurs factures sont rapprochées des travaux faits.",
           texte: "Les factures des sous-traitants arrivent. Omega les rapproche des travaux faits avant qu'on les paie.",
         },
         {
           heure: "18 h",
-          titre: "La marge du chantier",
+          titre: "La marge du chantier", bref: "Elle est à jour avant de rentrer.",
           texte: "Achats, heures et sous-traitance sont à jour. Le dirigeant voit la marge de chaque chantier avant de rentrer.",
         },
       ],
@@ -543,17 +544,17 @@ export const METIERS: Metier[] = [
       moments: [
         {
           heure: "9 h",
-          titre: "Sur le chantier",
+          titre: "Sur le chantier", bref: "Vous dictez, le compte rendu se prépare.",
           texte: "Vous dictez vos remarques en marchant. À votre retour, le compte rendu est prêt, réserves comprises.",
         },
         {
           heure: "14 h",
-          titre: "Au cabinet",
+          titre: "Au cabinet", bref: "Phase validée, facture d'honoraires prête.",
           texte: "Le client valide la phase « avant-projet définitif ». La facture d'honoraires est déjà prête.",
         },
         {
           heure: "17 h",
-          titre: "La banque",
+          titre: "La banque", bref: "Le paiement est rapproché de sa facture.",
           texte: "Le paiement d'un client arrive. Omega le rapproche de sa facture et relance ceux qui sont en retard.",
         },
       ],
@@ -659,22 +660,22 @@ export const METIERS: Metier[] = [
       moments: [
         {
           heure: "7 h 30",
-          titre: "Le point du matin",
+          titre: "Le point du matin", bref: "Créneaux libérés, plans sans rendez-vous, poses à vérifier.",
           texte: "Avant le premier patient, l'équipe voit les créneaux libérés, les plans signés sans rendez-vous et les poses à vérifier.",
         },
         {
           heure: "10 h",
-          titre: "Une annulation",
+          titre: "Une annulation", bref: "Omega propose trois patients pour ce créneau.",
           texte: "Un patient annule sa séance de l'après-midi. Omega propose trois patients à qui ce créneau convient, selon la durée du soin et le praticien.",
         },
         {
           heure: "14 h",
-          titre: "Le laboratoire",
+          titre: "Le laboratoire", bref: "Couronne en retard : l'assistante est prévenue.",
           texte: "Une couronne attendue pour jeudi n'est pas revenue. L'assistante est prévenue, et le message au laboratoire est prêt.",
         },
         {
           heure: "18 h",
-          titre: "Les restes à charge",
+          titre: "Les restes à charge", bref: "Les retards ont leur relance prête.",
           texte: "Les règlements du jour sont rapprochés des plans de traitement. Ceux qui sont en retard ont leur relance prête.",
         },
       ],
@@ -718,7 +719,7 @@ export const METIERS: Metier[] = [
     carte: "Les états des lieux, les retours à facturer, les amendes et l'entretien de la flotte.",
     ecran: {
       titre: "Lundi, avant l'ouverture.",
-      suite: "Les retours du week-end sont chiffrés. Omega signale les deux qui demandent un regard.",
+      suite: "Les retours du week\u2060-\u2060end sont chiffrés. Omega signale les deux qui demandent un regard.",
     },
     tableau: {
       titre: "Retours du week-end",
@@ -781,22 +782,22 @@ export const METIERS: Metier[] = [
       moments: [
         {
           heure: "7 h 30",
-          titre: "Avant l'ouverture",
+          titre: "Avant l'ouverture", bref: "Retours à facturer, véhicules à préparer, départs du jour.",
           texte: "L'agence voit les retours à facturer, les véhicules à préparer et les départs du jour.",
         },
         {
           heure: "9 h",
-          titre: "Un départ",
+          titre: "Un départ", bref: "Photos, puis signature sur le téléphone.",
           texte: "L'agent photographie le véhicule, angle par angle. Le client signe l'état des lieux sur le téléphone.",
         },
         {
           heure: "15 h",
-          titre: "Un retour",
+          titre: "Un retour", bref: "La rayure est chiffrée sur votre barème.",
           texte: "Une rayure n'était pas là au départ. Les deux photos sont côte à côte, et le montant suit votre barème.",
         },
         {
           heure: "17 h",
-          titre: "Les amendes",
+          titre: "Les amendes", bref: "Le contrat est retrouvé, la désignation est prête.",
           texte: "Un avis de contravention est arrivé. Omega retrouve le contrat et prépare la désignation du conducteur.",
         },
       ],
@@ -903,22 +904,22 @@ export const METIERS: Metier[] = [
       moments: [
         {
           heure: "7 h",
-          titre: "Avant l'audience",
+          titre: "Avant l'audience", bref: "Délais et pièces attendues, dossier par dossier.",
           texte: "Les délais de la semaine et les pièces attendues sont réunis, dossier par dossier.",
         },
         {
           heure: "11 h",
-          titre: "Les pièces du confrère",
+          titre: "Les pièces du confrère", bref: "Omega montre ce qu'elles confirment ou contredisent.",
           texte: "Elles viennent d'arriver. Omega les lit et montre ce qu'elles confirment ou contredisent dans votre dossier.",
         },
         {
           heure: "15 h",
-          titre: "Un nouveau client",
+          titre: "Un nouveau client", bref: "La réponse est prête, avec un rendez-vous proposé.",
           texte: "Il vous a écrit par mail. Une réponse est prête, avec une proposition de rendez-vous.",
         },
         {
           heure: "18 h",
-          titre: "Les honoraires",
+          titre: "Les honoraires", bref: "Les notes en retard ont leur relance prête.",
           texte: "Les notes en retard ont leur relance prête, et un forfait dépassé est signalé avant la facture.",
         },
       ],
@@ -1024,22 +1025,22 @@ export const METIERS: Metier[] = [
       moments: [
         {
           heure: "7 h",
-          titre: "La réception ouvre",
+          titre: "La réception ouvre", bref: "Les demandes de la nuit ont leur réponse.",
           texte: "Les demandes de la nuit ont leur réponse, et les notes des départs sont vérifiées.",
         },
         {
           heure: "11 h",
-          titre: "Une annulation",
+          titre: "Une annulation", bref: "Trois clients attendaient cette date.",
           texte: "La chambre 14 se libère pour samedi. Trois clients attendaient cette date, et leur message est prêt.",
         },
         {
           heure: "15 h",
-          titre: "Les arrivées",
+          titre: "Les arrivées", bref: "Heures et demandes particulières sont connues.",
           texte: "Les heures d'arrivée et les demandes particulières sont connues. Le lit bébé de la chambre 22 est déjà noté.",
         },
         {
           heure: "18 h",
-          titre: "Les factures",
+          titre: "Les factures", bref: "Elles sont lues et prêtes à payer.",
           texte: "Celles de la blanchisserie et des fournisseurs sont lues, rapprochées des commandes et prêtes à payer.",
         },
       ],
@@ -1145,22 +1146,22 @@ export const METIERS: Metier[] = [
       moments: [
         {
           heure: "8 h",
-          titre: "Le groupe sur une page",
+          titre: "Le groupe sur une page", bref: "Ventes, trésorerie et retards, société par société.",
           texte: "Ventes, trésorerie et retards de chaque société sont à jour. Chaque chiffre s'ouvre sur la société d'où il vient.",
         },
         {
           heure: "11 h",
-          titre: "Un client commun",
+          titre: "Un client commun", bref: "Un total pour trois sociétés, une seule relance.",
           texte: "Il a des factures en retard dans trois sociétés. La direction voit le total et décide d'une seule relance.",
         },
         {
           heure: "15 h",
-          titre: "Un contrat",
+          titre: "Un contrat", bref: "Le préavis est compté, la lettre est prête.",
           texte: "Sa date limite de dénonciation approche. Omega a compté le préavis et préparé la lettre.",
         },
         {
           heure: "17 h",
-          titre: "Les reportings",
+          titre: "Les reportings", bref: "Le rappel à la société en retard est prêt.",
           texte: "Il en manque un. Le rappel à la société concernée est prêt, et la synthèse indique ce qui manque.",
         },
       ],

@@ -77,6 +77,7 @@ export default function PageAntilles() {
           <Section>
             <EnTeteSection
               niveau={1}
+              className="suite-phrase"
               haut
               pastille={HEROS.pastille}
               titre={HEROS.titre}

@@ -31,7 +31,7 @@ export function GrilleModules({ cases }: { cases: { nom: string; texte: string; 
           </div>
           <div>
             <h3 className="text-sm font-semibold text-[#121212]">{nom}</h3>
-            <p className="mt-1.5 text-sm leading-relaxed text-pretty text-[#84877f]">{texte}</p>
+            <p className="m-long mt-1.5 text-sm leading-relaxed text-pretty text-[#84877f]">{texte}</p>
           </div>
         </div>
       ))}
@@ -45,7 +45,7 @@ export function FilJournee({
   moments,
 }: {
   jour: string;
-  moments: { heure: string; titre: string; texte: string; icone: Icone }[];
+  moments: { heure: string; titre: string; bref: string; texte: string; icone: Icone }[];
 }) {
   return (
     <div className="mx-auto w-full max-w-[720px] rounded-2xl border border-[#dcdcda] bg-white px-6 py-8 max-sm:rounded-none max-sm:border-0 min-[640px]:px-10">
@@ -55,7 +55,7 @@ export function FilJournee({
         </div>
         <ol className="relative flex flex-col gap-6">
           <span className="absolute top-3 bottom-3 left-[18px] w-px bg-[#dcdcda]" aria-hidden="true" />
-          {moments.map(({ heure, titre, texte, icone: Ic }) => (
+          {moments.map(({ heure, titre, bref, texte, icone: Ic }) => (
             <li key={heure} className="relative flex items-start gap-3">
               <span className="relative shrink-0">
                 <span className="relative flex size-9 items-center justify-center rounded-full border border-[#dcdcda] bg-[#ffffff] text-[#121212]">
@@ -63,7 +63,8 @@ export function FilJournee({
                 </span>
               </span>
               <p className="flex-1 pt-[7px] text-sm leading-relaxed text-[#84877f]">
-                <span className="font-medium text-[#121212]">{titre}.</span> {texte}
+                <span className="font-medium text-[#121212]">{titre}.</span> <span className="m-long">{texte}</span>
+                <span className="m-bref">{bref}</span>
               </p>
               <span className="shrink-0 pt-[9px] text-xs text-[#84877f] tabular-nums">{heure}</span>
             </li>

@@ -8,7 +8,8 @@
    1024 px, les sujets sont à gauche et leurs fonctions à droite : les
    panneaux occupent la même case, la section garde la hauteur du plus long
    et rien ne bouge quand on change de sujet. En dessous, chaque sujet
-   s'ouvre sous son titre, comme les questions.
+   s'ouvre sous son titre, comme les questions ; aucun n'est ouvert à
+   l'arrivée (Teo, 27/12 : « beaucoup trop de texte » au téléphone).
 
    Tout le texte est dans le HTML servi. Les fonctions arrivent en
    propriétés : importer fonctions.ts ici enverrait les six métiers au
@@ -16,13 +17,17 @@
    ══════════════════════════════════════════════════════════════════════ */
 import { useId, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { ChevronDown } from "lucide-react";
+import { useLargeur } from "@/lib/useLargeur";
 import type { Sujet } from "./fonctions";
 
 const LARGE = "(min-width: 1024px)";
 
 export default function Fonctions({ sujets }: { sujets: Sujet[] }) {
   const base = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-  const [ouvert, setOuvert] = useState<number | null>(0);
+  const large = useLargeur(LARGE);
+  const [choisi, setOuvert] = useState<number | null>(null);
+  /* à droite il y a toujours un sujet ; au téléphone, tout arrive replié */
+  const ouvert = choisi ?? (large ? 0 : null);
   /* le bouton touché et sa place à l'écran, avant que le sujet du dessus se ferme */
   const repere = useRef<{ bouton: HTMLElement; haut: number } | null>(null);
 
@@ -35,8 +40,6 @@ export default function Fonctions({ sujets }: { sujets: Sujet[] }) {
   }, [ouvert]);
 
   function choisir(i: number, bouton: HTMLElement) {
-    const large = window.matchMedia(LARGE).matches;
-    /* à droite il y a toujours un sujet : le re-cliquer ne le ferme pas */
     if (large && i === ouvert) return;
     if (!large) repere.current = { bouton, haut: bouton.getBoundingClientRect().top };
     setOuvert(i === ouvert ? null : i);

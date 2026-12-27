@@ -55,6 +55,7 @@ export default function PageAgentsIa() {
           <Section>
             <EnTeteSection
               niveau={1}
+              className="suite-phrase"
               haut
               pastille={HEROS.pastille}
               titre={HEROS.titre}

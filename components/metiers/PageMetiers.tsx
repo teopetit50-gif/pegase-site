@@ -44,6 +44,20 @@ const TEXTES_CHAMP = {
   appel: { href: RESERVER, texte: COMMUN.bouton },
 };
 
+/* Au téléphone, un texte ne garde que sa première phrase (Teo, 27/12 : « il y a
+   peut-être beaucoup trop de texte sur la partie téléphone des nouvelles
+   pages ») ; `.m-long` se cache sous 768 px (app/telephone.css). */
+function Phrase({ texte }: { texte: string }) {
+  const [, debut, reste] = texte.match(/^(.+?[.!?])\s+(.+)$/) ?? [null, texte, null];
+  return (
+    <>
+      {debut}
+      {reste ? <span className="m-long"> {reste}</span> : null}
+    </>
+  );
+}
+const Long = ({ children }: { children: string }) => <span className="m-long">{children}</span>;
+
 /* ── 1 · Le titre de page ; sur la page d'un métier, le choix des autres ── */
 function Titre({ metier }: { metier?: Metier }) {
   return (
@@ -53,8 +67,8 @@ function Titre({ metier }: { metier?: Metier }) {
         haut
         pastille={metier?.choix ?? COMMUN.pastille}
         titre={metier?.h1 ?? COMMUN.titre}
-        suite={metier ? undefined : COMMUN.suite}
-        chapo={metier?.chapo ?? COMMUN.texte}
+        suite={metier ? undefined : <Long>{COMMUN.suite}</Long>}
+        chapo={metier ? <Phrase texte={metier.chapo} /> : COMMUN.texte}
         actions={
           <Bouton href={RESERVER} icone="calendrier">
             {COMMUN.bouton}
@@ -103,7 +117,7 @@ function Liste() {
 function Ecran({ metier }: { metier: Metier }) {
   return (
     <Section id="ecran">
-      <EnTeteSection titre={metier.ecran.titre} suite={metier.ecran.suite} />
+      <EnTeteSection titre={metier.ecran.titre} suite={<Phrase texte={metier.ecran.suite} />} />
       <Reduit ecran={1296} marges={0} tablette>
       <Scene trame className="m-scene-ecran">
         {/* le panneau de l'accueil vit sous .sx .platform-section */}
@@ -144,7 +158,7 @@ function EnPlus({ metier }: { metier: Metier }) {
       <EnTeteSection
         pastille={`En plus pour ${metier.pour}`}
         titre="Ce qu'Omega ajoute pour votre métier."
-        suite="En plus des modules que reçoit toute entreprise."
+        suite={<Long>En plus des modules que reçoit toute entreprise.</Long>}
       />
       <div className="grid grid-cols-1 gap-4 min-[768px]:grid-cols-2">
         {cartes.map((k, i) => (
@@ -180,7 +194,7 @@ function Socle() {
   const s = COMMUN.socle;
   return (
     <Section id="modules">
-      <EnTeteSection pastille={s.sourcil} titre={s.titre} suite={s.suite} />
+      <EnTeteSection pastille={s.sourcil} titre={s.titre} suite={<Long>{s.suite}</Long>} />
       <GrilleModules cases={s.cases.map((k, i) => ({ nom: k.nom, texte: k.texte, icone: ICONES_SOCLE[i] }))} />
     </Section>
   );
@@ -192,14 +206,14 @@ function SocleCourt() {
   const { cases } = COMMUN.socle;
   return (
     <Section>
-      <EnTeteSection pastille={c.sourcil} titre={c.titre} suite={c.suite} />
+      <EnTeteSection pastille={c.sourcil} titre={c.titre} suite={<Long>{c.suite}</Long>} />
       <div className="ch-contenu">
         <ul className="m-modules" style={{ "--rangs-2": Math.ceil(cases.length / 2), "--rangs-4": Math.ceil(cases.length / 4) } as CSSProperties}>
           {cases.map((k) => (
             <li key={k.nom}>{k.nom}</li>
           ))}
         </ul>
-        <Link href="/metiers#modules" className="ch-lien m-modules-lien">
+        <Link href="/metiers#modules" className="ch-lien m-modules-lien m-long">
           {c.lien}
         </Link>
       </div>
@@ -224,7 +238,7 @@ function Journee({ metier }: { metier: Metier }) {
   const ic = ICONES_JOURNEE[metier.slug as keyof typeof ICONES_JOURNEE] ?? ICONES_JOURNEE.architectes;
   return (
     <Section>
-      <EnTeteSection pastille={COMMUN.journee.sourcil} titre={`${j.titre}.`} suite={j.texte} />
+      <EnTeteSection pastille={COMMUN.journee.sourcil} titre={`${j.titre}.`} suite={<Long>{j.texte}</Long>} />
       <FilJournee
         jour={COMMUN.journee.jour}
         moments={j.moments.map((m, i) => ({ ...m, icone: ic[i] }))}
@@ -288,7 +302,7 @@ export default function PageMetiers({ metier }: { metier?: Metier }) {
               <EnPlus metier={metier} />
               <ToutesLesFonctions metier={metier} />
               <Journee metier={metier} />
-              <Faq pastille="Questions fréquentes" titre={metier.faq.titre} questions={[...metier.faq.questions, decide]} />
+              <Faq pastille="Questions fréquentes" titre={metier.faq.titre} questions={[...metier.faq.questions, decide]} repliee />
               <SocleCourt />
             </>
           ) : (
@@ -296,7 +310,7 @@ export default function PageMetiers({ metier }: { metier?: Metier }) {
               <Liste />
               <Socle />
               <Demarrer />
-              <Faq pastille="Questions fréquentes" titre={COMMUN.faq.titre} questions={COMMUN.faq.questions} />
+              <Faq pastille="Questions fréquentes" titre={COMMUN.faq.titre} questions={COMMUN.faq.questions} repliee />
             </>
           )}
           <AppelFinal />

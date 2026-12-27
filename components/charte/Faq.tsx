@@ -2,6 +2,7 @@
 
 import { useId, useState, type ReactNode } from "react";
 import Pastille from "./Pastille";
+import { useLargeur } from "@/lib/useLargeur";
 
 /* La FAQ de l'accueil : l'intro à gauche (collante), les questions à
    droite ; une seule réponse ouverte à la fois, re-cliquer referme. */
@@ -15,6 +16,7 @@ export default function Faq({
   action,
   questions,
   id = "faq",
+  repliee = false,
 }: {
   pastille?: ReactNode;
   titre: ReactNode;
@@ -23,9 +25,13 @@ export default function Faq({
   action?: ReactNode;
   questions: QuestionFaq[];
   id?: string;
+  /** au téléphone, aucune réponse n'est ouverte à l'arrivée */
+  repliee?: boolean;
 }) {
   const base = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-  const [ouverte, setOuverte] = useState<number | null>(0);
+  const telephone = useLargeur("(max-width: 767px)");
+  const [choisie, setOuverte] = useState<number | null | undefined>(undefined);
+  const ouverte = choisie === undefined ? (repliee && telephone ? null : 0) : choisie;
   return (
     <section className="ch-section" id={id}>
       <div className="ch-faq" data-gutter-guide="bottom">
