@@ -162,7 +162,7 @@ export default function HeroDefile({
           {/* depuis la galerie, « Commencer » mène DIRECTEMENT à l'offre
               site (/tarifs/site), pas à l'aiguillage à trois cartes */}
           <Link
-            href="/tarifs/site"
+            href="/en/tarifs/site"
             className="m-btn hd-btn inline-flex items-center gap-2.5 py-3 pl-6 pr-2.5 text-[15px]"
           >
              Get started <span className="hd-chevron flex h-7 w-7 items-center justify-center rounded-full">

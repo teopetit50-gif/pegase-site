@@ -42,5 +42,23 @@
   "0 h": "12 am",
   "4 h": "4 am",
   "6 h": "6 am"
+ },
+ "app/tarifs/site/page.tsx": {
+  "Un des": "One of the",
+  "Et": "And",
+  "La suite": "What comes next",
+  "et": "and"
+ },
+ "components/tarifs/site/EtapesDefilantes.tsx": {
+  "Les": "All",
+  "Adresses": "Addresses",
+  "Visuels": "Images",
+  "réécrit": "rewritten",
+  "En ligne": "Online",
+  "Le modèle": "The template",
+  "Activité": "Business"
+ },
+ "components/tarifs/site/GrilleSite.tsx": {
+  "Choisir": "Choose"
  }
 }

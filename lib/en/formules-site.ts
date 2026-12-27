@@ -116,5 +116,5 @@ export function pluriel(n: number, un: string, plusieurs: string): string {
 export function phraseFormuleSite(f: FormuleSite): string {
   /* 07/12/2026 : plus aucun prix public (Teo) — la phrase ne porte plus
      le montant ; il s'écrit dans la proposition, après l'audit. */
-  return `Website plan chosen: ${f.nom}, ${pluriel(f.pages, "page", "pages")}, ${pluriel(f.allersRetours, "aller-retour", "allers-retours")}.`;
+  return `Website plan chosen: ${f.nom}, ${pluriel(f.pages, "page", "pages")}, ${pluriel(f.allersRetours, "revision round", "revision rounds")}.`;
 }

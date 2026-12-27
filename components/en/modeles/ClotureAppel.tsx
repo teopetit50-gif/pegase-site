@@ -115,7 +115,7 @@ export default function ClotureAppel() {
               de suivre le texte au centre — avec `pl-6 pr-2.5`, un centrage
               aurait décalé le groupe de 7 px vers la droite. */}
           <Link
-            href="/tarifs/site"
+            href="/en/tarifs/site"
             className="ca-btn ca-btn--principal m-btn-clair w-full justify-between py-3 pl-6 pr-2.5 sm:w-auto"
           >
              Get started <span className="m-chevron flex h-7 w-7 shrink-0 items-center justify-center rounded-full">
@@ -138,7 +138,7 @@ export default function ClotureAppel() {
               Contour léger du second bouton du hero (« Voir les N modèles »),
               pour que les deux contours ne pèsent pas le même poids. */}
           <Link
-            href="/tarifs/site"
+            href="/en/tarifs/site"
             className="ca-btn w-full justify-center border border-white/25 px-6 py-3 text-white/90 transition-colors hover:border-white/45 hover:text-white sm:w-auto"
           >
              See the three plans </Link>

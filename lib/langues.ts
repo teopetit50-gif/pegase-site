@@ -18,6 +18,7 @@ const ROUTES_EN = [
   "/metiers",
   "/gestion",
   "/tarifs",
+  "/tarifs/site",
   "/integrations",
   "/modeles",
   "/blog",

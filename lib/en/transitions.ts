@@ -44,7 +44,7 @@ export const memoire = { route: null as string | null };
 export const PORTES: Record<string, "tarifs" | "audit" | "modeles"> = {
   "/en/tarifs": "tarifs",
   "/en/reserver-un-audit": "audit",
-  "/tarifs/site": "modeles",
+  "/en/tarifs/site": "modeles",
 };
 
 export type Temps = [delai: number, duree: number, y: number];

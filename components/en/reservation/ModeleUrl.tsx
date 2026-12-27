@@ -172,7 +172,7 @@ export function SiteRetenu() {
       <p className="r-note">
          Website plan chosen:{" "}
         <strong className="font-medium text-[#050505]">{f.nom}</strong>  — it goes with your request, and can be changed until you order.{" "}
-        <Link href="/tarifs/site#offre" className="underline underline-offset-4 hover:text-[#050505]">
+        <Link href="/en/tarifs/site#offre" className="underline underline-offset-4 hover:text-[#050505]">
            Change plan </Link>
       </p>
     </section>

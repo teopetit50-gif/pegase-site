@@ -594,7 +594,7 @@ export const FAQ: QuestionFaq[] = [
     theme: "Scope",
     liens: [
       { label: "See the templates", href: "/en/modeles" },
-      { label: "Website plans", href: "/tarifs/site" },
+      { label: "Website plans", href: "/en/tarifs/site" },
     ],
     r: [
       /* Le compte n'est plus écrit à la main : il vient de MODELES.length
