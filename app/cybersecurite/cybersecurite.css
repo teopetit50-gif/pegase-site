@@ -460,11 +460,43 @@
 /* ─── téléphone ─────────────────────────────────────────────────────── */
 @media (max-width: 760px) {
 
-  .charte .cy-connexion { grid-template-columns: minmax(0, 1fr); row-gap: 36px; padding: 32px 20px 40px; }
-  .charte .cy-connexion li { padding-right: 0; }
-  .charte .cy-connexion-vue { height: auto; }
+  /* 27/12/2026 — Teo : « trouve une autre manière d'afficher ça, en un peu
+     moins zoomé, et là c'est mal positionné ». Les quatre vignettes
+     s'empilaient à leur taille d'ordinateur, collées à gauche. Ici, un seul
+     fil descend le long des quatre étapes : le texte à gauche, la vignette
+     en petit à droite, le tout sur un écran. */
+  .charte .cy-connexion { grid-template-columns: minmax(0, 1fr); row-gap: 0; padding: 28px 20px 32px; }
+  .charte .cy-connexion li {
+    display: grid;
+    grid-template-columns: 11px minmax(0, 1fr) min(132px, 36vw);
+    grid-template-rows: auto 1fr;
+    column-gap: 14px;
+    padding: 0 0 28px;
+  }
+  .charte .cy-connexion li:last-child { padding-bottom: 0; }
+  .charte .cy-connexion li > h3 { grid-area: 1 / 2; font-size: 17px !important; }
+  .charte .cy-connexion li > h3 + p { grid-area: 2 / 2; max-width: none; margin-top: 4px; font-size: 14px !important; }
+  .charte .cy-connexion-vue { grid-area: 1 / 3 / span 2; align-items: center; height: auto; }
+  /* le fil : du point de l'étape au point de la suivante */
   .charte .cy-connexion-point,
-  .charte .cy-connexion li:nth-child(2) .cy-connexion-point { margin: 22px 0 20px; background: linear-gradient(90deg, #bfc1b9, #bfc1b900); }
+  .charte .cy-connexion li:nth-child(2) .cy-connexion-point {
+    grid-area: 1 / 1 / span 2;
+    width: 1px;
+    height: auto;
+    margin: 5px 0 -33px 5px;
+    background: #d5d6d0;
+  }
+  .charte .cy-connexion-point::before { top: 0; left: -5px; box-shadow: 0 0 0 4px var(--ch-fond); }
+  .charte .cy-connexion li:last-child .cy-connexion-point { margin-bottom: 0; background: none; }
+  .charte .cy-connexion .cy-mini { width: 100%; padding: 9px 11px; border-radius: 10px; font-size: 12px; }
+  .charte .cy-connexion .cy-mini small { margin-bottom: 5px; font-size: 11px; line-height: 1.3; }
+  .charte .cy-connexion .cy-champ { padding: 4px 7px; border-radius: 6px; letter-spacing: 0.06em; }
+  .charte .cy-connexion .cy-code { gap: 3px; }
+  .charte .cy-connexion .cy-code i { height: 20px; border-radius: 5px; font-size: 11px; }
+  .charte .cy-connexion .cy-code i.is-actif { box-shadow: 0 0 0 1px var(--cy-bleu), 0 0 0 3px var(--cy-bleu-voile); }
+  .charte .cy-connexion .cy-mini--liste { padding-block: 5px; }
+  .charte .cy-connexion .cy-mini--liste li { display: flex; padding: 4px 0; }
+  .charte .cy-connexion .cy-mini--liste svg { flex: none; width: 12px; height: 12px; }
   .charte .cy-couches-texte ul { grid-template-columns: minmax(0, 1fr); }
   .charte .cy-couches-texte li:nth-child(odd) { border-right: 0; }
   .charte .cy-couches-texte button { padding: 20px; }

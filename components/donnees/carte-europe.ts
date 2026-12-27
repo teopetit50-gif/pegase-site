@@ -13,10 +13,9 @@ export const CADRE = { largeur: 153, hauteur: 67 };
 
 export const PARIS: [number, number] = [92.5, 25.98];
 
-/** Les départs des arcs (pas de Lille : l'étiquette de Paris est là) : Strasbourg, Lyon, Marseille, Toulouse, Bordeaux, Nantes, Brest. */
+/** Les départs des arcs (pas de Lille : l'étiquette de Paris est là ; pas de Lyon : son trait doublait celui de Marseille, Teo, 27/12) : Strasbourg, Marseille, Toulouse, Bordeaux, Nantes, Brest. */
 export const DEPARTS: [number, number][] = [
   [111, 26.85],
-  [101, 40.7],
   [104, 52.83],
   [90, 51.1],
   [83, 45.9],

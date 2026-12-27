@@ -283,7 +283,6 @@ export const SURVOL = {
 export const CARROUSEL = {
   titre: "What changes, role by role",
   etiquette: "Typical situation",
-  lien: "Talk to us",
   /* chaque carte : la situation, telle qu'elle se dit en rendez-vous ;
      qui la vit (un rôle, jamais une personne ni une société) ; et, en
      gris, ce que l'ERX lui apporte */

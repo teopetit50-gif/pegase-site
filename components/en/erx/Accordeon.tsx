@@ -60,7 +60,8 @@ export default function Accordeon({ sansTitre = false }: { sansTitre?: boolean }
         <div>
           <h3>{e.titre}</h3>
           <p>{e.texte}</p>
-          <Link href={e.lien.href}>{e.lien.texte} ↗</Link>
+          {/* → et non ↗ : iOS dessine ↗ en emoji bleu */}
+          <Link href={e.lien.href}>{e.lien.texte} →</Link>
         </div>
       </div>
     </section>

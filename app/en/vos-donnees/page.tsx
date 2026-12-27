@@ -91,7 +91,7 @@ export default function VosDonnees() {
               colonnes={{ nom: RECOIT.colonnes.qui, valeur: RECOIT.colonnes.recoit, conclusion: RECOIT.colonnes.limite }}
               groupes={RECOIT.groupes.map((g) => ({
                 nom: g.nom,
-                lignes: g.lignes.map((l) => ({ nom: l.nom, role: l.role, valeur: l.recoit, conclusion: l.limite })),
+                lignes: g.lignes.map((l) => ({ nom: l.nom, role: l.role, valeur: l.recoit, conclusion: l.limite, bref: l.bref })),
               }))}
             />
             <div className="dn-note">

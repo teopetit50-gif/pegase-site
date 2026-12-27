@@ -4,8 +4,7 @@
    changer la page française ou outils/en/fr-en.json, puis relancer. */
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { AUDIT, CARROUSEL } from "@/components/en/erx/textes";
+import { CARROUSEL } from "@/components/en/erx/textes";
 
 const deux = (n: number) => String(n).padStart(2, "0");
 
@@ -14,7 +13,8 @@ const deux = (n: number) => String(n).padStart(2, "0");
    factices signés « Example person » sous une étiquette « Editable demo
    testimonial » ; ici des SITUATIONS TYPES, sans personne ni société
    (règles maison : aucune preuve sociale inventée). Leur vignette de
-   « logo » (une image abstraite de 120 × 45) porte le signe d'Omega. */
+   « logo » (une image abstraite de 120 × 45) porte le signe d'Omega.
+   27/12/2026 — le lien « En parler ↗ » est retiré des cartes (Teo). */
 export default function Carrousel({ sansTitre = false }: { sansTitre?: boolean }) {
   const [n, setN] = useState(0);
   const cartes = CARROUSEL.cartes;
@@ -39,7 +39,6 @@ export default function Carrousel({ sansTitre = false }: { sansTitre?: boolean }
           <br />
           <span>{c.liste}</span>
         </p>
-        <Link href={AUDIT}>{CARROUSEL.lien} ↗</Link>
       </article>
       <div className="grp-carrousel-nav">
         <button

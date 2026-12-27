@@ -86,7 +86,8 @@ export const TRAJET = {
   ],
 };
 
-export type LigneRecoit = { nom: string; role: string; recoit: string; limite: string };
+/* `bref` : la limite en deux ou trois mots, pour la liste du téléphone */
+export type LigneRecoit = { nom: string; role: string; recoit: string; limite: string; bref?: string };
 
 export const RECOIT = {
   pastille: "02 — The recipients",
@@ -103,18 +104,21 @@ export const RECOIT = {
           role: "Hosting",
           recoit: "Your customer records, your invoices, the action log",
           limite: "In Paris, encrypted at rest",
+          bref: "In Paris, encrypted",
         },
         {
           nom: "Automations",
           role: "The agents' work",
           recoit: "The login details for your tools",
           limite: "No content archive",
+          bref: "No archive",
         },
         {
           nom: "The AI model",
           role: "Reading and drafting",
           recoit: "The text to process",
           limite: "No training, deleted within 30 days at most",
+          bref: "No training",
         },
         {
           nom: "This website's host",
@@ -132,6 +136,7 @@ export const RECOIT = {
           role: "Your emails",
           recoit: "Your emails and attachments",
           limite: "Nothing changes: it had them before Omega",
+          bref: "Nothing changes",
         },
         {
           nom: "Your WhatsApp",

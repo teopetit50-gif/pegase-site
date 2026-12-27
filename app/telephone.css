@@ -330,7 +330,7 @@
   .p-mesure .relative.overflow-hidden:has(> svg > path) .pb-72 { padding-bottom: 170px !important; }
 
   /* /vos-donnees : les listes s'alignent sur la marge du texte (20 → 24) */
-  .charte :is(.dn-etapes li, .c7 tbody tr:not(.c7-groupe), .c7 .c7-groupe th, .dn-note) { padding-inline: 24px !important; }
+  .charte :is(.dn-etapes li, .dn-note) { padding-inline: 24px !important; }
 
   /* /metiers : les dix-neuf modules sur deux colonnes, une icône et un nom */
   .m-page .ch-bloc > :is(.grid, .mx-auto.max-w-\[720px\], .relative) { padding-inline: 24px !important; }
@@ -574,7 +574,6 @@
   .charte .dn .dn-scene-trajet.ch-scene,
   .charte .ia-scene-large.ia-scene-large { min-height: 0; padding: 24px 12px; }
   .cy-couches-dessin { padding: 28px 24px !important; }
-  .cy-connexion .cy-mini { width: 210px; }
   .charte .bf-case--large .bf-demo { min-height: 362px; }
   .charte .ia-cadre .ia-carte-question { font-size: 30px; }
   .charte .ia-signaux .ia-signal-vue { flex: none; height: 275px; }
