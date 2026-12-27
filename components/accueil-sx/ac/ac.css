@@ -457,6 +457,12 @@
   .sx .ac-ia { gap: 24px; }
 }
 
+@media (min-width: 1024px) and (max-width: 1099px) {
+  .sx .ac-suites .ac-barre { gap: 6px; padding-inline: 13px; }
+  .sx .ac-suites .ac-barre strong { font-size: 13.5px; }
+  .sx .ac-suites .ac-barre span { font-size: 12px; }
+}
+
 /* ─── tablette et téléphone : une colonne, l'écran d'abord ────────────── */
 @media (max-width: 1023px) {
   .sx .ac-analyse-rang { grid-template-columns: minmax(0,1fr); }
