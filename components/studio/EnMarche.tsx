@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { monte } from "./moteur";
 
-/* Donne vie aux sections de /kratos (Sections.tsx), déjà écrites dans la page
+/* Donne vie aux sections de /studio (Sections.tsx), déjà écrites dans la page
    servie. Le moteur travaille sur le DOM, hors de React : ces sections ne
    sont jamais rendues une seconde fois. Il se démonte proprement quand on
    change de page. */

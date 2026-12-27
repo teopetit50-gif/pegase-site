@@ -33,7 +33,7 @@ const MODIFIEES: Record<string, string> = {
   "/metiers/btp": "2026-12-23",
   "/metiers/architectes": "2026-12-23",
   "/cybersecurite": "2026-12-22",
-  "/kratos": "2026-12-26",
+  "/studio": "2026-12-26",
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -51,8 +51,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     /* 20/12 — « Il analyse » : la page qui remplace l'entrée « Agents ». */
     { url: "/il-analyse", priorite: 0.9, frequence: "monthly" },
     { url: "/formation", priorite: 0.8, frequence: "monthly" },
-    /* 26/12/2026 — Kratos, l'IA qui construit ce qui manque ; en français seulement. */
-    { url: "/kratos", priorite: 0.9, frequence: "monthly" },
+    /* 26/12/2026 — Omega Studio, l'IA qui construit ce qui manque ; en français seulement. */
+    { url: "/studio", priorite: 0.9, frequence: "monthly" },
     /* 23/12/2026 — /offres/sur-mesure renvoie vers /sur-mesure
        (next.config.ts) : elle sort du plan. Entrent la page qui explique les
        agents, et les pages Métiers, absentes depuis leur ouverture. */

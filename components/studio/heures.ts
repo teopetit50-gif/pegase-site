@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════════════
-   /kratos — quand notre réponse arrive (26/12/2026)
+   /studio — quand notre réponse arrive (26/12/2026)
 
    Teo : « nous, on le répondrait sous une heure ». La page le promet, et le
    message affiché après l'envoi donne l'heure exacte. Il ne doit jamais

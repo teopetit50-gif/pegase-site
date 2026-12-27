@@ -52,9 +52,9 @@ const SUJETS: Record<string, string> = {
   site: "Mon site",
   autre: "Autre chose",
   feedback: "Feedback de l'espace client",
-  /* 26/12/2026 — la page /kratos : le visiteur y décrit ce qui lui manque et
-     demande un devis (components/kratos/moteur.ts). */
-  kratos: "Demande de devis Kratos",
+  /* 26/12/2026 — la page /studio : le visiteur y décrit ce qui lui manque et
+     demande un devis (components/studio/moteur.ts). */
+  studio: "Demande de devis Omega Studio",
 };
 
 function texte(v: unknown, max: number): string {
@@ -168,12 +168,12 @@ export async function POST(req: Request) {
   const provenance =
     sujetCle === "feedback"
       ? "le panneau Feedback de l'espace client, omegaai.fr/espace2"
-      : sujetCle === "kratos"
-        ? "la page Kratos, omegaai.fr/kratos"
+      : sujetCle === "studio"
+        ? "la page Omega Studio, omegaai.fr/studio"
         : "le formulaire du service client, omegaai.fr/contact";
   /* une demande de devis se reconnaît d'un coup d'œil dans la boîte : la page
      promet une réponse sous une heure */
-  const objet = sujetCle === "kratos" ? `${sujet} — ${qui}` : `Service client — ${sujet} — ${qui}`;
+  const objet = sujetCle === "studio" ? `${sujet} — ${qui}` : `Service client — ${sujet} — ${qui}`;
   const lignes = [
     `De : ${qui}`,
     `E-mail : ${email}`,

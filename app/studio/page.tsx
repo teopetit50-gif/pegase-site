@@ -7,15 +7,15 @@ import EnTeteSection from "@/components/charte/EnTeteSection";
 import Appel from "@/components/charte/Appel";
 import Bouton from "@/components/charte/Bouton";
 import Faq from "@/components/charte/Faq";
-import EnMarche from "@/components/kratos/EnMarche";
-import { Calcul, Controle, Essai, LogoKratos, Pile, Regle, Roue, Scene, Sources } from "@/components/kratos/Sections";
-import { APPEL, CHEMIN, ESSAI, HEROS, META, PARCOURS, QUESTIONS, RESERVER, TEMPS, TOUS, VERIFICATION } from "@/components/kratos/textes";
-import "./kratos.css";
+import EnMarche from "@/components/studio/EnMarche";
+import { Calcul, Controle, Essai, LogoStudio, Pile, Regle, Roue, Scene, Sources } from "@/components/studio/Sections";
+import { APPEL, CHEMIN, ESSAI, HEROS, META, PARCOURS, QUESTIONS, RESERVER, TEMPS, TOUS, VERIFICATION } from "@/components/studio/textes";
+import "./studio.css";
 
 /* ══════════════════════════════════════════════════════════════════════
-   /kratos — « Dites ce qui vous manque. Kratos le construit. » (26/12/2026)
+   /studio — « Dites ce qui vous manque. Omega Studio le construit. » (26/12/2026)
 
-   Teo : « on va faire une page pour Kratos, tout de A à Z », puis « moi, je
+   Teo : « on va faire une page, tout de A à Z », puis « moi, je
    veux que ça finisse dans le sens où le mec voit le truc, voilà à quoi ça
    ressemblerait dans le dashboard ». Le haut de page est donc une vraie
    conversation, pour huit métiers, qui finit sur l'écran du client et sur ce
@@ -25,7 +25,7 @@ import "./kratos.css";
    l'essai sur trois mois (03), la vérification (04), tous les métiers (05),
    les questions.
 
-   Textes : components/kratos/textes.ts. Métiers et écrans : metiers.ts.
+   Textes : components/studio/textes.ts. Métiers et écrans : metiers.ts.
    Sections : Sections.tsx, mises en marche par moteur.ts.
    Page en français seulement, comme /il-analyse et /metiers.
    ══════════════════════════════════════════════════════════════════════ */
@@ -38,13 +38,13 @@ const appel = (texte: string) => (
   </Bouton>
 );
 
-export default function PageKratos() {
+export default function PageStudio() {
   return (
     <PageShell>
       <Cadre>
         <div className="kr-page">
           <Section>
-            <EnTeteSection niveau={1} haut pastille={<LogoKratos />} titre={HEROS.titre} suite={HEROS.suite} chapo={HEROS.chapo} actions={appel(HEROS.bouton)} />
+            <EnTeteSection niveau={1} haut pastille={<LogoStudio />} titre={HEROS.titre} suite={HEROS.suite} chapo={HEROS.chapo} actions={appel(HEROS.bouton)} />
             <Regle />
             <Scene />
           </Section>

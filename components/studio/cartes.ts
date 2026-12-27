@@ -1,8 +1,8 @@
 /* ══════════════════════════════════════════════════════════════════════
-   /kratos — les trajets posés sur les deux cartes (26/12/2026)
+   /studio — les trajets posés sur les deux cartes (26/12/2026)
 
-   Fond de ville : public/kratos/jarry.webp, tracé depuis OpenStreetMap.
-   Fond de mer : public/kratos/atlantique.webp, tracé depuis Natural Earth.
+   Fond de ville : public/studio/jarry.webp, tracé depuis OpenStreetMap.
+   Fond de mer : public/studio/atlantique.webp, tracé depuis Natural Earth.
    Les tournées sont des plus courts chemins calculés sur ces rues, la
    traversée un arc de grand cercle. Tout est en 440 × 400.
    ══════════════════════════════════════════════════════════════════════ */

@@ -5,7 +5,7 @@ import { METIERS, ROUE, type Metier } from "./metiers";
 import { COURRIEL, PARCOURS } from "./textes";
 
 /* ══════════════════════════════════════════════════════════════════════
-   /kratos — le moteur (26/12/2026)
+   /studio — le moteur (26/12/2026)
 
    `monte(racine)` met en marche les sections de Sections.tsx et rend la
    fonction qui arrête tout : observateurs, minuteries, écouteurs, boucles.
@@ -55,7 +55,7 @@ const DOUTES = [
 ];
 
 const FLUX = [
-  ["Kratos rejoue vos trois mois", "1 288 retours, un par un", '<div class="rejoue"><i></i></div>'],
+  ["Omega Studio rejoue vos trois mois", "1 288 retours, un par un", '<div class="rejoue"><i></i></div>'],
   ["Le second agent a trouvé une erreur", "La même voiture comptée deux fois, corrigé", '<div class="double"><span>GL-482-KT, 9 h 12</span><span>GL-482-KT, 9 h 12</span></div>'],
   ["Une personne d'Omega a relu", "Une demande nouvelle passe toujours par nous", '<div class="main"><b><img src="/logo-pegase.png" alt="" width="18" height="18"></b><span>C\'est bon pour moi.</span></div>'],
   ["Vous l'allumez", "Les retours de demain seront comparés", '<div class="inter"></div>'],
@@ -167,7 +167,7 @@ function voiture(boite: HTMLElement, calme: boolean, signal: AbortSignal, touche
           im.alt = "";
           im.draggable = false;
           im.style.visibility = "hidden";
-          im.src = `/kratos/yaris/${String(n).padStart(2, "0")}.webp`;
+          im.src = `/studio/yaris/${String(n).padStart(2, "0")}.webp`;
           try {
             await im.decode();
           } catch {
@@ -352,7 +352,7 @@ export function monte(racine: HTMLElement): () => void {
       gain.textContent = "";
       gain.dataset.v = "";
       unite.textContent = "";
-      pose(titreIssue, "Kratos prépare votre écran.");
+      pose(titreIssue, "Omega Studio prépare votre écran.");
       pose(texteIssue, "Vous saurez tout de suite si un clic suffit.");
       agir.textContent = "Le construire";
       return;
@@ -369,7 +369,7 @@ export function monte(racine: HTMLElement): () => void {
     agir.textContent = M.simple ? "Le construire" : "Demander un devis";
   }
 
-  /** Kratos pose une question ; sans réponse du visiteur, « Vous » répond. */
+  /** Omega Studio pose une question ; sans réponse du visiteur, « Vous » répond. */
   async function question(M: Metier, rang: 0 | 1, t: number): Promise<number> {
     const [texte, choix, defaut] = M.q[rang];
     const bulle = ajoute(fil, `<div class="ia">${htmlSigne()}<div class="pense"><i></i><i></i><i></i></div></div>`);
@@ -528,7 +528,7 @@ export function monte(racine: HTMLElement): () => void {
       `Exemple regardé : ${M.nom}. « ${M.dit} »`,
       ...reponses.map(([q, r]) => `${q} ${r}`),
       heuresAn ? `Temps passé aujourd'hui : ${Math.round(heuresAn)} heures par an.` : "Aujourd'hui, personne ne le fait.",
-      M.simple ? "Annoncé sur la page : petite demande, le prix affiché par Kratos, accepté d'un clic et ajouté à la facture du mois." : `Annoncé sur la page : un devis sous une heure. ${M.devis ?? ""}`,
+      M.simple ? "Annoncé sur la page : petite demande, le prix affiché par Omega Studio, accepté d'un clic et ajouté à la facture du mois." : `Annoncé sur la page : un devis sous une heure. ${M.devis ?? ""}`,
     ].join("\n");
   }
 
@@ -551,7 +551,7 @@ export function monte(racine: HTMLElement): () => void {
       const envoyer = el<HTMLButtonElement>("envoyer");
       envoyer.disabled = true;
       envoyer.textContent = "Envoi…";
-      const corps: Record<string, string> = { sujet: "kratos", message: message() };
+      const corps: Record<string, string> = { sujet: "studio", message: message() };
       for (const n of ["prenom", "nom", "email", "telephone", "entreprise", "x7"]) corps[n] = champ(n).value.trim();
       let parti = false;
       try {
@@ -566,7 +566,7 @@ export function monte(racine: HTMLElement): () => void {
       if (!parti) {
         mention.textContent = `${ECHEC} Écrivez-nous à `;
         const a = document.createElement("a");
-        a.href = `mailto:${COURRIEL}?subject=${encodeURIComponent(`Demande de devis Kratos, ${METIERS[actuel].nom}`)}`;
+        a.href = `mailto:${COURRIEL}?subject=${encodeURIComponent(`Demande de devis Omega Studio, ${METIERS[actuel].nom}`)}`;
         a.textContent = COURRIEL;
         mention.append(a, ", nous prenons la suite.");
         return;
@@ -788,7 +788,7 @@ export function monte(racine: HTMLElement): () => void {
       const semaines = (heures / 35).toFixed(1).replace(".", ",").replace(",0", "");
       roule(el("heures"), nb(heures));
       el("semaines").textContent = esp(
-        `par an, soit ${semaines} semaine${heures / 35 >= 2 ? "s" : ""} de travail. Kratos prépare, il vous reste à relire. Compté sur ${SEMAINES} semaines.`,
+        `par an, soit ${semaines} semaine${heures / 35 >= 2 ? "s" : ""} de travail. Omega Studio prépare, il vous reste à relire. Compté sur ${SEMAINES} semaines.`,
       );
     };
     traits.forEach((e, k) => {
@@ -923,7 +923,7 @@ export function monte(racine: HTMLElement): () => void {
         DOUTES.map((d, i) =>
           i < rang
             ? ""
-            : `<article class="doute1" style="--k:${i - rang};z-index:${DOUTES.length - i}"><svg viewBox="${d[3]}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="/kratos/yaris/${d[2]}.webp" width="800" height="353"/><circle cx="${d[4]}" cy="${d[5]}" r="${d[6]}"/></svg><div><b>${d[0]}</b><p>${d[1]}</p></div></article>`,
+            : `<article class="doute1" style="--k:${i - rang};z-index:${DOUTES.length - i}"><svg viewBox="${d[3]}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="/studio/yaris/${d[2]}.webp" width="800" height="353"/><circle cx="${d[4]}" cy="${d[5]}" r="${d[6]}"/></svg><div><b>${d[0]}</b><p>${d[1]}</p></div></article>`,
         ).join("");
       typo(tas);
       trie.style.visibility = fini ? "hidden" : "";
@@ -1013,7 +1013,8 @@ export function monte(racine: HTMLElement): () => void {
     const phrase = el("phrase");
     const n = ROUE.length;
     const cran = 360 / n;
-    const RAYON = 131;
+    /* au téléphone, la roue est plus petite (studio.css) */
+    const RAYON = matchMedia("(max-width: 767px)").matches ? 82 : 131;
     let p = 0;
     let auto = !calme;
     let bat: number | undefined;

@@ -1,14 +1,15 @@
 /* ══════════════════════════════════════════════════════════════════════
-   /kratos — les textes (26/12/2026)
+   /studio — les textes (26/12/2026)
 
    L'idée est de Teo : la base de l'ERX, puis chaque client y ajoute ce qui
-   lui manque en le disant avec ses mots, et Kratos le construit.
+   lui manque en le disant avec ses mots, et Omega Studio le construit.
+   Le nom est son choix du 26/12 au soir (avant : Kratos).
 
    Ce que la page dit, et qu'il a tranché le 26/12 :
      · la conversation finit sur l'écran du client, dessiné sous ses yeux ;
      · tout se paie, même le petit (« je veux que tout soit devis, même les
-       petits trucs ») : Kratos affiche son prix, le client accepte d'un clic,
-       Kratos construit, et c'est ajouté à la facture du mois ;
+       petits trucs ») : Omega Studio affiche son prix, le client accepte d'un
+       clic, Omega Studio construit, et c'est ajouté à la facture du mois ;
      · le moyen et le grand partent en devis, réponse sous une heure (les heures
        de réponse sont dans heures.ts, dites dans les questions) ;
      · rien n'est construit avant l'accord du client ;
@@ -17,30 +18,30 @@
    Les exemples et leurs chiffres sont dans metiers.ts, tous inventés.
    ══════════════════════════════════════════════════════════════════════ */
 
-export const CHEMIN = "/kratos";
+export const CHEMIN = "/studio";
 export const RESERVER = "/reserver-un-audit";
 /* la même que COURRIEL de lib/reservation.ts, qui entraînerait avec elle la
    liste des modèles de site dans la page */
 export const COURRIEL = "contact@omegaai.fr";
 
 export const META = {
-  titre: "Kratos, l'IA qui construit ce qui manque à votre logiciel",
+  titre: "Omega Studio, l'IA qui construit ce qui manque à votre logiciel",
   description:
-    "Dites ce qui vous manque avec vos mots. Kratos, l'IA d'Omega, vous montre l'écran, puis le construit dans votre logiciel de gestion dès que vous dites oui.",
+    "Dites ce qui vous manque avec vos mots. Omega Studio vous montre l'écran, puis le construit dans votre logiciel de gestion dès que vous dites oui.",
 };
 
 export const HEROS = {
   titre: "Dites ce qui vous manque.",
-  suite: "Kratos le construit.",
+  suite: "Omega Studio le construit.",
   chapo:
-    "Kratos est l'IA d'Omega. Il installe votre ERX, puis il y ajoute ce dont vous avez besoin, le jour où vous y pensez. Choisissez un métier et regardez.",
+    "Omega Studio est l'IA qui installe votre ERX, puis y ajoute ce dont vous avez besoin, le jour où vous y pensez. Choisissez un métier et regardez.",
   bouton: "Réserver un appel",
 };
 
 export const PARCOURS = {
   pastille: "De A à Z",
   titre: "Au départ, nous construisons pour vous.",
-  suite: "Ensuite, vous construisez avec Kratos.",
+  suite: "Ensuite, vous construisez avec Omega Studio.",
   chapo: "Les meilleures idées viennent en travaillant, une fois l'ERX en place.",
   cartes: [
     {
@@ -56,7 +57,7 @@ export const PARCOURS = {
     {
       quand: "Trois jours plus tard",
       titre: "Une idée que personne n'avait prévue",
-      texte: "Vous la dites à Kratos, sans attendre un rendez-vous. Il vous montre l'écran dans la foulée.",
+      texte: "Vous la dites à Omega Studio, sans attendre un rendez-vous. Il vous montre l'écran dans la foulée.",
     },
     {
       quand: "Chaque mois",
@@ -96,19 +97,19 @@ export const ESSAI = {
   titre: "Vous le voyez marcher.",
   suite: "Sur vos trois derniers mois.",
   chapo:
-    "Une fois votre demande construite, Kratos la rejoue sur ce qui s'est déjà passé. Il vous montre d'abord les cas où il doute.",
+    "Une fois votre demande construite, Omega Studio la rejoue sur ce qui s'est déjà passé. Il vous montre d'abord les cas où il doute.",
 };
 
 export const VERIFICATION = {
   pastille: "La vérification",
   titre: "Vérifié avant de démarrer.",
   suite: "Puis à votre main.",
-  chapo: "Kratos construit, nous vérifions. Vous décidez.",
+  chapo: "Omega Studio construit, nous vérifions. Vous décidez.",
   etapes: [
-    ["Kratos se relit", "Il rejoue votre demande sur vos trois derniers mois, cas par cas."],
+    ["Omega Studio se relit", "Il rejoue votre demande sur vos trois derniers mois, cas par cas."],
     ["Un second agent cherche l'erreur", "Il n'a rien construit. Il traque le mauvais destinataire, le doublon, le montant faux."],
     ["Une personne d'Omega donne son accord", "Elle regarde ce qui est nouveau. Vous êtes prévenu dès que c'est prêt."],
-    ["Vous allumez", "Kratos prépare, vous validez. Vous l'éteignez quand vous voulez."],
+    ["Vous allumez", "Omega Studio prépare, vous validez. Vous l'éteignez quand vous voulez."],
   ],
 };
 
@@ -116,14 +117,14 @@ export const TOUS = {
   pastille: "Tous les métiers",
   titre: "Simple, un clic suffit.",
   suite: "Plus grand, un devis sous une heure.",
-  chapo: "Dites-le comme ça vient. Kratos vous répond avec votre écran sous les yeux.",
+  chapo: "Dites-le comme ça vient. Omega Studio vous répond avec votre écran sous les yeux.",
 };
 
 export const QUESTIONS = {
   pastille: "Questions",
-  titre: "Vos questions sur Kratos.",
+  titre: "Vos questions sur Omega Studio.",
   liste: [
-    { q: "Faut-il savoir programmer ?", r: "Non. Vous racontez ce qui vous prend du temps, Kratos pose ses questions et construit." },
+    { q: "Faut-il savoir programmer ?", r: "Non. Vous racontez ce qui vous prend du temps, Omega Studio pose ses questions et construit." },
     {
       q: "Est-ce payant ?",
       r: "Votre abonnement couvre Omega et ses automatisations. Ce que vous ajoutez ensuite se paie à part, et rien ne se construit avant votre accord sur le prix.",
@@ -132,7 +133,7 @@ export const QUESTIONS = {
       q: "En combien de temps répondez-vous à une demande de devis ?",
       r: "En une heure, du lundi au vendredi de 9 h à 17 h, heure de Guadeloupe. Le soir et le week-end, vous avez notre réponse le matin du prochain jour ouvré.",
     },
-    { q: "Et si Kratos se trompe ?", r: "Vous le corrigez d'une phrase et il s'en souvient. Au début, rien ne part sans votre accord." },
+    { q: "Et si Omega Studio se trompe ?", r: "Vous le corrigez d'une phrase et il s'en souvient. Au début, rien ne part sans votre accord." },
     { q: "Et si ma demande est trop grande pour lui ?", r: "Il vous le dit tout de suite et vous montre quand même l'écran. Notre équipe prend la suite avec un devis." },
     { q: "Peut-il toucher à ma comptabilité ?", r: "Il prépare les écritures. Une personne les valide toujours." },
     {
@@ -145,7 +146,7 @@ export const QUESTIONS = {
 export const APPEL = {
   titre: "Racontez-nous ce qui vous prend du temps.",
   suite: "Une heure, offerte.",
-  chapo: "Nous repartons avec la première chose que Kratos construira pour vous.",
+  chapo: "Nous repartons avec la première chose qu'Omega Studio construira pour vous.",
   bouton: "Réserver un appel",
 };
 

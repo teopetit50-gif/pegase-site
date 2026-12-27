@@ -53,11 +53,11 @@ import HeaderEn from "@/components/en/Header";
    le 21/12, « Formation » (/formation) entre « Il analyse » et « Métiers » ;
    le 22/12, « Cybersécurité » (/cybersecurite) après « Formation » (Teo) ;
    le 23/12, « Vos données » (/vos-donnees) juste après elle (Teo) ;
-   le 26/12, « Kratos » (/kratos), l'IA qui construit, après « Logiciel » */
+   le 26/12, « Studio » (/studio), l'IA qui construit, après « Logiciel » */
 const LIENS_BARRE: [string, string][] = [
   ["ERX", "/erx"],
   ["Logiciel", "/offres"],
-  ["Kratos", "/kratos"],
+  ["Studio", "/studio"],
   ["Il analyse", "/il-analyse"],
   ["Formation", "/formation"],
   ["Cybersécurité", "/cybersecurite"],

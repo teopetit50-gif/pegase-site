@@ -7,7 +7,7 @@ import { METIERS } from "./metiers";
 import { PARCOURS, SOURCES, VERIFICATION } from "./textes";
 
 /* ══════════════════════════════════════════════════════════════════════
-   /kratos — les sections vivantes (26/12/2026)
+   /studio — les sections vivantes (26/12/2026)
 
    Teo, devant la première maquette : « il faut que tu ailles en chercher sur
    21st.dev et que tu prennes des composants qui soient vivants, là c'est des
@@ -29,7 +29,7 @@ type Vars = CSSProperties & Record<`--${string}`, string | number>;
 const v = (o: Record<`--${string}`, string | number>): Vars => o as Vars;
 const html = (h: string) => ({ dangerouslySetInnerHTML: { __html: h } });
 
-export function LogoKratos() {
+export function LogoStudio() {
   return <span className="kr-logo" {...html(htmlLogo())} />;
 }
 
@@ -58,7 +58,7 @@ function Champ({ nom, libelle, facultatif, ...reste }: { nom: string; libelle: s
 }
 
 /* La demande de devis, repliée sous l'écran. Elle part par /api/contact, la
-   porte du formulaire de contact (sujet « kratos »), et arrive à
+   porte du formulaire de contact (sujet « studio »), et arrive à
    contact@omegaai.fr avec le métier regardé et les réponses données. */
 function DemandeDevis() {
   return (
@@ -111,7 +111,7 @@ export function Scene() {
             <i />
             <i />
             <i />
-            <span className="nom" {...html(`${htmlSigne()}Kratos Build`)} />
+            <span className="nom" {...html(`${htmlSigne()}Omega Studio`)} />
             <span className="outils">
               <button type="button" data-kr="rejouer" aria-label="Rejouer">
                 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -121,20 +121,22 @@ export function Scene() {
               <button type="button" data-kr="pause" aria-label="Mettre en pause" />
             </span>
           </header>
-          <div className="deux">
-            <div className="fil" data-kr="fil" />
-            {/* au téléphone, l'écran de l'ordinateur réduit d'un bloc */}
-            <Reduit ecran={700} marges={26}>
+          {/* au téléphone et sur tablette, la conversation et l'écran côte à
+              côte comme à l'ordinateur, réduits d'un bloc (Teo, 26/12 : « tous
+              les composants sont beaucoup trop zoomés ») */}
+          <Reduit ecran={1000} marges={26} tablette>
+            <div className="deux">
+              <div className="fil" data-kr="fil" />
               <div className="ecran" data-kr="ecran" />
-            </Reduit>
-          </div>
+            </div>
+          </Reduit>
           <div className="issue attend" data-kr="issue">
             <p className="gain">
               <strong data-kr="gain" />
               <span data-kr="unite" />
             </p>
             <div aria-live="polite">
-              <h3 data-kr="it">Kratos prépare votre écran.</h3>
+              <h3 data-kr="it">Omega Studio prépare votre écran.</h3>
               <p data-kr="ir">Vous saurez tout de suite si un clic suffit.</p>
             </div>
             <button type="button" className="noir" data-kr="agir" disabled>
@@ -199,7 +201,11 @@ export function Pile() {
               <h3>{c.titre}</h3>
               <p>{c.texte}</p>
             </div>
-            <div className={`voir ${i === 2 ? "teinte" : ""}`}>{dessins[i]}</div>
+            <div className={`voir ${i === 2 ? "teinte" : ""}`}>
+              <Reduit ecran={840} marges={48}>
+                {dessins[i]}
+              </Reduit>
+            </div>
           </article>
         ))}
       </div>

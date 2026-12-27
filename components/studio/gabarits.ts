@@ -1,7 +1,7 @@
 import { METIERS, ROUE } from "./metiers";
 
 /* ══════════════════════════════════════════════════════════════════════
-   /kratos — ce que le serveur et le navigateur écrivent tous les deux.
+   /studio — ce que le serveur et le navigateur écrivent tous les deux.
 
    La règle des métiers, les trois curseurs, les carrés de l'essai et la roue
    sont déjà dans la page servie : rien ne saute au chargement, et Google les
