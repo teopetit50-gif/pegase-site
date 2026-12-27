@@ -49,9 +49,9 @@ const NOUVELLES = Array.from({ length: JOURS }, (_, d) => marques(d)).reduce<num
 const PAR_JOUR = 14;
 
 const DOUTES = [
-  ["Portière gauche, 3 cm", "Rayure ou reflet du soleil ?", "portiere"],
-  ["Jante avant, trace sombre", "Choc ou poussière de frein ?", "jante"],
-  ["Pare-brise, un point", "Éclat ou goutte de pluie ?", "pare-brise"],
+  ["Portière gauche, 3 cm", "Rayure ou reflet du soleil ?", "27", "150 -20 372 330", 336, 158, 25],
+  ["Jante avant, trace sombre", "Choc ou poussière de frein ?", "31", "132 74 334 297", 300, 268, 25],
+  ["Pare-brise, un point", "Éclat ou goutte de pluie ?", "34", "150 -72 370 330", 372, 82, 20],
 ];
 
 const FLUX = [
@@ -923,7 +923,7 @@ export function monte(racine: HTMLElement): () => void {
         DOUTES.map((d, i) =>
           i < rang
             ? ""
-            : `<article class="doute1" style="--k:${i - rang};z-index:${DOUTES.length - i}"><img src="/kratos/${d[2]}.webp" alt="" width="640" height="569" decoding="async" draggable="false"><div><b>${d[0]}</b><p>${d[1]}</p></div></article>`,
+            : `<article class="doute1" style="--k:${i - rang};z-index:${DOUTES.length - i}"><svg viewBox="${d[3]}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="/kratos/yaris/${d[2]}.webp" width="800" height="353"/><circle cx="${d[4]}" cy="${d[5]}" r="${d[6]}"/></svg><div><b>${d[0]}</b><p>${d[1]}</p></div></article>`,
         ).join("");
       typo(tas);
       trie.style.visibility = fini ? "hidden" : "";

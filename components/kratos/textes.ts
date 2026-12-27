@@ -76,7 +76,7 @@ export const PARCOURS = {
     ["PR", "Paul, dépôt", "4 commandes à préparer"],
   ],
   idees: [
-    "facturer le chantier avec trois photos ?",
+    "facturer le chantier avec un vocal ?",
     "savoir quelle machine va lâcher avant le client ?",
     "refaire les tournées quand un camion s'arrête ?",
     "voir le plat qui ne rapporte plus rien ?",

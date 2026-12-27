@@ -253,7 +253,7 @@ export function Essai() {
         </div>
         <div>
           <h3>Il doute, vous tranchez</h3>
-          <p>Faites glisser la photo, ou répondez en dessous</p>
+          <p>Faites glisser la carte, ou répondez en dessous</p>
           <div className="tas" data-kr="tas" />
           <div className="trie" data-kr="trie">
             <button type="button" data-kr="rien">
@@ -321,7 +321,7 @@ export function Sources() {
       <a href={SOURCES.carte} rel="noopener">
         © OpenStreetMap
       </a>
-      . Photos de chantier et de voiture abîmée : images de synthèse.
+      . Voiture : images Toyota.
     </p>
   );
 }

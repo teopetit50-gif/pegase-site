@@ -481,17 +481,17 @@
 .charte .kr .carte .fixe { box-shadow: 0 1px 4px rgba(20,30,50,.16); }
 .charte .kr .carte .t1,.charte .kr .carte .t3,.charte .kr .carte .mort { stroke-width: 4.5; }
 .charte .kr .carte .route { stroke: #6f7f8f; }
-.charte .kr .chantier { flex: 1; display: grid; grid-template: repeat(2,minmax(0,1fr)) / repeat(2,minmax(0,1fr)); gap: 8px; min-height: 340px; }
-.charte .kr .chantier figure:first-child { grid-row: span 2; }
-.charte .kr .chantier figure { position: relative; margin: 0; overflow: hidden; border-radius: 9px; background: #eef0ee; opacity: 0; transform: translateY(14px); transition: opacity .45s,transform .6s cubic-bezier(.22,1,.36,1); transition-delay: calc(var(--d)*1s); }
-.charte .kr .vu .chantier figure { opacity: 1; transform: none; }
-.charte .kr .chantier img { display: block; width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; }
-.charte .kr .chantier figure>i { position: absolute; inset: 0 0 auto; height: 38%; border-bottom: 2px solid #fff; background: linear-gradient(transparent,rgba(255,255,255,.34)); transform: translateY(-101%); }
-.charte .kr .vu .chantier figure>i { animation: kr-lit 1.5s calc(var(--d)*1s + .4s) cubic-bezier(.45,0,.55,1) both; }
-.charte .kr .chantier figcaption { position: absolute; inset: auto 6px 6px; display: grid; gap: 1px; padding: 7px 9px 8px; border-radius: 7px; background: #fff; line-height: 1.25; opacity: 0; transition: opacity .4s; transition-delay: calc(var(--d)*1s + 1.4s); }
-.charte .kr .vu .chantier figcaption { opacity: 1; }
-.charte .kr .chantier b { font-size: 13.5px; font-weight: 500; }
-.charte .kr .chantier span { color: var(--gris); font-size: 12.5px; }
+.charte .kr .pieces { position: relative; }
+.charte .kr .pieces svg { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: multiply; }
+.charte .kr .pieces rect { fill: transparent; opacity: 0; transition: opacity .5s; transition-delay: calc(var(--d)*1s); }
+.charte .kr .pieces .fini { fill: #cfe0f6; }
+.charte .kr .pieces .cours { fill: #f6e7c4; }
+.charte .kr .vu .pieces rect { opacity: 1; }
+.charte .kr .etats { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 12px 0 0; padding: 0; list-style: none; color: var(--gris); font-size: 13.5px; }
+.charte .kr .etats li { display: flex; align-items: center; gap: 7px; }
+.charte .kr .etats li::before { content: ""; width: 12px; height: 12px; border: 1px solid #c9cdc9; border-radius: 3px; background: #fff; }
+.charte .kr .etats .fini::before { background: #cfe0f6; border-color: #a9c4e8; }
+.charte .kr .etats .cours::before { background: #f6e7c4; border-color: #e2c98d; }
 @keyframes kr-lit { from{transform:translateY(-101%)}to{transform:translateY(270%)} }
 .charte .kr .auto { display: grid; gap: 10px; }
 .charte .kr .vues { position: relative; aspect-ratio: 800/353; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
@@ -500,14 +500,14 @@
 .charte .kr .vues .pin,.charte .kr .vu .vues .pin { opacity: 0; transform: scale(.4); transition: opacity .2s,transform .35s cubic-bezier(.3,1.7,.5,1); pointer-events: none; }
 .charte .kr .vu .vues .pin.la { opacity: 1; transform: none; }
 .charte .kr .matin { display: flex; align-items: center; gap: 12px; }
-.charte .kr .matin img { width: 104px; height: 78px; border-radius: 8px; object-fit: cover; background: #eef0ee; }
 .charte .kr .matin b { display: block; font-size: 14px; font-weight: 500; }
 .charte .kr .matin small { color: var(--gris); font-size: 13px; }
 .charte .kr .geste { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; color: var(--gris); font-size: 13px; white-space: nowrap; }
 .charte .kr .geste svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .charte .kr-sources { margin: 0; padding: 20px max(24px, var(--ch-retrait)); color: var(--gris); font-size: 12.5px; line-height: 1.6; text-wrap: pretty; }
 .charte .kr-sources a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
-.charte .kr .doute1 img { display: block; width: 100%; flex: 1; min-height: 0; object-fit: cover; background: #eef1f5; pointer-events: none; }
+.charte .kr .doute1 svg { pointer-events: none; }
+.charte .kr .doute1 circle { fill: rgba(255,255,255,.18); stroke: #121212; stroke-width: 2.5; }
 
 @media (prefers-reduced-motion:reduce) {
   .charte .kr *,.charte .kr *::before,.charte .kr *::after { animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important }
