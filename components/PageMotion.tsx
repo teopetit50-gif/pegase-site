@@ -6,9 +6,7 @@
    unique des intertitres [data-intertitre], entrée spéciale des tuiles
    claires [data-claire] (scale 0.96→1 + montée de luminosité).
 
-   01/09 — Lenis n'est plus créé ici : une seule instance vit dans le layout
-   racine (components/LenisRoot.tsx), avec l'observateur du menu. Et les
-   reveals ne prennent QUE ce qui est sous la ligne de flottaison : le
+   01/09 — les reveals ne prennent QUE ce qui est sous la ligne de flottaison : le
    premier écran appartient à la cascade de components/Arrivee.tsx — avant,
    le fondu de page et les reveals se superposaient sur les mêmes blocs.
 

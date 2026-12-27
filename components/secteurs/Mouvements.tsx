@@ -46,9 +46,8 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
    immobile. `prefers-reduced-motion` : on ne pose rien du tout.
 
    ── POURQUOI GSAP ET PAS UN ÉCOUTEUR DE `scroll` ─────────────────────
-   Le site défile avec Lenis, qui n'envoie aucun événement `scroll` aux
-   écouteurs de `window` en production (components/surmesure/cadence.ts).
-   ScrollTrigger, lui, est branché sur Lenis (components/LenisRoot.tsx).
+   Écrit quand le site défilait avec Lenis (retiré le 27/12/2026,
+   app/layout.tsx). ScrollTrigger marche aussi bien sans.
    ══════════════════════════════════════════════════════════════════════ */
 
 const VERT = "#72CE7B";

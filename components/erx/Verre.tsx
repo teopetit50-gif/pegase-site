@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { defile } from "@/lib/defilement";
 
 /* ══════════════════════════════════════════════════════════════════════
    LE VERRE DU HÉROS — /erx (12/12/2026), copie conforme de
@@ -207,6 +208,12 @@ export default function Verre() {
     const boucle = () => {
       if (gl.isContextLost()) {
         raf = 0;
+        return;
+      }
+      /* pendant le défilement, le verre garde sa dernière image (lib/defilement.ts) */
+      if (defile()) {
+        dernier = performance.now();
+        raf = requestAnimationFrame(boucle);
         return;
       }
       const maintenant = performance.now();

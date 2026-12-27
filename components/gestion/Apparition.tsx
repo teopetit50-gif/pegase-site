@@ -46,11 +46,12 @@ function jouer(el: HTMLElement) {
 function balayer() {
   planifie = false;
   const hauteur = window.innerHeight;
-  for (const a of [...armes]) {
-    if (a.el.getBoundingClientRect().top < hauteur - a.marge) {
-      armes.delete(a);
-      jouer(a.el);
-    }
+  /* toutes les lectures d'abord, puis les écritures : mêlées, la page se
+     recalculait à chaque bloc */
+  const entrent = [...armes].filter((a) => a.el.getBoundingClientRect().top < hauteur - a.marge);
+  for (const a of entrent) {
+    armes.delete(a);
+    jouer(a.el);
   }
   if (!armes.size) decrocher();
 }

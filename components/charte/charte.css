@@ -61,8 +61,7 @@
    PageMotion et Arrivee font monter et fondre [data-reveal], [data-arrivee],
    [data-intertitre] et [data-claire] par styles en ligne (GSAP). Dans la
    charte, ces éléments sont là d'emblée : un !important de feuille de style
-   l'emporte sur un style en ligne ordinaire. Lenis (le défilement doux)
-   reste. */
+   l'emporte sur un style en ligne ordinaire. */
 .charte [data-reveal],
 .charte [data-arrivee],
 .charte [data-intertitre],
@@ -529,7 +528,13 @@
   --ch-nav-dur: 0.45s;
   --ch-ease: cubic-bezier(0.22, 1, 0.36, 1);
   font-family: var(--font-google-sans), Arial, sans-serif;
+  transition: margin-bottom var(--ch-nav-dur) var(--ch-ease);
 }
+/* 27/12/2026 — les 12 px que la barre perd en se resserrant sont rendus en
+   marge, au même rythme : la page dessous ne bouge pas. Sans eux elle remontait
+   de 12 px, repassait sous le seuil des 32 px, la barre se rouvrait, et ainsi
+   de suite : la page tremblait au premier coup de molette. */
+.ch-barre[data-compact="true"] { margin-bottom: 12px; }
 .ch-barre *:not(svg):not(svg *) { font-family: inherit; }
 /* le filet est sur la rangée, comme sur l'accueil : 64 px filet compris,
    et il s'arrête aux 1920 px du cadre */

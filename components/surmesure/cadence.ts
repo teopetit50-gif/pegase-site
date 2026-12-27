@@ -1,6 +1,10 @@
 /* ══════════════════════════════════════════════════════════════════════
    Cadencer un calcul sur la position de défilement (16/09/2026)
 
+   27/12/2026 — LENIS N'EST PLUS LÀ (app/layout.tsx) : le navigateur fait
+   défiler, `scroll` et IntersectionObserver répondent normalement. Ce qui
+   suit est l'histoire de ce fichier ; un composant neuf écoute `scroll`.
+
    ⚠ NE PAS ÉCOUTER `scroll` SUR `window` DANS CE SITE.
 
    Le site fait défiler avec Lenis (components/LenisRoot.tsx). En

@@ -62,7 +62,10 @@ export default function Veille() {
       { rootMargin: MARGE },
     );
     const suivre = (el: Element) => {
-      const cadre = el.parentElement?.closest(BLOC);
+      let cadre = el.parentElement?.closest(BLOC);
+      /* `.reduit` n'a pas de boîte à l'ordinateur (`display: contents`) : on
+         prend le bloc au-dessus, sinon rien ne dirait qu'il a quitté l'écran */
+      while (cadre && getComputedStyle(cadre).display === "contents") cadre = cadre.parentElement?.closest(BLOC);
       if (!cadre) return;
       let bloc = blocs.get(cadre);
       if (!bloc) {

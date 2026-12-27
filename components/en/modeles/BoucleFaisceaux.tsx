@@ -3,7 +3,7 @@
 /* GÉNÉRÉ par outils/en/traduire.mjs depuis components/modeles/BoucleFaisceaux.tsx — ne pas éditer :
    changer la page française ou outils/en/fr-en.json, puis relancer. */
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
-import { motion } from "motion/react";
+import { motion, useInView } from "motion/react";
 import { cn } from "@/lib/cn";
 import "@/components/modeles/BoucleFaisceaux.css";
 
@@ -352,6 +352,8 @@ export default function BoucleFaisceaux() {
   const [geo, setGeo] = useState<Geometrie | null>(null);
   const reduit = useSyncExternalStore(abonner, lireReduit, lireReduitServeur);
   const base = useId().replace(/[^\w-]/g, "");
+  /* l'impulsion réécrit ses dégradés à chaque image : seulement à l'écran */
+  const enVue = useInView(conteneur, { margin: "200px 0px" });
 
   useEffect(() => {
     const el = conteneur.current;
@@ -391,7 +393,7 @@ export default function BoucleFaisceaux() {
                 seg={seg}
                 id={`bf-${base}-${i}`}
                 delai={i * DUREE}
-                anime={!reduit}
+                anime={!reduit && enVue}
               />
             ))}
           </svg>

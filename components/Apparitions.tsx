@@ -60,7 +60,7 @@ const FEUILLES = new Set([
 const IGNORES = new Set(["SCRIPT", "STYLE", "TEMPLATE", "NOSCRIPT", "FOOTER", "LINK", "META"]);
 const DEJA_ANIMES = "[data-arrivee], [data-reveal], [data-intertitre], [data-racine], [data-apparitions='non']";
 
-type Avant = { opacite: string; transform: string; transition: string; willChange: string };
+type Avant = { opacite: string; transform: string; transition: string };
 
 function aDuTexte(el: Element): boolean {
   for (const n of Array.from(el.childNodes)) {
@@ -143,12 +143,14 @@ export default function Apparitions() {
         opacite: el.style.opacity,
         transform: el.style.transform,
         transition: el.style.transition,
-        willChange: el.style.willChange,
       });
       el.style.transition = "none";
       el.style.opacity = "0";
-      el.style.transform = `translate3d(0, ${DECALAGE}px, 0)`;
-      el.style.willChange = "opacity, transform";
+      /* ni `translate3d` ni `will-change` en attendant : chaque unité tenait
+         son calque d'avance, trente à cent par page, que le navigateur devait
+         recomposer à chaque image du défilement (27/12/2026). La transition
+         prend le sien quand elle part, et le rend à l'arrivée. */
+      el.style.transform = `translateY(${DECALAGE}px)`;
     }
     /* les unités sont masquées une à une : le masque global peut tomber */
     pret();
@@ -156,21 +158,23 @@ export default function Apparitions() {
     let enAttente = [...blocs];
     const minuteries: number[] = [];
 
-    const rendre = (el: HTMLElement, retard: number, duree = DUREE) => {
-      const a = avant.get(el);
-      if (!a) return;
-      el.style.transition = `opacity ${duree}ms ${COURBE} ${retard}ms, transform ${duree}ms ${COURBE} ${retard}ms`;
+    const rendre = (els: HTMLElement[], duree: number, pas: number, depuis = 0) => {
+      if (!els.length) return;
+      const retard = (i: number) => depuis + Math.min(i, PAS_MAX) * pas;
+      els.forEach((el, i) => {
+        el.style.transition = `opacity ${duree}ms ${COURBE} ${retard(i)}ms, transform ${duree}ms ${COURBE} ${retard(i)}ms`;
+      });
       /* recalcul forcé plutôt qu'un requestAnimationFrame, qui ne tire pas
-         dans un onglet en arrière-plan */
-      void el.getBoundingClientRect();
-      el.style.opacity = a.opacite;
-      el.style.transform = a.transform;
-      minuteries.push(
-        window.setTimeout(() => {
-          el.style.transition = a.transition;
-          el.style.willChange = a.willChange;
-        }, duree + retard + 50),
-      );
+         dans un onglet en arrière-plan. UN pour le groupe : un par élément
+         recalculait la page dix fois dans la même image. */
+      void els[0].getBoundingClientRect();
+      els.forEach((el, i) => {
+        const a = avant.get(el);
+        if (!a) return;
+        el.style.opacity = a.opacite;
+        el.style.transform = a.transform;
+        minuteries.push(window.setTimeout(() => void (el.style.transition = a.transition), duree + retard(i) + 50));
+      });
     };
 
     let prevu = 0;
@@ -198,9 +202,9 @@ export default function Apparitions() {
       enAttente = restent;
       if (premier) {
         premier = false;
-        entrent.forEach((el, i) => rendre(el, RETARD_DEPART + Math.min(i, PAS_MAX) * PAS_DEPART, DUREE_DEPART));
+        rendre(entrent, DUREE_DEPART, PAS_DEPART, RETARD_DEPART);
       } else {
-        entrent.forEach((el, i) => rendre(el, Math.min(i, PAS_MAX) * PAS));
+        rendre(entrent, DUREE, PAS);
       }
       if (!enAttente.length) arreter();
     }
@@ -230,7 +234,6 @@ export default function Apparitions() {
         el.style.opacity = a.opacite;
         el.style.transform = a.transform;
         el.style.transition = a.transition;
-        el.style.willChange = a.willChange;
       }
     };
   }, [pathname]);

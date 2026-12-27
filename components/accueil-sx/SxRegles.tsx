@@ -13,11 +13,37 @@
 
    La position des repères dépend de la mise en page réelle : elle est
    mesurée dans le navigateur, et remesurée quand la page ou un repère
-   change de taille. Le HTML servi ne contient donc que les deux cadres
+   change de taille. JAMAIS au défilement (27/12/2026, Teo : « c'est pas
+   fluide ») : deux repères sont collants (la barre du haut, le menu de la
+   plateforme) et d'autres montent de 24 px en apparaissant, donc les
+   hachures changeaient à chaque image, et le navigateur repeignait les
+   marges sur toute la hauteur de la page. On mesure maintenant chaque
+   repère là où la mise en page le pose : ni collé, ni en mouvement. Le HTML servi ne contient donc que les deux cadres
    vides, comme sur la référence.
    ══════════════════════════════════════════════════════════════════════ */
 
 import { useEffect, useRef, useState } from "react";
+
+/* Lit la place d'un repère dans la mise en page. `getBoundingClientRect` dit
+   où il est à l'écran ; on en retire le décalage des entrées en cours
+   (`transform`), le sien et ceux de ses ancêtres. */
+function lecteur(jusqua: HTMLElement) {
+  const vus = new Map<Element, number>([[jusqua, 0]]);
+  const decalage = (el: Element | null): number => {
+    if (!el) return 0;
+    let d = vus.get(el);
+    if (d === undefined) {
+      const t = getComputedStyle(el).transform;
+      d = (t && t !== "none" ? new DOMMatrixReadOnly(t).m42 : 0) + decalage(el.parentElement);
+      vus.set(el, d);
+    }
+    return d;
+  };
+  return (el: HTMLElement) => {
+    const b = el.getBoundingClientRect();
+    return { top: b.top - decalage(el), hauteur: b.height };
+  };
+}
 
 type Props = {
   couleur?: string;
@@ -36,14 +62,45 @@ export default function SxRegles({ couleur = "#dcdcda", repereHaut = true, reper
     const parent = el?.parentElement;
     if (!el || !parent) return;
     let image = 0;
+    let attente = 0;
+    /* les éléments collants qui portent un repère, ou en contiennent un */
+    const collants = (guides: HTMLElement[]) => {
+      const vus = new Set<HTMLElement>();
+      const colles: HTMLElement[] = [];
+      for (const g of guides) {
+        for (let e: HTMLElement | null = g; e && e !== parent && !vus.has(e); e = e.parentElement) {
+          vus.add(e);
+          if (getComputedStyle(e).position === "sticky") colles.push(e);
+        }
+      }
+      return colles;
+    };
+    /* la barre du haut se resserre dès 32 px : son repère garde la hauteur
+       qu'elle a en haut de page, là où l'on voit les hachures la prolonger */
+    const hauteurs = new Map<HTMLElement, number>();
+    const enHaut = () => window.scrollY <= 32;
     const mesurer = () => {
+      /* un repère masqué (`md:hidden`) n'a pas de place : il se lirait en haut
+         de la FENÊTRE, donc ailleurs dans la page à chaque défilement */
+      const guides = [...parent.querySelectorAll<HTMLElement>("[data-gutter-guide]")].filter((g) => g.getClientRects().length);
+      /* décollés le temps de la mesure, dans la même tâche : rien n'est peint
+         entre les deux */
+      const colles = collants(guides).map((e) => ({ e, position: e.style.position }));
+      for (const { e } of colles) e.style.position = "static";
       const cadre = el.getBoundingClientRect();
       const points = [0, cadre.height - 1];
-      parent.querySelectorAll<HTMLElement>("[data-gutter-guide]").forEach((g) => {
-        const b = g.getBoundingClientRect();
-        const y = g.dataset.gutterGuide === "bottom" ? Math.round(b.top + b.height) - 1 : Math.round(b.top);
+      const lire = lecteur(parent);
+      for (const g of guides) {
+        const m = lire(g);
+        let h = m.hauteur;
+        if (colles.some(({ e }) => e.contains(g))) {
+          if (!enHaut()) h = hauteurs.get(g) ?? h;
+          hauteurs.set(g, h);
+        }
+        const y = g.dataset.gutterGuide === "bottom" ? Math.round(m.top + h) - 1 : Math.round(m.top);
         points.push(y - Math.round(cadre.top));
-      });
+      }
+      for (const { e, position } of colles) e.style.position = position;
       const tries = [...new Set(points.filter((v) => v >= 0 && v < cadre.height))].sort((a, b) => a - b);
       setReperes((avant) =>
         avant.length === tries.length && avant.every((v, i) => Math.abs(v - tries[i]) < 0.1) ? avant : tries,
@@ -53,16 +110,29 @@ export default function SxRegles({ couleur = "#dcdcda", repereHaut = true, reper
       cancelAnimationFrame(image);
       image = requestAnimationFrame(mesurer);
     };
+    const redimensionner = () => {
+      hauteurs.clear();
+      planifier();
+    };
     const taille = new ResizeObserver(planifier);
+    /* la barre qui se resserre change de taille à chaque image pendant une
+       demi-seconde, au tout début du défilement : on attend qu'elle ait fini,
+       et on ne remesure que revenu en haut */
+    const tailleCollants = new ResizeObserver(() => {
+      window.clearTimeout(attente);
+      attente = window.setTimeout(() => enHaut() && planifier(), 500);
+    });
+    const guides = [...parent.querySelectorAll<HTMLElement>("[data-gutter-guide]")];
+    const colles = collants(guides);
     taille.observe(parent);
-    parent.querySelectorAll("[data-gutter-guide]").forEach((g) => taille.observe(g));
-    window.addEventListener("resize", planifier);
-    window.addEventListener("scroll", planifier, { passive: true });
+    guides.forEach((g) => (colles.some((e) => e.contains(g)) ? tailleCollants : taille).observe(g));
+    window.addEventListener("resize", redimensionner);
     planifier();
     return () => {
       taille.disconnect();
-      window.removeEventListener("resize", planifier);
-      window.removeEventListener("scroll", planifier);
+      tailleCollants.disconnect();
+      window.removeEventListener("resize", redimensionner);
+      window.clearTimeout(attente);
       cancelAnimationFrame(image);
     };
   }, []);

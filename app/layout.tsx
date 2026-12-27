@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { omega, omegaMono, omegaTitre } from "./_polices";
 import { Analytics } from "@vercel/analytics/next";
 import Header from "@/components/Header";
-import LenisRoot from "@/components/LenisRoot";
 import Veille from "@/components/Veille";
 import PixelMeta from "@/components/pub/PixelMeta";
 import Consentement from "@/components/pub/Consentement";
@@ -80,10 +79,16 @@ export default function RootLayout({
           Le script ne collecte qu'une fois « Web Analytics » activé sur le
           projet Vercel (dashboard → pegase-site → Analytics → Enable). */}
       <body>
-        {/* 01/09 — transitions de page : le Header et Lenis vivent ICI, hors
-            du sous-arbre de page, et survivent aux navigations. Avant, chaque
-            page les remontait (barre noire d'une image, inertie perdue). */}
-        <LenisRoot />
+        {/* 27/12/2026 — PLUS DE LENIS : c'est le navigateur qui fait défiler,
+            sur ordinateur comme au téléphone. Teo : « je fais défiler des
+            pages, c'est pas fluide ». Lenis retenait chaque cran de molette et
+            déplaçait la page lui-même : dès qu'elle calculait quelque chose,
+            le défilement se figeait avec elle. Mesuré, la page occupée 250 ms
+            sur 600 : 5 arrêts de 250 ms avec Lenis, aucun sans. Ne pas le
+            remettre, ni rien qui retienne la molette (`preventDefault`). */}
+        {/* 01/09 — transitions de page : le Header vit ICI, hors du sous-arbre
+            de page, et survit aux navigations. Avant, chaque page le remontait
+            (barre noire d'une image). */}
         {/* 24/12/2026 — les animations sans fin dorment hors de l'écran */}
         <Veille />
         <Header />

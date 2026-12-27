@@ -92,11 +92,8 @@ function HeaderDuSite() {
   const compact = defile && !open;
 
 
-  /* Panneau ouvert : plus de scroll derrière, et Échap referme.
-     `overflow: hidden` seul ne suffit pas ici — lenis pilote un scroll
-     virtuel et continue de faire défiler la page sous le panneau. On pose
-     donc aussi data-menu-open sur <html>, que PageMotion observe pour
-     mettre lenis en pause (voir components/PageMotion.tsx). */
+  /* Panneau ouvert : plus de scroll derrière (`overflow: hidden`), et Échap
+     referme. data-menu-open dit au reste de la page que le panneau est là. */
   useEffect(() => {
     if (!open) return;
     const root = document.documentElement;
@@ -144,9 +141,8 @@ function HeaderDuSite() {
      version, le 16/09 : un observateur avec `rootMargin: -72px`. Il
      relayait bien à la descente et NE REPASSAIT PAS à la remontée —
      recette Playwright, transitions neutralisées : bouton encore visible
-     une fois revenu à scrollY 0. Le défilement du site est piloté par
-     Lenis (components/PageMotion.tsx) et l'observateur ne voyait pas
-     toutes les traversées.
+     une fois revenu à scrollY 0 : l'observateur ne voyait pas toutes les
+     traversées.
 
      On mesure donc le rectangle, dans la MÊME mécanique que la sonde de
      couleur juste au-dessus : mêmes écouteurs `scroll` / `resize`, même

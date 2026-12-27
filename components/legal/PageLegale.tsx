@@ -41,8 +41,7 @@ import "@/components/charte/pages/mentions-legales.css";
 
    ÉCARTS ASSUMÉS. Composant SERVEUR : aucun état, aucun hook, zéro octet de
    JavaScript envoyé. Le sommaire est onze `<a href="#…">` et il fonctionne
-   avec le JavaScript coupé — c'est aussi ce qui le rend indifférent à
-   Lenis, construit sans l'option `anchors`. Seule concession au mouvement :
+   avec le JavaScript coupé. Seule concession au mouvement :
    le bloc de titre porte le `data-arrivee="titre"` que toute page du site
    porte (components/Arrivee.tsx, un fondu de 0,5 s sur le premier écran,
    désactivé en mouvement réduit et jamais posé par le CSS) — ne pas le

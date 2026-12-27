@@ -27,10 +27,9 @@
    LE MENU NE RECOUVRE PAS LE TITRE VISÉ. Le Header est `sticky`, haut de
    64 px sous 640 px et de 72 px au-dessus (components/Header.tsx). Le
    `scroll-margin-top` des `<h2>` vaut donc 88 puis 96 px — la hauteur du
-   menu plus 24 px de respiration. Lenis est construit SANS l'option
-   `anchors` (components/LenisRoot.tsx) : les liens d'ancre restent des
-   sauts natifs du navigateur, et `scroll-margin-top` est bien la propriété
-   qu'ils honorent.
+   menu plus 24 px de respiration. Les liens d'ancre sont des sauts natifs
+   du navigateur, et `scroll-margin-top` est bien la propriété qu'ils
+   honorent.
 
    ÉTAT DE REPOS = ÉTAT FINI. Rien n'est posé à l'opacité 0, rien n'attend
    un attribut, rien n'attend le défilement : sans JavaScript la page est

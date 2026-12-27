@@ -14,11 +14,13 @@
    · la mesure est ramenée aux pixels du conteneur : au téléphone, le
      schéma entier est réduit (components/ui/Reduit.tsx) ;
    · les deux éléments sont aussi observés, pas seulement le conteneur :
-     une étiquette qui passe à la ligne déplace le départ du trait.
+     une étiquette qui passe à la ligne déplace le départ du trait ;
+   · la lumière ne court que si le schéma est à l'écran : elle réécrit son
+     dégradé à chaque image, et le faisait encore dix écrans plus bas.
    ══════════════════════════════════════════════════════════════════════ */
 
 import { useEffect, useId, useState, type RefObject } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 
 export type AnimatedBeamProps = {
   containerRef: RefObject<HTMLElement | null>;
@@ -51,6 +53,7 @@ export function AnimatedBeam({
 }: AnimatedBeamProps) {
   const id = useId();
   const calme = useReducedMotion();
+  const enVue = useInView(containerRef, { margin: "200px 0px" });
   const [mesure, setMesure] = useState({ d: "", l: 0, h: 0 });
 
   useEffect(() => {
@@ -92,7 +95,7 @@ export function AnimatedBeam({
       focusable="false"
     >
       {trait && <path d={mesure.d} stroke={pathColor} strokeWidth="1.5" strokeLinecap="round" />}
-      {!calme && (
+      {!calme && enVue && (
         <>
           <path d={mesure.d} stroke={`url(#${id})`} strokeWidth="2" strokeLinecap="round" />
           <defs>

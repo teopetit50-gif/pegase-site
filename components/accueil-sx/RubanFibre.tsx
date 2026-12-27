@@ -27,6 +27,7 @@
    ══════════════════════════════════════════════════════════════════════ */
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { defile } from "@/lib/defilement";
 
 const PAS_MS = 1000 / 30;
 
@@ -386,6 +387,9 @@ function RubanPeint({
       image = 0;
       if (!actif()) return;
       if (!droit && t - dernier < PAS_MS) return void planifier();
+      /* pendant le défilement, l'arc garde sa dernière image (lib/defilement.ts) ;
+         la toute première, elle, se dessine toujours */
+      if (!droit && dernier > -Infinity && defile()) return void planifier();
       dernier = t;
       const dt = Math.min(0.05, (t - avant) / 1000);
       avant = t;
