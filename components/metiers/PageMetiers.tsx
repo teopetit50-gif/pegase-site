@@ -15,6 +15,8 @@
    page, avec son grand titre et ses questions (raison dans textes.ts).
    26/12/2026 : ils sont huit, et se choisissent dans un champ avec
    recherche (ChoixMetier.tsx) : la page ne s'allonge plus à chaque ajout.
+   27/12/2026 : les six métiers qui avaient leur logiciel montrent toutes
+   ses fonctions, un sujet à la fois (fonctions.ts, Fonctions.tsx).
    ══════════════════════════════════════════════════════════════════════ */
 import type { CSSProperties } from "react";
 import Link from "next/link";
@@ -30,6 +32,8 @@ import { Scene } from "@/components/charte/Cartes";
 import CarteFlux, { type CleIcone } from "./CarteFlux";
 import { ChampMetier, ChoisirMetier } from "./ChoixMetier";
 import { EtapesLigne, FilJournee, GrilleModules } from "./Blocs21st";
+import Fonctions from "./Fonctions";
+import { FONCTIONS } from "./fonctions";
 import TableauMetier from "./TableauMetier";
 import { COMMUN, METIERS, RESERVER, SUR_MESURE, type Metier } from "./textes";
 import { Reduit } from "@/components/ui/Reduit";
@@ -151,6 +155,24 @@ function EnPlus({ metier }: { metier: Metier }) {
   );
 }
 
+/* ── 3 bis · Toutes les fonctions du métier, un sujet à la fois ── */
+function ToutesLesFonctions({ metier }: { metier: Metier }) {
+  const sujets = FONCTIONS[metier.slug];
+  if (!sujets) return null;
+  const f = COMMUN.fonctions;
+  const nombre = sujets.reduce((n, s) => n + s.fonctions.length, 0);
+  return (
+    <Section id="fonctions">
+      <EnTeteSection
+        pastille={f.sourcil}
+        titre={f.titre.replace("{pour}", metier.pour.replace(" ", "\u00a0"))}
+        suite={f.suite.replace("{n}", String(nombre))}
+      />
+      <Fonctions sujets={sujets} />
+    </Section>
+  );
+}
+
 /* ── 4 · Le socle : dix-neuf tuiles, les modules de l'ERX (bloc F de 21st, 20/12/2026) ── */
 const ICONES_SOCLE = [Users, FileText, HardHat, Truck, CreditCard, Package, Factory, Landmark, LineChart, HandCoins, BellRing, Calculator, Building, FolderOpen, Inbox, Wrench, Sparkles, DatabaseBackup, History];
 
@@ -264,6 +286,7 @@ export default function PageMetiers({ metier }: { metier?: Metier }) {
             <>
               <Ecran metier={metier} />
               <EnPlus metier={metier} />
+              <ToutesLesFonctions metier={metier} />
               <Journee metier={metier} />
               <Faq pastille="Questions fréquentes" titre={metier.faq.titre} questions={[...metier.faq.questions, decide]} />
               <SocleCourt />

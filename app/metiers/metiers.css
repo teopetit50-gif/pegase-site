@@ -188,3 +188,76 @@
 .charte .m-page .m-modules-lien { margin-top: 28px; }
 @media (max-width: 1000px) { .charte .m-page .m-modules { grid-template-rows: repeat(var(--rangs-2), auto); column-gap: 24px; } }
 @media (max-width: 480px) { .charte .m-page .m-modules { font-size: 15px; } }
+
+/* ── toutes les fonctions d'un métier (27/12/2026, components/metiers/
+   Fonctions.tsx) : un sujet ouvert à la fois, sous son titre jusqu'à 1023 px,
+   à droite de la liste des sujets au-delà ── */
+.charte .m-page .m-sujet { border-top: 1px solid var(--ch-filet); }
+.charte .m-page .m-sujet:first-child { border-top: 0; }
+.charte .m-page .m-sujet button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  padding: 0 clamp(24px, 4vw, 64px);
+  font-size: 17px;
+  font-weight: 450;
+  line-height: 1.3;
+  text-align: left;
+  color: #121212;
+  cursor: pointer;
+}
+.charte .m-page .m-sujet button:focus-visible { outline: 2px solid #121212; outline-offset: -4px; border-radius: 10px; }
+.charte .m-page .m-sujet-nombre { margin-left: auto; font-size: 14px; color: #6f726b; font-variant-numeric: tabular-nums; }
+.charte .m-page .m-sujet button > svg { flex-shrink: 0; color: #6f726b; transition: transform 0.2s; }
+.charte .m-page .m-sujet[data-ouvert] button > svg { transform: rotate(180deg); }
+.charte .m-page .m-sujet-panneau { display: none; padding: 0 clamp(24px, 4vw, 64px) 28px; }
+.charte .m-page .m-sujet[data-ouvert] .m-sujet-panneau { display: block; }
+.charte .m-page .m-sujet-panneau ul { display: grid; gap: 18px 40px; }
+.charte .m-page .m-sujet-panneau li { font-size: 15px; line-height: 1.5; color: #6f726b; }
+.charte .m-page .m-sujet-panneau strong { display: block; font-size: 16px; font-weight: 500; color: #121212; }
+@media (min-width: 640px) {
+  .charte .m-page .m-sujet-panneau ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; }
+}
+@media (min-width: 1024px) {
+  .charte .m-page .m-fonctions {
+    display: grid;
+    grid-template-columns: minmax(280px, 1fr) minmax(0, 2.4fr);
+    /* un rang par sujet, puis un dernier qui prend la hauteur du panneau */
+    grid-template-rows: repeat(var(--sujets), auto) 1fr;
+    padding-left: max(clamp(24px, 4vw, 64px), var(--ch-retrait));
+  }
+  .charte .m-page .m-sujet { display: contents; }
+  .charte .m-page .m-sujet h3 { grid-column: 1; padding: 0 24px 0 0; }
+  .charte .m-page .m-sujet:first-child h3 { padding-top: 28px; }
+  .charte .m-page .m-sujet button { --bord: 14px; min-height: 48px; margin-left: calc(-1 * var(--bord)); padding: 0 14px 0 var(--bord); border-radius: 10px; color: #6f726b; }
+  .charte .m-page .m-sujet button:hover { color: #121212; }
+  .charte .m-page .m-sujet[data-ouvert] button,
+  .charte .m-page .m-fonctions[data-ferme] .m-sujet:first-child button { background: #f3f3f0; color: #121212; }
+  .charte .m-page .m-sujet button > svg { display: none; }
+  /* tous dans la même case : la section a la hauteur du plus long */
+  .charte .m-page .m-sujet-panneau,
+  .charte .m-page .m-sujet[data-ouvert] .m-sujet-panneau {
+    display: block;
+    grid-column: 2;
+    grid-row: 1 / -1;
+    padding: 36px clamp(24px, 4vw, 64px) 48px;
+    border-left: 1px solid var(--ch-filet);
+  }
+  .charte .m-page .m-sujet-panneau { visibility: hidden; }
+  .charte .m-page .m-sujet[data-ouvert] .m-sujet-panneau,
+  .charte .m-page .m-fonctions[data-ferme] .m-sujet:first-child .m-sujet-panneau { visibility: visible; }
+}
+/* sous le titre, dont le retrait est plus petit que celui des contenus */
+@media (min-width: 1280px) {
+  .charte .m-page .m-fonctions { padding-left: var(--ch-retrait); }
+  .charte .m-page .m-sujet button { --bord: min(14px, var(--ch-retrait)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .charte .m-page .m-sujet[data-ouvert] .m-sujet-panneau ul { animation: m-apercu 0.25s ease-out; }
+}
+@media (max-width: 480px) {
+  .charte .m-page .m-sujet button { padding-inline: 20px; }
+  .charte .m-page .m-sujet-panneau { padding-inline: 20px; }
+}

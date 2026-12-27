@@ -34,6 +34,10 @@
    il y en a 15, c'est trop long ». Les cartes de /metiers et les onglets des
    pages deviennent un seul champ avec recherche (ChoixMetier.tsx) : la page
    garde la même longueur quel que soit le nombre de métiers.
+
+   27/12/2026 — Teo : chaque page doit « présenter toutes les features qu'on
+   avait à l'époque pour chaque SaaS ». Elles sont dans fonctions.ts, rangées
+   par sujet, pour les six métiers qui avaient leur logiciel.
    ══════════════════════════════════════════════════════════════════════ */
 
 export const RESERVER = "/reserver-un-audit";
@@ -58,6 +62,12 @@ export const COMMUN = {
     invite: "Choisir parmi {n} métiers",
     chercher: "Chercher un métier",
     vide: "Votre métier n'est pas dans la liste ? Omega se règle pour toute entreprise.",
+  },
+  /* 27/12/2026 — toutes les fonctions du métier (fonctions.ts) */
+  fonctions: {
+    sourcil: "Toutes les fonctions",
+    titre: "Tout ce qu'Omega fait pour {pour}.",
+    suite: "{n} fonctions, rangées par sujet.",
   },
   court: {
     sourcil: "Le reste de votre gestion",
