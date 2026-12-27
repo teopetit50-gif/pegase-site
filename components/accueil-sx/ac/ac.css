@@ -247,7 +247,7 @@
 
 .sx .ac-ecran .z:has(> .ac-carte) { padding: 0; overflow: hidden; }
 /* cadrée pour que les deux tournées et la panne tiennent en entier */
-.sx .ac-carte { position: relative; min-height: 100%; aspect-ratio: 1.43; overflow: hidden; }
+.sx .ac-carte { position: relative; width: 100%; min-height: 100%; aspect-ratio: 1.43; overflow: hidden; }
 .sx .ac-carte > div { position: absolute; top: 0; left: 0; width: 100%; aspect-ratio: 11/10; transform: translateY(-3.5%); }
 .sx .ac-carte :is(img,svg) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .sx .ac-carte span, .sx .ac-carte > small { position: absolute; padding: 3px 8px; border-radius: 7px; background: #fff; font-size: 13px; white-space: nowrap; box-shadow: 0 0 0 1px #20232218, 0 1px 4px #141e3229; }
