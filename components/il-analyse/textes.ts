@@ -179,7 +179,7 @@ export const TRAVAIL = {
   ],
   lien: "En savoir plus",
   autre: "Votre tâche n'est pas dans la liste ?",
-  autreLien: { texte: "Nous la construisons dans votre ERX.", href: "/sur-mesure" },
+  autreLien: { texte: "Omega Studio la construit dans votre ERX.", href: "/studio" },
 };
 
 export const CONNAIT = {

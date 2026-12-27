@@ -7,8 +7,9 @@ import "@/components/secteurs/se-combine.css";
 import "@/components/idees/voisines.css";
 
 /* ══════════════════════════════════════════════════════════════════════
-   « Pour aller plus loin » — le dernier bloc des trois pages d'idée
-   (12/12/2026) : /erx, /garder-ou-remplacer, /sur-mesure.
+   « Pour aller plus loin » — le dernier bloc des pages d'idée (12/12/2026) :
+   /erx et /garder-ou-remplacer. La troisième carte mène à /studio, qui
+   remplace /sur-mesure depuis le 27/12/2026.
 
    Teo : « avoir une page spécialement pour un truc ». Chaque page tient
    une seule idée ; ce bloc mène aux deux autres, au moment où le visiteur
@@ -20,7 +21,7 @@ import "@/components/idees/voisines.css";
    (voisines.css). Posé hors de l'enveloppe scopée de la page, comme lui.
    ══════════════════════════════════════════════════════════════════════ */
 
-export type PageIdee = "erx" | "garder-ou-remplacer" | "sur-mesure";
+export type PageIdee = "erx" | "garder-ou-remplacer" | "studio";
 
 const PAGES: Record<PageIdee, { href: string; nom: string; raison: string; lien: string; icone: LucideIcon }> = {
   erx: {
@@ -39,12 +40,12 @@ const PAGES: Record<PageIdee, { href: string; nom: string; raison: string; lien:
     lien: "See both paths",
     icone: GitFork,
   },
-  "sur-mesure": {
-    href: "/en/sur-mesure",
-    nom: "The way you work becomes your software.",
+  studio: {
+    href: "/studio",
+    nom: "Say what you are missing. Omega Studio builds it.",
     raison:
-      "You describe what you do by hand today. We set it up, add it or build it into your software.",
-    lien: "See custom work",
+      "You say it in your own words. Omega Studio shows you the screen, then builds it into your software as soon as you say yes.",
+    lien: "Discover Omega Studio",
     icone: PencilRuler,
   },
 };

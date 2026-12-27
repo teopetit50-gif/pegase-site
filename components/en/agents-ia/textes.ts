@@ -59,7 +59,7 @@ export const TACHES = {
     },
   ],
   autre: "Another task comes back every week?",
-  autreLien: { texte: "We build the agent to order", href: "/en/sur-mesure" },
+  autreLien: { texte: "Omega Studio builds the agent", href: "/studio" },
 };
 
 export const EXEMPLE = {

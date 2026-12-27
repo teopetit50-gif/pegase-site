@@ -117,6 +117,9 @@
      /sur-mesure ; /offres/sur-mesure reste en ligne, liée depuis /offres,
      l'accueil, le pied et la nouvelle page. Quatre entrées par colonne.
 
+   · 27/12 — « Sur mesure » quitte la colonne « Le logiciel » : la page est
+     remplacée par /studio (Teo), déjà au premier niveau.
+
    · 24/12 — « Agents IA pour PME » quitte le menu et les bas de page (Teo :
      « caché un peu », pour Google et les IA). /agents-ia reste en ligne et
      dans le plan du site ; les quatre agents mènent à leur ligne.
@@ -189,12 +192,6 @@ export const MENU: Rubrique[] = [
         href: "/garder-ou-remplacer",
         label: "Garder ou remplacer",
         texte: "Omega à côté de votre logiciel, ou à sa place",
-        colonne: "Le logiciel",
-      },
-      {
-        href: "/sur-mesure",
-        label: "Sur mesure",
-        texte: "Votre façon de travailler devient votre logiciel",
         colonne: "Le logiciel",
       },
       {

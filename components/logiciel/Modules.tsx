@@ -79,7 +79,7 @@ export default function Modules() {
         <p>
           <strong>{MODULES.surMesure.titre}</strong> {MODULES.surMesure.suite}
         </p>
-        <Bouton href={LIENS.surMesure} icone="chevron">
+        <Bouton href={LIENS.studio} icone="chevron">
           {MODULES.surMesure.bouton}
         </Bouton>
       </div>

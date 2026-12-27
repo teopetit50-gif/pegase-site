@@ -41,7 +41,7 @@
    ══════════════════════════════════════════════════════════════════════ */
 
 export const RESERVER = "/reserver-un-audit";
-export const SUR_MESURE = "/sur-mesure";
+export const STUDIO = "/studio";
 
 export const COMMUN = {
   pastille: "Métiers",
@@ -126,7 +126,7 @@ export const COMMUN = {
       },
     ],
     surMesure: "Un besoin que cette page ne montre pas ?",
-    surMesureLien: "Nous le construisons sur mesure.",
+    surMesureLien: "Omega Studio le construit.",
   },
   faq: {
     titre: "Vos questions, nos réponses.",

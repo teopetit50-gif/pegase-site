@@ -13,7 +13,7 @@
 export const LIENS = {
   audit: "/en/reserver-un-audit",
   erx: "/en/erx",
-  surMesure: "/en/sur-mesure",
+  studio: "/studio",
   agents: "/en/agents-ia",
   donnees: "/en/vos-donnees",
 };
@@ -143,7 +143,7 @@ export const MODULES = {
   surMesure: {
     titre: "Missing a module?",
     suite: "We build it into your ERX.",
-    bouton: "Explore custom builds",
+    bouton: "Discover Omega Studio",
   },
 };
 

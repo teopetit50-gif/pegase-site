@@ -412,8 +412,8 @@ export default function SxTarifs() {
             </div>
             <div className={"pr-cta"} data-gutter-guide={"bottom"}>
               <Button asChild variant={"link"}>
-                <Link href={"/sur-mesure"}>
-                  {"Découvrir le sur-mesure"}
+                <Link href={"/studio"}>
+                  {"Découvrir Omega Studio"}
                   <ChevronRight className={"ms-1 opacity-60"} size={16} strokeWidth={2} aria-hidden={"true"} />
                 </Link>
               </Button>
