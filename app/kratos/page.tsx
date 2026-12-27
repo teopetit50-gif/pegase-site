@@ -19,7 +19,7 @@ import "./kratos.css";
    veux que ça finisse dans le sens où le mec voit le truc, voilà à quoi ça
    ressemblerait dans le dashboard ». Le haut de page est donc une vraie
    conversation, pour huit métiers, qui finit sur l'écran du client et sur ce
-   qu'il fait ensuite : l'allumer, ou nous l'envoyer pour un devis.
+   qu'il fait ensuite : accepter le prix d'un clic, ou demander un devis.
 
    Le fil : la démonstration, le parcours de A à Z (01), le temps gagné (02),
    l'essai sur trois mois (03), la vérification (04), tous les métiers (05),

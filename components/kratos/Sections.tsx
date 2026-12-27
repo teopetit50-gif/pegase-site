@@ -135,10 +135,10 @@ export function Scene() {
             </p>
             <div aria-live="polite">
               <h3 data-kr="it">Kratos prépare votre écran.</h3>
-              <p data-kr="ir">Vous saurez tout de suite si vous pouvez l&apos;allumer vous-même.</p>
+              <p data-kr="ir">Vous saurez tout de suite si un clic suffit.</p>
             </div>
             <button type="button" className="noir" data-kr="agir" disabled>
-              L&apos;allumer
+              Le construire
             </button>
           </div>
           <DemandeDevis />

@@ -353,8 +353,8 @@ export function monte(racine: HTMLElement): () => void {
       gain.dataset.v = "";
       unite.textContent = "";
       pose(titreIssue, "Kratos prépare votre écran.");
-      pose(texteIssue, "Vous saurez tout de suite si vous pouvez l'allumer vous-même.");
-      agir.textContent = "L'allumer";
+      pose(texteIssue, "Vous saurez tout de suite si un clic suffit.");
+      agir.textContent = "Le construire";
       return;
     }
     if (heuresAn) {
@@ -364,9 +364,9 @@ export function monte(racine: HTMLElement): () => void {
       gain.textContent = "";
       unite.textContent = "Aujourd'hui, personne ne le fait.";
     }
-    pose(titreIssue, M.simple ? 'C\'est prêt. Vous pouvez l\'allumer <span class="nw">vous-même.</span>' : "Vous le voulez ? Nous vous répondons sous une heure.");
-    pose(texteIssue, M.simple ? `Compris dans votre forfait. ${M.simple}` : (M.devis ?? ""));
-    agir.textContent = M.simple ? "L'allumer" : "Demander un devis";
+    pose(titreIssue, M.simple ? 'Vous le voulez ? <span class="nw">Un clic suffit.</span>' : "Vous le voulez ? Nous vous répondons sous une heure.");
+    pose(texteIssue, M.simple ? `Vous voyez le prix avant de dire oui. ${M.simple}` : (M.devis ?? ""));
+    agir.textContent = M.simple ? "Le construire" : "Demander un devis";
   }
 
   /** Kratos pose une question ; sans réponse du visiteur, « Vous » répond. */
@@ -478,7 +478,7 @@ export function monte(racine: HTMLElement): () => void {
     }
   }
 
-  /* ─── la suite : l'allumer, ou demander un devis ──────────────────── */
+  /* ─── la suite : accepter d'un clic, ou demander un devis ──────────────────── */
   const champ = (nom: string) => devis.elements.namedItem(nom) as HTMLInputElement;
   let demandeTouchee = false;
   champ("demande").addEventListener("input", () => (demandeTouchee = true), ecoute);
@@ -507,8 +507,8 @@ export function monte(racine: HTMLElement): () => void {
         /* un visiteur n'a pas encore Omega : on lui dit ce qui se passerait
            chez lui, sans laisser croire que quelque chose démarre */
         etat = "allume";
-        pose(titreIssue, "Dans votre Omega, c'est parti en vérification.");
-        pose(texteIssue, "Une personne d'Omega le relit, et vous êtes prévenu dès que c'est prêt.");
+        pose(titreIssue, "Dans votre Omega, le prix s'affiche ici.");
+        pose(texteIssue, "Vous acceptez d'un clic, il le construit, et c'est ajouté à votre facture du mois.");
         agir.textContent = "Je le veux chez moi";
         return;
       }
@@ -528,7 +528,7 @@ export function monte(racine: HTMLElement): () => void {
       `Exemple regardé : ${M.nom}. « ${M.dit} »`,
       ...reponses.map(([q, r]) => `${q} ${r}`),
       heuresAn ? `Temps passé aujourd'hui : ${Math.round(heuresAn)} heures par an.` : "Aujourd'hui, personne ne le fait.",
-      M.simple ? "Annoncé sur la page : à allumer soi-même, compris dans le forfait." : `Annoncé sur la page : un devis sous une heure. ${M.devis ?? ""}`,
+      M.simple ? "Annoncé sur la page : petite demande, le prix affiché par Kratos, accepté d'un clic et ajouté à la facture du mois." : `Annoncé sur la page : un devis sous une heure. ${M.devis ?? ""}`,
     ].join("\n");
   }
 
@@ -1041,7 +1041,7 @@ export function monte(racine: HTMLElement): () => void {
         (pourquoi
           ? '<svg viewBox="0 0 26 26" fill="none" stroke="#202322" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="13" cy="13" r="10.500"/><path d="M13 7v6l4 3"/></svg>'
           : '<svg viewBox="0 0 26 26" fill="none" stroke="#202322" stroke-width="2" aria-hidden="true"><rect x="1.500" y="6" width="23" height="14" rx="7"/><circle cx="17.500" cy="13" r="3.500" fill="#202322"/></svg>') +
-        `<p><b>${pourquoi ? "Un devis sous une heure" : "Vous l'allumez vous-même"}</b><small>${pourquoi || "Compris dans votre forfait, tout est déjà dans Omega."}</small></p></div>`;
+        `<p><b>${pourquoi ? "Un devis sous une heure" : "Un clic suffit"}</b><small>${pourquoi || "Vous voyez le prix avant de dire oui. Tout est déjà dans Omega."}</small></p></div>`;
       typo(phrase);
     };
     const va = (q: number) => {

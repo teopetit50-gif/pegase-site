@@ -481,10 +481,11 @@
 .charte .kr .carte .fixe { box-shadow: 0 1px 4px rgba(20,30,50,.16); }
 .charte .kr .carte .t1,.charte .kr .carte .t3,.charte .kr .carte .mort { stroke-width: 4.5; }
 .charte .kr .carte .route { stroke: #6f7f8f; }
-.charte .kr .chantier { flex: 1; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; min-height: 0; }
+.charte .kr .chantier { flex: 1; display: grid; grid-template: repeat(2,minmax(0,1fr)) / repeat(2,minmax(0,1fr)); gap: 8px; min-height: 340px; }
+.charte .kr .chantier figure:first-child { grid-row: span 2; }
 .charte .kr .chantier figure { position: relative; margin: 0; overflow: hidden; border-radius: 9px; background: #eef0ee; opacity: 0; transform: translateY(14px); transition: opacity .45s,transform .6s cubic-bezier(.22,1,.36,1); transition-delay: calc(var(--d)*1s); }
 .charte .kr .vu .chantier figure { opacity: 1; transform: none; }
-.charte .kr .chantier img { display: block; width: 100%; height: 100%; min-height: 268px; object-fit: cover; }
+.charte .kr .chantier img { display: block; width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; }
 .charte .kr .chantier figure>i { position: absolute; inset: 0 0 auto; height: 38%; border-bottom: 2px solid #fff; background: linear-gradient(transparent,rgba(255,255,255,.34)); transform: translateY(-101%); }
 .charte .kr .vu .chantier figure>i { animation: kr-lit 1.5s calc(var(--d)*1s + .4s) cubic-bezier(.45,0,.55,1) both; }
 .charte .kr .chantier figcaption { position: absolute; inset: auto 6px 6px; display: grid; gap: 1px; padding: 7px 9px 8px; border-radius: 7px; background: #fff; line-height: 1.25; opacity: 0; transition: opacity .4s; transition-delay: calc(var(--d)*1s + 1.4s); }

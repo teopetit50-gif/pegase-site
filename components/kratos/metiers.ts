@@ -13,9 +13,10 @@ import { ARRETS_1, ARRETS_3, ARRET_PANNE, DEPOT, PANNE, T1, T1_REPRIS, T3, T3_RE
 
    Tout est inventé : noms, montants, dates. Aucun client réel.
 
-   La suite de chaque demande (Teo, 26/12) : `simple` = le client l'allume
-   lui-même, compris dans son forfait ; `devis` = il envoie une demande et
-   nous répondons sous une heure. Jamais de montant à payer dans la page.
+   La suite de chaque demande (Teo, 26/12) : `simple` = Kratos
+   affiche son prix, le client accepte d'un clic et c'est ajouté à sa facture
+   du mois ; `devis` = il envoie une demande et nous répondons sous une heure.
+   Même le petit se paie, rien n'est construit avant l'accord. Jamais de montant à payer dans la page.
    ══════════════════════════════════════════════════════════════════════ */
 
 export type Metier = {

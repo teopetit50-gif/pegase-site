@@ -6,10 +6,13 @@
 
    Ce que la page dit, et qu'il a tranché le 26/12 :
      · la conversation finit sur l'écran du client, dessiné sous ses yeux ;
-     · ce qui est simple, il l'allume lui-même, compris dans son forfait ;
-     · le reste part en devis, et nous répondons sous une heure (les heures
+     · tout se paie, même le petit (« je veux que tout soit devis, même les
+       petits trucs ») : Kratos affiche son prix, le client accepte d'un clic,
+       Kratos construit, et c'est ajouté à la facture du mois ;
+     · le moyen et le grand partent en devis, réponse sous une heure (les heures
        de réponse sont dans heures.ts, dites dans les questions) ;
-     · aucun prix, aucun montant à payer.
+     · rien n'est construit avant l'accord du client ;
+     · aucun montant n'est écrit dans la page.
 
    Les exemples et leurs chiffres sont dans metiers.ts, tous inventés.
    ══════════════════════════════════════════════════════════════════════ */
@@ -23,7 +26,7 @@ export const COURRIEL = "contact@omegaai.fr";
 export const META = {
   titre: "Kratos, l'IA qui construit ce qui manque à votre logiciel",
   description:
-    "Dites ce qui vous manque avec vos mots. Kratos, l'IA d'Omega, le construit dans votre logiciel de gestion et vous montre l'écran avant que vous disiez oui.",
+    "Dites ce qui vous manque avec vos mots. Kratos, l'IA d'Omega, vous montre l'écran, puis le construit dans votre logiciel de gestion dès que vous dites oui.",
 };
 
 export const HEROS = {
@@ -93,7 +96,7 @@ export const ESSAI = {
   titre: "Vous le voyez marcher.",
   suite: "Sur vos trois derniers mois.",
   chapo:
-    "Avant d'allumer, Kratos rejoue votre demande sur ce qui s'est déjà passé. Il vous montre d'abord les cas où il doute.",
+    "Une fois votre demande construite, Kratos la rejoue sur ce qui s'est déjà passé. Il vous montre d'abord les cas où il doute.",
 };
 
 export const VERIFICATION = {
@@ -111,7 +114,7 @@ export const VERIFICATION = {
 
 export const TOUS = {
   pastille: "Tous les métiers",
-  titre: "Simple, vous l'allumez vous-même.",
+  titre: "Simple, un clic suffit.",
   suite: "Plus grand, un devis sous une heure.",
   chapo: "Dites-le comme ça vient. Kratos vous répond avec votre écran sous les yeux.",
 };
@@ -123,7 +126,7 @@ export const QUESTIONS = {
     { q: "Faut-il savoir programmer ?", r: "Non. Vous racontez ce qui vous prend du temps, Kratos pose ses questions et construit." },
     {
       q: "Est-ce payant ?",
-      r: "Ce que vous allumez vous-même est compris dans votre forfait. Pour le reste, vous recevez un devis avant toute construction.",
+      r: "Votre abonnement couvre Omega et ses automatisations. Ce que vous ajoutez ensuite se paie à part, et rien ne se construit avant votre accord sur le prix.",
     },
     {
       q: "En combien de temps répondez-vous à une demande de devis ?",
