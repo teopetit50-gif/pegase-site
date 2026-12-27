@@ -64,7 +64,7 @@ export function Definition() {
 
 export function Situations() {
   return (
-    <Section className="p-erx erx-charte">
+    <Section id="postes" className="p-erx erx-charte">
       <EnTeteSection pastille={CARROUSEL.etiquette} titre={`${CARROUSEL.titre}.`} />
       <div className="ch-contenu">
         <Carrousel sansTitre />

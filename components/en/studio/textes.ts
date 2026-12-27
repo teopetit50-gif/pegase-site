@@ -33,7 +33,7 @@ export const META = {
 };
 
 export const HEROS = {
-  titre: "Say what you are missing.",
+  titre: "Say what's missing.",
   suite: "Omega Studio builds it.",
   chapo:
     "Omega Studio is the AI that sets up your ERX, then adds what you need, the day you think of it. Pick an industry and watch.",

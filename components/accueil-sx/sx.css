@@ -1373,7 +1373,7 @@ html:has(.sx)::-webkit-scrollbar-thumb:hover{background:#5c5c5c}
 :where(.sx) .sgf ::selection{background:var(--sgf-ink);color:var(--sgf-bg)}
 :where(.sx) :where(.sgf) a{color:inherit;text-decoration:none}
 :where(.sx) :where(.sgf) ul{list-style:none;margin:0;padding:0}
-:where(.sx) :where(.sgf) p{margin:0}
+:where(.sx) :where(.sgf) p:not(.pied-long){margin:0}
 :where(.sx) .sgf svg{max-width:none}
 :where(.sx) .sgf .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 :where(.sx) .sgf-mark{box-sizing:border-box;padding:clamp(36px,4.6cqw,64px) clamp(16px,2.6cqw,40px) clamp(14px,2.1cqw,28px)}
@@ -1411,7 +1411,7 @@ html:has(.sx)::-webkit-scrollbar-thumb:hover{background:#5c5c5c}
 :where(.sx) .sgf ::selection{background:var(--sgf-ink);color:var(--sgf-bg)}
 :where(.sx) :where(.sgf) a{color:inherit;text-decoration:none}
 :where(.sx) :where(.sgf) ul{list-style:none;margin:0;padding:0}
-:where(.sx) :where(.sgf) p{margin:0}
+:where(.sx) :where(.sgf) p:not(.pied-long){margin:0}
 :where(.sx) .sgf svg{max-width:none}
 :where(.sx) .sgf .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 :where(.sx) .sgf-mark{box-sizing:border-box;padding:clamp(36px,4.6cqw,64px) clamp(16px,2.6cqw,40px) clamp(14px,2.1cqw,28px)}
