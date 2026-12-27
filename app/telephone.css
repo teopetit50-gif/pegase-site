@@ -261,6 +261,9 @@
      Teo, 27/12 : « ça, il faut réduire, c'est trop long ». Le pied de
      l'ordinateur laisse la place à components/charte/PiedCourt.tsx. */
   .pied-long { display: none !important; }
+  /* accueil : le mot géant n'a plus que 60 px de haut, son bouton le cachait
+     (Teo, 27/12, capture : « beug ») ; l'appel est juste au-dessus */
+  .sgf .sgf-mark { display: none !important; }
   .pied-court { padding: 20px 24px 18px; }
   .pied-court ul { margin: 0; padding: 0; list-style: none; }
   .pied-court a { display: block; padding-block: 8px; color: inherit; text-decoration: none; }
