@@ -44,6 +44,12 @@ import EnMarche from "@/components/accueil-sx/ac/EnMarche";
      3. outils/sx/compare.mjs marche les deux DOM côte à côte et compare
         les styles calculés élément par élément, aux cinq largeurs.
 
+   27/12/2026 — Teo : « le gars arrive, il lit tout l'accueil, il comprend
+   tout Omega de A à Z ». Même dessin, onze sections aux textes validés par
+   lui. Les nouvelles vivent dans components/accueil-sx/ac (ac.css,
+   moteur.ts pour les onglets) ; SxAgents, SxClients, SxMarque, SxFiche et
+   SxIntegrations ne sont plus montées.
+
    L'ancien accueil (décalque d'agent-ai-v1.21st.app, components/accueil-v3)
    reste dans l'historique git : commit e984ba60, app/page.tsx.
    ══════════════════════════════════════════════════════════════════════ */
