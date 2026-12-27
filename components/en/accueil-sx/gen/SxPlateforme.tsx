@@ -14,7 +14,7 @@ import RubanFibre from "@/components/accueil-sx/RubanFibre";
 import { Reduit } from "@/components/ui/Reduit";
 import Bloc, { Lien } from "@/components/accueil-sx/ac/Bloc";
 import Inactifs from "@/components/en/accueil-sx/ac/Inactifs";
-import { Logo } from "@/components/en/accueil-sx/ac/Outils";
+import { Logo } from "@/components/accueil-sx/ac/Logo";
 import Tete from "@/components/accueil-sx/ac/Tete";
 const AGENTS = [
   { nom: "Get paid without chasing.", texte: "Every late invoice has its follow-up, ready in the morning." },

@@ -12,7 +12,7 @@ import RubanFibre from "../RubanFibre";
 import { Reduit } from "@/components/ui/Reduit";
 import Bloc, { Lien } from "../ac/Bloc";
 import Inactifs from "../ac/Inactifs";
-import { Logo } from "../ac/Outils";
+import { Logo } from "../ac/Logo";
 import Tete from "../ac/Tete";
 const AGENTS = [
   { nom: "Soyez payé sans courir après.", texte: "Chaque retard a sa relance, prête le matin." },

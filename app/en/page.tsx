@@ -25,7 +25,7 @@ import Gestion from "@/components/en/accueil-sx/ac/Gestion";
 import Metiers from "@/components/en/accueil-sx/ac/Metiers";
 import Studio from "@/components/en/accueil-sx/ac/Studio";
 import Analyse from "@/components/en/accueil-sx/ac/Analyse";
-import Outils from "@/components/en/accueil-sx/ac/Outils";
+import Equipe from "@/components/en/accueil-sx/ac/Equipe";
 import Changement from "@/components/en/accueil-sx/ac/Changement";
 import EnMarche from "@/components/accueil-sx/ac/EnMarche";
 
@@ -137,7 +137,7 @@ export default function Home() {
         <Metiers />
         <Studio />
         <Analyse />
-        <Outils />
+        <Equipe />
         <Changement />
         <SxSecurite />
         <SxBande />

@@ -11,7 +11,7 @@
    demandé moins d'animations. Sans JavaScript, tout est déjà affiché.
    ══════════════════════════════════════════════════════════════════════ */
 
-const RYTHME: Record<string, number> = { agents: 6500, metiers: 5000, studio: 8000 };
+const RYTHME: Record<string, number> = { agents: 6500, metiers: 5000, studio: 8000, equipe: 4600 };
 
 export function monte(racine: HTMLElement): () => void {
   const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -43,7 +43,15 @@ export function monte(racine: HTMLElement): () => void {
     const montre = (n: number) => {
       ici = n;
       boutons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === n)));
-      for (const jeu of jeux) jeu.forEach((e, i) => e.classList.toggle("la", i === n));
+      for (const jeu of jeux)
+        jeu.forEach((e, i) => {
+          e.classList.toggle("la", i === n);
+          /* en éventail (Equipe.tsx) : le rang de l'écran autour du choisi */
+          if (!e.style.getPropertyValue("--d")) return;
+          const d = ((i - n + jeu.length + (jeu.length >> 1)) % jeu.length) - (jeu.length >> 1);
+          e.style.setProperty("--d", String(d));
+          e.style.setProperty("--a", String(Math.abs(d)));
+        });
       /* une rangée d'onglets qui défile garde le sien sous les yeux */
       const b = boutons[n];
       if (groupe.scrollWidth > groupe.clientWidth + 4)
