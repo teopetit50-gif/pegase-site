@@ -13,6 +13,7 @@ const ROUTES_EN = [
   "/cybersecurite",
   "/offres",
   "/garder-ou-remplacer",
+  "/studio",
   "/gestion",
   "/tarifs",
   "/integrations",

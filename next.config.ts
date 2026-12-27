@@ -140,12 +140,12 @@ const nextConfig: NextConfig = {
       /* 27/12/2026 — Teo : « elle est censée ne plus exister cette page. La
          nouvelle page, c'est censé être studio ». Les deux pages du sur-mesure
          (/offres/sur-mesure, fermée le 23/12, et /sur-mesure) mènent à Omega
-         Studio, en français seulement. Le code reste dans app/sur-mesure et
+         Studio, chacune dans sa langue. Le code reste dans app/sur-mesure et
          app/offres/sur-mesure ; ne plus écrire de lien vers elles. */
       { source: "/offres/sur-mesure", destination: "/studio", permanent: true },
-      { source: "/en/offres/sur-mesure", destination: "/studio", permanent: true },
+      { source: "/en/offres/sur-mesure", destination: "/en/studio", permanent: true },
       { source: "/sur-mesure", destination: "/studio", permanent: true },
-      { source: "/en/sur-mesure", destination: "/studio", permanent: true },
+      { source: "/en/sur-mesure", destination: "/en/studio", permanent: true },
       /* 27/12/2026 — Teo : « pourquoi on ferait pas une et même page ? ». /erx
          (ce qu'est un ERX) a rejoint la page Logiciel. Son code reste dans
          app/erx, dont /offres reprend les feuilles et quatre blocs. */

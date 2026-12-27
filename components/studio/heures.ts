@@ -36,9 +36,17 @@ export function direEcheance(fin: Date, maintenant: Date): string {
   const minuit = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
   const jours = Math.round((minuit(fin) - minuit(maintenant)) / (24 * HEURE));
   const min = fin.getMinutes();
+  // en:retirer-debut
   const heure = `avant ${fin.getHours()} h${min ? ` ${String(min).padStart(2, "0")}` : ""}`;
   if (jours <= 0) return heure;
   if (jours === 1) return `demain ${heure}`;
   const nom = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"][fin.getDay()];
   return `${nom} ${heure}`;
+  // en:retirer-fin
+  // en:ajouter const h = fin.getHours();
+  // en:ajouter const heure = `before ${h % 12 || 12}${min ? `:${String(min).padStart(2, "0")}` : ""} ${h < 12 ? "am" : "pm"}`;
+  // en:ajouter if (jours <= 0) return heure;
+  // en:ajouter if (jours === 1) return `tomorrow ${heure}`;
+  // en:ajouter const nom = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][fin.getDay()];
+  // en:ajouter return `${nom} ${heure}`;
 }

@@ -161,10 +161,10 @@ export default function Studio() {
                     <h4>Customers have been told</h4>
                     <Rangs
                       lignes={[
-                        ["Garage du Lac", "Truck 1", "11 h 20"],
-                        ["Hôtel des Palmes", "Truck 1", "11 h 50"],
-                        ["Sainte-Anne Bakery", "Truck 3", "12 h 15"],
-                        ["Harbor Clinic", "Truck 1, closed at noon", "13 h 40"],
+                        ["Garage du Lac", "Truck 1", "11:20 am"],
+                        ["Hôtel des Palmes", "Truck 1", "11:50 am"],
+                        ["Sainte-Anne Bakery", "Truck 3", "12:15 pm"],
+                        ["Harbor Clinic", "Truck 1, closed at noon", "1:40 pm"],
                       ]}
                     />
                     <p className="petit">And three more deliveries.</p>
@@ -176,7 +176,7 @@ export default function Studio() {
         </Reduit>
       </div>
       <div className="ac-pied-lien">
-        <Lien href="/studio">Try Omega Studio</Lien>
+        <Lien href="/en/studio">Try Omega Studio</Lien>
       </div>
     </Bloc>
   );
