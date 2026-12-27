@@ -64,11 +64,6 @@ export default function PiedSite() {
                         {"Supplier invoices"}
                       </Link>
                     </li>
-                    <li>
-                      <Link href={"/en/sur-mesure"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
-                        {"Custom"}
-                      </Link>
-                    </li>
                   </ul>
                 </div>
               </div>
@@ -233,7 +228,7 @@ export default function PiedSite() {
           </div>
         </div>
         {/* 23/12/2026 — ce qu'est Omega, la même phrase au pied de chaque page */}
-        <p className={"pied-long mx-auto max-w-[760px] px-[32px] pt-6 text-center text-xs leading-relaxed text-pretty opacity-75"}>
+        <p className={"pied-long mx-auto! max-w-[760px] px-[32px] pt-6 text-center text-xs leading-relaxed text-pretty opacity-75"}>
           {`${PHRASE} ${ZONES}`}
         </p>
         <div className={"pied-long flex items-center justify-center gap-4 p-3"}>

@@ -8,13 +8,11 @@
    ══════════════════════════════════════════════════════════════════════ */
 
 const ROUTES_EN = [
-  "/erx",
   "/agents-ia",
   "/formation",
   "/cybersecurite",
   "/offres",
   "/garder-ou-remplacer",
-  "/sur-mesure",
   "/gestion",
   "/tarifs",
   "/integrations",

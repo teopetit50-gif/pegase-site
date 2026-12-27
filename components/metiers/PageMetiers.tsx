@@ -35,7 +35,7 @@ import { EtapesLigne, FilJournee, GrilleModules } from "./Blocs21st";
 import Fonctions from "./Fonctions";
 import { FONCTIONS } from "./fonctions";
 import TableauMetier from "./TableauMetier";
-import { COMMUN, METIERS, RESERVER, SUR_MESURE, type Metier } from "./textes";
+import { COMMUN, METIERS, RESERVER, STUDIO, type Metier } from "./textes";
 import { Reduit } from "@/components/ui/Reduit";
 
 const TEXTES_CHAMP = {
@@ -259,7 +259,7 @@ function Demarrer() {
         chapo={
           <>
             {d.surMesure}{" "}
-            <Link href={SUR_MESURE} className="ch-lien">
+            <Link href={STUDIO} className="ch-lien">
               {d.surMesureLien}
             </Link>
           </>

@@ -52,7 +52,7 @@ export default function SxHero() {
                   </h1>
                 </div>
                 <p className={"max-w-[680px] px-[14px] ipad:px-0 font-tight text-[14px] leading-[25.5px] tracking-[-0.28px] text-[#121212] opacity-80 ipad:text-[17px] ipad:tracking-[-0.34px]"}>
-                  {"Omega réunit toute votre gestion en seize modules, des ventes à la comptabilité. Des agents y font le travail qui revient. Nous l'installons chez vous."}
+                  {"Omega réunit toute votre gestion, connaît votre métier et fait le travail qui revient. Nous l'installons chez vous, puis vous y ajoutez ce que vous voulez."}
                 </p>
                 <div className={"flex flex-wrap items-center justify-center gap-[16px]"}>
                   <Button asChild variant={"link"}>

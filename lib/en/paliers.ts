@@ -185,7 +185,7 @@ export const postesDepuisUrl = (brut: string | null | undefined): Poste[] => {
    faire comprendre qu'Omega peut tout faire ») ———
    Pas un poste de plus : une ligne sous les quatre, dans chaque carte, qui
    dit que ce qui n'est pas dans la liste se construit aussi. Elle ne se
-   coche pas — elle mène à /offres/sur-mesure, où la promesse est cadrée
+   coche pas — elle mène à /studio, où la promesse est cadrée
    (devis avant tout engagement). Le texte redit celui de cette page. */
 export const SUR_MESURE = {
   nom: "A role specific to your trade",
@@ -194,7 +194,7 @@ export const SUR_MESURE = {
   /* 08/09 — la ligne courte de la tuile (même règle que Poste.court) */
   court: "A task not on the list? It gets built on the same foundations.",
   cta: "Describe your case",
-  href: "/en/sur-mesure",
+  href: "/studio",
 };
 
 /* 15/09/2026 — la table COMPRIS (PULSE / VAULT et leurs slugs) est retirée :

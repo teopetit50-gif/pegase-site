@@ -7,10 +7,34 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-/* 23/12/2026 — qui est Omega, où, pour qui : trois questions ajoutées à la
-   main, à reposer après toute régénération, comme le lien vers /erx dans la
-   première réponse. */
-const EN_PLUS: { cle: string; q: string; r: ReactNode }[] = [
+/* 27/12/2026 — six questions gardées, écrites ici (la page d'accueil répond
+   au reste) : à reposer après toute régénération. */
+const QUESTIONS: { cle: string; q: string; r: ReactNode }[] = [
+  {
+    cle: "prix",
+    q: "Combien coûte Omega ?",
+    r: "Un forfait par mois et par société, utilisateurs illimités, IA de tous les jours comprise. L'installation a un prix fixe. Tout est écrit dans votre proposition, avant tout engagement.",
+  },
+  {
+    cle: "delai",
+    q: "Combien de temps faut-il pour passer sur Omega ?",
+    r: "En trois temps : vos données sont reprises, vos équipes passent sur Omega, puis vos agents sur mesure arrivent. Chaque durée est écrite dans votre proposition.",
+  },
+  {
+    cle: "logiciel",
+    q: "Puis-je garder mon logiciel actuel ?",
+    r: "Oui. Omega s'installe à côté et s'y branche, ou prend sa place. Vous choisissez pendant l'installation.",
+  },
+  {
+    cle: "metier",
+    q: "Omega convient-il à mon métier ?",
+    r: "Oui, aux petites entreprises, aux PME et aux groupes de plusieurs sociétés, quel que soit leur métier. Nous réglons Omega sur vos mots et vos règles.",
+  },
+  {
+    cle: "ia",
+    q: "Faut-il s'y connaître en IA ?",
+    r: "Non. Vous cliquez ou vous écrivez une phrase, comme dans un message.",
+  },
   {
     cle: "qui",
     q: "Qui est derrière Omega ?",
@@ -24,26 +48,6 @@ const EN_PLUS: { cle: string; q: string; r: ReactNode }[] = [
       </>
     ),
   },
-  {
-    cle: "ou",
-    q: "Où travaillez-vous ?",
-    // en:retirer-debut
-    r: (
-      <>
-        <Link href={"/antilles"} className={"underline underline-offset-[3px]"}>
-          {"En Guadeloupe et en Martinique"}
-        </Link>
-        {", dans toute la France, en Europe et à l'international. Le premier appel se fait en visioconférence."}
-      </>
-    ),
-    // en:retirer-fin
-    // en:ajouter r: "In Guadeloupe and Martinique, across France, in Europe and internationally. The first call takes place by video.",
-  },
-  {
-    cle: "pour-qui",
-    q: "À qui s'adresse Omega ?",
-    r: "Aux petites entreprises, aux PME et aux groupes de plusieurs sociétés, quel que soit leur métier.",
-  },
 ];
 
 export default function SxFaq() {
@@ -56,12 +60,7 @@ export default function SxFaq() {
               {"FAQ"}
             </span>
             <h2>
-              {"Vos questions, nos réponses."}
-              {" "}
-              <br className="br-titre" />
-              <span>
-                {"Ce qu'on nous demande avant de passer à Omega."}
-              </span>
+              {"Vos questions."}
             </h2>
             <div className={"faq-aside"}>
               <p>
@@ -78,161 +77,9 @@ export default function SxFaq() {
           <span className={"faq-intro-guide"} data-gutter-guide={"bottom"} aria-hidden={"true"} />
         </header>
         <ul className={"faq-list"}>
-          <li className={"faq-item is-open"} data-gutter-guide={"bottom"}>
-            <button type={"button"} className={"faq-q"} id={"_R_ltavb_-q7"} aria-expanded={"true"} aria-controls={"_R_ltavb_-a7"}>
-              <span>
-                {"En quoi Omega est-il différent d'un ERP classique ?"}
-              </span>
-              <span className={"faq-icon"} aria-hidden={"true"}>
-                <svg xmlns={"http://www.w3.org/2000/svg"} fill={"none"} viewBox={"0 0 24 24"} className={"solar solar-alt-arrow-down-outline"} style={{ "width": "16px", "height": "16px" } as CSSProperties} color={"var(--solar-color, currentColor)"} strokeWidth={"var(--solar-stroke-width, 1.5)"} aria-hidden={"true"}>
-                  <use href={"/icones/accueil.svg#alt-arrow-down-outline"} />
-                </svg>
-              </span>
-            </button>
-            <div className={"faq-panel"} id={"_R_ltavb_-a7"} role={"region"} aria-labelledby={"_R_ltavb_-q7"}>
-              <div>
-                <p>
-                  {"Un ERP enregistre vos ventes, vos achats et votre comptabilité. Un ERX fait aussi une partie du travail : relances, saisie des factures, contrôle des paiements, réponses aux clients. C'est le nom que le cabinet Gartner donne depuis 2026 à la génération qui suit l'ERP."}
-                </p>
-              </div>
-            </div>
-          </li>
-          <li className={"faq-item"} data-gutter-guide={"bottom"}>
-            <button type={"button"} className={"faq-q"} id={"_R_ltavb_-q0"} aria-expanded={"false"} aria-controls={"_R_ltavb_-a0"}>
-              <span>
-                {"Combien coûte Omega ?"}
-              </span>
-              <span className={"faq-icon"} aria-hidden={"true"}>
-                <svg xmlns={"http://www.w3.org/2000/svg"} fill={"none"} viewBox={"0 0 24 24"} className={"solar solar-alt-arrow-down-outline"} style={{ "width": "16px", "height": "16px" } as CSSProperties} color={"var(--solar-color, currentColor)"} strokeWidth={"var(--solar-stroke-width, 1.5)"} aria-hidden={"true"}>
-                  <use href={"/icones/accueil.svg#alt-arrow-down-outline"} />
-                </svg>
-              </span>
-            </button>
-            <div className={"faq-panel"} id={"_R_ltavb_-a0"} role={"region"} aria-labelledby={"_R_ltavb_-q0"} inert={true}>
-              <div>
-                <p>
-                  {"Un forfait par mois et par société, utilisateurs illimités, IA de tous les jours comprise. L'installation a un prix fixe. Tout est écrit dans votre proposition, avant tout engagement."}
-                </p>
-              </div>
-            </div>
-          </li>
-          <li className={"faq-item"} data-gutter-guide={"bottom"}>
-            <button type={"button"} className={"faq-q"} id={"_R_ltavb_-q1"} aria-expanded={"false"} aria-controls={"_R_ltavb_-a1"}>
-              <span>
-                {"Peut-on changer d'offre plus tard ?"}
-              </span>
-              <span className={"faq-icon"} aria-hidden={"true"}>
-                <svg xmlns={"http://www.w3.org/2000/svg"} fill={"none"} viewBox={"0 0 24 24"} className={"solar solar-alt-arrow-down-outline"} style={{ "width": "16px", "height": "16px" } as CSSProperties} color={"var(--solar-color, currentColor)"} strokeWidth={"var(--solar-stroke-width, 1.5)"} aria-hidden={"true"}>
-                  <use href={"/icones/accueil.svg#alt-arrow-down-outline"} />
-                </svg>
-              </span>
-            </button>
-            <div className={"faq-panel"} id={"_R_ltavb_-a1"} role={"region"} aria-labelledby={"_R_ltavb_-q1"} inert={true}>
-              <div>
-                <p>
-                  {"Oui. Vous ajoutez un pack ou un agent quand vous voulez. Le prix de chaque ajout est écrit avant son installation."}
-                </p>
-              </div>
-            </div>
-          </li>
-          <li className={"faq-item"} data-gutter-guide={"bottom"}>
-            <button type={"button"} className={"faq-q"} id={"_R_ltavb_-q2"} aria-expanded={"false"} aria-controls={"_R_ltavb_-a2"}>
-              <span>
-                {"Combien de temps faut-il pour passer sur Omega ?"}
-              </span>
-              <span className={"faq-icon"} aria-hidden={"true"}>
-                <svg xmlns={"http://www.w3.org/2000/svg"} fill={"none"} viewBox={"0 0 24 24"} className={"solar solar-alt-arrow-down-outline"} style={{ "width": "16px", "height": "16px" } as CSSProperties} color={"var(--solar-color, currentColor)"} strokeWidth={"var(--solar-stroke-width, 1.5)"} aria-hidden={"true"}>
-                  <use href={"/icones/accueil.svg#alt-arrow-down-outline"} />
-                </svg>
-              </span>
-            </button>
-            <div className={"faq-panel"} id={"_R_ltavb_-a2"} role={"region"} aria-labelledby={"_R_ltavb_-q2"} inert={true}>
-              <div>
-                <p>
-                  {"En trois temps : vos données sont reprises, vos équipes passent sur Omega, puis vos agents sur mesure arrivent. Chaque durée est écrite dans votre proposition."}
-                </p>
-              </div>
-            </div>
-          </li>
-          <li className={"faq-item"} data-gutter-guide={"bottom"}>
-            <button type={"button"} className={"faq-q"} id={"_R_ltavb_-q3"} aria-expanded={"false"} aria-controls={"_R_ltavb_-a3"}>
-              <span>
-                {"Les agents font-ils quelque chose sans demander ?"}
-              </span>
-              <span className={"faq-icon"} aria-hidden={"true"}>
-                <svg xmlns={"http://www.w3.org/2000/svg"} fill={"none"} viewBox={"0 0 24 24"} className={"solar solar-alt-arrow-down-outline"} style={{ "width": "16px", "height": "16px" } as CSSProperties} color={"var(--solar-color, currentColor)"} strokeWidth={"var(--solar-stroke-width, 1.5)"} aria-hidden={"true"}>
-                  <use href={"/icones/accueil.svg#alt-arrow-down-outline"} />
-                </svg>
-              </span>
-            </button>
-            <div className={"faq-panel"} id={"_R_ltavb_-a3"} role={"region"} aria-labelledby={"_R_ltavb_-q3"} inert={true}>
-              <div>
-                <p>
-                  {"Seulement sous le seuil que vous fixez. Au départ, tout passe par vous. La comptabilité est toujours validée."}
-                </p>
-              </div>
-            </div>
-          </li>
-          <li className={"faq-item"} data-gutter-guide={"bottom"}>
-            <button type={"button"} className={"faq-q"} id={"_R_ltavb_-q4"} aria-expanded={"false"} aria-controls={"_R_ltavb_-a4"}>
-              <span>
-                {"Où sont stockées nos données ?"}
-              </span>
-              <span className={"faq-icon"} aria-hidden={"true"}>
-                <svg xmlns={"http://www.w3.org/2000/svg"} fill={"none"} viewBox={"0 0 24 24"} className={"solar solar-alt-arrow-down-outline"} style={{ "width": "16px", "height": "16px" } as CSSProperties} color={"var(--solar-color, currentColor)"} strokeWidth={"var(--solar-stroke-width, 1.5)"} aria-hidden={"true"}>
-                  <use href={"/icones/accueil.svg#alt-arrow-down-outline"} />
-                </svg>
-              </span>
-            </button>
-            <div className={"faq-panel"} id={"_R_ltavb_-a4"} role={"region"} aria-labelledby={"_R_ltavb_-q4"} inert={true}>
-              <div>
-                <p>
-                  {"À Paris, en France, chiffrées, dans un espace réservé à votre entreprise. Jamais utilisées pour entraîner un modèle."}
-                </p>
-              </div>
-            </div>
-          </li>
-          <li className={"faq-item"} data-gutter-guide={"bottom"}>
-            <button type={"button"} className={"faq-q"} id={"_R_ltavb_-q5"} aria-expanded={"false"} aria-controls={"_R_ltavb_-a5"}>
-              <span>
-                {"Omega fonctionne-t-il avec nos outils ?"}
-              </span>
-              <span className={"faq-icon"} aria-hidden={"true"}>
-                <svg xmlns={"http://www.w3.org/2000/svg"} fill={"none"} viewBox={"0 0 24 24"} className={"solar solar-alt-arrow-down-outline"} style={{ "width": "16px", "height": "16px" } as CSSProperties} color={"var(--solar-color, currentColor)"} strokeWidth={"var(--solar-stroke-width, 1.5)"} aria-hidden={"true"}>
-                  <use href={"/icones/accueil.svg#alt-arrow-down-outline"} />
-                </svg>
-              </span>
-            </button>
-            <div className={"faq-panel"} id={"_R_ltavb_-a5"} role={"region"} aria-labelledby={"_R_ltavb_-q5"} inert={true}>
-              <div>
-                <p>
-                  {"Oui. Gmail, WhatsApp, Google Sheets, Google Drive, Sage, QuickBooks, HubSpot et d'autres. Vous pouvez aussi garder votre logiciel : Omega s'installe à côté."}
-                </p>
-              </div>
-            </div>
-          </li>
-          <li className={"faq-item"} data-gutter-guide={"bottom"}>
-            <button type={"button"} className={"faq-q"} id={"_R_ltavb_-q6"} aria-expanded={"false"} aria-controls={"_R_ltavb_-a6"}>
-              <span>
-                {"Pouvez-vous construire un module rien que pour nous ?"}
-              </span>
-              <span className={"faq-icon"} aria-hidden={"true"}>
-                <svg xmlns={"http://www.w3.org/2000/svg"} fill={"none"} viewBox={"0 0 24 24"} className={"solar solar-alt-arrow-down-outline"} style={{ "width": "16px", "height": "16px" } as CSSProperties} color={"var(--solar-color, currentColor)"} strokeWidth={"var(--solar-stroke-width, 1.5)"} aria-hidden={"true"}>
-                  <use href={"/icones/accueil.svg#alt-arrow-down-outline"} />
-                </svg>
-              </span>
-            </button>
-            <div className={"faq-panel"} id={"_R_ltavb_-a6"} role={"region"} aria-labelledby={"_R_ltavb_-q6"} inert={true}>
-              <div>
-                <p>
-                  {"Oui. Nous le construisons dans votre ERX, et son prix est écrit avant que nous commencions."}
-                </p>
-              </div>
-            </div>
-          </li>
-          {EN_PLUS.map((x) => (
-            <li key={x.cle} className={"faq-item"} data-gutter-guide={"bottom"}>
-            <button type={"button"} className={"faq-q"} id={`sx-faq-q-${x.cle}`} aria-expanded={"false"} aria-controls={`sx-faq-r-${x.cle}`}>
+          {QUESTIONS.map((x, i) => (
+            <li key={x.cle} className={i ? "faq-item" : "faq-item is-open"} data-gutter-guide={"bottom"}>
+            <button type={"button"} className={"faq-q"} id={`sx-faq-q-${x.cle}`} aria-expanded={i === 0} aria-controls={`sx-faq-r-${x.cle}`}>
               <span>
                 {x.q}
               </span>
@@ -242,7 +89,7 @@ export default function SxFaq() {
                 </svg>
               </span>
             </button>
-            <div className={"faq-panel"} id={`sx-faq-r-${x.cle}`} role={"region"} aria-labelledby={`sx-faq-q-${x.cle}`} inert={true}>
+            <div className={"faq-panel"} id={`sx-faq-r-${x.cle}`} role={"region"} aria-labelledby={`sx-faq-q-${x.cle}`} inert={i > 0}>
               <div>
                 <p>
                   {x.r}

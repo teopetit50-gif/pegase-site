@@ -131,7 +131,7 @@ const COLONNES: {
     nom: "Le sur-mesure",
     resume: "Ce qui n'existe pas encore",
     vedette: true,
-    lien: { label: "Comment se fait le cadrage", href: "/sur-mesure" },
+    lien: { label: "Découvrir Omega Studio", href: "/studio" },
   },
   {
     nom: "Votre site",

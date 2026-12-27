@@ -47,7 +47,7 @@ import HeaderEn from "@/components/en/Header";
    au milieu de ses hooks. Rétablir l'en-tête du site sur l'accueil =
    supprimer la ligne `if`, et retirer <SxNav /> d'app/page.tsx. */
 /* les cinq liens de la barre de l'accueil (SxNav.tsx), dans le même ordre ;
-   « ERX » ajouté le 12/12 pour que la page /erx se trouve depuis partout ;
+   « ERX » (12/12) sort le 27/12 : sa page a rejoint « Logiciel » (Teo : « trop de pages dans le menu ») ;
    le 20/12, « Agents » (qui menait à /offres#catalogue) devient
    « Il analyse », sa propre page (Teo : « on ne vend pas des agents ») ;
    le 21/12, « Formation » (/formation) entre « Il analyse » et « Métiers » ;
@@ -55,7 +55,6 @@ import HeaderEn from "@/components/en/Header";
    le 23/12, « Vos données » (/vos-donnees) juste après elle (Teo) ;
    le 26/12, « Studio » (/studio), l'IA qui construit, après « Logiciel » */
 const LIENS_BARRE: [string, string][] = [
-  ["ERX", "/erx"],
   ["Logiciel", "/offres"],
   ["Studio", "/studio"],
   ["Il analyse", "/il-analyse"],
