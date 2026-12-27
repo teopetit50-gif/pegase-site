@@ -1,0 +1,46 @@
+{
+ "components/metiers/textes.ts": {
+  "Repris": "Filled",
+  "Chantier": "Site",
+  "En cours": "In progress",
+  "Réception": "Handover",
+  "Dépôt": "Deposit",
+  "Réunis": "Merged",
+  "Une journée": "A typical day",
+  "Devis": "Quote",
+  "Transmise": "Sent on",
+  "Réserves suivies": "Punch list tracked",
+  "Fiches": "Records",
+  "Terrain": "Field",
+  "Livré": "Delivered",
+  "Situation": "Progress bill",
+  "Retenue": "Retention",
+  "Terminé": "Finished",
+  "Phase": "Phase",
+  "Signalée": "Reported",
+  "Levée": "Cleared",
+  "Soin": "Treatment",
+  "Libéré": "Freed up",
+  "Retour": "Return",
+  "Rentré": "Back",
+  "Convention": "Agreement",
+  "Séjour": "Stay",
+  "Note": "Bill",
+  "Reprise": "Rebooked",
+  "Pôle": "Division",
+  "BTP": "Construction"
+ },
+ "components/il-analyse/textes.ts": {
+  "Lecture": "Reading"
+ },
+ "components/accueil-sx/ac/donnees-metiers.ts": {
+  "Contrôle": "Check-up"
+ },
+ "components/gestion/visuels.tsx": {
+  "2 h": "2 am",
+  "22 h": "10 pm",
+  "0 h": "12 am",
+  "4 h": "4 am",
+  "6 h": "6 am"
+ }
+}

@@ -70,7 +70,11 @@ function typographieEn(brut) {
     .replace(/^(\d{1,3})\s(\d{3})$/, (m, a, b) => (b.endsWith("00") && a.endsWith("00") ? m : `${a},${b}`));
   return t === nu ? null : t;
 }
-const traduction = (k) => (DICO[k] !== undefined ? DICO[k] : montantEn(k) ?? undefined);
+/* 27/12/2026 (/metiers) — un mot peut avoir deux sens : « Dépôt » est l'entrepôt
+   d'un grossiste et la caution d'un loueur. outils/en/par-fichier.json donne la
+   traduction propre à un fichier source ; elle passe avant le dictionnaire. */
+const PAR_FICHIER = JSON.parse(fs.readFileSync(path.join(DOSSIER, "par-fichier.json"), "utf8"));
+const traduction = (k, f) => (f && PAR_FICHIER[rel(f)]?.[k]) ?? DICO[k] ?? montantEn(k) ?? undefined;
 /* fichiers dont les textes ne servent pas aux pages traduites (données
    importées mais non affichées) : ni lus ni recopiés */
 const IGNORES = new Set(JSON.parse(fs.readFileSync(path.join(DOSSIER, "ignorer.json"), "utf8")));
@@ -150,6 +154,7 @@ function ressembleTexte(s) {
   const t = norm(s);
   if (/\d/.test(t) && /€/.test(t) && t.length < 40) return true; // un montant : 860 € → €860
   if (t.length < 2 || !/[A-Za-zÀ-ÿ]/.test(t)) return false;
+  if (/^\d{1,2} h( \d{2})?$/.test(t)) return true; // « 9 h » : une heure (9 am) ou une durée (9 h), le dictionnaire tranche
   if (balisageSeul(t)) return false;
   if (/^(%|deg|em|px)?[;)]/.test(t) && /[:(]$/.test(t)) return false; // « %;top: », « deg) translateZ( »
   if (/^(https?:|mailto:|tel:|\/|#|\.\/|\.\.\/|@\/|data:)/.test(t)) return false;
@@ -288,7 +293,7 @@ function analyser(f) {
       if (v === "fr-FR" && /^toLocale/.test(appel)) textes.push({ debut: n.getStart(sf), fin: n.getEnd(), brut: v, genre: "chaine", quote: src[n.getStart(sf)], en: "en-US" });
       else if (!exclu && typographieEn(v) !== null) textes.push({ debut: n.getStart(sf), fin: n.getEnd(), brut: v, genre: "chaine", quote: src[n.getStart(sf)] });
       else if (!exclu && ressembleTexte(v)) textes.push({ debut: n.getStart(sf), fin: n.getEnd(), brut: v, genre: "chaine", quote: src[n.getStart(sf)] });
-      else if ((!exclu || (logique(n) && !structurel(n))) && traduction(norm(v)) !== undefined && traduction(norm(v)) !== v) textes.push({ debut: n.getStart(sf), fin: n.getEnd(), brut: v, genre: "chaine", quote: src[n.getStart(sf)] });
+      else if ((!exclu || (logique(n) && !structurel(n))) && traduction(norm(v), f) !== undefined && traduction(norm(v), f) !== v) textes.push({ debut: n.getStart(sf), fin: n.getEnd(), brut: v, genre: "chaine", quote: src[n.getStart(sf)] });
     }
     if (ts.isTemplateExpression(n)) {
       /* un lien bâti en gabarit : `/blog/${slug}`, `/contact?sujet=${s}#ecrire`.
@@ -307,7 +312,7 @@ function analyser(f) {
       const morceaux = [n.head, ...n.templateSpans.map((s) => s.literal)];
       for (const m of morceaux) {
         const v = m.text;
-        const connu = traduction(norm(v)) !== undefined && traduction(norm(v)) !== norm(v);
+        const connu = traduction(norm(v), f) !== undefined && traduction(norm(v), f) !== norm(v);
         if ((ressembleTexte(v) || (norm(v) && connu) || typographieEn(v) !== null) && !dansAppelExclu(n) && !(attrDe(n) && ATTRS_NON_TEXTE.has(attrDe(n)))) {
           // le morceau brut entre ` ou } et ${ ou `
           const debut = m.getStart(sf) + 1;
@@ -337,7 +342,7 @@ function parcourir(f, pile = new Set()) {
   for (const t of a.textes) {
     const k = norm(t.brut);
     if (t.en || typographieEn(t.brut) !== null) { copie = true; continue; }
-    const en = traduction(k);
+    const en = traduction(k, f);
     if (en === undefined) {
       if (!manquants.has(k)) manquants.set(k, new Set());
       manquants.get(k).add(rel(f));
@@ -364,11 +369,11 @@ const echapper = (s, q) => {
 };
 const echapperJsx = (s) => s.replace(/[{}<>]/g, (c) => `{"${c}"}`).replace(/'/g, "&apos;").replace(/"/g, "&quot;");
 
-function traduireBrut(brut) {
+function traduireBrut(brut, f) {
   const typo = typographieEn(brut);
   if (typo !== null) return typo;
   const k = norm(brut);
-  const en = traduction(k);
+  const en = traduction(k, f);
   if (en === undefined || en === k) return null;
   // garder les espaces de tête et de queue (ils comptent dans « Votre prix se fixe pendant un »)
   // sauf devant « : », « ? » et « % », et au bord des guillemets : l'anglais n'en met pas
@@ -405,7 +410,7 @@ function ecrire(f) {
   }
   for (const t of a.textes) {
     if (pris.has(t.debut)) continue;
-    const en = t.en ?? traduireBrut(t.brut);
+    const en = t.en ?? traduireBrut(t.brut, f);
     if (en === null) continue;
     let txt;
     if (t.genre === "jsx") txt = echapperJsx(en);

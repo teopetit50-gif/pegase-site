@@ -30,7 +30,7 @@ export default function PiedSite() {
           <div className={"relative mx-auto w-full max-w-[1920px] border-b border-current/10 px-[32px] ipad:px-[52px] desktop-sm:px-[72px]"}>
             <div className={"grid grid-cols-1 divide-y divide-current/10 md:grid-cols-4 md:divide-x md:divide-y-0"}>
               <div className={"relative"}>
-                <Link href={"/il-analyse"} data-gutter-guide={"bottom"} className={"group flex items-center justify-between border-b border-current/10 px-3 py-2.5 text-sm transition-colors hover:bg-current/5"}>
+                <Link href={"/en/il-analyse"} data-gutter-guide={"bottom"} className={"group flex items-center justify-between border-b border-current/10 px-3 py-2.5 text-sm transition-colors hover:bg-current/5"}>
                   <span className={"font-medium"}>
                     {"It analyzes"}
                   </span>
@@ -143,7 +143,7 @@ export default function PiedSite() {
                       </Link>
                     </li>
                     <li>
-                      <Link href={"/metiers"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
+                      <Link href={"/en/metiers"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
                         {"Industries"}
                       </Link>
                     </li>

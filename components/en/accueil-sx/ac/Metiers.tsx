@@ -124,7 +124,7 @@ export default function Metiers() {
           </div>
           <div className="ac-metier-pied">
             <p>Don&apos;t see your trade? We set Omega up for it with you.</p>
-            <Lien href="/metiers">See the trades</Lien>
+            <Lien href="/en/metiers">See the trades</Lien>
           </div>
         </div>
         <Reduit ecran={900} marges={0} tablette>

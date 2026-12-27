@@ -229,7 +229,7 @@ export const MENU: Rubrique[] = [
   { label: "Cybersecurity", href: "/en/cybersecurite" },
   /* 23/12/2026 — idem (Teo : « elle n'y est pas ») : sortie de « Ressources » */
   { label: "Your data", href: "/en/vos-donnees" },
-  { label: "Industries", href: "/metiers" },
+  { label: "Industries", href: "/en/metiers" },
   { label: "Pricing", href: "/en/tarifs" },
   {
     label: "Resources",

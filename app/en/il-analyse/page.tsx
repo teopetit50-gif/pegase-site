@@ -1,0 +1,147 @@
+/* GÉNÉRÉ par outils/en/traduire.mjs depuis app/il-analyse/page.tsx — ne pas éditer :
+   changer la page française ou outils/en/fr-en.json, puis relancer. */
+import type { Metadata } from "next";
+import { metaPage } from "@/lib/seo";
+import Link from "next/link";
+import PageShell from "@/components/en/PageShell";
+import Cadre from "@/components/charte/Cadre";
+import Section from "@/components/charte/Section";
+import EnTeteSection from "@/components/charte/EnTeteSection";
+import Appel from "@/components/charte/Appel";
+import Bouton from "@/components/charte/Bouton";
+import { Scene } from "@/components/charte/Cartes";
+import { Automatisations, CarteProposition } from "@/components/en/il-analyse/Ecrans";
+import { AvantApres, Chaine, NuitMatin, Onglets, Pile, Savoirs, Signaux } from "@/components/en/il-analyse/Sections";
+import {
+  ANALYSE,
+  APPEL,
+  CONNAIT,
+  CONSEIL,
+  DECIDE,
+  HEROS,
+  MAIN,
+  MATIN,
+  NOM,
+  PROPOSE,
+  RESERVER,
+  TRAVAIL,
+} from "@/components/en/il-analyse/textes";
+import "@/app/il-analyse/il-analyse.css";
+
+/* ══════════════════════════════════════════════════════════════════════
+   /il-analyse — « Un ERX qui analyse votre entreprise. » (21/12/2026)
+
+   La page qui remplace l'entrée « Agents » du menu (elle menait à
+   /offres#catalogue). Le fil, voulu par Teo le 21/12 : une fois livré,
+   l'ERX fait le travail qui revient (01), il connaît toute l'entreprise
+   (02), il l'analyse (03), il propose la solution (04), vous décidez (05),
+   comme un cabinet de conseil mais chaque jour (06), et le point du matin
+   (07). Tous les textes et leurs sources : components/il-analyse/textes.ts.
+
+   Le dessin est celui de la charte (components/charte) : cadre hachuré,
+   sections à filet, en-têtes à pastille, cartes jointives, bandeau
+   d'appel, comme /erx. Depuis le 22/12, chaque section a son propre
+   composant (components/il-analyse/Sections.tsx) ; la carte du héros et
+   la liste des règles restent dans Ecrans.tsx.
+   ══════════════════════════════════════════════════════════════════════ */
+
+export const metadata: Metadata = metaPage({
+  chemin: "/en/il-analyse",
+  titre: "Analyze your company's figures with AI",
+  description:
+    "Omega analyzes every figure in your company, understands how it runs and tells you every day what could go better.",
+  court: true,
+});
+
+export default function PageIlAnalyse() {
+  return (
+    <PageShell>
+      <Cadre>
+        <div className="ia">
+          <Section>
+            <EnTeteSection
+              niveau={1}
+              haut
+              pastille={NOM}
+              titre={HEROS.titre}
+              suite={HEROS.suite}
+              chapo={HEROS.chapo}
+              actions={
+                <Bouton href={RESERVER} icone="calendrier">
+                  {HEROS.bouton}
+                </Bouton>
+              }
+            />
+            <CarteProposition />
+          </Section>
+
+          <Section>
+            <EnTeteSection pastille={TRAVAIL.pastille} titre={TRAVAIL.titre} chapo={TRAVAIL.chapo} />
+            <Onglets />
+            <div className="ch-contenu ia-autre">
+              <p>
+                {TRAVAIL.autre}{" "}
+                <Link className="ch-lien" href={TRAVAIL.autreLien.href}>
+                  {TRAVAIL.autreLien.texte}
+                </Link>
+              </p>
+            </div>
+          </Section>
+
+          <Section>
+            <EnTeteSection pastille={CONNAIT.pastille} titre={CONNAIT.titre} chapo={CONNAIT.chapo} />
+            <Savoirs />
+          </Section>
+
+          <Section>
+            <EnTeteSection pastille={ANALYSE.pastille} titre={ANALYSE.titre} chapo={ANALYSE.chapo} />
+            <Signaux />
+          </Section>
+
+          <Section>
+            <EnTeteSection pastille={PROPOSE.pastille} titre={PROPOSE.titre} chapo={PROPOSE.chapo} />
+            <div className="ch-contenu">
+              <Pile />
+            </div>
+          </Section>
+
+          <Section>
+            <EnTeteSection pastille={DECIDE.pastille} titre={DECIDE.titre} chapo={DECIDE.chapo} />
+            <div className="ch-contenu">
+              <Scene className="ia-scene-large">
+                <Automatisations />
+              </Scene>
+            </div>
+          </Section>
+
+          <Section>
+            <EnTeteSection pastille={CONSEIL.pastille} titre={CONSEIL.titre} suite={CONSEIL.suite} chapo={CONSEIL.chapo} />
+            <AvantApres />
+          </Section>
+
+          <Section>
+            <EnTeteSection pastille={MATIN.pastille} titre={MATIN.titre} chapo={MATIN.chapo} />
+            <NuitMatin />
+          </Section>
+
+          <Section>
+            <EnTeteSection pastille={MAIN.pastille} titre={MAIN.titre} chapo={MAIN.chapo} />
+            <div className="ch-contenu">
+              <Chaine />
+            </div>
+          </Section>
+
+          <Appel
+            titre={APPEL.titre}
+            suite={APPEL.suite}
+            actions={
+              <Bouton href={RESERVER} icone="calendrier">
+                {APPEL.bouton}
+              </Bouton>
+            }
+          />
+        </div>
+      </Cadre>
+    </PageShell>
+  );
+}

@@ -14,6 +14,8 @@ const ROUTES_EN = [
   "/offres",
   "/garder-ou-remplacer",
   "/studio",
+  "/il-analyse",
+  "/metiers",
   "/gestion",
   "/tarifs",
   "/integrations",
@@ -30,7 +32,7 @@ const ROUTES_EN = [
 export const estAnglais = (chemin: string) => chemin === "/en" || chemin.startsWith("/en/");
 
 export const existeEnAnglais = (chemin: string) =>
-  chemin === "/" || ROUTES_EN.includes(chemin) || /^\/blog\/[^/]+$/.test(chemin);
+  chemin === "/" || ROUTES_EN.includes(chemin) || /^\/(blog|metiers)\/[^/]+$/.test(chemin);
 
 /** La même page en anglais, ou l'accueil anglais si elle n'a pas de version anglaise. */
 export function versAnglais(chemin: string): string {

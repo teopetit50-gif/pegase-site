@@ -17,7 +17,7 @@ const LIENS = [
   { href: "/en/offres", nom: "Everything we offer" },
   { href: "/en/gestion", nom: "Operations" },
   { href: "/en/studio", nom: "Omega Studio" },
-  { href: "/metiers", nom: "Industries" },
+  { href: "/en/metiers", nom: "Industries" },
   { href: "/en/tarifs", nom: "Pricing" },
   { href: "/en/reserver-un-audit", nom: "Book a call" },
   { href: "/en/contact", nom: "Customer service" },

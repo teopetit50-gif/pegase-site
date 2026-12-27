@@ -114,7 +114,7 @@ export default function Analyse() {
         </div>
       </div>
       <div className="ac-pied-lien">
-        <Lien href="/il-analyse">See everything Omega analyzes</Lien>
+        <Lien href="/en/il-analyse">See everything Omega analyzes</Lien>
       </div>
     </Bloc>
   );

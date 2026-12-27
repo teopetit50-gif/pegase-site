@@ -54,7 +54,7 @@ export const METIERS_ACCUEIL: MetierAccueil[] = [
       type: "tableau",
       colonnes: ["Item", "Inventory", "Joseph Building", "Ramos Plumbing", "Bâti Services"],
       lignes: [
-        ["Cement 35 kg", "120 sacs", "€9.80", "€9.40", "€8.90"],
+        ["Cement 35 kg", "120 bags", "€9.80", "€9.40", "€8.90"],
         ["Corrugated sheet 3 m", "18 sheets", "€24.50", "€24.50", "€22.90"],
         ["PVC pipe 100", "86 lengths", "€12.10", "€10.80", "€11.60"],
         ["Stainless screws 5 × 50", "340 boxes", "€7.20", "€7.60", "€6.90"],
@@ -112,11 +112,11 @@ export const METIERS_ACCUEIL: MetierAccueil[] = [
     sousTitre: "A slot just opened up",
     vue: {
       type: "planning",
-      tetes: ["9 h", "10 h", "11 h", "14 h", "15 h", "16 h"],
+      tetes: ["9 am", "10 am", "11 am", "2 pm", "3 pm", "4 pm"],
       lignes: [
-        { nom: "Dr. Morel", blocs: [[0, 1, "Control"], [1, 3, "Crown"], [3, 5, "Implant", "bleu"], [5, 6, "Follow-up"]] },
+        { nom: "Dr. Morel", blocs: [[0, 1, "Check-up"], [1, 3, "Crown"], [3, 5, "Implant", "bleu"], [5, 6, "Follow-up"]] },
         { nom: "Dr. Lambert", blocs: [[0, 2, "Care"], [2, 3, "Free", "creux"], [3, 6, "Denture"]] },
-        { nom: "Dr. Girard", blocs: [[0, 3, "Bridge"], [3, 4, "Control"], [4, 6, "Care"]] },
+        { nom: "Dr. Girard", blocs: [[0, 3, "Bridge"], [3, 4, "Check-up"], [4, 6, "Care"]] },
         { nom: "Assistant", blocs: [[0, 2, "Scaling"], [2, 4, "X-ray"], [4, 6, "Scaling"]] },
       ],
     },

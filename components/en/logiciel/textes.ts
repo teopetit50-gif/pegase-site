@@ -122,7 +122,7 @@ export const MODULES = {
       nom: "Documents",
       fort: "Renamed and filed on arrival.",
       texte: "Invoice, delivery note or statement: each document joins its customer's or supplier's folder.",
-      lien: { libelle: "See what it reads", href: "/il-analyse" },
+      lien: { libelle: "See what it reads", href: "/en/il-analyse" },
       alt: "Example of documents received: their new name, their original name and the folder they are filed in.",
     },
     {

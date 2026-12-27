@@ -436,5 +436,8 @@
  "Annoncé sur la page : un devis sous une heure.",
  "h",
  "Landesarchiv Baden-Württemberg, Staatsarchiv Ludwigsburg K 412 IV DO 11255",
- "CC BY 4.0"
+ "CC BY 4.0",
+ ", minmax(0, 1fr))",
+ "1 h",
+ "2 h"
 ]

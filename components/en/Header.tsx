@@ -54,11 +54,11 @@ import LienLangue from "@/components/LienLangue";
 const LIENS_BARRE: [string, string][] = [
   ["Software", "/en/offres"],
   ["Studio", "/en/studio"],
-  ["It analyzes", "/il-analyse"],
+  ["It analyzes", "/en/il-analyse"],
   ["Training", "/en/formation"],
   ["Cybersecurity", "/en/cybersecurite"],
   ["Your data", "/en/vos-donnees"],
-  ["Industries", "/metiers"],
+  ["Industries", "/en/metiers"],
   ["Pricing", "/en/tarifs"],
 ];
 
