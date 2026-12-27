@@ -3,6 +3,7 @@ import { googleSansAccueil } from "@/app/_polices/google-sans-accueil";
 import SxRegles from "@/components/accueil-sx/SxRegles";
 import "./charte.css";
 import LienLangue from "@/components/LienLangue";
+import PiedCourt from "./PiedCourt";
 import { PHRASE, ZONES } from "@/lib/identite";
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -21,7 +22,8 @@ export default function PiedSite() {
   return (
     <footer className={`charte-pied ch-pied ${googleSansAccueil.variable}`}>
       <div className={"border-t border-current/10 normal-case tracking-normal"}>
-        <div className={"relative isolate"}>
+        <PiedCourt />
+        <div className={"pied-long relative isolate"}>
           <SxRegles couleur={"rgb(255 255 255 / 10%)"} repereHaut={false} repereBas={false} />
           <div className={"relative mx-auto w-full max-w-[1920px] border-b border-current/10 px-[32px] ipad:px-[52px] desktop-sm:px-[72px]"}>
             <div className={"grid grid-cols-1 divide-y divide-current/10 md:grid-cols-4 md:divide-x md:divide-y-0"}>
@@ -229,10 +231,10 @@ export default function PiedSite() {
           </div>
         </div>
         {/* 23/12/2026 — ce qu'est Omega, la même phrase au pied de chaque page */}
-        <p className={"mx-auto max-w-[760px] px-[32px] pt-6 text-center text-xs leading-relaxed text-pretty opacity-75"}>
+        <p className={"pied-long mx-auto max-w-[760px] px-[32px] pt-6 text-center text-xs leading-relaxed text-pretty opacity-75"}>
           {`${PHRASE} ${ZONES}`}
         </p>
-        <div className={"flex items-center justify-center gap-4 p-3"}>
+        <div className={"pied-long flex items-center justify-center gap-4 p-3"}>
           <p className={"text-xs opacity-55"}>
             {"Le logiciel qui fait le travail. © 2026 Omega."}
           </p>

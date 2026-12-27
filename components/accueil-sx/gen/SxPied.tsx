@@ -3,7 +3,8 @@
    outils/sx/textes-fr.json. Pour changer un TEXTE : le dictionnaire, puis
    régénérer. Ne pas retoucher une classe sans repasser outils/sx/compare.mjs.
    Retouche à la main : le lien « Formation » vers /formation (21/12/2026)
-   et « Cybersécurité » vers /cybersecurite (22/12/2026), à reposer après toute régénération. */
+   et « Cybersécurité » vers /cybersecurite (22/12/2026), à reposer après toute régénération,
+   comme <PiedCourt /> et les trois `pied-long` (27/12/2026). */
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
@@ -11,13 +12,15 @@ import { Button } from "@/components/ui/button";
 import SxMotSymbole from "../SxMotSymbole";
 import SxRegles from "../SxRegles";
 import LienLangue from "@/components/LienLangue";
+import PiedCourt from "@/components/charte/PiedCourt";
 import { PHRASE, ZONES } from "@/lib/identite";
 
 export default function SxPied() {
   return (
     <footer className={"sgf "} style={{ "--sgf-bg": "#0a0a0a", "--sgf-top": "#2a2a2a", "--sgf-ink": "#ffffff", "--sgf-mono": "var(--font-google-sans), Arial, sans-serif" } as CSSProperties} data-in={"false"}>
       <div className={"border-t border-current/10 normal-case tracking-normal"}>
-        <div className={"relative isolate"}>
+        <PiedCourt />
+        <div className={"pied-long relative isolate"}>
           <SxRegles couleur={"rgb(255 255 255 / 10%)"} repereHaut={false} repereBas={false} />
           <div className={"relative mx-auto w-full max-w-[1920px] border-b border-current/10 px-[32px] ipad:px-[52px] desktop-sm:px-[72px]"}>
             <div className={"grid grid-cols-1 divide-y divide-current/10 md:grid-cols-4 md:divide-x md:divide-y-0"}>
@@ -225,10 +228,10 @@ export default function SxPied() {
           </div>
         </div>
         {/* 23/12/2026 — ce qu'est Omega, la même phrase au pied de chaque page */}
-        <p className={"mx-auto max-w-[760px] px-[32px] pt-6 text-center text-xs leading-relaxed text-pretty opacity-75"}>
+        <p className={"pied-long mx-auto max-w-[760px] px-[32px] pt-6 text-center text-xs leading-relaxed text-pretty opacity-75"}>
           {`${PHRASE} ${ZONES}`}
         </p>
-        <div className={"flex items-center justify-center gap-4 p-3"}>
+        <div className={"pied-long flex items-center justify-center gap-4 p-3"}>
           <p className={"text-xs opacity-55"}>
             {"Le logiciel qui fait le travail. © 2026 Omega."}
           </p>

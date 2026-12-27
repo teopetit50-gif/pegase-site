@@ -58,7 +58,7 @@
 }
 
 /* la version courte d'un texte : au téléphone seulement */
-@media (min-width: 768px) { .m-bref { display: none; } }
+@media (min-width: 768px) { .m-bref, .pied-court { display: none; } }
 
 /* l'enveloppe des maquettes (components/ui/Reduit.tsx) : à partir de 768 px, elle
    n'existe pas, la maquette garde sa place et ses règles ; avec `tablette`, elle
@@ -257,18 +257,15 @@
   .sx .faq-intro { padding-bottom: 28px !important; }
   .sx .cta-band { padding-inline: 24px !important; }
 
-  /* ── 7. Le pied : deux colonnes au lieu d'une ─────────────────────────
-     Mêmes liens ; ils passent de 12 à 14 px et s'espacent pour le doigt. */
-  :is(.ch-pied, .sgf) div[class*="px-[32px]"] { padding-inline: 0 !important; }
-  :is(.ch-pied, .sgf) p[class*="px-[32px]"] { padding-inline: 24px !important; }
-  :is(.ch-pied, .sgf) .grid.grid-cols-1 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
-  :is(.ch-pied, .sgf) .grid.grid-cols-1 > div { border: 0 !important; padding-inline: 12px 0; }
-  :is(.ch-pied, .sgf) .grid.grid-cols-1 > div:nth-child(even) { border-left: 1px solid rgb(255 255 255 / 0.1) !important; padding-inline: 0; }
-  :is(.ch-pied, .sgf) .grid.grid-cols-1 > div:nth-child(n + 3) { border-top: 1px solid rgb(255 255 255 / 0.1) !important; }
-  :is(.ch-pied, .sgf) .grid.grid-cols-1 > div > span[data-gutter-guide] { display: none !important; }
-  :is(.ch-pied, .sgf) .grid.grid-cols-1 ul { gap: 0 !important; }
-  :is(.ch-pied, .sgf) .grid.grid-cols-1 li a { display: block; padding-block: 6px; font-size: 14px; line-height: 1.3; opacity: 0.65; }
-  :is(.ch-pied, .sgf) .grid.grid-cols-1 .pb-8 { padding-bottom: 20px !important; }
+  /* ── 7. Le pied : dix liens et les pages légales ─────────────────────
+     Teo, 27/12 : « ça, il faut réduire, c'est trop long ». Le pied de
+     l'ordinateur laisse la place à components/charte/PiedCourt.tsx. */
+  .pied-long { display: none !important; }
+  .pied-court { padding: 20px 24px 18px; }
+  .pied-court ul { margin: 0; padding: 0; list-style: none; }
+  .pied-court a { display: block; padding-block: 8px; color: inherit; text-decoration: none; }
+  .pied-court-liens { display: grid; grid-template: repeat(5, auto) / repeat(2, minmax(0, 1fr)); grid-auto-flow: column; column-gap: 16px; font-size: 14px; line-height: 1.3; color: rgb(255 255 255 / 0.8); }
+  .pied-court-legal { display: flex; flex-wrap: wrap; align-items: center; column-gap: 16px; margin-top: 14px !important; padding-top: 10px !important; border-top: 1px solid rgb(255 255 255 / 0.1); font-size: 12px; line-height: 1.3; color: rgb(255 255 255 / 0.6); }
 
   /* ── 8. Page par page ─────────────────────────────────────────────────
      Les rangées posées dans un bloc qui a déjà sa marge de 24 px en
