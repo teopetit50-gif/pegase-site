@@ -16,6 +16,11 @@
    la veille de la pose, dommages comparés zone par zone, véhicule rappelé
    signalé et non retiré…). Pour en ajouter une, vérifier d'abord qu'elle existe.
 
+   Second passage, le même jour : une quarantaine de fonctions manquaient
+   encore, retrouvées dans les notes en tête de chaque écran
+   (components/espace/<logiciel>). Huit fonctions au plus par sujet, et le
+   premier sujet, ouvert d'office, reste court : la page ne s'allonge pas.
+
    Les noms des anciens logiciels ne se montrent pas (23/12/2026).
    ══════════════════════════════════════════════════════════════════════ */
 
@@ -31,8 +36,8 @@ export const FONCTIONS: Record<string, Sujet[]> = {
         { nom: "Mails rangés par chantier", texte: "Ceux des clients et des fournisseurs rejoignent leur chantier, avec une réponse à relire." },
         { nom: "Photos et vocaux lus", texte: "Vos équipes écrivent comme d'habitude, par WhatsApp, SMS ou mail. Omega lit ce qu'elles envoient." },
         { nom: "Devis dicté sur place", texte: "Vous dictez sur le chantier. Le devis sort chiffré sur votre bibliothèque de prix, à relire avant l'envoi." },
-        { nom: "Marché vérifié ligne à ligne", texte: "Le devis signé est importé, chaque ligne rejoint son lot, et chaque écart est accepté avec son motif." },
-        { nom: "Questions en français", texte: "« Qui vient lundi à Jules-Ferry ? » La réponse vient des messages, du planning et du devis du chantier." },
+        { nom: "Devis envoyé au client", texte: "Le mail est déjà écrit, avec le devis joint. Un devis dont il manque un prix ne part pas." },
+        { nom: "Fil du chantier", texte: "Messages, photos et vocaux rejoignent leur chantier. Ceux qui n'ont pas trouvé le leur attendent à part." },
       ],
     },
     {
@@ -41,6 +46,7 @@ export const FONCTIONS: Record<string, Sujet[]> = {
         { nom: "Travaux hors devis repérés", texte: "Un travail qui n'est pas au devis est repéré dans les photos et les vocaux de vos équipes." },
         { nom: "Avenants chiffrés sur vos prix", texte: "Chaque avenant reprend vos prix unitaires et porte ses photos datées." },
         { nom: "Signature sur place", texte: "Le client signe sur le téléphone du chef d'équipe, avant le début des travaux." },
+        { nom: "Preuve de signature", texte: "Le nom du signataire, l'heure et le tracé restent avec l'avenant." },
         { nom: "Avenants non signés suivis", texte: "Chacun reste dans la liste du matin jusqu'à sa signature." },
       ],
     },
@@ -53,23 +59,27 @@ export const FONCTIONS: Record<string, Sujet[]> = {
         { nom: "Ordre des lots recalé", texte: "Un lot prend du retard : vous voyez ce qui bouge derrière lui avant d'accepter." },
         { nom: "Alerte météo", texte: "Pluie ou gel annoncés : un nouvel ordre d'intervention est proposé pour la semaine." },
         { nom: "Annuaire et disponibilités", texte: "Vos intervenants, leurs lots, leurs absences et leur attestation de vigilance." },
+        { nom: "Accord permanent", texte: "Avec votre accord donné une fois, les demandes de confirmation partent sans validation une à une." },
       ],
     },
     {
       sujet: "Approvisionnement",
       fonctions: [
         { nom: "Commandes tirées du devis", texte: "Les quantités du devis et les dates du planning disent quoi commander, et quand." },
+        { nom: "Date limite de commande", texte: "Elle est comptée à rebours depuis la pose, avec le délai du fournisseur." },
         { nom: "Livraisons calées sur la pose", texte: "Chaque livraison est proposée pour la veille de la pose. Rien n'attend sous la pluie." },
         { nom: "Bons de livraison comparés", texte: "Ce qui est livré est comparé à la commande. Il manque 25\u00a0m² de carrelage : c'est écrit." },
         { nom: "Matériel à rendre", texte: "La nacelle ou l'échafaudage resté sur le chantier garde sa date de retour." },
       ],
     },
     {
-      sujet: "Situations et réception",
+      sujet: "Marché, situations, réception",
       fonctions: [
+        { nom: "Marché vérifié ligne à ligne", texte: "Le devis signé est importé, chaque ligne rejoint son lot, et chaque écart est accepté avec son motif." },
         { nom: "Avancement lu dans les photos", texte: "Les photos de la semaine servent de base à la situation de fin de mois." },
         { nom: "Situations de travaux", texte: "Elles se préparent lot par lot, et vous les relisez avant l'envoi." },
         { nom: "Factures par chantier", texte: "Chaque facture émise ou reçue est rattachée à son chantier et à son lot." },
+        { nom: "Procès-verbal de réception", texte: "Avec ou sans réserves. Il donne la date de la retenue et celle du décompte." },
         { nom: "Réserves suivies", texte: "Chaque réserve est photographiée et datée. Celles qui sont hors marché sont chiffrées à part." },
         { nom: "Retenue et décompte final", texte: "La retenue de garantie garde sa date, et le projet de décompte se prépare avec son délai." },
       ],
@@ -78,10 +88,13 @@ export const FONCTIONS: Record<string, Sujet[]> = {
       sujet: "Marge et équipe",
       fonctions: [
         { nom: "Marge à date, lot par lot", texte: "Le facturé, les achats et les heures de chaque lot, pour ceux qui voient les prix." },
+        { nom: "Heures pointées", texte: "Une case par jour et par intervenant, avec une alerte au-delà des durées légales." },
         { nom: "Point du matin par personne", texte: "Conducteur, chef d'équipe, bureau, dirigeant : chacun reçoit sa liste." },
         { nom: "Point du mois", texte: "Les travaux repérés sont comparés à ceux qui ont été signés, puis facturés." },
         { nom: "Rôles et droits", texte: "Vous décidez qui valide un avenant et qui voit les prix." },
         { nom: "Journal des validations", texte: "Qui a validé quoi, et à quelle heure." },
+        { nom: "Questions en français", texte: "« Qui vient lundi à Jules-Ferry ? » La réponse vient des messages, du planning et du devis du chantier." },
+        { nom: "Relevé du chantier", texte: "Tout ce qu'Omega a relevé tient sur une page, à lire, à imprimer ou à garder en PDF." },
       ],
     },
   ],
@@ -108,6 +121,7 @@ export const FONCTIONS: Record<string, Sujet[]> = {
         { nom: "Revérification à chaque indice", texte: "Seuls les écarts nouveaux remontent, même ceux que personne n'avait annoncés." },
         { nom: "Fonds de plan des bureaux d'études", texte: "Ils sont croisés avec les vôtres, à chaque version." },
         { nom: "Rapport PDF annoté et Excel", texte: "Les points relevés sortent dans un document à part, lot par lot." },
+        { nom: "Points classés", texte: "Bloquant, majeur ou mineur. Les bloquants viennent en premier." },
       ],
     },
     {
@@ -118,6 +132,7 @@ export const FONCTIONS: Record<string, Sujet[]> = {
         { nom: "Écarts à l'estimation", texte: "Un poste loin de votre estimation est signalé, avec son écart." },
         { nom: "Rapport d'analyse", texte: "Il est prêt à relire, puis à signer." },
         { nom: "Décennales contrôlées", texte: "Activités couvertes, dates et plafond sont comparés au lot attribué." },
+        { nom: "Montants comparables", texte: "Un poste oublié est compté au prix médian des autres offres avant le classement." },
       ],
     },
     {
@@ -130,6 +145,7 @@ export const FONCTIONS: Record<string, Sujet[]> = {
         { nom: "Dates butoirs des visas", texte: "Calées sur les délais de commande. Une fiche encore à viser remonte dix jours avant." },
         { nom: "Questions suivies", texte: "Une question à l'entreprise ou au bureau d'études reste ouverte jusqu'à sa réponse." },
         { nom: "Comptes rendus rédigés", texte: "Ils se préparent à partir de vos notes de visite." },
+        { nom: "Points repris à chaque visite", texte: "Un point ouvert revient dans le compte rendu suivant, avec son âge." },
       ],
     },
     {
@@ -139,16 +155,19 @@ export const FONCTIONS: Record<string, Sujet[]> = {
         { nom: "DOE complet", texte: "Les pièces manquantes du dossier des ouvrages exécutés sont listées à la réception." },
         { nom: "Dossier de défense décennale", texte: "Points signalés, visas et refus, avec la pièce et la date, exportés en une fois." },
         { nom: "Registre des visas", texte: "Chaque visa rendu y garde sa date." },
+        { nom: "Pièces du DOE réclamées", texte: "Chaque entreprise est interrogée sur ce qu'elle doit encore, jusqu'à sa réponse." },
+        { nom: "Décennales à renouveler", texte: "Un rappel arrive trente jours avant la fin de validité d'une attestation." },
       ],
     },
     {
       sujet: "Vie de l'agence",
       fonctions: [
         { nom: "Honoraires et temps passé", texte: "Une phase qui consomme plus que prévu remonte avant la fin de la mission." },
-        { nom: "Courrier à ranger", texte: "Les courriels du guichet et des entreprises rejoignent leur projet." },
+        { nom: "Courrier à ranger", texte: "Ceux du guichet et des entreprises rejoignent leur projet. Les dates lues dedans sont à confirmer." },
         { nom: "Contrôles réglables", texte: "Vous réglez les tolérances, et vous suspendez un contrôle quand il ne sert pas." },
         { nom: "Décisions gardées", texte: "Vous choisissez qui tranche. Un point écarté ne revient pas à l'indice suivant." },
         { nom: "Historique des indices", texte: "Toutes les versions du dossier restent consultables." },
+        { nom: "Tout ce qu'il faut viser", texte: "Situations, visas et réserves de tous vos projets, rangés par date limite." },
       ],
     },
   ],
@@ -161,6 +180,8 @@ export const FONCTIONS: Record<string, Sujet[]> = {
         { nom: "La liste de l'assistante", texte: "Qui appeler, quel laboratoire relancer, quel rendez-vous poser, dans l'ordre." },
         { nom: "Appels à refaire", texte: "Les patients qui n'ont pas répondu reviennent dans la liste, avec le motif." },
         { nom: "Annulations du jour", texte: "Une annulation saisie à 8\u00a0h remonte dans les minutes qui suivent." },
+        { nom: "Chiffres du jour", texte: "L'occupation prévue, les heures libres et les annulations de dernière minute." },
+        { nom: "Suite des appels", texte: "Un rendez-vous noté pris est confirmé quand il apparaît dans l'agenda du cabinet." },
       ],
     },
     {
@@ -172,6 +193,7 @@ export const FONCTIONS: Record<string, Sujet[]> = {
         { nom: "Liste d'attente commune", texte: "Une seule pour tout le cabinet, avec ceux qui ont mal en premier." },
         { nom: "Contrôles dus", texte: "Les patients pas revus depuis un an sont placés en face des trous de l'agenda." },
         { nom: "Absences probables", texte: "Les rendez-vous qui risquent d'être manqués sont signalés à l'avance." },
+        { nom: "Repartis sans rendez-vous", texte: "Les patients vus ce mois-ci sans prochain rendez-vous sont listés pour être rappelés." },
       ],
     },
     {
@@ -183,6 +205,7 @@ export const FONCTIONS: Record<string, Sujet[]> = {
         { nom: "Traitements interrompus", texte: "La séance jamais posée remonte, avec la dernière qui a été faite." },
         { nom: "Famille à planifier", texte: "Les proches à revoir sont proposés dans la foulée." },
         { nom: "Schéma dentaire", texte: "Les actes d'un plan se lisent dent par dent, avec le reste à charge." },
+        { nom: "Un créneau pour chaque plan", texte: "Jusqu'à trois créneaux libres, de la durée de la séance suivante." },
       ],
     },
     {
@@ -203,6 +226,7 @@ export const FONCTIONS: Record<string, Sujet[]> = {
         { nom: "Demi-journées vides", texte: "Celles des collaborateurs se voient à l'avance." },
         { nom: "Séances longues mal placées", texte: "Sans assistante, ou sur un fauteuil non équipé : elles sont signalées avec la raison." },
         { nom: "Objectifs par fauteuil", texte: "Jamais par personne, et réservés au titulaire." },
+        { nom: "Soins à regrouper", texte: "Un fauteuil ouvert pour un ou deux soins : ceux qui peuvent les prendre sont proposés." },
       ],
     },
     {
@@ -214,6 +238,8 @@ export const FONCTIONS: Record<string, Sujet[]> = {
         { nom: "Plusieurs cabinets", texte: "Un point du matin par centre, avec les mêmes règles partout." },
         { nom: "Accès par rôle", texte: "Chacun voit ce qui le concerne, et chaque accès est inscrit au journal." },
         { nom: "Aucun message sans accord", texte: "Un patient ne reçoit que des messages que vous avez validés." },
+        { nom: "Lecture seule", texte: "Omega lit votre logiciel dentaire et n'y écrit jamais." },
+        { nom: "Export de vos données", texte: "Le titulaire peut tout exporter en un fichier, quand il le veut." },
       ],
     },
   ],
@@ -237,6 +263,9 @@ export const FONCTIONS: Record<string, Sujet[]> = {
         { nom: "Cautions", texte: "Chacune est suivie, de sa prise au départ jusqu'à sa levée." },
         { nom: "Contestations bancaires", texte: "État des lieux signé, photos, barème et contrat partent dans un seul dossier." },
         { nom: "Sinistres et recours", texte: "Du constat au règlement, avec le recours pour les jours d'immobilisation." },
+        { nom: "Dommage sans photo", texte: "Il ne se facture pas. L'écran le dit avant l'envoi de la proposition." },
+        { nom: "Avoirs", texte: "Un avoir se demande depuis la facture, et reste au dossier du contrat." },
+        { nom: "Factures électroniques", texte: "Le fichier de chaque facture est préparé, avec ce qui la ferait rejeter." },
       ],
     },
     {
@@ -248,6 +277,7 @@ export const FONCTIONS: Record<string, Sujet[]> = {
         { nom: "Garage et carrosserie", texte: "Chaque véhicule immobilisé garde sa date de retour. Si elle manque, un transfert est proposé." },
         { nom: "Rappels et contrôle technique", texte: "Le véhicule concerné est signalé, avec les réservations à déplacer." },
         { nom: "Vignette Crit'Air", texte: "Elle est rappelée au comptoir, sur la fiche du contrat." },
+        { nom: "Anomalies attribuées", texte: "Chaque anomalie relevée au retour va à une personne nommée." },
       ],
     },
     {
@@ -257,6 +287,7 @@ export const FONCTIONS: Record<string, Sujet[]> = {
         { nom: "Frais de dossier", texte: "Ils sont refacturés au locataire." },
         { nom: "Péages sans barrière", texte: "Chaque passage est à payer sous 72\u00a0heures, puis refacturé au client." },
         { nom: "Pannes et accidents", texte: "Le dossier s'ouvre avec le contrat, et la dépanneuse est choisie dans votre grille." },
+        { nom: "Alertes avant la limite", texte: "Pour une amende, l'agence est prévenue dix jours avant, puis trois jours avant." },
       ],
     },
     {
@@ -278,6 +309,8 @@ export const FONCTIONS: Record<string, Sujet[]> = {
         { nom: "Indicateurs par agence", texte: "Retours facturés, remise en location, dépannage, véhicules à sortir." },
         { nom: "Audit de vingt retours", texte: "Vingt retours passés sont relus pour voir ce qui n'avait pas été facturé." },
         { nom: "Questions en français", texte: "« Combien de retours abîmés n'ont pas été facturés ce mois-ci ? » La réponse vient avec ses chiffres." },
+        { nom: "Point du matin par agence", texte: "L'état du parking et les décisions qui attendent, avant l'ouverture du comptoir." },
+        { nom: "Journal des décisions", texte: "Chaque facture, dépanneuse ou mise en vente validée garde son auteur et sa date." },
       ],
     },
   ],
@@ -302,8 +335,9 @@ export const FONCTIONS: Record<string, Sujet[]> = {
         { nom: "Délais d'appel", texte: "La date limite des conclusions est calculée, avec l'article qui la fonde." },
         { nom: "Avis à ranger", texte: "Un avis qui n'a pas trouvé son dossier vous attend dans une liste." },
         { nom: "Audiences", texte: "Elles se lisent dossier par dossier et s'exportent vers votre agenda." },
-        { nom: "Expertises", texte: "La date du pré-rapport et la limite des dires sont suivies." },
-        { nom: "Pièces attendues", texte: "Ce que doivent encore le client, l'expert et le confrère." },
+        { nom: "Expertises", texte: "Consignation, réunion, pré-rapport, dires et rapport : chaque date est suivie." },
+        { nom: "Pièces attendues", texte: "Ce que doivent encore le client, l'expert et le confrère, avec la date de relance." },
+        { nom: "Bordereau de communication", texte: "Vous choisissez les pièces et leur ordre. Il sort prêt à imprimer." },
       ],
     },
     {
@@ -314,6 +348,9 @@ export const FONCTIONS: Record<string, Sujet[]> = {
         { nom: "Temps proposé à la saisie", texte: "Omega propose des temps tirés du dossier. Vous les corrigez avant de les garder." },
         { nom: "Notes d'honoraires", texte: "Elles se préparent depuis les temps validés et sortent en PDF." },
         { nom: "Marge par dossier", texte: "Ce que rapporte chaque dossier, une fois le temps compté." },
+        { nom: "Provisions", texte: "Demandées, reçues, puis déduites de la facture." },
+        { nom: "Factures impayées", texte: "Celles qui ont plus de trente jours remontent." },
+        { nom: "Compte détaillé définitif", texte: "En fin de dossier, il s'établit depuis les temps, les provisions et les factures." },
       ],
     },
     {
@@ -323,6 +360,7 @@ export const FONCTIONS: Record<string, Sujet[]> = {
         { nom: "Dossiers sans diligence", texte: "Ceux où rien n'a bougé depuis trente jours." },
         { nom: "Dossiers en série", texte: "Les contentieux qui se ressemblent sont regroupés." },
         { nom: "Point du matin", texte: "Les délais de la semaine et l'action à engager, avant la première audience." },
+        { nom: "Tableau des honoraires", texte: "Convention, temps non facturé et reste dû : une ligne par dossier." },
       ],
     },
     {
@@ -341,6 +379,7 @@ export const FONCTIONS: Record<string, Sujet[]> = {
         { nom: "Pièces chiffrées", texte: "Elles le sont sur votre poste, avant de partir." },
         { nom: "Aucun entraînement", texte: "Vos pièces n'entraînent aucun modèle, ni le nôtre ni celui d'un fournisseur." },
         { nom: "Journal des accès", texte: "Qui a consulté quel dossier, et à quelle date. Il s'exporte à tout moment." },
+        { nom: "Lecture seule", texte: "Omega n'écrit rien dans vos outils et n'envoie rien en votre nom." },
       ],
     },
   ],
@@ -364,6 +403,7 @@ export const FONCTIONS: Record<string, Sujet[]> = {
         { nom: "Rapprochements proposés", texte: "Deux codes désignent le même client : Omega montre pourquoi, une personne confirme." },
         { nom: "Coordonnées bancaires", texte: "Deux IBAN différents pour un même fournisseur sont signalés avant d'être réunis." },
         { nom: "Export", texte: "Les fiches communes s'exportent quand vous le voulez." },
+        { nom: "Corrections validées", texte: "Renommer, réunir ou séparer deux fiches : chaque correction demande une validation." },
       ],
     },
     {
@@ -373,6 +413,8 @@ export const FONCTIONS: Record<string, Sujet[]> = {
         { nom: "Seuils d'encours", texte: "Un client qui dépasse le seuil du groupe remonte." },
         { nom: "Comptes entre vos sociétés", texte: "Ce que l'une doit à l'autre est comparé des deux côtés, et l'écart est montré." },
         { nom: "Ventes des caisses", texte: "Magasin par magasin, comparées à la semaine d'avant." },
+        { nom: "Trésorerie sous le plancher", texte: "Une société qui passe sous le seuil que vous avez fixé remonte le matin." },
+        { nom: "Ventes face à l'objectif", texte: "Chaque société est comparée à l'an dernier, à la même date, et à son objectif." },
       ],
     },
     {
@@ -382,6 +424,7 @@ export const FONCTIONS: Record<string, Sujet[]> = {
         { nom: "Fiche de chaque contrat", texte: "La société, l'échéance, le préavis et la décision prise." },
         { nom: "Reportings dus", texte: "Ce que chaque société doit à ses marques et à ses banques, par échéance." },
         { nom: "Reportings en retard", texte: "Reçus, en retard ou manquants, société par société." },
+        { nom: "Prestataires en commun", texte: "Vous voyez qu'un même prestataire a trois contrats dans trois sociétés." },
       ],
     },
     {
@@ -390,6 +433,7 @@ export const FONCTIONS: Record<string, Sujet[]> = {
         { nom: "Réserves au transporteur", texte: "Trois jours pour l'écrire : Omega compte et vous prévient." },
         { nom: "Photos du constat", texte: "L'emballage, l'étiquette et chaque dommage restent avec la livraison." },
         { nom: "Lettre de protestation", texte: "Elle est prête, à relire puis à envoyer en recommandé." },
+        { nom: "Le délai de chaque transport", texte: "Route, international, mer ou avion : le compte à rebours suit la règle du transport." },
       ],
     },
     {
@@ -400,6 +444,7 @@ export const FONCTIONS: Record<string, Sujet[]> = {
         { nom: "Une règle pour le groupe", texte: "Un préavis, un délai ou un seuil s'écrit une fois et vaut pour chaque société." },
         { nom: "Société après société", texte: "On commence par un pôle, puis les suivantes rejoignent les mêmes fiches." },
         { nom: "Journal", texte: "Qui a validé quoi, et quand." },
+        { nom: "Exports automatiques", texte: "Les exports de chaque logiciel sont lus dès leur arrivée, sans saisie." },
       ],
     },
   ],
