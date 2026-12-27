@@ -127,10 +127,10 @@
   .charte .lg-phrase { font-size: 24px !important; line-height: 1.25 !important; }
   .b-article-h1:not(.v2 *, .sr-only) { font-size: 32px !important; line-height: 1.12 !important; }
   /* la phrase grise d'un titre : à la taille du titre, elle le faisait passer
-     à quatre ou cinq lignes de 28 px */
+     à quatre ou cinq lignes de 28 px. /studio a sa propre échelle */
   .charte .suite-phrase .ch-titre--page > span { margin-top: 10px; font-size: 22px; line-height: 1.25; }
-  h2:not(.v2 *, .sr-only) > br + span,
-  .charte h2.ch-titre > span { display: block; margin-top: 6px; font-size: 21px !important; line-height: 1.28 !important; }
+  h2:not(.v2 *, .sr-only, .kr-page *) > br + span,
+  .charte h2.ch-titre:not(.kr-page *) > span { display: block; margin-top: 6px; font-size: 21px !important; line-height: 1.28 !important; }
 
   /* ── 4. Les boutons ───────────────────────────────────────────────────
      « Réserver un appel » a le dessin du bouton blanc de la charte (Teo,
