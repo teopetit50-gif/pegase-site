@@ -5,8 +5,9 @@ import "@/components/secteurs/se-combine.css";
 import "./voisines.css";
 
 /* ══════════════════════════════════════════════════════════════════════
-   « Pour aller plus loin » — le dernier bloc des trois pages d'idée
-   (12/12/2026) : /erx, /garder-ou-remplacer, /sur-mesure.
+   « Pour aller plus loin » — le dernier bloc des pages d'idée (12/12/2026) :
+   /erx et /garder-ou-remplacer. La troisième carte mène à /studio, qui
+   remplace /sur-mesure depuis le 27/12/2026.
 
    Teo : « avoir une page spécialement pour un truc ». Chaque page tient
    une seule idée ; ce bloc mène aux deux autres, au moment où le visiteur
@@ -18,11 +19,11 @@ import "./voisines.css";
    (voisines.css). Posé hors de l'enveloppe scopée de la page, comme lui.
    ══════════════════════════════════════════════════════════════════════ */
 
-export type PageIdee = "erx" | "garder-ou-remplacer" | "sur-mesure";
+export type PageIdee = "erx" | "garder-ou-remplacer" | "studio";
 
 const PAGES: Record<PageIdee, { href: string; nom: string; raison: string; lien: string; icone: LucideIcon }> = {
   erx: {
-    href: "/erx",
+    href: "/offres#erx",
     nom: "Un ERP range. Un ERX exécute.",
     raison:
       "Votre logiciel de gestion réunit vos données. Les agents posés par-dessus font le travail qui restait à la main.",
@@ -37,12 +38,12 @@ const PAGES: Record<PageIdee, { href: string; nom: string; raison: string; lien:
     lien: "Voir les deux chemins",
     icone: GitFork,
   },
-  "sur-mesure": {
-    href: "/sur-mesure",
-    nom: "Votre façon de travailler devient votre logiciel.",
+  studio: {
+    href: "/studio",
+    nom: "Dites ce qui vous manque. Omega Studio le construit.",
     raison:
-      "Vous décrivez ce que vous faites aujourd'hui à la main. Nous le réglons, nous l'ajoutons ou nous le construisons dans votre logiciel.",
-    lien: "Voir le sur-mesure",
+      "Vous le dites avec vos mots. Omega Studio vous montre l'écran, puis le construit dans votre logiciel dès que vous dites oui.",
+    lien: "Découvrir Omega Studio",
     icone: PencilRuler,
   },
 };

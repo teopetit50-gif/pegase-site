@@ -713,7 +713,7 @@ Nous construisons le module ou l'agent qui n'existe que chez vous.
 Sur devis
 Une automatisation ou un agent,
 chiffré après l'audit
-Découvrir le sur-mesure
+Découvrir Omega Studio
 Construit pour vous
 Votre organisation, étudiée avec vous
 Un module ajouté à votre logiciel
@@ -808,12 +808,12 @@ LIENS = {
                   "Deploy##4": "/agents-ia#demandes", "Details##4": "/agents-ia#demandes"},
     "s4 Intégrations": {"See integrations": "/offres", "Talk to sales": "/contact"},
     "s6 Sécurité": {"Visit the trust centre": "/vos-donnees", "View system status": "/espace2", "Explore enterprise": "/offres"},
-    "s8 Tarifs": {"Choose Payroll": AUDIT, "Choose People": "/contact", "Choose Autopilot": "/tarifs", "Talk to sales": "/sur-mesure"},
+    "s8 Tarifs": {"Choose Payroll": AUDIT, "Choose People": "/contact", "Choose Autopilot": "/tarifs", "Talk to sales": "/studio"},
     "s10 FAQ": {"Talk to sales": "/contact"},
     "s11 Appel": {"Get started": AUDIT, "Talk to sales": "/contact"},
     "pied": {
         "LinkedIn": "/offres#catalogue", "Payroll": "/agents-ia#relances", "Onboarding": "/agents-ia#demandes",
-        "Time off": "/agents-ia#clients-inactifs", "Compliance": "/agents-ia#factures", "Insights": "/sur-mesure",
+        "Time off": "/agents-ia#clients-inactifs", "Compliance": "/agents-ia#factures", "Insights": "/studio",
         "X": "/gestion", "Agents": "/gestion#modules", "Integrations": "/gestion#modules", "White labelling": "/gestion#modules",
         "Security": "/gestion#modules", "Pricing": "/gestion#modules",
         "YouTube": "/tarifs", "About": "/offres", "Customers": "/metiers", "Careers": "/modeles", "FAQs": "/blog", "Contact sales": "/tarifs#packs",

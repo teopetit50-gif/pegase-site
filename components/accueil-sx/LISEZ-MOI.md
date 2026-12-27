@@ -196,6 +196,8 @@ pseudo-éléments, les positions).
     et dans `LIENS_BARRE` de `components/Header.tsx`, qui doivent rester
     identiques. Le même jour, « Sur mesure » (pied) et « Découvrir le
     sur-mesure » (tarifs) mènent à la nouvelle page `/sur-mesure`.
+    **Retiré le 27/12/2026** (Teo : « trop de pages dans le menu ») : /erx
+    a rejoint la page Logiciel et mène à `/offres#erx`.
 
 21. **Le graphique de trésorerie ne fait plus recharger la page** (Teo,
     24/12/2026, capture sur Mac : « c'est surtout cette animation qui fait

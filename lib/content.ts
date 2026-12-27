@@ -372,7 +372,7 @@ export const POSTS: Post[] = [
         p: "Choisissez une seule tâche, celle qui revient chaque semaine et que tout le monde repousse. Notez pendant une semaine le temps qu'elle vous prend. Confiez-la ensuite à l'agent, relisez tout ce qu'il prépare et comparez.",
       },
       {
-        p: "C'est ainsi que nous travaillons chez Omega. [Nos agents](/agents-ia) travaillent dans Omega, [notre ERX](/erx), c'est-à-dire un logiciel de gestion qui fait une partie du travail. Il remplace votre logiciel actuel ou s'installe à côté. Au départ, vous validez tout. Vous décidez ensuite de ce qui peut partir seul, et la comptabilité reste toujours validée par une personne.",
+        p: "C'est ainsi que nous travaillons chez Omega. [Nos agents](/agents-ia) travaillent dans Omega, [notre ERX](/offres#erx), c'est-à-dire un logiciel de gestion qui fait une partie du travail. Il remplace votre logiciel actuel ou s'installe à côté. Au départ, vous validez tout. Vous décidez ensuite de ce qui peut partir seul, et la comptabilité reste toujours validée par une personne.",
       },
       {
         h: "Questions fréquentes",

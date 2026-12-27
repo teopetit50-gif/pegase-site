@@ -701,7 +701,7 @@
   "Custom": "Sur devis",
   "Volume pricing from": "Une automatisation ou un agent,",
   "250 people": "chiffré après l'audit",
-  "Talk to sales": "Découvrir le sur-mesure",
+  "Talk to sales": "Découvrir Omega Studio",
   "On top of Autopilot": "Construit pour vous",
   "Agents tuned to your own policies": "Votre organisation, étudiée avec vous",
   "White labeling in your brand": "Un module ajouté à votre logiciel",
@@ -821,7 +821,7 @@
    "Choose Payroll": "/reserver-un-audit",
    "Choose People": "/contact",
    "Choose Autopilot": "/tarifs",
-   "Talk to sales": "/sur-mesure"
+   "Talk to sales": "/studio"
   },
   "s10": {
    "Talk to sales": "/contact"
@@ -836,7 +836,7 @@
    "Onboarding": "/agents-ia#demandes",
    "Time off": "/agents-ia#clients-inactifs",
    "Compliance": "/agents-ia#factures",
-   "Insights": "/sur-mesure",
+   "Insights": "/studio",
    "X": "/gestion",
    "Agents": "/gestion#modules",
    "Integrations": "/gestion#modules",

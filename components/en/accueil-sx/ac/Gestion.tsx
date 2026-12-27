@@ -159,7 +159,7 @@ export default function Gestion() {
       <div className="ac-erx">
         <p>
           <span>An ERP records what you do.</span>  An ERX does part of it for you. </p>
-        <Lien href="/en/erx">See the ERX</Lien>
+        <Lien href="/en/offres#erx">See the ERX</Lien>
       </div>
     </Bloc>
   );

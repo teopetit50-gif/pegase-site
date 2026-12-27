@@ -6,7 +6,8 @@
    régénérer. Ne pas retoucher une classe sans repasser outils/sx/compare.mjs.
    Retouche à la main : le lien « Formation » vers /formation (21/12/2026)
    et « Cybersécurité » vers /cybersecurite (22/12/2026), à reposer après toute régénération,
-   comme <PiedCourt /> et les trois `pied-long` (27/12/2026). */
+   comme <PiedCourt />, les trois `pied-long` et le retrait de « Sur mesure »
+   (27/12/2026 : Omega Studio le remplace, déjà dans la colonne « Gestion »). */
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
@@ -59,11 +60,6 @@ export default function SxPied() {
                     <li>
                       <Link href={"/en/agents-ia#factures"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
                         {"Supplier invoices"}
-                      </Link>
-                    </li>
-                    <li>
-                      <Link href={"/en/sur-mesure"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
-                        {"Custom"}
                       </Link>
                     </li>
                   </ul>
@@ -230,7 +226,7 @@ export default function SxPied() {
           </div>
         </div>
         {/* 23/12/2026 — ce qu'est Omega, la même phrase au pied de chaque page */}
-        <p className={"pied-long mx-auto max-w-[760px] px-[32px] pt-6 text-center text-xs leading-relaxed text-pretty opacity-75"}>
+        <p className={"pied-long mx-auto! max-w-[760px] px-[32px] pt-6 text-center text-xs leading-relaxed text-pretty opacity-75"}>
           {`${PHRASE} ${ZONES}`}
         </p>
         <div className={"pied-long flex items-center justify-center gap-4 p-3"}>

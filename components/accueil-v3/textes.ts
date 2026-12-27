@@ -179,8 +179,8 @@ export const AGENTS: Agent[] = [
     titre: "Il vous manque un module ? Nous le construisons.",
     texte:
       "Validation des achats, planning des équipes, tableaux à regrouper : nous regardons avec vous comment vous travaillez. Puis nous construisons le module et l'ajoutons à votre logiciel. Ce qu'il fait et son prix sont écrits avant de commencer.",
-    lien: "/offres/sur-mesure",
-    bouton: "Découvrir le sur-mesure",
+    lien: "/studio",
+    bouton: "Découvrir Omega Studio",
     image: "/accueil/sur-mesure-clair.webp",
     alt: "Les automatisations d'une entreprise dans l'espace client",
   },
@@ -591,7 +591,7 @@ export const PIED = {
         { label: "Demandes clients", href: "/agents-ia#demandes" },
         { label: "Clients inactifs", href: "/agents-ia#clients-inactifs" },
         { label: "Factures fournisseurs", href: "/agents-ia#factures" },
-        { label: "Sur mesure", href: "/offres/sur-mesure" },
+        { label: "Omega Studio", href: "/studio" },
       ],
     },
     {

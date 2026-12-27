@@ -137,10 +137,20 @@ const nextConfig: NextConfig = {
          retirée. Les navigateurs qui ont mémorisé le 308 le gardent un
          temps ; une visite en navigation privée le confirme. */
       { source: "/audit", destination: "/reserver-un-audit", permanent: true },
-      /* 23/12/2026 — deux pages parlaient du sur-mesure et se disputaient la
-         même recherche. /sur-mesure (12/12) reste, l'ancienne y mène. Son
-         code reste dans app/offres/sur-mesure. */
-      { source: "/offres/sur-mesure", destination: "/sur-mesure", permanent: true },
+      /* 27/12/2026 — Teo : « elle est censée ne plus exister cette page. La
+         nouvelle page, c'est censé être studio ». Les deux pages du sur-mesure
+         (/offres/sur-mesure, fermée le 23/12, et /sur-mesure) mènent à Omega
+         Studio, en français seulement. Le code reste dans app/sur-mesure et
+         app/offres/sur-mesure ; ne plus écrire de lien vers elles. */
+      { source: "/offres/sur-mesure", destination: "/studio", permanent: true },
+      { source: "/en/offres/sur-mesure", destination: "/studio", permanent: true },
+      { source: "/sur-mesure", destination: "/studio", permanent: true },
+      { source: "/en/sur-mesure", destination: "/studio", permanent: true },
+      /* 27/12/2026 — Teo : « pourquoi on ferait pas une et même page ? ». /erx
+         (ce qu'est un ERX) a rejoint la page Logiciel. Son code reste dans
+         app/erx, dont /offres reprend les feuilles et quatre blocs. */
+      { source: "/erx", destination: "/offres#erx", permanent: true },
+      { source: "/en/erx", destination: "/en/offres#erx", permanent: true },
       /* 23/12/2026 — Teo : « ces pages-là, on les propose plus sur le site,
          elles doivent être inaccessibles », puis « Oui, ferme tout ». Les
          logiciels métier (Daliro, Tamila, Lorani, Tavaro, Tiroma, Ostelo,

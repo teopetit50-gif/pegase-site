@@ -25,7 +25,7 @@ import { existeEnAnglais, versAnglais } from "@/lib/langues";
 const MODIFIEES: Record<string, string> = {
   "/": "2026-12-24",
   "/antilles": "2026-12-24",
-  "/erx": "2026-12-23",
+  "/offres": "2026-12-27",
   "/agents-ia": "2026-12-24",
   "/metiers": "2026-12-26",
   ...Object.fromEntries(METIERS.map((m) => [`/metiers/${m.slug}`, "2026-12-26"])),
@@ -42,19 +42,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "/offres", priorite: 0.9, frequence: "weekly" },
     /* 22/11 — la page du logiciel de gestion (l'ERP), ouverte ce jour. */
     { url: "/gestion", priorite: 0.9, frequence: "monthly" },
-    /* 12/12 — les trois pages d'idée : ce qu'est un ERX, les deux chemins
-       (garder son logiciel ou le remplacer), le sur-mesure. Des portes
-       d'entrée, au même rang que /gestion. */
-    { url: "/erx", priorite: 0.9, frequence: "monthly" },
+    /* 12/12 — la page d'idée des deux chemins (garder son logiciel ou le
+       remplacer), au même rang que /gestion. 27/12 : « ce qu'est un ERX » a
+       rejoint /offres, et le sur-mesure, c'est /studio. */
     { url: "/garder-ou-remplacer", priorite: 0.9, frequence: "monthly" },
-    { url: "/sur-mesure", priorite: 0.9, frequence: "monthly" },
     /* 20/12 — « Il analyse » : la page qui remplace l'entrée « Agents ». */
     { url: "/il-analyse", priorite: 0.9, frequence: "monthly" },
     { url: "/formation", priorite: 0.8, frequence: "monthly" },
     /* 26/12/2026 — Omega Studio, l'IA qui construit ce qui manque ; en français seulement. */
     { url: "/studio", priorite: 0.9, frequence: "monthly" },
-    /* 23/12/2026 — /offres/sur-mesure renvoie vers /sur-mesure
-       (next.config.ts) : elle sort du plan. Entrent la page qui explique les
+    /* 23/12/2026 — entrent la page qui explique les
        agents, et les pages Métiers, absentes depuis leur ouverture. */
     { url: "/agents-ia", priorite: 0.9, frequence: "monthly" },
     /* 24/12/2026 — la page Guadeloupe et Martinique, en français seulement. */

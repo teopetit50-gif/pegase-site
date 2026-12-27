@@ -119,6 +119,12 @@
      /sur-mesure ; /offres/sur-mesure reste en ligne, liée depuis /offres,
      l'accueil, le pied et la nouvelle page. Quatre entrées par colonne.
 
+   · 27/12 — « L'ERX » sort de la colonne « Le logiciel » : /erx a rejoint
+     /offres, que la vedette ouvre déjà (Teo : « une et même page »).
+
+   · 27/12 — « Sur mesure » quitte la colonne « Le logiciel » : la page est
+     remplacée par /studio (Teo), déjà au premier niveau.
+
    · 24/12 — « Agents IA pour PME » quitte le menu et les bas de page (Teo :
      « caché un peu », pour Google et les IA). /agents-ia reste en ligne et
      dans le plan du site ; les quatre agents mènent à leur ligne.
@@ -176,12 +182,6 @@ export const MENU: Rubrique[] = [
     },
     entrees: [
       {
-        href: "/en/erx",
-        label: "The ERX",
-        texte: "Business software, and agents that execute",
-        colonne: "The software",
-      },
-      {
         href: "/en/gestion",
         label: "Operations",
         texte: "Sales, purchasing, inventory, banking, accounting",
@@ -191,12 +191,6 @@ export const MENU: Rubrique[] = [
         href: "/en/garder-ou-remplacer",
         label: "Keep or replace",
         texte: "Omega alongside your software, or in its place",
-        colonne: "The software",
-      },
-      {
-        href: "/en/sur-mesure",
-        label: "Custom",
-        texte: "The way you work becomes your software",
         colonne: "The software",
       },
       {

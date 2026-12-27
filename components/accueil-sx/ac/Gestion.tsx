@@ -162,7 +162,7 @@ export default function Gestion() {
         <p>
           <span>Un ERP enregistre ce que vous faites.</span> Un ERX en fait une partie à votre place.
         </p>
-        <Lien href="/erx">Voir l&apos;ERX</Lien>
+        <Lien href="/offres#erx">Voir l&apos;ERX</Lien>
       </div>
     </Bloc>
   );

@@ -182,7 +182,7 @@ export default function Equipe() {
         ))}
       </div>
       <div className="ac-pied-lien ac-equipe-pied">
-        <Lien href="/erx">Voir une journée avec Omega</Lien>
+        <Lien href="/offres#postes">Voir ce qui change, poste par poste</Lien>
         <p>
           Un outil à garder ? <Link href="/integrations">Omega peut s&apos;y brancher.</Link>
         </p>

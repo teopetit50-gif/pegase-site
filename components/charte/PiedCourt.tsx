@@ -13,13 +13,13 @@ import LienLangue from "@/components/LienLangue";
    ══════════════════════════════════════════════════════════════════════ */
 const LIENS = [
   { href: "/offres", nom: "Toute l'offre" },
-  { href: "/metiers", nom: "Métiers" },
+  { href: "/gestion", nom: "Gestion" },
   { href: "/studio", nom: "Omega Studio" },
+  { href: "/metiers", nom: "Métiers" },
   { href: "/tarifs", nom: "Tarifs" },
-  { href: "/blog", nom: "Blog" },
   { href: "/reserver-un-audit", nom: "Réserver un appel" },
   { href: "/contact", nom: "Service client" },
-  { href: "/sur-mesure", nom: "Sur mesure" },
+  { href: "/blog", nom: "Blog" },
   { href: "/cybersecurite", nom: "Cybersécurité" },
   { href: "/vos-donnees", nom: "Où vont vos données" },
 ];

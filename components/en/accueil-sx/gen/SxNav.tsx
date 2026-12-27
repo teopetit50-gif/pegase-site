@@ -4,8 +4,8 @@
    Balisage porté depuis le relevé de la référence, contenu posé par
    outils/sx/textes-fr.json. Pour changer un TEXTE : le dictionnaire, puis
    régénérer. Ne pas retoucher une classe sans repasser outils/sx/compare.mjs.
-   Retouches à la main : le lien « ERX » vers /erx (12/12/2026), absent de
-   la référence, le lien de langue English / Français (14/12/2026) et le
+   Retouches à la main : le lien « ERX » (12/12/2026) est retiré le
+   27/12, sa page a rejoint « Logiciel » ; le lien de langue English / Français (14/12/2026) et le
    lien « Formation » vers /formation (21/12/2026), puis « Cybersécurité »
    vers /cybersecurite (22/12/2026), « Vos données » vers /vos-donnees,
    « Studio » vers /studio (26/12/2026), le
@@ -29,11 +29,6 @@ export default function SxNav() {
         </Link>
         <div className={"sx-navbar-desktop hidden items-center gap-[52px] desktop-sm:flex"}>
           <ul className={"flex items-center gap-[24px]"}>
-            <li>
-              <Link href={"/en/erx"} className={"inline-flex min-h-11 cursor-pointer items-center font-tight text-[17px] leading-[25.5px] tracking-[-0.34px] whitespace-nowrap text-black transition-[opacity,transform] duration-200 ease-out [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#121212] [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-60"}>
-                {"ERX"}
-              </Link>
-            </li>
             <li>
               <Link href={"/en/offres"} className={"inline-flex min-h-11 cursor-pointer items-center font-tight text-[17px] leading-[25.5px] tracking-[-0.34px] whitespace-nowrap text-black transition-[opacity,transform] duration-200 ease-out [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#121212] [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-60"}>
                 {"Software"}

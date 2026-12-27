@@ -15,6 +15,8 @@
   --lg-gris-texte: #6b6e67;
   --lg-bord-clair: clamp(24px, 4vw, 64px);
 }
+/* /erx mène ici : le filet du bloc passe sous la barre, comme les modules */
+.charte .lg #erx { scroll-margin-top: 51px; }
 .charte .lg :is(a, button):focus-visible { outline: 2px solid #121212; outline-offset: 2px; }
 
 /* ── La scène : la peinture dans un cadre arrondi, l'écran devant ───── */
@@ -343,7 +345,7 @@
   .charte .lg-question-texte { padding: 48px 24px 28px; border-bottom: 0; }
   .charte .lg-question-cote { padding: 0 0 20px; }
   .charte .lg-scene--question { min-height: 280px; padding: 24px; }
-  .charte .lg-module { scroll-margin-top: 60px; }
+  .charte .lg :is(.lg-module, #erx) { scroll-margin-top: 60px; }
   .charte .lg-module-tete { grid-template-columns: minmax(0, 1fr); padding: 32px 24px 24px; }
   .charte .lg-module-tete :is(p, .ch-lien) { grid-area: auto; }
   .charte .lg-module-tete .ch-lien { justify-self: start; }

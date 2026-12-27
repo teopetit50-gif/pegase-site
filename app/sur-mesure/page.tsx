@@ -16,6 +16,8 @@ import "./sur-mesure.css";
 import "./mobile.css";
 
 /* ══════════════════════════════════════════════════════════════════════
+   PAGE FERMÉE le 27/12/2026 : /studio la remplace (next.config.ts).
+
    /sur-mesure — « Votre façon de travailler devient votre logiciel. »
    (12/12/2026)
 
@@ -108,7 +110,7 @@ export default function PageSurMesure() {
           <Cta />
         </Section>
       </div>
-      <Voisines page="sur-mesure" />
+      <Voisines page="studio" />
     </PageShell>
   );
 }

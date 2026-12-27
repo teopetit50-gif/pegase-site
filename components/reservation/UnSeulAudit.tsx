@@ -41,10 +41,9 @@ import "./UnSeulAudit.css";
    du même panneau (« Tout se combine, sur un seul audit. »).
    ══════════════════════════════════════════════════════════════════════ */
 
-/* 12/12/2026 — « Sur mesure » mène à /sur-mesure depuis ce jour (lib/menu.ts) : l'entrée reste une offre de
-   l'audit, on la garde par son adresse. Les pages d'idée (/erx, /garder-ou-remplacer) et /gestion n'en sont pas. */
+/* Les pages d'idée (/erx, /garder-ou-remplacer) et /gestion n'en sont pas. */
 const OFFRES = (MENU.find((r) => r.label === RUBRIQUE_LOGICIEL)?.entrees ?? []).filter(
-  (e) => e.href.startsWith("/offres/") || e.href === "/sur-mesure",
+  (e) => e.href.startsWith("/offres/"),
 );
 
 /* place de chaque tuile sur les arcs, dans l'ordre des offres :

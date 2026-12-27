@@ -184,7 +184,7 @@ export default function Equipe() {
         ))}
       </div>
       <div className="ac-pied-lien ac-equipe-pied">
-        <Lien href="/en/erx">See a day with Omega</Lien>
+        <Lien href="/en/offres#postes">See what changes, role by role</Lien>
         <p>
            A tool you want to keep? <Link href="/en/integrations">Omega can connect to it.</Link>
         </p>
