@@ -141,6 +141,11 @@ const nextConfig: NextConfig = {
          même recherche. /sur-mesure (12/12) reste, l'ancienne y mène. Son
          code reste dans app/offres/sur-mesure. */
       { source: "/offres/sur-mesure", destination: "/sur-mesure", permanent: true },
+      /* 27/12/2026 — Teo : « pourquoi on ferait pas une et même page ? ». /erx
+         (ce qu'est un ERX) a rejoint la page Logiciel. Son code reste dans
+         app/erx, dont /offres reprend les feuilles et quatre blocs. */
+      { source: "/erx", destination: "/offres#erx", permanent: true },
+      { source: "/en/erx", destination: "/en/offres#erx", permanent: true },
       /* 23/12/2026 — Teo : « ces pages-là, on les propose plus sur le site,
          elles doivent être inaccessibles », puis « Oui, ferme tout ». Les
          logiciels métier (Daliro, Tamila, Lorani, Tavaro, Tiroma, Ostelo,

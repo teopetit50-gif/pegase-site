@@ -23,6 +23,13 @@ import "./mobile.css";
 import "./charte.css";
 
 /* ══════════════════════════════════════════════════════════════════════
+   27/12/2026 — PAGE FERMÉE : /erx mène à /offres#erx (next.config.ts). La
+   page Logiciel a repris la définition, les situations, les garanties et
+   les questions (components/logiciel/Erx.tsx), avec les trois feuilles de
+   ce dossier : ne pas les supprimer. Pour rouvrir : retirer les deux
+   redirections, remettre /erx dans app/sitemap.ts, lib/langues.ts et
+   outils/en/pages.json.
+
    /erx — « Un ERP range. Un ERX exécute. » (12/12/2026)
 
    Une des trois pages d'idée (avec /garder-ou-remplacer et /sur-mesure).

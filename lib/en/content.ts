@@ -374,7 +374,7 @@ export const POSTS: Post[] = [
         p: "Choose a single task, the one that comes back every week and that everyone puts off. For one week, write down how much time it takes you. Then hand it to the agent, review everything it prepares and compare.",
       },
       {
-        p: "This is how we work at Omega. [Our agents](/en/agents-ia) work inside Omega, [our ERX (Enterprise Resource Execution)](/en/erx), which means business software that does part of the work. It replaces your current software or runs alongside it. At first, you approve everything. You then decide what can go out on its own, and accounting is always approved by a person.",
+        p: "This is how we work at Omega. [Our agents](/en/agents-ia) work inside Omega, [our ERX (Enterprise Resource Execution)](/en/offres#erx), which means business software that does part of the work. It replaces your current software or runs alongside it. At first, you approve everything. You then decide what can go out on its own, and accounting is always approved by a person.",
       },
       {
         h: "Frequently asked questions",

@@ -117,6 +117,9 @@
      /sur-mesure ; /offres/sur-mesure reste en ligne, liée depuis /offres,
      l'accueil, le pied et la nouvelle page. Quatre entrées par colonne.
 
+   · 27/12 — « L'ERX » sort de la colonne « Le logiciel » : /erx a rejoint
+     /offres, que la vedette ouvre déjà (Teo : « une et même page »).
+
    · 24/12 — « Agents IA pour PME » quitte le menu et les bas de page (Teo :
      « caché un peu », pour Google et les IA). /agents-ia reste en ligne et
      dans le plan du site ; les quatre agents mènent à leur ligne.
@@ -173,12 +176,6 @@ export const MENU: Rubrique[] = [
       texte: "Tout se combine, dans le même ERX.",
     },
     entrees: [
-      {
-        href: "/erx",
-        label: "L'ERX",
-        texte: "Un logiciel de gestion, et des agents qui exécutent",
-        colonne: "Le logiciel",
-      },
       {
         href: "/gestion",
         label: "Gestion",

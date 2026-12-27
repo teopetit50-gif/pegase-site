@@ -4,6 +4,7 @@ import PageShell from "@/components/PageShell";
 import Cadre from "@/components/charte/Cadre";
 import SxBande from "@/components/accueil-sx/gen/SxBande";
 import Heros from "@/components/logiciel/Heros";
+import { Definition, Garanties, QuestionsErx, Situations } from "@/components/logiciel/Erx";
 import Question from "@/components/logiciel/Question";
 import Modules from "@/components/logiciel/Modules";
 import Pourquoi from "@/components/logiciel/Pourquoi";
@@ -24,11 +25,19 @@ import "./logiciel.css";
    filet, pastilles, titres en deux tons, bouton blanc, scènes arrondies
    (components/charte). Les cotes propres à la page sont dans logiciel.css.
 
+   27/12/2026 — Teo : « pourquoi on ferait pas une et même page ? ». La page
+   /erx, « ce qu'est un ERX », entre ici : quatre blocs, marqués (erx), dans
+   components/logiciel/Erx.tsx. /erx mène à #erx (next.config.ts).
+
      Heros      l'en-tête, puis trois vues du logiciel qui se relaient
+     Definition ce qu'est un ERX, et le tableau ERP / ERX (erx)
      Question   une question posée avec ses mots, la réponse dessous
      Modules    un module par case, sommaire collant (#catalogue = agents)
      SxBande    la trame en pointillés de l'accueil
      Pourquoi   dix outils qui se rangent autour d'une seule base
+     Situations huit situations types, poste par poste (erx)
+     Garanties  ce que vous réglez, ce qui est validé, où sont les données (erx)
+     QuestionsErx  trois questions repliées (erx)
      Parole     la peinture seule, et notre phrase
      Appel      la fin de page de la charte
 
@@ -38,9 +47,10 @@ import "./logiciel.css";
 
 export const metadata: Metadata = metaPage({
   chemin: "/offres",
-  titre: "Les modules : ventes, achats, stock, banque",
+  titre: "ERX : définition, modules et différence avec un ERP",
   description:
-    "Ventes, achats, stock, banque, comptabilité et documents partagent les mêmes données. Des agents IA y relancent, saisissent et répondent.",
+    "Un ERX est un logiciel de gestion qui fait une partie du travail, là où un ERP l'enregistre. Ventes, achats, stock, banque et comptabilité réunis.",
+  court: true,
 });
 
 export default function OffresPage() {
@@ -49,12 +59,16 @@ export default function OffresPage() {
       <Cadre>
         <div className="lg">
           <Heros />
+          <Definition />
           <Question />
           <Modules />
           <div className="lg-trame">
             <SxBande />
           </div>
           <Pourquoi />
+          <Situations />
+          <Garanties />
+          <QuestionsErx />
           <Parole />
           <Appel />
         </div>
