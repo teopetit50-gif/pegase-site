@@ -150,7 +150,7 @@ const FAQ_SITE: { q: string; a: string }[] = [
   },
   {
     q: "What does each plan include?",
-    a: `All three start from a template in the catalog, rewritten in French for your trade and your brand, with your images and contact details, the domain name for the first year, the launch and the connected form. What changes is the size: ${FORMULES_SITE.map((f) => `${f.nom}, ${pluriel(f.pages, "page", "pages")} and ${pluriel(f.allersRetours, "revision round", "revision rounds")}`).join("; ")}, with a layout adapted to your business as well. Legal notices do not count as pages. An extra page or revision round is priced in your proposal; a revision round is one list of corrections sent in one go. Anything outside the catalog, such as an online store, a members' area, specific software or several brands on one foundation, is priced on quote, after a call.`,
+    a: `All three start from a template in the catalog, rewritten in English or French for your trade and your brand, with your images and contact details, the domain name for the first year, the launch and the connected form. What changes is the size: ${FORMULES_SITE.map((f) => `${f.nom}, ${pluriel(f.pages, "page", "pages")} and ${pluriel(f.allersRetours, "revision round", "revision rounds")}`).join("; ")}, with a layout adapted to your business as well. Legal notices do not count as pages. An extra page or revision round is priced in your proposal; a revision round is one list of corrections sent in one go. Anything outside the catalog, such as an online store, a members' area, specific software or several brands on one foundation, is priced on quote, after a call.`,
   },
   {
     q: "What happens to what the website records?",

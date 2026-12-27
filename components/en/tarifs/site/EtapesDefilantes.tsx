@@ -88,7 +88,7 @@ const ETAPES = [
   {
     n: "03",
     titre: "The writing",
-    sousTitre: "All the content, rewritten in French",
+    sousTitre: "All the content, in English or French",
     texte:
       "Every page is rewritten for your trade and your brand, with your contact details and images in place. Nothing the template shows stays as it is.",
   },
