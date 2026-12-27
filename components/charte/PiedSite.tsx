@@ -114,6 +114,11 @@ export default function PiedSite() {
                         {"Garder ou remplacer"}
                       </Link>
                     </li>
+                    <li>
+                      <Link href={"/studio"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
+                        {"Omega Studio"}
+                      </Link>
+                    </li>
                   </ul>
                 </div>
               </div>

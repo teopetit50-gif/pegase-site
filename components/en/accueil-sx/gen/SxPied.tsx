@@ -112,6 +112,11 @@ export default function SxPied() {
                         {"Keep or replace"}
                       </Link>
                     </li>
+                    <li>
+                      <Link href={"/studio"} className={"text-xs opacity-55 transition-opacity hover:opacity-100"}>
+                        {"Omega Studio"}
+                      </Link>
+                    </li>
                   </ul>
                 </div>
               </div>
