@@ -65,7 +65,7 @@ export const METIERS: Metier[] = [
 
 {nom:"Transporteur",
  dit:"Un camion tombe en panne à 9 h. Refais toutes les tournées et préviens les clients.",
- q:[["La dernière panne vous a coûté combien de temps au téléphone ?",[["Une heure",60],["Trois heures",180],["La journée",480]],1,"une fois par mois",12],
+ q:[["La dernière panne vous a coûté combien de temps au téléphone ?",[["Une heure",60],["Trois heures",180],["Toute la journée",480]],1,"une fois par mois",12],
     ["Jusqu'à quelle heure vos clients reçoivent ?",[["17 h","Aucune livraison après 17 h."],["19 h","Aucune livraison après 19 h."]],0]],
  et:[["Repère le camion arrêté","7 livraisons restent à bord"],["Retrace les tournées","4 pour le camion 1, 3 pour le camion 3"],["Écrit aux clients","7 messages, avec la nouvelle heure"],["Un second agent cherche l'erreur","Un client fermé le midi, passé à 13 h 40"]],
  devis:"Il faut recevoir la position de vos camions.",
@@ -105,7 +105,7 @@ export const METIERS: Metier[] = [
 
 {nom:"Négoce",
  dit:"Mon conteneur a neuf jours de retard. Dis-moi quels clients ça touche, et quoi leur proposer.",
- q:[["Au dernier retard, prévenir tout le monde a pris combien de temps ?",[["Une heure",60],["Deux heures",120],["La journée",420]],1,"une fois par mois",12],
+ q:[["Au dernier retard, prévenir tout le monde a pris combien de temps ?",[["Une heure",60],["Deux heures",120],["Toute la journée",420]],1,"une fois par mois",12],
     ["Je peux proposer un autre article ?",[["Oui, si vous validez","Un article remplacé attend votre accord."],["Non, jamais","Aucun article n'est remplacé."]],0]],
  et:[["Suit le bateau","Arrivée le 4 janvier au lieu du 26 décembre"],["Relit les commandes promises","11 commandes, 4 touchées"],["Cherche une solution","2 servies par le stock, 1 par un article équivalent"],["Un second agent cherche l'erreur","Un stock déjà réservé, corrigé"]],
  simple:"Vos commandes, votre stock et la date d'arrivée sont déjà dans Omega.",

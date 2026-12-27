@@ -27,7 +27,7 @@ import "./studio.css";
 
    Textes : components/studio/textes.ts. Métiers et écrans : metiers.ts.
    Sections : Sections.tsx, mises en marche par moteur.ts.
-   Page en français seulement, comme /il-analyse et /metiers.
+   Page anglaise : /en/studio, fabriquée par outils/en/traduire.mjs (27/12/2026).
    ══════════════════════════════════════════════════════════════════════ */
 
 export const metadata: Metadata = metaPage({ chemin: CHEMIN, titre: META.titre, description: META.description, court: true });

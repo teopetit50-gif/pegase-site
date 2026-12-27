@@ -49,7 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     /* 20/12 — « Il analyse » : la page qui remplace l'entrée « Agents ». */
     { url: "/il-analyse", priorite: 0.9, frequence: "monthly" },
     { url: "/formation", priorite: 0.8, frequence: "monthly" },
-    /* 26/12/2026 — Omega Studio, l'IA qui construit ce qui manque ; en français seulement. */
+    /* 26/12/2026 — Omega Studio, l'IA qui construit ce qui manque. */
     { url: "/studio", priorite: 0.9, frequence: "monthly" },
     /* 23/12/2026 — entrent la page qui explique les
        agents, et les pages Métiers, absentes depuis leur ouverture. */

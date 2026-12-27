@@ -17,10 +17,17 @@ export const esp = (s: string): string =>
     .replace(/(\d) (h|min|m|cm|km|g|décembre|déc|janvier|janv|novembre|mars|avril|mai)(?![a-zé])/g, "$1\u00a0$2")
     .replace(/\bh (\d\d)\b/g, "h\u00a0$1");
 
+/* Les lignes « en: » sont lues par outils/en/traduire.mjs, qui en fait la page
+   anglaise : 3,618 au lieu de 3 618, « 1 h 30 min », « 3 times ». */
+// en:retirer-debut
 /** 3618 → « 3 618 » */
 export const nb = (n: number): string => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, "\u00a0");
-
 const duree = (m: number) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${String(m % 60).padStart(2, "0")}` : ""}`);
+const fois = (v: number) => `${v} fois`;
+// en:retirer-fin
+// en:ajouter export const nb = (n: number): string => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, ",");
+// en:ajouter const duree = (m: number) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ""}`);
+// en:ajouter const fois = (v: number) => (v === 1 ? "once" : `${v} times`);
 const suite = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
 
 /** Les trois curseurs de « Votre temps » : le nom, les valeurs, le départ, l'affichage. */
@@ -31,7 +38,7 @@ export const CURSEURS: { nom: string; valeurs: number[]; depart: number; dit: (v
     depart: 5,
     dit: duree,
   },
-  { nom: "Combien de fois par semaine", valeurs: suite(20), depart: 3, dit: (v) => `${v} fois` },
+  { nom: "Combien de fois par semaine", valeurs: suite(20), depart: 3, dit: fois },
   { nom: "Combien de personnes le font", valeurs: suite(10), depart: 1, dit: (v) => `${v}` },
 ];
 

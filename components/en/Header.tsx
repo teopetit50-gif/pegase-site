@@ -53,7 +53,7 @@ import LienLangue from "@/components/LienLangue";
    le 26/12, « Studio » (/studio), l'IA qui construit, après « Logiciel » */
 const LIENS_BARRE: [string, string][] = [
   ["Software", "/en/offres"],
-  ["Studio", "/studio"],
+  ["Studio", "/en/studio"],
   ["It analyzes", "/il-analyse"],
   ["Training", "/en/formation"],
   ["Cybersecurity", "/en/cybersecurite"],

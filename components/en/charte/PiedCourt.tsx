@@ -16,7 +16,7 @@ import LienLangue from "@/components/LienLangue";
 const LIENS = [
   { href: "/en/offres", nom: "Everything we offer" },
   { href: "/en/gestion", nom: "Operations" },
-  { href: "/studio", nom: "Omega Studio" },
+  { href: "/en/studio", nom: "Omega Studio" },
   { href: "/metiers", nom: "Industries" },
   { href: "/en/tarifs", nom: "Pricing" },
   { href: "/en/reserver-un-audit", nom: "Book a call" },

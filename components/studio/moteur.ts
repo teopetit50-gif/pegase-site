@@ -63,6 +63,11 @@ const FLUX = [
 
 const MENTION = "Vos coordonnées ne servent qu'à vous répondre.";
 const ECHEC = "La demande n'est pas partie.";
+/* le bouton de la fenêtre, lu à voix haute */
+const NOM_PAUSE = "Mettre en pause";
+const NOM_REPRISE = "Reprendre";
+/* l'objet du courriel proposé si l'envoi échoue */
+const OBJET = "Demande de devis Omega Studio,";
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /* une boucle arrêtée en route (autre métier choisi, page quittée) */
@@ -518,7 +523,8 @@ export function monte(racine: HTMLElement): () => void {
   );
   el("annuler").addEventListener("click", () => remplitIssue(METIERS[actuel], true), ecoute);
 
-  /** le message reçu par l'équipe : les mots du visiteur, puis ce qu'il a regardé */
+  /** le message reçu par l'équipe : les mots du visiteur, puis ce qu'il a regardé.
+      Depuis la page anglaise, nos lignes restent en français et la dernière dit d'où il vient. */
   function message(): string {
     const M = METIERS[actuel];
     const mots = champ("demande").value.trim();
@@ -529,6 +535,7 @@ export function monte(racine: HTMLElement): () => void {
       ...reponses.map(([q, r]) => `${q} ${r}`),
       heuresAn ? `Temps passé aujourd'hui : ${Math.round(heuresAn)} heures par an.` : "Aujourd'hui, personne ne le fait.",
       M.simple ? "Annoncé sur la page : petite demande, le prix affiché par Omega Studio, accepté d'un clic et ajouté à la facture du mois." : `Annoncé sur la page : un devis sous une heure. ${M.devis ?? ""}`,
+      // en:ajouter "Page anglaise (omegaai.fr/en/studio) : répondre en anglais.",
     ].join("\n");
   }
 
@@ -566,7 +573,7 @@ export function monte(racine: HTMLElement): () => void {
       if (!parti) {
         mention.textContent = `${ECHEC} Écrivez-nous à `;
         const a = document.createElement("a");
-        a.href = `mailto:${COURRIEL}?subject=${encodeURIComponent(`Demande de devis Omega Studio, ${METIERS[actuel].nom}`)}`;
+        a.href = `mailto:${COURRIEL}?subject=${encodeURIComponent(`${OBJET} ${METIERS[actuel].nom}`)}`;
         a.textContent = COURRIEL;
         mention.append(a, ", nous prenons la suite.");
         return;
@@ -605,7 +612,7 @@ export function monte(racine: HTMLElement): () => void {
   const pause = el("pause");
   const majPause = () => {
     pause.innerHTML = joue ? PAUSE : LECTURE;
-    pause.setAttribute("aria-label", joue ? "Mettre en pause" : "Reprendre");
+    pause.setAttribute("aria-label", joue ? NOM_PAUSE : NOM_REPRISE);
     fen.querySelector(".deux")?.classList.toggle("fige", !joue);
   };
   const lance = (i: number) => {
@@ -785,11 +792,15 @@ export function monte(racine: HTMLElement): () => void {
         e.setAttribute("aria-valuetext", dit);
       });
       const heures = (CURSEURS.reduce((a, c, k) => a * c.valeurs[rangs[k]], 1) * SEMAINES) / 60;
-      const semaines = (heures / 35).toFixed(1).replace(".", ",").replace(",0", "");
       roule(el("heures"), nb(heures));
+      // en:retirer-debut
+      const semaines = (heures / 35).toFixed(1).replace(".", ",").replace(",0", "");
       el("semaines").textContent = esp(
         `par an, soit ${semaines} semaine${heures / 35 >= 2 ? "s" : ""} de travail. Omega Studio prépare, il vous reste à relire. Compté sur ${SEMAINES} semaines.`,
       );
+      // en:retirer-fin
+      // en:ajouter const semaines = (heures / 35).toFixed(1).replace(".0", "");
+      // en:ajouter el("semaines").textContent = `a year, or ${semaines} ${semaines === "1" ? "week" : "weeks"} of work. Omega Studio prepares, you only have to review. Based on ${SEMAINES} weeks.`;
     };
     traits.forEach((e, k) => {
       const max = CURSEURS[k].valeurs.length - 1;

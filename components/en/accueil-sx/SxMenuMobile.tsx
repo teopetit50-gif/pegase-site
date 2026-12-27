@@ -22,7 +22,7 @@ import { Button } from "@/components/ui/button";
 
 const ENTREES: [string, string][] = [
   ["Software", "/en/offres"],
-  ["Studio", "/studio"],
+  ["Studio", "/en/studio"],
   ["It analyzes", "/il-analyse"],
   ["Training", "/en/formation"],
   ["Cybersecurity", "/en/cybersecurite"],

@@ -136,11 +136,22 @@ const APPELS_NON_TEXTE = new Set(["cn", "clsx", "cva", "twMerge", "require", "im
   "headers", "cookies", "get", "has", "set", "delete", "push", "replaceState", "pushState", "encodeURIComponent",
   "RegExp", "describe", "it", "test", "expect", "log", "warn", "error", "info", "debug"]);
 
+/** 27/12/2026 (/studio) — un morceau de HTML écrit dans un gabarit, sans un mot
+    à lire : « </b><small> », « " style="--k: ». Une balise qui porte un texte
+    lu à voix haute (aria-label, alt…) n'en est pas. */
+function balisageSeul(t) {
+  if (!/[<>]|="/.test(t) || /(aria-label|aria-valuetext|alt|title|placeholder)="[^"]*[A-Za-zÀ-ÿ]/.test(t)) return false;
+  const lu = t.replace(/^[^<>]*">/, "").replace(/^[^<>]*"\/?>/, "").replace(/<[^<>]*(>|$)/g, "");
+  return !/[A-Za-zÀ-ÿ]/.test(lu.replace(/^"[^<>]*="$|^"( [a-z-]+="[^"]*"?)+\/?$/, ""));
+}
+
 /** Ressemble à du texte lisible (et pas à un identifiant ou à des classes). */
 function ressembleTexte(s) {
   const t = norm(s);
   if (/\d/.test(t) && /€/.test(t) && t.length < 40) return true; // un montant : 860 € → €860
   if (t.length < 2 || !/[A-Za-zÀ-ÿ]/.test(t)) return false;
+  if (balisageSeul(t)) return false;
+  if (/^(%|deg|em|px)?[;)]/.test(t) && /[:(]$/.test(t)) return false; // « %;top: », « deg) translateZ( »
   if (/^(https?:|mailto:|tel:|\/|#|\.\/|\.\.\/|@\/|data:)/.test(t)) return false;
   if (/^[a-z0-9_\-:.\[\]\/#%()!&>+=*~@,]+$/.test(t) && !/[À-ÿ]/.test(t)) return false; // identifiant, classe, clé
   if (/^[a-z][a-zA-Z0-9]*$/.test(t)) return false; // camelCase
@@ -360,8 +371,8 @@ function traduireBrut(brut) {
   const en = traduction(k);
   if (en === undefined || en === k) return null;
   // garder les espaces de tête et de queue (ils comptent dans « Votre prix se fixe pendant un »)
-  // sauf devant « : » et « ? », et au bord des guillemets : l'anglais n'en met pas
-  const tete = /^\s+([:;?!](\s|$)|»)/.test(brut) ? "" : /^\s*/.exec(brut)[0].replace(/\n\s*/g, " ");
+  // sauf devant « : », « ? » et « % », et au bord des guillemets : l'anglais n'en met pas
+  const tete = /^\s+([:;?!](\s|$)|»|%)/.test(brut) ? "" : /^\s*/.exec(brut)[0].replace(/\n\s*/g, " ");
   const queue = /«\s*$/.test(brut) ? "" : /\s*$/.exec(brut)[0].replace(/\n\s*/g, " ");
   return tete + en + queue;
 }

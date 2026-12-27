@@ -41,7 +41,7 @@ const PAGES: Record<PageIdee, { href: string; nom: string; raison: string; lien:
     icone: GitFork,
   },
   studio: {
-    href: "/studio",
+    href: "/en/studio",
     nom: "Say what you are missing. Omega Studio builds it.",
     raison:
       "You say it in your own words. Omega Studio shows you the screen, then builds it into your software as soon as you say yes.",

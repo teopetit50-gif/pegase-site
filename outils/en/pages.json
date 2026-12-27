@@ -5,6 +5,7 @@
  "cybersecurite/page.tsx",
  "offres/page.tsx",
  "garder-ou-remplacer/page.tsx",
+ "studio/page.tsx",
  "gestion/page.tsx",
  "tarifs/page.tsx",
  "integrations/page.tsx",
