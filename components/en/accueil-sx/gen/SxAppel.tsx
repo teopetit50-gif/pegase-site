@@ -28,7 +28,7 @@ export default function SxAppel() {
           {"Get started"}
         </span>
         <h2>
-          {"Start with a call."}
+          {"Tell us about your day."}
           {" "}
           <br className="br-titre" />
           <span>
@@ -36,7 +36,7 @@ export default function SxAppel() {
           </span>
         </h2>
         <p className={"platform-lede"}>
-          {"You walk us through your day. We show you what Omega changes in it."}
+          {"We show you what Omega changes in it."}
         </p>
         <div className={"cta-actions"}>
           <Button asChild variant={"link"}>

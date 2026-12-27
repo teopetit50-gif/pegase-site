@@ -2,65 +2,51 @@
    Balisage porté depuis le relevé de la référence, contenu posé par
    outils/sx/textes-fr.json. Pour changer un TEXTE : le dictionnaire, puis
    régénérer. Ne pas retoucher une classe sans repasser outils/sx/compare.mjs. */
+/* 27/12/2026 — ÉDITÉ À LA MAIN : les cinq panneaux empilés sont devenus six
+   onglets, « Laissez le répétitif aux agents » (les écrans n'ont pas changé,
+   le sixième est ac/Inactifs.tsx). Régénérer ce bloc les ferait revenir. */
 /* eslint-disable @next/next/no-img-element */
 import type { CSSProperties } from "react";
+import { siClaude, siGooglegemini, siMistralai } from "simple-icons";
 import RubanFibre from "../RubanFibre";
 import { Reduit } from "@/components/ui/Reduit";
+import Bloc, { Lien } from "../ac/Bloc";
+import Inactifs from "../ac/Inactifs";
+import { Logo } from "../ac/Outils";
+import Tete from "../ac/Tete";
+const AGENTS = [
+  { nom: "Soyez payé sans courir après.", texte: "Chaque retard a sa relance, prête le matin." },
+  { nom: "Ne recopiez plus une facture.", texte: "L'agent la lit, la compare à la commande et prépare l'écriture." },
+  { nom: "Répondez à tout le monde, même les jours chargés.", texte: "La réponse est rédigée avec l'historique du client." },
+  { nom: "Payez la bonne facture, au bon RIB.", texte: "Un RIB changé ou un doublon s'arrête avant le paiement." },
+  { nom: "Faites revenir ceux qui ne commandent plus.", texte: "Omega les repère et prépare le message." },
+  { nom: "Sachez ce qu'il y aura en banque.", texte: "Ce qui entre et ce qui sort, semaine par semaine." },
+];
+
+/** les modèles avec lesquels travaillent les agents */
+const MODELES = [
+  { nom: "Claude", icone: siClaude },
+  { nom: "Gemini", icone: siGooglegemini },
+  { nom: "Mistral AI", icone: siMistralai },
+];
 
 export default function SxPlateforme() {
   return (
-    <section className={"relative mx-auto w-full max-w-[1920px] px-[32px] py-[85px] ipad:px-[52px] desktop-sm:px-[72px] pb-0"}>
-      <div id={"platform"} className={"platform-section"}>
-        <header className={"platform-intro platform-intro-split"} data-gutter-guide={"bottom"}>
-          <div>
-            <span className={"platform-eyebrow"}>
-              {"ERX"}
-            </span>
-            <h2>
-              {"Votre gestion, prise en charge."}
-              {" "}
-              <br className="br-titre" />
-              <span>
-                {"Le travail qui revient est prêt chaque matin."}
-              </span>
-            </h2>
-          </div>
-          <p className={"platform-lede"}>
-            {"Ventes, achats, stock, banque et comptabilité au même endroit. Les agents relancent, saisissent et vous signalent ce qui demande une décision."}
-          </p>
-        </header>
-        <div className={"platform-layout"}>
-          <nav className={"platform-nav"} aria-label={"Ce que fait l'ERX"} data-gutter-guide={"bottom"}>
-            <a href={"#platform-payroll"} className={"is-active"} aria-current={"step"}>
-              {"Relancer les impayés"}
-            </a>
-            <a href={"#platform-onboarding"} className={""}>
-              {"Traiter les factures"}
-            </a>
-            <a href={"#platform-time-off"} className={""}>
-              {"Répondre aux demandes"}
-            </a>
-            <a href={"#platform-compliance"} className={""}>
-              {"Contrôler les paiements"}
-            </a>
-            <a href={"#platform-insights"} className={""}>
-              {"Suivre la trésorerie"}
-            </a>
-          </nav>
-          <div className={"platform-stack"}>
-            <span id={"platform-payroll"} className={"platform-scroll-anchor"} />
-            <article data-platform-panel={"true"} data-gutter-guide={"bottom"} className={"platform-panel"} style={{ "zIndex": "1" } as CSSProperties}>
-              <div className={"platform-panel-copy"}>
-                <p>
-                  {"Les devis sans réponse et les factures en retard sont relancés. Il vous reste une "}
-                  <mark className={"platform-va"}>
-                    {"courte liste"}
-                  </mark>
-                  {"."}
-                </p>
-              </div>
+    <Bloc id="agents" nom="agents">
+      <Tete pastille="Agents IA" titre="Laissez le répétitif aux agents." suite="Votre équipe a mieux à faire." />
+      <div className="ac-agents-rang">
+        <div className="ac-agents-liste" role="group" aria-label="Ce que font les agents" data-ac-onglets="agents">
+          {AGENTS.map((a, i) => (
+            <button key={a.nom} type="button" aria-pressed={i === 0}>
+              <strong>{a.nom}</strong>
+              <span>{a.texte}</span>
+            </button>
+          ))}
+        </div>
+        <div className="ac-agents-ecrans" data-ac-vues="agents" data-ac-scene="agents">
+          <div className="ac-agents-vue la" data-ac-vue>
               <Reduit ecran={971} marges={0} tablette>
-              <div className={"platform-illustration"} data-gutter-guide={"top"}>
+              <div className={"platform-illustration"}>
                 <div className={"platform-glass"}>
                   <div className={"platform-app platform-payroll"}>
                     <div className={"platform-panel-header"}>
@@ -626,20 +612,10 @@ export default function SxPlateforme() {
                 </div>
               </div>
               </Reduit>
-            </article>
-            <span id={"platform-onboarding"} className={"platform-scroll-anchor"} />
-            <article data-platform-panel={"true"} data-gutter-guide={"bottom"} className={"platform-panel"} style={{ "zIndex": "2" } as CSSProperties}>
-              <div className={"platform-panel-copy"} data-gutter-guide={"top"}>
-                <p>
-                  {"Les factures fournisseurs entrent en comptabilité "}
-                  <mark className={"platform-va"}>
-                    {"sans rien recopier"}
-                  </mark>
-                  {". Les agents les lisent, les rapprochent de la commande et préparent l'écriture."}
-                </p>
-              </div>
+          </div>
+          <div className="ac-agents-vue" data-ac-vue>
               <Reduit ecran={971} marges={0} tablette>
-              <div className={"platform-illustration"} data-gutter-guide={"top"}>
+              <div className={"platform-illustration"}>
                 <div className={"platform-glass"}>
                   <div className={"platform-onboarding"}>
                     <div className={"platform-app"}>
@@ -910,20 +886,10 @@ export default function SxPlateforme() {
                 </div>
               </div>
               </Reduit>
-            </article>
-            <span id={"platform-time-off"} className={"platform-scroll-anchor"} />
-            <article data-platform-panel={"true"} data-gutter-guide={"bottom"} className={"platform-panel"} style={{ "zIndex": "3" } as CSSProperties}>
-              <div className={"platform-panel-copy"} data-gutter-guide={"top"}>
-                <p>
-                  {"Les demandes arrivent par mail ou par WhatsApp et sont rapprochées de l'historique du client et de l'agenda de l'équipe. Vous "}
-                  <mark className={"platform-va"}>
-                    {"validez la réponse avec tout le contexte sous les yeux"}
-                  </mark>
-                  {"."}
-                </p>
-              </div>
+          </div>
+          <div className="ac-agents-vue" data-ac-vue>
               <Reduit ecran={971} marges={0} tablette>
-              <div className={"platform-illustration"} data-gutter-guide={"top"}>
+              <div className={"platform-illustration"}>
                 <div className={"platform-glass"}>
                   <div className={"platform-app"}>
                     <div className={"platform-panel-header"}>
@@ -1186,20 +1152,10 @@ export default function SxPlateforme() {
                 </div>
               </div>
               </Reduit>
-            </article>
-            <span id={"platform-compliance"} className={"platform-scroll-anchor"} />
-            <article data-platform-panel={"true"} data-gutter-guide={"bottom"} className={"platform-panel"} style={{ "zIndex": "4" } as CSSProperties}>
-              <div className={"platform-panel-copy"} data-gutter-guide={"top"}>
-                <p>
-                  {"Chaque paiement est comparé à la fiche du fournisseur et aux paiements passés avant de partir. Un RIB modifié ou une facture en double "}
-                  <mark className={"platform-va"}>
-                    {"attend votre accord"}
-                  </mark>
-                  {"."}
-                </p>
-              </div>
+          </div>
+          <div className="ac-agents-vue" data-ac-vue>
               <Reduit ecran={971} marges={0} tablette>
-              <div className={"platform-illustration"} data-gutter-guide={"top"}>
+              <div className={"platform-illustration"}>
                 <div className={"platform-glass"}>
                   <div className={"platform-app"}>
                     <div className={"platform-panel-header"}>
@@ -1592,20 +1548,17 @@ export default function SxPlateforme() {
                 </div>
               </div>
               </Reduit>
-            </article>
-            <span id={"platform-insights"} className={"platform-scroll-anchor"} />
-            <article data-platform-panel={"true"} data-gutter-guide={"bottom"} className={"platform-panel"} style={{ "zIndex": "5" } as CSSProperties}>
-              <div className={"platform-panel-copy"} data-gutter-guide={"top"}>
-                <p>
-                  {"Posez vos questions sur la trésorerie, les ventes ou les marges en langage courant. Chaque réponse "}
-                  <mark className={"platform-va"}>
-                    {"montre les chiffres et le calcul"}
-                  </mark>
-                  {" sur lesquels elle repose."}
-                </p>
-              </div>
+          </div>
+          <div className="ac-agents-vue" data-ac-vue>
               <Reduit ecran={971} marges={0} tablette>
-              <div className={"platform-illustration"} data-gutter-guide={"top"}>
+              <div className="platform-illustration">
+                <Inactifs />
+              </div>
+              </Reduit>
+          </div>
+          <div className="ac-agents-vue" data-ac-vue>
+              <Reduit ecran={971} marges={0} tablette>
+              <div className={"platform-illustration"}>
                 <div className={"platform-insights"}>
                   <div className={"platform-question"}>
                     <div className={"platform-question-body"}>
@@ -2089,10 +2042,21 @@ export default function SxPlateforme() {
                 </div>
               </div>
               </Reduit>
-            </article>
           </div>
         </div>
       </div>
-    </section>
+      <div className="ac-ia">
+        <p>Nos agents travaillent avec les meilleurs modèles d&apos;IA. Vous n&apos;avez rien à régler.</p>
+        <ul>
+          {MODELES.map((m) => (
+            <li key={m.nom}>
+              <Logo icone={m.icone} taille={22} />
+              {m.nom}
+            </li>
+          ))}
+        </ul>
+        <Lien href="/agents-ia">Voir les agents</Lien>
+      </div>
+    </Bloc>
   );
 }

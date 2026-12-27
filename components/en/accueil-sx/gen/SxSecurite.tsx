@@ -7,11 +7,13 @@
 /* 26/11/2026 — ÉDITÉ À LA MAIN : les pastilles et les barres des deux
    premières cartes sont remplacées par <SecuriteEngagements /> et
    <SecuriteJournal />, le bouclier de la troisième par <SecuriteAcces /> (Teo). Régénérer ce bloc les ferait revenir.
+   27/12/2026 — dans l'ordre « Vos limites » (<Limites />, à la place de
+   <SecuriteAcces />), « Tout est noté », « Vos données sont à vous ».
    22/12/2026 — la deuxième carte mène à /cybersecurite. */
 import type { CSSProperties } from "react";
 import SecuriteEngagements from "@/components/en/accueil-sx/SecuriteEngagements";
 import SecuriteJournal from "@/components/en/accueil-sx/SecuriteJournal";
-import SecuriteAcces from "@/components/en/accueil-sx/SecuriteAcces";
+import Limites from "@/components/en/accueil-sx/ac/Limites";
 import Link from "next/link";
 import { Reduit } from "@/components/ui/Reduit";
 
@@ -22,10 +24,10 @@ export default function SxSecurite() {
         <header className={"platform-intro platform-intro-split sec-intro"} data-gutter-guide={"bottom"}>
           <div>
             <span className={"platform-eyebrow"}>
-              {"Security and compliance"}
+              {"Security"}
             </span>
             <h2>
-              {"You stay in control."}
+              {"You decide what goes out."}
               {" "}
               <br className="br-titre" />
               <span>
@@ -33,29 +35,26 @@ export default function SxSecurite() {
               </span>
             </h2>
           </div>
-          <p className={"platform-lede"}>
-            {"Below the threshold you set, the send goes out on its own. Above it, a person approves. Everything is encrypted and logged."}
-          </p>
         </header>
         <div className={"sec-grid"}>
           <article className={"sec-card"} data-gutter-guide={"bottom"}>
             <Reduit ecran={408} marges={68}>
             <div className={"ft-stage"} aria-hidden={"true"}>
-              <SecuriteEngagements />
+              <Limites />
             </div>
             </Reduit>
             <div className={"ft-copy"}>
               <h3>
-                {"Four written commitments"}
+                {"Your limits"}
               </h3>
               <p>
-                {"Stored in Paris, France, with no replication outside the European Union. Never used to train an AI model."}
+                {"Below them, Omega sends on its own. Above them, it asks you. Accounting always waits for your approval."}
               </p>
             </div>
             <div className={"ft-actions"}>
-              <Link href={"/en/vos-donnees"} className={"ft-link sec-link"} aria-label={"Where your data goes"}>
+              <Link href={"/en/offres"} className={"ft-link sec-link"} aria-label={"See the agents"}>
                 <span aria-hidden={"true"}>
-                  {"Where your data goes"}
+                  {"See the agents"}
                 </span>
                 <svg xmlns={"http://www.w3.org/2000/svg"} fill={"none"} viewBox={"0 0 24 24"} aria-hidden={"true"} className={"solar solar-arrow-right-outline"} style={{ "width": "14px", "height": "14px" } as CSSProperties} color={"var(--solar-color, currentColor)"} strokeWidth={"var(--solar-stroke-width, 1.5)"}>
                   <use href={"/icones/accueil.svg#arrow-right-outline"} />
@@ -71,10 +70,10 @@ export default function SxSecurite() {
             </Reduit>
             <div className={"ft-copy"}>
               <h3>
-                {"Every action is traced"}
+                {"Everything is logged"}
               </h3>
               <p>
-                {"Automatic backups and monitoring included. The log shows who approved what, and when."}
+                {"Who did what, when, and who approved it."}
               </p>
             </div>
             <div className={"ft-actions"}>
@@ -91,21 +90,21 @@ export default function SxSecurite() {
           <article className={"sec-card"} data-gutter-guide={"bottom"}>
             <Reduit ecran={408} marges={68}>
             <div className={"ft-stage"} aria-hidden={"true"}>
-              <SecuriteAcces />
+              <SecuriteEngagements />
             </div>
             </Reduit>
             <div className={"ft-copy"}>
               <h3>
-                {"Controlled access at every level"}
+                {"Your data is yours"}
               </h3>
               <p>
-                {"One account per user, permissions by role, and a named person to approve whatever goes over your threshold."}
+                {"Never used to train an AI, and exportable in full."}
               </p>
             </div>
             <div className={"ft-actions"}>
-              <Link href={"/en/offres"} className={"ft-link sec-link"} aria-label={"See the agents"}>
+              <Link href={"/en/vos-donnees"} className={"ft-link sec-link"} aria-label={"Where your data goes"}>
                 <span aria-hidden={"true"}>
-                  {"See the agents"}
+                  {"Where your data goes"}
                 </span>
                 <svg xmlns={"http://www.w3.org/2000/svg"} fill={"none"} viewBox={"0 0 24 24"} aria-hidden={"true"} className={"solar solar-arrow-right-outline"} style={{ "width": "14px", "height": "14px" } as CSSProperties} color={"var(--solar-color, currentColor)"} strokeWidth={"var(--solar-stroke-width, 1.5)"}>
                   <use href={"/icones/accueil.svg#arrow-right-outline"} />

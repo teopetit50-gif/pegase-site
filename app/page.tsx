@@ -6,23 +6,26 @@ import { COURRIEL, TELEPHONE_AFFICHE } from "@/lib/reservation";
 import { SITE_URL } from "@/lib/site";
 import { googleSansAccueil } from "./_polices/google-sans-accueil";
 import "@/components/accueil-sx/sx.css";
+import "@/components/accueil-sx/ac/ac.css";
 import SxNav from "@/components/accueil-sx/gen/SxNav";
 import SxFilets from "@/components/accueil-sx/gen/SxFilets";
 import SxHero from "@/components/accueil-sx/gen/SxHero";
 import SxPlateforme from "@/components/accueil-sx/gen/SxPlateforme";
 import SxVideo from "@/components/accueil-sx/SxVideo";
-import SxFiche from "@/components/accueil-sx/gen/SxFiche";
-import SxAgents from "@/components/accueil-sx/gen/SxAgents";
-import SxIntegrations from "@/components/accueil-sx/gen/SxIntegrations";
-import SxMarque from "@/components/accueil-sx/gen/SxMarque";
 import SxSecurite from "@/components/accueil-sx/gen/SxSecurite";
-import SxClients from "@/components/accueil-sx/gen/SxClients";
 import SxBande from "@/components/accueil-sx/gen/SxBande";
 import SxFaq from "@/components/accueil-sx/gen/SxFaq";
 import SxAppel from "@/components/accueil-sx/gen/SxAppel";
 import SxPied from "@/components/accueil-sx/gen/SxPied";
 import SxMenuMobile from "@/components/accueil-sx/SxMenuMobile";
 import SxComportements from "@/components/accueil-sx/SxComportements";
+import Gestion from "@/components/accueil-sx/ac/Gestion";
+import Metiers from "@/components/accueil-sx/ac/Metiers";
+import Studio from "@/components/accueil-sx/ac/Studio";
+import Analyse from "@/components/accueil-sx/ac/Analyse";
+import Outils from "@/components/accueil-sx/ac/Outils";
+import Changement from "@/components/accueil-sx/ac/Changement";
+import EnMarche from "@/components/accueil-sx/ac/EnMarche";
 
 /* ══════════════════════════════════════════════════════════════════════
    / — la page d'accueil (25/11/2026)
@@ -120,15 +123,18 @@ export default function Home() {
         <SxFilets />
         <SxHero />
         <SxVideo />
+        {/* 27/12/2026 (Teo : « en ayant lu tout l'accueil, il comprend tout
+            Omega de A à Z ») : la gestion, les agents, le métier, Omega Studio,
+            l'analyse, vos outils, l'installation, vos limites. Textes validés
+            par Teo, à ne pas changer sans lui. */}
+        <Gestion />
         <SxPlateforme />
-        {/* 19/12/2026 (Teo, textes à la manière de Scale AI) : le bloc des
-            tarifs quitte l'accueil ; les conditions vivent sur /tarifs. */}
-        <SxFiche />
-        <SxAgents />
-        <SxIntegrations />
-        <SxMarque />
+        <Metiers />
+        <Studio />
+        <Analyse />
+        <Outils />
+        <Changement />
         <SxSecurite />
-        <SxClients />
         <SxBande />
         <SxFaq />
         <SxAppel />
@@ -137,6 +143,7 @@ export default function Home() {
       {/* le panneau du bouton « menu » : absent de la référence, voir le composant */}
       <SxMenuMobile />
       <SxComportements />
+      <EnMarche />
     </div>
   );
 }
