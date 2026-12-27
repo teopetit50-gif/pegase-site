@@ -232,7 +232,7 @@
 .sx .ac-rangs small { color: var(--gris); font-size: 13px; }
 .sx .ac-rangs em { grid-column: 2; grid-row: 1/3; font-size: 15px; font-style: normal; font-weight: 500; }
 
-.sx .ac-marges { --g: 146px; --dr: 46px; position: relative; display: grid; gap: 14px; align-content: center; height: 100%; padding-top: 18px; }
+.sx .ac-marges { --g: 146px; --dr: 46px; position: relative; display: grid; gap: 18px; align-content: center; height: 100%; padding-top: 18px; }
 .sx .ac-marges > div { display: grid; grid-template-columns: var(--g) minmax(0,1fr) var(--dr); align-items: center; font-size: 14.5px; line-height: 1.2; }
 .sx .ac-marges p { height: 28px; border-radius: 7px; background: #f3f3f4; }
 .sx .ac-marges i { display: block; width: var(--a); height: 100%; border-radius: 7px; background: #cddbfb; }
@@ -246,24 +246,25 @@
 @keyframes ac-large2 { 0% { width: 0; background: #cddbfb; } 40%,62% { width: var(--a); background: #cddbfb; } }
 
 .sx .ac-ecran .z:has(> .ac-carte) { padding: 0; overflow: hidden; }
-.sx .ac-carte { position: relative; height: 100%; min-height: 310px; overflow: hidden; }
-.sx .ac-carte > div { position: absolute; top: 50%; left: 0; width: 100%; aspect-ratio: 11/10; transform: translateY(-46%); }
+/* cadrée pour que les deux tournées et la panne tiennent en entier */
+.sx .ac-carte { position: relative; min-height: 100%; aspect-ratio: 1.43; overflow: hidden; }
+.sx .ac-carte > div { position: absolute; top: 0; left: 0; width: 100%; aspect-ratio: 11/10; transform: translateY(-3.5%); }
 .sx .ac-carte :is(img,svg) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .sx .ac-carte span, .sx .ac-carte > small { position: absolute; padding: 3px 8px; border-radius: 7px; background: #fff; font-size: 13px; white-space: nowrap; box-shadow: 0 0 0 1px #20232218, 0 1px 4px #141e3229; }
 .sx .ac-carte > small { right: 8px; bottom: 8px; padding: 2px 6px; background: #ffffffd9; color: #5d615b; font-size: 11px; box-shadow: none; }
 .sx .ac-carte .panne { color: #c5401f; }
-.sx .ac-carte path { fill: none; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.sx .ac-carte path { fill: none; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
 .sx .ac-carte .t1 { stroke: var(--bleu); }
 .sx .ac-carte .t3 { stroke: #202322; }
 .sx .ac-carte :is(.mort,.arretee) { stroke: #e2502b; }
-.sx .ac-carte .arretee { stroke-dasharray: none; }
 .sx .ac-carte .arret { fill: #fff; stroke: var(--bleu); stroke-width: 3.5; }
 .sx .ac-carte .arret.c3 { stroke: #202322; }
 .ac-vif .ac-ecran.la .ac-carte :is(.mort,.t1,.t3) { animation: ac-trace 1s .3s ease-in-out backwards; }
 .ac-vif .ac-ecran.la .ac-carte .neuf { animation: ac-trace 1.3s 1.5s ease-in-out backwards; }
 .ac-vif .ac-ecran.la .ac-carte .arret { animation: ac-parait .3s calc(var(--d)*1s + .3s) backwards; }
 .ac-vif .ac-ecran.la .ac-carte .arretee { animation: ac-parait .2s 1.1s backwards; }
-@keyframes ac-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+/* le pointillé n'existe que pendant le tracé : au repos, la ligne est entière */
+@keyframes ac-trace { from { stroke-dasharray: 1 1.02; stroke-dashoffset: 1.01; } to { stroke-dasharray: 1 1.02; stroke-dashoffset: 0; } }
 @keyframes ac-parait { from { opacity: 0; } }
 
 /* ─── 6. il analyse ───────────────────────────────────────────────────── */
@@ -294,12 +295,14 @@
 .sx .ac-courbe path { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .sx .ac-courbe .aire { fill: var(--pale); }
 .sx .ac-courbe .vente { stroke: #202322; }
-.sx .ac-courbe .achat { stroke: var(--bleu); stroke-dasharray: 1; }
+.sx .ac-courbe .achat { stroke: var(--bleu); }
 .sx .ac-courbe circle { fill: #fff; stroke: var(--bleu); stroke-width: 2.5; }
 .sx .ac-courbe text { fill: #202322; font-size: 14px; }
 .sx .ac-courbe .mois { fill: #84877f; font-size: 12.5px; }
-.ac-vif [data-ac-scene="analyse"]:not(.vu) .ac-courbe .achat { stroke-dashoffset: 1; }
-.ac-vif [data-ac-scene="analyse"].vu .ac-courbe .achat { animation: ac-trace 1.4s .3s ease-in-out backwards; }
+.ac-vif [data-ac-scene="analyse"]:not(.vu) .ac-courbe :is(.achat,.arrivee) { opacity: 0; }
+.ac-vif [data-ac-scene="analyse"].vu .ac-courbe .achat { animation: ac-trace 1.2s .2s ease-in-out backwards; }
+/* le rond et son prix n'arrivent qu'avec le bout de la ligne */
+.ac-vif [data-ac-scene="analyse"].vu .ac-courbe .arrivee { animation: ac-parait .25s 1.35s backwards; }
 .sx .ac-rythme { position: relative; height: 74px; margin: 0 6px; }
 .sx .ac-rythme::before { content: ""; position: absolute; inset: 21px 0 auto; height: 2px; background: #dfe0dc; }
 .sx .ac-rythme :is(span,em) { position: absolute; top: 14px; left: calc(var(--x)*100%); width: 16px; height: 16px; margin-left: -8px; border-radius: 16px; background: var(--bleu); font-style: normal; }

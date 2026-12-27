@@ -81,14 +81,14 @@ export default function Analyse() {
                 <path className="aire" d={`${LIGNE}L${X(6)} ${Y(VENTE)}L${X(0)} ${Y(VENTE)}Z`} />
                 <path className="vente" d={`M${X(0)} ${Y(VENTE)}H${X(6)}`} />
                 <path className="achat" pathLength={1} d={LIGNE} />
-                <circle cx={X(6)} cy={Y(ACHAT[6])} r="5" />
+                <circle className="arrivee" cx={X(6)} cy={Y(ACHAT[6])} r="5" />
                 <text x={X(0)} y={Y(VENTE) - 10}>
                   Prix de vente 6,20 €
                 </text>
                 <text x={X(0)} y={Y(ACHAT[0]) + 24}>
                   Prix d&apos;achat 4,10 €
                 </text>
-                <text x={X(6)} y={Y(ACHAT[6]) + 24} textAnchor="end">
+                <text className="arrivee" x={X(6)} y={Y(ACHAT[6]) + 24} textAnchor="end">
                   5,30 €
                 </text>
                 {MOIS.map((m, i) => (
