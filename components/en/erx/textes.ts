@@ -364,7 +364,6 @@ export const ACCORDEON = {
       titre: "The agent says why",
       texte:
         "Every action comes with its reason and its documents.",
-      lien: { texte: "Talk to us", href: AUDIT },
       ecran: E(
         "garantie-pourquoi",
         2400,
@@ -376,7 +375,6 @@ export const ACCORDEON = {
       titre: "Automation comes next",
       texte:
         "At first, you review everything. Then you automate task by task.",
-      lien: { texte: "Talk to us", href: AUDIT },
       ecran: E(
         "garantie-automatisation",
         3200,

@@ -58,8 +58,10 @@ export default function Accordeon({ sansTitre = false }: { sansTitre?: boolean }
         <div>
           <h3>{e.titre}</h3>
           <p>{e.texte}</p>
-          {/* → et non ↗ : iOS dessine ↗ en emoji bleu */}
-          <Link href={e.lien.href}>{e.lien.texte} →</Link>
+          {/* → et non ↗ : iOS dessine ↗ en emoji bleu.
+              27/12/2026 : les deux liens « En parler » sont retirés (Teo) ;
+              seul reste celui qui mène à la page des données. */}
+          {e.lien ? <Link href={e.lien.href}>{e.lien.texte} →</Link> : null}
         </div>
       </div>
     </section>
