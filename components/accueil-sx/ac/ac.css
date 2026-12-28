@@ -34,6 +34,16 @@
 .sx .ac-vous svg { width: 18px; height: 18px; }
 .sx .ac-vous b { margin: 12px 0 0 -3px; padding: 3px 9px; border-radius: 6px; background: #111; color: #fff; font-size: 12px; font-weight: 500; }
 
+/* ─── l'arrivée au défilement (28/12/2026) ────────────────────────────────
+   Teo : « avant, les sections apparaissaient au fur et à mesure du
+   défilement, là elles sont toutes fixes depuis le début ». Le réglage de
+   components/Apparitions.tsx (24 px, 0,75 s, 70 ms entre deux), posé par
+   moteur.ts. Filets et cadres restent en place. Ni `will-change` ni
+   transform en attendant : ce qui attend ne prend pas de calque. */
+.ac-vif .ac-attend { opacity: 0 !important; }
+.ac-vif .ac-arrive { animation: ac-arrive .75s calc(var(--rang,0)*70ms) cubic-bezier(.16,1,.3,1) backwards !important; }
+@keyframes ac-arrive { from { opacity: 0; transform: translateY(24px); } }
+
 /* ─── 2. toute la gestion ─────────────────────────────────────────────── */
 .sx .ac-vente { background: var(--pale); display: grid; grid-template-columns: 420px minmax(0,1fr); gap: 28px; align-items: stretch; padding: 52px 56px; }
 .sx .ac-saisie { position: relative; display: flex; flex-direction: column; padding-bottom: 20px; }
@@ -432,6 +442,24 @@
 .sx .ac-limites li small { color: var(--gris); font-size: 12.5px; }
 .sx .ac-limites li em { font-size: 13px; font-style: normal; font-weight: 500; }
 .sx .ac-limites li.seul em { color: var(--gris); font-weight: 400; }
+
+/* 28/12/2026 — à l'ordinateur, les agents se suivent au défilement (Teo :
+   « j'aimais bien l'idée où ça défilait automatiquement, là on doit cliquer
+   sur des boutons »). La liste reste calée, chaque écran glisse par-dessus le
+   précédent, et moteur.ts allume la ligne de celui qu'on voit. Une fenêtre
+   trop basse pour un écran entier garde les onglets qui avancent seuls.
+   52px : la barre du haut, resserrée. La pile n'est pas une grille : un
+   élément calé n'y sortirait pas de sa case dans tous les navigateurs. */
+@media (min-width: 1280px) and (min-height: 640px) {
+  .sx .ac-agents-rang { --haut: clamp(660px, 100vh - 52px, 722px); --cale: min(max(84px, 50vh - var(--haut)/2), 100vh - var(--haut)); align-items: start; }
+  .sx .ac-agents-liste, .sx .ac-agents-vue { position: sticky; box-shadow: 0 -1px 0 var(--filet), 0 1px 0 var(--filet); }
+  .sx .ac-agents-liste { top: max(var(--cale), 52px); height: min(var(--haut), 100vh - 52px); border-right: 0; }
+  .sx .ac-agents-ecrans { border-left: 1px solid var(--filet); }
+  .sx .ac-agents-vue { display: block; top: var(--cale); height: var(--haut); overflow: hidden; }
+  .sx .ac-agents-vue:last-child { height: auto; }
+  .sx .ac-agents-vue .platform-illustration { min-height: var(--haut); padding-block: 16px; }
+  .ac-vif .ac-agents-vue.la .platform-glass { animation: none; }
+}
 
 /* ─── entre l'ordinateur et la tablette ───────────────────────────────── */
 @media (min-width: 1280px) and (max-width: 1439px) {

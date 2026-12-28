@@ -221,6 +221,23 @@ pseudo-éléments, les positions).
     `convertir.py` les efface. Une animation d'ici se vérifie dans le moteur
     de Safari, pas seulement dans Chrome, où ce défaut ne se voyait pas.
 
+22. **Les agents se suivent au défilement** (Teo, 28/12/2026 : « j'aimais
+    bien l'idée où ça défilait automatiquement, là on doit cliquer sur des
+    boutons »). À partir de 1280 px de large et 640 de haut, la liste reste
+    calée, les six écrans s'empilent en glissant l'un sur l'autre, et la
+    ligne active suit ; un clic y descend. C'est la mécanique d'avant le
+    27/12. En dessous, les onglets avancent seuls toutes les 6,5 s.
+    `ac/ac.css` (la pile) et `ac/moteur.ts` (`suit`, `descend`).
+23. **Les sections arrivent au défilement** (Teo, 28/12/2026 : « avant, les
+    sections apparaissaient au fur et à mesure du défilement, là elles sont
+    toutes fixes depuis le début »). Même réglage que
+    `components/Apparitions.tsx`, que l'accueil ne monte pas. La liste
+    `UNITES` de `ac/moteur.ts` dit ce qui arrive : le contenu, jamais les
+    cases ni les filets, et rien qui porte déjà une `animation`. Une section
+    ajoutée à l'accueil doit y être ajoutée aussi.
+    Au téléphone, une maquette arrive avec son cadre déjà réduit : animée
+    elle-même, elle portait la page de 268 à 388 Mo ; ainsi, 292.
+
 ## Ce qui n'est pas porté
 
 Les autres micro-interactions des écrans d'exemple de la référence :
