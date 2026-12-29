@@ -8,6 +8,11 @@ import Appel from "@/components/charte/Appel";
 import Bouton from "@/components/charte/Bouton";
 import Faq from "@/components/charte/Faq";
 import EnMarche from "@/components/studio/EnMarche";
+// en:retirer-debut
+import { Scene as SceneCharte } from "@/components/charte/Cartes";
+import Film from "@/components/studio/Film";
+import { DEMONSTRATION } from "@/components/studio/textes";
+// en:retirer-fin
 import { Calcul, Controle, Essai, LogoStudio, Pile, Regle, Roue, Scene, Sources } from "@/components/studio/Sections";
 import { APPEL, CHEMIN, ESSAI, HEROS, META, PARCOURS, QUESTIONS, RESERVER, TEMPS, TOUS, VERIFICATION } from "@/components/studio/textes";
 import "./studio.css";
@@ -21,7 +26,12 @@ import "./studio.css";
    conversation, pour huit métiers, qui finit sur l'écran du client et sur ce
    qu'il fait ensuite : accepter le prix d'un clic, ou demander un devis.
 
-   Le fil : la démonstration, le parcours de A à Z (01), le temps gagné (02),
+   29/12/2026 — Teo : le film « Voici Omega Studio » va « sur la première
+   section ». Il se pose sous le titre ; la démonstration le suit, dans sa
+   propre section. Le film n'existe qu'en français : la page anglaise garde
+   la démonstration sous le titre.
+
+   Le fil : le film, la démonstration, le parcours de A à Z (01), le temps gagné (02),
    l'essai sur trois mois (03), la vérification (04), tous les métiers (05),
    les questions.
 
@@ -38,6 +48,30 @@ const appel = (texte: string) => (
   </Bouton>
 );
 
+const demonstration = (
+  <>
+    <Regle />
+    <Scene />
+  </>
+);
+// en:retirer-debut
+const sousLeTitre = (
+  <div className="ch-contenu">
+    <SceneCharte trame className="kr-scene-film">
+      <Film />
+    </SceneCharte>
+  </div>
+);
+const ensuite = (
+  <Section>
+    <EnTeteSection pastille={DEMONSTRATION.pastille} titre={DEMONSTRATION.titre} suite={DEMONSTRATION.suite} />
+    {demonstration}
+  </Section>
+);
+// en:retirer-fin
+// en:ajouter const sousLeTitre = demonstration;
+// en:ajouter const ensuite = null;
+
 export default function PageStudio() {
   return (
     <PageShell>
@@ -45,9 +79,10 @@ export default function PageStudio() {
         <div className="kr-page">
           <Section>
             <EnTeteSection niveau={1} haut pastille={<LogoStudio />} titre={HEROS.titre} suite={HEROS.suite} chapo={HEROS.chapo} actions={appel(HEROS.bouton)} />
-            <Regle />
-            <Scene />
+            {sousLeTitre}
           </Section>
+
+          {ensuite}
 
           <Section>
             <EnTeteSection pastille={PARCOURS.pastille} titre={PARCOURS.titre} suite={PARCOURS.suite} chapo={PARCOURS.chapo} />

@@ -33,10 +33,35 @@ export const META = {
 export const HEROS = {
   titre: "Dites ce qui vous manque.",
   suite: "Omega Studio le construit.",
-  chapo:
-    "Omega Studio est l'IA qui installe votre ERX, puis y ajoute ce dont vous avez besoin, le jour où vous y pensez. Choisissez un métier et regardez.",
+  // en:retirer-debut
+  chapo: "Omega Studio est l'IA qui installe votre ERX, puis y ajoute ce dont vous avez besoin, le jour où vous y pensez.",
+  // en:retirer-fin
+  // en:ajouter chapo:
+  // en:ajouter   "Omega Studio is the AI that sets up your ERX, then adds what you need, the day you think of it. Pick an industry and watch.",
   bouton: "Réserver un appel",
 };
+
+// en:retirer-debut
+/* Le film du haut de page (29/12/2026), en français seulement. Fabriqué hors
+   du dépôt ; ses données sont inventées. */
+export const FILM = {
+  titre: "Voici Omega Studio",
+  video: "/studio/voici-omega-studio.mp4",
+  leger: "/studio/voici-omega-studio-720.mp4",
+  affiche: "/studio/voici-omega-studio.jpg",
+  lire: "Lire la vidéo",
+  pause: "Mettre en pause",
+  son: "Activer le son",
+  muet: "Couper le son",
+};
+
+/* La démonstration, sous le film. */
+export const DEMONSTRATION = {
+  pastille: "Démonstration",
+  titre: "Choisissez un métier",
+  suite: "et regardez.",
+};
+// en:retirer-fin
 
 export const PARCOURS = {
   pastille: "De A à Z",

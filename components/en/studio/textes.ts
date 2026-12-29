@@ -40,6 +40,7 @@ export const HEROS = {
   bouton: "Book a call",
 };
 
+
 export const PARCOURS = {
   pastille: "From A to Z",
   titre: "At first, we build for you.",

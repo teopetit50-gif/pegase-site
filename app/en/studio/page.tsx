@@ -23,7 +23,12 @@ import "@/app/studio/studio.css";
    conversation, pour huit métiers, qui finit sur l'écran du client et sur ce
    qu'il fait ensuite : accepter le prix d'un clic, ou demander un devis.
 
-   Le fil : la démonstration, le parcours de A à Z (01), le temps gagné (02),
+   29/12/2026 — Teo : le film « Voici Omega Studio » va « sur la première
+   section ». Il se pose sous le titre ; la démonstration le suit, dans sa
+   propre section. Le film n'existe qu'en français : la page anglaise garde
+   la démonstration sous le titre.
+
+   Le fil : le film, la démonstration, le parcours de A à Z (01), le temps gagné (02),
    l'essai sur trois mois (03), la vérification (04), tous les métiers (05),
    les questions.
 
@@ -40,6 +45,15 @@ const appel = (texte: string) => (
   </Bouton>
 );
 
+const demonstration = (
+  <>
+    <Regle />
+    <Scene />
+  </>
+);
+const sousLeTitre = demonstration;
+const ensuite = null;
+
 export default function PageStudio() {
   return (
     <PageShell>
@@ -47,9 +61,10 @@ export default function PageStudio() {
         <div className="kr-page">
           <Section>
             <EnTeteSection niveau={1} haut pastille={<LogoStudio />} titre={HEROS.titre} suite={HEROS.suite} chapo={HEROS.chapo} actions={appel(HEROS.bouton)} />
-            <Regle />
-            <Scene />
+            {sousLeTitre}
           </Section>
+
+          {ensuite}
 
           <Section>
             <EnTeteSection pastille={PARCOURS.pastille} titre={PARCOURS.titre} suite={PARCOURS.suite} chapo={PARCOURS.chapo} />
