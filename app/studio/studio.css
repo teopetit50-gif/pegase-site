@@ -39,7 +39,8 @@
 
 /* ─── le film du haut de page (29/12/2026), au dessin du lecteur de /formation ─── */
 .charte .kr-scene-film { min-height: 0; padding: 48px 24px; }
-.charte .kr-film { width: min(100%, 1120px); margin: 0; }
+/* mêmes cotes que .fo-lecteur : « un peu trop grosse, regarde celle de Formation » (Teo, 29/12) */
+.charte .kr-film { width: min(100%, 1000px); margin: 0; }
 .charte .kr-film-ecran { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid #e4e4e7; border-radius: 16px; background: #b59fbc; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 18px 40px -24px rgba(0,0,0,.18); }
 .charte .kr-film video { display: block; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
 .charte .kr-film-jouer { position: absolute; top: 50%; left: 50%; display: none; place-items: center; width: 64px; height: 64px; padding-left: 3px; border: 0; border-radius: 999px; background: rgba(18,18,18,.82); color: #fff; cursor: pointer; transform: translate(-50%,-50%); }
@@ -49,7 +50,7 @@
 }
 .charte .kr-film figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; padding-left: 4px; color: #6d7068; font-size: 15px; }
 .charte .kr-film-commandes { display: flex; gap: 6px; }
-.charte .kr-film-commandes button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #dcdcda; border-radius: 999px; background: #fff; color: #202322; cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
+.charte .kr-film-commandes button { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid #dcdcda; border-radius: 999px; background: #fff; color: #202322; cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
 .charte .kr-film-commandes button:hover { border-color: #c6c6c2; background: #fafafa; }
 @media (max-width: 760px) {
   /* au téléphone, le film prend toute la largeur : la scène s'efface */
