@@ -23,7 +23,7 @@ export type ContenuQuestionnaire = {
 };
 
 /* À changer quand page.js, page.css ou une image change : sinon un visiteur garde l'ancienne. */
-const VERSION = "1";
+const VERSION = "2026-12-29-b";
 
 const echapper = (x: string) =>
   x.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
