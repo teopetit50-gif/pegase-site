@@ -228,7 +228,8 @@
   .sx main .px-\[30px\] { padding-inline: 24px !important; }
   .sx main p.px-\[14px\] { padding-inline: 0 !important; }
   .sx main .ft-eyebrow:has(> b:only-child) { padding-inline: 4px !important; }
-  .sx section > .rounded-\[20px\] { width: calc(100% - 48px) !important; }
+  /* la vidéo de démo et la ligne de boutons dessous (components/accueil-sx/SxVideo.tsx) */
+  .sx section > .max-w-\[820px\] { width: calc(100% - 48px) !important; }
 
   .sx .platform-intro { padding-inline: 24px !important; }
   .sx .platform-intro a.inline-flex { margin-left: -16px; }

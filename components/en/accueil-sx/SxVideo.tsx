@@ -18,7 +18,10 @@
    23/12 (Teo, « à la place de l'ancienne vidéo ») : le nouveau film,
    1920 × 1080, musique seule. D'abord 50,5 s (v15), puis 40 s (v16, 8 Mo) le
    soir même. Les anciens fichiers restent dans public/ pour les pages déjà
-   ouvertes. */
+   ouvertes.
+
+   02/01/2027 (Teo) : les boutons sortent de l'image et passent dessous, comme
+   sur /studio. Le cadre blanc vit maintenant dans le lecteur, `VideoDemo`. */
 import { VideoDemo } from "@/components/en/accueil-v3/interactifs";
 
 export default function SxVideo() {
@@ -27,10 +30,8 @@ export default function SxVideo() {
       className="relative mx-auto w-full max-w-[1920px] px-[32px] pt-[48px] ipad:px-[52px] ipad:pt-[56px] desktop-sm:px-[72px]"
       aria-label="Omega demo"
     >
-      <div className="mx-auto w-full max-w-[820px] rounded-[20px] border border-black/[0.06] bg-white p-[8px] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_40px_-12px_rgba(0,0,0,0.10)] ipad:rounded-[24px] ipad:p-[12px]">
-        <div className="relative aspect-video w-full overflow-hidden rounded-[12px] bg-[#f4f4f5]">
-          <VideoDemo src="/accueil/omega-video-16x9-v16.mp4" affiche="" duree="0:40" inviteEnBas />
-        </div>
+      <div className="mx-auto w-full max-w-[820px]">
+        <VideoDemo src="/accueil/omega-video-16x9-v16.mp4" affiche="" duree="0:40" titre="Meet Omega" />
       </div>
     </section>
   );

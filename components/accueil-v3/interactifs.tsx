@@ -242,8 +242,16 @@ function Reponse({
    section avec la vidéo et il regarde la vidéo ») : elle démarre toujours
    sans le son. Un clic sur la vidéo (ou sur le bouton haut-parleur) met le
    son et la reprend au début. Dès qu'elle sort de l'écran, elle se met en
-   pause et le son se coupe : en revenant, il faut cliquer de nouveau. */
-export function VideoDemo({ src, affiche, duree, inviteEnBas = false }: { src: string; affiche: string; duree: string; /* L'invitation au son en bas à gauche : au centre, elle cache les phrases du film. */ inviteEnBas?: boolean }) {
+   pause et le son se coupe : en revenant, il faut cliquer de nouveau.
+
+   02/01/2027 (Teo, « je veux qu'il soit en dehors de la vidéo, comme celle de
+   Omega Studio ») : plus rien sur l'image. Le titre, le temps restant et les
+   deux boutons ronds tiennent sur une ligne dessous, aux cotes de `.kr-film`
+   (app/studio/studio.css). */
+const BOUTON_FILM =
+  "grid h-10 w-10 shrink-0 cursor-pointer place-items-center rounded-full border border-[#dcdcda] bg-white text-[#202322] transition-colors hover:border-[#c6c6c2] hover:bg-[#fafafa]";
+
+export function VideoDemo({ src, affiche, duree, titre }: { src: string; affiche: string; duree: string; titre: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [lecture, setLecture] = useState(false);
   const [son, setSon] = useState(false);
@@ -302,65 +310,64 @@ export function VideoDemo({ src, affiche, duree, inviteEnBas = false }: { src: s
     }
   };
   return (
-    <>
-      <video
-        ref={ref}
-        src={src}
-        poster={affiche}
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        onPlay={() => setLecture(true)}
-        onPause={() => setLecture(false)}
-        onTimeUpdate={(e) => {
-          const v = e.currentTarget;
-          if (!v.duration) return;
-          const s = Math.max(0, Math.ceil(v.duration - v.currentTime));
-          const t = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-          setReste((r) => (r === t ? r : t));
-        }}
-        aria-label="Démonstration d'Omega : vos agents préparent le travail, vous validez d'un clic"
-        className="absolute inset-0 h-full w-full object-cover"
-      />
-      {/* Toute la surface de la vidéo se clique pour mettre ou couper le son. */}
-      <button
-        type="button"
-        onClick={basculerSon}
-        aria-label={son ? "Couper le son de la vidéo" : "Regarder la vidéo avec le son"}
-        className="absolute inset-0 h-full w-full cursor-pointer"
-      >
-        {!son && !inviteEnBas && (
-          <span className="aa-sombre absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-full border border-white/[0.08] bg-neutral-950/70 px-4 py-2 text-sm font-medium text-white backdrop-blur-md">
-            <Volume2 className="h-4 w-4" aria-hidden="true" />
-            Regarder avec le son
+    <figure className="m-0">
+      <div className="rounded-[20px] border border-black/[0.06] bg-white p-[8px] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_40px_-12px_rgba(0,0,0,0.10)] ipad:rounded-[24px] ipad:p-[12px]">
+        <div className="relative aspect-video w-full overflow-hidden rounded-[12px] bg-[#f4f4f5]">
+          <video
+            ref={ref}
+            src={src}
+            poster={affiche}
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            onPlay={() => setLecture(true)}
+            onPause={() => setLecture(false)}
+            onTimeUpdate={(e) => {
+              const v = e.currentTarget;
+              if (!v.duration) return;
+              const s = Math.max(0, Math.ceil(v.duration - v.currentTime));
+              const t = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+              setReste((r) => (r === t ? r : t));
+            }}
+            aria-label="Démonstration d'Omega : vos agents préparent le travail, vous validez d'un clic"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          {/* Toute la surface de la vidéo se clique pour mettre ou couper le son. */}
+          <button
+            type="button"
+            onClick={basculerSon}
+            aria-label={son ? "Couper le son de la vidéo" : "Regarder la vidéo avec le son"}
+            className="absolute inset-0 h-full w-full cursor-pointer"
+          />
+        </div>
+      </div>
+      <figcaption className="mt-[10px] flex items-center justify-between gap-[12px] pl-[4px] text-[15px] text-[#6d7068]">
+        <span className="flex items-baseline gap-[10px]">
+          {titre}
+          <span className="text-[13px] tabular-nums" aria-hidden="true">
+            {reste}
           </span>
-        )}
-      </button>
-      <div className="absolute bottom-4 left-4 flex gap-2">
-        <button
-          type="button"
-          onClick={basculer}
-          aria-label={lecture ? "Mettre la vidéo en pause" : "Lire la vidéo"}
-          className="aa-sombre flex h-8 w-8 items-center justify-center rounded-md bg-neutral-950/70 backdrop-blur-md border border-white/[0.08] text-white/80 hover:text-white transition-colors"
-        >
-          {lecture ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ml-0.5" />}
-        </button>
-        <button
-          type="button"
-          onClick={basculerSon}
-          aria-label={son ? "Couper le son" : inviteEnBas ? "Regarder avec le son" : "Mettre le son"}
-          className={`aa-sombre flex h-8 ${inviteEnBas && !son ? "gap-1.5 whitespace-nowrap px-2.5 text-xs font-medium" : "w-8"} items-center justify-center rounded-md bg-neutral-950/70 backdrop-blur-md border border-white/[0.08] text-white/80 hover:text-white transition-colors`}
-        >
-          {son || inviteEnBas ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
-          {inviteEnBas && !son && <span>Regarder avec le son</span>}
-        </button>
-      </div>
-      <div className="aa-sombre pointer-events-none absolute bottom-4 right-4 px-2.5 py-1 rounded-md bg-neutral-950/70 backdrop-blur-md border border-white/[0.08]">
-        <span className="text-xs font-mono tabular-nums text-white/80" aria-hidden="true">
-          {reste}
         </span>
-      </div>
-    </>
+        <span className="flex gap-[6px]">
+          <button
+            type="button"
+            onClick={basculer}
+            aria-label={lecture ? "Mettre la vidéo en pause" : "Lire la vidéo"}
+            className={BOUTON_FILM}
+          >
+            {lecture ? <Pause size={17} strokeWidth={1.8} /> : <Play size={17} strokeWidth={1.8} />}
+          </button>
+          <button
+            type="button"
+            onClick={basculerSon}
+            aria-label={son ? "Couper le son" : "Regarder avec le son"}
+            className={BOUTON_FILM}
+          >
+            {son ? <Volume2 size={17} strokeWidth={1.8} /> : <VolumeX size={17} strokeWidth={1.8} />}
+          </button>
+        </span>
+      </figcaption>
+    </figure>
   );
 }
